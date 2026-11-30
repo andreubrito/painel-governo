@@ -33,7 +33,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Rotina (coleta, validação, recortes)
         run: python pipeline.py
-      - name: Rotina rápida sobre o dado da completa (horários de 13h07 e 23h07)
+      - name: Rotina rápida sobre o dado da completa (horários de 13h07 e 18h07)
         run: |
           python pipeline.py --rapida
           python - <<'PY'

@@ -1,10 +1,12 @@
 # Rotina de publicação: o GitHub coleta, valida, monta o site e publica a produção na Vercel.
 #
-# Horários (decisão do André em 30/11/2026, a partir da medição de quando os dados mudam nas APIs):
-#   - 6h07 de Brasília, todo dia: rotina completa. A Câmara refaz os arquivos anuais entre 1h e 4h10.
-#   - 13h07 e 23h07, de segunda a quinta (dias de sessão): rotina rápida (python pipeline.py --rapida). Refaz agenda,
+# Horários (decisões do André em 30/11/2026, a partir da medição de quando os dados mudam nas APIs):
+#   - 6h07 de Brasília, todo dia: rotina completa. A Câmara refaz os arquivos anuais entre 1h e 4h10, e as votações
+#     da noite anterior entram aqui.
+#   - 13h07 e 18h07, de segunda a quinta (dias de sessão): rotina rápida (python pipeline.py --rapida). Refaz agenda,
 #     pauta, votações recentes, tramitação do Executivo e prazos, com poucas centenas de consultas e sem os 573 MB de
-#     arquivos anuais. Às 23h já saíram cerca de 90% das votações nominais do dia na Câmara e todas no Senado.
+#     arquivos anuais. A das 18h07, no fim do expediente, pega cancelamentos, sessões convocadas de última hora e as
+#     votações da tarde. Não há rápida à noite: quem acompanha a sessão ao vivo tem a TV Câmara e a TV Senado.
 #   - A cada junção na main e à mão (escolhendo o tipo): rotina completa, salvo escolha em contrário.
 # O agendamento do GitHub é em UTC (Brasília = UTC-3, sem horário de verão). Minutos quebrados de propósito: o Senado
 # pede para evitar horários redondos e o GitHub atrasa mais as rotinas marcadas na virada da hora.
@@ -23,7 +25,7 @@ on:
   schedule:
     - cron: "7 9 * * *"     # 6h07 em Brasília, todos os dias: completa
     - cron: "7 16 * * 1-4"  # 13h07 em Brasília, de segunda a quinta: rápida
-    - cron: "7 2 * * 2-5"   # 23h07 em Brasília, de segunda a quinta (2h07 UTC do dia seguinte): rápida
+    - cron: "7 21 * * 1-4"  # 18h07 em Brasília, de segunda a quinta: rápida
   push:
     branches: [main]
   workflow_dispatch:
@@ -79,7 +81,7 @@ jobs:
           restore-keys: painel-dados-
       - name: Rotina (coleta, validação, recortes)
         env:
-          # rápida nos dois horários do dia; completa às 6h07, nas junções e, por padrão, à mão
+          # rápida às 13h07 e 18h07; completa às 6h07, nas junções e, por padrão, à mão
           MODO: ${{ (github.event_name == 'schedule' && github.event.schedule != '7 9 * * *') && 'rapida' || inputs.modo || 'completa' }}
         run: |
           ls dados/base 2>/dev/null && echo "dado anterior restaurado" || echo "sem dado anterior"
