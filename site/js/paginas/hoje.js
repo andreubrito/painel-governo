@@ -26,7 +26,7 @@
       else if (h.proximo_evento) extra = `<p class="vazio">Nada marcado para hoje. Próximo evento conhecido: <b>${esc(h.proximo_evento.orgao_nome)}</b>, ${diaSemana(h.proximo_evento.data)} ${data(h.proximo_evento.data)} às ${esc(h.proximo_evento.hora || '')}.</p>`;
     }
     el.innerHTML = extra || `<div class="casas casas--3">${col('camara', 'Câmara dos Deputados')}${col('senado', 'Senado Federal')}${col('congresso', 'Congresso Nacional')}</div>`;
-    el.insertAdjacentHTML('beforeend', P.fonteDe(['camara', 'senado', 'congresso'], meta, 'agenda oficial de cada Casa'));
+    el.insertAdjacentHTML('beforeend', P.fonteDe(['camara', 'senado', 'congresso'], meta, 'agenda oficial de cada Casa', true));
   }
 
   function prazos(h, meta) {
@@ -40,21 +40,21 @@
 
   function votacoes(h, meta) {
     const el = document.getElementById('hojeVot');
-    if (!h.votacoes.length) { el.innerHTML = `<p class="vazio">Nenhuma votação nominal em Plenário desde ${data(h.desde)}.</p>` + P.fonteDe(['camara', 'senado'], meta); return; }
+    if (!h.votacoes.length) { el.innerHTML = `<p class="vazio">Nenhuma votação nominal em Plenário desde ${data(h.desde)}.</p>` + P.fonteDe(['camara', 'senado'], meta, '', true); return; }
     el.innerHTML = `<ul class="itens">${h.votacoes.map(v => {
       const og = v.og === 'S' || v.og === 'N' ? `Governo orientou <b>${VOTOS[v.og]}</b>${v.base ? ` · ${P.pct(100 * v.al / v.base)} votaram com a orientação` : ''}` : (v.sec ? 'Votação secreta' : 'Sem orientação do Governo');
       return `<li class="item"><span class="item__quando">${dataCurta(v.data)} ${esc(v.hora || '')}<br>${tagCasa(v.casa)}</span>
       <div class="item__o"><div class="item__tit">${lVot(v.id, v.rot)}</div><p class="item__txt">${esc(v.desc)}</p><p class="item__txt">${og}</p></div>
       <span class="item__lado"><b>${esc(v.res || '')}</b><br>${num(v.s)} sim · ${num(v.n)} não</span></li>`;
-    }).join('')}</ul>` + P.fonteDe(['camara', 'senado'], meta);
+    }).join('')}</ul>` + P.fonteDe(['camara', 'senado'], meta, '', true);
   }
 
   function tramitacoes(h, meta) {
     const el = document.getElementById('hojeTram');
-    if (!h.tramitacoes.length) { el.innerHTML = `<p class="vazio">Nenhuma proposição de autoria do Executivo teve tramitação registrada desde ${data(h.desde)}.</p>` + P.fonteDe(['camara', 'senado'], meta); return; }
+    if (!h.tramitacoes.length) { el.innerHTML = `<p class="vazio">Nenhuma proposição de autoria do Executivo teve tramitação registrada desde ${data(h.desde)}.</p>` + P.fonteDe(['camara', 'senado'], meta, 'tramitação oficial', true); return; }
     el.innerHTML = `<ul class="itens">${h.tramitacoes.slice(0, 25).map(t => `<li class="item"><span class="item__quando">${dataHora(t.data).replace(/\/\d{4}/, '')}</span>
       <div class="item__o"><div class="item__tit">${lProp(t.chave)} <small>${esc(t.orgao || '')}</small></div><p class="item__txt"><b>${esc(t.descricao || '')}</b>${t.despacho ? ' · ' + esc(t.despacho) : ''}</p><p class="item__txt">${esc(t.ementa)}</p></div><span></span></li>`).join('')}</ul>
-      ${h.n_tramitacoes > 25 ? `<p class="nota">Mostrando 25 de ${num(h.n_tramitacoes)}. <a href="/congresso/proposicoes?ordem=ult">Ver a carteira inteira</a></p>` : ''}` + P.fonteDe(['camara', 'senado'], meta, 'tramitação oficial');
+      ${h.n_tramitacoes > 25 ? `<p class="nota">Mostrando 25 de ${num(h.n_tramitacoes)}. <a href="/congresso/proposicoes?ordem=ult">Ver a carteira inteira</a></p>` : ''}` + P.fonteDe(['camara', 'senado'], meta, 'tramitação oficial', true);
   }
 
   function mudancas(h, meta) {
@@ -75,10 +75,10 @@
   function semana(h, meta) {
     const el = document.getElementById('hojeSemana');
     const evs = h.pauta_semana.filter(relevante);
-    if (!evs.length) { el.innerHTML = '<p class="vazio">Nenhuma sessão deliberativa marcada para os próximos dias desta semana.</p>' + P.fonteDe(['camara', 'senado', 'congresso'], meta); return; }
+    if (!evs.length) { el.innerHTML = '<p class="vazio">Nenhuma sessão deliberativa marcada para os próximos dias desta semana.</p>' + P.fonteDe(['camara', 'senado', 'congresso'], meta, '', true); return; }
     const dias = [...new Set(evs.map(e => e.data))];
     el.innerHTML = dias.map(d => `<h3 style="margin:14px 0 6px">${esc(diaSemana(d))}, ${data(d)}</h3><ul class="itens">${evs.filter(e => e.data === d).map(e => evento(e).replace('<span class="item__quando">', `<span class="item__quando">${tagCasa(e.casa)} `)).join('')}</ul>`).join('')
-      + P.fonteDe(['camara', 'senado', 'congresso'], meta);
+      + P.fonteDe(['camara', 'senado', 'congresso'], meta, '', true);
   }
 
   async function minhaLista() {

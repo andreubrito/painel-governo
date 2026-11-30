@@ -9,6 +9,8 @@
     return `<ul class="itens">${rs.map(([n, m]) => `<li class="item item--sem-quando"><div class="item__o"><p class="item__txt" style="margin:0;color:var(--ink)">${esc(m)}</p></div><span class="item__lado"><span class="estado ${NIVEL[n] ? NIVEL[n][0] : ''}">${NIVEL[n] ? NIVEL[n][1] : esc(n)}</span></span></li>`).join('')}</ul>`;
   }
   function dur(s) { return s == null ? '—' : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`; }
+  // atualização rápida dos horários do dia (agenda, pauta, votações recentes, tramitação), quando é mais nova que a completa
+  function rapida(f) { return f.rapida_em && f.rapida_em > (f.ultimo_sucesso || '') ? f.rapida_em : null; }
 
   document.addEventListener('DOMContentLoaded', async () => {
     const el = document.getElementById('saude');
@@ -23,7 +25,7 @@
         <div class="cifra"><span class="cifra__n ${rec.ok ? 'ok' : 'ruim'}">${rec.ok ? 'Aprovados' : 'Reprovados'}</span><span class="cifra__r">recortes do site na validação final${rec.ok ? '' : ': vale a versão anterior'}</span></div></div></section>
       <section class="bloco"><div class="bloco__top"><h2>Fontes</h2></div><div id="tFontes"></div></section>
       ${fs.map(([id, f]) => `<section class="bloco"><div class="bloco__top"><h3>${esc(f.nome)}</h3><span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span></div>
-        ${f.ok ? '' : `<p class="erro">${esc(f.mensagem || 'falha sem mensagem')}${f.ultimo_sucesso ? ` · vale o dado coletado em ${dataHora(f.ultimo_sucesso)}` : ' · sem dado anterior: os blocos desta fonte ficam vazios'}</p>`}
+        ${f.ok ? '' : `<p class="erro">${esc(f.mensagem || 'falha sem mensagem')}${f.ultimo_sucesso ? ` · vale o dado coletado em ${dataHora(f.ultimo_sucesso)}${rapida(f) ? `, com atualização rápida em ${dataHora(rapida(f))}` : ''}` : ' · sem dado anterior: os blocos desta fonte ficam vazios'}</p>`}
         <details><summary class="lnk">Regras de validação (${(f.regras || []).length})</summary>${regras(f.regras)}</details>
         ${f.resumo ? `<p class="nota">${Object.entries(f.resumo).filter(([k, v]) => typeof v === 'number').map(([k, v]) => `${esc(k.replace(/_/g, ' '))}: <b>${num(v)}</b>`).join(' · ')}</p>` : ''}
         ${(f.resumo && f.resumo.avisos || []).map(a => `<p class="nota atencao">${esc(a)}</p>`).join('')}</section>`).join('')}
@@ -34,12 +36,14 @@
     P.tabela('#tFontes', {
       linhas: fs.map(([id, f]) => Object.assign({ id }, f)), nomeCsv: 'saude_fontes', semOrdem: true, limite: 10,
       colunas: [{ id: 'nome', rot: 'Fonte' }, { id: 'ok', rot: 'Estado', v: f => f.ok ? 'Atualizada' : 'Falhou', html: f => `<span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span>` },
-        { id: 'ultimo_sucesso', rot: 'Dado em uso desde', cls: 'nw', html: f => dataHora(f.ultimo_sucesso) }, { id: 'ultima_tentativa', rot: 'Última tentativa', cls: 'nw', html: f => dataHora(f.ultima_tentativa) },
+        { id: 'ultimo_sucesso', rot: 'Coleta completa em uso', cls: 'nw', html: f => dataHora(f.ultimo_sucesso) },
+        { id: 'rapida_em', rot: 'Atualização rápida', cls: 'nw', v: f => rapida(f) || '', html: f => rapida(f) ? dataHora(rapida(f)) : '—' }, { id: 'ultima_tentativa', rot: 'Última tentativa', cls: 'nw', html: f => dataHora(f.ultima_tentativa) },
         { id: 'segundos', rot: 'Duração', cls: 'n', html: f => dur(f.segundos) }],
     });
     P.tabela('#tHist', {
       linhas: s.historico.slice().reverse(), nomeCsv: 'historico_execucoes', limite: 15, ordenar: 'inicio', dir: 'desc',
       colunas: [{ id: 'inicio', rot: 'Início', cls: 'nw', html: h => dataHora(h.inicio), ordem: 'desc' },
+        { id: 'modo', rot: 'Tipo', v: h => ({ rapida: 'rápida', recortes: 'só recortes' })[h.modo] || 'completa' },
         { id: 'fontes', rot: 'Fontes', v: h => Object.entries(h.fontes).map(([f, r]) => `${f}: ${r.ok ? 'ok' : 'falhou'}`).join(', ') || 'só recortes',
           html: h => Object.keys(h.fontes).length ? Object.entries(h.fontes).map(([f, r]) => `<span class="${r.ok ? '' : 'ruim'}">${esc(P.FONTES[f] || f)}: ${r.ok ? 'ok' : 'falhou'}</span>`).join('<br>') : '<small>só recortes</small>' },
         { id: 'recortes_ok', rot: 'Recortes', v: h => h.recortes_ok ? 'aprovados' : 'reprovados', html: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>` },

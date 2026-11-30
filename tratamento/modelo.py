@@ -238,6 +238,17 @@ class Modelo:
                 t = sorted(tram[str(p["id"])], key=lambda x: (x.get("dataHora") or "", x.get("sequencia") or 0))
                 reg["tramitacao"] = [{"data": (x.get("dataHora") or "")[:16], "orgao": x.get("siglaOrgao"), "descricao": x.get("descricaoTramitacao"),
                                       "situacao": x.get("descricaoSituacao"), "despacho": (x.get("despacho") or "")[:400]} for x in t]
+                # A tramitação vem da API e pode ser mais nova que o último andamento do arquivo anual, que a Câmara refaz
+                # de madrugada (caso da rotina rápida dos horários do dia): aí a situação na Câmara é a do último andamento.
+                # Só vale para andamento de um dia posterior: no mesmo dia, a ordem por hora da API pode diferir da ordem
+                # oficial (o arquivo traz andamentos só com data), e prevalece o arquivo.
+                ult = t[-1] if t else {}
+                if (ult.get("dataHora") or "")[:10] > (reg["camara"]["data"] or "")[:10] and ult.get("descricaoSituacao"):
+                    c = reg["camara"]
+                    rel_ult = re.search(r"/deputados/(\d+)", ult.get("uriUltimoRelator") or "")
+                    c.update(situacao=ult["descricaoSituacao"], orgao=ult.get("siglaOrgao") or c["orgao"], data=ult["dataHora"][:16],
+                             tramitacao=ult.get("descricaoTramitacao"), despacho=ult.get("despacho"), regime=ult.get("regime") or c["regime"],
+                             apreciacao=ult.get("apreciacao") or c["apreciacao"], relator=f"camara-{rel_ult.group(1)}" if rel_ult else c["relator"])
                 # relator mais recente citado na tramitação
                 for x in reversed(t):
                     m = re.search(r"Designad[oa] Relator[a]?,? Dep\. ([^()]+)\(([^)]+)\)", x.get("despacho") or "")

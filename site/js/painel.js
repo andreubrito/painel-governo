@@ -79,8 +79,14 @@
     const nomes = (f.fontes || []).join(', ');
     return `<p class="fonte">Fonte: <b>${esc(nomes)}</b>${f.atualizado_em ? ' · dados coletados em ' + esc(dataHora(f.atualizado_em)) : ''}${extra ? ' · ' + extra : ''}</p>`;
   }
-  function fonteDe(ids, meta, extra) {
-    const datas = ids.map(i => meta && meta.fontes && meta.fontes[i] && meta.fontes[i].atualizado_em).filter(Boolean).sort();
+  // rapida: o bloco é refeito pela rotina rápida dos horários do dia (agenda, pauta, votações recentes, tramitação do Executivo);
+  // vale a data mais nova entre a coleta completa e a rápida de cada fonte
+  function fonteDe(ids, meta, extra, rapida) {
+    const datas = ids.map(i => {
+      const f = meta && meta.fontes && meta.fontes[i];
+      if (!f) return null;
+      return [f.atualizado_em, rapida ? f.rapida_em : null].filter(Boolean).sort().pop() || null;
+    }).filter(Boolean).sort();
     return fonte({ fontes: ids.map(i => FONTES[i]), atualizado_em: datas[0] }, extra);
   }
 

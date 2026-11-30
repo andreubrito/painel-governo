@@ -91,10 +91,18 @@ class Recortes:
             if rel:
                 self.relatorias[rel].append(k)
 
-    def _fonte(self, *fontes):
-        """Linha de fonte e data de um bloco."""
+    def _fonte(self, *fontes, rapida=False):
+        """Linha de fonte e data de um bloco.
+
+        rapida=True para os blocos que a rotina rápida dos horários do dia refaz (agenda, pauta, votações recentes,
+        tramitação e prazos): vale a data mais nova entre a coleta completa e a rápida. Os demais blocos mostram a
+        data da coleta completa, porque a rápida não os toca.
+        """
         nomes = {"camara": "Câmara dos Deputados", "senado": "Senado Federal", "congresso": "Congresso Nacional", "tse": "TSE"}
-        datas = [self.fontes_meta.get(f, {}).get("atualizado_em") for f in fontes]
+        def data(f):
+            m = self.fontes_meta.get(f, {})
+            return max([d for d in (m.get("atualizado_em"), m.get("rapida_em") if rapida else None) if d] or [None])
+        datas = [data(f) for f in fontes]
         return {"fontes": [nomes[f] for f in fontes], "atualizado_em": min([d for d in datas if d] or [None]) if any(datas) else None,
                 "ids": list(fontes)}
 
@@ -107,6 +115,7 @@ class Recortes:
     def _votacoes(self):
         m = self.m
         lista = []
+        recentes = (self.hoje - dt.timedelta(days=7)).isoformat()
         deps = [p for p in m.parl.values() if p["casa"] == "camara" and p.get("exercicio")]
         for vid, v in sorted(m.votacoes.items(), key=lambda x: (x[1]["data"] or "", x[1].get("hora") or ""), reverse=True):
             vs = m.votos.get(vid, [])
@@ -137,10 +146,11 @@ class Recortes:
                         "votos": [[pid.split("-", 1)[1], voto, part, uf] for pid, voto, part, uf in vs],
                         "por_partido": {k: dict(c) for k, c in sorted(cont_p.items(), key=lambda x: -sum(x[1].values()))},
                         "governismo_partidos": {k: x for k, x in pp.items()} if og in ("S", "N") else None,
-                        "fonte": self._fonte(v["casa"])})
+                        # a coleta rápida refaz as votações recentes: da Câmara pela API (provisórias) e do Senado dos últimos 7 dias
+                        "fonte": self._fonte(v["casa"], rapida=bool(v.get("provisoria")) or (v["casa"] == "senado" and (v.get("data") or "") >= recentes))})
             gravar(self.saida, f"votacao/{vid}.json", det)
         self.lista_votacoes = lista
-        gravar(self.saida, "votacoes.json", {"votacoes": lista, "fonte": self._fonte("camara", "senado"),
+        gravar(self.saida, "votacoes.json", {"votacoes": lista, "fonte": self._fonte("camara", "senado", rapida=True),
                                              "definicao": DEFINICAO_GOVERNISMO})
         self.cont["votacoes"] = len(lista)
         # governismo por partido, ano e Casa
@@ -154,7 +164,7 @@ class Recortes:
                 x[1] += n
         self.gov_partidos = {casa: {part: {ano: {"al": a, "n": n, "taxa": round(100 * a / n, 1) if n else None} for ano, (a, n) in sorted(anos.items())}
                                     for part, anos in d.items()} for casa, d in gp.items()}
-        gravar(self.saida, "governismo.json", {"partidos": self.gov_partidos, "definicao": DEFINICAO_GOVERNISMO, "fonte": self._fonte("camara", "senado")})
+        gravar(self.saida, "governismo.json", {"partidos": self.gov_partidos, "definicao": DEFINICAO_GOVERNISMO, "fonte": self._fonte("camara", "senado", rapida=True)})
 
     # ------------------------------------------------------------------ parlamentares
     def _parlamentares(self):
@@ -395,7 +405,7 @@ class Recortes:
         for n, d in fatias.items():
             gravar(self.saida, f"prop/{n}.json", d)
         carteira.sort(key=lambda x: (x["ult"] or "", x["chave"]), reverse=True)
-        gravar(self.saida, "proposicoes.json", {"proposicoes": carteira, "fonte": self._fonte("camara", "senado", "congresso"), "fatias": N_FATIAS})
+        gravar(self.saida, "proposicoes.json", {"proposicoes": carteira, "fonte": self._fonte("camara", "senado", "congresso", rapida=True), "fatias": N_FATIAS})
         self.carteira = carteira
         self.cont["proposicoes"] = len(m.props)
         self.cont["carteira_executivo"] = len(carteira)
@@ -484,7 +494,7 @@ class Recortes:
         ini = segunda(self.hoje) - dt.timedelta(days=7)
         semanas = sorted({segunda(dt.date.fromisoformat(e["data"])).isoformat() for e in eventos} | {segunda(self.hoje).isoformat()})
         gravar(self.saida, "pauta.json", {"eventos": eventos, "semanas": semanas, "semana_atual": segunda(self.hoje).isoformat(),
-                                         "fonte": self._fonte("camara", "senado", "congresso"),
+                                         "fonte": self._fonte("camara", "senado", "congresso", rapida=True),
                                          "janela": {"inicio": ini.isoformat()}})
         self.eventos = eventos
         self.cont["eventos"] = len(eventos)

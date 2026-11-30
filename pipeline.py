@@ -4,6 +4,8 @@ Uso:
   python pipeline.py                     # coleta tudo e gera os recortes
   python pipeline.py --so-recortes       # só refaz os recortes a partir de dados/base
   python pipeline.py --fontes senado     # coleta só as fontes indicadas
+  python pipeline.py --rapida            # rotina rápida dos horários do dia: parte do último dado completo e refaz
+                                         # só agenda, pauta, votações recentes, tramitação do dia e prazos
 
 Pastas (fora do git):
   dados/base/<fonte>/    último dado validado de cada fonte (vale o anterior se a coleta falhar)
@@ -56,12 +58,18 @@ def gravar_json(caminho, obj):
     os.replace(caminho + ".tmp", caminho)
 
 
-def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None):
+# Fontes com coleta rápida. O Congresso é leve e sai inteiro também nos horários do dia; o TSE não muda.
+RAPIDAS = ("camara", "senado")
+
+
+def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
     base = os.path.join(dados, "base", fonte)
     novo = os.path.join(dados, "novo", fonte)
     shutil.rmtree(novo, ignore_errors=True)
     anterior = ler_json(os.path.join(base, "_coleta.json"), {})
-    reg = {"fonte": fonte, "inicio": agora(), "ok": False, "regras": [], "mensagem": None}
+    # A coleta rápida só faz sentido sobre um dado completo anterior; sem ele, a fonte é coletada inteira.
+    rapida = rapida and fonte in RAPIDAS and bool(anterior.get("ok")) and bool(anterior.get("atualizado_em"))
+    reg = {"fonte": fonte, "inicio": agora(), "ok": False, "regras": [], "mensagem": None, "modo": "rapida" if rapida else "completa"}
     t0 = time.time()
     try:
         if fonte in (os.environ.get("PAINEL_DERRUBAR") or "").split(","):
@@ -69,7 +77,11 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None):
         if prazo is not None and prazo < 60:
             raise RuntimeError("sem tempo para coletar nesta execução")
         http.definir_prazo(prazo)
-        if fonte == "camara":
+        if rapida and fonte == "camara":
+            resumo = camara.coletar_rapida(novo, cfg, base, anterior.get("resumo"), hoje, log)
+        elif rapida and fonte == "senado":
+            resumo = senado.coletar_rapida(novo, cfg, base, anterior.get("resumo"), hoje, log, base_camara=os.path.join(dados, "base", "camara"))
+        elif fonte == "camara":
             resumo = camara.coletar(novo, cfg, hoje, log)
         elif fonte == "senado":
             resumo = senado.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"), base_anterior=base)
@@ -87,11 +99,15 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None):
         reg["ok"] = True
         reg["fim"] = agora()
         reg["segundos"] = round(time.time() - t0)
-        gravar_json(os.path.join(novo, "_coleta.json"), reg | {"atualizado_em": reg["fim"]})
+        if rapida:   # a data da coleta completa continua valendo para o que a rápida não refaz
+            datas = {"atualizado_em": anterior["atualizado_em"], "rapida_em": reg["fim"]}
+        else:
+            datas = {"atualizado_em": reg["fim"], "rapida_em": None}
+        gravar_json(os.path.join(novo, "_coleta.json"), reg | datas)
         shutil.rmtree(base, ignore_errors=True)
         os.makedirs(os.path.dirname(base), exist_ok=True)
         os.replace(novo, base)
-        log(f"✓ {fonte}: coletado e validado em {reg['segundos']} s")
+        log(f"✓ {fonte}: coletado e validado em {reg['segundos']} s" + (" (coleta rápida)" if rapida else ""))
     except Exception as e:
         reg["fim"] = agora()
         reg["segundos"] = round(time.time() - t0)
@@ -100,7 +116,9 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None):
             reg["mensagem"] = f"prazo de {round(prazo)} s esgotado antes do fim da coleta ({reg['mensagem']})"
         reg["vale_anterior"] = bool(anterior.get("ok"))
         reg["anterior_em"] = anterior.get("atualizado_em")
-        log(f"✗ {fonte}: {reg['mensagem']}" + (f" — vale o dado de {anterior.get('atualizado_em')}" if anterior.get("ok") else " — sem dado anterior"))
+        reg["anterior_rapida_em"] = anterior.get("rapida_em")
+        log(f"✗ {fonte}: {reg['mensagem']}" + (f" — vale o dado de {anterior.get('atualizado_em')}" if anterior.get("ok") else " — sem dado anterior")
+            + (f", com atualização rápida em {anterior['rapida_em']}" if anterior.get("ok") and anterior.get("rapida_em") else ""))
         if os.environ.get("PAINEL_DEBUG"):
             traceback.print_exc()
         shutil.rmtree(novo, ignore_errors=True)
@@ -117,7 +135,7 @@ def gerar_recortes(dados, cfg, hoje, log):
     for f in FONTES:
         c = ler_json(os.path.join(base, f, "_coleta.json"))
         if c:
-            meta[f] = {"atualizado_em": c.get("atualizado_em"), "resumo": c.get("resumo")}
+            meta[f] = {"atualizado_em": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"), "resumo": c.get("resumo")}
     saida_nova = os.path.join(dados, "recortes_novo")
     shutil.rmtree(saida_nova, ignore_errors=True)
     t0 = time.time()
@@ -136,6 +154,7 @@ def principal():
     ap.add_argument("--dados", default=os.path.join(RAIZ, "dados"))
     ap.add_argument("--fontes", default=",".join(FONTES))
     ap.add_argument("--so-recortes", action="store_true")
+    ap.add_argument("--rapida", action="store_true", help="rotina rápida dos horários do dia (Câmara e Senado parciais, Congresso inteiro)")
     ap.add_argument("--hoje")
     a = ap.parse_args()
     with open(os.path.join(RAIZ, "config", "site.json"), encoding="utf-8") as f:
@@ -143,15 +162,15 @@ def principal():
     hoje = dt.date.fromisoformat(a.hoje) if a.hoje else dt.datetime.now(FUSO).date()
     dados = os.path.abspath(a.dados)
     log = lambda s: print(s, flush=True)
-    execucao = {"inicio": agora(), "fontes": {}, "hoje": hoje.isoformat()}
+    execucao = {"inicio": agora(), "fontes": {}, "hoje": hoje.isoformat(), "modo": "recortes" if a.so_recortes else "rapida" if a.rapida else "completa"}
     if not a.so_recortes:
         t_ini = time.time()
         prazo_fonte = float(os.environ.get("PAINEL_PRAZO_FONTE", "600"))
         total = os.environ.get("PAINEL_PRAZO_TOTAL")
         prazo = lambda: prazo_fonte if not total else min(prazo_fonte, float(total) - (time.time() - t_ini))
-        for f in [x for x in FONTES if x in a.fontes.split(",")]:
+        for f in [x for x in FONTES if x in a.fontes.split(",") and not (a.rapida and x == "tse")]:
             log(f"— {f}")
-            execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo())
+            execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(), a.rapida)
         # Segunda tentativa, um minuto depois, para as fontes que falharam (os serviços às vezes cortam uma resposta)
         repetir = [f for f, r in execucao["fontes"].items() if not r["ok"] and f not in (os.environ.get("PAINEL_DERRUBAR") or "").split(",")]
         espera = int(os.environ.get("PAINEL_ESPERA_REPETICAO", "60"))
@@ -159,7 +178,7 @@ def principal():
             time.sleep(espera)
             for f in repetir:
                 log(f"— {f} (segunda tentativa)")
-                execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo())
+                execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(), a.rapida)
         elif repetir:
             log(f"  sem tempo para a segunda tentativa ({', '.join(repetir)}); vale o dado anterior")
     try:
@@ -180,8 +199,9 @@ def principal():
         log("✓ recortes validados e publicados")
     execucao["fim"] = agora()
     hist = ler_json(os.path.join(dados, "historico.json"), [])
-    hist.append({"inicio": execucao["inicio"], "fim": execucao["fim"], "recortes_ok": not erros,
-                 "fontes": {f: {"ok": r["ok"], "mensagem": r["mensagem"], "segundos": r.get("segundos")} for f, r in execucao["fontes"].items()}})
+    hist.append({"inicio": execucao["inicio"], "fim": execucao["fim"], "recortes_ok": not erros, "modo": execucao["modo"],
+                 "fontes": {f: {"ok": r["ok"], "mensagem": r["mensagem"], "segundos": r.get("segundos"), "modo": r.get("modo")}
+                            for f, r in execucao["fontes"].items()}})
     hist = hist[-90:]
     gravar_json(os.path.join(dados, "historico.json"), hist)
     # saúde e fontes vão junto com os recortes publicados (ou anteriores)
@@ -190,7 +210,8 @@ def principal():
     for f in FONTES:
         c = ler_json(os.path.join(dados, "base", f, "_coleta.json"), {})
         ult = execucao["fontes"].get(f)
-        saude["fontes"][f] = {"nome": fontes.FONTES[f]["nome"], "ultimo_sucesso": c.get("atualizado_em"), "resumo": c.get("resumo"),
+        saude["fontes"][f] = {"nome": fontes.FONTES[f]["nome"], "ultimo_sucesso": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"),
+                              "modo": (ult or c).get("modo"), "resumo": c.get("resumo"),
                               "regras": (ult or c).get("regras"), "ultima_tentativa": (ult or c).get("fim"),
                               "ok": (ult["ok"] if ult else bool(c.get("ok"))), "mensagem": (ult or {}).get("mensagem"),
                               "vale_anterior": (ult or {}).get("vale_anterior"), "segundos": (ult or c).get("segundos")}
