@@ -1,0 +1,133 @@
+"""Coletor do Senado Federal (Dados Abertos Legislativos, serviços vigentes).
+
+Grava em dados/base/senado/:
+  senadores.json, detalhes.json (filiações, mandatos, comissões por senador)
+  blocos.json, liderancas.json, comissoes.json
+  votacoes.json (votos nominais por ano), orientacoes.json
+  agenda_plenario.json, agenda_comissoes.json, processos_pl.json
+"""
+import datetime as dt
+import json
+import os
+import shutil
+
+from .fontes import SENADO_API as API
+from .http import em_paralelo, gravar_json, json_de
+
+
+TIPOS_AUTORIA = ("PL", "PLP", "PEC", "PDL")
+
+
+def _lista(x):
+    if x is None:
+        return []
+    return x if isinstance(x, list) else [x]
+
+
+def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_anterior=None):
+    hoje = hoje or dt.date.today()
+    anos = list(range(cfg["ano_inicial"], hoje.year + 1))
+    os.makedirs(destino, exist_ok=True)
+    p = lambda n: os.path.join(destino, n)
+    resumo = {"avisos": []}
+
+    # 1. Senadores em exercício e detalhes
+    d = json_de(f"{API}/senador/lista/atual")
+    sen = _lista(d["ListaParlamentarEmExercicio"]["Parlamentares"]["Parlamentar"])
+    gravar_json(p("senadores.json"), sen)
+    resumo["senadores_em_exercicio"] = len(sen)
+    codigos = [s["IdentificacaoParlamentar"]["CodigoParlamentar"] for s in sen]
+
+    def det(c):
+        out = {}
+        for k in ("filiacoes", "mandatos", "comissoes"):
+            out[k] = json_de(f"{API}/senador/{c}/{k}")
+        # Autoria (serviço /processo, testado em 26/11/2026): só projetos e propostas de emenda
+        aut = json_de(f"{API}/processo?codigoParlamentarAutor={c}&tramitouLegislaturaAtual=S")
+        out["autorias"] = [{k: x.get(k) for k in ("id", "identificacao", "ementa", "dataApresentacao", "situacaoAtual", "dataSituacaoAtual",
+                                                  "tramitando", "codigoMateria", "casaIdentificadora", "normaGerada")}
+                           | {"autoria": (x.get("autoria") or "")[:160]}
+                           for x in aut if (x.get("identificacao") or "").split(" ")[0] in TIPOS_AUTORIA]
+        return out
+    detalhes, falhas = {}, 0
+    for c, r in em_paralelo(det, codigos, 8):
+        if isinstance(r, Exception):
+            falhas += 1
+        else:
+            detalhes[c] = r
+    if falhas > 4:
+        raise RuntimeError(f"detalhes de senadores: {falhas} falhas")
+    if falhas:
+        resumo["avisos"].append(f"detalhes indisponíveis para {falhas} senadores")
+    gravar_json(p("detalhes.json"), detalhes)
+    log(f"  senado: {len(sen)} senadores em exercício")
+
+    # 2. Blocos, lideranças, comissões
+    gravar_json(p("blocos.json"), _lista(json_de(f"{API}/composicao/lista/blocos")["ListaBlocoParlamentar"]["Blocos"]["Bloco"]))
+    gravar_json(p("liderancas.json"), json_de(f"{API}/composicao/lideranca?vigente=S"))
+    col = json_de(f"{API}/comissao/lista/colegiados")
+    colegiados = _lista(col["ListaColegiados"]["Colegiados"]["Colegiado"])
+    perm = [c for c in colegiados if c.get("SiglaCasa") == "SF" and (c.get("DescricaoTipoColegiado") or "").startswith("Comissão Permanente")]
+    comissoes = []
+    for c, r in em_paralelo(lambda c: json_de(f"{API}/comissao/{c['Codigo']}"), perm, 6):
+        if isinstance(r, Exception):
+            resumo["avisos"].append(f"comissão {c.get('Sigla')}: sem composição")
+            continue
+        comissoes.append({"lista": c, "detalhe": r})
+    gravar_json(p("comissoes.json"), comissoes)
+    resumo["comissoes"] = len(comissoes)
+    log(f"  senado: {len(comissoes)} comissões permanentes")
+
+    # 3. Votações nominais e orientações, ano a ano (limite do serviço: um ano por consulta)
+    votacoes, orient = [], []
+    for ano in anos:
+        ini, fim = dt.date(ano, 1, 1), min(dt.date(ano, 12, 31), hoje)
+        votacoes += json_de(f"{API}/votacao?dataInicio={ini}&dataFim={fim}", tempo=180)
+        orient += json_de(f"{API}/plenario/votacao/orientacaoBancada/{ini:%Y%m%d}/{fim:%Y%m%d}", tempo=180).get("votacoes", [])
+    gravar_json(p("votacoes.json"), votacoes)
+    gravar_json(p("orientacoes.json"), orient)
+    resumo.update(votacoes=len(votacoes), orientacoes=len(orient))
+    log(f"  senado: {len(votacoes)} votações nominais e {len(orient)} com orientação ({anos[0]}–{anos[-1]})")
+
+    # 4. Agenda: Plenário (mês atual e seguinte) e comissões (janela de 30 dias)
+    ini = hoje - dt.timedelta(days=hoje.weekday() + 7)
+    prox_mes = (hoje.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
+    sessoes = []
+    for ref in (ini.replace(day=1) if ini.month != hoje.month else None, hoje.replace(day=1), prox_mes):
+        if ref is None:
+            continue
+        a = json_de(f"{API}/plenario/agenda/mes/{ref:%Y%m%d}")
+        sessoes += _lista(((a.get("AgendaPlenario") or {}).get("Sessoes") or {}).get("Sessao"))
+    gravar_json(p("agenda_plenario.json"), sessoes)
+    fim_com = ini + dt.timedelta(days=29)
+    com = json_de(f"{API}/comissao/agenda/{ini:%Y%m%d}/{fim_com:%Y%m%d}", tempo=180)
+    gravar_json(p("agenda_comissoes.json"), com)
+    log(f"  senado: agenda com {len(sessoes)} sessões de Plenário")
+
+    # 5. Situação no Senado das proposições da Câmara já remetidas (mesmo tipo, número e ano desde 2019).
+    # Depende do dado da Câmara: sem ele, o Senado segue e mantém a ligação da coleta anterior, se houver.
+    pq = os.path.join(base_camara or "", "proposicoes.parquet")
+    aut = os.path.join(base_camara or "", "autores.parquet")
+    if base_camara and not (os.path.exists(pq) and os.path.exists(aut)):
+        antigo = os.path.join(base_anterior or "", "processos_pl.json")
+        if base_anterior and os.path.exists(antigo):
+            shutil.copy(antigo, p("processos_pl.json"))
+            with open(antigo, encoding="utf-8") as f:
+                resumo["processos_ligados"] = len(json.load(f))
+            log("  senado: sem dado da Câmara; mantida a ligação com as proposições da coleta anterior")
+        else:
+            log("  senado: sem dado da Câmara; ligação com as proposições da Câmara fica para a próxima coleta")
+    elif base_camara:
+        import duckdb
+        alvos = duckdb.execute(f"""select distinct siglaTipo, numero, ano from read_parquet('{pq}') p
+            join read_parquet('{aut}') a on a.idProposicao = p.id
+            where a.codTipoAutor = '30000' and siglaTipo in ('PL','PLP','PEC')
+              and (ultimoStatus_descricaoSituacao ilike '%Senado%' or ultimoStatus_descricaoSituacao ilike '%Norma Jur%'
+                   or ultimoStatus_descricaoSituacao ilike '%Sanção%')""").fetchall()
+        proc = {}
+        for (t, n, a), r in em_paralelo(lambda x: json_de(f"{API}/processo?sigla={x[0]}&numero={x[1]}&ano={x[2]}"), alvos, 6):
+            if not isinstance(r, Exception) and r:
+                proc[f"{t}-{n}-{a}"] = r
+        gravar_json(p("processos_pl.json"), proc)
+        resumo["processos_ligados"] = len(proc)
+    return resumo

@@ -1,0 +1,68 @@
+# Testes de cada pedido de revisão: roda a rotina inteira, monta o site e confere todas as rotas no navegador
+# (sem erro no console e sem rolagem horizontal em 390, 768, 1.280 e 1.920 pixels). Depois simula a queda do
+# Senado e confere que o dado anterior vale e que a falha aparece em Hoje e na Saúde dos dados.
+name: testes
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Dependências
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Rotina (coleta, validação, recortes)
+        run: python pipeline.py
+      - name: Montagem do site
+        run: python scripts/montar_site.py
+      - name: Navegador
+        run: |
+          python scripts/servir.py 8000 &
+          sleep 2
+          node testes/navegador.js http://localhost:8000 --capturas capturas
+      - name: Simulação de queda de uma fonte (o dado anterior tem de valer)
+        run: |
+          PAINEL_DERRUBAR=senado python pipeline.py --fontes senado
+          python - <<'PY'
+          import json, os
+          s = json.load(open("dados/recortes/saude.json", encoding="utf-8"))
+          f = s["execucao"]["fontes"]["senado"]
+          print("senado nesta execução:", f.get("ok"), f.get("mensagem"))
+          assert f.get("ok") is False, "a queda simulada do Senado não apareceu na saúde dos dados"
+          assert os.path.exists("dados/base/senado/_coleta.json"), "o dado anterior do Senado sumiu"
+          assert s["execucao"]["recortes"]["ok"], "os recortes não foram refeitos com o dado anterior"
+          PY
+      - name: A queda aparece no site (Hoje e Saúde dos dados)
+        run: |
+          python scripts/montar_site.py
+          python scripts/servir.py 8001 &
+          sleep 2
+          node testes/navegador.js http://localhost:8001 --rotas /,/dados --falha-esperada "Senado|queda simulada" --capturas capturas/queda
+      - name: Capturas de tela
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: capturas/
+          if-no-files-found: ignore
+          retention-days: 7

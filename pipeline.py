@@ -1,0 +1,207 @@
+"""Rotina do Painel de Governo: coleta → validação → tratamento → recortes.
+
+Uso:
+  python pipeline.py                     # coleta tudo e gera os recortes
+  python pipeline.py --so-recortes       # só refaz os recortes a partir de dados/base
+  python pipeline.py --fontes senado     # coleta só as fontes indicadas
+
+Pastas (fora do git):
+  dados/base/<fonte>/    último dado validado de cada fonte (vale o anterior se a coleta falhar)
+  dados/novo/<fonte>/    coleta em andamento
+  dados/recortes/        recortes publicados pelo site (servidos em /recortes/)
+  dados/historico.json   execuções anteriores, para a página de saúde
+
+Para simular a queda de uma fonte: PAINEL_DERRUBAR=senado python pipeline.py
+
+Prazos (para um serviço que para de responder não prender a rotina):
+  PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600); passado o prazo, a fonte falha e vale o dado anterior
+  PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 1500); a segunda tentativa
+                       só acontece se ainda houver tempo
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import shutil
+import sys
+import time
+import traceback
+
+RAIZ = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, RAIZ)
+
+from coleta import camara, congresso, fontes, http, senado, tse  # noqa: E402
+from validacao.regras import validar_fonte, validar_recortes  # noqa: E402
+
+FONTES = ["camara", "senado", "congresso", "tse"]
+FUSO = dt.timezone(dt.timedelta(hours=-3))
+
+
+def agora():
+    return dt.datetime.now(FUSO).isoformat(timespec="seconds")
+
+
+def ler_json(caminho, padrao=None):
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return padrao
+
+
+def gravar_json(caminho, obj):
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    with open(caminho + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+    os.replace(caminho + ".tmp", caminho)
+
+
+def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None):
+    base = os.path.join(dados, "base", fonte)
+    novo = os.path.join(dados, "novo", fonte)
+    shutil.rmtree(novo, ignore_errors=True)
+    anterior = ler_json(os.path.join(base, "_coleta.json"), {})
+    reg = {"fonte": fonte, "inicio": agora(), "ok": False, "regras": [], "mensagem": None}
+    t0 = time.time()
+    try:
+        if fonte in (os.environ.get("PAINEL_DERRUBAR") or "").split(","):
+            raise RuntimeError("queda simulada (PAINEL_DERRUBAR)")
+        if prazo is not None and prazo < 60:
+            raise RuntimeError("sem tempo para coletar nesta execução")
+        http.definir_prazo(prazo)
+        if fonte == "camara":
+            resumo = camara.coletar(novo, cfg, hoje, log)
+        elif fonte == "senado":
+            resumo = senado.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"), base_anterior=base)
+        elif fonte == "congresso":
+            resumo = congresso.coletar(novo, cfg, hoje, log)
+        else:
+            resumo = tse.coletar(novo, cfg, hoje, log)
+        if http.prazo_esgotado():  # parte das requisições não saiu: o dado está incompleto
+            raise RuntimeError(f"prazo de {round(prazo)} s esgotado antes do fim da coleta")
+        reg["resumo"] = resumo
+        reg["regras"] = validar_fonte(fonte, novo, resumo, anterior.get("resumo"), hoje)
+        erros = [m for n, m in reg["regras"] if n == "erro"]
+        if erros:
+            raise RuntimeError("validação: " + "; ".join(erros))
+        reg["ok"] = True
+        reg["fim"] = agora()
+        reg["segundos"] = round(time.time() - t0)
+        gravar_json(os.path.join(novo, "_coleta.json"), reg | {"atualizado_em": reg["fim"]})
+        shutil.rmtree(base, ignore_errors=True)
+        os.makedirs(os.path.dirname(base), exist_ok=True)
+        os.replace(novo, base)
+        log(f"✓ {fonte}: coletado e validado em {reg['segundos']} s")
+    except Exception as e:
+        reg["fim"] = agora()
+        reg["segundos"] = round(time.time() - t0)
+        reg["mensagem"] = f"{type(e).__name__}: {e}"
+        if http.prazo_esgotado() and "esgotado antes do fim" not in reg["mensagem"]:
+            reg["mensagem"] = f"prazo de {round(prazo)} s esgotado antes do fim da coleta ({reg['mensagem']})"
+        reg["vale_anterior"] = bool(anterior.get("ok"))
+        reg["anterior_em"] = anterior.get("atualizado_em")
+        log(f"✗ {fonte}: {reg['mensagem']}" + (f" — vale o dado de {anterior.get('atualizado_em')}" if anterior.get("ok") else " — sem dado anterior"))
+        if os.environ.get("PAINEL_DEBUG"):
+            traceback.print_exc()
+        shutil.rmtree(novo, ignore_errors=True)
+    finally:
+        http.definir_prazo(None)
+    return reg
+
+
+def gerar_recortes(dados, cfg, hoje, log):
+    from recortes.gerar import Recortes, gravar
+    from tratamento.modelo import Modelo
+    base = os.path.join(dados, "base")
+    meta = {}
+    for f in FONTES:
+        c = ler_json(os.path.join(base, f, "_coleta.json"))
+        if c:
+            meta[f] = {"atualizado_em": c.get("atualizado_em"), "resumo": c.get("resumo")}
+    saida_nova = os.path.join(dados, "recortes_novo")
+    shutil.rmtree(saida_nova, ignore_errors=True)
+    t0 = time.time()
+    m = Modelo(base, cfg, hoje).montar()
+    cont = Recortes(m, saida_nova, meta).gerar()
+    regras = validar_recortes(saida_nova, cont)
+    erros = [x for n, x in regras if n == "erro"]
+    log(f"  recortes: {cont} em {round(time.time() - t0)} s")
+    if m.sem_ligacao:
+        gravar(saida_nova, "sem_ligacao.json", m.sem_ligacao)
+    return saida_nova, regras, erros, m
+
+
+def principal():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dados", default=os.path.join(RAIZ, "dados"))
+    ap.add_argument("--fontes", default=",".join(FONTES))
+    ap.add_argument("--so-recortes", action="store_true")
+    ap.add_argument("--hoje")
+    a = ap.parse_args()
+    with open(os.path.join(RAIZ, "config", "site.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    hoje = dt.date.fromisoformat(a.hoje) if a.hoje else dt.datetime.now(FUSO).date()
+    dados = os.path.abspath(a.dados)
+    log = lambda s: print(s, flush=True)
+    execucao = {"inicio": agora(), "fontes": {}, "hoje": hoje.isoformat()}
+    if not a.so_recortes:
+        t_ini = time.time()
+        prazo_fonte = float(os.environ.get("PAINEL_PRAZO_FONTE", "600"))
+        total = os.environ.get("PAINEL_PRAZO_TOTAL")
+        prazo = lambda: prazo_fonte if not total else min(prazo_fonte, float(total) - (time.time() - t_ini))
+        for f in [x for x in FONTES if x in a.fontes.split(",")]:
+            log(f"— {f}")
+            execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo())
+        # Segunda tentativa, um minuto depois, para as fontes que falharam (os serviços às vezes cortam uma resposta)
+        repetir = [f for f, r in execucao["fontes"].items() if not r["ok"] and f not in (os.environ.get("PAINEL_DERRUBAR") or "").split(",")]
+        espera = int(os.environ.get("PAINEL_ESPERA_REPETICAO", "60"))
+        if repetir and prazo() - espera >= 120:
+            time.sleep(espera)
+            for f in repetir:
+                log(f"— {f} (segunda tentativa)")
+                execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo())
+        elif repetir:
+            log(f"  sem tempo para a segunda tentativa ({', '.join(repetir)}); vale o dado anterior")
+    try:
+        saida_nova, regras, erros, m = gerar_recortes(dados, cfg, hoje, log)
+    except Exception as e:  # por exemplo, fonte essencial sem nenhum dado (nem o anterior)
+        msg = f"{type(e).__name__}: {e}"
+        saida_nova, regras, erros, m = os.path.join(dados, "recortes_novo"), [("erro", msg)], [msg], None
+        if os.environ.get("PAINEL_DEBUG"):
+            traceback.print_exc()
+    execucao["recortes"] = {"ok": not erros, "regras": regras}
+    publicado = os.path.join(dados, "recortes")
+    if erros:
+        log("✗ recortes reprovados: " + "; ".join(erros) + " — vale a versão anterior")
+        shutil.rmtree(saida_nova, ignore_errors=True)
+    else:
+        shutil.rmtree(publicado, ignore_errors=True)
+        os.replace(saida_nova, publicado)
+        log("✓ recortes validados e publicados")
+    execucao["fim"] = agora()
+    hist = ler_json(os.path.join(dados, "historico.json"), [])
+    hist.append({"inicio": execucao["inicio"], "fim": execucao["fim"], "recortes_ok": not erros,
+                 "fontes": {f: {"ok": r["ok"], "mensagem": r["mensagem"], "segundos": r.get("segundos")} for f, r in execucao["fontes"].items()}})
+    hist = hist[-90:]
+    gravar_json(os.path.join(dados, "historico.json"), hist)
+    # saúde e fontes vão junto com os recortes publicados (ou anteriores)
+    os.makedirs(publicado, exist_ok=True)
+    saude = {"gerado_em": execucao["fim"], "execucao": execucao, "historico": hist, "fontes": {}}
+    for f in FONTES:
+        c = ler_json(os.path.join(dados, "base", f, "_coleta.json"), {})
+        ult = execucao["fontes"].get(f)
+        saude["fontes"][f] = {"nome": fontes.FONTES[f]["nome"], "ultimo_sucesso": c.get("atualizado_em"), "resumo": c.get("resumo"),
+                              "regras": (ult or c).get("regras"), "ultima_tentativa": (ult or c).get("fim"),
+                              "ok": (ult["ok"] if ult else bool(c.get("ok"))), "mensagem": (ult or {}).get("mensagem"),
+                              "vale_anterior": (ult or {}).get("vale_anterior"), "segundos": (ult or c).get("segundos")}
+    saude["sem_ligacao"] = m.sem_ligacao[:200] if m else []
+    gravar_json(os.path.join(publicado, "saude.json"), saude)
+    gravar_json(os.path.join(publicado, "fontes.json"), {"fontes": fontes.FONTES, "testado_em": fontes.TESTADO_EM})
+    falhas = [f for f, r in execucao["fontes"].items() if not r["ok"]]
+    log(f"fim: {len(execucao['fontes']) - len(falhas)} fontes atualizadas, {len(falhas)} com falha" + (f" ({', '.join(falhas)})" if falhas else ""))
+    # Sai com erro só se não houver nada publicável
+    return 0 if os.path.exists(os.path.join(publicado, "meta.json")) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(principal())

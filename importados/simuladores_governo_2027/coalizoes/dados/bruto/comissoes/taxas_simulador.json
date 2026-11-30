@@ -1,0 +1,1796 @@
+{
+ "lula3": {
+  "nome": "Continuidade de Lula 3",
+  "linhas": [
+   {
+    "p": "PT",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "PT",
+     "58 de 70",
+     "8,8 de 10",
+     "47,7%",
+     "+33,4",
+     "21,1%",
+     "1,2",
+     "12,6%"
+    ]
+   },
+   {
+    "p": "UNIÃO",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "União",
+     "28 de 46",
+     "3,8 de 6",
+     "6,4%",
+     "−6,5",
+     "13,9%",
+     "4,3",
+     "8,4%"
+    ]
+   },
+   {
+    "p": "PSD",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "PSD",
+     "25 de 43",
+     "2,9 de 4",
+     "2,6%",
+     "−10,0",
+     "13,0%",
+     "9,4",
+     "7,9%"
+    ]
+   },
+   {
+    "p": "PP",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "PP",
+     "23 de 41",
+     "1,9 de 6",
+     "0,3%",
+     "−12,0",
+     "12,4%",
+     "74,2",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "REPUBLICANOS",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "Republicanos",
+     "25 de 41",
+     "0,9 de 5",
+     "1,8%",
+     "−10,3",
+     "12,4%",
+     "13,8",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "MDB",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "MDB",
+     "22 de 36",
+     "5,7 de 8",
+     "16,0%",
+     "+7,5",
+     "10,9%",
+     "1,4",
+     "6,6%"
+    ]
+   },
+   {
+    "p": "PSB",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "PSB",
+     "12 de 15",
+     "2,3 de 4",
+     "0,6%",
+     "−3,9",
+     "4,5%",
+     "20,4",
+     "2,6%"
+    ]
+   },
+   {
+    "p": "PSOL",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "PSOL",
+     "11 de 14",
+     "–",
+     "0,3%",
+     "−3,9",
+     "4,2%",
+     "41,2",
+     "2,5%"
+    ]
+   },
+   {
+    "p": "PCdoB",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "PCdoB",
+     "10 de 11",
+     "–",
+     "4,3%",
+     "+1,7",
+     "3,3%",
+     "2,3",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "PV",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "PV",
+     "6 de 7",
+     "–",
+     "0,0%",
+     "−2,1",
+     "2,1%",
+     "–",
+     "1,2%"
+    ]
+   },
+   {
+    "p": "PDT",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "PDT",
+     "5 de 6",
+     "0,8 de 1",
+     "6,5%",
+     "+5,6",
+     "1,8%",
+     "0,7",
+     "1,1%"
+    ]
+   },
+   {
+    "p": "REDE",
+    "grupo": "Na coalizão12 partidos · 331 deputados · 45 senadores",
+    "t": [
+     "Rede",
+     "1 de 1",
+     "0,8 de 1",
+     "0,7%",
+     "+0,5",
+     "0,3%",
+     "1,2",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "PL",
+    "grupo": "Fora da coalizão9 partidos · 182 deputados · 36 senadores",
+    "t": [
+     "PL",
+     "14 de 121",
+     "3,7 de 28",
+     "–",
+     "–",
+     "–",
+     "–",
+     "28,9%"
+    ]
+   },
+   {
+    "p": "PODE",
+    "grupo": "Fora da coalizão9 partidos · 182 deputados · 36 senadores",
+    "t": [
+     "Podemos",
+     "16 de 27",
+     "0,9 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "5,1%"
+    ]
+   },
+   {
+    "p": "PSDB",
+    "grupo": "Fora da coalizão9 partidos · 182 deputados · 36 senadores",
+    "t": [
+     "PSDB",
+     "7 de 11",
+     "0,6 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "NOVO",
+    "grupo": "Fora da coalizão9 partidos · 182 deputados · 36 senadores",
+    "t": [
+     "Novo",
+     "1 de 10",
+     "0,2 de 3",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,8%"
+    ]
+   },
+   {
+    "p": "AVANTE",
+    "grupo": "Fora da coalizão9 partidos · 182 deputados · 36 senadores",
+    "t": [
+     "Avante",
+     "4 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "PRD",
+    "grupo": "Fora da coalizão9 partidos · 182 deputados · 36 senadores",
+    "t": [
+     "PRD",
+     "2 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "SOLIDARIEDADE",
+    "grupo": "Fora da coalizão9 partidos · 182 deputados · 36 senadores",
+    "t": [
+     "Solidariedade",
+     "1 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,3%"
+    ]
+   },
+   {
+    "p": "MISSÃO",
+    "grupo": "Fora da coalizão9 partidos · 182 deputados · 36 senadores",
+    "t": [
+     "Missão",
+     "0 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "S/PART",
+    "grupo": "Fora da coalizão9 partidos · 182 deputados · 36 senadores",
+    "t": [
+     "Sem partido",
+     "–",
+     "0,2 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,0%"
+    ]
+   }
+  ]
+ },
+ "noticiado": {
+  "nome": "Desenho noticiado (nov/2026)",
+  "linhas": [
+   {
+    "p": "PT",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PT",
+     "58 de 70",
+     "8,8 de 10",
+     "46,8%",
+     "+34,1",
+     "19,6%",
+     "1,2",
+     "12,6%"
+    ]
+   },
+   {
+    "p": "UNIÃO",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "União",
+     "28 de 46",
+     "3,8 de 6",
+     "5,0%",
+     "−7,1",
+     "12,8%",
+     "5,5",
+     "8,4%"
+    ]
+   },
+   {
+    "p": "PSD",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PSD",
+     "25 de 43",
+     "2,9 de 4",
+     "2,5%",
+     "−9,1",
+     "12,0%",
+     "9,8",
+     "7,9%"
+    ]
+   },
+   {
+    "p": "PP",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PP",
+     "23 de 41",
+     "1,9 de 6",
+     "1,8%",
+     "−9,4",
+     "11,5%",
+     "13,2",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "REPUBLICANOS",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "Republicanos",
+     "25 de 41",
+     "0,9 de 5",
+     "6,2%",
+     "−4,4",
+     "11,5%",
+     "4,1",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "MDB",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "MDB",
+     "22 de 36",
+     "5,7 de 8",
+     "16,0%",
+     "+8,3",
+     "10,1%",
+     "1,4",
+     "6,6%"
+    ]
+   },
+   {
+    "p": "PODE",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "Podemos",
+     "17 de 27",
+     "1,1 de 2",
+     "0,1%",
+     "−7,4",
+     "7,5%",
+     "171,8",
+     "5,1%"
+    ]
+   },
+   {
+    "p": "PSB",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PSB",
+     "12 de 15",
+     "2,3 de 4",
+     "0,6%",
+     "−3,5",
+     "4,2%",
+     "20,4",
+     "2,6%"
+    ]
+   },
+   {
+    "p": "PSOL",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PSOL",
+     "11 de 14",
+     "–",
+     "0,3%",
+     "−3,6",
+     "3,9%",
+     "41,2",
+     "2,5%"
+    ]
+   },
+   {
+    "p": "PCdoB",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PCdoB",
+     "10 de 11",
+     "–",
+     "0,8%",
+     "−2,1",
+     "3,1%",
+     "11,8",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "PV",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PV",
+     "6 de 7",
+     "–",
+     "0,0%",
+     "−2,0",
+     "2,0%",
+     "–",
+     "1,2%"
+    ]
+   },
+   {
+    "p": "PDT",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PDT",
+     "5 de 6",
+     "0,8 de 1",
+     "6,5%",
+     "+5,8",
+     "1,7%",
+     "0,7",
+     "1,1%"
+    ]
+   },
+   {
+    "p": "REDE",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "Rede",
+     "1 de 1",
+     "0,8 de 1",
+     "0,7%",
+     "+0,5",
+     "0,3%",
+     "1,2",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "PL",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "PL",
+     "14 de 121",
+     "3,7 de 28",
+     "–",
+     "–",
+     "–",
+     "–",
+     "28,9%"
+    ]
+   },
+   {
+    "p": "PSDB",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "PSDB",
+     "7 de 11",
+     "0,6 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "NOVO",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "Novo",
+     "1 de 10",
+     "0,2 de 3",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,8%"
+    ]
+   },
+   {
+    "p": "AVANTE",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "Avante",
+     "4 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "PRD",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "PRD",
+     "2 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "SOLIDARIEDADE",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "Solidariedade",
+     "1 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,3%"
+    ]
+   },
+   {
+    "p": "MISSÃO",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "Missão",
+     "0 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "S/PART",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "Sem partido",
+     "–",
+     "0,2 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,0%"
+    ]
+   }
+  ]
+ },
+ "minima": {
+  "nome": "Coalizão mínima",
+  "linhas": [
+   {
+    "p": "PT",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "PT",
+     "58 de 70",
+     "8,8 de 10",
+     "52,2%",
+     "+34,9",
+     "25,8%",
+     "1,1",
+     "12,6%"
+    ]
+   },
+   {
+    "p": "PSD",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "PSD",
+     "25 de 43",
+     "2,9 de 4",
+     "2,6%",
+     "−12,8",
+     "15,9%",
+     "9,4",
+     "7,9%"
+    ]
+   },
+   {
+    "p": "REPUBLICANOS",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "Republicanos",
+     "25 de 41",
+     "0,9 de 5",
+     "2,2%",
+     "−12,6",
+     "15,1%",
+     "11,8",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "MDB",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "MDB",
+     "22 de 36",
+     "5,7 de 8",
+     "16,0%",
+     "+5,4",
+     "13,3%",
+     "1,4",
+     "6,6%"
+    ]
+   },
+   {
+    "p": "PODE",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "Podemos",
+     "17 de 27",
+     "1,1 de 2",
+     "0,5%",
+     "−9,4",
+     "10,0%",
+     "35,7",
+     "5,1%"
+    ]
+   },
+   {
+    "p": "PSB",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "PSB",
+     "12 de 15",
+     "2,3 de 4",
+     "0,6%",
+     "−4,9",
+     "5,5%",
+     "20,4",
+     "2,6%"
+    ]
+   },
+   {
+    "p": "PSOL",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "PSOL",
+     "11 de 14",
+     "–",
+     "0,3%",
+     "−4,8",
+     "5,2%",
+     "41,2",
+     "2,5%"
+    ]
+   },
+   {
+    "p": "PCdoB",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "PCdoB",
+     "10 de 11",
+     "–",
+     "4,3%",
+     "+1,0",
+     "4,1%",
+     "2,3",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "PV",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "PV",
+     "6 de 7",
+     "–",
+     "0,0%",
+     "−2,6",
+     "2,6%",
+     "–",
+     "1,2%"
+    ]
+   },
+   {
+    "p": "PDT",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "PDT",
+     "5 de 6",
+     "0,8 de 1",
+     "6,5%",
+     "+5,3",
+     "2,2%",
+     "0,7",
+     "1,1%"
+    ]
+   },
+   {
+    "p": "REDE",
+    "grupo": "Na coalizão11 partidos · 271 deputados · 35 senadores",
+    "t": [
+     "Rede",
+     "1 de 1",
+     "0,8 de 1",
+     "0,7%",
+     "+0,5",
+     "0,4%",
+     "1,2",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "PL",
+    "grupo": "Fora da coalizão10 partidos · 242 deputados · 46 senadores",
+    "t": [
+     "PL",
+     "14 de 121",
+     "3,7 de 28",
+     "–",
+     "–",
+     "–",
+     "–",
+     "28,9%"
+    ]
+   },
+   {
+    "p": "UNIÃO",
+    "grupo": "Fora da coalizão10 partidos · 242 deputados · 46 senadores",
+    "t": [
+     "União",
+     "24 de 46",
+     "3,2 de 6",
+     "–",
+     "–",
+     "–",
+     "–",
+     "8,4%"
+    ]
+   },
+   {
+    "p": "PP",
+    "grupo": "Fora da coalizão10 partidos · 242 deputados · 46 senadores",
+    "t": [
+     "PP",
+     "21 de 41",
+     "1,3 de 6",
+     "–",
+     "–",
+     "–",
+     "–",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "PSDB",
+    "grupo": "Fora da coalizão10 partidos · 242 deputados · 46 senadores",
+    "t": [
+     "PSDB",
+     "7 de 11",
+     "0,6 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "NOVO",
+    "grupo": "Fora da coalizão10 partidos · 242 deputados · 46 senadores",
+    "t": [
+     "Novo",
+     "1 de 10",
+     "0,2 de 3",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,8%"
+    ]
+   },
+   {
+    "p": "AVANTE",
+    "grupo": "Fora da coalizão10 partidos · 242 deputados · 46 senadores",
+    "t": [
+     "Avante",
+     "4 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "PRD",
+    "grupo": "Fora da coalizão10 partidos · 242 deputados · 46 senadores",
+    "t": [
+     "PRD",
+     "2 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "SOLIDARIEDADE",
+    "grupo": "Fora da coalizão10 partidos · 242 deputados · 46 senadores",
+    "t": [
+     "Solidariedade",
+     "1 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,3%"
+    ]
+   },
+   {
+    "p": "MISSÃO",
+    "grupo": "Fora da coalizão10 partidos · 242 deputados · 46 senadores",
+    "t": [
+     "Missão",
+     "0 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "S/PART",
+    "grupo": "Fora da coalizão10 partidos · 242 deputados · 46 senadores",
+    "t": [
+     "Sem partido",
+     "–",
+     "0,2 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,0%"
+    ]
+   }
+  ]
+ },
+ "ampla": {
+  "nome": "Coalizão ampla (PEC)",
+  "linhas": [
+   {
+    "p": "PT",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "PT",
+     "58 de 70",
+     "8,8 de 10",
+     "46,6%",
+     "+33,7",
+     "18,4%",
+     "1,2",
+     "12,6%"
+    ]
+   },
+   {
+    "p": "UNIÃO",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "União",
+     "28 de 46",
+     "3,8 de 6",
+     "6,4%",
+     "−4,9",
+     "12,1%",
+     "4,3",
+     "8,4%"
+    ]
+   },
+   {
+    "p": "PSD",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "PSD",
+     "25 de 43",
+     "2,9 de 4",
+     "2,6%",
+     "−8,3",
+     "11,3%",
+     "9,4",
+     "7,9%"
+    ]
+   },
+   {
+    "p": "PP",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "PP",
+     "23 de 41",
+     "1,9 de 6",
+     "1,2%",
+     "−9,5",
+     "10,8%",
+     "20,1",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "REPUBLICANOS",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "Republicanos",
+     "25 de 41",
+     "0,9 de 5",
+     "6,2%",
+     "−3,8",
+     "10,8%",
+     "4,1",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "MDB",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "MDB",
+     "22 de 36",
+     "5,7 de 8",
+     "16,0%",
+     "+8,5",
+     "9,4%",
+     "1,4",
+     "6,6%"
+    ]
+   },
+   {
+    "p": "PODE",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "Podemos",
+     "17 de 27",
+     "1,1 de 2",
+     "1,7%",
+     "−5,2",
+     "7,1%",
+     "10,2",
+     "5,1%"
+    ]
+   },
+   {
+    "p": "PSB",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "PSB",
+     "12 de 15",
+     "2,3 de 4",
+     "0,4%",
+     "−3,5",
+     "3,9%",
+     "27,4",
+     "2,6%"
+    ]
+   },
+   {
+    "p": "PSOL",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "PSOL",
+     "11 de 14",
+     "–",
+     "0,3%",
+     "−3,4",
+     "3,7%",
+     "41,2",
+     "2,5%"
+    ]
+   },
+   {
+    "p": "PCdoB",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "PCdoB",
+     "10 de 11",
+     "–",
+     "0,4%",
+     "−2,4",
+     "2,9%",
+     "24,5",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "PSDB",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "PSDB",
+     "8 de 11",
+     "0,8 de 2",
+     "0,1%",
+     "−2,7",
+     "2,9%",
+     "51,9",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "PV",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "PV",
+     "6 de 7",
+     "–",
+     "0,0%",
+     "−1,8",
+     "1,8%",
+     "–",
+     "1,2%"
+    ]
+   },
+   {
+    "p": "PDT",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "PDT",
+     "5 de 6",
+     "0,8 de 1",
+     "6,5%",
+     "+5,7",
+     "1,6%",
+     "0,7",
+     "1,1%"
+    ]
+   },
+   {
+    "p": "AVANTE",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "Avante",
+     "4 de 5",
+     "–",
+     "0,1%",
+     "−1,2",
+     "1,3%",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "PRD",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "PRD",
+     "2 de 5",
+     "–",
+     "0,0%",
+     "−1,3",
+     "1,3%",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "SOLIDARIEDADE",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "Solidariedade",
+     "1 de 2",
+     "–",
+     "0,1%",
+     "−0,4",
+     "0,5%",
+     "9,5",
+     "0,3%"
+    ]
+   },
+   {
+    "p": "REDE",
+    "grupo": "Na coalizão17 partidos · 381 deputados · 49 senadores",
+    "t": [
+     "Rede",
+     "1 de 1",
+     "0,8 de 1",
+     "0,7%",
+     "+0,5",
+     "0,3%",
+     "1,2",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "PL",
+    "grupo": "Fora da coalizão4 partidos · 132 deputados · 32 senadores",
+    "t": [
+     "PL",
+     "14 de 121",
+     "3,7 de 28",
+     "–",
+     "–",
+     "–",
+     "–",
+     "28,9%"
+    ]
+   },
+   {
+    "p": "NOVO",
+    "grupo": "Fora da coalizão4 partidos · 132 deputados · 32 senadores",
+    "t": [
+     "Novo",
+     "1 de 10",
+     "0,2 de 3",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,8%"
+    ]
+   },
+   {
+    "p": "MISSÃO",
+    "grupo": "Fora da coalizão4 partidos · 132 deputados · 32 senadores",
+    "t": [
+     "Missão",
+     "0 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "S/PART",
+    "grupo": "Fora da coalizão4 partidos · 132 deputados · 32 senadores",
+    "t": [
+     "Sem partido",
+     "–",
+     "0,2 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,0%"
+    ]
+   }
+  ]
+ },
+ "nucleo": {
+  "nome": "Governo de minoria",
+  "linhas": [
+   {
+    "p": "PT",
+    "grupo": "Na coalizão7 partidos · 124 deputados · 16 senadores",
+    "t": [
+     "PT",
+     "58 de 70",
+     "8,8 de 10",
+     "70,9%",
+     "+26,1",
+     "56,5%",
+     "0,8",
+     "12,6%"
+    ]
+   },
+   {
+    "p": "PSB",
+    "grupo": "Na coalizão7 partidos · 124 deputados · 16 senadores",
+    "t": [
+     "PSB",
+     "12 de 15",
+     "2,3 de 4",
+     "2,9%",
+     "−8,7",
+     "12,1%",
+     "4,1",
+     "2,6%"
+    ]
+   },
+   {
+    "p": "PSOL",
+    "grupo": "Na coalizão7 partidos · 124 deputados · 16 senadores",
+    "t": [
+     "PSOL",
+     "11 de 14",
+     "–",
+     "0,3%",
+     "−11,0",
+     "11,3%",
+     "41,2",
+     "2,5%"
+    ]
+   },
+   {
+    "p": "PCdoB",
+    "grupo": "Na coalizão7 partidos · 124 deputados · 16 senadores",
+    "t": [
+     "PCdoB",
+     "10 de 11",
+     "–",
+     "4,7%",
+     "−3,5",
+     "8,9%",
+     "2,1",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "PV",
+    "grupo": "Na coalizão7 partidos · 124 deputados · 16 senadores",
+    "t": [
+     "PV",
+     "6 de 7",
+     "–",
+     "0,0%",
+     "−5,6",
+     "5,6%",
+     "–",
+     "1,2%"
+    ]
+   },
+   {
+    "p": "PDT",
+    "grupo": "Na coalizão7 partidos · 124 deputados · 16 senadores",
+    "t": [
+     "PDT",
+     "5 de 6",
+     "0,8 de 1",
+     "6,5%",
+     "+2,7",
+     "4,8%",
+     "0,7",
+     "1,1%"
+    ]
+   },
+   {
+    "p": "REDE",
+    "grupo": "Na coalizão7 partidos · 124 deputados · 16 senadores",
+    "t": [
+     "Rede",
+     "1 de 1",
+     "0,8 de 1",
+     "0,7%",
+     "+0,0",
+     "0,8%",
+     "1,2",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "PL",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "PL",
+     "14 de 121",
+     "3,7 de 28",
+     "–",
+     "–",
+     "–",
+     "–",
+     "28,9%"
+    ]
+   },
+   {
+    "p": "UNIÃO",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "União",
+     "24 de 46",
+     "3,2 de 6",
+     "–",
+     "–",
+     "–",
+     "–",
+     "8,4%"
+    ]
+   },
+   {
+    "p": "PSD",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "PSD",
+     "22 de 43",
+     "2,6 de 4",
+     "–",
+     "–",
+     "–",
+     "–",
+     "7,9%"
+    ]
+   },
+   {
+    "p": "PP",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "PP",
+     "21 de 41",
+     "1,3 de 6",
+     "–",
+     "–",
+     "–",
+     "–",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "REPUBLICANOS",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "Republicanos",
+     "23 de 41",
+     "0,5 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "MDB",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "MDB",
+     "21 de 36",
+     "5,3 de 8",
+     "–",
+     "–",
+     "–",
+     "–",
+     "6,6%"
+    ]
+   },
+   {
+    "p": "PODE",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "Podemos",
+     "16 de 27",
+     "0,9 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "5,1%"
+    ]
+   },
+   {
+    "p": "PSDB",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "PSDB",
+     "7 de 11",
+     "0,6 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "NOVO",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "Novo",
+     "1 de 10",
+     "0,2 de 3",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,8%"
+    ]
+   },
+   {
+    "p": "AVANTE",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "Avante",
+     "4 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "PRD",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "PRD",
+     "2 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "SOLIDARIEDADE",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "Solidariedade",
+     "1 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,3%"
+    ]
+   },
+   {
+    "p": "MISSÃO",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "Missão",
+     "0 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "S/PART",
+    "grupo": "Fora da coalizão14 partidos · 389 deputados · 65 senadores",
+    "t": [
+     "Sem partido",
+     "–",
+     "0,2 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,0%"
+    ]
+   }
+  ]
+ },
+ "fidelidade": {
+  "nome": "Repartição pela fidelidade",
+  "linhas": [
+   {
+    "p": "PT",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PT",
+     "58 de 70",
+     "8,8 de 10",
+     "23,6%",
+     "+4,2",
+     "19,6%",
+     "2,5",
+     "12,6%"
+    ]
+   },
+   {
+    "p": "UNIÃO",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "União",
+     "28 de 46",
+     "3,8 de 6",
+     "18,9%",
+     "+6,1",
+     "12,8%",
+     "1,5",
+     "8,4%"
+    ]
+   },
+   {
+    "p": "PSD",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PSD",
+     "25 de 43",
+     "2,9 de 4",
+     "9,3%",
+     "−2,7",
+     "12,0%",
+     "2,7",
+     "7,9%"
+    ]
+   },
+   {
+    "p": "PP",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PP",
+     "23 de 41",
+     "1,9 de 6",
+     "8,7%",
+     "−2,7",
+     "11,5%",
+     "2,7",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "REPUBLICANOS",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "Republicanos",
+     "25 de 41",
+     "0,9 de 5",
+     "10,2%",
+     "−1,2",
+     "11,5%",
+     "2,5",
+     "7,5%"
+    ]
+   },
+   {
+    "p": "MDB",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "MDB",
+     "22 de 36",
+     "5,7 de 8",
+     "8,4%",
+     "−1,6",
+     "10,1%",
+     "2,7",
+     "6,6%"
+    ]
+   },
+   {
+    "p": "PODE",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "Podemos",
+     "17 de 27",
+     "1,1 de 2",
+     "6,3%",
+     "−1,2",
+     "7,5%",
+     "2,8",
+     "5,1%"
+    ]
+   },
+   {
+    "p": "PSB",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PSB",
+     "12 de 15",
+     "2,3 de 4",
+     "4,3%",
+     "+0,2",
+     "4,2%",
+     "2,7",
+     "2,6%"
+    ]
+   },
+   {
+    "p": "PSOL",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PSOL",
+     "11 de 14",
+     "–",
+     "3,8%",
+     "−0,1",
+     "3,9%",
+     "3,0",
+     "2,5%"
+    ]
+   },
+   {
+    "p": "PCdoB",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PCdoB",
+     "10 de 11",
+     "–",
+     "3,3%",
+     "+0,3",
+     "3,1%",
+     "3,0",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "PV",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PV",
+     "6 de 7",
+     "–",
+     "1,5%",
+     "−0,5",
+     "2,0%",
+     "3,7",
+     "1,2%"
+    ]
+   },
+   {
+    "p": "PDT",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "PDT",
+     "5 de 6",
+     "0,8 de 1",
+     "1,3%",
+     "−0,4",
+     "1,7%",
+     "3,8",
+     "1,1%"
+    ]
+   },
+   {
+    "p": "REDE",
+    "grupo": "Na coalizão13 partidos · 358 deputados · 47 senadores",
+    "t": [
+     "Rede",
+     "1 de 1",
+     "0,8 de 1",
+     "0,0%",
+     "−0,3",
+     "0,3%",
+     "–",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "PL",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "PL",
+     "14 de 121",
+     "3,7 de 28",
+     "–",
+     "–",
+     "–",
+     "–",
+     "28,9%"
+    ]
+   },
+   {
+    "p": "PSDB",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "PSDB",
+     "7 de 11",
+     "0,6 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,9%"
+    ]
+   },
+   {
+    "p": "NOVO",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "Novo",
+     "1 de 10",
+     "0,2 de 3",
+     "–",
+     "–",
+     "–",
+     "–",
+     "1,8%"
+    ]
+   },
+   {
+    "p": "AVANTE",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "Avante",
+     "4 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "PRD",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "PRD",
+     "2 de 5",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,9%"
+    ]
+   },
+   {
+    "p": "SOLIDARIEDADE",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "Solidariedade",
+     "1 de 2",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,3%"
+    ]
+   },
+   {
+    "p": "MISSÃO",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "Missão",
+     "0 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,2%"
+    ]
+   },
+   {
+    "p": "S/PART",
+    "grupo": "Fora da coalizão8 partidos · 155 deputados · 34 senadores",
+    "t": [
+     "Sem partido",
+     "–",
+     "0,2 de 1",
+     "–",
+     "–",
+     "–",
+     "–",
+     "0,0%"
+    ]
+   }
+  ]
+ }
+}

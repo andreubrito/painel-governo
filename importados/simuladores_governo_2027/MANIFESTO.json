@@ -1,0 +1,247 @@
+{
+ "coalizoes/dados/proc/camara_2027.csv": {
+  "md5": "9179c8cd5eafe26790deb613b6fbebc5",
+  "md5_sem_data": "9179c8cd5eafe26790deb613b6fbebc5",
+  "bytes": 62623
+ },
+ "coalizoes/dados/proc/camara_orientacoes.parquet": {
+  "md5": "b9516e0e0f6e1665040ba965e284a8cc",
+  "md5_sem_data": "b9516e0e0f6e1665040ba965e284a8cc",
+  "bytes": 174210
+ },
+ "coalizoes/dados/proc/camara_votacoes.csv": {
+  "md5": "d3a93d7ab57685e092cbeb2cd1932cd5",
+  "md5_sem_data": "d3a93d7ab57685e092cbeb2cd1932cd5",
+  "bytes": 3880911
+ },
+ "coalizoes/dados/proc/camara_votos.parquet": {
+  "md5": "c3205c9dce414762935121cbfdcf2606",
+  "md5_sem_data": "c3205c9dce414762935121cbfdcf2606",
+  "bytes": 6853627
+ },
+ "coalizoes/dados/proc/candidatos_2026_depfed.csv": {
+  "md5": "3893ab8f67a935fbb10d810c6f55bf7c",
+  "md5_sem_data": "3893ab8f67a935fbb10d810c6f55bf7c",
+  "bytes": 1121076
+ },
+ "coalizoes/dados/proc/eleitos_2026_camara.csv": {
+  "md5": "1c43f4cab900b9ab426be9c669c561f9",
+  "md5_sem_data": "1c43f4cab900b9ab426be9c669c561f9",
+  "bytes": 83699
+ },
+ "coalizoes/dados/proc/eleitos_2026_senado.csv": {
+  "md5": "ee1bea7b5a187d21cdc41ae20ba834f2",
+  "md5_sem_data": "ee1bea7b5a187d21cdc41ae20ba834f2",
+  "bytes": 15239
+ },
+ "coalizoes/dados/proc/gabinetes.csv": {
+  "md5": "32cbbaaafdd0845ace150cd82948c13a",
+  "md5_sem_data": "32cbbaaafdd0845ace150cd82948c13a",
+  "bytes": 114445
+ },
+ "coalizoes/dados/proc/gabinetes_bruto.csv": {
+  "md5": "f3a3276a30d4d5515d03c231fea14137",
+  "md5_sem_data": "f3a3276a30d4d5515d03c231fea14137",
+  "bytes": 107823
+ },
+ "coalizoes/dados/proc/governadores_2026.csv": {
+  "md5": "0e72a55e3fb228ff1fcf924e429ce606",
+  "md5_sem_data": "0e72a55e3fb228ff1fcf924e429ce606",
+  "bytes": 2671
+ },
+ "coalizoes/dados/proc/hist_coalizoes.csv": {
+  "md5": "8b5d35ca79c40ccd82cb1de18367c669",
+  "md5_sem_data": "8b5d35ca79c40ccd82cb1de18367c669",
+  "bytes": 11434
+ },
+ "coalizoes/dados/proc/hist_efeito_ministerio.json": {
+  "md5": "bf598bf2126e3cc5001752400d560a25",
+  "md5_sem_data": "bf598bf2126e3cc5001752400d560a25",
+  "bytes": 2043
+ },
+ "coalizoes/dados/proc/hist_gabinete_partido_ano.csv": {
+  "md5": "754a04d95a0f20b647b51a8db77a72e0",
+  "md5_sem_data": "754a04d95a0f20b647b51a8db77a72e0",
+  "bytes": 7579
+ },
+ "coalizoes/dados/proc/hist_governismo_camara.csv": {
+  "md5": "7bc044de524959a5b4bbc85fb940ad1f",
+  "md5_sem_data": "7bc044de524959a5b4bbc85fb940ad1f",
+  "bytes": 16680
+ },
+ "coalizoes/dados/proc/hist_governismo_senado.csv": {
+  "md5": "1c485a4a9b3d8721b72a08a890787db9",
+  "md5_sem_data": "1c485a4a9b3d8721b72a08a890787db9",
+  "bytes": 10128
+ },
+ "coalizoes/dados/proc/hist_partido_votacao_camara.parquet": {
+  "md5": "c48bc27554690d32c06ca8f6f36efa99",
+  "md5_sem_data": "c48bc27554690d32c06ca8f6f36efa99",
+  "bytes": 438682
+ },
+ "coalizoes/dados/proc/hist_partido_votacao_senado.parquet": {
+  "md5": "f5536949ddf9132a64f18df886d2a067",
+  "md5_sem_data": "f5536949ddf9132a64f18df886d2a067",
+  "bytes": 67205
+ },
+ "coalizoes/dados/proc/hist_sucesso_ano.csv": {
+  "md5": "b885ebeeff340e8eb171ff6cede39d0a",
+  "md5_sem_data": "b885ebeeff340e8eb171ff6cede39d0a",
+  "bytes": 3335
+ },
+ "coalizoes/dados/proc/legado_votacoes.csv": {
+  "md5": "0ef233e2e46a1c403594457ae27ed514",
+  "md5_sem_data": "0ef233e2e46a1c403594457ae27ed514",
+  "bytes": 918976
+ },
+ "coalizoes/dados/proc/legado_votos.parquet": {
+  "md5": "1cdf0e90b6c355001e1fafa7f7dd5a5b",
+  "md5_sem_data": "1cdf0e90b6c355001e1fafa7f7dd5a5b",
+  "bytes": 5734300
+ },
+ "coalizoes/dados/proc/modelo_camara_backtest.json": {
+  "md5": "05de41c816cfbe70bdb7bae8dceb688a",
+  "md5_sem_data": "05de41c816cfbe70bdb7bae8dceb688a",
+  "bytes": 260
+ },
+ "coalizoes/dados/proc/modelo_camara_deputados.csv": {
+  "md5": "c3a2b4dc57cad2093f291132747a3500",
+  "md5_sem_data": "c3a2b4dc57cad2093f291132747a3500",
+  "bytes": 62554
+ },
+ "coalizoes/dados/proc/modelo_camara_partidos.csv": {
+  "md5": "374cc0fa26a48c9c71058ecdfc31277c",
+  "md5_sem_data": "374cc0fa26a48c9c71058ecdfc31277c",
+  "bytes": 1828
+ },
+ "coalizoes/dados/proc/modelo_camara_votacoes.csv": {
+  "md5": "20dd518f9cdf4bedb599c0d722e0d8a6",
+  "md5_sem_data": "20dd518f9cdf4bedb599c0d722e0d8a6",
+  "bytes": 821825
+ },
+ "coalizoes/dados/proc/modelo_parametros.json": {
+  "md5": "5f8beffae947153564bce69b54146d52",
+  "md5_sem_data": "5f8beffae947153564bce69b54146d52",
+  "bytes": 2694
+ },
+ "coalizoes/dados/proc/modelo_senado_partidos.csv": {
+  "md5": "8bc0fdf1f9cd3d0b1420479f33e29916",
+  "md5_sem_data": "8bc0fdf1f9cd3d0b1420479f33e29916",
+  "bytes": 1154
+ },
+ "coalizoes/dados/proc/modelo_senado_senadores.csv": {
+  "md5": "50bd9fb2f6b265514ced8f01d6b2a86e",
+  "md5_sem_data": "50bd9fb2f6b265514ced8f01d6b2a86e",
+  "bytes": 8946
+ },
+ "coalizoes/dados/proc/modelo_senado_votacoes.csv": {
+  "md5": "4bc28a2bfb2650a56fba0af74f97a9ca",
+  "md5_sem_data": "4bc28a2bfb2650a56fba0af74f97a9ca",
+  "bytes": 45097
+ },
+ "coalizoes/dados/proc/orcamento_orgao_ano.csv": {
+  "md5": "46a87ab41f939915fe60b5bb7b35aba1",
+  "md5_sem_data": "46a87ab41f939915fe60b5bb7b35aba1",
+  "bytes": 168494
+ },
+ "coalizoes/dados/proc/orcamento_uo.csv": {
+  "md5": "60570f482d8f049baa211cf519910103",
+  "md5_sem_data": "60570f482d8f049baa211cf519910103",
+  "bytes": 10762468
+ },
+ "coalizoes/dados/proc/pesos_pastas_2026.csv": {
+  "md5": "eccc8cd93dfe810d230e0c5a6345e80d",
+  "md5_sem_data": "eccc8cd93dfe810d230e0c5a6345e80d",
+  "bytes": 11302
+ },
+ "coalizoes/dados/proc/segundo_escalao_2026.csv": {
+  "md5": "a3b50f2ba33cce357825315ac87313c7",
+  "md5_sem_data": "a3b50f2ba33cce357825315ac87313c7",
+  "bytes": 6096
+ },
+ "coalizoes/dados/proc/senado_2027.csv": {
+  "md5": "95e6c2ba7968fde424831a25ceead017",
+  "md5_sem_data": "95e6c2ba7968fde424831a25ceead017",
+  "bytes": 9426
+ },
+ "coalizoes/dados/proc/senado_lideres_governo.csv": {
+  "md5": "2f41ad8a4073cc3e7fda47c356fc4bf2",
+  "md5_sem_data": "2f41ad8a4073cc3e7fda47c356fc4bf2",
+  "bytes": 704
+ },
+ "coalizoes/dados/proc/senado_votacoes.csv": {
+  "md5": "35f5d789511fd07809d128fe2aa216ff",
+  "md5_sem_data": "35f5d789511fd07809d128fe2aa216ff",
+  "bytes": 1813063
+ },
+ "coalizoes/dados/proc/senado_votos.parquet": {
+  "md5": "e8eec497fff03576423d8bc59b748a40",
+  "md5_sem_data": "e8eec497fff03576423d8bc59b748a40",
+  "bytes": 349890
+ },
+ "coalizoes/saida/Comissoes_e_Blocos_2027.html": {
+  "md5": "15398911dbacaf41ad1a0f52b3217175",
+  "md5_sem_data": "79904b86973fbe53abfd25134ad956fa",
+  "bytes": 230435
+ },
+ "coalizoes/saida/Simulador_de_Coalizoes_2027.html": {
+  "md5": "7bcc0183a255ec3082f0bbeddf1feb18",
+  "md5_sem_data": "56270e3faed0094e9107c69d49b6f47a",
+  "bytes": 1466875
+ },
+ "coalizoes/saida/coalizoes_dados.js": {
+  "md5": "4628a1bb86fec10889aeee94d84c52da",
+  "md5_sem_data": "6968a9070f3c6f0966cc0ab43b580b22",
+  "bytes": 167211
+ },
+ "coalizoes/saida/comissoes_dados.js": {
+  "md5": "7b1821af7bcf2028a27a059a7759ce55",
+  "md5_sem_data": "1b17afefdccf862270bef785125eee53",
+  "bytes": 32673
+ },
+ "coalizoes/saida/resumo_cenarios.json": {
+  "md5": "96eddd448978823f69649571b63b406f",
+  "md5_sem_data": "96eddd448978823f69649571b63b406f",
+  "bytes": 3980
+ },
+ "coalizoes/saida/site/coalizoes.css": {
+  "md5": "abc1544b22a02ae722041eccd0a02bec",
+  "md5_sem_data": "abc1544b22a02ae722041eccd0a02bec",
+  "bytes": 147749
+ },
+ "coalizoes/saida/site/coalizoes.html": {
+  "md5": "d2d348e2a072d4f36b02e647a8287b31",
+  "md5_sem_data": "9ff5cbd00bc5d4a0aba85dc52c0716fc",
+  "bytes": 39965
+ },
+ "coalizoes/saida/site/coalizoes.js": {
+  "md5": "a615f842d9f18678294c07368382e2cd",
+  "md5_sem_data": "a615f842d9f18678294c07368382e2cd",
+  "bytes": 82509
+ },
+ "coalizoes/saida/site/comissoes.css": {
+  "md5": "c9ec5a26e4434dbe1875874ff5f94bb0",
+  "md5_sem_data": "c9ec5a26e4434dbe1875874ff5f94bb0",
+  "bytes": 4440
+ },
+ "coalizoes/saida/site/comissoes.html": {
+  "md5": "d55f7239c3930a6b2f7b962672edb3cf",
+  "md5_sem_data": "86a4da56cbd62b6815d376432c44ae3a",
+  "bytes": 18020
+ },
+ "coalizoes/saida/site/comissoes.js": {
+  "md5": "9cf59526736500fa47e391aa06d78fa1",
+  "md5_sem_data": "9cf59526736500fa47e391aa06d78fa1",
+  "bytes": 28924
+ },
+ "coalizoes/saida/site/data/coalizoes_dados.js": {
+  "md5": "4628a1bb86fec10889aeee94d84c52da",
+  "md5_sem_data": "6968a9070f3c6f0966cc0ab43b580b22",
+  "bytes": 167211
+ },
+ "coalizoes/saida/site/data/comissoes_dados.js": {
+  "md5": "7b1821af7bcf2028a27a059a7759ce55",
+  "md5_sem_data": "1b17afefdccf862270bef785125eee53",
+  "bytes": 32673
+ }
+}

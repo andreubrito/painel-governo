@@ -1,0 +1,32 @@
+orgao,orgao_nome,uo,uo_nome,total,primario,discricionario,emendas,investimento,pessoal,n_uos,dotacao_atual,pago,disc_atual
+22000,Ministério da Agricultura e Pecuária,22202,Empresa Brasileira de Pesquisa Agropecuária - EMBRAPA,4840897748,4840897748,589073195,30562250,207429336,3982036700,1,5451535362,3763642776,609299763
+24000,"Ministério da Ciência, Tecnologia e Inovação",24201,Conselho Nacional de Desenvolvimento Científico e Tecnológico,1638677007,1626424192,1367738199,6470000,28934535,257411007,1,1840891002,1582743438,1531111986
+24000,"Ministério da Ciência, Tecnologia e Inovação",24901,Fundo Nacional de Desenvolvimento Científico e Tecnológico,8846984016,8846984016,8846984016,0,2676336447,0,1,8846984016,5436285347,8846984016
+26000,Ministério da Educação,26291,Fundação Coordenação de Aperfeiçoamento de Pessoal de Nível Superior,4726299627,4706326549,4570725523,1800000,16565771,147072441,1,5378923766,5201472630,5218752464
+26000,Ministério da Educação,26294,Hospital de Clínicas de Porto Alegre,2143986038,2143986038,236909651,0,36897031,1790409495,1,2261469756,1616414373,241557866
+26000,Ministério da Educação,26298,Fundo Nacional de Desenvolvimento da Educação,97381368050,97363178457,18640671538,190836381,3468669949,219792671,1,97663578481,69200520447,17390353813
+26000,Ministério da Educação,26443,Empresa Brasileira de Serviços Hospitalares,10834280129,10834280129,415084418,20030000,199249688,9472466876,1,12379189200,8624514826,567164594
+33000,Ministério da Previdência Social,33201,Instituto Nacional do Seguro Social,16452104758,15747669657,2027534869,900000,31500000,12040711254,1,16888792246,12508387270,2260534869
+36000,Ministério da Saúde,36201,Fundação Oswaldo Cruz,9557183503,9301319135,1839684644,232235589,454019925,1972734609,1,10287497364,7030975735,2334482850
+36000,Ministério da Saúde,36211,Fundação Nacional de Saúde,2772903314,2752869605,527124402,5160000,353019381,2149685415,1,2708640139,1850404331,568000000
+39000,Ministério dos Transportes,39207,"VALEC - Engenharia, Construções e Ferrovias S.A.",718147037,718147037,485000038,0,341153815,217580246,1,586644730,282245566,377630987
+39000,Ministério dos Transportes,39252,Departamento Nacional de Infraestrutura de Transportes - DNIT,14771734280,14671124646,13472470285,231411195,12326800177,1011936306,1,15205118150,9480244172,13973602512
+42000,Ministério da Cultura,42204,Instituto do Patrimônio Histórico e Artístico Nacional,630700855,610666263,329445809,28615201,176155149,255285470,1,639190536,346153671,386370933
+42000,Ministério da Cultura,42205,Fundação Nacional de Artes,206408341,203008194,103295977,35910100,800000,64071478,1,214163968,133560397,114051515
+44000,Ministério do Meio Ambiente e Mudança do Clima,44201,Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis - IBAMA,2356718827,2104223878,661444074,2900000,28690000,1493167328,1,2684071482,1656302909,969677709
+44000,Ministério do Meio Ambiente e Mudança do Clima,44207,Instituto Chico Mendes de Conservação da Biodiversidade,1104029810,1032146492,490890729,1580000,7560430,584912726,1,1457876570,1004890990,772923659
+49000,Ministério do Desenvolvimento Agrário e Agricultura Familiar,49201,Instituto Nacional de Colonização e Reforma Agrária - INCRA,2823251364,2726763273,1204139736,46504023,31391353,1514085115,1,2915422030,1851148862,1501206096
+49000,Ministério do Desenvolvimento Agrário e Agricultura Familiar,49202,Companhia Nacional de Abastecimento - CONAB,1791834488,1773881712,527289234,4800000,46219693,1114670760,1,2874099069,1427589618,1540377461
+53000,Ministério da Integração e do Desenvolvimento Regional,53201,Companhia de Desenvolvimento dos Vales do São Francisco e do Parnaíba - CODEVASF,2092449726,2092449726,317080126,1002196025,243332956,688867689,1,2126321570,788524879,352129728
+53000,Ministério da Integração e do Desenvolvimento Regional,53202,Superintendência do Desenvolvimento da Amazônia,72804941,69857648,27268266,2500000,10735707,40620429,1,65267065,42186029,22495303
+53000,Ministério da Integração e do Desenvolvimento Regional,53203,Superintendência do Desenvolvimento do Nordeste,78830051,74726427,29364468,0,1362000,46527487,1,72613404,48693362,26059445
+53000,Ministério da Integração e do Desenvolvimento Regional,53204,Departamento Nacional de Obras Contra as Secas - DNOCS,1078254685,1066909943,268371247,53671618,235651029,741668716,1,1020482816,634736215,293998806
+53000,Ministério da Integração e do Desenvolvimento Regional,53207,Superintendência do Desenvolvimento do Centro-Oeste - SUDECO,121880647,119848433,30253993,76092374,4323579,14397954,1,116648097,18874831,27355884
+56000,Ministério das Cidades,56201,Empresa de Trens Urbanos de Porto Alegre S.A. - TRENSURB,376235311,376235311,165991918,200000,28534759,179792327,1,421061068,294931091,165991918
+56000,Ministério das Cidades,56202,Companhia Brasileira de Trens Urbanos - CBTU,1511693473,1511693473,215571812,0,15391036,1176623717,1,1543468632,1114759975,240571812
+72000,Encargos Previdenciarios da União,72233,Recursos Sob Supervisão do Instituto Nacional do Seguro Social,338228987,338215987,0,0,0,330264366,1,364253187,197075584,0
+74000,Operações Oficiais de Crédito,74203,Recursos sob Supervisão do Instituto Nacional de Colonização e Reforma Agrária/INCRA-MDA,717839430,0,0,0,0,0,1,913728287,731068712,0
+74000,Operações Oficiais de Crédito,74917,Recursos sob Supervisão do Fundo de Desenvolvimento da Amazônia/FDA - MDR,1269070666,0,0,0,0,0,1,1269070666,205352780,0
+74000,Operações Oficiais de Crédito,74918,Recursos sob Supervisão do Fundo de Desenvolvimento do Nordeste/FDNE - MDR,1133932378,0,0,0,0,0,1,1417415472,790994839,0
+74000,Operações Oficiais de Crédito,74919,Recursos sob Supervisão do Fundo de Desenvolvimento do Centro-Oeste/FDCO - MDR,590881871,200000,200000,0,0,0,1,590881871,0,200000
+84000,Ministério dos Povos Indígenas,84201,Fundação Nacional dos Povos Indígenas - FUNAI,1095406585,1060803431,464394479,2409990,44945952,603702736,1,1182083723,717404045,505450699

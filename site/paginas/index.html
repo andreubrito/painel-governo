@@ -1,0 +1,20 @@
+<!--{"titulo": "Hoje", "js": ["paginas/hoje.js"]}-->
+<div class="cab">
+  <div><span class="sobretit" id="hojeData">Hoje</span><h1>Hoje no Congresso</h1><p class="cab__sub" id="hojeSub">O que mudou desde o último dia útil, o que está em pauta e os prazos que vencem na semana.</p></div>
+  <div class="cab__acoes"><a class="bt" href="/congresso/pauta">Pauta da semana</a><a class="bt" href="/congresso/prazos">Todos os prazos</a></div>
+</div>
+<div id="hojeAlerta"></div>
+<section class="bloco" aria-labelledby="tPauta"><div class="bloco__top"><h2 id="tPauta">Em pauta hoje</h2><a class="lnk" href="/congresso/pauta">Ver a semana inteira</a></div><div id="hojePauta"></div></section>
+<section class="bloco" aria-labelledby="tPrazos"><div class="bloco__top"><h2 id="tPrazos">Prazos nos próximos 7 dias</h2><a class="lnk" href="/congresso/prazos">MPs, vetos e prazos</a></div><div id="hojePrazos"></div></section>
+<section class="bloco" aria-labelledby="tDesde"><div class="bloco__top"><h2 id="tDesde">Desde o último dia útil</h2></div>
+  <div class="colunas">
+    <div><h3>Votações nominais em Plenário</h3><div id="hojeVot"></div></div>
+    <div><h3>Proposições do Executivo que andaram</h3><div id="hojeTram"></div></div>
+  </div>
+  <div class="colunas" style="margin-top:26px">
+    <div><h3>Mudanças nas bancadas</h3><div id="hojeMud"></div></div>
+    <div><h3>Medidas provisórias editadas e vetos novos</h3><div id="hojeMpv"></div></div>
+  </div>
+</section>
+<section class="bloco" aria-labelledby="tSemana"><div class="bloco__top"><h2 id="tSemana">Até o fim da semana</h2></div><div id="hojeSemana"></div></section>
+<section class="bloco" aria-labelledby="tLista"><div class="bloco__top"><h2 id="tLista">Sua lista</h2><span class="contagem">Fica guardada neste navegador. Use “Acompanhar” nas fichas de parlamentares, partidos e proposições.</span></div><div id="hojeLista"></div></section>

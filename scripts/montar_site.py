@@ -1,0 +1,117 @@
+"""Monta o site estático em publico/: páginas, estilo, scripts, recortes e simuladores.
+
+Uso: python scripts/montar_site.py [--dados dados] [--saida publico]
+O nome e o selo vêm de config/site.json. Sem AUTH_JWT_SECRET no ambiente, o site é montado em modo de demonstração.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(RAIZ, "site")
+
+
+def ler(c):
+    with open(c, encoding="utf-8") as f:
+        return f.read()
+
+
+def gravar(c, txt):
+    os.makedirs(os.path.dirname(c), exist_ok=True)
+    with open(c, "w", encoding="utf-8") as f:
+        f.write(txt)
+
+
+def hash_de(c):
+    return hashlib.sha1(open(c, "rb").read()).hexdigest()[:10]
+
+
+def montar(dados, saida, demo):
+    cfg = json.loads(ler(os.path.join(RAIZ, "config", "site.json")))
+    shutil.rmtree(saida, ignore_errors=True)
+    os.makedirs(saida)
+    for pasta in ("estilo", "js", "vendor"):
+        shutil.copytree(os.path.join(SITE, pasta), os.path.join(saida, pasta))
+    shutil.copy(os.path.join(SITE, "favicon.svg"), os.path.join(saida, "favicon.svg"))
+    gravar(os.path.join(saida, "robots.txt"), "User-agent: *\nDisallow: /\n")
+    versoes = {c: hash_de(os.path.join(saida, c)) for c in ("estilo/painel.css", "js/painel.js")}
+    topo = ler(os.path.join(SITE, "parciais", "topo.html"))
+    rodape = ler(os.path.join(SITE, "parciais", "rodape.html"))
+    fatias = 512
+    try:
+        from recortes.gerar import N_FATIAS
+        fatias = N_FATIAS
+    except Exception:
+        pass
+    painel = {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"]}
+    sub = lambda t: t.replace("{{NOME}}", cfg["nome"]).replace("{{SELO}}", cfg["selo"])
+    paginas = 0
+    for raiz, _, arqs in os.walk(os.path.join(SITE, "paginas")):
+        for a in sorted(arqs):
+            if not a.endswith(".html"):
+                continue
+            origem = os.path.join(raiz, a)
+            rel = os.path.relpath(origem, os.path.join(SITE, "paginas"))
+            txt = ler(origem)
+            m = re.match(r"<!--(\{.*?\})-->\s*", txt, re.S)
+            meta = json.loads(m.group(1)) if m else {}
+            corpo = txt[m.end():] if m else txt
+            scripts = []
+            if meta.get("echarts"):
+                scripts.append('<script src="/vendor/echarts.min.js" defer></script>')
+            scripts.append(f'<script src="/js/painel.js?v={versoes["js/painel.js"]}" defer></script>')
+            for js in meta.get("js", []):
+                scripts.append(f'<script src="/js/{js}?v={hash_de(os.path.join(SITE, "js", js))}" defer></script>')
+            cab = topo
+            if meta.get("simples"):
+                cab = re.sub(r'<form class="topo__busca".*?</form>', "", topo, flags=re.S)
+                cab = re.sub(r'<nav class="nav".*?</nav>', "", cab, flags=re.S)
+                cab = re.sub(r'<button class="menu-bt".*?</button>', "", cab, flags=re.S)
+            html = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{meta.get('titulo', '')} · {cfg['nome']}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/vendor/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilo/painel.css?v={versoes['estilo/painel.css']}">
+<script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};</script>
+{chr(10).join(scripts)}
+</head>
+<body>
+{sub(cab)}
+<main id="conteudo" class="pg">
+{sub(corpo)}
+</main>
+{sub(rodape)}
+</body>
+</html>
+"""
+            gravar(os.path.join(saida, rel), html)
+            paginas += 1
+    rec = os.path.join(dados, "recortes")
+    if os.path.isdir(rec):
+        shutil.copytree(rec, os.path.join(saida, "recortes"))
+    # Ferramentas (simuladores migrados): montadas pelo próprio pacote
+    sim = os.path.join(RAIZ, "ferramentas", "montar.py")
+    if os.path.exists(sim):
+        r = subprocess.run([sys.executable, sim, "--saida", saida], cwd=RAIZ)
+        if r.returncode:
+            raise SystemExit("falha ao montar os simuladores")
+    print(f"site montado em {saida}: {paginas} páginas, modo {'demonstração' if demo else 'com login'}, recortes {'incluídos' if os.path.isdir(rec) else 'AUSENTES'}")
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, RAIZ)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dados", default=os.path.join(RAIZ, "dados"))
+    ap.add_argument("--saida", default=os.path.join(RAIZ, "publico"))
+    a = ap.parse_args()
+    montar(os.path.abspath(a.dados), os.path.abspath(a.saida), demo=not os.environ.get("AUTH_JWT_SECRET"))

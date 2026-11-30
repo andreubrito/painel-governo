@@ -1,0 +1,91 @@
+// ── Painel de Governo — Envio de email via Resend ──────────────────
+// Envia o magic link via Resend. Template HTML + texto.
+// Remetente padrão: EMAIL_FROM (env var) ou fallback abaixo.
+
+const FROM_DEFAULT = null; // o remetente vem só de EMAIL_FROM (domínio verificado no Resend)
+
+async function sendMagicLinkEmail({ to, link, nome }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error("RESEND_API_KEY não configurado");
+
+  // Resend v4 é ESM — usar dynamic import dentro de CJS
+  const { Resend } = await import("resend");
+  const resend = new Resend(apiKey);
+
+  const from = process.env.EMAIL_FROM || FROM_DEFAULT;
+  if (!from) throw new Error("EMAIL_FROM não configurado");
+  const firstName = nome ? String(nome).trim().split(/\s+/)[0] : "";
+  const greeting = firstName ? `Olá, ${firstName}` : "Olá";
+
+  const subject = "Seu acesso ao Painel de Governo";
+  const html = renderHtml({ greeting, link });
+  const text = renderText({ greeting, link });
+
+  const result = await resend.emails.send({
+    from,
+    to,
+    subject,
+    html,
+    text,
+  });
+  return result;
+}
+
+function renderHtml({ greeting, link }) {
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seu acesso ao Painel de Governo</title>
+</head>
+<body style="margin:0;padding:0;background:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#1a2734;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f5f6f8;padding:40px 20px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="480" cellspacing="0" cellpadding="0" border="0" style="max-width:480px;background:#ffffff;border-radius:12px;padding:40px 36px;box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+          <tr><td>
+            <p style="margin:0 0 16px 0;font-size:16px;line-height:1.5;color:#1a2734;">${escapeHtml(greeting)},</p>
+            <p style="margin:0 0 28px 0;font-size:15px;line-height:1.6;color:#3d5468;">Use o link abaixo para acessar o Painel de Governo. Ele é válido por 7 dias e funciona uma única vez.</p>
+            <p style="margin:0 0 28px 0;">
+              <a href="${escapeAttr(link)}" style="display:inline-block;padding:13px 26px;background:#101513;color:#ffffff;text-decoration:none;border-radius:0;font-size:15px;font-weight:600;">Acessar Painel de Governo</a>
+            </p>
+            <p style="margin:0;font-size:13px;line-height:1.5;color:#6b8299;">Se você não solicitou este acesso, ignore este email.</p>
+            <hr style="border:0;border-top:1px solid #e6eaf0;margin:28px 0 16px 0;" />
+            <p style="margin:0;font-size:12px;color:#8a9bb0;">— Painel de Governo</p>
+          </td></tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+function renderText({ greeting, link }) {
+  return `${greeting},
+
+Use o link abaixo para acessar o Painel de Governo. Ele é válido por 7 dias e funciona uma única vez.
+
+${link}
+
+Se você não solicitou este acesso, ignore este email.
+
+— Painel de Governo`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[c]));
+}
+
+function escapeAttr(s) {
+  return escapeHtml(s);
+}
+
+module.exports = { sendMagicLinkEmail };

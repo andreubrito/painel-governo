@@ -1,0 +1,12 @@
+{
+  "nome": "Painel de Governo",
+  "selo": "Versão de teste",
+  "descricao": "Dados públicos do Congresso para a Secretaria de Relações Institucionais",
+  "nota_provisoria": "Nome e selo provisórios. Para trocar, altere só este arquivo.",
+  "ano_inicial": 2023,
+  "legislatura_atual": 57,
+  "legislatura_seguinte": 58,
+  "posse_legislatura_seguinte": "2027-02-01",
+  "recesso": [["2026-12-23", "2027-02-01"]],
+  "fuso": "America/Sao_Paulo"
+}

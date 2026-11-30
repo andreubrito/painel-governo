@@ -1,0 +1,86 @@
+[
+ {
+  "amostra": "Câmara, 1995–2026",
+  "beta_pp": 2.6051052786015503,
+  "ep_pp": 1.628415345437432,
+  "ic95": [
+   -0.5865887984558165,
+   5.796799355658917
+  ],
+  "n_partido_votacao": 64479,
+  "n_partido_mandato": 178,
+  "partido_mandato_com_mudanca": 38,
+  "media_no_ministerio": 76.77519919584626,
+  "media_fora": 41.89595913480175
+ },
+ {
+  "amostra": "Câmara, 1995–2014",
+  "beta_pp": 2.3185933072833036,
+  "ep_pp": 3.301497742985071,
+  "ic95": [
+   -4.152342268967435,
+   8.789528883534043
+  ],
+  "n_partido_votacao": 13840,
+  "n_partido_mandato": 83,
+  "partido_mandato_com_mudanca": 19,
+  "media_no_ministerio": 80.05757080477154,
+  "media_fora": 38.126393941863824
+ },
+ {
+  "amostra": "Câmara, 2015–2026",
+  "beta_pp": 2.7046260674044844,
+  "ep_pp": 1.8806363578216883,
+  "ic95": [
+   -0.9814211939260249,
+   6.390673328734994
+  ],
+  "n_partido_votacao": 50639,
+  "n_partido_mandato": 95,
+  "partido_mandato_com_mudanca": 19,
+  "media_no_ministerio": 75.22046385224762,
+  "media_fora": 43.037940586236154
+ },
+ {
+  "amostra": "Câmara, Lula 3",
+  "beta_pp": 3.9211548629995487,
+  "ep_pp": 2.164028601419988,
+  "ic95": [
+   -0.32034119578362785,
+   8.162650921782724
+  ],
+  "n_partido_votacao": 15047,
+  "n_partido_mandato": 21,
+  "partido_mandato_com_mudanca": 5,
+  "media_no_ministerio": 67.54351200501998,
+  "media_fora": 37.57262209720897
+ },
+ {
+  "amostra": "Senado, 1995–2026",
+  "beta_pp": 3.3880324746651334,
+  "ep_pp": 3.132163472078374,
+  "ic95": [
+   -2.7510079306084796,
+   9.527072879938746
+  ],
+  "n_partido_votacao": 4270,
+  "n_partido_mandato": 83,
+  "partido_mandato_com_mudanca": 20,
+  "media_no_ministerio": 72.10356388923383,
+  "media_fora": 42.52730337902221
+ },
+ {
+  "amostra": "Senado, 2015–2026",
+  "beta_pp": 4.169896850417835,
+  "ep_pp": 3.0114194746719503,
+  "ic95": [
+   -1.7324853199391872,
+   10.072279020774857
+  ],
+  "n_partido_votacao": 2512,
+  "n_partido_mandato": 44,
+  "partido_mandato_com_mudanca": 10,
+  "media_no_ministerio": 70.17097126227719,
+  "media_fora": 45.29085872576177
+ }
+]

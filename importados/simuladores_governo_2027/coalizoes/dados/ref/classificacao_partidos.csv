@@ -1,0 +1,32 @@
+partido,grupo,federacao,ordem,cor
+PSTU,Outros,PSTU,1,#8e0000
+PCO,Outros,PCO,2,#7b1fa2
+PCB,Outros,PCB,3,#b71c1c
+UP,Outros,UP,4,#6a1b1b
+PSOL,Base de Lula,PSOL/REDE,5,#a5156b
+REDE,Base de Lula,PSOL/REDE,6,#2e7d6b
+PCDOB,Base de Lula,Fe Brasil (PT/PCdoB/PV),7,#9a0007
+PT,Base de Lula,Fe Brasil (PT/PCdoB/PV),8,#c62828
+PV,Base de Lula,Fe Brasil (PT/PCdoB/PV),9,#2e7d32
+PSB,Base de Lula,PSB,10,#e65100
+PDT,Base de Lula,PDT,11,#d84315
+MDB,Centro,MDB,12,#43a047
+PSD,Centro,PSD,13,#fbc02d
+AVANTE,Centro,AVANTE,14,#00897b
+MOBILIZA,Centro,MOBILIZA,15,#8d6e63
+AGIR,Centro,AGIR,16,#5d4037
+DC,Centro,DC,17,#795548
+PMB,Centro,PMB,18,#9e9e9e
+CIDADANIA,Centro,PSDB/Cidadania,19,#ad1457
+PSDB,Centro,PSDB/Cidadania,20,#1e88e5
+SOLIDARIEDADE,Centro,Renovação Solidária (PRD/SD),21,#ef6c00
+PRD,Centro,Renovação Solidária (PRD/SD),22,#5c6bc0
+PODE,Centro,PODE,23,#26a69a
+REPUBLICANOS,Centro,REPUBLICANOS,24,#3949ab
+UNIÃO,Centro,União Progressista (UNIÃO/PP),25,#1565c0
+PP,Centro,União Progressista (UNIÃO/PP),26,#0d47a1
+PRTB,Oposição,PRTB,27,#4e342e
+DEMOCRATA,Oposição,DEMOCRATA,28,#546e7a
+MISSÃO,Oposição,MISSÃO,29,#37474f
+NOVO,Oposição,NOVO,30,#ff6f00
+PL,Oposição,PL,31,#0d2c6e

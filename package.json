@@ -1,0 +1,10 @@
+{
+  "name": "painel-governo",
+  "private": true,
+  "description": "Painel de Governo: funções de login (copiadas do Panorama Eleitoral) e testes no navegador",
+  "dependencies": {
+    "googleapis": "^144.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "resend": "^4.0.0"
+  }
+}

@@ -1,0 +1,324 @@
+{
+ "cen": [
+  {
+   "nome": "Continuidade de Lula 3",
+   "mediana": {
+    "baseC": 331,
+    "baseS": 45,
+    "simC": 270,
+    "sdC": 22,
+    "simS": 33.5,
+    "sdS": 6.6,
+    "abs": [
+     79,
+     9
+    ],
+    "pec": [
+     1,
+     0
+    ],
+    "veto": [
+     100,
+     84
+    ],
+    "naoC": 134,
+    "naoS": 35.3
+   },
+   "dificil": {
+    "baseC": 331,
+    "baseS": 45,
+    "simC": 234,
+    "sdC": 21,
+    "simS": 24.5,
+    "sdS": 5,
+    "abs": [
+     9,
+     0
+    ],
+    "pec": [
+     0,
+     0
+    ],
+    "veto": [
+     100,
+     18
+    ],
+    "naoC": 170,
+    "naoS": 44.3
+   }
+  },
+  {
+   "nome": "Desenho noticiado (nov/2026)",
+   "mediana": {
+    "baseC": 358,
+    "baseS": 47,
+    "simC": 272,
+    "sdC": 22,
+    "simS": 33.7,
+    "sdS": 6.5,
+    "abs": [
+     81,
+     9
+    ],
+    "pec": [
+     2,
+     0
+    ],
+    "veto": [
+     100,
+     86
+    ],
+    "naoC": 132,
+    "naoS": 35.1
+   },
+   "dificil": {
+    "baseC": 358,
+    "baseS": 47,
+    "simC": 237,
+    "sdC": 21,
+    "simS": 24.7,
+    "sdS": 5.1,
+    "abs": [
+     11,
+     0
+    ],
+    "pec": [
+     0,
+     0
+    ],
+    "veto": [
+     100,
+     20
+    ],
+    "naoC": 168,
+    "naoS": 44.1
+   }
+  },
+  {
+   "nome": "Coalizão mínima",
+   "mediana": {
+    "baseC": 271,
+    "baseS": 35,
+    "simC": 266,
+    "sdC": 22,
+    "simS": 32.5,
+    "sdS": 6.5,
+    "abs": [
+     70,
+     6
+    ],
+    "pec": [
+     1,
+     0
+    ],
+    "veto": [
+     100,
+     79
+    ],
+    "naoC": 138,
+    "naoS": 36.4
+   },
+   "dificil": {
+    "baseC": 271,
+    "baseS": 35,
+    "simC": 229,
+    "sdC": 21,
+    "simS": 23.6,
+    "sdS": 5,
+    "abs": [
+     5,
+     0
+    ],
+    "pec": [
+     0,
+     0
+    ],
+    "veto": [
+     100,
+     13
+    ],
+    "naoC": 176,
+    "naoS": 45.2
+   }
+  },
+  {
+   "nome": "Coalizão ampla (PEC)",
+   "mediana": {
+    "baseC": 381,
+    "baseS": 49,
+    "simC": 273,
+    "sdC": 22,
+    "simS": 34,
+    "sdS": 6.6,
+    "abs": [
+     83,
+     10
+    ],
+    "pec": [
+     2,
+     0
+    ],
+    "veto": [
+     100,
+     87
+    ],
+    "naoC": 132,
+    "naoS": 34.8
+   },
+   "dificil": {
+    "baseC": 381,
+    "baseS": 49,
+    "simC": 238,
+    "sdC": 21,
+    "simS": 24.9,
+    "sdS": 5.1,
+    "abs": [
+     13,
+     0
+    ],
+    "pec": [
+     0,
+     0
+    ],
+    "veto": [
+     100,
+     21
+    ],
+    "naoC": 166,
+    "naoS": 43.9
+   }
+  },
+  {
+   "nome": "Governo de minoria",
+   "mediana": {
+    "baseC": 124,
+    "baseS": 16,
+    "simC": 257,
+    "sdC": 24,
+    "simS": 31.2,
+    "sdS": 6.6,
+    "abs": [
+     51,
+     4
+    ],
+    "pec": [
+     0,
+     0
+    ],
+    "veto": [
+     100,
+     71
+    ],
+    "naoC": 147,
+    "naoS": 37.6
+   },
+   "dificil": {
+    "baseC": 124,
+    "baseS": 16,
+    "simC": 216,
+    "sdC": 23,
+    "simS": 22.1,
+    "sdS": 5.1,
+    "abs": [
+     1,
+     0
+    ],
+    "pec": [
+     0,
+     0
+    ],
+    "veto": [
+     100,
+     8
+    ],
+    "naoC": 188,
+    "naoS": 46.8
+   }
+  },
+  {
+   "nome": "Repartição pela fidelidade",
+   "mediana": {
+    "baseC": 358,
+    "baseS": 47,
+    "simC": 272,
+    "sdC": 22,
+    "simS": 33.7,
+    "sdS": 6.5,
+    "abs": [
+     81,
+     9
+    ],
+    "pec": [
+     2,
+     0
+    ],
+    "veto": [
+     100,
+     86
+    ],
+    "naoC": 132,
+    "naoS": 35.1
+   },
+   "dificil": {
+    "baseC": 358,
+    "baseS": 47,
+    "simC": 237,
+    "sdC": 21,
+    "simS": 24.7,
+    "sdS": 5.1,
+    "abs": [
+     11,
+     0
+    ],
+    "pec": [
+     0,
+     0
+    ],
+    "veto": [
+     100,
+     20
+    ],
+    "naoC": 168,
+    "naoS": 44.1
+   }
+  }
+ ],
+ "sen": {
+  "REPUBLICANOS": 5,
+  "PSB": 4,
+  "PL": 28,
+  "PT": 10,
+  "UNIÃO": 6,
+  "PP": 6,
+  "PSD": 4,
+  "MDB": 8,
+  "S/PART": 1,
+  "PSDB": 2,
+  "PODE": 2,
+  "REDE": 1,
+  "NOVO": 3,
+  "PDT": 1
+ },
+ "cam": {
+  "PCdoB": 11,
+  "UNIÃO": 46,
+  "PP": 41,
+  "PL": 121,
+  "REPUBLICANOS": 41,
+  "MDB": 36,
+  "PSD": 43,
+  "PSDB": 11,
+  "PDT": 6,
+  "PODE": 27,
+  "AVANTE": 5,
+  "PSB": 15,
+  "PT": 70,
+  "PRD": 5,
+  "SOLIDARIEDADE": 2,
+  "PSOL": 14,
+  "PV": 7,
+  "REDE": 1,
+  "NOVO": 10,
+  "MISSÃO": 1
+ }
+}

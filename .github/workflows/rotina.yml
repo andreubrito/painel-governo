@@ -1,0 +1,83 @@
+# Rotina de publicação: o GitHub coleta, valida, monta o site e publica a produção na Vercel.
+# Roda todo dia às 6h15 de Brasília, a cada junção na main e quando chamada à mão.
+#
+# Por que aqui e não na montagem da Vercel: a API da Câmara deixou de responder às máquinas de montagem da Vercel
+# (26/11 e 30/11/2026), enquanto o GitHub a alcançou nos mesmos dias. As prévias dos pedidos de revisão continuam
+# montadas pela Vercel.
+#
+# Dado anterior: fica no cache do GitHub (actions/cache). Se uma fonte falhar, vale o dado anterior e a falha aparece
+# em /dados. Se não houver recortes válidos, nada é publicado e a produção anterior continua no ar.
+#
+# Precisa do segredo VERCEL_TOKEN no GitHub (o André cria o token na Vercel e cola o valor).
+name: rotina
+
+on:
+  schedule:
+    - cron: "15 9 * * *"   # 6h15 em Brasília, todos os dias
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rotina-producao
+  cancel-in-progress: false
+
+env:
+  # Identificadores do projeto na Vercel (não são segredos)
+  VERCEL_ORG_ID: team_WWT2pJOuJxuCrzuKDUArzpBq
+  VERCEL_PROJECT_ID: prj_7VXGn7oHFfukUI4e42imDkUt3F79
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Segredo da Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Falta o segredo VERCEL_TOKEN. Sem ele, a rotina não publica a produção."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Dependências
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Dado anterior
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            dados/base
+            dados/recortes
+            dados/historico.json
+          key: painel-dados-${{ github.run_id }}
+          restore-keys: painel-dados-
+      - name: Rotina (coleta, validação, recortes)
+        run: |
+          ls dados/base 2>/dev/null && echo "dado anterior restaurado" || echo "sem dado anterior"
+          PAINEL_PRAZO_TOTAL=1800 python pipeline.py
+      - name: Guarda o dado validado
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            dados/base
+            dados/recortes
+            dados/historico.json
+          key: painel-dados-${{ github.run_id }}
+      - name: Monta e publica na Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          npm install --global --no-audit --no-fund vercel@66.6.0
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          PAINEL_DADOS_PRONTOS=1 vercel build --prod --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"

@@ -1,0 +1,3660 @@
+[[Ficheiro:Brazilian government logo (2025).svg|direita|semmoldura]]
+{{Luiz Inácio Lula da Silva série|expanded=39.º Presidente}}
+O presente artigo trata do '''gabinete presidencial''' de [[Luiz Inácio Lula da Silva]], relativamente ao seu [[Governo Lula (2023–presente)|terceiro mandato]], empossado em 1.º de janeiro de 2023.
+
+== Lista de ministros ==
+Lula começou a iniciar dos incumbentes aos cargos, em 9 de dezembro de 2022, inicialmente seguindo uma agenda encabeçada pela sua assessoria e pelo [[Partido dos Trabalhadores]] (PT).<ref>{{Citar web|url=https://www.poder360.com.br/governo/lula-comeca-dar-forma-a-novo-governo-com-anuncio-de-5-ministros/|título=Lula começa a dar forma a novo governo com anúncio de 5 ministros|publicado=''[[Poder360]]''|data=9/12/2022|primeiro=Mariana|último=Haubert|primeiro2=Caio|último2=Spechoto|primeiro3=Anna Júlia|último3=Lopes|acessodata=2022-12-19|wayb=20251107041143}}</ref><ref>{{Citar web|url=https://www.cnnbrasil.com.br/politica/lula-prepara-anuncio-de-ministros-nesta-sexta-feira-9/|título=Lula prepara anúncio de ministros nesta sexta-feira (9); veja os cotados|publicado=[[CNN Brasil]]|data=9/12/2022|último=Porto|primeiro=Douglas|acessodata=26/01/2023|wayb=20240530012112}}</ref>
+
+Seu gabinete possui, dentre titulares de Ministérios e chefes de órgãos integrantes da Presidência da República com ''status'' de Ministério, 38 ministros de Estado.<ref>{{citar web|url=https://oantagonista.com.br/brasil/com-pasta-de-paulo-pimenta-governo-lula-iguala-recorde-de-ministerios/|titulo=Com pasta de Paulo Pimenta, governo Lula iguala recorde de ministérios|data=15 de maio de 2024|acessodata=30 de junho de 2024|website=O Antagonista|wayb=20240701005850}}</ref><ref>{{Citar web|url=https://noticias.uol.com.br/politica/ultimas-noticias/2022/12/17/novo-governo-lula-37-ministerios.htm|título=Lula vai ampliar número de ministérios de 23 para 37, diz Rui Costa|publicado=[[Universo Online]]|data=17/12/2022|acessodata=26/01/2023|wayb=20230203013530}}</ref><ref>{{Citar web|url=http://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2023/Mpv/mpv1154.htm|título=Medida provisória nº 1.154|data= 01/01/2023|publicado=Presidência da República|acessodata=26/01/2023|wayb=20260318164249}}</ref>
+[[Ficheiro:Ministros Lula 3.jpg|centro|miniaturadaimagem|653x653px]]
+{| class="wikitable sortable" style="text-align:center"
+|-
+!colspan="7" style="text-align:center; font-size:100%; color:white; background:{{Partido_dos_Trabalhadores/meta/cor}};"|Gabinete presidencial de Luiz Inácio Lula da Silva
+|-
+! Ministério
+! colspan="2"|Incumbente<!--Esta célula é importante pois ela mantém a coluna larga e impede que as fotografias desapareçam em dispositivos móveis. Cuidado ao mexer nela.-->
+! Partido
+! Posse no dia
+! Saída no dia
+! {{Tooltip|Ref.|Referência(s)}}
+|-
+| rowspan="2" | [[Ministério da Agricultura e Pecuária|Agricultura e Pecuária]]
+|[[Ficheiro:Carlos Fávaro - Foto oficial como Senador.jpg|semmoldura|103x103px]]
+|[[Carlos Fávaro]]
+|[[Partido Social Democrático (2011)|PSD]]/[[Mato Grosso|MT]]
+|1.º de janeiro de 2023
+|31 de março de 2026
+|-
+|[[Ficheiro:2023 - Reunião com Raquel Lyra, Governadora do Estado de Pernambuco - PE (Virtual) (cropped).jpg|semmoldura|130x130px]]
+|[[André de Paula]]
+|[[PSD (2011)|PSD]]/[[Pernambuco|PE]]
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://g1.globo.com/mt/mato-grosso/videos-bom-dia-mt/video/andre-de-paula-toma-posse-como-ministro-da-agricultura-e-pecuaria-14488031.ghtml|titulo=André de Paula toma posse como ministro da Agricultura e Pecuária|acessodata=2026-04-03|website=G1|língua=pt-BR|wayb=20260411064549}}</ref>
+|-
+|rowspan="2" | [[Ministério das Cidades|Cidades]]
+|[[Ficheiro:02.01.2023 - Posse de Jader Filho, Ministro de Estado das Cidades (52626809793) (cropped).jpg|semmoldura|118x118px]]
+|[[Jader Barbalho Filho]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]/[[Pará|PA]]
+|1.º de janeiro de 2023
+|1.º de abril de 2026
+|
+|-
+|[[Ficheiro:Sin foto.svg|semmoldura|130x130px]]
+|Vladimir Lima
+|[[Político sem partido|Sem partido]]
+|2 de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|ultimo=Redação|primeiro=Da|url=https://minutomt.com.br/geral/vladimir-lima-assume-o-ministerio-das-cidades/|titulo=Vladimir Lima assume o Ministério das Cidades|data=2026-04-03|acessodata=2026-04-03|website=MINUTO MT|língua=pt-BR}}</ref>
+|-
+|[[Ministério da Ciência, Tecnologia e Inovação|Ciência, Tecnologia e Inovação]]
+|[[Ficheiro:02.01.2023 - Posse de Luciana Santos, Ministra de Estado da Ciência e Tecnologia (52624169820) (cropped).jpg|semmoldura|130x130px]]
+|[[Luciana Santos]]
+|[[Partido Comunista do Brasil|PCdoB]]/[[Pernambuco|PE]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="3" | [[Ministério das Comunicações (Brasil)|Comunicações]]
+|[[Ficheiro:Fotos oficiais do Ministro de Estado das Comunicações Juscelino Filho (52682623501) (cropped).jpg|semmoldura|130x130px]]
+|[[Juscelino Filho]]
+|[[União Brasil|UNIÃO]]/[[Maranhão|MA]]
+|1.º de janeiro de 2023
+|9 de abril de 2025
+|<ref>{{Citar web|ultimo=Conteúdo|primeiro=Estadão|url=https://www.infomoney.com.br/politica/governo-publica-exoneracao-do-ministro-juscelino-filho/|titulo=Governo publica exoneração do ministro Juscelino Filho|data=2025-04-09|acessodata=2025-04-10|website=InfoMoney|lingua=pt-BR|wayb=20250410232015}}</ref>
+|-
+|[[Ficheiro:Doação de 90 Computadores em São Luís - MA (cropped).jpg|semmoldura|130x130px]]
+|Sônia Faustino Mendes<br><small>''(interina)''</small>
+|[[Político sem partido|Sem partido]]
+|9 de abril de 2025
+|24 de abril de 2025
+|
+|-
+|[[Ficheiro:24.04.2025 - Posse de Frederico de Siqueira Filho como Ministro de Estado das Comunicações (54472591392) (cropped).jpg|semmoldura|126x126px]]
+|[[Frederico Siqueira]]
+|[[Político sem partido|Sem partido]]/[[Pernambuco|PE]]
+|24 de abril de 2025
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2025/04/24/lula-anuncia-frederico-siqueira-hoje-na-telebras-como-novo-ministro-das-comunicacoes.ghtml|titulo=União Brasil indica presidente da Telebras para ministério|data=2025-04-24|acessodata=2025-04-24|website=G1|lingua=pt-br|wayb=20250724121654}}</ref> 
+|-
+|[[Ministério da Cultura (Brasil)|Cultura]]
+|[[Ficheiro:01.01.2023 - Posse de Margareth Menezes, Ministra de Estado da Cultura (52623993649) (cropped).jpg|semmoldura|128x128px]]
+|[[Margareth Menezes]]
+|[[Político sem partido|Sem partido]]/[[Bahia|BA]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://www.cnnbrasil.com.br/politica/em-posse-margareth-menezes-diz-que-cultura-esta-mais-forte-e-com-mais-recursos/|título=Em posse, Margareth Menezes diz que Cultura está mais forte e com mais recursos|publicado=CNN Brasil|data= 02/01/2023|primeiro=Tiago|último=Tortella|acessodata=26/01/2023}}</ref>
+|-
+|[[Ministério da Defesa (Brasil)|Defesa]]
+|[[Ficheiro:Foto_Oficial_do_Senhor_Ministro_da_Defesa_José_Múcio_Monteiro_Filho_(52624967260).jpg|semmoldura|130x130px]]
+|[[José Múcio]]
+|[[Político sem partido|Sem partido]]/[[Pernambuco|PE]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="2" | [[Ministério do Desenvolvimento Agrário e Agricultura Familiar|Desenvolvimento Agrário e Agricultura Familiar]]
+|[[Ficheiro:02.01.2023 - Posse de Paulo Teixeira, Ministro de Estado de Estado do Desenvolvimento Agrário (52626408096) (cropped).jpg|semmoldura|115x115px]]
+|[[Paulo Teixeira (político)|Paulo Teixeira]]
+|[[Partido dos Trabalhadores|PT]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|31 de março de 2026
+|-
+|[[Ficheiro:Fernanda Machiaveli.jpg|semmoldura|146x146px]]
+|[[Fernanda Machiaveli]]
+|[[Político sem partido|Sem partido]]
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://www.cartacapital.com.br/politica/lula-anuncia-fernanda-machiaveli-como-nova-ministra-do-desenvolvimento-agrario/|titulo=Lula anuncia Fernanda Machiaveli como nova ministra do Desenvolvimento Agrário|data=2026-03-25|acessodata=2026-04-03|website=CartaCapital|língua=pt-BR}}</ref>
+|-
+|rowspan="2" | [[Ministério do Desenvolvimento, Indústria, Comércio e Serviços|Desenvolvimento, Indústria, Comércio e Serviços]]
+|[[Ficheiro:Alckmin_2024.jpg|semmoldura|146x146px]]
+|[[Geraldo Alckmin]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|2 de abril de 2026
+|-
+|[[Ficheiro:Márcio Fernando Elias Rosa.jpg|semmoldura|120x120px]]
+|[[Márcio Fernando Elias Rosa]]
+|[[Político sem partido|Sem partido]]/[[São Paulo (estado)|SP]]
+|3 de abril de 2026
+|{{N/a|Em exercício}}
+|<ref>{{Citar web|ultimo=Amoêdo|primeiro=Julia|url=https://www.poder360.com.br/poder-governo/lula-nomeia-marcio-elias-rosa-como-ministro-da-industria/|titulo=Lula nomeia Márcio Elias Rosa como ministro da Indústria|data=2026-04-03|acessodata=2026-04-04|website=Poder360|língua=pt-br|wayb=20260404070956}}</ref>
+|-
+|[[Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome|Desenvolvimento e Assistência Social,<br>Família e Combate à Fome]]
+|[[Ficheiro:Senadores da 57ª Legislatura (52689032501).jpg|semmoldura|103x103px]]
+|[[Wellington Dias]]
+|[[Partido dos Trabalhadores|PT]]/[[Piauí|PI]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="4" | [[Ministério dos Direitos Humanos e da Cidadania|Direitos Humanos e Cidadania]]
+|[[Ficheiro:02.01.2023 - Posse de Silvio Almeida, Ministro de Estado dos Direitos Humanos e Cidadania (52626896288) (cropped).jpg|semmoldura|155x155px]]
+|[[Silvio Almeida]]
+|[[Político sem partido|Sem partido]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|6 de setembro de 2024
+|<ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2024/09/06/silvio-almeida-e-exonerado-do-governo-apos-denuncias-de-assedio-sexual.ghtml|titulo=Lula demite Silvio Almeida após ministro ser acusado de assédio sexual|data=2024-09-06|acessodata=2024-09-07|website=G1|lingua=pt-br|wayb=20260322005040}}</ref>
+|-
+|[[Ficheiro:Reunião com o Ministro de Estado do Turismo, Celso Sabino. (54445010299) (cropped).jpg|semmoldura|145x145px]]
+|[[Esther Dweck]]<br><small>''(interina)''</small>
+|[[Político sem partido|Sem partido]]/[[Rio de Janeiro (estado)|RJ]]
+|6 de setembro de 2024
+|27 de setembro de 2024
+|<ref>{{Citar web|url=https://agenciabrasil.ebc.com.br/justica/noticia/2024-09/esther-dweck-assume-interinamente-ministerio-dos-direitos-humanos|titulo=Esther Dweck assume interinamente Ministério dos Direitos Humanos|data=2024-09-07|acessodata=2024-09-07|website=Agência Brasil|lingua=pt-br|wayb=20251108191559}}</ref>
+|-
+|[[Ficheiro:09.09.2024 - Deputada Macaé Evaristo (53983818379) (cropped).jpg|semmoldura|135x135px]]
+|[[Macaé Evaristo]]
+|[[Partido dos Trabalhadores|PT]]/[[Minas Gerais|MG]]
+|27 de setembro de 2024
+|31 de março de 2026
+|
+|-
+|[[Ficheiro:Sin foto.svg|semmoldura|130x130px]]
+|Janine Mello
+|[[Político sem partido|Sem partido]]
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|ultimo=Sampaio|primeiro=Carlos Nathan|url=https://tribunadoplanalto.com.br/anapolina-janine-mello-assume-ministerio-dos-direitos-humanos-e-ganha-destaque-nacional/|titulo=Anapolina Janine Mello assume Ministério dos Direitos Humanos e ganha destaque nacional|data=2026-04-02|acessodata=2026-04-03|website=Tribuna do Planalto|língua=pt-BR|wayb=20260408123843}}</ref>
+|-
+|rowspan="2" | [[Ministério da Educação (Brasil)|Educação]]
+|[[Ficheiro:Camilo Santana 2023.jpg|semmoldura|136x136px]]
+|[[Camilo Santana]]
+|[[Partido dos Trabalhadores|PT]]/[[Ceará|CE]]
+|1.º de janeiro de 2023
+|1.º de abril de 2026
+|
+|-
+|[[Ficheiro:Leonardo Barchini.jpg|semmoldura|97x97px]]
+|[[Leonardo Barchini]]
+|[[Político sem partido|Sem partido]]
+|2 de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://www.cnnbrasil.com.br/educacao/quem-e-leonardo-barchini-novo-ministro-da-educacao/|titulo=Quem é Leonardo Barchini, novo ministro da Educação|data=2026-04-02|acessodata=2026-04-03|website=CNN Brasil|língua=pt-BR|wayb=20260418045908}}</ref>
+|-
+|rowspan="3" | [[Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte|Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte]]
+|[[Ficheiro:26.08.2025 – Reunião Ministerial - 54745615117.jpg|semmoldura|128x128px]]
+|[[Márcio França]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]/[[São Paulo (estado)|SP]]
+|13 de setembro de 2023
+|2 de abril de 2026
+|<ref>{{citar web|url=https://g1.globo.com/politica/noticia/2023/09/13/governo-publica-mp-e-oficializa-ministerio-do-empreendedorismo-da-microempresa-e-da-empresa-de-pequeno-porte.ghtml|título=Governo publica MP e oficializa Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte|autor=G1|data=2023-09-13|publicado=|acessodata=2023-09-15|arquivourl=|arquivodata=|urlmorta=}}</ref>
+|-
+|[[Ficheiro:Tadeu Alencar em dezembro de 2016.jpg|semmoldura|97x97px]]
+|[[Tadeu Alencar]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]/[[Pernambuco|PE]]
+|3 de abril de 2026
+|{{N/A|''Em exercício''}}
+| <ref>{{Citar web|ultimo=Figueredo|primeiro=Giovanna|url=https://www.seudinheiro.com/2026/seu-negocio/conheca-tadeu-alencar-novo-ministro-do-empreendedorismo-apos-danca-das-cadeiras-no-governo-lula-giov/|titulo=Conheça Tadeu Alencar, novo ministro do Empreendedorismo após dança das cadeiras no governo Lula|data=2026-04-07|acessodata=2026-04-07|website=Seu Dinheiro|língua=pt-br|wayb=20260419232945}}</ref>
+|-
+|[[Ficheiro:Sin foto.svg|semmoldura|130x130px]]
+|Paulo Henrique Pereira 
+|
+|22 de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://www.cnnbrasil.com.br/politica/alckmin-nomeia-paulo-pereira-para-o-ministerio-do-empreendedorismo/|titulo=Alckmin nomeia Paulo Pereira para o Ministério do Empreendedorismo|data=2026-04-21|acessodata=2026-04-28|website=CNN Brasil|língua=pt-BR|wayb=20260429171535}}</ref>
+|-
+|rowspan="3" | [[Ministério do Esporte (Brasil)|Esporte]]
+|[[Ficheiro:02.01.2023 - Posse de Ana Moser, Ministra dos Esportes (52623937784) (cropped).jpg|semmoldura|125x125px]]
+|[[Ana Moser]]
+|Sem partido/[[Santa Catarina|SC]]
+|1.º de janeiro de 2023
+|6 de setembro de 2023
+| <ref>{{Citar web|url=https://www.uol.com.br/esporte/colunas/olhar-olimpico/2023/01/04/ana-moser-toma-posse-no-esporte-e-pede-escolas-com-nome-rei-pele.htm|título=Ana Moser toma posse no Esporte e pede escolas com nome 'Rei Pelé'|publicado=Universo Online|data= 04/01/2023|primeiro=Demétrio|último=Vecchioli|acessodata=26/01/2023|wayb=20250219041944}}</ref><br/><ref>{{Citar web|url=https://ge.globo.com/df/noticia/2023/09/06/lula-demite-a-ministra-do-esporte-ana-moser.ghtml|titulo=Lula demite a ministra do Esporte, Ana Moser; deputado André Fufuca será o substituto|data=2023-09-06|acessodata=2023-09-07|website=ge|lingua=pt-br|wayb=20240106005627}}</ref>
+|-
+|[[Ficheiro:13-09-23. MEsp - Posse Min André Fufuca (cropped).jpg|semmoldura|130x130px]]
+|[[André Fufuca]]
+|[[Progressistas|PP]]/[[Maranhão|MA]]
+|13 de setembro de 2023
+|31 de março de 2026<ref>{{Citar web|url=https://www.espn.com.br/artigo/_/id/12554010/ana-moser-demitida-andre-fufuca-assume-ministro-esporte|titulo=Ana Moser é demitida, e André Fufuca assume como ministro do Esporte|data=2023-09-06|acessodata=2023-09-07|website=ESPN.com|lingua=pt|wayb=20231210195247}}</ref>
+|-
+|[[Ficheiro:Sin foto.svg|semmoldura|130x130px]]
+|Paulo Henrique Perna Cordeiro
+|
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="2"| [[Ministério da Fazenda (Brasil)|Fazenda]]
+|[[Ficheiro:Fernando Haddad posse min. da Fazenda.jpg|semmoldura|135x135px]]
+|[[Fernando Haddad]]
+|[[Partido dos Trabalhadores|PT]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|19 de março de 2026
+|rowspan="2"| <ref>{{cite web|last=Máximo|first=Wellton|url=https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-confirma-durigan-na-fazenda-apos-saida-de-haddad|title=Lula confirma Dario Durigan na Fazenda, após saída de Haddad|date=19 de março de 2026|access-date=19 de março de 2026|website=Agência Brasil|language=pt-br}}</ref>
+|-
+|[[Ficheiro:Dario Durigan.jpg|semmoldura|146x146px]]
+|[[Dario Durigan]]
+|[[Político sem partido|Sem partido]]/[[São Paulo|SP]]
+|19 de março de 2026
+|{{N/A|''Em exercício''}}
+|-
+|[[Ministério da Gestão e da Inovação em Serviços Públicos|Gestão e da Inovação em Serviços Públicos]]
+|[[Ficheiro:Reunião com o Ministro de Estado do Turismo, Celso Sabino. (54445010299) (cropped).jpg|semmoldura|145x145px]]
+|[[Esther Dweck]]
+|Sem partido/[[Rio de Janeiro (estado)|RJ]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="2" | [[Ministério da Igualdade Racial|Igualdade Racial]]
+|[[Ficheiro:2023-01-26 Anielle Franco.JPG|semmoldura|130x130px]]
+|[[Anielle Franco]]
+|[[Partido dos Trabalhadores|PT]]/[[Rio de Janeiro (estado)|RJ]]
+|1.º de janeiro de 2023
+|31 de março de 2026
+|-
+|[[Ficheiro:Sin foto.svg|semmoldura|130x130px]]
+|[[Rachel Barros|Rachel Barros de Oliveira]]
+|[[Político sem partido|Sem partido]]
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|ultimo=Brito|primeiro=Lara|url=https://www.poder360.com.br/poder-governo/lula-escolhe-rachel-barros-para-igualdade-racial/|titulo=Lula escolhe Rachel Barros para Igualdade Racial|data=2026-03-31|acessodata=2026-04-04|website=Poder360|língua=pt-br|wayb=20260401063923}}</ref>
+|-
+|[[Ministério da Integração e do Desenvolvimento Regional|Integração e Desenvolvimento Regional]]
+|[[Ficheiro:12.01.2023 - Ministro da Integração e do Desenvolvimento Regional, Waldez Góes (cropped2).jpg|semmoldura|105x105px]]
+|[[Waldez Góes]]
+|[[Partido Democrático Trabalhista|PDT]]/[[Amapá|AP]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|
+|-
+| rowspan="4" | [[Ministério da Justiça e Segurança Pública (Brasil)|Justiça e Segurança Pública]]
+|[[Ficheiro:Senador Flávio Dino.jpg|semmoldura|122x122px]]
+|[[Flávio Dino]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]/[[Maranhão|MA]]
+|1.º de janeiro de 2023
+|1.º de fevereiro de 2024
+|<ref>{{citar web|url=https://g1.globo.com/politica/noticia/2023/12/13/senado-aprova-dino-para-o-stf.ghtml|titulo=Senado aprova Dino para o STF|data=13/12/2023|acessodata=13/12/2023|website=g1|wayb=20250923190704}}</ref>
+|-
+|[[Ficheiro:Ricardo Lewandowski em novembro de 2016 (recorte).jpg|semmoldura|126x126px]]
+|[[Ricardo Lewandowski]]
+|Sem partido/[[Rio de Janeiro|RJ]]
+|1.º de fevereiro de 2024
+|9 de janeiro de 2026
+| <ref>{{Citar web|url=https://noticias.uol.com.br/politica/ultimas-noticias/2024/01/11/lula-lewandowski-ministro-justica.htm|titulo=Lula anuncia Ricardo Lewandowski, ex-STF, para o Ministério da Justiça|data=2024-01-11|acessodata=2024-01-11|website=UOL|lingua=pt-br|wayb=20241206051530}}</ref><br/><ref>{{Citar web|url=https://oglobo.globo.com/politica/noticia/2024/02/01/lewandowski-toma-posse-como-ministro-da-justica-nesta-quinta-conheca-os-principais-desafios-e-quem-estara-na-equipe.ghtml|titulo=Lewandowski toma posse como ministro da Justiça nesta quinta: conheça os principais desafios e quem estará na equipe|data=2024-02-01|acessodata=2024-02-01|website=O Globo|lingua=pt-br|wayb=20250904184544}}</ref>
+|-
+|[[Ficheiro:ManoelCarlosdeAlmeidaNeto.jpg|semmoldura|97x97px]]
+|[[Manoel Carlos de Almeida Neto]]<br><small>''(interino)''</small>
+|Sem partido
+|9 de janeiro de 2026
+|13 de janeiro de 2026
+|<ref>{{Citar web|url=https://www.cnnbrasil.com.br/politica/quem-e-o-ministro-interino-da-justica-nomeado-apos-saida-de-lewandowski/|titulo=Quem é o ministro interino da Justiça nomeado após saída de Lewandowski|data=2026-01-10|acessodata=2026-01-10|website=CNN Brasil|lingua=pt-BR|wayb=20260121103858}}</ref>
+|-
+|[[Ficheiro:Wellington César Lima e Silva (3x4).jpg|semmoldura|130x130px]]
+|[[Wellington César Lima e Silva]]
+|Sem partido
+|13 de janeiro de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://www.cnnbrasil.com.br/politica/lula-indica-wellington-cesar-lima-e-silva-para-o-ministerio-da-justica/|titulo=Lula confirma Wellington César Lima e Silva para o Ministério da Justiça|data=2026-01-13|acessodata=2026-01-14|website=CNN Brasil|lingua=pt-BR|wayb=20260114082832}}</ref>
+|-
+|rowspan="2" | [[Ministério do Meio Ambiente e Mudança do Clima|Meio Ambiente e Mudança do Clima]]
+|[[Ficheiro:(2022-09-14) Marina Silva 5 (52361148058) (cropped 2).jpg|semmoldura|141x141px]]
+|[[Marina Silva]]
+|[[Rede Sustentabilidade|REDE]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|31 de março de 2026
+|-
+|[[Ficheiro:CMA - Comissão de Meio Ambiente (48009851691).jpg|semmoldura|98x98px|centro]]
+|[[João Paulo Capobianco]]
+|[[Político sem partido|Sem partido]]/[[São Paulo (estado)|SP]]
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2026/03/31/aliado-historico-de-marina-silva-assume-ministerio-do-meio-ambiente-saiba-quem-e-joao-capobianco.ghtml|titulo=Aliado histórico de Marina Silva assume Ministério do Meio Ambiente; saiba quem é João Capobianco|data=2026-03-31|acessodata=2026-04-04|website=G1|língua=pt-BR|wayb=20260528222442}}</ref>
+|-
+|[[Ministério de Minas e Energia|Minas e Energia]]
+|[[Ficheiro:Fotos Oficiais dos Senadores da 56ª Legislatura - Alexandre Silveira (52261299526).jpg|semmoldura|103x103px]]
+|[[Alexandre Silveira]]
+|[[Partido Social Democrático (2011)|PSD]]/[[Minas Gerais|MG]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="2" | [[Ministério das Mulheres|Mulheres]]
+|[[Ficheiro:CDH - Comissão de Direitos Humanos e Legislação Participativa (17372365180) (cropped).jpg|semmoldura|123x123px]]
+|[[Cida Gonçalves]]
+|[[Partido dos Trabalhadores|PT]]/[[Mato Grosso do Sul|MS]]
+|1.º de janeiro de 2023
+|5 de maio de 2025
+|rowspan="2" | <ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2025/05/05/lula-confirma-mudanca-no-comando-do-ministerio-das-mulheres.ghtml|titulo=Lula nomeia e dá posse a Márcia Lopes como nova ministra das Mulheres|data=2025-05-05|acessodata=2025-05-05|website=G1|lingua=pt-br|wayb=20260105091111}}</ref>
+|-
+|[[Ficheiro:05.05.2025 - Márcia Helena Carvalho Lopes assina termo de posse como Ministra de Estado das Mulheres (54497969047) (cropped).jpg|semmoldura|130x130px]]
+|[[Márcia Lopes]]
+|[[Partido dos Trabalhadores|PT]]/[[Paraná|PR]]
+|5 de maio de 2025
+|{{N/A|''Em exercício''}}
+|-
+|rowspan="2" | [[Ministério da Pesca e Aquicultura|Pesca e Aquicultura]]
+|[[Ficheiro:01.01.2023 - Posse de André de Paula, Ministro de Estado da Pesca e Aquicultura (52625774842) (cropped).jpg|semmoldura|120x120px]]
+|[[André de Paula]]
+|[[Partido Social Democrático (2011)|PSD]]/[[Pernambuco|PE]]
+|1.º de janeiro de 2023
+|31 de março de 2026
+|-
+|[[Ficheiro:Sin foto.svg|semmoldura|130x130px]]
+|Rivetla Edipo Cruz
+|[[Político sem partido|Sem partido]]
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="2" | [[Ministério do Planejamento e Orçamento|Planejamento e Orçamento]]
+|[[Ficheiro:01.01.2023 - Posse de Simone Tebet, Ministra de Estado do Planejamento (52626505494) (cropped).jpg|semmoldura|127x127px]]
+|[[Simone Tebet]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]/[[Mato Grosso do Sul|MS]]→[[Partido Socialista Brasileiro (1985)|PSB]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|31 de março de 2026
+|-
+|[[Ficheiro:Sin foto.svg|semmoldura|130x130px]]
+|Bruno Moretti
+|[[Político sem partido|Sem partido]]
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="3" | [[Ministério dos Portos e Aeroportos|Portos e Aeroportos]]
+|[[Ficheiro:26.08.2025 – Reunião Ministerial - 54745615117.jpg|semmoldura|128x128px]]
+|[[Márcio França]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|6 de setembro de 2023
+|<ref>{{Citar web|url=https://www.cartacapital.com.br/cartaexpressa/marcio-franca-perde-portos-e-aeroportos-e-assumira-ministerio-a-ser-criado/|titulo=Márcio França perde Portos e Aeroportos e assumirá ministério a ser criado|data=2023-09-06|acessodata=2023-09-07|website=CartaCapital|lingua=pt-BR|wayb=20231008101422}}</ref>
+|-
+|[[File:31-10-2023. Juscelino Filho recebe o ministro de Portos e Aeroportos Silvio Costa Filho (cropped).jpg|semmoldura|centro|130x130px]]
+|[[Sílvio Costa Filho]]
+|[[Republicanos (partido político)|Republicanos]]/[[Pernambuco|PE]]
+|13 de setembro de 2023
+|31 de março de 2026
+|<ref>{{Citar web|url=https://www.estadao.com.br/politica/quem-e-silvio-costa-filho-novo-ministro-do-governo-de-lula-nprp/|titulo=Quem é Silvio Costa Filho, novo ministro de Portos e Aeroportos do governo Lula|acessodata=2023-09-07|website=Estadão|lingua=pt-br|wayb=20241126172956}}</ref>
+|-
+|[[Ficheiro:Sin foto.svg|semmoldura|130x130px]]
+|Tomé Barros Monteiro da Franca
+|[[Político sem partido|Sem partido]]
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|
+|-
+| rowspan="2" | [[Ministério dos Povos Indígenas|Povos Indígenas]]
+|[[Ficheiro:11.01.2023 - Cerimônias de assunção nos cargos das ministras da Igualdade Racial, Anielle Franco, e dos Povos Indígenas, Sônia Guajajara (52650320567) (cropped).jpg|semmoldura|146x146px]]
+|[[Sônia Guajajara]]
+|[[Partido Socialismo e Liberdade|PSOL]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|31 de março de 2026
+|-
+|[[Ficheiro:Brasília DF, 18 04 2023 - Segundo dia do Simpósio Internacional Povos Indígenas Natureza e Justiça, no Auditório do Superior Tribunal de Justiça (52827882806).jpg|semmoldura|97x97px]]
+|[[Eloy Terena]]
+|[[Político sem partido|Sem partido]]/[[Mato Grosso do Sul|MS]]
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://www.gov.br/povosindigenas/pt-br/assuntos/noticias/2026/03/em-ato-na-esplanada-sonia-guajajara-transmite-cargo-a-eloy-terena|titulo=Em ato na Esplanada, Sonia Guajajara transmite cargo a Eloy Terena|acessodata=2026-04-04|website=Ministério dos Povos Indígenas|língua=pt-br}}</ref>
+|-
+|rowspan="2" | [[Ministério da Previdência Social|Previdência Social]]
+|[[Ficheiro:01.01.2023 - Posse de Carlos Lupi, Ministro de Estado da Previdência Social (52625793002) (cropped).jpg|semmoldura|128x128px]]
+|[[Carlos Lupi]]
+|[[Partido Democrático Trabalhista|PDT]]/[[Rio de Janeiro (estado)|RJ]]
+|1.º de janeiro de 2023
+|2 de maio de 2025
+|<ref name=":2">{{Citar web|ultimo=CNN|primeiro=Da|url=https://www.cnnbrasil.com.br/politica/quem-e-wolney-queiroz/|titulo=Quem é Wolney Queiroz, novo ministro da Previdência Social do governo Lula|acessodata=2025-05-03|website=CNN Brasil|lingua=pt-BR|wayb=20260420152709}}</ref>
+|-
+|[[Ficheiro:02.05.2025 - Nomeação e posse de Wolney Queiroz Maciel como Ministro de Estado da Previdência Social (54492443226) (cropped).jpg|semmoldura|130x130px]]
+|[[Wolney Queiroz]]
+|[[Partido Democrático Trabalhista|PDT]]/[[Pernambuco|PE]]
+|2 de maio de 2025
+|{{N/A|''Em exercício''}}
+|<ref name=":2" />
+|-
+|[[Ministério das Relações Exteriores (Brasil)|Relações Exteriores]]
+|[[Ficheiro:10 04 2023 - Embaixador Mauro Vieira, Ministro das Relações Exteriores (52807990364) (cropped).jpg|semmoldura|130x130px]]
+|[[Mauro Vieira]]
+|[[Político sem partido|Sem partido]]/[[Rio de Janeiro (estado)|RJ]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="2" | [[Ministério da Saúde (Brasil)|Saúde]]
+|[[Ficheiro:Nísia Trindade Lima.jpg|semmoldura|130x130px]]
+|[[Nísia Trindade Lima|Nísia Trindade]]
+|[[Político sem partido|Sem partido]]/[[Rio de Janeiro (estado)|RJ]]
+|1.º de janeiro de 2023
+|10 de março de 2025
+|<ref name=":0">{{Citar web|ultimo=CNN|primeiro=Da|url=https://www.cnnbrasil.com.br/politica/lula-demite-nisia-trindade-do-ministerio-da-saude/|titulo=Lula demite Nísia Trindade e confirma Padilha na Saúde|acessodata=2025-02-25|website=CNN Brasil|lingua=pt-BR|wayb=20250529145244}}</ref><br/><ref name=":1">{{Citar web|ultimo=redacaoterra|url=https://www.terra.com.br/noticias/brasil/politica/lula-empossa-padilha-na-saude-e-gleisi-na-secretaria-de-relacoes-institucionais,93fd93f3b9c035b8064d0df77b493286zy5xfjel.html|titulo=Lula empossa Padilha na Saúde e Gleisi na Secretaria de Relações Institucionais|acessodata=2025-03-10|website=Terra|lingua=pt-BR|wayb=20250521184838}}</ref>
+|-
+|[[Ficheiro:01.01.2023 - Posse de Alexandre Padilha, Ministro de Estado de Relações Institucionais (52625761867) (cropped).jpg|130x130px]]
+|[[Alexandre Padilha]]
+|[[Partido dos Trabalhadores|PT]]/[[São Paulo (estado)|SP]]
+|10 de março de 2025
+|{{N/A|''Em exercício''}}
+|<ref name=":0" /><br /><ref name=":1" />
+|-
+|[[Ministério do Trabalho e Emprego|Trabalho e Emprego]]
+|[[Ficheiro:01.01.2023 - Posse de Luiz Marinho, Ministro de Estado do Trabalho (52626603644) (cropped).jpg|semmoldura|122x122px]]
+|[[Luiz Marinho]]
+|[[Partido dos Trabalhadores|PT]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="2" | [[Ministério dos Transportes (Brasil)|Transportes]]
+|[[Ficheiro:01.01.2023 - Posse de Renan Filho, Ministro de Estado dos Transportes (52626849035) (cropped).jpg|semmoldura|142x142px]]
+|[[Renan Filho]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]/[[Alagoas|AL]]
+|1.º de janeiro de 2023
+|31 de março de 2026
+|-
+|[[Ficheiro:George André Palermo Santoro.jpg|semmoldura|97x97px]]
+|George Santoro
+|
+|1.º de abril de 2026
+|{{N/A|''Em exercício''}}
+|
+|-
+| rowspan="3" | [[Ministério do Turismo (Brasil)|Turismo]]
+|[[Ficheiro:02.01.2023 - Posse de Daniela Carneiro, Ministra de Estado do Turismo (52624161465) (cropped).jpg|semmoldura|130x130px]]
+|[[Daniela Carneiro]]
+|[[União Brasil|UNIÃO]]/[[Rio de Janeiro (estado)|RJ]]
+|1.º de janeiro de 2023
+|14 de julho de 2023
+|<ref>{{Citar web|ultimo=Calixto|primeiro=Filip|url=https://www.panrotas.com.br/mercado/economia-e-politica/2023/07/daniela-carneiro-da-lugar-a-celso-sabino-no-ministerio-do-turismo_197947.html|titulo=Daniela Carneiro dá lugar a Celso Sabino no Ministério do Turismo|data=2023-07-13|acessodata=2023-07-13|website=Portal PANROTAS|wayb=20251212185945}}</ref>
+|-
+|[[Ficheiro:26.08.2025 – Reunião Ministerial - 54746678888.jpg|semmoldura|115x115px]]
+| [[Celso Sabino]]
+| [[União Brasil|UNIÃO]]/[[Pará|PA]]
+| 3 de agosto de 2023
+| 23 de dezembro de 2025
+|<ref>{{Citar web|ultimo=Paz|primeiro=Mayara da|url=https://www.metropoles.com/brasil/politica-brasil/lula-confirma-celso-sabino-no-ministerio-do-turismo|titulo=Lula confirma Celso Sabino no Ministério do Turismo|data=2023-07-13|acessodata=2025-12-27|website=www.metropoles.com|lingua=pt-BR|wayb=20251114043435}}</ref>
+|-
+|[[Ficheiro:23.12.2025 - Cerimônia de transmissão de cargo e posse do Ministro do Turismo, Gustavo Feliciano (55001712455) (cropped).jpg|semmoldura|130x130px]]
+|[[Gustavo Feliciano]]
+|[[Político sem partido|Sem partido]]/[[Paraíba|PB]]
+|23 de dezembro de 2025
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2025/12/23/gustavo-feliciano-assume-comando-do-ministerio-do-turismo.ghtml|titulo=Gustavo Feliciano assume comando do Ministério do Turismo|data=2025-12-23|acessodata=2025-12-23|website=G1|lingua=pt-BR|wayb=20251228173504}}</ref>
+|-
+!colspan="7" style="text-align:center; font-size:100%; color:white; background:{{Partido_dos_Trabalhadores/meta/cor}};"|Órgãos com ''status'' de ministério
+|-
+| [[Advocacia-Geral da União]]
+|[[Ficheiro:01.01.2023 - Posse de Jorge Messias, Ministro-chefe da AGU (52656084176) (cropped).jpg|semmoldura|122x122px]]
+|[[Jorge Messias]]
+|[[Partido dos Trabalhadores|PT]]/[[Pernambuco|PE]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|
+|-
+|[[Controladoria-Geral da União]]
+|[[Ficheiro:02.01.2023 - Posse de Vinicius Marques de Carvalho, Ministro de Estado da CGU (52626908178) (cropped).jpg|semmoldura|125x125px]]
+|[[Vinícius Marques de Carvalho]]
+|[[Político sem partido|Sem partido]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|{{N/A|''Em exercício''}}
+|
+|-
+|rowspan="2" | [[Casa Civil (Brasil)|Casa Civil]]
+|[[Ficheiro:Rui Costa 2023.jpg|semmoldura|130x130px]]
+|[[Rui Costa (político)|Rui Costa]]
+|[[Partido dos Trabalhadores|PT]]/[[Bahia|BA]]
+|1.º de janeiro de 2023
+|31 de março de 2026
+|-
+|[[Ficheiro:Miriam Belchior.jpg|semmoldura|108x108px]]
+|[[Miriam Belchior]]
+|[[Partido dos Trabalhadores|PT]]/[[São Paulo (estado)|SP]]
+|3 de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|ultimo=Brito|primeiro=Lara|url=https://www.poder360.com.br/poder-governo/rui-costa-encerra-3-anos-na-casa-civil-e-passa-bastao-a-miriam-belchior/|titulo=Rui Costa encerra 3 anos na Casa Civil e passa bastão a Miriam Belchior|data=2026-04-02|acessodata=2026-04-04|website=Poder360|língua=pt-br|wayb=20260403051337}}</ref>
+|-
+|rowspan="3" | [[Gabinete de Segurança Institucional da Presidência da República|Gabinete de Segurança Institucional]]
+|[[Ficheiro:02.01.2023 - Posse de Marco Edson Gonçalves Dias, Ministro de Estado do GSI (52626569129) (cropped).jpg|semmoldura|120x120px]]
+|[[Gonçalves Dias (militar)|Gonçalves Dias]]
+|[[Político sem partido|Sem partido]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|19 de abril de 2023
+|<ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2023/04/19/goncalves-dias-pede-afastamento-do-gsi-ate-fim-das-investigacoes.ghtml|título=Gonçalves Dias pede demissão do GSI após vídeo em que aparece no Planalto durante invasão|publicado=[[G1]]|data=19/04/2023|acessodata=20/04/2023|wayb=20260105093043}}</ref>
+|-
+|[[Ficheiro:04.05.2023 - Posse do Ministro do Gabinete de Segurança Institucional, General Marcos Amaro (52870077104) (cropped).jpg|semmoldura|120x120px]]
+|[[Ricardo Cappelli]]<br/><small>''(interino)''</small>
+|[[Partido Socialista Brasileiro (1985)|PSB]]/[[Distrito Federal (Brasil)|DF]]
+|19 de abril de 2023
+|4 de maio de 2023
+|<ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2023/04/20/novo-chefe-do-gsi-cappelli-tem-serie-de-reunioes-sobre-militares-e-equipe-de-inteligencia.ghtml|título=Novo chefe do GSI, Cappelli tem série de reuniões sobre militares e inteligência do governo|publicado=G1|data=20/04/2023|primeiro=Camila|último=Bomfim|acessodata=20/04/2023|wayb=20230503124821}}</ref>
+|-
+|[[Ficheiro:04.05.2023 - Posse do Ministro do Gabinete de Segurança Institucional, General Marcos Amaro (52869271052) (cropped).jpg|semmoldura|113x113px]]
+|[[Marcos Antonio Amaro dos Santos]]
+|[[Político sem partido|Sem partido]]/[[São Paulo (estado)|SP]]
+|4 de maio de 2023
+|{{N/A|''Em exercício''}}
+| <ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2023/05/04/lula-da-posse-a-general-amaro-novo-ministro-do-gsi-veja-perfil.ghtml|título=Lula dá posse a general Amaro, novo ministro do GSI; veja perfil|publicado=G1|data= 04/05/2023|primeiro=Guilherme|último=Mazui|acessodata=05/05/2023|wayb=20251113180700}}</ref>
+|-
+!colspan="7" style="text-align:center; font-size:100%; color:white; background:{{Partido_dos_Trabalhadores/meta/cor}};" |Secretarias com ''status'' de ministério
+|-
+|rowspan="2" | [[Secretaria-Geral da Presidência da República]]
+|[[Ficheiro:02.01.2023 - Posse de Márcio Macêdo, Ministro de Estado da Secretaria-geral da Presidência da República (52625858807) (cropped).jpg|semmoldura|121x121px]]
+|[[Márcio Macêdo]]
+|[[Partido dos Trabalhadores|PT]]/[[Sergipe|SE]]
+|1.º de janeiro de 2023
+|29 de outubro de 2025
+|-
+|[[Ficheiro:Audiência_Pública_-_Guilherme_Boulos_(cropped).jpg|semmoldura|120x120px]]
+|[[Guilherme Boulos]]
+|[[Partido Socialismo e Liberdade|PSOL]]/[[SP]]
+|29 de outubro de 2025
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|ultimo=Planalto|url=https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2025/10/lula-assina-termo-de-posse-do-novo-ministro-da-secretaria-geral-da-presidencia-da-republica-guilherme-boulos|titulo=Lula assina termo de posse do novo ministro da Secretaria-Geral da Presidência da República, Guilherme Boulos|data=2025-10-29|acessodata=2025-10-30|website=gov.br|local=[[Brasília]]|arquivourl=|arquivodata=}}</ref>
+|-
+| rowspan="3" | [[Secretaria de Comunicação Social]]
+|[[Ficheiro:01.01.2023 - Posse de Paulo Pimenta, Ministro de Estado da SECOM (52626632859) (cropped).jpg|semmoldura|125x125px]]
+|[[Paulo Pimenta]]
+|[[Partido dos Trabalhadores|PT]]/[[Rio Grande do Sul|RS]]
+|1.º de janeiro de 2023
+|8 de janeiro de 2025
+|<ref>{{Citar web|ultimo=Pozzebom|primeiro=Fabio Rodrigues|url=https://www.cnnbrasil.com.br/blogs/taina-falcao/politica/lula-comunica-paulo-pimenta-sobre-demissao-da-secom/|titulo=Lula comunica Paulo Pimenta sobre demissão da Secom|data=2025-01-07|acessodata=2025-01-10|website=CNN Brasil|lingua=pt-BR|wayb=20250718050846}}</ref>
+|-
+|[[Ficheiro:Sin foto.svg|semmoldura|130x130px]]
+|Laércio Portela<br><small>''(interino)''</small>
+|Sem partido/[[Pernambuco|PE]]
+|15 de maio de 2024
+|10 de setembro de 2024
+|<ref>{{Citar web|url=https://www.brasildefato.com.br/2024/05/15/quem-e-laercio-portela-novo-ministro-interino-da-secretaria-de-comunicacao-social-do-governo-lula|titulo=Quem é Laércio Portela, novo ministro interino da Secretaria de Comunicação Social do governo Lula|data=2024-05-15|acessodata=2024-06-09|website=Brasil de Fato|lingua=pt-BR|wayb=20250905204802}}</ref>
+|-
+|[[Ficheiro:28.08.2024 - Lançamento do livro “Brasil da Esperança - O Marketing Nas Eleições Mais Importantes do País”, do marqueteiro Sidônio Palmeira (53954931766) (Sidônio Palmeira).jpg|semmoldura|130x130px]]
+|[[Sidônio Palmeira]]
+|Sem partido/[[Bahia|BA]]
+|07 de janeiro de 2025
+| {{N/a|Em exercício}}
+|<ref>{{Citar web|url=https://g1.globo.com/economia/blog/ana-flor/post/2025/01/07/sidonio-palmeira-confirma-que-assumira-secom-da-presidencia-pimenta-deve-deixar-o-cargo-nesta-quarta-8.ghtml|titulo=Sidônio Palmeira assumirá Secom da Presidência e defende que governo evolua na comunicação digital|data=2025-01-07|acessodata=2025-01-07|website=G1|lingua=pt-br|wayb=20250126233541}}</ref>
+|-
+|[[Enchentes no Rio Grande do Sul em 2024|Secretaria Extraordinária da Presidência da República para Apoio à Reconstrução do Rio Grande do Sul]]
+|[[Ficheiro:01.01.2023 - Posse de Paulo Pimenta, Ministro de Estado da SECOM (52626632859) (cropped).jpg|semmoldura|125x125px]]
+|[[Paulo Pimenta]]
+|[[Partido dos Trabalhadores|PT]]/[[Rio Grande do Sul|RS]]
+|15 de maio de 2024
+| 10 de setembro de 2024<br/> <small>{{nowrap|(Secretaria extinta)}}</small>
+|<ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2024/05/15/governo-confirma-pimenta-em-cargo-para-coordenar-acoes-federais-de-reconstrucao-do-rs.ghtml|titulo=Lula cria secretaria extraordinária para reconstrução do RS; Paulo Pimenta vai comandar órgão|data=2024-05-15|acessodata=2024-05-17|website=G1|lingua=pt-br|wayb=20251113065755}}</ref>
+|-
+| rowspan="4" | [[Secretaria de Relações Institucionais]]
+|[[Ficheiro:01.01.2023_-_Posse_de_Alexandre_Padilha,_Ministro_de_Estado_de_Relações_Institucionais_(52625761867)_(cropped).jpg|semmoldura|130x130px]]
+|[[Alexandre Padilha]]
+|[[Partido dos Trabalhadores|PT]]/[[São Paulo (estado)|SP]]
+|1.º de janeiro de 2023
+|10 de março de 2025
+|<ref name=":0" />
+|-
+|[[Ficheiro:Reunião com Gleisi Hoffmann, Ministra da Secretaria de Relações Institucionais - SRI (54409093677) (cropped).jpg|semmoldura|130x130px]]
+|[[Gleisi Hoffmann]]
+|[[Partido dos Trabalhadores|PT]]/[[Paraná|PR]]
+|10 de março de 2025
+|3 de abril de 2026
+|<ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2025/02/28/lula-convida-gleisi-para-assumir-articulacao-politica.ghtml|titulo=Lula define Gleisi Hoffmann como substituta de Padilha na articulação política; posse será dia 10 de março|data=2025-02-28|acessodata=2025-02-28|website=G1|lingua=pt-br|wayb=20260312021749}}</ref><br/><ref name=":1" />
+|-
+|[[Ficheiro:Sin foto.svg|semmoldura|130x130px]]
+|Marcelo Costa<br><small>''(interino)''</small>
+|Sem partido
+|3 de abril de 2026
+|14 de abril de 2026
+|<ref>{{Citar web|ultimo=Correia|primeiro=Victor|url=https://www.correiobraziliense.com.br/politica/2026/04/7391290-sri-segue-sem-titular-apos-saida-de-gleisi-hoffmann.html|titulo=SRI segue sem titular após saída de Gleisi Hoffmann|data=2026-04-06|acessodata=2026-06-19|website=Política|língua=pt-BR|wayb=20260407020901}}</ref>
+|-
+|[[Ficheiro:José Guimarães 2023 (cropped).png|semmoldura|122x122px]]
+|[[José Nobre Guimarães]]
+|[[Partido dos Trabalhadores|PT]]/[[Ceará|CE]]
+|14 de abril de 2026
+|{{N/A|''Em exercício''}}
+|<ref>{{Citar web|url=https://g1.globo.com/politica/noticia/2026/04/14/jose-guimaraes-toma-posse-nesta-terca-e-assume-articulacao-politica-do-governo-no-congresso.ghtml|titulo=José Guimarães toma posse nesta terça e assume articulação política do governo no Congresso|data=2026-04-14|acessodata=2026-04-14|website=G1|língua=pt-BR|wayb=20260416012559}}</ref>
+|}
+
+== Nomeações para outros órgãos do Governo ==
+{| class="wikitable sortable"
+|+
+!Cargo
+!Nome
+!Partido
+!Data de Posse
+|-
+! colspan="4" |Advocacia-Geral da União
+|-
+| rowspan="2" |Secretaria-Geral de Consultoria
+|Clarice Calixto
+|
+|1.º de janeiro de 2023
+|-
+|Flavio José Roman
+|
+|31 de janeiro de 2025
+|-
+|Secretaria-Geral de Contencioso
+|Isadora Cartaxo
+|
+|1.º de janeiro de 2023
+|-
+|Secretaria-Geral de Administração
+|Elisa Malafaia
+|
+|30 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Governança e Gestão Estratégica
+|Francisco Colares
+|
+|2 de janeiro de 2023
+|-
+|Caio Castelliano de Vasconcelos
+|
+|23 de janeiro de 2025
+|-
+|Secretaria de Controle Interno
+|Diogo Luiz da Silva
+|
+|2 de janeiro de 2023
+|-
+|Secretaria de Atos Normativos
+|Cesar Dutra Carrijo
+|
+|1.º de janeiro de 2023
+|-
+| rowspan="2" |[[Procuradoria-Geral da União]]
+|Marcelo Eugênio Feitosa Almeida
+|
+|2 de janeiro de 2023
+|-
+|Clarice Calixto
+|
+|31 de janeiro de 2025
+|-
+|[[Procuradoria-Geral Federal]]
+|Adriana Venturini
+|
+|1.º de janeiro de 2023
+|-
+|[[Procuradoria-Geral da Fazenda Nacional]]
+|Anelize de Almeida
+|
+|1.º de janeiro de 2023
+|-
+|Procurador-Geral do Banco Central do Brasil
+|
+|
+|
+|-
+| rowspan="2" |Procuradoria Nacional de Defesa do Clima e do Meio Ambiente
+|Mariana Barbosa Cirne
+|
+|23 de janeiro de 2023
+|-
+|Teresa Villac Pinheiro
+|
+|18 de junho de 2025
+|-
+! colspan="4" |Controladoria-Geral da União
+|-
+| rowspan="2" |Secretaria-Executiva da Controladoria-Geral da União
+|Vânia Vieira
+|
+|1 de janeiro de 2023
+|-
+|Eveline Martins Brito
+|
+|26 de março de 2024
+|-
+|Secretaria Federal de Controle Interno
+|Ronald da Silva Balbe
+|
+|6 de janeiro de 2023
+|-
+| rowspan="3" |Secretaria de Integridade Pública
+|Izabela Correa
+|
+|3 de fevereiro de 2023
+|-
+|Livia Sabota
+|
+|31 de janeiro de 2025
+|-
+|Patricia Alvares de Azevedo Oliveira
+|
+|17 de abril de 2025
+|-
+|Secretaria de Integridade Privada
+|Marcelo Pontes Vianna
+|
+|24 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Acesso à Informação
+|Ana Túlia de Macedo
+|
+|26 de janeiro de 2023
+|-
+|Livia Sabota
+|
+|17 de abril de 2025
+|-
+! colspan="4" |Casa Civil
+|-
+|Secretaria-Executiva da Casa Civil
+|[[Miriam Belchior]]
+|[[Partido dos Trabalhadores|PT]]
+|1.º de janeiro de 2023
+|-
+|[[Secretaria Extraordinária da Presidência da República para a COP30|Secretaria Extraordinária para a COP-30]]
+|Valter Correia da Silva
+|
+|1.º de abril de 2024
+|-
+|Secretaria Especial de Análise Governamental
+|Bruno Moretti
+|[[Partido dos Trabalhadores|PT]]
+|23 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria Especial de Articulação e Monitoramento
+|[[Maurício Muniz Barreto de Carvalho|Maurício Muniz]]
+|
+|23 de janeiro de 2023
+|-
+|Julia Alves Marinho Rodrigues
+|
+|25 de setembro de 2024
+|-
+|Secretaria Especial para o Programa de Parcerias de Investimentos
+|Marcus Cavalcanti
+|[[Partido Social Democrático (2011)|PSD]]
+|1.º de janeiro de 2023
+|-
+|Secretaria Especial do Programa de Aceleração do Crescimento
+|[[Maurício Muniz Barreto de Carvalho|Maurício Muniz]]
+|
+|25 de setembro de 2024
+|-
+| rowspan="3" |Secretaria Especial para Assuntos Jurídicos
+|[[Wellington César Lima e Silva|Wellington César]]
+|
+|23 de janeiro de 2023
+|-
+|Marcos Rogerio de Souza
+|
+|22 de julho de 2024
+|-
+|Marcelo Weick Pogliese
+|
+|15 de agosto de 2025
+|-
+|[[Agência Brasileira de Inteligência|ABIN]]
+|Luiz Fernando Corrêa 
+|
+|30 de maio de 2023
+|-
+|[[Instituto Nacional de Tecnologia da Informação|ITI]]
+|Enylson Camolesi
+|
+|11 de dezembro d3 2023
+|-
+! colspan="4" |Gabinete de Segurança Institucional
+|-
+| rowspan="3" |Secretaria-Executiva do Gabinete de Segurança Institucional
+|Ricardo Nigri
+|
+|23 de janeiro de 2023
+|-
+|Ivan de Sousa Corrêa Filho
+|
+|19 de maio de 2023
+|-
+|Washington Rocha Triani
+|
+|11 de abril de 2025
+|-
+| rowspan="3" |Secretaria de Segurança Presidencial
+|Marcius Netto
+|
+|23 de janeiro de 2023
+|-
+|Ricardo Augusto do Amaral Peixoto
+|
+|19 de maio de 2023
+|-
+|Ricardo Santos Taranto
+|
+|2 de dezembro de 2024
+|-
+| rowspan="2" |Secretaria de Segurança da Informação e Cibernética
+|Luiz Fernando Moraes da Silva
+|
+|16 de março de 2023
+|-
+|André Luiz Bandeira Molina
+|
+|24 de novembro de 2023
+|-
+| rowspan="2" |Secretaria de Acompanhamento e Gestão de Assuntos Estratégicos
+|Marcelo do Nascimento Marcelino
+|
+|24 de março de 2023
+|-
+|Francisco André Barros Conde
+|
+|14 de setembro de 2023
+|-
+|Secretaria de Coordenação e Assuntos Aeroespaciais
+|Marcos Aurelio Valença
+|
+|26 de junho de 2023
+|-
+! colspan="4" |Agricultura e Pecuária
+|-
+|Secretaria-Executiva do Ministério da Agricultura e Pecuária
+|Irajá Lacerda
+|[[Partido Social Democrático (2011)|PSD]]
+|5 de janeiro de 2023
+|-
+|[[Secretaria de Defesa Agropecuária|Secretária de Defesa Agropecuária]]
+|Carlos Goulart
+|
+|19 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Inovação, Desenvolvimento Sustentável, Irrigação e Cooperativismo
+|Renata Miranda
+|
+|19 de janeiro de 2023
+|-
+|Pedro Alves Corrêa Neto
+|
+|31 de julho de 2024
+|-
+| rowspan="2" |[[Secretaria de Política Agrícola]]
+|[[Neri Geller]]
+|[[Progressistas|PP]]
+|21 de dezembro de 2023
+|-
+|[[Guilherme Campos]]
+|[[Partido Social Democrático (2011)|PSD]]
+|11 de julho de 2024
+|-
+| rowspan="2" |Secretaria de Comércio e Relações Internacionais
+|Roberto Perosa
+|[[Partido da Social Democracia Brasileira|PSDB]]
+|19 de janeiro de 2023
+|-
+|Luis Renato de Alcantara Rua
+|
+|3 de outubro de 2024
+|-
+|[[Empresa Brasileira de Pesquisa Agropecuária|EMBRAPA]]
+|Silvia Massruhá
+|
+|27 de abril de 2023
+|-
+|[[Comissão Executiva do Plano da Lavoura Cacaueira|CEPLAC]]
+|Lucimara Chiari
+|
+|13 de fevereiro de 2023
+|-
+|[[Instituto Nacional de Meteorologia|INMET]]
+|Naur Teodoro Pontes
+|
+|14 de junho de 2023
+|-
+|[[CeasaMinas|CEASAMINAS]]
+|Luciano José de Oliveira
+|
+|14 de junho de 2023
+|-
+! colspan="4" |Cidades
+|-
+| rowspan="3" |Secretaria-Executiva do Ministério das Cidades
+|[[Hildo Rocha]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|20 de janeiro de 2023
+|-
+|Helder Melillo
+|
+|15 de abril de 2024
+|-
+|Hailton Madureira de Almeida
+|
+|22 de novembro de 2024
+|-
+|Secretaria Nacional de Periferias
+|Guilherme Simões
+|
+|23 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria Nacional da Habitação
+|Hailton Madureira de Almeida
+|
+|20 de janeiro de 2023
+|-
+|Augusto Henrique Alves Rabelo
+|
+|27 de novembro de 2024
+|-
+|Secretaria Nacional de Saneamento Ambiental
+|[[Leonardo Picciani]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|7 de março de 2023
+|-
+|Secretaria Nacional de Mobilidade Urbana
+|[[Denis Andia]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|20 de março de 2023
+|-
+|Secretaria Nacional de Desenvolvimento Urbano e Metropolitano
+|Carlos Roberto Queiroz Tome Junior
+|
+|20 de março de 2023
+|-
+| rowspan="2" |[[Metrô de Porto Alegre|Trensurb]]
+|[[Fernando Marroni]]
+|[[Partido dos Trabalhadores|PT]]
+|8 de julho de 2023
+|-
+|Nazur Garcia
+|
+|27 de setembro de 2024
+|-
+! colspan="4" |Ciência, Tecnologia e Inovações
+|-
+|Secretaria-Executiva do Ministério da Ciência, Tecnologia e Inovações
+|Luis Fernandes
+|
+|20 de janeiro de 2023
+|-
+|Secretaria de Ciência e Tecnologia para o Desenvolvimento Social
+|[[Inácio Arruda]]
+|[[Partido Comunista do Brasil|PCdoB]]
+|27 de março de 2023
+|-
+|Secretaria de Ciência e Tecnologia para Transformação Digital
+|Henrique Miguel
+|
+|20 de junho de 2023
+|-
+| rowspan="2" |Secretaria de Desenvolvimento Tecnológico e Inovação
+|Guila Calheiros
+|
+|21 de junho de 2023
+|-
+|Daniel Almeida Filho
+|
+|13 de agosto de 2024
+|-
+| rowspan="2" |Secretaria de Política e Programas Estratégicos
+|[[Márcia Barbosa]]
+|
+|2 de março de 2023
+|-
+|Andrea Latgé
+|
+|13 de agosto de 2024
+|-
+|[[Conselho Nacional de Desenvolvimento Científico e Tecnológico|CNPq]]
+|[[Ricardo Galvão]]
+|[[Rede Sustentabilidade|REDE]]
+|17 de janeiro de 2023
+|-
+|[[Finep|FINEP]]
+|[[Celso Pansera]]
+|[[Partido dos Trabalhadores|PT]]
+|27 de março de 2023
+|-
+|[[Agência Espacial Brasileira|AEB]]
+|Marco Antonio Chamon
+|
+|11 de julho de 2023
+|-
+|[[Instituto Brasileiro de Informação em Ciência e Tecnologia|Ibict]]
+|Tiago Braga
+|
+|28 de junho de 2023
+|-
+|[[Comissão Nacional de Energia Nuclear|CNEN]]
+|Francisco Rondinelli Junior
+|
+|23 de março de 2023
+|-
+|[[Instituto Nacional de Pesquisas Espaciais|INPE]]
+|
+|
+|
+|-
+|[[Instituto Nacional de Pesquisas da Amazônia|INPA]]
+|Henrique dos Santos Pereira
+|
+|14 de novembro de 2023
+|-
+|[[Museu Goeldi]]
+|Nilson Gabas
+|
+|8 de março de 2023
+|-
+! colspan="4" |Comunicações
+|-
+|Secretaria-Executiva do Ministério das Comunicações
+|Sonia Faustino Mendes
+|
+|5 de janeiro de 2023
+|-
+|Secretaria de Comunicação Social Eletrônica
+|Wilson Wellisch
+|
+|16 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Telecomunicações
+|Maximiliano Martinhão
+|
+|9 de fevereiro de 2023
+|-
+|Hermano Tercius
+|
+|18 de janeiro de 2024
+|-
+| rowspan="2" |[[Empresa Brasil de Comunicação|EBC]]
+|Hélio Doyle
+|
+|14 de fevereiro de 2023
+|-
+|Jean Lima
+|
+|15 de dezembro de 2023
+|-
+|[[Agência Nacional de Telecomunicações]] (Anatel)
+|Carlos Manuel Baigorri
+|
+|13 de abril de 2022
+|-
+| rowspan="2" |[[Telecomunicações Brasileiras S.A.|TELEBRAS]]
+|[[Frederico Siqueira]]
+|
+|23 de maio de 2023
+|-
+|André Magalhães
+|
+|22 de maio de 2025
+|-
+| rowspan="2" |[[Empresa Brasileira de Correios e Telégrafos|Correios]]
+|Fabiano Silva
+|
+|4 de fevereiro de 2023
+|-
+|Emmanoel Schmidt
+|
+|26 de setembro de 2025
+|-
+! colspan="4" |Cultura
+|-
+|Secretaria-Executiva do Ministério da Cultura
+|Márcio Tavares
+|[[Partido dos Trabalhadores|PT]]
+|1 de janeiro de 2023
+|-
+|Secretaria de Comitês de Cultura
+|Roberta Martins
+|
+|31 de janeiro de 2023
+|-
+|Secretaria de Formação, Livro e Leitura
+|Fabiano Piúba
+|
+|26 de janeiro de 2023
+|-
+|Secretaria de Cidadania e Diversidade Cultural
+|[[Márcia Rollemberg]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|9 de maio de 2023
+|-
+|Secretaria de Fomento e Incentivo à Cultura
+|Henilton Menezes
+|
+|9 de janeiro de 2023
+|-
+|Secretaria de Economia Criativa
+|Cláudia Sousa Leitão
+|
+|1º de julho de 2025
+|-
+|Secretaria dos Direitos Autorais e Intelectuais
+|Marcos Souza
+|
+|9 de janeiro de 2023
+|-
+|Secretaria do Audiovisual
+|Joelma Gonzaga
+|
+|31 de janeiro de 2023
+|-
+|[[Agência Nacional do Cinema|ANCINE]]
+|
+|
+|
+|-
+|[[Fundação Nacional de Artes|FUNARTE]]
+|[[Maria Marighella]]
+|[[Partido dos Trabalhadores|PT]]
+|2 de março de 2023
+|-
+|[[Instituto do Patrimônio Histórico e Artístico Nacional|IPHAN]]
+|[[Leandro Grass]]
+|[[Partido Verde (Brasil)|PV]]
+|31 de janeiro de 2023
+|-
+|[[Instituto Brasileiro de Museus|IBRAM]]
+|Fernanda Santana Rabello de Castro
+|
+|8 de fevereiro de 2023
+|-
+|[[Fundação Cultural Palmares]]
+|[[João Jorge Rodrigues]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|27 de abril de 2023
+|-
+|[[Fundação Casa de Rui Barbosa]]
+|Alexandre Santini
+|
+|24 de março de 2023
+|-
+|[[Biblioteca Nacional do Brasil|Biblioteca Nacional]]
+|[[Marco Lucchesi]]
+|
+|30 de maio de 2023
+|-
+|[[Cinemateca Brasileira]]
+|Dora Mourão
+|
+|1 de março de 2023
+|-
+! colspan="4" |Defesa
+|-
+| rowspan="2" |Secretaria-Geral do Ministério da Defesa
+|Luiz Henrique Pochyly da Costa
+|
+|10 de janeiro de 2023
+|-
+|Cinara Wagner Fredo
+|
+|2 de junho de 2025
+|-
+|[[Estado-Maior Conjunto das Forças Armadas]]
+|Renato Rodrigues de Aguiar Freire
+|
+|10 de janeiro de 2023
+|-
+| rowspan="2" |[[Exército Brasileiro]]
+|[[Júlio Cesar de Arruda|Júlio César de Arruda]]
+|
+|30 de dezembro de 2022
+|-
+|[[Tomás Ribeiro Paiva]]
+|
+|7 de fevereiro de 2023
+|-
+|[[Força Aérea Brasileira]]
+|[[Marcelo Kanitz Damasceno]]
+|
+|2 de janeiro de 2023
+|-
+|[[Marinha do Brasil]]
+|[[Marcos Sampaio Olsen]]
+|
+|5 de janeiro de 2023
+|-
+|[[Amazônia Azul Tecnologias de Defesa|Amazul]]
+|
+|
+|
+|-
+|[[Indústria de Material Bélico do Brasil|IMBEL]]
+|
+|
+|
+|-
+|[[Departamento de Controle do Espaço Aéreo|DECEA]]
+|Maurício Augusto Silveira de Medeiros
+|
+|17 de fevereiro de 2025
+|-
+|[[NAV Brasil]]
+|
+|
+|
+|-
+|[[Empresa Gerencial de Projetos Navais|EMGEPRON]]
+|Amaury Calheiros
+|
+|15 de agosto de 2024
+|-
+! colspan="4" |Desenvolvimento Agrário e Agricultura Familiar
+|-
+|Secretaria-Executiva do Ministério do Desenvolvimento Agrário e Agricultura Familiar
+|Fernanda Machiaveli
+|
+|12 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Agricultura Familiar e Agroecologia
+|Patrícia Lima
+|[[Partido dos Trabalhadores|PT]]
+|5 de abril de 2023
+|-
+|Vanderley Ziger
+|
+|13 de maio de 2024
+|-
+|Secretaria de Territórios e Sistemas Produtivos Quilombolas e Tradicionais
+|[[Edmilton Cerqueira]]
+|[[Partido dos Trabalhadores|PT]]
+|26 de janeiro de 2023
+|-
+|Secretaria de Governança Fundiária, Desenvolvimento Territorial e Socioambiental
+|Moisés Savian
+|
+|30 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Abastecimento, Cooperativismo e Soberania Alimentar
+|Milton José Fornazieri
+|
+|14 de março de 2023
+|-
+|Ana Terra Reis
+|
+|7 de junho de 2024
+|-
+|[[Instituto Nacional de Colonização e Reforma Agrária|Incra]]
+|César Aldrighi
+|
+|23 de março de 2023
+|-
+|[[Companhia Nacional de Abastecimento|CONAB]]
+|[[Edegar Pretto]]
+|[[Partido dos Trabalhadores|PT]]
+|21 de março de 2023
+|-
+|[[CEAGESP]]
+|Jamil Yatim
+|
+|10 de março de 2023
+|-
+! colspan="4" |Desenvolvimento e Assistência Social, Família e Combate à Fome
+|-
+|Secretaria-Executiva do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome
+|[[Osmar Júnior]]
+|[[Partido Comunista do Brasil|PCdoB]]
+|2 de janeiro de 2023
+|-
+|Secretaria Extraordinária de Combate à Pobreza e à Fome
+|Valéria Burity
+|
+|7 de fevereiro de 2023
+|-
+|Secretaria Nacional de Assistência Social
+|[[André Quintão]]
+|[[Partido dos Trabalhadores|PT]]
+|20 de janeiro de 2023
+|-
+|Secretaria Nacional de Cuidados e Família
+|Laís Abramo
+|
+|23 de janeiro de 2023
+|-
+|Secretaria Nacional de Benefícios Assistenciais
+|
+|
+|
+|-
+|Secretaria Nacional de Segurança Alimentar e Nutricional
+|Lilian Rahal
+|
+|23 de janeiro de 2023
+|-
+|Secretaria Nacional de Inclusão Socioeconômica
+|Luiz Carlos Everton
+|
+|1 de março de 2023
+|-
+|Secretaria Nacional de Renda e Cidadania
+|[[Eliane Aquino]]
+|[[Partido dos Trabalhadores|PT]]
+|23 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Avaliação, Gestão de Informação e Cadastro Único
+|Letícia Bartholo
+|
+|23 de janeiro de 2023
+|-
+|Rafael Guerreiro Osório
+|
+|28 de março de 2025
+|-
+! colspan="4" |Desenvolvimento, Indústria, Comércio e Serviços
+|-
+|Secretaria-Executiva do Ministério do Desenvolvimento, Indústria, Comércio e Serviços
+|[[Márcio Fernando Elias Rosa|Márcio Elias Rosa]]
+|
+|13 de janeiro de 2023
+|-
+|Secretaria de Desenvolvimento Industrial, Inovação, Comércio e Serviços
+|Uallace Moreira
+|
+|7 de fevereiro de 2023
+|-
+|Secretaria de Comércio Exterior
+|Tatiana Prazeres
+|
+|18 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Economia Verde, Descarbonização e Bioindústria
+|[[Rodrigo Rollemberg]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|28 de fevereiro de 2023
+|-
+|Julia Cortez da Cunha Cruz
+|
+|1º de julho de 2025
+|-
+|Secretaria de Micro e Pequena Empresa e Empreendedorismo
+|[[Milton Coelho]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|2 de fevereiro de 2023
+|-
+|Secretaria de Competitividade e Política Regulatória
+|Andrea Macera
+|
+|24 de janeiro de 2023
+|-
+|[[Banco Nacional de Desenvolvimento Econômico e Social|BNDES]]
+|[[Aloizio Mercadante]]
+|[[Partido dos Trabalhadores|PT]]
+|6 de fevereiro de 2023
+|-
+|[[Instituto Nacional da Propriedade Industrial (Brasil)|INPI]]
+|Júlio César Moreira
+|
+|20 de julho de 2023
+|-
+|[[Instituto Nacional de Metrologia, Qualidade e Tecnologia|INMETRO]]
+|Márcio André Brito
+|
+|7 de março de 2023
+|-
+|[[Agência Brasileira de Promoção de Exportações e Investimentos|APEX]]
+|[[Jorge Viana]]
+|[[Partido dos Trabalhadores|PT]]
+|10 de janeiro de 2023
+|-
+|[[Serviço Brasileiro de Apoio às Micro e Pequenas Empresas|SEBRAE]]
+|[[Décio Lima]]
+|[[Partido dos Trabalhadores|PT]]
+|10 de abril de 2023
+|-
+|[[Superintendência da Zona Franca de Manaus|SUFRAMA]]
+|[[Bosco Saraiva]]
+|[[Solidariedade (partido político)|Solidariedade]]
+|25 de abril de 2023
+|-
+|[[Agência Brasileira de Desenvolvimento Industrial|ABDI]]
+|[[Ricardo Cappelli]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|2 de fevereiro de 2024
+|-
+! colspan="4" |Direitos Humanos e Cidadania
+|-
+| rowspan="2" |Secretaria-Executiva do Ministério dos Direitos Humanos e Cidadania
+|Rita Cristina Oliveira
+|
+|1 de janeiro de 2023
+|-
+|Janine Mello
+|
+|26 de setembro de 2024
+|-
+| rowspan="3" |Secretaria Nacional de Promoção e Defesa dos Direitos Humanos
+|Isadora Brandão
+|
+|4 de janeiro de 2023
+|-
+|Bruno Renato Teixeira
+|
+|11 de dezembro de 2023
+|-
+|Élida de Oliveira Lauris dos Santos
+|
+|31 de julho de 2025
+|-
+|Secretaria Nacional de Promoção e Defesa dos Direitos das Pessoas LGBTQIA
+|[[Symmy Larrat]]
+|[[Partido dos Trabalhadores|PT]]
+|23 de janeiro de 2023
+|-
+|Secretaria Nacional dos Direitos da Pessoa com Deficiência
+|Anna Paula Feminella
+|[[Partido dos Trabalhadores|PT]]
+|9 de janeiro de 2023
+|-
+| rowspan="3" |Secretaria Nacional dos Direitos da Criança e do Adolescente
+|Ariel de Castro Alves
+|
+|19 de janeiro de 2023
+|-
+|Cláudio Augusto Vieira da Silva
+|
+|18 de maio de 2023
+|-
+|Maria do Pilar Lacerda
+|
+|11 de novembro de 2024
+|-
+|Secretaria Nacional dos Direitos da Pessoa Idosa
+|Alexandre da Silva
+|
+|23 de janeiro de 2023
+|-
+! colspan="4" |Educação
+|-
+| rowspan="2" |Secretaria-Executiva do Ministério da Educação
+|[[Izolda Cela]]
+|
+|19 de janeiro de 2023
+|-
+|Leonardo Osvaldo Barchini Rosa
+|
+|30 de julho de 2024
+|-
+|Secretaria Nacional de Educação Continuada, Alfabetização de Jovens e Adultos, Diversidade e Inclusão
+|Zara Figueiredo
+|
+|23 de janeiro de 2023
+|-
+|Secretaria de Educação Básica
+|Katia Schweickardt
+|
+|23 de janeiro de 2023
+|-
+| rowspan="3" |Secretaria de Educação Superior
+|[[Denise Pires de Carvalho|Denise Carvalho]]
+|
+|23 de janeiro de 2023
+|-
+|Alexandre Brasil Fonseca
+|
+|15 de fevereiro de 2024
+|-
+|Marcus David
+|
+|21 de fevereiro de 2025
+|-
+| rowspan="2" |Secretaria de Educação Profissional e Tecnológica
+|Getúlio Marques
+|
+|23 de janeiro de 2023
+|-
+|Marcelo Bregagnoli
+|
+|26 e abril de 2024
+|-
+| rowspan="2" |Secretaria de Gestão da Informação, Inovação e Avaliação de Políticas Educacionais
+|[[Janaína Farias|Janaina Farias]]
+|[[Partido dos Trabalhadores|PT]]
+|22 de setembro de 2023
+|-
+|Evânio Antônio de Araújo Júnior
+|
+|29 de maio de 2024
+|-
+| rowspan="2" |Secretaria de Regulação e Supervisão da Educação Superior
+|Helena Sampaio
+|
+|2 de janeiro de 2023
+|-
+|Marta Abramo
+|
+|14 de fevereiro de 2024
+|-
+| rowspan="2" |Secretaria de Articulação Intersetorial e com os Sistemas de Ensino
+|Maurício Holanda Maia
+|
+|23 de janeiro de 2023
+|-
+|Gregório Durlo Grisa
+|
+|18 de junho de 2025
+|-
+|[[Fundo Nacional de Desenvolvimento da Educação]] (FNDE)
+|Fernanda Pacobahyba
+|
+|2 de janeiro de 2023
+|-
+|[[Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira]] (Inep)
+|Manuel Palácios
+|
+|6 de janeiro de 2023
+|-
+| rowspan="2" |[[Coordenação de Aperfeiçoamento de Pessoal de Nível Superior]] (Capes)
+|[[Mercedes Bustamante]]
+|
+|6 de janeiro de 2023
+|-
+|[[Denise Pires de Carvalho|Denise Carvalho]]
+|
+|15 de fevereiro de 2024
+|-
+|[[Conselho Nacional de Educação (Brasil)|CNE]]
+|Luiz Curi
+|
+|11 de novembro de 2022
+|-
+|[[Fundação Joaquim Nabuco|Fundaj]]
+|Márcia Ângela
+|
+|3 de março de 2023
+|-
+|[[Empresa Brasileira de Serviços Hospitalares|EBSERH]]
+|[[Arthur Chioro]]
+|[[Partido dos Trabalhadores|PT]]
+|28 de fevereiro de 2023
+|-
+|[[Instituto Benjamin Constant|IBC]]
+|Mauro Marcos
+|
+|23 de janeiro de 2023
+|-
+|[[Colégio Pedro II|CPII]]
+|Ana Paula Giraux Leitão
+|
+|4 de novembro de 2022
+|-
+! colspan="4" |Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte
+|-
+| rowspan="2" |Secretaria-Executiva do Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte
+|Renato Soares
+|
+|23 de novembro de 2023
+|-
+|[[Tadeu Alencar]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|12 de março de 2024
+|-
+|Secretaria Nacional de Microempresa e Empresa de Pequeno Porte
+|Mauricio Pinto Pereira Juvenal
+|
+|21 de dezembro de 2023
+|-
+|Secretaria Nacional do Artesanato e do Microempreendedor Individual
+|[[Milton Coelho]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|7 de dezembro de 2023
+|-
+! colspan="4" |Esporte
+|-
+| rowspan="3" |Secretaria-Executiva do Ministério dos Esportes
+|Juliana Picoli Agatte
+|
+|24 de janeiro de 2023
+|-
+|[[Antonio Paulo Vogel]]
+|
+|6 de novembro de 2023
+|-
+|Diego Galdino
+|
+|8 de abril de 2024
+|-
+| rowspan="2" |Secretaria Nacional de Esporte Amador, Educação, Lazer e Inclusão Social
+|Thiago Milhim
+|[[Podemos (Brasil)|PODE]]
+|23 de março de 2023
+|-
+|Paulo Henrique Perna Cordeiro
+|
+|19 de outubro de 2023
+|-
+| rowspan="2" |Secretaria Nacional de Excelência Esportiva
+|[[Marta Sobral]]
+|[[Partido dos Trabalhadores|PT]]
+|25 de janeiro de 2023
+|-
+|[[Iziane|Iziane Castro Marques]]
+|
+|19 de dezembro de 2023
+|-
+|Secretaria Nacional de Paradesporto
+|Fábio Augusto Lima de Araújo
+|
+|6 de abril de 2023
+|-
+| rowspan="3" |Secretaria Nacional de Futebol e Defesa dos Direitos do Torcedor
+|José Luiz Ferrarezi
+|[[Partido dos Trabalhadores|PT]]
+|4 de janeiro de 2023
+|-
+|[[Athirson]]
+|
+|8 de janeiro de 2024
+|-
+|Patrick Corrêa
+|
+|9 de julho de 2025
+|-
+|Secretaria Nacional de Apostas Esportivas e de Desenvolvimento Econômico do Esporte
+|Giovanni Rocco
+|
+|30 de agosto de 2024
+|-
+! colspan="4" |Fazenda
+|-
+| rowspan="2" |Secretaria-Executiva do Ministério da Fazenda
+|[[Gabriel Galípolo]]
+|
+|1 de janeiro de 2023
+|-
+|Dario Durigan
+|
+|19 de junho de 2023
+|-
+|Secretaria Extraordinária da Reforma Tributária
+|[[Bernard Appy]]
+|
+|23 de janeiro de 2023
+|-
+|[[Secretaria da Receita Federal|Secretaria Especial da Receita Federal]]
+|Robinson Barreirinhas
+|
+|1 de janeiro de 2023
+|-
+|[[Secretaria do Tesouro Nacional|Secretário do Tesouro Nacional]]
+|[[Rogério Ceron|Rogerio Ceron]]
+|
+|1 de janeiro de 2023
+|-
+|[[Secretaria de Política Econômica]]
+|[[Guilherme Mello]]
+|[[Partido dos Trabalhadores|PT]]
+|12 de janeiro de 2023
+|-
+|Secretaria da Reformas Econômicas
+|Marcos Pinto
+|
+|24 de janeiro de 2023
+|-
+|Secretaria de Prêmios e Apostas
+|Regis Dudena
+|
+|19 de abril de 2024
+|-
+|Secretaria de Assuntos Internacionais
+|Tatiana Rosito
+|
+|13 de janeiro de 2023
+|-
+| rowspan="2" |[[Caixa Econômica Federal]]
+|[[Maria Rita Serrano|Rita Serrano]]
+|
+|12 de janeiro de 2023
+|-
+|Carlos Vieira
+|
+|9 de novembro de 2023
+|-
+|[[Banco do Brasil]]
+|[[Tarciana Medeiros]]
+|
+|17 de janeiro de 2023
+|-
+|[[Banco da Amazônia]]
+|Luiz Lessa
+|
+|14 de junho de 2023
+|-
+|[[Banco do Nordeste]]
+|[[Paulo Câmara]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|29 de março de 2023
+|-
+|[[Casa da Moeda do Brasil]]
+|Sérgio Perini
+|
+|10 de abril de 2023
+|-
+|[[Superintendência de Seguros Privados|SUSEP]]
+|Alessandro Octaviani
+|
+|6 de abril de 2023
+|-
+|[[Serviço Federal de Processamento de Dados|SERPRO]]
+|Alexandre Gonçalves de Amorim
+|
+|27 de fevereiro de 2023
+|-
+|[[Empresa Gestora de Ativos|EMGEA]]
+|[[Fernando Pimentel]]
+|[[Partido dos Trabalhadores|PT]]
+|3 de maio de 2023
+|-
+! colspan="4" |Gestão e da Inovação em Serviços Públicos
+|-
+|Secretaria-Executiva do Ministério de Gestão e da Inovação em Serviços Públicos
+|Cristina Mori
+|
+|1.º de janeiro de 2023
+|-
+|Secretaria Extraordinária para a Transformação do Estado
+|Francisco Gaetani
+|
+|23 de janeiro de 2023
+|-
+|Secretaria de Gestão e Inovação
+|Roberto Pojo
+|
+|9 de janeiro de 2023
+|-
+|Secretaria de Gestão de Pessoas e Relações de Trabalho
+|Sérgio Mendonça
+|
+|31 de janeiro de 2023
+|-
+|Secretaria de Gestão de Pessoas
+|José Celso Cardoso Jr.
+|
+|25 de maio de 2023
+|-
+|Secretaria de Serviços Compartilhados
+|Cilair Abreu
+|
+|2 de janeiro de 2023
+|-
+|Secretaria de Relações de Trabalho
+|José Lopez Feijóo
+|
+|25 de maio de 2023
+|-
+|Secretaria de Coordenação e Governança das Empresas Estatais
+|Elisa Vieira
+|
+|19 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria do Patrimônio da União
+|Lucio Geraldo de Andrade
+|
+|27 de fevereiro de 2023
+|-
+|Carolina Stuchi
+|
+|7 de fevereiro de 2025
+|-
+|Secretaria de Governo Digital
+|Rogerio Mascarenhas
+|
+|23 de janeiro de 2023
+|-
+|[[Arquivo Nacional (Brasil)|Arquivo Nacional]]
+|Ana Flávia Magalhães Pinto
+|
+|14 de fevereiro de 2023
+|-
+|[[Dataprev|DATAPREV]]
+|Rodrigo Assumpção
+|
+|3 de abril de 2023
+|-
+! colspan="4" |Igualdade Racial
+|-
+| rowspan="2" |Secretaria-Executiva do Ministério da Igualdade Racial
+|Roberta Eugênio
+|[[Partido Socialismo e Liberdade|PSOL]]
+|1.º de janeiro de 2023
+|-
+|Rachel Barros
+|
+|17 de julho de 2025
+|-
+| rowspan="3" |Secretaria de Gestão do Sistema Nacional de Promoção da Igualdade Racial
+|Iêda Leal
+|
+|7 de fevereiro de 2023
+|-
+|Yuri Silva
+|
+|24 de maio de 2024
+|-
+|Clédisson dos Santos
+|
+|22 de outubro de 2024
+|-
+| rowspan="2" |Secretaria de Políticas de Ações Afirmativas e Combate e Superação do Racismo
+|Márcia Lima
+|
+|27 de janeiro de 2023
+|-
+|Tiago Santana
+|[[Partido dos Trabalhadores|PT]]
+|22 de abril de 2025
+|-
+|Secretaria de Políticas para Quilombolas, Povos e Comunidades Tradicionais de Matriz Africana, Povos de Terreiros e Ciganos
+|Ronaldo dos Santos
+|
+|8 de fevereiro de 2023
+|-
+! colspan="4" |Integração e do Desenvolvimento Regional
+|-
+|Secretaria-Executiva do Ministério da Integração e do Desenvolvimento Regional
+|Valder Ribeiro de Moura
+|
+|20 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria Nacional de Políticas de Desenvolvimento Regional e Territorial 
+|Adriana Melo
+|
+|27 de janeiro de 2023
+|-
+|Daniel Fortunato
+|
+|7 de março de 2025
+|-
+|Secretaria Nacional de Proteção e Defesa Civil
+|Wolnei Wolff Barreiros
+|
+|1.º de janeiro de 2023
+|-
+|Secretaria Nacional de Segurança Hídrica
+|Giuseppe Serra Seca Vieira
+|
+|28 de fevereiro de 2023
+|-
+|Secretaria Nacional de Fundos e Instrumentos Financeiros
+|Eduardo Tavares
+|
+|26 de janeiro de 2023
+|-
+|[[Departamento Nacional de Obras Contra as Secas|DNOCS]]
+|
+|
+|
+|-
+|[[Superintendência do Desenvolvimento do Nordeste|SUDENE]]
+|[[Danilo Cabral]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|10 de julho de 2023
+|-
+| rowspan="2" |[[Superintendência de Desenvolvimento do Centro-Oeste|SUDECO]]
+|[[Rose Modesto]]
+|
+|17 de maio de 2023
+|-
+|Luciana Barros
+|
+|24 de junho de 2024
+|-
+|[[Superintendência do Desenvolvimento da Amazônia|SUDAM]]
+|[[Paulo Rocha (político)|Paulo Rocha]]
+|[[Partido dos Trabalhadores|PT]]
+|5 de junho de 2023
+|-
+! colspan="4" |Justiça e Segurança Pública
+|-
+| rowspan="2" |Secretaria-Executiva do Ministério da Justiça e Segurança Pública
+|[[Ricardo Cappelli]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|1.º de janeiro de 2023
+|-
+|Manoel Carlos de Almeida Neto
+|
+|31 de janeiro de 2024
+|-
+| rowspan="2" |Secretária Nacional de Justiça
+|[[Augusto de Arruda Botelho]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|23 de janeiro de 2023
+|-
+|Jean Keiji Uema
+|[[Partido dos Trabalhadores|PT]]
+|8 de fevereiro de 2024
+|-
+| rowspan="2" |[[Secretaria Nacional de Segurança Pública|Secretário Nacional de Segurança Pública]]
+|[[Tadeu Alencar]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|23 de janeiro de 2023
+|-
+|Mario Sarrubbo 
+|
+|4 de março de 2024
+|-
+| rowspan="2" |[[Departamento Penitenciário Nacional|Secretário Nacional de Políticas Penais]]
+|Rafael Velasco
+|
+|23 de janeiro de 2023
+|-
+|André de Albuquerque Garcia 
+|
+|1.º de fevereiro de 2024
+|-
+|Secretaria Nacional de Políticas sobre Drogas
+|Marta Rodriguez
+|
+|9 de janeiro de 2023
+|-
+| rowspan="2" |Secretária Nacional do Consumidor
+|[[Wadih Damous]]
+|[[Partido dos Trabalhadores|PT]]
+|9 de janeiro de 2023
+|-
+|Paulo Henrique Pereira
+|
+|1º de setembro de 2025
+|-
+| rowspan="2" |Secretaria Nacional de Assuntos Legislativos
+|[[Elias Vaz]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|31 de janeiro de 2023
+|-
+|[[Marivaldo de Castro Pereira|Marivaldo Pereira]]
+|PT
+|31 de julho de 2024
+|-
+| rowspan="2" |Secretária de Acesso à Justiça
+|[[Marivaldo de Castro Pereira|Marivaldo Pereira]]
+|PT
+|23 de janeiro de 2023
+|-
+|Sheila de Carvalho
+|
+|16 de fevereiro de 2024
+|-
+| rowspan="2" |Secretaria de Direitos Digitais
+|[[Estela Aranha]]
+|
+|24 de novembro de 2023
+|-
+|Lílian Manoela Monteiro Cintra de Melo
+|
+|6 de março de 2024
+|-
+|[[Polícia Federal do Brasil|Polícia Federal]]
+|Andrei Rodrigues
+|
+|10 de janeiro de 2023
+|-
+|[[Polícia Rodoviária Federal]]
+|Antônio Fernando Oliveira
+|
+|8 de fevereiro de 2023
+|-
+|[[Pronasci|PRONASCI]]
+|Tamires Sampaio
+|[[Partido dos Trabalhadores|PT]]
+|2 de janeiro de 2023
+|-
+|[[Conselho Administrativo de Defesa Econômica|CADE]]
+|Gustavo Augusto 
+|
+|14 de julho de 2025
+|-
+|[[CONARE]]
+|Sheila de Carvalho
+|
+|2 de janeiro de 2023
+|-
+! colspan="4" |Meio Ambiente e Mudança do Clima
+|-
+|Secretaria-Executiva do Ministério de Meio Ambiente e Mudança do Clima
+|[[João Paulo Capobianco]]
+|
+|13 de janeiro de 2023
+|-
+|Secretaria Extraordinária de Controle do Desmatamento e Ordenamento Ambiental Territorial
+|André Lima
+|
+|7 de março de 2023
+|-
+|Secretaria Nacional de Meio Ambiente Urbano e Qualidade Ambiental
+|[[Adalberto Maluf]]
+|[[Partido Verde (Brasil)|PV]]
+|20 de março de 2023
+|-
+| rowspan="2" |Secretaria Nacional de Mudança do Clima
+|[[Ana Toni]]
+|
+|21 de março de 2023
+|-
+|Aloisio Lopes Pereira de Melo
+|
+|7 de maio de 2025
+|-
+|Secretaria Nacional de Povos e Comunidades Tradicionais e Desenvolvimento Rural Sustentável
+|Edel Nazaré Santiago de Moraes
+|
+|30 de janeiro de 2023
+|-
+|Secretaria Nacional de Biodiversidade, Florestas e Direitos Animais
+|Rita Mesquita
+|
+|20 de março de 2023
+|-
+|Secretaria Nacional de Bioeconomia
+|Carina Mendonça Pimenta
+|
+|1.º de março de 2023
+|-
+|[[Serviço Florestal Brasileiro]]
+|[[Garo Batmanian]]
+|
+|21 de março de 2023
+|-
+|[[Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis|IBAMA]]
+|[[Rodrigo Agostinho]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|28 de fevereiro de 2023
+|-
+|[[Instituto Chico Mendes de Conservação da Biodiversidade|ICMBio]]
+|Mauro Pires
+|
+|26 de maio de 2023
+|-
+|[[Agência Nacional de Águas e Saneamento Básico|ANA]]
+|
+|
+|
+|-
+|[[Jardim Botânico do Rio de Janeiro|IPJBRJ]]
+|Eliezer de Sousa Nunes
+|
+|3 de fevereiro de 2023
+|-
+! colspan="4" |Minas e Energia
+|-
+| rowspan="2" |Secretaria-Executiva do Ministério de Minas e Energia
+|Efrain Cruz
+|
+|17 de março de 2023
+|-
+|Arthur Cerqueira
+|
+|10 de janeiro de 2024
+|-
+| rowspan="2" |Secretaria Nacional de Geologia, Mineração e Transformação Mineral
+|Vitor Saback
+|
+|3 de abril de 2023
+|-
+|Ana Paula Bittencourt
+|
+|17 de junho de 2025
+|-
+| rowspan="2" |Secretaria Nacional de Energia Elétrica
+|Gentil Nogueira
+|
+|9 de fevereiro de 2023
+|-
+|João Daniel Cascalho
+|
+|1º de setembro de 2025
+|-
+| rowspan="2" |Secretaria Nacional de Transição Energética e Planejamento
+|Thiago Barral
+|
+|8 de fevereiro de 2023
+|-
+|Gustavo Ataíde
+|
+|6 de junho de 2025
+|-
+| rowspan="2" |Secretaria Nacional de Petróleo, Gás Natural e Biocombustíveis
+|Pietro Mendes
+|
+|8 de fevereiro de 2023
+|-
+|Renato Dutra
+|
+|2 de setembro de 2025
+|-
+| rowspan="2" |[[Petrobras]]
+|[[Jean Paul Prates]]
+|[[Partido dos Trabalhadores|PT]]
+|26 de janeiro de 2023
+|-
+|[[Magda Chambriard]]
+|
+|24 de maio de 2024
+|-
+|[[Usina Hidrelétrica de Itaipu|Itaipu]]
+|[[Enio Verri]]
+|[[Partido dos Trabalhadores|PT]]
+|16 de março de 2023
+|-
+|[[Agência Nacional de Energia Elétrica|ANEEL]]
+|
+|
+|
+|-
+|[[Agência Nacional do Petróleo, Gás Natural e Biocombustíveis|ANP]]
+|Luiz Henrique Bispo
+|
+|22 de dezembro de 2023
+|-
+|[[Agência Nacional de Mineração|ANM]]
+|Caio Mário Trivellato
+|
+|29 de dezembro de 2023
+|-
+|[[Nuclebrás Equipamentos Pesados|Nuclep]]
+|
+|
+|
+|-
+|[[Empresa Brasileira de Participações em Energia Nuclear e Binacional|ENBPar]]
+|Luís Fernando Paroli
+|
+|11 de julho de 2023
+|-
+|[[Empresa de Pesquisa Energética|EPE]]
+|Thiago Prado
+|
+|29 de setembro de 2023
+|-
+|[[Companhia de Pesquisa de Recursos Minerais|CPRM]]
+|[[Inácio Melo]]
+|[[Partido da Social Democracia Brasileira|PSDB]]
+|3 de agosto de 2023
+|-
+! colspan="4" |Mulheres
+|-
+| rowspan="2" |Secretaria-Executiva do Ministério das Mulheres
+|[[Maria Helena Guarezi]]
+|[[Partido dos Trabalhadores|PT]]
+|1º de janeiro de 2023
+|-
+|[[Eutália Barbosa Rodrigues Naves]]
+|[[Partido dos Trabalhadores|PT]]
+|1º de julho de 2025
+|-
+| rowspan="2" |Secretaria Nacional de Enfrentamento à Violência Contra Mulheres
+|Denise Motta Dau
+|
+|25 de janeiro de 2023
+|-
+|[[Estela Bezerra]]
+|[[Partido dos Trabalhadores|PT]]
+|5 de junho de 2025
+|-
+| rowspan="3" |Secretaria Nacional de Articulação Institucional, Ações Temáticas e Participação Política
+|[[Carmen Foro]]
+|[[Partido dos Trabalhadores|PT]]
+|25 de janeiro de 2023
+|-
+|[[Fátima Cleide]]
+|[[Partido dos Trabalhadores|PT]]
+|19 de setembro de 2024
+|-
+|Sandra Kennedy 
+|
+|18 de junho de 2025
+|-
+|Secretaria Nacional de Autonomia Econômica e Política de Cuidados
+|[[Rosane Silva]]
+|[[Partido dos Trabalhadores|PT]]
+|23 de fevereiro de 2023
+|-
+! colspan="4" |Pesca e Aquicultura
+|-
+| rowspan="3" |Secretaria-Executiva do Ministério de Pesca e Aquicultura
+|Carlos Mello
+|
+|24 de janeiro de 2023
+|-
+|Rivetla Edipo Araujo Cruz
+|
+|22 de julho de 2024
+|-
+|Lázaro Medeiros Viana da Costa
+|
+|
+|-
+|Secretaria Nacional de Pesca Artesanal
+|Cristiano Ramalho
+|
+|6 de janeiro de 2023
+|-
+|Secretaria Nacional de Pesca Industrial
+|[[Expedito Netto]]
+|[[Partido Social Democrático (2011)|PSD]]
+|16 de ,março de 2023
+|-
+| rowspan="2" |Secretaria Nacional de Aquicultura
+|[[Tereza Nelma]]
+|[[Partido Social Democrático (2011)|PSD]]
+|1.º de março de 2023
+|-
+|Fernanda Gomes de Paula
+|
+|25 de abril de 2025
+|-
+| rowspan="3" |Secretaria Nacional de Registro, Monitoramento e Pesquisa
+|Flavia Lucena Fredou
+|
+|3 de fevereiro de 2023
+|-
+|Luís Gustavo Cardoso
+|
+|8 de abril de 2024
+|-
+|Carolina Rodrigues da Costa Doria
+|
+|24 de abril de 2025
+|-
+! colspan="4" |Planejamento e Orçamento
+|-
+|Secretaria-Executiva do Ministério do Planejamento e Orçamento
+|Gustavo José de Guimarães e Souza
+|
+|24 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria Nacional de Planejamento
+|[[Leany Lemos]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|31 de janeiro de 2023
+|-
+|Virgínia de Ângelis Oliveira de Paula
+|
+|18 de abril de 2024
+|-
+| rowspan="2" |Secretaria de Orçamento Federal
+|Paulo Roberto Simão Bijos
+|
+|24 de janeiro de 2023
+|-
+|Clayton Luiz Montes
+|
+|21 de janeiro de 2025
+|-
+| rowspan="2" |Secretaria de Monitoramento e Avaliação de Políticas Públicas e Assuntos Econômicos
+|Sergio Pinheiro Firpo
+|
+|14 de fevereiro de 2023
+|-
+|Wesley Matheus de Oliveira
+|
+|14 de julho de 2025
+|-
+| rowspan="2" |Secretaria de Assuntos Internacionais e Desenvolvimento
+|Renata Vargas Amaral
+|
+|24 de janeiro de 2023
+|-
+|Viviane Vecchi Mendes Muller
+|
+|14 de julho de 2025
+|-
+| rowspan="2" |Secretaria de Articulação Institucional
+|José Antonio Silva Parente
+|
+|26 de janeiro de 2023
+|-
+|João Villaverde
+|
+|2 de outubro de 2023
+|-
+|[[Instituto de Pesquisa Econômica Aplicada]] (Ipea)
+|Luciana Servo
+|
+|15 de fevereiro de 2023
+|-
+|[[Instituto Brasileiro de Geografia e Estatística]] (IBGE)
+|[[Marcio Pochmann]]
+|[[Partido dos Trabalhadores|PT]]
+|18 de agosto de 2023
+|-
+! colspan="4" |Previdência Social
+|-
+| rowspan="2" |Secretaria-Executiva do Ministério da Previdência Social
+|[[Wolney Queiroz]]
+|[[Partido Democrático Trabalhista|PDT]]
+|8 de fevereiro de 2023
+|-
+|Adroaldo da Cunha Portal
+|
+|21 de maio de 2025
+|-
+| rowspan="2" |Secretaria de Regime Geral da Previdência Social
+|Adroaldo da Cunha Portal
+|
+|8 de fevereiro de 2023
+|-
+|Benedito Brunca
+|
+|14 de julho de 2025
+|-
+|Secretaria de Regime Próprio e Complementar
+|[[Paulo Roberto dos Santos Pinto]]
+|[[Mobilização Nacional|MOBILIZA]]
+|25 de janeiro de 2023
+|-
+| rowspan="2" |[[Instituto Nacional do Seguro Social]] (INSS)
+|[[Alessandro Stefanutto]]
+|
+|11 de julho de 2023
+|-
+|[[Gilberto Waller Júnior]]
+|
+|1º de maio de 2025
+|-
+|[[Superintendência Nacional de Previdência Complementar|PREVIC]]
+|Ricardo Pena
+|
+|17 de fevereiro de 2023
+|-
+! colspan="4" |Portos e Aeroportos
+|-
+| rowspan="3" |Secretaria-Executiva do Ministério de Portos e Aeroportos
+|Roberto Gusmão
+|
+|17 de janeiro de 2023
+|-
+|Mariana Pescatori
+|
+|29 de novembro de 2023
+|-
+|Tomé Franca
+|
+|11 de agosto de 2025
+|-
+| rowspan="3" |[[Secretaria Nacional de Portos e Transportes Aquaviários (Brasil)|Secretaria Nacional de Portos]]
+|Fabrizio Pierdomenico
+|
+|2 de março de 2023
+|-
+|Mariana Pescatori
+|
+|28 de setembro de 2023
+|-
+|Alex Ávila
+|
+|6 de dezembro de 2023
+|-
+| rowspan="3" |[[Secretaria Nacional de Aviação Civil (Brasil)|Secretaria Nacional de Aviação Civil]]
+|Juliano Noman
+|
+|3 de abril de 2023
+|-
+|Tomé Franca
+|
+|9 de maio de 2024
+|-
+|Daniel Ramos Longo
+|
+|11 de agosto de 2025
+|-
+|Secretaria Nacional de Hidrovias e Navegação
+|Dino Antunes Dias Batista
+|
+|29 de abril de 2024
+|-
+|[[Infraero]]
+|Rogério Amado Barzellay
+|
+|2 de fevereiro de 2023
+|-
+|[[Agência Nacional de Aviação Civil]] (Anac)
+|Tiago Faierstein
+|
+|29 de agosto de 2025
+|-
+|[[Autoridade Portuária de Santos]]
+|Anderson Pomini
+|
+|20 de abril de 2023
+|-
+|[[PortosRio]]
+|Alvaro Luiz Savio
+|
+|18 de abril de 2023
+|-
+! colspan="4" |Povos Indígenas
+|-
+|Secretaria-Executiva do Ministério dos Povos Indígenas
+|[[Eloy Terena]]
+|
+|17 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria Nacional de Articulação e Promoção de Direitos Indígenas
+|[[Juma Xipaia]]
+|[[Rede Sustentabilidade|REDE]]
+|7 de fevereiro de 2023
+|-
+|[[Giovana Mandulao|Giovana Mandulão]]
+|
+|13 de maio de 2025
+|-
+| rowspan="2" |Secretaria Nacional de Direitos Territoriais Indígenas
+|[[Kerexu Yxapyry]]
+|PSOL
+|7 de fevereiro de 2023
+|-
+|Marcos Kaingang
+|
+|27 de fevereiro de 2024
+|-
+|Secretaria Nacional de Gestão Ambiental e Territorial Indígena
+|[[Ceiça Pitaguary]]
+|
+|12 de fevereiro de 2023
+|-
+|[[Fundação Nacional dos Povos Indígenas]] (Funai)
+|[[Joênia Wapichana]]
+|[[Rede Sustentabilidade|REDE]]
+|3 de fevereiro de 2023
+|-
+! colspan="4" |Relações Exteriores
+|-
+|Secretaria-Geral do Ministério das Relações Exteriores
+|[[Maria Laura da Rocha]]
+|
+|1.º de janeiro de 2023
+|-
+|Secretaria de América Latina e Caribe
+|[[Gisela Padovan]]
+|
+|14 de fevereiro de 2023
+|-
+| rowspan="2" |Secretaria de Europa e América do Norte
+|Maria Luisa Escorel de Moraes
+|
+|6 de abril de 2023
+|-
+|Roberto Abdalla
+|
+|22 de agosto de 2025
+|-
+|Secretaria de África e de Oriente Médio
+|Carlos Sérgio Sobral Duarte
+|
+|30 de março de 2023
+|-
+| rowspan="2" |Secretaria de Ásia e Pacífico
+|Eduardo Saboia
+|
+|2 de janeiro de 2023
+|-
+|[[Susan Kleebank]]
+|
+|5 de junho de 2025
+|-
+|Secretaria de Clima, Energia e Meio Ambiente
+|André Aranha Corrêa do Lago
+|
+|24 de março de 2023
+|-
+|Secretaria de Promoção Comercial, Ciência, Tecnologia, Inovação e Cultura
+|Laudemar Aguiar
+|
+|2 de janeiro de 2023
+|-
+|Secretaria de Assuntos Multilaterais Políticos
+|Carlos Márcio Bicalho Cozendey
+|
+|27 de fevereiro de 2023
+|-
+| rowspan="2" |Secretaria de Assuntos Econômicos e Financeiros
+|[[Mauricio Lyrio]]
+|
+|14 de abril de 2023
+|-
+|Philip Fox-Drummond Gough
+|
+|22 de maio de 2025
+|-
+| rowspan="2" |Secretaria de Comunidades Brasileiras e Assuntos Consulares e Jurídicos
+|Leonardo Luis Gorgulho Nogueira Fernandes
+|
+|1.º de janeiro de 2023
+|-
+|Márcia Loureiro
+|
+|25 de julho de 2024
+|-
+| rowspan="2" |Secretaria de Gestão Administrativa
+|Fátima Ishitani
+|
+|1.º de janeiro de 2023
+|-
+|Denis Fontes de Souza Pinto
+|
+|30 de junho de 2023
+|-
+! colspan="4" |Saúde
+|-
+| rowspan="2" |Secretaria-Executiva do Ministério da Saúde
+|Swedenberger Barbosa
+|
+|1.º de janeiro de 2023
+|-
+|Adriano Massuda
+|
+|11 de março de 2025
+|-
+| rowspan="2" |Secretaria de Atenção Primária à Saúde
+|Felipe Proenço
+|
+|21 de fevereiro de 2024
+|-
+|Ana Luiza Ferreira Rodrigues Caldas
+|
+|17 de março de 2025
+|-
+| rowspan="3" |Secretaria de Atenção Especializada à Saúde
+|Helvécio Magalhães 
+|
+|13 de janeiro de 2023
+|-
+|Adriano Massuda
+|
+|25 de março de 2024
+|-
+|Mozart Sales
+|
+|11 de março de 2025
+|-
+| rowspan="2" |[[Secretaria de Vigilância em Saúde e Ambiente]]
+|[[Ethel Maciel]]
+|
+|9 de janeiro de 2023
+|-
+|Mariângela Batista Galvão Simão
+|
+|31 de março de 2025
+|-
+|Secretaria de Saúde Indígena
+|[[Ricardo Weibe Tapeba]]
+|[[Partido dos Trabalhadores|PT]]
+|9 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Gestão do Trabalho e da Educação na Saúde
+|Isabela Cardoso
+|
+|9 de janeiro de 2023
+|-
+|Felipe Proenço de Oliveira
+|
+|17 de março de 2025
+|-
+|Secretaria da Informação e Saúde Digital
+|[[Ana Estela Haddad]]
+|[[Partido dos Trabalhadores|PT]]
+|26 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Ciência, Tecnologia e Inovação e do Complexo Econômico-Industrial da Saúde
+|Carlos Gadelha
+|
+|9 de janeiro de 2023
+|-
+|Fernanda de Negri
+|
+|17 de março de 2025
+|-
+|[[Agência Nacional de Vigilância Sanitária|Anvisa]]
+|Leandro Safatle
+|
+|29 de agosto de 2025
+|-
+|[[Fundação Oswaldo Cruz|Fiocruz]]
+|Mario Moreira
+|
+|12 de maio de 2023
+|-
+|[[Fundação Nacional de Saúde|Funasa]]
+|Francisco Américo Neves de Oliveira
+|
+|20 de março de 2023
+|-
+|[[Agência Nacional de Saúde Suplementar|ANS]]
+|
+|
+|
+|-
+|[[Empresa Brasileira de Hemoderivados e Biotecnologia|Hemobrás]]
+|Ana Paula Menezes
+|
+|15 de março de 2024
+|-
+|[[Grupo Hospitalar Conceição]]
+|Gilberto Barichello
+|
+|4 de abril de 2023
+|-
+! colspan="4" |Trabalho e Emprego
+|-
+|Secretaria-Executiva do Ministério do Trabalho e Emprego
+|[[Chico Macena]]
+|[[Partido dos Trabalhadores|PT]]
+|11 de janeiro de 2023
+|-
+|[[Secretaria Nacional de Economia Solidária|Secretário Nacional de Economia Solidária]]
+|[[Gilberto Carvalho]]
+|[[Partido dos Trabalhadores|PT]]
+|9 de fevereiro de 2023
+|-
+|Secretaria de Inspeção do Trabalho
+|Luiz Felipe Brandão de Mello
+|
+|16 de março de 2023
+|-
+|Secretaria de Relações do Trabalho
+|Marcos Perioto
+|
+|22 de fevereiro de 2023
+|-
+|Secretaria de Proteção ao Trabalhador
+|Carlos Augusto Simões Gonçalves Júnior
+|
+|31 de janeiro de 2023
+|-
+|Secretaria de Qualificação e Fomento à Geração de Emprego e Renda
+|[[Magno Lavigne]]
+|[[Rede Sustentabilidade|REDE]]
+|16 de março de 2023
+|-
+| rowspan="2" |[[Fundacentro]]
+|[[Pedro Tourinho]]
+|[[Partido dos Trabalhadores|PT]]
+|24 de março de 2023
+|-
+|[[José Cloves]]
+|[[Partido dos Trabalhadores|PT]]
+|5 de julho de 2024
+|-
+! colspan="4" |Transportes
+|-
+|Secretaria-Executiva do Ministério dos Transportes
+|[[George André Palermo Santoro|George Santoro]]
+|
+|20 de março de 2023
+|-
+|Secretaria Nacional de Transporte Rodoviário
+|Viviane Esse
+|
+|6 de março de 2023
+|-
+|Secretaria de Nacional de Transporte Ferroviário
+|Leonardo Ribeiro
+|
+|9 de fevereiro de 2023
+|-
+|[[Secretaria Nacional de Trânsito]]
+|Adrualdo Catão
+|
+|22 de fevereiro de 2023
+|-
+|[[Infra S.A.|INFRA]]
+|Jorge Bastos
+|
+|1 de março de 2023
+|-
+|[[Departamento Nacional de Infraestrutura de Transportes|DNIT]]
+|Fabricio Galvão
+|
+|5 de julho de 2023
+|-
+! colspan="4" |Turismo
+|-
+| rowspan="3" |Secretaria-Executiva do Ministério do Turismo
+|Wallace Nunes da Silva
+|
+|12 de janeiro de 2023
+|-
+|Ana Carla Machado Lopes
+|
+|19 de setembro de 2023
+|-
+|Fernanda Câmara Norat
+|
+|12 de janeiro de 2026<ref>{{Citar web|url=https://portalcorreio.com.br/as-mudancas-do-ministerio-do-turismo-iniciadas-pelo-novo-ministro/|titulo=As mudanças do Ministério do Turismo iniciadas pelo novo ministro - Portal Correio – Notícias da Paraíba e do Brasil|acessodata=2026-07-14|website=portalcorreio.com.br|língua=pt-BR|wayb=20260214194313}}</ref>
+|-
+| rowspan="3" |Secretaria Nacional de Políticas de Turismo
+|Marcelo Lima Costa
+|
+|19 de abril de 2023
+|-
+|[[Milton Zuanazzi]]
+|[[Partido dos Trabalhadores|PT]]
+|3 de agosto de 2023
+|-
+|Cristiane Leal Sampaio
+|
+|10 de outubro de 2024
+|-
+|Secretaria Nacional de Infraestrutura, Crédito e Investimentos no Turismo
+|Carlos Henrique Menezes Sobral
+|
+|23 de janeiro de 2023
+|-
+|[[Embratur|EMBRATUR]]
+|[[Marcelo Freixo]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]→[[Partido dos Trabalhadores|PT]]
+|19 de janeiro de 2023
+|-
+! colspan="4" |Secretaria-Geral da Presidência da República
+|-
+| rowspan="2" |Secretaria-Executiva da Secretaria-Geral da Presidência da República
+|[[Maria Fernanda Ramos Coelho]]
+|
+|1.º de janeiro de 2023
+|-
+|Kelli Mafort
+|
+|16 de janeiro de 2024
+|-
+| rowspan="2" |Secretaria Nacional de Diálogos Sociais e Articulação de Políticas Públicas
+|Kelli Mafort
+|
+|23 de janeiro de 2023
+|-
+|[[Kenarik Boujikian]] 
+|
+|20 de junho de 2024
+|-
+|Secretaria Nacional de Participação Social
+|Renato Simões
+|[[Partido dos Trabalhadores|PT]]
+|24 de janeiro de 2023
+|-
+|Secretaria Nacional de Juventude
+|Ronald Sorriso
+|[[Partido dos Trabalhadores|PT]]
+|23 de janeiro de 2023
+|-
+|Secretaria de Relações Político-Sociais
+|Wagner Caetano
+|[[Partido dos Trabalhadores|PT]]
+|25 de janeiro de 2023
+|-
+! colspan="4" |Secretaria para Apoio à Reconstrução do Rio Grande do Sul
+|-
+|Secretaria-Executiva da Secretaria para Apoio à Reconstrução do Rio Grande do Sul
+|Maneco Hassen
+|[[Partido dos Trabalhadores|PT]]
+|21 de maio de 2024
+|-
+! colspan="4" |Comunicação Social
+|-
+| rowspan="2" |Secretaria-Executiva da Secretaria de Comunicação Social
+|Ricardo Zamora
+|
+|11 de janeiro de 2023
+|-
+|Tiago Cesar dos Santos
+|
+|15 de janeiro de 2025
+|-
+| rowspan="3" |Secretaria de Comunicação Institucional
+|Maneco Hassen
+|[[Partido dos Trabalhadores|PT]]
+|6 de fevereiro de 2023
+|-
+|Laércio Portela
+|
+|11 de setembro de 2024
+|-
+|Paulo Venícius Brito da Silva
+|
+|17 de janeiro de 2025
+|-
+|Secretaria de Produção e Divulgação de Conteúdo Audiovisual
+|[[Ricardo Stuckert]]
+|
+|26 de janeiro de 2023
+|-
+| rowspan="2" |Secretaria de Imprensa
+|José Kley Chrispiniano Júnior
+|
+|26 de janeiro de 2023
+|-
+|Laércio Portela
+|
+|15 de janeiro de 2025
+|-
+|Secretaria de Políticas Digitais
+|João Brant
+|
+|27 de janeiro de 2023
+|-
+| rowspan="3" |Secretaria de Estratégia e Redes
+|Renam Brandão
+|
+|30 de março de 2023
+|-
+|Brunna Rosa Alfaia
+|
+|28 de novembro de 2023
+|-
+|Mariah Queiroz Costa Silva
+|
+|16 de janeiro de 2025
+|-
+| rowspan="3" |Secretaria de Publicidade e Patrocínios
+|Mariana Seixas
+|
+|26 de janeiro de 2023
+|-
+|Fabrício Lazzarini Carbonel
+|
+|6 de novembro de 2024
+|-
+|Samantha Marchiori 
+|
+|24 de janeiro de 2025
+|-
+! colspan="4" |Relações Institucionais
+|-
+| rowspan="2" |Secretaria-Executiva da Secretaria de Relações Institucionais
+|Olavo Noleto
+|[[Partido dos Trabalhadores|PT]]
+|1.º de janeiro de 2023
+|-
+|Gustavo Ponce de Leon Soriano Lago
+|
+|10 de abril de 2025
+|-
+| rowspan="2" |Secretaria Especial de Assuntos Federativos
+|[[André Ceciliano]]
+|[[Partido dos Trabalhadores|PT]]
+|16 de fevereiro de 2023
+|-
+|Júlio Pinheiro
+|[[Partido dos Trabalhadores|PT]]
+|23 de junho de 2025
+|-
+| rowspan="2" |Secretaria Especial de Acompanhamento Governamental
+|Sinval Alan Ferreira
+|[[Partido dos Trabalhadores|PT]]
+|2 de janeiro de 2023
+|-
+|Amanda Rodrigues
+|[[Partido dos Trabalhadores|PT]]
+|31 de março de 2025
+|-
+| rowspan="3" |Secretária de Assuntos Parlamentares
+|[[Valmir Prascidelli]]
+|[[Partido dos Trabalhadores|PT]]
+|13 de janeiro de 2023
+|-
+|[[André Ceciliano]]
+|[[Partido dos Trabalhadores|PT]]
+|4 de abril de 2025
+|-
+|Vago<ref>{{Citar web|ultimo=Teixeira|primeiro=Milena|url=https://www.metropoles.com/colunas/milena-teixeira/cotado-a-disputar-mandato-tampao-no-rio-secretario-deixa-governo-hoje|titulo=Cotado a disputar mandato-tampão no Rio, secretário deixa governo hoje|data=2026-03-20|acessodata=2026-03-25|website=www.metropoles.com|língua=pt-BR}}</ref>
+|
+|
+|}
+
+== Aprovação no Senado ==
+Alguns cargos, segundo a Constituição Federal (Art. 52), como de Chefes de Missões Diplomáticas, Ministros do [[Supremo Tribunal Federal]], [[Superior Tribunal de Justiça]], Presidente do [[Banco Central do Brasil]], entre outros, precisam de ser sabatinados e posteriormente aprovados pela Comissão correspondente e pelo plenário do [[Senado Federal]].
+{| class="wikitable sortable"
+|-
+! colspan="8" |Comissão de Assuntos Econômicos (CAE)
+|-
+!Cargo
+!Nome
+!Data da Indicação
+!Data da Sabatina
+!Data da votação na Comissão do Senado
+!Resultado da votação na Comissão do Senado
+!Data da votação no Plenário
+!Resultado da votação no Plenário
+|-
+|Diretoria do [[Banco Central do Brasil|Banco Central]]
+|Ailton Aquino
+|9 de maio de 2023
+|4 de julho de 2023
+|4 de julho de 2023
+|24 x 1
+|4 de julho de 2023
+|42 x 10
+|-
+|Diretoria do [[Banco Central do Brasil|Banco Central]]
+|[[Gabriel Galípolo]]
+|19 de junho de 2023
+|4 de julho de 2023
+|4 de julho de 2023
+|23 x 2
+|4 de julho de 2023
+|39 x 12
+|-
+|Conselheira do [[Conselho Administrativo de Defesa Econômica|CADE]]
+|Camila Cabral Pires Alves
+|20 de novembro de 2023
+|12 de dezembro de 2023
+|12 de dezembro de 2023
+|24 x 0
+|12 de dezembro de 2023
+|53 x 2
+|-
+|Conselheiro do [[Conselho Administrativo de Defesa Econômica|CADE]]
+|Carlos Jacques
+|20 de novembro de 2023
+|12 de dezembro de 2023
+|12 de dezembro de 2023
+|23 x 1
+|12 de dezembro de 2023
+|53 x 1
+|-
+|Conselheiro do [[Conselho Administrativo de Defesa Econômica|CADE]]
+|Diogo Thomson de Andrade
+|20 de novembro de 2023
+|12 de dezembro de 2023
+|12 de dezembro de 2023
+|24 x 0
+|12 de dezembro de 2023
+|55 x 1
+|-
+|Conselheiro do [[Conselho Administrativo de Defesa Econômica|CADE]]
+|[[José Levi]]
+|20 de novembro de 2023
+|12 de dezembro de 2023
+|12 de dezembro de 2023
+|23 x 1
+|12 de dezembro de 2023
+|54 x 1
+|-
+|Diretoria na [[Comissão de Valores Mobiliários]]
+|Daniel Maeda
+|27 de novembro de 2023
+|12 de dezembro de 2023
+|12 de dezembro de 2023
+|18 x 0
+|12 de dezembro de 2023
+|56 x 2
+|-
+|Diretoria na [[Comissão de Valores Mobiliários]]
+|Marina Copola
+|27 de novembro de 2023
+|12 de dezembro de 2023
+|12 de dezembro de 2023
+|17 x 0
+|12 de dezembro de 2023
+|58 x 1
+|-
+|Superintendente-geral do [[Conselho Administrativo de Defesa Econômica|CADE]]
+|Alexandre Barreto
+|2 de abril de 2024
+|14 de maio de 2024
+|14 de maio de 2024
+|21 x 1
+|19 de junho de 2024
+|56 x 4
+|-
+|Procurador-chefe do [[Conselho Administrativo de Defesa Econômica|CADE]]
+|André Luís Macagnan Freire
+|14 de maio de 2024
+|14 de maio de 2024
+|14 de maio de 2024
+|20 x 2
+|19 de junho de 2024
+|59 x 3
+|-
+|Presidente do [[Banco Central do Brasil|Banco Central]]
+|[[Gabriel Galípolo]]
+|28 de agosto de 2024
+|8 de outubro de 2024
+|8 de outubro de 2024
+|26 x 0
+|8 de outubro de 2024
+|66 x 5
+|-
+! colspan="8" |Comissão de Constituição e Justiça (CCJ)
+|-
+!Cargo
+!Nome
+!Data da Indicação
+!Data da Sabatina
+!Data da votação na Comissão do Senado
+!Resultado da votação na Comissão do Senado
+!Data da votação no Plenário
+!Resultado da votação no Plenário
+|-
+|Ministro do [[Supremo Tribunal Federal]]
+|[[Cristiano Zanin]]
+|1 de junho de 2023
+|21 de junho de 2023
+|21 de junho de 2023
+|21 x 5
+|21 de junho de 2023
+|58 x 18
+|-
+|Ministra do [[Superior Tribunal de Justiça]]
+|[[Daniela Teixeira]]
+|29 de agosto de 2023
+|25 de outubro de 2023
+|25 de outubro de 2023
+|26 x 1
+|25 de outubro de 2023
+|68 x 5
+|-
+|Ministro do [[Superior Tribunal de Justiça]]
+|[[Teodoro Silva Santos]]
+|6 de setembro de 2023
+|25 de outubro de 2023
+|25 de outubro de 2023
+|27 x 0
+|25 de outubro de 2023
+|63 x 0
+|-
+|Ministro do [[Superior Tribunal de Justiça]]
+|[[Afrânio Vilela]]
+|6 de setembro de 2023
+|25 de outubro de 2023
+|25 de outubro de 2023
+|27 x 0
+|25 de outubro de 2023
+|68 x 1
+|-
+|Ministro do [[Supremo Tribunal Federal]]
+|[[Flávio Dino]]
+|27 de novembro de 2023
+|13 de dezembro de 2023
+|13 de dezembro de 2023
+|17 x 10
+|13 de dezembro de 2023
+|47 x 31
+|-
+|[[Procurador-Geral da República (Brasil)|Procurador-Geral da República]]
+|[[Paulo Gonet]]
+|27 de novembro de 2023
+|13 de dezembro de 2023
+|13 de dezembro de 2023
+|23 x 4
+|13 de dezembro de 2023
+|65 x 11
+|-
+|Ministro do [[Tribunal Superior do Trabalho]]
+|Antônio Fabrício de Matos Gonçalves
+|30 de abril de 2024
+|20 de junho de 2024
+|20 de junho de 2024
+|27 x 0
+|20 de junho de 2024
+|62 x 2
+|-
+! colspan="8" |Comissão de Relações Exteriores e Defesa Nacional (CRE)
+|-
+!Cargo
+!Nome
+!Data da Indicação
+!Data da Sabatina
+!Data da votação na Comissão do Senado
+!Resultado da votação na Comissão do Senado
+!Data da votação no Plenário
+!Resultado da votação no Plenário
+|-
+|Embaixador do Brasil na [[Argentina]]
+|[[Julio Glinternick Bitelli|Julio Bitelli]] 
+|20 de março de 2023
+|11 de maio de 2023
+|11 de maio de 2023
+|18 x 0
+|17 de maio de 2023
+|42 x 2
+|-
+|Embaixador do Brasil no [[Egito]] e [[Eritreia]]
+|Paulino Franco de Carvalho Neto
+|20 de março de 2023
+|11 de maio de 2023
+|11 de maio de 2023
+|18 x 0
+|17 de maio de 2023
+|46 x 1
+|-
+|Embaixadora do Brasil nos [[Estados Unidos]]
+|[[Maria Luiza Ribeiro Viotti|Maria Luiza Viotti]]
+|20 de março de 2023
+|11 de maio de 2023
+|11 de maio de 2023
+|18 x 0
+|17 de maio de 2023
+|44 x 1
+|-
+|Embaixador do Brasil na [[França]] e [[Mónaco|Mônaco]]
+|Ricardo Neiva Tavares
+|20 de março de 2023
+|11 de maio de 2023
+|11 de maio de 2023
+|17 x 0
+|17 de maio de 2023
+|40 x 2
+|-
+|Embaixador do Brasil na [[Organização das Nações Unidas|ONU]]
+|[[Sérgio Danese]]
+|20 de março de 2023
+|11 de maio de 2023
+|11 de maio de 2023
+|18 x 0
+|17 de maio de 2023
+|40 x 2
+|-
+|Embaixador do Brasil em [[Santa Sé]] e [[Ordem de Malta]]
+|[[Everton Vieira Vargas]]
+|20 de março de 2023
+|11 de maio de 2023
+|11 de maio de 2023
+|18 x 0
+|17 de maio de 2023
+|41 x 2
+|-
+|Embaixador do Brasil na [[Índia]] e [[Butão]]
+|Kenneth Nóbrega
+|31 de março de 2023
+|11 de maio de 2023
+|11 de maio de 2023
+|18 x 0
+|17 de maio de 2023
+|38 x 1
+|-
+|Embaixador do Brasil em [[Cuba]]
+|Christian Vargas
+|31 de março de 2023
+|11 de maio de 2023
+|11 de maio de 2023
+|17 x 1
+|23 de maio de 2023
+|41 x 4 
+|-
+|Embaixador do Brasil no [[Israel]]
+|Frederico Meyer
+|31 de março de 2023
+|11 de maio de 2023
+|11 de maio de 2023
+|13 x 2
+|23 de maio de 2023
+|35 x 4
+|-
+|Embaixador do Brasil no [[Reino Unido]]
+|[[Antonio Patriota]]
+|20 de março de 2023
+|18 de maio de 2023
+|18 de maio de 2023
+|14 x 1
+|23 de maio de 2023
+|46 x 8
+|-
+|Embaixador do Brasil na [[Organização da Aviação Civil Internacional|OACI]]
+|Michel Arslanian Neto
+|31 de março de 2023
+|11 de maio de 2023
+|11 de maio de 2023
+|18 x 0
+|24 de maio de 2023
+|51 x 2
+|-
+|Embaixador do Brasil no [[Peru]]
+|Clemente Baena Soares
+|31 de março de 2023
+|18 de maio de 2023
+|18 de maio de 2023
+|15 x 0
+|24 de maio de 2023
+|42 x 5
+|-
+|Embaixador do Brasil na [[Grécia]]
+|Castilhos França
+|31 de março de 2023
+|18 de maio de 2023
+|18 de maio de 2023
+|15 x 0
+|24 de maio de 2023
+|47 x 2
+|-
+|Embaixador do Brasil na [[Organização dos Estados Americanos|OEA]]
+|Benoni Belli
+|31 de março de 2023
+|18 de maio de 2023
+|18 de maio de 2023
+|15 x 0
+|24 de maio de 2023
+|43 x 3
+|-
+|Embaixador do Brasil na [[Organização Mundial do Comércio|OMC]]
+|Guilherme Patriota
+|31 de março de 2023
+|18 de maio de 2023
+|18 de maio de 2023
+|14 x 0
+|24 de maio de 2023
+|44 x 6
+|-
+|Embaixador do Brasil na [[Eslováquia]]
+|Gabriel Boff Moreira
+|31 de março de 2023
+|25 de maio de 2023
+|25 de maio de 2023
+|13 x 0
+|31 de maio de 2023
+|41 x 4
+|-
+|Embaixador do Brasil na [[Indonésia]]
+|George Monteiro Prata
+|31 de março de 2023
+|25 de maio de 2023
+|25 de maio de 2023
+|13 x 0
+|31 de maio de 2023
+|46 x 2
+|-
+|Embaixador do Brasil no [[Malawi]] e [[Zâmbia]]
+|Arthur Henrique Villanova Nogueira
+|31 de março de 2023
+|25 de maio de 2023
+|25 de maio de 2023
+|13 x 0
+|31 de maio de 2023
+|41 x 2
+|-
+|Embaixador do Brasil nos [[Países Baixos]]
+|Fernando Simas Magalhães
+|16 de maio de 2023
+|25 de maio de 2023
+|25 de maio de 2023
+|13 x 0
+|31 de maio de 2023
+|43 x 2
+|-
+|Embaixador do Brasil na [[Austrália]], [[Ilhas Salomão]], [[Papua-Nova Guiné]], [[Vanuatu]], [[Fiji]] e [[Nauru]]
+|Claudio de Matos Arruda
+|16 de maio de 2023
+|15 de junho de 2023
+|15 de junho de 2023
+|15 x 0
+|21 de junho de 2023
+|41 x 2
+|-
+|Embaixador do Brasil na [[Romênia]]
+|Ricardo Guerra de Araújo
+|16 de maio de 2023
+|15 de junho de 2023
+|15 de junho de 2023
+|14 x 1
+|21 de junho de 2023
+|47 x 2
+|-
+|Embaixador do Brasil na [[Itália]], [[Malta]] e [[San Marino]]
+|Renato Mosca
+|26 de maio de 2023
+|15 de junho de 2023
+|15 de junho de 2023
+|15 x 0
+|21 de junho de 2023
+|48 x 6
+|-
+|Embaixadora do Brasil na [[Croácia]]
+|Silvana Polich
+|5 de junho de 2023
+|22 de junho de 2023
+|22 de junho de 2023
+|14 x 0
+|4 de julho de 2023
+|41 x 1
+|-
+|Embaixador do Brasil nos [[Emirados Árabes Unidos]]
+|Sidney Romeiro
+|5 de junho de 2023
+|22 de junho de 2023
+|22 de junho de 2023
+|14 x 0
+|4 de julho de 2023
+|37 x 4
+|-
+|Embaixador do Brasil no [[Marrocos]]
+|Alexandre Parola
+|5 de junho de 2023
+|22 de junho de 2023
+|22 de junho de 2023
+|14 x 0
+|4 de julho de 2023
+|40 x 3
+|-
+|Embaixadora do Brasil na [[Agência Internacional de Energia Atómica|AIEA]]
+|Claudia Vieira Santos
+|5 de junho de 2023
+|22 de junho de 2023
+|22 de junho de 2023
+|14 x 0
+|4 de julho de 2023
+|46 x 4
+|-
+|Embaixador do Brasil no [[Bahrein]]
+|Adriano Pucci
+|13 de junho de 2023
+|22 de junho de 2023
+|22 de junho de 2023
+|14 x 0
+|4 de julho de 2023
+|41 x 3 
+|-
+|Embaixador do Brasil no [[Botswana]]
+|João Genésio
+|13 de junho de 2023
+|22 de junho de 2023
+|22 de junho de 2023
+|14 x 0
+|4 de julho de 2023
+|39 x 1
+|-
+|Embaixador do Brasil no [[Irã]]
+|Eduardo Gradilone Neto
+|21 de junho de 2023
+|6 de julho de 2023
+|6 de julho de 2023
+|11 x 0
+|2 de agosto de 2023
+|38 x 3
+|-
+|Embaixador do Brasil no [[Canadá]]
+|[[Carlos França]]
+|21 de junho de 2023
+|6 de julho de 2023
+|6 de julho de 2023
+|11 x 0
+|2 de agosto de 2023
+|54 x 2
+|-
+|Embaixador do Brasil na [[Bulgária]] e [[Macedónia do Norte|Macedônia do Norte]]
+|Paulo Roberto Campos Tarrisse da Fontoura
+|21 de junho de 2023
+|6 de julho de 2023
+|6 de julho de 2023
+|11 x 0
+|2 de agosto de 2023
+|41 x 4
+|-
+|Embaixador do Brasil nas [[Filipinas]], [[Palau]], [[Micronésia]] e [[Ilhas Marshall]]
+|Gilberto Fonseca Guimarães de Moura
+|6 de julho de 2023
+|17 de agosto de 2023
+|17 de agosto de 2023
+|12 x 0
+|13 de setembro de 2023
+|40 x 3
+|-
+|Embaixadora do Brasil na [[Suécia]] e [[Letónia|Letônia]]
+|[[Maria Edileuza Fontenele Reis]]
+|6 de julho de 2023
+|17 de agosto de 2023
+|17 de agosto de 2023
+|12 x 0
+|13 de setembro de 2023
+|41 x 3
+|-
+|Embaixadora do Brasil na [[Bósnia e Herzegovina]]
+|Maria Clara Duclos Carisio
+|18 de julho de 2023
+|17 de agosto de 2023
+|17 de agosto de 2023
+|12 x 0
+|13 de setembro de 2023
+|39 x 2
+|-
+|Embaixador do Brasil na [[República Dominicana]]
+|Carlos Luís Dantas Coutinho Perez
+|23 de agosto de 2023
+|28 de setembro de 2023
+|28 de setembro de 2023
+|11 x 0
+|25 de outubro de 2023
+|48 x 4
+|-
+|Embaixador do Brasil no [[Kuwait]]
+|Rodrigo d'Araujo Gabsch
+|23 de agosto de 2023
+|28 de setembro de 2023
+|28 de setembro de 2023
+|11 x 0
+|25 de outubro de 2023
+|53 x 2
+|-
+|Embaixador do Brasil no [[Omã]]
+|Alfredo Cesar Martinho Leoni
+|13 de junho de 2023
+|12 de dezembro de 2023
+|12 de dezembro de 2023
+|18 x 0
+|12 de dezembro de 2023
+|41 x 6
+|-
+|Embaixadora do Brasil em [[Trindade e Tobago|Trinidad e Tobago]]
+|[[Maria Elisa Teófilo de Luna]]
+|25 de outubro de 2023
+|12 de dezembro de 2023
+|12 de dezembro de 2023
+|18 x 0
+|12 de dezembro de 2023
+|49 x 2
+|-
+|Embaixadora do Brasil na [[Guiana]]
+|Maria Cristina de Castro Martins
+|25 de outubro de 2023
+|12 de dezembro de 2023
+|12 de dezembro de 2023
+|18 x 0
+|12 de dezembro de 2023
+|49 x 1
+|-
+|Embaixadora do Brasil na [[Venezuela]]
+|[[Glivânia Maria de Oliveira]]
+|23 de novembro de 2023
+|12 de dezembro de 2023
+|12 de dezembro de 2023
+|17 x 1
+|12 de dezembro de 2023
+|41 x 2
+|-
+|Embaixadora do Brasil em [[Gana]], [[Serra Leoa]] e [[Libéria]]
+|Mariana Gonçalves Madeira
+|28 de novembro de 2023
+|25 de abril de 2024
+|25 de abril de 2024
+|13 x 0
+|19 de junho de 204
+|40 x 0
+|-
+|Embaixador do Brasil na [[Nigéria]]
+|Carlos José Areias Moreno Garcete
+|5 de dezembro de 2023
+|25 de abril de 2024
+|25 de abril de 2024
+|13 x 0
+|19 de junho de 204
+|45 x 1
+|-
+|Embaixador do Brasil na [[Dinamarca]] e [[Lituânia]]
+|Leonardo Luis Gorgulho Nogueira Fernandes
+|6 de fevereiro de 2024
+|25 de abril de 2024
+|25 de abril de 2024
+|13 x 0
+|19 de junho de 204
+|41 x 0
+|-
+|Embaixador do Brasil no [[Cazaquistão]], [[Quirguistão|Quirguiz]] e [[Turquemenistão|Turcomenistão]]
+|[[Marcel Fortuna Biato]]
+|3 de maio de 2024
+|6 de junho de 2024
+|6 de junho de 2024
+|10 x 0
+|10 de julho de 2024
+|47 x 1
+|-
+|Embaixador do Brasil na [[Irlanda]]
+|Flávio Helmold Macieira
+|4 de maio de 2024
+|6 de junho de 2024
+|6 de junho de 2024
+|11 x 0
+|10 de julho de 2024
+|47 x 1
+|-
+|Embaixador no Brasil na [[Noruega]] e [[Islândia]]
+|Rodrigo de Azeredo Santos
+|28 de maio de 2024
+|6 de junho de 2024
+|6 de junho de 2024
+|10 x 0
+|10 de julho de 2024
+|48 x 1
+|-
+|Embaixador do Brasil no [[México]]
+|Nedilson Ricardo Jorge
+|24 de junho de 2024
+|10 de julho de 2024
+|10 de julho de 2024
+|14 x 0
+|10 de julho de 2024
+|41 x 1
+|-
+|Embaixador do Brasil em [[Santa Lúcia]] e [[Dominica]]
+|Colbert Junior
+|24 de junho de 2024
+|10 de julho de 2024
+|10 de julho de 2024
+|16 x 0
+|10 de julho de 2024
+|41 x 1
+|-
+|Embaixador do Brasil em [[Cabo Verde]]
+|Alexandre Scultori
+|24 de junho de 2024
+|10 de julho de 2024
+|10 de julho de 2024
+|18 x 0
+|10 de julho de 2024
+|41 x 2
+|-
+|Embaixadora do Brasil na [[Angola]]
+|[[Eugênia Barthelmess]]
+|24 de junho de 2024
+|10 de julho de 2024
+|10 de julho de 2024
+|18 x 0
+|10 de julho de 2024
+|42 x 1
+|-
+|Embaixadora do Brasil na [[Estónia|Estônia]]
+|Rosimar Suzano
+|24 de junho de 2024
+|10 de julho de 2024
+|10 de julho de 2024
+|16 x 0
+|10 de julho de 2024
+|42 x 1
+|-
+|Embaixador do Brasil na [[Singapura]]
+|Luciano Mazza de Andrade
+|24 de junho de 2024
+|10 de julho de 2024
+|10 de julho de 2024
+|18 x 0
+|10 de julho de 2024
+|44 x 2
+|-
+|Embaixador do Brasil na [[Ucrânia]] e [[Moldávia|Moldova]]
+|Rafael de Mello Vidal
+|3 de julho de 2024
+|10 de julho de 2024
+|10 de julho de 2024
+|16 x 0
+|10 de julho de 2024
+|42 x 2
+|-
+|Embaixadora do Brasil em [[São Vicente e Granadinas]]
+|Ana Lélia Beltrame
+|3 de julho de 2024
+|14 de agosto de 2024
+|14 de agosto de 2024
+|14 x 0
+|14 de agosto de 2024
+|43 x 0
+|-
+|Embaixador do Brasil no [[Equador]]
+|Flávio Damico
+|3 de julho de 2024
+|14 de agosto de 2024
+|14 de agosto de 2024
+|13 x 1
+|14 de agosto de 2024
+|47 x 1
+|-
+|Embaixador do Brasil na [[Argélia]]
+|Marcos Pinta Gama
+|3 de julho de 2024
+|14 de agosto de 2024
+|14 de agosto de 2024
+|14 x 0 
+|14 de agosto de 2024
+|49 x 0
+|-
+|Embaixadora do Brasil na [[Turquia]]
+|Gilda Motta Santos Neves
+|13 de agosto de 2024
+|13 de novembro de 2024
+|13 de novembro de 2024
+|12 x 0
+|10 de dezembro de 2024
+|39 x 1
+|-
+|Embaixadora do Brasil no [[Senegal]] e [[Gâmbia]]
+|Daniella Cesar
+|13 de agosto de 2024
+|13 de novembro de 2024
+|13 de novembro de 2024
+|12 x 0
+|10 de dezembro de 2024
+|45 x 1
+|-
+|Embaixador do Brasil no [[Suriname]]
+|Felipe Costi Santarosa
+|8 de outubro de 2024
+|13 de novembro de 2024
+|13 de novembro de 2024
+|11 x 1 
+|10 de dezembro de 2024
+|40 x 1
+|-
+|Embaixador do Brasil na [[Geórgia]]
+|Carlos Ceglia
+|8 de outubro de 2024
+|13 de novembro de 2024
+|13 de novembro de 2024
+|12 x 0
+|10 de dezembro de 2024
+|41 x 1 
+|-
+|Embaixador do Brasil no [[Gabão]]
+|Miguel Griesbach Franco
+|5 de novembro de 2024
+|13 de novembro de 2024
+|13 de novembro de 2024
+|12 x 0
+|10 de dezembro de 2024
+|44 x 0
+|-
+|Embaixadora do Brasil na [[Eslovénia|Eslovênia]]
+|Maria Izabel Vieira
+|6 de novembro de 2024
+|13 de novembro de 2024
+|13 de novembro de 2024
+|12 x 0
+|10 de dezembro de 2024
+|43 x 0
+|-
+|Embaixadora do Brasil no [[Chipre]]
+|Ana Maria Bierrenbach
+|27 de novembro de 2024
+|4 de dezembro de 2024
+|4 de dezembro de 2024
+|11 x 0
+|10 de dezembro de 2024
+|40 x 0
+|}
+
+== Ver também ==
+* [[Lista de membros do gabinete de Jair Bolsonaro]]
+* [[Lista de membros do gabinete de Michel Temer]]
+* [[Lista de membros do gabinete de Dilma Rousseff]]
+
+{{Referências}}
+
+{{Terceiro gabinete de Lula}}
+{{Governo Lula (2023–presente)}}
+{{Luiz Inácio Lula da Silva}}
+{{Portal3|Política|Brasil}}
+{{Controle de autoridade}}
+
+[[Categoria:Ministros do Governo Lula (2023–presente)| ]]
+[[Categoria:Ministros do Brasil por período|Lula]]

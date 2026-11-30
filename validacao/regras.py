@@ -1,0 +1,130 @@
+"""Validação antes de publicar.
+
+Cada regra devolve (nivel, mensagem). nivel "erro" impede a troca do dado: vale o anterior.
+nivel "aviso" publica, mas aparece em /dados.
+"""
+import datetime as dt
+import json
+import os
+
+import duckdb
+
+ENCOLHIMENTO_MAXIMO = 0.20
+
+
+def _ler(d, nome):
+    with open(os.path.join(d, nome), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _encolheu(novo, anterior, chave):
+    a, n = (anterior or {}).get(chave), (novo or {}).get(chave)
+    if not a or n is None:
+        return None
+    if n < a * (1 - ENCOLHIMENTO_MAXIMO):
+        return f"{chave}: {n} contra {a} na coleta anterior (queda maior que {int(ENCOLHIMENTO_MAXIMO * 100)}%)"
+    return None
+
+
+def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
+    hoje = hoje or dt.date.today()
+    regras = []
+    ok = lambda m: regras.append(("ok", m))
+    erro = lambda m: regras.append(("erro", m))
+    aviso = lambda m: regras.append(("aviso", m))
+    try:
+        if fonte == "camara":
+            dep = _ler(d, "deputados_atuais.json")
+            ids = [x["id"] for x in dep]
+            n = len(ids)
+            (ok if n == 513 else aviso if 500 <= n < 513 else erro)(f"{n} deputados em exercício (esperado: 513)")
+            (ok if len(set(ids)) == n else erro)("identificadores de deputados únicos" if len(set(ids)) == n else "deputados repetidos")
+            part = {x.get("siglaPartido") for x in dep}
+            (ok if len(part) >= 10 else erro)(f"{len(part)} partidos com deputados em exercício")
+            con = duckdb.connect()
+            futuras = con.execute(f"select count(*) from read_parquet('{d}/votacoes.parquet') where data > '{hoje.isoformat()}'").fetchall()[0][0]
+            (ok if futuras == 0 else erro)(f"votações com data futura: {futuras}")
+            sem = con.execute(f"""select count(*) from read_parquet('{d}/votos.parquet') v
+                                   where v.idVotacao not in (select id from read_parquet('{d}/votacoes.parquet'))""").fetchall()[0][0]
+            (ok if sem == 0 else aviso)(f"votos sem votação correspondente: {sem}")
+            dup = con.execute(f"select count(*) - count(distinct idVotacao || '-' || deputado_id) from read_parquet('{d}/votos.parquet')").fetchall()[0][0]
+            (ok if dup == 0 else erro)(f"votos repetidos (mesmo deputado na mesma votação): {dup}")
+            for col in ("id", "siglaTipo", "numero", "ano", "ementa"):
+                nulos = con.execute(f"select count(*) from read_parquet('{d}/proposicoes.parquet') where {col} is null").fetchall()[0][0]
+                (ok if nulos == 0 else erro)(f"proposições sem {col}: {nulos}")
+            for k in ("votacoes", "votos", "proposicoes", "comissoes", "partidos"):
+                m = _encolheu(resumo, resumo_anterior, k)
+                (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
+        elif fonte == "senado":
+            sen = _ler(d, "senadores.json")
+            ids = [s["IdentificacaoParlamentar"]["CodigoParlamentar"] for s in sen]
+            n = len(ids)
+            (ok if n == 81 else aviso if 78 <= n < 81 else erro)(f"{n} senadores em exercício (esperado: 81)")
+            (ok if len(set(ids)) == n else erro)("identificadores de senadores únicos" if len(set(ids)) == n else "senadores repetidos")
+            vot = _ler(d, "votacoes.json")
+            fut = sum(1 for v in vot if (v.get("dataSessao") or "") > hoje.isoformat())
+            (ok if fut == 0 else erro)(f"votações com data futura: {fut}")
+            semv = sum(1 for v in vot if v.get("votacaoSecreta") == "N" and not v.get("votos"))
+            (ok if semv == 0 else aviso)(f"votações abertas sem votos registrados: {semv}")
+            com = _ler(d, "comissoes.json")
+            (ok if len(com) >= 10 else erro)(f"{len(com)} comissões permanentes")
+            for k in ("votacoes", "comissoes"):
+                m = _encolheu(resumo, resumo_anterior, k)
+                (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
+        elif fonte == "congresso":
+            mpv = _ler(d, "mpv.json")
+            (ok if all(x.get("identificacao") for x in mpv) else erro)(f"{len(mpv)} medidas provisórias com identificação")
+            pz = _ler(d, "prazos.json")
+            (ok if all(x.get("fimPrazo") for x in pz) else aviso)(f"{len(pz)} prazos vigentes com data final")
+            vet = _ler(d, "vetos.json")
+            (ok if all((x.get("Materia") or {}).get("Numero") for x in vet) else erro)(f"{len(vet)} vetos com número")
+            for k in ("vetos", "processos_presidencia"):
+                m = _encolheu(resumo, resumo_anterior, k)
+                (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
+        elif fonte == "tse":
+            import csv
+            with open(os.path.join(d, "camara_2027.csv"), encoding="utf-8") as f:
+                c = list(csv.DictReader(f))
+            with open(os.path.join(d, "senado_2027.csv"), encoding="utf-8") as f:
+                s = list(csv.DictReader(f))
+            (ok if len(c) == 513 else erro)(f"{len(c)} deputados eleitos para 2027 (esperado: 513)")
+            (ok if len(s) == 81 else erro)(f"{len(s)} senadores na composição de 2027 (esperado: 81)")
+    except Exception as e:  # arquivo ausente ou ilegível também é erro de validação
+        erro(f"validação interrompida: {type(e).__name__}: {e}")
+    return regras
+
+
+def validar_recortes(saida, cont):
+    regras = []
+    ok = lambda m: regras.append(("ok", m))
+    erro = lambda m: regras.append(("erro", m))
+    aviso = lambda m: regras.append(("aviso", m))
+    try:
+        ban = _ler(saida, "bancadas.json")
+        for casa, total in (("camara", 513), ("senado", 81)):
+            b = ban.get(casa)
+            if not b:
+                aviso(f"bancadas da {casa}: fonte indisponível")
+                continue
+            soma = sum(p["atual"] for p in b["partidos"])
+            (ok if soma == b["em_exercicio"] else erro)(f"{casa}: soma das bancadas ({soma}) igual aos parlamentares em exercício ({b['em_exercicio']})")
+        idx = {p["id"] for p in _ler(saida, "parlamentares.json")["parlamentares"]}
+        vot = _ler(saida, "votacoes.json")["votacoes"]
+        sem_votos, sem_ligacao = 0, 0
+        for v in vot[:400]:
+            d = _ler(saida, f"votacao/{v['id']}.json")
+            if not d["votos"] and not v["sec"]:
+                sem_votos += 1
+            sem_ligacao += sum(1 for x in d["votos"] if f"{v['casa']}-{x[0]}" not in idx)
+        (ok if sem_votos == 0 else aviso)(f"votações recentes sem votos individuais: {sem_votos}")
+        (ok if sem_ligacao == 0 else erro)(f"votos sem parlamentar correspondente: {sem_ligacao}")
+        hoje = dt.date.today().isoformat()
+        fut = sum(1 for v in vot if (v["data"] or "") > hoje)
+        (ok if fut == 0 else erro)(f"votações com data futura: {fut}")
+        prop = _ler(saida, "proposicoes.json")["proposicoes"]
+        (ok if prop else erro)(f"{len(prop)} proposições do Executivo na carteira")
+        busca = len(_ler(saida, "busca.json")["itens"]) + len(_ler(saida, "busca_proposicoes.json")["itens"])
+        (ok if busca > 1000 else erro)(f"{busca} itens no índice de busca")
+    except Exception as e:
+        erro(f"validação dos recortes interrompida: {type(e).__name__}: {e}")
+    return regras

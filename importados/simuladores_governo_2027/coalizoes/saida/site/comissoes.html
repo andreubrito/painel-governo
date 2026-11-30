@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Comissões e blocos — Panorama Eleitoral</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="coalizoes.css?v=86c31dc760206563" />
+  <link rel="stylesheet" href="comissoes.css?v=ce1634353549cbfb" />
+</head>
+<body>
+  <script src="auth.js"></script>
+<nav class="site-nav" role="navigation">
+    <a href="index.html" class="site-nav__back">&larr; Panorama Eleitoral</a>
+    <div class="site-nav__links">
+      <a href="presidente.html" class="site-nav__link">Presidente</a>
+      <a href="agregador.html" class="site-nav__link">Estados</a>
+      <a href="tendencia.html" class="site-nav__link">Tend&ecirc;ncia</a>
+      <a href="inteligencia.html" class="site-nav__link site-nav__link--active">Intelig&ecirc;ncia</a>
+      <span class="int-sub"><a href="comparador.html">Comparador</a><a href="territorio.html">Territ&oacute;rio</a><a href="tendencias.html">Google</a><a href="modelo.html">Modelo</a><a href="pesquisas-institutos.html">Pesquisas e Institutos</a><a href="coalizoes.html">Coaliz&otilde;es</a><a href="comissoes.html" class="ativa">Comiss&otilde;es</a></span>
+      <a href="/api/auth/logout" class="site-nav__sair" title="Sair">sair</a>
+    </div>
+  </nav>
+<div class="co-wrap pg cm">
+<header class="topo">
+<div class="marca"><svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true"><path d="M2 20 A9 9 0 0 1 20 20 Z" fill="#1B4B9B"/><path d="M24 8 A10.5 10.5 0 0 0 45 8 Z" fill="#0E6B45"/></svg><span class="selo" title="Ferramenta em validação: números, textos e layout podem mudar">Versão de teste</span></div>
+<div class="topo__meta">Só fontes públicas. Dados gerados em <span class="cmGer"></span></div>
+</header>
+<div class="tit">
+<div><h1>Comissões e blocos</h1><p class="tit__sub">Quantas vagas cada bancada leva nas comissões do Congresso de 2027, conforme os blocos que se formarem.<span class="cm-irma">Página irmã do <a href="coalizoes.html">Simulador de coalizões</a>.</span></p></div>
+<div class="co-tabs abas" role="tablist" aria-label="Seções da página">
+<button class="co-tab" role="tab" aria-selected="true" data-pane="cmPaneCasa" data-aba="senado">Senado</button>
+<button class="co-tab" role="tab" aria-selected="false" data-pane="cmPaneCasa" data-aba="camara">Câmara</button>
+<button class="co-tab" role="tab" aria-selected="false" data-pane="cmPaneHist" data-aba="historico">Histórico 2023–2026</button>
+<button class="co-tab" role="tab" aria-selected="false" data-pane="cmPaneReg" data-aba="regras">Regras e método</button>
+</div>
+</div>
+
+<!-- ============ SENADO / CÂMARA ============ -->
+<section class="co-pane is-on" id="cmPaneCasa">
+<div class="cen cm-ctl">
+<div class="cm-ctl__g"><label class="rot" for="cmPreset">Blocos</label><span class="sel sel--g"><select id="cmPreset" aria-label="Cenário de blocos"></select><svg class="seta" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="cm-ctl__g"><label class="rot" for="cmCen">Coalizão do governo</label><span class="sel sel--m"><select id="cmCen" aria-label="Cenário de coalizão"></select><svg class="seta" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<p class="cm-desc" id="cmPresetDesc"></p>
+</div>
+<div class="co-aviso cm-aviso" id="cmAviso" hidden></div>
+
+<section class="apoio cm-resp" aria-labelledby="cmRespTit">
+<div class="cm-top">
+<h2 id="cmRespTit">Vagas de uma bancada</h2>
+<div class="cm-top__ctl">
+<span class="cm-par"><label class="rot" for="cmBanc">Bancada</label><span class="sel sel--m"><select id="cmBanc"></select><svg class="seta" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+<span class="cm-par"><label class="rot" for="cmCom">Comissão</label><span class="sel sel--m"><select id="cmCom"></select><svg class="seta" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+</div>
+</div>
+<p class="cm-frase" id="cmFrase" aria-live="polite"></p>
+<p class="cm-frasesub" id="cmFraseSub"></p>
+<div class="cm-fig" id="cmFig" role="img"></div>
+<p class="cm-leg" id="cmFigLeg"></p>
+</section>
+
+<details class="cm-ed" id="cmEd">
+<summary>Montar os blocos à mão</summary>
+<p class="co-sub" id="cmEdSub"></p>
+<div class="cm-ed__grade" id="cmEdGrade"></div>
+</details>
+
+<div class="cm-corpo">
+<div class="co-card">
+<div class="sec__top"><h2>Vagas em cada comissão</h2><div class="cm-vista" role="group" aria-label="Colunas da tabela"><button type="button" class="co-lnk" id="cmVistaB" aria-pressed="true">Por bloco</button><button type="button" class="co-lnk" id="cmVistaU" aria-pressed="false">Por bancada</button></div></div>
+<p class="co-sub" id="cmTabSub"></p>
+<div class="co-tblwrap" id="cmTab"></div>
+<p class="co-note" id="cmTabNota"></p>
+</div>
+
+<div class="co-two">
+<div class="co-card"><h2>O que cada bloco leva</h2>
+<p class="co-sub">Total de vagas de titular nas comissões e, pelo mesmo cálculo, quantas presidências e quantos cargos da Mesa caberiam a cada bloco ou bancada avulsa. Presidências e Mesa dependem de acordo e de eleição: o número é a referência de partida.</p>
+<div class="co-tblwrap" id="cmGrupos"></div></div>
+<div class="co-card"><h2>O que o bloco muda para cada bancada</h2>
+<p class="co-sub" id="cmBancSub"></p>
+<div class="co-tblwrap" id="cmBancTab"></div></div>
+</div>
+
+<div class="co-card">
+<h2>Maioria, Minoria e assinaturas</h2>
+<ul class="cm-lista" id="cmPrerr"></ul>
+</div>
+</div>
+</section>
+
+<!-- ============ HISTÓRICO ============ -->
+<section class="co-pane" id="cmPaneHist">
+<div class="co-card">
+<h2>Senado, 2025–2026: o cálculo e o que foi feito</h2>
+<p class="co-sub" id="cmHsSub"></p>
+<div class="co-tblwrap" id="cmHs"></div>
+<p class="co-note">Vagas de titular por bloco na composição em vigor (Dados Abertos do Senado). Entre parênteses, o número que sai do cálculo quando ele difere. Bancadas de 1º/2/2025 e blocos registrados em 18/2/2025. Presidente: o que consta hoje na comissão.</p>
+</div>
+<div class="co-card">
+<h2>Senado: a proporcionalidade vale para as vagas, não garante presidências</h2>
+<p class="cm-txt">Em 2023, as presidências das comissões foram todas para partidos que apoiaram a reeleição de Rodrigo Pacheco. O bloco do PL teve as suas vagas de membro pelo cálculo, mas ficou sem nenhuma presidência e protestou. A Agência Senado registrou, na ocasião, que a ordem de escolha das presidências tradicionalmente segue a proporcionalidade dos blocos e partidos. Em 2025, o PL passou a presidir a Infraestrutura e a Segurança Pública.</p>
+<div class="co-tblwrap" id="cmHsPres"></div>
+</div>
+<div class="co-card">
+<h2>Câmara, 2023: o blocão e a divisão dentro dele</h2>
+<p class="co-sub" id="cmHcSub"></p>
+<div class="co-tblwrap" id="cmHc"></div>
+<p class="co-note">Ato da Mesa nº 11, de 2023 (Anexos I e II). “Vagas trocadas” conta quantas vagas, dentro do blocão, ficaram com outra bancada em relação ao cálculo puro. As diferenças vêm das opções previstas no art. 27, § 2º, do Regimento, que garantem lugar às bancadas pequenas, e de acertos entre líderes.</p>
+</div>
+<div class="co-two">
+<div class="co-card"><h2>Câmara, 2025: presidências pelo cálculo e como ficou</h2>
+<p class="co-sub">As 30 presidências, por bancada eleita em 2022. O acordo de líderes tirou uma presidência de PL, PP, MDB e PSD em relação ao cálculo e deu lugar a três bancadas pequenas; a federação do PT ficou com uma a mais.</p>
+<div class="co-tblwrap" id="cmHcPres"></div></div>
+<div class="co-card"><h2>Câmara: quem presidiu cada comissão em 2025</h2>
+<p class="co-sub">Partido que recebeu a presidência na reunião de líderes de 18/3/2025 (Agência Câmara). A CCJ segue um rodízio combinado em 2023: PT naquele ano, PL em 2024 e União Brasil em 2025. Em 2026 os líderes mantiveram a distribuição, com uma troca: Minas e Energia foi para o PL e Agricultura, para o PSD.</p>
+<div class="co-tblwrap" id="cmHcLista"></div></div>
+</div>
+</section>
+
+<!-- ============ REGRAS ============ -->
+<section class="co-pane" id="cmPaneReg">
+<div class="co-met">
+<h2>Regras e método</h2>
+<p class="co-sub">Dados gerados em <span class="cmGer"></span>. Só fontes públicas.</p>
+<div class="co-aviso">A página não prevê quem vai ocupar cada cadeira. Ela mostra quantas vagas cabem a cada bancada pela regra de proporcionalidade de cada Casa, dado um desenho de blocos. O desenho de blocos é escolha de quem usa.</div>
+
+<h3>1. O princípio</h3>
+<p>A Constituição manda assegurar, “tanto quanto possível”, a representação proporcional dos partidos ou dos blocos parlamentares na Mesa e em cada comissão (art. 58, § 1º). Os dois regimentos repetem a fórmula. O “tanto quanto possível” é o que abre espaço para arredondamentos, acordos e trocas de vagas entre líderes.</p>
+
+<h3>2. Senado</h3>
+<ul>
+<li><b>Tamanho das comissões.</b> Está no próprio Regimento (art. 77): CCJ e CAE têm 27 membros; Infraestrutura, 23; Assuntos Sociais e Educação e Cultura, 21; Direitos Humanos, Relações Exteriores e Segurança Pública, 19; as demais, 17 ou 11. São 16 comissões permanentes.</li>
+<li><b>Quem conta.</b> As bancadas valem pelo tamanho que têm na primeira reunião preparatória, antes da primeira e da terceira sessões legislativas (art. 78, parágrafo único). Ou seja: a conta é refeita no início de 2027 e de 2029. O lugar pertence ao partido ou bloco, não ao senador (art. 81).</li>
+<li><b>Como se divide.</b> Os líderes se reúnem no início desses dois anos e fixam a representação numérica de cada partido e bloco (art. 79). O Regimento não escreve a fórmula. Na prática de 2025, a divisão seguiu o quociente com as maiores sobras, o mesmo método da Câmara: é o que esta página aplica.</li>
+<li><b>Blocos.</b> Só se admite bloco com ao menos um décimo do Senado, isto é, 9 senadores (art. 61). O bloco tem um líder só, e os líderes dos partidos que entram nele perdem as atribuições e prerrogativas regimentais (art. 62).</li>
+<li><b>Limites por senador.</b> Cada senador pode ser titular de até três comissões e suplente de outras três; o presidente do Senado não integra comissões (art. 77, §§ 1º e 2º).</li>
+<li><b>Presidências.</b> Cada comissão elege presidente e vice em votação secreta, nos cinco dias úteis seguintes à designação dos membros, no início da primeira e da terceira sessões legislativas (art. 88). A distribuição das presidências entre os blocos é acordo político; por tradição, segue a proporcionalidade.</li>
+<li><b>Mesa.</b> Mandato de dois anos, com representação proporcional “tanto quanto possível” (art. 59).</li>
+<li><b>Maioria e Minoria.</b> A Maioria é o bloco ou partido com maioria absoluta. Se ninguém a alcança, a função cabe ao maior bloco ou partido, e a Minoria, ao maior que se opuser a ele (art. 65).</li>
+</ul>
+
+<h3>3. Câmara</h3>
+<ul>
+<li><b>Tamanho das comissões.</b> A Mesa fixa por ato, ouvido o Colégio de Líderes, no início de cada legislatura (art. 25). Nenhuma comissão pode ter mais de 13% nem menos de 3,5% dos deputados. Esta página usa os tamanhos do Ato da Mesa nº 11, de 2023; a Mesa de 2027 pode mudá-los.</li>
+<li><b>Quem conta.</b> Vale o número de eleitos de cada partido ou bloco no resultado final da eleição, sem considerar trocas de partido posteriores (art. 8º, § 4º, e art. 26, § 4º). A distribuição feita no início da legislatura vale pelos quatro anos (art. 26).</li>
+<li><b>Como se divide.</b> Divide-se o número de deputados pelo número de vagas da comissão; divide-se a bancada por esse quociente; a parte inteira são as vagas da bancada, e as que sobram vão para as maiores frações (art. 27, caput e § 1º). Bancada pequena que fique sem lugar suficiente escolhe uma comissão em que ainda não esteja (art. 27, § 2º), e a conta é ajustada.</li>
+<li><b>Blocos.</b> O mínimo é de três centésimos da Casa, 16 deputados (art. 12, § 3º). Para valer na divisão das comissões e da Mesa, o bloco tem de ser comunicado até 1º de fevereiro do primeiro ano (art. 12, § 10). Os líderes dos partidos do bloco perdem atribuições e prerrogativas (art. 12, § 2º). Quem sai de um bloco não entra em outro na mesma sessão legislativa (art. 12, § 8º).</li>
+<li><b>Limites por deputado.</b> Cada deputado é titular de uma comissão só, salvo nas 16 comissões chamadas cumulativas (art. 26, § 2º). À exceção do presidente da Câmara, os membros da Mesa podem integrar comissões, mas não presidi-las (art. 14, § 7º, incluído em 2026).</li>
+<li><b>Presidências.</b> Cada comissão elege um presidente e três vices por um ano, sem reeleição (art. 39). Quais partidos indicam o presidente de cada uma é decidido em reunião de líderes: o tamanho de cada bloco define quem escolhe primeiro e quantas comissões leva.</li>
+<li><b>Mesa.</b> Os cargos são distribuídos por escolha das lideranças, da maior para a menor representação (art. 8º).</li>
+<li><b>Destaques.</b> O destaque de bancada depende do tamanho: de 5 a 24 deputados, um; de 25 a 49, dois; de 50 a 74, três; 75 ou mais, quatro (art. 161, § 2º). Como os líderes dos partidos em bloco perdem as prerrogativas (art. 12, § 2º), o bloco exerce o destaque como uma bancada só.</li>
+<li><b>Maioria e Minoria.</b> A Maioria é o partido ou bloco com maioria absoluta; sem isso, o que tiver mais deputados. A Minoria é a representação imediatamente inferior que tenha posição diversa em relação ao governo (art. 13).</li>
+</ul>
+
+<h3>4. Federações</h3>
+<p>A federação atua no Congresso como um partido só (Lei nº 9.096, de 1995, art. 11-A). Por isso entra na conta como uma bancada: PT, PCdoB e PV; União Brasil e PP; PSOL e Rede; PRD e Solidariedade; PSDB e Cidadania. Os partidos de uma federação não podem ir para blocos diferentes.</p>
+
+<h3>5. Como a página calcula</h3>
+<ul>
+<li><b>Bancadas.</b> Na Câmara, os eleitos de 2026 por partido e federação (TSE). No Senado, a composição de 2027 usada no simulador de coalizões, já com os suplentes dos senadores eleitos governadores.</li>
+<li><b>Vagas do bloco.</b> Quociente e maiores sobras, com o total da Casa no divisor. Quando duas bancadas empatam na última sobra, a página dá a vaga à maior e marca a comissão: na prática, o empate se resolve por acordo.</li>
+<li><b>Vagas dentro do bloco.</b> O mesmo método, aplicado às bancadas do bloco. É como a Câmara fez no blocão de 2023. No Senado, a divisão interna é decisão do bloco: trate o número como estimativa.</li>
+<li><b>Bloco abaixo do mínimo.</b> Se o desenho escolhido tem um bloco menor que o mínimo regimental, a página avisa e conta as bancadas dele em separado.</li>
+<li><b>Coalizão.</b> A coluna soma as vagas das bancadas que estão na coalizão do cenário escolhido, o mesmo do simulador de coalizões. “Maioria” é metade das vagas mais uma.</li>
+<li><b>Apoio esperado.</b> Multiplica as vagas de cada bancada pela parcela dos seus parlamentares que o simulador espera ver votando com o governo numa votação de dificuldade mediana, e soma. É uma referência: supõe que os indicados para a comissão se comportam como a média da bancada, e os líderes costumam escolher quem indicam.</li>
+<li><b>Presidências e Mesa.</b> O mesmo cálculo, com 16 comissões no Senado, 30 na Câmara e sete cargos titulares em cada Mesa.</li>
+</ul>
+
+<h3>6. Conferência com o passado</h3>
+<p id="cmRegConf"></p>
+
+<h3>7. Limites</h3>
+<ul>
+<li>Os blocos de 2027 só serão conhecidos em fevereiro. Os desenhos prontos são hipóteses de trabalho.</li>
+<li>A Mesa da Câmara pode alterar o número e o tamanho das comissões no início da legislatura; o Senado pode fazê-lo por resolução.</li>
+<li>A página não aplica as opções do art. 27, § 2º, da Câmara, nem as trocas de vagas entre líderes, comuns nas duas Casas. Em 2023, isso moveu 14 de 877 vagas na Câmara.</li>
+<li>A regra das federações é aplicada ao pé da letra. No Senado de 2025–2026, União Brasil e PP estavam em blocos diferentes.</li>
+<li>A Comissão Mista de Orçamento e as demais comissões mistas e temporárias não estão na página.</li>
+</ul>
+
+<h3>8. Fontes</h3>
+<ul>
+<li>Constituição Federal, art. 58, § 1º.</li>
+<li>Regimento Interno do Senado Federal (Resolução nº 93, de 1970), texto compilado, arts. 59, 61, 62, 65, 77 a 81 e 88.</li>
+<li>Regimento Interno da Câmara dos Deputados (Resolução nº 17, de 1989), atualizado até a Resolução nº 34, de 2026, arts. 8º, 9º, 12, 13, 25 a 28, 39 e 161.</li>
+<li>Câmara dos Deputados, Ato da Mesa nº 11, de 2023, Anexos I e II (composição numérica das comissões permanentes).</li>
+<li>Dados Abertos do Senado Federal: comissões, composição e blocos parlamentares. Dados Abertos da Câmara dos Deputados: órgãos.</li>
+<li>Agência Senado, 5/2/2025 (bancadas e regras) e 8/3/2023 (presidências). Agência Câmara, 19/3/2025 (presidências das comissões).</li>
+<li>TSE, resultado das eleições de 2022 e de 2026.</li>
+</ul>
+</div>
+</section>
+</div>
+<script src="data/comissoes_dados.js?v=fb409a22f73ff8c3"></script>
+<script src="comissoes.js?v=19f4cf78c5a2d3d0"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!--{"titulo": "Entrar", "js": ["paginas/login.js"], "simples": true}-->
+<div class="login">
+  <span class="sobretit">Acesso restrito</span>
+  <h1>Entrar no {{NOME}}</h1>
+  <p class="cab__sub">Digite seu e-mail institucional. Se ele estiver na lista de acesso, você recebe um link para entrar, válido por 7 dias.</p>
+  <div id="loginMsg"></div>
+  <form id="loginForm" novalidate>
+    <label class="campo"><span>E-mail</span><input class="inp" id="loginEmail" type="email" name="email" autocomplete="email" required placeholder="nome@presidencia.gov.br"></label>
+    <button class="bt bt--pri" type="submit" id="loginBt">Receber link de acesso</button>
+  </form>
+  <p class="nota">Problemas para entrar? Fale com quem administra a lista de acesso do painel.</p>
+</div>

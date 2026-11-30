@@ -1,0 +1,70 @@
+# CLAUDE.md — Painel de Governo
+
+Site de dados públicos para a Secretaria de Relações Institucionais (SRI) da Presidência. Dono e decisor: André Brito. Estado, plano e contexto completos em `docs/`.
+
+## Antes de trabalhar
+
+1. Leia `CONTEXTO.md` (o que existe hoje e como rodar).
+2. Leia `docs/07_BRIEF_DO_PROTOTIPO.md` (o que construir e os critérios de aceite) e `docs/10_REGRAS_E_ARMADILHAS.md`.
+3. Para simuladores: `docs/03_FERRAMENTAS_DE_GOVERNO.md` e `importados/simuladores_governo_2027/LEIA-ME.md`.
+
+## Git
+
+```bash
+git config user.name "Andre Brito"
+git config user.email "andre.ubrito@gmail.com"
+```
+
+- Rode os dois comandos no início de toda sessão. Outro e-mail de autor pode bloquear a publicação na Vercel.
+- Trabalhe num ramo próprio e termine num pedido de revisão. Nada direto na `main`.
+- Nunca `force push`, `reset --hard` ou outra operação destrutiva na `main`.
+- Envie o trabalho em andamento com frequência: o ambiente de nuvem pode perder o que não foi enviado.
+- Mensagens em português, curtas, com prefixo: `feat:`, `fix:`, `data:`, `docs:`, `refactor:`, `chore:`, `style:`.
+
+## Regras de produto
+
+- Só dado público. Posição do governo, prioridades e mapas de apoio não entram.
+- Todo número aparece com fonte e data. Nenhum número é criado por IA.
+- Nada eleitoral: pesquisa, modelo preditivo e análise de campanha ficam no Panorama Eleitoral. Resultado oficial do TSE só como contexto de ficha.
+- Sem IA dentro do site nesta fase.
+- Protótipo é completo e pronto para uso real: nada de tela pela metade nem botão sem função.
+- Nome "Painel de Governo" e selo "Versão de teste" são provisórios e ficam num único arquivo de configuração.
+
+## Regras de código
+
+- Site estático em HTML, CSS e JavaScript sem framework; gráficos em ECharts 5.5.1. Não introduza React, Vue ou outro framework sem autorização.
+- Identidade do modelo A: verde `#0E6B45` (Câmara), azul `#1B4B9B` (Senado), preto `#101513`; letra Archivo; cantos retos; sem cartões; só tema claro. A cor é reservada a significado.
+- De 390 a 1.920 pixels sem rolagem horizontal; filtros na URL; toda tabela exporta CSV.
+- Coleta em Python, um coletor por fonte; uma fonte que falha não derruba as outras.
+- Dado fora do git: `dados/` é ignorada. O repositório guarda só código.
+- Validação antes de publicar: se falhar, vale o dado anterior e a falha aparece em `/dados`.
+- Não escreva endereço de serviço público de memória: leia a documentação oficial, teste e registre o serviço e a data do teste.
+- Sem `*.bak` nem pastas "antigo": o git é o histórico.
+
+## Segredos
+
+Nunca em arquivo, commit, registro ou conversa. Nos documentos entram só os nomes das variáveis. Quem cria e cola os valores é o André.
+
+## Repositório público
+
+Qualquer pessoa lê este repositório. Material interno não entra aqui: avaliações e planos internos da SRI, posição ou prioridade do governo. Esse material fica nos Arquivos do projeto, em `pacote_transicao_2026-11-25/` (na nuvem, `/mnt/project-files/`).
+
+## Conferência e registro
+
+- Não diga que algo funciona sem mostrar como foi conferido. Nada é dado como pronto sem o André ver funcionando.
+- Contar elementos na página não prova que estão visíveis: confira posição e largura.
+- Ao encerrar uma frente, atualize o `CONTEXTO.md`.
+- Ao atualizar uma página que o André compartilha (os simuladores, por exemplo), gere também o arquivo HTML único.
+
+## Pastas
+
+| Pasta | Conteúdo |
+|---|---|
+| `docs/` | Pacote de transição de 25/11/2026: quadro geral, brief e regras. A avaliação da SRI fica só nos Arquivos do projeto |
+| `importados/simuladores_governo_2027/` | Pacote original dos dois simuladores; sai daqui quando a migração for conferida |
+
+As demais (`coleta/`, `tratamento/`, `validacao/`, `recortes/`, `ferramentas/`, `site/`, `api/`, `testes/`) nascem com o protótipo, conforme o brief.
+
+## Idioma
+
+Português do Brasil na comunicação, nos documentos e na interface. O código segue o padrão do arquivo editado.

@@ -1,0 +1,1290 @@
+Esta lista contém o rol daqueles que integram o '''gabinete do [[governo Dilma Rousseff]]''' ordenados pela data em que foram anunciados para seus respectivos cargos.
+
+== Gabinete de ministros do primeiro mandato ==
+{{panorama|Posse Ministros Dilma 2011.jpg|700px|O Primeiro Gabinete Dilma Rousseff em 1º de janeiro de 2011.}}
+
+{| class="wikitable sortable" style="text-align:center; margin:auto; width:100%;"
+!Cargo
+! colspan="2" |Incumbente
+!Partido
+!Posse no dia
+!Saída no dia
+!Ref
+|-
+![[Lista de advogados-gerais da União do Brasil|Advocacia-Geral da União]]
+|[[Ficheiro:Luis inacio adams.jpg|100px]]
+|[[Luís Inácio Adams]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|—
+|<ref name="G1.1">{{citar web|url=http://g1.globo.com/politica/ministros-do-segundo-mandato.html|título=Os novos ministros do 2º governo Dilma - Política|website=G1}}</ref>
+|-
+!rowspan="4"|[[Lista de ministros da Agricultura do Brasil|Ministério da Agricultura, Pecuária e Abastecimento]]
+|[[Ficheiro:WagnerRossi.JPG|100px]]
+| data-sort-value="WagnerRossi" |[[Wagner Rossi]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|17&nbsp;de&nbsp;agosto&nbsp;de 2011
+(renunciou ao cargo)
+|<ref name="viaeptv">{{citar web|url=https://www.viaeptv.com/noticias/NOT,0,0,326741,Dilma+confirma+Wagner+Rossi+no+Ministerio+da+Agricultura.aspx|título=Dilma confirma Wagner Rossi no Ministério da Agricultura|website=viaeptv}}{{Ligação inativa}}</ref>
+|-
+|[[Ficheiro:MendesRibeiroFilho.jpg|100px]]
+|[[Mendes Ribeiro Filho]]
+|[[Progressistas|PP]]
+|18&nbsp;de&nbsp;agosto&nbsp;de 2011
+|16&nbsp;de&nbsp;março&nbsp;de 2013
+|<ref name="agenciabrasil.2">{{citar web|url=http://agenciabrasil.ebc.com.br/noticia/2011-08-18/governo-confirma-nome-de-mendes-ribeiro-filho-para-ministerio-da-agricultura|título=Governo confirma nome de Mendes Ribeiro Filho para o Ministério da Agricultura|website=agenciabrasil}}</ref>
+|-
+|[[Ficheiro:Antonio Andrade 2013.jpg|100px]]
+|[[Antônio Andrade]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|16&nbsp;de&nbsp;março&nbsp;de 2013
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|<ref name="ebc">{{citar web|url=https://www.ebc.com.br/noticias/politica/2013/03/dilma-pede-que-novos-ministros-trabalhem-para-modernizar-ministerios|título=Dilma pede que novos ministros trabalhem para modernizar ministérios|website=ebc}}</ref>
+|-
+|[[Ficheiro:Nerigeller.jpg|100px]]
+|[[Neri Geller]]
+|[[Progressistas|PP]]
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="viaeptv"/>
+|-
+!rowspan="2"|[[Secretaria de Assuntos Estratégicos]]
+|[[Ficheiro:Moreira Franco.png|100px]]
+| data-sort-value="MoreiraFranco" |[[Moreira Franco]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|15&nbsp;de&nbsp;março&nbsp;de 2013
+|<ref name="G1.10">{{citar web|url=http://g1.globo.com/politica/noticia/2010/12/moreira-franco-assume-ministerio-na-cota-de-michel-temer.html|título=Moreira Franco assume ministério na cota de Michel Temer|website=G1}}</ref>
+|-
+|[[Ficheiro:Marcelo Neri.jpg|100px]]
+|[[Marcelo Neri]]
+|—
+|22&nbsp;de&nbsp;março&nbsp;de 2013
+|—
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Secretaria de Aviação Civil da Presidência da República|Secretaria de Aviação Civil]]
+|[[Ficheiro:Wagner Bittencourt 2012 01 03.jpg|100px]]
+| data-sort-value="WagnerBittencourt" |[[Wagner Bittencourt]]
+|—
+|18&nbsp;de&nbsp;março&nbsp;de 2011
+(secretaria criada a partir da transferência da administração da aviação civil, que pertencia ao Ministério da Defesa)
+|15&nbsp;de&nbsp;março&nbsp;de 2013
+|<ref name="memoria.ebc.1">{{citar web|url=https://memoria.ebc.com.br/agenciabrasil/noticia/2011-04-05/wagner-bittencourt-vai-dirigir-secretaria-de-aviacao-civil|título=Wagner Bittencourt vai dirigir Secretaria de Aviação Civil|website=memoria.ebc}}</ref>
+|-
+|[[Ficheiro:Moreira Franco.png|100px]]
+|[[Moreira Franco]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|16&nbsp;de&nbsp;março&nbsp;de 2013
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+![[Lista de presidentes do Banco Central do Brasil|Presidente do Banco Central do Brasil]]
+|[[Ficheiro:Alexandre tombini bacen.jpg|100px]]
+| data-sort-value="AlexandreTombini" |[[Alexandre Tombini]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|—
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Casa Civil (Brasil)|Casa Civil]]
+|[[Ficheiro:Antonio Palloci.jpg|100px]]
+| data-sort-value="AntonioPalocci" |[[Antonio Palocci]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|7&nbsp;de&nbsp;junho&nbsp;de 2011
+(renunciou ao cargo)
+|<ref name="ultimosegundo.ig">{{citar web|url=https://ultimosegundo.ig.com.br/politica/palocci-deixa-governo-gleisi-hoffman-assume-casa-civil/n1597012524648.html|título=Palocci deixa governo; Gleisi Hoffmann assume Casa Civil|website=ultimosegundo.ig}}</ref>
+|-
+|[[Ficheiro:Gleisi Hoffmann.jpg|100px]]
+|[[Gleisi Hoffmann]]
+|[[Partido dos Trabalhadores|PT]]
+|8&nbsp;de&nbsp;junho&nbsp;de 2011
+|2&nbsp;de&nbsp;fevereiro&nbsp;de 2014
+|<ref name="ultimosegundo.ig"/>
+|-
+|[[Ficheiro:Aloizio Mercadante em outubro de 2010.jpg|100px]]
+|[[Aloizio Mercadante]]
+|[[Partido dos Trabalhadores|PT]]
+|3&nbsp;de&nbsp;fevereiro&nbsp;de 2014
+|—
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Ministério da Ciência, Tecnologia, Inovações e Comunicações|Ministério da Ciência, Tecnologia e Inovação]]
+|[[Ficheiro:Aloizio Mercadante em outubro de 2010.jpg|100px]]
+| data-sort-value="AloizioMercadante" |[[Aloizio Mercadante]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|23&nbsp;de&nbsp;janeiro&nbsp;de 2012
+|<ref name="memoria.ebc.2">{{citar web|url=https://memoria.ebc.com.br/agenciabrasil/noticia/2012-01-24/dilma-da-posse-hoje-mercadante-na-educacao-e-raupp-na-ciencia-e-tecnologia|título=Dilma dá posse hoje a Mercadante na Educação e a Raupp na Ciência e Tecnologia|website=memoria.ebc}}</ref>
+|-
+|[[Ficheiro:Marco Antonio Raupp (cropped).jpg|100px]]
+|[[Marco Antonio Raupp]]
+|—
+|23&nbsp;de&nbsp;janeiro&nbsp;de 2012
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|<ref name="memoria.ebc.2"/>
+|-
+|[[Ficheiro:Cleliocampolinadiniz.jpg|100px]]
+|[[Clelio Campolina Diniz]]
+|—
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Ministério das Cidades]]
+|[[Ficheiro:Mario negromonte.jpg|100px]]
+| data-sort-value="MárioNegromonte" |[[Mário Negromonte]]
+|[[Progressistas|PP]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|2&nbsp;de&nbsp;fevereiro&nbsp;de 2012
+|<ref name="G1.11">{{citar web|url=http://g1.globo.com/politica/noticia/2010/12/ex-lider-do-pp-na-camara-negromonte-assume-cidades.html|título=Ex-líder do PP na Câmara, Negromonte assume Cidades|website=G1}}</ref>
+|-
+|[[Ficheiro:Aguinaldo Ribeiro posse ministerio.jpg|100px]]
+|[[Aguinaldo Ribeiro]]
+|[[Progressistas|PP]]
+|7&nbsp;de&nbsp;fevereiro&nbsp;de 2012
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|<ref name="correiobraziliense">{{citar web|url=https://www.correiobraziliense.com.br/app/noticia/politica/2012/02/07/interna_politica,289061/aguinaldo-ribeiro-toma-posse-com-troca-de-farpas-com-o-antecessor.shtml|título=Aguinaldo Ribeiro toma posse com troca de farpas com o antecessor |website=correiobraziliense}}</ref>
+|-
+|[[Ficheiro:CMMC - Comissão Mista Permanente sobre Mudanças Climáticas (17590127446).jpg|100px]]
+|[[Gilberto Occhi]]
+|[[Progressistas|PP]]
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Secretaria de Comunicação Social]]
+|[[Ficheiro:Helena chagas 8nov2011.jpg|100px]]
+| data-sort-value="HelenaChagas" |[[Helena Chagas]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|3&nbsp;de&nbsp;fevereiro&nbsp;de 2014
+|<ref name="terra">{{citar web|url=http://noticias.terra.com.br/brasil/politica/coordenadora-de-imprensa-da-campanha-de-dilma-sera-ministra,9e0e63fc8940b310VgnCLD200000bbcceb0aRCRD.html|título=Ex-líder do PP na Câmara, Negromonte assume Cidades|website=terra}}</ref>
+|-
+|[[Ficheiro:Thomas Traumann ex-ministro do governo brasileiro.jpg|100px]]
+|[[Thomas Traumann]]
+|—
+|3&nbsp;de&nbsp;fevereiro&nbsp;de 2014
+|—
+|<ref name="G1.1"/>
+|-
+![[Lista de ministros das Comunicações do Brasil|Ministério das Comunicações]]
+|[[Ficheiro:Paulo Bernardo em junho de 2019 (recorte).jpg|100px]]
+|[[Paulo Bernardo]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+![[Lista de ministros-chefe da Controladoria-Geral da União|Controladoria-Geral da União]]
+|[[Ficheiro:Jorge Hage.jpg|100px]]
+|[[Jorge Hage]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Lista de ministros da Cultura do Brasil|Ministério da Cultura]]
+|[[Ficheiro:Ana de Hollanda.jpg|100px]]
+| data-sort-value="AnaHollanda" |[[Ana de Hollanda]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|13&nbsp;de&nbsp;setembro&nbsp;de 2012
+|<ref name="G1.12">{{citar web|url=http://g1.globo.com/politica/noticia/2010/12/cantora-e-irma-de-chico-buarque-ana-de-hollanda-assume-ministerio.html|título=Cantora e irmã de Chico Buarque, Ana de Hollanda assume ministério|website=G1}}</ref>
+|-
+|[[Ficheiro:Foto oficial de Marta Suplicy.jpg|100px]]
+|[[Marta Suplicy]]
+|[[Partido dos Trabalhadores|PT]]
+|13&nbsp;de&nbsp;setembro&nbsp;de 2012
+|11&nbsp;de&nbsp;novembro&nbsp;de 2014
+|<ref name="oglobo.1">{{citar web|url=https://oglobo.globo.com/brasil/governo-anuncia-saida-de-ana-de-hollanda-do-ministerio-da-cultura-6053696|título=Governo anuncia saída de Ana de Hollanda do Ministério da Cultura|website=oglobo}}</ref>
+|-
+|[[Ficheiro:Plenário do Senado - Comenda Senador Abdias Nascimento - Ana Maria Wanzeler (15649803709) (cropped).jpg|100px]]
+|[[Ana Cristina Wanzeler]]
+|—
+|13&nbsp;de&nbsp;novembro&nbsp;de 2014
+(interina)
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Lista de ministros da Defesa do Brasil|Ministério da Defesa]]
+|[[Ficheiro:Nelson Jobim.jpg|100px]]
+| data-sort-value="NelsonJobim" |[[Nelson Jobim]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|4&nbsp;de&nbsp;agosto&nbsp;de 2011
+(renunciou ao cargo)
+|<ref name="G1.13">{{citar web|url=http://g1.globo.com/politica/noticia/2011/08/jobim-entrega-carta-de-demissao-e-celso-amorim-assume-defesa.html|título=Jobim entrega carta de demissão, e Celso Amorim assume a Defesa|website=G1}}</ref>
+|-
+|[[Ficheiro:Celso Amorim.jpg|100px]]
+|[[Celso Amorim]]
+|[[Partido dos Trabalhadores|PT]]
+|4&nbsp;de&nbsp;agosto&nbsp;de 2011
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Lista de ministros do Desenvolvimento Agrário do Brasil|Ministério do Desenvolvimento Agrário]]
+|[[Ficheiro:Afonso Florence (cropped).png|100px]]
+| data-sort-value="AfonsoFlorence" |[[Afonso Florence]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|14&nbsp;de&nbsp;março&nbsp;de 2012
+|<ref name="G1.14">{{citar web|url=http://g1.globo.com/politica/noticia/2010/12/deputado-petista-leva-envolvimento-com-causas-sociais-para-ministerio.html|título=Afonso Florence leva envolvimento com causas sociais para ministério|website=G1}}</ref>
+|-
+|[[Ficheiro:Pepe Vargas.jpg|100px]]
+|[[Pepe Vargas]]
+|[[Partido dos Trabalhadores|PT]]
+|14&nbsp;de&nbsp;março&nbsp;de 2012
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|<ref name="G1.15">{{citar web|url=http://g1.globo.com/politica/noticia/2012/03/pepe-promete-fortalecer-agricultura-familiar-e-florence-defende-gestao.html|título=Pepe promete fortalecer agricultura familiar, e Florence defende gestão|website=G1}}</ref>
+|-
+|
+|[[Miguel Rossetto]]
+|[[Partido dos Trabalhadores|PT]]
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Lista de ministros do Desenvolvimento, Indústria e Comércio Exterior do Brasil|Ministério do Desenvolvimento, Indústria e Comércio Exterior]]
+|[[Ficheiro:Fernando Pimentel (4863374099).jpg|100px]]
+| data-sort-value="FernandoPimentel" |[[Fernando Pimentel]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|14&nbsp;de&nbsp;fevereiro&nbsp;de 2014
+|<ref name="G1.16">{{citar web|url=http://g1.globo.com/politica/noticia/2010/12/pimentel-cultiva-amizade-com-dilma-desde-epoca-da-militancia-estudantil.html|título=Pimentel cultiva amizade com Dilma desde época da militância estudantil|website=G1}}</ref>
+|-
+|[[Ficheiro:Mauroborges.jpg|100px]]
+|[[Mauro Borges Lemos]]
+|—
+|14&nbsp;de&nbsp;fevereiro&nbsp;de 2014
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+![[Ministério do Desenvolvimento Social|Ministério do Desenvolvimento Social e Combate à Fome]]
+|[[Ficheiro:Tereza Campello 2.jpg|100px]]
+| data-sort-value="Campello" |[[Tereza Campello]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|—
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Ministério da Mulher, da Família e dos Direitos Humanos|Secretaria de Direitos Humanos]]
+|[[Ficheiro:Maria do Rosário em setembro de 2016.jpg|100px]]
+| data-sort-value="MariaRosário" |[[Maria do Rosário]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|1º&nbsp;de&nbsp;abril&nbsp;de 2014
+|<ref name="G1.17">{{citar web|url=http://g1.globo.com/politica/noticia/2011/01/nova-ministra-pede-comissao-da-verdade-sobre-ditadura.html|título=Nova ministra pede comissão da verdade sobre ditadura|website=G1}}</ref>
+|-
+|[[Ficheiro:Ideli Salvatti - Votação Plano Nacional de Cultura (2).jpg|100px]]
+| data-sort-value="Salvatti" |[[Ideli Salvatti]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;abril&nbsp;de 2014
+|—
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Lista de ministros da Educação do Brasil|Ministério da Educação]]
+|[[Ficheiro:Fernando Haddad em 13 de setembro de 2018 (cropped).jpg|100px]]
+| data-sort-value="FernandoHaddad" |[[Fernando Haddad]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|23&nbsp;de&nbsp;janeiro&nbsp;de 2012
+|<ref name="G1.18">{{citar web|url=http://g1.globo.com/politica/noticia/2010/12/haddad-assumiu-cargo-em-2005.html|título=Haddad foi alçado ao ministério após escândalo do mensalão|website=G1}}</ref>
+|-
+|[[Ficheiro:Aloizio Mercadante em outubro de 2010.jpg|100px]]
+|[[Aloizio Mercadante]]
+|[[Partido dos Trabalhadores|PT]]
+|24&nbsp;de&nbsp;janeiro&nbsp;de 2012
+|3&nbsp;de&nbsp;fevereiro&nbsp;de 2014
+|<ref name="memoria.ebc.2"/>
+|-
+|[[Ficheiro:Josehenriquepaim.jpg|100px]]
+|[[José Henrique Paim]]
+|[[Partido dos Trabalhadores|PT]]
+|3&nbsp;de&nbsp;fevereiro&nbsp;de 2014
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Ministério do Esporte (Brasil)|Ministério do Esporte]]
+|[[Ficheiro:Caetano Veloso entrevista Haddad · 23-06-2022 · São Paulo (SP) (52433417871) (cropped).jpg|100px]]
+| data-sort-value="OrlandoSilva" |[[Orlando Silva (político)|Orlando Silva]]
+|[[Partido Comunista do Brasil|PCdoB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|26&nbsp;de&nbsp;outubro&nbsp;de 2011
+|<ref name="G1.19">{{citar web|url=http://g1.globo.com/politica/noticia/2010/12/anunciados-novos-ministros-da-equipe-de-dilma.html|título=Dilma divulga nova lista de ministros e coloca Alexandre Padilha na Saúde|website=G1}}</ref>
+|-
+|[[Ficheiro:Aldo Rebelo (16654292721) (cropped).jpg|100px]]
+|[[Aldo Rebelo]]
+|[[Partido Comunista do Brasil|PCdoB]]
+|27&nbsp;de&nbsp;outubro&nbsp;de 2011
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+![[Ministério da Economia (Brasil)|Ministério da Fazenda]]
+|[[Ficheiro:Guido mantega.jpg|100px]]
+|[[Guido Mantega]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+![[Lista de ministros do Gabinete de Segurança Institucional do Brasil|Gabinete de Segurança Institucional]]
+|[[Ficheiro:Jose Elito Carvalho.jpg|100px]]
+|[[José Elito Carvalho Siqueira]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|—
+|<ref name="G1.1"/>
+|-
+![[Secretaria de Políticas de Promoção da Igualdade Racial]]
+|[[Ficheiro:Luiza helena de bairros.jpg|100px]]
+|[[Luiza Bairros]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Lista de ministros da Integração Nacional do Brasil|Ministério da Integração Nacional]]
+|[[Ficheiro:Senadores da 56ª Legislatura (46293122824).jpg|100px]]
+| data-sort-value="BezerraCoelho" |[[Fernando Bezerra Coelho]]
+|[[Partido Socialista Brasileiro|PSB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|1º&nbsp;de&nbsp;outubro&nbsp;de 2013
+|<ref name="G1.20">{{citar web|url=http://g1.globo.com/politica/noticia/2010/12/bezerra-chega-ao-ministerio-apos-mandatos-na-camara-e-no-executivo.html|título=Dilma divulga nova lista de ministros e coloca Alexandre Padilha na Saúde|website=G1}}</ref>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Francisco Teixeira]]
+|—
+|1º&nbsp;de&nbsp;outubro&nbsp;de 2013
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+![[Lista de ministros da Justiça do Brasil|Ministério da Justiça]]
+|[[Ficheiro:Jose eduardo cardozo.jpg|100px]]
+|[[José Eduardo Cardozo]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|—
+|<ref name="G1.1"/>
+|-
+![[Lista de ministros do Meio Ambiente do Brasil|Ministério do Meio Ambiente]]
+|[[Ficheiro:CMMC - Comissão Mista Permanente sobre Mudanças Climáticas (21875384551).jpg|100px]]
+|[[Izabella Teixeira]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|—
+|<ref name="G1.1"/>
+|-
+![[Secretaria da Micro e Pequena Empresa]]
+|[[Ficheiro:Afif Domingos em 2018 (recorte).jpg|100px]]
+|[[Guilherme Afif Domingos]]
+|[[Partido Social Democrático (2011)|PSD]]
+|6&nbsp;de&nbsp;maio&nbsp;de 2013
+(secretaria criada)
+|—
+|<ref name="G1.1"/>
+|-
+![[Lista de ministros de Minas e Energia do Brasil|Ministério de Minas e Energia]]
+|[[Ficheiro:Foto oficial de Edison Lobão.jpg|100px]]
+|[[Edison Lobão]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="4"|[[Ministério da Pesca e Aquicultura]]
+|[[Ficheiro:Ideli Salvatti - Votação Plano Nacional de Cultura (2).jpg|100px]]
+| data-sort-value="IdeliSalvatti" |[[Ideli Salvatti]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|10&nbsp;de&nbsp;junho&nbsp;de 2011
+|<ref name="g1.globo">{{citar web|url=http://g1.globo.com/politica/noticia/2010/12/ideli-salvatti-deixa-congresso-para-assumir-ministerio-da-pesca.html|título=Ideli Salvatti deixa Congresso para assumir Ministério da Pesca|website=g1.globo}}</ref>
+|-
+|[[Ficheiro:Luiz sergio 2011.jpg|100px]]
+|[[Luiz Sérgio]]
+|[[Partido dos Trabalhadores|PT]]
+|10&nbsp;de&nbsp;junho&nbsp;de 2011
+|2&nbsp;de&nbsp;março&nbsp;de 2012
+|<ref name="G1.21">{{citar web|url=http://g1.globo.com/politica/noticia/2011/06/planalto-oficializa-ideli-para-vaga-de-luiz-sergio-na-articulacao-politica.html|título=Planalto oficializa Ideli para vaga de Luiz Sérgio na articulação política|website=G1}}</ref>
+|-
+|[[Ficheiro:Marcelo Crivella Prefeito.jpg|100px]]
+|[[Marcelo Crivella]]
+|[[Republicanos (partido político)|REPU]]
+|2&nbsp;de&nbsp;março&nbsp;de 2012
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|<ref name="G1.22">{{citar web|url=http://g1.globo.com/politica/noticia/2012/02/senador-marcelo-crivella-assume-ministerio-da-pesca-anuncia-planalto.html|título=Senador Marcelo Crivella assume Ministério da Pesca, anuncia Planalto|website=G1}}</ref>
+|-
+|[[Ficheiro:Senador Eduardo Lopes.jpg|100px]]
+|[[Eduardo Lopes]]
+|[[Republicanos (partido político)|REPU]]
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+![[Ministério do Planejamento, Orçamento e Gestão]]
+|[[Ficheiro:Miriam Belchior (24-11-2010).jpg|100px]]
+|[[Miriam Belchior]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Secretaria de Políticas para as Mulheres da Presidência da República|Secretaria de Políticas para as Mulheres]]
+|[[Ficheiro:Iriny Corres Lopes.jpg|100px]]
+| data-sort-value="IrinyLopes" |[[Iriny Lopes]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|10&nbsp;de&nbsp;fevereiro&nbsp;de 2012
+|<ref name="folha.uol.1">{{citar web|url=https://www1.folha.uol.com.br/poder/2010/12/849495-dilma-escolhe-petistas-para-desenvolvimento-agrario-e-secretaria-das-mulheres.shtml|título=Dilma escolhe petistas para Desenvolvimento Agrário e Secretaria das Mulheres|website=folha.uol}}</ref>
+|-
+|[[Ficheiro:CMCVM - Comissão Permanente Mista de Combate à Violência contra a Mulher (16942047457).jpg|100px]]
+|[[Eleonora Menicucci]]
+|[[Partido dos Trabalhadores|PT]]
+|10&nbsp;de&nbsp;fevereiro&nbsp;de 2012
+|—
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Secretaria de Portos da Presidência da República|Secretaria Nacional dos Portos]]
+|[[Ficheiro:Jose leonidas cristino.jpg|100px]]
+| data-sort-value="MenezesCristino" |[[José Leônidas Menezes Cristino]]
+|[[Partido Socialista Brasileiro|PSB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|3&nbsp;de&nbsp;outubro&nbsp;de 2013
+|<ref name="G1.23">{{citar web|url=http://g1.globo.com/politica/noticia/2014/06/dilma-da-posse-aos-novos-ministros-dos-transportes-e-dos-portos.html|título=Dilma dá posse aos novos ministros dos Transportes e dos Portos|website=G1}}</ref>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Antonio Henrique Pinheiro Silveira]]
+|—
+|3&nbsp;de&nbsp;outubro&nbsp;de 2013
+|26&nbsp;de&nbsp;junho&nbsp;de 2014
+|<ref name="G1.23"/>
+|-
+|[[Ficheiro:Cesar Borges.jpg|100px]]
+|[[César Borges]]
+|[[Partido Liberal (2006)|PL]]
+|26&nbsp;de&nbsp;junho&nbsp;de 2014
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+![[Lista de ministros da Previdência Social do Brasil|Ministério da Previdência Social]]
+|[[Ficheiro:Foto oficial de Garibaldi Alves Filho.jpg|100px]]
+|[[Garibaldi Alves Filho]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Lista de ministros das Relações Exteriores do Brasil|Ministério das Relações Exteriores]]
+|[[Ficheiro:Ministro Antonio de Aguiar Patriota.JPG|100px]]
+| data-sort-value="AntonioPatriota" |[[Antonio Patriota]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|26&nbsp;de&nbsp;agosto&nbsp;de 2013
+|<ref name="estadao.1">{{citar web|url=http://www.estadao.com.br/noticias/geral,dilma-formaliza-convite-e-patriota-sera-novo-chanceler-fonte,651828,0.htm|título=Dilma formaliza convite e Patriota será novo chanceler|website=estadao}}</ref>
+|-
+|[[Ficheiro:Secretary Kerry Meets With Brazilian Foreign Minister Machado (9968706803)(recorte).jpg|100px]]
+|[[Luiz Alberto Figueiredo]]
+|—
+|28&nbsp;de&nbsp;agosto&nbsp;de 2013
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Secretaria de Relações Institucionais]]
+|[[Ficheiro:Luiz sergio 2011.jpg|100px]]
+|[[Luiz Sérgio]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|10&nbsp;de&nbsp;junho&nbsp;de 2011
+|<ref name="G1.21"/>
+|-
+|[[Ficheiro:Ideli Salvatti - Votação Plano Nacional de Cultura (2).jpg|100px]]
+| data-sort-value="Salvatti" |[[Ideli Salvatti]]
+|[[Partido dos Trabalhadores|PT]]
+|10&nbsp;de&nbsp;junho&nbsp;de 2011
+|1º&nbsp;de&nbsp;abril&nbsp;de 2014
+|<ref name="G1.21"/>
+|-
+|[[Ficheiro:CCT - Comissão de Ciência, Tecnologia, Inovação, Comunicação e Informática (17532082526).jpg|100px]]
+|[[Ricardo Berzoini]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;abril&nbsp;de 2014
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Lista de ministros da Saúde do Brasil|Ministério da Saúde]]
+|[[Ficheiro:Alexandre Padilha 2014.jpg|100px]]
+| data-sort-value="AlexandrePadilha" |[[Alexandre Padilha]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|2&nbsp;de&nbsp;fevereiro&nbsp;de 2014
+|<ref name="G1.19"/>
+|-
+|[[Ficheiro:Arthur Chioro 29 jul 2014 Agencia Brasil.jpg|100px]]
+| data-sort-value="Chioro" |[[Arthur Chioro]]
+|[[Partido dos Trabalhadores|PT]]
+|3&nbsp;de&nbsp;fevereiro&nbsp;de 2014
+|—
+|<ref name="G1.1"/>
+|-
+![[Secretaria-Geral da Presidência]]
+|[[Ficheiro:Gilberto carvalho 2011.jpg|100px]]
+|[[Gilberto Carvalho]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+!rowspan="4"|[[Lista de ministros do Trabalho do Brasil|Ministério do Trabalho e Emprego]]
+|[[Ficheiro:Lupi.png|100px]]
+| data-sort-value="CarlosLupi" |[[Carlos Lupi]]
+|[[Partido Democrático Trabalhista|PDT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|4&nbsp;de&nbsp;dezembro&nbsp;de 2011
+(renunciou ao cargo)
+|<ref name="gauchazh">{{citar web|url=https://gauchazh.clicrbs.com.br/geral/noticia/2011/12/dilma-agradece-lupi-e-confirma-secretario-executivo-como-chefe-interino-do-trabalho-3585138.html|título=Dilma divulga nova lista de ministros e coloca Alexandre Padilha na Saúde|website=gauchazh}}</ref>
+|-
+|[[Ficheiro:Paulo Roberto dos Santos Pinto.JPG|100px]]
+|[[Paulo Roberto dos Santos Pinto]]
+|—
+|4&nbsp;de&nbsp;dezembro&nbsp;de 2011
+(interino)
+|30&nbsp;de&nbsp;abril&nbsp;de 2012
+|<ref name="gauchazh"/>
+|-
+|[[Ficheiro:Brizola Neto 2012.jpg|100px]]
+|[[Brizola Neto]]
+|[[Partido Democrático Trabalhista|PDT]]
+|30&nbsp;de&nbsp;abril&nbsp;de 2012
+|15&nbsp;de&nbsp;março&nbsp;de 2013
+|<ref name="G1.24">{{citar web|url=http://g1.globo.com/politica/noticia/2012/04/planalto-anuncia-brizola-neto-como-novo-ministro-do-trabalho.html|título=Presidência anuncia Brizola Neto como novo ministro do Trabalho|website=G1}}</ref>
+|-
+|[[Ficheiro:Manoel Dias ministro do trabalho.jpg|100px]]
+|[[Manoel Dias]]
+|[[Partido Democrático Trabalhista|PDT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|—
+|<ref name="G1.1"/>
+|-
+!rowspan="4"|[[Lista de ministros dos Transportes do Brasil|Ministério dos Transportes]]
+|[[Ficheiro:Alfredo Nascimento.jpg|100px]]
+| data-sort-value="AlfredoNascimento" |[[Alfredo Nascimento]]
+|[[Partido Liberal (2006)|PL]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|6&nbsp;de&nbsp;julho&nbsp;de 2011
+|<ref name="oglobo.2">{{citar web|url=https://oglobo.globo.com/politica/dilma-efetiva-paulo-sergio-passos-no-ministerio-dos-transportes-2716966|título= Dilma efetiva Paulo Sérgio Passos no Ministério dos Transportes|website=oglobo}}</ref>
+|-
+|[[Ficheiro:Paulo Sérgio Passos.jpg|100px]]
+|[[Paulo Sérgio Passos]]
+|[[Partido Liberal (2006)|PL]]
+|7&nbsp;de&nbsp;julho&nbsp;de 2011
+|1º&nbsp;de&nbsp;abril&nbsp;de 2013
+|<ref name="oglobo.2"/>
+|-
+|[[Ficheiro:Cesar Borges.jpg|100px]]
+|[[César Borges]]
+|[[Partido Liberal (2006)|PL]]
+|2&nbsp;de&nbsp;abril&nbsp;de 2013
+|26&nbsp;de&nbsp;junho&nbsp;de 2014
+|<ref name="oglobo.3">{{citar web|url=https://oglobo.globo.com/brasil/cesar-borges-toma-posse-no-transportes-sergio-passos-indicado-para-antt-8014109|título= César Borges toma posse no Transportes, e Sérgio Passos é indicado para a ANTT |website=oglobo}}</ref>
+|-
+|[[Ficheiro:Paulo Sérgio Passos.jpg|100px]]
+|[[Paulo Sérgio Passos]]
+|[[Partido Liberal (2006)|PL]]
+|26&nbsp;de&nbsp;junho&nbsp;de 2014
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|<ref name="G1.23"/>
+|-
+!rowspan="3"|[[Lista de ministros do Turismo do Brasil|Ministério do Turismo]]
+|[[Ficheiro:Pedro Novais.jpg|100px]]
+| data-sort-value="PedroNovais" |[[Pedro Novais]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2011
+|14&nbsp;de&nbsp;setembro&nbsp;de 2011
+|<ref name="folha.uol.2">{{citar web|url=https://www1.folha.uol.com.br/poder/841966-dilma-convida-deputado-pedro-novais-para-assumir-turismo.shtml|título=Dilma convida deputado Pedro Novais para assumir Turismo |website=folha.uol}}</ref>
+|-
+|[[Ficheiro:GastãoVieira.jpg|100px]]
+|[[Gastão Vieira]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|14&nbsp;de&nbsp;setembro&nbsp;de 2011
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|<ref name="G1.25">{{citar web|url=http://g1.globo.com/politica/noticia/2011/09/dilma-escolhe-deputado-gastao-vieira-para-o-ministerio-do-turismo.html|título=Dilma escolhe deputado Gastão Vieira para o Ministério do Turismo|website=G1}}</ref>
+|-
+|[[Ficheiro:Vinicius Lages.jpg|100px]]
+|[[Vinicius Lages]]
+|—
+|17&nbsp;de&nbsp;março&nbsp;de 2014
+|—
+|<ref name="G1.1"/>
+|}
+
+== Gabinete de ministros do segundo mandato ==
+{{panorama|Dilma ministros 2015.jpg|700px|O Segundo Gabinete Dilma Rousseff em 1º de janeiro de 2015.}}
+
+{| class="wikitable sortable collapsible" style="text-align:center; margin:auto; width:100%;"
+!Cargo
+! colspan="2" |Incumbente
+!Partido
+!Posse no dia
+!Saída no dia
+!Ref
+|-
+!rowspan="2"|[[Lista de advogados-gerais da União do Brasil|Advocacia-Geral da União]]
+|[[Ficheiro:Luis inacio adams.jpg|100px]]
+| data-sort-value="Adams" |[[Luís Inácio Adams]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|3&nbsp;de&nbsp;março&nbsp;de 2016 
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Jose eduardo cardozo.jpg|100px]]
+|[[José Eduardo Cardozo]]
+|[[Partido dos Trabalhadores|PT]]
+|3&nbsp;de&nbsp;março&nbsp;de 2016
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|<ref name="Imprensa Nacional">{{citar web|url=http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=2&pagina=1&data=03/03/2016|título=Diário Oficial da União (3 de março de 2016)|website=Imprensa Nacional}}</ref>
+|-
+![[Lista de ministros da Agricultura do Brasil|Ministério da Agricultura, Pecuária e Abastecimento]]
+|[[Ficheiro:Senadora Kátia Abreu Oficial.jpg|100px]]
+| data-sort-value="Abreu" |[[Kátia Abreu]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Secretaria de Assuntos Estratégicos]]
+|[[Ficheiro:Marcelo Neri.jpg|100px]]
+| data-sort-value="Neri" |[[Marcelo Neri]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|5&nbsp;de&nbsp;fevereiro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Unger headshot.jpeg|100px]]
+|[[Roberto Mangabeira Unger]]
+|—
+|5&nbsp;de&nbsp;fevereiro&nbsp;de 2015
+|14&nbsp;de&nbsp;setembro&nbsp;de 2015
+|<ref name="G1.2">{{citar web|url=http://g1.globo.com/politica/noticia/2015/02/mangabeira-unger-e-anunciado-novo-ministro-de-assuntos-estrategicos.html|título=Mangabeira Unger é anunciado novo ministro de Assuntos Estratégicos - Política|website=G1}}</ref>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Vitor Pinto Chaves]]
+|—
+|14&nbsp;de&nbsp;setembro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015 
+(secretaria extinta)
+|<ref name="G1.3">{{citar web|url=http://especiais.g1.globo.com/politica/2015/ministros-dilma-no-segundo-mandato/|título=Troca de ministros no 2º mandato de Dilma - Política|website=G1}}</ref>
+|-
+!rowspan="4"|[[Secretaria de Aviação Civil da Presidência da República|Secretaria de Aviação Civil]]
+|[[Ficheiro:Ex Ministro e Deputado Federal Eliseu Padilha.jpg|100px]]
+| data-sort-value="Padilha" |[[Eliseu Padilha]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|4&nbsp;de&nbsp;dezembro&nbsp;de 2015
+(renunciou ao cargo)
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Guilherme Walder Mora Ramalho]]
+|—
+|7&nbsp;de&nbsp;dezembro&nbsp;de 2015
+(interino)
+|17&nbsp;de&nbsp;março&nbsp;de 2016
+|<ref name="jusbrasil">{{citar web|url=https://www.jusbrasil.com.br/diarios/105891838/dou-secao-2-08-12-2015-pg-1|título=Diário Oficial da União (8 de dezembro de 2015)|website=jusbrasil}}</ref>
+|-
+|[[Ficheiro:MAURO LOPES.jpg|100px]]
+|[[Mauro Lopes]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|17&nbsp;de&nbsp;março&nbsp;de 2016
+|18&nbsp;de&nbsp;abril&nbsp;de 2016
+(demitido do cargo)
+|<ref name="veja">{{citar web|url=https://veja.abril.com.br/politica/ministro-mauro-lopes-assume-sac-e-defende-avanco-do-impeachment/|título=Ministro Mauro Lopes assume SAC e defende avanço do impeachment|website=veja}}</ref>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Guilherme Walder Mora Ramalho]]
+|—
+|18&nbsp;de&nbsp;abril&nbsp;de 2016
+(interino)
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="metro1">{{citar web|url=https://www.metro1.com.br/noticias/politica/15643,dilma-rousseff-anuncia-demissao-de-ministro-que-votou-pelo-impeachment|título=Dilma Rousseff anuncia demissão de ministro que votou pelo impeachment|website=metro1}}</ref>
+|-
+![[Lista de presidentes do Banco Central do Brasil|Presidente do Banco Central do Brasil]]
+|[[Ficheiro:Alexandre tombini bacen.jpg|100px]]
+|[[Alexandre Tombini]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|—
+|<ref name="G1.1"/>
+|-
+!rowspan="4"|[[Casa Civil (Brasil)|Casa Civil]]
+|[[Ficheiro:Aloizio Mercadante em outubro de 2010.jpg|100px]]
+| data-sort-value="Mercadante" |[[Aloizio Mercadante]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Foto oficial de Jaques Wagner.jpg|100px]]
+|[[Jaques Wagner]]
+|[[Partido dos Trabalhadores|PT]]
+|2&nbsp;de&nbsp;outubro&nbsp;de&nbsp;2015
+|16&nbsp;de&nbsp;março&nbsp;de&nbsp;2016
+|<ref name="G1.3"/>
+|-
+|[[Ficheiro:Lula - foto oficial - 05 jan 2007.jpg|100px]]
+|[[Luiz Inácio Lula da Silva]]
+|[[Partido dos Trabalhadores|PT]]
+|17&nbsp;de&nbsp;março&nbsp;de&nbsp;2016
+|18&nbsp;de&nbsp;março&nbsp;de&nbsp;2016
+(nomeação suspensa pelo STF)
+|<ref name="G1.4">{{citar web|url=http://g1.globo.com/politica/noticia/2016/03/gilmar-mendes-suspende-nomeacao-de-lula-como-ministro-da-casa-civil.html|título=Gilmar Mendes suspende nomeação de Lula como ministro da Casa Civil - Política|website=G1}}</ref>
+|-
+|[[Ficheiro:Eva Chiavon.jpg|100px]]
+|[[Eva Chiavon]]
+|[[Partido dos Trabalhadores|PT]]
+|22&nbsp;de&nbsp;março&nbsp;de&nbsp;2016
+(interina)
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|<ref name="uol">{{citar web|url=https://noticias.uol.com.br/ultimas-noticias/agencia-estado/2016/03/22/casa-civil-atualiza-site-e-coloca-nome-de-ministra-substituta.htm|título=Casa Civil atualiza site e coloca nome de "ministra substituta"|website=uol}}</ref>
+|-
+!rowspan="3"|[[Ministério da Ciência, Tecnologia, Inovações e Comunicações|Ministério da Ciência, Tecnologia e Inovação]]
+|[[Ficheiro:Aldo Rebelo (16654292721) (cropped).jpg|100px]]
+| data-sort-value="Rebelo" |[[Aldo Rebelo]]
+|[[Partido Comunista do Brasil|PCdoB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de&nbsp;2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Celso Pansera em janeiro de 2016.jpg|100px]]
+|[[Celso Pansera]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|2&nbsp;de&nbsp;outubro&nbsp;de&nbsp;2015
+|14&nbsp;de&nbsp;abril&nbsp;de&nbsp;2016
+(renunciou ao cargo)
+|<ref name="G1.3"/>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Emília Maria Silva Ribeiro Curi]]
+|—
+|14&nbsp;de&nbsp;abril&nbsp;de&nbsp;2016
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|
+|-
+!rowspan="2"|[[Ministério das Cidades]]
+|[[Ficheiro:Kassab Ministro 2017 sorrindo (cortada).png|100px]]
+| data-sort-value="Kassab" |[[Gilberto Kassab]]
+|[[Partido Social Democrático (2011)|PSD]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|15&nbsp;de&nbsp;abril&nbsp;de&nbsp;2016
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Inês da Silva Magalhães]]
+|—
+|15&nbsp;de&nbsp;abril&nbsp;de&nbsp;2016
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|
+|-
+!rowspan="2"|[[Secretaria de Comunicação Social]]
+|[[Ficheiro:Thomas Traumann ex-ministro do governo brasileiro.jpg|100px]]
+| data-sort-value="Traumann" |[[Thomas Traumann]]
+|[[Partido Social Democrático (2011)|PSD]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|25&nbsp;de&nbsp;março&nbsp;de&nbsp;2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Edinho Silva-2015 05 06.jpg|100px]]
+|[[Edinho Silva]]
+|[[Partido dos Trabalhadores|PT]]
+|31&nbsp;de&nbsp;março&nbsp;de&nbsp;2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|<ref name="G1.6">{{citar web|url=http://g1.globo.com/politica/noticia/2015/03/tesoureiro-de-dilma-e-anunciado-para-secretaria-de-comunicacao-social.html|título=Tesoureiro de Dilma é anunciado para Secretaria de Comunicação Social - Política|website=G1}}</ref>
+|-
+!rowspan="2"|[[Lista de ministros das Comunicações do Brasil|Ministério das Comunicações]]
+|[[Ficheiro:CCT - Comissão de Ciência, Tecnologia, Inovação, Comunicação e Informática (17532082526).jpg|100px]]
+| data-sort-value="Berzoini" |[[Ricardo Berzoini]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de&nbsp;2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:André Figueiredo em março de 2019.jpg|100px]]
+|[[André Figueiredo]]
+|[[Partido Democrático Trabalhista|PDT]]
+|2&nbsp;de&nbsp;outubro&nbsp;de&nbsp;2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.3"/>
+|-
+!rowspan="3"|[[Lista de ministros-chefe da Controladoria-Geral da União|Controladoria-Geral da União]]
+|[[Ficheiro:Valdir Moysés Simão.jpg|100px]]
+| data-sort-value="Simão" |[[Valdir Moysés Simão]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|21&nbsp;de&nbsp;dezembro&nbsp;de&nbsp;2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Carlos Higino Ribeiro de Alencar]]
+|—
+|21&nbsp;de&nbsp;dezembro&nbsp;de&nbsp;2015
+(interino)
+|29&nbsp;de&nbsp;fevereiro&nbsp;de&nbsp;2016
+|<ref name="G1.3"/>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Luiz Navarro de Britto]]
+|—
+|29&nbsp;de&nbsp;fevereiro&nbsp;de&nbsp;2016
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|
+|-
+![[Lista de ministros da Cultura do Brasil|Ministério da Cultura]]
+|[[Ficheiro:Ordem do Mérito Cultural (OMC) 2015 (22910786912).jpg|100px]]
+| data-sort-value="Ferreira" |[[Juca Ferreira]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Lista de ministros da Defesa do Brasil|Ministério da Defesa]]
+|[[Ficheiro:Foto oficial de Jaques Wagner.jpg|100px]]
+| data-sort-value="Wagner" |[[Jaques Wagner]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de&nbsp;2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Aldo Rebelo (16654292721) (cropped).jpg|100px]]
+|[[Aldo Rebelo]]
+|[[Partido Comunista do Brasil|PCdoB]]
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|<ref name="G1.3"/>
+|-
+!rowspan="3"|[[Lista de ministros do Desenvolvimento Agrário do Brasil|Ministério do Desenvolvimento Agrário]]
+|[[Ficheiro:CRA - Comissão de Agricultura e Reforma Agrária (18009405490).jpg|100px]]
+| data-sort-value="Ananias" |[[Patrus Ananias]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|14&nbsp;de&nbsp;abril&nbsp;de 2016
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:MariaFernandaCoelho2.jpg|100px]]
+|[[Maria Fernanda Ramos Coelho]]
+|—
+|14&nbsp;de&nbsp;abril&nbsp;de 2016
+(interina)
+|19&nbsp;de&nbsp;abril&nbsp;de 2016
+|<ref name="G1.5">{{citar web|url=http://g1.globo.com/politica/processo-de-impeachment-de-dilma/noticia/2016/04/governo-publica-renomeacao-de-ministros-deputados.html|título=Governo publica renomeação de ministros deputados|website=G1}}</ref>
+|-
+|[[Ficheiro:CRA - Comissão de Agricultura e Reforma Agrária (18009405490).jpg|100px]]
+|[[Patrus Ananias]]
+|[[Partido dos Trabalhadores|PT]]
+|19&nbsp;de&nbsp;abril&nbsp;de 2016
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|<ref name="G1.5"/>
+|-
+!|[[Lista de ministros do Desenvolvimento, Indústria e Comércio Exterior do Brasil|Ministério do Desenvolvimento, Indústria e Comércio Exterior]]
+|[[Ficheiro:Senador Armando Monteiro.jpg|100px]]
+| data-sort-value="Monteiro" |[[Armando Monteiro]]
+|[[Partido Trabalhista Brasileiro (1981)|PTB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|<ref name="G1.1"/>
+|-
+![[Ministério do Desenvolvimento Social|Ministério do Desenvolvimento Social e Combate à Fome]]
+|[[Ficheiro:Tereza Campello 2.jpg|100px]]
+| data-sort-value="Campello" |[[Tereza Campello]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Ministério da Mulher, da Família e dos Direitos Humanos|Secretaria de Direitos Humanos]]
+|[[Ficheiro:Ideli Salvatti - Votação Plano Nacional de Cultura (2).jpg|100px]]
+| data-sort-value="Salvatti" |[[Ideli Salvatti]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|16&nbsp;de&nbsp;abril&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Pepe Vargas.jpg|100px]]
+|[[Pepe Vargas]]
+|[[Partido dos Trabalhadores|PT]]
+|16&nbsp;de&nbsp;abril&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015 
+(secretaria transformada em Ministério da Mulher, da Família e dos Direitos Humanos)
+|<ref name="agenciabrasil">{{citar web|url=https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2015-04/pepe-vargas-assume-secretaria-de-direitos-humanos|título=Pepe Vargas assume Secretaria de Direitos Humanos|website=agenciabrasil}}</ref>
+|-
+|[[Ficheiro:Nilmalino.jpg|100px]]
+|[[Nilma Lino Gomes]]
+|—
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016 
+(impeachment de Dilma Rousseff)
+|<ref name="G1.3"/>
+|-
+!rowspan="4"|[[Lista de ministros da Educação do Brasil|Ministério da Educação]]
+|[[Ficheiro:Cid Gomes Senador.jpg|100px]]
+| data-sort-value="Cid Gomes" |[[Cid Gomes]]
+|[[Partido Democrático Trabalhista|PDT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|18&nbsp;de&nbsp;março&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Luiz Cláudio Costa]]
+|—
+|18&nbsp;de&nbsp;março&nbsp;de 2015
+(interino)
+|6&nbsp;de&nbsp;abril&nbsp;de 2015
+|
+|-
+|[[Ficheiro:Renato Janine Ribeiro em 2015.jpg|100px]]
+|[[Renato Janine Ribeiro]]
+|—
+|6&nbsp;de&nbsp;abril&nbsp;de 2015
+|30&nbsp;de&nbsp;setembro&nbsp;de 2015
+|<ref name="estadao">{{citar web|url=https://educacao.estadao.com.br/noticias/geral,sem-educar-nao-se-avanca-diz-novo-ministro-da-educacao,1659766|título='Sem educar não se avança', diz novo ministro da Educação|website=estadao}}</ref>
+|-
+|[[Ficheiro:Aloizio Mercadante em outubro de 2010.jpg|100px]]
+|[[Aloizio Mercadante]]
+|[[Partido dos Trabalhadores|PT]]
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.3"/>
+|-
+!rowspan="2"|[[Ministério do Esporte (Brasil)|Ministério do Esporte]]
+|[[Ficheiro:George Hilton Homenagem Min Esporte.jpg|100px]]
+| data-sort-value="Hilton" |[[George Hilton (político)|George Hilton]]
+|[[Republicanos (partido político)|REPU]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|23&nbsp;de&nbsp;março&nbsp;de 2016
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:RicardoLeyser.jpg|100px]]
+|[[Ricardo Leyser]]
+|[[Partido Comunista do Brasil|PCdoB]]
+|31&nbsp;de&nbsp;março&nbsp;de 2016
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="epoca.globo">{{citar web|url=https://epoca.globo.com/tempo/expresso/noticia/2016/03/ricardo-leyser-se-torna-superministro-do-esporte.html|título=Ricardo Leyser se torna superministro do Esporte|website=Época Globo}}</ref>
+|-
+!rowspan="2"|[[Ministério da Economia (Brasil)|Ministério da Fazenda]]
+|[[Ficheiro:Joaquim Levy em 13 de junho de 2019 (recorte).jpg|100px]]
+| data-sort-value="Levy" |[[Joaquim Levy]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|18&nbsp;de&nbsp;dezembro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Nelson Barbosa 2014.jpg|100px]]
+|[[Nelson Barbosa]]
+|—
+|18&nbsp;de&nbsp;dezembro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.3"/>
+|-
+!|[[Lista de ministros do Gabinete de Segurança Institucional do Brasil|Gabinete de Segurança Institucional]]
+|[[Ficheiro:Jose Elito Carvalho.jpg|100px]]
+| data-sort-value="Carvalho Siqueira" |[[José Elito Carvalho Siqueira]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015 
+(secretaria incorporada a Secretaria de Governo do Brasil)
+|<ref name="G1.1"/>
+|-
+![[Secretaria de Políticas de Promoção da Igualdade Racial]]
+|[[Ficheiro:Nilmalino.jpg|100px]]
+| data-sort-value="Lino" |[[Nilma Lino Gomes]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015 
+(secretaria incorporada ao Ministério da Mulher, da Família e dos Direitos Humanos)
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Lista de ministros da Integração Nacional do Brasil|Ministério da Integração Nacional]]
+|[[Ficheiro:CMMC - Comissão Mista Permanente sobre Mudanças Climáticas (17590127446).jpg|100px]]
+| data-sort-value="Occhi" |[[Gilberto Occhi]]
+|[[Progressistas|PP]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|13&nbsp;de&nbsp;abril&nbsp;de 2016
+(renunciou ao cargo)
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:CRA - Comissão de Agricultura e Reforma Agrária (33842066582).jpg|100px]]
+|[[Josélio de Andrade Moura]]
+|—
+|13&nbsp;de&nbsp;abril&nbsp;de 2016
+(interino)
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.7">{{citar web|url=http://g1.globo.com/politica/noticia/2016/04/dilma-nomeia-ministro-interino-da-integracao-nacional.html|título=Dilma nomeia ministro interino da Integração Nacional - Política|website=G1}}</ref>
+|-
+!rowspan="3"|[[Lista de ministros da Justiça do Brasil|Ministério da Justiça]]
+|[[Ficheiro:Jose eduardo cardozo.jpg|100px]]
+| data-sort-value="Cardozo" |[[José Eduardo Cardozo]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|3&nbsp;de&nbsp;março&nbsp;de 2016
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Wellington César Lima e Silva.jpg|100px]]
+|[[Wellington César Lima e Silva]]
+|—
+|3&nbsp;de&nbsp;março&nbsp;de 2016
+|14&nbsp;de&nbsp;março&nbsp;de 2016
+(nomeação suspensa pelo STF)
+|<ref name="folha">{{citar web|url=https://www1.folha.uol.com.br/poder/2016/03/1748149-maioria-do-stf-vota-para-anular-nomeacao-de-novo-ministro-da-justica.shtml|título=Ministro terá que abdicar de carreira no MP se quiser manter cargo, diz STF|website=folha}}</ref>
+|-
+|[[Ficheiro:Eugênio Aragão em março de 2016 (cropped).jpg|100px]]
+|[[Eugênio Aragão]]
+|—
+|14&nbsp;de&nbsp;março&nbsp;de 2016
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.8">{{citar web|url=http://g1.globo.com/politica/noticia/2016/03/governo-anuncia-novo-ministro-da-justica.html|título=Governo anuncia Eugênio Aragão como novo ministro da Justiça - Política|website=G1}}</ref>
+
+|-
+![[Lista de ministros do Meio Ambiente do Brasil|Ministério do Meio Ambiente]]
+|[[Ficheiro:CMMC - Comissão Mista Permanente sobre Mudanças Climáticas (21875384551).jpg|100px]]
+| data-sort-value="Izabella" |[[Izabella Teixeira]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.1"/>
+|-
+![[Secretaria da Micro e Pequena Empresa]]
+|[[Ficheiro:Afif Domingos em 2018 (recorte).jpg|100px]]
+| data-sort-value="Afif" |[[Guilherme Afif Domingos]]
+|[[Partido Social Democrático (2011)|PSD]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015 
+(secretaria incorporada a Secretaria de Governo do Brasil)
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Lista de ministros de Minas e Energia do Brasil|Ministério de Minas e Energia]]
+|[[Ficheiro:Foto oficial de Eduardo Braga.jpg|100px]]
+| data-sort-value="Eduardo Braga" |[[Eduardo Braga]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|20&nbsp;de&nbsp;abril&nbsp;de 2016
+(renunciou ao cargo)
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Plenário do Senado (19307422041).jpg|100px]]
+| data-sort-value="Almeida" |[[Marco Antônio Martins Almeida]]
+|—
+|20&nbsp;de&nbsp;abril&nbsp;de 2016
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|-
+![[Ministério da Pesca e Aquicultura]]
+|[[Ficheiro: Helder Barbalho, December 2017 (cropped).jpg|100px]]
+| data-sort-value="Barbalho" |[[Helder Barbalho]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015 
+(ministério incorporada ao Ministério da Agricultura, Pecuária e Abastecimento)
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Ministério do Planejamento, Orçamento e Gestão]]
+|[[Ficheiro:Nelson Barbosa 2014.jpg|100px]]
+| data-sort-value="Nelson Barbosa" |[[Nelson Barbosa]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|18&nbsp;de&nbsp;dezembro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Valdir Moysés Simão.jpg|100px]]
+|[[Valdir Moysés Simão]]
+|—
+|21&nbsp;de&nbsp;dezembro&nbsp;de&nbsp;2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.3"/>
+|-
+![[Secretaria de Políticas para as Mulheres da Presidência da República|Secretaria de Políticas para as Mulheres]]
+|[[Ficheiro:CMCVM - Comissão Permanente Mista de Combate à Violência contra a Mulher (16942047457).jpg|100px]]
+| data-sort-value="Menicucci" |[[Eleonora Menicucci]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015 
+(secretaria incorporada ao Ministério da Mulher, da Família e dos Direitos Humanos)
+|<ref name="G1.1"/>
+|-
+!rowspan="3"|[[Secretaria de Portos da Presidência da República|Secretaria Nacional dos Portos]]
+|[[Ficheiro:Edinho Araújo-2015 02 24.jpg|100px]]
+| data-sort-value="Coelho" |[[Edson Coelho Araújo]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Helder Barbalho, 2023 (52992242395) (cropped).jpg|100px]]
+|[[Helder Barbalho]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+|20&nbsp;de&nbsp;abril&nbsp;de 2016
+(renunciou ao cargo)
+|<ref name="G1.3"/>
+|-
+|[[Ficheiro:Sin foto.svg|100px]]
+|[[Maurício Muniz Barreto de Carvalho]]
+|—
+|20&nbsp;de&nbsp;abril&nbsp;de 2016
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|
+|-
+![[Lista de ministros da Previdência Social do Brasil|Ministério da Previdência Social]]
+|[[Ficheiro:CMMPV - Comissões Mistas Medidas Provisórias (16881603357).jpg|100px]]
+| data-sort-value="Gabas" |[[Carlos Eduardo Gabas]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+(ministério incorporada ao Ministério do Trabalho e Previdência Social)
+|<ref name="G1.1"/>
+|-
+![[Lista de ministros das Relações Exteriores do Brasil|Ministério das Relações Exteriores]]
+|[[Ficheiro:Ambassador Mauro Vieira.png|100px]]
+| data-sort-value="Mauro Vieira" |[[Mauro Vieira]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.1"/>
+|-
+![[Secretaria de Relações Institucionais]]
+|[[Ficheiro:Pepe Vargas.jpg|100px]]
+| data-sort-value="Pepe Vargas" |[[Pepe Vargas]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|7&nbsp;de&nbsp;abril&nbsp;de 2015 
+(secretaria extinta)
+|<ref name="G1.1"/>
+|-
+!rowspan="2"|[[Lista de ministros da Saúde do Brasil|Ministério da Saúde]]
+|[[Ficheiro:Arthur Chioro 29 jul 2014 Agencia Brasil.jpg|100px]]
+| data-sort-value="Chioro" |[[Arthur Chioro]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|1&nbsp;de&nbsp;outubro&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Senador Marcelo Castro.jpg|100px]]
+|[[Marcelo Castro]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|1&nbsp;de&nbsp;outubro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.3"/>
+|-
+!rowspan="2"|[[Secretaria-Geral da Presidência]]
+|
+| data-sort-value="Rossetto" |[[Miguel Rossetto]]
+|[[Partido dos Trabalhadores|PT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+(secretaria transformada em Secretaria de Governo do Brasil)
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:CCT - Comissão de Ciência, Tecnologia, Inovação, Comunicação e Informática (17532082526).jpg|100px]]
+|[[Ricardo Berzoini]]
+|[[Partido dos Trabalhadores|PT]]
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.3"/>
+|-
+!rowspan="2"|[[Lista de ministros do Trabalho do Brasil|Ministério do Trabalho e Emprego]]
+|[[Ficheiro:Manoel Dias ministro do trabalho.jpg|100px]]
+| data-sort-value="Dias" |[[Manoel Dias]]
+|[[Partido Democrático Trabalhista|PDT]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+(ministério transformado em Ministério do Trabalho e Previdência Social)
+|<ref name="G1.1"/>
+|-
+|
+| data-sort-value="Rossetto" |[[Miguel Rossetto]]
+|[[Partido dos Trabalhadores|PT]]
+|2&nbsp;de&nbsp;outubro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.3"/>
+|-
+![[Lista de ministros dos Transportes do Brasil|Ministério dos Transportes]]
+|[[Ficheiro:Antonio Carlos Rodrigues.JPG|100px]]
+| data-sort-value="Carlos Rodrigues" |[[Antonio Carlos Rodrigues]]
+|[[Partido Liberal (2006)|PL]]
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|<ref name="G1.1"/>
+|-
+!rowspan="4"|[[Lista de ministros do Turismo do Brasil|Ministério do Turismo]]
+|[[Ficheiro:Vinicius Lages.jpg|100px]]
+| data-sort-value="Lages" |[[Vinicius Lages]]
+|—
+|1º&nbsp;de&nbsp;janeiro&nbsp;de 2015
+|16&nbsp;de&nbsp;abril&nbsp;de 2015
+|<ref name="G1.1"/>
+|-
+|[[Ficheiro:Henrique Eduardo Alves.jpg|100px]]
+|[[Henrique Eduardo Alves]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|16&nbsp;de&nbsp;abril&nbsp;de 2015
+|28&nbsp;de&nbsp;março&nbsp;de 2016
+(renunciou ao cargo)
+|<ref name="G1.9">{{citar web|url=http://g1.globo.com/politica/noticia/2015/04/henrique-alves-toma-posse-como-novo-ministro-do-turismo.html|título=Henrique Alves toma posse como novo ministro do Turismo - Política|website=G1}}</ref>
+|-
+|[[Ficheiro:Alberto-alves.jpg|133x133px]]
+|[[Alberto Alves]]
+|—
+|28&nbsp;de&nbsp;março&nbsp;de 2016
+(interino)
+|21&nbsp;de&nbsp;abril&nbsp;de 2016
+|
+|-
+|[[Ficheiro:Sin foto.svg|100px|alt=Alessandro Teixeira]]
+|[[Alessandro Teixeira]]
+|[[Partido dos Trabalhadores|PT]]
+|21&nbsp;de&nbsp;abril&nbsp;de 2016
+|12&nbsp;de&nbsp;maio&nbsp;de 2016
+(impeachment de Dilma Rousseff)
+|
+|}
+
+== Ver também ==
+*[[Lista de membros do gabinete de Michel Temer]]
+*[[Lista de membros do gabinete de Jair Bolsonaro]]
+
+{{referências|col=2}}
+
+{{Dilma Rousseff}}
+{{Primeiro gabinete de Dilma Rousseff}}
+{{Segundo gabinete de Dilma Rousseff}}
+{{Governo Dilma Rousseff}}
+{{Portal3|Brasil|Política}}
+
+[[Categoria:Ministros do Governo Dilma Rousseff| ]]
+[[Categoria:Ministros do Brasil por período|Dilma]]

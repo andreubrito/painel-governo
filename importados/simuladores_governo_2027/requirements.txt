@@ -1,0 +1,7 @@
+# Versões com que o pacote foi testado (Python 3.13.18). As páginas e as tabelas saíram idênticas às publicadas.
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+pyarrow==26.0.1
+# Só para scripts/20a_taxas_do_simulador.py e para os testes; depois de instalar: playwright install chromium
+playwright==1.63.0

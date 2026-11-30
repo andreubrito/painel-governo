@@ -1,0 +1,34 @@
+"""Servidor local para conferir o site montado (imita as URLs limpas da Vercel).
+
+Uso: python scripts/servir.py [porta]   →   http://localhost:8000
+"""
+import http.server
+import os
+import sys
+
+RAIZ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "publico")
+
+
+class Manipulador(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=RAIZ, **k)
+
+    def send_head(self):
+        caminho = self.path.split("?", 1)[0].split("#", 1)[0]
+        if caminho.startswith("/api/"):
+            self.send_error(404)
+            return None
+        local = os.path.join(RAIZ, caminho.lstrip("/"))
+        if caminho != "/" and not os.path.exists(local) and os.path.exists(local + ".html"):
+            self.path = caminho + ".html" + (self.path[len(caminho):])
+        elif caminho != "/" and not os.path.exists(local):
+            self.path = "/404.html"
+        return super().send_head()
+
+    def log_message(self, *a):
+        pass
+
+
+if __name__ == "__main__":
+    porta = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    http.server.ThreadingHTTPServer(("127.0.0.1", porta), Manipulador).serve_forever()

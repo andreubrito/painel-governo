@@ -1,0 +1,9 @@
+{
+ "n_votacoes_teste": 336,
+ "erro_medio": -1.2311130231484702,
+ "erro_abs_medio": 4.532276279002323,
+ "rmse": 5.88829886862852,
+ "n_medio_deputados_previstos": 199.69940476190476,
+ "correlacao": 0.9890774246052938,
+ "rmse_em_pct_do_grupo": 2.939006979668117
+}

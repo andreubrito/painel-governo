@@ -1,0 +1,18 @@
+Dados brutos da página "Comissões e blocos" (todos de fontes públicas). Baixados em 19/11/2026.
+
+Usados por scripts/20_comissoes.py
+  taxas_simulador.json      taxa de apoio esperada de cada partido em cada cenário do simulador (gerado por scripts/20a_taxas_do_simulador.py)
+  cam_ato11_2023.json       Câmara, Ato da Mesa nº 11/2023: Anexo I (vagas por comissão; blocão, PSOL-Rede e Novo) e Anexo II (vagas por bancada dentro do blocão)
+  cam_orgaos.json           Câmara, Dados Abertos: comissões permanentes (dadosabertos.camara.leg.br/api/v2/orgaos?codTipoOrgao=2)
+  sen_resumo.json           Senado, Dados Abertos: resumo das 16 comissões permanentes em 2025-2026 (vagas por bloco, presidente), montado a partir dos sen_com_*.json
+
+Fontes guardadas para conferência
+  sen_colegiados.json, sen_com_<código>.json   Senado, Dados Abertos (legis.senado.leg.br/dadosabertos/comissao/<código>)
+  cam_composicao_numerica.pdf, cam_comp.txt    Câmara: quadro da composição numérica das comissões (Ato da Mesa nº 11/2023) e o texto extraído
+  ricd.pdf, ricd.txt                           Regimento Interno da Câmara (Resolução nº 17/1989), atualizado até a Resolução nº 34/2026
+  risf_pub3.html, risf.txt                     Regimento Interno do Senado, texto compilado (legis.senado.leg.br/norma/563958/publicacao/16433779)
+  baixa_camara.py                              roteiro usado para baixar os órgãos da Câmara
+
+Números que entram à mão em 20_comissoes.py (com a fonte no próprio script)
+  blocos do Senado em 2025 (Agência Senado, 5/2/2025), eleitos da Câmara em 2022 (TSE), presidências das comissões da Câmara em 2025
+  (Agência Câmara, 19/3/2025) e do Senado em 2023-2024 (Agência Senado, 8/3/2023).

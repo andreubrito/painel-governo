@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Simulador de coalizões — Panorama Eleitoral</title>
+<!--HEAD-->
+</head>
+<body>
+<!--AUTH-->
+<!--NAV-->
+<div class="co-wrap pg">
+<header class="topo">
+<div class="marca"><svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true"><path d="M2 20 A9 9 0 0 1 20 20 Z" fill="#1B4B9B"/><path d="M24 8 A10.5 10.5 0 0 0 45 8 Z" fill="#0E6B45"/></svg><span class="selo" title="Ferramenta em validação: números, textos e layout podem mudar">Versão de teste</span></div>
+<div class="topo__meta">Só fontes públicas. Dados gerados em <span class="coGer"></span></div>
+</header>
+<div class="tit">
+<div><h1>Simulador de coalizões</h1><p class="tit__sub">Monte a Esplanada e veja o apoio esperado no Congresso de 2027.<!--IRMA--></p></div>
+<div class="co-tabs abas" role="tablist" aria-label="Seções do simulador">
+<button class="co-tab" role="tab" aria-selected="true" data-pane="coPaneSim" data-aba="simulador">Simulador</button>
+<button class="co-tab" role="tab" aria-selected="false" data-pane="coPaneComp" data-aba="comparar">Comparar cenários</button>
+<button class="co-tab" role="tab" aria-selected="false" data-pane="coPaneHist" data-aba="historico">Histórico 1995–2026</button>
+<button class="co-tab" role="tab" aria-selected="false" data-pane="coPaneMet" data-aba="metodologia">Metodologia</button>
+</div>
+</div>
+
+<!-- ============ SIMULADOR ============ -->
+<section class="co-pane is-on" id="coPaneSim">
+<div class="co-cen cen">
+<div class="cen__linha">
+<div class="co-cen__main">
+<label class="rot" for="coCenSel">Cenário</label>
+<span class="sel sel--g"><select id="coCenSel" aria-label="Escolher cenário"></select><svg class="seta" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<button class="co-btn co-btn--pri bt-g" id="coBtnSalvar" type="button">Salvar</button>
+<details class="co-menu" id="coMenu">
+<summary>Mais ações</summary>
+<div class="co-menu__pop" role="menu">
+<button type="button" role="menuitem" id="coBtnDup">Salvar como…<small>Guarda uma cópia com outro nome</small></button>
+<button type="button" role="menuitem" id="coBtnNovo">Novo cenário em branco<small>Todas as pastas sem partido</small></button>
+<button type="button" role="menuitem" id="coBtnExp">Exportar cenário<small>Para enviar o cenário a outra pessoa</small></button>
+<button type="button" role="menuitem" id="coBtnImp">Importar de arquivo</button>
+<button type="button" role="menuitem" id="coBtnImpTxt">Importar de texto colado</button>
+<button type="button" role="menuitem" id="coBtnExcluir" class="co-menu__perigo">Excluir este cenário</button>
+</div>
+</details>
+<span class="co-sujo" id="coSujo" hidden>Alterações não salvas</span>
+<input type="file" id="coArq" accept="application/json,.json" hidden>
+</div>
+<p class="co-cen__desc"><b id="coCenNome"></b><span id="coCenDesc"></span></p>
+</div>
+<div class="co-form" id="coFormSalvar"><label for="coNomeNovo">Nome do cenário</label><input class="co-inp" id="coNomeNovo" size="32"><button class="co-btn co-btn--pri" id="coBtnSalvarOk" type="button">Salvar</button><span class="co-mini">Os cenários salvos ficam guardados neste navegador. Para levar um cenário a outra pessoa ou a outro aparelho, use Exportar cenário.</span></div>
+<div class="co-form" id="coFormExp"><b class="co-form__tit">Exportar cenário</b><span class="co-mini">Copie o texto abaixo e envie. Quem receber usa “Importar de texto colado”, em Mais ações.</span><textarea class="co-inp co-area" id="coExpTxt" rows="5" readonly aria-label="Cenário em texto"></textarea><button class="co-btn co-btn--pri" id="coBtnCopiar" type="button">Copiar</button><button class="co-btn" type="button" data-fecha>Fechar</button></div>
+<div class="co-form" id="coFormImp"><b class="co-form__tit">Importar de texto colado</b><textarea class="co-inp co-area" id="coImpTxt" rows="5" placeholder="Cole aqui o texto do cenário exportado" aria-label="Texto do cenário"></textarea><button class="co-btn co-btn--pri" id="coBtnImpOk" type="button">Importar</button><button class="co-btn" type="button" data-fecha>Fechar</button></div>
+</div>
+
+<section class="apoio" id="coApoio" aria-labelledby="coApoioTit">
+<div class="sec__top"><h2 id="coApoioTit">Apoio no Congresso</h2>
+<div class="ops">
+<label class="op" for="coQuorum"><span>Votação</span><span class="sel sel--m"><select id="coQuorum"></select><svg class="seta" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>
+<label class="op" for="coDif" title="A mesma faixa de dificuldade é aplicada às duas Casas, cada uma na sua própria escala"><span>Dificuldade</span><span class="sel sel--m"><select id="coDif"></select><svg class="seta" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>
+</div></div>
+<p class="co-note refinfo" id="coRefInfo"></p>
+<p class="co-lead" id="coConj" aria-live="polite"></p>
+<div class="co-casas" id="coCasas">
+<div class="co-casa" id="coCasaC"><div class="co-hemi" id="coHemiC"></div><div class="placa placa--C"></div></div>
+<div class="co-casa" id="coCasaS"><div class="co-hemi" id="coHemiS"></div><div class="placa placa--S"></div></div>
+</div>
+<div class="leg" id="coLeg" aria-label="Como ler os hemiciclos"></div>
+<p class="co-note">Cada ponto é um parlamentar. Os partidos da coalizão ficam à esquerda e, em cada bloco, vêm primeiro os que mais votam com o governo. Os pontos em cor forte somam os votos esperados. Passe o cursor sobre um ponto, ou toque nele, para ver o nome.</p>
+</section>
+
+<div class="baixo">
+<div class="col-esq">
+<section class="co-esp esp" aria-labelledby="coEspTit">
+<div class="sec__top"><h2 id="coEspTit">Esplanada</h2>
+<span class="co-seg" id="coModo" role="group" aria-label="Cargos em jogo"><button type="button" data-modo="min" aria-pressed="true">Só ministérios</button><button type="button" data-modo="completo" aria-pressed="false" title="Inclui o segundo escalão e os cargos do Legislativo">Completo</button></span></div>
+<p class="co-sub">Escolha o partido de cada pasta. O apoio no Congresso é recalculado a cada troca.</p>
+<div class="co-tools">
+<button class="co-lnk" id="coBtnDist" type="button" aria-expanded="false">Distribuir automaticamente</button>
+<button class="co-lnk" id="coBtnNovaPasta" type="button" aria-expanded="false">Criar pasta</button>
+<button class="co-lnk" id="coBtnPesos" type="button" aria-expanded="false">Ajustar pesos</button>
+</div>
+<div class="co-esp__corpo">
+<div class="co-form" id="coFormDist">
+<b class="co-form__tit">Distribuir os ministérios entre os partidos marcados</b>
+<div id="coDistParts" class="co-checks"></div>
+<label for="coDistCrit">Repartir</label>
+<select class="co-sel" id="coDistCrit"><option value="cadeiras">pelo tamanho da bancada na Câmara</option><option value="fidelidade">pelos votos que o partido tende a entregar</option></select>
+<button class="co-btn co-btn--pri" id="coBtnDistOk" type="button">Aplicar</button>
+<span class="co-mini">Presidência, controle e Banco Central não entram na partilha.</span>
+</div>
+<div class="co-form" id="coFormNova">
+<b class="co-form__tit">Criar pasta</b>
+<label for="coNovaNome">Nome</label><input class="co-inp" id="coNovaNome" size="22" placeholder="ex.: Segurança Pública">
+<label for="coNovaPct">Porte (% do total)</label><input class="co-inp" id="coNovaPct" type="number" min="0" max="20" step="0.5" value="1" style="width:74px">
+<button class="co-btn co-btn--pri" id="coBtnNovaOk" type="button">Criar</button>
+<span class="co-mini">Para tirar a pasta nova de dentro de outra, use “dividir” no botão ⋯ da pasta de origem.</span>
+</div>
+<div class="co-form" id="coFormPesos">
+<b class="co-form__tit">Peso das pastas</b>
+<span class="co-mini">O peso de cada pasta é a média ponderada da sua fatia em cada dimensão do orçamento de 2026 (LOA, dotação inicial). As emendas parlamentares ficam fora da despesa discricionária.</span>
+<label for="coPreset">Critério</label><select class="co-sel" id="coPreset"></select>
+<div id="coSliders" class="co-sliders"></div>
+</div>
+<div id="coEdHolder" hidden>
+<div class="co-edit" id="coFormEd">
+<div class="co-edit__cab"><b id="coEdTit"></b><button class="co-lnk" id="coEdFechar" type="button">Fechar</button></div>
+<div class="co-edit__row">
+<label for="coEdParl">Titular parlamentar</label>
+<select class="co-sel" id="coEdParl"></select><button class="co-btn co-btn--pri" id="coEdOk" type="button">Aplicar</button>
+<span class="co-mini">Se o titular for deputado ou senador eleito, o suplente assume a cadeira e entra na conta dos votos.</span>
+</div>
+<div class="co-edit__row">
+<label for="coEdNome">Dividir a pasta</label>
+<input class="co-inp" id="coEdNome" size="16" placeholder="nome da nova pasta"><span class="co-mini">leva</span><input class="co-inp" id="coEdPct" type="number" min="1" max="95" value="30" style="width:64px" aria-label="Percentual que a nova pasta leva"><span class="co-mini">%</span><button class="co-btn" id="coEdDividir" type="button">Dividir</button>
+</div>
+<div class="co-edit__row">
+<label for="coEdFundir">Fundir com outra pasta</label>
+<select class="co-sel" id="coEdFundir"></select><button class="co-btn" id="coEdFundirOk" type="button">Fundir</button>
+</div>
+<div class="co-edit__row"><button class="co-lnk co-lnk--perigo" id="coEdRemover" type="button">Remover esta pasta</button></div>
+</div>
+</div>
+<div id="coEsplanada"></div>
+</div>
+<div class="acoes"><button type="button" class="co-lnk" id="coMais" aria-expanded="false"></button></div>
+</section>
+
+<section class="ind" aria-labelledby="coIndTit">
+<div class="sec__top"><h2 id="coIndTit">Indicadores da coalizão</h2><a class="co-lnk" href="#metodologia" data-ir="coMet8">Como ler os indicadores</a></div>
+<dl class="co-ind" id="coInd"></dl>
+<details class="co-det">
+<summary>Parâmetros do modelo</summary>
+<div class="co-sliders">
+<div class="co-slider"><label for="coBetaC">Efeito do ministério, Câmara</label><input type="range" id="coBetaC" min="0" max="1.6" step="0.05" value="0.6"><output>0,60</output></div>
+<div class="co-slider"><label for="coBetaS">Efeito do ministério, Senado</label><input type="range" id="coBetaS" min="0" max="1.6" step="0.05" value="0.6"><output>0,60</output></div>
+<div class="co-slider"><label for="coGamma">Sensibilidade à proporcionalidade</label><input type="range" id="coGamma" min="0" max="1" step="0.05" value="0"><output>0,00</output></div>
+<div class="co-slider"><label for="coIncert">Incerteza (multiplicador)</label><input type="range" id="coIncert" min="0" max="2" step="0.1" value="1"><output>1,00</output></div>
+<div class="co-slider"><label for="coExtra">Peso de cargo sem orçamento (%)</label><input type="range" id="coExtra" min="0" max="5" step="0.25" value="1"><output>1,00</output></div>
+</div>
+<p class="co-note">O efeito do ministério está em escala logit: é quanto sobe a propensão de um partido a votar com o governo quando passa a ter pasta. O padrão é a estimativa da Câmara para 2023–2026. A sensibilidade à proporcionalidade não tem estimativa histórica firme e vem zerada: serve para testes.</p>
+</details>
+</section>
+</div>
+
+<section class="part" aria-labelledby="coPartTit">
+<div class="sec__top"><h2 id="coPartTit">Partido a partido</h2><button class="co-lnk" id="coBtnCols" type="button" aria-pressed="false">Mostrar todas as colunas</button></div>
+<p class="co-sub">Quanto cada partido recebe da Esplanada e quantos votos tende a entregar.</p>
+<div class="co-tblwrap" id="coPartidos"></div>
+<p class="co-note" id="coPartNota"></p>
+</section>
+</div>
+</section>
+
+<!-- ============ COMPARAR ============ -->
+<section class="co-pane" id="coPaneComp">
+<div class="co-card">
+<h2>Cenários lado a lado</h2>
+<p class="co-sub">Votação em teste: <b id="coCompRot"></b>. Para mudar o quórum ou a dificuldade, volte à aba Simulador.</p>
+<div class="co-chart" id="coCompGraf" style="height:340px" role="img" aria-label="Votos esperados na Câmara em cada cenário, com faixa de 80%"></div>
+<div class="co-scroll" id="coCompTab"></div>
+<p class="co-note">Votos com faixa de 80%. Chance: probabilidade de o governo alcançar o quórum (ou de barrar a oposição) em cada Casa, na dificuldade escolhida.</p>
+</div>
+</section>
+
+<!-- ============ HISTÓRICO ============ -->
+<section class="co-pane" id="coPaneHist">
+<div class="co-card">
+<h2>O tamanho das coalizões, de FHC a Lula 3</h2>
+<p class="co-sub">Cadeiras dos partidos com pasta, em % de cada Casa. A coalizão muda quando um partido entra ou sai do ministério. Em todo o histórico, os partidos aparecem com o nome atual da legenda sucessora: PFL como DEM, PMDB como MDB, PPB como PP, PR como PL, PRB como Republicanos e PPS como Cidadania. A queda de abril de 2026 reflete a saída de ministros para disputar a eleição.</p>
+<div class="co-chart" id="coH1" style="height:320px"></div>
+</div>
+<div class="co-card">
+<div class="sec__top"><h2>Quem vota com o governo</h2><span class="co-seg" id="coCasaHist" role="group" aria-label="Casa"><button type="button" data-casa="camara" aria-pressed="true">Câmara</button><button type="button" data-casa="senado" aria-pressed="false">Senado</button></span></div>
+<p class="co-sub">% de votos com o governo nas votações nominais contestadas, por partido e mandato. Célula com contorno: o partido tinha pasta na maior parte do período.</p>
+<div class="co-chart" id="coH2" style="height:560px"></div>
+</div>
+<div class="co-two">
+<div class="co-card"><h2>Vitórias e apoio por ano</h2><p class="co-sub">Votações contestadas com posição do governo.</p><div class="co-chart" id="coH3"></div></div>
+<div class="co-card"><h2>Governismo em Lula 3, por partido</h2><p class="co-sub">Base do modelo: votações contestadas com orientação do governo, fev/2023 a nov/2026.</p><div class="co-scroll" style="max-height:300px" id="coHL3"></div></div>
+</div>
+<div class="co-card efm" id="coEfCard">
+<h2>Quanto vale entrar no ministério</h2>
+<p class="efm__lide" id="coEfLide"></p>
+<p class="co-sub" id="coEfSub"></p>
+<div class="efm__fig" id="coEfFig" role="img"></div>
+<p class="efm__txt"><b>Por que a distância é grande e o efeito é pequeno.</b> Os presidentes convidam para o ministério partidos que já votam com o governo, e partidos distantes raramente recebem ou aceitam pasta. A maior parte da distância é essa afinidade anterior, não o resultado da pasta.</p>
+<h3 class="efm__h">O mesmo resultado em outros recortes</h3>
+<p class="co-sub" id="coEfTabSub"></p>
+<div class="co-tblwrap" id="coHEf"></div>
+<h3 class="efm__h">Como ler cada medida</h3>
+<dl class="co-fic">
+<dt>Sem pasta e com pasta</dt><dd>De cada 100 votos dados por parlamentares de partidos sem ministro no dia da votação, quantos acompanharam o governo; e o mesmo para os partidos com ministro. Entram só as votações nominais contestadas em que o governo tomou posição. O partido do presidente fica fora das duas contas.</dd>
+<dt>Distância</dt><dd>“Com pasta” menos “sem pasta”, em pontos percentuais. Compara partidos diferentes e por isso mistura duas coisas: o que a pasta faz e o que cada partido já era antes de recebê-la.</dd>
+<dt>Efeito de entrar</dt><dd>Quanto muda o apoio do mesmo partido, dentro do mesmo mandato, entre os períodos em que teve e em que não teve pasta, descontada a dificuldade de cada votação. Vem em pontos percentuais: +3 quer dizer passar, por exemplo, de 60% para 63% de votos com o governo.</dd>
+<dt>Margem de erro</dt><dd>A faixa em que o efeito deve estar, com 95% de confiança, dado o número de casos observados. Quando a faixa passa pelo zero, os dados não permitem afirmar que o efeito existe.</dd>
+<dt>Trocas observadas</dt><dd>Número de casos em que um partido esteve dentro e fora do ministério no mesmo mandato. Só esses casos informam o efeito. Quanto menos trocas, mais larga a margem.</dd>
+</dl>
+<h3 class="efm__h">Como a conta é feita</h3>
+<p class="efm__txt" id="coEfMet"></p>
+<p class="efm__txt">As entradas e saídas não são sorteadas: um partido pode sair do ministério porque já vinha se afastando do governo. Por isso o número mede uma associação, não prova uma causa.</p>
+<p class="efm__txt">No simulador, o efeito da pasta entra em outra escala, estimada com os deputados de Lula 3 (<a href="#metodologia" data-ir="coMet4">Metodologia, item 4</a>). As duas contas apontam na mesma direção: a composição do Congresso pesa mais do que a partilha de pastas.</p>
+</div>
+<div class="co-two">
+<div class="co-card"><h2>Pastas por partido</h2><p class="co-sub">Titulares em 1º de julho de cada ano.</p><div class="co-chart" id="coH4" style="height:360px"></div></div>
+<div class="co-card"><h2>Onde está o dinheiro que o ministro decide</h2><p class="co-sub">Fatia de cada órgão na despesa discricionária do Executivo (LOA, dotação inicial).</p><div class="co-chart" id="coH5" style="height:360px"></div></div>
+</div>
+<div class="co-card">
+<h2>Todas as coalizões</h2>
+<p class="co-sub">Coalescência: proporcionalidade entre pastas e cadeiras (0 a 100). Necessidade de coalizão: número efetivo de partidos × cadeiras fora do partido do presidente. Explicação completa na <a href="#metodologia" data-ir="coMet8">Metodologia, item 8</a>.</p>
+<div class="co-scroll" id="coHCo"></div>
+</div>
+</section>
+
+<!-- ============ METODOLOGIA ============ -->
+<section class="co-pane" id="coPaneMet">
+<div class="co-card co-met">
+<h2>Como o simulador funciona</h2>
+<p class="co-sub">Versão 1.0. Dados gerados em <span id="coM_ger"></span>. Só fontes públicas.</p>
+<div class="co-aviso">O simulador não prevê o resultado de uma votação. Ele responde a outra pergunta: dada uma votação de certa dificuldade, quantos votos o governo tende a ter em cada desenho de coalizão. A dificuldade é escolha de quem usa.</div>
+
+<h3>1. De onde vêm os dados</h3>
+<ul>
+<li><b>Votações da Câmara.</b> 1995–2018: serviço legado da Câmara, com a lista completa de deputados e a orientação de cada bancada, inclusive a do Governo. 2019–2026: arquivos de Dados Abertos.</li>
+<li><b>Votações do Senado.</b> API de Dados Abertos, votações nominais abertas de 1995 a 2026.</li>
+<li><b>Congresso de 2027.</b> Resultado oficial do TSE para os 513 deputados e os 54 senadores eleitos em 2026, com suplentes; os 27 senadores com mandato até 2031 vêm da API do Senado.</li>
+<li><b>Ministros.</b> Listas de gabinete de cada governo, com partido e datas; para Lula 1 e 2, as datas são da Biblioteca da Presidência e o partido foi codificado à mão.</li>
+<li><b>Orçamento.</b> SIOP, por órgão, unidade, grupo de despesa e resultado primário, de 2000 a 2026. Referência dos pesos: <span id="coM_orc"></span>. O projeto de lei orçamentária de 2027 ainda não está na base aberta do SIOP.</li>
+<li><b>Ideologia dos partidos.</b> Bolognesi, Ribeiro e Codato (2023), escala de 0 a 10. União, PRD e Solidariedade recebem a média dos partidos que lhes deram origem; o Missão, sem medida, recebe o valor do Novo.</li>
+</ul>
+
+<h3>2. O que conta como votar com o governo</h3>
+<p>Entram só votações nominais de Plenário em que o governo tomou posição e que foram contestadas, isto é, em que o lado minoritário teve ao menos 10% dos votos sim e não. A posição do governo é a orientação do Líder do Governo. Quando ela não existe, vale o voto do Líder do Governo (Senado) ou a maioria do partido do presidente. Abstenção e obstrução contam como não acompanhar. Ausência é tratada à parte.</p>
+
+<h3>3. O modelo</h3>
+<p>Cada parlamentar tem uma propensão a votar com o governo, e cada votação tem uma dificuldade. A chance de o parlamentar <i>i</i> acompanhar o governo na votação <i>v</i> é logística(propensão<sub>i</sub> − dificuldade<sub>v</sub>). As propensões foram estimadas com <b id="coM_nvC"></b> votações da Câmara e <b id="coM_nvS"></b> do Senado, de fevereiro de 2023 a novembro de 2026, com encolhimento para a média do partido.</p>
+<ul>
+<li><b>Quem tem histórico.</b> <span id="coM_hist"></span> dos 513 deputados eleitos votaram ao menos 25 vezes no período e entram com a propensão própria. Os demais recebem a média do partido na UF, puxada para a média regional e nacional do partido.</li>
+<li><b>Senado.</b> Senadores com histórico entram com a propensão própria. Eleitos que eram deputados trazem a posição relativa que tinham no partido na Câmara. Os outros recebem a média do partido.</li>
+<li><b>Presença.</b> A chance de estar presente e votar é a taxa individual nas votações contestadas. Quem falta não ajuda a alcançar o quórum.</li>
+<li><b>Federações.</b> Partidos federados contam juntos: se um tem pasta, o parceiro também está na coalizão (PT, PCdoB e PV; PSOL e Rede; União e PP; PSDB e Cidadania; PRD e Solidariedade).</li>
+<li><b>Suplentes.</b> Senadores eleitos governadores cedem a cadeira ao suplente. Se um parlamentar é escolhido titular de pasta no cenário, o suplente da mesma chapa assume.</li>
+</ul>
+
+<h3 id="coMet4">4. O efeito de ter ministério</h3>
+<p>Em Lula 3, PP e Republicanos entraram no ministério em setembro de 2023 e o União saiu em dezembro de 2025. Comparando os mesmos deputados antes e depois, e descontando a dificuldade de cada votação, ter pasta eleva a propensão em <b id="coM_beta"></b> na escala logit (intervalo de 90%: <span id="coM_betaIc"></span>). É algo como 10 a 15 pontos percentuais numa votação dividida e quase nada numa votação fácil. No Senado a estimativa é maior (<span id="coM_betaS"></span>), mas vem de só dois partidos; por isso o padrão usa o valor da Câmara nas duas Casas.</p>
+<p>No cenário, a propensão de cada partido muda na proporção em que a sua situação muda em relação a 2023–2026. Um partido que já tinha pasta quase o tempo todo e continua com pasta quase não se move. Um partido que perde a pasta recua. Medido em pontos percentuais no painel histórico de partidos, o efeito em Lula 3 é de <b id="coM_ef"></b> (intervalo de 95%: <span id="coM_efic"></span>); o quadro <a href="#historico" data-ir="coEfCard">“Quanto vale entrar no ministério”</a>, na aba Histórico, traz os demais períodos e explica cada medida.</p>
+
+<h3>5. Incerteza</h3>
+<p>A mesma faixa de dificuldade é aplicada às duas Casas, cada uma na sua própria escala. A faixa de 80% soma duas fontes: o acaso do voto individual e os desvios de partido, ou seja, o quanto cada bancada costuma fugir do esperado numa votação específica. As chances mostradas valem para a dificuldade escolhida; não incluem a incerteza sobre qual será a pauta.</p>
+
+<h3>6. Validação</h3>
+<p>As propensões estimadas só com 2023–2024 foram usadas para prever <span id="coM_btn"></span> votações de 2025–2026. Em cada votação, metade dos deputados serviu para medir a dificuldade e a outra metade foi prevista. O erro médio absoluto foi de <b id="coM_bt"></b> votos em grupos de cerca de <span id="coM_btg"></span> deputados, com correlação de <span id="coM_btr"></span> entre previsto e observado.</p>
+
+<h3>7. Peso das pastas</h3>
+<p>O peso é uma média das fatias da pasta em cada dimensão: despesa discricionária (R$ <span id="coM_disc"></span> bilhões no Executivo), investimento, orçamento total, folha, rede de entidades vinculadas e agência reguladora vinculada. O critério padrão privilegia o que o ministro decide. A alternativa “Mauerberg Jr. e Pereira (2020)” usa os pesos que os autores obtiveram em pesquisa com parlamentares. Estatais não dependentes, bancos públicos e cargos do Legislativo não têm orçamento fiscal comparável e recebem um peso fixo, ajustável.</p>
+
+<h3 id="coMet8">8. Indicadores</h3>
+<p>Os indicadores não entram na conta dos votos. Eles descrevem o desenho da coalizão e permitem comparar um cenário com outro e com os governos anteriores. Três vêm da literatura de ciência política: a coalescência, a necessidade de coalizão e o índice de poder. Os demais são contas simples desta ferramenta.</p>
+
+<h4>Coalescência</h4>
+<dl class="co-fic">
+<dt>O que é</dt><dd>Mede se as pastas foram repartidas na mesma proporção das bancadas dos partidos que estão no governo. Vai de 0 a 100. Chega a 100 quando cada partido tem uma fatia das pastas igual à sua fatia das cadeiras da coalizão. Cai quando um partido recebe mais do que a bancada justificaria, quando recebe menos e quando há pastas com titulares sem partido.</dd>
+<dt>De quem é</dt><dd>Octavio Amorim Neto, que a chamou de taxa de coalescência do gabinete (“Gabinetes presidenciais, ciclos eleitorais e disciplina legislativa no Brasil”, <i>Dados</i>, 2000). A conta adapta o índice de proporcionalidade de Richard Rose (1984), criado para comparar votos e cadeiras numa eleição: no lugar dos votos entram as cadeiras e, no lugar das cadeiras, as pastas.</dd>
+<dt>Como se calcula</dt><dd>Para cada partido do governo, toma-se a diferença entre a sua fatia das pastas e a sua fatia das cadeiras somadas dos partidos com pasta, sem o sinal. As pastas sem partido entram como um bloco que não tem cadeira nenhuma. Somam-se as diferenças, divide-se por 2 e subtrai-se o resultado de 100.<span class="co-fml">coalescência = 100 − ½ × soma de | % das pastas − % das cadeiras da coalizão |</span></dd>
+<dt>Exemplo</dt><dd>Três partidos no governo. A tem 50% das cadeiras da coalizão e 40% das pastas; B tem 30% e 30%; C tem 20% e 10%. Os outros 20% das pastas estão com titulares sem partido. As diferenças são 10, 0, 10 e 20, que somam 40. A metade é 20. Coalescência: 80.</dd>
+<dt>Como ler</dt><dd>Quanto mais alto, mais a divisão das pastas acompanha o peso de cada partido no Congresso. É uma medida de equilíbrio interno: não diz se a coalizão é grande nem se alcança o quórum. Um governo de um partido só, com todas as pastas, tem coalescência 100. Nas <span id="coM_nco"></span> coalizões de 1995 a 2026 levantadas aqui, o índice vai de <span id="coM_coMin"></span> a <span id="coM_coMax"></span>; a tabela no fim deste item traz a média de cada mandato.</dd>
+<dt>Como foi usado</dt><dd>Amorim Neto (2000) calculou a taxa para os gabinetes de 1985 a 1999 e mostrou que os partidos do governo votam de forma mais disciplinada quando o gabinete é mais coalescente, e que a disciplina cai à medida que o mandato avança. Depois levou a medida a outros países das Américas (Amorim Neto, 2006). Bertholini e Pereira (2017) a usam como medida de proporcionalidade e concluem que coalizões grandes, ideologicamente heterogêneas e desproporcionais custam mais caro ao presidente.</dd>
+<dt>Aqui no simulador</dt><dd>O quadro “Indicadores da coalizão” traz duas versões. A <b>coalescência</b> conta cada pasta como uma unidade, como no original. A <b>coalescência ponderada</b> é uma variação desta ferramenta: troca o número de pastas pelo peso delas (item 7), porque um ministério grande não vale o mesmo que um pequeno. As cadeiras são as da Câmara. Partidos federados contam como membros da coalizão mesmo sem pasta, o que puxa o índice para baixo. No modo Completo, os cargos de 2º escalão e do Legislativo entram na conta. Os valores da aba Histórico foram recalculados com a base de ministros desta página, na composição do meio de cada período; não são os números publicados pelo autor.</dd>
+</dl>
+
+<h4>Necessidade de coalizão</h4>
+<dl class="co-fic">
+<dt>O que é</dt><dd>Mede o quanto o presidente depende de outros partidos para formar maioria, olhando só para o resultado da eleição. Quanto mais fragmentada a Câmara e menor o partido do presidente, maior o índice. Não depende de como as pastas são distribuídas.</dd>
+<dt>De quem é</dt><dd>Timothy J. Power apresentou o índice em 2010 (“Optimism, Pessimism, and Coalitional Presidentialism”, <i>Bulletin of Latin American Research</i>). Paul Chaisty, Nic Cheeseman e Power o usaram para comparar países num artigo de 2014 (<i>Democratization</i>) e no livro <i>Coalitional Presidentialism in Comparative Perspective</i> (2018). O nome original é <i>Index of Coalitional Necessity</i>.</dd>
+<dt>Como se calcula</dt><dd>Multiplica-se o número efetivo de partidos da Câmara pelo percentual de cadeiras que não pertencem ao partido do presidente e divide-se por 10. A divisão só serve para deixar o número mais fácil de ler.<span class="co-fml">necessidade = nº efetivo de partidos × % de cadeiras fora do partido do presidente ÷ 10</span>O número efetivo de partidos (Laakso e Taagepera, 1979) conta os partidos dando mais peso aos maiores: é 1 dividido pela soma dos quadrados das fatias de cadeiras. Dez partidos do mesmo tamanho dão 10. Se um deles tiver metade das cadeiras e os outros nove dividirem o resto por igual, dão 3,6.</dd>
+<dt>Exemplo</dt><dd>Na Câmara eleita em 2026, o número efetivo de partidos é <span id="coM_nep"></span> e o PT tem <span id="coM_ptp"></span>% das cadeiras; ficam <span id="coM_fora"></span>% fora do partido do presidente. A conta é <span id="coM_nep2"></span> × <span id="coM_fora2"></span> ÷ 10 = <b id="coM_icn"></b>.</dd>
+<dt>Como ler</dt><dd>Não é um percentual e não tem teto. Serve para comparar situações. Um presidente com metade das cadeiras, num sistema de dois partidos iguais, teria índice 10 (2 × 50 ÷ 10). A tabela no fim deste item mostra a média de cada mandato desde 1995.</dd>
+<dt>Como foi usado</dt><dd>Power (2010) usou o índice para mostrar que o Brasil é o país da América Latina em que o presidente mais depende de coalizões. Em Chaisty, Cheeseman e Power (2014), o Brasil de 2002 aparece com 7,81 partidos efetivos, 18% das cadeiras para o partido do presidente e índice 64. Bertholini e Pereira (2017) calcularam o índice por mandato, de 57,8 no primeiro governo de FHC a 85,8 no de Dilma, e o usaram como controle ao estimar o custo de gerir a coalizão.</dd>
+<dt>Aqui no simulador</dt><dd>É calculado com as bancadas da Câmara e com o PT como partido do presidente, sem os parceiros de federação. Como depende da eleição e não do desenho da Esplanada, é praticamente o mesmo em todos os cenários: só se move quando um deputado vira titular de pasta e o suplente é de outro partido. Na aba Histórico, aparece para cada coalizão, com as bancadas do período.</dd>
+</dl>
+
+<h4>Poder (índice de Banzhaf)</h4>
+<dl class="co-fic">
+<dt>O que é</dt><dd>Mede com que frequência um partido é decisivo para alcançar o quórum, considerando todas as combinações possíveis de partidos votando juntos. Um partido é decisivo numa combinação quando ela alcança o quórum com ele e deixa de alcançar sem ele. O índice é a fatia de cada partido no total dessas situações; a soma de todos os partidos dá 100%.</dd>
+<dt>De quem é</dt><dd>John F. Banzhaf III (“Weighted Voting Doesn’t Work: A Mathematical Analysis”, <i>Rutgers Law Review</i>, 1965). A mesma ideia já estava em Lionel Penrose (1946) e reaparece em James Coleman (1971); por isso o índice também é chamado de Penrose–Banzhaf ou Banzhaf–Coleman.</dd>
+<dt>Como se calcula</dt><dd>Listam-se todas as combinações de partidos. Em cada combinação que alcança o quórum, marcam-se os partidos sem os quais ela não alcançaria. Conta-se quantas marcas cada partido recebeu e divide-se pelo total de marcas.</dd>
+<dt>Exemplo</dt><dd>Três partidos, A, B e C, com 50, 30 e 20 cadeiras, e quórum de 51. Alcançam o quórum A+B (80), A+C (70) e A+B+C (100); B+C soma 50 e não alcança. A é decisivo nas três combinações; B, só em A+B; C, só em A+C. São 5 marcas: A fica com 60% do poder, B com 20% e C com 20%. B tem mais cadeiras do que C, mas o mesmo poder.</dd>
+<dt>Como ler</dt><dd>Mostra que a força de um partido numa negociação não é proporcional à bancada: depende do quórum e do tamanho dos outros. Na Câmara de 2027, com quórum de 257, o PL tem <span id="coM_plc"></span>% das cadeiras e <span id="coM_plp"></span>% do poder; o PT, <span id="coM_ptc"></span>% e <span id="coM_ptpo"></span>%.</dd>
+<dt>Como foi usado</dt><dd>Banzhaf criou a conta para analisar um conselho de condado de Nova York em que cada membro tinha um número diferente de votos, e mostrou que alguns membros nunca eram decisivos. O artigo serviu de base a ações judiciais contra esse tipo de regra. Depois o índice foi aplicado ao Colégio Eleitoral dos Estados Unidos e ao Conselho da União Europeia.</dd>
+<dt>Aqui no simulador</dt><dd>É a coluna “Poder” da tabela “Partido a partido”, que aparece em “Mostrar todas as colunas”. É calculado na Câmara, com todos os partidos, cada um votando em bloco, para o quórum da votação em teste (em maioria simples, usa 257).</dd>
+<dt>Limite</dt><dd>O índice trata todas as combinações como igualmente prováveis e supõe partidos coesos. Não leva em conta a ideologia nem o comportamento real dos deputados, e por isso não entra na estimativa de votos. É uma leitura aritmética de quem pode ser o fiel da balança. A crítica mais conhecida a esse tipo de índice é a de Gelman, Katz e Bafumi (2004).</dd>
+</dl>
+
+<h4>Outras medidas da tela</h4>
+<ul>
+<li><b>Amplitude ideológica.</b> A menor e a maior posição entre os partidos da coalizão, na escala de 0 (esquerda) a 10 (direita) de Bolognesi, Ribeiro e Codato (2023). Quanto mais larga a faixa, mais distantes entre si estão os parceiros.</li>
+<li><b>Pastas sem partido.</b> Parte do peso total da Esplanada entregue a titulares sem partido.</li>
+<li><b>Desvio</b> (tabela “Partido a partido”). O peso do partido entre as pastas da coalizão menos a sua fatia das cadeiras da coalizão, em pontos percentuais. Positivo quer dizer que o partido recebeu mais do que a bancada justificaria; negativo, que recebeu menos. A coalescência ponderada resume desvios desse tipo num número só.</li>
+<li><b>Retorno</b> (mesma tabela, em “Mostrar todas as colunas”). Votos esperados do partido na Câmara para cada ponto percentual de peso que ele recebe. Um retorno alto indica muitos votos por pouca Esplanada.</li>
+</ul>
+
+<h4>Os dois índices de 1995 a 2027</h4>
+<div class="co-tblwrap" id="coM_mand"></div>
+<p class="co-mini co-met__nota">Médias de cada mandato, ponderadas pela duração de cada coalizão. Coalescência pelo número de pastas, com as cadeiras da Câmara. Partido do presidente: PSDB em FHC, PT em Lula e Dilma, MDB em Temer; em Bolsonaro, PSL até novembro de 2019 e PL depois.</p>
+
+<h4>Referências deste item</h4>
+<ul class="co-refs">
+<li>Amorim Neto, O. (2000). Gabinetes presidenciais, ciclos eleitorais e disciplina legislativa no Brasil. <i>Dados</i>, v. 43, n. 3.</li>
+<li>Amorim Neto, O. (2006). The Presidential Calculus: Executive Policy Making and Cabinet Formation in the Americas. <i>Comparative Political Studies</i>, v. 39, n. 4, p. 415–440.</li>
+<li>Banzhaf, J. F. (1965). Weighted Voting Doesn’t Work: A Mathematical Analysis. <i>Rutgers Law Review</i>, v. 19, n. 2, p. 317–343.</li>
+<li>Bertholini, F.; Pereira, C. (2017). Pagando o preço de governar: custos de gerência de coalizão no presidencialismo brasileiro. <i>Revista de Administração Pública</i>, v. 51, n. 4, p. 528–550.</li>
+<li>Chaisty, P.; Cheeseman, N.; Power, T. J. (2014). Rethinking the ‘presidentialism debate’: conceptualizing coalitional politics in cross-regional perspective. <i>Democratization</i>, v. 21, n. 1, p. 72–94.</li>
+<li>Chaisty, P.; Cheeseman, N.; Power, T. J. (2018). <i>Coalitional Presidentialism in Comparative Perspective: Minority Presidents in Multiparty Systems</i>. Oxford University Press.</li>
+<li>Coleman, J. S. (1971). Control of Collectivities and the Power of a Collectivity to Act. In: Lieberman, B. (org.). <i>Social Choice</i>. Gordon and Breach.</li>
+<li>Gelman, A.; Katz, J. N.; Bafumi, J. (2004). Standard Voting Power Indexes Do Not Work: An Empirical Analysis. <i>British Journal of Political Science</i>, v. 34, n. 4, p. 657–674.</li>
+<li>Laakso, M.; Taagepera, R. (1979). “Effective” Number of Parties: A Measure with Application to West Europe. <i>Comparative Political Studies</i>, v. 12, n. 1, p. 3–27.</li>
+<li>Penrose, L. S. (1946). The Elementary Statistics of Majority Voting. <i>Journal of the Royal Statistical Society</i>, v. 109, n. 1, p. 53–57.</li>
+<li>Power, T. J. (2010). Optimism, Pessimism, and Coalitional Presidentialism: Debating the Institutional Design of Brazilian Democracy. <i>Bulletin of Latin American Research</i>, v. 29, n. 1, p. 18–33.</li>
+<li>Rose, R. (1984). Electoral Systems: A Question of Degree or of Principle? In: Lijphart, A.; Grofman, B. (org.). <i>Choosing an Electoral System: Issues and Alternatives</i>. Praeger.</li>
+</ul>
+
+<h3>9. Limites</h3>
+<ul>
+<li>As bancadas são as eleitas. Trocas de partido até a posse, em fevereiro de 2027, não estão refletidas.</li>
+<li>O comportamento de 2023–2026 é a melhor referência disponível, mas a legislatura é outra: <span id="coM_nohist"></span> deputados entram pela média do partido.</li>
+<li>No Senado, a base é de <span id="coM_nvS2"></span> votações; as faixas são mais largas.</li>
+<li>Emendas parlamentares, popularidade do presidente e a agenda de cada votação não entram no modelo.</li>
+<li>No “desenho noticiado”, só o número de pastas por partido vem da imprensa; a escolha das pastas é hipotética.</li>
+<li>Na “continuidade de Lula 3”, Integração e Comunicações contam na cota do União Brasil, embora os titulares não fossem filiados ao partido.</li>
+</ul>
+</div>
+</section>
+<p class="co-rodape">Dados públicos: Câmara, Senado, TSE e SIOP. Gerados em <span class="coGer"></span>.</p>
+</div>
+<div class="fixa" id="coFixa"><div class="fixa__in"><span class="fixa__cen" id="coFixaCen"></span><div class="co-status" id="coStatus" aria-live="polite" aria-label="Resultado do cenário atual"></div></div></div>
+<div class="co-aviso co-toast" id="coAviso" style="display:none" role="status"></div>
+<!--SCRIPTS-->
+</body>
+</html>

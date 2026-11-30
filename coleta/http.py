@@ -1,0 +1,142 @@
+"""Acesso HTTP com espera e nova tentativa, só com a biblioteca padrão."""
+import gzip
+import http.client
+import json
+import os
+import shutil
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+AGENTE = "PainelDeGoverno/0.1 (coleta de dados abertos; uso institucional)"
+_CTX = None
+
+
+def _contexto():
+    global _CTX
+    if _CTX is None:
+        cafile = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
+        _CTX = ssl.create_default_context(cafile=cafile) if cafile and os.path.exists(cafile) else ssl.create_default_context()
+    return _CTX
+
+
+class FalhaDeColeta(Exception):
+    pass
+
+
+# Prazo da fonte em coleta: um serviço que para de responder não pode prender a rotina inteira.
+# Passado o prazo, nenhuma requisição nova sai e a fonte é dada como falha (vale o dado anterior).
+_PRAZO = {"fim": None, "esgotado": False}
+
+
+def definir_prazo(segundos):
+    """Começa (segundos) ou encerra (None) o prazo da fonte em coleta."""
+    _PRAZO["fim"] = None if segundos is None else time.time() + segundos
+    _PRAZO["esgotado"] = False
+
+
+def prazo_esgotado():
+    return _PRAZO["esgotado"]
+
+
+def _restante(url, ultimo):
+    """Segundos que restam no prazo; passado o prazo, interrompe a requisição."""
+    if _PRAZO["fim"] is None:
+        return float("inf")
+    resta = _PRAZO["fim"] - time.time()
+    if resta <= 0:
+        _PRAZO["esgotado"] = True
+        raise FalhaDeColeta(f"{url}: prazo da fonte esgotado" + (f" (último erro: {ultimo})" if ultimo else ""))
+    return resta
+
+
+def baixar(url, tentativas=6, espera=2.0, tempo=90, aceita=(200,), cabecalhos=None):
+    """Devolve os bytes da resposta. Tenta de novo em erro de rede ou 5xx/429."""
+    ultimo = None
+    compacta = "gzip"
+    for n in range(tentativas):
+        resta = _restante(url, ultimo)
+        req = urllib.request.Request(url, headers={"User-Agent": AGENTE, "Accept": "application/json", "Accept-Encoding": compacta, **(cabecalhos or {})})
+        try:
+            with urllib.request.urlopen(req, timeout=min(tempo, max(5, resta)), context=_contexto()) as r:
+                corpo = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    corpo = gzip.decompress(corpo)
+                if r.status not in aceita:
+                    raise FalhaDeColeta(f"{url}: HTTP {r.status}")
+                return corpo
+        except urllib.error.HTTPError as e:
+            ultimo = f"HTTP {e.code}"
+            if e.code < 500 and e.code != 429:
+                raise FalhaDeColeta(f"{url}: {ultimo}") from e
+            if e.code == 429:  # limite de requisições: espera o que o serviço pedir (Retry-After), no mínimo 5 s
+                try:
+                    pausa = max(5.0, float(e.headers.get("Retry-After") or 0))
+                except ValueError:
+                    pausa = 5.0
+                print(f"  aviso: limite de requisições (429) em {url[:140]}; nova tentativa em {pausa:.0f} s", file=sys.stderr, flush=True)
+                time.sleep(min(min(pausa, 60) + espera * n, max(0, _restante(url, ultimo))))
+                continue
+        except Exception as e:  # rede, tempo esgotado, TLS
+            ultimo = f"{type(e).__name__}: {e}"
+            if isinstance(e, http.client.IncompleteRead):
+                # o serviço de vetos do Senado corta a resposta compactada (26/11/2026); sem compactação ela vem inteira
+                compacta = "identity"
+        print(f"  aviso: tentativa {n + 1} de {tentativas} falhou em {url[:140]}: {ultimo}", file=sys.stderr, flush=True)
+        if n + 1 < tentativas:
+            time.sleep(min(espera * (2 ** n), max(0, _restante(url, ultimo))))
+    raise FalhaDeColeta(f"{url}: {ultimo}")
+
+
+def json_de(url, **kw):
+    return json.loads(baixar(url, **kw).decode("utf-8-sig"))
+
+
+def baixar_arquivo(url, destino, tentativas=4, tempo=300):
+    """Baixa um arquivo grande direto para o disco."""
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    ultimo = None
+    for n in range(tentativas):
+        resta = _restante(url, ultimo)
+        req = urllib.request.Request(url, headers={"User-Agent": AGENTE})
+        try:
+            with urllib.request.urlopen(req, timeout=min(tempo, max(5, resta)), context=_contexto()) as r, open(destino + ".parcial", "wb") as f:
+                esperado = r.headers.get("Content-Length")
+                shutil.copyfileobj(r, f, 1 << 20)
+            recebido = os.path.getsize(destino + ".parcial")
+            if esperado and int(esperado) != recebido:
+                raise FalhaDeColeta(f"download incompleto: {recebido} de {esperado} bytes")
+            if destino.endswith(".csv") and recebido:
+                with open(destino + ".parcial", "rb") as f:   # arquivo cortado no meio de uma linha
+                    f.seek(-1, os.SEEK_END)
+                    if f.read(1) not in (b"\n", b"\r"):
+                        raise FalhaDeColeta("download incompleto: arquivo termina no meio de uma linha")
+            os.replace(destino + ".parcial", destino)
+            return os.path.getsize(destino)
+        except Exception as e:
+            ultimo = f"{type(e).__name__}: {e}"
+            print(f"  aviso: tentativa {n + 1} de {tentativas} falhou em {url[:140]}: {ultimo}", file=sys.stderr, flush=True)
+            if n + 1 < tentativas:
+                time.sleep(min(2 * (2 ** n), max(0, _restante(url, ultimo))))
+    raise FalhaDeColeta(f"{url}: {ultimo}")
+
+
+def em_paralelo(funcao, itens, trabalhadores=8):
+    """Aplica funcao a cada item; devolve lista de (item, resultado ou exceção)."""
+    def um(i):
+        try:
+            return i, funcao(i)
+        except Exception as e:  # registra e segue
+            return i, e
+    with ThreadPoolExecutor(max_workers=trabalhadores) as ex:
+        return list(ex.map(um, itens))
+
+
+def gravar_json(caminho, obj):
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    with open(caminho + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(caminho + ".tmp", caminho)

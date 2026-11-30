@@ -1,0 +1,567 @@
+"""Tratamento: lê dados/base/<fonte>/ e monta as tabelas mestras do painel.
+
+Chaves (docs/07, "Chaves"):
+  parlamentar  camara-<id> ou senado-<código>
+  partido      sigla vigente (normalizada)
+  órgão        camara-<id> ou senado-<código>
+  proposição   TIPO-NÚMERO-ANO (ex.: PL-1087-2025), com os identificadores de cada Casa
+  votação      camara-<id> ou senado-<código da votação>
+  legislatura  número (57 até 31/01/2027; 58 a partir de 01/02/2027)
+"""
+import csv
+import datetime as dt
+import json
+import os
+import re
+import unicodedata
+from collections import Counter, defaultdict
+
+import duckdb
+
+PARTIDOS_NOMES = {
+    "PROGRESSISTAS": "PP", "PODEMOS": "PODE", "REPUBLICANOS": "REPUBLICANOS", "UNIAO": "UNIÃO", "UNIÃO": "UNIÃO",
+    "PCDOB": "PCdoB", "SOLIDARIED": "SOLIDARIEDADE", "SOLIDARIEDADE": "SOLIDARIEDADE", "NOVO": "NOVO",
+    "CIDADANIA": "CIDADANIA", "S/PARTIDO": "S/PARTIDO", "SEM PARTIDO": "S/PARTIDO", "S.PART.": "S/PARTIDO",
+    "PSDB": "PSDB", "MDB": "MDB", "PSD": "PSD", "PT": "PT", "PL": "PL", "PP": "PP", "PSB": "PSB", "PDT": "PDT",
+    "PSOL": "PSOL", "PV": "PV", "REDE": "REDE", "AVANTE": "AVANTE", "PRD": "PRD", "PODE": "PODE", "MISSÃO": "MISSÃO",
+    "MISSAO": "MISSÃO", "DC": "DC", "REPUBLIC": "REPUBLICANOS", "SOLIDARI": "SOLIDARIEDADE", "PROGRESS": "PP", "CIDADANI": "CIDADANIA", "AGIR": "AGIR", "MOBILIZA": "MOBILIZA", "PMB": "PMB", "PRTB": "PRTB",
+}
+
+
+def sem_acento(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn")
+
+
+def chave_busca(s):
+    return re.sub(r"\s+", " ", sem_acento(s).lower()).strip()
+
+
+def partido(s):
+    if not s:
+        return "S/PARTIDO"
+    k = sem_acento(s).upper().strip()
+    k2 = (s or "").strip().upper()
+    return PARTIDOS_NOMES.get(k2) or PARTIDOS_NOMES.get(k) or s.strip()
+
+
+def lista(x):
+    if x is None:
+        return []
+    return x if isinstance(x, list) else [x]
+
+
+def ler(base, fonte, nome):
+    with open(os.path.join(base, fonte, nome), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def existe(base, fonte, nome):
+    return os.path.exists(os.path.join(base, fonte, nome))
+
+
+def chave_prop(tipo, numero, ano):
+    try:
+        numero = str(int(str(numero).strip()))
+    except ValueError:
+        numero = str(numero).strip()
+    return f"{str(tipo).strip().upper()}-{numero}-{str(ano).strip()}"
+
+
+def rotulo_prop(chave):
+    t, n, a = chave.split("-", 2)
+    return f"{t} {n}/{a}"
+
+
+class Modelo:
+    """Tudo que os recortes precisam, montado a partir da base."""
+
+    def __init__(self, base, cfg, hoje=None):
+        self.base, self.cfg = base, cfg
+        self.hoje = hoje or dt.date.today()
+        self.con = duckdb.connect()
+        self.parl = {}          # pid -> dict
+        self.partidos = {}      # sigla -> dict
+        self.orgaos = {}        # oid -> dict
+        self.props = {}         # chave -> dict
+        self.votacoes = {}      # vid -> dict
+        self.votos = defaultdict(list)   # vid -> [(pid, voto)]
+        self.fontes_ok = {f: os.path.isdir(os.path.join(base, f)) for f in ("camara", "senado", "congresso", "tse")}
+        self.sem_ligacao = []   # casos sem ligação entre as Casas, para a página de saúde
+
+    # ------------------------------------------------------------------ montagem
+    def montar(self):
+        if self.fontes_ok["camara"]:
+            self._camara_parlamentares()
+            self._camara_partidos_orgaos()
+            self._camara_proposicoes()
+            self._camara_votacoes()
+        if self.fontes_ok["senado"]:
+            self._senado_parlamentares()
+            self._senado_orgaos()
+            self._senado_votacoes()
+        if self.fontes_ok["congresso"]:
+            self._congresso()
+        if self.fontes_ok["tse"]:
+            self._tse()
+        self._governismo()
+        return self
+
+    # ------------------------------------------------------------------ Câmara
+    def _camara_parlamentares(self):
+        atuais = {d["id"]: d for d in ler(self.base, "camara", "deputados_atuais.json")}
+        leg = {}
+        for d in ler(self.base, "camara", "deputados_legislatura.json"):
+            leg[d["id"]] = d
+        hist = ler(self.base, "camara", "historico.json")
+        cad = {}
+        for r in self.con.execute(f"select * from read_parquet('{self.base}/camara/cadastro.parquet')").fetchall():
+            cols = [c[0] for c in self.con.description]
+            row = dict(zip(cols, r))
+            m = re.search(r"/deputados/(\d+)$", row.get("uri") or "")
+            if m:
+                cad[int(m.group(1))] = row
+        for i in sorted(set(leg) | set(atuais)):
+            d = atuais.get(i) or leg[i]
+            h = sorted(hist.get(str(i), []), key=lambda e: e.get("dataHora") or "")
+            # histórico de partidos e de exercício
+            partidos, ultimo = [], None
+            for e in h:
+                s = partido(e.get("siglaPartido"))
+                if s != ultimo:
+                    partidos.append({"sigla": s, "desde": (e.get("dataHora") or "")[:10], "legislatura": e.get("idLegislatura")})
+                    ultimo = s
+            intervalos, dentro = [], None
+            for e in h:
+                if e.get("idLegislatura") != self.cfg["legislatura_atual"] or not e.get("situacao"):
+                    continue
+                data = (e.get("dataHora") or "")[:10]
+                if e["situacao"] == "Exercício" and dentro is None:
+                    dentro = data
+                elif e["situacao"] != "Exercício" and dentro is not None:
+                    intervalos.append([dentro, data])
+                    dentro = None
+            if dentro is not None:
+                intervalos.append([dentro, None])
+            eventos = [{"data": (e.get("dataHora") or "")[:16], "partido": partido(e.get("siglaPartido")), "situacao": e.get("situacao"),
+                        "descricao": e.get("descricaoStatus"), "condicao": e.get("condicaoEleitoral")} for e in h if e.get("idLegislatura") == self.cfg["legislatura_atual"]]
+            legs = sorted({e.get("idLegislatura") for e in h if e.get("idLegislatura")})
+            c = cad.get(i, {})
+            pid = f"camara-{i}"
+            self.parl[pid] = {
+                "id": pid, "casa": "camara", "cod": i, "nome": d["nome"], "nome_civil": c.get("nomeCivil"),
+                "partido": partido(d.get("siglaPartido")), "uf": d.get("siglaUf"), "foto": d.get("urlFoto"),
+                "email": d.get("email"), "em_exercicio": i in atuais, "sexo": c.get("siglaSexo"),
+                "nascimento": c.get("dataNascimento"), "naturalidade": ", ".join(x for x in (c.get("municipioNascimento"), c.get("ufNascimento")) if x),
+                "partidos": partidos, "exercicio": intervalos, "eventos": eventos[-12:],
+                "legislaturas": legs, "situacao": (h[-1].get("situacao") if h else None) or ("Exercício" if i in atuais else "Fora de exercício"),
+                "condicao": next((e.get("condicaoEleitoral") for e in reversed(h) if e.get("condicaoEleitoral")), None),
+                "comissoes": [], "liderancas": [],
+                "url_oficial": f"https://www.camara.leg.br/deputados/{i}",
+            }
+
+    def _camara_partidos_orgaos(self):
+        for p in ler(self.base, "camara", "partidos.json"):
+            s = partido(p["sigla"])
+            st = p.get("status") or {}
+            lider = st.get("lider") or {}
+            mid = re.search(r"/deputados/(\d+)", lider.get("uri") or "")
+            self.partidos.setdefault(s, {"sigla": s, "nome": p.get("nome"), "camara": {}, "senado": {}})
+            self.partidos[s]["nome"] = p.get("nome")
+            self.partidos[s]["camara"] = {"id": p["id"], "lider": f"camara-{mid.group(1)}" if mid else None, "lider_nome": lider.get("nome"),
+                                          "situacao": st.get("situacao"), "logo": p.get("urlLogo")}
+        self.blocos_camara = []
+        brutos = ler(self.base, "camara", "blocos.json")
+        com_lista = {partido(x.get("sigla")) for b in brutos for x in b.get("partidos", [])}
+        blocos_com_lider = {l["bancada"]["nome"] for l in ler(self.base, "camara", "lideres.json") if l["bancada"].get("tipo") == "Bloco Parlamentar"}
+        for b in brutos:
+            siglas = [partido(x.get("sigla")) for x in b.get("partidos", [])]
+            pelo_nome = False
+            if not siglas:
+                # a fonte não listou os partidos. Só vale como bloco atual se tiver liderança vigente (a página oficial
+                # de bancadas não mostra blocos sem líder); nesse caso, usa as siglas do nome oficial do bloco.
+                pedacos = [partido(x) for x in b["nome"].split(", ")]
+                if (b["nome"] in blocos_com_lider and all(x in PARTIDOS_NOMES.values() for x in pedacos)
+                        and not set(pedacos) <= com_lista):
+                    siglas, pelo_nome = pedacos, True
+                else:
+                    continue
+            self.blocos_camara.append({"id": b["id"], "nome": b["nome"], "federacao": b.get("federacao"), "partidos": siglas, "pelo_nome": pelo_nome})
+        self.lideres_camara = []
+        for l in ler(self.base, "camara", "lideres.json"):
+            pid = f"camara-{l['parlamentar']['id']}"
+            item = {"pid": pid, "titulo": l.get("titulo"), "bancada": l["bancada"]["nome"], "tipo": l["bancada"]["tipo"], "desde": l.get("dataInicio")}
+            self.lideres_camara.append(item)
+            if pid in self.parl:
+                self.parl[pid]["liderancas"].append({"cargo": l.get("titulo"), "bancada": l["bancada"]["nome"], "casa": "camara", "desde": l.get("dataInicio")})
+        for o in ler(self.base, "camara", "comissoes.json"):
+            oid = f"camara-{o['id']}"
+            membros = []
+            for m in o.get("membros", []):
+                pid = f"camara-{m['id']}"
+                membros.append({"pid": pid, "cargo": m.get("titulo"), "partido": partido(m.get("siglaPartido")), "uf": m.get("siglaUf"), "nome": m.get("nome")})
+                if pid in self.parl:
+                    self.parl[pid]["comissoes"].append({"oid": oid, "sigla": o["sigla"], "nome": o.get("apelido") or o.get("nome"), "cargo": m.get("titulo")})
+            self.orgaos[oid] = {"id": oid, "casa": "camara", "sigla": o["sigla"], "nome": o["nome"], "apelido": o.get("apelido"),
+                                "membros": membros, "url_oficial": f"https://www.camara.leg.br/comissoes/comissoes-permanentes/{o['sigla'].lower()}"}
+
+    def _camara_proposicoes(self):
+        b = f"{self.base}/camara"
+        rows = self.con.execute(f"""
+            select p.*, list(struct_pack(id := a.idDeputadoAutor, tipo := a.codTipoAutor, nome := a.nomeAutor,
+                                         partido := a.siglaPartidoAutor, uf := a.siglaUFAutor, ordem := a.ordemAssinatura,
+                                         proponente := a.proponente)) as autores
+            from read_parquet('{b}/proposicoes.parquet') p
+            left join read_parquet('{b}/autores.parquet') a on a.idProposicao = p.id
+            group by all""").fetchall()
+        cols = [c[0] for c in self.con.description]
+        tram = ler(self.base, "camara", "tramitacoes.json") if existe(self.base, "camara", "tramitacoes.json") else {}
+        for r in rows:
+            p = dict(zip(cols, r))
+            k = chave_prop(p["siglaTipo"], p["numero"], p["ano"])
+            autores = sorted([a for a in (p["autores"] or []) if a and a.get("nome")], key=lambda a: int(a.get("ordem") or 99))
+            executivo = any(a.get("tipo") == "30000" for a in autores)
+            rel = re.search(r"/deputados/(\d+)", p.get("ultimoStatus_uriRelator") or "")
+            reg = {
+                "chave": k, "tipo": p["siglaTipo"], "numero": int(p["numero"]), "ano": int(p["ano"]), "descricao_tipo": p["descricaoTipo"],
+                "ementa": p["ementa"], "apresentacao": (p["dataApresentacao"] or "")[:10], "executivo": executivo,
+                "autores": [{"pid": f"camara-{a['id']}" if a.get("tipo") == "10000" and a.get("id") else None, "nome": a["nome"],
+                             "partido": a.get("partido") or None, "uf": a.get("uf") or None} for a in autores[:12]],
+                "n_autores": len(autores),
+                "camara": {"id": int(p["id"]), "situacao": p["ultimoStatus_descricaoSituacao"], "orgao": p["ultimoStatus_siglaOrgao"],
+                           "data": (p["ultimoStatus_dataHora"] or "")[:16], "tramitacao": p["ultimoStatus_descricaoTramitacao"],
+                           "despacho": p["ultimoStatus_despacho"], "regime": p["ultimoStatus_regime"], "apreciacao": p["ultimoStatus_apreciacao"],
+                           "relator": f"camara-{rel.group(1)}" if rel else None,
+                           "url": f"https://www.camara.leg.br/propostas-legislativas/{p['id']}"},
+                "senado": None, "votacoes": [], "inteiro_teor": p.get("urlInteiroTeor"),
+            }
+            if str(p["id"]) in tram:
+                t = sorted(tram[str(p["id"])], key=lambda x: (x.get("dataHora") or "", x.get("sequencia") or 0))
+                reg["tramitacao"] = [{"data": (x.get("dataHora") or "")[:16], "orgao": x.get("siglaOrgao"), "descricao": x.get("descricaoTramitacao"),
+                                      "situacao": x.get("descricaoSituacao"), "despacho": (x.get("despacho") or "")[:400]} for x in t]
+                # relator mais recente citado na tramitação
+                for x in reversed(t):
+                    m = re.search(r"Designad[oa] Relator[a]?,? Dep\. ([^()]+)\(([^)]+)\)", x.get("despacho") or "")
+                    if m:
+                        reg["relator_texto"] = f"Dep. {m.group(1).strip()} ({m.group(2)}) em {x.get('siglaOrgao')}"
+                        break
+            for a in reg["autores"]:
+                if a["pid"] and a["pid"] in self.parl:
+                    pass
+            self.props[k] = reg
+
+    def _camara_votacoes(self):
+        b = f"{self.base}/camara"
+        q = f"""
+            with v as (select * from read_parquet('{b}/votacoes.parquet') where siglaOrgao = 'PLEN'),
+                 n as (select idVotacao, count(*) n from read_parquet('{b}/votos.parquet') group by 1),
+                 vp as (select idVotacao, any_value(proposicao_siglaTipo) t, any_value(proposicao_numero) num, any_value(proposicao_ano) a,
+                               any_value(proposicao_ementa) em from read_parquet('{b}/votacoes_proposicoes.parquet') group by 1),
+                 g as (select idVotacao, any_value(orientacao) o from read_parquet('{b}/orientacoes.parquet') where siglaBancada = 'Governo' group by 1)
+            select v.id, v.data, v.dataHoraRegistro, v.descricao, v.aprovacao, v.votosSim, v.votosNao, v.votosOutros, v.idEvento,
+                   v.ultimaApresentacaoProposicao_idProposicao, vp.t, vp.num, vp.a, vp.em, g.o, n.n
+            from v join n on n.idVotacao = v.id left join vp on vp.idVotacao = v.id left join g on g.idVotacao = v.id
+            order by v.dataHoraRegistro"""
+        idx_cam = {p["camara"]["id"]: k for k, p in self.props.items()}
+        for r in self.con.execute(q).fetchall():
+            (vid, data, dh, desc, aprov, s, n, o, evento, idprop, t, num, a, em, og, nv) = r
+            k = chave_prop(t, num, a) if t and num and a else idx_cam.get(int(idprop)) if idprop and idprop.isdigit() else None
+            vid2 = f"camara-{vid}"
+            self.votacoes[vid2] = {
+                "id": vid2, "casa": "camara", "cod": vid, "data": data, "hora": (dh or "")[11:16], "descricao": desc,
+                "resultado": "Aprovado" if aprov == "1" else "Rejeitado" if aprov == "0" else None,
+                "placar": {"sim": int(s or 0), "nao": int(n or 0), "outros": int(o or 0)}, "registrados": nv,
+                "orient_gov": _orient(og), "prop": k, "prop_ementa": em, "evento": evento,
+                "url": f"https://www.camara.leg.br/presenca-comissoes/votacao-portal?reuniao={evento}&itemVotacao={vid.split('-')[-1]}" if evento and evento != "0" else None,
+                "url_api": f"https://dadosabertos.camara.leg.br/api/v2/votacoes/{vid}",
+            }
+            if k and k in self.props:
+                self.props[k]["votacoes"].append(vid2)
+        ids = set(v["cod"] for v in self.votacoes.values() if v["casa"] == "camara")
+        for vid, dep, voto, part, uf in self.con.execute(f"select idVotacao, deputado_id, voto, deputado_siglaPartido, deputado_siglaUf from read_parquet('{b}/votos.parquet')").fetchall():
+            if vid in ids:
+                self.votos[f"camara-{vid}"].append((f"camara-{dep}", _voto(voto), partido(part), uf))
+        orient = defaultdict(list)
+        for vid, banc, o in self.con.execute(f"select idVotacao, siglaBancada, orientacao from read_parquet('{b}/orientacoes.parquet')").fetchall():
+            if vid in ids and o:
+                orient[f"camara-{vid}"].append([banc, o])
+        for vid, l in orient.items():
+            self.votacoes[vid]["orientacoes"] = l
+        # votações do dia, pela API (os arquivos anuais saem uma vez por dia)
+        if existe(self.base, "camara", "votacoes_recentes.json"):
+            for v in ler(self.base, "camara", "votacoes_recentes.json"):
+                vid2 = f"camara-{v['id']}"
+                if vid2 in self.votacoes or not v.get("votos"):
+                    continue
+                cont = Counter(_voto(x.get("tipoVoto")) for x in v["votos"])
+                og = next((o.get("orientacaoVoto") for o in v.get("orientacoes", []) if o.get("siglaPartidoBloco") == "Governo"), None)
+                self.votacoes[vid2] = {"id": vid2, "casa": "camara", "cod": v["id"], "data": v["data"], "hora": (v.get("dataHoraRegistro") or "")[11:16],
+                                       "descricao": v.get("descricao"), "resultado": "Aprovado" if v.get("aprovacao") == 1 else "Rejeitado" if v.get("aprovacao") == 0 else None,
+                                       "placar": {"sim": cont.get("S", 0), "nao": cont.get("N", 0), "outros": sum(cont.values()) - cont.get("S", 0) - cont.get("N", 0)},
+                                       "registrados": len(v["votos"]), "orient_gov": _orient(og), "prop": None, "provisoria": True,
+                                       "orientacoes": [[o.get("siglaPartidoBloco"), o.get("orientacaoVoto")] for o in v.get("orientacoes", [])],
+                                       "url_api": f"https://dadosabertos.camara.leg.br/api/v2/votacoes/{v['id']}"}
+                for x in v["votos"]:
+                    dep = x.get("deputado_") or {}
+                    self.votos[vid2].append((f"camara-{dep.get('id')}", _voto(x.get("tipoVoto")), partido(dep.get("siglaPartido")), dep.get("siglaUf")))
+
+    # ------------------------------------------------------------------ Senado
+    def _senado_parlamentares(self):
+        det = ler(self.base, "senado", "detalhes.json")
+        self.autorias_senado = {c: d.get("autorias") or [] for c, d in det.items()}
+        for s in ler(self.base, "senado", "senadores.json"):
+            ip, m = s["IdentificacaoParlamentar"], s.get("Mandato") or {}
+            c = ip["CodigoParlamentar"]
+            d = det.get(c, {})
+            fil = lista(((d.get("filiacoes") or {}).get("FiliacaoParlamentar") or {}).get("Parlamentar", {}).get("Filiacoes", {}).get("Filiacao"))
+            fil = sorted(fil, key=lambda f: f.get("DataFiliacao") or "")
+            mand = lista(((d.get("mandatos") or {}).get("MandatoParlamentar") or {}).get("Parlamentar", {}).get("Mandatos", {}).get("Mandato"))
+            com = lista(((d.get("comissoes") or {}).get("MembroComissaoParlamentar") or {}).get("Parlamentar", {}).get("MembroComissoes", {}).get("Comissao"))
+            pid = f"senado-{c}"
+            bloco = ip.get("Bloco") or {}
+            self.parl[pid] = {
+                "id": pid, "casa": "senado", "cod": c, "nome": ip["NomeParlamentar"], "nome_civil": ip.get("NomeCompletoParlamentar"),
+                "partido": partido(ip.get("SiglaPartidoParlamentar")), "uf": ip.get("UfParlamentar"), "foto": (ip.get("UrlFotoParlamentar") or "").replace("http://", "https://"),
+                "email": ip.get("EmailParlamentar"), "em_exercicio": True, "sexo": (ip.get("SexoParlamentar") or "")[:1],
+                "bloco": bloco.get("NomeBloco"), "membro_mesa": ip.get("MembroMesa") == "Sim",
+                "partidos": [{"sigla": partido(f["Partido"]["SiglaPartido"]), "desde": f.get("DataFiliacao"), "ate": f.get("DataDesfiliacao")} for f in fil],
+                "mandatos": [{"uf": x.get("UfParlamentar"), "participacao": x.get("DescricaoParticipacao"),
+                              "inicio": (x.get("PrimeiraLegislaturaDoMandato") or {}).get("DataInicio"),
+                              "fim": (x.get("SegundaLegislaturaDoMandato") or x.get("PrimeiraLegislaturaDoMandato") or {}).get("DataFim")} for x in mand],
+                "situacao": "Exercício", "condicao": m.get("DescricaoParticipacao"),
+                "comissoes": [{"oid": f"senado-{x['IdentificacaoComissao']['CodigoComissao']}", "sigla": x["IdentificacaoComissao"]["SiglaComissao"],
+                               "nome": x["IdentificacaoComissao"]["NomeComissao"], "cargo": x.get("DescricaoParticipacao"),
+                               "casa": x["IdentificacaoComissao"].get("SiglaCasaComissao")}
+                              for x in com if not x.get("DataFim") and x["IdentificacaoComissao"].get("SiglaCasaComissao") in ("SF", "CN")
+                              and not x["IdentificacaoComissao"]["SiglaComissao"].startswith(("GP", "FP"))],
+                "liderancas": [], "url_oficial": f"https://www25.senado.leg.br/web/senadores/senador/-/perfil/{c}",
+                "mandato_ate": ((m.get("SegundaLegislaturaDoMandato") or m.get("PrimeiraLegislaturaDoMandato") or {}).get("DataFim")),
+            }
+        self.blocos_senado = []
+        for b in ler(self.base, "senado", "blocos.json"):
+            membros = lista((b.get("Membros") or {}).get("Membro"))
+            self.blocos_senado.append({"id": b["CodigoBloco"], "nome": b["NomeBloco"], "apelido": b.get("NomeApelido"),
+                                       "partidos": [partido((x.get("Partido") or {}).get("SiglaPartido")) for x in membros if not x.get("DataDesligamento")]})
+        self.liderancas = []
+        for l in ler(self.base, "senado", "liderancas.json"):
+            pid = f"senado-{l['codigoParlamentar']}" if l.get("casa") in ("SF", "CN") else None
+            item = {"pid": pid, "nome": l.get("nomeParlamentar"), "casa": l.get("casa"), "cargo": l.get("descricaoTipoLideranca"),
+                    "unidade": l.get("descricaoTipoUnidadeLideranca"), "partido": partido(l.get("siglaPartidoFiliacao")), "desde": l.get("dataDesignacao"),
+                    "sigla_tipo": l.get("siglaTipoLideranca"), "sigla_unidade": l.get("siglaTipoUnidadeLideranca")}
+            self.liderancas.append(item)
+            if pid and pid in self.parl:
+                self.parl[pid]["liderancas"].append({"cargo": l.get("descricaoTipoLideranca"), "bancada": l.get("descricaoTipoUnidadeLideranca"), "casa": "senado", "desde": l.get("dataDesignacao")})
+
+    def _senado_orgaos(self):
+        for c in ler(self.base, "senado", "comissoes.json"):
+            li = c["lista"]
+            col = lista(((c["detalhe"].get("ComissoesCongressoNacional") or {}).get("Colegiados") or {}).get("Colegiado"))
+            col = col[0] if col else {}
+            membros = []
+            for pb in lista((col.get("MembrosBlocoSF") or {}).get("PartidoBloco")):
+                for m in lista((pb.get("MembrosSF") or {}).get("Membro")):
+                    if not m.get("CodigoParlamentar"):
+                        continue
+                    membros.append({"pid": f"senado-{m['CodigoParlamentar']}", "cargo": m.get("TipoVaga"), "partido": partido(m.get("Partido")),
+                                    "uf": m.get("SiglaUf"), "nome": (m.get("NomeParlamentar") or "").replace("Senador ", "").replace("Senadora ", ""),
+                                    "bloco": pb.get("UnidadePartidaria")})
+            for cg in lista((col.get("Cargos") or {}).get("Cargo")):
+                pid = f"senado-{cg.get('CodigoParlamentar')}"
+                for m in membros:
+                    if m["pid"] == pid:
+                        m["cargo_mesa"] = (cg.get("TipoCargo") or "").capitalize()
+            oid = f"senado-{li['Codigo']}"
+            self.orgaos[oid] = {"id": oid, "casa": "senado", "sigla": li["Sigla"], "nome": li["Nome"], "membros": membros,
+                                "url_oficial": f"https://legis.senado.leg.br/comissoes/comissao?codcol={li['Codigo']}"}
+
+    def _senado_votacoes(self):
+        orient = {}
+        for o in ler(self.base, "senado", "orientacoes.json"):
+            orient[str(o.get("sequencialVotacao"))] = o
+        for v in ler(self.base, "senado", "votacoes.json"):
+            vid = f"senado-{v['codigoSessaoVotacao']}"
+            o = orient.get(str(v.get("sequencialVotacao")))
+            k = chave_prop(v["sigla"], v["numero"], v["ano"]) if v.get("sigla") and v.get("numero") else None
+            cont = Counter(_voto(x.get("siglaVotoParlamentar")) for x in v.get("votos", []))
+            og = None
+            if o:
+                og = next((x.get("voto") for x in o.get("orientacoesLideranca", []) if x.get("partido") == "Governo"), None)
+                placar = {"sim": int(o.get("qtdVotosSim") or 0), "nao": int(o.get("qtdVotosNao") or 0), "outros": int(o.get("qtdVotosAbstencao") or 0) + int(o.get("qtdObstrucoes") or 0)}
+            else:
+                placar = {"sim": cont.get("S", 0), "nao": cont.get("N", 0), "outros": cont.get("A", 0) + cont.get("O", 0)}
+            secreta = v.get("votacaoSecreta") == "S"
+            self.votacoes[vid] = {
+                "id": vid, "casa": "senado", "cod": v["codigoSessaoVotacao"], "data": v.get("dataSessao"),
+                "hora": ((o or {}).get("dataInicioVotacao") or "")[11:16], "descricao": v.get("descricaoVotacao"),
+                "resultado": {"A": "Aprovado", "R": "Rejeitado"}.get(v.get("resultadoVotacao")), "placar": placar,
+                "registrados": sum(cont.get(x, 0) for x in ("S", "N", "A", "O")), "orient_gov": _orient(og), "prop": k,
+                "prop_ementa": v.get("ementa"), "secreta": secreta,
+                "orientacoes": [[x.get("partido"), x.get("voto")] for x in (o or {}).get("orientacoesLideranca", [])],
+                "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{v['codigoMateria']}" if v.get("codigoMateria") else None,
+                "id_processo": v.get("idProcesso"),
+            }
+            if not secreta:
+                for x in v.get("votos", []):
+                    self.votos[vid].append((f"senado-{x['codigoParlamentar']}", _voto(x.get("siglaVotoParlamentar")), partido(x.get("siglaPartidoParlamentar")), x.get("siglaUFParlamentar")))
+                    pid = f"senado-{x['codigoParlamentar']}"
+                    if pid not in self.parl:   # senador que votou e não está mais em exercício
+                        self.parl[pid] = {"id": pid, "casa": "senado", "cod": x["codigoParlamentar"], "nome": x.get("nomeParlamentar"),
+                                          "partido": partido(x.get("siglaPartidoParlamentar")), "uf": x.get("siglaUFParlamentar"),
+                                          "em_exercicio": False, "situacao": "Fora de exercício", "partidos": [], "comissoes": [], "liderancas": [],
+                                          "foto": f"https://www.senado.leg.br/senadores/img/fotos-oficiais/senador{x['codigoParlamentar']}.jpg",
+                                          "url_oficial": f"https://www25.senado.leg.br/web/senadores/senador/-/perfil/{x['codigoParlamentar']}"}
+            if k:
+                p = self.props.get(k)
+                if p is None:
+                    p = self.props[k] = {"chave": k, "tipo": v["sigla"], "numero": int(v["numero"]), "ano": int(v["ano"]),
+                                         "descricao_tipo": None, "ementa": v.get("ementa"), "apresentacao": v.get("dataApresentacao"),
+                                         "executivo": False, "autores": [], "n_autores": 0, "camara": None, "senado": None, "votacoes": []}
+                p["votacoes"].append(vid)
+                p.setdefault("senado_ids", set()).add(v.get("idProcesso"))
+                p["senado"] = p.get("senado") or {"id": v.get("idProcesso"), "codigo_materia": v.get("codigoMateria"),
+                                                  "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{v['codigoMateria']}" if v.get("codigoMateria") else None}
+        # situação no Senado das proposições do Executivo remetidas pela Câmara
+        if existe(self.base, "senado", "processos_pl.json"):
+            for k, lst in ler(self.base, "senado", "processos_pl.json").items():
+                if k not in self.props:
+                    continue
+                cand = [x for x in lst if x.get("objetivo") == "Revisora" or x.get("autoria") == "Câmara dos Deputados" or x.get("casaIdentificadora") == "SF"]
+                if not cand:
+                    self.sem_ligacao.append({"chave": k, "motivo": "processo no Senado sem indicação de origem na Câmara"})
+                    continue
+                x = cand[0]
+                self.props[k]["senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"),
+                                           "data": x.get("dataSituacaoAtual"), "norma": x.get("normaGerada"), "tramitando": x.get("tramitando"),
+                                           "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
+
+    # ------------------------------------------------------------------ Congresso
+    def _congresso(self):
+        prazos = ler(self.base, "congresso", "prazos.json")
+        por_proc = defaultdict(list)
+        for p in prazos:
+            por_proc[str(p.get("idProcesso"))].append(p)
+        self.prazos = prazos
+        self.processos_prazos = ler(self.base, "congresso", "processos_prazos.json") if existe(self.base, "congresso", "processos_prazos.json") else {}
+        self.mpvs = []
+        for m in ler(self.base, "congresso", "mpv.json"):
+            if "ANTES DA EC 32" in (m.get("situacaoAtual") or "") or not m.get("situacaoAtual"):
+                continue
+            ident = m["identificacao"]  # "MPV 1381/2026"
+            mm = re.match(r"(\w+) (\d+)(?:-\d+)?/(\d{4})", ident)
+            k = chave_prop(*mm.groups()) if mm else None
+            pz = [x for x in por_proc.get(str(m["id"]), []) if "Medida Provis" in (x.get("tipoPrazo") or "")]
+            fim = max((x["fimPrazo"] for x in pz), default=None)
+            reg = {"chave": k, "id": m["id"], "codigo_materia": m.get("codigoMateria"), "ementa": m.get("ementa"), "situacao": m.get("situacaoAtual"),
+                   "data_situacao": m.get("dataSituacaoAtual"), "apresentacao": m.get("dataApresentacao"), "tramitando": m.get("tramitando") == "Sim",
+                   "prazo_fim": fim, "prorrogada": any(x.get("prorrogado") == "Sim" for x in pz), "prazos": [{"tipo": x.get("tipoPrazo"), "inicio": x.get("inicioPrazo"),
+                   "fim": x.get("fimPrazo"), "fase": x.get("descricaoTipoFase")} for x in por_proc.get(str(m["id"]), [])],
+                   "norma": m.get("normaGerada"), "apelido": m.get("apelido"),
+                   "url": f"https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/{m['codigoMateria']}" if m.get("codigoMateria") else None}
+            self.mpvs.append(reg)
+            if k:
+                p = self.props.get(k)
+                if p is None:
+                    p = self.props[k] = {"chave": k, "tipo": "MPV", "numero": int(mm.group(2)), "ano": int(mm.group(3)), "descricao_tipo": "Medida Provisória",
+                                         "ementa": m.get("ementa"), "apresentacao": m.get("dataApresentacao"), "executivo": True,
+                                         "autores": [{"pid": None, "nome": "Presidência da República"}], "n_autores": 1, "camara": None, "senado": None, "votacoes": []}
+                p["congresso"] = {k2: reg[k2] for k2 in ("id", "situacao", "data_situacao", "prazo_fim", "prorrogada", "url", "norma")}
+        self.vetos = []
+        for v in ler(self.base, "congresso", "vetos.json"):
+            m, mv = v.get("Materia") or {}, v.get("MateriaVetada") or {}
+            kv = chave_prop(mv["Sigla"], mv["Numero"], mv["Ano"]) if mv.get("Sigla") and mv.get("Numero") else None
+            self.vetos.append({"chave": chave_prop("VET", m.get("Numero"), m.get("Ano")), "codigo": m.get("Codigo"), "numero": m.get("Numero"), "ano": m.get("Ano"),
+                               "assunto": v.get("Assunto"), "ementa": m.get("Ementa"), "total": v.get("Total") == "Sim",
+                               "dispositivos": int(v.get("QuantidadeDispositivos") or 0), "publicacao": v.get("DataPublicacao"),
+                               "recebimento": v.get("DataRecebimentoCongresso"), "sobrestamento": v.get("DataSobrestacaoPauta"),
+                               "sobrestando": v.get("SobrestandoPauta") == "Sim", "materia_vetada": kv,
+                               "norma": ((mv.get("NormaGerada") or {}).get("NomeNorma")),
+                               "url": f"https://www.congressonacional.leg.br/materias/vetos/-/veto/detalhe/{v.get('Codigo')}",
+                               "url_dispositivos": v.get("UrlDispositivos")})
+        self.processos_presidencia = ler(self.base, "congresso", "processos_presidencia.json")
+        for x in self.processos_presidencia:
+            mm = re.match(r"(\w+) (\d+)/(\d{4})", x.get("identificacao") or "")
+            if not mm or mm.group(1) not in ("PL", "PLP", "PEC", "PLN"):
+                continue
+            k = chave_prop(*mm.groups())
+            p = self.props.get(k)
+            if p is None:
+                p = self.props[k] = {"chave": k, "tipo": mm.group(1), "numero": int(mm.group(2)), "ano": int(mm.group(3)), "descricao_tipo": x.get("tipoDocumento"),
+                                     "ementa": x.get("ementa"), "apresentacao": x.get("dataApresentacao"), "executivo": True,
+                                     "autores": [{"pid": None, "nome": x.get("autoria")}], "n_autores": 1, "camara": None, "senado": None, "votacoes": []}
+            p["executivo"] = True
+            p["congresso" if mm.group(1) == "PLN" else "senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"),
+                                    "data": x.get("dataSituacaoAtual"), "tramitando": x.get("tramitando"),
+                                    "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
+
+    # ------------------------------------------------------------------ TSE
+    def _tse(self):
+        def le(n):
+            with open(os.path.join(self.base, "tse", n), encoding="utf-8") as f:
+                return list(csv.DictReader(f))
+        self.eleitos_camara = le("camara_2027.csv")
+        self.eleitos_senado = le("senado_2027.csv")
+        for e in self.eleitos_camara:
+            if e.get("dep_id"):
+                pid = f"camara-{e['dep_id']}"
+                if pid in self.parl:
+                    self.parl[pid]["eleito_2027"] = {"partido": partido(e["partido"]), "situacao": e.get("situacao"), "votos": int(float(e.get("votos") or 0))}
+        for e in self.eleitos_senado:
+            pid = f"senado-{e['sen_id']}"
+            if pid in self.parl:
+                self.parl[pid]["senado_2027"] = {"origem": e.get("origem"), "partido": partido(e["partido"])}
+
+    # ------------------------------------------------------------------ governismo
+    def _governismo(self):
+        """Taxa de voto com o governo: votações nominais do Plenário em que o Governo orientou Sim ou Não.
+        Conta como alinhado o voto igual à orientação; a base é o total de votos Sim, Não, Abstenção e Obstrução."""
+        por_parl = defaultdict(lambda: [0, 0])
+        por_parl_ano = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+        for vid, v in self.votacoes.items():
+            og = v.get("orient_gov")
+            if og not in ("S", "N"):
+                continue
+            al = 0
+            for pid, voto, part, uf in self.votos.get(vid, []):
+                if voto in ("S", "N", "A", "O"):
+                    ok = 1 if voto == og else 0
+                    al += ok
+                    por_parl[pid][0] += ok
+                    por_parl[pid][1] += 1
+                    pa = por_parl_ano[pid][(v["data"] or "")[:4]]
+                    pa[0] += ok
+                    pa[1] += 1
+            v["alinhados"] = al
+            v["governo_venceu"] = (v.get("resultado") == "Aprovado") == (og == "S") if v.get("resultado") else None
+        for pid, (a, n) in por_parl.items():
+            if pid in self.parl:
+                self.parl[pid]["governismo"] = {"alinhados": a, "votos": n, "taxa": round(100 * a / n, 1) if n else None,
+                                                "por_ano": {ano: {"alinhados": x[0], "votos": x[1], "taxa": round(100 * x[0] / x[1], 1) if x[1] else None}
+                                                            for ano, x in sorted(por_parl_ano[pid].items())}}
+
+    def em_exercicio_em(self, pid, data):
+        p = self.parl.get(pid)
+        if not p or "exercicio" not in p:
+            return None
+        for ini, fim in p["exercicio"]:
+            if ini <= data and (fim is None or data < fim):
+                return True
+        return False
+
+
+def _voto(v):
+    v = (v or "").strip().lower()
+    if v in ("sim", "s"):
+        return "S"
+    if v in ("não", "nao", "n"):
+        return "N"
+    if v.startswith("absten"):
+        return "A"
+    if v.startswith("obstru"):
+        return "O"
+    if v.startswith("art. 17") or v.startswith("presidente"):
+        return "P"
+    return "X"  # ausência, licença, missão, não registrou voto etc.
+
+
+def _orient(o):
+    o = (o or "").strip().lower()
+    return {"sim": "S", "não": "N", "nao": "N", "liberado": "L", "obstrução": "O", "obstrucao": "O", "abstenção": "A"}.get(o, None if not o else o[:1].upper())

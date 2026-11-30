@@ -1,0 +1,76 @@
+# CONTEXTO.md — Painel de Governo
+
+Registro do que existe neste repositório, como rodar e o que está pendente. Atualize ao encerrar cada frente de trabalho, com nota datada. Em conflito, vale a nota mais recente.
+
+## Estado em 30/11/2026
+
+O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (PR #1). A produção está no ar desde 30/11 às 12h41 em `painel-governo.vercel.app` (projeto `painel-governo` na Vercel, equipe pessoal do André), com as quatro fontes. Esse endereço é aberto: a proteção da Vercel cobre os outros endereços, não este, e o login por e-mail ainda não foi ligado. Por decisão do André, fica aberto até o login existir, só com dado público e fora dos buscadores. A publicação da produção passa para a rotina do GitHub, que alcança a Câmara (falta o segredo `VERCEL_TOKEN`). As prévias dos pedidos de revisão continuam montadas pela Vercel.
+
+| Parte | Onde | Situação |
+|---|---|---|
+| Coleta | `coleta/` (um módulo por fonte: `camara`, `senado`, `congresso`, `tse`) | Do zero: cerca de 5 minutos aqui e 6 na Vercel (a Câmara limita requisições vindas da Vercel; a coleta espera e tenta de novo) |
+| Tratamento | `tratamento/modelo.py` | Tabelas mestras de parlamentares, partidos, órgãos, proposições, votações e votos |
+| Validação | `validacao/regras.py` | Regras por fonte e regras dos recortes; reprovação mantém o dado anterior |
+| Recortes | `recortes/gerar.py` | JSON por página e por entidade, mais o índice de busca |
+| Rotina | `pipeline.py` | Coleta, valida, refaz os recortes, grava histórico e saúde |
+| Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 14 páginas mais os 2 simuladores |
+| Simuladores | `ferramentas/montar.py` lê `importados/simuladores_governo_2027/coalizoes/` | `/coalizoes` e `/comissoes`, com os arquivos únicos para baixar |
+| Login | `api/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem |
+| Publicação da produção | `.github/workflows/rotina.yml` | O GitHub coleta, valida, monta e publica na Vercel às 6h15, a cada junção na `main` e à mão; precisa do segredo `VERCEL_TOKEN` |
+| Prévias | `vercel.json`, `scripts/build_vercel.sh` | A montagem da Vercel roda a rotina inteira nos ramos; a `main` não é montada pela Vercel |
+| Testes | `.github/workflows/testes.yml`, `testes/` | Rotina, queda simulada de fonte, navegador em 4 larguras |
+
+### Rotas
+
+`/` (Hoje), `/busca`, `/parlamentar?id=`, `/partido?sigla=`, `/proposicao?id=`, `/congresso/bancadas`, `/congresso/votacoes` (e `?id=` para uma votação), `/congresso/proposicoes`, `/congresso/pauta`, `/congresso/prazos`, `/coalizoes`, `/comissoes`, `/dados` (saúde dos dados), `/sobre` (fontes, método, glossário), `/login`.
+
+### Decisões tomadas nesta frente (provisórias, para o André confirmar)
+
+- **Publicação.** A produção é publicada pela rotina do GitHub com a linha de comando da Vercel (`vercel build` e `vercel deploy --prebuilt`), como recomendava o `docs/07`. Até 30/11 a própria montagem da Vercel rodava `pipeline.py`, mas a API da Câmara deixou de responder às máquinas da Vercel (26/11 e 30/11) enquanto respondia ao GitHub. As prévias seguem montadas pela Vercel. O dado não passa pelo git.
+- **Acesso.** Até o login por e-mail ser ligado, o endereço principal fica aberto (decisão do André em 30/11) e a faixa de modo de demonstração diz isso. As prévias pedem a conta da Vercel do projeto.
+- **Dado anterior.** Na produção, fica no cache do GitHub (`actions/cache`); nas prévias, no cache de montagem da Vercel (`node_modules/.cache/painel-dados`). Se uma fonte falha, vale o dado anterior e a falha aparece em `/dados`. Se não houver recortes válidos, a montagem falha e a publicação anterior continua no ar. Cada fonte tem até 10 minutos de coleta e a coleta inteira, 25 na Vercel (`PAINEL_PRAZO_FONTE`, `PAINEL_PRAZO_TOTAL`): um serviço que para de responder vira falha daquela fonte em vez de derrubar a montagem.
+- **Simuladores.** O pacote continua em `importados/` (fonte única). `ferramentas/montar.py` só troca o que vinha do Panorama: menu, login, folha base, ECharts local, nome no título e selo. O que falta para tirar o pacote de lá está em `ferramentas/LEIA-ME.md`.
+- **Governismo.** Votações nominais de plenário em que o líder do Governo orientou Sim ou Não. Taxa = votos iguais à orientação ÷ votos dados (Sim, Não, Abstenção, Obstrução). Votações secretas fora. Partido na data da votação. Texto completo em `/sobre`.
+
+## Como rodar
+
+```bash
+pip install -r requirements.txt        # só duckdb; o resto é biblioteca padrão
+python pipeline.py                     # coleta tudo, valida e gera dados/recortes (cerca de 5 min)
+python pipeline.py --so-recortes       # refaz só os recortes a partir de dados/base
+PAINEL_DERRUBAR=senado python pipeline.py --fontes senado   # simula a queda de uma fonte
+python scripts/montar_site.py          # monta publico/ (modo demonstração sem AUTH_JWT_SECRET)
+python scripts/servir.py 8000          # serve publico/ em http://localhost:8000 com URLs limpas
+node testes/navegador.js http://localhost:8000              # todas as rotas em 390, 768, 1.280 e 1.920 px
+python testes/conferir_numeros.py      # confere números com as páginas oficiais
+```
+
+O teste de navegador precisa do pacote `playwright` do Node (`npm install --no-save playwright@1.63.0`).
+
+## O que foi conferido em 26/11/2026
+
+- **Navegador.** 18 rotas, com e sem filtros, sem erro no console, sem rolagem horizontal e sem elemento fora da tela em 390, 768, 1.280 e 1.920 pixels (`testes/navegador.js`), localmente e na prévia da Vercel montada com a coleta completa (72 de 72).
+- **Números contra as páginas oficiais.** 62 números, nenhuma divergência (`testes/conferir_numeros.py`): bancadas da Câmara (página "Bancadas Atuais") e do Senado ("Senadores em exercício"), placar das cinco últimas votações nominais de cada Casa e prazo final das 21 MPs em tramitação (páginas do Congresso Nacional).
+- **Simuladores.** Reprodução do pacote: 41 arquivos idênticos e 8 iguais fora a data. Os testes originais do pacote passam nos arquivos únicos gerados pelo painel.
+- **Queda de fonte.** Com `PAINEL_DERRUBAR=senado`, o dado anterior vale, os recortes saem validados e o aviso de falha aparece em Hoje e em `/dados` nas 4 larguras (`testes/navegador.js --falha-esperada`, também nos testes do pedido de revisão).
+
+## Pendências
+
+**Do André (nada disso trava a prévia):**
+1. Ver a prévia funcionando e dizer o que muda.
+2. Login de verdade: criar e colar na Vercel `AUTH_JWT_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `ALLOWLIST_SHEET_ID`, `ALLOWLIST_SHEET_TAB`, `ACCESS_LOG_TAB`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_KEY`, `SITE_BASE_URL`. Pode reaproveitar a planilha de acesso do Panorama ou criar outra.
+3. Publicação da produção: criar um token na Vercel (Account Settings > Tokens, escopo da equipe `andreubritos-projects`) e colar o valor no segredo `VERCEL_TOKEN` do repositório no GitHub (Settings > Secrets and variables > Actions).
+4. Confirmar ou trocar as decisões provisórias acima.
+
+**Técnicas:**
+- Três dias seguidos de rotina (critério de aceite) só começam depois do segredo `VERCEL_TOKEN`.
+- Tirar o pacote dos simuladores de `importados/` (passos em `ferramentas/LEIA-ME.md`).
+- Redirecionar `/coalizoes` e `/comissoes` do Panorama, com aviso sobre cenários salvos no navegador.
+
+## Notas datadas
+
+- **30/11/2026.** PR #1 juntado. A primeira montagem de produção começou sem dado anterior e a API da Câmara não respondeu à Vercel; o Senado caiu junto porque lia os arquivos da Câmara. Correções: o Senado coleta sem a Câmara (mantém a ligação anterior) e um erro nos recortes vira recorte reprovado. Nos testes do GitHub do mesmo dia, as quatro fontes foram coletadas e validadas. A produção passa a ser publicada pela rotina do GitHub. A montagem do merge #3 alcançou a Câmara e pôs a produção no ar às 12h41; o endereço principal ficou aberto, e o André decidiu mantê-lo assim até o login.
+
+- **26/11/2026, fim da tarde.** A API da Câmara parou de responder às montagens da Vercel (conexão esgotada em todas as tentativas, cerca de 4,5 minutos cada). Sem prazo, a montagem passaria do limite e nada seria publicado. Entrou o prazo por fonte e por coleta, conferido aqui: com 75 s de prazo, a Câmara foi interrompida aos 80 s, valeu o dado anterior e as outras fontes seguiram. Na montagem seguinte da Vercel a Câmara voltou a responder; o Congresso falhou (o serviço de vetos do Senado corta a resposta compactada), valeu o dado anterior e a prévia saiu em 10 minutos. A coleta agora pede a resposta sem compactação quando ela vem cortada (conferido aqui: 3 de 3 completas).
+- **26/11/2026.** Protótipo construído e publicado em prévia protegida: coleta, validação, recortes, 14 páginas, simuladores migrados, login em modo de demonstração, montagem na Vercel e testes.
+- **25/11/2026.** Criação do repositório a partir do projeto "aglutinador_pesquisas - cópia 3". Registro da sessão em `docs/09_LOG_DA_SESSAO.md`.

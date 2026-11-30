@@ -1,0 +1,51 @@
+<!--{"titulo": "Fontes, método e glossário", "js": ["paginas/sobre.js"]}-->
+<div class="cab"><div><span class="sobretit">Sobre</span><h1>Fontes, método e glossário</h1><p class="cab__sub">De onde vem cada número, como ele é calculado e o que fica de fora.</p></div>
+  <div class="seg"><a href="#fontes">Fontes</a><a href="#metodo">Método</a><a href="#glossario">Glossário</a><a href="#acesso">Acesso</a></div></div>
+
+<section class="bloco" id="fontes"><div class="bloco__top"><h2>Fontes</h2></div>
+<p class="bloco__sub">Só dados públicos e oficiais. Cada serviço foi lido na documentação oficial e testado antes de entrar; a data do teste aparece ao lado.</p>
+<div id="listaFontes"><p class="carregando">Carregando…</p></div></section>
+
+<section class="bloco" id="metodo"><div class="bloco__top"><h2>Método</h2></div>
+<div class="colunas"><div>
+<h3>Atualização</h3>
+<p class="nota" style="color:var(--ink)">Uma rotina coleta as fontes, uma por vez, e valida cada uma antes de trocar o dado em uso: contagem de deputados (513) e senadores (81), identificadores únicos, nenhuma data futura, todo voto ligado a uma votação e nenhuma queda maior que 20% em relação à coleta anterior. Se uma fonte falha ou não passa, vale o último dado bom dela, e a falha aparece em <a href="/dados">Saúde dos dados</a>. Depois disso, os recortes do site passam por uma segunda validação (soma das bancadas, votos ligados a parlamentares, índice de busca).</p>
+<h3 style="margin-top:18px">Voto com o governo</h3>
+<p class="nota" style="color:var(--ink)" id="defGov">Votações nominais do Plenário em que a liderança do Governo orientou Sim ou Não. Taxa = votos iguais à orientação ÷ votos registrados (Sim, Não, Abstenção e Obstrução). Ausências e votações com orientação liberada ficam fora.</p>
+<p class="nota">Na Câmara, a orientação é a da bancada “Governo” nos arquivos de orientação de cada votação. No Senado, é a orientação “Governo” no serviço de orientação de bancada do Plenário. O partido considerado é o do parlamentar na data da votação. Votações secretas não entram.</p>
+</div><div>
+<h3>Ligação entre as Casas</h3>
+<p class="nota" style="color:var(--ink)">Cada proposição tem uma chave “tipo-número-ano” (PL-1087-2025). A situação no Senado de um projeto vindo da Câmara é procurada pelo mesmo tipo, número e ano, e só é aceita quando o Senado indica a Câmara como origem ou o papel de Casa revisora. Os casos duvidosos ficam listados na página de saúde.</p>
+<h3 style="margin-top:18px">Autoria do Executivo</h3>
+<p class="nota" style="color:var(--ink)">Na Câmara, autoria do tipo “Poder Executivo” nos arquivos oficiais de autores. No Senado e no Congresso, processos de autoria da Presidência da República. A carteira reúne PL, PLP, PEC, MPV e PLN apresentados desde 2023 ou ainda em tramitação.</p>
+<h3 style="margin-top:18px">Composição de 2027</h3>
+<p class="nota" style="color:var(--ink)">Resultado oficial do TSE de 2026, só como contexto de ficha e de bancada. Nenhuma pesquisa, projeção ou análise eleitoral entra neste painel.</p>
+<h3 style="margin-top:18px">O que não entra</h3>
+<p class="nota" style="color:var(--ink)">Posição do governo, prioridades, mapas de apoio e qualquer dado não público. Nenhum número é criado por inteligência artificial, e não há inteligência artificial dentro do site.</p>
+</div></div></section>
+
+<section class="bloco" id="glossario"><div class="bloco__top"><h2>Glossário</h2></div>
+<dl class="dados" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+<div><dt>PL</dt><dd>Projeto de lei ordinária.</dd></div>
+<div><dt>PLP</dt><dd>Projeto de lei complementar. Exige maioria absoluta (257 deputados, 41 senadores).</dd></div>
+<div><dt>PEC</dt><dd>Proposta de emenda à Constituição. Exige três quintos em dois turnos em cada Casa (308 deputados, 49 senadores).</dd></div>
+<div><dt>MPV</dt><dd>Medida provisória. Tem força de lei desde a edição e perde a eficácia se não for votada em 60 dias, prorrogáveis por mais 60, sem contar o recesso.</dd></div>
+<div><dt>PLV</dt><dd>Projeto de lei de conversão: o texto de uma MP alterado pelo Congresso.</dd></div>
+<div><dt>PLN</dt><dd>Projeto de lei do Congresso Nacional, como o orçamento e os créditos adicionais.</dd></div>
+<div><dt>PDL</dt><dd>Projeto de decreto legislativo, de competência exclusiva do Congresso.</dd></div>
+<div><dt>Veto</dt><dd>Recusa do Presidente a um projeto aprovado, total ou parcial. O Congresso tem 30 dias para deliberar; depois disso o veto tranca a pauta da sessão conjunta (sobrestamento).</dd></div>
+<div><dt>Sanção</dt><dd>Concordância do Presidente com o projeto aprovado. O prazo é de 15 dias úteis; sem manifestação, a sanção é tácita.</dd></div>
+<div><dt>Orientação de bancada</dt><dd>Indicação do líder sobre como a bancada deve votar: Sim, Não, Liberado, Obstrução ou Abstenção.</dd></div>
+<div><dt>Votação nominal</dt><dd>Votação em que o voto de cada parlamentar fica registrado no painel eletrônico.</dd></div>
+<div><dt>Bloco parlamentar</dt><dd>Aliança de partidos para fins regimentais, como a distribuição de cargos nas comissões.</dd></div>
+<div><dt>Federação</dt><dd>União de partidos que atuam como um só por pelo menos quatro anos.</dd></div>
+<div><dt>Terminativo</dt><dd>Decisão da comissão que dispensa o Plenário, salvo recurso.</dd></div>
+<div><dt>Regime de urgência</dt><dd>Tramitação com prazos reduzidos e prioridade na pauta.</dd></div>
+<div><dt>Legislatura</dt><dd>Período de quatro anos. A 57ª vai até 31/01/2027; a 58ª começa em 01/02/2027.</dd></div>
+<div><dt>Recesso</dt><dd>Período sem sessões ordinárias: de 18/07 a 31/07 e de 23/12 a 01/02.</dd></div>
+<div><dt>Em exercício</dt><dd>Parlamentar ocupando a cadeira na data, seja titular ou suplente.</dd></div>
+</dl></section>
+
+<section class="bloco" id="acesso"><div class="bloco__top"><h2>Acesso</h2></div>
+<p class="nota" style="color:var(--ink)">O painel é restrito às pessoas da lista de acesso, com login por link enviado ao e-mail. Enquanto o login não estiver ligado, o site roda em <b>modo de demonstração</b>: uma faixa no topo avisa, o endereço principal fica aberto (só com dado público e fora dos buscadores) e as prévias de teste pedem a conta da Vercel do projeto.</p>
+<p class="nota">Listas pessoais (“Acompanhar”) ficam guardadas só no seu navegador. Use exportar e importar, na página Hoje, para levá-las a outro aparelho.</p></section>

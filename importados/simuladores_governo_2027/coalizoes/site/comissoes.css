@@ -1,0 +1,66 @@
+/* Comissões e blocos — complementa coalizoes.css (modelo A · Dois plenários) */
+.cm-ctl{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center}
+.cm-ctl__g{display:flex;align-items:center;gap:11px;min-width:0;max-width:100%}
+.cm-desc{flex:1 1 340px;margin:0;font-size:13.5px;line-height:1.5;color:var(--sec);max-width:80ch}
+.cm-aviso{margin:18px var(--m) 0}
+.cm-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px}
+.cm-top__ctl{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;min-width:0;max-width:100%}
+.cm-par{display:inline-flex;align-items:center;gap:11px;min-width:0;max-width:100%;margin-right:14px}
+.cm-par:last-child{margin-right:0}
+.cm-frase{margin:24px 0 10px;font-size:clamp(26px,2.6vw,37px);line-height:1.12;font-weight:700;font-stretch:104%;letter-spacing:-.018em;text-wrap:balance}
+.cm-frase b{font-weight:800}
+.cm-frasesub{margin:0;font-size:15px;line-height:1.55;color:var(--sec);max-width:105ch}
+.cm-fig{margin:30px 0 0;max-width:1180px}
+.cm-fig__topo{position:relative;height:24px}
+.cm-maj{position:absolute;bottom:6px;transform:translateX(-50%);font-size:12.5px;font-weight:700;white-space:nowrap}
+.cm-bar{position:relative;display:flex;height:56px;gap:2px}
+.cm-seg{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;overflow:hidden;line-height:1.1}
+.cm-seg b{font-size:17px;font-weight:800}
+.cm-seg em{font-style:normal;font-size:11.5px;font-weight:600;white-space:nowrap}
+.cm-seg.is-peq em{display:none}
+.cm-seg.is-sel{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
+.cm-tick{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2.5px solid var(--ink);z-index:2}
+.cm-chave{position:relative;height:9px;min-width:40px;margin-top:10px;border:1.5px solid var(--ink);border-top:0}
+.cm-chave span{position:absolute;top:13px;left:0;font-size:12.5px;font-weight:700;white-space:nowrap}
+.cm-leg{margin:36px 0 0;font-size:14.5px;line-height:1.6;max-width:110ch}
+.cm-legs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--sec)}
+.cm-pt{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%}
+.cm-ok{color:var(--verde)}
+.cm-bad{color:var(--badc,#B3261E)}
+.cm-ed{margin:34px var(--m) 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cm-ed summary{cursor:pointer;font-size:15px;font-weight:800}
+.cm-ed .co-sub{margin-top:10px}
+.cm-ed__grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px 32px;margin:6px 0 8px}
+.cm-ed__it{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px}
+.cm-ed__it span{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-ed__it small{font-weight:600;color:var(--sec)}
+.cm-ed__it select{flex:0 0 150px;width:150px;height:34px;padding:0 8px;border:1.5px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600}
+.cm-corpo{padding:52px var(--m) 0}
+#cmPaneHist,#cmPaneReg{padding:38px var(--m) 0}
+.cm-vista{display:flex;gap:20px}
+.cm-tab th small{margin-left:2px;font-weight:600;color:var(--sec)}
+.cm-tab th.cm-b{font-weight:800;color:var(--ink)}
+.cm-tab td.cm-z{color:#aab2ad}
+.cm-tab td:first-child{white-space:nowrap}
+.cm-tab .cm-d{padding-left:18px;border-left:1px solid var(--line)}
+.cm-tab tr.cm-grp th{padding-bottom:3px;border-bottom:0;text-align:center}
+.cm-tab sup{font-weight:800}
+.cm-tab--u td:first-child .co-mini{display:none}
+.cm-tab--u th,.cm-tab--u td{padding-right:9px}
+#cmTab tbody tr{cursor:pointer}
+#cmTab tbody tr:hover td,#cmTab tbody tr.is-sel td{background:var(--tinta)}
+.cm-memb{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--sec)}
+.cm-tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:800}
+.cm-lista{margin:14px 0 0;padding-left:20px;max-width:100ch}
+.cm-lista li{margin:9px 0;font-size:15px;line-height:1.6}
+.cm-txt{margin:10px 0 16px;font-size:15px;line-height:1.6;max-width:90ch}
+.cm-irma{display:block;margin-top:4px;font-size:13.5px}
+.cm-irma a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  #cmTab td:first-child .co-mini{display:none}
+  .cm-frase{font-size:24px}
+  .cm-seg em{display:none}
+  .cm-ctl__g{flex-wrap:wrap}
+  .cm-par{margin-right:0}
+  .cm-ed__it select{flex-basis:132px;width:132px}
+}

@@ -1,0 +1,454 @@
+Abaixo está a lista de '''membros do gabinete do [[Governo Michel Temer]]'''.<ref name="Ministros">{{Citar web|url=https://especiais.g1.globo.com/politica/2016/ministros-temer/|título=Os Ministros de Temer|data=2016-05-12|acessodata=2016-05-17|publicado=G1}}</ref> A tabela inclui os ministros titulares e interinos, bem como cargos com status de ministro como o [[Lista de advogados-gerais da União do Brasil|Chefe]] da [[Advocacia-Geral da União|AGU]], o [[Lista de presidentes do Banco Central do Brasil|Presidente]] do [[Banco Central do Brasil|Banco Central]] .
+
+{| class="sortable" border="2" cellpadding="5" cellspacing="0" style="margin: 1em 1em 1em 0; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse;"
+|- style="background:#b0c4de; text-align:center;"
+!Ministério
+! colspan="2" |Titular
+!Partido
+!Inicio
+!Fim
+|-
+| rowspan="2" |'''[[Advocacia-Geral da União]]'''
+|[[Ficheiro:0,,19254896_303,00.jpg|100px]]
+|[[Fábio Medina Osório]]
+| -
+|12 de maio de 2016<ref name=":0">{{Citar web|ultimo=Matoso|primeiro=Filipe|ultimo2=Brasil|primeiro2=Gioconda|url=https://g1.globo.com/politica/processo-de-impeachment-de-dilma/noticia/2016/05/presidente-em-exercicio-michel-temer-anuncia-ministerio-do-novo-governo.html|titulo=Temer é notificado, assume a Presidência e anuncia ministros|data=2016-05-12|acessodata=2021-05-19|publicado=[[G1]]}}</ref>
+|9 de setembro de 2016
+|-
+|[[imagem:Grace_Mendonça_2016_posse_agu.jpg|100px]]
+|[[Grace Mendonça]]
+|[[Partido da Social Democracia Brasileira|PSDB]]
+|9 de setembro de 2016<ref>{{Citar web|url=https://agenciabrasil.ebc.com.br/politica/noticia/2016-09/temer-nomeia-grace-mendonca-para-advocacia-geral-da-uniao|titulo=Temer nomeia Grace Mendonça para a Advocacia-Geral da União|data=2016-09-09|acessodata=2021-05-19|website=Agência Brasil}}</ref>
+|1º de janeiro de 2019
+|-
+|[[Ministério da Agricultura, Pecuária e Abastecimento|'''Agricultura, Pecuária e Abastecimento''']]
+|[[Ficheiro:Blairo Maggi 2012.jpg|100px]]||[[Blairo Maggi]]
+|[[Progressistas|PP]]
+|[[12 de maio]] de [[2016]]<ref name=":0" />
+|[[1 de janeiro]] de [[2019]]
+|-
+|[[Banco Central do Brasil|'''Banco Central''']]
+|[[imagem:Ilan_Goldfajn.jpg|100px]]||[[Ilan Goldfajn]]
+| -
+|9 de junho de 2016<ref>{{Citar web|url=https://agenciabrasil.ebc.com.br/politica/noticia/2016-06/senado-aprova-indicacao-de-ilan-goldfajn-para-o-banco-central|titulo=Senado aprova indicação de Ilan Goldfajn para o Banco Central|data=2016-06-07|acessodata=2021-05-19|website=Agência Brasil}}</ref>
+|27 de fevereiro de 2019
+|-
+||[[Casa Civil (Brasil)|'''Casa Civil''']]
+|[[imagem:Ex_Ministro_e_Deputado_Federal_Eliseu_Padilha.jpg|100px]]||[[Eliseu Padilha]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|12 de maio de 2016<ref name=":0" />
+|1° de janeiro de 2019
+|-
+| rowspan="3" |[[Ministério das Cidades|'''Cidades''']]
+|[[imagem:Bruno Araújo.jpg|100px]]||[[Bruno Araújo]]
+|[[Partido da Social Democracia Brasileira|PSDB]]
+|12 de maio de 2016<ref name=":0" />
+|13 de novembro de 2017
+|-
+|
+|Marco Aurélio de Queiroz Campos
+<small>(Interino)</small>
+| -
+|13 de novembro de 2017
+|22 de novembro de 2017
+|-
+|[[imagem:Foto_oficial_de_Alexandre_Baldy_de_Sant%27anna_Braga,_secretário_de_Transportes_Metropolitanos_do_estado_de_São_Paulo.jpg|100px]]
+|[[Alexandre Baldy]]
+|[[Progressistas|PP]]
+|22 de novembro de 2017<ref>{{Citar periódico|url=https://g1.globo.com/politica/noticia/indicado-por-temer-para-as-cidades-foi-citado-em-relatorio-de-cpi-como-menino-de-ouro-de-carlinhos-cachoeira.ghtml|titulo=Indicado por Temer para as Cidades foi citado em relatório de CPI como 'menino de ouro' de Carlinhos Cachoeira|jornal=G1}}</ref>
+|31 de dezembro de 2018
+|-
+|[[Ministério da Ciência, Tecnologia, Inovações e Comunicações|'''Ciência, Tecnologia, Inovações e Comunicações''']]
+|[[imagem:Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações, Gilberto Kassab (cropped).jpg|100px]]||[[Gilberto Kassab]]
+|[[Partido Social Democrático (2011)|PSD]]
+|[[12 de maio]] de [[2016]]<ref name=":0" />
+|[[1 de janeiro]] de [[2019]]
+|-
+| rowspan="4" |[[Ministério da Cultura (Brasil)|'''Cultura''']]
+|[[imagem:Marcelo Calero (27285081785).jpg|100px]]||[[Marcelo Calero]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|[[24 de maio]] de [[2016]]<ref>{{Citar web|url=https://agenciabrasil.ebc.com.br/cultura/noticia/2016-05/temer-volta-atras-e-recria-ministerio-da-cultura|titulo=Após críticas, Temer decide recriar Ministério da Cultura|data=2016-05-21|acessodata=2021-05-19|website=Agência Brasil}}</ref>
+|[[18 de novembro]] de [[2016]]<ref name="demissao_geddel">{{citar web|url=https://g1.globo.com/politica/noticia/2016/11/geddel-pede-temer-demissao-da-secretaria-de-governo-diz-planalto.html|título=Geddel pede demissão após crise gerada com denúncia de ex-ministro|data=2016-11-25|publicado=[[G1]]|dataacesso=25 de novembro de 2016}}</ref>
+|-
+|[[imagem:Ministro da Cultura, Roberto Freire (30905950414).jpg|100px]]
+|[[Roberto Freire (político)|Roberto Freire]]
+|[[Cidadania (partido político)|PPS]]
+|23 de novembro de 2016
+|22 de maio de 2017<ref>{{citar web|url=https://noticias.uol.com.br/politica/ultimas-noticias/2017/05/18/roberto-freire-renuncia-e-e-1-baixa-no-ministerio-de-temer-apos-delacao-da-jbs.htm|título=Roberto Freire renuncia e é 1ª baixa no ministério de Temer após delação da JBS|acessodata=2017-05-18|publicado=Uol|autor=Leandro Prazeres}}</ref>
+|-
+|[[imagem:Sin foto.svg|100px]]
+|[[João Batista de Andrade]]
+|[[Cidadania (partido político)|PPS]]
+|22 de maio de 2017<ref>[https://www1.folha.uol.com.br/ilustrada/2017/05/1886918-joao-batista-de-andrade-assume-interinamente-ministerio-da-cultura.shtml João Batista de Andrade assume interinamente Ministério da Cultura]. www1.folha.uol. Acesso realizado em 25 de maio de 2017.</ref>
+|16 de junho de 2017
+|-
+|[[imagem:Foto oficial de Sêrgio Sá Leitão, secretário de Cultura e Economia Criativa do estado de São Paulo.jpg|100px]]
+|[[Sérgio Sá Leitão]]
+| -
+|25 de julho de 2017
+|31 de dezembro de 2018
+|-
+| rowspan="2" |[[Ministério dos Direitos Humanos|'''Direitos Humanos''']]
+<small>(Ministério criado em fevereiro 2017)</small>'''<ref>{{Citar periódico|titulo=Temer cria dois novos ministérios e nomeia Imbassahy para lugar de Geddel - Notícias - Política|jornal=Política|url=https://noticias.uol.com.br/politica/ultimas-noticias/2017/02/02/temer-cria-dois-novos-ministerios-e-nomeia-imbassahy.htm}}</ref>'''
+|[[imagem:Plenário_do_Senado_(27688510340).jpg|100px]]
+|[[Luislinda Valois]]
+|[[Partido da Social Democracia Brasileira|PSDB]]
+|3 de fevereiro de 2017
+|19 de fevereiro de 2018
+|-
+|[[imagem:Gustavo_do_Vale_Rocha.jpg|100px]]
+|[[Gustavo do Vale Rocha|Gustavo Rocha]]
+| -
+|20 de fevereiro de 2018<ref name="globo1">{{Citar periódico|url=https://g1.globo.com/politica/noticia/temer-empossa-novos-ministros-em-cerimonia-no-planalto.ghtml|titulo=Temer empossa novos ministros em cerimônia no Planalto|jornal=G1}}</ref>
+|31 de dezembro de 2018
+|-
+| rowspan="4" |[[Ministério da Transparência, Fiscalização e Controladoria-Geral da União|'''Fiscalização, Transparência e Controladoria-Geral da União''']]
+|[[imagem:Sin foto.svg|100px]]||[[Fabiano Silveira]]
+| -
+|12 de maio de 2016<ref name=":0" />
+|30 de maio de 2016
+|-
+|
+|[[Carlos Higino Ribeiro de Alencar]]
+<small>(interino)</small>
+| -
+|30 de maio de 2016
+|1º de junho de 2016
+|-
+|[[imagem:Torquato_Jardim.jpg|100px]]
+|[[Torquato Jardim]]
+
+| -
+|2 de junho de 2016
+|31 de maio de 2017
+|-
+|[[imagem:Wagner Rosário ministro.jpg|100px]]
+|[[Wagner de Campos Rosário]]
+
+| -
+|31 de maio de 2017
+|31 de dezembro de 2022
+|-
+| rowspan="2" |[[Ministério da Educação (Brasil)|'''Educação''']]
+|[[imagem:Mendonça Filho Dem.jpg|100px]]||[[José Mendonça Filho|Mendonça Filho]]
+|[[Democratas (Brasil)|DEM]]
+|[[12 de maio]] de [[2016]]<ref name=":0" />
+|[[6 de abril]] de [[2018]]
+|-
+|[[imagem:Foto oficial de Rossieli Soares, secretário de Educação do estado de São Paulo.jpg|100px]]
+|[[Rossieli Soares da Silva|Rossieli Soares]]
+| -
+|[[10 de abril]] de [[2018]]<ref name="mecnovo">{{Citar periódico|url=https://congressoemfoco.uol.com.br/noticias/secretario-de-educacao-basica-substitui-mendonca-filho-no-comando-do-mec/|titulo=Secretário de Educação Básica substitui Mendonça Filho no comando do MEC|jornal=Congresso em Foco}}</ref>
+|[[31 de dezembro]] de [[2018]]
+|-
+| rowspan="2" |[[Ministério da Defesa (Brasil)|'''Defesa''']]
+|[[imagem:Raul Jungmann posse Min Seg Pública.jpg|100px]]||[[Raul Jungmann]]
+|[[Cidadania (partido político)|PPS]]
+|12 de maio de 2016<ref name=":0" />
+|27 de fevereiro de 2018<ref name=":1">{{Citar periódico|url=https://www.bbc.com/portuguese/brasil-43235549|titulo=No lugar certo quando tudo dá errado: quem é Raul Jungmann, o homem de Temer para a segurança pública|acessodata=2021-05-19|jornal=[[BBC Brasil|BBC News Brasil]]}}</ref>
+|-
+|[[imagem:General_Joaquim_Silva_e_Luna.jpg|100px]]
+|[[Joaquim Silva e Luna]]
+<small>(interino até 13 de junho de 2018)</small><ref>{{Citar web|url=https://www.poder360.com.br/governo/temer-efetiva-general-joaquim-silva-e-luna-no-ministerio-da-defesa/|titulo=Temer efetiva general Joaquim Silva e Luna no Ministério da Defesa|data=2018-06-13|acessodata=2021-05-19|website=Poder360}}</ref>
+| -
+|26 de fevereiro de 2018'''<ref name=":7">{{Citar periódico|url=https://politica.estadao.com.br/blogs/coluna-do-estadao/jungmann-sera-o-novo-ministro-da-seguranca-publica/|titulo=Jungmann será o novo ministro da Segurança Pública; general Luna vai para Defesa|jornal=Coluna do Estadão}}</ref>'''
+|1 de janeiro de 2019
+|-
+| rowspan="2" |[[Ministério do Desenvolvimento Social|'''Desenvolvimento Social e Agrário''']]
+|[[imagem:Osmar Terra em 12 de maio de 2016 (cropped).jpg|100px]]||[[Osmar Terra]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|[[12 de maio]] de [[2016]]<ref name=":0" />
+|[[6 de abril]] de [[2018]]
+|-
+|[[Ficheiro:Alberto Beltrame fala imprensa sobre casos de microcefalia (24333423206).jpg|100px]]
+|[[Alberto Beltrame]]
+| -
+|6 de abril de 2018'''<ref name="globo1" />'''
+|[[1 de Janeiro]] de [[2019]]
+|-
+| rowspan="2" |[[Ministério da Indústria, Comércio Exterior e Serviços|'''Desenvolvimento, Indústria e Comércio''']]
+|[[imagem:Marcos_Antonio_Pereira_ministro_2.jpg|100px]]||[[Marcos Pereira (político)|Marcos Pereira]]
+|[[Republicanos (partido político)|PRB]]
+|[[12 de maio]] de [[2016]]<ref name=":0" />
+|[[3 de janeiro]] de [[2018]]
+|-
+|[[Ficheiro:Marcos Jorge - 03.jpg|100px]]
+|[[Marcos Jorge de Lima|Marcos Jorge]]
+|[[Republicanos (partido político)|PRB]]
+|4 de janeiro de 2018'''<ref name="globo1" />'''
+|1 de janeiro de 2019
+|-
+| rowspan="2" |[[Ministério do Esporte (Brasil)|'''Esporte''']]
+|[[imagem:Leonardo_Picciani_em_10_de_março_de_2016.jpg|100px]]||[[Leonardo Picciani]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|[[12 de maio]] de [[2016]]<ref name=":0" />
+|[[6 de abril]] de [[2018]]
+|-
+|[[imagem:Sin foto.svg|100px]]
+|[[Leandro Cruz Fróes da Silva]]
+| -
+|6 de abril de 2018'''<ref name="globo1" />'''
+|1 de janeiro de 2019
+|-
+| rowspan="2" |[[Ministério da Fazenda (Brasil)|'''Fazenda e Previdência Social''']]
+|[[imagem:Foto oficial de Henrique Meirelles, secretário de Fazenda, Planejamento e Gestão do estado de São Paulo.jpg|100px]]||[[Henrique Meirelles]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|[[12 de maio]] de [[2016]]<ref name=":0" />
+|[[6 de abril]] de [[2018]]
+|-
+|[[imagem:Sin foto.svg|100px]]
+|[[Eduardo Guardia]]
+| -
+|[[6 de abril]] de [[2018]]'''<ref>{{Citar periódico|url=https://agenciabrasil.ebc.com.br/politica/noticia/2018-04/meirelles-confirma-que-deixa-pasta-da-fazenda-secretario-executivo-assume|titulo=Meirelles confirma que deixa pasta da Fazenda; secretário executivo assume|acessodata=06/04/2018|jornal=EBC}}</ref>'''
+|[[1 de janeiro]] de [[2019]]
+|-
+| rowspan="2" |[[Ministério da Integração Nacional|'''Integração Nacional''']]
+|[[imagem:Helder_Barbalho_ministro.jpg|100px]]||[[Helder Barbalho]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|[[12 de maio]] de [[2016]]<ref name=":0" />
+|a [[6 de abril]] de [[2018]]
+|-
+|[[imagem:Sin foto.svg|100px]]
+|[[Pádua Andrade]]
+| -
+|10 de abril de 2018'''<ref name="globo1" />'''
+|1 de janeiro de 2019
+|-
+| rowspan="4" |[[Ministério da Justiça e Segurança Pública|'''Justiça''']]
+|[[imagem:Eliseu_Padilha_coordena_reunião_sobre_Olimpíada_Rio_2016_(28358923471).jpg|100px]]||[[Alexandre de Moraes]]
+<small>(nomeado para o [[Supremo Tribunal Federal|STF]])</small>
+|[[Partido da Social Democracia Brasileira|PSDB]]
+|12 de maio de 2016<ref name=":0" />
+|22 de fevereiro de 2017<ref>{{Citar periódico|url=https://www.bbc.com/portuguese/brasil-38884511|titulo=Quem é Alexandre de Moraes, o novo ministro do STF|acessodata=2021-05-19|jornal=BBC News Brasil}}</ref>
+|-
+|[[Ficheiro:2020-04-29 Solenidade de Posse do Ministro da Justiça e Segurança Pública e do Advogado-Geral da União 48 (cropped).jpg|100px]]
+|[[José Levi]]
+<small>(Interino)</small>
+| -
+|7 de fevereiro de 2017<ref>{{Citar web|url=https://oglobo.globo.com/brasil/jose-levi-do-amaral-discreto-interino-que-assumiu-ministerio-da-justica-20890524|titulo=José Levi do Amaral, o discreto interino que assumiu o Ministério da Justiça|data=2017-02-08|acessodata=2021-05-19|website=O Globo}}</ref>
+|7 de março de 2017
+|-
+|[[imagem:Osmar_Serralho_ministro_2017.jpg|100px]]
+|[[Osmar Serraglio]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|[[7 de março]] de [[2017]]
+|[[31 de maio]] de [[2017]]
+|-
+|[[imagem:Torquato_Jardim.jpg|100px]]
+|[[Torquato Jardim]]
+| -
+|31 de maio de 2017
+|1° de janeiro de 2019
+|-
+|[[Ministério do Meio Ambiente (Brasil)|'''Meio Ambiente''']]
+|[[imagem:Ministro do Meio Ambiente, Sarney Filho 2017.jpg|100px]]||[[Sarney Filho]]
+|[[Partido Verde (Brasil)|PV]]
+|12 de maio de 2016<ref name=":0" />
+|6 de abril de 2018
+|-
+|
+|
+|[[Edson Duarte]]
+|PV
+|7 de abril de 2018
+|31 de dezembro de 2019
+|-
+| rowspan="2" |[[Ministério de Minas e Energia|'''Minas e Energia''']]
+|[[imagem:Fernando_Coelho_Filho_1.jpg|100px]]||[[Fernando Bezerra Coelho Filho]]
+|[[Partido Socialista Brasileiro (1985)|PSB]]
+|[[12 de maio]] de [[2016]]<ref name=":0" />
+|[[6 de abril]] de [[2018]]
+|-
+|[[imagem:Moreira_Franco.png|100px]]
+|[[Moreira Franco]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|6 de abril de 2018<ref>{{Citar periódico|url=https://g1.globo.com/politica/noticia/planalto-confirma-moreira-franco-para-o-ministerio-de-minas-e-energia.ghtml|titulo=Planalto confirma Moreira Franco para o Ministério de Minas e Energia|acessodata=08/04/2018|jornal=G1}}</ref>
+|31 de dezembro de 2018
+|-
+| rowspan="3" |[[Ministério do Planejamento, Orçamento e Gestão|'''Planejamento, Orçamento e Gestão''']]
+|[[imagem:Foto_oficial_de_Romero_Jucá.jpg|100px]]||[[Romero Jucá]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|12 de maio de 2016<ref name=":0" />
+|23 de maio de 2016
+|-
+|[[imagem:Dyogo_Oliveira.jpg|100px]]
+|[[Dyogo Henrique de Oliveira|Dyogo Oliveira]]
+<small>(interino até 31 de março de 2016)</small>
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|23 de maio de 2016
+|7 de abril de 2018
+|-
+|[[Ficheiro:Congressos. Seminários. Palestras (28031356677).jpg|96x96px]]
+|[[Esteves Colnago]]
+| -
+|10 de abril de 2018<ref>{{Citar periódico|url=https://g1.globo.com/economia/blog/joao-borges/post/temer-secretario-executivo-do-planejamento-para-comandar-pasta.ghtml|titulo=Temer escolhe secretário-executivo do Planejamento para comandar pasta|acessodata=01/04/2018|jornal=G1}}</ref>
+|31 de dezembro de 2018
+|-
+| rowspan="3" |[[Ministério das Relações Exteriores (Brasil)|'''Relações Exteriores''']]
+|[[imagem:Senadores_da_56ª_Legislatura_(47017288721).jpg|100px]]||[[José Serra]]
+|[[Partido da Social Democracia Brasileira|PSDB]]
+|12 de maio de 2016<ref name=":0" />
+|22 de fevereiro de 2017<ref>{{Citar web|url=https://agenciabrasil.ebc.com.br/politica/noticia/2017-02/serra-pede-demissao-temer-por-problemas-de-saude|titulo=José Serra pede demissão do Itamaraty por problemas de saúde|data=2017-02-23|acessodata=2021-05-19|website=[[Agência Brasil]]}}</ref>
+|-
+|[[Ficheiro:Reunião da Comunidade dos Países de Língua Portuguesa 07 (cropped).jpg|100px]]
+|[[Marcos Bezerra Abbott Galvão|Marcos Galvão]]
+<small>(Interino)</small>
+| -
+|22 de fevereiro de 2017
+|7 de março de 2017
+|-
+|[[imagem:Foto_oficial_de_Aloysio_Nunes.jpg|100px]]
+|[[Aloysio Nunes]]
+|[[Partido da Social Democracia Brasileira|PSDB]]
+|[[7 de março]] de [[2017]]
+|[[1º de janeiro]] de [[2019]]
+|-
+| rowspan="2" |[[Ministério da Saúde (Brasil)|'''Saúde''']]
+|[[imagem:Ricardo_Barros_ministro.jpg|100px]]||[[Ricardo Barros]]
+|[[Progressistas|PP]]
+|12 de maio de 2016<ref name=":0" />
+|2 de abril de 2018
+|-
+|[[imagem:CMMC - Comissão Mista Permanente sobre Mudanças Climáticas (17590127446).jpg|100px]]
+|[[Gilberto Occhi]]
+|[[Progressistas|PP]]
+|2 de abril de 2018<ref name="saúde">{{citar web|url=https://g1.globo.com/politica/blog/gerson-camarotti/post/2018/03/28/gilberto-occhi-deixara-presidencia-da-caixa-para-assumir-ministerio-da-saude.ghtml|título=Gilberto Occhi deixará presidência da Caixa para assumir Ministério da Saúde|data=31/03/2018|acessodata=31/03/2018|obra=Blog do Camarotti|publicado=[[Globo.com]]|autor=Gerson Camarotti}}</ref>
+|1 de janeiro de 2019
+|-
+| rowspan="3" |[[Secretaria de Governo do Brasil|'''Secretaria de Governo''']]
+|[[imagem:Geddel_Vieira_Lima.jpg|100px]]||[[Geddel Vieira Lima]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|12 de maio de 2016<ref name=":0" />
+|25 de novembro de 2016<ref name="GVL">{{citar web|url=https://www1.folha.uol.com.br/poder/2016/11/1835508-geddel-decide-deixar-o-cargo-apos-agravamento-de-crise-politica.shtml|título=Geddel decide deixar o cargo após agravamento de crise política|data=25/11/2016|acessodata=25/11/2016|obra=''Poder - Folha de S.Paulo''|publicado=[[Folha de S.Paulo]]|autor=Leandro Colon, Valdo Cruz, Gustavo Uribe e Alan Marques|arquivourl=https://archive.is/HqDfQ|arquivodata=25/11/2016}}</ref><ref name="demissao_geddel" /> 
+|-
+|[[imagem:Antônio_Imbassahy_ministro_-_cortada.jpg|100px]]
+|[[Antônio Imbassahy]]
+|[[Partido da Social Democracia Brasileira|PSDB]]
+|3 de fevereiro de 2017
+|15 de dezembro de 2017<ref>{{Citar periódico|url=http://politica.estadao.com.br/noticias/geral,imbassahy-pede-demissao-do-cargo-de-ministro,70002113405|titulo=Imbassahy pede demissão do cargo de ministro - Política - Estadão|jornal=Estadão}}{{Ligação inativa}}</ref>
+|-
+|[[imagem:Carlos Marun em outubro de 2017 (cropped).jpg|100px]]
+|[[Carlos Marun]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|[[15 de dezembro]] de [[2017]]<ref>{{Citar periódico|url=https://noticias.uol.com.br/politica/ultimas-noticias/2017/12/12/como-carlos-marun-defensor-de-cunha-se-tornou-articulador-politico-de-temer.htm|titulo=Como Carlos Marun, defensor de Cunha, se tornou articulador político de Temer - Notícias - Política|jornal=Política}}</ref>
+|[[28 de dezembro]] de [[2018]]
+|-
+| rowspan="3" |[[Secretaria-Geral da Presidência da República|'''Secretaria-Geral''']]
+<small>(Ministério criado em fevereiro de 2017)</small>
+|[[imagem:Moreira Franco.png|100px]]
+|[[Moreira Franco]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|3 de fevereiro de 2017
+|6 de abril de 2018
+|-
+|[[imagem:Sin foto.svg|100px]]
+|[[Joaquim de Lima Oliveira|Joaquim Oliveira]]
+<small>(Interino)</small>
+| -
+|
+|
+|-
+|[[imagem:Ronaldo_Fonseca_2012.jpg|100px]]
+|[[Ronaldo Fonseca]]
+|[[Podemos (Brasil)|PODE]]
+|28 de maio de 2018
+|31 de dezembro de 2018
+|-
+|[[Gabinete de Segurança Institucional da Presidência da República|'''Gabinete de Segurança Institucional''']]
+|[[imagem:Sérgio_Westphalen_Etchegoyen.jpg|100px]]||[[Sérgio Etchegoyen]]
+| -
+|12 de maio de 2016<ref name=":0" />
+|31 de dezembro de 2018
+|-
+| rowspan="4" |[[Ministério do Trabalho e Previdência Social (Brasil)|'''Trabalho''']]
+|[[imagem:Ronaldo Nogueira ministro do Trabalho.jpg|100px]]||[[Ronaldo Nogueira]]
+|[[Partido Trabalhista Brasileiro (1981)|PTB]]
+|12 de maio de 2016<ref name=":0" />
+|27 de dezembro de 2017<ref name="autogenerated2">{{Citar periódico|url=https://noticias.uol.com.br/politica/ultimas-noticias/2017/12/27/ministro-do-trabalho-ronaldo-nogueira-pede-demissao.htm|titulo=Ministro do Trabalho, Ronaldo Nogueira pede demissão para se candidatar em 2018 - Notícias - Política|jornal=Política}}</ref>
+|-
+|[[imagem:Foto_de_Cristiane_Brasil.jpg|100px]]
+|[[Cristiane Brasil]]
+<small>(não assumiu por decisão judicial)</small><ref>{{Citar periódico|url=https://brasil.elpais.com/brasil/2018/01/30/politica/1517343526_093242.html|titulo=Cristiane Brasil, a quase ministra que virou fantasia de Carnaval|data=2018-01-31|jornal=EL PAÍS|ultimo=Martín|primeiro=María}}</ref><ref name="autogenerated2" />
+|[[Partido Trabalhista Brasileiro (1981)|PTB]]
+| -
+| -
+|-
+|[[imagem:Sin foto.svg|100px]]
+|[[Helton Yomura]]
+<small>(Interino até 10 de abril de 2018)</small>
+| -
+|01 de janeiro de 2018<ref>{{Citar periódico|url=https://g1.globo.com/economia/noticia/ministerio-publico-do-trabalho-questiona-governo-sobre-suspensao-de-operacao-contra-trabalho-escravo.ghtml|titulo=Ministério Público do Trabalho questiona governo sobre suspensão de operação contra trabalho escravo|jornal=G1}}</ref>
+|5 de julho de 2018<ref>{{Citar periódico|url=https://noticias.uol.com.br/politica/ultimas-noticias/2018/07/05/operacao-da-pf-contra-esquema-de-registro-sindicais-atinge-o-ministerio-do-trabalho.htm|titulo=Ministro do Trabalho é afastado em operação da PF por suspeita em fraude; deputado também é alvo - Notícias - Política|jornal=Política}}</ref>
+|-
+|[[Ficheiro:Caio Vieira de Mello (45619413352) (cropped).jpg|100px]]
+|[[Caio Luiz de Almeida Vieira de Mello|Caio Vieira de Mello]]
+| -
+|[[10 de julho]] de [[2018]]<ref>{{Citar periódico|url=https://g1.globo.com/politica/noticia/planalto-anuncia-caio-luiz-de-almeida-vieira-de-mello-como-novo-ministro-do-trabalho.ghtml|titulo=Planalto anuncia Caio Luiz de Almeida Vieira de Mello como ministro do Trabalho|jornal=G1}}</ref>
+|[[31 de dezembro]] de [[2018]]
+|-
+| rowspan="2" |[[Ministério dos Transportes (Brasil)|'''Transportes, Portos e Aviação Civil''']]
+|[[imagem:Maurício_Quintella_Lessa_(2017).jpg|100px]]||[[Maurício Quintella Lessa]]
+|[[Partido Liberal (2006)|PR]]
+|[[12 de maio]] de [[2016]]<ref name=":0" />
+|[[2 de abril]] de [[2018]]
+|-
+|[[imagem:Sin foto.svg|100px]]
+|[[Valter Casimiro Silveira]]
+| -
+|2 de abril de 2018<ref name="ministrosnovos">{{citar web|url=https://g1.globo.com/politica/noticia/temer-confirma-novos-ministros-dos-transportes-e-da-saude-e-marca-posse-para-segunda-feira.ghtml|título=Temer confirma novos ministros dos Transportes e da Saúde e marca posse para segunda-feira|data=2018-03-31|acessodata=2018-03-31|obra=G1|publicado=Globo.com}}</ref>
+|[[31 de dezembro]] de [[2018]]
+|-
+| rowspan="4" |[[Ministério do Turismo (Brasil)|'''Turismo''']]
+|[[imagem:Henrique_Eduardo_Alves.jpg|100px]]||[[Henrique Eduardo Alves]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|12 de maio de 2016<ref name=":0" />
+|16 de junho de 2016
+|-
+|
+|Alberto Alves
+<small>(Interino)</small>
+| -
+|17 de junho de 2016
+|5 de outubro de 2016
+|-
+|[[imagem:Deputado_Marx_Beltrão.jpg|100px]]
+|[[Marx Beltrão]]
+|[[Movimento Democrático Brasileiro (1980)|MDB]]
+|[[5 de outubro]] de [[2016]]<ref>{{citar web|url=https://radioagencianacional.ebc.com.br/geral/audio/2016-10/marx-beltrao-toma-posse-hoje-como-ministro-do-turismo|título=Marx Beltrão toma posse hoje como ministro do Turismo|data=2016-10-05|acessodata=2016-10-05|obra=Radio Agencia Nacional|publicado=EBC}}</ref>
+|[[6 de abril]] de [[2018]]
+|-
+|[[Ficheiro:Foto oficial de Vinicius Lummertez, secretário de Turismo do estado de São Paulo (cropped).jpg|100px]]
+|[[Vinicius Lummertz]]
+| -
+|10 de abril de 2018<ref>{{Citar periódico|url=https://politica.estadao.com.br/noticias/geral,presidente-da-embratur-sera-o-novo-ministro-do-turismo,70002256136|titulo=Presidente da Embratur será o novo ministro do Turismo|jornal=Estadão}}</ref>
+|31 de dezembro de 2018
+|-
+|[[Ministério da Segurança Pública (Brasil)|'''Segurança Pública''']]
+<small>(ministério criado em fevereiro de 2018)</small>
+|[[imagem:Raul Jungmann posse Min Seg Pública.jpg|100px]]
+|[[Raul Jungmann]]
+|[[Cidadania (partido político)|PPS]]
+|[[27 de fevereiro]] de [[2018]]<ref name=":1" />
+|[[1 de janeiro]] de [[2019]]
+|-
+|[[Gabinete de Transição Presidencial do Brasil|'''Extraordinário de Coordenação do Gabinete de Transição Governamental''']]
+<small>(Criado em novembro de 2018, para a transição de governo)</small>
+|[[imagem:Onyx_Lorenzoni.JPG|100px]]
+|[[Onyx Lorenzoni]]
+|[[Democratas (Brasil)|DEM]]
+|[[5 de novembro]] de [[2018]]<small>'''<ref>{{Citar web|ultimo=Brasil|primeiro=Agência|url=https://www.infomoney.com.br/mercados/politica/noticia/7749699/onyx-lorenzoni-e-oficialmente-ministro-extraordinario-em-transicao-para-governo-bolsonaro|titulo=Onyx Lorenzoni é, oficialmente, ministro extraordinário em transição para governo Bolsonaro|acessodata=2018-11-09|obra=www.infomoney.com.br}}</ref><ref>{{Citar periódico|url=https://g1.globo.com/politica/noticia/2018/11/05/onyx-lorenzoni-e-nomeado-ministro-extraordinario-de-bolsonaro.ghtml|titulo=Onyx Lorenzoni é nomeado ministro extraordinário de Bolsonaro|jornal=G1}}</ref>'''</small>
+|[[1 de janeiro|1° de janeiro]] de [[2019]]
+|}
+
+== Ver também ==
+*[[Lista de membros do gabinete de Dilma Rousseff]]
+*[[Lista de membros do gabinete de Jair Bolsonaro]]
+
+{{referências|col=2}}
+
+{{Gabinete de Michel Temer}}
+{{Governo Michel Temer}}
+{{Michel Temer}}
+{{Portal3|Brasil|Política}}
+[[Categoria:Ministros do Governo Michel Temer| ]]
+[[Categoria:Ministros do Brasil por período|Michel Temer]]
