@@ -4,7 +4,7 @@ Registro do que existe neste repositório, como rodar e o que está pendente. At
 
 ## Estado em 30/11/2026
 
-O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (PR #1 do repositório antigo, hoje `painel-governo-arquivo`). A produção está no ar desde 30/11 às 12h41 em `painel-governo.vercel.app` (projeto `painel-governo` na Vercel, equipe pessoal do André), com as quatro fontes. Esse endereço é aberto: a proteção da Vercel cobre os outros endereços, não este, e o login por e-mail ainda não foi ligado. Por decisão do André, fica aberto até o login existir, só com dado público e fora dos buscadores. A publicação da produção passa para a rotina do GitHub, que alcança a Câmara (falta o segredo `VERCEL_TOKEN`). As prévias dos pedidos de revisão continuam montadas pela Vercel.
+O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (PR #1 do repositório antigo, hoje `painel-governo-arquivo`). A produção está no ar desde 30/11 às 12h41 em `painel-governo.vercel.app` (projeto `painel-governo` na Vercel, equipe pessoal do André), com as quatro fontes. Esse endereço é aberto: a proteção da Vercel cobre os outros endereços, não este, e o login por e-mail ainda não foi ligado. Por decisão do André, fica aberto até o login existir, só com dado público e fora dos buscadores. Desde 30/11 às 14h58 (Brasília) a produção é publicada pela rotina do GitHub. As prévias dos pedidos de revisão continuam montadas pela Vercel.
 
 | Parte | Onde | Situação |
 |---|---|---|
@@ -16,7 +16,7 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 | Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 14 páginas mais os 2 simuladores |
 | Simuladores | `ferramentas/montar.py` lê `importados/simuladores_governo_2027/coalizoes/` | `/coalizoes` e `/comissoes`, com os arquivos únicos para baixar |
 | Login | `api/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem |
-| Publicação da produção | `.github/workflows/rotina.yml` | O GitHub coleta, valida, monta e publica na Vercel às 6h15, a cada junção na `main` e à mão; precisa do segredo `VERCEL_TOKEN` |
+| Publicação da produção | `.github/workflows/rotina.yml` | O GitHub coleta, valida, monta e publica na Vercel às 6h15, a cada junção na `main` e à mão; conferida em 30/11: rodada à mão, sem dado anterior, 4 fontes em cerca de 5 min (a Câmara respondeu com vários 429, recuperados nas novas tentativas) e envio de cerca de 75 MB em 6 min |
 | Prévias | `vercel.json`, `scripts/build_vercel.sh` | A montagem da Vercel roda a rotina inteira nos ramos; a `main` não é montada pela Vercel |
 | Testes | `.github/workflows/testes.yml`, `testes/` | Rotina, queda simulada de fonte, navegador em 4 larguras |
 
@@ -59,11 +59,11 @@ O teste de navegador precisa do pacote `playwright` do Node (`npm install --no-s
 **Do André (nada disso trava a prévia):**
 1. Ver a prévia funcionando e dizer o que muda.
 2. Login de verdade: criar e colar na Vercel `AUTH_JWT_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `ALLOWLIST_SHEET_ID`, `ALLOWLIST_SHEET_TAB`, `ACCESS_LOG_TAB`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_KEY`, `SITE_BASE_URL`. Pode reaproveitar a planilha de acesso do Panorama ou criar outra.
-3. Publicação da produção: criar um token na Vercel (Account Settings > Tokens, escopo da equipe `andreubritos-projects`) e colar o valor no segredo `VERCEL_TOKEN` do repositório no GitHub (Settings > Secrets and variables > Actions).
+3. Publicação da produção: token da Vercel no segredo `VERCEL_TOKEN` do repositório no GitHub. Feito em 30/11.
 4. Confirmar ou trocar as decisões provisórias acima.
 
 **Técnicas:**
-- Três dias seguidos de rotina (critério de aceite) só começam depois do segredo `VERCEL_TOKEN`.
+- Três dias seguidos de rotina (critério de aceite) começam em 01/12, com a rotina das 6h15.
 - Tirar o pacote dos simuladores de `importados/` (passos em `ferramentas/LEIA-ME.md`).
 - Redirecionar `/coalizoes` e `/comissoes` do Panorama, com aviso sobre cenários salvos no navegador.
 
