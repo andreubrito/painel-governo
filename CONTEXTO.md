@@ -4,7 +4,7 @@ Registro do que existe neste repositório, como rodar e o que está pendente. At
 
 ## Estado em 30/11/2026
 
-O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (PR #1). A produção está no ar desde 30/11 às 12h41 em `painel-governo.vercel.app` (projeto `painel-governo` na Vercel, equipe pessoal do André), com as quatro fontes. Esse endereço é aberto: a proteção da Vercel cobre os outros endereços, não este, e o login por e-mail ainda não foi ligado. Por decisão do André, fica aberto até o login existir, só com dado público e fora dos buscadores. A publicação da produção passa para a rotina do GitHub, que alcança a Câmara (falta o segredo `VERCEL_TOKEN`). As prévias dos pedidos de revisão continuam montadas pela Vercel.
+O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (PR #1 do repositório antigo, hoje `painel-governo-arquivo`). A produção está no ar desde 30/11 às 12h41 em `painel-governo.vercel.app` (projeto `painel-governo` na Vercel, equipe pessoal do André), com as quatro fontes. Esse endereço é aberto: a proteção da Vercel cobre os outros endereços, não este, e o login por e-mail ainda não foi ligado. Por decisão do André, fica aberto até o login existir, só com dado público e fora dos buscadores. Desde 30/11 às 14h58 (Brasília) a produção é publicada pela rotina do GitHub. As prévias dos pedidos de revisão continuam montadas pela Vercel.
 
 | Parte | Onde | Situação |
 |---|---|---|
@@ -16,7 +16,7 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 | Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 14 páginas mais os 2 simuladores |
 | Simuladores | `ferramentas/montar.py` lê `importados/simuladores_governo_2027/coalizoes/` | `/coalizoes` e `/comissoes`, com os arquivos únicos para baixar |
 | Login | `api/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem |
-| Publicação da produção | `.github/workflows/rotina.yml` | O GitHub coleta, valida, monta e publica na Vercel às 6h15, a cada junção na `main` e à mão; precisa do segredo `VERCEL_TOKEN` |
+| Publicação da produção | `.github/workflows/rotina.yml` | O GitHub coleta, valida, monta e publica na Vercel às 6h15, a cada junção na `main` e à mão; conferida em 30/11: rodada à mão, sem dado anterior, 4 fontes em cerca de 5 min (a Câmara respondeu com vários 429, recuperados nas novas tentativas) e envio de cerca de 75 MB em 6 min |
 | Prévias | `vercel.json`, `scripts/build_vercel.sh` | A montagem da Vercel roda a rotina inteira nos ramos; a `main` não é montada pela Vercel |
 | Testes | `.github/workflows/testes.yml`, `testes/` | Rotina, queda simulada de fonte, navegador em 4 larguras |
 
@@ -59,18 +59,19 @@ O teste de navegador precisa do pacote `playwright` do Node (`npm install --no-s
 **Do André (nada disso trava a prévia):**
 1. Ver a prévia funcionando e dizer o que muda.
 2. Login de verdade: criar e colar na Vercel `AUTH_JWT_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `ALLOWLIST_SHEET_ID`, `ALLOWLIST_SHEET_TAB`, `ACCESS_LOG_TAB`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_KEY`, `SITE_BASE_URL`. Pode reaproveitar a planilha de acesso do Panorama ou criar outra.
-3. Publicação da produção: criar um token na Vercel (Account Settings > Tokens, escopo da equipe `andreubritos-projects`) e colar o valor no segredo `VERCEL_TOKEN` do repositório no GitHub (Settings > Secrets and variables > Actions).
+3. Publicação da produção: token da Vercel no segredo `VERCEL_TOKEN` do repositório no GitHub. Feito em 30/11.
 4. Confirmar ou trocar as decisões provisórias acima.
 
 **Técnicas:**
-- Três dias seguidos de rotina (critério de aceite) só começam depois do segredo `VERCEL_TOKEN`.
+- Três dias seguidos de rotina (critério de aceite) começam em 01/12, com a rotina das 6h15.
 - Tirar o pacote dos simuladores de `importados/` (passos em `ferramentas/LEIA-ME.md`).
 - Redirecionar `/coalizoes` e `/comissoes` do Panorama, com aviso sobre cenários salvos no navegador.
 
 ## Notas datadas
 
+- **30/11/2026, troca de repositório.** Para ficar público e ter GitHub Actions sem custo, o repositório recomeçou com um único commit, cópia da `main` antiga (`e04f91c`, depois dos PRs #1 a #4), conferida arquivo por arquivo. O antigo virou `andreubrito/painel-governo-arquivo`, privado, e guarda o histórico e os PRs. Antes da cópia saíram do repositório e ficaram só nos Arquivos do projeto, em `pacote_transicao_2026-11-25/`: a avaliação da SRI (`docs/06` e o resumo em `anexos/`), o registro da sessão (`docs/09`) e o documento dos repositórios de prefeitos (`docs/05`). O projeto da Vercel é o mesmo, religado ao repositório novo. Ramos feitos sobre o histórico antigo não sobem aqui: recomece o ramo a partir desta `main` e aplique só os próprios commits.
 - **30/11/2026.** PR #1 juntado. A primeira montagem de produção começou sem dado anterior e a API da Câmara não respondeu à Vercel; o Senado caiu junto porque lia os arquivos da Câmara. Correções: o Senado coleta sem a Câmara (mantém a ligação anterior) e um erro nos recortes vira recorte reprovado. Nos testes do GitHub do mesmo dia, as quatro fontes foram coletadas e validadas. A produção passa a ser publicada pela rotina do GitHub. A montagem do merge #3 alcançou a Câmara e pôs a produção no ar às 12h41; o endereço principal ficou aberto, e o André decidiu mantê-lo assim até o login.
 
 - **26/11/2026, fim da tarde.** A API da Câmara parou de responder às montagens da Vercel (conexão esgotada em todas as tentativas, cerca de 4,5 minutos cada). Sem prazo, a montagem passaria do limite e nada seria publicado. Entrou o prazo por fonte e por coleta, conferido aqui: com 75 s de prazo, a Câmara foi interrompida aos 80 s, valeu o dado anterior e as outras fontes seguiram. Na montagem seguinte da Vercel a Câmara voltou a responder; o Congresso falhou (o serviço de vetos do Senado corta a resposta compactada), valeu o dado anterior e a prévia saiu em 10 minutos. A coleta agora pede a resposta sem compactação quando ela vem cortada (conferido aqui: 3 de 3 completas).
 - **26/11/2026.** Protótipo construído e publicado em prévia protegida: coleta, validação, recortes, 14 páginas, simuladores migrados, login em modo de demonstração, montagem na Vercel e testes.
-- **25/11/2026.** Criação do repositório a partir do projeto "aglutinador_pesquisas - cópia 3". Registro da sessão em `docs/09_LOG_DA_SESSAO.md`.
+- **25/11/2026.** Criação do repositório a partir do projeto "aglutinador_pesquisas - cópia 3". Registro da sessão em `docs/09_LOG_DA_SESSAO.md`, hoje só nos Arquivos do projeto.
