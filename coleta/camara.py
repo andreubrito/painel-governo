@@ -6,9 +6,13 @@ Grava em dados/base/camara/:
   votacoes.parquet, votos.parquet, orientacoes.parquet, votacoes_proposicoes.parquet
   proposicoes.parquet, autores.parquet
   eventos.json, tramitacoes.json, votacoes_recentes.json
+
+coletar() é a coleta completa (madrugada); coletar_rapida() refaz só o que muda durante o dia.
 """
 import datetime as dt
+import json
 import os
+import shutil
 import tempfile
 
 import duckdb
@@ -139,7 +143,14 @@ def coletar(destino, cfg, hoje=None, log=print):
     resumo["executivo"] = len(execs)
     log(f"  câmara: tramitação de {len(tram)} proposições do Executivo")
 
-    # 6. Eventos e pauta: da semana passada até três semanas à frente
+    # 6 e 7. Eventos e pauta; votações nominais dos últimos dias
+    _eventos_e_pauta(p, hoje, resumo, log)
+    _votacoes_recentes(p, hoje, resumo)
+    return resumo
+
+
+def _eventos_e_pauta(p, hoje, resumo, log):
+    """Eventos e pauta: da semana passada até três semanas à frente."""
     ini = hoje - dt.timedelta(days=hoje.weekday() + 7)
     fim = ini + dt.timedelta(days=34)
     eventos = _paginado(f"{API}/eventos?dataInicio={ini}&dataFim={fim}&ordem=ASC&ordenarPor=dataHoraInicio", 100)
@@ -150,7 +161,9 @@ def coletar(destino, cfg, hoje=None, log=print):
     resumo["eventos"] = len(eventos)
     log(f"  câmara: {len(eventos)} eventos de {ini} a {fim}, {len(delib)} com pauta")
 
-    # 7. Votações nominais dos últimos dias (os arquivos anuais saem uma vez por dia)
+
+def _votacoes_recentes(p, hoje, resumo):
+    """Votações nominais do Plenário nos últimos dias, pela API (os arquivos anuais saem uma vez por dia)."""
     rec = _paginado(f"{API}/votacoes?idOrgao=180&dataInicio={hoje - dt.timedelta(days=3)}&dataFim={hoje}&ordem=DESC&ordenarPor=dataHoraRegistro", 200)
     def det_vot(v):
         votos = json_de(f"{API}/votacoes/{v['id']}/votos")["dados"]
@@ -160,4 +173,35 @@ def coletar(destino, cfg, hoje=None, log=print):
         v.update({"votos": [], "orientacoes": []} if isinstance(r, Exception) else r)
     gravar_json(p("votacoes_recentes.json"), rec)
     resumo["votacoes_recentes"] = len(rec)
+
+
+def coletar_rapida(destino, cfg, base_anterior, resumo_anterior, hoje=None, log=print):
+    """Coleta rápida, para os horários do dia: parte do último dado completo e refaz só o que muda durante o dia.
+
+    Refaz agenda e pauta, votações nominais dos últimos dias e a tramitação das proposições do Executivo que
+    andaram ontem ou hoje. Deputados, partidos, comissões e arquivos anuais ficam como na coleta completa,
+    que roda de madrugada, depois que a Câmara refaz os arquivos (entre 1h e 4h10, medido em 30/11/2026).
+    """
+    hoje = hoje or dt.date.today()
+    shutil.copytree(base_anterior, destino, ignore=shutil.ignore_patterns("_coleta.json"))
+    p = lambda n: os.path.join(destino, n)
+    resumo = {k: v for k, v in (resumo_anterior or {}).items() if k != "avisos"} | {"avisos": []}
+    _eventos_e_pauta(p, hoje, resumo, log)
+    _votacoes_recentes(p, hoje, resumo)
+    # Tramitação: o serviço de proposições filtra pelo período de tramitação (dataInicio e dataFim)
+    with open(p("tramitacoes.json"), encoding="utf-8") as f:
+        tram = json.load(f)
+    andaram = _paginado(f"{API}/proposicoes?dataInicio={hoje - dt.timedelta(days=1)}&dataFim={hoje}&ordem=ASC&ordenarPor=id", 100)
+    alvo = sorted({str(x["id"]) for x in andaram} & set(tram))
+    falhas = 0
+    for i, r in em_paralelo(lambda i: json_de(f"{API}/proposicoes/{i}/tramitacoes")["dados"], alvo, 6):
+        if isinstance(r, Exception):
+            falhas += 1
+        else:
+            tram[i] = r
+    if falhas:
+        resumo["avisos"].append(f"tramitação não atualizada para {falhas} proposições do Executivo (vale a da coleta completa)")
+    gravar_json(p("tramitacoes.json"), tram)
+    resumo["tramitacoes_atualizadas"] = len(alvo) - falhas
+    log(f"  câmara (rápida): {resumo['votacoes_recentes']} votações recentes; tramitação refeita para {len(alvo) - falhas} proposições do Executivo")
     return resumo

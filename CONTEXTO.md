@@ -12,11 +12,11 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 | Tratamento | `tratamento/modelo.py` | Tabelas mestras de parlamentares, partidos, órgãos, proposições, votações e votos |
 | Validação | `validacao/regras.py` | Regras por fonte e regras dos recortes; reprovação mantém o dado anterior |
 | Recortes | `recortes/gerar.py` | JSON por página e por entidade, mais o índice de busca |
-| Rotina | `pipeline.py` | Coleta, valida, refaz os recortes, grava histórico e saúde |
+| Rotina | `pipeline.py` | Coleta, valida, refaz os recortes, grava histórico e saúde. Com `--rapida`, parte do último dado completo e refaz só agenda, pauta, votações recentes, tramitação do Executivo e prazos (cerca de 1 min 40 s e 90 consultas à Câmara, contra 5 min, 1.600 consultas e 573 MB de arquivos na completa) |
 | Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 14 páginas mais os 2 simuladores |
 | Simuladores | `ferramentas/montar.py` lê `importados/simuladores_governo_2027/coalizoes/` | `/coalizoes` e `/comissoes`, com os arquivos únicos para baixar |
 | Login | `api/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem |
-| Publicação da produção | `.github/workflows/rotina.yml` | O GitHub coleta, valida, monta e publica na Vercel às 6h15, a cada junção na `main` e à mão; conferida em 30/11: rodada à mão, sem dado anterior, 4 fontes em cerca de 5 min (a Câmara respondeu com vários 429, recuperados nas novas tentativas) e envio de cerca de 75 MB em 6 min |
+| Publicação da produção | `.github/workflows/rotina.yml` | O GitHub coleta, valida, monta e publica na Vercel: completa às 6h07 todo dia, a cada junção na `main` e à mão; rápida às 13h07 e às 23h07 de segunda a quinta (desde o PR #3). A publicação vai num pacote só (`--archive=tgz`, PR #2); conferida em 30/11: rodada à mão, sem dado anterior, 4 fontes em cerca de 5 min (a Câmara respondeu com vários 429, recuperados nas novas tentativas) e envio de cerca de 75 MB em 6 min |
 | Prévias | `vercel.json`, `scripts/build_vercel.sh` | A montagem da Vercel roda a rotina inteira nos ramos; a `main` não é montada pela Vercel |
 | Testes | `.github/workflows/testes.yml`, `testes/` | Rotina, queda simulada de fonte, navegador em 4 larguras |
 
@@ -30,6 +30,7 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 - **Acesso.** Até o login por e-mail ser ligado, o endereço principal fica aberto (decisão do André em 30/11) e a faixa de modo de demonstração diz isso. As prévias pedem a conta da Vercel do projeto.
 - **Dado anterior.** Na produção, fica no cache do GitHub (`actions/cache`); nas prévias, no cache de montagem da Vercel (`node_modules/.cache/painel-dados`). Se uma fonte falha, vale o dado anterior e a falha aparece em `/dados`. Se não houver recortes válidos, a montagem falha e a publicação anterior continua no ar. Cada fonte tem até 10 minutos de coleta e a coleta inteira, 25 na Vercel (`PAINEL_PRAZO_FONTE`, `PAINEL_PRAZO_TOTAL`): um serviço que para de responder vira falha daquela fonte em vez de derrubar a montagem.
 - **Simuladores.** O pacote continua em `importados/` (fonte única). `ferramentas/montar.py` só troca o que vinha do Panorama: menu, login, folha base, ECharts local, nome no título e selo. O que falta para tirar o pacote de lá está em `ferramentas/LEIA-ME.md`.
+- **Frequência (decisão do André em 30/11).** Três atualizações nos dias de sessão (segunda a quinta): completa às 6h07, rápidas às 13h07 e às 23h07; sexta e fim de semana, só a completa. Base da decisão, medida em 30/11: a Câmara refaz os arquivos anuais uma vez por noite (entre 1h e 4h10); 82% das votações nominais da Câmara em 2025 foram terça ou quarta, só um quarto antes das 18h e cerca de 90% até as 23h; no Senado, 96% até as 21h; comissões e Plenário do Senado publicam a pauta com dias de antecedência. A rápida não refaz deputados, senadores, partidos, comissões nem arquivos anuais. Cada bloco mostra a data da última coleta que o refez: agenda, pauta, votações, carteira do Executivo e prazos usam a da rápida; bancadas, comissões e fichas, a da completa.
 - **Governismo.** Votações nominais de plenário em que o líder do Governo orientou Sim ou Não. Taxa = votos iguais à orientação ÷ votos dados (Sim, Não, Abstenção, Obstrução). Votações secretas fora. Partido na data da votação. Texto completo em `/sobre`.
 
 ## Como rodar
@@ -37,6 +38,7 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 ```bash
 pip install -r requirements.txt        # só duckdb; o resto é biblioteca padrão
 python pipeline.py                     # coleta tudo, valida e gera dados/recortes (cerca de 5 min)
+python pipeline.py --rapida            # rotina rápida dos horários do dia (precisa de uma completa antes)
 python pipeline.py --so-recortes       # refaz só os recortes a partir de dados/base
 PAINEL_DERRUBAR=senado python pipeline.py --fontes senado   # simula a queda de uma fonte
 python scripts/montar_site.py          # monta publico/ (modo demonstração sem AUTH_JWT_SECRET)
@@ -63,12 +65,15 @@ O teste de navegador precisa do pacote `playwright` do Node (`npm install --no-s
 4. Confirmar ou trocar as decisões provisórias acima.
 
 **Técnicas:**
-- Três dias seguidos de rotina (critério de aceite) começam em 01/12, com a rotina das 6h15.
+- Três dias seguidos de rotina (critério de aceite) começam em 01/12, com a rotina das 6h15 (6h07 depois do PR #3).
+- O arquivo de proposições da Câmara de 2026 traz um registro de teste com a mesma chave de um projeto do Executivo ("PL 1/2026", id 2652463, ementa "Teste de Comissão"). Qual dos dois fica no painel varia de uma execução para outra, e a carteira do Executivo oscila entre 512 e 513 itens. Falta escolher a regra (descartar o registro de teste ou preferir o mais antigo).
+- Em repositório público, o GitHub desliga as rotinas agendadas depois de 60 dias sem atividade no repositório. No recesso, fazer ao menos um commit antes de 60 dias.
 - Tirar o pacote dos simuladores de `importados/` (passos em `ferramentas/LEIA-ME.md`).
 - Redirecionar `/coalizoes` e `/comissoes` do Panorama, com aviso sobre cenários salvos no navegador.
 
 ## Notas datadas
 
+- **30/11/2026, frequência.** Medição de quando os dados mudam nas APIs (thread "Avaliar mais de uma atualização por dia") e rotina rápida. Conferido aqui: rápida em 1 min 37 s (87 consultas à Câmara, 282 ao Senado, a maior parte do Congresso, que sai inteiro), datas por bloco na Hoje e na Saúde dos dados, 18 rotas sem erro e sem rolagem horizontal em 390, 768, 1.280 e 1.920 px depois da rápida, queda simulada do Senado numa rápida (vale o dado anterior, com a data da última rápida). A situação na Câmara das proposições com tramitação mais nova que o arquivo anual passa a ser a do último andamento (`tratamento/modelo.py`).
 - **30/11/2026, limite de envio da Vercel.** A segunda publicação do dia pela rotina (junção do PR #1, 15h05 de Brasília) falhou no envio: "Too many requests - try again in 1 day", código `api-upload-free`. O plano Hobby aceita 5.000 envios de arquivo a cada 24 horas (página de limites da Vercel) e cada publicação manda cerca de 3 mil arquivos, todos novos a cada rotina porque os recortes levam a data da coleta. A produção ficou com a publicação das 14h58. A rotina passa a enviar um pacote só (`vercel deploy --prebuilt --archive=tgz`, opção indicada pela própria Vercel para esse caso).
 - **30/11/2026, troca de repositório.** Para ficar público e ter GitHub Actions sem custo, o repositório recomeçou com um único commit, cópia da `main` antiga (`e04f91c`, depois dos PRs #1 a #4), conferida arquivo por arquivo. O antigo virou `andreubrito/painel-governo-arquivo`, privado, e guarda o histórico e os PRs. Antes da cópia saíram do repositório e ficaram só nos Arquivos do projeto, em `pacote_transicao_2026-11-25/`: a avaliação da SRI (`docs/06` e o resumo em `anexos/`), o registro da sessão (`docs/09`) e o documento dos repositórios de prefeitos (`docs/05`). O projeto da Vercel é o mesmo, religado ao repositório novo. Ramos feitos sobre o histórico antigo não sobem aqui: recomece o ramo a partir desta `main` e aplique só os próprios commits.
 - **30/11/2026.** PR #1 juntado. A primeira montagem de produção começou sem dado anterior e a API da Câmara não respondeu à Vercel; o Senado caiu junto porque lia os arquivos da Câmara. Correções: o Senado coleta sem a Câmara (mantém a ligação anterior) e um erro nos recortes vira recorte reprovado. Nos testes do GitHub do mesmo dia, as quatro fontes foram coletadas e validadas. A produção passa a ser publicada pela rotina do GitHub. A montagem do merge #3 alcançou a Câmara e pôs a produção no ar às 12h41; o endereço principal ficou aberto, e o André decidiu mantê-lo assim até o login.

@@ -1,4 +1,4 @@
-# Testes de cada pedido de revisão: roda a rotina inteira, monta o site e confere todas as rotas no navegador
+# Testes de cada pedido de revisão: roda a rotina inteira e depois a rápida, monta o site e confere todas as rotas no navegador
 # (sem erro no console e sem rolagem horizontal em 390, 768, 1.280 e 1.920 pixels). Depois simula a queda do
 # Senado e confere que o dado anterior vale e que a falha aparece em Hoje e na Saúde dos dados.
 name: testes
@@ -33,6 +33,23 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Rotina (coleta, validação, recortes)
         run: python pipeline.py
+      - name: Rotina rápida sobre o dado da completa (horários de 13h07 e 23h07)
+        run: |
+          python pipeline.py --rapida
+          python - <<'PY'
+          import json
+          s = json.load(open("dados/recortes/saude.json", encoding="utf-8"))
+          assert s["execucao"]["modo"] == "rapida", s["execucao"].get("modo")
+          for f in ("camara", "senado", "congresso"):
+              r = s["execucao"]["fontes"][f]
+              print(f, r.get("modo"), r.get("ok"), r.get("mensagem"))
+              assert r["ok"], f"{f}: {r.get('mensagem')}"
+          for f in ("camara", "senado"):
+              assert s["fontes"][f]["modo"] == "rapida" and s["fontes"][f]["rapida_em"], f"{f} não passou pela coleta rápida"
+              assert s["fontes"][f]["rapida_em"] > s["fontes"][f]["ultimo_sucesso"], f"{f}: data da rápida não é mais nova que a da completa"
+          assert "tse" not in s["execucao"]["fontes"], "a rotina rápida não coleta o TSE"
+          assert s["execucao"]["recortes"]["ok"], "recortes reprovados depois da rotina rápida"
+          PY
       - name: Montagem do site
         run: python scripts/montar_site.py
       - name: Navegador

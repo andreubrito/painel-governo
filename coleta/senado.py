@@ -5,6 +5,8 @@ Grava em dados/base/senado/:
   blocos.json, liderancas.json, comissoes.json
   votacoes.json (votos nominais por ano), orientacoes.json
   agenda_plenario.json, agenda_comissoes.json, processos_pl.json
+
+coletar() é a coleta completa (madrugada); coletar_rapida() refaz só o que muda durante o dia.
 """
 import datetime as dt
 import json
@@ -89,7 +91,14 @@ def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_anterior=
     resumo.update(votacoes=len(votacoes), orientacoes=len(orient))
     log(f"  senado: {len(votacoes)} votações nominais e {len(orient)} com orientação ({anos[0]}–{anos[-1]})")
 
-    # 4. Agenda: Plenário (mês atual e seguinte) e comissões (janela de 30 dias)
+    # 4 e 5. Agenda; situação no Senado das proposições da Câmara
+    _agenda(p, hoje, log)
+    _processos_camara(p, resumo, log, base_camara, base_anterior)
+    return resumo
+
+
+def _agenda(p, hoje, log):
+    """Agenda: Plenário (mês atual e seguinte) e comissões (janela de 30 dias)."""
     ini = hoje - dt.timedelta(days=hoje.weekday() + 7)
     prox_mes = (hoje.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
     sessoes = []
@@ -104,8 +113,12 @@ def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_anterior=
     gravar_json(p("agenda_comissoes.json"), com)
     log(f"  senado: agenda com {len(sessoes)} sessões de Plenário")
 
-    # 5. Situação no Senado das proposições da Câmara já remetidas (mesmo tipo, número e ano desde 2019).
-    # Depende do dado da Câmara: sem ele, o Senado segue e mantém a ligação da coleta anterior, se houver.
+
+def _processos_camara(p, resumo, log, base_camara, base_anterior):
+    """Situação no Senado das proposições da Câmara já remetidas (mesmo tipo, número e ano desde 2019).
+
+    Depende do dado da Câmara: sem ele, o Senado segue e mantém a ligação da coleta anterior, se houver.
+    """
     pq = os.path.join(base_camara or "", "proposicoes.parquet")
     aut = os.path.join(base_camara or "", "autores.parquet")
     if base_camara and not (os.path.exists(pq) and os.path.exists(aut)):
@@ -130,4 +143,31 @@ def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_anterior=
                 proc[f"{t}-{n}-{a}"] = r
         gravar_json(p("processos_pl.json"), proc)
         resumo["processos_ligados"] = len(proc)
+
+
+def coletar_rapida(destino, cfg, base_anterior, resumo_anterior, hoje=None, log=print, base_camara=None):
+    """Coleta rápida, para os horários do dia: parte do último dado completo e refaz só o que muda durante o dia.
+
+    Refaz as votações nominais e as orientações dos últimos sete dias, a agenda do Plenário e das comissões e a
+    situação no Senado das proposições do Executivo vindas da Câmara. Senadores, blocos, lideranças e comissões
+    ficam como na coleta completa da madrugada.
+    """
+    hoje = hoje or dt.date.today()
+    shutil.copytree(base_anterior, destino, ignore=shutil.ignore_patterns("_coleta.json"))
+    p = lambda n: os.path.join(destino, n)
+    resumo = {k: v for k, v in (resumo_anterior or {}).items() if k != "avisos"} | {"avisos": []}
+    # Votações dos últimos 7 dias (o serviço aceita no máximo um ano por consulta; a janela não cruza o ano)
+    ini = max(hoje - dt.timedelta(days=7), dt.date(hoje.year, 1, 1))
+    novas = json_de(f"{API}/votacao?dataInicio={ini}&dataFim={hoje}", tempo=180)
+    orient = json_de(f"{API}/plenario/votacao/orientacaoBancada/{ini:%Y%m%d}/{hoje:%Y%m%d}", tempo=180).get("votacoes", [])
+    with open(p("votacoes.json"), encoding="utf-8") as f:
+        votacoes = [v for v in json.load(f) if (v.get("dataSessao") or "")[:10] < ini.isoformat()] + novas
+    with open(p("orientacoes.json"), encoding="utf-8") as f:
+        orientacoes = [o for o in json.load(f) if (o.get("dataInicioVotacao") or "")[:10] < ini.isoformat()] + orient
+    gravar_json(p("votacoes.json"), votacoes)
+    gravar_json(p("orientacoes.json"), orientacoes)
+    resumo.update(votacoes=len(votacoes), orientacoes=len(orientacoes))
+    log(f"  senado (rápida): {len(novas)} votações nominais desde {ini}")
+    _agenda(p, hoje, log)
+    _processos_camara(p, resumo, log, base_camara, base_anterior)
     return resumo

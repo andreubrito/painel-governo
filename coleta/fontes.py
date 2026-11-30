@@ -27,6 +27,7 @@ FONTES = {
             ("Comissões permanentes e membros", "/api/v2/orgaos?codTipoOrgao=2, /api/v2/orgaos/{id}/membros", TESTADO_EM),
             ("Eventos e pauta", "/api/v2/eventos, /api/v2/eventos/{id}/pauta", TESTADO_EM),
             ("Tramitação", "/api/v2/proposicoes/{id}/tramitacoes", TESTADO_EM),
+            ("Proposições com tramitação no período (rotina rápida)", "/api/v2/proposicoes?dataInicio=&dataFim=", "2026-11-30"),
             ("Votações do dia", "/api/v2/votacoes, /api/v2/votacoes/{id}/votos, /orientacoes", TESTADO_EM),
             ("Arquivos anuais", "/arquivos/{votacoes,votacoesVotos,votacoesOrientacoes,votacoesProposicoes,proposicoes,proposicoesAutores}/csv/{conjunto}-{ano}.csv", TESTADO_EM),
             ("Cadastro de deputados", "/arquivos/deputados/csv/deputados.csv", TESTADO_EM),
