@@ -80,4 +80,7 @@ jobs:
           npm install --global --no-audit --no-fund vercel@66.6.0
           vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
           PAINEL_DADOS_PRONTOS=1 vercel build --prod --token="$VERCEL_TOKEN"
-          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+          # Um pacote só: o plano Hobby aceita 5.000 envios de arquivo por dia e cada publicação tem cerca de 3 mil arquivos,
+          # todos novos a cada rotina (os recortes levam a data da coleta). Sem o pacote, a segunda publicação do dia
+          # é recusada (30/11/2026: "Too many requests - try again in 1 day", código api-upload-free).
+          vercel deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN"
