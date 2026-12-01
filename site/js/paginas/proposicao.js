@@ -43,8 +43,8 @@
       vazio: 'Nenhuma votação nominal em Plenário desta proposição desde 2023.',
       colunas: [
         { id: 'data', rot: 'Data', cls: 'nw', html: v => `${data(v.data)} ${tagCasa(v.casa)}`, ordem: 'desc' },
-        { id: 'desc', rot: 'Votação', cls: 'larga', html: v => lVot(v.id, v.desc || 'Votação') },
-        { id: 'res', rot: 'Resultado', v: v => v.res || null },
+        { id: 'desc', rot: 'Votação', cls: 'larga', bloco: 'tit', html: v => lVot(v.id, v.desc || 'Votação') },
+        { id: 'res', rot: 'Resultado', bloco: 'dest', v: v => v.res || null },
         { id: 'placar', rot: 'Sim · Não', cls: 'n', v: v => v.s, html: v => `${num(v.s)} · ${num(v.n)}` },
         { id: 'og', rot: 'Governo orientou', v: v => VOTOS[v.og] || 'Sem orientação' },
       ],

@@ -22,7 +22,10 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 img{max-width:100%}
 .vis-oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.num,.tab td.n,.tab th.n{font-variant-numeric:tabular-nums}
+.pular{position:absolute;left:8px;top:-60px;z-index:60;padding:10px 14px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.pular:focus{top:8px;outline:2px solid #fff;outline-offset:-4px}
+main:focus{outline:0}
+.num,.tab td.n,.tab th.n,.blk__meta,.blk__l1{font-variant-numeric:tabular-nums}
 
 /* ---------- faixa de demonstração ---------- */
 .demo{background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:7px var(--m);text-align:center}
@@ -104,8 +107,8 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .item__quando{font-size:12.5px;color:var(--sec);font-variant-numeric:tabular-nums;white-space:nowrap}
 .item__o{min-width:0}
 .item__tit{font-weight:700;font-size:14.5px}
-.item__tit a{text-decoration:none}
-.item__tit a:hover{text-decoration:underline}
+.item__tit a,.tab a,.blocos a{text-decoration-color:var(--ter)}
+.item__tit a:hover,.tab a:hover,.blocos a:hover{text-decoration-color:currentColor}
 .item__txt{margin:2px 0 0;font-size:13.5px;color:var(--sec);overflow-wrap:anywhere}
 .item__lado{font-size:13px;text-align:right;white-space:nowrap}
 .item--sem-quando{grid-template-columns:minmax(0,1fr) auto}
@@ -136,23 +139,50 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 /* ---------- tabelas ---------- */
 .tab-caixa{position:relative}
 .tab-barra{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:0 0 8px}
-.tab-rol{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-.tab{width:100%;border-collapse:collapse;font-size:13.5px}
-.tab th{position:sticky;top:0;background:#fff;z-index:1;text-align:left;font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;color:var(--sec);padding:8px 10px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap;vertical-align:bottom}
+/* A tabela não tem rolagem lateral: a que não cabe vira lista de blocos (painel.js). Sem caixa de rolagem em volta,
+   o cabeçalho de colunas fica preso ao alto da janela enquanto a tabela passa. */
+.tab-rol{max-width:100%}
+.tab{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.tab th{position:sticky;top:var(--topo-fixo,0px);background:#fff;z-index:2;text-align:left;font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;color:var(--sec);padding:8px 10px 7px;border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+.tab th.nw{white-space:nowrap}
 .tab th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
 .tab th button:focus-visible{outline:2px solid var(--ink)}
 .tab th[aria-sort="ascending"] button::after{content:"▲";font-size:8px}
 .tab th[aria-sort="descending"] button::after{content:"▼";font-size:8px}
 .tab td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .tab td:first-child,.tab th:first-child{padding-left:0}
-.tab td.n,.tab th.n{text-align:right;white-space:nowrap}
+.tab td.n,.tab th.n{text-align:right}
+.tab td.n{white-space:nowrap}
 .tab td.nw{white-space:nowrap}
 .tab td.larga{min-width:260px}
 .tab tr:hover td{background:var(--tinta)}
-.tab a{text-decoration:none;font-weight:600}
-.tab a:hover{text-decoration:underline}
 .tab small{color:var(--sec);font-size:12px}
 .tab-mais{margin-top:10px}
+
+/* a mesma tabela em lista de blocos, quando não cabe na largura */
+.tab-ordem{display:flex;align-items:center;gap:8px;flex:1 1 100%;min-width:0;font-size:13px;color:var(--sec)}
+.tab-ordem label{display:flex;align-items:center;gap:8px;min-width:0;flex:0 1 auto}
+.tab-ordem label > span{white-space:nowrap}
+.tab-ordem .sel{height:36px;font-size:13.5px;min-width:0;flex:0 1 auto;color:var(--ink)}
+.tab-ordem .bt{flex:none;color:var(--ink)}
+.tab-ordem .bt:disabled{color:var(--ter);cursor:default;background:#fff}
+.blocos{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.blk{padding:11px 0 12px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.blk__l1{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;font-size:13px;color:var(--sec)}
+.blk__l1 > :first-child{min-width:0}
+.blk__dest{flex:none;max-width:62%;color:var(--ink);font-size:14px;font-weight:800;text-align:right;overflow-wrap:normal}
+.blk__dest b{font-weight:inherit}
+.blk__tit{font-size:15.5px;line-height:1.3;font-weight:700;color:var(--ink)}
+div.blk__tit{margin-top:2px}
+.blk__tit small{font-weight:400}
+.blk__txt{margin-top:3px;font-size:14px}
+.blk__txt--sec{color:var(--sec)}
+.blk__meta{margin-top:5px;font-size:13.5px}
+.blk__l1 > span:not(.blk__tit) a{color:var(--ink);font-size:14px;font-weight:600}
+.blk__par{display:inline-block;max-width:100%}
+.blk__par > span:first-child{color:var(--sec)}
+.blk__par:not(:last-child)::after{content:" ·";color:var(--sec)}
+.blk small{color:var(--sec);font-size:12.5px}
 
 /* ---------- barras simples (HTML) ---------- */
 .barra{position:relative;height:10px;background:var(--track)}
@@ -180,6 +210,7 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .dados dt{font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.07em;text-transform:uppercase;color:var(--sec)}
 .dados dd{margin:3px 0 0;font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
 .colunas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}
+.colunas--tab{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}  /* tabela de muitas colunas ao lado de um gráfico */
 .grafico{width:100%;height:320px}
 .grafico--baixo{height:220px}
 .grafico--alto{height:520px}
@@ -219,7 +250,7 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .msg--ok{border-color:var(--ok)}
 
 /* impressão */
-@media print{.nav,.topo__busca,.menu-bt,.tab-barra .bt,.demo,.acomp{display:none!important}.pg{padding:0}}
+@media print{.nav,.topo__busca,.menu-bt,.tab-barra .bt,.tab-ordem,.demo,.acomp,.pular{display:none!important}.pg{padding:0}.tab th{position:static}}
 
 /* ---------- telas menores ---------- */
 @media (max-width:1100px){

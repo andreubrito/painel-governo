@@ -38,7 +38,7 @@
     P.tabela('#tMov', {
       linhas: f.movimentos, nomeCsv: `movimentos_${f.sigla}`, ordenar: 'data', dir: 'desc', limite: 12,
       vazio: 'Nenhuma troca de partido registrada nesta legislatura.',
-      colunas: [{ id: 'data', rot: 'Data', cls: 'nw', html: m => data(m.data), ordem: 'desc' }, { id: 'nome', rot: 'Parlamentar', html: m => lParl(m.id, m.nome) },
+      colunas: [{ id: 'data', rot: 'Data', cls: 'nw', html: m => data(m.data), ordem: 'desc' }, { id: 'nome', rot: 'Parlamentar', bloco: 'tit', html: m => lParl(m.id, m.nome) },
         { id: 'casa', rot: 'Casa', v: m => P.CASAS[m.casa] }, { id: 'mov', rot: 'Movimento', v: m => m.para === f.sigla ? 'Entrada' : 'Saída', html: m => m.para === f.sigla ? `<b>Entrou</b>, vindo de ${lPart(m.de)}` : `<b>Saiu</b> para ${lPart(m.para)}` }],
     });
     P.tabela('#tProp', {

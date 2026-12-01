@@ -35,7 +35,7 @@
         <p class="bloco__sub">Casos em que a proposição do Executivo foi achada no Senado com o mesmo tipo, número e ano, mas sem indicação de que veio da Câmara. Ficam fora da ligação até conferência.</p><div id="tLig"></div></section>`;
     P.tabela('#tFontes', {
       linhas: fs.map(([id, f]) => Object.assign({ id }, f)), nomeCsv: 'saude_fontes', semOrdem: true, limite: 10,
-      colunas: [{ id: 'nome', rot: 'Fonte' }, { id: 'ok', rot: 'Estado', v: f => f.ok ? 'Atualizada' : 'Falhou', html: f => `<span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span>` },
+      colunas: [{ id: 'nome', rot: 'Fonte' }, { id: 'ok', rot: 'Estado', bloco: 'dest', v: f => f.ok ? 'Atualizada' : 'Falhou', html: f => `<span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span>` },
         { id: 'ultimo_sucesso', rot: 'Coleta completa em uso', cls: 'nw', html: f => dataHora(f.ultimo_sucesso) },
         { id: 'rapida_em', rot: 'Atualização rápida', cls: 'nw', v: f => rapida(f) || '', html: f => rapida(f) ? dataHora(rapida(f)) : '—' }, { id: 'ultima_tentativa', rot: 'Última tentativa', cls: 'nw', html: f => dataHora(f.ultima_tentativa) },
         { id: 'segundos', rot: 'Duração', cls: 'n', html: f => dur(f.segundos) }],
@@ -46,7 +46,7 @@
         { id: 'modo', rot: 'Tipo', v: h => ({ rapida: 'rápida', recortes: 'só recortes' })[h.modo] || 'completa' },
         { id: 'fontes', rot: 'Fontes', v: h => Object.entries(h.fontes).map(([f, r]) => `${f}: ${r.ok ? 'ok' : 'falhou'}`).join(', ') || 'só recortes',
           html: h => Object.keys(h.fontes).length ? Object.entries(h.fontes).map(([f, r]) => `<span class="${r.ok ? '' : 'ruim'}">${esc(P.FONTES[f] || f)}: ${r.ok ? 'ok' : 'falhou'}</span>`).join('<br>') : '<small>só recortes</small>' },
-        { id: 'recortes_ok', rot: 'Recortes', v: h => h.recortes_ok ? 'aprovados' : 'reprovados', html: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>` },
+        { id: 'recortes_ok', rot: 'Recortes', bloco: 'dest', htmlBloco: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">recortes ${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>`, v: h => h.recortes_ok ? 'aprovados' : 'reprovados', html: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>` },
         { id: 'fim', rot: 'Fim', cls: 'nw', html: h => dataHora(h.fim) }],
     });
     P.tabela('#tLig', {

@@ -63,8 +63,8 @@
       vazio: 'Nenhuma votação nominal registrada.',
       colunas: [
         { id: 'data', rot: 'Data', cls: 'nw', html: v => data(v.data), ordem: 'desc' },
-        { id: 'rot', rot: 'Votação', cls: 'larga', html: v => `${lVot(v.id, v.rot)}<br><small>${esc(v.desc)}</small>` },
-        { id: 'voto', rot: 'Voto', v: v => VOTOS[v.voto] || v.voto, html: v => `<b>${esc(VOTOS[v.voto] || v.voto)}</b>` },
+        { id: 'rot', rot: 'Votação', cls: 'larga', bloco: 'tit', html: v => `${lVot(v.id, v.rot)}<br><small>${esc(v.desc)}</small>` },
+        { id: 'voto', rot: 'Voto', bloco: 'dest', v: v => VOTOS[v.voto] || v.voto, html: v => `<b>${esc(VOTOS[v.voto] || v.voto)}</b>` },
         { id: 'og', rot: 'Governo orientou', v: v => VOTOS[v.og] || 'Sem orientação', html: v => esc(VOTOS[v.og] || 'Sem orientação') },
         { id: 'com', rot: 'Com o governo', v: v => (v.og === 'S' || v.og === 'N') && 'SNAO'.includes(v.voto) ? (v.voto === v.og ? 'Sim' : 'Não') : '—',
           html: v => (v.og === 'S' || v.og === 'N') && 'SNAO'.includes(v.voto) ? (v.voto === v.og ? 'Sim' : '<span class="diverge">Não</span>') : '—' },
