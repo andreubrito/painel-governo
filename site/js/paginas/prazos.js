@@ -42,12 +42,15 @@
           { id: 'situacao', rot: 'Situação', html: m => `${esc(m.situacao || '')}<br><small>desde ${data(m.data_situacao)} · ${ofic(m.url)}</small>`, v: m => m.situacao }],
       });
     } else if (aba === 'sancao') {
-      el.innerHTML = `<section class="bloco"><p class="bloco__sub">Projetos aprovados e enviados à sanção: o Presidente tem 15 dias úteis para sancionar ou vetar (art. 66, § 1º, da Constituição).</p><div id="t"></div>${rodape}</section>`;
+      const resolvidos = d.sancao.filter(x => x.resolvido).length;
+      el.innerHTML = `<section class="bloco"><p class="bloco__sub">Projetos aprovados e enviados à sanção: o Presidente tem 15 dias úteis para sancionar ou vetar (art. 66, § 1º, da Constituição).${resolvidos ? ` ${resolvidos === 1 ? 'Um projeto já teve desfecho e fica' : `${num(resolvidos)} projetos já tiveram desfecho e ficam`} na lista até a data final, sem contagem de dias.` : ''}</p><div id="t"></div>${rodape}</section>`;
       P.tabela('#t', {
         linhas: d.sancao, nomeCsv: 'prazos_sancao', ordenar: 'fim', dir: 'asc', limite: 100, vazio: 'Nenhum projeto aguardando sanção.', contagem: n => `${num(n)} ${n === 1 ? 'projeto' : 'projetos'}`,
         colunas: [{ id: 'identificacao', rot: 'Projeto', cls: 'nw', html: x => x.chave ? lProp(x.chave, x.identificacao) : esc(x.identificacao || '—') },
           { id: 'ementa', rot: 'Ementa', cls: 'larga' }, { id: 'inicio', rot: 'Recebido', cls: 'nw', html: x => data(x.inicio) },
-          { id: 'fim', rot: 'Prazo final', cls: 'nw', html: x => data(x.fim) }, { id: 'dias', rot: 'Faltam', cls: 'n', html: x => dias(x.dias), bloco: 'dest', htmlBloco: x => dias(x.dias, true) }, { id: 'url', rot: 'Fonte', semOrdem: true, semCsv: true, html: x => ofic(x.url) }],
+          { id: 'fim', rot: 'Prazo final', cls: 'nw', html: x => data(x.fim) },
+          { id: 'dias', rot: 'Faltam', cls: 'n', v: x => x.resolvido ? null : x.dias, html: x => x.resolvido ? 'já resolvido' : dias(x.dias), bloco: 'dest', htmlBloco: x => x.resolvido ? 'já resolvido' : dias(x.dias, true) },
+          { id: 'situacao', rot: 'Situação', v: x => P.frase(x.situacao || '') || null }, { id: 'url', rot: 'Fonte', semOrdem: true, semCsv: true, html: x => ofic(x.url) }],
       });
     } else if (aba === 'vetos') {
       const sob = d.vetos.filter(v => v.sobrestando).length;
