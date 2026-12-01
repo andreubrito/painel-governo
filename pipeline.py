@@ -60,6 +60,21 @@ def gravar_json(caminho, obj):
 
 # Fontes com coleta rápida. O Congresso é leve e sai inteiro também nos horários do dia; o TSE não muda.
 RAPIDAS = ("camara", "senado")
+# A rápida parte da completa da manhã. Se não houve completa desde as 5h (a Câmara refaz os arquivos anuais até
+# ~4h10), a rotina da manhã falhou, atrasou ou não foi disparada, e a fonte é coletada inteira.
+HORA_COMPLETA = 5
+
+
+def completa_em_dia(atualizado_em, momento=None):
+    """True se a última coleta completa é posterior às últimas 5h da manhã em Brasília."""
+    momento = momento or dt.datetime.now(FUSO)
+    corte = momento.replace(hour=HORA_COMPLETA, minute=0, second=0, microsecond=0)
+    if momento < corte:
+        corte -= dt.timedelta(days=1)
+    try:
+        return dt.datetime.fromisoformat(atualizado_em) >= corte
+    except (TypeError, ValueError):
+        return False
 
 
 def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
@@ -67,8 +82,11 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
     novo = os.path.join(dados, "novo", fonte)
     shutil.rmtree(novo, ignore_errors=True)
     anterior = ler_json(os.path.join(base, "_coleta.json"), {})
-    # A coleta rápida só faz sentido sobre um dado completo anterior; sem ele, a fonte é coletada inteira.
-    rapida = rapida and fonte in RAPIDAS and bool(anterior.get("ok")) and bool(anterior.get("atualizado_em"))
+    # A coleta rápida só faz sentido sobre a completa da manhã; sem ela, a fonte é coletada inteira.
+    pedida = rapida and fonte in RAPIDAS
+    rapida = pedida and bool(anterior.get("ok")) and completa_em_dia(anterior.get("atualizado_em"))
+    if pedida and not rapida:
+        log(f"  {fonte}: sem coleta completa desde as {HORA_COMPLETA}h (última: {anterior.get('atualizado_em') or 'nenhuma'}); coleta inteira")
     reg = {"fonte": fonte, "inicio": agora(), "ok": False, "regras": [], "mensagem": None, "modo": "rapida" if rapida else "completa"}
     t0 = time.time()
     try:
