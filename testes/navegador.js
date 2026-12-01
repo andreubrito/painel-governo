@@ -3,8 +3,10 @@
    tem de virar lista (painel.js), em vez de esconder colunas à direita. Opcionalmente grava capturas de tela.
    Depois das rotas, confere as interações: voltar do detalhe reabre a lista no mesmo ponto e com as mesmas
    linhas; Hoje abre com o resumo do dia, em ordem de urgência, com bloco vazio em uma linha e sem prazo resolvido
-   nem evento cancelado nos alertas; a Pauta recolhe cancelados e adiados; e o atalho "Pular para o conteúdo"
-   aparece ao receber o foco do teclado.
+   nem evento cancelado nos alertas; a Pauta recolhe cancelados e adiados; o cabeçalho acompanha a rolagem e é o
+   mesmo nos simuladores; a busca sugere ao digitar, tolera erro de digitação, acha MP pelo apelido, abre a ficha
+   pelo número e só baixa o índice de proposições quando precisa; os atalhos das páginas longas levam ao lugar; e o
+   atalho "Pular para o conteúdo" aparece ao receber o foco do teclado.
 
    Uso: node testes/navegador.js [endereço-base] [--capturas pasta] [--rotas /,/busca?q=lula] [--falha-esperada regex]
         [--so-interacoes] (pula as rotas e repete só as interações)
@@ -174,6 +176,151 @@ const ROTAS_PADRAO = [
         const p2 = await medePauta();
         confere(p2.marcado && p2.visiveis === p2.recolhidos && p2.sobra <= 0, `${L} Pauta: o filtro da URL abre os cancelados e adiados`, p2);
       } catch (e) { confere(false, `${L} Hoje e Pauta`, { erro: e.message.slice(0, 200) }); }
+      await ctx.close();
+    }
+    // Navegação e busca (lote 3 de UX): cabeçalho fixo e igual nos simuladores, busca com sugestões e atalhos
+    for (const w of [390, 1280]) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
+      const pg = await ctx.newPage();
+      const L = String(w).padStart(4);
+      const pedidos = [];
+      pg.on('request', r => pedidos.push(r.url()));
+      const pesado = () => pedidos.some(u => u.includes('busca_proposicoes.json'));
+      const abrir = async rota => { await pg.goto(base + rota, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForTimeout(300); };
+      // ação que troca de página: espera o endereço mudar e a página nova assentar
+      const ir = async acao => { const antes = pg.url(); await acao(); await pg.waitForURL(u => u.toString() !== antes, { timeout: 15000 }); await pg.waitForLoadState('networkidle'); await pg.waitForTimeout(300); };
+      // o campo de busca do cabeçalho: no celular estreito fica atrás do botão Buscar
+      const campo = async () => { if (!(await pg.locator('#buscaTopo').isVisible())) await pg.click('#buscaBt'); await pg.click('#buscaTopo'); };
+      const digitar = async txt => { await campo(); await pg.fill('#buscaTopo', ''); await pg.keyboard.type(txt, { delay: 15 }); await pg.waitForSelector('#csSug [role="option"]', { timeout: 8000 }); await pg.waitForTimeout(250); };
+      const sugestoes = () => pg.evaluate(() => {
+        const larg = document.documentElement.clientWidth, cx = document.getElementById('csSug');
+        const ops = [...cx.querySelectorAll('[role="option"]')];
+        const r = cx.getBoundingClientRect();
+        return { n: ops.length, href: ops.map(o => o.getAttribute('href')), txt: ops.map(o => o.textContent.trim().slice(0, 70)), nota: (cx.querySelector('.cs__sug-nota') || {}).textContent || '',
+          primeira: ops.length ? ops[0].getAttribute('aria-selected') : null,
+          naTela: r.left >= 0 && r.right <= larg + 1 && r.width >= 240 && r.top >= 0 && ops.every(o => o.getBoundingClientRect().width >= 200),
+          naFrente: ops.length > 0 && ops[0].contains(document.elementFromPoint(r.left + 30, ops[0].getBoundingClientRect().top + 10)) };
+      });
+      try {
+        // 1. o que acompanha a rolagem: no celular a linha da marca com Buscar e Menu; no computador o menu
+        await abrir('/congresso/votacoes');
+        await pg.evaluate(() => window.scrollTo(0, 2400)); await pg.waitForTimeout(400);
+        const c = await pg.evaluate(() => {
+          const larg = document.documentElement.clientWidth, q = s => document.querySelector(s);
+          const r = e => { const b = e.getBoundingClientRect(); return { t: Math.round(b.top), b: Math.round(b.bottom), l: Math.round(b.left), r: Math.round(b.right), w: Math.round(b.width), h: Math.round(b.height) }; };
+          const naTela = e => { if (!e || e.offsetParent === null) return false; const b = e.getBoundingClientRect(); return b.width >= 20 && b.height >= 20 && b.top >= 0 && b.left >= 0 && b.right <= larg + 1 && e.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)); };
+          const th = [...document.querySelectorAll('.tab th')].find(e => e.offsetParent !== null);
+          return { y: Math.round(scrollY), cs: r(q('#cs')), nav: q('#nav').offsetParent === null ? null : r(q('#nav')), fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')),
+            marca: naTela(q('.cs__marca')), buscar: naTela(q('#buscaBt')), menu: naTela(q('#menuBt')), hoje: naTela(q('#nav a[data-rota="/"]')), atual: naTela(q('#nav a[aria-current="page"]')), buscarNav: naTela(q('#buscaBtNav')),
+            th: th ? r(th) : null };
+        });
+        if (w < 861) confere(c.y > 2000 && c.cs.t === 0 && c.cs.h <= 64 && c.fixo === c.cs.h && c.marca && c.buscar && c.menu, `${L} ao rolar, a linha da marca fica no alto, com Buscar e Menu ao alcance (${c.cs.h} px)`, c);
+        else confere(c.y > 2000 && c.nav && c.nav.t === 0 && c.nav.h <= 56 && c.fixo === c.nav.h && c.hoje && c.atual && c.buscarNav && (!c.th || c.th.t >= c.nav.b - 1), `${L} ao rolar, o menu fica no alto em uma linha, com Buscar, e o cabeçalho da tabela logo abaixo (${c.nav.h} px)`, c);
+        if (w < 861) {
+          await pg.click('#menuBt'); await pg.waitForTimeout(250);
+          const m = await pg.evaluate(() => {
+            const larg = document.documentElement.clientWidth, n = document.getElementById('nav'), b = n.getBoundingClientRect(), cs = document.getElementById('cs').getBoundingClientRect();
+            const links = [...n.querySelectorAll('a')].map(a => a.getBoundingClientRect());
+            return { aberto: document.getElementById('menuBt').getAttribute('aria-expanded'), topo: Math.round(b.top), base: Math.round(cs.bottom), links: links.length, visiveis: links.filter(x => x.width > 60 && x.height >= 30 && x.left >= 0 && x.right <= larg + 1 && x.top >= cs.bottom - 1).length, y: Math.round(scrollY) };
+          });
+          await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+          const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 10 && m.visiveis === 10 && fechou, `${L} no meio da página, o Menu abre os 10 links logo abaixo da linha fixa e fecha com Esc`, { ...m, fechou });
+        }
+
+        // 2. busca: sugestões ao digitar, tolerância a erro, apelido de MP, número de proposição, índice pesado só quando preciso
+        await abrir('/');
+        const alvo = await pg.evaluate(async () => {
+          const sem = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+          const it = (await (await fetch('/recortes/busca.json')).json()).itens;
+          const props = (await (await fetch('/recortes/proposicoes.json')).json()).proposicoes;
+          // parlamentar em exercício com letra dobrada no nome: tira uma das duas e confere que, ao pé da letra, nada casa
+          let erro = null;
+          for (const x of it) {
+            if (x[0] !== 'p' || /fora de exerc/.test(x[3])) continue;
+            const nome = sem(x[2]), m = nome.match(/([a-z])\1/);
+            if (!m || nome.split(' ').length < 2) continue;
+            const q = nome.replace(m[0], m[1]), termos = q.split(' ');
+            if (it.some(y => termos.every(t => y[4].includes(t)))) continue;
+            erro = { q, id: x[1], nome: x[2] }; break;
+          }
+          const mp = it.find(x => x[0] === 'm' && it.filter(y => y[0] === 'm' && y[3] === x[3]).length === 1 && x[3].split(' ').length <= 6);
+          const p = props.find(x => /^(PL|PLP|PEC|MPV)-/.test(x.chave));
+          return { erro, mp: mp && { id: mp[1], q: mp[3] }, prop: p && p.chave, nomes: it.filter(x => x[0] === 'p').length };
+        });
+        if (alvo.erro) {
+          await digitar(alvo.erro.q);
+          const s = await sugestoes();
+          const esperado = '/parlamentar?id=' + encodeURIComponent(alvo.erro.id);
+          confere(s.href.includes(esperado) && /parecid/.test(s.nota) && s.primeira === 'true' && s.naTela && s.naFrente && !pesado(), `${L} busca tolera erro de digitação: “${alvo.erro.q}” sugere ${alvo.erro.nome}, sem baixar o índice de proposições`, { alvo: alvo.erro, s, pesado: pesado() });
+          await ir(() => pg.keyboard.press('Enter'));
+          const u = await pg.evaluate(() => location.pathname + location.search);
+          confere(u === s.href[0], `${L} Enter abre a primeira sugestão`, { u, primeira: s.href[0] });
+          await abrir('/');
+        } else confere(false, `${L} busca tolera erro de digitação`, { erro: 'nenhum nome com letra dobrada no índice' });
+        if (alvo.mp) {
+          await digitar(alvo.mp.q.toLowerCase());
+          const s = await sugestoes();
+          confere(s.href[0] === '/proposicao?id=' + encodeURIComponent(alvo.mp.id) && s.naTela, `${L} busca acha a medida provisória pelo apelido (“${alvo.mp.q}”)`, { alvo: alvo.mp, s });
+        } else confere(false, `${L} busca acha a medida provisória pelo apelido`, { erro: 'nenhuma MP com apelido no índice' });
+        if (alvo.prop) {
+          const [t, n, a] = alvo.prop.split('-');
+          await digitar(`${t.toLowerCase()} ${n}/${a}`);
+          await ir(() => pg.keyboard.press('Enter'));
+          const u = await pg.evaluate(() => location.pathname + location.search);
+          confere(u === '/proposicao?id=' + alvo.prop && !pesado(), `${L} número de proposição no cabeçalho abre a ficha direto (${t} ${n}/${a})`, { u, pesado: pesado() });
+        }
+        // o botão Buscar leva à página de resultados, que tem uma caixa de busca só
+        await abrir('/');
+        await campo(); await pg.keyboard.type(alvo.erro ? alvo.erro.nome.split(' ')[0] : 'silva', { delay: 15 });
+        await ir(() => pg.click('#csBusca > button'));
+        await pg.waitForSelector('#buscaRes .res-grupo, #buscaRes .vazio', { timeout: 15000 });
+        const b = await pg.evaluate(() => ({ u: location.pathname, caixas: [...document.querySelectorAll('input[type="search"]')].filter(e => e.offsetParent !== null).length, doTopo: !!document.getElementById('buscaTopo'),
+          grupos: document.querySelectorAll('#buscaRes .res-grupo').length, mais: !!document.getElementById('buscaEmentas'), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+        confere(b.u === '/busca' && b.caixas === 1 && !b.doTopo && b.grupos >= 1 && b.mais && !pesado() && b.sobra <= 0, `${L} o botão Buscar leva aos resultados: uma caixa de busca só, nomes sem baixar o índice de proposições`, { ...b, pesado: pesado() });
+        await pg.click('#buscaEmentas'); await pg.waitForFunction(() => !document.getElementById('buscaEmentas') && !document.querySelector('#buscaRes .carregando'), null, { timeout: 20000 });
+        const b2 = await pg.evaluate(() => ({ ementas: new URLSearchParams(location.search).get('ementas'), mais: !!document.getElementById('buscaEmentas') }));
+        confere(pesado() && b2.ementas === '1' && !b2.mais, `${L} as ementas das proposições entram na busca a pedido, com o filtro no endereço`, { ...b2, pesado: pesado() });
+
+        // 3. simuladores: o mesmo cabeçalho, com busca, e a paleta do painel
+        for (const rota of ['/coalizoes', '/comissoes']) {
+          await abrir(rota);
+          const s = await pg.evaluate(() => {
+            const larg = document.documentElement.clientWidth, q = s => document.querySelector(s), raiz = getComputedStyle(document.documentElement);
+            const vis = e => { if (!e || e.offsetParent === null) return false; const b = e.getBoundingClientRect(); return b.width >= 20 && b.height >= 16 && b.left >= 0 && b.right <= larg + 1; };
+            const cor = v => { const d = document.createElement('i'); d.style.color = v; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return c; };
+            return { marca: vis(q('.cs__marca')), nome: (q('.cs__nome') || {}).textContent, selo: vis(q('.cs__selo')), atual: (q('#nav a[aria-current="page"]') || {}).textContent || '', antigo: !!q('.site-nav'),
+              menu: vis(q('#menuBt')) || vis(q('#nav a[data-rota="/"]')), busca: vis(q('#buscaTopo')) || vis(q('#buscaBt')), duasMarcas: vis(q('.co-wrap > .topo .marca')),
+              fundo: getComputedStyle(document.body).backgroundColor === cor(raiz.getPropertyValue('--fundo')), titulo: getComputedStyle(q('.tit h1')).color === cor(raiz.getPropertyValue('--marca')),
+              sobra: document.documentElement.scrollWidth - larg };
+          });
+          confere(s.marca && s.nome && s.selo && s.atual && !s.antigo && s.menu && s.busca && !s.duasMarcas && s.fundo && s.titulo && s.sobra <= 0, `${L} ${rota} tem o cabeçalho do painel (marca, menu em “${s.atual}”, busca) e a paleta Petróleo`, s);
+        }
+        await digitar(alvo.erro ? alvo.erro.nome.toLowerCase() : 'pt');
+        const ss = await sugestoes();
+        confere(ss.n >= 2 && ss.naTela && ss.naFrente, `${L} a busca com sugestões funciona dentro do simulador`, ss);
+
+        // 4. atalhos das páginas longas
+        await abrir('/congresso/bancadas');
+        await pg.click('.atalhos a[href="#senado-blocos"]'); await pg.waitForTimeout(400);
+        const a1 = await pg.evaluate(() => ({ t: Math.round(document.getElementById('senado-blocos').getBoundingClientRect().top), fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')), y: Math.round(scrollY), n: document.querySelectorAll('.atalhos a').length }));
+        confere(a1.n === 9 && a1.y > 300 && a1.t >= a1.fixo && a1.t <= a1.fixo + 60, `${L} Bancadas: o atalho leva a “Blocos e federações” do Senado, logo abaixo do que fica fixo`, a1);
+        await abrir('/congresso/pauta?todos=1');
+        const dias = await pg.locator('.atalhos a').count();
+        if (dias) {
+          await pg.locator('.atalhos a').last().click(); await pg.waitForTimeout(400);
+          const a2 = await pg.evaluate(() => { const e = document.querySelector(location.hash); return { hash: location.hash, t: e ? Math.round(e.querySelector('h2').getBoundingClientRect().top) : -1, fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')), secoes: document.querySelectorAll('#lista > section.bloco').length,
+            fim: scrollY + innerHeight >= document.documentElement.scrollHeight - 2, alt: innerHeight }; });
+          // o último dia pode ser curto: aí a página chega ao fim antes de o título encostar no alto
+          confere(dias === a2.secoes && a2.t >= a2.fixo && (a2.t <= a2.fixo + 80 || (a2.fim && a2.t < a2.alt - 60)), `${L} Pauta: um atalho por dia da semana (${dias}), e ele leva ao dia`, { dias, ...a2 });
+        } else console.log(`ok  ${L} Pauta: semana com um dia só, sem linha de atalhos`);
+        await abrir('/congresso/proposicoes');
+        const fase = await pg.evaluate(() => { const b = document.querySelector('#cif [data-fase]'); return { fase: b.dataset.fase, n: b.querySelector('.cifra__n').textContent.trim() }; });
+        await pg.click('#cif [data-fase]'); await pg.waitForTimeout(400);
+        const a3 = await pg.evaluate(() => ({ url: new URLSearchParams(location.search).get('fase'), apertado: document.querySelector('#cif [data-fase]').getAttribute('aria-pressed'), contagem: (document.querySelector('#t .contagem') || {}).textContent || '',
+          t: Math.round(document.getElementById('t').getBoundingClientRect().top), alt: innerHeight }));
+        confere(a3.url === fase.fase && a3.apertado === 'true' && a3.contagem.startsWith(fase.n + ' ') && a3.t < a3.alt, `${L} Proposições: o número da fase “${fase.fase}” filtra a lista (${fase.n}) e a lista fica à vista`, { fase, ...a3 });
+      } catch (e) { confere(false, `${L} navegação e busca`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
     {

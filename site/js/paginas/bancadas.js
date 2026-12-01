@@ -15,7 +15,7 @@
 
   function casa(c, b) {
     const dif = p => p.eleitos_2027 - p.atual;
-    return `<div class="casa casa--${c}"><p class="casa__nome">${NOMES[c]}</p>
+    return `<div class="casa casa--${c}" id="${c}"><p class="casa__nome">${NOMES[c]}</p>
       <div class="cifras"><div class="cifra"><span class="cifra__n">${num(b.em_exercicio)}</span><span class="cifra__r">em exercício de ${b.total} cadeiras</span></div>
         <div class="cifra"><span class="cifra__n">${num(b.partidos.filter(p => p.atual).length)}</span><span class="cifra__r">partidos com bancada hoje</span></div>
         <div class="cifra"><span class="cifra__n">${num(b.partidos.filter(p => p.eleitos_2027).length)}</span><span class="cifra__r">partidos na composição de 2027</span></div></div>
@@ -23,13 +23,13 @@
       <h3 style="margin:18px 0 2px">Composição eleita para 2027</h3>${faixa(b.partidos, 'eleitos_2027', b.total)}
       ${fonte(b.fonte_eleitos, c === 'camara' ? 'resultado oficial de 2026, situação na diplomação' : 'mandatos até 2031 e eleitos em 2026')}
       <div id="tp-${c}" style="margin-top:18px"></div>${fonte(b.fonte)}
-      <h3 style="margin:26px 0 8px">Lideranças</h3>
+      <h3 id="${c}-liderancas" style="margin:26px 0 8px">Lideranças</h3>
       ${b.liderancas.length ? `<ul class="itens">${b.liderancas.map(l => `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${lParl(l.id, l.nome)} <small>${esc(l.partido || '')}</small></div><p class="item__txt">${esc(l.bancada)}</p></div><span class="item__lado">${esc(l.cargo)}</span></li>`).join('')}</ul>` : '<p class="vazio">Sem lideranças registradas na fonte.</p>'}
-      <h3 style="margin:26px 0 8px">Blocos e federações</h3>
+      <h3 id="${c}-blocos" style="margin:26px 0 8px">Blocos e federações</h3>
       <ul class="itens">${b.blocos.map(x => `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${esc(x.nome)}</div><p class="item__txt">${x.partidos.map(lPart).join(', ') || '—'}${x.pelo_nome ? ' <small>(partidos pelo nome oficial; a fonte não lista a composição)</small>' : ''}</p></div><span class="item__lado"><b>${num(x.cadeiras)}</b> cadeiras<br><small>${esc(x.tipo)}</small></span></li>`).join('')}</ul>
       ${fonte(b.fonte)}
-      <h3 style="margin:26px 0 8px">Trocas de partido nos últimos 180 dias</h3><div id="tm-${c}"></div>
-      ${c === 'camara' ? `<h3 style="margin:26px 0 8px">Saídas de exercício nos últimos 180 dias</h3><div id="ta-${c}"></div>` : ''}
+      <h3 id="${c}-trocas" style="margin:26px 0 8px">Trocas de partido nos últimos 180 dias</h3><div id="tm-${c}"></div>
+      ${c === 'camara' ? `<h3 id="${c}-saidas" style="margin:26px 0 8px">Saídas de exercício nos últimos 180 dias</h3><div id="ta-${c}"></div>` : ''}
       ${fonte(b.fonte)}</div>`;
   }
 
@@ -37,8 +37,10 @@
     const el = document.getElementById('abaBancadas');
     let b;
     try { b = await json('bancadas.json'); } catch (e) { P.falha(el, e, 'as bancadas'); return; }
-    el.innerHTML = `<section class="bloco"><div class="casas">${casa('camara', b.camara)}${casa('senado', b.senado)}</div>
-      <p class="nota">Faixas: cada segmento é um partido, do maior para o menor, em tons de cinza só para separar. A linha tracejada marca a maioria absoluta. “Voto com o governo”: votações nominais desde 2023 em que o Governo orientou Sim ou Não.</p></section>`;
+    const atalhos = c => `<span class="atalhos__grupo atalhos__grupo--${c}"><b>${P.CASAS[c]}</b><a href="#${c}">Bancadas</a><a href="#${c}-liderancas">Lideranças</a><a href="#${c}-blocos">Blocos e federações</a><a href="#${c}-trocas">Trocas de partido</a>${c === 'camara' ? '<a href="#camara-saidas">Saídas de exercício</a>' : ''}</span>`;
+    el.innerHTML = `<section class="bloco"><nav class="atalhos" aria-label="Atalhos desta página"><span class="atalhos__rot">Nesta página</span>${atalhos('camara')}${atalhos('senado')}</nav>
+      <div class="casas">${casa('camara', b.camara)}${casa('senado', b.senado)}</div>
+      <p class="nota">Faixas: cada segmento é um partido, do maior para o menor, em tons da cor da Casa só para separar. A linha tracejada marca a maioria absoluta. “Voto com o governo”: votações nominais desde 2023 em que o Governo orientou Sim ou Não.</p></section>`;
     for (const c of ['camara', 'senado']) {
       P.tabela(`#tp-${c}`, {
         linhas: b[c].partidos, nomeCsv: `bancadas_${c}`, ordenar: 'atual', dir: 'desc', limite: 40,
@@ -62,6 +64,7 @@
           { id: 'situacao', rot: 'Situação' }, { id: 'descricao', rot: 'Motivo', cls: 'larga' }],
       });
     }
+    P.irParaAncora();
   }
 
   let comissoes = null;

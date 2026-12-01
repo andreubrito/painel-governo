@@ -13,13 +13,37 @@ Os dois simuladores do Congresso de 2027, dentro do painel:
 `importados/simuladores_governo_2027/coalizoes/` (modelos, estilos, scripts e dados das etapas 18 e 20) e troca só o
 que vinha do site hospedeiro:
 
-- menu: o do painel, no desenho das páginas (classes `site-nav`);
+- cabeçalho: o do painel, o mesmo das outras páginas (`site/parciais/topo.html`, com menu e busca). O estilo dele é
+  copiado do trecho marcado `>>> cabeçalho` em `site/estilo/painel.css`, e a página carrega `/js/painel.js`;
 - login: o do painel (a verificação de sessão fica no `middleware.js`), sem `auth.js`;
 - folha base: não há `styles.css`; a letra Archivo vem de `/vendor/`;
 - ECharts 5.5.1: de `/vendor/echarts.min.js`, não do jsDelivr;
 - nome do site no título e texto do selo: de `config/site.json`.
 
-Os dois arquivos únicos são refeitos a cada montagem, com o nome do painel no título. O conteúdo é o mesmo do pacote.
+## Paleta
+
+Os simuladores usam a paleta do painel (Petróleo, desde 01/12/2026) sem mudar o pacote:
+
+- `montar.py` lê o bloco `:root` de `site/estilo/painel.css` e o põe na folha dos simuladores;
+- `paleta.css` liga as variáveis do pacote (`--ink`, `--verde`, `--azul` e as de estado) aos tokens do painel e troca
+  o fundo branco pelo papel;
+- as poucas cores escritas no JavaScript do pacote (gráficos) são trocadas pela tabela `CORES_JS` de `montar.py`, que
+  confere a contagem de cada troca: se o pacote mudar, a montagem para em vez de publicar cor errada;
+- `no_site.css` vale só nas páginas do site: esconde a marca do pacote (o cabeçalho do painel já a mostra) e põe a
+  barra fixa do simulador abaixo do menu fixo.
+
+Os dois arquivos únicos são refeitos a cada montagem, com o nome do painel no título e a paleta, sem o cabeçalho do
+site. O conteúdo é o mesmo do pacote.
+
+## Conferência feita em 01/12/2026 (cabeçalho e paleta)
+
+- Testes originais do pacote (`teste_pagina.py` e `teste_comissoes.py`) rodados numa cópia, sobre os arquivos únicos
+  gerados aqui: "tudo certo" nos dois. Na cópia mudou uma expectativa só, a de cor: o teste pedia fundo branco e botão
+  preto, e a paleta agora dá papel (`#F5F8F7`) e petróleo (`#0E3A46`). Números, cenários, salvar, exportar e larguras
+  passam sem alteração. O teste do pacote em `importados/` não foi alterado.
+- `node testes/navegador.js`: `/coalizoes` e `/comissoes` com o cabeçalho do painel, a busca com sugestões, o fundo e
+  o título na paleta, sem rolagem horizontal em 390, 768, 1.280 e 1.920 pixels.
+- `python testes/conferir_cores.py` lê também `ferramentas/*.css` e os tokens citados em `CORES_JS`.
 
 ## Conferência feita em 26/11/2026
 

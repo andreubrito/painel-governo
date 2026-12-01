@@ -213,6 +213,21 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .cifra{min-width:0}
 .cifra__n{display:block;color:var(--marca);font-size:34px;line-height:1;font-weight:800;font-stretch:118%;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .cifra__r{display:block;margin-top:5px;font-size:12.5px;color:var(--sec);max-width:24ch}
+/* número que filtra a lista logo abaixo: é um botão, com o rótulo sublinhado como todo link do painel */
+.cifra--filtro{padding:0 0 6px;border:0;border-bottom:3px solid transparent;background:none;text-align:left}
+.cifra--filtro .cifra__r{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.cifra--filtro:hover .cifra__r{color:var(--ink);text-decoration-thickness:2px}
+.cifra--filtro[aria-pressed="true"]{border-color:var(--marca)}
+.cifra--filtro[aria-pressed="true"] .cifra__r{color:var(--marca);font-weight:700}
+/* atalhos para as partes de uma página longa */
+.atalhos{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 24px;padding:9px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.atalhos__rot{font-size:10.5px;font-weight:800;font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;color:var(--ter)}
+.atalhos__grupo{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;min-width:0}
+.atalhos__grupo b{font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.09em;text-transform:uppercase;color:var(--congresso)}
+.atalhos__grupo--camara b{color:var(--camara)}
+.atalhos__grupo--senado b{color:var(--senado)}
+.atalhos a{font-weight:600;white-space:nowrap}
+.atalhos small{font-size:12.5px;color:var(--sec)}
 
 /* ---------- listas de itens (boletim) ---------- */
 .itens{list-style:none;margin:0;padding:0;border-top:1px solid var(--marca)}
@@ -235,7 +250,6 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .resumo__rot{font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.09em;text-transform:uppercase;color:var(--sec)}
 .resumo__txt{margin:0;font-size:17px;line-height:1.42;max-width:105ch}
 .resumo__txt b{font-weight:800}
-.bloco{scroll-margin-top:calc(var(--topo-fixo) + 10px)}
 .bloco .msg{margin:0 0 12px;max-width:120ch;line-height:1.5}
 /* andamento: a leitura direta ao lado da proposição; o despacho da fonte fica a um toque */
 .andou{font-weight:600;color:var(--sec)}

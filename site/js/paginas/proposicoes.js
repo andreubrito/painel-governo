@@ -32,12 +32,14 @@
     const desenha = () => {
       const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]));
       const ch = P.chaveDeTexto(f.q), q = P.semAcento(f.q);
-      const l = l0.filter(x => (!f.tipo || x.tipo === f.tipo) && (!f.fase || (f.fase === 'andamento' ? andamento.includes(x.fase) : x.fase === f.fase)) && (!f.ano || String(x.ano) === f.ano)
+      // semFase: o recorte dos outros filtros. Os números do alto contam as fases dentro dele e filtram a lista ao clicar
+      const semFase = l0.filter(x => (!f.tipo || x.tipo === f.tipo) && (!f.ano || String(x.ano) === f.ano)
         && (!f.orgao || x.orgao === f.orgao) && (!f.q || (ch ? x.chave === ch : P.semAcento(x.ementa + ' ' + P.rotProp(x.chave)).includes(q))));
+      const l = semFase.filter(x => !f.fase || (f.fase === 'andamento' ? andamento.includes(x.fase) : x.fase === f.fase));
       const cont = {};
-      l.forEach(x => cont[x.fase] = (cont[x.fase] || 0) + 1);
-      document.getElementById('cif').innerHTML = `<div class="cifra"><span class="cifra__n">${num(l.length)}</span><span class="cifra__r">proposições no recorte</span></div>`
-        + ORDEM_FASES.filter(x => cont[x]).slice(0, 6).map(x => `<div class="cifra"><span class="cifra__n">${num(cont[x])}</span><span class="cifra__r">${esc(x)}</span></div>`).join('');
+      semFase.forEach(x => cont[x.fase] = (cont[x.fase] || 0) + 1);
+      document.getElementById('cif').innerHTML = `<div class="cifra"><span class="cifra__n">${num(l.length)}</span><span class="cifra__r">${f.fase ? 'proposições nesta fase' : 'proposições no recorte'}</span></div>`
+        + ORDEM_FASES.filter(x => cont[x]).slice(0, 6).map(x => `<button type="button" class="cifra cifra--filtro" data-fase="${esc(x)}" aria-pressed="${f.fase === x}" title="${f.fase === x ? 'Tirar o filtro de fase' : 'Mostrar só esta fase'}"><span class="cifra__n">${num(cont[x])}</span><span class="cifra__r">${esc(x)}</span></button>`).join('');
       const colunas = [
         { id: 'chave', rot: 'Proposição', cls: 'nw', v: x => `${x.tipo} ${String(x.ano)} ${String(P.rotProp(x.chave).split(' ')[1]).padStart(9, '0')}`, html: x => lProp(x.chave) },
         { id: 'ementa', rot: 'Ementa', cls: 'larga', html: x => `${esc(x.ementa)}${x.ult_tram ? `<br><small>Último andamento na Câmara: ${esc(x.ult_tram)}</small>` : ''}` },
@@ -59,6 +61,16 @@
     };
     form.oninput = form.onchange = () => { P.params(Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]))); desenha(); };
     form.onsubmit = ev => ev.preventDefault();
+    document.getElementById('cif').onclick = ev => {
+      const bt = ev.target.closest('[data-fase]');
+      if (!bt) return;
+      form.elements.fase.value = bt.getAttribute('aria-pressed') === 'true' ? '' : bt.dataset.fase;
+      form.onchange();
+      const novo = document.querySelector(`#cif [data-fase="${CSS.escape(bt.dataset.fase)}"]`);
+      if (novo) novo.focus({ preventScroll: true });   // os números são redesenhados: o foco volta ao mesmo botão
+      const t = document.getElementById('t');
+      if (t.getBoundingClientRect().top > window.innerHeight) t.scrollIntoView({ block: 'start' });   // no celular a lista começa duas telas abaixo
+    };
     document.getElementById('limpa').onclick = () => { Object.keys(PADRAO).forEach(k => form.elements[k].value = ''); form.onchange(); };
     desenha();
   }

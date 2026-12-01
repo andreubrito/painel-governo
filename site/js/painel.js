@@ -143,6 +143,13 @@
     tenta();
   }
   document.addEventListener('DOMContentLoaded', restaurarRolagem);
+  // endereço com âncora (#senado-blocos): o alvo só existe depois que a página desenha, então quem desenha chama isto
+  function irParaAncora() {
+    if (VOLTANDO || location.hash.length < 2) return;
+    let alvo = null;
+    try { alvo = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* âncora mal formada */ }
+    if (alvo) alvo.scrollIntoView();
+  }
 
   // ---------- tabela com ordenação e CSV ----------
   // colunas: [{id, rot, v: linha=>valor (para ordenar e CSV), html: linha=>html, cls, ordem:'asc'|'desc',
@@ -581,6 +588,6 @@
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, pares,
     lParl, lPart, lProp, lVot, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
-    carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca,
+    carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora,
   };
 })();
