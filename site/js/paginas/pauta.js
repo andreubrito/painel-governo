@@ -1,15 +1,42 @@
-/* Pauta da semana: filtros por semana, Casa, dia, só deliberativas e só Executivo */
+/* Pauta da semana: filtros por semana, Casa, dia, só deliberativas e só Executivo.
+   Evento cancelado ou adiado sai da lista do dia e fica recolhido logo abaixo dela, com o estado dito por extenso
+   (o estado vem do recorte: regra em recortes/leitura.py). */
 (function () {
   'use strict';
   const { esc, json, num, data, diaSemana, lProp, tagCasa, lParl, fonte } = P;
 
   function semanaDe(d) { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.toISOString().slice(0, 10); }
-  function deliberativo(e) { return e.plenario && !/n[aã]o deliberativa|solene|especial/i.test(e.tipo || '') || e.itens.length > 0 || /delibera/i.test(e.tipo || ''); }
+  // sessão de Plenário ou reunião que delibera; "Sessão não deliberativa", solene e especial ficam fora, a não ser que tragam pauta
+  function deliberativo(e) { return e.itens.length > 0 || (!/n[aã]o deliberativa|solene|especial/i.test(e.tipo || '') && (e.plenario || /delibera/i.test(e.tipo || ''))); }
+  const fora = e => e.estado === 'cancelada' || e.estado === 'adiada';
+  const pl = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
+  // o Senado manda "Pauta" como tipo de item e "-" como apreciação quando não há o que dizer: não vão para a tela
+  const situacaoItem = i => i.situacao && i.situacao.length < 60 && !/^pauta$/i.test(i.situacao.trim()) ? i.situacao : '';
+  const regimeItem = i => [i.regime, i.apreciacao].find(t => t && t.trim() !== '-') || '';
 
   function itemHtml(i) {
     return `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${i.existe ? lProp(i.chave) : (i.url_senado ? `<a href="${esc(i.url_senado)}" target="_blank" rel="noopener">${esc(P.rotProp(i.chave))}</a>` : esc(P.rotProp(i.chave)))}${i.executivo ? ' <span class="tag tag--exec">Executivo</span>' : ''}${i.terminativo ? ' <span class="tag tag--congresso">Terminativo</span>' : ''}</div>
       <p class="item__txt">${esc(i.ementa || '')}</p>${i.relator ? `<p class="item__txt">Relator: ${i.relator_id ? lParl(i.relator_id, i.relator) : esc(i.relator)}${i.relatorio ? ' · ' + esc(i.relatorio) : ''}</p>` : (i.relatorio ? `<p class="item__txt">${esc(i.relatorio)}</p>` : '')}
-      ${i.regime || i.apreciacao ? `<p class="item__txt">${esc(i.regime || i.apreciacao)}</p>` : ''}</div><span class="item__lado"><small>${esc(i.situacao && i.situacao.length < 60 ? i.situacao : '')}</small></span></li>`;
+      ${regimeItem(i) ? `<p class="item__txt">${esc(regimeItem(i))}</p>` : ''}</div><span class="item__lado"><small>${esc(situacaoItem(i))}</small></span></li>`;
+  }
+  function eventoHtml(e) {
+    const exec = e.itens.filter(i => i.executivo).length;
+    const pautaDoEvento = e.itens.length
+      ? `<details class="mais"${!fora(e) && (exec || e.plenario) ? ' open' : ''}><summary>${pl(e.itens.length, 'item em pauta', 'itens em pauta')}${exec ? ', ' + num(exec) + ' do Executivo' : ''}</summary><ul class="itens itens--dentro">${e.itens.map(itemHtml).join('')}</ul></details>`
+      : (e.plenario && e.pauta_confirmada === false && !fora(e) ? '<p class="item__txt">Pauta ainda não publicada.</p>' : '');
+    const estado = e.estado && e.estado !== 'marcada' ? `<b>${esc(e.situacao || '')}</b>` : esc(e.situacao || '');
+    return `<li class="item"><span class="item__quando">${esc(e.hora || '')}<br>${tagCasa(e.casa)}</span>
+      <div class="item__o"><div class="item__tit">${esc(e.orgao_nome || e.orgao)}${e.plenario ? '' : ` <small>(${esc(e.orgao)})</small>`}</div><p class="item__txt">${esc(e.tipo || '')}${e.titulo ? ' · ' + esc(e.titulo) : ''}${e.local ? ' · ' + esc(e.local) : ''}</p>
+      ${pautaDoEvento}</div>
+      <span class="item__lado">${estado}${e.url ? `<br><a href="${esc(e.url)}" target="_blank" rel="noopener">oficial</a>` : ''}</span></li>`;
+  }
+  // os cancelados e adiados de um dia, recolhidos; as sessões de Plenário e as reuniões com pauta são ditas pelo nome
+  function foraDoDia(evs, aberto) {
+    if (!evs.length) return '';
+    const canc = evs.filter(e => e.estado === 'cancelada').length, adi = evs.length - canc;
+    const conta = [canc ? pl(canc, 'cancelado', 'cancelados') : '', adi ? pl(adi, 'adiado', 'adiados') : ''].filter(Boolean).join(' e ');
+    const nomes = evs.filter(e => e.plenario || e.itens.length).slice(0, 3).map(e => `${e.plenario ? `${e.tipo || 'Sessão'} do ${e.orgao_nome}` : `${e.tipo || 'Reunião'} (${e.orgao})`}${e.itens.length ? `, ${pl(e.itens.length, 'item', 'itens')}` : ''}`);
+    return `<details class="mais mais--bloco"${aberto ? ' open' : ''}><summary>${conta} neste dia${nomes.length ? ': ' + esc(nomes.join('; ')) + (evs.length > nomes.length ? ` e ${evs.length - nomes.length === 1 ? 'outro' : 'outros ' + num(evs.length - nomes.length)}` : '') : ''}</summary><ul class="itens itens--recuo">${evs.map(eventoHtml).join('')}</ul></details>`;
   }
 
   async function iniciar() {
@@ -23,13 +50,15 @@
       <label class="campo"><span>Casa</span><select class="sel" name="casa"><option value="">Todas</option><option value="camara">Câmara</option><option value="senado">Senado</option><option value="congresso">Congresso</option></select></label>
       <label class="campo"><span>Dia</span><select class="sel" name="dia"><option value="">Todos</option></select></label>
       <label class="chk"><input type="checkbox" name="todos"> Incluir eventos sem deliberação</label>
-      <label class="chk"><input type="checkbox" name="exec"> Só com proposição do Executivo</label></form>
+      <label class="chk"><input type="checkbox" name="exec"> Só com proposição do Executivo</label>
+      <label class="chk"><input type="checkbox" name="fora"> Abrir cancelados e adiados</label></form>
       <div id="lista"></div>${fonte(d.fonte, 'agenda oficial de cada Casa; a pauta pode mudar até o início da sessão')}`;
     const f = document.getElementById('f');
     f.semana.value = d.semanas.includes(sem) ? sem : d.semana_atual;
     f.casa.value = P.param('casa', '');
     f.todos.checked = P.param('todos') === '1';
     f.exec.checked = P.param('exec') === '1';
+    f.fora.checked = P.param('fora') === '1';
     const desenha = (inicial) => {
       const s = f.semana.value;
       const fim = new Date(s + 'T12:00:00'); fim.setDate(fim.getDate() + 6);
@@ -39,19 +68,19 @@
       const atualDia = inicial ? (P.param('dia') || '') : f.dia.value;
       f.dia.innerHTML = '<option value="">Todos</option>' + dias.map(x => `<option value="${x}">${diaSemana(x)}, ${data(x).slice(0, 5)}</option>`).join('');
       f.dia.value = dias.includes(atualDia) ? atualDia : '';
-      P.params({ semana: s === d.semana_atual ? '' : s, casa: f.casa.value, dia: f.dia.value, todos: f.todos.checked, exec: f.exec.checked });
+      P.params({ semana: s === d.semana_atual ? '' : s, casa: f.casa.value, dia: f.dia.value, todos: f.todos.checked, exec: f.exec.checked, fora: f.fora.checked });
       const evs = daSemana.filter(e => (!f.casa.value || e.casa === f.casa.value) && (!f.dia.value || e.data === f.dia.value)
         && (f.todos.checked || deliberativo(e)) && (!f.exec.checked || e.itens.some(i => i.executivo)));
       const ocultos = daSemana.filter(e => (!f.casa.value || e.casa === f.casa.value) && (!f.dia.value || e.data === f.dia.value) && !deliberativo(e)).length;
       const lista = document.getElementById('lista');
       if (!evs.length) { lista.innerHTML = `<p class="vazio">Nenhum evento com estes filtros nesta semana.${!f.todos.checked && ocultos ? ` Há ${num(ocultos)} eventos sem deliberação: marque “Incluir eventos sem deliberação”.` : ''}</p>`; return; }
-      const nExec = evs.reduce((a, e) => a + e.itens.filter(i => i.executivo).length, 0);
-      lista.innerHTML = `<p class="contagem" style="margin:14px 0 0">${num(evs.length)} ${evs.length === 1 ? 'evento' : 'eventos'} · ${num(evs.reduce((a, e) => a + e.itens.length, 0))} itens de pauta · ${num(nExec)} do Executivo${!f.todos.checked && ocultos ? ` · ${num(ocultos)} eventos sem deliberação ocultos` : ''}</p>`
-        + [...new Set(evs.map(e => e.data))].map(dd => `<section class="bloco"><div class="bloco__top"><h2>${esc(diaSemana(dd))}, ${data(dd)}</h2></div><ul class="itens">${evs.filter(e => e.data === dd).map(e => `
-          <li class="item"><span class="item__quando">${esc(e.hora || '')}<br>${tagCasa(e.casa)}</span>
-          <div class="item__o"><div class="item__tit">${esc(e.orgao_nome || e.orgao)}${e.plenario ? '' : ` <small>(${esc(e.orgao)})</small>`}</div><p class="item__txt">${esc(e.tipo || '')}${e.titulo ? ' · ' + esc(e.titulo) : ''}${e.local ? ' · ' + esc(e.local) : ''}</p>
-          ${e.itens.length ? `<details${e.itens.some(i => i.executivo) || e.plenario ? ' open' : ''}><summary class="lnk" style="margin-top:6px">${num(e.itens.length)} ${e.itens.length === 1 ? 'item' : 'itens'} em pauta${e.itens.some(i => i.executivo) ? ', ' + e.itens.filter(i => i.executivo).length + ' do Executivo' : ''}</summary><ul class="itens" style="margin-top:8px">${e.itens.map(itemHtml).join('')}</ul></details>` : (e.plenario && e.pauta_confirmada === false ? '<p class="item__txt">Pauta ainda não publicada.</p>' : '')}</div>
-          <span class="item__lado">${esc(e.situacao || '')}${e.url ? `<br><a href="${esc(e.url)}" target="_blank" rel="noopener">oficial</a>` : ''}</span></li>`).join('')}</ul></section>`).join('');
+      const mantidos = evs.filter(e => !fora(e)), nFora = evs.length - mantidos.length;
+      const nExec = mantidos.reduce((a, e) => a + e.itens.filter(i => i.executivo).length, 0);
+      lista.innerHTML = `<p class="contagem" style="margin:14px 0 0">${pl(mantidos.length, 'evento mantido', 'eventos mantidos')} · ${pl(mantidos.reduce((a, e) => a + e.itens.length, 0), 'item de pauta', 'itens de pauta')} · ${num(nExec)} do Executivo${nFora ? ` · ${pl(nFora, 'cancelado ou adiado', 'cancelados ou adiados')}` : ''}${!f.todos.checked && ocultos ? ` · ${pl(ocultos, 'evento sem deliberação oculto', 'eventos sem deliberação ocultos')}` : ''}</p>`
+        + [...new Set(evs.map(e => e.data))].map(dd => {
+          const doDia = evs.filter(e => e.data === dd), ficam = doDia.filter(e => !fora(e));
+          return `<section class="bloco"><div class="bloco__top"><h2>${esc(diaSemana(dd))}, ${data(dd)}</h2></div>${ficam.length ? `<ul class="itens">${ficam.map(eventoHtml).join('')}</ul>` : '<p class="vazio">Nenhum evento mantido neste dia com estes filtros.</p>'}${foraDoDia(doDia.filter(fora), f.fora.checked)}</section>`;
+        }).join('');
     };
     f.onchange = () => desenha(false);
     desenha(true);

@@ -2,9 +2,12 @@
    em 390, 768, 1280 e 1920 pixels. Nenhuma tabela pode ficar mais larga que a sua caixa: a que não cabe
    tem de virar lista (painel.js), em vez de esconder colunas à direita. Opcionalmente grava capturas de tela.
    Depois das rotas, confere as interações: voltar do detalhe reabre a lista no mesmo ponto e com as mesmas
-   linhas, e o atalho "Pular para o conteúdo" aparece ao receber o foco do teclado.
+   linhas; Hoje abre com o resumo do dia, em ordem de urgência, com bloco vazio em uma linha e sem prazo resolvido
+   nem evento cancelado nos alertas; a Pauta recolhe cancelados e adiados; e o atalho "Pular para o conteúdo"
+   aparece ao receber o foco do teclado.
 
    Uso: node testes/navegador.js [endereço-base] [--capturas pasta] [--rotas /,/busca?q=lula] [--falha-esperada regex]
+        [--so-interacoes] (pula as rotas e repete só as interações)
    Exemplo: node testes/navegador.js http://localhost:8000 --capturas /tmp/capturas
    Com --falha-esperada (depois de uma queda simulada de fonte), cada rota tem de mostrar ao menos um aviso de falha
    visível, e todos os avisos visíveis têm de casar com a expressão. Sem a opção, qualquer aviso de falha é problema.
@@ -27,7 +30,7 @@ const ROTAS_PADRAO = [
   const capturas = iCap >= 0 ? args[iCap + 1] : null;
   const iRot = args.indexOf('--rotas');
   const rotas = iRot >= 0 ? args[iRot + 1].split(',') : ROTAS_PADRAO;
-  const larguras = args.includes('--so-celular') ? [390] : LARGURAS;
+  const larguras = args.includes('--so-interacoes') ? [] : args.includes('--so-celular') ? [390] : LARGURAS;
   const iFal = args.indexOf('--falha-esperada');
   const falhaEsperada = iFal >= 0 ? new RegExp(args[iFal + 1]) : null;
   const extra = process.env.PAINEL_BYPASS ? { 'x-vercel-protection-bypass': process.env.PAINEL_BYPASS } : {};
@@ -111,6 +114,66 @@ const ROTAS_PADRAO = [
         const d2 = await pg.evaluate(i => ({ y: Math.round(scrollY), itens: document.querySelectorAll(i).length }), item);
         confere(d2.itens === antes && Math.abs(d2.y - y) <= 40, `${String(w).padStart(4)} o link "← Votações" volta ao mesmo ponto`, { antes, y, depois: d2 });
       } catch (e) { confere(false, `${String(w).padStart(4)} voltar do detalhe`, { erro: e.message.slice(0, 200) }); }
+      await ctx.close();
+    }
+    // Hoje e Pauta: resumo do dia, ordem por urgência, bloco vazio em uma linha, cancelados e prazos resolvidos fora do alerta
+    for (const w of [390, 1280]) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
+      const pg = await ctx.newPage();
+      const L = String(w).padStart(4);
+      try {
+        await pg.goto(base + '/', { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForTimeout(400);
+        const h = await pg.evaluate(async () => {
+          const d = await (await fetch('/recortes/hoje.json')).json();
+          const larg = document.documentElement.clientWidth;
+          const visivel = e => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 10 && r.left >= 0 && r.right <= larg + 1; };
+          const frases = [...document.querySelectorAll('#hojeResumo .resumo__l')];
+          const topo = id => { const e = document.getElementById(id); return e ? Math.round(e.getBoundingClientRect().top + scrollY) : -1; };
+          const naLista = new Set([...document.querySelectorAll('#hojePrazos .itens a[href^="/proposicao"]')].map(a => new URLSearchParams(a.search).get('id')));
+          const msg = document.querySelector('#hojePauta .msg');
+          return {
+            frases: frases.length, visiveis: frases.filter(visivel).length,
+            letra: frases.length ? parseFloat(getComputedStyle(frases[0].querySelector('.resumo__txt')).fontSize) : 0,
+            alvosSemBloco: [...document.querySelectorAll('#hojeResumo a.resumo__rot')].map(a => a.getAttribute('href')).filter(x => !document.querySelector(x)),
+            ordem: ['hojeResumo', 'vence', 'novo', 'pauta', 'lista', 'semana'].map(topo),
+            vazios: ['vence', 'novo', 'pauta', 'semana'].map(id => document.querySelectorAll(`#${id} .vazio`).length),
+            abertosForaDaLista: (d.prazos_7 || []).filter(p => p.chave && !naLista.has(p.chave)).map(p => p.chave),
+            resolvidosNaLista: (d.prazos_resolvidos_7 || []).filter(p => naLista.has(p.chave)).map(p => p.chave),
+            resolvidos: (d.prazos_resolvidos_7 || []).length, notaResolvidos: /saiu do alerta|saíram do alerta/.test((document.querySelector('#hojePrazos .nota') || {}).textContent || ''),
+            fora: (d.fora_hoje || []).length, avisoFora: !!msg && visivel(msg) && /Cancelados ou adiados hoje/.test(msg.textContent),
+            naPauta: document.querySelectorAll('#hojePauta .itens > .item').length, mantidos: (d.pauta_hoje || []).length,
+            canceladoNaPauta: [...document.querySelectorAll('#hojePauta .itens .item__lado, #hojeSemana .itens .item__lado')].filter(e => /cancelad|adiad|não realizada/i.test(e.textContent)).length,
+          };
+        });
+        confere(h.frases >= 1 && h.frases <= 5 && h.visiveis === h.frases && h.letra >= 16 && !h.alvosSemBloco.length, `${L} Hoje abre com o resumo do dia: de 1 a 5 frases visíveis, cada uma com o bloco a que leva`, h);
+        confere(h.ordem.every((y, i) => y >= 0 && (i === 0 || y > h.ordem[i - 1])), `${L} Hoje em ordem de urgência: resumo, prazos, novo, pauta de hoje, sua lista, semana`, h.ordem);
+        confere(h.vazios.every(n => n <= 1), `${L} bloco sem conteúdo ocupa uma linha só`, h.vazios);
+        confere(!h.abertosForaDaLista.length && !h.resolvidosNaLista.length && (!h.resolvidos || h.notaResolvidos), `${L} prazo em aberto na lista de alerta; prazo já resolvido fora dela e citado na nota`, h);
+        confere((h.fora ? h.avisoFora : true) && h.naPauta <= h.mantidos && !h.canceladoNaPauta, `${L} cancelamento e adiamento ditos por extenso, fora da pauta de hoje e da semana`, h);
+        // o despacho da fonte fica a um toque do andamento
+        const sum = pg.locator('#hojeNovo details.mais > summary').first();
+        if (await sum.count()) {
+          await sum.click();
+          const ab = await pg.evaluate(() => { const d = document.querySelector('#hojeNovo details.mais'); const p = d.querySelector('p, ul'); return { aberto: d.open, altura: p ? Math.round(p.getBoundingClientRect().height) : 0, sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+          confere(ab.aberto && ab.altura > 10 && ab.sobra <= 0, `${L} um toque abre o despacho da fonte ou os registros de protocolo`, ab);
+        }
+        await pg.goto(base + '/congresso/pauta?todos=1', { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForTimeout(400);
+        const medePauta = () => pg.evaluate(() => ({
+          recolhidos: document.querySelectorAll('.itens--recuo > .item').length,
+          // conteúdo de <details> fechado continua na árvore de desenho do navegador: vale o estado do próprio <details>
+          visiveis: [...document.querySelectorAll('.itens--recuo > .item')].filter(e => e.closest('details').open && e.getBoundingClientRect().height > 0).length,
+          misturados: [...document.querySelectorAll('#lista .bloco > .itens > .item > .item__lado')].filter(e => /cancelad|adiad|não realizada/i.test(e.textContent)).length,
+          marcado: document.querySelector('#f [name=fora]').checked, sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        }));
+        const p1 = await medePauta();
+        confere(!p1.misturados && !p1.visiveis && !p1.marcado, `${L} Pauta: cancelados e adiados fora da lista do dia e recolhidos (${p1.recolhidos} na semana)`, p1);
+        await pg.goto(base + '/congresso/pauta?todos=1&fora=1', { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForTimeout(400);
+        const p2 = await medePauta();
+        confere(p2.marcado && p2.visiveis === p2.recolhidos && p2.sobra <= 0, `${L} Pauta: o filtro da URL abre os cancelados e adiados`, p2);
+      } catch (e) { confere(false, `${L} Hoje e Pauta`, { erro: e.message.slice(0, 200) }); }
       await ctx.close();
     }
     {

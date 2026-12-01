@@ -1,0 +1,135 @@
+"""Regras fixas de leitura dos dados do Congresso, usadas pela tela Hoje e pela Pauta. Sem IA.
+
+Cada regra pega o texto que a fonte manda e devolve uma leitura direta: o estado de um evento, o peso de um
+andamento e se um prazo de sanção já teve desfecho. São tabelas e expressões escritas à mão sobre os textos
+reais das fontes (amostra de 01/12/2026: 9.327 tramitações de 519 proposições do Executivo, 309 eventos).
+O que a regra não reconhece passa como a fonte mandou, sem destaque. As mesmas regras estão descritas em /sobre.
+"""
+import re
+
+# ------------------------------------------------------------------ eventos (agenda da Câmara, do Senado e do Congresso)
+ESTADOS = ("marcada", "andamento", "encerrada", "adiada", "cancelada")
+# A ordem importa: "Sessão não realizada" tem de cair em cancelada antes de casar com "realizada".
+_ESTADO = (
+    ("cancelada", re.compile(r"cancel|desconvoc|n[aã]o realizad|sem efeito", re.I)),
+    ("adiada", re.compile(r"adiad|transferid", re.I)),
+    ("encerrada", re.compile(r"encerrad|realizad|finalizad", re.I)),
+    ("andamento", re.compile(r"andamento|suspens", re.I)),
+)
+
+
+def estado_evento(situacao):
+    """Estado de um evento a partir da situação que a Casa informa ("Convocada", "Cancelada", "Encerrada (Final)"...)."""
+    for nome, exp in _ESTADO:
+        if exp.search(situacao or ""):
+            return nome
+    return "marcada"
+
+
+def fora_da_agenda(estado):
+    """Evento que não acontece mais na data marcada."""
+    return estado in ("cancelada", "adiada")
+
+
+# ------------------------------------------------------------------ andamentos (tramitação da Câmara, situação do Senado)
+# Descrição da tramitação na Câmara → (código, como aparece na tela). São os andamentos que mudam o destino da proposição.
+ALTO = {
+    "Perda de eficácia": ("perdeu_eficacia", "Perdeu a eficácia"),
+    "Prorrogação de Prazo": ("prorrogada", "Prazo prorrogado"),
+    "Transformação em Norma Jurídica": ("norma", "Transformada em norma jurídica"),
+    "Transformado em Norma Jurídica com Veto Parcial": ("norma", "Transformada em norma jurídica, com veto parcial"),
+    "Arquivamento": ("arquivada", "Arquivada"),
+    "Remessa ao Senado Federal": ("ao_senado", "Enviada ao Senado"),
+    "Remessa à Sanção": ("a_sancao", "Enviada à sanção"),
+    "Aprovação no Senado Federal": ("aprovada_senado", "Aprovada no Senado"),
+    "Retirada pelo(a) Autor(a)": ("retirada", "Retirada pelo autor"),
+    "Aprovação de Urgência (154, 155 ou 64 CF)": ("urgencia", "Urgência aprovada"),
+}
+# Registros de protocolo: ofícios, mensagens e publicações anexados à proposição. Ficam recolhidos na tela.
+ROTINA = {"Apresentação de Proposição", "Notificações", "Publicação de Proposição", "Publicação de Documento"}
+# No Plenário da Câmara a mesma descrição serve para a matéria e para emendas, destaques e requerimentos:
+# só ganha destaque quando o despacho fala da própria matéria.
+_MATERIA = r"(?:a Medida Provisória|o Projeto|a Proposta de Emenda|o Substitutivo|a Subemenda Substitutiva Global|em (?:primeiro|segundo) turno)"
+_APROVADA = re.compile(rf"^Aprovad[oa],? {_MATERIA}", re.I)
+_REJEITADA = re.compile(rf"^Rejeitad[oa],? {_MATERIA}", re.I)
+_REDACAO_FINAL = re.compile(r"^Aprovada a Redação Final", re.I)
+_PRORROGADO_ATE = re.compile(r"Data final após prorrogação:\s*(\d{2}/\d{2}/\d{4})")
+_DOCUMENTO = re.compile(r"^Apresentação d[oa] \S+ n\. ?\S+ \(([^)]+)\), pel[oa] .+?,? que [\"“](.+?)[\"”]?\.?$", re.S)
+_NOTIFICACAO_COM_DECISAO = re.compile(r"\baprovou\b|concluiu pela (?:aprovação|rejeição)", re.I)
+# Situação da matéria no Senado e no Congresso (vem em maiúsculas). As que têm par na tabela da Câmara levam o mesmo
+# código e a mesma frase; as demais decisões ganham destaque com o texto da fonte.
+_SENADO = (
+    (re.compile(r"^(SEM EFICÁCIA|PERDEU A EFICÁCIA)"), ("perdeu_eficacia", "Perdeu a eficácia")),
+    (re.compile(r"^TRANSFORMADA EM NORMA JURÍDICA COM VETO PARCIAL"), ("norma", "Transformada em norma jurídica, com veto parcial")),
+    (re.compile(r"^TRANSFORMADA EM NORMA JURÍDICA"), ("norma", "Transformada em norma jurídica")),
+    (re.compile(r"^REMETIDA À SANÇÃO"), ("a_sancao", "Enviada à sanção")),
+    (re.compile(r"^REMETIDA À CÂMARA"), ("a_camara", "Enviada à Câmara")),
+)
+_SENADO_ALTO = re.compile(r"^(APROVAD|REJEITAD|REMETID|TRANSFORMAD|ARQUIVAD|PREJUDICAD|RETIRAD|VETAD|PROMULGAD|REVOGAD)")
+ORDEM_NIVEL = {"alto": 0, "normal": 1, "rotina": 2}
+
+
+def andamento_camara(descricao, despacho, primeira=False, tipo=None):
+    """Leitura de uma linha de tramitação da Câmara.
+
+    Devolve {nivel, codigo, rotulo, texto}: nivel "alto" (muda o destino da proposição), "normal" ou "rotina"
+    (protocolo); rotulo é a frase curta da tela e texto, o despacho da fonte, que aparece logo abaixo.
+    primeira=True quando é a primeira tramitação da proposição (a apresentação dela).
+    """
+    descricao, despacho = (descricao or "").strip(), (despacho or "").strip()
+    if descricao in ALTO:
+        codigo, rotulo = ALTO[descricao]
+        if codigo == "prorrogada":
+            ate = _PRORROGADO_ATE.search(despacho)
+            if ate:
+                rotulo = f"Prazo prorrogado até {ate.group(1)}"
+        return {"nivel": "alto", "codigo": codigo, "rotulo": rotulo, "texto": despacho}
+    if descricao == "Aprovação de Proposição (Plenário)":
+        if _REDACAO_FINAL.search(despacho):
+            return {"nivel": "alto", "codigo": "aprovada_camara", "rotulo": "Redação final aprovada no Plenário da Câmara", "texto": despacho}
+        if _APROVADA.search(despacho):
+            return {"nivel": "alto", "codigo": "aprovada_camara", "rotulo": "Aprovada no Plenário da Câmara", "texto": despacho}
+    if descricao == "Rejeição de Proposição (Plenário)" and _REJEITADA.search(despacho):
+        return {"nivel": "alto", "codigo": "rejeitada_camara", "rotulo": "Rejeitada no Plenário da Câmara", "texto": despacho}
+    if descricao == "Apresentação de Proposição" and primeira:
+        if tipo == "MPV":
+            return {"nivel": "alto", "codigo": "nova", "rotulo": "Medida provisória editada", "texto": despacho}
+        return {"nivel": "alto", "codigo": "nova", "rotulo": "Apresentada ao Congresso", "texto": despacho}
+    if descricao in ROTINA:
+        if descricao == "Notificações" and _NOTIFICACAO_COM_DECISAO.search(despacho):
+            return {"nivel": "normal", "codigo": None, "rotulo": "Notificação", "texto": despacho}
+        doc = _DOCUMENTO.match(despacho) if descricao == "Apresentação de Proposição" else None
+        if doc:  # 'Apresentação do DOC n. 2014/2026 (Ofício do Congresso Nacional), pelo CN, que "..."'
+            return {"nivel": "rotina", "codigo": None, "rotulo": doc.group(1).strip(), "texto": doc.group(2).strip()}
+        rotulo = {"Apresentação de Proposição": "Documento registrado", "Notificações": "Notificação"}.get(descricao, descricao)
+        return {"nivel": "rotina", "codigo": None, "rotulo": rotulo, "texto": despacho}
+    # o resto passa com o nome que a Câmara dá, sem o "(a)" de formulário: "Designação de Relator(a)" → "Designação de Relator"
+    return {"nivel": "normal", "codigo": None, "rotulo": re.sub(r"\(a\)", "", descricao) or "Tramitação", "texto": despacho}
+
+
+def andamento_senado(situacao):
+    """Leitura da situação atual da matéria no Senado ou no Congresso ("REMETIDA À SANÇÃO", "INCLUÍDA NA PAUTA DA REUNIÃO"...)."""
+    s = (situacao or "").strip()
+    for exp, (codigo, rotulo) in _SENADO:
+        if exp.match(s.upper()):
+            return {"nivel": "alto", "codigo": codigo, "rotulo": rotulo, "texto": None}
+    return {"nivel": "alto" if _SENADO_ALTO.match(s.upper()) else "normal", "codigo": None, "rotulo": s, "texto": None}
+
+
+# ------------------------------------------------------------------ prazos de sanção ou veto
+def prazo_resolvido(fase, situacao):
+    """O prazo já teve desfecho: a fonte marca a fase do prazo como encerrada, ou a matéria já virou norma jurídica."""
+    return (fase or "").strip().lower() == "encerrado" or (situacao or "").strip().upper().startswith("TRANSFORMADA EM NORMA")
+
+
+def sem_repeticao(prazos):
+    """A fonte lista o mesmo prazo de sanção duas vezes quando a Câmara aprovou um substitutivo (o projeto e o
+    "Substitutivo-CD"). Fica uma linha por projeto e data: a que está de fato na sanção, se houver."""
+    grupos = {}
+    for p in prazos:
+        grupos.setdefault((p.get("chave") or p.get("identificacao"), (p.get("fim") or "")[:10]), []).append(p)
+    saida = []
+    for linhas in grupos.values():
+        na_sancao = [p for p in linhas if "SANÇÃO" in (p.get("situacao") or "").upper()]
+        saida.append((na_sancao or linhas)[0])
+    return saida
