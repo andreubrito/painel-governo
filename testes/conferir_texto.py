@@ -75,6 +75,9 @@ def main():
     assert limpo("valor < 10 e > 5") == "valor < 10 e > 5", "sinal de menor seguido de espaço não é marcação"
     assert limpo("<Não Definido>") == "<Não Definido>", "texto comum entre < e > fica como a fonte mandou"
     assert limpo("<table><colgroup><col style=\"min-width: 25px;\"></colgroup><tbody><tr><td>Item 1</td></tr></tbody></table>") == "Item 1"
+    # despacho real da tramitação do PL 5893/2025 na Câmara, que vem com quebras de linha em HTML
+    assert limpo("Apense-se à(ao)  PL 5874/2025.<br/>Proposição Sujeita à Apreciação do Plenário.<br/>Regime de Tramitação: Urgência (Art. 64, CF).") == \
+        "Apense-se à(ao) PL 5874/2025. Proposição Sujeita à Apreciação do Plenário. Regime de Tramitação: Urgência (Art. 64, CF)."
     print(f"limpeza: {len(CASOS) - falhas} de {len(CASOS)} casos reais conferidos")
     if os.path.isdir(a.recortes):
         arquivos = achados = 0

@@ -430,7 +430,9 @@ class Recortes:
             if reg.get("camara"):
                 reg["camara"] = {kk: (curto(vv, 300) if kk == "despacho" else vv) for kk, vv in reg["camara"].items() if kk != "url"}
             if reg.get("tramitacao"):
-                reg["tramitacao"] = reg["tramitacao"][-80:]
+                # o despacho da Câmara vem com quebras de linha em HTML ("...<br/>Regime de Tramitação: ...")
+                reg["tramitacao"] = [{kk: (limpo(vv) if kk in ("descricao", "situacao", "despacho") and vv else vv) for kk, vv in t.items()}
+                                     for t in reg["tramitacao"][-80:]]
             reg["votacoes"] = vot
             reg["fase"] = self._fase(p)
             reg["relator_nome"] = (m.parl.get(rel) or {}).get("nome") if rel else None
