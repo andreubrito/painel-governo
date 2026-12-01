@@ -13,6 +13,8 @@ import os
 import re
 from collections import Counter, defaultdict
 
+from recortes.leitura import (ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fora_da_agenda,
+                              prazo_resolvido, sem_repeticao)
 from tratamento.modelo import chave_busca, rotulo_prop
 
 FERIADOS_FIXOS = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"}
@@ -537,6 +539,8 @@ class Recortes:
         if os.path.exists(cn):
             for s in _agenda_cn(json.load(open(cn, encoding="utf-8")), self._item_prop):
                 eventos.append(s)
+        for e in eventos:
+            e["estado"] = estado_evento(e.get("situacao"))   # marcada, andamento, encerrada, adiada ou cancelada
         eventos.sort(key=lambda e: (e["data"], e.get("hora") or "", e["casa"]))
         ini = segunda(self.hoje) - dt.timedelta(days=7)
         semanas = sorted({segunda(dt.date.fromisoformat(e["data"])).isoformat() for e in eventos} | {segunda(self.hoje).isoformat()})
@@ -551,7 +555,7 @@ class Recortes:
         m = self.m
         if not hasattr(m, "mpvs"):
             gravar(self.saida, "prazos.json", {"mpvs": [], "vetos": [], "sancao": [], "outros": [], "fonte": self._fonte("congresso")})
-            self.prazos_7 = []
+            self.prazos_7, self.prazos_resolvidos_7 = [], []
             return
         hoje = self.hoje.isoformat()
         def dias(d):
@@ -582,34 +586,63 @@ class Recortes:
             if item["fim"] and item["fim"][:10] < hoje:
                 continue
             (sancao if "Sanção" in t or "Veto" in t else outros).append(item)
+        sancao = sem_repeticao(sancao)
+        for x in sancao:   # prazo que já teve desfecho (sancionado, por exemplo) continua na lista, mas sai dos alertas
+            x["resolvido"] = prazo_resolvido(x["fase"], x["situacao"])
         sancao.sort(key=lambda x: x["fim"] or "")
         outros.sort(key=lambda x: x["fim"] or "")
         gravar(self.saida, "prazos.json", {"mpvs": mpvs, "vetos": vetos, "sancao": sancao, "outros": outros,
                                           "fonte": self._fonte("congresso"), "recesso": m.cfg.get("recesso")})
         lim = (self.hoje + dt.timedelta(days=7)).isoformat()
-        self.prazos_7 = ([{"tipo": "MP", "chave": x["chave"], "fim": x["prazo_fim"], "dias": x["dias"], "ementa": x["ementa"], "url": x["url"]}
+        da_sancao = lambda x: {"tipo": "Sanção ou veto", "chave": x["chave"], "identificacao": x["identificacao"], "fim": x["fim"],
+                               "dias": x["dias"], "ementa": x["ementa"], "url": x["url"]}
+        self.prazos_7 = ([{"tipo": "MP", "chave": x["chave"], "identificacao": None, "fim": x["prazo_fim"], "dias": x["dias"],
+                           "ementa": x["ementa"], "apelido": x["apelido"], "url": x["url"]}
                           for x in mpvs if x["prazo_fim"] and x["prazo_fim"][:10] <= lim] +
-                         [{"tipo": "Sanção ou veto", "chave": x["chave"], "fim": x["fim"], "dias": x["dias"], "ementa": x["ementa"], "url": x["url"]}
-                          for x in sancao if x["fim"] and x["fim"][:10] <= lim])
+                         [da_sancao(x) for x in sancao if x["fim"] and x["fim"][:10] <= lim and not x["resolvido"]])
         self.prazos_7.sort(key=lambda x: x["fim"] or "")
+        self.prazos_resolvidos_7 = [da_sancao(x) | {"desfecho": x["situacao"]} for x in sancao if x["fim"] and x["fim"][:10] <= lim and x["resolvido"]]
         self.cont.update(mpvs=len(mpvs), vetos=len(vetos))
 
     # ------------------------------------------------------------------ Hoje
     def _hoje(self):
         m = self.m
         desde = dia_util_anterior(self.hoje).isoformat()
-        tram = []
+        # Proposições do Executivo que andaram: uma entrada por proposição, com o andamento de maior peso na frente
+        # (regras em recortes/leitura.py) e os demais registros do período atrás dela.
+        mpvs_novas_chaves = {x["chave"] for x in getattr(m, "mpvs", []) if (x.get("apresentacao") or "") >= desde}
+        andamentos, n_registros = [], 0
         for k, p in m.props.items():
             if not p.get("executivo"):
                 continue
-            for t in p.get("tramitacao") or []:
-                if (t.get("data") or "")[:10] >= desde:
-                    tram.append({"chave": k, "data": t["data"], "orgao": t.get("orgao"), "descricao": t.get("descricao"),
-                                 "despacho": curto(t.get("despacho"), 240), "ementa": curto(p.get("ementa"), 140)})
-            s = p.get("senado") or {}
-            if (s.get("data") or "")[:10] >= desde and s.get("situacao"):
-                tram.append({"chave": k, "data": s["data"], "orgao": "Senado", "descricao": s.get("situacao"), "despacho": None, "ementa": curto(p.get("ementa"), 140)})
-        tram.sort(key=lambda x: x["data"], reverse=True)
+            linhas = []
+            for i, t in enumerate(p.get("tramitacao") or []):
+                if (t.get("data") or "")[:10] < desde:
+                    continue
+                a = andamento_camara(t.get("descricao"), limpo(t.get("despacho")), tipo=p.get("tipo"),
+                                     primeira=i == 0 and (t.get("data") or "")[:10] == (p.get("apresentacao") or "")[:10])
+                linhas.append({"data": t["data"], "orgao": t.get("orgao"), **a, "texto": curto(a["texto"], 240) or None})
+            for onde, nome in (("senado", "Senado"), ("congresso", "Congresso")):
+                s = p.get(onde) or {}
+                quando = s.get("data") or s.get("data_situacao") or ""
+                if quando[:10] >= desde and s.get("situacao"):
+                    linhas.append({"data": quando, "orgao": nome, **andamento_senado(s["situacao"])})
+            if k in mpvs_novas_chaves:   # MP editada no período já aparece no bloco de medidas provisórias novas
+                linhas = [x for x in linhas if x["nivel"] == "alto" and x["codigo"] != "nova"]
+            if not linhas:
+                continue
+            linhas.sort(key=lambda x: x["data"], reverse=True)
+            linhas.sort(key=lambda x: ORDEM_NIVEL[x["nivel"]])   # estável: dentro do mesmo peso, o mais recente primeiro
+            vistos, unicas = set(), []
+            for x in linhas:   # a mesma decisão registrada pela Câmara e pelo Congresso conta uma vez
+                if x["codigo"] and x["codigo"] in vistos:
+                    continue
+                vistos.add(x["codigo"])
+                unicas.append(x)
+            n_registros += len(unicas)
+            andamentos.append({"chave": k, "ementa": curto(p.get("ementa"), 140), **unicas[0], "outros": unicas[1:40], "n_outros": len(unicas) - 1})
+        andamentos.sort(key=lambda x: x["data"], reverse=True)
+        andamentos.sort(key=lambda x: ORDEM_NIVEL[x["nivel"]])
         vots = [v for v in self.lista_votacoes if (v["data"] or "") >= desde]
         for v in vots:
             v = {kk: vv for kk, vv in v.items() if kk != "pp"}
@@ -635,22 +668,24 @@ class Recortes:
         hoje = self.hoje.isoformat()
         fim_semana = (segunda(self.hoje) + dt.timedelta(days=6)).isoformat()
         def resumo_evento(e):
-            return {kk: e[kk] for kk in ("id", "casa", "data", "hora", "orgao", "orgao_nome", "plenario", "tipo", "situacao", "titulo", "url")} | {
+            return {kk: e[kk] for kk in ("id", "casa", "data", "hora", "orgao", "orgao_nome", "plenario", "tipo", "situacao", "estado", "titulo", "url")} | {
                 "n_itens": len(e["itens"]), "executivo": [i["chave"] for i in e["itens"] if i["executivo"]][:8]}
-        ev_hoje = [resumo_evento(e) for e in self.eventos if e["data"] == hoje and "Cancel" not in (e.get("situacao") or "")]
-        ev_semana = [resumo_evento(e) for e in self.eventos if hoje < e["data"] <= fim_semana and "Cancel" not in (e.get("situacao") or "")
-                     and (e["plenario"] or e["itens"])]
+        vale = lambda e: not fora_da_agenda(e["estado"])   # cancelado ou adiado não entra na agenda do dia
+        ev_hoje = [resumo_evento(e) for e in self.eventos if e["data"] == hoje and vale(e)]
+        fora_hoje = [resumo_evento(e) for e in self.eventos if e["data"] == hoje and not vale(e)]
+        fora_hoje.sort(key=lambda e: (not e["plenario"], -e["n_itens"], e["hora"] or ""))   # Plenário e pauta cheia primeiro
+        ev_semana = [resumo_evento(e) for e in self.eventos if hoje < e["data"] <= fim_semana and vale(e) and (e["plenario"] or e["itens"])]
         prox = None
         if not ev_hoje and not ev_semana:
-            fut = [e for e in self.eventos if e["data"] > hoje and "Cancel" not in (e.get("situacao") or "")]
+            fut = [e for e in self.eventos if e["data"] > hoje and vale(e)]
             if fut:
                 prox = resumo_evento(fut[0])
         recesso = next(({"inicio": a, "fim": b} for a, b in m.cfg.get("recesso", []) if a <= hoje < b or hoje < a <= (self.hoje + dt.timedelta(days=30)).isoformat()), None)
         gravar(self.saida, "hoje.json", {
-            "hoje": hoje, "desde": desde, "tramitacoes": tram[:80], "n_tramitacoes": len(tram),
+            "hoje": hoje, "desde": desde, "andamentos": andamentos[:60], "n_andamentos": len(andamentos), "n_registros": n_registros,
             "votacoes": [{kk: vv for kk, vv in v.items() if kk != "pp"} for v in vots], "mudancas": mud[:40],
-            "mpvs_novas": mpv_novas, "vetos_novos": vetos_novos, "pauta_hoje": ev_hoje, "pauta_semana": ev_semana,
-            "prazos_7": self.prazos_7, "proximo_evento": prox, "recesso": recesso,
+            "mpvs_novas": mpv_novas, "vetos_novos": vetos_novos, "pauta_hoje": ev_hoje, "fora_hoje": fora_hoje, "pauta_semana": ev_semana,
+            "prazos_7": self.prazos_7, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
             "fontes": {"camara": self._fonte("camara"), "senado": self._fonte("senado"), "congresso": self._fonte("congresso")}})
 
     # ------------------------------------------------------------------ busca
