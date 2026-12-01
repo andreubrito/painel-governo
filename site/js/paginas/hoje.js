@@ -50,7 +50,7 @@
         poe(100, 1, 'Prazos', 'vence', t);
       } else {
         const p = abertos[0];
-        poe(60, 1, 'Prazos', 'vence', `<b>${pl(abertos.length, 'prazo vence', 'prazos vencem')} nos próximos 7 dias</b>, o primeiro em ${ddmm(p.fim)}: ${nomePrazo(p)} (${tipo(p)}).`);
+        poe(60, 1, 'Prazos', 'vence', `<b>${pl(abertos.length, 'prazo vence', 'prazos vencem')} nos próximos 7 dias</b>, ${abertos.length === 1 ? '' : 'o primeiro '}em ${ddmm(p.fim)}: ${nomePrazo(p)} (${tipo(p)}).`);
       }
     }
     const and = andamentosDe(h);
@@ -99,8 +99,13 @@
         poe(40, 8, 'Pauta', 'pauta', `<b>${pl(fora.length, 'evento de hoje foi cancelado ou adiado', 'eventos de hoje foram cancelados ou adiados')}</b>, nenhum deles sessão deliberativa de Plenário.`);
       }
     }
+    const reunioes = hoje.filter(e => !e.plenario && deliberativa(e));
+    if (reunioes.length) {
+      const comExec = reunioes.filter(comExecutivo).length;
+      poe(sessoes.length ? 35 : 55, 7.5, 'Pauta', 'pauta', `<b>${pl(reunioes.length, 'reunião deliberativa de comissão', 'reuniões deliberativas de comissão')}</b> hoje${comExec ? `, ${num(comExec)} com proposição do Executivo` : ''}.`);
+    }
     if (h.recesso && h.hoje >= h.recesso.inicio) poe(50, 9, 'Pauta', 'pauta', `<b>Recesso parlamentar</b> até ${data(h.recesso.fim)}. Sessões só com convocação extraordinária.`);
-    else if (!sessoes.length && !hoje.some(deliberativa)) poe(20, 9, 'Pauta', 'pauta', `Nenhuma sessão de Plenário nem reunião deliberativa ${fora.length ? 'mantida' : 'marcada'} para hoje.`);
+    else if (!sessoes.length && !reunioes.length) poe(20, 9, 'Pauta', 'pauta', `Nenhuma sessão de Plenário nem reunião deliberativa ${fora.length ? 'mantida' : 'marcada'} para hoje.`);
     return F.sort((a, b) => b.peso - a.peso).slice(0, 5).sort((a, b) => a.ordem - b.ordem);
   }
   function resumo(h) {

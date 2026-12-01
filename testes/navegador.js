@@ -7,6 +7,7 @@
    aparece ao receber o foco do teclado.
 
    Uso: node testes/navegador.js [endereço-base] [--capturas pasta] [--rotas /,/busca?q=lula] [--falha-esperada regex]
+        [--so-interacoes] (pula as rotas e repete só as interações)
    Exemplo: node testes/navegador.js http://localhost:8000 --capturas /tmp/capturas
    Com --falha-esperada (depois de uma queda simulada de fonte), cada rota tem de mostrar ao menos um aviso de falha
    visível, e todos os avisos visíveis têm de casar com a expressão. Sem a opção, qualquer aviso de falha é problema.
@@ -29,7 +30,7 @@ const ROTAS_PADRAO = [
   const capturas = iCap >= 0 ? args[iCap + 1] : null;
   const iRot = args.indexOf('--rotas');
   const rotas = iRot >= 0 ? args[iRot + 1].split(',') : ROTAS_PADRAO;
-  const larguras = args.includes('--so-celular') ? [390] : LARGURAS;
+  const larguras = args.includes('--so-interacoes') ? [] : args.includes('--so-celular') ? [390] : LARGURAS;
   const iFal = args.indexOf('--falha-esperada');
   const falhaEsperada = iFal >= 0 ? new RegExp(args[iFal + 1]) : null;
   const extra = process.env.PAINEL_BYPASS ? { 'x-vercel-protection-bypass': process.env.PAINEL_BYPASS } : {};
@@ -161,7 +162,8 @@ const ROTAS_PADRAO = [
         await pg.waitForTimeout(400);
         const medePauta = () => pg.evaluate(() => ({
           recolhidos: document.querySelectorAll('.itens--recuo > .item').length,
-          visiveis: [...document.querySelectorAll('.itens--recuo > .item')].filter(e => e.offsetParent !== null).length,
+          // conteúdo de <details> fechado continua na árvore de desenho do navegador: vale o estado do próprio <details>
+          visiveis: [...document.querySelectorAll('.itens--recuo > .item')].filter(e => e.closest('details').open && e.getBoundingClientRect().height > 0).length,
           misturados: [...document.querySelectorAll('#lista .bloco > .itens > .item > .item__lado')].filter(e => /cancelad|adiad|não realizada/i.test(e.textContent)).length,
           marcado: document.querySelector('#f [name=fora]').checked, sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         }));
