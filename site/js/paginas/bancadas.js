@@ -53,12 +53,12 @@
       });
       P.tabela(`#tm-${c}`, {
         linhas: b[c].mudancas, nomeCsv: `trocas_${c}`, ordenar: 'data', dir: 'desc', limite: 10, vazio: 'Nenhuma troca de partido no período.',
-        colunas: [{ id: 'data', rot: 'Data', cls: 'nw', html: m => data(m.data), ordem: 'desc' }, { id: 'nome', rot: 'Parlamentar', html: m => lParl(m.id, m.nome) }, { id: 'uf', rot: 'UF' },
+        colunas: [{ id: 'data', rot: 'Data', cls: 'nw', html: m => data(m.data), ordem: 'desc' }, { id: 'nome', rot: 'Parlamentar', bloco: 'tit', html: m => lParl(m.id, m.nome) }, { id: 'uf', rot: 'UF' },
           { id: 'de', rot: 'De', html: m => lPart(m.de) }, { id: 'para', rot: 'Para', html: m => lPart(m.para) }],
       });
       if (c === 'camara') P.tabela(`#ta-${c}`, {
         linhas: b[c].afastamentos, nomeCsv: 'saidas_exercicio_camara', ordenar: 'data', dir: 'desc', limite: 10, vazio: 'Nenhuma saída de exercício no período.',
-        colunas: [{ id: 'data', rot: 'Data', cls: 'nw', html: m => data(m.data), ordem: 'desc' }, { id: 'nome', rot: 'Deputado', html: m => lParl(m.id, m.nome) }, { id: 'partido', rot: 'Partido', html: m => lPart(m.partido) },
+        colunas: [{ id: 'data', rot: 'Data', cls: 'nw', html: m => data(m.data), ordem: 'desc' }, { id: 'nome', rot: 'Deputado', bloco: 'tit', html: m => lParl(m.id, m.nome) }, { id: 'partido', rot: 'Partido', html: m => lPart(m.partido) },
           { id: 'situacao', rot: 'Situação' }, { id: 'descricao', rot: 'Motivo', cls: 'larga' }],
       });
     }

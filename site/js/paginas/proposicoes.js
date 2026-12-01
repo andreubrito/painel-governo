@@ -49,7 +49,13 @@
         { id: 'apres', rot: 'Apresentação', cls: 'nw', ordem: 'desc', v: x => x.apres || null, html: x => data(x.apres) },
         { id: 'nvot', rot: 'Votações', cls: 'n', ordem: 'desc' },
       ];
-      if (tab) tab.redesenhar(l); else tab = P.tabela('#t', { linhas: l, colunas, nomeCsv: 'proposicoes_executivo', ordenar: f.ordem || 'ult', dir: 'desc', limite: 50, passo: 100 });
+      const celular = x => `<div class="blk__l1"><span class="blk__tit">${lProp(x.chave)}</span><b class="blk__dest">${esc(x.fase)}</b></div>
+        <div class="blk__txt">${esc(x.ementa)}</div>
+        ${x.sit || x.ult_tram ? `<div class="blk__txt blk__txt--sec">${[x.sit && esc(P.frase(x.sit)), x.ult_tram && 'Último andamento na Câmara: ' + esc(x.ult_tram)].filter(Boolean).join(' · ')}</div>` : ''}
+        ${P.pares([['Órgão', x.orgao && esc(x.orgao)], ['Relator', x.relator ? lParl(x.relator, x.relator_nome) : x.relator_texto && esc(x.relator_texto)], ['Prazo da MP', x.prazo && data(x.prazo)],
+          ['Última mudança', x.ult && data(x.ult)], ['Apresentação', x.apres && data(x.apres)], ['Votações', x.nvot ? num(x.nvot) : null]])}`;
+      const contagem = n => `${num(n)} ${n === 1 ? 'proposição' : 'proposições'}`;
+      if (tab) tab.redesenhar(l); else tab = P.tabela('#t', { linhas: l, colunas, celular, contagem, nomeCsv: 'proposicoes_executivo', ordenar: f.ordem || 'ult', dir: 'desc', limite: 50, passo: 100 });
     };
     form.oninput = form.onchange = () => { P.params(Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]))); desenha(); };
     form.onsubmit = ev => ev.preventDefault();

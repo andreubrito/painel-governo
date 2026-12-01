@@ -7,6 +7,7 @@ Lê o Modelo (tratamento/modelo.py) e grava em <saida>/:
 A saúde dos dados (saude.json) e as fontes (fontes.json) são gravadas pelo pipeline.
 """
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -34,9 +35,53 @@ def _padrao(o):
     raise TypeError(type(o))
 
 
+# Só nomes de elemento HTML contam como marcação (e os de editor de texto, como "o:p"): a fonte também usa
+# os sinais < e > em texto comum ("<Não Definido>").
+_NOMES_HTML = (r"(?:"
+               r"blockquote|figcaption|colgroup|datalist|fieldset|noscript|optgroup|progress|template|textarea|address|article|caption|"
+               r"details|picture|section|summary|button|canvas|center|dialog|figure|footer|header|hgroup|iframe|legend|object|option|"
+               r"output|script|select|source|strike|strong|aside|audio|embed|input|label|meter|param|small|style|table|tbody|tfoot|"
+               r"thead|title|track|video|abbr|area|base|body|cite|code|data|font|form|head|html|link|main|mark|menu|meta|ruby|samp|"
+               r"span|time|bdi|bdo|col|del|dfn|div|img|ins|kbd|map|nav|pre|sub|sup|var|wbr|br|dd|dl|dt|em|h1|h2|h3|h4|h5|h6|hr|li|ol|"
+               r"rp|rt|td|th|tr|tt|ul|a|b|i|p|q|s|u"
+               r"|[a-z]+:[a-z0-9]+)")
+_FIM_DE_BLOCO = re.compile(r"</(?:p|div|li|h[1-6]|tr|table|ul|ol)\s*>|<br\s*/?>", re.I)
+_MARCA = re.compile(rf"<(?:/?{_NOMES_HTML}(?:\s[^<>]*)?/?|!--.*?--)>", re.I | re.S)
+_MARCA_CORTADA = re.compile(rf"</?{_NOMES_HTML}(?:[\s…][^<>]*)?$", re.I)
+
+
+def limpo(s, entre_blocos=" "):
+    """Texto corrido a partir do que a fonte manda. Algumas fontes mandam marcação HTML no meio do texto
+    (a descrição dos eventos da Câmara, por exemplo): a marcação sai e os parágrafos são unidos por `entre_blocos`."""
+    s = s or ""
+    if "<" in s:
+        s = _MARCA_CORTADA.sub(" ", _MARCA.sub(" ", _FIM_DE_BLOCO.sub("\n", s)))
+        partes = s.split("\n")
+    else:
+        partes = [s]
+    if "&" in s:
+        partes = [html.unescape(x) for x in partes]
+    partes = [x for x in (re.sub(r"\s+", " ", x).strip() for x in partes) if x]
+    saida = ""
+    for x in partes:
+        saida += x if not saida else (" " if saida.endswith(":") else entre_blocos) + x
+    return saida
+
+
 def curto(s, n=160):
-    s = re.sub(r"\s+", " ", (s or "")).strip()
+    s = limpo(s)
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def titulo_evento(descricao, n=200):
+    """Título de um evento da Câmara. A fonte manda o título na primeira linha e, depois, uma descrição em HTML
+    que muitas vezes repete o título: nesse caso vale só a descrição."""
+    tit, _, corpo = (descricao or "").replace("\r", "").partition("\n")
+    tit, corpo = limpo(tit), limpo(corpo, " · ")
+    so_letras = lambda t: re.sub(r"[\W_]+", "", t).lower()
+    if corpo and so_letras(tit) and so_letras(tit) in so_letras(corpo)[: len(so_letras(tit)) + 40]:
+        tit = ""
+    return curto(f"{tit.rstrip('.:; ')}: {corpo}" if tit and corpo else (tit or corpo), n)
 
 
 def dia_util_anterior(d):
@@ -385,7 +430,9 @@ class Recortes:
             if reg.get("camara"):
                 reg["camara"] = {kk: (curto(vv, 300) if kk == "despacho" else vv) for kk, vv in reg["camara"].items() if kk != "url"}
             if reg.get("tramitacao"):
-                reg["tramitacao"] = reg["tramitacao"][-80:]
+                # o despacho da Câmara vem com quebras de linha em HTML ("...<br/>Regime de Tramitação: ...")
+                reg["tramitacao"] = [{kk: (limpo(vv) if kk in ("descricao", "situacao", "despacho") and vv else vv) for kk, vv in t.items()}
+                                     for t in reg["tramitacao"][-80:]]
             reg["votacoes"] = vot
             reg["fase"] = self._fase(p)
             reg["relator_nome"] = (m.parl.get(rel) or {}).get("nome") if rel else None
@@ -448,7 +495,7 @@ class Recortes:
                         itens.append(x)
                 eventos.append({"id": f"camara-{e['id']}", "casa": "camara", "data": e["dataHoraInicio"][:10], "hora": e["dataHoraInicio"][11:16],
                                 "orgao": org.get("sigla"), "orgao_nome": org.get("apelido") or org.get("nome"), "plenario": org.get("sigla") == "PLEN",
-                                "tipo": e.get("descricaoTipo"), "situacao": e.get("situacao"), "titulo": curto(e.get("descricao"), 200),
+                                "tipo": e.get("descricaoTipo"), "situacao": e.get("situacao"), "titulo": titulo_evento(e.get("descricao")),
                                 "local": (e.get("localCamara") or {}).get("nome"), "itens": itens,
                                 "url": f"https://www.camara.leg.br/evento-legislativo/{e['id']}"})
         sp = os.path.join(base, "senado", "agenda_plenario.json")

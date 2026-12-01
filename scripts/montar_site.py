@@ -87,7 +87,7 @@ def montar(dados, saida, demo):
 </head>
 <body>
 {sub(cab)}
-<main id="conteudo" class="pg">
+<main id="conteudo" class="pg" tabindex="-1">
 {sub(corpo)}
 </main>
 {sub(rodape)}

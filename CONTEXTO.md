@@ -18,7 +18,7 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 | Login | `api/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem |
 | Publicação da produção | `.github/workflows/rotina.yml` | O GitHub coleta, valida, monta e publica na Vercel: completa às 6h07 todo dia, a cada junção na `main` e à mão; rápida às 13h07 e às 18h07 de segunda a quinta (PRs #3 e #4). A publicação vai num pacote só (`--archive=tgz`, PR #2); conferida em 30/11: rodada à mão, sem dado anterior, 4 fontes em cerca de 5 min (a Câmara respondeu com vários 429, recuperados nas novas tentativas) e envio de cerca de 75 MB em 6 min |
 | Prévias | `vercel.json`, `scripts/build_vercel.sh` | A montagem da Vercel roda a rotina inteira nos ramos; a `main` não é montada pela Vercel |
-| Testes | `.github/workflows/testes.yml`, `testes/` | Rotina, queda simulada de fonte, navegador em 4 larguras |
+| Testes | `.github/workflows/testes.yml`, `testes/` | Rotina, queda simulada de fonte, texto sem marcação da fonte, navegador em 4 larguras (sem tabela cortada) e interações de voltar e de teclado |
 
 ### Rotas
 
@@ -43,7 +43,8 @@ python pipeline.py --so-recortes       # refaz só os recortes a partir de dados
 PAINEL_DERRUBAR=senado python pipeline.py --fontes senado   # simula a queda de uma fonte
 python scripts/montar_site.py          # monta publico/ (modo demonstração sem AUTH_JWT_SECRET)
 python scripts/servir.py 8000          # serve publico/ em http://localhost:8000 com URLs limpas
-node testes/navegador.js http://localhost:8000              # todas as rotas em 390, 768, 1.280 e 1.920 px
+node testes/navegador.js http://localhost:8000              # todas as rotas em 390, 768, 1.280 e 1.920 px, mais as interações
+python testes/conferir_texto.py        # nenhum texto dos recortes com marcação da fonte (HTML, entidades, estilos)
 python testes/conferir_numeros.py      # confere números com as páginas oficiais
 ```
 
@@ -71,8 +72,22 @@ O teste de navegador precisa do pacote `playwright` do Node (`npm install --no-s
 - Tirar o pacote dos simuladores de `importados/` (passos em `ferramentas/LEIA-ME.md`).
 - Redirecionar `/coalizoes` e `/comissoes` do Panorama, com aviso sobre cenários salvos no navegador.
 
+## Interface: o que vale desde o lote 1 de UX (01/12/2026)
+
+A avaliação de UX de 01/12/2026 (23 telas, 4 larguras, 14 problemas, 4 lotes de reformulação) está na conversa de UX do projeto. O lote 1, "celular e leitura das listas", mudou o seguinte:
+
+- **Tabela nunca rola para o lado.** `P.tabela` (`site/js/painel.js`) mede a tabela depois de desenhar: se ela não cabe na largura disponível, em qualquer tela, vira uma lista de blocos com todos os campos. A decisão é pela medida, não por um ponto de corte fixo; uma lista só volta a ser tabela quando a largura muda. Papel de cada coluna na lista: a primeira é o título, as de classe `larga` são texto corrido, as demais viram pares "rótulo valor"; `bloco: 'tit' | 'sobre' | 'dest' | 'txt' | 'fora'` e `htmlBloco` ajustam uma coluna, e `celular: linha => html` troca o bloco inteiro (Prazos de MP, Votações e Proposições usam). Na lista, a ordenação é feita por um seletor, porque não há cabeçalho de coluna para clicar. O CSV é o mesmo nos dois modos.
+- **Cabeçalho de colunas fixo.** `.tab-rol` não é mais caixa de rolagem; por isso o cabeçalho da tabela fica preso ao alto da janela. A variável `--topo-fixo` existe para descontar um cabeçalho de site fixo, se vier.
+- **Voltar reabre no mesmo ponto.** Ordem, "mostrar mais" e posição da página ficam no `sessionStorage` por endereço e são repostos quando a página é aberta pelo voltar do navegador. O link "← Votações" da página de uma votação usa o voltar quando a lista é a página anterior.
+- **Links** de lista e de tabela têm sublinhado fino; negrito é só ênfase. **"Pular para o conteúdo"** aparece ao receber o foco do teclado.
+- **Texto da fonte.** `limpo()` em `recortes/gerar.py` tira marcação HTML e entidades de todo texto curto (`curto()`); `titulo_evento()` separa o título do evento da Câmara da descrição em HTML que vem junto.
+- **Testes.** `testes/navegador.js` reprova tabela mais larga que a caixa e confere o voltar e o atalho de teclado; `testes/conferir_texto.py` reprova marcação em qualquer texto dos recortes.
+
+Conferido em 01/12/2026 com os recortes da produção das 16h38: 72 telas (18 rotas, 4 larguras) sem sobra lateral e sem tabela cortada; as mesmas rotas da produção daquele dia reprovam no teste novo (Prazos 540 px, Votações 413 px, Proposições 809 px e Saúde dos dados 459 px escondidos em 390 px); voltar do detalhe repõe a posição e as 150 linhas abertas em 390 e 1.280 px; 68 eventos reais da Câmara de 01 a 03/12 saem sem marcação.
+
 ## Notas datadas
 
+- **01/12/2026, UX.** Lote 1 da reformulação (seção acima). Os lotes 2 (Hoje e Pauta), 3 (navegação e busca) e 4 (acabamento) dependem da escolha do André.
 - **30/11/2026, frequência.** Medição de quando os dados mudam nas APIs (thread "Avaliar mais de uma atualização por dia") e rotina rápida. Conferido aqui: rápida em 1 min 37 s (87 consultas à Câmara, 282 ao Senado, a maior parte do Congresso, que sai inteiro), datas por bloco na Hoje e na Saúde dos dados, 18 rotas sem erro e sem rolagem horizontal em 390, 768, 1.280 e 1.920 px depois da rápida, queda simulada do Senado numa rápida (vale o dado anterior, com a data da última rápida). A situação na Câmara das proposições com tramitação mais nova que o arquivo anual passa a ser a do último andamento (`tratamento/modelo.py`).
 - **30/11/2026, limite de envio da Vercel.** A segunda publicação do dia pela rotina (junção do PR #1, 15h05 de Brasília) falhou no envio: "Too many requests - try again in 1 day", código `api-upload-free`. O plano Hobby aceita 5.000 envios de arquivo a cada 24 horas (página de limites da Vercel) e cada publicação manda cerca de 3 mil arquivos, todos novos a cada rotina porque os recortes levam a data da coleta. A produção ficou com a publicação das 14h58. A rotina passa a enviar um pacote só (`vercel deploy --prebuilt --archive=tgz`, opção indicada pela própria Vercel para esse caso).
 - **30/11/2026, troca de repositório.** Para ficar público e ter GitHub Actions sem custo, o repositório recomeçou com um único commit, cópia da `main` antiga (`e04f91c`, depois dos PRs #1 a #4), conferida arquivo por arquivo. O antigo virou `andreubrito/painel-governo-arquivo`, privado, e guarda o histórico e os PRs. Antes da cópia saíram do repositório e ficaram só nos Arquivos do projeto, em `pacote_transicao_2026-11-25/`: a avaliação da SRI (`docs/06` e o resumo em `anexos/`), o registro da sessão (`docs/09`) e o documento dos repositórios de prefeitos (`docs/05`). O projeto da Vercel é o mesmo, religado ao repositório novo. Ramos feitos sobre o histórico antigo não sobem aqui: recomece o ramo a partir desta `main` e aplique só os próprios commits.

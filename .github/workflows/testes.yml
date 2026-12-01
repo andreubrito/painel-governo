@@ -1,5 +1,6 @@
-# Testes de cada pedido de revisão: roda a rotina inteira e depois a rápida, monta o site e confere todas as rotas no navegador
-# (sem erro no console e sem rolagem horizontal em 390, 768, 1.280 e 1.920 pixels). Depois simula a queda do
+# Testes de cada pedido de revisão: roda a rotina inteira e depois a rápida, confere que nenhum texto dos recortes leva
+# marcação da fonte, monta o site e confere todas as rotas no navegador (sem erro no console, sem rolagem horizontal e
+# sem tabela cortada em 390, 768, 1.280 e 1.920 pixels, mais as interações de voltar e de teclado). Depois simula a queda do
 # Senado e confere que o dado anterior vale e que a falha aparece em Hoje e na Saúde dos dados.
 name: testes
 
@@ -50,6 +51,8 @@ jobs:
           assert "tse" not in s["execucao"]["fontes"], "a rotina rápida não coleta o TSE"
           assert s["execucao"]["recortes"]["ok"], "recortes reprovados depois da rotina rápida"
           PY
+      - name: Textos sem marcação da fonte (HTML, entidades, estilos)
+        run: python testes/conferir_texto.py
       - name: Rápida sem a completa da manhã vira coleta inteira
         run: |
           python - <<'PY'
