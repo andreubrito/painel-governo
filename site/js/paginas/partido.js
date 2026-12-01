@@ -55,8 +55,8 @@
       legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 12 } },
       tooltip: { trigger: 'axis', valueFormatter: v => v == null ? '—' : pct(v) },
       xAxis: { type: 'category', data: anos, axisTick: { show: false } },
-      yAxis: { type: 'value', min: 0, max: 100, interval: 25, axisLabel: { formatter: '{value}%', fontSize: 11, color: '#55605A' }, splitLine: { lineStyle: { color: '#E7EAE6' } } },
-      series: [['camara', 'Câmara', '#0E6B45'], ['senado', 'Senado', '#1B4B9B']].map(([c, n, cor]) => ({ name: n, type: 'bar', barMaxWidth: 28, itemStyle: { color: cor }, data: anos.map(a => ((f.casas[c].governismo_ano || {})[a] || {}).taxa ?? null) })),
+      yAxis: { type: 'value', min: 0, max: 100, interval: 25, axisLabel: { formatter: '{value}%', fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
+      series: [['camara', 'Câmara'], ['senado', 'Senado']].map(([c, n]) => ({ name: n, type: 'bar', barMaxWidth: 28, itemStyle: { color: P.cor(c) }, data: anos.map(a => ((f.casas[c].governismo_ano || {})[a] || {}).taxa ?? null) })),
     });
   }
   document.addEventListener('DOMContentLoaded', iniciar);

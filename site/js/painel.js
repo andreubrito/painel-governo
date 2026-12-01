@@ -321,10 +321,21 @@
 
   // ---------- gráficos (ECharts 5.5.1, só onde a página pede) ----------
   const graficos = [];
+  // Gráfico não escreve cor: lê o token do estilo (painel.css). P.cor('camara') devolve o valor de --camara.
+  const tokens = {};
+  function cor(nome) {
+    if (!(nome in tokens)) tokens[nome] = getComputedStyle(document.documentElement).getPropertyValue('--' + nome).trim();
+    return tokens[nome];
+  }
+  // os quatro tons de uma série: da Casa (camara, senado) ou, fora de uma Casa, do petróleo da marca
+  function tons(casa) {
+    const b = casa === 'camara' || casa === 'senado' ? casa : 'marca';
+    return [cor(b), cor(b + '-2'), cor(b + '-3'), cor(b + '-4')];
+  }
   function grafico(el, opcao) {
     if (!window.echarts) return null;
     const g = echarts.init(el, null, { renderer: 'svg' });
-    g.setOption(Object.assign({ textStyle: { fontFamily: 'Archivo, Arial, sans-serif', color: '#101513' }, animation: false }, opcao));
+    g.setOption(Object.assign({ textStyle: { fontFamily: 'Archivo, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao));
     graficos.push(g);
     return g;
   }
@@ -361,6 +372,6 @@
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, pares,
     lParl, lPart, lProp, lVot, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
-    carregando, falha, grafico,
+    carregando, falha, grafico, cor, tons,
   };
 })();

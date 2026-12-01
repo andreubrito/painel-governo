@@ -119,13 +119,14 @@
     });
     const top = partidos.sort((a, b) => b.t - a.t).slice(0, 16).reverse();
     const g = document.getElementById('gPart');
+    const [tSim, , tNao, tAbst] = P.tons(v.casa);  // Sim na cor cheia da Casa; Não e abstenção em tons mais claros
     g.style.height = Math.max(260, top.length * 26 + 60) + 'px';
     P.grafico(g, {
       grid: { left: 112, right: 16, top: 30, bottom: 20 }, legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 12 } },
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      xAxis: { type: 'value', axisLabel: { fontSize: 11, color: '#55605A' }, splitLine: { lineStyle: { color: '#E7EAE6' } } },
+      xAxis: { type: 'value', axisLabel: { fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
       yAxis: { type: 'category', data: top.map(x => x.s), axisTick: { show: false }, axisLabel: { fontSize: 12 } },
-      series: [['S', 'Sim', '#101513'], ['N', 'Não', '#7C857F'], ['A', 'Abst./obstr.', '#C9CFCA'], ['X', 'Não votou', '#E7EAE6']].map(([k, n, c]) => ({ name: n, type: 'bar', stack: 't', barMaxWidth: 18, itemStyle: { color: c }, data: top.map(x => x[k]) })),
+      series: [['S', 'Sim', tSim], ['N', 'Não', tNao], ['A', 'Abst./obstr.', tAbst], ['X', 'Não votou', P.cor('track')]].map(([k, n, c]) => ({ name: n, type: 'bar', stack: 't', barMaxWidth: 18, itemStyle: { color: c }, data: top.map(x => x[k]) })),
     });
     const tab = P.tabela('#tVotos', {
       linhas: votos, nomeCsv: `votos_${v.id}`, ordenar: 'nome', dir: 'asc', limite: 60, passo: 600,
