@@ -48,7 +48,7 @@ function renderHtml({ greeting, link }) {
             <p style="margin:0 0 16px 0;font-size:16px;line-height:1.5;color:#1a2734;">${escapeHtml(greeting)},</p>
             <p style="margin:0 0 28px 0;font-size:15px;line-height:1.6;color:#3d5468;">Use o link abaixo para acessar o Painel de Governo. Ele é válido por 7 dias e funciona uma única vez.</p>
             <p style="margin:0 0 28px 0;">
-              <a href="${escapeAttr(link)}" style="display:inline-block;padding:13px 26px;background:#101513;color:#ffffff;text-decoration:none;border-radius:0;font-size:15px;font-weight:600;">Acessar Painel de Governo</a>
+              <a href="${escapeAttr(link)}" style="display:inline-block;padding:13px 26px;background:#0E3A46;color:#ffffff;text-decoration:none;border-radius:0;font-size:15px;font-weight:600;">Acessar Painel de Governo</a>
             </p>
             <p style="margin:0;font-size:13px;line-height:1.5;color:#6b8299;">Se você não solicitou este acesso, ignore este email.</p>
             <hr style="border:0;border-top:1px solid #e6eaf0;margin:28px 0 16px 0;" />

@@ -93,11 +93,11 @@
         grid: { left: 36, right: 12, top: 30, bottom: 24 },
         legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 12 } },
         tooltip: { trigger: 'axis', valueFormatter: v => v == null ? '—' : pct(v) },
-        xAxis: { type: 'category', data: anos, axisTick: { show: false }, axisLine: { lineStyle: { color: '#101513' } } },
-        yAxis: { type: 'value', min: 0, max: 100, interval: 25, axisLabel: { formatter: '{value}%', fontSize: 11, color: '#55605A' }, splitLine: { lineStyle: { color: '#E7EAE6' } } },
+        xAxis: { type: 'category', data: anos, axisTick: { show: false }, axisLine: { lineStyle: { color: P.cor('ink') } } },
+        yAxis: { type: 'value', min: 0, max: 100, interval: 25, axisLabel: { formatter: '{value}%', fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
         series: [
-          { name: p.nome, type: 'bar', barMaxWidth: 26, itemStyle: { color: p.casa === 'camara' ? '#0E6B45' : '#1B4B9B' }, data: anos.map(a => g.por_ano[a].taxa) },
-          { name: `Bancada do ${p.partido}`, type: 'bar', barMaxWidth: 26, itemStyle: { color: '#A3ABA5' }, data: anos.map(a => (doPart[a] || {}).taxa ?? null) },
+          { name: p.nome, type: 'bar', barMaxWidth: 26, itemStyle: { color: P.cor(p.casa === 'camara' ? 'camara' : 'senado') }, data: anos.map(a => g.por_ano[a].taxa) },
+          { name: `Bancada do ${p.partido}`, type: 'bar', barMaxWidth: 26, itemStyle: { color: P.cor('marca-3') }, data: anos.map(a => (doPart[a] || {}).taxa ?? null) },
         ],
       });
     }
