@@ -8,9 +8,12 @@
 #     arquivos anuais. A das 18h07, no fim do expediente, pega cancelamentos, sessões convocadas de última hora e as
 #     votações da tarde. Não há rápida à noite: quem acompanha a sessão ao vivo tem a TV Câmara e a TV Senado.
 #   - A cada junção na main e à mão (escolhendo o tipo): rotina completa, salvo escolha em contrário.
-#   - O GitHub pode atrasar ou não disparar um horário (em 30/11 não disparou as 18h07; em 01/12 houve uma única
-#     execução agendada, às 6h51, que rodou como rápida). Por isso: só os dois horários rápidos rodam a rápida, todo
-#     o resto é completa; e a rápida coleta a Câmara e o Senado inteiros se não houve completa desde as 5h.
+#   - Quem dispara nos horários, desde 01/12/2026, são duas tarefas agendadas do Claude no projeto do André, pelo
+#     workflow_dispatch com o tipo escolhido. O agendamento do GitHub nesta conta chega com 3 a 10 horas de atraso
+#     (medido no Panorama Eleitoral de setembro a novembro de 2026; aqui, a das 18h07 de 30/11 rodou às 6h51 do dia
+#     seguinte). Os horários abaixo ficam de reserva e seguem disparando atrasados. Por isso: só os dois horários
+#     rápidos rodam a rápida, todo o resto é completa; e a rápida coleta a Câmara e o Senado inteiros se não houve
+#     completa desde as 5h.
 # O agendamento do GitHub é em UTC (Brasília = UTC-3, sem horário de verão). Minutos quebrados de propósito: o Senado
 # pede para evitar horários redondos e o GitHub atrasa mais as rotinas marcadas na virada da hora.
 #
