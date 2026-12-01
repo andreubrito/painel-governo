@@ -31,6 +31,15 @@ def hash_de(c):
     return hashlib.sha1(open(c, "rb").read()).hexdigest()[:10]
 
 
+def cabecalho(topo, busca=True, menu=True):
+    """O cabeçalho comum (site/parciais/topo.html). Os trechos entre <!--busca--> e <!--menu--> saem quando a página
+    não os usa: a de login não tem menu nem busca, e a de resultados da busca tem a sua própria caixa."""
+    for nome, fica in (("busca", busca), ("menu", menu)):
+        if not fica:
+            topo = re.sub(rf"<!--{nome}-->.*?<!--/{nome}-->", "", topo, flags=re.S)
+    return re.sub(r"<!--/?(?:busca|menu)-->", "", topo)
+
+
 def montar(dados, saida, demo):
     cfg = json.loads(ler(os.path.join(RAIZ, "config", "site.json")))
     shutil.rmtree(saida, ignore_errors=True)
@@ -67,11 +76,7 @@ def montar(dados, saida, demo):
             scripts.append(f'<script src="/js/painel.js?v={versoes["js/painel.js"]}" defer></script>')
             for js in meta.get("js", []):
                 scripts.append(f'<script src="/js/{js}?v={hash_de(os.path.join(SITE, "js", js))}" defer></script>')
-            cab = topo
-            if meta.get("simples"):
-                cab = re.sub(r'<form class="topo__busca".*?</form>', "", topo, flags=re.S)
-                cab = re.sub(r'<nav class="nav".*?</nav>', "", cab, flags=re.S)
-                cab = re.sub(r'<button class="menu-bt".*?</button>', "", cab, flags=re.S)
+            cab = cabecalho(topo, busca=not (meta.get("simples") or meta.get("sem_busca")), menu=not meta.get("simples"))
             html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
