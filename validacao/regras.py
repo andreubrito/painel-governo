@@ -125,6 +125,16 @@ def validar_recortes(saida, cont):
         (ok if prop else erro)(f"{len(prop)} proposições do Executivo na carteira")
         busca = len(_ler(saida, "busca.json")["itens"]) + len(_ler(saida, "busca_proposicoes.json")["itens"])
         (ok if busca > 1000 else erro)(f"{busca} itens no índice de busca")
+        # leitura da tela Hoje (recortes/leitura.py): todo evento com estado, e nada cancelado ou adiado na pauta do dia
+        from recortes.leitura import ESTADOS, fora_da_agenda
+        eventos = _ler(saida, "pauta.json")["eventos"]
+        sem_estado = sum(1 for e in eventos if e.get("estado") not in ESTADOS)
+        (ok if sem_estado == 0 else erro)(f"eventos da agenda sem estado reconhecido: {sem_estado} de {len(eventos)}")
+        hj = _ler(saida, "hoje.json")
+        fora = sum(1 for e in hj["pauta_hoje"] + hj["pauta_semana"] if fora_da_agenda(e.get("estado")))
+        (ok if fora == 0 else erro)(f"eventos cancelados ou adiados na pauta de hoje ou da semana: {fora}")
+        vencidos = sum(1 for p in hj["prazos_7"] if p.get("dias") is None or p["dias"] < 0)
+        (ok if vencidos == 0 else aviso)(f"prazos já vencidos na lista de alerta de Hoje: {vencidos}")
     except Exception as e:
         erro(f"validação dos recortes interrompida: {type(e).__name__}: {e}")
     return regras

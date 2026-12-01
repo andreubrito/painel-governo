@@ -598,7 +598,7 @@ class Recortes:
                                "dias": x["dias"], "ementa": x["ementa"], "url": x["url"]}
         self.prazos_7 = ([{"tipo": "MP", "chave": x["chave"], "identificacao": None, "fim": x["prazo_fim"], "dias": x["dias"],
                            "ementa": x["ementa"], "apelido": x["apelido"], "url": x["url"]}
-                          for x in mpvs if x["prazo_fim"] and x["prazo_fim"][:10] <= lim] +
+                          for x in mpvs if x["prazo_fim"] and hoje <= x["prazo_fim"][:10] <= lim] +
                          [da_sancao(x) for x in sancao if x["fim"] and x["fim"][:10] <= lim and not x["resolvido"]])
         self.prazos_7.sort(key=lambda x: x["fim"] or "")
         self.prazos_resolvidos_7 = [da_sancao(x) | {"desfecho": x["situacao"]} for x in sancao if x["fim"] and x["fim"][:10] <= lim and x["resolvido"]]
