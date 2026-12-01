@@ -1,7 +1,7 @@
 <!--{"titulo": "Busca", "js": ["paginas/busca.js"], "sem_busca": true}-->
-<div class="cab"><div><span class="sobretit">Busca</span><h1 id="buscaTit">Buscar</h1><p class="cab__sub">Deputados e senadores pelo nome, partidos pela sigla, comissões pela sigla ou nome e proposições por “tipo número/ano” (PL 1087/2025, MPV 1381/2026) ou por palavras da ementa.</p></div></div>
+<div class="cab"><div><span class="sobretit">Busca</span><h1 id="buscaTit">Buscar</h1><p class="cab__sub">Deputados e senadores pelo nome, partidos e comissões pela sigla ou pelo nome, medidas provisórias pelo apelido (Desenrola, Gás do Povo) e proposições por “tipo número/ano” (PL 1087/2025) ou por palavras da ementa.</p></div></div>
 <form class="filtros" id="buscaForm" role="search">
-  <label class="campo" style="flex:1 1 320px"><span>Procurar</span><input class="inp" id="buscaQ" name="q" type="search" autocomplete="off" placeholder="Nome, sigla, PL 1087/2025 ou palavra da ementa"></label>
+  <label class="campo" style="flex:1 1 320px"><span>Procurar</span><input class="inp" id="buscaQ" name="q" type="search" autocomplete="off" placeholder="Nome, sigla, apelido de MP, PL 1087/2025 ou palavra da ementa" autocapitalize="off" spellcheck="false"></label>
   <label class="campo"><span>Tipo</span><select class="sel" id="buscaTipo" name="tipo"><option value="">Tudo</option><option value="p">Parlamentares</option><option value="g">Partidos</option><option value="c">Comissões</option><option value="r">Proposições</option></select></label>
   <label class="chk"><input type="checkbox" id="buscaExec" name="exec" value="1"> Só do Executivo</label>
   <button class="bt bt--pri" type="submit" style="height:38px">Buscar</button>

@@ -1,0 +1,11 @@
+/* Paleta Petróleo nos simuladores (escolha do André em 01/12/2026).
+   Entra depois da folha do pacote original, na página do site e no arquivo único, junto com os tokens do painel
+   (o :root de site/estilo/painel.css, que montar.py copia). Aqui não se escreve cor: tudo aponta para os tokens.
+   No pacote, --ink é ao mesmo tempo o texto e a moldura. No painel, a moldura, os títulos e os botões são petróleo
+   (--marca) e o texto corrido é --ink: por isso --ink vira petróleo só dentro das peças do simulador. */
+html,body{background:var(--fundo)!important;color:var(--ink)}
+.co-wrap,.fixa,.co-tip,.co-toast{--ink:var(--marca);--verde:var(--camara);--azul:var(--senado);--okc:var(--ok);--midc:var(--atencao);--badc:var(--ruim)}
+.co-wrap h1,.co-wrap h2,.co-wrap h3{color:var(--marca)}
+/* o que era branco por estar sobre fundo branco passa a ser papel; campos, botões e janelas continuam brancos */
+.co-tbl th,.fixa{background:var(--fundo)}
+.co-hemi .fio--dentro{stroke:var(--fundo)}

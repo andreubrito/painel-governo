@@ -523,7 +523,7 @@
     const abrirBusca = (on, foco) => {
       if (!cs || !form) return;
       cs.classList.toggle('cs--busca', on);
-      if (btB) btB.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (btB) { btB.setAttribute('aria-expanded', on ? 'true' : 'false'); btB.textContent = on ? 'Fechar' : 'Buscar'; }
       if (on) { abrirMenu(false); inp.focus({ preventScroll: true }); } else if (foco && form.contains(document.activeElement)) (foco.offsetParent ? foco : inp).focus();
     };
     if (bt) bt.onclick = () => abrirMenu(!nav.classList.contains('aberta'));
