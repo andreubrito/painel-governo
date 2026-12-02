@@ -1,85 +1,121 @@
-/* Busca: parlamentares, partidos, comissões e proposições */
+/* Busca: parlamentares, partidos, comissões e proposições.
+   Nomes, siglas e apelidos de medida provisória vêm do índice leve (busca.json), o mesmo das sugestões do cabeçalho.
+   O número de uma proposição lê só a fatia dela. O índice das ementas (busca_proposicoes.json, o arquivo pesado) só é
+   baixado quando a busca precisa dele: tipo Proposições, "só do Executivo", nenhum nome encontrado ou a pedido. */
 (function () {
   'use strict';
   const { esc, json, num, semAcento, chaveDeTexto, rotProp, lProp } = P;
   const GRUPOS = { p: 'Parlamentares', g: 'Partidos', c: 'Comissões', r: 'Proposições' };
-  let indice = null;
+  let leve = null, pesado = null, meta = null, vez = 0;
+  const el = id => document.getElementById(id);
 
-  function link(t, id, rot) {
-    if (t === 'p') return `<a href="/parlamentar?id=${encodeURIComponent(id)}">${esc(rot)}</a>`;
-    if (t === 'g') return `<a href="/partido?sigla=${encodeURIComponent(id)}">${esc(rot)}</a>`;
-    if (t === 'c') return `<a href="/congresso/bancadas?aba=comissoes&casa=${id.split('-')[0]}&comissao=${encodeURIComponent(id)}">${esc(rot)}</a>`;
-    return lProp(id, rot);
+  function ementas() {
+    if (!pesado) {
+      pesado = json('busca_proposicoes.json').then(d => d.itens.map(([k, em, ex]) => ({ id: k, rot: rotProp(k), desc: em, exec: ex, k: semAcento(em + ' ' + rotProp(k)) })));
+      pesado.catch(() => { pesado = null; });
+    }
+    return pesado;
+  }
+  function nasEmentas(itens, q, soExec) {
+    const termos = semAcento(q).split(' ').filter(Boolean);
+    const res = [];
+    for (const it of itens) {
+      if (soExec && !it.exec) continue;
+      if (termos.every(x => it.k.includes(x))) res.push([1 + (it.exec ? 0.5 : 0) + (+it.id.split('-')[2] || 0) / 10000, it]);
+    }
+    return res.sort((a, b) => b[0] - a[0]).map(x => x[1]);
   }
 
-  function buscar(q, tipo, soExec) {
-    const nq = semAcento(q);
-    const termos = nq.split(' ').filter(Boolean);
+  const linha = (link, txt, exec) => `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${link}${exec ? ' <span class="tag tag--exec">Executivo</span>' : ''}</div><p class="item__txt">${esc(txt)}</p></div><span></span></li>`;
+  function grupo(t, itens, html) {
+    const lim = t === 'r' ? 60 : 40;
+    return `<section class="res-grupo" data-grupo="${t}"><div class="bloco__top"><h2>${GRUPOS[t]}</h2><span class="contagem">${num(itens.length)} ${itens.length === 1 ? 'resultado' : 'resultados'}${itens.length > lim ? ', mostrando ' + lim : ''}</span></div>
+      <ul class="itens">${itens.slice(0, lim).map(html).join('')}</ul></section>`;
+  }
+  const deNome = it => linha(`<a href="${P.destinoBusca(it.t, it.id)}">${esc(it.rot)}</a>`, it.desc);
+
+  // enviada = a pessoa pediu a busca (Enter, botão ou endereço aberto); falso enquanto ela ainda digita
+  async function desenhar(enviada) {
+    const q = P.param('q', '').trim(), tipo = P.param('tipo', ''), soExec = P.param('exec') === '1', pediuEmentas = P.param('ementas') === '1';
+    const minha = ++vez, alvo = el('buscaRes');
+    el('buscaTit').textContent = q ? `Resultados para “${q}”` : 'Buscar';
+    if (!q) { alvo.innerHTML = '<p class="vazio">Digite um nome, uma sigla, o apelido de uma medida provisória ou o número de uma proposição.</p>'; fonte(); return; }
+
+    // 1. número de proposição: lê só a fatia dela
     const chave = chaveDeTexto(q);
-    const res = { p: [], g: [], c: [], r: [] };
-    if (!termos.length) return { res, chave };
-    for (const it of indice) {
-      const [t] = it;
-      if (tipo && t !== tipo) continue;
-      if (soExec && t !== 'r') continue;
-      if (t === 'r') {
-        if (soExec && !it[4]) continue;
-        let pont = 0;
-        if (chave && it[1] === chave) pont = 1000;
-        else if (chave) continue;
-        else if (termos.every(x => it[5].includes(x))) pont = 1 + (it[4] ? 0.5 : 0) + (+it[1].split('-')[2] || 0) / 10000;
-        if (pont) res.r.push([pont, it]);
-        continue;
-      }
-      const k = it[5];
-      if (t === 'g' && semAcento(it[2]) === nq) { res.g.push([1000, it]); continue; }
-      if (t === 'c' && semAcento(it[2]) === nq) { res.c.push([1000, it]); continue; }
-      if (termos.every(x => k.includes(x))) {
-        const ini = k.startsWith(nq) ? 50 : termos.every(x => k.split(' ').some(p => p.startsWith(x))) ? 20 : 1;
-        res[t].push([ini + (/fora de exerc/.test(it[3]) ? 0 : 5), it]);
-      }
+    if (chave) {
+      const p = await P.proposicaoDaBase(chave);
+      if (minha !== vez) return;
+      alvo.innerHTML = p ? grupo('r', [p], x => linha(lProp(chave), x.ementa || x.descricao_tipo || '', x.executivo))
+        : `<p class="vazio"><b>${esc(rotProp(chave))}</b> não está na base do painel. A base reúne PL, PLP, PEC, MPV, PLN, PDL e PLV apresentados a partir de 2023 na Câmara, as votadas em Plenário e as de autoria da Presidência em tramitação. <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada" target="_blank" rel="noopener">Procurar no portal da Câmara</a> ou <a href="https://www25.senado.leg.br/web/atividade/materias" target="_blank" rel="noopener">no do Senado</a>.</p>`;
+      fonte();
+      return;
     }
-    Object.values(res).forEach(l => l.sort((a, b) => b[0] - a[0] || String(a[1][2]).localeCompare(String(b[1][2]), 'pt-BR')));
-    return { res, chave };
+
+    // 2. nomes, siglas e apelidos de MP, no índice leve
+    const soProp = tipo === 'r' || soExec;   // medida provisória é sempre do Executivo
+    const r = P.procurar(leve, q, soProp ? 'm' : tipo);
+    const nomes = { p: [], g: [], c: [], m: [] };
+    r.itens.forEach(it => nomes[it.t].push(it));
+
+    // 3. ementas das proposições: o índice pesado, só quando preciso
+    const cabemEmentas = !tipo || tipo === 'r';
+    const precisa = cabemEmentas && (soProp || pediuEmentas || !r.itens.length || r.aprox);
+    let props = null;
+    if (precisa && (enviada || pesado)) {
+      if (!pesado) alvo.innerHTML = '<p class="carregando">Procurando nas ementas das proposições…</p>';
+      try { props = nasEmentas(await ementas(), q, soExec); } catch (e) { if (minha === vez) P.falha(alvo, e, 'o índice de proposições'); return; }
+      if (minha !== vez) return;
+    }
+
+    let html = '';
+    const aprox = r.aprox && !(props && props.length);
+    if (r.aprox && !aprox) Object.keys(nomes).forEach(t => { nomes[t] = []; });   // achou ao pé da letra nas ementas: o parecido sai
+    if (aprox) html += `<p class="vazio">Nada com a grafia “${esc(q)}”. Resultados parecidos:</p>`;
+    for (const t of ['p', 'g', 'c']) if (nomes[t].length) html += grupo(t, nomes[t], deNome);
+    const mps = new Set(nomes.m.map(x => x.id));
+    const lista = [...nomes.m.map(x => ({ id: x.id, rot: x.rot, desc: x.desc, exec: 1 })), ...(props || []).filter(x => !mps.has(x.id))];
+    if (lista.length) html += grupo('r', lista, x => linha(lProp(x.id, x.rot), x.desc, x.exec));
+    const total = nomes.p.length + nomes.g.length + nomes.c.length + lista.length;
+    if (!total) {
+      html += precisa && !props ? `<p class="vazio">Nenhum nome ou sigla com “${esc(q)}”. Tecle Enter para procurar também nas ementas das proposições.</p>`
+        : `<p class="vazio">Nada encontrado para “${esc(q)}”. Confira a grafia ou procure por uma palavra só.</p>`;
+    } else if (cabemEmentas && !props) {
+      html += `<p class="res-mais"><a class="bt" id="buscaEmentas" href="${esc(location.pathname + '?' + new URLSearchParams({ q, ementas: '1' }))}">Procurar “${esc(q)}” também nas ementas das proposições</a></p>`;
+    }
+    alvo.innerHTML = html;
+    const mais = el('buscaEmentas');
+    if (mais) mais.onclick = ev => { ev.preventDefault(); P.params({ ementas: true }); desenhar(true); };
+    fonte();
   }
 
-  function desenhar() {
-    const q = P.param('q', ''), tipo = P.param('tipo', ''), soExec = P.param('exec') === '1';
-    document.getElementById('buscaQ').value = q;
-    document.getElementById('buscaTipo').value = tipo;
-    document.getElementById('buscaExec').checked = soExec;
-    const el = document.getElementById('buscaRes');
-    if (!q.trim()) { el.innerHTML = '<p class="vazio">Digite um nome, uma sigla ou o número de uma proposição.</p>'; return; }
-    document.getElementById('buscaTit').textContent = `Resultados para “${q}”`;
-    const { res, chave } = buscar(q, tipo, soExec);
-    const total = Object.values(res).reduce((s, l) => s + l.length, 0);
-    let html = '';
-    if (chave && !res.r.length) html += `<p class="vazio"><b>${esc(rotProp(chave))}</b> não está na base do painel. A base reúne PL, PLP, PEC, MPV, PLN, PDL e PLV apresentados a partir de 2023 na Câmara, as votadas em Plenário e as de autoria da Presidência em tramitação. <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada" target="_blank" rel="noopener">Procurar no portal da Câmara</a> · <a href="https://www25.senado.leg.br/web/atividade/materias" target="_blank" rel="noopener">no portal do Senado</a></p>`;
-    if (!total && !chave) html += `<p class="vazio">Nada encontrado para “${esc(q)}”. Confira a grafia ou procure por uma palavra só.</p>`;
-    for (const t of ['p', 'g', 'c', 'r']) {
-      const l = res[t];
-      if (!l.length) continue;
-      const lim = t === 'r' ? 60 : 40;
-      html += `<section class="res-grupo"><div class="bloco__top"><h2>${GRUPOS[t]}</h2><span class="contagem">${num(l.length)} ${l.length === 1 ? 'resultado' : 'resultados'}${l.length > lim ? ', mostrando ' + lim : ''}</span></div>
-        <ul class="itens">${l.slice(0, lim).map(([, it]) => `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${link(it[0], it[1], it[2])}${it[0] === 'r' && it[4] ? ' <span class="tag tag--exec">Executivo</span>' : ''}</div><p class="item__txt">${esc(it[3])}</p></div><span></span></li>`).join('')}</ul></section>`;
-    }
-    el.innerHTML = html;
-    if (chave && res.r.length === 1 && P.param('ir') === '1') location.replace('/proposicao?id=' + encodeURIComponent(chave));
+  function fonte() {
+    if (!meta || !leve) return;
+    Promise.resolve(pesado).then(p => {
+      el('buscaFonte').innerHTML = P.fonteDe(['camara', 'senado', 'congresso'], meta,
+        `${num(leve.length)} nomes, siglas e apelidos no índice` + (p ? ` e ${num(p.length)} proposições` : ''));
+    }).catch(() => {});
+  }
+
+  function ler() {
+    P.params({ q: el('buscaQ').value.trim(), tipo: el('buscaTipo').value, exec: el('buscaExec').checked });
   }
 
   async function iniciar() {
+    const campo = el('buscaQ');
+    campo.value = P.param('q', '');
+    el('buscaTipo').value = P.param('tipo', '');
+    el('buscaExec').checked = P.param('exec') === '1';
+    let espera;
+    el('buscaForm').onsubmit = ev => { ev.preventDefault(); clearTimeout(espera); ler(); if (leve) desenhar(true); };
+    // os resultados acompanham a digitação; o que precisa do índice pesado espera o Enter
+    campo.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => { P.params({ ementas: null }); ler(); if (leve) desenhar(false); }, 140); });
+    el('buscaTipo').onchange = el('buscaExec').onchange = () => { ler(); if (leve) desenhar(true); };
     try {
-      const [a, b, meta] = await Promise.all([json('busca.json'), json('busca_proposicoes.json'), json('meta.json')]);
-      indice = a.itens.map(it => [it[0], it[1], it[2], it[3], null, it[4]]);
-      for (const [k, em, ex] of b.itens) indice.push(['r', k, rotProp(k), em, ex, semAcento(em + ' ' + rotProp(k))]);
-      document.getElementById('buscaFonte').innerHTML = P.fonteDe(['camara', 'senado', 'congresso'], meta, `${num(indice.length)} itens no índice`);
-      desenhar();
+      [leve, meta] = await Promise.all([P.indiceLeve(), json('meta.json')]);
+      await desenhar(true);
     } catch (e) { P.falha('#buscaRes', e, 'o índice de busca'); }
-    document.getElementById('buscaForm').onsubmit = ev => {
-      ev.preventDefault();
-      P.params({ q: document.getElementById('buscaQ').value.trim(), tipo: document.getElementById('buscaTipo').value, exec: document.getElementById('buscaExec').checked });
-      if (indice) desenhar();
-    };
+    if (!P.param('q')) campo.focus();
   }
   document.addEventListener('DOMContentLoaded', iniciar);
 })();

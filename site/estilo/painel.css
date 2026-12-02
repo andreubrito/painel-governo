@@ -29,40 +29,140 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--marca);outline-offset:2px}
 img{max-width:100%}
-.vis-oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pular{position:absolute;left:8px;top:-60px;z-index:60;padding:10px 14px;background:var(--marca);color:var(--branco);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
-.pular:focus{top:8px;outline:2px solid var(--branco);outline-offset:-4px}
 main:focus{outline:0}
 .num,.tab td.n,.tab th.n,.blk__meta,.blk__l1{font-variant-numeric:tabular-nums}
 
-/* ---------- faixa de demonstração ---------- */
-.demo{background:var(--marca);color:var(--branco);font-size:13px;line-height:1.4;padding:7px var(--m);text-align:center}
-.demo b{font-weight:800}
-.demo a{color:var(--branco)}
-
-/* ---------- topo ---------- */
-.topo{max-width:var(--larg);margin:0 auto;display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;padding:14px var(--m) 12px;border-bottom:4px solid var(--marca)}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
-.marca svg{flex:none}
-.marca__senado{fill:var(--senado)} .marca__camara{fill:var(--camara)}  /* as duas cúpulas: Senado para cima, Câmara para baixo */
-.marca__nome{font-size:20px;font-weight:800;font-stretch:118%;letter-spacing:-.01em;white-space:nowrap;color:var(--marca)}
-.selo{padding:2px 8px 1px;border:1.5px solid var(--marca);color:var(--marca);font-size:10.5px;font-weight:800;font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.topo__busca{flex:1 1 260px;max-width:460px;margin-left:auto;display:flex}
-.topo__busca input{flex:1;min-width:0;height:38px;padding:0 12px;border:1.5px solid var(--marca);border-right:0;border-radius:0;background:var(--branco);font-size:14px}
-.topo__busca input::placeholder{color:var(--ter)}
-.topo__busca button{height:38px;padding:0 14px;border:1.5px solid var(--marca);background:var(--marca);color:var(--branco);font-weight:700;font-size:14px;border-radius:0}
-.topo__conta{font-size:13px;color:var(--sec);white-space:nowrap}
-.topo__conta button{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-weight:600}
-.menu-bt{display:none;height:38px;padding:0 12px;border:1.5px solid var(--marca);background:var(--branco);font-weight:700;font-size:14px}
-
-/* ---------- navegação ---------- */
-.nav{max-width:var(--larg);margin:0 auto;padding:0 var(--m);border-bottom:1px solid var(--line)}
-.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:0 22px}
-.nav li{display:flex;align-items:center}
-.nav__grupo{font-size:10.5px;font-weight:800;font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;color:var(--ter);padding-left:10px;border-left:1px solid var(--line)}
-.nav a{display:block;padding:11px 0 9px;border-bottom:3px solid transparent;font-size:14px;font-weight:600;color:var(--sec);text-decoration:none;white-space:nowrap}
-.nav a:hover{color:var(--ink)}
-.nav a[aria-current="page"]{color:var(--marca);border-color:var(--marca);font-weight:700}
+/* >>> cabeçalho
+   O mesmo cabeçalho serve ao painel e às páginas dos simuladores: ferramentas/montar.py copia este trecho, mais os
+   tokens do :root, para a folha delas. Por isso ele não depende de regra nenhuma de fora e só usa classes suas (cs).
+   No computador, o menu acompanha a rolagem; no celular, a linha da marca, com Buscar e Menu. A altura do que fica
+   fixo vai para --topo-fixo: painel.js mede, e os valores daqui valem até o script rodar. */
+:root{--topo-fixo:47px}
+html{scroll-padding-top:calc(var(--topo-fixo) + 12px)}
+.vis-oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:absolute;left:8px;top:-60px;z-index:80;padding:10px 14px;background:var(--marca);color:var(--branco);font:700 14px/1.45 'Archivo','Arial Narrow',Arial,sans-serif;text-decoration:none;white-space:nowrap}
+.pular:focus{top:8px;outline:2px solid var(--branco);outline-offset:-4px}
+.aviso-demo{background:var(--marca);color:var(--branco);font:400 13px/1.4 'Archivo','Arial Narrow',Arial,sans-serif;padding:7px var(--m);text-align:center}
+.aviso-demo b{font-weight:800}
+.aviso-demo a{color:var(--branco)}
+.cs,.cs-nav{font-family:'Archivo','Arial Narrow',Arial,sans-serif;font-size:15px;line-height:1.45;font-stretch:100%;color:var(--ink);background:var(--fundo)}
+.cs *,.cs-nav *{box-sizing:border-box}
+/* :where() deixa estas regras com peso zero: qualquer classe do cabeçalho as vence */
+:where(.cs,.cs-nav) :where(button,input){font:inherit;color:inherit;letter-spacing:inherit;margin:0;border-radius:0}
+:where(.cs,.cs-nav) button{cursor:pointer}
+:where(.cs,.cs-nav) a{color:inherit}
+.cs :focus-visible,.cs-nav :focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+.cs__linha{max-width:var(--larg);margin:0 auto;display:flex;align-items:center;gap:8px 28px;padding:13px var(--m) 12px}
+.cs__marca{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0;text-decoration:none}
+.cs__marca svg{flex:none}
+.cs__senado{fill:var(--senado)} .cs__camara{fill:var(--camara)}  /* as duas cúpulas: Senado para cima, Câmara para baixo */
+.cs__id{display:flex;align-items:center;gap:2px 12px;min-width:0}
+.cs__nome{font-size:20px;line-height:1.15;font-weight:800;font-stretch:118%;letter-spacing:-.01em;white-space:nowrap;color:var(--marca)}
+.cs__selo{padding:2px 8px 1px;border:1.5px solid var(--marca);color:var(--marca);font-size:10.5px;line-height:1.45;font-weight:800;font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cs__busca{position:relative;flex:0 1 460px;display:flex;min-width:0}
+.cs__busca input{flex:1;min-width:0;height:38px;padding:0 12px;border:1.5px solid var(--marca);border-right:0;background:var(--branco);font-size:14px;-webkit-appearance:none;appearance:none}
+.cs__busca input::placeholder{color:var(--ter);opacity:1}
+.cs__busca > button{flex:none;height:38px;padding:0 14px;border:1.5px solid var(--marca);background:var(--marca);color:var(--branco);font-weight:700;font-size:14px}
+.cs__busca > button:hover{background:var(--congresso);border-color:var(--congresso)}
+/* sugestões da busca */
+.cs__sug{position:absolute;z-index:70;top:100%;left:0;right:0;margin-top:-1.5px;max-height:min(66vh,470px);overflow-y:auto;overscroll-behavior:contain;background:var(--branco);border:1.5px solid var(--marca)}
+.cs__sug-nota{margin:0;padding:7px 12px 6px;border-bottom:1px solid var(--line);background:var(--tinta);font-size:12.5px;line-height:1.4;color:var(--ink)}
+.cs__op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:8px 12px 7px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35;text-decoration:none}
+.cs__op:last-child{border-bottom:0}
+.cs__op-rot{grid-column:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs__op-desc{grid-column:1;font-size:13px;color:var(--sec);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs__op-tipo{grid-column:2;grid-row:1 / span 2;padding:2px 7px 1px;background:var(--tinta);font-size:10.5px;font-weight:800;font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.cs__op-tipo--camara{background:var(--camara-lav);color:var(--camara)}
+.cs__op-tipo--senado{background:var(--senado-lav);color:var(--senado)}
+.cs__op-tipo--congresso{background:var(--congresso-lav);color:var(--congresso)}
+.cs__op:hover,.cs__op[aria-selected="true"]{background:var(--tinta)}
+.cs__op[aria-selected="true"]{box-shadow:inset 3px 0 0 var(--marca)}
+.cs__op:hover .cs__op-tipo:not([class*="--"]),.cs__op[aria-selected="true"] .cs__op-tipo:not([class*="--"]){background:var(--branco)}
+.cs__op--todos{display:block;font-weight:600;color:var(--marca);text-decoration:underline;text-underline-offset:3px}
+.cs__conta{font-size:13px;color:var(--sec);white-space:nowrap}
+.cs__conta:empty{display:none}
+.cs__conta button,.cs-nav__conta button{background:none;border:0;padding:0;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cs__bt{position:relative;display:none;flex:none;align-items:center;height:38px;padding:0 11px;border:1.5px solid var(--marca);background:var(--branco);color:var(--marca);font-weight:700;font-size:14px}
+.cs__bt::after{content:"";position:absolute;inset:-5px -3px}  /* área de toque de 44 pixels sem engordar o botão */
+.cs__bt[aria-expanded="true"]{background:var(--marca);color:var(--branco)}
+/* menu */
+.cs-nav{position:sticky;top:0;z-index:40;border-top:4px solid var(--marca);border-bottom:1px solid var(--line)}
+.cs-nav__dentro{max-width:var(--larg);margin:0 auto;padding:0 var(--m);display:flex;align-items:stretch;gap:0 22px}
+.cs-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:0 22px;min-width:0}
+.cs-nav li{display:flex;align-items:center}
+.cs-nav__grupo{padding-left:10px;border-left:1px solid var(--line);font-size:10.5px;font-weight:800;font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;color:var(--ter)}
+.cs-nav a{display:block;padding:10px 0 8px;border-bottom:3px solid transparent;font-size:14px;font-weight:600;color:var(--sec);text-decoration:none;white-space:nowrap}
+.cs-nav a:hover{color:var(--ink)}
+.cs-nav a[aria-current="page"]{color:var(--marca);border-color:var(--marca);font-weight:700}
+.cs-nav li.cs-nav__conta{display:none}
+/* com a linha da marca fora da tela, o menu ganha o botão Buscar, que traz o campo para baixo do menu */
+.cs-nav__busca{display:none;flex:none;align-self:center;align-items:center;margin-left:auto;height:30px;padding:0 10px;border:1.5px solid var(--marca);background:var(--branco);color:var(--marca);font-weight:700;font-size:13.5px}
+.cs-rolou .cs-nav__busca{display:inline-flex}
+.cs-rolou .cs--busca .cs__busca{position:fixed;z-index:60;top:calc(var(--topo-fixo) + 8px);right:max(var(--m),calc((100vw - var(--larg))/2 + var(--m)));width:min(460px,calc(100vw - 2*var(--m)));box-shadow:0 0 0 8px var(--fundo)}
+/* o menu cabe sempre em uma linha: primeiro aperta o espaço, depois troca o nome do grupo por um traço */
+@media (max-width:1345px){
+  .cs-nav__dentro,.cs-nav ul{gap:0 16px}
+}
+@media (max-width:1265px){
+  .cs-nav li.cs-nav__grupo{align-self:center;height:16px;padding:0}
+  .cs-nav__grupo span{display:none}
+}
+@media (max-width:1000px){
+  .cs-nav__dentro,.cs-nav ul{gap:0 10px}
+  .cs-nav a{font-size:13.5px}
+}
+@media (max-width:860px){
+  :root{--topo-fixo:55px}
+  .aviso-demo{padding:5px var(--m);font-size:12.5px}
+  .aviso-demo__mais{display:none}
+  .cs{position:sticky;top:0;z-index:41;border-bottom:3px solid var(--marca)}
+  .cs__linha{flex-wrap:wrap;gap:6px 8px;min-height:52px;padding:7px var(--m)}
+  .cs__marca{gap:8px}
+  .cs__marca svg{width:34px;height:18px}
+  .cs__id{flex-direction:column;align-items:flex-start}
+  .cs__nome{font-size:15px;line-height:1.05}
+  .cs__selo{padding:1px 6px 0;border-width:1px}
+  .cs__conta{display:none}
+  .cs__bt{display:inline-flex;padding:0 9px}
+  .cs__bt--busca{display:none}
+  .cs__busca{flex:1 1 200px;margin-left:10px}
+  .cs__busca input{font-size:16px}  /* abaixo de 16 pixels o iPhone amplia a página ao focar o campo */
+  .cs-nav{display:none;border-top:0;border-bottom:3px solid var(--marca)}
+  .cs-nav.aberta{display:block;top:var(--topo-fixo);max-height:calc(100vh - var(--topo-fixo));max-height:calc(100dvh - var(--topo-fixo));overflow-y:auto;overscroll-behavior:contain}
+  .cs-nav__dentro{display:block}
+  .cs-nav ul{flex-direction:column;flex-wrap:nowrap;gap:0}
+  .cs-nav li{display:block;border-bottom:1px solid var(--line)}
+  .cs-nav li:last-child{border-bottom:0}
+  .cs-nav li.cs-nav__grupo{align-self:auto;height:auto;padding:12px 0 4px;border-left:0}
+  .cs-nav__grupo span{display:inline}
+  .cs-nav a{padding:11px 0;border-bottom:0;font-size:15px}
+  .cs-nav a[aria-current="page"]{padding-left:8px;border-left:3px solid var(--marca)}
+  .cs-nav li.cs-nav__conta{display:block;padding:11px 0;font-size:13px;color:var(--sec)}
+  .cs-nav__busca,.cs-rolou .cs-nav__busca{display:none}
+}
+@media (max-width:599px){
+  .cs__bt--busca{display:inline-flex}
+  .cs__busca{display:none;order:9;flex:1 0 100%;margin:0 0 3px}
+  .cs--busca .cs__busca{display:flex}
+}
+@media (max-width:380px){
+  .cs__linha{gap:6px}
+  .cs__marca{gap:6px}
+  .cs__marca svg{width:30px;height:16px}
+  .cs__nome{font-size:14px}
+  .cs__selo{font-size:10px}
+  .cs__bt{padding:0 7px}
+}
+@media (max-width:340px){
+  .cs__marca{flex:1 1 0}
+  .cs__nome{white-space:normal}
+}
+@media print{
+  .cs,.cs-nav{position:static}
+  .cs{border-bottom:1.5px solid var(--marca)}
+  .cs-nav,.cs__busca,.cs__bt,.aviso-demo,.pular{display:none!important}
+}
+/* <<< cabeçalho */
 
 /* ---------- página ---------- */
 .pg{max-width:var(--larg);margin:0 auto;padding:0 var(--m) 64px;min-height:60vh}
@@ -113,6 +213,21 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .cifra{min-width:0}
 .cifra__n{display:block;color:var(--marca);font-size:34px;line-height:1;font-weight:800;font-stretch:118%;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .cifra__r{display:block;margin-top:5px;font-size:12.5px;color:var(--sec);max-width:24ch}
+/* número que filtra a lista logo abaixo: é um botão, com o rótulo sublinhado como todo link do painel */
+.cifra--filtro{padding:0 0 6px;border:0;border-bottom:3px solid transparent;background:none;text-align:left}
+.cifra--filtro .cifra__r{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.cifra--filtro:hover .cifra__r{color:var(--ink);text-decoration-thickness:2px}
+.cifra--filtro[aria-pressed="true"]{border-color:var(--marca)}
+.cifra--filtro[aria-pressed="true"] .cifra__r{color:var(--marca);font-weight:700}
+/* atalhos para as partes de uma página longa */
+.atalhos{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 24px;padding:9px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.atalhos__rot{font-size:10.5px;font-weight:800;font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;color:var(--ter)}
+.atalhos__grupo{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;min-width:0}
+.atalhos__grupo b{font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.09em;text-transform:uppercase;color:var(--congresso)}
+.atalhos__grupo--camara b{color:var(--camara)}
+.atalhos__grupo--senado b{color:var(--senado)}
+.atalhos a{font-weight:600;white-space:nowrap}
+.atalhos small{font-size:12.5px;color:var(--sec)}
 
 /* ---------- listas de itens (boletim) ---------- */
 .itens{list-style:none;margin:0;padding:0;border-top:1px solid var(--marca)}
@@ -135,7 +250,6 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .resumo__rot{font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.09em;text-transform:uppercase;color:var(--sec)}
 .resumo__txt{margin:0;font-size:17px;line-height:1.42;max-width:105ch}
 .resumo__txt b{font-weight:800}
-.bloco{scroll-margin-top:10px}
 .bloco .msg{margin:0 0 12px;max-width:120ch;line-height:1.5}
 /* andamento: a leitura direta ao lado da proposição; o despacho da fonte fica a um toque */
 .andou{font-weight:600;color:var(--sec)}
@@ -278,6 +392,8 @@ div.blk__tit{margin-top:2px}
 /* busca */
 .res-grupo{margin:26px 0 0}
 .res-grupo h2{font-size:18px}
+.res-mais{margin:22px 0 0}
+.res-mais .bt{height:auto;min-height:38px;padding:8px 14px;white-space:normal;text-align:left}
 
 /* saúde dos dados */
 .estado{display:inline-flex;align-items:center;gap:6px;font-weight:700}
@@ -300,7 +416,7 @@ div.blk__tit{margin-top:2px}
 
 /* impressão */
 /* no papel o fundo é branco e as superfícies viram linha: a impressora costuma não imprimir fundo */
-@media print{.nav,.topo__busca,.menu-bt,.tab-barra .bt,.tab-ordem,.demo,.acomp,.pular{display:none!important}html,body{background:var(--branco)}.pg{padding:0}.tab th{position:static;background:none;border-bottom:1.5px solid var(--marca)}.filtros{background:none;padding:10px 0;border-bottom:1px solid var(--line)}}
+@media print{.tab-barra .bt,.tab-ordem,.acomp{display:none!important}html,body{background:var(--branco)}.pg{padding:0}.tab th{position:static;background:none;border-bottom:1.5px solid var(--marca)}.filtros{background:none;padding:10px 0;border-bottom:1px solid var(--line)}}
 
 /* ---------- telas menores ---------- */
 @media (max-width:1100px){
@@ -308,16 +424,6 @@ div.blk__tit{margin-top:2px}
 }
 @media (max-width:860px){
   .casas,.casas--3,.colunas{grid-template-columns:minmax(0,1fr);gap:26px 0}
-  .menu-bt{display:inline-flex;align-items:center}
-  .topo__busca{order:3;flex-basis:100%;max-width:none;margin-left:0}
-  .topo__conta{margin-left:auto}
-  .nav{display:none;border-bottom:1px solid var(--marca)}
-  .nav.aberta{display:block}
-  .nav ul{flex-direction:column;align-items:stretch;gap:0}
-  .nav li{display:block;border-bottom:1px solid var(--line)}
-  .nav__grupo{padding:12px 0 4px;border-left:0}
-  .nav a{padding:10px 0;border-bottom:0}
-  .nav a[aria-current="page"]{border-left:3px solid var(--marca);padding-left:8px}
   .item{grid-template-columns:minmax(0,1fr);gap:2px}
   .resumo__l{grid-template-columns:minmax(0,1fr)}
   .resumo__rot:empty{display:none}
@@ -325,10 +431,6 @@ div.blk__tit{margin-top:2px}
   .cifra__n{font-size:28px}
 }
 @media (max-width:480px){
-  .marca{flex-wrap:wrap;gap:6px 10px}
-  .marca svg{width:38px;height:20px}
-  .marca__nome{font-size:17px}
-  .selo{font-size:9.5px}
   .ficha-cab{grid-template-columns:minmax(0,1fr)}
   .foto{width:84px;height:108px}
   .linha-barra{grid-template-columns:72px minmax(0,1fr) 46px}

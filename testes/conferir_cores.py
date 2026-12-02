@@ -1,8 +1,11 @@
 """Confere a regra de cores do painel (paleta Petróleo, escolhida em 01/12/2026).
 
 1. Toda cor vive nos tokens de `site/estilo/painel.css` (bloco `:root`): nenhuma cor escrita solta no estilo,
-   nas páginas, no cabeçalho ou no JavaScript. Gráfico lê o token com `P.cor` e `P.tons`. Ficam de fora o ícone do
-   site (arquivo SVG solto) e os simuladores, que têm estilo próprio até o lote 3 de UX.
+   nas páginas, no cabeçalho ou no JavaScript. Gráfico lê o token com `P.cor` e `P.tons`. Fica de fora o ícone do
+   site (arquivo SVG solto).
+   Os simuladores recebem os mesmos tokens na montagem: as folhas de `ferramentas/` (`paleta.css`, `no_site.css`)
+   também não podem escrever cor. As cores do pacote original, em `importados/`, ficam como vieram; a troca das que
+   vão para os gráficos é a tabela `CORES_JS` de `ferramentas/montar.py`, que aponta para os tokens.
 2. Todo token que o JavaScript pede existe.
 3. Os pares de texto e fundo que o site usa passam do contraste mínimo de leitura (4,5 para 1).
 
@@ -30,6 +33,10 @@ PARES = [
     ("sec", "tinta", "rótulo de filtro"),
     ("ter", "fundo", "rótulo de grupo do menu"),
     ("ter", "branco", "texto de exemplo dos campos"),
+    ("sec", "branco", "descrição nas sugestões da busca"),
+    ("marca", "tinta", "sugestão escolhida na busca"),
+    ("branco", "camara", "placa da Câmara no simulador"),
+    ("branco", "senado", "placa do Senado no simulador"),
     ("camara", "fundo", "número e nome da Câmara"),
     ("camara", "camara-lav", "faixa e etiqueta da Câmara"),
     ("senado", "fundo", "número e nome do Senado"),
@@ -74,6 +81,17 @@ def main():
         for n, linha in enumerate(arq.read_text(encoding="utf-8").splitlines(), 1):
             if COR.search(linha):
                 falhas.append(f"{arq.relative_to(RAIZ)}:{n}: cor escrita no código; use o token (P.cor): {linha.strip()[:90]}")
+
+    for arq in sorted((RAIZ / "ferramentas").glob("*.css")):
+        for n, linha in enumerate(arq.read_text(encoding="utf-8").splitlines(), 1):
+            if COR.search(linha):
+                falhas.append(f"{arq.relative_to(RAIZ)}:{n}: cor escrita na folha dos simuladores; use o token: {linha.strip()[:90]}")
+    # a troca de cores dos gráficos dos simuladores só pode apontar para tokens que existem
+    montar = (RAIZ / "ferramentas" / "montar.py").read_text(encoding="utf-8")
+    bloco = montar[montar.index("CORES_JS = ["):montar.index("]\n", montar.index("CORES_JS = ["))]
+    for nome in sorted(set(re.findall(r"\{([a-z0-9-]+)\}", bloco))):
+        if nome not in tokens:
+            falhas.append(f"ferramentas/montar.py troca uma cor do simulador pelo token --{nome}, que não existe em painel.css")
 
     # 2. tokens pedidos pelo JavaScript
     pedidos = set()

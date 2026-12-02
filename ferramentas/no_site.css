@@ -1,0 +1,11 @@
+/* Só na página do site (não vai para o arquivo único): o simulador abaixo do cabeçalho comum do painel. */
+.pg{--m:clamp(16px,3.2vw,48px)}  /* a mesma margem lateral do cabeçalho */
+/* a marca e o selo já estão no cabeçalho do painel; da faixa do simulador fica só a data dos dados */
+.co-wrap > .topo{padding:10px var(--m) 0;border-bottom:0}
+.co-wrap > .topo .marca{display:none}
+.co-wrap > .tit{padding-top:22px}
+/* a barra de resultado do simulador desce para baixo do que fica fixo no alto */
+.fixa{top:var(--topo-fixo);visibility:hidden;transition:transform .18s ease,visibility 0s .18s}
+.fixa.on{visibility:visible;transition:transform .18s ease}
+.co-wrap:focus{outline:0}
+.unico{font-weight:600;text-decoration:underline;text-underline-offset:3px}

@@ -701,6 +701,13 @@ class Recortes:
         for o in self.m.orgaos.values():
             it.append(["c", o["id"], o["sigla"], f"{'Câmara' if o['casa'] == 'camara' else 'Senado'} · {o.get('apelido') or o['nome']}",
                        chave_busca(f"{o['sigla']} {o['nome']} {o.get('apelido') or ''}")])
+        # Medidas provisórias pelo apelido que o Congresso dá a cada uma ("Desenrola Brasil 3.0"). A ementa quase nunca
+        # traz o nome de uso, então sem isto "desenrola" ou "gás do povo" não acham a MP.
+        for x in getattr(m, "mpvs", []):
+            apelido = (x.get("apelido") or "").strip()
+            if x.get("chave") and apelido:
+                tipo, numero, ano = x["chave"].split("-")
+                it.append(["m", x["chave"], f"{tipo} {numero}/{ano}", curto(apelido, 140), chave_busca(f"{apelido} {tipo} {numero}/{ano} mp {numero}")])
         props = []
         for k, p in m.props.items():
             props.append([k, curto(p.get("ementa"), 100), 1 if p.get("executivo") else 0])

@@ -1,11 +1,18 @@
 """Monta os dois simuladores dentro do site do painel: /coalizoes e /comissoes.
 
-As páginas, estilos, scripts e dados vêm do pacote original (ORIGEM), sem cópia: o que muda é só o que vinha do
-site hospedeiro (menu, login, folha de estilo base, ECharts e o nome do site no título). Também gera os dois
-arquivos únicos, com o nome do painel, para baixar e compartilhar.
+As páginas, estilos, scripts e dados vêm do pacote original (ORIGEM), sem cópia. O que muda é o que vinha do site
+hospedeiro (cabeçalho, login, folha de estilo base, ECharts e o nome do site no título) e a paleta:
+
+- cabeçalho: o mesmo do painel (site/parciais/topo.html), com o estilo dele (trecho marcado em site/estilo/painel.css)
+  e o script comum (/js/painel.js), que cuida do menu, da busca e do que fica fixo ao rolar;
+- paleta Petróleo: os tokens do painel mais ferramentas/paleta.css, e as cores dos gráficos trocadas pelos tokens.
+
+Também gera os dois arquivos únicos, com o nome do painel e a mesma paleta, para baixar e compartilhar. Eles não levam
+o cabeçalho do site: abrem sozinhos, sem internet.
 
 Uso: python ferramentas/montar.py --saida publico
-Rodado pelo scripts/montar_site.py. Quando a migração do pacote for conferida, só ORIGEM muda.
+Rodado pelo scripts/montar_site.py, depois de copiar site/js para a saída. Quando a migração do pacote for conferida,
+só ORIGEM muda.
 """
 import argparse
 import base64
@@ -22,29 +29,17 @@ PASTA = "ferramentas"  # pasta dos arquivos dentro de publico/
 
 UNICOS = {"coalizoes": "Simulador_de_Coalizoes_2027.html", "comissoes": "Comissoes_e_Blocos_2027.html"}
 
-# Menu do painel no desenho da página dos simuladores (classes site-nav, já estilizadas em coalizoes.css)
-MENU = [
-    ("/", "Hoje"),
-    ("/congresso/bancadas", "Bancadas"),
-    ("/congresso/votacoes", "Votações"),
-    ("/congresso/proposicoes", "Proposições"),
-    ("/congresso/pauta", "Pauta"),
-    ("/congresso/prazos", "Prazos"),
-    ("/coalizoes", "Coalizões"),
-    ("/comissoes", "Comissões"),
-    ("/dados", "Saúde dos dados"),
-    ("/sobre", "Método"),
+# Cores escritas nos scripts do pacote (gráficos e legendas), trocadas pelos tokens do painel na montagem.
+# (texto no pacote, texto novo com o nome do token entre chaves, quantas vezes aparece). A contagem é conferida:
+# se o pacote mudar, a montagem para em vez de publicar gráfico com cor antiga.
+CORES_JS = [
+    ('txt: "#101513"', 'txt: "{ink}"', 1),
+    ('mut: "#55605A"', 'mut: "{sec}"', 1),
+    ('lin: "#D5D9D4"', 'lin: "{line}"', 1),
+    ('backgroundColor: "#101513"', 'backgroundColor: "{ink}"', 1),
+    ('color: "#111"', 'color: "{ink}"', 1),
+    ('#101513', '{marca}', 6),
 ]
-
-# O que a folha base do site hospedeiro dava ao menu e que coalizoes.css não repete
-CSS_MENU = """.site-nav{display:flex;align-items:center;justify-content:space-between}
-.site-nav__back{text-decoration:none;font-size:14px;letter-spacing:-.005em;white-space:nowrap}
-.site-nav__back:hover{text-decoration:underline}
-.site-nav__links{display:flex}
-.site-nav__link{text-decoration:none;font-size:13px}
-.demo{background:#8A5A00;color:#fff;font:600 13px/1.4 'Archivo',Arial,sans-serif;padding:6px clamp(20px,3.4vw,48px);text-align:center}
-.unico{font-weight:600;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:640px){.site-nav{flex-direction:column;align-items:flex-start}.site-nav__links{width:100%;flex-wrap:wrap!important;overflow-x:visible}.site-nav__links a{flex:0 1 auto}}"""
 
 LETRA_SITE = '@font-face{font-family:"Archivo";src:url(/vendor/archivo-variable.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}\n'
 
@@ -72,17 +67,25 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def menu(ativo, cfg, demo):
-    itens = ""
-    for u, t in MENU:
-        marca = ' site-nav__link--active" aria-current="page' if u == ativo else ""
-        itens += f'<a href="{u}" class="site-nav__link{marca}">{esc(t)}</a>'
-    sair = "" if demo else '<a href="/api/auth/logout" class="site-nav__sair" title="Sair">sair</a>'
-    faixa = ('<div class="demo" role="note">Modo de demonstração: o login ainda não foi configurado. '
-             'Até lá, o endereço principal fica aberto, só com dado público.</div>') if demo else ""
-    return (f'{faixa}<nav class="site-nav" aria-label="Navegação do painel">'
-            f'<a href="/" class="site-nav__back">&larr; {esc(cfg["nome"])}</a>'
-            f'<div class="site-nav__links">{itens}{sair}</div></nav>')
+def do_painel():
+    """O que os simuladores tomam do painel: os tokens de cor (bloco :root), o estilo do cabeçalho (trecho marcado)
+    e o próprio cabeçalho."""
+    css = le(RAIZ, "site", "estilo", "painel.css")
+    ini = css.index(":root{")
+    raiz = css[ini:css.index("}", ini) + 1]
+    tokens = dict(re.findall(r"--([a-z0-9-]+):(#[0-9A-Fa-f]{3,8})\b", raiz))
+    fim = "/* <<< cabeçalho */"
+    estilo = css[css.index("/* >>> cabeçalho"):css.index(fim) + len(fim)]
+    topo = re.sub(r"<!--/?(?:busca|menu)-->", "", le(RAIZ, "site", "parciais", "topo.html"))
+    return raiz, tokens, estilo, topo
+
+
+def cores_js(js, tokens):
+    for velho, novo, n in CORES_JS:
+        assert js.count(velho) == n, f"cor {velho!r}: esperava {n} no script do pacote, achei {js.count(velho)}"
+        js = js.replace(velho, novo.format(**tokens))
+    assert "#101513" not in js and "#55605A" not in js, "sobrou cor do modelo antigo no script do simulador"
+    return js
 
 
 def adapta(tpl, cfg):
@@ -91,7 +94,17 @@ def adapta(tpl, cfg):
     assert "Panorama Eleitoral" not in tpl, "o modelo ainda cita o Panorama Eleitoral"
     tpl = tpl.replace('<span class="selo" title="Ferramenta em validação: números, textos e layout podem mudar">Versão de teste</span>',
                       f'<span class="selo" title="Ferramenta em validação: números, textos e layout podem mudar">{esc(cfg["selo"])}</span>')
+    # as duas cúpulas da marca, que o pacote desenha com a cor escrita, passam a ler os tokens
+    for cor, token in (("#1B4B9B", "senado"), ("#0E6B45", "camara")):
+        assert tpl.count(f'fill="{cor}"') == 1, f"marca do modelo: esperava uma cúpula {cor}"
+        tpl = tpl.replace(f'fill="{cor}"', f'style="fill:var(--{token})"')
     return tpl
+
+
+def no_site(tpl):
+    """Na página do site, o conteúdo do simulador é o alvo do atalho "Pular para o conteúdo" do cabeçalho."""
+    assert tpl.count('<div class="co-wrap pg') == 1
+    return tpl.replace('<div class="co-wrap pg', '<div id="conteudo" tabindex="-1" class="co-wrap pg')
 
 
 def monta(tpl, head, nav, scripts, irma):
@@ -101,19 +114,34 @@ def monta(tpl, head, nav, scripts, irma):
             .replace("<!--SCRIPTS-->", scripts).replace("<!--IRMA-->", irma))
 
 
+def config_do_painel(cfg, demo):
+    """O que o script comum do painel (painel.js) espera em window.PAINEL. Igual ao que scripts/montar_site.py grava."""
+    fatias = 512
+    try:
+        import sys
+        sys.path.insert(0, RAIZ)
+        from recortes.gerar import N_FATIAS
+        fatias = N_FATIAS
+    except Exception:
+        pass
+    return {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"]}
+
+
 def montar(saida, demo):
     cfg = json.loads(le(RAIZ, "config", "site.json"))
     dest = os.path.join(saida, PASTA)
     letra64 = base64.b64encode(open(os.path.join(SITE, "vendor", "archivo-variable.woff2"), "rb").read()).decode()
     letra_unico = ('@font-face{font-family:"Archivo";src:url(data:font/woff2;base64,' + letra64 +
                    ') format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}\n')
-    css_base = le(SITE, "coalizoes.css")
+    raiz, tokens, css_cab, topo = do_painel()
+    paleta = "\n/* tokens do painel */\n" + raiz + "\n" + le(RAIZ, "ferramentas", "paleta.css")
+    css_base = le(SITE, "coalizoes.css") + paleta          # vale para a página do site e para o arquivo único
     css_cm = le(SITE, "comissoes.css")
     ech = le(SITE, "vendor", "echarts.min.js")
     arquivos = {
-        "coalizoes.css": LETRA_SITE + css_base + "\n" + CSS_MENU + "\n",
+        "coalizoes.css": LETRA_SITE + css_base + "\n" + css_cab + "\n" + le(RAIZ, "ferramentas", "no_site.css"),
         "comissoes.css": css_cm,
-        "coalizoes.js": le(SITE, "coalizoes.js"),
+        "coalizoes.js": cores_js(le(SITE, "coalizoes.js"), tokens),
         "comissoes.js": le(SITE, "comissoes.js"),
         "coalizoes_dados.js": le(DADOS, "coalizoes_dados.js"),
         "comissoes_dados.js": le(DADOS, "comissoes_dados.js"),
@@ -122,16 +150,22 @@ def montar(saida, demo):
         grava(os.path.join(dest, nome), txt)
     v = {n: h(t) for n, t in arquivos.items()}
     url = lambda n: f"/{PASTA}/{n}?v={v[n]}"
-    icone = '  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+    comum = os.path.join(saida, "js", "painel.js")
+    assert os.path.exists(comum), "falta js/painel.js na saída: rode scripts/montar_site.py, que copia o site antes de chamar este script"
+    cabeca = ('  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+              '  <link rel="preload" href="/vendor/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>\n')
+    painel = (f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo), ensure_ascii=False)};</script>\n'
+              f'<script src="/js/painel.js?v={h(le(comum))}" defer></script>\n')
+    cab = topo.replace("{{NOME}}", esc(cfg["nome"])).replace("{{SELO}}", esc(cfg["selo"]))
     baixar = lambda chave, rot: (f' <a class="unico" href="/{PASTA}/{UNICOS[chave]}" download>Baixar {rot} em arquivo único</a>, '
                                  'que abre sem internet.')
 
     # Simulador de coalizões
     tpl = adapta(le(SITE, "coalizoes.template.html"), cfg)
-    html = monta(tpl,
-                 icone + f'  <link rel="stylesheet" href="{url("coalizoes.css")}">',
-                 menu("/coalizoes", cfg, demo),
-                 f'<script src="/vendor/echarts.min.js"></script>\n<script src="{url("coalizoes_dados.js")}"></script>\n<script src="{url("coalizoes.js")}"></script>',
+    html = monta(no_site(tpl),
+                 cabeca + f'  <link rel="stylesheet" href="{url("coalizoes.css")}">',
+                 cab,
+                 painel + f'<script src="/vendor/echarts.min.js"></script>\n<script src="{url("coalizoes_dados.js")}"></script>\n<script src="{url("coalizoes.js")}"></script>',
                  ' Veja também: <a href="/comissoes" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">Comissões e blocos</a>.'
                  + baixar("coalizoes", "o simulador"))
     grava(os.path.join(saida, "coalizoes.html"), html)
@@ -141,10 +175,10 @@ def montar(saida, demo):
 
     # Comissões e blocos
     tpl = adapta(le(SITE, "comissoes.template.html"), cfg)
-    html = monta(tpl,
-                 icone + f'  <link rel="stylesheet" href="{url("coalizoes.css")}">\n  <link rel="stylesheet" href="{url("comissoes.css")}">',
-                 menu("/comissoes", cfg, demo),
-                 f'<script src="{url("comissoes_dados.js")}"></script>\n<script src="{url("comissoes.js")}"></script>',
+    html = monta(no_site(tpl),
+                 cabeca + f'  <link rel="stylesheet" href="{url("coalizoes.css")}">\n  <link rel="stylesheet" href="{url("comissoes.css")}">',
+                 cab,
+                 painel + f'<script src="{url("comissoes_dados.js")}"></script>\n<script src="{url("comissoes.js")}"></script>',
                  '<span class="cm-irma">Página irmã do <a href="/coalizoes">Simulador de coalizões</a>.' + baixar("comissoes", "esta página") + '</span>')
     grava(os.path.join(saida, "comissoes.html"), html)
     unico = monta(tpl, "<style>\n" + letra_unico + css_base + "\n" + css_cm + "</style>", "",

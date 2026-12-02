@@ -1,25 +1,38 @@
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div class="demo" id="faixaDemo" hidden><b>Modo de demonstração.</b> O login por e-mail ainda não está ligado: até lá, o endereço principal fica aberto, só com dado público e fora dos buscadores. <a href="/sobre#acesso">Saiba mais</a></div>
-<header class="topo">
-  <a class="marca" href="/" aria-label="{{NOME}}: página inicial"><svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true"><path class="marca__senado" d="M2 20 A9 9 0 0 1 20 20 Z"/><path class="marca__camara" d="M24 8 A10.5 10.5 0 0 0 45 8 Z"/></svg><span class="marca__nome">{{NOME}}</span><span class="selo" title="Ferramenta em validação: números, textos e layout podem mudar">{{SELO}}</span></a>
-  <form class="topo__busca" action="/busca" method="get" role="search"><label class="vis-oculto" for="buscaTopo">Buscar parlamentar, partido, comissão ou proposição</label><input id="buscaTopo" name="q" type="search" placeholder="Parlamentar, partido, comissão ou “PL 1087/2025”" autocomplete="off"><button type="submit">Buscar</button></form>
-  <span class="topo__conta" id="conta"></span>
-  <button class="menu-bt" type="button" id="menuBt" aria-expanded="false" aria-controls="nav">Menu</button>
+<div class="aviso-demo" id="faixaDemo" hidden><b>Modo de demonstração.</b> <span class="aviso-demo__mais">O login por e-mail ainda não está ligado: até lá, o endereço principal fica aberto, só com dado público e fora dos buscadores.</span> <a href="/sobre#acesso">Saiba mais</a></div>
+<header class="cs" id="cs">
+  <div class="cs__linha">
+    <a class="cs__marca" href="/" aria-label="{{NOME}}: página inicial"><svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true"><path class="cs__senado" d="M2 20 A9 9 0 0 1 20 20 Z"/><path class="cs__camara" d="M24 8 A10.5 10.5 0 0 0 45 8 Z"/></svg><span class="cs__id"><span class="cs__nome">{{NOME}}</span><span class="cs__selo" title="Ferramenta em validação: números, textos e layout podem mudar">{{SELO}}</span></span></a>
+    <!--busca--><form class="cs__busca" id="csBusca" action="/busca" method="get" role="search">
+      <label class="vis-oculto" for="buscaTopo">Buscar parlamentar, partido, comissão ou proposição</label>
+      <input id="buscaTopo" name="q" type="search" placeholder="Nome, partido, comissão ou “PL 1087/2025”" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="csSug">
+      <button type="submit">Buscar</button>
+      <div class="cs__sug" id="csSug" role="listbox" aria-label="Sugestões da busca" hidden></div>
+      <span class="vis-oculto" id="csSugN" role="status"></span>
+    </form><!--/busca-->
+    <span class="cs__conta" id="conta"></span>
+    <!--busca--><button class="cs__bt cs__bt--busca" type="button" id="buscaBt" aria-expanded="false" aria-controls="csBusca">Buscar</button><!--/busca-->
+    <!--menu--><button class="cs__bt cs__bt--menu" type="button" id="menuBt" aria-expanded="false" aria-controls="nav">Menu</button><!--/menu-->
+  </div>
 </header>
-<nav class="nav" id="nav" aria-label="Seções">
-  <ul>
-    <li><a href="/" data-rota="/">Hoje</a></li>
-    <li class="nav__grupo" aria-hidden="true">Congresso</li>
-    <li><a href="/congresso/bancadas" data-rota="/congresso/bancadas">Bancadas</a></li>
-    <li><a href="/congresso/votacoes" data-rota="/congresso/votacoes">Votações</a></li>
-    <li><a href="/congresso/proposicoes" data-rota="/congresso/proposicoes">Proposições</a></li>
-    <li><a href="/congresso/pauta" data-rota="/congresso/pauta">Pauta</a></li>
-    <li><a href="/congresso/prazos" data-rota="/congresso/prazos">Prazos</a></li>
-    <li class="nav__grupo" aria-hidden="true">Ferramentas</li>
-    <li><a href="/coalizoes" data-rota="/coalizoes">Coalizões</a></li>
-    <li><a href="/comissoes" data-rota="/comissoes">Comissões</a></li>
-    <li class="nav__grupo" aria-hidden="true">Sobre</li>
-    <li><a href="/dados" data-rota="/dados">Saúde dos dados</a></li>
-    <li><a href="/sobre" data-rota="/sobre">Método</a></li>
-  </ul>
-</nav>
+<!--menu--><nav class="cs-nav" id="nav" aria-label="Seções">
+  <div class="cs-nav__dentro">
+    <ul>
+      <li><a href="/" data-rota="/">Hoje</a></li>
+      <li class="cs-nav__grupo" aria-hidden="true"><span>Congresso</span></li>
+      <li><a href="/congresso/bancadas" data-rota="/congresso/bancadas">Bancadas</a></li>
+      <li><a href="/congresso/votacoes" data-rota="/congresso/votacoes">Votações</a></li>
+      <li><a href="/congresso/proposicoes" data-rota="/congresso/proposicoes">Proposições</a></li>
+      <li><a href="/congresso/pauta" data-rota="/congresso/pauta">Pauta</a></li>
+      <li><a href="/congresso/prazos" data-rota="/congresso/prazos">Prazos</a></li>
+      <li class="cs-nav__grupo" aria-hidden="true"><span>Ferramentas</span></li>
+      <li><a href="/coalizoes" data-rota="/coalizoes">Coalizões</a></li>
+      <li><a href="/comissoes" data-rota="/comissoes">Comissões</a></li>
+      <li class="cs-nav__grupo" aria-hidden="true"><span>Sobre</span></li>
+      <li><a href="/dados" data-rota="/dados">Saúde dos dados</a></li>
+      <li><a href="/sobre" data-rota="/sobre">Método</a></li>
+      <li class="cs-nav__conta" id="contaMenu" hidden></li>
+    </ul>
+    <!--busca--><button class="cs-nav__busca" type="button" id="buscaBtNav" aria-controls="csBusca">Buscar</button><!--/busca-->
+  </div>
+</nav><!--/menu-->

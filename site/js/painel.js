@@ -143,6 +143,13 @@
     tenta();
   }
   document.addEventListener('DOMContentLoaded', restaurarRolagem);
+  // endereço com âncora (#senado-blocos): o alvo só existe depois que a página desenha, então quem desenha chama isto
+  function irParaAncora() {
+    if (VOLTANDO || location.hash.length < 2) return;
+    let alvo = null;
+    try { alvo = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* âncora mal formada */ }
+    if (alvo) alvo.scrollIntoView();
+  }
 
   // ---------- tabela com ordenação e CSV ----------
   // colunas: [{id, rot, v: linha=>valor (para ordenar e CSV), html: linha=>html, cls, ordem:'asc'|'desc',
@@ -342,24 +349,233 @@
   let tRes;
   window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => graficos.forEach(g => { try { g.resize(); } catch (e) { /* removido */ } }), 120); });
 
-  // ---------- topo: menu, conta, rota atual, demonstração ----------
+  // ---------- busca: índice leve, sugestões e tolerância a erro de digitação ----------
+  // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e medidas provisórias com apelido (m).
+  // Cada item: [tipo, id, rótulo, descrição, chave de busca]. As ementas ficam em busca_proposicoes.json, que só a
+  // página de resultados carrega, e só quando precisa.
+  let indLeve = null;
+  function indiceLeve() {
+    if (!indLeve) {
+      indLeve = json('busca.json').then(d => d.itens.map(it => ({ t: it[0], id: it[1], rot: it[2], desc: it[3], k: it[4], pal: it[4].split(' ') })));
+      indLeve.catch(() => { indLeve = null; });
+    }
+    return indLeve;
+  }
+  function destinoBusca(t, id) {
+    if (t === 'p') return '/parlamentar?id=' + encodeURIComponent(id);
+    if (t === 'g') return '/partido?sigla=' + encodeURIComponent(id);
+    if (t === 'c') return `/congresso/bancadas?aba=comissoes&casa=${id.split('-')[0]}&comissao=${encodeURIComponent(id)}`;
+    return '/proposicao?id=' + encodeURIComponent(id);
+  }
+  const semDobra = s => s.replace(/(.)\1+/g, '$1');   // letra dobrada conta como uma: "motta" e "mota" ficam iguais
+  // a e b diferem em no máximo uma letra (trocada, faltando, sobrando) ou em duas vizinhas invertidas
+  function quaseIgual(a, b) {
+    if (a === b) return true;
+    const la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    let i = 0;
+    while (i < la && i < lb && a[i] === b[i]) i++;
+    if (la === lb) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+    return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+  }
+  // o termo digitado parece a palavra do índice (ou o começo dela)? Termo curto não ganha tolerância: casaria com tudo
+  function parecida(termo, palavra) {
+    const t = semDobra(termo), p = semDobra(palavra);
+    if (p.startsWith(t)) return true;
+    if (termo.length < 4) return false;
+    if (quaseIgual(termo, palavra) || quaseIgual(t, p)) return true;
+    if (termo.length < 5) return false;
+    return [-1, 0, 1].some(d => quaseIgual(t, p.slice(0, t.length + d)));
+  }
+  // Procura no índice leve. Primeiro ao pé da letra (todos os termos dentro da chave); se nada casar, aceita nomes
+  // parecidos e avisa com aprox = true, para a tela dizer que o resultado é aproximado.
+  function procurar(itens, q, tipo) {
+    const nq = semAcento(q), termos = nq.split(' ').filter(Boolean);
+    const exatos = [], perto = [];
+    if (!termos.length) return { itens: [], aprox: false };
+    for (const it of itens) {
+      if (tipo && it.t !== tipo) continue;
+      const ativo = /fora de exerc/.test(it.desc) ? 0 : 5;
+      let p = 0;
+      if (it.t !== 'p' && semAcento(it.rot) === nq) p = 1000;
+      else if (termos.every(x => it.k.includes(x))) p = it.k.startsWith(nq) ? 50 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 20 : 1;
+      if (p) exatos.push([p + ativo, it]);
+      else if (!exatos.length && termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([ativo, it]);
+    }
+    const lista = exatos.length ? exatos : perto;
+    const ORDEM = 'pgcm';
+    lista.sort((a, b) => b[0] - a[0] || ORDEM.indexOf(a[1].t) - ORDEM.indexOf(b[1].t) || a[1].rot.localeCompare(b[1].rot, 'pt-BR'));
+    return { itens: lista.map(x => x[1]), aprox: !exatos.length && perto.length > 0 };
+  }
+  // a proposição "PL 1087/2025" está na base? Devolve a ficha resumida ou null, lendo só a fatia dela
+  async function proposicaoDaBase(chave) {
+    try { return (await json(`prop/${fatia(chave)}.json`))[chave] || null; } catch (e) { return null; }
+  }
+
+  // ---------- cabeçalho: menu, busca com sugestões, conta, rota atual, demonstração ----------
+  function iniciarSugestoes(form, inp, cx, aoFechar) {
+    let ops = [], ativo = -1, vez = 0, espera;
+    const status = document.getElementById('csSugN');
+    const fechar = () => {
+      vez++; ops = []; ativo = -1; cx.hidden = true; cx.innerHTML = '';
+      inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant');
+    };
+    const marcar = i => {
+      ativo = i;
+      ops.forEach((o, j) => o.setAttribute('aria-selected', j === i ? 'true' : 'false'));
+      if (i < 0) { inp.removeAttribute('aria-activedescendant'); return; }
+      inp.setAttribute('aria-activedescendant', ops[i].id);
+      const o = ops[i];   // rola só a caixa de sugestões, não a página
+      if (o.offsetTop < cx.scrollTop) cx.scrollTop = o.offsetTop;
+      else if (o.offsetTop + o.offsetHeight > cx.scrollTop + cx.clientHeight) cx.scrollTop = o.offsetTop + o.offsetHeight - cx.clientHeight;
+    };
+    const opcao = (i, href, rot, desc, tipo, casa) => `<a class="cs__op" role="option" id="csOp${i}" aria-selected="false" href="${href}"><span class="cs__op-rot">${esc(rot)}</span><span class="cs__op-desc">${esc(desc)}</span><span class="cs__op-tipo${casa ? ' cs__op-tipo--' + casa : ''}">${tipo}</span></a>`;
+    const todos = (i, q, txt) => `<a class="cs__op cs__op--todos" role="option" id="csOp${i}" aria-selected="false" href="/busca?q=${encodeURIComponent(q)}">${txt}</a>`;
+    function deItem(it, i) {
+      const casa = it.t === 'p' || it.t === 'c' ? it.id.split('-')[0] : it.t === 'm' ? 'congresso' : '';
+      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : it.t === 'g' ? 'Partido' : it.t === 'c' ? 'Comissão' : 'MP';
+      return opcao(i, destinoBusca(it.t, it.id), it.rot, it.desc, tipo, casa);
+    }
+    async function montar(q) {
+      const chave = chaveDeTexto(q);
+      if (chave) {
+        const p = await proposicaoDaBase(chave);
+        if (p) return { html: opcao(0, destinoBusca('r', chave), rotProp(chave), p.ementa || p.descricao_tipo || '', 'Proposição', ''), n: 1 };
+        return { html: `<p class="cs__sug-nota">${esc(rotProp(chave))} não está na base do painel.</p>` + todos(0, q, 'Ver o que a base reúne'), n: 0 };
+      }
+      const r = procurar(await indiceLeve(), q);
+      const lista = r.itens.slice(0, 7);
+      let html = r.aprox ? '<p class="cs__sug-nota">Nada com essa grafia. Nomes parecidos:</p>' : '';
+      html += lista.map(deItem).join('');
+      html += todos(lista.length, q, !lista.length ? `Procurar “${esc(q)}” nas ementas das proposições`
+        : r.itens.length > lista.length ? `Ver os ${num(r.itens.length)} resultados` : 'Ver na página de resultados, com as proposições');
+      return { html, n: r.itens.length };
+    }
+    async function sugerir() {
+      const q = inp.value.trim(), minha = ++vez;
+      if (q.length < 2) { fechar(); return; }
+      let m;
+      try { m = await montar(q); } catch (e) { return; }   // sem o índice, o Enter ainda leva à página de resultados
+      if (minha !== vez) return;
+      cx.innerHTML = m.html;
+      cx.hidden = false; cx.scrollTop = 0;
+      inp.setAttribute('aria-expanded', 'true');
+      ops = [...cx.querySelectorAll('[role="option"]')];
+      marcar(ops.length ? 0 : -1);
+      if (status) status.textContent = m.n ? `${num(m.n)} ${m.n === 1 ? 'sugestão' : 'sugestões'}. Enter abre a primeira.` : 'Nenhuma sugestão.';
+    }
+    // sem lista na tela (índice ainda chegando): decide para onde o Enter leva
+    async function destino(q) {
+      const chave = chaveDeTexto(q);
+      try {
+        if (chave) return (await proposicaoDaBase(chave)) ? destinoBusca('r', chave) : '/busca?q=' + encodeURIComponent(q);
+        const r = procurar(await indiceLeve(), q);
+        if (r.itens.length) return destinoBusca(r.itens[0].t, r.itens[0].id);
+      } catch (e) { /* segue para a página de resultados */ }
+      return '/busca?q=' + encodeURIComponent(q);
+    }
+    inp.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(sugerir, 90); });
+    inp.addEventListener('focus', () => { if (cx.hidden && inp.value.trim().length >= 2) sugerir(); });
+    inp.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+        if (cx.hidden) { sugerir(); ev.preventDefault(); return; }
+        if (!ops.length) return;
+        ev.preventDefault();
+        marcar((ativo + (ev.key === 'ArrowDown' ? 1 : ops.length - 1)) % ops.length);
+      } else if (ev.key === 'Escape') {
+        if (!cx.hidden) { fechar(); ev.stopPropagation(); } else if (aoFechar) aoFechar();
+      } else if (ev.key === 'Enter') {
+        const q = inp.value.trim();
+        if (!q) return;
+        ev.preventDefault();
+        clearTimeout(espera);
+        if (!cx.hidden && ativo >= 0) { location.href = ops[ativo].href; return; }
+        destino(q).then(u => { location.href = u; });
+      }
+    });
+    // o botão Buscar leva à página de resultados; só o número de uma proposição da base abre a ficha direto
+    form.addEventListener('submit', ev => {
+      const q = inp.value.trim();
+      ev.preventDefault();
+      if (!q) { inp.focus(); return; }
+      const chave = chaveDeTexto(q), lista = '/busca?q=' + encodeURIComponent(q);
+      if (!chave) { location.href = lista; return; }
+      proposicaoDaBase(chave).then(p => { location.href = p ? destinoBusca('r', chave) : lista; });
+    });
+    cx.addEventListener('mousedown', ev => ev.preventDefault());   // o clique na sugestão não tira o foco do campo antes da hora
+    form.addEventListener('focusout', () => setTimeout(() => { if (!form.contains(document.activeElement)) { fechar(); if (aoFechar) aoFechar(true); } }, 0));
+  }
+
   function iniciarTopo() {
+    const raiz = document.documentElement;
     const rota = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
-    document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.rota === rota) a.setAttribute('aria-current', 'page'); });
-    const bt = document.getElementById('menuBt'), nav = document.getElementById('nav');
-    if (bt) bt.onclick = () => { const on = nav.classList.toggle('aberta'); bt.setAttribute('aria-expanded', on); };
-    const q = param('q');
-    const inp = document.getElementById('buscaTopo');
-    if (inp && q && rota === '/busca') inp.value = q;
-    const conta = document.getElementById('conta');
+    const cs = document.getElementById('cs'), nav = document.getElementById('nav');
+    const bt = document.getElementById('menuBt'), btB = document.getElementById('buscaBt'), btN = document.getElementById('buscaBtNav');
+    const form = document.getElementById('csBusca'), inp = document.getElementById('buscaTopo');
+    if (nav) nav.querySelectorAll('a[data-rota]').forEach(a => { if (a.dataset.rota === rota) a.setAttribute('aria-current', 'page'); });
+
+    // altura do que fica fixo no alto: no celular a linha da marca, no computador o menu
+    const celular = window.matchMedia('(max-width:860px)');
+    const medir = () => { const fixo = celular.matches ? cs : nav; raiz.style.setProperty('--topo-fixo', (fixo ? fixo.offsetHeight : 0) + 'px'); };
+    medir();
+    if (window.ResizeObserver) { const ro = new ResizeObserver(medir); [cs, nav].forEach(e => { if (e) ro.observe(e); }); }
+    window.addEventListener('resize', medir);
+
+    const abrirMenu = on => {
+      if (!nav || !bt) return;
+      nav.classList.toggle('aberta', on); bt.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) abrirBusca(false);
+    };
+    // no celular estreito e no computador com a página rolada, o campo de busca fica recolhido atrás do botão Buscar
+    const abrirBusca = (on, foco) => {
+      if (!cs || !form) return;
+      cs.classList.toggle('cs--busca', on);
+      if (btB) { btB.setAttribute('aria-expanded', on ? 'true' : 'false'); btB.textContent = on ? 'Fechar' : 'Buscar'; }
+      if (on) { abrirMenu(false); inp.focus({ preventScroll: true }); } else if (foco && form.contains(document.activeElement)) (foco.offsetParent ? foco : inp).focus();
+    };
+    if (bt) bt.onclick = () => abrirMenu(!nav.classList.contains('aberta'));
+    if (btB) btB.onclick = () => abrirBusca(!cs.classList.contains('cs--busca'), btB);
+    if (btN) btN.onclick = () => abrirBusca(!cs.classList.contains('cs--busca'), btN);
+    if (form && inp) iniciarSugestoes(form, inp, document.getElementById('csSug'), saiu => {
+      // Esc devolve o foco ao botão; ao sair do campo, o painel de busca fecha se estava flutuando ou vazio
+      if (!saiu) abrirBusca(false, btN && btN.offsetParent ? btN : btB);
+      else if (raiz.classList.contains('cs-rolou') || !inp.value.trim()) abrirBusca(false);
+    });
+    // linha da marca fora da tela (só acontece no computador): o menu fixo mostra o seu botão Buscar
+    const linha = cs && cs.querySelector('.cs__linha');
+    if (linha && window.IntersectionObserver) {
+      new IntersectionObserver(es => {
+        const fora = !es[es.length - 1].isIntersecting;
+        if (!fora && raiz.classList.contains('cs-rolou') && !(form && form.contains(document.activeElement))) abrirBusca(false);
+        raiz.classList.toggle('cs-rolou', fora);
+      }).observe(linha);
+    }
+    document.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape' && nav && nav.classList.contains('aberta')) { abrirMenu(false); bt.focus(); }
+      // "/" leva ao campo de busca, de qualquer ponto da página
+      if (ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName) && !ev.target.isContentEditable) {
+        const campo = inp || document.getElementById('buscaQ');
+        if (!campo) return;
+        ev.preventDefault();
+        if (inp && !inp.offsetParent) abrirBusca(true); else campo.focus();
+      }
+    });
+    document.addEventListener('click', ev => {   // toque fora do menu aberto fecha o menu
+      if (nav && nav.classList.contains('aberta') && !nav.contains(ev.target) && !bt.contains(ev.target)) abrirMenu(false);
+    });
+
     if (CFG.demo) {
       const f = document.getElementById('faixaDemo'); if (f) f.hidden = false;
-    } else if (conta) {
+    } else if (document.getElementById('conta')) {
       fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(u => {
-        if (u && u.email) {
-          conta.innerHTML = `${esc(u.email)} · <button type="button" id="sair">Sair</button>`;
-          document.getElementById('sair').onclick = () => fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).finally(() => { location.href = '/login'; });
-        }
+        if (!u || !u.email) return;
+        ['conta', 'contaMenu'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.innerHTML = `${esc(u.email)} · <button type="button">Sair</button>`;
+          el.hidden = false;
+          el.querySelector('button').onclick = () => fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).finally(() => { location.href = '/login'; });
+        });
       }).catch(() => {});
     }
     json('meta.json').then(m => {
@@ -372,6 +588,6 @@
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, pares,
     lParl, lPart, lProp, lVot, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
-    carregando, falha, grafico, cor, tons,
+    carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora,
   };
 })();

@@ -75,15 +75,22 @@
       const lista = document.getElementById('lista');
       if (!evs.length) { lista.innerHTML = `<p class="vazio">Nenhum evento com estes filtros nesta semana.${!f.todos.checked && ocultos ? ` Há ${num(ocultos)} eventos sem deliberação: marque “Incluir eventos sem deliberação”.` : ''}</p>`; return; }
       const mantidos = evs.filter(e => !fora(e)), nFora = evs.length - mantidos.length;
+      // atalhos para os dias da semana: a página passa de dez telas no celular
+      const diasVis = [...new Set(evs.map(e => e.data))], hoje = P.hojeISO();
+      const atalhos = diasVis.length < 2 ? '' : `<nav class="atalhos" aria-label="Dias desta semana" style="margin:12px 0 0"><span class="atalhos__rot">Ir para</span>${diasVis.map(dd => {
+        const n = mantidos.filter(e => e.data === dd).length;
+        return `<span><a href="#dia-${dd}">${dd === hoje ? 'hoje, ' : ''}${esc(diaSemana(dd))}, ${data(dd).slice(0, 5)}</a> <small>${n ? pl(n, 'evento', 'eventos') : 'nenhum mantido'}</small></span>`;
+      }).join('')}</nav>`;
       const nExec = mantidos.reduce((a, e) => a + e.itens.filter(i => i.executivo).length, 0);
       lista.innerHTML = `<p class="contagem" style="margin:14px 0 0">${pl(mantidos.length, 'evento mantido', 'eventos mantidos')} · ${pl(mantidos.reduce((a, e) => a + e.itens.length, 0), 'item de pauta', 'itens de pauta')} · ${num(nExec)} do Executivo${nFora ? ` · ${pl(nFora, 'cancelado ou adiado', 'cancelados ou adiados')}` : ''}${!f.todos.checked && ocultos ? ` · ${pl(ocultos, 'evento sem deliberação oculto', 'eventos sem deliberação ocultos')}` : ''}</p>`
-        + [...new Set(evs.map(e => e.data))].map(dd => {
+        + atalhos + diasVis.map(dd => {
           const doDia = evs.filter(e => e.data === dd), ficam = doDia.filter(e => !fora(e));
-          return `<section class="bloco"><div class="bloco__top"><h2>${esc(diaSemana(dd))}, ${data(dd)}</h2></div>${ficam.length ? `<ul class="itens">${ficam.map(eventoHtml).join('')}</ul>` : '<p class="vazio">Nenhum evento mantido neste dia com estes filtros.</p>'}${foraDoDia(doDia.filter(fora), f.fora.checked)}</section>`;
+          return `<section class="bloco" id="dia-${dd}"><div class="bloco__top"><h2>${esc(diaSemana(dd))}, ${data(dd)}</h2></div>${ficam.length ? `<ul class="itens">${ficam.map(eventoHtml).join('')}</ul>` : '<p class="vazio">Nenhum evento mantido neste dia com estes filtros.</p>'}${foraDoDia(doDia.filter(fora), f.fora.checked)}</section>`;
         }).join('');
     };
     f.onchange = () => desenha(false);
     desenha(true);
+    P.irParaAncora();
   }
   document.addEventListener('DOMContentLoaded', iniciar);
 })();
