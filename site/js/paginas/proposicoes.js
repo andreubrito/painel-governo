@@ -34,7 +34,7 @@
         <input type="hidden" name="ordem"><button class="lnk" type="button" id="limpa">Limpar filtros</button>
       </form>
       <section class="bloco"><div id="t"></div>${fonte(d.fonte, 'autoria do Poder Executivo segundo cada Casa')}
-      <p class="nota">Fase: onde a proposição está agora, pela situação que cada Casa informa. “Em andamento” reúne Câmara, Senado, Congresso (projetos de lei do Congresso), MP em tramitação e sanção; as demais fases são desfechos. Os números do alto somam o total e filtram a lista.</p></section>`;
+      <p class="nota">Fase: onde a proposição está agora, pela situação que cada Casa informa. “Em andamento” reúne Câmara, Senado, Congresso (projetos de lei do Congresso), MP em tramitação e sanção; as demais fases são desfechos. Os números do alto somam o total e filtram a lista. <a href="/sobre#fase">Como a fase é definida</a></p></section>`;
     const form = document.getElementById('f');
     Object.keys(PADRAO).forEach(k => { form.elements[k].value = P.param(k, PADRAO[k]); });
     const grupoDe = id => GRUPOS.find(g => g.id === id);

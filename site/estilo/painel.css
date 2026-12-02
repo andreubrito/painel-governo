@@ -332,6 +332,8 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .tab th[aria-sort="ascending"] button::after{content:"▲";font-size:8px}
 .tab th[aria-sort="descending"] button::after{content:"▼";font-size:8px}
 .tab td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+/* duas tabelas lado a lado (Câmara e Senado): menos respiro entre colunas para o nome caber em uma linha */
+.casas .tab th,.casas .tab td{padding-left:7px;padding-right:7px}
 .tab td.n,.tab th.n{text-align:right}
 .tab td.n{white-space:nowrap}
 .tab td.nw{white-space:nowrap}
@@ -486,6 +488,8 @@ div.blk__tit{margin-top:2px}
   .sel,.inp,.tab-ordem .sel{height:44px;font-size:16px}   /* abaixo de 16 px o iPhone amplia a página ao focar o campo */
   .chk input{width:20px;height:20px}
   .lnk{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+  summary.lnk{display:list-item;min-height:0;padding:11px 0}   /* o abre e fecha mantém a seta */
+  .login .inp,.login .bt{height:44px;font-size:16px}
   .mais{margin-top:0}
   .mais > summary,.mais--bloco > summary{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:15px}
   .mais[open] > summary{margin-bottom:0}
