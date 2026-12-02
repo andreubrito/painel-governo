@@ -67,6 +67,18 @@
     NOMES_PROPRIOS.forEach(n => { t = t.replace(new RegExp('(^|[^a-zà-ÿ])' + n.toLowerCase() + '(?![a-zà-ÿ])', 'g'), '$1' + n); });
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
+  // órgão por extenso: o nome que a fonte dá e a sigla entre parênteses quando ela é de uso corrente (só letras e não é
+  // o começo do próprio nome, como PLEN e MESA). Sem nome conhecido, fica a sigla. nomes = { sigla: nome }, do recorte
+  function orgaoTxt(sigla, nomes) {
+    if (!sigla) return '';
+    const n = nomes && nomes[sigla];
+    if (!n) return String(sigla);
+    return /^[A-Z]{2,9}$/.test(sigla) && !semAcento(n).replace(/\s/g, '').startsWith(sigla.toLowerCase()) ? `${n} (${sigla})` : n;
+  }
+  function orgao(sigla, nomes) {
+    const t = orgaoTxt(sigla, nomes), m = t.match(/^(.*) (\([A-Z]{2,9}\))$/);
+    return m ? `${esc(m[1])} <small class="sg">${esc(m[2])}</small>` : esc(t);
+  }
   function chaveDeTexto(t) {
     const m = String(t || '').toUpperCase().match(/\b(PLP|PEC|MPV|MP|PLN|PDL|PLV|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
     if (!m) return null;
@@ -217,6 +229,8 @@
 
     function pintar(ls, mostra, blocos) {
       const vazio = op.vazio || 'Nada a mostrar com estes filtros.';
+      // sem linha não há tabela: fica a frase, sem cabeçalho de colunas, contagem zerada nem botão de baixar o que não existe
+      if (!ls.length) { caixa.innerHTML = `<p class="vazio">${vazio}</p>`; return; }
       const ordenaveis = op.colunas.filter(c => !c.semOrdem);
       const semOrdemEscolhida = !(st.col && ordenaveis.some(c => c.id === st.col));
       const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label><span>Ordenar por</span> <select class="sel" data-ordem>${semOrdemEscolhida ? '<option value="">ordem da fonte</option>' : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rot)}</option>`).join('')}</select></label>`
@@ -580,13 +594,13 @@
     }
     json('meta.json').then(m => {
       const g = document.getElementById('geradoEm');
-      if (g && m.gerado_em) g.textContent = 'Recortes gerados em ' + dataHora(m.gerado_em);
+      if (g && m.gerado_em) g.textContent = 'Dados gerados em ' + dataHora(m.gerado_em);
     }).catch(() => {});
   }
   document.addEventListener('DOMContentLoaded', iniciarTopo);
 
   window.P = {
-    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, pares,
+    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     lParl, lPart, lProp, lVot, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora,
   };

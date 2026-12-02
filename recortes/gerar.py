@@ -13,8 +13,8 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from recortes.leitura import (ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fase_da_mp, fora_da_agenda,
-                              nome_orgao, prazo_resolvido, sem_repeticao)
+from recortes.leitura import (EM_ANDAMENTO, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fase_da_mp, fase_do_projeto,
+                              fora_da_agenda, nome_orgao, prazo_resolvido, sem_repeticao, situacao_da_fase)
 from tratamento.modelo import chave_busca, rotulo_prop
 
 FERIADOS_FIXOS = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"}
@@ -399,19 +399,7 @@ class Recortes:
         if p["tipo"] == "MPV":
             mp = self.mpv_por_chave.get(p["chave"])
             return fase_da_mp(sit, cn.get("situacao"), cn.get("norma"), mp["tramitando"] if mp else None)
-        if s.get("norma") or "norma jur" in sit or "transformad" in sit:
-            return "Norma jurídica"
-        if "arquivad" in sit:
-            return "Arquivada"
-        if "sanção" in sit or "sancao" in sit:
-            return "Sanção"
-        if s and (s.get("tramitando") == "Sim"):
-            return "Senado"
-        if c:
-            return "Câmara"
-        if p["tipo"] == "PLN":
-            return "Congresso"
-        return "Senado" if s else "—"
+        return fase_do_projeto(p["tipo"], c, s, cn)
 
     def _proposicoes(self):
         m = self.m
@@ -442,13 +430,12 @@ class Recortes:
             reg["fonte"] = self._fonte(*([f for f, x in (("camara", p.get("camara")), ("senado", p.get("senado")), ("congresso", p.get("congresso"))) if x] or ["camara"]))
             reg.pop("fonte", None)
             fatias[p["numero"] % N_FATIAS][k] = {kk: vv for kk, vv in reg.items() if vv not in (None, [], {})}
-            if p.get("executivo") and (p["ano"] >= self.m.cfg["ano_inicial"] or reg["fase"] in ("Câmara", "Senado", "Sanção", "Congresso", "Em tramitação")):
+            if p.get("executivo") and (p["ano"] >= self.m.cfg["ano_inicial"] or reg["fase"] in EM_ANDAMENTO):
                 c = p.get("camara") or {}
                 ult = max([x for x in (c.get("data"), (p.get("senado") or {}).get("data"), (p.get("congresso") or {}).get("data_situacao")) if x] or [""])
                 carteira.append({"chave": k, "tipo": p["tipo"], "ano": p["ano"], "ementa": curto(p.get("ementa"), 220), "apres": p.get("apresentacao"),
-                                 # a situação de uma MP é a que o Congresso informa; a da Câmara para no envio ao Senado
-                                 "fase": reg["fase"], "sit": (p["tipo"] == "MPV" and (p.get("congresso") or {}).get("situacao")) or c.get("situacao")
-                                 or (p.get("senado") or {}).get("situacao") or (p.get("congresso") or {}).get("situacao"),
+                                 # a situação é a da Casa em que a proposição está; a da Câmara para no envio ao Senado ou ao Congresso
+                                 "fase": reg["fase"], "sit": situacao_da_fase(p["tipo"], reg["fase"], c, p.get("senado"), p.get("congresso")),
                                  "orgao": c.get("orgao"), "ult": ult[:10] if ult else None, "regime": c.get("regime"),
                                  "relator": rel, "relator_nome": reg["relator_nome"], "relator_texto": p.get("relator_texto"),
                                  "prazo": (mpv.get(k) or {}).get("prazo_fim"), "nvot": len(vot),

@@ -152,7 +152,8 @@ def _caixa_de_titulo(s):
         elif i and p.lower() in _MINUSCULAS:
             palavras.append(p.lower())
         else:
-            palavras.append(p[:1] + p[1:].lower())
+            m = re.match(r"^(\W*)(\w)(.*)$", p)     # a maiúscula fica na primeira letra, depois de um parêntese se houver
+            palavras.append(m.group(1) + m.group(2) + m.group(3).lower() if m else p)
     return " ".join(palavras)
 
 
@@ -196,3 +197,55 @@ def fase_da_mp(situacoes, situacao_congresso, norma, tramitando):
     if tramitando or (tramitando is None and cn):
         return "Em tramitação"
     return "Encerrada"
+
+
+# ------------------------------------------------------------------ fase de um projeto (PL, PLP, PEC, PLN, PDL)
+# Situações da Câmara em que a proposição saiu de lá sem virar norma. A lista oficial das situações está em
+# /api/v2/referencias/proposicoes/codSituacao (99 situações, lida em 01/12/2026).
+_NO_SENADO = ("aguardando apreciação pelo senado federal", "enviada ao senado federal")
+_RETIRADA = ("retirado pelo(a) autor(a)",)
+_ENCERRADA_NA_CAMARA = ("devolvida ao(à) autor(a)", "recusado", "vetado totalmente", "prejudicialidade", "transformado em nova proposição",
+                        "tramitação finalizada", "desmembrada", "inativa sinopse (carga jan/2001)")
+
+
+def fase_do_projeto(tipo, camara, senado, congresso):
+    """Onde está um projeto que não é medida provisória, pela situação que cada Casa informa.
+
+    camara, senado, congresso: o registro da proposição em cada Casa (ou None). Devolve a fase; as que estão em
+    andamento são Câmara, Senado, Congresso e Sanção, e as demais são desfechos.
+    """
+    c, s, cn = camara or {}, senado or {}, congresso or {}
+    sc = (c.get("situacao") or "").strip().lower()
+    sit = " ".join(x for x in (c.get("situacao"), s.get("situacao"), cn.get("situacao")) if x).lower()
+    if s.get("norma") or "norma jur" in sit:
+        return "Norma jurídica"
+    if "arquivad" in sit or sc == "enviada ao arquivo":
+        return "Arquivada"
+    if sc in _RETIRADA:
+        return "Retirada"
+    if "sanção" in sit or "sancao" in sit or sc == "aguardando envio ao executivo":
+        return "Sanção"
+    if sc in _ENCERRADA_NA_CAMARA:
+        return "Encerrada"
+    if s.get("tramitando") == "Sim" or sc in _NO_SENADO:
+        return "Senado"
+    if tipo == "PLN" or sc == "aguardando apreciação do veto":
+        return "Congresso"       # projeto de lei do Congresso e veto são apreciados em sessão conjunta
+    if c:
+        return "Câmara"
+    return "Senado" if s else "—"
+
+
+EM_ANDAMENTO = ("Câmara", "Senado", "Congresso", "Em tramitação", "Sanção")
+
+
+def situacao_da_fase(tipo, fase, camara, senado, congresso):
+    """A situação que acompanha a fase na lista: a da Casa em que a proposição está, e não a que parou no envio."""
+    c, s, cn = ((x or {}).get("situacao") for x in (camara, senado, congresso))
+    if tipo == "MPV" or fase == "Congresso":
+        ordem = (cn, c, s)
+    elif fase in ("Senado", "Sanção", "Norma jurídica"):
+        ordem = (s, c, cn)
+    else:
+        ordem = (c, s, cn)
+    return next((x for x in ordem if x), None)
