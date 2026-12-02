@@ -155,6 +155,8 @@ ORGAOS = [
       "tipoOrgao": "Comissão Especial"}, "Teste para Geração do Espelho da Comissão (Comissão Fictícia)"),
     ({"sigla": "SECAP(SGM)", "nome": "Seção de Registro e Controle de Análise da Proposição/SGM", "apelido": "SECAP(SGM)",
       "tipoOrgao": "Órgão da Câmara dos Deputados"}, "Seção de Registro e Controle de Análise da Proposição/SGM"),
+    ({"sigla": "MESA", "nome": "Mesa Diretora da Câmara dos Deputados", "apelido": "Mesa Diretora", "tipoOrgao": "Comissão Diretora"},
+     "Mesa Diretora"),
     ({"sigla": "XYZ", "nome": None, "apelido": None}, None),
 ]
 FASES = EM_ANDAMENTO + ("Norma jurídica", "Convertida em lei", "Perdeu a eficácia", "Rejeitada", "Arquivada", "Retirada", "Encerrada", "—")

@@ -39,7 +39,7 @@
           { id: 'prazo_fim', rot: 'Prazo final', cls: 'nw', html: m => data(m.prazo_fim) },
           { id: 'dias', rot: 'Faltam', cls: 'n', html: m => dias(m.dias) },
           { id: 'prorrogada', rot: 'Prorrogada', v: m => m.prorrogada ? 'Sim' : 'Não' },
-          { id: 'situacao', rot: 'Situação', html: m => `${esc(m.situacao || '')}<br><small>desde ${data(m.data_situacao)} · ${ofic(m.url)}</small>`, v: m => m.situacao }],
+          { id: 'situacao', rot: 'Situação', html: m => `${esc(P.frase(m.situacao || ''))}<br><small>desde ${data(m.data_situacao)} · ${ofic(m.url)}</small>`, v: m => P.frase(m.situacao || '') || null }],
       });
     } else if (aba === 'sancao') {
       const resolvidos = d.sancao.filter(x => x.resolvido).length;

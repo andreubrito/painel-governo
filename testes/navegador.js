@@ -269,6 +269,18 @@ const ROTAS_PADRAO = [
           await ir(() => pg.keyboard.press('Enter'));
           const u = await pg.evaluate(() => location.pathname + location.search);
           confere(u === '/proposicao?id=' + alvo.prop && !pesado(), `${L} número de proposição no cabeçalho abre a ficha direto (${t} ${n}/${a})`, { u, pesado: pesado() });
+          if (alvo.mp) {
+            // a lista na tela ainda é a do texto anterior e a resposta do novo demora (rede lenta): o Enter abre o que está digitado
+            await abrir('/');
+            await digitar(alvo.mp.q.toLowerCase());
+            await pg.route('**/recortes/prop/*.json', async r => { await new Promise(ok => setTimeout(ok, 1200)); await r.continue(); });
+            await pg.fill('#buscaTopo', ''); await pg.keyboard.type(`${t} ${n}/${a}`, { delay: 5 });
+            const antiga = await pg.evaluate(() => { const o = document.querySelector('#csSug [role="option"]'); return o ? o.getAttribute('href') : ''; });
+            await ir(() => pg.keyboard.press('Enter'));
+            await pg.unroute('**/recortes/prop/*.json');
+            const u2 = await pg.evaluate(() => location.pathname + location.search);
+            confere(u2 === '/proposicao?id=' + alvo.prop && antiga.includes(encodeURIComponent(alvo.mp.id)), `${L} Enter dado antes de a lista se refazer abre o que está digitado, não a sugestão anterior`, { u2, antiga });
+          }
         }
         // o botão Buscar leva à página de resultados, que tem uma caixa de busca só
         await abrir('/');

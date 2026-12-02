@@ -220,6 +220,18 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .cifra--filtro:hover .cifra__r{color:var(--ink);text-decoration-thickness:2px}
 .cifra--filtro[aria-pressed="true"]{border-color:var(--marca)}
 .cifra--filtro[aria-pressed="true"] .cifra__r{color:var(--marca);font-weight:700}
+/* texto no lugar do número (a situação de uma MP, por exemplo): mesma força, tamanho de frase */
+.cifra__n--txt{max-width:26ch;font-size:21px;line-height:1.15;font-stretch:104%;letter-spacing:0;text-wrap:balance}
+/* números que somam: o total à esquerda e, à direita, um grupo por linha: o número do grupo e as fases que o compõem */
+.soma{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:16px 0;margin-bottom:16px}
+.soma__total{grid-row:1 / span 2;padding-right:36px}
+.soma__grupo{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:start;gap:10px 24px;min-width:0;padding-left:36px;border-left:1px solid var(--line)}
+.soma__partes{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:9px;min-width:0}
+.cifra--parte .cifra__n{font-size:21px;color:var(--ink);letter-spacing:0}
+.cifra--parte .cifra__r{margin-top:4px;max-width:none;white-space:nowrap}
+.cifra--parte[aria-pressed="true"] .cifra__n{color:var(--marca)}
+/* sigla de órgão depois do nome por extenso */
+.sg{font-size:inherit;font-weight:400;color:var(--sec);white-space:nowrap}
 /* atalhos para as partes de uma página longa */
 .atalhos{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 24px;padding:9px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
 .atalhos__rot{font-size:10.5px;font-weight:800;font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;color:var(--ter)}
@@ -391,7 +403,9 @@ div.blk__tit{margin-top:2px}
 .tempo li{position:relative;padding:0 0 14px 16px}
 .tempo li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;background:var(--fundo);border:2px solid var(--marca)}
 .tempo time{font-size:12px;color:var(--sec);font-variant-numeric:tabular-nums}
-.tempo b{display:block;font-size:14px}
+.tempo li > b{display:block;font-size:14px}
+.tempo small{font-size:12px;color:var(--sec)}
+.tempo__sit b{font-weight:700;color:var(--ink)}
 .tempo p{margin:2px 0 0;font-size:13px;color:var(--sec);overflow-wrap:anywhere}
 
 /* acompanhar */
@@ -437,6 +451,12 @@ div.blk__tit{margin-top:2px}
   .resumo__rot:empty{display:none}
   .item__lado{text-align:left;white-space:normal}
   .cifra__n{font-size:28px}
+  .soma{grid-template-columns:minmax(0,1fr);gap:14px 0}
+  .soma__total{grid-row:auto;padding:0}
+  .soma__grupo{grid-template-columns:minmax(0,1fr);gap:6px 0;padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .soma__grupo > .cifra{display:flex;align-items:baseline;gap:9px;justify-self:start}
+  .soma__grupo > .cifra .cifra__r{margin:0}
+  .soma__partes{padding-top:0;gap:6px 22px}
 }
 @media (max-width:480px){
   .ficha-cab{grid-template-columns:minmax(0,1fr)}

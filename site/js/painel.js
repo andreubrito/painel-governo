@@ -428,10 +428,10 @@
 
   // ---------- cabeçalho: menu, busca com sugestões, conta, rota atual, demonstração ----------
   function iniciarSugestoes(form, inp, cx, aoFechar) {
-    let ops = [], ativo = -1, vez = 0, espera;
+    let ops = [], ativo = -1, vez = 0, espera, listaDe = null;   // listaDe: o texto para o qual a lista na tela foi montada
     const status = document.getElementById('csSugN');
     const fechar = () => {
-      vez++; ops = []; ativo = -1; cx.hidden = true; cx.innerHTML = '';
+      vez++; ops = []; ativo = -1; listaDe = null; cx.hidden = true; cx.innerHTML = '';
       inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant');
     };
     const marcar = i => {
@@ -471,7 +471,7 @@
       let m;
       try { m = await montar(q); } catch (e) { return; }   // sem o índice, o Enter ainda leva à página de resultados
       if (minha !== vez) return;
-      cx.innerHTML = m.html;
+      cx.innerHTML = m.html; listaDe = q;
       cx.hidden = false; cx.scrollTop = 0;
       inp.setAttribute('aria-expanded', 'true');
       ops = [...cx.querySelectorAll('[role="option"]')];
@@ -503,7 +503,10 @@
         if (!q) return;
         ev.preventDefault();
         clearTimeout(espera);
-        if (!cx.hidden && ativo >= 0) { location.href = ops[ativo].href; return; }
+        // a lista na tela só vale se foi montada para o texto que está no campo: quem digita depressa e tecla Enter
+        // antes de a lista se refazer não pode cair na sugestão do texto anterior
+        if (!cx.hidden && ativo >= 0 && listaDe === q) { location.href = ops[ativo].href; return; }
+        fechar();
         destino(q).then(u => { location.href = u; });
       }
     });

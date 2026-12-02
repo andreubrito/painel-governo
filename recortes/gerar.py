@@ -425,6 +425,7 @@ class Recortes:
             reg["votacoes"] = vot
             reg["orgaos"] = self._orgaos([(reg.get("camara") or {}).get("orgao")] + [t.get("orgao") for t in reg.get("tramitacao") or []])
             reg["fase"] = self._fase(p)
+            reg["sit"] = situacao_da_fase(p["tipo"], reg["fase"], p.get("camara"), p.get("senado"), p.get("congresso"))
             reg["relator_nome"] = (m.parl.get(rel) or {}).get("nome") if rel else None
             reg["mpv"] = mpv.get(k)
             reg["fonte"] = self._fonte(*([f for f, x in (("camara", p.get("camara")), ("senado", p.get("senado")), ("congresso", p.get("congresso"))) if x] or ["camara"]))
@@ -435,7 +436,7 @@ class Recortes:
                 ult = max([x for x in (c.get("data"), (p.get("senado") or {}).get("data"), (p.get("congresso") or {}).get("data_situacao")) if x] or [""])
                 carteira.append({"chave": k, "tipo": p["tipo"], "ano": p["ano"], "ementa": curto(p.get("ementa"), 220), "apres": p.get("apresentacao"),
                                  # a situação é a da Casa em que a proposição está; a da Câmara para no envio ao Senado ou ao Congresso
-                                 "fase": reg["fase"], "sit": situacao_da_fase(p["tipo"], reg["fase"], c, p.get("senado"), p.get("congresso")),
+                                 "fase": reg["fase"], "sit": reg["sit"],
                                  "orgao": c.get("orgao"), "ult": ult[:10] if ult else None, "regime": c.get("regime"),
                                  "relator": rel, "relator_nome": reg["relator_nome"], "relator_texto": p.get("relator_texto"),
                                  "prazo": (mpv.get(k) or {}).get("prazo_fim"), "nvot": len(vot),

@@ -160,13 +160,15 @@ def _caixa_de_titulo(s):
 def nome_orgao(o, limite=90):
     """Nome de um órgão da Câmara para a tela, a partir do registro da fonte (sigla, nome, apelido, tipoOrgao).
 
-    Vale o nome oficial. Comissão especial tem nome de várias linhas ("Comissão Especial destinada a proferir parecer
+    Vale o nome oficial, sem o "da Câmara dos Deputados" do fim quando o apelido é o resto. Comissão especial tem nome de várias linhas ("Comissão Especial destinada a proferir parecer
     ao Projeto de Lei nº ..."): aí entram o tipo e o apelido que a Câmara dá ("Comissão Especial: PL 2338/23 -
     Inteligência Artificial"). Nome todo em maiúsculas passa para caixa de título.
     """
     sigla = (o.get("sigla") or "").strip()
     nome = _caixa_de_titulo(" ".join((o.get("nome") or "").split()))
     apelido = _caixa_de_titulo(" ".join((o.get("apelido") or "").split()))
+    if apelido and nome == f"{apelido} da Câmara dos Deputados":
+        nome = apelido            # "Mesa Diretora da Câmara dos Deputados": a Casa já está dita na tela
     if len(nome) > limite:
         tipo = (o.get("tipoOrgao") or "").strip()
         if apelido and apelido != sigla:
