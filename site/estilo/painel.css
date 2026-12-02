@@ -300,6 +300,7 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .campo > span{font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.07em;text-transform:uppercase;color:var(--sec)}
 .sel,.inp{height:38px;max-width:100%;min-width:0;padding:0 10px;border:1.5px solid var(--marca);border-radius:0;background-color:var(--branco);font-size:14px;font-weight:600}
 .sel{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:var(--seta);background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+.filtros .sel{max-width:264px;text-overflow:ellipsis}   /* opção de nome longo (órgão por extenso) não empurra os outros filtros para a linha de baixo */
 .inp{font-weight:500}
 .inp::placeholder{color:var(--ter)}
 .chk{display:inline-flex;align-items:center;gap:7px;height:38px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -510,5 +511,5 @@ div.blk__tit{margin-top:2px}
   .foto{width:84px;height:108px}
   .linha-barra{grid-template-columns:122px minmax(0,1fr) 46px;gap:8px}   /* cabe o nome de partido mais longo (Solidariedade, Republicanos) */
   .filtros .campo{flex:1 1 140px}
-  .filtros .campo .sel,.filtros .campo .inp{width:100%}
+  .filtros .campo .sel,.filtros .campo .inp{width:100%;max-width:none}
 }

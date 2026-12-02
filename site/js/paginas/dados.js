@@ -39,8 +39,8 @@
         ${(f.resumo && f.resumo.avisos || []).map(a => `<p class="nota atencao">${esc(a)}</p>`).join('')}</section>`).join('')}
       <section class="bloco"><div class="bloco__top"><h2>Conferência final dos dados do site</h2></div><p class="bloco__sub">Feita depois de juntar as fontes e antes de publicar. Se uma regra falha, o site fica com a versão anterior.</p>${regras(rec.regras)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Histórico de execuções</h2><span class="contagem">últimas ${num(s.historico.length)}</span></div><div id="tHist"></div></section>
-      <section class="bloco"><div class="bloco__top"><h2>Proposições sem ligação entre as Casas</h2></div>
-        <p class="bloco__sub">Casos em que a proposição do Executivo foi achada no Senado com o mesmo tipo, número e ano, mas sem indicação de que veio da Câmara. Ficam fora da ligação até conferência.</p><div id="tLig"></div></section>`;
+      <section class="bloco"><div class="bloco__top"><h2>Proposições com pendência na fonte</h2></div>
+        <p class="bloco__sub">Casos que o painel não resolve sozinho. Proposição do Executivo achada no Senado com o mesmo tipo, número e ano, mas sem indicação de que veio da Câmara: fica fora da ligação até conferência. Número repetido em dois registros da Câmara: vale o mais antigo.</p><div id="tLig"></div></section>`;
     P.tabela('#tFontes', {
       linhas: fs.map(([id, f]) => Object.assign({ id }, f)), nomeCsv: 'saude_fontes', semOrdem: true, limite: 10,
       colunas: [{ id: 'nome', rot: 'Fonte' }, { id: 'ok', rot: 'Estado', bloco: 'dest', v: f => f.ok ? 'Atualizada' : 'Falhou', html: f => `<span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span>` },
@@ -58,7 +58,7 @@
         { id: 'fim', rot: 'Fim', cls: 'nw', html: h => dataHora(h.fim) }],
     });
     P.tabela('#tLig', {
-      linhas: s.sem_ligacao || [], nomeCsv: 'sem_ligacao', limite: 20, vazio: 'Nenhum caso pendente.',
+      linhas: s.sem_ligacao || [], nomeCsv: 'proposicoes_com_pendencia', limite: 20, vazio: 'Nenhum caso pendente.',
       colunas: [{ id: 'chave', rot: 'Proposição', v: x => rotProp(x.chave), html: x => lProp(x.chave) }, { id: 'motivo', rot: 'Motivo', cls: 'larga' }],
     });
   });

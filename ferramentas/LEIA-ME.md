@@ -35,6 +35,15 @@ Os simuladores usam a paleta do painel (Petróleo, desde 01/12/2026) sem mudar o
 Os dois arquivos únicos são refeitos a cada montagem, com o nome do painel no título e a paleta, sem o cabeçalho do
 site. O conteúdo é o mesmo do pacote.
 
+## Estado sem cor (lote 4 de UX, 01/12/2026)
+
+No painel, o estado bom deixou de ter cor: `--ok` é a cor do texto, e o verde fica só para a Câmara. Os simuladores
+leem o mesmo token (`--okc` em `paleta.css`), então a chance alta de aprovar (75% ou mais) sai em tinta, na frase do
+resultado e na tabela de cenários, e só a chance incerta (âmbar) e a baixa (vermelho) têm cor. A barra fixa do pacote já funcionava assim.
+
+Conferido em 01/12/2026: os dois arquivos únicos refeitos diferem dos anteriores só nesse token (comparação byte a
+byte), e os testes originais do pacote, na mesma cópia com a expectativa de paleta, dão "tudo certo" nos dois.
+
 ## Conferência feita em 01/12/2026 (cabeçalho e paleta)
 
 - Testes originais do pacote (`teste_pagina.py` e `teste_comissoes.py`) rodados numa cópia, sobre os arquivos únicos

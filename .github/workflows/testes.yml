@@ -2,7 +2,8 @@
 # marcação da fonte, que as regras de leitura de Hoje e da Pauta dão o esperado e que as cores estão nos tokens com
 # contraste de leitura, monta o site e confere todas as rotas no
 # navegador (sem erro no console, sem rolagem horizontal e sem tabela cortada em 390, 768, 1.280 e 1.920 pixels, mais as
-# interações de voltar, de Hoje, da Pauta, de teclado, do cabeçalho fixo e da busca com sugestões). Depois simula a queda do Senado e confere que o dado anterior
+# interações de voltar, de Hoje, da Pauta, de teclado, do cabeçalho fixo, da busca com sugestões e do acabamento; até 860 pixels,
+# nenhum texto abaixo de 13 pixels e nenhum controle com menos de 44 pixels de toque). Depois simula a queda do Senado e confere que o dado anterior
 # vale e que a falha aparece em Hoje e na Saúde dos dados.
 name: testes
 
