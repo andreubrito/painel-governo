@@ -353,12 +353,38 @@
     const b = casa === 'camara' || casa === 'senado' ? casa : 'marca';
     return [cor(b), cor(b + '-2'), cor(b + '-3'), cor(b + '-4')];
   }
+  // A biblioteca de gráficos (1 MB) só é baixada pela página que desenha um gráfico, na hora em que desenha.
+  let bibGrafico = null;
+  function comGrafico() {
+    if (window.echarts) return Promise.resolve(window.echarts);
+    if (!bibGrafico) {
+      bibGrafico = new Promise((ok, erro) => {
+        const sc = document.createElement('script');
+        sc.src = '/vendor/echarts.min.js';
+        sc.onload = () => ok(window.echarts);
+        sc.onerror = () => { bibGrafico = null; erro(new Error('biblioteca de gráficos indisponível')); };
+        document.head.appendChild(sc);
+      });
+    }
+    return bibGrafico;
+  }
+  // No celular os rótulos de eixo e legenda sobem para 13 px, o piso de letra do painel em tela estreita
+  function letraDoGrafico(o) {
+    if (!window.matchMedia('(max-width:860px)').matches) return o;
+    const sobe = x => { if (x && typeof x === 'object') { Object.keys(x).forEach(k => { if (k === 'fontSize' && typeof x[k] === 'number' && x[k] < 13) x[k] = 13; else sobe(x[k]); }); } return x; };
+    sobe(o);
+    // eixo sem tamanho declarado usa 12 px da biblioteca: aqui também vale o piso
+    ['xAxis', 'yAxis'].forEach(e => [].concat(o[e] || []).forEach(x => { x.axisLabel = Object.assign({ fontSize: 13 }, x.axisLabel); }));
+    return o;
+  }
   function grafico(el, opcao) {
-    if (!window.echarts) return null;
-    const g = echarts.init(el, null, { renderer: 'svg' });
-    g.setOption(Object.assign({ textStyle: { fontFamily: 'Archivo, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao));
-    graficos.push(g);
-    return g;
+    return comGrafico().then(ec => {
+      if (!el.isConnected) return null;
+      const g = ec.init(el, null, { renderer: 'svg' });
+      g.setOption(letraDoGrafico(Object.assign({ textStyle: { fontFamily: 'Archivo, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao)));
+      graficos.push(g);
+      return g;
+    }).catch(() => { el.innerHTML = '<p class="vazio">O gráfico não pôde ser carregado. Os números estão na tabela.</p>'; return null; });
   }
   let tRes;
   window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => graficos.forEach(g => { try { g.resize(); } catch (e) { /* removido */ } }), 120); });

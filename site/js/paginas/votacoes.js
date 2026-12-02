@@ -17,9 +17,9 @@
     lista.filter(x => x.casa === casa && x.pp).forEach(x => Object.entries(x.pp).forEach(([s, [a, n]]) => { const t = soma[s] || (soma[s] = [0, 0]); t[0] += a; t[1] += n; }));
     const minimo = casa === 'camara' ? 50 : 10;
     const ps = Object.entries(soma).filter(([, [, n]]) => n >= minimo).map(([s, [a, n]]) => [s, 100 * a / n, n]).sort((a, b) => b[1] - a[1]);
-    if (!ps.length) return '<p class="vazio">Sem votações com orientação do Governo neste recorte.</p>';
+    if (!ps.length) return '<p class="vazio">Sem votações com orientação do Governo com estes filtros.</p>';
     return ps.map(([s, t, n]) => `<div class="linha-barra" title="${num(n)} votos"><b>${lPart(s)}</b><span class="barra barra--${casa}"><i style="width:${t.toFixed(1)}%"></i></span><span>${pct(t, 0)}</span></div>`).join('')
-      + `<p class="nota">Partidos com pelo menos ${minimo} votos no recorte. Partido de cada parlamentar na data da votação.</p>`;
+      + `<p class="nota">Partidos com pelo menos ${minimo} votos nas votações filtradas. Partido de cada parlamentar na data da votação.</p>`;
   }
 
   async function lista() {
@@ -37,7 +37,7 @@
         <button class="lnk" type="button" id="limpa">Limpar filtros</button>
       </form>
       <section class="bloco"><div class="cifras" id="cif"></div></section>
-      <section class="bloco"><div class="bloco__top"><h2>Voto com o governo por partido</h2><span class="contagem">no recorte escolhido</span></div><div class="casas" id="gov"></div><p class="nota">${esc(d.definicao)}</p>${fonte(d.fonte)}</section>
+      <section class="bloco"><div class="bloco__top"><h2>Voto com o governo por partido</h2><span class="contagem">nas votações filtradas</span></div><div class="casas" id="gov"></div><p class="nota">${esc(d.definicao)}</p>${fonte(d.fonte)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Votações</h2></div><div id="tVot"></div>${fonte(d.fonte)}</section>`;
     const form = document.getElementById('fVot');
     Object.keys(PADRAO).forEach(k => { form.elements[k].value = P.param(k, PADRAO[k]); });
@@ -46,7 +46,7 @@
       const { lista: l } = filtros(d.votacoes);
       const com = l.filter(x => x.og === 'S' || x.og === 'N');
       const venceu = com.filter(x => x.gv === true).length, comRes = com.filter(x => x.gv != null).length;
-      document.getElementById('cif').innerHTML = `<div class="cifra"><span class="cifra__n">${num(l.length)}</span><span class="cifra__r">votações nominais no recorte</span></div>
+      document.getElementById('cif').innerHTML = `<div class="cifra"><span class="cifra__n">${num(l.length)}</span><span class="cifra__r">votações nominais com os filtros escolhidos</span></div>
         <div class="cifra"><span class="cifra__n">${num(com.length)}</span><span class="cifra__r">com orientação Sim ou Não do Governo</span></div>
         <div class="cifra"><span class="cifra__n">${comRes ? pct(100 * venceu / comRes, 0) : '—'}</span><span class="cifra__r">resultado igual à orientação do Governo (${num(venceu)} de ${num(comRes)} com resultado registrado)</span></div>`;
       const casas = P.param('casa') ? [P.param('casa')] : ['camara', 'senado'];

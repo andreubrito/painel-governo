@@ -8,6 +8,14 @@
     if (!rs || !rs.length) return '<p class="nota">Sem regras registradas nesta execução.</p>';
     return `<ul class="itens">${rs.map(([n, m]) => `<li class="item item--sem-quando"><div class="item__o"><p class="item__txt" style="margin:0;color:var(--ink)">${esc(m)}</p></div><span class="item__lado"><span class="estado ${NIVEL[n] ? NIVEL[n][0] : ''}">${NIVEL[n] ? NIVEL[n][1] : esc(n)}</span></span></li>`).join('')}</ul>`;
   }
+  // o que cada coletor contou, com o nome que se usa na tela (chave sem nome aqui aparece como veio, sem o sublinhado)
+  const CONTAGENS = {
+    deputados_em_exercicio: 'deputados em exercício', senadores_em_exercicio: 'senadores em exercício', partidos: 'partidos', comissoes: 'comissões',
+    votacoes: 'votações', votos: 'votos individuais', proposicoes: 'proposições', executivo: 'proposições do Executivo', orgaos_citados: 'órgãos com nome por extenso',
+    eventos: 'eventos da agenda', votacoes_recentes: 'votações recentes', tramitacoes_atualizadas: 'tramitações atualizadas', orientacoes: 'orientações de bancada',
+    processos_ligados: 'proposições da Câmara achadas no Senado', mpv_tramitando: 'medidas provisórias em tramitação', prazos: 'prazos', vetos: 'vetos',
+    processos_presidencia: 'matérias de autoria da Presidência', deputados_2027: 'deputados eleitos para 2027', senadores_2027: 'senadores na composição de 2027',
+  };
   function dur(s) { return s == null ? '—' : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`; }
   // atualização rápida dos horários do dia (agenda, pauta, votações recentes, tramitação), quando é mais nova que a completa
   function rapida(f) { return f.rapida_em && f.rapida_em > (f.ultimo_sucesso || '') ? f.rapida_em : null; }
@@ -22,14 +30,14 @@
     el.innerHTML = `<section class="bloco"><div class="cifras">
         <div class="cifra"><span class="cifra__n ${ok === fs.length ? 'ok' : 'ruim'}">${ok} de ${fs.length}</span><span class="cifra__r">fontes atualizadas na última execução</span></div>
         <div class="cifra"><span class="cifra__n">${dataHora(s.execucao.fim)}</span><span class="cifra__r">fim da última execução (horário de Brasília)</span></div>
-        <div class="cifra"><span class="cifra__n ${rec.ok ? 'ok' : 'ruim'}">${rec.ok ? 'Aprovados' : 'Reprovados'}</span><span class="cifra__r">recortes do site na validação final${rec.ok ? '' : ': vale a versão anterior'}</span></div></div></section>
+        <div class="cifra"><span class="cifra__n ${rec.ok ? 'ok' : 'ruim'}">${rec.ok ? 'Aprovados' : 'Reprovados'}</span><span class="cifra__r">dados do site na conferência final${rec.ok ? '' : ': vale a versão anterior'}</span></div></div></section>
       <section class="bloco"><div class="bloco__top"><h2>Fontes</h2></div><div id="tFontes"></div></section>
       ${fs.map(([id, f]) => `<section class="bloco"><div class="bloco__top"><h3>${esc(f.nome)}</h3><span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span></div>
         ${f.ok ? '' : `<p class="erro">${esc(f.mensagem || 'falha sem mensagem')}${f.ultimo_sucesso ? ` · vale o dado coletado em ${dataHora(f.ultimo_sucesso)}${rapida(f) ? `, com atualização rápida em ${dataHora(rapida(f))}` : ''}` : ' · sem dado anterior: os blocos desta fonte ficam vazios'}</p>`}
         <details><summary class="lnk">Regras de validação (${(f.regras || []).length})</summary>${regras(f.regras)}</details>
-        ${f.resumo ? `<p class="nota">${Object.entries(f.resumo).filter(([k, v]) => typeof v === 'number').map(([k, v]) => `${esc(k.replace(/_/g, ' '))}: <b>${num(v)}</b>`).join(' · ')}</p>` : ''}
+        ${f.resumo ? `<p class="nota">${Object.entries(f.resumo).filter(([k, v]) => typeof v === 'number').map(([k, v]) => `${esc(CONTAGENS[k] || k.replace(/_/g, ' '))}: <b>${num(v)}</b>`).join(' · ')}</p>` : ''}
         ${(f.resumo && f.resumo.avisos || []).map(a => `<p class="nota atencao">${esc(a)}</p>`).join('')}</section>`).join('')}
-      <section class="bloco"><div class="bloco__top"><h2>Validação dos recortes</h2></div>${regras(rec.regras)}</section>
+      <section class="bloco"><div class="bloco__top"><h2>Conferência final dos dados do site</h2></div><p class="bloco__sub">Feita depois de juntar as fontes e antes de publicar. Se uma regra falha, o site fica com a versão anterior.</p>${regras(rec.regras)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Histórico de execuções</h2><span class="contagem">últimas ${num(s.historico.length)}</span></div><div id="tHist"></div></section>
       <section class="bloco"><div class="bloco__top"><h2>Proposições sem ligação entre as Casas</h2></div>
         <p class="bloco__sub">Casos em que a proposição do Executivo foi achada no Senado com o mesmo tipo, número e ano, mas sem indicação de que veio da Câmara. Ficam fora da ligação até conferência.</p><div id="tLig"></div></section>`;
@@ -43,10 +51,10 @@
     P.tabela('#tHist', {
       linhas: s.historico.slice().reverse(), nomeCsv: 'historico_execucoes', limite: 15, ordenar: 'inicio', dir: 'desc',
       colunas: [{ id: 'inicio', rot: 'Início', cls: 'nw', html: h => dataHora(h.inicio), ordem: 'desc' },
-        { id: 'modo', rot: 'Tipo', v: h => ({ rapida: 'rápida', recortes: 'só recortes' })[h.modo] || 'completa' },
-        { id: 'fontes', rot: 'Fontes', v: h => Object.entries(h.fontes).map(([f, r]) => `${f}: ${r.ok ? 'ok' : 'falhou'}`).join(', ') || 'só recortes',
-          html: h => Object.keys(h.fontes).length ? Object.entries(h.fontes).map(([f, r]) => `<span class="${r.ok ? '' : 'ruim'}">${esc(P.FONTES[f] || f)}: ${r.ok ? 'ok' : 'falhou'}</span>`).join('<br>') : '<small>só recortes</small>' },
-        { id: 'recortes_ok', rot: 'Recortes', bloco: 'dest', htmlBloco: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">recortes ${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>`, v: h => h.recortes_ok ? 'aprovados' : 'reprovados', html: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>` },
+        { id: 'modo', rot: 'Tipo', v: h => ({ rapida: 'rápida', recortes: 'só montagem' })[h.modo] || 'completa' },
+        { id: 'fontes', rot: 'Fontes', v: h => Object.entries(h.fontes).map(([f, r]) => `${f}: ${r.ok ? 'ok' : 'falhou'}`).join(', ') || 'sem coleta',
+          html: h => Object.keys(h.fontes).length ? Object.entries(h.fontes).map(([f, r]) => `<span class="${r.ok ? '' : 'ruim'}">${esc(P.FONTES[f] || f)}: ${r.ok ? 'ok' : 'falhou'}</span>`).join('<br>') : '<small>sem coleta: só a montagem dos dados do site</small>' },
+        { id: 'recortes_ok', rot: 'Conferência final', bloco: 'dest', htmlBloco: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">dados ${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>`, v: h => h.recortes_ok ? 'aprovados' : 'reprovados', html: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>` },
         { id: 'fim', rot: 'Fim', cls: 'nw', html: h => dataHora(h.fim) }],
     });
     P.tabela('#tLig', {
