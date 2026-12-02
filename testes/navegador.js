@@ -7,6 +7,10 @@
    mesmo nos simuladores; a busca sugere ao digitar, tolera erro de digitação, acha MP pelo apelido, abre a ficha
    pelo número e só baixa o índice de proposições quando precisa; os atalhos das páginas longas levam ao lugar; e o
    atalho "Pular para o conteúdo" aparece ao receber o foco do teclado.
+   Em tela estreita (até 860 px), cada rota do painel é medida: nenhum texto abaixo de 13 px, todo controle com pelo
+   menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px. E o acabamento: faixas de cadeiras
+   com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
+   extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico.
 
    Uso: node testes/navegador.js [endereço-base] [--capturas pasta] [--rotas /,/busca?q=lula] [--falha-esperada regex]
         [--so-interacoes] (pula as rotas e repete só as interações)
@@ -74,15 +78,36 @@ const ROTAS_PADRAO = [
         }).filter(Boolean);
         const carregando = [...document.querySelectorAll('.carregando')].filter(e => e.offsetParent !== null).length;
         const falhas = [...document.querySelectorAll('.erro')].filter(e => e.offsetParent !== null && !e.closest('[data-falha-esperada]')).map(e => e.textContent.slice(0, 120));
-        return { sobra, fora: fora.slice(0, 5), tabelas, carregando, falhas, titulo: document.title };
+        // letra e toque em tela estreita. Os simuladores têm folha própria e ficam de fora (o cabeçalho deles é o do painel)
+        const letra = [], toque = [];
+        if (larg <= 860 && !/^\/(coalizoes|comissoes)/.test(location.pathname)) {
+          const nome = el => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : '');
+          const vis = el => { const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('.vis-oculto'); };
+          const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+            const el = n.parentElement;
+            if (!n.textContent.trim() || !el || el.closest('script,style,svg') || !vis(el)) continue;
+            const t = parseFloat(getComputedStyle(el).fontSize);
+            if (t < 12.99) letra.push(`${nome(el)} ${t}px “${n.textContent.trim().slice(0, 20)}”`);
+          }
+          // a área que responde ao toque: o elemento ou o pseudoelemento que a aumenta
+          const altura = e => { const r = e.getBoundingClientRect(); let h = r.height; for (const ps of ['::after', '::before']) { const a = getComputedStyle(e, ps); if (a.content !== 'none' && a.position === 'absolute') h = Math.max(h, r.height - (parseFloat(a.top) || 0) - (parseFloat(a.bottom) || 0)); } return Math.round(h); };
+          const emFrase = e => [...e.parentElement.childNodes].some(c => c.nodeType === 3 && c.textContent.trim().length > 1);
+          document.querySelectorAll('a,button,select,summary,input:not([type=hidden])').forEach(e => {
+            if (!vis(e) || (e.tagName === 'INPUT' && e.closest('label') && /checkbox|radio/.test(e.type))) return;   // a caixa de marcar responde pelo rótulo
+            const controle = e.tagName !== 'A' || e.classList.contains('bt'), h = altura(e);
+            if (controle ? h < 44 : !emFrase(e) && h < 24) toque.push(`${nome(e)} ${h}px “${(e.textContent || e.value || e.placeholder || '').trim().slice(0, 20)}”`);
+          });
+        }
+        return { sobra, fora: fora.slice(0, 5), tabelas, carregando, falhas, letra: [...new Set(letra)].slice(0, 6), toque: [...new Set(toque)].slice(0, 6), titulo: document.title };
       });
       const falhasOk = falhaEsperada
         ? med.falhas.length > 0 && med.falhas.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
         : !med.falhas.length;
-      const ok = !erros.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.carregando && falhasOk;
+      const ok = !erros.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
       if (!ok) problemas++;
       const falta = falhaEsperada && !med.falhas.length ? ' (a falha esperada não apareceu)' : '';
-      console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, carregando: med.carregando, falhas: med.falhas }) + falta}`);
+      console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
       if (capturas) {
         const nome = (r.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'hoje') + `_${w}.png`;
         await pg.screenshot({ path: `${capturas}/${nome}`, fullPage: true });
@@ -269,6 +294,18 @@ const ROTAS_PADRAO = [
           await ir(() => pg.keyboard.press('Enter'));
           const u = await pg.evaluate(() => location.pathname + location.search);
           confere(u === '/proposicao?id=' + alvo.prop && !pesado(), `${L} número de proposição no cabeçalho abre a ficha direto (${t} ${n}/${a})`, { u, pesado: pesado() });
+          if (alvo.mp) {
+            // a lista na tela ainda é a do texto anterior e a resposta do novo demora (rede lenta): o Enter abre o que está digitado
+            await abrir('/');
+            await digitar(alvo.mp.q.toLowerCase());
+            await pg.route('**/recortes/prop/*.json', async r => { await new Promise(ok => setTimeout(ok, 1200)); await r.continue(); });
+            await pg.fill('#buscaTopo', ''); await pg.keyboard.type(`${t} ${n}/${a}`, { delay: 5 });
+            const antiga = await pg.evaluate(() => { const o = document.querySelector('#csSug [role="option"]'); return o ? o.getAttribute('href') : ''; });
+            await ir(() => pg.keyboard.press('Enter'));
+            await pg.unroute('**/recortes/prop/*.json');
+            const u2 = await pg.evaluate(() => location.pathname + location.search);
+            confere(u2 === '/proposicao?id=' + alvo.prop && antiga.includes(encodeURIComponent(alvo.mp.id)), `${L} Enter dado antes de a lista se refazer abre o que está digitado, não a sugestão anterior`, { u2, antiga });
+          }
         }
         // o botão Buscar leva à página de resultados, que tem uma caixa de busca só
         await abrir('/');
@@ -320,6 +357,69 @@ const ROTAS_PADRAO = [
         const a3 = await pg.evaluate(() => ({ url: new URLSearchParams(location.search).get('fase'), apertado: document.querySelector('#cif [data-fase]').getAttribute('aria-pressed'), contagem: (document.querySelector('#t .contagem') || {}).textContent || '',
           t: Math.round(document.getElementById('t').getBoundingClientRect().top), alt: innerHeight }));
         confere(a3.url === fase.fase && a3.apertado === 'true' && a3.contagem.startsWith(fase.n + ' ') && a3.t < a3.alt, `${L} Proposições: o número da fase “${fase.fase}” filtra a lista (${fase.n}) e a lista fica à vista`, { fase, ...a3 });
+
+        // ----- acabamento
+        // os números do alto somam: total = grupos, grupo = fases, e o total é o tamanho da lista sem filtro de fase
+        await abrir('/congresso/proposicoes');
+        const soma = await pg.evaluate(() => {
+          const n = e => +e.querySelector('.cifra__n').textContent.replace(/\D/g, '');
+          return { total: n(document.querySelector('#cif .soma__total')), lista: +(document.querySelector('#t .contagem').textContent.split(' ')[0].replace(/\D/g, '')),
+            grupos: [...document.querySelectorAll('#cif .soma__grupo')].map(g => ({ id: g.querySelector(':scope > .cifra').dataset.fase, n: n(g.querySelector(':scope > .cifra')), partes: [...g.querySelectorAll('.soma__partes .cifra')].map(n) })) };
+        });
+        const mais = (x, y) => x + y;
+        confere(soma.grupos.length === 2 && soma.total === soma.lista && soma.total === soma.grupos.map(g => g.n).reduce(mais, 0) && soma.grupos.every(g => g.partes.length && g.n === g.partes.reduce(mais, 0)),
+          `${L} Proposições: os números do alto somam (${soma.total} = ${soma.grupos.map(g => g.n).join(' + ')}, e cada grupo é a soma das suas fases)`, soma);
+        await pg.click('#cif .soma__grupo:last-child > .cifra'); await pg.waitForTimeout(400);
+        const desf = await pg.evaluate(() => ({ lista: +(document.querySelector('#t .contagem').textContent.split(' ')[0].replace(/\D/g, '')), total: +document.querySelector('#cif .soma__total .cifra__n').textContent.replace(/\D/g, ''), url: new URLSearchParams(location.search).get('fase') }));
+        confere(desf.lista === soma.grupos[1].n && desf.total === soma.total && desf.url === soma.grupos[1].id, `${L} Proposições: o grupo “com desfecho” filtra a lista (${soma.grupos[1].n}) e o total continua ${soma.total}`, desf);
+        // situação em caixa normal e órgão por extenso (quando a coleta trouxe o nome)
+        await abrir('/congresso/proposicoes');
+        const ling = await pg.evaluate(async () => {
+          const nomes = (await (await fetch('/recortes/proposicoes.json')).json()).orgaos || {};
+          const gritos = [...document.querySelectorAll('#t td small, #t .blk__txt--sec')].map(e => e.textContent.trim()).filter(t => t.length > 12 && /[A-ZÀ-Ý]{5}/.test(t) && t === t.toUpperCase());
+          const ops = [...document.querySelectorAll('#f [name=orgao] option')].filter(o => o.value);
+          return { gritos: gritos.slice(0, 3), comNome: Object.keys(nomes).length, emSigla: ops.filter(o => nomes[o.value] && !o.textContent.includes(nomes[o.value])).map(o => o.value) };
+        });
+        confere(!ling.gritos.length && !ling.emSigla.length, `${L} Proposições: situação em caixa normal e órgão por extenso (${ling.comNome} órgãos com nome)`, ling);
+        // lista sem resultado: uma frase, sem cabeçalho de colunas, contagem zerada nem botão de baixar
+        await pg.fill('#f [name=q]', 'zzzqqq sem resultado'); await pg.waitForTimeout(500);
+        const vz = await pg.evaluate(() => ({ frase: (document.querySelector('#t .vazio') || {}).textContent || '', resto: document.querySelectorAll('#t table, #t .blocos, #t .tab-barra, #t [data-csv]').length }));
+        confere(vz.frase.length > 10 && !vz.resto, `${L} lista sem resultado vira uma frase, sem tabela vazia`, vz);
+        // faixas de cadeiras: a sigla aparece onde cabe, sem sair do segmento nem encostar na vizinha
+        await abrir('/congresso/bancadas');
+        const fx = await pg.evaluate(() => [...document.querySelectorAll('.faixa')].map(fa => {
+          const vis = [...fa.querySelectorAll(':scope > span')].filter(sg => !sg.firstElementChild.hidden);
+          const rs = vis.map(sg => ({ r: sg.firstElementChild.getBoundingClientRect(), seg: sg.getBoundingClientRect() }));
+          return { partidos: fa.children.length, siglas: vis.length, cabem: rs.every(x => x.r.width > 5 && x.r.right <= x.seg.right + 1), separadas: rs.every((x, k) => !k || x.r.left >= rs[k - 1].r.right),
+            legenda: fa.parentElement.parentElement.querySelectorAll('.faixa-rot__tom').length >= 1 };
+        }));
+        confere(fx.length >= 4 && fx.every(x => x.siglas >= 2 && x.cabem && x.separadas && x.legenda), `${L} Bancadas: faixas de cadeiras com a sigla onde cabe (${fx.map(x => x.siglas + ' de ' + x.partidos).join(', ')}) e legenda com o tom de cada partido`, fx);
+        // o que está em dia não tem cor: fica na cor do texto
+        await abrir('/dados');
+        const emDia = await pg.evaluate(() => { const e = document.querySelector('.estado.ok, .cifra__n.ok'); const t = document.createElement('span'); t.style.color = 'var(--ink)'; document.body.appendChild(t); const ink = getComputedStyle(t).color; t.remove(); return { tem: !!e, cor: e && getComputedStyle(e).color, ink }; });
+        confere(!emDia.tem || emDia.cor === emDia.ink, `${L} Saúde dos dados: o estado em dia fica na cor do texto`, emDia);
+        // a biblioteca de gráficos só é baixada onde há gráfico
+        let n0 = pedidos.length;
+        await abrir('/congresso/votacoes');
+        const naLista = pedidos.slice(n0).some(u => u.includes('echarts'));
+        n0 = pedidos.length;
+        await ir(() => pg.locator('#tVot a[href*="votacoes?id="]').first().click());
+        await pg.waitForSelector('#gPart svg', { timeout: 15000 }).catch(() => {});
+        const graf = await pg.evaluate(() => ({ svg: !!document.querySelector('#gPart svg'), menor: Math.min(...[...document.querySelectorAll('#gPart svg text')].map(t => parseFloat(getComputedStyle(t).fontSize))) }));
+        confere(!naLista && pedidos.slice(n0).some(u => u.includes('echarts')) && graf.svg && (w > 860 || graf.menor >= 13), `${L} Votações: a biblioteca de gráficos só é baixada na votação aberta, e o gráfico é desenhado`, { naLista, ...graf });
+        // linha do tempo da ficha: a situação aparece no passo em que muda, sem repetir
+        const comTram = await pg.evaluate(async () => { const d = await (await fetch('/recortes/proposicoes.json')).json(); const x = d.proposicoes.find(p => p.tipo === 'MPV' && p.ult_tram && p.orgao); return x ? x.chave : null; });
+        if (comTram) {
+          await abrir('/proposicao?id=' + comTram);
+          if (await pg.locator('#tramTudo').count()) await pg.click('#tramTudo');
+          const lt = await pg.evaluate(async id => {
+            const p = (await (await fetch(`/recortes/prop/${P.fatia(id)}.json`)).json())[id];
+            const sits = [...document.querySelectorAll('.tempo__sit b')].map(e => e.textContent.trim());
+            const orgs = [...document.querySelectorAll('.tempo li > small')].map(e => e.textContent.trim());
+            return { passos: document.querySelectorAll('.tempo li').length, sits: sits.length, repetida: sits.some((t, k) => k && t === sits[k - 1]), emSigla: orgs.filter(o => (p.orgaos || {})[o]).slice(0, 3), traco: [...document.querySelectorAll('.cifra__n')].some(e => e.textContent.trim() === '—') };
+          }, comTram);
+          confere(lt.passos > 0 && lt.sits <= lt.passos && !lt.repetida && !lt.emSigla.length && !lt.traco, `${L} ficha de ${comTram}: ${lt.passos} andamentos, a situação aparece ${lt.sits} vez(es), só quando muda, com o órgão por extenso`, lt);
+        } else confere(false, `${L} ficha com tramitação`, { erro: 'nenhuma MP do Executivo com tramitação na carteira' });
       } catch (e) { confere(false, `${L} navegação e busca`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }

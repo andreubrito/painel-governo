@@ -1,4 +1,4 @@
-"""Confere as regras fixas de leitura da tela Hoje e da Pauta (recortes/leitura.py).
+"""Confere as regras fixas de leitura da tela Hoje, da Pauta e da carteira de proposições (recortes/leitura.py).
 
 Uso: python testes/conferir_leitura.py [--recortes dados/recortes]
 Sai com código 1 se alguma regra der leitura diferente da esperada.
@@ -6,8 +6,10 @@ Sai com código 1 se alguma regra der leitura diferente da esperada.
 Duas conferências:
 1. As regras, com textos reais das fontes (agenda e tramitação da Câmara, situação de matérias e prazos do Senado e do
    Congresso; amostra de 01/12/2026).
+   Também a fase de cada proposição (projeto e medida provisória), a situação que acompanha a fase e o nome dos órgãos.
 2. Se a pasta de recortes existir, o resultado no recorte de Hoje: nada cancelado ou adiado na pauta do dia e da semana,
-   nenhum prazo resolvido ou repetido na lista de alerta, andamentos em ordem de peso.
+   nenhum prazo resolvido ou repetido na lista de alerta, andamentos em ordem de peso. E, na carteira do Executivo, só
+   fases conhecidas, nenhuma retirada ou encerrada contada como em andamento e toda MP em tramitação na lista de prazos.
 """
 import argparse
 import json
@@ -16,8 +18,9 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
-from recortes.leitura import (ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento,  # noqa: E402
-                              fora_da_agenda, prazo_resolvido, sem_repeticao)
+from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento,  # noqa: E402
+                              fase_da_mp, fase_do_projeto, fora_da_agenda, nome_orgao, prazo_resolvido, sem_repeticao,
+                              situacao_da_fase)
 
 # situação do evento como a Casa manda → estado
 EVENTOS = [
@@ -101,6 +104,63 @@ PRAZOS = [
     (None, None, False),
 ]
 
+# (tipo, registro da Câmara, do Senado, do Congresso) → (fase, situação que acompanha a fase). Casos da carteira de 01/12/2026
+_C, _S = (lambda sit: {"situacao": sit}), (lambda sit, tram="Sim": {"situacao": sit, "tramitando": tram})
+PROJETOS = [
+    ("PL", _C("Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)"), None, None, ("Câmara", "Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)")),
+    ("PL", _C("Tramitando em Conjunto"), None, None, ("Câmara", "Tramitando em Conjunto")),
+    ("PL", _C("Retirado pelo(a) Autor(a)"), None, None, ("Retirada", "Retirado pelo(a) Autor(a)")),
+    ("PLN", _C("Retirado pelo(a) Autor(a)"), None, None, ("Retirada", "Retirado pelo(a) Autor(a)")),
+    ("PLN", _C("Enviada ao Congresso Nacional"), None, None, ("Congresso", "Enviada ao Congresso Nacional")),
+    ("PLN", _C("Pronta para Pauta"), None, _S("MATÉRIA COM A RELATORIA"), ("Congresso", "MATÉRIA COM A RELATORIA")),
+    ("PLN", _C("Transformado em Norma Jurídica"), None, None, ("Norma jurídica", "Transformado em Norma Jurídica")),
+    ("PL", _C("Aguardando Apreciação pelo Senado Federal"), None, None, ("Senado", "Aguardando Apreciação pelo Senado Federal")),
+    ("PL", _C("Aguardando Apreciação pelo Senado Federal"), _S("AGUARDANDO DESPACHO"), None, ("Senado", "AGUARDANDO DESPACHO")),
+    ("PEC", _C("Aguardando Apreciação pelo Senado Federal"), _S("APROVADA", "Não"), None, ("Senado", "APROVADA")),
+    ("PL", _C("Aguardando Apreciação pelo Senado Federal"), _S("REMETIDA À SANÇÃO"), None, ("Sanção", "REMETIDA À SANÇÃO")),
+    ("PL", _C("Transformado em Norma Jurídica"), _S("TRANSFORMADA EM NORMA JURÍDICA COM VETO PARCIAL", "Não"), None,
+     ("Norma jurídica", "TRANSFORMADA EM NORMA JURÍDICA COM VETO PARCIAL")),
+    ("PL", _C("Arquivada"), None, None, ("Arquivada", "Arquivada")),
+    ("PL", _C("Transformado em nova proposição"), None, None, ("Encerrada", "Transformado em nova proposição")),
+    ("PL", None, _S("MATÉRIA COM A RELATORIA"), None, ("Senado", "MATÉRIA COM A RELATORIA")),
+    ("PL", None, None, None, ("—", None)),
+]
+
+# (situações juntas, situação no Congresso, norma, tramitando segundo o Congresso) → fase da medida provisória
+MPS = [
+    ("perdeu a eficácia sem eficácia", "SEM EFICÁCIA", None, False, "Perdeu a eficácia"),
+    ("transformado em norma jurídica transformada em norma jurídica", "TRANSFORMADA EM NORMA JURÍDICA", None, False, "Convertida em lei"),
+    ("aguardando encaminhamento remetida à sanção", "REMETIDA À SANÇÃO", None, True, "Sanção"),
+    ("aguardando despacho", "AGUARDANDO DESPACHO", None, True, "Em tramitação"),
+    ("matéria com a relatoria", "MATÉRIA COM A RELATORIA", None, None, "Em tramitação"),
+    ("aguardando encaminhamento revogada", "REVOGADA", None, False, "Encerrada"),
+    ("aguardando encaminhamento", None, None, None, "Encerrada"),
+]
+
+# registro do serviço de órgãos da Câmara → nome na tela
+ORGAOS = [
+    ({"sigla": "CFT", "nome": "Comissão de Finanças e Tributação", "apelido": "Finanças e Tributação", "tipoOrgao": "Comissão Permanente"},
+     "Comissão de Finanças e Tributação"),
+    ({"sigla": "CCP", "nome": "COORDENAÇÃO DE COMISSÕES PERMANENTES", "apelido": "COORDENAÇÃO DE COMISSÕES PERMANENTES",
+      "tipoOrgao": "Órgão da Câmara dos Deputados"}, "Coordenação de Comissões Permanentes"),
+    ({"sigla": "PL233823", "nome": "Comissão Especial destinada a proferir parecer ao Projeto de Lei nº 2338, de 2023, do Senado Federal, que "
+      "\"dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da "
+      "pessoa humana\"", "apelido": "PL 2338/23 - Inteligência Artificial", "tipoOrgao": "Comissão Especial"},
+     "Comissão Especial: PL 2338/23 - Inteligência Artificial"),
+    ({"sigla": "PL808514", "nome": "Comissão Especial destinada a proferir parecer ao Projeto de Lei nº 8085, de 2014, do Senado Federal, que "
+      "\"altera a Lei nº 9.503, de 23 de setembro de 1997, que institui o Código de Trânsito Brasileiro\"",
+      "apelido": "PL 8085/14 - ALTERAÇÃO DO CÓDIGO DE TRÂNSITO", "tipoOrgao": "Comissão Especial"},
+     "Comissão Especial: PL 8085/14 - Alteração do Código de Trânsito"),
+    ({"sigla": "TESTECOM", "nome": "TESTE PARA GERAÇÃO DO ESPELHO DA COMISSÃO (COMISSÃO FICTÍCIA)", "apelido": "TESTE COMISSÃO",
+      "tipoOrgao": "Comissão Especial"}, "Teste para Geração do Espelho da Comissão (Comissão Fictícia)"),
+    ({"sigla": "SECAP(SGM)", "nome": "Seção de Registro e Controle de Análise da Proposição/SGM", "apelido": "SECAP(SGM)",
+      "tipoOrgao": "Órgão da Câmara dos Deputados"}, "Seção de Registro e Controle de Análise da Proposição/SGM"),
+    ({"sigla": "MESA", "nome": "Mesa Diretora da Câmara dos Deputados", "apelido": "Mesa Diretora", "tipoOrgao": "Comissão Diretora"},
+     "Mesa Diretora"),
+    ({"sigla": "XYZ", "nome": None, "apelido": None}, None),
+]
+FASES = EM_ANDAMENTO + ("Norma jurídica", "Convertida em lei", "Perdeu a eficácia", "Rejeitada", "Arquivada", "Retirada", "Encerrada", "—")
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -135,7 +195,19 @@ def main():
     ])
     if [x["identificacao"] for x in dup] != ["PL 4767/2020", "PL 3220/2019 (Substitutivo-CD)", "PLP 230/2025"]:
         falhas.append(f"prazo repetido: ficou {[x['identificacao'] for x in dup]}")
-    print(f"regras: {len(EVENTOS)} situações de evento, {len(CAMARA)} tramitações, {len(SENADO)} situações do Senado e {len(PRAZOS) + 1} casos de prazo")
+    for tipo, c, sn, cn, esperado in PROJETOS:
+        fase = fase_do_projeto(tipo, c, sn, cn)
+        veio = (fase, situacao_da_fase(tipo, fase, c, sn, cn))
+        if veio != esperado:
+            falhas.append(f"fase de {tipo} {((c or sn or {}).get('situacao'))!r}: esperado {esperado}, veio {veio}")
+    for sits, sit_cn, norma, tram, esperado in MPS:
+        if fase_da_mp(sits, sit_cn, norma, tram) != esperado:
+            falhas.append(f"fase da MP {sit_cn!r} (tramitando {tram}): esperado {esperado}, veio {fase_da_mp(sits, sit_cn, norma, tram)}")
+    for reg, esperado in ORGAOS:
+        if nome_orgao(reg) != esperado:
+            falhas.append(f"órgão {reg['sigla']}: esperado {esperado!r}, veio {nome_orgao(reg)!r}")
+    print(f"regras: {len(EVENTOS)} situações de evento, {len(CAMARA)} tramitações, {len(SENADO)} situações do Senado, {len(PRAZOS) + 1} casos de prazo, "
+          f"{len(PROJETOS) + len(MPS)} fases de proposição e {len(ORGAOS)} nomes de órgão")
 
     hoje = os.path.join(a.recortes, "hoje.json")
     if os.path.exists(hoje):
@@ -171,6 +243,20 @@ def main():
         print(f"recorte de {h['hoje']}: {len(h['pauta_hoje'])} eventos mantidos e {len(h['fora_hoje'])} cancelados ou adiados hoje; "
               f"{len(h['prazos_7'])} prazos em alerta e {len(h['prazos_resolvidos_7'])} já resolvidos; "
               f"{len(h['andamentos'])} proposições com andamento ({pesos.count(0)} de peso, {pesos.count(2)} só de protocolo)")
+        carteira = json.load(open(os.path.join(a.recortes, "proposicoes.json"), encoding="utf-8"))["proposicoes"]
+        fora = sorted({x["fase"] for x in carteira} - set(FASES))
+        if fora:
+            falhas.append(f"fase desconhecida na carteira: {fora}")
+        parada = [x["chave"] for x in carteira if x["fase"] in EM_ANDAMENTO
+                  and (x.get("sit") or "").strip().lower() in ("retirado pelo(a) autor(a)", "arquivada", "transformado em norma jurídica", "perdeu a eficácia")]
+        if parada:
+            falhas.append(f"proposição com desfecho contada como em andamento: {parada[:5]}")
+        mps_andando = {x["chave"] for x in carteira if x["tipo"] == "MPV" and x["fase"] == "Em tramitação"}
+        com_prazo = {x["chave"] for x in pz["mpvs"]}
+        if mps_andando - com_prazo:
+            falhas.append(f"MP em tramitação na carteira e fora da lista de prazos: {sorted(mps_andando - com_prazo)[:5]}")
+        em_and = sum(1 for x in carteira if x["fase"] in EM_ANDAMENTO)
+        print(f"carteira do Executivo: {len(carteira)} proposições, {em_and} em andamento e {len(carteira) - em_and} com desfecho")
     else:
         print(f"recortes não encontrados em {a.recortes}: conferidas só as regras")
 

@@ -133,3 +133,121 @@ def sem_repeticao(prazos):
         na_sancao = [p for p in linhas if "SANÇÃO" in (p.get("situacao") or "").upper()]
         saida.append((na_sancao or linhas)[0])
     return saida
+
+
+# ------------------------------------------------------------------ nome de órgão da Câmara
+# A tramitação traz a sigla do órgão (PLEN, SECAP(SGM), PL233823). O nome vem do serviço de órgãos da Câmara.
+_MINUSCULAS = {"de", "da", "do", "das", "dos", "e", "a", "o", "em", "para", "com", "à", "ao"}
+_SIGLA_DE_TIPO = re.compile(r"^(PL|PLP|PEC|MPV|PLN|PDL|PLV|CPI|CPMI)$")
+
+
+def _caixa_de_titulo(s):
+    """ "COORDENAÇÃO DE COMISSÕES PERMANENTES" → "Coordenação de Comissões Permanentes". Só mexe em texto todo em maiúsculas."""
+    if not s or s != s.upper():
+        return s
+    palavras = []
+    for i, p in enumerate(s.split(" ")):
+        if _SIGLA_DE_TIPO.match(p) or any(c.isdigit() for c in p):
+            palavras.append(p)
+        elif i and p.lower() in _MINUSCULAS:
+            palavras.append(p.lower())
+        else:
+            m = re.match(r"^(\W*)(\w)(.*)$", p)     # a maiúscula fica na primeira letra, depois de um parêntese se houver
+            palavras.append(m.group(1) + m.group(2) + m.group(3).lower() if m else p)
+    return " ".join(palavras)
+
+
+def nome_orgao(o, limite=90):
+    """Nome de um órgão da Câmara para a tela, a partir do registro da fonte (sigla, nome, apelido, tipoOrgao).
+
+    Vale o nome oficial, sem o "da Câmara dos Deputados" do fim quando o apelido é o resto. Comissão especial tem nome de várias linhas ("Comissão Especial destinada a proferir parecer
+    ao Projeto de Lei nº ..."): aí entram o tipo e o apelido que a Câmara dá ("Comissão Especial: PL 2338/23 -
+    Inteligência Artificial"). Nome todo em maiúsculas passa para caixa de título.
+    """
+    sigla = (o.get("sigla") or "").strip()
+    nome = _caixa_de_titulo(" ".join((o.get("nome") or "").split()))
+    apelido = _caixa_de_titulo(" ".join((o.get("apelido") or "").split()))
+    if apelido and nome == f"{apelido} da Câmara dos Deputados":
+        nome = apelido            # "Mesa Diretora da Câmara dos Deputados": a Casa já está dita na tela
+    if len(nome) > limite:
+        tipo = (o.get("tipoOrgao") or "").strip()
+        if apelido and apelido != sigla:
+            nome = f"{tipo}: {apelido}" if tipo and not apelido.lower().startswith(tipo.lower()[:6]) else apelido
+        else:
+            nome = nome[:limite].rsplit(" ", 1)[0] + "…"
+    return nome or None
+
+
+# ------------------------------------------------------------------ fase de uma medida provisória
+def fase_da_mp(situacoes, situacao_congresso, norma, tramitando):
+    """Onde está uma medida provisória.
+
+    situacoes: as situações na Câmara, no Senado e no Congresso, juntas. situacao_congresso: a que o Congresso informa.
+    norma: a lei gerada, se houver. tramitando: o que o Congresso diz (verdadeiro ou falso); None quando a MP não
+    está na lista do Congresso, e aí vale a situação que houver.
+    """
+    sit = (situacoes or "").lower()
+    cn = (situacao_congresso or "").lower()
+    if norma or "convertid" in sit or "lei de convers" in sit or "transformad" in sit:
+        return "Convertida em lei"
+    if "perda de efic" in sit or "perdeu a efic" in sit or "eficácia encerrada" in sit or "sem efic" in sit:
+        return "Perdeu a eficácia"
+    if "rejeitad" in sit:
+        return "Rejeitada"
+    if "sanção" in cn or "sancao" in cn:
+        return "Sanção"
+    if tramitando or (tramitando is None and cn):
+        return "Em tramitação"
+    return "Encerrada"
+
+
+# ------------------------------------------------------------------ fase de um projeto (PL, PLP, PEC, PLN, PDL)
+# Situações da Câmara em que a proposição saiu de lá sem virar norma. A lista oficial das situações está em
+# /api/v2/referencias/proposicoes/codSituacao (99 situações, lida em 01/12/2026).
+_NO_SENADO = ("aguardando apreciação pelo senado federal", "enviada ao senado federal")
+_RETIRADA = ("retirado pelo(a) autor(a)",)
+_ENCERRADA_NA_CAMARA = ("devolvida ao(à) autor(a)", "recusado", "vetado totalmente", "prejudicialidade", "transformado em nova proposição",
+                        "tramitação finalizada", "desmembrada", "inativa sinopse (carga jan/2001)")
+
+
+def fase_do_projeto(tipo, camara, senado, congresso):
+    """Onde está um projeto que não é medida provisória, pela situação que cada Casa informa.
+
+    camara, senado, congresso: o registro da proposição em cada Casa (ou None). Devolve a fase; as que estão em
+    andamento são Câmara, Senado, Congresso e Sanção, e as demais são desfechos.
+    """
+    c, s, cn = camara or {}, senado or {}, congresso or {}
+    sc = (c.get("situacao") or "").strip().lower()
+    sit = " ".join(x for x in (c.get("situacao"), s.get("situacao"), cn.get("situacao")) if x).lower()
+    if s.get("norma") or "norma jur" in sit:
+        return "Norma jurídica"
+    if "arquivad" in sit or sc == "enviada ao arquivo":
+        return "Arquivada"
+    if sc in _RETIRADA:
+        return "Retirada"
+    if "sanção" in sit or "sancao" in sit or sc == "aguardando envio ao executivo":
+        return "Sanção"
+    if sc in _ENCERRADA_NA_CAMARA:
+        return "Encerrada"
+    if s.get("tramitando") == "Sim" or sc in _NO_SENADO:
+        return "Senado"
+    if tipo == "PLN" or sc == "aguardando apreciação do veto":
+        return "Congresso"       # projeto de lei do Congresso e veto são apreciados em sessão conjunta
+    if c:
+        return "Câmara"
+    return "Senado" if s else "—"
+
+
+EM_ANDAMENTO = ("Câmara", "Senado", "Congresso", "Em tramitação", "Sanção")
+
+
+def situacao_da_fase(tipo, fase, camara, senado, congresso):
+    """A situação que acompanha a fase na lista: a da Casa em que a proposição está, e não a que parou no envio."""
+    c, s, cn = ((x or {}).get("situacao") for x in (camara, senado, congresso))
+    if tipo == "MPV" or fase == "Congresso":
+        ordem = (cn, c, s)
+    elif fase in ("Senado", "Sanção", "Norma jurídica"):
+        ordem = (s, c, cn)
+    else:
+        ordem = (c, s, cn)
+    return next((x for x in ordem if x), None)

@@ -5,7 +5,7 @@ Grava em dados/base/camara/:
   partidos.json, blocos.json, lideres.json, comissoes.json
   votacoes.parquet, votos.parquet, orientacoes.parquet, votacoes_proposicoes.parquet
   proposicoes.parquet, autores.parquet
-  eventos.json, tramitacoes.json, votacoes_recentes.json
+  eventos.json, tramitacoes.json, orgaos_citados.json, votacoes_recentes.json
 
 coletar() é a coleta completa (madrugada); coletar_rapida() refaz só o que muda durante o dia.
 """
@@ -14,6 +14,7 @@ import json
 import os
 import shutil
 import tempfile
+import urllib.parse
 
 import duckdb
 
@@ -142,11 +143,56 @@ def coletar(destino, cfg, hoje=None, log=print):
     gravar_json(p("tramitacoes.json"), tram)
     resumo["executivo"] = len(execs)
     log(f"  câmara: tramitação de {len(tram)} proposições do Executivo")
+    _orgaos_citados(p, tram, resumo, log)
 
     # 6 e 7. Eventos e pauta; votações nominais dos últimos dias
     _eventos_e_pauta(p, hoje, resumo, log)
     _votacoes_recentes(p, hoje, resumo)
     return resumo
+
+
+def _orgaos_citados(p, tram, resumo, log):
+    """Nome dos órgãos citados na tramitação do Executivo e na situação atual de todas as proposições.
+
+    A tramitação traz só a sigla (PLEN, SECAP(SGM), PL233823) e o endereço do órgão. O serviço /orgaos devolve nome,
+    apelido e tipo, e aceita vários identificadores ou várias siglas de uma vez (parâmetros id e sigla). O que já foi
+    buscado fica guardado: a rotina rápida só pergunta pelo que apareceu de novo. Uma falha aqui não derruba a
+    coleta: sem o nome, a tela mostra a sigla.
+    """
+    arq = p("orgaos_citados.json")
+    conhecidos = []
+    if os.path.exists(arq):
+        with open(arq, encoding="utf-8") as f:
+            conhecidos = json.load(f)
+    por_id = {str(o["id"]): o for o in conhecidos}
+    ids, siglas = set(), set()
+    for passos in tram.values():
+        for t in passos:
+            oid = (t.get("uriOrgao") or "").rstrip("/").rsplit("/", 1)[-1]
+            if t.get("siglaOrgao") and oid.isdigit():
+                ids.add(oid)
+                siglas.add(t["siglaOrgao"])
+    try:
+        da_situacao = {r[0] for r in duckdb.connect().execute(
+            f"select distinct ultimoStatus_siglaOrgao from read_parquet('{p('proposicoes.parquet')}')").fetchall() if r[0]}
+        novos = []
+        faltam = sorted(ids - set(por_id), key=int)
+        for i in range(0, len(faltam), 80):
+            novos += _paginado(f"{API}/orgaos?id={','.join(faltam[i:i + 80])}", 100)
+        tem_sigla = {o["sigla"] for o in conhecidos + novos}
+        so_sigla = sorted(da_situacao - siglas - tem_sigla)
+        for i in range(0, len(so_sigla), 40):
+            achados, vistos = _paginado(f"{API}/orgaos?sigla={urllib.parse.quote(','.join(so_sigla[i:i + 40]))}", 100), set()
+            for o in achados:      # uma sigla pode ter mais de um órgão ao longo do tempo: fica o primeiro
+                if o["sigla"] not in vistos:
+                    vistos.add(o["sigla"])
+                    novos.append(o)
+        conhecidos += [{k: o.get(k) for k in ("id", "sigla", "nome", "apelido", "tipoOrgao")} for o in novos]
+    except Exception as e:  # noqa: BLE001 - o nome do órgão é acabamento: a coleta segue com a sigla
+        resumo["avisos"].append(f"nome dos órgãos não atualizado ({str(e)[:120]}): a tela mostra a sigla")
+    gravar_json(arq, conhecidos)
+    resumo["orgaos_citados"] = len(conhecidos)
+    log(f"  câmara: nome de {len(conhecidos)} órgãos citados na tramitação e na situação das proposições")
 
 
 def _eventos_e_pauta(p, hoje, resumo, log):
@@ -202,6 +248,7 @@ def coletar_rapida(destino, cfg, base_anterior, resumo_anterior, hoje=None, log=
     if falhas:
         resumo["avisos"].append(f"tramitação não atualizada para {falhas} proposições do Executivo (vale a da coleta completa)")
     gravar_json(p("tramitacoes.json"), tram)
+    _orgaos_citados(p, tram, resumo, log)
     resumo["tramitacoes_atualizadas"] = len(alvo) - falhas
     log(f"  câmara (rápida): {resumo['votacoes_recentes']} votações recentes; tramitação refeita para {len(alvo) - falhas} proposições do Executivo")
     return resumo

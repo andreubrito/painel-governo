@@ -1,12 +1,12 @@
 /* Ficha de proposição: situação em cada Casa, prazos, autoria, votações, tramitação */
 (function () {
   'use strict';
-  const { esc, json, num, pct, data, dataHora, lParl, lPart, lVot, tagCasa, rotProp, VOTOS, fonteDe } = P;
+  const { esc, json, num, pct, data, dataHora, lParl, lPart, lVot, tagCasa, rotProp, VOTOS, fonteDe, frase } = P;
 
-  function situacao(nome, cls, x, extra) {
+  function situacao(nome, cls, x, extra, nomes) {
     if (!x) return `<div class="casa casa--${cls}"><p class="casa__nome">${nome}</p><p class="vazio">Sem registro nesta Casa.</p></div>`;
     return `<div class="casa casa--${cls}"><p class="casa__nome">${nome}</p>
-      <dl class="dados" style="margin-top:4px">${x.situacao ? `<div><dt>Situação</dt><dd>${esc(x.situacao)}</dd></div>` : ''}${x.orgao ? `<div><dt>Órgão</dt><dd>${esc(x.orgao)}</dd></div>` : ''}
+      <dl class="dados" style="margin-top:4px">${x.situacao ? `<div><dt>Situação</dt><dd>${esc(frase(x.situacao))}</dd></div>` : ''}${x.orgao ? `<div><dt>Órgão</dt><dd>${P.orgao(x.orgao, nomes)}</dd></div>` : ''}
       ${x.data || x.data_situacao ? `<div><dt>Desde</dt><dd>${dataHora(x.data || x.data_situacao)}</dd></div>` : ''}${x.regime ? `<div><dt>Regime</dt><dd>${esc(x.regime)}</dd></div>` : ''}
       ${x.apreciacao ? `<div><dt>Apreciação</dt><dd>${esc(x.apreciacao)}</dd></div>` : ''}${extra || ''}${x.norma ? `<div><dt>Norma gerada</dt><dd>${esc(typeof x.norma === 'string' ? x.norma : (x.norma.descricao || x.norma.NomeNorma || JSON.stringify(x.norma)))}</dd></div>` : ''}</dl>
       ${x.tramitacao ? `<p class="item__txt" style="margin-top:10px"><b>Último andamento:</b> ${esc(x.tramitacao)}${x.despacho ? ' · ' + esc(x.despacho) : ''}</p>` : ''}
@@ -29,12 +29,12 @@
       <div class="cab__acoes" id="acoes">${p.inteiro_teor ? `<a class="bt" href="${esc(p.inteiro_teor)}" target="_blank" rel="noopener">Inteiro teor</a>` : ''}</div></div>
       <dl class="dados"><div><dt>Apresentação</dt><dd>${data(p.apresentacao)}</dd></div><div><dt>Fase atual</dt><dd>${esc(p.fase || '—')}</dd></div>
         <div><dt>Autoria</dt><dd>${(p.autores || []).map(a => a.pid ? lParl(a.pid, a.nome) + (a.partido ? ` <small>(${esc(a.partido)}${a.uf ? '-' + esc(a.uf) : ''})</small>` : '') : esc(a.nome)).join(', ') || '—'}${p.n_autores > (p.autores || []).length ? ` e mais ${num(p.n_autores - p.autores.length)}` : ''}</dd></div></dl>
-      ${mpv ? `<section class="bloco"><div class="bloco__top"><h2>Prazo da medida provisória</h2></div>
-        <div class="cifras"><div class="cifra"><span class="cifra__n">${data(mpv.prazo_fim)}</span><span class="cifra__r">fim do prazo de deliberação${mpv.prorrogada ? ', já prorrogado' : ''}</span></div>
-        <div class="cifra"><span class="cifra__n">${esc(mpv.situacao || '—')}</span><span class="cifra__r">situação no Congresso em ${data(mpv.data_situacao)}</span></div></div>
+      ${mpv ? `<section class="bloco"><div class="bloco__top"><h2>${mpv.prazo_fim ? 'Prazo da medida provisória' : 'Medida provisória no Congresso'}</h2></div>
+        <div class="cifras">${mpv.prazo_fim ? `<div class="cifra"><span class="cifra__n">${data(mpv.prazo_fim)}</span><span class="cifra__r">fim do prazo de deliberação${mpv.prorrogada ? ', já prorrogado' : ''}</span></div>` : ''}
+        ${mpv.situacao ? `<div class="cifra"><span class="cifra__n cifra__n--txt">${esc(frase(mpv.situacao))}</span><span class="cifra__r">situação no Congresso${mpv.data_situacao ? ' em ' + data(mpv.data_situacao) : ''}</span></div>` : ''}</div>
         ${(mpv.prazos || []).length ? `<ul class="itens" style="margin-top:16px">${mpv.prazos.map(z => `<li class="item"><span class="item__quando">${data(z.fim)}</span><div class="item__o"><div class="item__tit">${esc(z.tipo)}</div><p class="item__txt">de ${data(z.inicio)} a ${data(z.fim)} · ${esc(z.fase || '')}</p></div><span></span></li>`).join('')}</ul>` : ''}
         ${mpv.url ? `<p class="nota"><a href="${esc(mpv.url)}" target="_blank" rel="noopener">Página da MP no Congresso Nacional</a></p>` : ''}${fonteDe(['congresso'], meta, 'prazos calculados pelo Congresso, já com o recesso')}</section>` : ''}
-      <section class="bloco"><div class="bloco__top"><h2>Onde está</h2></div><div class="casas${p.congresso ? ' casas--3' : ''}">${situacao('Câmara dos Deputados', 'camara', camara, relCam)}${situacao('Senado Federal', 'senado', p.senado)}${p.congresso ? situacao('Congresso Nacional', 'congresso', p.congresso) : ''}</div>${fonteDe(fontes, meta, '', !!p.executivo)}</section>
+      <section class="bloco"><div class="bloco__top"><h2>Onde está</h2></div><div class="casas${p.congresso ? ' casas--3' : ''}">${situacao('Câmara dos Deputados', 'camara', camara, relCam, p.orgaos)}${situacao('Senado Federal', 'senado', p.senado)}${p.congresso ? situacao('Congresso Nacional', 'congresso', p.congresso) : ''}</div>${fonteDe(fontes, meta, '', !!p.executivo)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Votações nominais em Plenário</h2></div><div id="tVot"></div>${fonteDe(['camara', 'senado'], meta)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Tramitação na Câmara</h2>${(p.tramitacao || []).length > 12 ? '<button class="lnk" type="button" id="tramTudo">Mostrar todos os andamentos</button>' : ''}</div><div id="tram"></div>${fonteDe(['camara'], meta, 'tramitação oficial', !!p.executivo)}</section>`;
     document.getElementById('acoes').prepend(P.botaoAcompanhar('proposicao', k, rotProp(k)));
@@ -49,11 +49,16 @@
         { id: 'og', rot: 'Governo orientou', v: v => VOTOS[v.og] || 'Sem orientação' },
       ],
     });
-    const tram = (p.tramitacao || []).slice().reverse();
+    let sitAnt = null;
+    const tram = (p.tramitacao || []).map(t => {
+      const mudou = !!t.situacao && t.situacao !== sitAnt;
+      if (t.situacao) sitAnt = t.situacao;
+      return Object.assign({ mudou }, t);
+    }).reverse();
     const desenhaTram = tudo => {
       const el = document.getElementById('tram');
       if (!tram.length) { el.innerHTML = p.camara ? `<p class="vazio">Último andamento: ${esc(p.camara.tramitacao || '—')} em ${dataHora(p.camara.data)}. O histórico completo é guardado para as proposições do Executivo; para as demais, veja a <a href="https://www.camara.leg.br/propostas-legislativas/${p.camara.id}" target="_blank" rel="noopener">página da Câmara</a>.</p>` : '<p class="vazio">Sem tramitação na Câmara.</p>'; return; }
-      el.innerHTML = `<ol class="tempo">${(tudo ? tram : tram.slice(0, 12)).map(t => `<li><time>${dataHora(t.data)}</time> · <small>${esc(t.orgao || '')}</small><b>${esc(t.descricao || '')}</b>${t.despacho ? `<p>${esc(t.despacho)}</p>` : ''}${t.situacao ? `<p>Situação: ${esc(t.situacao)}</p>` : ''}</li>`).join('')}</ol>`;
+      el.innerHTML = `<ol class="tempo">${(tudo ? tram : tram.slice(0, 12)).map(t => `<li><time>${dataHora(t.data)}</time>${t.orgao ? ` · <small>${P.orgao(t.orgao, p.orgaos)}</small>` : ''}<b>${esc(t.descricao || '')}</b>${t.despacho ? `<p>${esc(t.despacho)}</p>` : ''}${t.mudou ? `<p class="tempo__sit">A situação passou a ser: <b>${esc(frase(t.situacao))}</b></p>` : ''}</li>`).join('')}</ol>`;
     };
     desenhaTram(false);
     const bt = document.getElementById('tramTudo');

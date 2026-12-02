@@ -1,7 +1,8 @@
 /* Painel de Governo · modelo A, paleta Petróleo
    Verde da Câmara, azul do Senado e petróleo, a cor do encontro das duas Casas: moldura, títulos e Congresso.
    Papel névoa no lugar do branco. Letra Archivo. Cantos retos, sem cartões, só tema claro.
-   A cor é reservada a significado: Casa (verde, azul, petróleo) e estado (ok, atenção, ruim).
+   A cor é reservada a significado: Casa (verde, azul, petróleo) e estado que pede ação (atenção, ruim).
+   O que está em dia não tem cor: fica na cor do texto, para o verde ser só da Câmara.
    Toda cor vive nos tokens abaixo. Gráfico não escreve cor: lê o token com P.cor (painel.js). */
 @font-face{font-family:'Archivo';src:url('/vendor/archivo-variable.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
@@ -12,8 +13,8 @@
   --camara:#0E6B45;--camara-2:#3D8A68;--camara-3:#78AE94;--camara-4:#B2D2C3;--camara-lav:#DFEEE6;
   --senado:#1B4B9B;--senado-2:#4971B4;--senado-3:#819DCB;--senado-4:#B8C8E3;--senado-lav:#E1E9F6;
   --congresso:#0E5464;--congresso-lav:#DAEAEC;
-  /* estado */
-  --ok:#0E6B45;--atencao:#8A5A00;--atencao-lav:#F6E9C8;--ruim:#B3261E;--ruim-lav:#F9E3E0;
+  /* estado: em dia fica na cor do texto; atenção e ruim têm cor */
+  --ok:#0D2027;--atencao:#8A5A00;--atencao-lav:#F6E9C8;--ruim:#B3261E;--ruim-lav:#F9E3E0;
   --m:clamp(16px,3.2vw,48px);--larg:1680px;
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%230E3A46' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   color-scheme:light;
@@ -113,17 +114,24 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 12px)}
 }
 @media (max-width:860px){
   :root{--topo-fixo:55px}
-  .aviso-demo{padding:5px var(--m);font-size:12.5px}
+  .aviso-demo{padding:5px var(--m);font-size:13px}
   .aviso-demo__mais{display:none}
   .cs{position:sticky;top:0;z-index:41;border-bottom:3px solid var(--marca)}
   .cs__linha{flex-wrap:wrap;gap:6px 8px;min-height:52px;padding:7px var(--m)}
-  .cs__marca{gap:8px}
+  .cs__marca{gap:8px;min-height:44px}
   .cs__marca svg{width:34px;height:18px}
   .cs__id{flex-direction:column;align-items:flex-start}
   .cs__nome{font-size:15px;line-height:1.05}
-  .cs__selo{padding:1px 6px 0;border-width:1px}
+  /* letra no celular: nada abaixo de 13 px. O selo deixa as maiúsculas para caber sob o nome */
+  .cs__selo{padding:1px 6px 0;border-width:1px;font-size:13px;line-height:1.3;font-stretch:100%;letter-spacing:.01em;text-transform:none}
   .cs__conta{display:none}
-  .cs__bt{display:inline-flex;padding:0 9px}
+  .cs__bt{display:inline-flex;padding:0 9px;font-size:15px}
+  .cs__busca input,.cs__busca > button{height:44px}
+  .cs__busca > button{font-size:15px}
+  .cs__sug-nota,.cs__op-desc{font-size:13.5px}
+  .cs__op{padding:10px 12px 9px;font-size:15px}
+  .cs__op-tipo{font-size:13px;font-stretch:104%;letter-spacing:.02em}
+  .cs-nav__grupo{font-size:13px;letter-spacing:.06em}
   .cs__bt--busca{display:none}
   .cs__busca{flex:1 1 200px;margin-left:10px}
   .cs__busca input{font-size:16px}  /* abaixo de 16 pixels o iPhone amplia a página ao focar o campo */
@@ -135,9 +143,9 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 12px)}
   .cs-nav li:last-child{border-bottom:0}
   .cs-nav li.cs-nav__grupo{align-self:auto;height:auto;padding:12px 0 4px;border-left:0}
   .cs-nav__grupo span{display:inline}
-  .cs-nav a{padding:11px 0;border-bottom:0;font-size:15px}
+  .cs-nav a{padding:12px 0;border-bottom:0;font-size:15px}
   .cs-nav a[aria-current="page"]{padding-left:8px;border-left:3px solid var(--marca)}
-  .cs-nav li.cs-nav__conta{display:block;padding:11px 0;font-size:13px;color:var(--sec)}
+  .cs-nav li.cs-nav__conta{display:block;padding:11px 0;font-size:13.5px;color:var(--sec)}
   .cs-nav__busca,.cs-rolou .cs-nav__busca{display:none}
 }
 @media (max-width:599px){
@@ -150,7 +158,6 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 12px)}
   .cs__marca{gap:6px}
   .cs__marca svg{width:30px;height:16px}
   .cs__nome{font-size:14px}
-  .cs__selo{font-size:10px}
   .cs__bt{padding:0 7px}
 }
 @media (max-width:340px){
@@ -219,6 +226,18 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .cifra--filtro:hover .cifra__r{color:var(--ink);text-decoration-thickness:2px}
 .cifra--filtro[aria-pressed="true"]{border-color:var(--marca)}
 .cifra--filtro[aria-pressed="true"] .cifra__r{color:var(--marca);font-weight:700}
+/* texto no lugar do número (a situação de uma MP, por exemplo): mesma força, tamanho de frase */
+.cifra__n--txt{max-width:26ch;font-size:21px;line-height:1.15;font-stretch:104%;letter-spacing:0;text-wrap:balance}
+/* números que somam: o total à esquerda e, à direita, um grupo por linha: o número do grupo e as fases que o compõem */
+.soma{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:16px 0;margin-bottom:16px}
+.soma__total{grid-row:1 / span 2;padding-right:36px}
+.soma__grupo{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:start;gap:10px 24px;min-width:0;padding-left:36px;border-left:1px solid var(--line)}
+.soma__partes{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:9px;min-width:0}
+.cifra--parte .cifra__n{font-size:21px;color:var(--ink);letter-spacing:0}
+.cifra--parte .cifra__r{margin-top:4px;max-width:none;white-space:nowrap}
+.cifra--parte[aria-pressed="true"] .cifra__n{color:var(--marca)}
+/* sigla de órgão depois do nome por extenso */
+.sg{font-size:inherit;font-weight:400;color:var(--sec);white-space:nowrap}
 /* atalhos para as partes de uma página longa */
 .atalhos{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 24px;padding:9px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
 .atalhos__rot{font-size:10.5px;font-weight:800;font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;color:var(--ter)}
@@ -281,11 +300,13 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .campo > span{font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.07em;text-transform:uppercase;color:var(--sec)}
 .sel,.inp{height:38px;max-width:100%;min-width:0;padding:0 10px;border:1.5px solid var(--marca);border-radius:0;background-color:var(--branco);font-size:14px;font-weight:600}
 .sel{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:var(--seta);background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+.filtros .sel{max-width:264px;text-overflow:ellipsis}   /* opção de nome longo (órgão por extenso) não empurra os outros filtros para a linha de baixo */
 .inp{font-weight:500}
 .inp::placeholder{color:var(--ter)}
 .chk{display:inline-flex;align-items:center;gap:7px;height:38px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 .chk input{margin:0;width:16px;height:16px;accent-color:var(--marca)}
 .bt{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:1.5px solid var(--marca);border-radius:0;background:var(--branco);font-size:13.5px;font-weight:700;white-space:nowrap;text-decoration:none}
+.filtros .bt{height:38px}   /* ao lado de campo e seleção, a mesma altura deles */
 .bt:hover{background:var(--tinta)}
 .bt--pri{background:var(--marca);color:var(--branco)}
 .bt--pri:hover{background:var(--congresso)}
@@ -312,6 +333,8 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .tab th[aria-sort="ascending"] button::after{content:"▲";font-size:8px}
 .tab th[aria-sort="descending"] button::after{content:"▼";font-size:8px}
 .tab td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+/* duas tabelas lado a lado (Câmara e Senado): menos respiro entre colunas para o nome caber em uma linha */
+.casas .tab th,.casas .tab td{padding-left:7px;padding-right:7px}
 .tab td.n,.tab th.n{text-align:right}
 .tab td.n{white-space:nowrap}
 .tab td.nw{white-space:nowrap}
@@ -353,17 +376,24 @@ div.blk__tit{margin-top:2px}
 .linha-barra b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .linha-barra span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
-/* faixa de cadeiras: um segmento por partido, em quatro tons da Casa (petróleo fora de uma Casa) */
-.faixa{--t1:var(--marca);--t2:var(--marca-2);--t3:var(--marca-3);--t4:var(--marca-4);display:flex;height:30px;width:100%;margin:6px 0 4px}
-.casa--camara .faixa{--t1:var(--camara);--t2:var(--camara-2);--t3:var(--camara-3);--t4:var(--camara-4)}
-.casa--senado .faixa{--t1:var(--senado);--t2:var(--senado-2);--t3:var(--senado-3);--t4:var(--senado-4)}
+/* faixa de cadeiras: um segmento por partido, em quatro tons da Casa (petróleo fora de uma Casa). A sigla vai escrita
+   sobre o segmento em que cabe (bancadas.js mede) e a legenda repete a ordem com o tom de cada um */
+.faixa,.faixa-rot{--t1:var(--marca);--t2:var(--marca-2);--t3:var(--marca-3);--t4:var(--marca-4)}
+.casa--camara :is(.faixa,.faixa-rot){--t1:var(--camara);--t2:var(--camara-2);--t3:var(--camara-3);--t4:var(--camara-4)}
+.casa--senado :is(.faixa,.faixa-rot){--t1:var(--senado);--t2:var(--senado-2);--t3:var(--senado-3);--t4:var(--senado-4)}
+.faixa-cx{position:relative;padding-top:19px}
+.faixa{display:flex;height:30px;width:100%;margin:6px 0 4px;border:1px solid var(--t1)}
 .faixa > span{display:block;height:100%;min-width:1px;border-right:1.5px solid var(--fundo);background:var(--t1);position:relative}
+.faixa > span:last-child{border-right:0}
 .faixa > span:nth-child(4n+2){background:var(--t2)} .faixa > span:nth-child(4n+3){background:var(--t3)} .faixa > span:nth-child(4n+4){background:var(--t4)}
 .faixa > span:hover{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.faixa > span > i{position:absolute;left:0;bottom:calc(100% + 5px);font-size:11px;line-height:1;font-style:normal;font-weight:800;white-space:nowrap;color:var(--ink)}
 .faixa__eixo{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sec)}
 .faixa-rot{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin:6px 0 0}
 .faixa-rot b{font-weight:800}
-.meio{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--ink)}
+.faixa-rot__tom{display:inline-block;width:9px;height:9px;margin-right:5px;background:var(--t1);border:1px solid var(--t1)}
+.faixa-rot__tom--2{background:var(--t2)} .faixa-rot__tom--3{background:var(--t3)} .faixa-rot__tom--4{background:var(--t4)}
+.meio{position:absolute;top:21px;bottom:-4px;width:0;border-left:1.5px dashed var(--ink)}
 
 /* ---------- fichas ---------- */
 .ficha-cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end}
@@ -383,7 +413,9 @@ div.blk__tit{margin-top:2px}
 .tempo li{position:relative;padding:0 0 14px 16px}
 .tempo li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;background:var(--fundo);border:2px solid var(--marca)}
 .tempo time{font-size:12px;color:var(--sec);font-variant-numeric:tabular-nums}
-.tempo b{display:block;font-size:14px}
+.tempo li > b{display:block;font-size:14px}
+.tempo small{font-size:12px;color:var(--sec)}
+.tempo__sit b{font-weight:700;color:var(--ink)}
 .tempo p{margin:2px 0 0;font-size:13px;color:var(--sec);overflow-wrap:anywhere}
 
 /* acompanhar */
@@ -429,11 +461,55 @@ div.blk__tit{margin-top:2px}
   .resumo__rot:empty{display:none}
   .item__lado{text-align:left;white-space:normal}
   .cifra__n{font-size:28px}
+  .soma{grid-template-columns:minmax(0,1fr);gap:14px 0}
+  .soma__total{grid-row:auto;padding:0}
+  .soma__grupo{grid-template-columns:minmax(0,1fr);gap:6px 0;padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .soma__grupo > .cifra{display:flex;align-items:baseline;gap:9px;justify-self:start}
+  .soma__grupo > .cifra .cifra__r{margin:0}
+  .soma__partes{padding-top:0;gap:6px 22px}
+}
+/* ---------- letra e toque em tela estreita ----------
+   Até 860 px a página é lida de perto e tocada com o dedo. O texto corrente sobe para 15 a 16 px, nada fica abaixo de
+   13 px (rótulo em maiúsculas perde espaçamento para caber) e todo controle tem pelo menos 44 px de altura de toque.
+   Link que é título de item de lista ganha área de toque maior sem mudar de desenho. testes/navegador.js mede a 390 px. */
+@media (max-width:860px){
+  body{font-size:16px}
+  small{font-size:max(13px,.86em)}
+  .cab__sub,.item__tit,.blk__tit{font-size:16px}
+  .item__txt,.blk,.blk__txt,.blk__dest,.vazio,.erro,.carregando,.msg,.atalhos,.dados dd,.tempo li > b,.seg,.blk__l1 > span:not(.blk__tit) a{font-size:15px}
+  .bloco__sub,.tab{font-size:14.5px}
+  .linha-barra{grid-template-columns:minmax(70px,128px) minmax(0,1fr) 50px;font-size:14px}
+  .item__lado,.blk__meta,.blk__l1,.contagem,.tab-ordem,.tempo p{font-size:14px}
+  .nota,.cifra__r,.item__quando,.rodape,.faixa-rot,.blk small,.atalhos small{font-size:13.5px}
+  .fonte,.tab small,.tempo time,.tempo small,.faixa__eixo,.faixa > span > i,.item__tit small,.item__lado small{font-size:13px}
+  .tag,.atalhos__rot,.atalhos__grupo b,.sobretit,.casa__nome,.dados dt,.tab th,.campo > span,.resumo__rot{font-size:13px;font-stretch:106%;letter-spacing:.04em}
+  .tag{line-height:19px}
+  /* toque */
+  .bt,.filtros .bt,.chk{height:44px;font-size:15px}
+  .sel,.inp,.tab-ordem .sel{height:44px;font-size:16px}   /* abaixo de 16 px o iPhone amplia a página ao focar o campo */
+  .chk input{width:20px;height:20px}
+  .lnk{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+  summary.lnk{display:list-item;min-height:0;padding:11px 0}   /* o abre e fecha mantém a seta */
+  .login .inp,.login .bt{height:44px;font-size:16px}
+  .mais{margin-top:0}
+  .mais > summary,.mais--bloco > summary{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:15px}
+  .mais[open] > summary{margin-bottom:0}
+  .seg button,.seg a{display:inline-flex;align-items:center;min-height:44px}
+  .soma__grupo > .cifra{min-height:44px}
+  .pular{padding:12px 14px}
+  .tab th button{position:relative}
+  .tab th button::before{content:"";position:absolute;inset:-14px -8px}
+  /* todo link do conteúdo responde ao toque em pelo menos 24 px de altura; os que são título de item ou atalho de
+     página, em 44 px. A área cresce para cima e para baixo sem mudar o desenho nem a altura da linha */
+  .pg a,.rodape a,.aviso-demo a{position:relative}
+  .pg a::after,.rodape a::after,.aviso-demo a::after{content:"";position:absolute;left:-2px;right:-2px;top:-5px;bottom:-5px}
+  .item__lado a::after,.bloco__top a::after,.blk__par a::after,.rodape a::after,.aviso-demo a::after{top:-7px;bottom:-7px}
+  .item__tit a::after,.blk__tit a::after,.blk__l1 a::after,a.resumo__rot::after,.atalhos a::after{top:-15px;bottom:-15px}
 }
 @media (max-width:480px){
   .ficha-cab{grid-template-columns:minmax(0,1fr)}
   .foto{width:84px;height:108px}
-  .linha-barra{grid-template-columns:72px minmax(0,1fr) 46px}
+  .linha-barra{grid-template-columns:122px minmax(0,1fr) 46px;gap:8px}   /* cabe o nome de partido mais longo (Solidariedade, Republicanos) */
   .filtros .campo{flex:1 1 140px}
-  .filtros .campo .sel,.filtros .campo .inp{width:100%}
+  .filtros .campo .sel,.filtros .campo .inp{width:100%;max-width:none}
 }

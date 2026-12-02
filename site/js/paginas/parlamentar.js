@@ -79,12 +79,13 @@
         { id: 'ementa', rot: 'Ementa', cls: 'larga' },
         { id: 'data', rot: 'Apresentação', cls: 'nw', html: a => data(a.data), ordem: 'desc' },
         { id: 'primeiro', rot: 'Autoria', v: a => a.primeiro ? 'Primeiro autor' : 'Coautor' },
-        { id: 'situacao', rot: 'Situação', v: a => a.situacao || null },
+        { id: 'situacao', rot: 'Situação', v: a => P.frase(a.situacao || '') || null },
       ],
     });
     if ((p.relatorias || []).length) P.tabela('#tRel', {
       linhas: p.relatorias, nomeCsv: `relatorias_${p.id}`, limite: 10,
-      colunas: [{ id: 'chave', rot: 'Proposição', cls: 'nw', v: a => P.rotProp(a.chave), html: a => lProp(a.chave) }, { id: 'ementa', rot: 'Ementa', cls: 'larga' }, { id: 'orgao', rot: 'Órgão' }, { id: 'situacao', rot: 'Situação' }],
+      colunas: [{ id: 'chave', rot: 'Proposição', cls: 'nw', v: a => P.rotProp(a.chave), html: a => lProp(a.chave) }, { id: 'ementa', rot: 'Ementa', cls: 'larga' }, { id: 'orgao', rot: 'Órgão', v: a => (a.orgao ? P.orgaoTxt(a.orgao, { [a.orgao]: a.orgao_nome }) : null), html: a => (a.orgao ? P.orgao(a.orgao, { [a.orgao]: a.orgao_nome }) : '—') },
+        { id: 'situacao', rot: 'Situação', v: a => P.frase(a.situacao || '') || null }],
     });
     if (g.votos) {
       const anos = Object.keys(g.por_ano || {});

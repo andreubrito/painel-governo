@@ -33,9 +33,10 @@ git config user.email "andre.ubrito@gmail.com"
 ## Regras de código
 
 - Site estático em HTML, CSS e JavaScript sem framework; gráficos em ECharts 5.5.1. Não introduza React, Vue ou outro framework sem autorização.
-- Identidade do modelo A, paleta Petróleo (escolha do André em 01/12/2026): verde `#0E6B45` (Câmara), azul `#1B4B9B` (Senado), petróleo `#0E3A46` na moldura e nos títulos, no lugar do preto, e `#0E5464` para o Congresso; papel `#F5F8F7`, texto `#0D2027`; letra Archivo; cantos retos; sem cartões; só tema claro. A cor é reservada a significado.
+- Identidade do modelo A, paleta Petróleo (escolha do André em 01/12/2026): verde `#0E6B45` (Câmara), azul `#1B4B9B` (Senado), petróleo `#0E3A46` na moldura e nos títulos, no lugar do preto, e `#0E5464` para o Congresso; papel `#F5F8F7`, texto `#0D2027`; letra Archivo; cantos retos; sem cartões; só tema claro. A cor é reservada a significado: estado bom não tem cor (`--ok` é a cor do texto); só atenção e problema têm.
 - Toda cor vive nos tokens de `site/estilo/painel.css`. Página e gráfico não escrevem cor: usam o token (`var(--camara)`, `P.cor('camara')`). `testes/conferir_cores.py` reprova cor solta e contraste de texto abaixo de 4,5.
 - De 390 a 1.920 pixels sem rolagem horizontal; filtros na URL; toda tabela exporta CSV.
+- No celular (até 860 pixels): corpo em 16 px, nenhum texto abaixo de 13 px, controle com 44 px de altura de toque. `testes/navegador.js` mede cada rota e reprova.
 - Coleta em Python, um coletor por fonte; uma fonte que falha não derruba as outras.
 - Dado fora do git: `dados/` é ignorada. O repositório guarda só código.
 - Validação antes de publicar: se falhar, vale o dado anterior e a falha aparece em `/dados`.

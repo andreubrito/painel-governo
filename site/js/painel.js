@@ -67,6 +67,18 @@
     NOMES_PROPRIOS.forEach(n => { t = t.replace(new RegExp('(^|[^a-zà-ÿ])' + n.toLowerCase() + '(?![a-zà-ÿ])', 'g'), '$1' + n); });
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
+  // órgão por extenso: o nome que a fonte dá e a sigla entre parênteses quando ela é de uso corrente (só letras e não é
+  // o começo do próprio nome, como PLEN e MESA). Sem nome conhecido, fica a sigla. nomes = { sigla: nome }, do recorte
+  function orgaoTxt(sigla, nomes) {
+    if (!sigla) return '';
+    const n = nomes && nomes[sigla];
+    if (!n) return String(sigla);
+    return /^[A-Z]{2,9}$/.test(sigla) && !semAcento(n).replace(/\s/g, '').startsWith(sigla.toLowerCase()) ? `${n} (${sigla})` : n;
+  }
+  function orgao(sigla, nomes) {
+    const t = orgaoTxt(sigla, nomes), m = t.match(/^(.*) (\([A-Z]{2,9}\))$/);
+    return m ? `${esc(m[1])} <small class="sg">${esc(m[2])}</small>` : esc(t);
+  }
   function chaveDeTexto(t) {
     const m = String(t || '').toUpperCase().match(/\b(PLP|PEC|MPV|MP|PLN|PDL|PLV|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
     if (!m) return null;
@@ -217,6 +229,8 @@
 
     function pintar(ls, mostra, blocos) {
       const vazio = op.vazio || 'Nada a mostrar com estes filtros.';
+      // sem linha não há tabela: fica a frase, sem cabeçalho de colunas, contagem zerada nem botão de baixar o que não existe
+      if (!ls.length) { caixa.innerHTML = `<p class="vazio">${vazio}</p>`; return; }
       const ordenaveis = op.colunas.filter(c => !c.semOrdem);
       const semOrdemEscolhida = !(st.col && ordenaveis.some(c => c.id === st.col));
       const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label><span>Ordenar por</span> <select class="sel" data-ordem>${semOrdemEscolhida ? '<option value="">ordem da fonte</option>' : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rot)}</option>`).join('')}</select></label>`
@@ -339,12 +353,38 @@
     const b = casa === 'camara' || casa === 'senado' ? casa : 'marca';
     return [cor(b), cor(b + '-2'), cor(b + '-3'), cor(b + '-4')];
   }
+  // A biblioteca de gráficos (1 MB) só é baixada pela página que desenha um gráfico, na hora em que desenha.
+  let bibGrafico = null;
+  function comGrafico() {
+    if (window.echarts) return Promise.resolve(window.echarts);
+    if (!bibGrafico) {
+      bibGrafico = new Promise((ok, erro) => {
+        const sc = document.createElement('script');
+        sc.src = '/vendor/echarts.min.js';
+        sc.onload = () => ok(window.echarts);
+        sc.onerror = () => { bibGrafico = null; erro(new Error('biblioteca de gráficos indisponível')); };
+        document.head.appendChild(sc);
+      });
+    }
+    return bibGrafico;
+  }
+  // No celular os rótulos de eixo e legenda sobem para 13 px, o piso de letra do painel em tela estreita
+  function letraDoGrafico(o) {
+    if (!window.matchMedia('(max-width:860px)').matches) return o;
+    const sobe = x => { if (x && typeof x === 'object') { Object.keys(x).forEach(k => { if (k === 'fontSize' && typeof x[k] === 'number' && x[k] < 13) x[k] = 13; else sobe(x[k]); }); } return x; };
+    sobe(o);
+    // eixo sem tamanho declarado usa 12 px da biblioteca: aqui também vale o piso
+    ['xAxis', 'yAxis'].forEach(e => [].concat(o[e] || []).forEach(x => { x.axisLabel = Object.assign({ fontSize: 13 }, x.axisLabel); }));
+    return o;
+  }
   function grafico(el, opcao) {
-    if (!window.echarts) return null;
-    const g = echarts.init(el, null, { renderer: 'svg' });
-    g.setOption(Object.assign({ textStyle: { fontFamily: 'Archivo, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao));
-    graficos.push(g);
-    return g;
+    return comGrafico().then(ec => {
+      if (!el.isConnected) return null;
+      const g = ec.init(el, null, { renderer: 'svg' });
+      g.setOption(letraDoGrafico(Object.assign({ textStyle: { fontFamily: 'Archivo, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao)));
+      graficos.push(g);
+      return g;
+    }).catch(() => { el.innerHTML = '<p class="vazio">O gráfico não pôde ser carregado. Os números estão na tabela.</p>'; return null; });
   }
   let tRes;
   window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => graficos.forEach(g => { try { g.resize(); } catch (e) { /* removido */ } }), 120); });
@@ -414,10 +454,10 @@
 
   // ---------- cabeçalho: menu, busca com sugestões, conta, rota atual, demonstração ----------
   function iniciarSugestoes(form, inp, cx, aoFechar) {
-    let ops = [], ativo = -1, vez = 0, espera;
+    let ops = [], ativo = -1, vez = 0, espera, listaDe = null;   // listaDe: o texto para o qual a lista na tela foi montada
     const status = document.getElementById('csSugN');
     const fechar = () => {
-      vez++; ops = []; ativo = -1; cx.hidden = true; cx.innerHTML = '';
+      vez++; ops = []; ativo = -1; listaDe = null; cx.hidden = true; cx.innerHTML = '';
       inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant');
     };
     const marcar = i => {
@@ -457,7 +497,7 @@
       let m;
       try { m = await montar(q); } catch (e) { return; }   // sem o índice, o Enter ainda leva à página de resultados
       if (minha !== vez) return;
-      cx.innerHTML = m.html;
+      cx.innerHTML = m.html; listaDe = q;
       cx.hidden = false; cx.scrollTop = 0;
       inp.setAttribute('aria-expanded', 'true');
       ops = [...cx.querySelectorAll('[role="option"]')];
@@ -489,7 +529,10 @@
         if (!q) return;
         ev.preventDefault();
         clearTimeout(espera);
-        if (!cx.hidden && ativo >= 0) { location.href = ops[ativo].href; return; }
+        // a lista na tela só vale se foi montada para o texto que está no campo: quem digita depressa e tecla Enter
+        // antes de a lista se refazer não pode cair na sugestão do texto anterior
+        if (!cx.hidden && ativo >= 0 && listaDe === q) { location.href = ops[ativo].href; return; }
+        fechar();
         destino(q).then(u => { location.href = u; });
       }
     });
@@ -580,13 +623,13 @@
     }
     json('meta.json').then(m => {
       const g = document.getElementById('geradoEm');
-      if (g && m.gerado_em) g.textContent = 'Recortes gerados em ' + dataHora(m.gerado_em);
+      if (g && m.gerado_em) g.textContent = 'Dados gerados em ' + dataHora(m.gerado_em);
     }).catch(() => {});
   }
   document.addEventListener('DOMContentLoaded', iniciarTopo);
 
   window.P = {
-    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, pares,
+    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     lParl, lPart, lProp, lVot, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora,
   };

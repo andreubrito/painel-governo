@@ -71,8 +71,6 @@ def montar(dados, saida, demo):
             meta = json.loads(m.group(1)) if m else {}
             corpo = txt[m.end():] if m else txt
             scripts = []
-            if meta.get("echarts"):
-                scripts.append('<script src="/vendor/echarts.min.js" defer></script>')
             scripts.append(f'<script src="/js/painel.js?v={versoes["js/painel.js"]}" defer></script>')
             for js in meta.get("js", []):
                 scripts.append(f'<script src="/js/{js}?v={hash_de(os.path.join(SITE, "js", js))}" defer></script>')

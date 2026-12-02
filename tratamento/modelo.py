@@ -82,6 +82,7 @@ class Modelo:
         self.parl = {}          # pid -> dict
         self.partidos = {}      # sigla -> dict
         self.orgaos = {}        # oid -> dict
+        self.orgaos_citados = {}  # sigla -> registro do órgão da Câmara (nome, apelido, tipo), para escrever o órgão por extenso
         self.props = {}         # chave -> dict
         self.votacoes = {}      # vid -> dict
         self.votos = defaultdict(list)   # vid -> [(pid, voto)]
@@ -214,7 +215,12 @@ class Modelo:
             left join read_parquet('{b}/autores.parquet') a on a.idProposicao = p.id
             group by all""").fetchall()
         cols = [c[0] for c in self.con.description]
+        rows.sort(key=lambda r, i=cols.index("id"): int(r[i]))   # ordem de código: o registro mais antigo de cada número vem primeiro
         tram = ler(self.base, "camara", "tramitacoes.json") if existe(self.base, "camara", "tramitacoes.json") else {}
+        if existe(self.base, "camara", "orgaos_citados.json"):
+            for o in ler(self.base, "camara", "orgaos_citados.json"):
+                self.orgaos_citados.setdefault(o["sigla"], o)
+        vistos = set()
         for r in rows:
             p = dict(zip(cols, r))
             k = chave_prop(p["siglaTipo"], p["numero"], p["ano"])
@@ -258,6 +264,15 @@ class Modelo:
             for a in reg["autores"]:
                 if a["pid"] and a["pid"] in self.parl:
                     pass
+            # A Câmara às vezes publica dois registros com a mesma identificação (em 01/12/2026, o PL 1/2026 do Executivo
+            # e um "Teste de Comissão" criado em novembro com o mesmo número). Vale o mais antigo, que é o dono do
+            # número; o outro fica de fora e aparece na Saúde dos dados. As linhas vêm em ordem de código, para a escolha
+            # não depender da ordem em que o banco as devolve.
+            if k in vistos:
+                self.sem_ligacao.append({"chave": k, "motivo": "a Câmara tem dois registros com esta identificação; vale o mais antigo, e o de "
+                                         + "/".join(reversed(reg["apresentacao"].split("-"))) + " ficou de fora"})
+                continue
+            vistos.add(k)
             self.props[k] = reg
 
     def _camara_votacoes(self):

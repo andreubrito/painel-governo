@@ -152,12 +152,13 @@
     return { tit: 'Medidas provisórias editadas e vetos novos', html: `<ul class="itens">${it.map(x => `<li class="item"><span class="item__quando">${data(x.data)}</span><div class="item__o">${x.html}</div><span></span></li>`).join('')}</ul>` + P.fonteDe(['congresso'], meta) };
   }
   // linha de um registro atrás do andamento principal: o que a fonte escreveu, sem leitura
-  const registro = o => `<p class="item__txt">${quando(o.data)}${o.orgao ? ' · ' + esc(o.orgao) : ''} · <b>${esc(frase(o.rotulo))}</b>${o.texto ? ' · ' + esc(o.texto) : ''}</p>`;
+  let ORGAOS = {};   // sigla → nome dos órgãos da Câmara citados nos andamentos do dia (vem no recorte)
+  const registro = o => `<p class="item__txt">${quando(o.data)}${o.orgao ? ' · ' + P.orgao(o.orgao, ORGAOS) : ''} · <b>${esc(frase(o.rotulo))}</b>${o.texto ? ' · ' + esc(o.texto) : ''}</p>`;
   function andamento(a) {
     const n = a.n_outros || 0, rotina = a.nivel === 'rotina';
     const det = (!rotina && a.texto ? [`<p class="item__txt">${esc(a.texto)}</p>`] : []).concat((a.outros || []).map(registro));
     const chamada = !rotina && a.texto ? (n ? `Despacho e mais ${pl(n, 'registro', 'registros')}` : 'Despacho da fonte') : `Mais ${pl(n, 'registro', 'registros')}`;
-    return `<li class="item"><span class="item__quando">${quando(a.data)}${a.orgao ? '<br>' + esc(a.orgao) : ''}</span>
+    return `<li class="item"><span class="item__quando">${quando(a.data)}${a.orgao ? '<br>' + P.orgao(a.orgao, ORGAOS) : ''}</span>
       <div class="item__o"><div class="item__tit">${lProp(a.chave)} <span class="andou${a.nivel === 'alto' ? ' andou--alto' : ''}">${esc(frase(a.rotulo))}</span></div>
       ${rotina && a.texto ? `<p class="item__txt">${esc(a.texto)}</p>` : `<p class="item__txt">${esc(a.ementa || '')}</p>`}
       ${det.length ? `<details class="mais"><summary>${chamada}</summary>${det.join('')}</details>` : ''}</div>
@@ -165,6 +166,7 @@
   }
   function blocoAndamentos(h, meta) {
     const and = andamentosDe(h), frente = and.filter(a => a.nivel !== 'rotina'), rotina = and.filter(a => a.nivel === 'rotina');
+    ORGAOS = h.orgaos || {};
     if (!and.length) return { vazio: 'tramitação de proposição do Executivo', fontes: ['camara', 'senado'] };
     const total = h.n_andamentos || and.length;
     return {
@@ -246,7 +248,8 @@
     const linhas = await Promise.all(l.map(async x => {
       if (x.tipo === 'proposicao') {
         try { const d = await json(`prop/${P.fatia(x.id)}.json`); const p = d[x.id] || {}; const ult = (p.tramitacao || []).slice(-1)[0];
-          return { x, txt: `${esc(p.fase || '')}${p.camara && p.camara.situacao ? ' · ' + esc(p.camara.situacao) : ''}${ult ? ' · última tramitação em ' + data(ult.data) : ''}` }; } catch (e) { return { x, txt: '' }; }
+          const sit = p.sit || (p.camara && p.camara.situacao);
+          return { x, txt: `${esc(p.fase || '')}${sit ? ' · ' + esc(frase(sit)) : ''}${ult ? ' · última tramitação em ' + data(ult.data) : ''}` }; } catch (e) { return { x, txt: '' }; }
       }
       return { x, txt: '' };
     }));

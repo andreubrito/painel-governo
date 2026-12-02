@@ -4,13 +4,22 @@
   const { esc, json, num, pct, data, lParl, lPart, fonte } = P;
   const NOMES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal' };
 
+  // Faixa de cadeiras: um segmento por partido, do maior para o menor. A sigla vai escrita sobre o segmento quando cabe;
+  // a legenda repete a ordem, com o tom de cada segmento, para o partido não depender só da posição.
   function faixa(partidos, campo, total) {
     const ps = partidos.filter(p => p[campo] > 0).sort((a, b) => b[campo] - a[campo]);
     const maioria = Math.floor(total / 2) + 1;
-    return `<div style="position:relative"><div class="faixa" role="img" aria-label="${esc(ps.map(p => p.sigla + ' ' + p[campo]).join(', '))}">${ps.map(p => `<span style="width:${(100 * p[campo] / total).toFixed(3)}%" title="${esc(p.sigla)}: ${p[campo]}"></span>`).join('')}</div>
+    return `<div class="faixa-cx"><div class="faixa" role="img" aria-label="${esc(ps.map(p => p.sigla + ' ' + p[campo]).join(', '))}">${ps.map(p => `<span style="width:${(100 * p[campo] / total).toFixed(3)}%" title="${esc(p.sigla)}: ${p[campo]}"><i aria-hidden="true">${esc(p.sigla)}</i></span>`).join('')}</div>
       <span class="meio" style="left:${(100 * maioria / total).toFixed(2)}%" title="Maioria absoluta: ${maioria}"></span></div>
       <div class="faixa__eixo"><span>0</span><span>maioria absoluta: ${maioria}</span><span>${total}</span></div>
-      <p class="faixa-rot">${ps.slice(0, 10).map(p => `<span><b>${esc(p.sigla)}</b> ${p[campo]}</span>`).join('')}${ps.length > 10 ? `<span>e mais ${ps.length - 10} partidos</span>` : ''}</p>`;
+      <p class="faixa-rot">${ps.slice(0, 10).map((p, i) => `<span><i class="faixa-rot__tom faixa-rot__tom--${i % 4 + 1}"></i><b>${esc(p.sigla)}</b> ${p[campo]}</span>`).join('')}${ps.length > 10 ? `<span>e mais ${ps.length - 10} partidos</span>` : ''}</p>`;
+  }
+  // a sigla só aparece sobre o segmento em que cabe inteira; refaz a conta quando a largura muda
+  function rotulosDasFaixas(raiz) {
+    const medir = f => f.querySelectorAll(':scope > span').forEach(seg => { const r = seg.firstElementChild; r.hidden = false; r.hidden = r.offsetWidth > seg.offsetWidth - 3; });
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => medir(e.target))) : null;
+    raiz.querySelectorAll('.faixa').forEach(f => { medir(f); if (ro) ro.observe(f); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => raiz.querySelectorAll('.faixa').forEach(medir));
   }
 
   function casa(c, b) {
@@ -40,7 +49,8 @@
     const atalhos = c => `<span class="atalhos__grupo atalhos__grupo--${c}"><b>${P.CASAS[c]}</b><a href="#${c}">Bancadas</a><a href="#${c}-liderancas">Lideranças</a><a href="#${c}-blocos">Blocos e federações</a><a href="#${c}-trocas">Trocas de partido</a>${c === 'camara' ? '<a href="#camara-saidas">Saídas de exercício</a>' : ''}</span>`;
     el.innerHTML = `<section class="bloco"><nav class="atalhos" aria-label="Atalhos desta página"><span class="atalhos__rot">Nesta página</span>${atalhos('camara')}${atalhos('senado')}</nav>
       <div class="casas">${casa('camara', b.camara)}${casa('senado', b.senado)}</div>
-      <p class="nota">Faixas: cada segmento é um partido, do maior para o menor, em tons da cor da Casa só para separar. A linha tracejada marca a maioria absoluta. “Voto com o governo”: votações nominais desde 2023 em que o Governo orientou Sim ou Não.</p></section>`;
+      <p class="nota">Faixas: cada segmento é um partido, do maior para o menor, com a sigla escrita onde cabe e, abaixo, a lista na mesma ordem. Os tons da cor da Casa só separam um partido do outro. A linha tracejada marca a maioria absoluta. “Voto com o governo”: votações nominais desde 2023 em que o Governo orientou Sim ou Não.</p></section>`;
+    rotulosDasFaixas(el);
     for (const c of ['camara', 'senado']) {
       P.tabela(`#tp-${c}`, {
         linhas: b[c].partidos, nomeCsv: `bancadas_${c}`, ordenar: 'atual', dir: 'desc', limite: 40,
