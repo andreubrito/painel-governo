@@ -1,7 +1,8 @@
 /* Painel de Governo · modelo A, paleta Petróleo
    Verde da Câmara, azul do Senado e petróleo, a cor do encontro das duas Casas: moldura, títulos e Congresso.
    Papel névoa no lugar do branco. Letra Archivo. Cantos retos, sem cartões, só tema claro.
-   A cor é reservada a significado: Casa (verde, azul, petróleo) e estado (ok, atenção, ruim).
+   A cor é reservada a significado: Casa (verde, azul, petróleo) e estado que pede ação (atenção, ruim).
+   O que está em dia não tem cor: fica na cor do texto, para o verde ser só da Câmara.
    Toda cor vive nos tokens abaixo. Gráfico não escreve cor: lê o token com P.cor (painel.js). */
 @font-face{font-family:'Archivo';src:url('/vendor/archivo-variable.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
@@ -12,8 +13,8 @@
   --camara:#0E6B45;--camara-2:#3D8A68;--camara-3:#78AE94;--camara-4:#B2D2C3;--camara-lav:#DFEEE6;
   --senado:#1B4B9B;--senado-2:#4971B4;--senado-3:#819DCB;--senado-4:#B8C8E3;--senado-lav:#E1E9F6;
   --congresso:#0E5464;--congresso-lav:#DAEAEC;
-  /* estado */
-  --ok:#0E6B45;--atencao:#8A5A00;--atencao-lav:#F6E9C8;--ruim:#B3261E;--ruim-lav:#F9E3E0;
+  /* estado: em dia fica na cor do texto; atenção e ruim têm cor */
+  --ok:#0D2027;--atencao:#8A5A00;--atencao-lav:#F6E9C8;--ruim:#B3261E;--ruim-lav:#F9E3E0;
   --m:clamp(16px,3.2vw,48px);--larg:1680px;
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%230E3A46' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   color-scheme:light;
@@ -353,17 +354,24 @@ div.blk__tit{margin-top:2px}
 .linha-barra b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .linha-barra span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
-/* faixa de cadeiras: um segmento por partido, em quatro tons da Casa (petróleo fora de uma Casa) */
-.faixa{--t1:var(--marca);--t2:var(--marca-2);--t3:var(--marca-3);--t4:var(--marca-4);display:flex;height:30px;width:100%;margin:6px 0 4px}
-.casa--camara .faixa{--t1:var(--camara);--t2:var(--camara-2);--t3:var(--camara-3);--t4:var(--camara-4)}
-.casa--senado .faixa{--t1:var(--senado);--t2:var(--senado-2);--t3:var(--senado-3);--t4:var(--senado-4)}
+/* faixa de cadeiras: um segmento por partido, em quatro tons da Casa (petróleo fora de uma Casa). A sigla vai escrita
+   sobre o segmento em que cabe (bancadas.js mede) e a legenda repete a ordem com o tom de cada um */
+.faixa,.faixa-rot{--t1:var(--marca);--t2:var(--marca-2);--t3:var(--marca-3);--t4:var(--marca-4)}
+.casa--camara :is(.faixa,.faixa-rot){--t1:var(--camara);--t2:var(--camara-2);--t3:var(--camara-3);--t4:var(--camara-4)}
+.casa--senado :is(.faixa,.faixa-rot){--t1:var(--senado);--t2:var(--senado-2);--t3:var(--senado-3);--t4:var(--senado-4)}
+.faixa-cx{position:relative;padding-top:19px}
+.faixa{display:flex;height:30px;width:100%;margin:6px 0 4px;border:1px solid var(--t1)}
 .faixa > span{display:block;height:100%;min-width:1px;border-right:1.5px solid var(--fundo);background:var(--t1);position:relative}
+.faixa > span:last-child{border-right:0}
 .faixa > span:nth-child(4n+2){background:var(--t2)} .faixa > span:nth-child(4n+3){background:var(--t3)} .faixa > span:nth-child(4n+4){background:var(--t4)}
 .faixa > span:hover{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.faixa > span > i{position:absolute;left:0;bottom:calc(100% + 5px);font-size:11px;line-height:1;font-style:normal;font-weight:800;white-space:nowrap;color:var(--ink)}
 .faixa__eixo{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sec)}
 .faixa-rot{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin:6px 0 0}
 .faixa-rot b{font-weight:800}
-.meio{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--ink)}
+.faixa-rot__tom{display:inline-block;width:9px;height:9px;margin-right:5px;background:var(--t1);border:1px solid var(--t1)}
+.faixa-rot__tom--2{background:var(--t2)} .faixa-rot__tom--3{background:var(--t3)} .faixa-rot__tom--4{background:var(--t4)}
+.meio{position:absolute;top:21px;bottom:-4px;width:0;border-left:1.5px dashed var(--ink)}
 
 /* ---------- fichas ---------- */
 .ficha-cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end}
