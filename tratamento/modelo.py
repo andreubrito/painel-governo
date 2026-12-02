@@ -82,6 +82,7 @@ class Modelo:
         self.parl = {}          # pid -> dict
         self.partidos = {}      # sigla -> dict
         self.orgaos = {}        # oid -> dict
+        self.orgaos_citados = {}  # sigla -> registro do órgão da Câmara (nome, apelido, tipo), para escrever o órgão por extenso
         self.props = {}         # chave -> dict
         self.votacoes = {}      # vid -> dict
         self.votos = defaultdict(list)   # vid -> [(pid, voto)]
@@ -215,6 +216,9 @@ class Modelo:
             group by all""").fetchall()
         cols = [c[0] for c in self.con.description]
         tram = ler(self.base, "camara", "tramitacoes.json") if existe(self.base, "camara", "tramitacoes.json") else {}
+        if existe(self.base, "camara", "orgaos_citados.json"):
+            for o in ler(self.base, "camara", "orgaos_citados.json"):
+                self.orgaos_citados.setdefault(o["sigla"], o)
         for r in rows:
             p = dict(zip(cols, r))
             k = chave_prop(p["siglaTipo"], p["numero"], p["ano"])

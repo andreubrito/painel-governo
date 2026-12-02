@@ -133,3 +133,66 @@ def sem_repeticao(prazos):
         na_sancao = [p for p in linhas if "SANÇÃO" in (p.get("situacao") or "").upper()]
         saida.append((na_sancao or linhas)[0])
     return saida
+
+
+# ------------------------------------------------------------------ nome de órgão da Câmara
+# A tramitação traz a sigla do órgão (PLEN, SECAP(SGM), PL233823). O nome vem do serviço de órgãos da Câmara.
+_MINUSCULAS = {"de", "da", "do", "das", "dos", "e", "a", "o", "em", "para", "com", "à", "ao"}
+_SIGLA_DE_TIPO = re.compile(r"^(PL|PLP|PEC|MPV|PLN|PDL|PLV|CPI|CPMI)$")
+
+
+def _caixa_de_titulo(s):
+    """ "COORDENAÇÃO DE COMISSÕES PERMANENTES" → "Coordenação de Comissões Permanentes". Só mexe em texto todo em maiúsculas."""
+    if not s or s != s.upper():
+        return s
+    palavras = []
+    for i, p in enumerate(s.split(" ")):
+        if _SIGLA_DE_TIPO.match(p) or any(c.isdigit() for c in p):
+            palavras.append(p)
+        elif i and p.lower() in _MINUSCULAS:
+            palavras.append(p.lower())
+        else:
+            palavras.append(p[:1] + p[1:].lower())
+    return " ".join(palavras)
+
+
+def nome_orgao(o, limite=90):
+    """Nome de um órgão da Câmara para a tela, a partir do registro da fonte (sigla, nome, apelido, tipoOrgao).
+
+    Vale o nome oficial. Comissão especial tem nome de várias linhas ("Comissão Especial destinada a proferir parecer
+    ao Projeto de Lei nº ..."): aí entram o tipo e o apelido que a Câmara dá ("Comissão Especial: PL 2338/23 -
+    Inteligência Artificial"). Nome todo em maiúsculas passa para caixa de título.
+    """
+    sigla = (o.get("sigla") or "").strip()
+    nome = _caixa_de_titulo(" ".join((o.get("nome") or "").split()))
+    apelido = _caixa_de_titulo(" ".join((o.get("apelido") or "").split()))
+    if len(nome) > limite:
+        tipo = (o.get("tipoOrgao") or "").strip()
+        if apelido and apelido != sigla:
+            nome = f"{tipo}: {apelido}" if tipo and not apelido.lower().startswith(tipo.lower()[:6]) else apelido
+        else:
+            nome = nome[:limite].rsplit(" ", 1)[0] + "…"
+    return nome or None
+
+
+# ------------------------------------------------------------------ fase de uma medida provisória
+def fase_da_mp(situacoes, situacao_congresso, norma, tramitando):
+    """Onde está uma medida provisória.
+
+    situacoes: as situações na Câmara, no Senado e no Congresso, juntas. situacao_congresso: a que o Congresso informa.
+    norma: a lei gerada, se houver. tramitando: o que o Congresso diz (verdadeiro ou falso); None quando a MP não
+    está na lista do Congresso, e aí vale a situação que houver.
+    """
+    sit = (situacoes or "").lower()
+    cn = (situacao_congresso or "").lower()
+    if norma or "convertid" in sit or "lei de convers" in sit or "transformad" in sit:
+        return "Convertida em lei"
+    if "perda de efic" in sit or "perdeu a efic" in sit or "eficácia encerrada" in sit or "sem efic" in sit:
+        return "Perdeu a eficácia"
+    if "rejeitad" in sit:
+        return "Rejeitada"
+    if "sanção" in cn or "sancao" in cn:
+        return "Sanção"
+    if tramitando or (tramitando is None and cn):
+        return "Em tramitação"
+    return "Encerrada"

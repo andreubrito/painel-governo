@@ -13,8 +13,8 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from recortes.leitura import (ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fora_da_agenda,
-                              prazo_resolvido, sem_repeticao)
+from recortes.leitura import (ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fase_da_mp, fora_da_agenda,
+                              nome_orgao, prazo_resolvido, sem_repeticao)
 from tratamento.modelo import chave_busca, rotulo_prop
 
 FERIADOS_FIXOS = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"}
@@ -102,6 +102,13 @@ class Recortes:
         self.m, self.saida, self.fontes_meta = m, saida, fontes_meta
         self.hoje = m.hoje
         self.cont = Counter()
+        # sigla do órgão da Câmara → nome por extenso (vazio quando a base ainda não tem os nomes: a tela mostra a sigla)
+        self.nome_org = {s: n for s, n in ((s, nome_orgao(o)) for s, o in getattr(m, "orgaos_citados", {}).items()) if n}
+        self.mpv_por_chave = {x["chave"]: x for x in getattr(m, "mpvs", []) if x.get("chave")}
+
+    def _orgaos(self, siglas):
+        """Nomes das siglas pedidas, para ir junto do recorte que as mostra."""
+        return {s: self.nome_org[s] for s in sorted({x for x in siglas if x}) if s in self.nome_org}
 
     def gerar(self):
         m = self.m
@@ -244,7 +251,8 @@ class Recortes:
                 aut.sort(key=lambda a: a.get("data") or "", reverse=True)
                 aut = aut[:80]
             rel = [{"chave": k, "ementa": curto(m.props[k].get("ementa"), 160), "situacao": (m.props[k].get("camara") or {}).get("situacao"),
-                    "orgao": (m.props[k].get("camara") or {}).get("orgao")} for k in self.relatorias.get(pid, [])][:40]
+                    "orgao": (m.props[k].get("camara") or {}).get("orgao"),
+                    "orgao_nome": self.nome_org.get((m.props[k].get("camara") or {}).get("orgao"))} for k in self.relatorias.get(pid, [])][:40]
             ficha = dict(p)
             ficha.update({"votos": votos, "autorias": aut, "n_autorias": len(self.autorias.get(pid, [])) if p["casa"] == "camara" else len(aut),
                           "relatorias": rel, "fonte": self._fonte(p["casa"]) if p["casa"] else None,
@@ -389,17 +397,8 @@ class Recortes:
         c, s, cn = p.get("camara") or {}, p.get("senado") or {}, p.get("congresso") or {}
         sit = " ".join(x for x in (c.get("situacao"), s.get("situacao"), cn.get("situacao")) if x).lower()
         if p["tipo"] == "MPV":
-            if cn.get("norma") or "convertid" in sit or "lei de convers" in sit or "transformad" in sit:
-                return "Convertida em lei"
-            if cn and cn.get("situacao") and "tramitando" in cn and False:
-                return "Congresso"
-            if "perda de efic" in sit or "perdeu a efic" in sit or "eficácia encerrada" in sit:
-                return "Perdeu a eficácia"
-            if "rejeitad" in sit:
-                return "Rejeitada"
-            if p.get("congresso"):
-                return "Em tramitação"
-            return "Encerrada"
+            mp = self.mpv_por_chave.get(p["chave"])
+            return fase_da_mp(sit, cn.get("situacao"), cn.get("norma"), mp["tramitando"] if mp else None)
         if s.get("norma") or "norma jur" in sit or "transformad" in sit:
             return "Norma jurídica"
         if "arquivad" in sit:
@@ -436,6 +435,7 @@ class Recortes:
                 reg["tramitacao"] = [{kk: (limpo(vv) if kk in ("descricao", "situacao", "despacho") and vv else vv) for kk, vv in t.items()}
                                      for t in reg["tramitacao"][-80:]]
             reg["votacoes"] = vot
+            reg["orgaos"] = self._orgaos([(reg.get("camara") or {}).get("orgao")] + [t.get("orgao") for t in reg.get("tramitacao") or []])
             reg["fase"] = self._fase(p)
             reg["relator_nome"] = (m.parl.get(rel) or {}).get("nome") if rel else None
             reg["mpv"] = mpv.get(k)
@@ -446,7 +446,9 @@ class Recortes:
                 c = p.get("camara") or {}
                 ult = max([x for x in (c.get("data"), (p.get("senado") or {}).get("data"), (p.get("congresso") or {}).get("data_situacao")) if x] or [""])
                 carteira.append({"chave": k, "tipo": p["tipo"], "ano": p["ano"], "ementa": curto(p.get("ementa"), 220), "apres": p.get("apresentacao"),
-                                 "fase": reg["fase"], "sit": c.get("situacao") or (p.get("senado") or {}).get("situacao") or (p.get("congresso") or {}).get("situacao"),
+                                 # a situação de uma MP é a que o Congresso informa; a da Câmara para no envio ao Senado
+                                 "fase": reg["fase"], "sit": (p["tipo"] == "MPV" and (p.get("congresso") or {}).get("situacao")) or c.get("situacao")
+                                 or (p.get("senado") or {}).get("situacao") or (p.get("congresso") or {}).get("situacao"),
                                  "orgao": c.get("orgao"), "ult": ult[:10] if ult else None, "regime": c.get("regime"),
                                  "relator": rel, "relator_nome": reg["relator_nome"], "relator_texto": p.get("relator_texto"),
                                  "prazo": (mpv.get(k) or {}).get("prazo_fim"), "nvot": len(vot),
@@ -454,7 +456,8 @@ class Recortes:
         for n, d in fatias.items():
             gravar(self.saida, f"prop/{n}.json", d)
         carteira.sort(key=lambda x: (x["ult"] or "", x["chave"]), reverse=True)
-        gravar(self.saida, "proposicoes.json", {"proposicoes": carteira, "fonte": self._fonte("camara", "senado", "congresso", rapida=True), "fatias": N_FATIAS})
+        gravar(self.saida, "proposicoes.json", {"proposicoes": carteira, "orgaos": self._orgaos(x["orgao"] for x in carteira),
+                                                "fonte": self._fonte("camara", "senado", "congresso", rapida=True), "fatias": N_FATIAS})
         self.carteira = carteira
         self.cont["proposicoes"] = len(m.props)
         self.cont["carteira_executivo"] = len(carteira)
@@ -686,6 +689,7 @@ class Recortes:
             "votacoes": [{kk: vv for kk, vv in v.items() if kk != "pp"} for v in vots], "mudancas": mud[:40],
             "mpvs_novas": mpv_novas, "vetos_novos": vetos_novos, "pauta_hoje": ev_hoje, "fora_hoje": fora_hoje, "pauta_semana": ev_semana,
             "prazos_7": self.prazos_7, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
+            "orgaos": self._orgaos(x.get("orgao") for a in andamentos[:60] for x in [a] + a["outros"]),
             "fontes": {"camara": self._fonte("camara"), "senado": self._fonte("senado"), "congresso": self._fonte("congresso")}})
 
     # ------------------------------------------------------------------ busca
