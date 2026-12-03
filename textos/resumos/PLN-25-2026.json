@@ -4,15 +4,17 @@
  "dica": "Abre crédito suplementar de R$ 290.058.339,00 ao Orçamento de Investimento da União, em favor da Eletronuclear S.A., com recursos de geração própria.",
  "ficha": "Abre ao Orçamento de Investimento da União (Lei nº 15.346, de 14 de janeiro de 2026) crédito suplementar de R$ 290.058.339,00, para reforço de dotação orçamentária, em favor da Eletronuclear S.A. Os recursos decorrem de geração própria de recursos. No Anexo, o valor está no programa Energia Elétrica, sob o Ministério de Minas e Energia.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2651425",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175939",
   "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ac769b11-b604-477e-a876-32dbc3101e70"
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ac769b11-b604-477e-a876-32dbc3101e70",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

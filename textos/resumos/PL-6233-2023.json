@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6233-2023",
+ "rotulo": "PL 6233/2023",
+ "dica": "Altera o Código Civil sobre atualização monetária e juros: quem não cumpre a obrigação responde por perdas e danos, juros, atualização monetária e honorários de advogado; sem índice convencionado ou previsto em lei específica, aplica-se a variação do IPCA.",
+ "ficha": "Quando os juros não forem convencionados, serão fixados pela taxa legal: média aritmética simples das taxas para o prazo de cinco anos da estrutura a termo da taxa de juros real das Notas do Tesouro Nacional Série B dos doze meses anteriores, acrescida de cinco décimos por cento ao mês. O Conselho Monetário Nacional poderá reduzir esse acréscimo. O Decreto nº 22.626, de 7 de abril de 1933, não se aplica a obrigações entre pessoas jurídicas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2416729",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162981",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382584"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382584",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

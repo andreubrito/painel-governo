@@ -1,0 +1,19 @@
+{
+ "chave": "PL-7452-2010",
+ "rotulo": "PL 7452/2010",
+ "dica": "Proíbe cobrar taxa de adesão, mensalidade ou similar pelo pagamento automático de pedágio por dispositivo eletrônico, quando o serviço for instituído, e exige que o dispositivo seja transferível entre veículos sem custo adicional ao usuário.",
+ "ficha": "Acrescenta dois parágrafos ao artigo 11 da Lei nº 8.987, de 13 de fevereiro de 1995, que trata do regime de concessão e permissão de serviços públicos. Quando for instituído o pagamento automático de tarifas de pedágio por dispositivos eletrônicos, fica vedada a cobrança de taxas de adesão, mensalidades ou similares. Os dispositivos devem ser transferíveis entre veículos sem custos adicionais para o usuário. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/480184",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=777508"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=777508",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

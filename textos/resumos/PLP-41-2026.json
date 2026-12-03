@@ -4,15 +4,17 @@
  "dica": "Dispõe sobre o Sistema Nacional de Enfrentamento da Violência contra Meninas e Mulheres e autoriza a União a destinar até R$ 5 bilhões a estados, Distrito Federal e municípios para ações emergenciais contra o feminicídio.",
  "ficha": "Dispõe sobre o Sistema Nacional de Enfrentamento da Violência contra Meninas e Mulheres, organizado em regime de colaboração entre os entes federativos, e autoriza a União a destinar até R$ 5 bilhões, por transferência direta, a estados, Distrito Federal e municípios para ações emergenciais de enfrentamento ao feminicídio. Autoriza também valores anuais de até R$ 3 bilhões em 2026 e de até R$ 1 bilhão em 2027 e em 2028. A distribuição é de 50% aos estados e ao Distrito Federal e 50% aos municípios e ao Distrito Federal. Quem não apresentar plano de ação no prazo tem o repasse suspenso.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2606313",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175224",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091429"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091429",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,19 @@
+{
+ "chave": "REQ-997-2024",
+ "rotulo": "REQ 997/2024",
+ "dica": "Requer, com base no art. 155 do Regimento Interno, urgência para a apreciação do Projeto de Lei nº 1.026, de 2024, que altera a Lei nº 14.148, de 3 de maio de 2021, para estabelecer alíquotas reduzidas no âmbito do Perse.",
+ "ficha": "Pede ao Presidente da Câmara dos Deputados, nos termos do art. 155 do Regimento Interno, urgência para a apreciação do Projeto de Lei nº 1.026, de 2024. Esse projeto altera a Lei nº 14.148, de 3 de maio de 2021, para estabelecer alíquotas reduzidas no âmbito do Programa Emergencial de Retomada do Setor de Eventos (Perse).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2424952",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2403896"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2403896",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

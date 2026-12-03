@@ -1,0 +1,19 @@
+{
+ "chave": "CMC-1-2024",
+ "rotulo": "CMC 1/2024",
+ "dica": "Comunica à Câmara, nos termos do art. 53, § 2º da Constituição, a prisão preventiva do deputado federal João Francisco Inacio Brazão, decretada pelo ministro relator do Supremo Tribunal Federal e referendada pela Primeira Turma.",
+ "ficha": "Ofício do ministro relator do Supremo Tribunal Federal ao Presidente da Câmara dos Deputados, no Inquérito 4.954. A prisão preventiva foi referendada por unanimidade pela Primeira Turma em face de flagrante delito de obstrução de Justiça em organização criminosa, e foi efetivada pela Polícia Federal. Seguem em anexo o relatório final da Polícia Federal, o parecer da Procuradoria Geral da República e a decisão que decretou a prisão.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2423268",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399564"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399564",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

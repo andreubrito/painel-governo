@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-143-2020",
+ "rotulo": "PLP 143/2020",
+ "dica": "Acrescenta parágrafo ao art. 8º da Lei Complementar nº 173, de 2020, para que as restrições dos incisos I, II, III, IV, V, VI e IX não se apliquem aos trabalhadores da educação pública da União, dos Estados, do Distrito Federal e dos Municípios.",
+ "ficha": "Altera a Lei Complementar nº 173, de 2020, que estabelece o Programa Federativo de Enfrentamento ao Coronavírus SARS-CoV-2 (Covid-19), para ressalvar os servidores da educação pública das restrições contidas na lei. O disposto nos incisos I, II, III, IV, V, VI e IX do art. 8º não se aplica aos trabalhadores da educação pública da União, dos Estados, do Distrito Federal e dos Municípios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2253943",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170139",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1898591"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1898591",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

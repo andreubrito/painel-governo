@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1579-2025",
+ "rotulo": "PL 1579/2025",
+ "dica": "Obriga as empresas de aplicativo de entrega a conceder ao entregador crédito de no mínimo 20 reais a cada 4 horas ininterruptas ou 6 horas alternadas de atuação, de uso exclusivo para a compra de alimentos.",
+ "ficha": "O crédito é concedido por meio eletrônico, diretamente na plataforma digital à qual o entregador está vinculado, e não pode ser convertido em dinheiro nem descontado da remuneração por entregas realizadas. A lei se aplica ao entregador cadastrado há pelo menos um mês no aplicativo. O Ministério do Trabalho e Emprego regulamentará a lei em 90 (noventa) dias, e ela entra em vigor 180 (cento e oitenta) dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2495723",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2889191"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2889191",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

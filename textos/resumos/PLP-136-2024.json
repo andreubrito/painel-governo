@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-136-2024",
+ "rotulo": "PLP 136/2024",
+ "dica": "Reserva no mínimo 5% dos recursos empenhados do FUNPEN a órgãos e entidades públicas estaduais e municipais de prevenção e enfrentamento da violência contra a mulher, e o mesmo percentual do FNSP a ações contra essa violência.",
+ "ficha": "Altera a Lei Complementar nº 79, de 7 de janeiro de 1994: no mínimo 5% dos recursos empenhados do Fundo Penitenciário Nacional (FUNPEN) devem ir a órgãos e entidades públicas que implementam ações de prevenção e enfrentamento da violência contra a mulher, nos âmbitos estadual e municipal. Altera a Lei nº 13.756, de 12 de dezembro de 2018: no mínimo 5% dos recursos empenhados do Fundo Nacional de Segurança Pública (FNSP) devem ir a ações de enfrentamento da violência contra a mulher, incluindo esses órgãos e entidades estaduais e municipais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2454257",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166706",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467477"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467477",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -4,15 +4,17 @@
  "dica": "Abre crédito especial de R$ 115.000.000,00 para a ação de compensação financeira ao Estado de Roraima pela crise humanitária do intenso fluxo migratório, em favor dos Ministérios da Educação, da Justiça e Segurança Pública e da Saúde.",
  "ficha": "Abre aos Orçamentos Fiscal e da Seguridade Social da União (Lei nº 15.346, de 14 de janeiro de 2026) crédito especial de R$ 115.000.000,00 para a ação de compensação financeira ao Estado de Roraima em virtude da crise humanitária decorrente do intenso fluxo migratório. O Anexo I destina R$ 10.000.000 ao Fundo Nacional de Desenvolvimento da Educação, R$ 6.000.000 ao Fundo Penitenciário Nacional, R$ 63.000.000 ao Fundo Nacional de Segurança Pública e R$ 36.000.000 ao Fundo Nacional de Saúde. Os recursos decorrem de anulação de dotações orçamentárias.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2649555",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175941",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187564"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187564",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

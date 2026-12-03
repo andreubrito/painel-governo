@@ -1,0 +1,19 @@
+{
+ "chave": "PRC-71-2025",
+ "rotulo": "PRC 71/2025",
+ "dica": "Cria a Bancada Cristã da Câmara dos Deputados, formada por parlamentares que professam a fé cristã, com 1 coordenação-geral e 3 Vices-Coordenadorias, e dá a ela voz e voto nas reuniões com os Líderes convocadas pelo Presidente da Câmara.",
+ "ficha": "Acrescenta ao Regimento Interno da Câmara dos Deputados a Bancada Cristã, com 1 coordenação-geral e 3 Vices-Coordenadorias, que substituem o titular nessa ordem em caso de impedimento ou ausência. Vale a autodeclaração de fé cristã no formulário de adesão no início da Legislatura. A bancada fala por 5 minutos por semana nas Comunicações de Liderança. A resolução diz que a criação não implica ônus nem aumento de gastos para a Casa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2561480",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3001346"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3001346",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-35-2025",
+ "rotulo": "MSF 35/2025",
+ "dica": "Submete ao Senado a indicação de Thiago Lopes Cardoso Campos para o cargo de Diretor da Agência Nacional de Vigilância Sanitária (Anvisa), na vaga decorrente do término do mandato de Alex Machado Campos, que renunciou.",
+ "ficha": "Submete à apreciação do Senado o nome de Thiago Lopes Cardoso Campos para o cargo de Diretor da Agência Nacional de Vigilância Sanitária (Anvisa), na vaga decorrente do término do mandato de Alex Machado Campos, que renunciou. A indicação se apoia no art. 52, inciso III, alínea f, da Constituição, combinado com o art. 10 da Lei nº 9.782, de 26 de janeiro de 1999.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169591",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/23b404f9-a5b0-46db-a48e-d7d0663c1286"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/23b404f9-a5b0-46db-a48e-d7d0663c1286",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

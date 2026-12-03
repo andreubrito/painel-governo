@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2922-2022",
+ "rotulo": "PL 2922/2022",
+ "dica": "Obriga que os aparelhos de telefonia móvel sejam fabricados com tecnologia de localização em tempo real e de acionamento de autoridades competentes e familiares em caso de iminente ameaça de agressão (\"botão de pânico\").",
+ "ficha": "Altera a Lei nº 9.472, de 1997, para exigir que os aparelhos de telefonia móvel homologados pela Anatel sejam fabricados com tecnologia que permita sua localização em tempo real e o acionamento das autoridades competentes e familiares em caso de iminente ameaça de agressão, na forma do regulamento. Prevê comunicação gratuita entre o usuário e essas pessoas para esse fim. A lei entra em vigor noventa dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2341047",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168910",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2221003"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2221003",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

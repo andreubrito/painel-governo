@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1707-2025",
+ "rotulo": "PL 1707/2025",
+ "dica": "Cria medidas excepcionais para parcerias entre a administração pública e organizações da sociedade civil em estado de calamidade pública: parcerias emergenciais, mudança de parcerias existentes e prestação de contas simplificada.",
+ "ficha": "Autoriza a administração pública a firmar parcerias emergenciais com organizações da sociedade civil, alterar planos de trabalho de parcerias já firmadas, prorrogar, suspender ou encerrar parcerias impactadas e adotar prestação de contas simplificada. Nas parcerias emergenciais, o chamamento público poderá ser dispensado. As medidas dependem da declaração ou do reconhecimento do estado de calamidade pública pelo Poder Executivo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2497990",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169948",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887411"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887411",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -2,7 +2,7 @@
  "chave": "PL-4636-2024",
  "rotulo": "PL 4636/2024",
  "dica": "Altera a Lei Orgânica da Saúde para prever ações de vigilância, fiscalização, estudo e proteção contra a contaminação por agrotóxicos nocivos à saúde, com atenção especial à saúde indígena.",
- "ficha": "Na Lei nº 8.080, de 19 de setembro de 1990, a fiscalização e a inspeção de alimentos, água e bebidas para consumo humano passam a ter atenção à presença nociva de agrotóxicos. Para a saúde dos povos indígenas, prevê medidas específicas de monitoramento, controle e mitigação dos impactos dos agrotóxicos nos territórios indígenas, na forma do regulamento. O regulamento estabelecerá, entre outros pontos, monitoramento contínuo da qualidade da água e do solo nas terras indígenas, distância mínima para pulverização aérea e terrestre e proibição, nesses territórios, de agrotóxicos não autorizados pela União Europeia.",
+ "ficha": "Muda a Lei nº 8.080, de 19 de setembro de 1990, para que a fiscalização e a inspeção de alimentos, água e bebidas para consumo humano tenham atenção à presença nociva de agrotóxicos. Para a saúde dos povos indígenas, prevê medidas específicas de monitoramento, controle e mitigação dos impactos dos agrotóxicos nos territórios indígenas, na forma do regulamento. O regulamento estabelecerá, entre outros pontos, monitoramento contínuo da qualidade da água e do solo nas terras indígenas, distância mínima para pulverização aérea e terrestre e proibição, nesses territórios, de agrotóxicos não autorizados pela União Europeia.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2474173",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830759"
@@ -13,7 +13,7 @@
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3890-2020",
+ "rotulo": "PL 3890/2020",
+ "dica": "Institui o Estatuto da Vítima, aplicável a vítimas de crimes, desastres naturais e epidemias, e assegura a elas direitos como comunicação, defesa, proteção, informação, apoio e assistência.",
+ "ficha": "Define como vítima a pessoa natural que sofreu danos ou ferimentos em si ou em seus bens causados diretamente por um crime ou calamidade pública. Entre as medidas de proteção, prevê oitiva em local físico ou digital separado do autor e o direito de não repetir depoimento registrado em mídia, salvo pedido expresso e fundamentado. Garante atendimento médico, psicológico e social e acesso a qualquer tempo a documento público e ao prontuário médico.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2258347",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166908",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1915623"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1915623",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

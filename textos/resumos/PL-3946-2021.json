@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3946-2021",
+ "rotulo": "PL 3946/2021",
+ "dica": "Regulamenta a profissão de doula, que oferece apoio físico, informacional e emocional à pessoa no ciclo gravídico-puerperal, e assegura sua presença em maternidades e casas de parto, das redes pública e privada, quando a pessoa grávida solicitar.",
+ "ficha": "O exercício é assegurado a quem tem ensino médio e curso de qualificação em doulagem, com carga horária mínima de 120 horas, e a quem exerça comprovadamente a profissão há mais de 3 anos na data da publicação da lei. É vedado às doulas realizar procedimentos médicos, fisioterápicos ou de enfermagem, administrar medicamentos e interferir nos procedimentos técnicos dos profissionais de saúde. Fica vedada taxa adicional pela presença da doula no trabalho de parto, e o estabelecimento não tem obrigação de remunerá-la nem vínculo empregatício com ela.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2318547",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/150706",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2151754"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2151754",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

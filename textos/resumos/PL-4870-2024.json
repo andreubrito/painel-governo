@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4870-2024",
+ "rotulo": "PL 4870/2024",
+ "dica": "Institui a Política Nacional de Visitação a Unidades de Conservação e autoriza o Instituto Chico Mendes e os órgãos estaduais e municipais executores do SNUC a contratar instituição financeira oficial para criar e gerir fundo privado que financie e apoie a visitação.",
+ "ficha": "Define visitação como a fruição, pela coletividade, das unidades de conservação para fins recreativos, educacionais, culturais, religiosos, desportivos ou de lazer em geral, e a classifica em baixo, médio e alto grau de intervenção. Nos Parques Nacionais, Estaduais e Naturais Municipais, as áreas com restrição permanente à visitação pública não podem ultrapassar trinta por cento da área total da unidade. Lista como infraestrutura de apoio à visitação trilhas, centros de visitantes, museus, mirantes e tirolesas, entre outras. Entre os instrumentos da política estão o Fundo de Incentivo à Visitação a Unidades de Conservação e as concessões, permissões e autorizações.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2479834",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166905",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841821"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841821",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

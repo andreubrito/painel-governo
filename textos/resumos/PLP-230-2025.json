@@ -4,15 +4,17 @@
  "dica": "Impede limitar despesas de programas aprovados pelo Conselho Gestor do Fundo de Universalização dos Serviços de Telecomunicações (Fust) e proíbe limites à execução financeira das fontes do Fust, exceto se a arrecadação for frustrada.",
  "ficha": "Muda a Lei de Responsabilidade Fiscal para que não sejam limitadas as despesas de programas, projetos e ações aprovados pelo Conselho Gestor do Fust. Muda a Lei nº 9.998: veda alocar valores de fontes do Fust em reservas de contingência e fixa uso mínimo de 50% das receitas do exercício na modalidade do inciso I do § 3º do art. 1º. Prestadoras que executarem programas aprovados com recursos próprios terão redução da contribuição do inciso IV do art. 6º, limitada a 50% do valor a recolher, por 5 anos.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2580259",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175647",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3037247"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3037247",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-163-2025",
+ "rotulo": "PLP 163/2025",
+ "dica": "Exclui do cômputo dos limites de despesas primárias as despesas temporárias com educação pública e saúde de que trata o art. 6º da Lei nº 15.164, de 2025, e as financiadas com empréstimos internacionais e suas contrapartidas.",
+ "ficha": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, para excluir dos limites de despesas primárias as despesas temporárias com educação pública e saúde de que trata o art. 6º da Lei nº 15.164, de 14 de julho de 2025, e as despesas financiadas com recursos de empréstimos internacionais e suas contrapartidas. As despesas de educação e saúde também não serão consideradas no resultado fiscal nem nos pisos do inciso I do § 2º do art. 198 e do art. 212 da Constituição Federal. A cada ano, a Lei de Diretrizes Orçamentárias definirá os percentuais destinados à saúde e à educação e as ações prioritárias para alocação dos recursos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2541109",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170657",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967958"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967958",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

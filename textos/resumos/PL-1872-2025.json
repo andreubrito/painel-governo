@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1872-2025",
+ "rotulo": "PL 1872/2025",
+ "dica": "Cria o Fundo de Fortalecimento da Cidadania e Aperfeiçoamento do Ministério Público da União (FMPU), com três conselhos e uma diretoria executiva, e define de onde vêm e em que podem ser usados seus recursos.",
+ "ficha": "Cria o FMPU, com Conselho Curador, Conselho Gestor, Conselho Fiscal e Diretoria Executiva. Entre as receitas possíveis estão 15% das custas recolhidas na Justiça da União. Os recursos não estão sujeitos a contingenciamento e não podem pagar despesas com pessoal, salvo em programas e projetos e em ações de capacitação. O Procurador-Geral da República regulamenta a lei, que entra em vigor 30 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2500330",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169677",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891843"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891843",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

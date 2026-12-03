@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1924-2025",
+ "rotulo": "PL 1924/2025",
+ "dica": "Institui a Estratégia de Desenvolvimento Infantil (EDI 0-5), por 10 anos, para garantir o desenvolvimento infantil até 60 meses por meio do pleno atendimento em creche e pré-escola, com esforço conjunto de União, Estados, Distrito Federal e Municípios.",
+ "ficha": "A União coordena as atividades da estratégia e, com a concorrência dos Estados, as ações de apoio aos Municípios na busca ativa de crianças sem atendimento em creches e pré-escolas. União e Estados têm o dever de prestar apoio técnico e financeiro aos Municípios. A União destinará recursos do orçamento de áreas como saúde, educação, assistência social, cultura e esporte para o apoio, por meio de assistência técnica e financeira. Redes estaduais, distrital e municipais de educação poderão aderir.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2501358",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171114",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893649"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893649",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

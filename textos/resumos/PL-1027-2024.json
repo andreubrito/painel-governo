@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1027-2024",
+ "rotulo": "PL 1027/2024",
+ "dica": "Reduz a alíquota da contribuição previdenciária do art. 22 da Lei nº 8.212/1991 para Municípios com população de até 50.000 habitantes e receita corrente líquida per capita de até R$ 3.895,00: 14% em 2024, 16% em 2025 e 18% em 2026.",
+ "ficha": "O Município precisa estar em situação de regularidade quanto ao art. 60 da Lei nº 9.069, de 29 de junho de 1995, e, se tiver Regime Próprio de Previdência Social, fica proibido de mudar para o Regime Geral de Previdência Social. Municípios com população de até 50.000 habitantes poderão consolidar e parcelar débitos com a Receita Federal em até 60 meses, com redução de até 70% de multas e juros.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2424081",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2401668"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2401668",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

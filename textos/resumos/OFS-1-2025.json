@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-1-2025",
+ "rotulo": "OFS 1/2025",
+ "dica": "Submete ao Senado a indicação de Fabiana Costa Oliveira Barreto para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público do Distrito Federal e Territórios (MPDFT).",
+ "ficha": "A indicação é feita com base no art. 130-A, inciso II, da Constituição Federal. Fabiana Costa Oliveira Barreto é indicada para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público do Distrito Federal e Territórios (MPDFT).",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169567",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/cb82c430-5145-433e-a50f-78889efcdab8"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/cb82c430-5145-433e-a50f-78889efcdab8",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

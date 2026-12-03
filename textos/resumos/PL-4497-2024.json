@@ -4,15 +4,17 @@
  "dica": "Dispõe sobre a ratificação dos registros imobiliários de imóveis rurais com origem em títulos de terras devolutas expedidos pelos Estados em faixa de fronteira, e altera a Lei nº 13.178, de 22 de outubro de 2015.",
  "ficha": "Vale para registros inscritos no Registro de Imóveis até 23 de outubro de 2015. Fica de fora imóvel cujo domínio seja questionado por órgão federal até 23 de junho de 2021 ou que seja alvo de ação de desapropriação por interesse social para reforma agrária ajuizada até 23 de outubro de 2015. Quem pede a ratificação deve comprovar isso com certidão negativa cível da Justiça Federal e certidões negativas de processo administrativo do Incra e da Secretaria de Coordenação e Governança do Patrimônio da União. Registros de até quinze módulos fiscais são ratificados pelo Serviço Registral, desde que cumpridos os requisitos do texto.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2471177",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169087",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825379"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825379",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

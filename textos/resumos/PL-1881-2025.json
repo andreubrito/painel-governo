@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1881-2025",
+ "rotulo": "PL 1881/2025",
+ "dica": "Cria o Fundo de Fortalecimento do Acesso à Justiça, Promoção dos Direitos Fundamentais e Estruturação da Defensoria Pública da União (FDPU), com conselhos e diretoria executiva, e define suas receitas e o uso dos recursos.",
+ "ficha": "Cria o FDPU, com Conselho Curador, Conselho Gestor, Conselho Fiscal e Diretoria Executiva. Entre as receitas possíveis estão 15% das custas recolhidas na Justiça da União. Os recursos não estão sujeitos a contingenciamento e não podem pagar despesas com pessoal, salvo em programas e projetos e em medidas ligadas à obrigação prevista no art. 98 do Ato das Disposições Constitucionais Transitórias. O Defensor Público-Geral Federal regulamenta a lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2500510",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171475",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021293"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021293",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

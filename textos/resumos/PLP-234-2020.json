@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-234-2020",
+ "rotulo": "PLP 234/2020",
+ "dica": "Muda o art. 48 da Lei Complementar nº 123, de 2006: licitação exclusiva para microempresas e empresas de pequeno porte nos itens abaixo de certo valor e exigência de subcontratá-las em obras e serviços, quando cabível.",
+ "ficha": "Altera o art. 48 da Lei Complementar nº 123, de 14 de dezembro de 2006. O órgão deverá fazer licitação exclusiva para microempresas e empresas de pequeno porte nos itens de valor inferior ao do art. 75, inciso I, da Lei nº 14.133, de 1º de abril de 2021, e poderá fazer licitação exclusiva para microempreendedores individuais nos itens de valor inferior ao do art. 95, § 2º, da mesma lei. Em obras e serviços, deverá exigir, quando cabível, subcontratação de microempresa ou empresa de pequeno porte, com empenhos e pagamentos feitos diretamente a elas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2519675",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/144668",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923683"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923683",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

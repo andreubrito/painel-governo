@@ -4,15 +4,17 @@
  "dica": "Acrescenta R$ 11.785.853,00 ao orçamento da União, como crédito suplementar, em favor do Superior Tribunal de Justiça, da Justiça Federal e da Justiça Militar da União.",
  "ficha": "Abre ao Orçamento Fiscal da União crédito suplementar de R$ 11.785.853,00, em favor do Superior Tribunal de Justiça, da Justiça Federal e da Justiça Militar da União, para reforço de dotações da Lei Orçamentária vigente e atendimento das programações do Anexo I. Os recursos vêm da anulação de dotações orçamentárias, conforme o Anexo II.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2651657",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175943",
   "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2a16af88-414a-4931-9018-f402cc6eabeb"
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2a16af88-414a-4931-9018-f402cc6eabeb",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -4,15 +4,17 @@
  "dica": "Escolhe Rodrigo Otávio Soares Pacheco para o cargo de Ministro do Tribunal de Contas da União, em decorrência da vacância do cargo ocupado pelo Ministro Bruno Dantas.",
  "ficha": "Escolhe Rodrigo Otávio Soares Pacheco para o cargo de Ministro do Tribunal de Contas da União, nos termos do inciso II do § 2º do art. 73 da Constituição Federal, do inciso II do art. 105 da Lei nº 8.443, de 16 de julho de 1992, e do art. 2º do Decreto Legislativo nº 6, de 1993. A escolha decorre da vacância do cargo ocupado pelo Ministro Bruno Dantas.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2645346",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175624",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176595"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176595",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

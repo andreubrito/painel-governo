@@ -1,0 +1,19 @@
+{
+ "chave": "SAP-1-2025",
+ "rotulo": "SAP 1/2025",
+ "dica": "Requerimento do Partido Liberal, protocolizado em 1º de abril de 2025, para sustar o andamento da ação penal decorrente do recebimento da denúncia contida na Petição n. 12.100, no Supremo Tribunal Federal, contra o Deputado Delegado Ramagem.",
+ "ficha": "Requerimento do Partido Liberal (PL), protocolizado em 1º de abril de 2025. Pede a sustação do andamento da ação penal decorrente do recebimento da denúncia contida na Petição n. 12.100, em trâmite no Supremo Tribunal Federal, contra o Deputado Delegado Ramagem.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2494565",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880607"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880607",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

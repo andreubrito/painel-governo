@@ -4,15 +4,17 @@
  "dica": "Institui a Política Nacional de Agroecologia e Produção Orgânica, com o objetivo de promover a transição agroecológica e a oferta e o consumo de alimentos de produção orgânica, de base agroecológica ou de extrativismo sustentável.",
  "ficha": "Institui a Política Nacional de Agroecologia e Produção Orgânica (PNAPO) para promover a transição agroecológica, a oferta, o beneficiamento, a comercialização e o consumo de alimentos isentos de contaminantes e resíduos químicos potencialmente danosos à saúde e o desenvolvimento de sistemas agrícolas sustentáveis e resilientes. Entre os princípios e diretrizes estão o desenvolvimento rural sustentável e mecanismos de estímulo econômico e fiscal à produção de base orgânica e agroecológica.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2379032",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175968",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2311850"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2311850",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

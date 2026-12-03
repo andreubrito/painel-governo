@@ -4,15 +4,17 @@
  "dica": "Institui o “Setembro em Flor”, campanha anual de conscientização sobre os tumores ginecológicos, desenvolvida ao longo do mês de setembro.",
  "ficha": "Institui o “Setembro em Flor”, campanha para conscientização sobre os tumores ginecológicos. A campanha será desenvolvida anualmente, ao longo do mês de setembro, para alertar a população sobre os fatores de risco e os sinais e sintomas precoces desses tumores.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2408247",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171335",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2367105"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2367105",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

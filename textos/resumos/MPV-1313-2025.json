@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1313-2025",
+ "rotulo": "MPV 1313/2025",
+ "dica": "Muda o nome do Auxílio Gás dos Brasileiros para Auxílio Gás do Povo e cria uma segunda modalidade: a gratuidade, com botijão de gás liquefeito de petróleo (GLP) entregue sem custo na revenda varejista autorizada.",
+ "ficha": "Altera a Lei nº 14.237, de 19 de novembro de 2021. O Auxílio Gás do Povo passa a ter duas modalidades, pagamento de valor monetário e gratuidade, e a família só será elegível a uma delas, conforme regulamento. No pagamento, a família recebe bimestralmente uma parcela de, no mínimo, 50% sobre o preço médio do botijão de GLP ao consumidor final, preferencialmente à mulher responsável pela família. Na gratuidade, o botijão é disponibilizado sem custo na revenda varejista autorizada pela ANP, a famílias inscritas no CadÚnico com renda per capita mensal de até meio salário mínimo, com validade máxima de seis meses.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2557414",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170360",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055033"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055033",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -4,15 +4,17 @@
  "dica": "Muda o art. 37 da Constituição Federal para permitir a acumulação remunerada de um cargo de professor com outro de qualquer natureza.",
  "ficha": "Acrescenta ao inciso XVI do art. 37 da Constituição Federal a alínea b: a acumulação remunerada de um cargo de professor com outro de qualquer natureza. A emenda entra em vigor na data de sua publicação.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2225224",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171481",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1820760"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1820760",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

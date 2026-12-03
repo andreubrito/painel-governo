@@ -4,15 +4,17 @@
  "dica": "Cria a Licença Ambiental Especial (LAE) para atividades e empreendimentos estratégicos definidos em decreto, com análise prioritária e prazo máximo de doze meses para análise e conclusão do processo.",
  "ficha": "A LAE é ato da autoridade licenciadora que fixa condicionantes a serem cumpridas pelo empreendedor para localização, instalação e operação. Os empreendimentos estratégicos são definidos em decreto, mediante proposta bianual do Conselho de Governo. O processo tem termo de referência, requerimento, análise com audiência pública, parecer técnico conclusivo e concessão ou indeferimento. O EIA e o Rima são requisitos para a licença, e o prazo máximo de doze meses conta da entrega do estudo ambiental.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2541991",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169777",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969817"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969817",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

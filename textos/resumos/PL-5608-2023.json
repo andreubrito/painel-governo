@@ -4,15 +4,17 @@
  "dica": "Cria o Programa Empresa Rosa e o Selo Rosa para incentivar a contratação e a reinserção no mercado de trabalho de mulheres diagnosticadas com câncer de mama, em tratamento ou em período de espera de remissão.",
  "ficha": "Cria o Programa Empresa Rosa, implementado em parceria com órgãos e entidades públicas federais, estaduais e municipais; as empresas que aderirem devem cumprir requisitos mínimos, como igualdade de oportunidades e seleção sem discriminação. Cria o Selo Rosa, com validade de dois anos, renovável, para empresas com mais de 10 empregados, política de contratação das mulheres e relatório anual. Os benefícios do Selo, como incentivos fiscais e creditícios, serão definidos em regulamento. A empresa participante poderá adotar trabalho remoto, jornada reduzida e horários flexíveis.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2405120",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162645",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2361649"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2361649",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

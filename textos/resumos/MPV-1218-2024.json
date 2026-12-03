@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1218-2024",
+ "rotulo": "MPV 1218/2024",
+ "dica": "Acrescenta R$ 12.179.438.240,00 ao orçamento, como despesa urgente, em favor de diversos órgãos do Poder Executivo, de Encargos Financeiros da União e de Operações Oficiais de Crédito, para medidas emergenciais ligadas à calamidade pública no Estado do Rio Grande do Sul.",
+ "ficha": "Abre crédito extraordinário de R$ 12.179.438.240,00 em favor de diversos órgãos do Poder Executivo, de Encargos Financeiros da União e de Operações Oficiais de Crédito, para atender à programação do anexo. O anexo inclui, por exemplo, R$ 100.000.000 no Ministério da Agricultura e Pecuária, para a subvenção econômica nas aquisições do Governo Federal e na formação de estoques reguladores e estratégicos, e R$ 72.000.044 no Fundo Nacional de Desenvolvimento da Educação, para a alimentação escolar e o Dinheiro Direto na Escola.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2432975",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163506",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2422251"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2422251",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

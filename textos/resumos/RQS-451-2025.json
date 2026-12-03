@@ -1,0 +1,19 @@
+{
+ "chave": "RQS-451-2025",
+ "rotulo": "RQS 451/2025",
+ "dica": "Requer urgência para o Projeto de Lei Complementar nº 177/2023, que fixa o número de Deputados Federais e estabelece normas para a distribuição das vagas da Câmara dos Deputados entre os Estados e o Distrito Federal.",
+ "ficha": "Requer urgência para o Projeto de Lei Complementar nº 177/2023, nos termos dos arts. 336, III, e 338, III, do Regimento Interno do Senado Federal. Esse projeto fixa o número de Deputados Federais, estabelece normas para a distribuição das vagas da Câmara dos Deputados entre os Estados e o Distrito Federal e revoga a Lei Complementar nº 78.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169081",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9b7ae26e-7605-4820-bead-81db035e5c76"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9b7ae26e-7605-4820-bead-81db035e5c76",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

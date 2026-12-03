@@ -2,17 +2,19 @@
  "chave": "PEC-48-2023",
  "rotulo": "PEC 48/2023",
  "dica": "Muda o art. 231 da Constituição Federal: define como terras tradicionalmente ocupadas pelos indígenas as que eram, na data da promulgação da Constituição, habitadas por eles em caráter permanente, entre outros requisitos, e veda ampliar além dos limites já demarcados.",
- "ficha": "No § 1º do art. 231, exige que as terras fossem, simultaneamente, habitadas em caráter permanente, usadas em atividades produtivas, imprescindíveis à preservação dos recursos ambientais necessários ao bem-estar e necessárias à reprodução física e cultural. Sem ocupação tradicional indígena na data da promulgação nem renitente esbulho comprovado, são válidos os atos e negócios jurídicos relativos a justo título ou posse de boa-fé; a União indeniza, pelo valor de mercado, a terra nua e as benfeitorias necessárias e úteis em desapropriação por interesse social. O procedimento demarcatório assegura a participação de todos os interessados, entes federados, possuidores e proprietários de boa-fé.",
+ "ficha": "No § 1º do art. 231, exige que as terras fossem, na data da promulgação, simultaneamente habitadas em caráter permanente, usadas em atividades produtivas, imprescindíveis à preservação dos recursos ambientais e necessárias à reprodução física e cultural. Sem ocupação tradicional indígena nessa data nem renitente esbulho comprovado, valem os atos e negócios jurídicos relativos a justo título ou posse de boa-fé das áreas reivindicadas por particular, que tem direito a indenização da União pelo valor de mercado da terra nua e das benfeitorias, em caso de desapropriação por interesse social, quando não for possível compensar a comunidade indígena com áreas equivalentes. Admite-se autocomposição.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2595897",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160148",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3065981"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3065981",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

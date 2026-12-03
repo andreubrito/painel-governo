@@ -1,0 +1,19 @@
+{
+ "chave": "PL-212-2024",
+ "rotulo": "PL 212/2024",
+ "dica": "Inclui no Código Penal o homicídio qualificado contra advogado inscrito na OAB, no exercício da função ou em decorrência dela, e aumenta de um a dois terços a pena de lesão corporal contra advogado inscrito na OAB, no exercício da função.",
+ "ficha": "Altera o Código Penal. Acrescenta aos casos de homicídio qualificado o crime cometido contra advogado regularmente inscrito na Ordem dos Advogados do Brasil (OAB), no exercício da função ou em decorrência dela. Acrescenta ao crime de lesão corporal um aumento de pena de um a dois terços quando a lesão for praticada contra advogado regularmente inscrito na OAB, no exercício da função. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2417638",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2386255"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2386255",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-7-2025",
+ "rotulo": "OFS 7/2025",
+ "dica": "Submete ao Senado a indicação de Clementino Augusto Ruffeil Rodrigues, Procurador de Justiça Militar, para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público Militar.",
+ "ficha": "Submete à apreciação do Senado a indicação de Clementino Augusto Ruffeil Rodrigues para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público Militar, nos termos do art. 130-A, inciso II, da Constituição Federal. O nome foi enviado pelo presidente do CNMP para o biênio 2026/2028, com base no art. 1º, § 2º, da Lei nº 11.372, de 28 de novembro de 2006.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169574",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6b662f37-28d0-4436-90d5-6c419dc731e5"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6b662f37-28d0-4436-90d5-6c419dc731e5",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

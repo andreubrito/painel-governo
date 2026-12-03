@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4015-2023",
+ "rotulo": "PL 4015/2023",
+ "dica": "Reconhece como atividade de risco permanente as atribuições do Poder Judiciário e do Ministério Público, garante medidas de proteção a seus membros e agrava o tratamento penal de homicídio e lesão corporal dolosa contra eles.",
+ "ficha": "Altera o Código Penal e as Leis nº 8.072, de 25 de julho de 1990 (Lei dos Crimes Hediondos), nº 12.694, de 24 julho de 2012, e nº 13.709, de 14 agosto de 2018 (Lei Geral de Proteção de Dados Pessoais). Reconhece como atividade de risco permanente as atribuições do Poder Judiciário e do Ministério Público e garante medidas de proteção a seus membros. O tratamento penal mais duro vale para homicídio e lesão corporal dolosa contra eles, no exercício da função ou em decorrência dela, ou contra cônjuge, companheiro ou parente, inclusive por afinidade, até o terceiro grau, em razão dessa condição.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/1197773",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159291",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1316038"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1316038",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

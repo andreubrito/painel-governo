@@ -4,15 +4,16 @@
  "dica": "Submete à apreciação do Senado Federal o nome de Otto Eduardo Fonseca de Albuquerque Lobo para exercer o cargo de Presidente da Comissão de Valores Mobiliários (CVM), na vaga decorrente da renúncia de João Pedro Barroso do Nascimento.",
  "ficha": "Submete à apreciação do Senado Federal, nos termos do art. 52, inciso III, alínea f, da Constituição Federal, combinado com o art. 6º da Lei nº 6.385, de 7 de dezembro de 1976, o nome de Otto Eduardo Fonseca de Albuquerque Lobo para exercer o cargo de Presidente da Comissão de Valores Mobiliários, na vaga decorrente da renúncia de João Pedro Barroso do Nascimento.",
  "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172400",
   "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0f795423-cf1a-4a16-81d1-21c888b3ed6d"
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0f795423-cf1a-4a16-81d1-21c888b3ed6d",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -4,15 +4,17 @@
  "dica": "Permite que cooperativas sejam beneficiárias dos recursos do Fundo de Desenvolvimento do Nordeste, do Fundo de Desenvolvimento da Amazônia e do Fundo de Desenvolvimento do Centro-Oeste.",
  "ficha": "Permite que cooperativas sejam beneficiárias dos recursos do Fundo de Desenvolvimento do Nordeste, do Fundo de Desenvolvimento da Amazônia e do Fundo de Desenvolvimento do Centro-Oeste. Para isso, acrescenta um § 7º ao art. 3º da Medida Provisória nº 2.156-5, ao art. 3º da Medida Provisória nº 2.157-5 e ao art. 16 da Lei Complementar nº 129, de 2009. O novo parágrafo diz que os recursos do financiamento destinam-se a empreendimentos de interesse de pessoas jurídicas e das sociedades cooperativas, conforme regulamento.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2447983",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/139976",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2452202"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2452202",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

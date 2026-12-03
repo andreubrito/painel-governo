@@ -1,0 +1,20 @@
+{
+ "chave": "PL-13-2020",
+ "rotulo": "PL 13/2020",
+ "dica": "Cria o Programa Brasil Semicondutores (Brasil Semicon), aperfeiçoa a política industrial para os setores de tecnologias da informação e comunicação e de semicondutores e altera o Decreto-Lei nº 288 e as Leis nºs 8.248, 11.484 e 13.969.",
+ "ficha": "Cria o Programa Brasil Semicondutores (Brasil Semicon). Aperfeiçoa a política industrial para o setor de tecnologias da informação e comunicação e para o setor de semicondutores e adequa o prazo de concessão de incentivos e de estímulo à tecnologia nacional. Altera o Decreto-Lei nº 288 e as Leis nºs 8.248, 11.484 e 13.969.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2236291",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164353",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1853697"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1853697",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

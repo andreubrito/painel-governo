@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-137-2019",
+ "rotulo": "PEC 137/2019",
+ "dica": "Muda o art. 205 da Constituição Federal para dizer que a educação, direito de todos e dever do Estado e da família, é vetor do progresso do País.",
+ "ficha": "Muda o art. 205 da Constituição Federal: a educação, direito de todos e dever do Estado e da família, é vetor do progresso do País, e será promovida e incentivada com a colaboração da sociedade, visando ao pleno desenvolvimento da pessoa, seu preparo para o exercício da cidadania e sua qualificação para o trabalho. A emenda entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2538269",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/138762",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960861"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960861",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

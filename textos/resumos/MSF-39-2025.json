@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-39-2025",
+ "rotulo": "MSF 39/2025",
+ "dica": "Submete ao Senado o nome de Maria Marluce Caldas Bezerra para exercer o cargo de Ministra do Superior Tribunal de Justiça, na vaga destinada a membro do Ministério Público, aberta com a aposentadoria da Ministra Laurita Hilário Vaz.",
+ "ficha": "O nome é submetido ao Senado com base no art. 104, parágrafo único, inciso II, da Constituição Federal. Maria Marluce Caldas Bezerra é Procuradora de Justiça do Ministério Público do Estado de Alagoas. A vaga é a destinada a membro do Ministério Público Federal, Estadual, do Distrito Federal e Territórios, e decorre da aposentadoria da Ministra Laurita Hilário Vaz.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169595",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3e5111ff-0b2d-423a-818d-7a03a911e7b7"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3e5111ff-0b2d-423a-818d-7a03a911e7b7",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

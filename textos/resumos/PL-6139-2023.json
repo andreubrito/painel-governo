@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6139-2023",
+ "rotulo": "PL 6139/2023",
+ "dica": "Estabelece o sistema brasileiro de apoio oficial ao crédito à exportação: permite habilitar financiadores e seguradores privados como operadores indiretos, prevê portal único na internet para pedir o apoio e muda as Leis nº 12.712, nº 9.818 e nº 10.184.",
+ "ficha": "Os prazos, limites, processos, formas e condições de uso dos mecanismos de apoio, nas modalidades direta e indireta, serão previstos em regulamento, com revisões periódicas. O portal único deve permitir a tramitação paralela de uma mesma solicitação entre operadores. Agentes públicos envolvidos só serão responsabilizados pessoalmente por suas decisões ou opiniões técnicas em caso de dolo ou erro grosseiro.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2543171",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161728",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971670"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971670",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

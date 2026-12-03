@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-76-2019",
+ "rotulo": "PEC 76/2019",
+ "dica": "Inclui as polícias científicas entre os órgãos de segurança pública e dá a elas, nos Estados e no Distrito Federal, a exclusividade da perícia oficial de natureza criminal, ressalvada a competência da União.",
+ "ficha": "Inclui as polícias científicas no rol dos órgãos de segurança pública. As polícias científicas dos Estados e do Distrito Federal, dirigidas por perito oficial de natureza criminal de carreira, exercerão com exclusividade, no âmbito das polícias estaduais e distrital, as funções de perícia oficial de natureza criminal, e leis estaduais e distrital estabelecerão sua organização. Peritos oficiais de natureza criminal são os peritos criminais, os peritos médico-legistas e os peritos odontolegistas. Onde já houver estrutura autônoma de perícia, o Governador encaminhará, em 180 dias da promulgação, proposta de emenda à constituição estadual e projeto de lei complementar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2598973",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/136804",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071515"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071515",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

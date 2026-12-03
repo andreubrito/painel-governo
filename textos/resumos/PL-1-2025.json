@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1-2025",
+ "rotulo": "PL 1/2025",
+ "dica": "Cria oito varas federais na jurisdição do Tribunal Regional Federal da 4ª Região, a serem instaladas na Seção Judiciária de Santa Catarina, e cria oito cargos de juiz federal.",
+ "ficha": "Cria oito varas federais na jurisdição do Tribunal Regional Federal da 4ª Região, a serem instaladas na Seção Judiciária de Santa Catarina, cada uma com um juiz federal no quadro permanente. Transforma nove cargos de juiz federal substituto e cria oito cargos de juiz federal. As sobras orçamentárias das transformações serão usadas para criar funções comissionadas. A implementação não implicará aumento de despesas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481874",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168242",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847328"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847328",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

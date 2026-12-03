@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-175-2024",
+ "rotulo": "PLP 175/2024",
+ "dica": "Fixa regras para propor e executar emendas parlamentares na lei orçamentária anual: emendas de bancada estadual só para projetos e ações estruturantes, emendas de comissão só por comissões permanentes e regras para transferências especiais.",
+ "ficha": "Fixa regras para propor e executar emendas parlamentares na lei orçamentária anual. Emendas de bancada estadual só podem destinar recursos a projetos e ações estruturantes da unidade da federação representada, com até 8, 6 ou 4 emendas por bancada conforme a população do estado. Só comissões permanentes podem apresentar emendas de comissão, com no mínimo 50% para ações e serviços públicos de saúde. O Executivo do ente que receber transferência especial deve comunicar ao Legislativo local e ao TCU, em trinta dias, o valor, o plano de trabalho e o cronograma.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2466104",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166053",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2800812"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2800812",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

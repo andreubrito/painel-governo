@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-31-2024",
+ "rotulo": "MSF 31/2024",
+ "dica": "Submete ao Senado Federal o nome de Iagê Zendron Miola para exercer o cargo de Diretor do Conselho Diretor da Autoridade Nacional de Proteção de Dados (ANPD), com mandato de quatro anos.",
+ "ficha": "Submete ao Senado Federal, nos termos do art. 52, inciso III, alínea f, da Constituição Federal, combinado com o art. 55-D da Lei nº 13.709, de 14 de agosto de 2018, o nome de Iagê Zendron Miola para exercer o cargo de Diretor do Conselho Diretor da Autoridade Nacional de Proteção de Dados (ANPD). O mandato é de quatro anos, na vaga decorrente do término do mandato de Nairane Farias Rabelo Leitão.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165000",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c1f25033-dd60-42c9-adfa-2834a9d0b3a3"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c1f25033-dd60-42c9-adfa-2834a9d0b3a3",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

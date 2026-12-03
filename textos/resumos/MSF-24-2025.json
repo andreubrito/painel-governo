@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-24-2025",
+ "rotulo": "MSF 24/2025",
+ "dica": "Submete ao Senado Federal o nome de Luiz Alberto Figueiredo Machado, Ministro de Primeira Classe do Quadro Especial da Carreira de Diplomata, para ser Embaixador do Brasil no Reino da Espanha e, cumulativamente, no Principado de Andorra.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Luiz Alberto Figueiredo Machado, Ministro de Primeira Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil no Reino da Espanha e, cumulativamente, no Principado de Andorra, por período não superior a 5 anos consecutivos. O atual ocupante do cargo, Orlando Leite Ribeiro, será removido no contexto da renovação periódica das chefias das Missões Diplomáticas brasileiras.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168985",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9bac9d41-8b59-4058-88ab-24bcbca9167d"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9bac9d41-8b59-4058-88ab-24bcbca9167d",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

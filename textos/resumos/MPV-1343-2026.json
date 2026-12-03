@@ -1,18 +1,20 @@
 {
  "chave": "MPV-1343-2026",
  "rotulo": "MPV 1343/2026",
- "dica": "Torna obrigatório registrar toda operação de transporte rodoviário de cargas no Código Identificador da Operação de Transporte (CIOT) e prevê suspensão de registro e multas para quem contratar frete abaixo do piso mínimo.",
- "ficha": "Altera a Lei nº 13.703, de 8 de agosto de 2018. Toda operação de transporte rodoviário de cargas deverá ser registrada no CIOT, emitido previamente, e a ANTT deverá impedir a geração do CIOT de contratações em desacordo com o piso mínimo de frete; o descumprimento do registro sujeita o infrator a multa de R$ 10.500,00. O transportador rodoviário remunerado de cargas que contratar abaixo do piso pode ter o registro no RNTRC suspenso e, havendo reincidência na suspensão, cancelado. O contratante que reiterar a infração fica sujeito a multa de R$ 1.000.000,00 a R$ 10.000.000,00.",
+ "dica": "Obriga o registro de toda operação de transporte rodoviário de cargas no CIOT e prevê multas e suspensão do registro no RNTRC para quem contratar frete abaixo do piso mínimo, em caso de reiteração ou reincidência.",
+ "ficha": "Altera a Lei nº 13.703, de 8 de agosto de 2018. Toda operação de transporte rodoviário de cargas deve ser registrada no CIOT, e a ANTT deve impedir a geração do CIOT de contratações abaixo do piso mínimo de frete; quem descumprir o registro paga multa de R$ 10.500,00. O transportador que contratar abaixo do piso pode ter o registro no RNTRC suspenso se reiterar (mais de três autuações em seis meses) ou reincidir, e cancelado se reincidir na suspensão; isso não vale para o transportador autônomo de cargas. O contratante que reiterar a infração fica sujeito a multa de R$ 1.000.000,00 a R$ 10.000.000,00.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2610975",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173212",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102087"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102087",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

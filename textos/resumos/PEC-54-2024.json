@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-54-2024",
+ "rotulo": "PEC 54/2024",
+ "dica": "Muda a Constituição e o ADCT. Parcelas indenizatórias previstas em lei não contam nos limites remuneratórios; estados e municípios destinam, de 2026, no mínimo 4% dos recursos dos fundos do art. 212-A a matrículas em tempo integral; 30% das contribuições sociais ficam desvinculados até 2032.",
+ "ficha": "Altera os arts. 37, 163, 165, 212, 212-A e 239 da Constituição Federal e o ADCT. Parcelas de caráter indenizatório previstas em lei ordinária nacional não são computadas nos limites remuneratórios. Em 2025, até 10% da complementação da União poderão ir para ações de fomento à criação de matrículas em tempo integral; a partir de 2026, no mínimo 4% dos recursos dos fundos serão destinados a isso. É assegurado um salário mínimo anual a empregados com remuneração mensal de até 2 salários mínimos, corrigida pelo INPC a partir de 2026.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166889",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/505370db-d57e-4fcb-a36a-f336625c15ee"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/505370db-d57e-4fcb-a36a-f336625c15ee",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

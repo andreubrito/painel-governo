@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-9-2023",
+ "rotulo": "PEC 9/2023",
+ "dica": "Impõe aos partidos políticos a obrigatoriedade da aplicação de recursos financeiros para as candidaturas de pessoas pretas e pardas, estabelece parâmetros para regularizar e refinanciar débitos dos partidos e reforça a imunidade tributária deles.",
+ "ficha": "Impõe aos partidos políticos a obrigatoriedade da aplicação de recursos financeiros para as candidaturas de pessoas pretas e pardas. Estabelece parâmetros e condições para a regularização e o refinanciamento de débitos de partidos políticos. Reforça a imunidade tributária dos partidos políticos prevista na Constituição Federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2352476",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164727",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2247263"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2247263",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2162-2023",
+ "rotulo": "PL 2162/2023",
+ "dica": "Concede anistia a quem participou de manifestações de motivação política ou eleitoral, ou as apoiou, de 30 de outubro de 2022 até a entrada em vigor da lei. A anistia alcança crimes ligados a elas e multas aplicadas.",
+ "ficha": "Concede anistia a todos que participaram de manifestações de motivação política ou eleitoral, ou as apoiaram, por quaisquer meios, entre 30 de outubro de 2022 e a entrada em vigor da lei. Compreende crimes de motivação política ou eleitoral, ou conexos, e os definidos no Código Penal, além de restrições de direitos impostas por liminares, medidas cautelares ou sentenças e das multas aplicadas pela Justiça Eleitoral ou Comum. Não alcança, entre outros casos, tortura, tráfico ilícito de entorpecentes, terrorismo, crimes hediondos, crimes contra a vida e doações em dinheiro acima de R$ 40.000,00.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2358548",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172003",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2264284"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2264284",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

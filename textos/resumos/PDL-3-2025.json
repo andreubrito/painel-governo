@@ -4,15 +4,17 @@
  "dica": "Susta, em sua integridade e em seus efeitos, a Resolução nº 258, de 23 de dezembro de 2024, do Conanda, que dispõe sobre o atendimento de crianças e adolescentes vítimas de violência sexual e a garantia dos seus direitos.",
  "ficha": "Susta a Resolução nº 258, de 23 de dezembro de 2024, do Conselho Nacional dos Direitos da Criança e do Adolescente (Conanda), em sua integridade e em seus efeitos. Segundo o texto do decreto, a resolução dispõe sobre o atendimento de crianças e adolescentes vítimas de violência sexual e a garantia dos seus direitos. O decreto legislativo entra em vigor na data da sua publicação.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2482078",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171609",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849640"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849640",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1922-2022",
+ "rotulo": "PL 1922/2022",
+ "dica": "Muda a Lei de Saneamento Básico para tratar a água potável e o esgotamento sanitário como direitos humanos, prever bebedouros e banheiros públicos nos logradouros e assegurar tarifa residencial social a famílias do CadÚnico ou com beneficiário do BPC.",
+ "ficha": "Passa a prever a disponibilidade de bebedouros e banheiros públicos nos logradouros públicos. Assegura tarifa residencial social à família inscrita no CadÚnico, com membro que receba o BPC ou ocupante de edificação multifamiliar de programas habitacionais para famílias de baixa renda. Essas tarifas não devem comprometer o orçamento familiar acima de 5% da renda. Sem ligação à rede pública, o prestador deve oferecer alternativa que assegure cem litros diários de água potável por residente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2331573",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2195518"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2195518",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

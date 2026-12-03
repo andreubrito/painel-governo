@@ -1,0 +1,19 @@
+{
+ "chave": "RQS-857-2024",
+ "rotulo": "RQS 857/2024",
+ "dica": "Requer urgência para o Projeto de Lei nº 2234/2022, que dispõe sobre a exploração de jogos e apostas em todo o território nacional, nos termos do Regimento Interno do Senado Federal.",
+ "ficha": "Requer urgência para o Projeto de Lei nº 2234/2022, que dispõe sobre a exploração de jogos e apostas em todo o território nacional. O pedido se baseia nos arts. 336, III, e 338, III, do Regimento Interno do Senado Federal.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166370",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dd794375-47a0-4a99-9fa5-3b67b70b380b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dd794375-47a0-4a99-9fa5-3b67b70b380b",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

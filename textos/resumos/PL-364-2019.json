@@ -4,15 +4,17 @@
  "dica": "Dispõe sobre a utilização e a proteção da vegetação nativa dos Campos de Altitude associados ou abrangidos pelo bioma Mata Atlântica, com regras próprias para o corte, a supressão e a exploração dessa vegetação.",
  "ficha": "Estabelece um regime jurídico para os Campos de Altitude associados ou abrangidos pelo bioma Mata Atlântica, que trata o corte, a supressão e a exploração da vegetação de forma diferenciada conforme seja primária ou secundária. Determina que novos empreendimentos que cortem ou suprimam essa vegetação sejam implantados preferencialmente em áreas já substancialmente alteradas ou degradadas. Prevê normas simplificadas e céleres para reutilizar áreas agrícolas em pousio e torna livre a coleta de frutos, folhas ou sementes, desde que não coloque em risco espécies da fauna e da flora.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2190986",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176388",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707353"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707353",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

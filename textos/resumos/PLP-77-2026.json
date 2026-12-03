@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-77-2026",
+ "rotulo": "PLP 77/2026",
+ "dica": "Ressalva de certas regras fiscais as proposições de 2026 que concedem benefício tributário em áreas de livre comércio ou crédito de PIS/Pasep e Cofins em compras de materiais, e as que tratam de licença-paternidade e salário-paternidade.",
+ "ficha": "Ressalva de dispositivos da Lei nº 15.321 e da Lei Complementar nº 101 as proposições que concedam benefício tributário em 2026 no regime para áreas de livre comércio, se a renúncia estiver na estimativa de receita da lei orçamentária ou tiver compensação. O mesmo vale para as que autorizem crédito de PIS/Pasep e Cofins na compra de determinados materiais ou isentem a venda de desperdícios, resíduos e aparas. As que disponham sobre licença-paternidade e salário-paternidade ficam ressalvadas do art. 29, inciso II, da Lei nº 15.321, e suas despesas não observarão o art. 5º-A da Lei Complementar nº 200.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2611717",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173289",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104102"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104102",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -4,15 +4,16 @@
  "dica": "Muda a Lei Complementar nº 97, de 9 de junho de 1999, para o Exército executar preferencialmente, sem licitação pública, obras e serviços de engenharia em casos como obras paralisadas acima de R$ 15.000.000,00.",
  "ficha": "Além de cooperar com órgãos públicos e, excepcionalmente, com empresas privadas, o Exército executaria preferencialmente, sem licitação pública, obras acima de R$ 15.000.000,00 paralisadas, abandonadas ou em atraso superior a um ano; obras de infraestrutura rodoviária, ferroviária, metroviária, hidroviária, portos e aeroportos e de geração e transmissão de energia acima de R$ 15.000.000,00; e quaisquer obras públicas acima de R$ 150.000.000,00. O Poder Executivo Federal destina os recursos necessários. A lei entra em vigor noventa dias após a publicação.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2164336",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1628747"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1628747",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2859-2023",
+ "rotulo": "PL 2859/2023",
+ "dica": "Muda o crime de estupro no Código Penal Militar e determina que, no estupro contra civil, a Justiça Militar envie o inquérito policial militar à justiça comum, onde o crime será julgado.",
+ "ficha": "Reescreve o art. 232 do Código Penal Militar: estupro é constranger alguém, mediante violência ou grave ameaça, a ter conjunção carnal ou a praticar, ou permitir que com ele se pratique, outro ato libidinoso, com reclusão de 6 a 10 anos. A pena é de 8 a 12 anos se há lesão corporal grave ou se a vítima é menor de 18 ou maior de 14 anos, e de 12 a 30 anos se resulta morte. Acrescenta ao art. 82 do Código de Processo Penal Militar a regra de que, no estupro contra civil, a Justiça Militar envia os autos do inquérito policial militar à justiça comum.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2366264",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2280937"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2280937",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

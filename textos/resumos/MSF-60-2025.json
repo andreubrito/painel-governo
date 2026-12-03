@@ -4,15 +4,16 @@
  "dica": "Submete ao Senado Federal, nos termos do art. 128, § 1º, da Constituição Federal, o nome de Paulo Gustavo Gonet Branco para ser reconduzido ao cargo de Procurador-Geral da República.",
  "ficha": "A mensagem é do Presidente da República e encaminha ao Senado Federal o nome de Paulo Gustavo Gonet Branco para recondução ao cargo de Procurador-Geral da República.",
  "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170323",
   "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e26777b8-9e10-47d4-8564-ead7d7dd3055"
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e26777b8-9e10-47d4-8564-ead7d7dd3055",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

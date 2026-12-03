@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-3-2020",
+ "rotulo": "PEC 3/2020",
+ "dica": "Muda a Constituição para dar à União competência privativa de legislar sobre transporte e transferência de valores, defesa cibernética, segurança das instituições financeiras e segurança cibernética dos serviços públicos, e fixa competência comum dos entes federados de zelar por essa segurança.",
+ "ficha": "Altera o art. 22 da Constituição: entram entre as matérias da União o transporte e a transferência de valores, a defesa cibernética, os serviços, o funcionamento e a segurança das instituições financeiras, suas dependências e as de seus correspondentes, e as normas de segurança cibernética aplicáveis à prestação de serviços públicos. Acrescenta o inciso XIII ao art. 23: zelar pela segurança cibernética dos serviços públicos. A emenda entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481262",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/140639",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2845360"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2845360",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

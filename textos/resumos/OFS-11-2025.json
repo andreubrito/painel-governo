@@ -4,15 +4,16 @@
  "dica": "Submete ao Senado Federal a indicação de Jaceguara Dantas da Silva para compor o Conselho Nacional de Justiça, na vaga destinada ao Supremo Tribunal Federal.",
  "ficha": "A indicação segue o art. 103-B, incisos IV e V, da Constituição Federal. O Supremo Tribunal Federal indicou a Desembargadora Jaceguara Dantas da Silva, do Tribunal de Justiça do Estado de Mato Grosso do Sul, em Sessão Administrativa de 16 de setembro de 2025, para o biênio 2026-2028.",
  "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170958",
   "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/47e3d63c-d2ad-4a81-9603-ad6d76a8ed77"
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/47e3d63c-d2ad-4a81-9603-ad6d76a8ed77",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

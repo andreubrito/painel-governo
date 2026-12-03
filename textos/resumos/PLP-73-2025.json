@@ -1,18 +1,20 @@
 {
  "chave": "PLP-73-2025",
  "rotulo": "PLP 73/2025",
- "dica": "Muda a Lei de Responsabilidade Fiscal para que as despesas das atividades das agências reguladoras federais de que trata o art. 2º da Lei nº 13.848, de 25 de junho de 2019, não sejam objeto de limitação.",
- "ficha": "Altera o § 2º do art. 9º da Lei Complementar nº 101, de 4 de maio de 2000 (Lei de Responsabilidade Fiscal), para incluir entre as despesas que não serão objeto de limitação as relativas às atividades das agências reguladoras de que trata o art. 2º da Lei nº 13.848, de 25 de junho de 2019. A ementa fala em ressalvar essas despesas da limitação de empenho e movimentação financeira. A lei complementar entra em vigor após 365 dias de sua publicação oficial.",
+ "dica": "Muda a Lei de Responsabilidade Fiscal para que as despesas relativas às atividades das agências reguladoras de que trata o art. 2º da Lei nº 13.848, de 25 de junho de 2019, não sejam objeto de limitação.",
+ "ficha": "Altera o § 2º do art. 9º da Lei Complementar nº 101, de 4 de maio de 2000 (Lei de Responsabilidade Fiscal), para incluir entre as despesas que não serão objeto de limitação de empenho e movimentação financeira as relativas às atividades das agências reguladoras de que trata o art. 2º da Lei nº 13.848, de 25 de junho de 2019. A lei complementar entra em vigor após 365 dias de sua publicação oficial.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2634751",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167850",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151555"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151555",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

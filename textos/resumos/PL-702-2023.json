@@ -1,0 +1,19 @@
+{
+ "chave": "PL-702-2023",
+ "rotulo": "PL 702/2023",
+ "dica": "Acrescenta ao Código de Processo Penal a regra de que os processos que apuram crimes de redução a condição análoga à de escravo têm prioridade de tramitação em todas as instâncias.",
+ "ficha": "Acrescenta um artigo ao Código de Processo Penal: os processos que apurem a prática de crimes de redução a condição análoga à de escravo terão prioridade de tramitação em todas as instâncias. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2349447",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2237941"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2237941",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

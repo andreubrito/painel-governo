@@ -4,15 +4,17 @@
  "dica": "Inclui na Lei nº 14.826 mais uma ação para promover a parentalidade positiva: a conscientização, por meio de cursos, campanhas e palestras embasados em evidências científicas sobre a relevância e os benefícios da parentalidade positiva.",
  "ficha": "Acrescenta o inciso VII ao art. 6º da Lei nº 14.826, de 20 de março de 2024: conscientização, definida como a promoção de cursos, campanhas e palestras, embasados em evidências científicas, a respeito da relevância e dos benefícios da parentalidade positiva. Passa a constar, assim, entre as ações para a promoção da parentalidade positiva.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2482636",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173226",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850434"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850434",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

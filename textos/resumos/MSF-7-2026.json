@@ -4,15 +4,16 @@
  "dica": "Submete ao Senado o nome de JORGE RODRIGO ARAÚJO MESSIAS para exercer o cargo de Ministro do Supremo Tribunal Federal, na vaga decorrente da aposentadoria do Ministro Luís Roberto Barroso.",
  "ficha": "Submete à apreciação do Senado Federal o nome de JORGE RODRIGO ARAÚJO MESSIAS para exercer o cargo de Ministro do Supremo Tribunal Federal, na vaga decorrente da aposentadoria do Ministro Luís Roberto Barroso. A indicação cita o art. 52, inciso III, alínea \"a\", e o art. 101, parágrafo único, da Constituição.",
  "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173452",
   "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e63c7a38-d2d4-448f-8ec5-85b5356472eb"
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e63c7a38-d2d4-448f-8ec5-85b5356472eb",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-25-2025",
+ "rotulo": "MSF 25/2025",
+ "dica": "Submete ao Senado Federal o nome de Cláudia Fonseca Buzzi, Ministra de Primeira Classe da Carreira de Diplomata, para exercer o cargo de Embaixadora do Brasil na Hungria.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Cláudia Fonseca Buzzi, Ministra de Primeira Classe da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixadora do Brasil na Hungria, por período não superior a 5 anos consecutivos. A atual ocupante do cargo, Susan Kleebank, será removida no contexto da renovação periódica das chefias das Missões Diplomáticas brasileiras.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168986",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/44edc2f3-43f4-4b6f-8d16-1b71d80c902c"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/44edc2f3-43f4-4b6f-8d16-1b71d80c902c",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

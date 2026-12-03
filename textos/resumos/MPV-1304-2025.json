@@ -4,15 +4,17 @@
  "dica": "Limita a arrecadação da CDE ao valor das despesas do orçamento de 2026, cria um encargo pago pelos beneficiários da CDE para cobrir a diferença e muda regras de contratação de hidrelétricas e de acesso ao gás natural da União.",
  "ficha": "Se os recursos da CDE não bastarem, o complemento vem do Encargo de Complemento de Recursos, pago em quotas pelos agentes beneficiários da CDE, com exceções, a 50% do total em 2027 e 100% a partir de 2028. Prevê a contratação de até 3.000 MW de hidrelétricas de até 50 MW, em leilão de reserva de capacidade, até o primeiro trimestre de 2026. O CNPE passa a determinar as condições de acesso aos sistemas de escoamento, processamento e transporte do gás natural da União.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2535328",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169547",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959261"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959261",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

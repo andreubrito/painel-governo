@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-150-2021",
+ "rotulo": "PLP 150/2021",
+ "dica": "Acrescenta à Lei do Fundo Penitenciário Nacional a construção ou adaptação de estabelecimentos, celas, alas ou galerias específicas para pessoas LGBTQIA+ e a capacitação continuada de profissionais de estabelecimentos prisionais em direitos humanos e não discriminação.",
+ "ficha": "Acrescenta à Lei Complementar nº 79 a construção de estabelecimentos prisionais específicos ou a adaptação de celas, alas ou galerias para pessoas LGBTQIA+ e a capacitação continuada de profissionais prisionais. Prevê relatório anual de gestão com dados sobre presos, por sexo, identidade de gênero e orientação sexual, entre outros, e transferência de pessoas LGBTQIA+ para esses espaços precedida de consentimento da pessoa, por consulta formal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2440783",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/150077",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2437336"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2437336",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

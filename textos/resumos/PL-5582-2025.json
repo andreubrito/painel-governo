@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5582-2025",
+ "rotulo": "PL 5582/2025",
+ "dica": "Altera a lei das organizações criminosas e outras leis penais: fixa reclusão de 8 a 15 anos para facção criminosa que vise controlar territórios ou atividades econômicas por violência, coação, ameaça ou outro meio intimidatório.",
+ "ficha": "Altera a Lei nº 12.850, de 2 de agosto de 2013, o Código Penal, o Código de Processo Penal e outras leis. Fixa reclusão de 5 a 10 anos e multa para o crime do art. 2º e eleva a pena de 2/3 ao dobro em casos como participação de criança ou adolescente e emprego de arma de fogo de uso restrito ou proibido. Havendo indícios suficientes de que agente público integra facção criminosa, o juiz deverá determinar seu afastamento cautelar do cargo, sem prejuízo da remuneração, quando necessário à investigação. Se uma pessoa jurídica for usada por facção para praticar crimes, o juiz poderá determinar intervenção judicial em sua administração, com gestor externo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2579832",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171725",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036273"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036273",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-58-2024",
+ "rotulo": "MSF 58/2024",
+ "dica": "Submete ao Senado Federal o nome de Nilton José Schneider David para exercer o cargo de Diretor do Banco Central do Brasil, com mandato até 28 de fevereiro de 2027.",
+ "ficha": "Submete ao Senado Federal, nos termos do art. 52, inciso III, alínea d, da Constituição Federal, combinado com o art. 4º, caput, da Lei Complementar nº 179, de 24 de fevereiro de 2021, o nome de Nilton José Schneider David para exercer o cargo de Diretor do Banco Central do Brasil. A vaga decorre da indicação de Gabriel Muricca Galípolo para o cargo de Presidente do Banco Central do Brasil, e o mandato vai até 28 de fevereiro de 2027.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166355",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7f416ac0-b115-4d7f-b3bd-d250de335d3f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7f416ac0-b115-4d7f-b3bd-d250de335d3f",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

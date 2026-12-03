@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2-2025",
+ "rotulo": "PL 2/2025",
+ "dica": "Transforma quatro cargos vagos de juiz federal substituto em três cargos de juiz federal na Justiça Federal da 1ª Região e cria a 2ª Turma Recursal dos Juizados Especiais Federais da Seção Judiciária do Piauí.",
+ "ficha": "Transforma quatro cargos vagos de juiz federal substituto em três cargos de juiz federal no quadro permanente da Justiça Federal da 1ª Região, que passa a ter 271 cargos de juiz federal e 168 de juiz federal substituto. Cria a 2ª Turma Recursal dos Juizados Especiais Federais da Seção Judiciária do Piauí, com sede em Teresina e jurisdição em todo o estado do Piauí, composta por três cargos de juiz federal. As sobras orçamentárias serão usadas para criar funções comissionadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481875",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168245",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847330"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847330",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

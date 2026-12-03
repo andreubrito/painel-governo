@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-2-2024",
+ "rotulo": "OFS 2/2024",
+ "dica": "Submete ao Senado Federal a indicação de Ulisses Rabaneda dos Santos para o Conselho Nacional de Justiça (CNJ), na vaga destinada à OAB.",
+ "ficha": "Submete ao Senado Federal, nos termos do art. 103-B, inciso XII, da Constituição Federal, a indicação de Ulisses Rabaneda dos Santos para compor o Conselho Nacional de Justiça (CNJ), na vaga destinada à OAB. O Conselho Pleno do Conselho Federal da Ordem dos Advogados do Brasil, após os procedimentos do Provimento nº 206/2021, escolheu em sessão extraordinária os nomes de Marcello Terto e Silva e de Ulisses Rabaneda dos Santos.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163222",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c34f0222-baa6-4399-81ab-6d0763325590"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c34f0222-baa6-4399-81ab-6d0763325590",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

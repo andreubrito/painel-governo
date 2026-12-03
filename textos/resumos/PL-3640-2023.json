@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3640-2023",
+ "rotulo": "PL 3640/2023",
+ "dica": "Cria uma lei própria sobre o processo e o julgamento, no Supremo Tribunal Federal, das ações de controle concentrado de constitucionalidade, e altera o Código de Processo Civil.",
+ "ficha": "Abrange a ação direta de inconstitucionalidade, a ação direta de inconstitucionalidade por omissão e a ação declaratória de constitucionalidade, além da arguição de descumprimento prevista no art. 1º. O ajuizamento é gratuito e dispensa custas, taxas processuais e honorários sucumbenciais. As ações são fungíveis: o relator ou o Plenário pode ordenar, em decisão irrecorrível, a modificação da autuação. Têm natureza objetiva, sem partes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374540",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172313",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2303044"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2303044",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

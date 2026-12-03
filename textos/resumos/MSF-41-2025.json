@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-41-2025",
+ "rotulo": "MSF 41/2025",
+ "dica": "Submete ao Senado a indicação de Willamy Moreira Frota para o cargo de Diretor da Agência Nacional de Energia Elétrica (ANEEL), na vaga decorrente do término do mandato de Hélvio Neves Guerra.",
+ "ficha": "Submete à apreciação do Senado o nome de Willamy Moreira Frota para o cargo de Diretor da Agência Nacional de Energia Elétrica (ANEEL), na vaga decorrente do término do mandato de Hélvio Neves Guerra. A indicação se apoia no art. 52, inciso III, alínea f, da Constituição, combinado com o parágrafo único do art. 5º da Lei nº 9.427, de 26 de dezembro de 1996.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169661",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e2b54ba4-706e-4109-985a-76eb45f6795f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e2b54ba4-706e-4109-985a-76eb45f6795f",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

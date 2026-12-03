@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-42-2024",
+ "rotulo": "MSF 42/2024",
+ "dica": "Submete ao Senado Federal o nome de Gabriel Muricca Galípolo para exercer o cargo de Presidente do Banco Central do Brasil, na vaga decorrente do término do mandato de Roberto de Oliveira Campos Neto em 31 de dezembro de 2024.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Gabriel Muricca Galípolo para exercer o cargo de Presidente do Banco Central do Brasil, na vaga decorrente do término do mandato de Roberto de Oliveira Campos Neto em 31 de dezembro de 2024. A mensagem é de 29 de agosto de 2024 e traz o currículo do indicado, que foi Diretor de Política Monetária do Banco Central do Brasil em 2023 e 2024 e Secretário Executivo do Ministério da Fazenda em 2023.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165220",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/65826f9c-e5e8-4dae-8c32-1b9fb156092a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/65826f9c-e5e8-4dae-8c32-1b9fb156092a",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

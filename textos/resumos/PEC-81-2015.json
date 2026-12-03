@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-81-2015",
+ "rotulo": "PEC 81/2015",
+ "dica": "Acrescenta o inciso LXXIX ao artigo 5º da Constituição para tornar imprescritível o crime de homicídio doloso.",
+ "ficha": "Acrescenta ao artigo 5º da Constituição o inciso LXXIX, com a redação: constitui crime imprescritível a prática de homicídio doloso. A emenda entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/1549368",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/121883",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1356628"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1356628",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-252-2023",
+ "rotulo": "PLP 252/2023",
+ "dica": "Institui o contrato de investimento conversível em capital social (CICC), pelo qual o investidor, residente no País ou não, transfere recursos à startup para subscrever ações ou quotas no futuro, após eventos previstos no contrato.",
+ "ficha": "Altera a Lei Complementar nº 182, de 1º de junho de 2021 (Marco Legal das Startups). O CICC é instrumento patrimonial: não representa passivo para a startup, não tem o valor atualizado e não rende juros. É extinto pela dissolução ou liquidação da startup, pela conversão em capital social ou pela perda do direito do investidor à participação no capital.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2428303",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161361",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2410538"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2410538",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

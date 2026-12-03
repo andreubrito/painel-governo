@@ -4,15 +4,16 @@
  "dica": "Submete ao Senado Federal o nome de Severino Medeiros Ramos Neto para exercer o cargo de Diretor da Agência Nacional de Transportes Terrestres, na vaga decorrente da posse de Guilherme Theo Rodrigues da Rocha Sampaio como Diretor-Geral.",
  "ficha": "Submete à apreciação do Senado Federal o nome de Severino Medeiros Ramos Neto para o cargo de Diretor da Agência Nacional de Transportes Terrestres. A vaga decorre da posse de Guilherme Theo Rodrigues da Rocha Sampaio no cargo de Diretor-Geral da agência. A mensagem cita o art. 52, inciso III, alínea f, da Constituição, a Lei nº 10.233 e a Lei nº 9.986.",
  "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171426",
   "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/00d2007a-c705-4ffa-97c9-99b85bd57073"
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/00d2007a-c705-4ffa-97c9-99b85bd57073",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -4,15 +4,16 @@
  "dica": "Institui a Política Nacional de Bioeconomia, com objetivos, princípios, diretrizes e instrumentos, e altera a Lei nº 10.177, as Leis Complementares nº 124, nº 125 e nº 129 e a Lei nº 12.187.",
  "ficha": "Define bioeconomia como a produção, a utilização e a conservação de recursos biológicos, incluindo os conhecimentos, a ciência, a tecnologia e a inovação relacionados. Os instrumentos da política são o Conselho Setorial da Bioeconomia, a Estratégia Nacional da Bioeconomia, o Sistema Nacional de Informações sobre a Bioeconomia e incentivos fiscais, tributários, creditícios e em compras públicas. Entre as fontes de recursos estão ao menos 30% dos Fundos Constitucionais de Financiamento regionais e dotações orçamentárias da União. Cria o Conselho Setorial de Bioeconomia.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2341099",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2221184"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2221184",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -4,15 +4,17 @@
  "dica": "Susta o art. 2º do Decreto nº 1.775, de 8 de janeiro de 1996, o Decreto nº 12.289 e o Decreto nº 12.290, de 4 de dezembro de 2024, que homologam a demarcação das terras indígenas Toldo Imbu e Morro dos Cavalos, em Santa Catarina.",
  "ficha": "Susta, com base no inciso V do art. 49 da Constituição Federal, o art. 2º do Decreto nº 1.775, de 8 de janeiro de 1996, que dispõe sobre o procedimento administrativo de demarcação das terras indígenas, o Decreto nº 12.289, que homologa a demarcação da terra indígena Toldo Imbu, em Abelardo Luz, e o Decreto nº 12.290, que homologa a demarcação da terra indígena Morro dos Cavalos, em Palhoça, ambos de 4 de dezembro de 2024. O decreto legislativo entra em vigor na data de sua publicação.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2525254",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166664",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934830"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934830",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

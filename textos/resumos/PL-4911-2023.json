@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4911-2023",
+ "rotulo": "PL 4911/2023",
+ "dica": "Regulamenta a profissão de alpinismo industrial, de acesso a locais em altura. Exige formação, certificação e seguro de quem exerce, e registro, profissionais certificados e auditorias de segurança das empresas do serviço.",
+ "ficha": "Regulamenta a profissão de alpinismo industrial, definida como atividade profissional de acesso a locais em altura para inspeções, manutenção, instalação, reparos e atividades correlatas em estruturas e superfícies verticais ou inclinadas. Quem exerce deve comprovar formação e treinamento, obter certificação e ter seguro de acidentes pessoais e responsabilidade civil. As empresas devem se registrar, contratar só profissionais certificados e treinados, usar equipamentos de proteção individual e se submeter a auditorias de segurança regulares. A atividade é considerada nos setores de petróleo, xisto, petroquímica e dutos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2394688",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167236",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2342448"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2342448",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

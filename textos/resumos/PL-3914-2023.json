@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3914-2023",
+ "rotulo": "PL 3914/2023",
+ "dica": "Cria, no Estatuto da Criança e do Adolescente, o crime de praticar ato que vise obter vantagem econômica em prejuízo de criança ou adolescente, aproveitando-se de sua deficiência de julgamento e experiência, com dano a seus bens, valores, direitos ou recursos econômicos.",
+ "ficha": "Acrescenta o art. 244-C à Lei nº 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente). O crime é praticar ato que vise obter vantagem econômica em prejuízo de criança ou adolescente, aproveitando-se de sua deficiência de julgamento e experiência, e que configure dano a seus bens, valores, direitos ou recursos econômicos, incluindo os destinados a satisfazer suas necessidades enquanto pessoa em desenvolvimento. A pena é detenção de seis meses a dois anos e multa, além do bloqueio de bens e valores fruto da prática criminosa, em favor da vítima, ressalvado o direito de terceiro de boa-fé.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2379209",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167998",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2312084"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2312084",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -2,17 +2,19 @@
  "chave": "PLN-23-2026",
  "rotulo": "PLN 23/2026",
  "dica": "Abre crédito suplementar de R$ 185.555.629.364,00 ao Orçamento da Seguridade Social, em favor dos Ministérios da Previdência Social e do Desenvolvimento e Assistência Social, Família e Combate à Fome.",
- "ficha": "Os recursos do crédito decorrem de anulação de dotações orçamentárias. O texto autoriza a realização da receita de operações de crédito por emissão de Títulos de Responsabilidade do Tesouro Nacional, até o mesmo valor. No Anexo I, R$ 150.995.494.425 vão a Benefícios Previdenciários, R$ 26.000.000.000 à transferência de renda às famílias beneficiárias do Programa Bolsa Família e R$ 8.560.134.939 aos Benefícios de Prestação Continuada e à Renda Mensal Vitalícia.",
+ "ficha": "Abre ao Orçamento da Seguridade Social da União (Lei nº 15.346, de 14 de janeiro de 2026) crédito suplementar de R$ 185.555.629.364,00, com recursos de anulação de dotações orçamentárias. Autoriza a receita de operações de crédito por emissão de Títulos de Responsabilidade do Tesouro Nacional, até o mesmo valor. No Anexo I, R$ 150.995.494.425 vão a Benefícios Previdenciários, R$ 26.000.000.000 ao Programa Bolsa Família e R$ 8.560.134.939 aos Benefícios de Prestação Continuada e à Renda Mensal Vitalícia.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2641296",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175221",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165204"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165204",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

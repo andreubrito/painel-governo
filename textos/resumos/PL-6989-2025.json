@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6989-2025",
+ "rotulo": "PL 6989/2025",
+ "dica": "Proíbe publicidade paga com recursos públicos em perfis, páginas, sítios e veículos incluídos em um Cadastro Nacional de Disseminadores Contumazes de Desinformação e de Discursos de Ódio, mantido pelo Poder Executivo federal.",
+ "ficha": "Altera a Lei nº 12.232, de 2010, para instituir o Cadastro Nacional de Disseminadores Contumazes de Desinformação e de Discursos de Ódio, mantido pelo órgão competente do Poder Executivo federal, e vedar a publicidade contratada com recursos públicos nos perfis, páginas e veículos nele incluídos. A inclusão depende de processo administrativo com contraditório e ampla defesa, e a lista completa é publicada com atualização mensal. O órgão deve notificar provedores pedindo indisponibilização imediata de conteúdos como incitação à violência, apologia ao nazismo e racismo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599593",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072514"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072514",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

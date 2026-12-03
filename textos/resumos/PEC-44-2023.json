@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-44-2023",
+ "rotulo": "PEC 44/2023",
+ "dica": "Muda o art. 166 da Constituição Federal e acrescenta o art. 138 ao Ato das Disposições Constitucionais Transitórias para destinar parte dos recursos das emendas individuais e de bancadas estaduais e do orçamento da União a ações de prevenção e resposta a desastres.",
+ "ficha": "Muda o art. 166 da Constituição Federal e acrescenta o art. 138 ao Ato das Disposições Constitucionais Transitórias. Destina parte dos recursos das emendas individuais e de bancadas estaduais e do orçamento da União a ações de prevenção, mitigação, preparação, resposta e recuperação de desastres.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2388029",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164770",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328792"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328792",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

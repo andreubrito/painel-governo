@@ -4,15 +4,17 @@
  "dica": "Abre crédito especial de R$ 3.000.000,00 ao Orçamento da Seguridade Social da União, em favor do Ministério da Saúde, para uma ação de Compensação Financeira no Fundo Nacional de Saúde, com anulação de dotação.",
  "ficha": "Abre ao Orçamento da Seguridade Social da União (Lei nº 15.346, de 14 de janeiro de 2026) crédito especial de R$ 3.000.000,00, em favor do Ministério da Saúde, para a programação do Anexo I: a ação Compensação Financeira, no Fundo Nacional de Saúde. Os recursos decorrem de anulação de dotação orçamentária, indicada no Anexo II: a Reserva de Contingência Fiscal - Primária.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2628096",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174331",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3137847"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3137847",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

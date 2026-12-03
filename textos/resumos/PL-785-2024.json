@@ -1,0 +1,19 @@
+{
+ "chave": "PL-785-2024",
+ "rotulo": "PL 785/2024",
+ "dica": "Cria o Exame Nacional de Proficiência em Medicina, a ser regulamentado pelo Conselho Federal de Medicina, como requisito para o registro nos Conselhos Regionais de Medicina e para o exercício da profissão médica.",
+ "ficha": "Cria o Exame Nacional de Proficiência em Medicina, regulamentado pelo Conselho Federal de Medicina, como condição para o registro nos Conselhos Regionais de Medicina e para o exercício da profissão. O exame é seriado e aplicado a estudantes do terceiro ao sexto ano, com 4 provas de peso 25% cada e nota mínima de 60% em cada uma. Quem não atingir a nota pode fazer uma avaliação global de repescagem. Ficam dispensados os estudantes que ingressaram no curso antes do início da vigência da lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2421310",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2395677"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2395677",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-108-2024",
+ "rotulo": "PLP 108/2024",
+ "dica": "Institui o Comitê Gestor do Imposto sobre Bens e Serviços (CG-IBS) e trata do processo administrativo do lançamento de ofício do IBS, da distribuição da arrecadação do IBS aos entes federativos e do ITCMD.",
+ "ficha": "Institui o CG-IBS, entidade pública sob regime especial, com sede e foro no Distrito Federal e independência técnica, administrativa, orçamentária e financeira. Estados, Distrito Federal e Municípios exercerão, de forma integrada e exclusivamente por meio do CG-IBS, competências como editar regulamento único, arrecadar o imposto, distribuir o produto da arrecadação e decidir o contencioso administrativo. Dispõe ainda sobre o processo administrativo tributário relativo ao lançamento de ofício do IBS, sobre a distribuição da arrecadação do IBS e sobre o Imposto sobre Transmissão Causa mortis e Doação de Quaisquer Bens ou Direitos (ITCMD).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2438459",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166095",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433204"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433204",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

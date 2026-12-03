@@ -4,15 +4,17 @@
  "dica": "Exige manifestação técnica prévia do órgão federal responsável pela agricultura, vinculante em aspectos econômicos, produtivos, zootécnicos e de abastecimento, para atos federais que afetem espécies usadas em atividades produtivas; sem ela, o ato é nulo.",
  "ficha": "Acrescenta o inciso XIX ao art. 19 da Lei nº 14.600, de 19 de junho de 2023. Nenhum órgão ou entidade da administração pública federal poderá, sem prévia manifestação técnica e econômica do órgão federal competente pela agricultura, editar ato que imponha restrições ou enquadramentos de risco ambiental ou biológico, altere o status de espécie produtiva ou produza efeitos sobre licenciamento, regularização ambiental ou biossegurança. A manifestação é vinculante quanto aos aspectos econômicos, produtivos e zootécnicos, e a ausência dela torna o ato nulo de pleno direito. Não são afastadas as competências do órgão federal responsável pelo meio ambiente.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2586587",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174364",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049494"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049494",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

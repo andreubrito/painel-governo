@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1546-2024",
+ "rotulo": "PL 1546/2024",
+ "dica": "Exige que o desconto de mensalidades de associações e entidades de aposentados em benefícios do INSS seja autorizado pelo filiado por escritura pública, instrumento particular com firma reconhecida, assinatura eletrônica qualificada ou biometria.",
+ "ficha": "Altera o art. 115 da Lei nº 8.213, de 24 de julho de 1991. O INSS deverá conferir as autorizações individualmente e periodicamente, inclusive por meio eletrônico, na forma do Regulamento, sendo vedada a conferência por amostragem. A lei entra em vigor 1 (um) ano após a data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2430953",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170387",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2416595"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2416595",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

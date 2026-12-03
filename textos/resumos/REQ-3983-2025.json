@@ -4,15 +4,16 @@
  "dica": "Requer que o PL 4822/2025, sobre a responsabilidade individualizada de cada órgão dos partidos políticos pela execução de sanções pecuniárias, seja incluído automaticamente na Ordem do Dia.",
  "ficha": "Requer, com base no art. 155 do Regimento Interno da Câmara dos Deputados, a inclusão automática na Ordem do Dia do PL 4822/2025. Esse projeto altera a Lei nº 9.096, de 19 de setembro de 1995, para dispor sobre a responsabilidade individualizada de cada órgão dos partidos políticos pela execução de sanções pecuniárias e vedar descontos de cotas do Fundo Partidário de órgãos distintos. O requerimento é dos líderes e foi apresentado em 30 de setembro de 2025.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2565804",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010098"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010098",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

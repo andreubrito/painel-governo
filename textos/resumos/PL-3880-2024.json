@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3880-2024",
+ "rotulo": "PL 3880/2024",
+ "dica": "Inclui a violência vicária entre as formas de violência doméstica e familiar contra a mulher da Lei Maria da Penha: violência praticada contra filho, dependente, outro parente ou pessoa da rede de apoio da mulher visando atingi-la.",
+ "ficha": "Acrescenta o inciso VI ao art. 7º da Lei nº 11.340 (Lei Maria da Penha), que define a violência vicária como qualquer forma de violência praticada contra filho, dependente ou outro parente ou pessoa da rede de apoio da mulher visando atingi-la. Com isso, ela passa a constar da lista de formas de violência doméstica e familiar contra a mulher desse artigo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2462009",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173288",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484097"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484097",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

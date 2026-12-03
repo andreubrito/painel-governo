@@ -4,15 +4,17 @@
  "dica": "Abre crédito suplementar de R$ 520.535.876,00 ao Orçamento Fiscal, em favor dos Ministérios da Justiça e Segurança Pública, da Cultura, da Integração e do Desenvolvimento Regional e dos Direitos Humanos e da Cidadania e de Operações Oficiais de Crédito.",
  "ficha": "Abre ao Orçamento Fiscal da União (Lei nº 15.346, de 14 de janeiro de 2026) crédito suplementar de R$ 520.535.876,00. Os recursos decorrem da incorporação de superávit financeiro de 2025, de R$ 507.255.616,00, e da anulação de dotações orçamentárias, de R$ 13.280.260,00. Os maiores valores do Anexo I vão ao financiamento de projetos do setor produtivo no âmbito do FDCO, R$ 397.914.620, e do FDNE, R$ 109.340.996.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2638410",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175088",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3159499"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3159499",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

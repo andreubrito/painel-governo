@@ -4,15 +4,17 @@
  "dica": "Estabelece que Municípios e Distrito Federal podem conceder isenção do ISS nos fatos geradores ligados à Copa do Mundo Feminina da FIFA 2027, só a pessoas jurídicas com isenção de tributos federais prevista em lei específica.",
  "ficha": "Estabelece condições para a isenção do Imposto sobre Serviços de Qualquer Natureza (ISS) nos fatos geradores relacionados à organização ou à realização da Copa do Mundo Feminina da FIFA 2027. Os Municípios e o Distrito Federal podem concedê-la exclusivamente às pessoas jurídicas beneficiárias de isenção de tributos federais prevista em lei tributária específica para o evento. O prazo de vigência da isenção deve ser o mesmo previsto para os incentivos fiscais de tributos federais.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2608575",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173694",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3096551"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3096551",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

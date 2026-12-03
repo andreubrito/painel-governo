@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2159-2021",
+ "rotulo": "PL 2159/2021",
+ "dica": "Dispõe sobre o licenciamento ambiental e regulamenta o inciso IV do § 1º do art. 225 da Constituição Federal, além de alterar as Leis nºs 9.605 e 9.985 e revogar dispositivo da Lei nº 7.661.",
+ "ficha": "Dispõe sobre o licenciamento ambiental e regulamenta o inciso IV do § 1º do art. 225 da Constituição Federal. Altera as Leis nºs 9.605, de 12 de fevereiro de 1998, e 9.985, de 18 de julho de 2000, e revoga dispositivo da Lei nº 7.661, de 16 de maio de 1988.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/257161",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/148785",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=225810"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=225810",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

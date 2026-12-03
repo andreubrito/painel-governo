@@ -4,15 +4,17 @@
  "dica": "Submete à ação rescisória a desconstituição da coisa julgada em matéria tributária contrária a decisão do Supremo Tribunal Federal que declara a constitucionalidade de lei tributária, em controle concentrado ou repercussão geral.",
  "ficha": "Altera o Código de Processo Civil e a Lei nº 9.868, de 1999. Acrescenta ao art. 966 do Código a hipótese de contrariar decisão do Supremo Tribunal Federal que declara a constitucionalidade de lei tributária, proferida em controle concentrado de constitucionalidade ou em sede de repercussão geral. Determina que a eficácia dessa decisão em relação a quem tem decisão de mérito transitada em julgado em sentido contrário observe esse novo inciso.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2348972",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174635",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235963"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235963",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

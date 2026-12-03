@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4266-2023",
+ "rotulo": "PL 4266/2023",
+ "dica": "Cria o crime de feminicídio, com reclusão de 20 a 40 anos, quando a mulher é morta por razões da condição do sexo feminino, e prevê pena em dobro para ameaça praticada contra a mulher por essas razões.",
+ "ficha": "Torna o feminicídio crime autônomo, com reclusão de 20 a 40 anos. Há razões da condição do sexo feminino quando o crime envolve violência doméstica e familiar ou menosprezo ou discriminação à condição de mulher, e a pena aumenta de 1/3 até a metade, por exemplo, se o crime ocorre durante a gestação ou em descumprimento de medidas protetivas de urgência. Prevê pena em dobro para a ameaça e em triplo para a contravenção praticadas contra a mulher por essas razões. O condenado por crime contra a mulher por essas razões não pode ter visita íntima ou conjugal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2410466",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159661",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2371377"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2371377",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "SAP-2-2025",
+ "rotulo": "SAP 2/2025",
+ "dica": "Requer que a Câmara dos Deputados delibere sobre a sustação da ação penal contra o deputado Gustavo Gayer Machado de Araújo (PL/GO), aberta pela Primeira Turma do Supremo Tribunal Federal.",
+ "ficha": "O Partido Liberal requer, com base no art. 53 da Constituição Federal, a instauração de proposição para que a Câmara dos Deputados delibere sobre a sustação da ação penal nº 2652, aberta pela Primeira Turma do Supremo Tribunal Federal contra o deputado Gustavo Gayer Machado de Araújo (PL/GO), no âmbito da PET 10.972. O requerimento pede que a Casa aprecie o caso em 45 (quarenta e cinco) dias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2564763",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008081"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008081",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

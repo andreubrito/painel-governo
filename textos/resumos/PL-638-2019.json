@@ -1,0 +1,20 @@
+{
+ "chave": "PL-638-2019",
+ "rotulo": "PL 638/2019",
+ "dica": "Inclui a economia do cuidado, formada pelo trabalho doméstico, no Sistema de Contas Nacionais, e a usa como ferramenta para definir e implementar políticas públicas.",
+ "ficha": "Inclui a economia do cuidado, formada pelo trabalho doméstico, no Sistema de Contas Nacionais. Prevê uma conta específica para o trabalho doméstico não remunerado, com metodologia de coleta de dados definida por uma Comissão que garanta a presença de representantes da sociedade civil que atua na defesa dos direitos das mulheres. O IBGE coordena o cumprimento da lei, e a Pesquisa do Uso do Tempo, depois de aplicada, não poderá ter mais de cinco anos entre uma medição e outra. O Conselho Nacional dos Direitos da Mulher divulga relatórios semestrais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2191678",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169454",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1709696"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1709696",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

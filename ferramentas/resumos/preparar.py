@@ -86,16 +86,18 @@ COMUNS = {"de", "a", "o", "que", "e", "do", "da", "em", "para", "no", "na", "os"
           "ao", "se", "lei", "art"}
 
 
-def teor_confere(txt, tipo, num):
-    """O texto é legível e é desta proposição? PDF com fonte embutida às vezes sai como lixo, e a Câmara
-    já serviu o texto de uma medida provisória no lugar de outra."""
+def teor_confere(txt, tipo, num, ano):
+    """Nota do texto: 0 = ilegível ou de outra proposição; 1 = legível; 2 = legível e com o ano da proposição.
+    PDF com fonte embutida às vezes sai como lixo; a Câmara já serviu o texto de uma MP no lugar de outra e,
+    para projetos apensados, o texto do projeto principal (de outro ano)."""
     toks = re.findall(r"[A-Za-zÀ-ÿ]+", txt[:4000].lower())
     if len(toks) < 40 or sum(t in COMUNS for t in toks) / len(toks) < 0.12:
-        return False
+        return 0
     if tipo == "MPV":  # o texto da MP traz "MEDIDA PROVISÓRIA Nº 1.389" no começo
         n = int(num)
-        return any(re.search(r"(?<![\d.])" + re.escape(x) + r"(?!\d)", txt[:5000]) for x in {str(n), f"{n:,}".replace(",", ".")})
-    return True
+        if not any(re.search(r"(?<![\d.])" + re.escape(x) + r"(?!\d)", txt[:5000]) for x in {str(n), f"{n:,}".replace(",", ".")}):
+            return 0
+    return 2 if re.search(r"(?<!\d)" + ano + r"(?!\d)", txt[:6000]) else 1
 
 
 def recorte_do_teor(txt):
@@ -153,12 +155,15 @@ def preparar(item, saida):
         sen = {"erro": str(e)[:200]}
     cam = cam if cam and "erro" not in cam else None
     sen = sen if sen and "erro" not in sen else None
-    teor, url_teor, descartados = "", None, []
-    for fonte in (cam, sen):
-        if fonte and fonte.get("url_teor") and not teor:
+    teor, url_teor, nota, descartados = "", None, 0, []
+    for fonte in (cam, sen):  # Câmara primeiro; o Senado só se o da Câmara não tiver nota máxima
+        if fonte and fonte.get("url_teor") and nota < 2:
             txt = texto_pdf(fonte["url_teor"])
-            if txt and teor_confere(txt, tipo, num):
-                teor, url_teor = txt, fonte["url_teor"]
+            n = teor_confere(txt, tipo, num, ano) if txt else 0
+            if n > nota:
+                if url_teor:
+                    descartados.append(url_teor)
+                teor, url_teor, nota = txt, fonte["url_teor"], n
             elif txt:
                 descartados.append(fonte["url_teor"])
     ementa = (cam or {}).get("ementa") or (sen or {}).get("ementa") or item.get("ementa") or ""

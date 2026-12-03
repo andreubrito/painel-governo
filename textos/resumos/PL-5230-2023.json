@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5230-2023",
+ "rotulo": "PL 5230/2023",
+ "dica": "Altera a Lei de Diretrizes e Bases da Educação Nacional para definir o currículo do ensino médio: formação geral básica de no mínimo 2.400 horas e percursos de aprofundamento e integração de estudos. Altera também as Leis nºs 14.818, 12.711, 11.096 e 14.640.",
+ "ficha": "Define para o ensino médio uma formação geral básica de no mínimo 2.400 horas, com componentes como língua portuguesa, língua inglesa, língua espanhola, matemática, física, química e biologia, ofertada de forma presencial, salvo exceções previstas em regulamento. Os sistemas de ensino devem garantir que todas as escolas de ensino médio ofereçam, no mínimo, 2 percursos de aprofundamento e integração de estudos com ênfases diferentes até o início do ano letivo de 2025.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2399598",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162808",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2351731"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2351731",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

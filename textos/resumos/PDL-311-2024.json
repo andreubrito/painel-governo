@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-311-2024",
+ "rotulo": "PDL 311/2024",
+ "dica": "Aprova os textos da Convenção entre o Brasil e a Colômbia para a eliminação da dupla tributação em relação aos tributos sobre a renda e a prevenção da evasão e da elisão fiscais, e de seu Protocolo, assinados em Brasília, em 5 de agosto de 2022.",
+ "ficha": "Aprova os textos da Convenção entre a República Federativa do Brasil e a República da Colômbia para a Eliminação da Dupla Tributação em Relação aos Tributos sobre a Renda e a Prevenção da Evasão e da Elisão Fiscais e de seu Protocolo. Ficam sujeitos à aprovação do Congresso Nacional quaisquer atos que possam resultar em denúncia ou revisão da Convenção e do Protocolo, bem como quaisquer ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional. O decreto legislativo entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2442848",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167999",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2441691"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2441691",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

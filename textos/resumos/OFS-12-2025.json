@@ -4,15 +4,16 @@
  "dica": "Submete ao Senado Federal a indicação de Fabio Francisco Esteves para compor o Conselho Nacional de Justiça, na vaga destinada ao Supremo Tribunal Federal.",
  "ficha": "A indicação segue o art. 103-B, incisos IV e V, da Constituição Federal. O Supremo Tribunal Federal indicou Fabio Francisco Esteves, Juiz de Direito do Tribunal de Justiça do Distrito Federal e dos Territórios, em Sessão Administrativa de 16 de setembro de 2025, para o biênio 2026-2028.",
  "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170959",
   "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b61dca16-d373-4115-8a62-9f17d2abeade"
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b61dca16-d373-4115-8a62-9f17d2abeade",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

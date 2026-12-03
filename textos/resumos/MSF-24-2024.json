@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-24-2024",
+ "rotulo": "MSF 24/2024",
+ "dica": "Submete ao Senado o nome de Flávio Soares Damico, Ministro de Primeira Classe da Carreira de Diplomata, para exercer o cargo de Embaixador do Brasil na República do Equador.",
+ "ficha": "Submete ao Senado Federal, com base no art. 52, inciso IV, da Constituição, o nome de Flávio Soares Damico, Ministro de Primeira Classe da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil na República do Equador, por período não superior a 5 anos consecutivos.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164414",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2a3dff08-e7c3-4a93-abac-75de5a434e62"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2a3dff08-e7c3-4a93-abac-75de5a434e62",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

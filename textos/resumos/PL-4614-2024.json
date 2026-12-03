@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4614-2024",
+ "rotulo": "PL 4614/2024",
+ "dica": "Exige documento com cadastro biométrico para conceder, manter e renovar benefícios da seguridade social, fixa em vinte e quatro meses o prazo máximo de atualização do CadÚnico e muda regras do benefício de prestação continuada.",
+ "ficha": "Para programas e benefícios federais de transferência de renda que usam o CadÚnico, fixa prazo máximo de vinte e quatro meses de atualização cadastral; o descumprimento suspende o benefício, desde que comprovada a ciência da notificação, feita com antecedência mínima de noventa dias. Obriga concessionárias de serviços públicos a fornecer informações de suas bases de dados para verificar requisitos dos benefícios da seguridade social. No benefício de prestação continuada, torna obrigatório o registro do código da Classificação Internacional de Doenças (CID) e veda deduções não previstas em lei no cálculo da renda familiar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2473375",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166895",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829575"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829575",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

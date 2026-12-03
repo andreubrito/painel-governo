@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1087-2025",
+ "rotulo": "PL 1087/2025",
+ "dica": "A partir de 2026, zera o imposto sobre a renda devido por quem tem rendimentos tributáveis mensais de até R$ 5.000,00, com redução decrescente até R$ 7.000,00, e cria o imposto sobre a renda das pessoas físicas mínimo (IRPFM) para altas rendas.",
+ "ficha": "Lucros e dividendos pagos por uma mesma pessoa jurídica a uma mesma pessoa física residente no Brasil acima de R$ 50.000,00 em um mês sofrem retenção de 10% do IRPFM sobre o total. No ajuste anual, a redução do imposto zera o devido até R$ 60.000,00 de rendimentos e decresce até R$ 84.000,00. Quem recebe mais de R$ 600.000,00 no ano fica sujeito ao IRPFM, com alíquota de 10% a partir de R$ 1.200.000,00 e crescente de zero a 10% entre esses valores.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2487436",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170775",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868788"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868788",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -4,15 +4,16 @@
  "dica": "Submete ao Senado a indicação de ILAN PRESSER, Juiz Federal do Tribunal Regional Federal da 1ª Região, para compor o Conselho Nacional de Justiça no biênio 2026/2028.",
  "ficha": "Submete à apreciação do Senado Federal a indicação de ILAN PRESSER, Juiz Federal do Tribunal Regional Federal da 1ª Região, para compor o Conselho Nacional de Justiça no biênio 2026/2028. A indicação cita o art. 103-B, inciso VII, da Constituição Federal. O ofício do Superior Tribunal de Justiça informa que o nome foi escolhido pelo Plenário dessa Corte.",
  "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172233",
   "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/fcc84e29-fa40-4cba-b236-37cc6d5494e0"
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/fcc84e29-fa40-4cba-b236-37cc6d5494e0",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

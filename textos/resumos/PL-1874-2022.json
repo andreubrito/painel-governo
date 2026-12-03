@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1874-2022",
+ "rotulo": "PL 1874/2022",
+ "dica": "Institui a Política Nacional de Economia Circular, com conceitos, objetivos e instrumentos, e altera a Lei nº 10.332, a Lei do Pré-Sal e a Lei de Licitações e Contratos Administrativos para adequá-las à nova política.",
+ "ficha": "Institui a Política Nacional de Economia Circular (PNEC), que se aplica às ações do poder público e do setor empresarial industrial, comercial, agropecuário e de serviços. Entre os instrumentos estão o Fórum Nacional de Economia Circular, planos de ação nacional e estaduais, compras públicas, financiamento de pesquisa, direito de reparar, incentivo fiscal, Mecanismo de Transição Justa e educação com foco na circularidade. Altera a Lei nº 10.332, a Lei do Pré-Sal e a Lei de Licitações e Contratos Administrativos para adequá-las à nova política.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2422879",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/153918",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398443"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398443",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

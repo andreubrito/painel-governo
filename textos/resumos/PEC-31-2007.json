@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-31-2007",
+ "rotulo": "PEC 31/2007",
+ "dica": "Altera o Sistema Tributário Nacional e unifica a legislação do ICMS: o imposto terá alíquotas uniformes em todo o território nacional, em número máximo de seis, com limites mínimo de sete por cento e máximo de vinte e cinco por cento, definidos por resolução do Senado Federal.",
+ "ficha": "Prevê um Conselho Tributário Nacional, órgão consultivo composto por representantes do Senado Federal, da Câmara dos Deputados e do Tribunal de Contas da União, além de outros membros convidados da sociedade. Lei complementar sobre o ICMS poderá ser proposta por um terço dos Governadores de Estado e do Distrito Federal ou por mais da metade das Assembléias Legislativas. Lei estadual poderá estabelecer adicional de até cinco pontos percentuais em operações intra-estaduais com combustíveis e mais três mercadorias, bens ou serviços, e redução de até seis pontos percentuais para óleo diesel e outros combustíveis com ele misturados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/347421",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/80629",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=449540"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=449540",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

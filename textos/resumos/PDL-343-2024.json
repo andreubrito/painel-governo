@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-343-2024",
+ "rotulo": "PDL 343/2024",
+ "dica": "Aprova o texto do protocolo, assinado em 23 de maio de 2022, que altera o acordo entre o Brasil e a República Popular da China para evitar a dupla tributação e prevenir a evasão fiscal em matéria de impostos sobre a renda.",
+ "ficha": "Aprova o texto do Protocolo que altera o Acordo entre o Governo da República Federativa do Brasil e o Governo da República Popular da China destinado a Evitar a Dupla Tributação e Prevenir a Evasão Fiscal em Matéria de Impostos sobre a Renda, celebrado em Pequim em 5 de agosto de 1991. O protocolo foi assinado em 23 de maio de 2022. Ficam sujeitos à aprovação do Congresso Nacional atos que possam resultar em denúncia ou revisão do protocolo e ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2456109",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166289",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471630"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471630",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

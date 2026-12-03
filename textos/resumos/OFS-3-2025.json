@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-3-2025",
+ "rotulo": "OFS 3/2025",
+ "dica": "Submete ao Senado a indicação de Silvio Roberto Oliveira de Amorim Junior para compor o Conselho Nacional de Justiça (CNJ), na vaga destinada ao Ministério Público da União.",
+ "ficha": "A indicação é feita com base no art. 103-B, inciso X, da Constituição Federal, para a vaga destinada ao Ministério Público da União no CNJ. O nome foi submetido ao Senado pelo Procurador-Geral da República. Silvio Roberto Oliveira de Amorim Junior é Procurador Regional da República, membro do Ministério Público Federal.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169569",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/28766868-1888-462c-8fe3-c31f2acea513"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/28766868-1888-462c-8fe3-c31f2acea513",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

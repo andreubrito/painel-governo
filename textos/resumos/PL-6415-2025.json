@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6415-2025",
+ "rotulo": "PL 6415/2025",
+ "dica": "Institui a Política Nacional de Assistência Jurídica Obrigatória às Vítimas de Violência (PNAJOV), que organiza a assistência jurídica integral e gratuita a vítimas em situação de vulnerabilidade, prestada por Defensorias, Ministérios Públicos, advogados dativos da OAB e outras entidades.",
+ "ficha": "Nos atos processuais em que a vítima deva ser ouvida, participar diretamente ou tenha seus direitos discutidos, o juiz deverá assegurar a assistência jurídica efetiva; se não for possível de imediato, o ato será diferido por prazo não inferior a quarenta e oito horas, salvo urgência fundamentada pelo juiz. A OAB instituirá o Cadastro de Advogados para Atendimento às Vítimas de Violência, e seus Conselhos Seccionais publicarão anualmente a Tabela Social de Honorários.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2596663",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173310",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067753"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067753",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -4,15 +4,16 @@
  "dica": "Submete ao Senado o nome de JOÃO BATISTA DO NASCIMENTO MAGALHÃES, Ministro de Segunda Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil no Sultanato de Omã.",
  "ficha": "Submete à apreciação do Senado Federal o nome de JOÃO BATISTA DO NASCIMENTO MAGALHÃES, Ministro de Segunda Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil no Sultanato de Omã. A indicação cita o art. 52, inciso IV, da Constituição Federal e o art. 39, combinado com o art. 46, da Lei nº 11.440, de 2006. A exposição de motivos prevê o exercício do cargo por período não superior a 5 (cinco) anos consecutivos e diz que o atual ocupante, ALFREDO CESAR MARTINHO LEONI, será removido.",
  "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173679",
   "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3780ec29-8a06-4e1f-8771-5625ae6a635a"
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3780ec29-8a06-4e1f-8771-5625ae6a635a",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1317-2025",
+ "rotulo": "MPV 1317/2025",
+ "dica": "Cria a Agência Nacional de Proteção de Dados (ANPD), autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, e a Carreira de Regulação e Fiscalização de Proteção de Dados.",
+ "ficha": "Altera a Lei nº 13.709, de 14 de agosto de 2018, para criar a ANPD como autarquia de natureza especial, com autonomia funcional, técnica, decisória, administrativa e financeira e sede no Distrito Federal. Cria a carreira de nível superior de Especialista em Regulação de Proteção de Dados, para regulação, inspeção, fiscalização e controle da proteção dos dados pessoais. Transforma cargos efetivos vagos em duzentos cargos de Especialista em Regulação de Proteção de Dados e em dezoito cargos em comissão e funções de confiança, sem aumento de despesa. Cria também cargos e funções comissionadas executivas para a ANPD.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2562173",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170520",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055040"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055040",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

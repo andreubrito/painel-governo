@@ -1,0 +1,19 @@
+{
+ "chave": "PL-128-2026",
+ "rotulo": "PL 128/2026",
+ "dica": "Destina 2% do produto da arrecadação da loteria de apostas de quota fixa ao Fundo Nacional de Assistência Social (FNAS), dentro dos 10% destinados à seguridade social.",
+ "ficha": "Muda o art. 30 da Lei nº 13.756, de 12 de dezembro de 2018. Do produto da arrecadação da loteria de apostas de quota fixa, em meio físico ou virtual, salvo disposição em lei específica, 10% são destinados à seguridade social, divididos em 8% para a seguridade social e 2% para o FNAS. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600299",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077527"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077527",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2215-2024",
+ "rotulo": "PL 2215/2024",
+ "dica": "Institui o Dia Nacional para a Ação Climática em 27 de abril de cada ano, com ações práticas de prevenção, redução, proteção e resposta a eventos climáticos extremos e desastres naturais, promovidas por instituições de ensino públicas e privadas, da educação infantil ao ensino médio.",
+ "ficha": "Institui o Dia Nacional para a Ação Climática em 27 de abril de cada ano; se a data cair em fim de semana ou feriado nacional, estadual ou municipal, passa ao primeiro dia útil seguinte. As instituições de ensino poderão realizar treinamentos e exercícios como simulação de inundação urbana, evacuação, simulação de deslizamentos de terra, combate a incêndios, primeiros socorros e memorização de números de emergência. As atividades precisam garantir a acessibilidade das pessoas com deficiência.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2438467",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167237",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433223"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433223",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

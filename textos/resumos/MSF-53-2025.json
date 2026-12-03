@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-53-2025",
+ "rotulo": "MSF 53/2025",
+ "dica": "Submete ao Senado a indicação de Guilherme Theo Rodrigues da Rocha Sampaio para o cargo de Diretor-Geral da Agência Nacional de Transportes Terrestres (ANTT), na vaga decorrente do término do mandato de Rafael Vitale Rodrigues.",
+ "ficha": "Submete à apreciação do Senado o nome de Guilherme Theo Rodrigues da Rocha Sampaio para o cargo de Diretor-Geral da Agência Nacional de Transportes Terrestres (ANTT), na vaga decorrente do término do mandato de Rafael Vitale Rodrigues. A indicação se apoia no art. 52, inciso III, alínea f, da Constituição, combinado com o § 1º do art. 53 da Lei nº 10.233, de 5 de junho de 2001.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169909",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/55ae5165-d538-4632-a1a7-02d40c77c831"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/55ae5165-d538-4632-a1a7-02d40c77c831",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

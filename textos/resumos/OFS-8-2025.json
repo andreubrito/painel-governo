@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-8-2025",
+ "rotulo": "OFS 8/2025",
+ "dica": "Submete ao Senado a indicação de José de Lima Ramos Pereira para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público do Trabalho.",
+ "ficha": "A indicação é feita com base no art. 130-A, inciso II, da Constituição Federal, para a vaga destinada ao Ministério Público do Trabalho no CNMP. José de Lima Ramos Pereira é Subprocurador-Geral do Trabalho. Foi candidato único e obteve 536 votos na eleição realizada em 13 de junho de 2025.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169575",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3d7bf483-b455-4af8-a90f-f397c0ff6647"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3d7bf483-b455-4af8-a90f-f397c0ff6647",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

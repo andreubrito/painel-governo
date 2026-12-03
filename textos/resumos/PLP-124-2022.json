@@ -4,15 +4,17 @@
  "dica": "Muda o Código Tributário Nacional: limita as multas por descumprimento de obrigações tributárias a 75%, 100% ou 150% do tributo, conforme o caso, e cria atenuantes que reduzem a penalidade.",
  "ficha": "Muda o Código Tributário Nacional. A multa por descumprir obrigações principais e acessórias não pode passar de 75% do tributo, de 100% em caso de prática dolosa de fraude, sonegação ou conluio e de 150% em caso de reincidência; multas isoladas desvinculadas de valor de crédito ou tributo ficam fora desse teto. A penalidade passa a ser graduada por atenuantes, como bons antecedentes fiscais; para a Fazenda Pública da União, a redução vai de 10% a 50%, conforme o número de atenuantes. Não há redução para o devedor contumaz.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481858",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154736",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847152"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847152",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

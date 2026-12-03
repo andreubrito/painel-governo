@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1732-2022",
+ "rotulo": "PL 1732/2022",
+ "dica": "Permite que o médico residente divida as férias em períodos de, no mínimo, 10 dias, a pedido dele, nos termos do regulamento.",
+ "ficha": "Acrescenta o § 3º ao art. 5º da Lei nº 6.932, de 7 de julho de 1981, sobre a Residência Médica: o repouso anual poderá ser fracionado em períodos de, no mínimo, 10 dias, a pedido do médico residente, nos termos do regulamento. A lei entra em vigor após cento e oitenta dias de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2329891",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166178",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2190373"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2190373",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

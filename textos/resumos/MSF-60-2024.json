@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-60-2024",
+ "rotulo": "MSF 60/2024",
+ "dica": "Submete ao Senado Federal o nome de Gilneu Francisco Astolfi Vivan para exercer o cargo de Diretor do Banco Central do Brasil, com mandato até 31 de dezembro de 2028.",
+ "ficha": "Submete ao Senado Federal, nos termos do art. 52, inciso III, alínea d, da Constituição Federal, combinado com o art. 4º, caput, da Lei Complementar nº 179, de 24 de fevereiro de 2021, o nome de Gilneu Francisco Astolfi Vivan para exercer o cargo de Diretor do Banco Central do Brasil. A vaga decorre do término do mandato de Otávio Ribeiro Damaso em 31 de dezembro de 2024, e o mandato vai até 31 de dezembro de 2028.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166357",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dffd386d-85b2-49d5-b63d-025e93309d5f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dffd386d-85b2-49d5-b63d-025e93309d5f",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

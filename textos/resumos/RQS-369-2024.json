@@ -1,0 +1,19 @@
+{
+ "chave": "RQS-369-2024",
+ "rotulo": "RQS 369/2024",
+ "dica": "Requer que a Emenda nº 23-PLEN, oferecida ao PL 1958/2021, seja votada antes do Substitutivo da CCJ, com base no art. 311, II, do Regimento Interno do Senado Federal.",
+ "ficha": "Requer, nos termos do art. 311, II, do Regimento Interno do Senado Federal, preferência para a Emenda nº 23-PLEN, oferecida ao PL 1958/2021, a fim de que seja votada antes do Substitutivo da CCJ.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163802",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/97da0337-e8f6-4a1d-be24-3d24ddd4329c"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/97da0337-e8f6-4a1d-be24-3d24ddd4329c",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

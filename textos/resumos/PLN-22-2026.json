@@ -4,15 +4,17 @@
  "dica": "Abre crédito suplementar de R$ 34.941.713,00 ao Orçamento de Investimento da União, em favor do Serviço Federal de Processamento de Dados (Serpro), com recursos de geração própria.",
  "ficha": "Abre ao Orçamento de Investimento da União (Lei nº 15.346, de 14 de janeiro de 2026) crédito suplementar de R$ 34.941.713,00, para reforço de dotações, em favor do Serviço Federal de Processamento de Dados. Os recursos decorrem de geração própria de recursos. No Anexo, o valor está no Programa de Gestão e Manutenção das Empresas Estatais Federais, na subfunção Administração Geral, sob o Ministério da Fazenda.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2641294",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175220",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165201"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165201",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

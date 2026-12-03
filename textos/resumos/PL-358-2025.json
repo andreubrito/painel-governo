@@ -1,0 +1,20 @@
+{
+ "chave": "PL-358-2025",
+ "rotulo": "PL 358/2025",
+ "dica": "Transfere simbolicamente a capital do Brasil para Belém, no Pará, entre 11 e 21 de novembro de 2025, durante a 30ª Conferência das Partes da Convenção-Quadro das Nações Unidas sobre Mudança do Clima (COP 30).",
+ "ficha": "Nesse período, os Poderes Executivo, Legislativo e Judiciário poderão se instalar em Belém para conduzir suas atividades institucionais e governamentais. Os atos e despachos do Presidente da República e dos Ministros de Estado assinados de 11 a 21 de novembro serão datados em Belém/PA. O Poder Executivo regulamentará a lei, definindo as medidas administrativas, operacionais e logísticas necessárias à transferência temporária da sede do Governo Federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2483447",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170658",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2853226"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2853226",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

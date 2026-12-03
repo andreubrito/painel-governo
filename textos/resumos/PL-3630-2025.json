@@ -4,15 +4,17 @@
  "dica": "Acrescenta o § 8º ao art. 7º da Lei Geral de Proteção de Dados para permitir a divulgação de imagens e áudios de crime flagrado dentro de estabelecimento comercial, sob condições.",
  "ficha": "A vedação ao tratamento e à divulgação de dados pessoais não se aplica quando a captação ocorreu em flagrante de crime cometido dentro de estabelecimento comercial, desde que a divulgação tenha por finalidade identificar o infrator, alertar a população ou colaborar com autoridades públicas, não exponha terceiros não envolvidos no crime e respeite, quando possível, os princípios da necessidade e proporcionalidade.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2538782",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173350",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2962459"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2962459",
- "fonte_lida_em": null,
+ "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

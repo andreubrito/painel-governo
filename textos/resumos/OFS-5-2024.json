@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-5-2024",
+ "rotulo": "OFS 5/2024",
+ "dica": "Submete ao Senado Federal a indicação do Ministro do Superior Tribunal de Justiça Mauro Luiz Campbell Marques para compor o Conselho Nacional de Justiça (CNJ) no cargo de Corregedor Nacional de Justiça, no biênio 2024/2026.",
+ "ficha": "Pede a apreciação do Senado, nos termos do art. 103-B, inciso II e § 2º, da Constituição Federal, da indicação de Mauro Luiz Campbell Marques, Ministro do Superior Tribunal de Justiça, para compor o Conselho Nacional de Justiça (CNJ) no cargo de Corregedor Nacional de Justiça, no biênio 2024/2026.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163856",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2ba72024-4266-428b-94b1-3b2d718d5907"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2ba72024-4266-428b-94b1-3b2d718d5907",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

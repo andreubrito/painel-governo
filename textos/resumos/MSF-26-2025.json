@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-26-2025",
+ "rotulo": "MSF 26/2025",
+ "dica": "Submete ao Senado Federal o nome de Maria Luisa Escorel de Moraes, Ministra de Primeira Classe do Quadro Especial da Carreira de Diplomata, para ser Embaixadora do Brasil na Confederação Suíça e, cumulativamente, no Principado de Liechtenstein.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Maria Luisa Escorel de Moraes, Ministra de Primeira Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixadora do Brasil na Confederação Suíça e, cumulativamente, no Principado de Liechtenstein. A atual ocupante do cargo, Cláudia Fonseca Buzzi, será removida no contexto da renovação periódica das chefias das Missões Diplomáticas brasileiras.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168988",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c30c70e2-14b7-4b81-b944-281836f5ebf6"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c30c70e2-14b7-4b81-b944-281836f5ebf6",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
