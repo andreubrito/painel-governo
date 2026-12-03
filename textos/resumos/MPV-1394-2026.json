@@ -1,20 +1,20 @@
 {
  "chave": "MPV-1394-2026",
  "rotulo": "MPV 1394/2026",
- "dica": "Proíbe, em todo o território nacional, explorar, oferecer, intermediar e fazer publicidade de loterias de apostas de quota fixa (as bets), e cria um comitê para fiscalizar a exploração e a publicidade ilegais.",
- "ficha": "Proíbe a exploração, a oferta, a intermediação e a publicidade de loterias de apostas de quota fixa no território nacional. Institui o Comitê Interinstitucional de Fiscalização da Exploração e da Publicidade Ilegal de Apostas de Quota Fixa e muda a Lei nº 14.790, de 29 de dezembro de 2023. Quem opera, intermedia ou anuncia essas apostas fica proibido de fazê-lo.",
+ "dica": "Proíbe, no território nacional, explorar, oferecer, intermediar e fazer publicidade de loterias de aposta de quota fixa, em meio físico ou virtual, e extingue, trinta dias após a publicação, as concessões, permissões e autorizações para explorá-las.",
+ "ficha": "Proíbe a exploração, a oferta, a intermediação e a publicidade de loterias de aposta de quota fixa no território nacional, inclusive por agente sediado no exterior; a proibição não alcança as demais modalidades lotéricas autorizadas por lei. As concessões, permissões e autorizações para explorá-las são extintas ao término de trinta dias da publicação, e os agentes operadores de apostas devem tirar do ar seus sítios e aplicações dez dias após a publicação. Institui o Comitê Interinstitucional de Fiscalização da Exploração e da Publicidade Ilegal de Apostas de Quota Fixa e altera a Lei nº 14.790, de 29 de dezembro de 2023.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2647155",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175871",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182104"
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e912934b-9466-4f8a-b2e9-c56d113ed08c"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182104",
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e912934b-9466-4f8a-b2e9-c56d113ed08c",
  "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "aprovado",
+  "segunda_leitura": "pendente",
   "leitura_humana": "pendente"
  }
 }

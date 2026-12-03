@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6887-2025",
+ "rotulo": "PL 6887/2025",
+ "dica": "Obriga veículos de comunicação de massa que recebam recursos públicos, a qualquer título, a divulgar informações claras, acessíveis e atualizadas sobre esses recebimentos, sob pena de advertência e multa de R$ 5.000,00 a R$ 500.000,00.",
+ "ficha": "Obriga veículos de comunicação de massa que recebam recursos públicos a divulgar, em seção chamada Transparência de Recursos Públicos, o órgão repassador, o valor global recebido no exercício em curso e no anterior e o tipo de contrato, convênio ou ajuste, com atualização trimestral. Quem não tiver sítio eletrônico divulga em edições impressas ou em chamadas periódicas. O descumprimento sujeita o veículo a advertência e multa de R$ 5.000,00 a R$ 500.000,00, e a autoridade pode determinar divulgação corretiva.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599490",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072406"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072406",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

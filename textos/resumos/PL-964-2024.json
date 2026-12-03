@@ -1,0 +1,19 @@
+{
+ "chave": "PL-964-2024",
+ "rotulo": "PL 964/2024",
+ "dica": "Especifica os cargos técnico-administrativos em educação da Universidade Federal do Agreste de Pernambuco, com o nome e a quantidade de cada um, num total de 893.",
+ "ficha": "Troca o Anexo IV da Lei nº 13.651, de 11 de abril de 2018, por uma lista dos cargos técnico-administrativos em educação da universidade, com o nome de cada cargo e a quantidade. Os cargos de nível de classificação D somam 628 e os de nível E, 265, num total de 893. Os maiores quantitativos são de Assistente em Administração, 477, e Técnico de Laboratório/área, 85.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2423455",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2400052"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2400052",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

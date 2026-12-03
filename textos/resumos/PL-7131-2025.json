@@ -1,0 +1,19 @@
+{
+ "chave": "PL-7131-2025",
+ "rotulo": "PL 7131/2025",
+ "dica": "Cria o Fundo de Conectividade Escolar dentro do Fundo de Universalização dos Serviços de Telecomunicações, para promover a conectividade digital e a inclusão tecnológica das escolas públicas da educação básica.",
+ "ficha": "Cria o Fundo de Conectividade Escolar como eixo específico do Fundo de Universalização dos Serviços de Telecomunicações. Os recursos serão aplicados para garantir conectividade de alta velocidade em escolas públicas urbanas e rurais e financiar equipamentos tecnológicos de uso pedagógico. Podem pagar banda larga fixa ou móvel, redes internas de dados e soluções de conectividade para escolas em áreas remotas. A gestão cabe ao Poder Executivo federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599740",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072671"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072671",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

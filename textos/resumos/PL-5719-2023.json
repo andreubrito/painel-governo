@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5719-2023",
+ "rotulo": "PL 5719/2023",
+ "dica": "Autoriza o BNDES a criar subsidiárias integrais ou controladas e define as finalidades do crédito à exportação de bens e serviços, com regras para o financiamento à exportação de serviços.",
+ "ficha": "O crédito à exportação do BNDES financia as atividades produtivas das empresas exportadoras e a venda de seus bens e serviços no exterior. Nos financiamentos à exportação de serviços, é proibido conceder novas operações a pessoas jurídicas de direito público externo inadimplentes com o Brasil, salvo renegociação formalizada da dívida. O BNDES deve manter informações dessa carteira em sítio público e enviar relatório anual à Comissão de Assuntos Econômicos do Senado Federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2406845",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364926"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364926",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

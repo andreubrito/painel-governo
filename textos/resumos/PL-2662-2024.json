@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2662-2024",
+ "rotulo": "PL 2662/2024",
+ "dica": "Cria regras para o contrato em que se cede a posse, total ou parcial, de imóvel rural para instalar torres de energia eólica e painéis solares: prazo de no máximo 30 anos, sem renovação automática.",
+ "ficha": "Cria regras para o contrato de cessão da posse, total ou parcial, de imóvel rural para instalar equipamentos de geração e transmissão de energia renovável, como torres eólicas e painéis solares. O prazo é determinado, de no máximo 30 anos, renovável só por novo acordo expresso. O preço pode ser um percentual do lucro, com remuneração mínima paga mesmo sem eficiência do projeto ou licenças. Em pequenas ou médias propriedades, assentamentos e terras de comunidades originárias ou quilombolas, o contrato exige também audiência pública e remuneração mínima por hectare.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2444720",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2444923"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2444923",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

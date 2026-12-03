@@ -1,0 +1,19 @@
+{
+ "chave": "PL-113-2026",
+ "rotulo": "PL 113/2026",
+ "dica": "Obriga todas as unidades de atenção primária à saúde a oferecer, no SUS, procedimentos de habilitação e reabilitação a pessoas com transtornos do neurodesenvolvimento, com atividades de, no mínimo, cinco áreas listadas, como fonoaudiologia e psicologia.",
+ "ficha": "Todas as unidades de atenção primária à saúde deverão oferecer procedimentos de habilitação e reabilitação a pessoas com transtornos do neurodesenvolvimento, com atividades de, no mínimo, terapia ocupacional, fonoaudiologia, psicologia, educação física e fisioterapia. Os pacientes poderão ser encaminhados a serviços de referência quando a demanda não justificar economicamente a oferta no local ou quando a complexidade exceder a capacidade técnica da unidade. Poderão ser usados recursos de telessaúde, e as sessões poderão ser individuais ou em grupo. A lei entraria em vigor cento e oitenta dias após a publicação oficial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600256",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077451"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077451",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

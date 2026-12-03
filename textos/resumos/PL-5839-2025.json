@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5839-2025",
+ "rotulo": "PL 5839/2025",
+ "dica": "Muda o art. 27 do Código de Águas: quando obra do Poder Público por utilidade pública mudar o curso das águas, o ente público só adquire o álveo abandonado após indenizar o dono do terreno do novo leito e comprovar os custos da obra.",
+ "ficha": "Quando a mudança do curso das águas decorrer de obra ou intervenção do Poder Público por utilidade pública, o ente público poderá adquirir o álveo abandonado como compensação pelos custos totais, desde que pague a prévia e justa indenização ao dono do terreno do novo leito e comprove os custos diretos da obra. O valor do álveo transferido não pode exceder a soma dos custos comprovados da obra e da indenização paga. O proprietário ribeirinho lindeiro pode manter o álveo se indenizá-lo pelo valor de mercado, dentro desse mesmo limite. Se o ente público não exercer a aquisição ou não cumprir as condições em 5 anos, o álveo pertencerá aos proprietários ribeirinhos das duas margens.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2584788",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3045947"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3045947",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

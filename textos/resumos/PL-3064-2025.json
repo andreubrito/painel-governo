@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3064-2025",
+ "rotulo": "PL 3064/2025",
+ "dica": "Institui, no Ministério das Relações Exteriores, o Cadastro Nacional de Viagens de Risco, de caráter declaratório, para brasileiros que viajem ao exterior para esportes ou atividades de risco elevado, e autoriza um aplicativo com botão de emergência.",
+ "ficha": "Os brasileiros que forem praticar no exterior atividades de risco elevado, como alpinismo e mergulho autônomo em mar aberto, poderão se cadastrar com pelo menos 5 dias úteis de antecedência, informando atividade, itinerário, datas e contato de emergência. O Ministério das Relações Exteriores poderá desenvolver aplicativo oficial com botão de emergência, que notifica o posto consular e envia a última localização conhecida. Em caso de falecimento ou hospitalização grave no exterior, com incapacidade financeira comprovada da família, o ministério fica autorizado a prestar apoio para repatriação e a avaliar auxílio financeiro emergencial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2528424",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2941811"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2941811",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

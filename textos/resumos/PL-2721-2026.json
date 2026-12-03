@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2721-2026",
+ "rotulo": "PL 2721/2026",
+ "dica": "Acrescenta à lei do imposto de renda que verbas de natureza indenizatória recebidas por profissionais do magistério da educação básica e superior, no setor público ou privado, não são rendimento tributável.",
+ "ficha": "Acrescenta à Lei nº 7.713, de 22 de dezembro de 1988, que não são rendimento tributável as verbas de natureza indenizatória recebidas por profissionais do magistério da educação básica e superior, no setor público ou privado. A parcela só conta como indenizatória se cumprir, ao mesmo tempo, quatro condições, entre elas não remunerar o desempenho ordinário das atribuições e ter finalidade compensatória ligada a condições especiais, excepcionais ou mais gravosas de exercício da atividade docente. O texto lista parcelas, como gratificação de difícil acesso e de difícil provimento. Parcelas de retribuição ordinária do cargo ficam de fora, ainda que chamadas de indenizatórias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2629230",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3139709"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3139709",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2366-2026",
+ "rotulo": "PL 2366/2026",
+ "dica": "Define procedimentos de investigação digital entre órgãos públicos e plataformas digitais: as plataformas devem manter os registros cuja guarda a lei exige e ter canais para receber comunicações de emergência de órgãos de persecução criminal.",
+ "ficha": "Define procedimentos de investigação digital entre órgãos públicos e plataformas digitais. As plataformas devem manter os registros cuja guarda a lei exige e estabelecer canais para receber comunicações de emergência. Em caráter excepcional, podem fornecer dados voluntariamente às autoridades quando identificarem, cumulativamente, indícios concretos de grave risco à vida ou à integridade física, abuso sexual de crianças e adolescentes, maus-tratos contra animais e indícios de autoria. O fornecimento sem ordem judicial deve passar por validação judicial em até 48 horas, salvo medidas exclusivamente de salvaguarda da vida.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2624348",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3128549"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3128549",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

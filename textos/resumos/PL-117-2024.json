@@ -1,0 +1,20 @@
+{
+ "chave": "PL-117-2024",
+ "rotulo": "PL 117/2024",
+ "dica": "Inclui no Calendário Turístico Nacional a Romaria de Nossa Senhora Aparecida, no município de Nossa Senhora Aparecida, em Sergipe.",
+ "ficha": "Inclui no Calendário Turístico Nacional a Romaria de Nossa Senhora Aparecida, no município de Nossa Senhora Aparecida, Estado de Sergipe. O texto determina que o evento se realizará anualmente no dia 12 de outubro.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2417142",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172598",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384655"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384655",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

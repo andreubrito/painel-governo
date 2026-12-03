@@ -1,0 +1,18 @@
+{
+ "chave": "REQ-3690-2026",
+ "rotulo": "REQ 3690/2026",
+ "dica": "Pede, com base no art. 155 do Regimento Interno da Câmara dos Deputados, regime de urgência para o Projeto de Lei nº 896/2023, que trata de crimes praticados em razão de misoginia.",
+ "ficha": "Requerimento de regime de urgência, com base no art. 155 do Regimento Interno da Câmara dos Deputados, para apreciar o Projeto de Lei nº 896/2023. Esse projeto altera a Lei nº 7.716, de 5 de janeiro de 1989, e o Código Penal para dispor sobre crimes praticados em razão de misoginia. O título do requerimento cita o Projeto de Lei nº 4.309/2021, mas o pedido e a ementa citam o nº 896/2023.",
+ "fontes": [
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3155181"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3155181",
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

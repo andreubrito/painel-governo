@@ -1,0 +1,19 @@
+{
+ "chave": "PL-7100-2025",
+ "rotulo": "PL 7100/2025",
+ "dica": "Cria o Programa Leitura de Fronteira, para garantir acesso ao livro, à leitura e à mediação cultural em territórios de difícil acesso, preferencialmente por ações itinerantes, como barcos-leitura, ônibus-leitura e unidades móveis de leitura.",
+ "ficha": "Cria o Programa Leitura de Fronteira, para garantir acesso ao livro, à leitura e à mediação cultural em territórios de difícil acesso. Tem prioridade de implementação em regiões de fronteira, especialmente na Região Norte, comunidades ribeirinhas e fluviais, áreas rurais isoladas, periferias urbanas distantes e territórios com baixa oferta de bibliotecas públicas. Igrejas, associações comunitárias, feiras, postos de saúde e escolas podem funcionar, de forma voluntária, como Pontos Comunitários de Leitura. O programa poderá ser financiado por dotações da União, fundos culturais e parcerias com estados e municípios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599709",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072636"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072636",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2918-2025",
+ "rotulo": "PL 2918/2025",
+ "dica": "Acrescenta ao Código de Processo Civil o procedimento para o juízo homologar acordo extrajudicial de qualquer natureza ou valor, com decisão que vale como título executivo judicial. Prevê aplicação, no que couber, à Administração Pública.",
+ "ficha": "Acordo extrajudicial, de qualquer natureza ou valor, poderá ser homologado no juízo competente, independentemente de termo, e a decisão homologatória vale como título executivo judicial. O processo começa por provocação de qualquer dos convenentes ou por petição conjunta, e o convenente que não pediu a homologação é citado para se manifestar em 15 dias. O juiz analisa os pressupostos de existência e os requisitos de validade e eficácia do acordo, sendo vedada a homologação parcial, e a decisão é recorrível. Depois do trânsito em julgado, a decisão só pode ser desconstituída por ação rescisória.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2526398",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2937261"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2937261",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

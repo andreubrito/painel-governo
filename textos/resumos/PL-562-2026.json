@@ -1,0 +1,19 @@
+{
+ "chave": "PL-562-2026",
+ "rotulo": "PL 562/2026",
+ "dica": "Exclui da herança quem for condenado, por sentença definitiva, por crime doloso contra a vida ou crime hediondo contra o autor da herança, seus ascendentes, descendentes ou cônjuge, e estende a exclusão à sucessão dos parentes da vítima até o quarto grau.",
+ "ficha": "Muda o Código Civil e o Código de Processo Civil. Fica excluído da herança quem for condenado, por sentença transitada em julgado, por crime doloso contra a vida ou crime hediondo contra o autor da herança, seus ascendentes, descendentes ou cônjuge. A exclusão se estende à sucessão de todos os parentes da vítima, em linha reta ou colateral, até o quarto grau, e o excluído não pode ser inventariante em processos de bens de parentes da vítima. No Código de Processo Civil, veda-se a nomeação de condenado por crime hediondo ou contra o patrimônio como inventariante.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2603077",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3083729"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3083729",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "chave": "OFS-10-2025",
+ "rotulo": "OFS 10/2025",
+ "dica": "Submete ao Senado Federal a indicação de Gustavo Afonso Sabóia Vieira para compor o Conselho Nacional do Ministério Público, na vaga destinada ao Senado Federal.",
+ "ficha": "A indicação é submetida com base no inciso XIII do art. 103-B da Constituição Federal. Subscrevem o documento o Presidente do Senado Federal, os líderes e outros senadores e senadoras, nos termos do § 1º do art. 6º da Resolução do Senado Federal nº 7, de 2005.",
+ "fontes": [
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/acd7a8b7-f195-4214-83d9-924bc988394d"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/acd7a8b7-f195-4214-83d9-924bc988394d",
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

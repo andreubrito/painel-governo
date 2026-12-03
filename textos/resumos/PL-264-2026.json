@@ -1,0 +1,19 @@
+{
+ "chave": "PL-264-2026",
+ "rotulo": "PL 264/2026",
+ "dica": "Obriga a concessionária de rodovia a liberar imediatamente o veículo, sem pagamento adicional no local, em caso de falha comprovada de leitura da tag eletrônica de usuário regularmente cadastrado e com vínculo contratual ativo com a administradora do meio de pagamento.",
+ "ficha": "A liberação ocorre após a verificação da regularidade do veículo e do usuário, inclusive pela placa, e não vale para ausência de saldo, crédito ou autorização válida. Se o usuário tiver de pagar a tarifa por falha operacional imputável à concessionária, ela deverá assegurar, alternativamente, a restituição automática em dobro em até 48 horas ou crédito equivalente ao dobro do valor pago para passagens futuras. A agência reguladora regulamenta a lei, que entra em vigor 180 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600782",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078404"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078404",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

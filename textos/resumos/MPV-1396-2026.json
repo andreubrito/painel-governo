@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1396-2026",
+ "rotulo": "MPV 1396/2026",
+ "dica": "Obriga as prestadoras de telecomunicações a autenticar chamadas e a bloquear as não autenticadas e o uso abusivo da origem de chamadas, e institui base de dados centralizada de recursos de numeração, sob supervisão da Anatel.",
+ "ficha": "As prestadoras devem autenticar as chamadas, bloquear as não autenticadas (salvo hipóteses definidas pela Anatel) e bloquear por quinze dias a origem de chamadas de quem faz uso abusivo. Chamadas autenticadas de pessoa jurídica devem ser identificadas ao destinatário com o nome empresarial e o logotipo, se houver. Órgãos públicos e prestadores de serviços de saúde, de segurança pública e de defesa civil, no exercício de suas atividades, não configuram uso abusivo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2647407",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175932",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/39956e35-c81b-47c8-9e95-7b8582024d87"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/39956e35-c81b-47c8-9e95-7b8582024d87",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

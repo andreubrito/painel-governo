@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6858-2025",
+ "rotulo": "PL 6858/2025",
+ "dica": "Obriga plataformas digitais a remover em até 24 horas conteúdo de discurso de ódio ou discriminação contra crianças e adolescentes e a banir perfis reincidentes, com multa de R$ 50.000,00 a R$ 50.000.000,00 por descumprimento.",
+ "ficha": "Obriga plataformas digitais a remover conteúdos de discurso de ódio ou discriminação contra crianças e adolescentes em até 24 horas da denúncia ou da identificação pela própria plataforma, e em até 6 horas quando o conteúdo for manifestamente ilícito. Exige sistema de denúncia (com denúncia anônima), relatório de transparência semestral e canal direto com conselhos tutelares, Ministério Público, Judiciário e autoridades de proteção, com resposta emergencial em até 2 horas. O descumprimento sujeita a plataforma a multa de R$ 50.000,00 a R$ 50.000.000,00, suspensão temporária dos serviços e outras sanções. Cria crime com reclusão de 2 a 5 anos e multa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599461",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072376"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072376",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

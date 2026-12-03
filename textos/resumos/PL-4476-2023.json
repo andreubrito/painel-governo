@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4476-2023",
+ "rotulo": "PL 4476/2023",
+ "dica": "Define moeda social como o instrumento de pagamento que circula dentro da área de atuação do banco comunitário emissor e determina que seja emitida e transacionada exclusivamente na forma digital, em livro de registros descentralizado, imutável e público.",
+ "ficha": "Define moeda social como o instrumento de pagamento que circula dentro da área de atuação do banco comunitário emissor. Exige que seja integralmente lastreada e permanentemente indexada à moeda corrente nacional, com emissão autorizada e regulamentada por órgão ou entidade responsável pela política monetária nacional. Quem emitiu moeda social antes da lei terá prazo de dois anos para se adequar; depois disso, será vedada a circulação de moeda social que não atenda à lei. Autoriza entidades jurídicas que cumpram os requisitos da lei a operar como bancos comunitários.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2387875",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328450"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328450",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

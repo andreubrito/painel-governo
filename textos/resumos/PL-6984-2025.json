@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6984-2025",
+ "rotulo": "PL 6984/2025",
+ "dica": "Muda o Marco Civil da Internet para obrigar provedores de aplicações a remover, após notificação de qualquer pessoa, material que incite a discriminação de pessoas com deficiência ou as exponha de forma humilhante ou vexatória.",
+ "ficha": "Acrescenta o art. 21-A ao Marco Civil da Internet: o provedor que disponibiliza conteúdo de terceiros deve remover, após notificação de qualquer pessoa, imagem, vídeo ou outro material que incite a discriminação de pessoas com deficiência, as ridicularize ou as exponha de forma humilhante ou vexatória, inclusive se gerado por inteligência artificial. Se não agir de forma diligente, o provedor responde subsidiariamente por danos morais e materiais. A notificação deve identificar o material, sob pena de nulidade. Fica vedada a monetização e o impulsionamento desses conteúdos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599588",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072508"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072508",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

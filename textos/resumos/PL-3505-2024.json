@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3505-2024",
+ "rotulo": "PL 3505/2024",
+ "dica": "Obriga as empresas de aplicativos de transporte individual de passageiros e de entrega de bens a oferecer atendimento presencial humano aos seus parceiros, em todas as localidades onde atuem, num raio de 40 quilômetros.",
+ "ficha": "Obriga as empresas de aplicativos de transporte individual de passageiros e de entrega de bens a oferecer atendimento presencial humano aos parceiros, num raio de 40 quilômetros. O atendimento deve ocorrer em local físico, de fácil acesso, com horários adequados à jornada dos parceiros e com profissionais capacitados para informar, solucionar problemas e registrar reclamações. As empresas devem divulgar endereços e horários pelo aplicativo e em seus materiais. O descumprimento sujeita a multa diária, suspensão temporária do aplicativo ou cassação da autorização para funcionamento do aplicativo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2457452",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2474779"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2474779",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

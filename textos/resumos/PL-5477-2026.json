@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5477-2026",
+ "rotulo": "PL 5477/2026",
+ "dica": "Cria crimes, com pena de reclusão e multa, ligados às loterias de aposta de quota fixa, como explorá-las, divulgá-las e usar dados pessoais para captar apostadores. Não é crime se houver autorização válida do Ministério da Fazenda.",
+ "ficha": "Explorar ou operar essas loterias, ainda que autorizado por autoridade estrangeira, tem pena de reclusão, de quatro a seis anos, e multa. Divulgar, captar apostadores e usar dados pessoais para isso têm pena de reclusão, de dois a quatro anos, e multa. Não é crime a conduta em loteria explorada com autorização do Ministério da Fazenda válida à época do fato, nem a divulgação de conteúdo jornalístico, informativo, educativo, acadêmico, científico ou crítico.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2647160",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182117"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182117",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

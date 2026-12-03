@@ -1,0 +1,18 @@
+{
+ "chave": "PL-1944-2026",
+ "rotulo": "PL 1944/2026",
+ "dica": "Muda a Lei de Execução Penal e restabelece a redação dada pela Lei nº 15.358, de 24 de março de 2026: fixa de 70% a 85% da pena a cumprir, conforme o caso, para a progressão de regime prisional.",
+ "ficha": "Muda o art. 112 da Lei nº 7.210, de 11 de julho de 1984 (Lei de Execução Penal), para restabelecer a redação dada pela Lei nº 15.358, de 24 de março de 2026. Exige cumprir ao menos 70% da pena (primário, crime hediondo ou equiparado); 75% (primário, hediondo com resultado morte; comando de organização criminosa ultraviolenta; milícia privada; feminicídio de primário); 80% (reincidente em hediondo); 85% (reincidente com resultado morte). Veda o livramento condicional nos casos de resultado morte, de comando de organização criminosa e de feminicídio. Revoga o inciso VI-A.",
+ "fontes": [
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117308"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117308",
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

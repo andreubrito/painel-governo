@@ -1,0 +1,18 @@
+{
+ "chave": "PLP-114-2026",
+ "rotulo": "PLP 114/2026",
+ "dica": "Em 2026, permite compensar com aumento extraordinário de receita da União as renúncias de receita de atos do Poder Executivo federal que tenham como objetivo mitigar os impactos do choque no mercado internacional de energia decorrente do conflito no Oriente Médio.",
+ "ficha": "Considera atendido o art. 14 da Lei Complementar nº 101 quando essas renúncias forem compensadas por aumento extraordinário de receita da União. As renúncias se referem à redução de alíquotas de tributos federais na importação e na comercialização de óleo diesel de uso rodoviário, biodiesel, gasolina e suas correntes e etanol. Aumento extraordinário é a receita primária não estimada na lei orçamentária anual de 2026 e não comprometida com renúncias já adotadas. Os atos devem trazer demonstrativo do impacto e da compensação.",
+ "fontes": [
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117630"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117630",
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

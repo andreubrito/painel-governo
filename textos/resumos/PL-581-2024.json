@@ -1,0 +1,19 @@
+{
+ "chave": "PL-581-2024",
+ "rotulo": "PL 581/2024",
+ "dica": "Reserva vagas para pessoas com deficiência dentro das vagas de ampla concorrência das instituições federais de ensino superior e de ensino técnico de nível médio, em proporção no mínimo igual à da população da unidade da Federação onde fica a instituição.",
+ "ficha": "Altera a Lei nº 12.711, de 29 de agosto de 2012, para reservar vagas a pessoas com deficiência no total de vagas de ampla concorrência das instituições federais de ensino superior e de ensino técnico de nível médio. A proporção deve ser no mínimo igual à de pessoas com deficiência na população da unidade da Federação onde fica a instituição, segundo o último censo do IBGE. As vagas reservadas não preenchidas são destinadas aos demais candidatos classificados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2419441",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391791"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391791",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

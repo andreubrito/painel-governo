@@ -1,14 +1,14 @@
 {
  "chave": "MPV-1388-2026",
  "rotulo": "MPV 1388/2026",
- "dica": "Acrescenta R$ 3.152.000.000,00 ao orçamento do Ministério de Minas e Energia, como despesa urgente, para a subvenção econômica à produção e à importação de gasolina e diesel.",
- "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 3.152.000.000,00 em favor do Ministério de Minas e Energia. O dinheiro serve à subvenção econômica à produção e à importação de gasolina e diesel. Beneficia produtores e importadores desses combustíveis.",
+ "dica": "Acrescenta R$ 3.152.000.000,00 ao orçamento do Ministério de Minas e Energia, como despesa urgente, para duas subvenções econômicas: à produção e à importação de combustíveis derivados de petróleo e de óleo diesel de uso rodoviário.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 3.152.000.000,00 em favor do Ministério de Minas e Energia. O anexo divide o valor em duas ações da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP): R$ 600.000.000,00 para a subvenção econômica à produção e à importação de combustíveis derivados de petróleo e R$ 2.552.000.000,00 para a de óleo diesel de uso rodoviário.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2644524",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175564",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3174806"
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9db52fd6-b167-4263-bd68-27c369f73d34"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3174806",
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9db52fd6-b167-4263-bd68-27c369f73d34",
  "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",

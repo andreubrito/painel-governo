@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1401-2026",
+ "rotulo": "MPV 1401/2026",
+ "dica": "Permite prorrogar contratos temporários de pessoal para calamidade pública, emergência em saúde pública e emergência ambiental, pelo prazo necessário a superar a situação, desde que não passe de dois anos.",
+ "ficha": "Muda a lei de contratação temporária para permitir a prorrogação desses contratos, sem passar de dois anos. Vale também para os contratos de combate a emergências ambientais já em vigor na data da medida, contando o período já transcorrido. A prorrogação depende de disponibilidade orçamentária e financeira.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2660822",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176648",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207520"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207520",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

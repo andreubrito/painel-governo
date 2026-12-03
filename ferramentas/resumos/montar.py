@@ -15,6 +15,7 @@ import glob
 import html
 import json
 import os
+import re
 
 from ferramentas.resumos.conferir import FONTES, conferir_texto, numeros_da_fonte
 
@@ -53,15 +54,24 @@ def carregar():
     return indice, rasc, segunda
 
 
+def meta_da_fonte(fonte):
+    """Quando o índice da rodada ainda não foi gravado, lê o essencial do próprio arquivo da fonte."""
+    rot = re.search(r"^PROPOSIÇÃO: (.+)$", fonte, re.M)
+    em = re.search(r"^EMENTA OFICIAL: (.+)$", fonte, re.M)
+    teor = re.search(r"^INTEIRO TEOR .*?, de (https?://\S+):$", fonte, re.M)
+    return {"rotulo": rot.group(1) if rot else None, "ementa": em.group(1) if em else None,
+            "url_teor": teor.group(1) if teor else None, "fontes": [teor.group(1)] if teor else []}
+
+
 def montar():
     indice, rasc, segunda = carregar()
     os.makedirs(SAIDA, exist_ok=True)
     hoje = dt.date.today().isoformat()
     relatorio = []
     for chave, r in rasc.items():
-        meta = indice.get(chave, {})
         fp = os.path.join(FONTES, f"{chave}.txt")
         fonte = open(fp, encoding="utf-8").read() if os.path.exists(fp) else ""
+        meta = indice.get(chave) or meta_da_fonte(fonte)
         dig, val = numeros_da_fonte(fonte)
         erros = [] if fonte else ["fonte ausente"]
         for campo in ("dica", "ficha"):
@@ -149,7 +159,7 @@ def pagina(relatorio, cont, caminho):
         return "".join(s)
 
     for g, nome in GRUPOS.items():
-        itens = [i for i in bons if i["prioridade"] == g]
+        itens = [i for i in bons if (i["prioridade"] if i["prioridade"] in GRUPOS else 5) == g]
         if itens:
             partes.append(f"<h2>{nome} ({len(itens)})</h2>")
             partes += [bloco(i) for i in itens]

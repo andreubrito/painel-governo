@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3048-2025",
+ "rotulo": "PL 3048/2025",
+ "dica": "Obriga estados, Distrito Federal e municípios a implantar e manter Centros de Referência de Atendimento à Mulher, com equipe técnica multidisciplinar para acolher, orientar e encaminhar mulheres em situação de violência doméstica e familiar.",
+ "ficha": "Acrescenta artigos à Lei Maria da Penha para obrigar estados, Distrito Federal e municípios a implantar e manter Centros de Referência de Atendimento à Mulher. Municípios com população superior a 50 mil habitantes devem implantar ao menos um em até 2 anos, observada a disponibilidade orçamentária e financeira. A União prestará assistência técnica e poderá prestar apoio financeiro. Os entes federativos apresentam relatório anual de funcionamento, enviado ao órgão coordenador da política nacional e ao Ministério Público competente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2528054",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2941185"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2941185",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

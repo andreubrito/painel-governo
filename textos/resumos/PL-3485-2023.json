@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3485-2023",
+ "rotulo": "PL 3485/2023",
+ "dica": "Define a remuneração do caixa da União: no Banco Central, taxa média dos títulos da dívida pública em poder do banco, calculada e recolhida ao Tesouro todo dia; no Banco do Brasil e na Caixa, taxa Selic, recolhida no último dia útil de cada decêndio.",
+ "ficha": "No Banco Central, o caixa da União rende a taxa média dos títulos da dívida pública em poder do banco, calculada e recolhida diariamente ao Tesouro. Órgãos que não possam integrar o caixa único podem, excepcionalmente, depositar no Banco do Brasil ou na Caixa, onde os saldos rendem a taxa Selic, salvo previsão legal diversa, com recolhimento ao Tesouro no último dia útil de cada decêndio. Revoga artigos de três leis e de uma medida provisória.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2373293",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2298710"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2298710",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

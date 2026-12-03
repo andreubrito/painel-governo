@@ -1,0 +1,18 @@
+{
+ "chave": "OFS-4-2026",
+ "rotulo": "OFS 4/2026",
+ "dica": "Submete à apreciação do Senado Federal a indicação do Ministro do Superior Tribunal de Justiça Benedito Gonçalves para compor o Conselho Nacional de Justiça, como Corregedor Nacional de Justiça, no biênio 2026/2028.",
+ "ficha": "Submete à apreciação do Senado Federal, nos termos do art. 103-B, inciso II e § 2º, da Constituição Federal, a indicação de Benedito Gonçalves, Ministro do Superior Tribunal de Justiça, para compor o Conselho Nacional de Justiça no cargo de Corregedor Nacional de Justiça, no biênio 2026/2028.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173720"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

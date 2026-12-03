@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2370-2023",
+ "rotulo": "PL 2370/2023",
+ "dica": "Inscreve no Livro dos Heróis e Heroínas da Pátria, depositado no Panteão da Pátria e da Liberdade Tancredo Neves, em Brasília, o nome dos Heróis da Insurreição de Queimado.",
+ "ficha": "Os nomes inscritos são Francisco de São José (Chico Prego), Elisiário Rangel, João Monteiro (João da Viúva) e demais insurgentes da Insurreição de Queimado. A inscrição é no Livro dos Heróis e Heroínas da Pátria, depositado no Panteão da Pátria e da Liberdade Tancredo Neves, em Brasília, Distrito Federal. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2360299",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268697"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268697",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

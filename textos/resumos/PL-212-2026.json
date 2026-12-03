@@ -1,0 +1,19 @@
+{
+ "chave": "PL-212-2026",
+ "rotulo": "PL 212/2026",
+ "dica": "Cria crime eleitoral de produzir ou veicular deepfake para degradar a imagem, difamar, caluniar ou influenciar indevidamente o processo eleitoral, com reclusão de 2 a 6 anos e multa, e fixa deveres para provedores.",
+ "ficha": "Acrescenta ao Código Eleitoral o crime de produzir, editar ou veicular deepfake destinado a degradar a imagem, difamar, caluniar ou influenciar indevidamente o processo eleitoral, com reclusão de 2 a 6 anos e multa. Altera o Marco Civil da Internet: o provedor que não removê-lo em até 24 horas após notificação formal responde de forma solidária, administrativa e civil, e deve preservar metadados por no mínimo 12 meses quando houver ordem judicial ou requisição motivada. A multa administrativa não pode passar de 1% do faturamento bruto do provedor no país no último exercício financeiro.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600618",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078129"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078129",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

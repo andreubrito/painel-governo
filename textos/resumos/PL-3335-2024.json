@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3335-2024",
+ "rotulo": "PL 3335/2024",
+ "dica": "Cria, no auxílio Gás dos Brasileiros, a modalidade de desconto direto na compra do botijão de gás para famílias de baixa renda, ao lado do pagamento de valor monetário às famílias.",
+ "ficha": "Muda a lei do auxílio Gás dos Brasileiros para organizá-lo em duas modalidades: pagamento de valor monetário e concessão de descontos. Na de descontos, famílias do CadÚnico com renda por pessoa de até meio salário mínimo têm desconto direto no revendedor varejista para comprar o botijão de treze quilogramas, limitado a um por família. Ela fica no âmbito do Ministério de Minas e Energia e é operacionalizada pela Caixa Econômica Federal, sem licitação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2455552",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470510"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470510",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

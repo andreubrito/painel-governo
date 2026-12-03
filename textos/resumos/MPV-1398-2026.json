@@ -1,20 +1,20 @@
 {
  "chave": "MPV-1398-2026",
  "rotulo": "MPV 1398/2026",
- "dica": "Acrescenta R$ 300 milhões ao orçamento, como despesa urgente, para o Ministério da Integração e do Desenvolvimento Regional apoiar ações de proteção e defesa civil para a população atingida por desastres climáticos.",
- "ficha": "O dinheiro serve ao gerenciamento de risco e à assistência a municípios em situação de emergência ou calamidade pública, causada por fenômeno meteorológico adverso, como seca, inundação e incêndio florestal. Atinge os municípios e as pessoas atingidas por esses desastres em todo o país.",
+ "dica": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 300.000.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional, para a ação Ações de Proteção e Defesa Civil.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 300.000.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional. O dinheiro atende à programação do Anexo: a ação Ações de Proteção e Defesa Civil, do programa Gestão de Riscos e de Desastres, na Administração Direta do ministério.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2648616",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176006",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185402"
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2c9576ed-917e-4792-a2d8-5b250281e75a"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185402",
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2c9576ed-917e-4792-a2d8-5b250281e75a",
  "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "aprovado",
+  "segunda_leitura": "pendente",
   "leitura_humana": "pendente"
  }
 }

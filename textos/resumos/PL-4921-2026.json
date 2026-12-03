@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4921-2026",
+ "rotulo": "PL 4921/2026",
+ "dica": "Aumenta para 18 o número de desembargadores do Tribunal Regional do Trabalho da 18ª Região, com sede em Goiânia, transformando 7 cargos vagos de juiz do trabalho substituto em 4 de desembargador do trabalho.",
+ "ficha": "Aumenta para 18 (dezoito) desembargadores do trabalho a composição do Tribunal Regional do Trabalho da 18ª Região, com sede em Goiânia, Estado de Goiás. Para isso, transforma 7 cargos vagos de juiz do trabalho substituto em 4 cargos de desembargador do trabalho no quadro permanente do tribunal. As sobras orçamentárias dessa transformação serão usadas para criar 5 cargos em comissão CJ-3, 1 função comissionada FC-6 e 2 funções comissionadas FC-5. As despesas correm à conta dos recursos orçamentários do próprio tribunal no orçamento geral da União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2642167",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175741",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169104"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169104",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

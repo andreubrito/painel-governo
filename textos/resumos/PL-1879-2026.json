@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1879-2026",
+ "rotulo": "PL 1879/2026",
+ "dica": "Proíbe cobrar tarifa de estacionamento, parada ou permanência nas áreas de embarque e desembarque dos aeroportos de motoristas de aplicativo em efetiva prestação de serviço, e proíbe qualquer cobrança ao sistema Kiss & Fly.",
+ "ficha": "Fica vedada a cobrança para permanências de até 10 minutos, prazo que vai até 20 minutos se o passageiro precisar de tempo adicional para locomoção, coleta de bagagens ou acessibilidade, com comprovação da corrida ativa. As concessionárias de aeroportos e administradores de estacionamentos deverão adequar as cancelas para identificar veículos de aplicativo e garantir a isenção automática. O descumprimento sujeita os responsáveis pela administração do aeroporto a advertência por escrito na primeira infração e a multa diária a regulamentar na reincidência.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2617082",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115026"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115026",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

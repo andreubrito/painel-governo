@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4078-2024",
+ "rotulo": "PL 4078/2024",
+ "dica": "Obriga as operadoras de telefonia celular a emitir alerta, por SMS, a todos os seus usuários quando houver registro de criança ou adolescente desaparecido, com dados repassados pela delegacia especializada em busca de desaparecidos.",
+ "ficha": "Obriga as operadoras de telefonia celular a emitir alerta a todos os seus usuários quando houver registro de criança ou adolescente desaparecido. A unidade policial que registrar a ocorrência comunica a delegacia especializada, que repassa de imediato os dados às operadoras. Elas enviam as informações por SMS, com link direto para o site da delegacia e o título Alerta menor desaparecido, e podem usar também outros serviços mensageiros e aplicativos. As operadoras estão autorizadas a celebrar convênios com o Poder Público.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2464231",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2489715"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2489715",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

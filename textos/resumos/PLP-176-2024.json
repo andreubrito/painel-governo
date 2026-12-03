@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-176-2024",
+ "rotulo": "PLP 176/2024",
+ "dica": "Altera a lei dos Fundos Constitucionais (FNO, FNE e FCO) para vedar financiamento a atividades como geração de energia por combustíveis fósseis ou nuclear e exploração de petróleo e gás, e para condicionar o crédito à avaliação socioambiental do proponente.",
+ "ficha": "Altera a Lei nº 7.827, de 27 de setembro de 1989, e outras leis, para regulamentar a formulação das programações regionais do FNO, do FNE e do FCO. Veda financiamento com recursos dos fundos a atividade em imóvel rural com inscrição no CAR ainda não validada, cancelada ou suspensa, à geração de energia elétrica a partir de combustíveis fósseis ou nuclear e à exploração, produção e transporte de petróleo ou gás natural, entre outras hipóteses. Condiciona o crédito à avaliação prévia do perfil socioambiental do proponente e veda contratações com perfis de médio ou alto risco.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2466394",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2814324"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2814324",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1461-2025",
+ "rotulo": "PL 1461/2025",
+ "dica": "Cria o Seguro Entressafra, benefício compensatório para produtores de açaí, castanha do Pará e cacau que comprovem a atividade produtiva e a interrupção de renda na entressafra.",
+ "ficha": "Cria o Seguro Entressafra, de caráter compensatório, para produtores de açaí, castanha do Pará e cacau que comprovem a atividade produtiva e a interrupção de renda decorrente da entressafra. O valor será calculado com base na média da renda mensal do produtor nos 12 meses anteriores à entressafra, com limite máximo a ser fixado em regulamento. A concessão exige cadastro no órgão competente, documentação de produção e comercialização e cumprimento das exigências do regulamento. Uma das fontes de recursos é 10% dos valores arrecadados com multas ambientais aplicadas pela União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2494391",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880013"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880013",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

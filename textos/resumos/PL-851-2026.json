@@ -1,0 +1,19 @@
+{
+ "chave": "PL-851-2026",
+ "rotulo": "PL 851/2026",
+ "dica": "Obriga rótulos de alimentos industrializados com cacau ou derivados a declarar o país de origem do cacau, e cria o Índice de Responsabilidade Socioambiental do Cacau e o Selo de Verificação de Origem Ética do Cacau, de uso voluntário.",
+ "ficha": "Obriga rótulos e embalagens de alimentos industrializados com cacau ou derivados a declarar o país ou os países de origem do cacau, em ordem decrescente de participação quando forem vários. O MDIC calculará anualmente o IRSC de cada país exportador de cacau ao Brasil, e países com IRSC abaixo de 40, numa escala de 0 a 100, serão classificados como \"alto risco socioambiental\", com advertência obrigatória no rótulo dos produtos com cacau deles. O selo é de uso voluntário e exige auditoria independente. O descumprimento sujeita às sanções do art. 56 do Código de Defesa do Consumidor e a multa de R$ 50.000,00 a R$ 2.000.000,00 por produto.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2605696",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3090330"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3090330",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

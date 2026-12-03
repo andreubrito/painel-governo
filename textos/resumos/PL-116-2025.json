@@ -1,0 +1,19 @@
+{
+ "chave": "PL-116-2025",
+ "rotulo": "PL 116/2025",
+ "dica": "Permite que Estados, Distrito Federal e Municípios remunerem, com a parcela de 30% do FUNDEB não subvinculada aos profissionais da educação, profissionais da saúde de equipes multidisciplinares que atendam educandos com deficiência, TDAH, dislexia e outros casos listados.",
+ "ficha": "Muda o art. 26-A da Lei nº 14.113, de 25 de dezembro de 2020, para permitir que Estados, Distrito Federal e Municípios remunerem profissionais da saúde das redes de ensino com a parcela dos 30% não subvinculada aos profissionais da educação. Eles devem integrar equipes multidisciplinares que atendam educandos com deficiência, transtornos globais do desenvolvimento, dislexia, TDAH, outro transtorno de aprendizagem ou altas habilidades ou superdotação. Exige diploma superior em psicologia, serviço social, fonoaudiologia, terapia ocupacional, fisioterapia, medicina, enfermagem ou outra área da saúde. A atuação deve estar vinculada às atividades educacionais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2482425",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850053"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850053",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

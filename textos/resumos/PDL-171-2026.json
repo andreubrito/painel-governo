@@ -1,0 +1,18 @@
+{
+ "chave": "PDL-171-2026",
+ "rotulo": "PDL 171/2026",
+ "dica": "Susta os efeitos do Decreto nº 12.887, de 23 de março de 2026, que amplia a Estação Ecológica de Taiamã, nos Municípios de Cáceres e Poconé, no Estado de Mato Grosso.",
+ "ficha": "Suspende os efeitos do Decreto nº 12.887, de 23 de março de 2026, que amplia a Estação Ecológica de Taiamã, localizada nos Municípios de Cáceres e Poconé, Estado de Mato Grosso. O projeto tem dois artigos: a suspensão dos efeitos do decreto e a entrada em vigor do decreto legislativo na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107168"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107168",
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-949-2024",
+ "rotulo": "PL 949/2024",
+ "dica": "Cria o Plano Nacional de Atenção à Doença Pulmonar Obstrutiva Crônica (DPOC), que o órgão federal gestor do SUS fica obrigado a executar, com diretrizes como redução de fatores de risco, diagnóstico precoce, atenção primária, capacitação de profissionais e reabilitação pulmonar.",
+ "ficha": "O plano é coordenado pelo órgão federal gestor do SUS, em parceria com Estados, Distrito Federal e Municípios, e suas ações serão desenvolvidas em todas as unidades de atenção básica. A União deve financiar as ações, apoiar a formação de profissionais e promover campanhas de educação e conscientização. O plano será revisto a cada dois anos, integrará sistemas de telessaúde nas unidades de atenção primária e terá relatório anual sobre avanços e desafios na implementação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2423172",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171340",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399375"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399375",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

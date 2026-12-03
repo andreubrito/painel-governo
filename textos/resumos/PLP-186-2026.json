@@ -1,0 +1,18 @@
+{
+ "chave": "PLP-186-2026",
+ "rotulo": "PLP 186/2026",
+ "dica": "Muda a Lei Complementar nº 123: o limite de receita bruta anual do Microempreendedor Individual (MEI) será de R$ 140.000,00, com efeitos a partir de 1º de janeiro de 2028, e de R$ 110.000,00 em 2027; no âmbito rural, o MEI poderá ter até dois empregados.",
+ "ficha": "No início de atividades, o limite é de R$ 11.666,67 multiplicados pelo número de meses até o fim do ano-calendário; em 2027, R$ 9.166,67 por mês. No âmbito rural, quem tenha até dois empregados, que recebam exclusivamente um salário mínimo ou o piso da categoria, poderá ser MEI. Em caso de afastamento legal de empregado, será permitido contratar número equivalente, inclusive por prazo determinado. A ampliação do limite fica condicionada à consideração da renúncia de receita na lei orçamentária anual de 2027 a 2029.",
+ "fontes": [
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153934"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153934",
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

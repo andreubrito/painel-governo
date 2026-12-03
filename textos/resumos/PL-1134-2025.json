@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1134-2025",
+ "rotulo": "PL 1134/2025",
+ "dica": "Acrescenta artigo ao Código de Trânsito Brasileiro: os padrões de segurança e saúde dos motoristas profissionais, quanto aos veículos que conduzem, observarão exclusivamente as especificações dos fabricantes, conforme o homologado pela autoridade competente.",
+ "ficha": "Acrescenta um artigo ao Código de Trânsito Brasileiro. Para os motoristas profissionais, os padrões de segurança e saúde ligados aos veículos que conduzem passam a observar exclusivamente as especificações dos fabricantes, de acordo com o homologado pela autoridade competente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2487944",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173897",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869689"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869689",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

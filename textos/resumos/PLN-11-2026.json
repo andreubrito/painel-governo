@@ -3,8 +3,10 @@
  "rotulo": "PLN 11/2026",
  "dica": "Reforça com R$ 56.250.092,00 o orçamento da Justiça Federal, da Justiça do Trabalho e do Ministério Público da União, em especial para obras de edifícios-sede e despesas de moradia de servidores.",
  "ficha": "A Justiça Federal recebe reforço para edifícios-sede em Juazeiro do Norte, Foz do Iguaçu e Blumenau e para a climatização do edifício-sede do Tribunal Regional Federal da 4ª Região, em Porto Alegre. A Justiça do Trabalho cobre auxílio-moradia e aluguéis de servidores em Alagoas e no interior do Piauí. O Ministério Público da União recebe reforço para o edifício-sede da Procuradoria da República de Natal. Os recursos vêm da anulação de dotações.",
- "fontes": [],
- "texto_lido": null,
+ "fontes": [
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126713"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126713",
  "fonte_lida_em": null,
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",

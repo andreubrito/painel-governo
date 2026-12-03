@@ -1,0 +1,18 @@
+{
+ "chave": "OFS-15-2025",
+ "rotulo": "OFS 15/2025",
+ "dica": "Submete ao Senado Federal a indicação de Edvaldo Nilo de Almeida para compor o Conselho Nacional do Ministério Público, na vaga destinada à Câmara dos Deputados.",
+ "ficha": "A indicação segue o art. 130-A, inciso VI, da Constituição Federal. O Plenário da Câmara dos Deputados elegeu Edvaldo Nilo de Almeida para compor o Conselho em sessão realizada em 29 de outubro de 2025.",
+ "fontes": [
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/453d59ba-5b8e-4026-82f1-d065d34ae85a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/453d59ba-5b8e-4026-82f1-d065d34ae85a",
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

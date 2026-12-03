@@ -1,0 +1,18 @@
+{
+ "chave": "PL-4333-2025",
+ "rotulo": "PL 4333/2025",
+ "dica": "Acrescenta o art. 310-A ao Código de Processo Penal: em prisão em flagrante por crime com pena máxima superior a 4 anos, ou com violência ou grave ameaça, presume-se, de forma relativa, a necessidade da prisão cautelar.",
+ "ficha": "Nesses casos o juiz mantém a prisão por prazo não superior a 60 dias, salvo se, em decisão fundamentada, reconhecer a ausência de risco e a suficiência de outras medidas cautelares. Concluídas as providências ou passados 60 dias desde a prisão, o juiz reavalia a situação e pode converter a prisão em preventiva, substituí-la por medidas cautelares do art. 319 ou conceder liberdade provisória, com ou sem fiança.",
+ "fontes": [
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989339"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989339",
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

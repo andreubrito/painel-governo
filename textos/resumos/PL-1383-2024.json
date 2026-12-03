@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1383-2024",
+ "rotulo": "PL 1383/2024",
+ "dica": "Inclui os motéis no Cadastro de Prestadores de Serviços Turísticos (Cadastur), do Ministério do Turismo, ao considerá-los meios de hospedagem para fins do cadastramento, em novo parágrafo do art. 23 da Lei nº 11.771, de 2008.",
+ "ficha": "Acrescenta o § 5º ao art. 23 da Lei nº 11.771, de 2008, com o texto: os motéis são considerados meios de hospedagem para fins do cadastramento de que trata o art. 22. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2428634",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173510",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2411579"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2411579",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

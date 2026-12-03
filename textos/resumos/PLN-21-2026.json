@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-21-2026",
+ "rotulo": "PLN 21/2026",
+ "dica": "Acrescenta R$ 2.284.945,00 ao orçamento da Seguridade Social, como despesa nova (crédito especial), em favor das Justiças Eleitoral e do Distrito Federal e dos Territórios, com recursos da anulação de dotações orçamentárias.",
+ "ficha": "Abre o crédito especial para atender às programações do Anexo I. Os recursos vêm da anulação de dotações orçamentárias, indicadas no Anexo II. No trecho disponível do texto, a ação é a compensação financeira entre o RPPSU e os demais RPPS dos entes federados, com R$ 1.000,00 em cada unidade eleitoral listada.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2641291",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175219",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165197"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165197",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

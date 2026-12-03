@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1314-2026",
+ "rotulo": "PL 1314/2026",
+ "dica": "Inclui no Relatório Anual Socioeconômico da Mulher a taxa de participação na composição da população com deficiência em geral e o percentual de vítimas de violência com filhos ou dependentes menores de dezoito anos.",
+ "ficha": "Muda a Lei nº 12.227, de 12 de abril de 2010, que cria o Relatório Anual Socioeconômico da Mulher, para incluir no relatório a taxa de participação na composição da população com deficiência em geral. Os números do inciso VII do mesmo artigo devem indicar os percentuais das vítimas de violência que tenham filhos ou dependentes menores de dezoito anos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2611069",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102221"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102221",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

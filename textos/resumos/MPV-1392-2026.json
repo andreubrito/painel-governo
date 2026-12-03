@@ -1,20 +1,20 @@
 {
  "chave": "MPV-1392-2026",
  "rotulo": "MPV 1392/2026",
- "dica": "Acrescenta R$ 64.289.400,00 ao orçamento, como despesa urgente, para os ministérios do Desenvolvimento e Assistência Social, Família e Combate à Fome e dos Povos Indígenas, em resposta aos impactos do El Niño.",
- "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 64.289.400,00 para os Ministérios do Desenvolvimento e Assistência Social, Família e Combate à Fome e dos Povos Indígenas. O crédito responde aos impactos causados pelo El Niño. Os temas ligados ao dinheiro são segurança alimentar e nutricional, agricultura familiar, combate à fome, produto pesqueiro e direitos indígenas.",
+ "dica": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 64.289.400,00 em favor dos Ministérios do Desenvolvimento e Assistência Social, Família e Combate à Fome e dos Povos Indígenas, para as programações do Anexo.",
+ "ficha": "Abre crédito extraordinário de R$ 64.289.400,00 para atender às programações do Anexo. São R$ 40.264.400,00 para o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, na ação Aquisição e Distribuição de Alimentos da Agricultura Familiar para Promoção da Segurança Alimentar e Nutricional, e R$ 24.025.000,00 para o Ministério dos Povos Indígenas, na Fundação Nacional dos Povos Indígenas, na ação Direitos Pluriétnicos Culturais e Sociais dos Povos Indígenas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2646885",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175829",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3181521"
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ab5ad91c-c3e1-4fd5-b967-2d31a15ee9de"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3181521",
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ab5ad91c-c3e1-4fd5-b967-2d31a15ee9de",
  "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "aprovado",
+  "segunda_leitura": "pendente",
   "leitura_humana": "pendente"
  }
 }

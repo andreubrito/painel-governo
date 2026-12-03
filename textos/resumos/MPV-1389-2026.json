@@ -1,20 +1,20 @@
 {
  "chave": "MPV-1389-2026",
  "rotulo": "MPV 1389/2026",
- "dica": "Acrescenta R$ 6,605 bilhões ao orçamento, como despesa urgente, para o Ministério de Minas e Energia pagar subsídios à produção e à importação de combustíveis derivados do petróleo, como o óleo diesel.",
- "ficha": "O dinheiro paga subvenção econômica à produção e à importação de óleo diesel e outros derivados de petróleo, para o abastecimento do mercado interno. Beneficia produtores e importadores desses combustíveis.",
+ "dica": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 6.605.000.000,00 em favor do Ministério de Minas e Energia, para duas ações de subvenção econômica à produção e à importação de combustíveis.",
+ "ficha": "Abre crédito extraordinário de R$ 6.605.000.000,00 em favor do Ministério de Minas e Energia, na Agência Nacional do Petróleo, Gás Natural e Biocombustíveis. São duas programações: R$ 998.000.000,00 para a Subvenção Econômica à Produção e à Importação de Combustíveis Derivados de Petróleo (Medida Provisória nº 1.358, de 2026) e R$ 5.607.000.000,00 para a Subvenção Econômica à Produção e à Importação de Óleo Diesel de Uso Rodoviário (Medida Provisória nº 1.363, de 2026).",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2646241",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175758",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3179188"
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/13dd2184-1cc6-40e2-999d-bb63e7d71c30"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3179188",
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/13dd2184-1cc6-40e2-999d-bb63e7d71c30",
  "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "aprovado",
+  "segunda_leitura": "pendente",
   "leitura_humana": "pendente"
  }
 }

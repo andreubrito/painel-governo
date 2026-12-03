@@ -1,0 +1,18 @@
+{
+ "chave": "MSF-62-2025",
+ "rotulo": "MSF 62/2025",
+ "dica": "Submete ao Senado Federal a indicação de João de Mendonça Lima Neto, diplomata, para exercer o cargo de Embaixador do Brasil na República do Congo e, cumulativamente, na República Centro-Africana.",
+ "ficha": "Submete ao Senado Federal a indicação de João de Mendonça Lima Neto, Ministro de Primeira Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil na República do Congo e, cumulativamente, na República Centro-Africana. A indicação é feita com base no art. 52, inciso IV, da Constituição Federal e no art. 39, combinado com o art. 41, da Lei nº 11.440, de 2006.",
+ "fontes": [
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dd5278a9-0d35-449d-951f-c789c4f06365"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dd5278a9-0d35-449d-951f-c789c4f06365",
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

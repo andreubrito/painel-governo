@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2579-2023",
+ "rotulo": "PL 2579/2023",
+ "dica": "Disciplina bancos de dados sobre locações de pessoas físicas e jurídicas. Gestores poderão abrir cadastro de adimplemento de aluguéis e encargos locatícios e disponibilizar a consulentes a nota de adimplemento e, com autorização do cadastrado, o conjunto de dados das locações.",
+ "ficha": "O gestor de banco de dados fica autorizado a abrir cadastro com informações de adimplemento de aluguéis e encargos locatícios, fazer anotações, compartilhá-las com outros bancos de dados e disponibilizar a consulentes a nota de adimplemento e, mediante prévia autorização do cadastrado, o conjunto de dados de locações. São proibidas anotações de informações excessivas e sensíveis, como saúde e convicções políticas, religiosas e filosóficas. O cadastrado deve ser comunicado em até 30 dias após a abertura do cadastro e tem direito a acessar gratuitamente suas informações, pedir o cancelamento ou a reabertura do cadastro e impugnar informação errada, com correção ou cancelamento em até 10 dias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2362338",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2273045"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2273045",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

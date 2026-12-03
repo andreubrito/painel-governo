@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-5-2025",
+ "rotulo": "PLN 5/2025",
+ "dica": "Acrescenta R$ 685.921.778,00 ao orçamento do Ministério da Educação para a União integralizar cotas em fundo privado de poupança de incentivo à permanência e conclusão escolar no ensino médio. O dinheiro vem de dotação de apoio a escolas em tempo integral.",
+ "ficha": "Abre crédito suplementar de R$ 685.921.778,00 ao orçamento fiscal da União, em favor do Ministério da Educação, na unidade Fundo Nacional de Desenvolvimento da Educação. O valor paga a integralização de cotas da União em fundo privado que custeia e gere poupança de incentivo à permanência e conclusão escolar de estudantes do ensino médio. Os recursos vêm da anulação da dotação de apoio à implantação de escolas em tempo integral.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2528460",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169310",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942070"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942070",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

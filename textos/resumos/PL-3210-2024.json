@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3210-2024",
+ "rotulo": "PL 3210/2024",
+ "dica": "Incorpora ao SUS o exame de sangue PrecivityAD, para detecção precoce da doença de Alzheimer, com prioridade para quem tem casos familiares de Alzheimer ou de outras doenças neurodegenerativas, sinais iniciais de comprometimento cognitivo ou acompanhamento neurológico.",
+ "ficha": "Incorpora ao SUS o exame de sangue PrecivityAD, destinado à detecção precoce da doença de Alzheimer. Ele é disponibilizado prioritariamente a pacientes com casos familiares de Alzheimer ou de outras doenças neurodegenerativas, a indivíduos com sinais iniciais de comprometimento cognitivo, conforme avaliação médica, e a pacientes em acompanhamento neurológico. O Ministério da Saúde estabelece diretrizes e protocolos clínicos, garante a capacitação de profissionais e promove a aquisição e a distribuição do exame. Os resultados são integrados aos prontuários eletrônicos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2453800",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465866"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465866",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

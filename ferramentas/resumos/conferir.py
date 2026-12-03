@@ -19,6 +19,12 @@ PROIBIDAS = [
     "o governo defende", "a oposição", "base aliada", "governista", "deve ser aprovad", "deverá ser aprovad",
     "provavelmente", "promete", "espera-se", "é esperado", "você", "nós ", "!", "?",
 ]
+# Usos descritivos de palavras proibidas, que não são juízo de valor ("ensino fundamental", "patrimônio histórico").
+EXCECOES = [
+    "ensino fundamental", "educação fundamental", "direito fundamental", "patrimônio histórico", "centro histórico",
+    "sítio histórico", "acervo histórico", "conjunto histórico", "histórico escolar", "histórico de ", "histórico do ",
+    "histórico da ", "relevante interesse",
+]
 # Palavras com maiúscula que podem aparecer sem estar na fonte (nomes genéricos de instituições e atos).
 LIVRES = {
     "câmara", "senado", "congresso", "nacional", "federal", "união", "brasil", "executivo", "legislativo",
@@ -84,6 +90,8 @@ def conferir_texto(campo, texto, fonte, digitos, valores):
     if len(frases(texto)) > maxf:
         erros.append(f"{campo}: {len(frases(texto))} frases (máximo {maxf})")
     baixo = texto.lower()
+    for e in EXCECOES:
+        baixo = baixo.replace(e, " ")
     for p in PROIBIDAS:
         if (p in baixo) if not p[0].isalpha() else re.search(r"(?<![\wÀ-ÿ])" + re.escape(p), baixo):
             erros.append(f"{campo}: expressão proibida '{p.strip()}'")

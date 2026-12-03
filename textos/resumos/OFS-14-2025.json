@@ -1,0 +1,18 @@
+{
+ "chave": "OFS-14-2025",
+ "rotulo": "OFS 14/2025",
+ "dica": "Submete ao Senado Federal a indicação de Daiane Nogueira de Lira para compor o Conselho Nacional de Justiça, na vaga destinada à Câmara dos Deputados.",
+ "ficha": "A indicação segue o inciso XIII do art. 103-B da Constituição Federal. O Plenário da Câmara dos Deputados elegeu Daiane Nogueira de Lira para compor o Conselho em sessão realizada em 29 de outubro de 2025.",
+ "fontes": [
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c325a4f6-0e00-4077-a09d-9973f47e487c"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c325a4f6-0e00-4077-a09d-9973f47e487c",
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

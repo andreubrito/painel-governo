@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2383-2023",
+ "rotulo": "PL 2383/2023",
+ "dica": "Obriga os estabelecimentos de saúde a autorizar a permanência, em tempo integral, de um acompanhante de pessoa com deficiência, de qualquer idade, em consultas, exames, internação e situações em que ela esteja total ou parcialmente privada de autonomia.",
+ "ficha": "Vale para estabelecimentos da rede do Sistema Único de Saúde, privados ou conveniados. O acompanhante pode ser parente direto, responsável legal ou pessoa de livre escolha do paciente. Se a permanência do acompanhante for impossível por necessidade médica, o fato deve ser registrado em prontuário médico, com cópia entregue ao acompanhante. Os estabelecimentos devem proporcionar condições adequadas para a permanência do acompanhante.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2360500",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167023",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269039"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269039",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

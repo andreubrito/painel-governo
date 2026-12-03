@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1707-2024",
+ "rotulo": "PL 1707/2024",
+ "dica": "Inclui cooperativas solares entre as entidades elegíveis à garantia direta de risco às operações de crédito do Fundo de Garantia de Operações (FGO) e determina que o fundo reserve um mínimo de recursos para essas operações.",
+ "ficha": "Acrescenta as cooperativas solares, que atuam em projetos de micro e minigeração distribuída de energia por fontes renováveis, até o limite de 3 MW, entre as entidades elegíveis à garantia de risco do FGO. O fundo reservará um mínimo de recursos para a garantia direta de operações dessas cooperativas. A garantia será dada a projetos que usem bens e serviços com percentual mínimo de conteúdo nacional, conforme regulamento do Poder Executivo, e será articulada com programas federais de política industrial, transição energética e descarbonização.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2432423",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170231",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2420850"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2420850",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

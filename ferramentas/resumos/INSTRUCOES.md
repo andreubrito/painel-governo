@@ -25,6 +25,7 @@ Comece pelo verbo ("Cria…", "Muda…", "Libera…", "Autoriza…"). Não repit
 - Sem argumento da justificação apresentado como fato: "o autor argumenta que…" só se for indispensável; o normal é descrever o que o texto faz. Finalidade, diagnóstico e público-alvo citados só na justificação ou na exposição de motivos não entram.
 - Não generalize: se a regra vale para um órgão, um caso ou um prazo, diga isso; não estenda a todos.
 - Sem pergunta, exclamação, "você" ou "nós".
+- Sem comentário sobre a fonte ("a ementa diz", "o texto não estava legível", "o trecho lido"): quem lê o painel quer saber o que a proposição faz. Se a fonte só cobre parte do texto, resuma essa parte sem anunciar o corte.
 
 Se a fonte não bastar para dizer o que a proposição faz (inteiro teor ausente e ementa genérica), escreva `"dica": null, "ficha": null` e explique em `"sem_base"`. A tela mostrará a ementa oficial.
 
@@ -47,6 +48,6 @@ Depois de gravar, rode `python3 -m ferramentas.resumos.conferir <arquivo do lote
 Quem confere lê, para cada proposição, a fonte e os dois textos, frase a frase, e responde:
 
 - **aprovado**: cada afirmação tem apoio na fonte, nada distorce o efeito da proposição (cria × altera, autoriza × obriga, todos × alguns) e não há juízo de valor;
-- **reprovado**: há afirmação sem apoio, efeito distorcido ou opinião. O motivo diz qual frase e por quê.
+- **reprovado**: há afirmação sem apoio, efeito distorcido, finalidade ou público tirado da justificação, valor arredondado, comentário sobre a fonte ou opinião. O motivo diz qual frase e por quê.
 
 Na dúvida, reprove. Resumo reprovado não vai ao ar: a tela mostra a ementa oficial.
