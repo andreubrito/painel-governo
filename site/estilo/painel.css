@@ -252,6 +252,8 @@ h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;font-stretch:108%}
 .itens{list-style:none;margin:0;padding:0;border-top:1px solid var(--marca)}
 .item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 18px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .item__quando{font-size:12.5px;color:var(--sec);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* órgão por extenso embaixo da data: quebra dentro da coluna (o nome da CMO tem 67 letras e cobria o texto ao lado) */
+.item__org{display:block;white-space:normal;overflow-wrap:anywhere}
 .item__o{min-width:0}
 .item__tit{font-weight:700;font-size:14.5px}
 .item__tit a,.tab a,.blocos a{text-decoration-color:var(--ter)}
