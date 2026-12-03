@@ -76,6 +76,10 @@ const ROTAS_PADRAO = [
           const dono = c.closest('[id]');
           return passa > 1 || c.scrollWidth - c.clientWidth > 1 ? `#${dono ? dono.id : '?'} passa ${Math.max(passa, c.scrollWidth - c.clientWidth)} px` : null;
         }).filter(Boolean);
+        // texto que passa da própria coluna de uma lista e cobre a coluna vizinha: a página não rola, mas as letras se
+        // sobrepõem (03/12/2026: nome por extenso de um órgão na coluna da data, na Hoje)
+        const transborda = [...document.querySelectorAll('.item > *')].filter(e => e.offsetParent !== null && getComputedStyle(e).overflowX === 'visible' && e.scrollWidth - e.clientWidth > 1)
+          .map(e => `${e.className || e.tagName.toLowerCase()} passa ${e.scrollWidth - e.clientWidth} px “${e.textContent.trim().slice(0, 30)}”`);
         const carregando = [...document.querySelectorAll('.carregando')].filter(e => e.offsetParent !== null).length;
         const falhas = [...document.querySelectorAll('.erro')].filter(e => e.offsetParent !== null && !e.closest('[data-falha-esperada]')).map(e => e.textContent.slice(0, 120));
         // letra e toque em tela estreita. Os simuladores têm folha própria e ficam de fora (o cabeçalho deles é o do painel)
@@ -99,15 +103,15 @@ const ROTAS_PADRAO = [
             if (controle ? h < 44 : !emFrase(e) && h < 24) toque.push(`${nome(e)} ${h}px “${(e.textContent || e.value || e.placeholder || '').trim().slice(0, 20)}”`);
           });
         }
-        return { sobra, fora: fora.slice(0, 5), tabelas, carregando, falhas, letra: [...new Set(letra)].slice(0, 6), toque: [...new Set(toque)].slice(0, 6), titulo: document.title };
+        return { sobra, fora: fora.slice(0, 5), tabelas, transborda: [...new Set(transborda)].slice(0, 4), carregando, falhas, letra: [...new Set(letra)].slice(0, 6), toque: [...new Set(toque)].slice(0, 6), titulo: document.title };
       });
       const falhasOk = falhaEsperada
         ? med.falhas.length > 0 && med.falhas.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
         : !med.falhas.length;
-      const ok = !erros.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
+      const ok = !erros.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.transborda.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
       if (!ok) problemas++;
       const falta = falhaEsperada && !med.falhas.length ? ' (a falha esperada não apareceu)' : '';
-      console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
+      console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, transborda: med.transborda, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
       if (capturas) {
         const nome = (r.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'hoje') + `_${w}.png`;
         await pg.screenshot({ path: `${capturas}/${nome}`, fullPage: true });

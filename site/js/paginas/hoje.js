@@ -158,7 +158,7 @@
     const n = a.n_outros || 0, rotina = a.nivel === 'rotina';
     const det = (!rotina && a.texto ? [`<p class="item__txt">${esc(a.texto)}</p>`] : []).concat((a.outros || []).map(registro));
     const chamada = !rotina && a.texto ? (n ? `Despacho e mais ${pl(n, 'registro', 'registros')}` : 'Despacho da fonte') : `Mais ${pl(n, 'registro', 'registros')}`;
-    return `<li class="item"><span class="item__quando">${quando(a.data)}${a.orgao ? '<br>' + P.orgao(a.orgao, ORGAOS) : ''}</span>
+    return `<li class="item"><span class="item__quando">${quando(a.data)}${a.orgao ? `<span class="item__org">${P.orgao(a.orgao, ORGAOS)}</span>` : ''}</span>
       <div class="item__o"><div class="item__tit">${lProp(a.chave)} <span class="andou${a.nivel === 'alto' ? ' andou--alto' : ''}">${esc(frase(a.rotulo))}</span></div>
       ${rotina && a.texto ? `<p class="item__txt">${esc(a.texto)}</p>` : `<p class="item__txt">${esc(a.ementa || '')}</p>`}
       ${det.length ? `<details class="mais"><summary>${chamada}</summary>${det.join('')}</details>` : ''}</div>
