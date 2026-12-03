@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-9-2023",
+ "rotulo": "OFS 9/2023",
+ "dica": "Submete ao Senado Federal a indicação de Ângelo Fabiano Farias, Procurador do Trabalho, para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público do Trabalho.",
+ "ficha": "A indicação é feita com base no artigo 130-A, inciso II, da Constituição Federal, e foi encaminhada ao Senado Federal pelo Presidente do CNMP. O indicado é Procurador do Trabalho e ocuparia a vaga destinada à representação do Ministério Público do Trabalho.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157947",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2c93557b-649b-4c34-b464-f5fd18fc63a9"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2c93557b-649b-4c34-b464-f5fd18fc63a9",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

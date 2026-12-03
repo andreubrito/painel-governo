@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-11-2023",
+ "rotulo": "OFS 11/2023",
+ "dica": "Submete ao Senado Federal a indicação de Pablo Coutinho Barreto, Procurador Regional da República, para compor o Conselho Nacional de Justiça (CNJ), na vaga destinada ao Ministério Público da União.",
+ "ficha": "A indicação foi encaminhada ao Senado Federal pelo Procurador-Geral da República. O indicado é Procurador Regional da República, integrante do Ministério Público Federal, e a vaga é para a composição bienal do CNJ, destinada ao Ministério Público da União.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158100",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0da05199-f999-43dd-832d-122d4ec69954"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0da05199-f999-43dd-832d-122d4ec69954",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

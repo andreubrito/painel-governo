@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2720-2023",
+ "rotulo": "PL 2720/2023",
+ "dica": "Tipifica crimes de discriminação contra pessoas expostas politicamente, contra quem responde a investigação ou procedimento investigatório e contra réus em processo judicial em curso. Altera a Lei nº 13.506, de 13 de novembro de 2017.",
+ "ficha": "Tipifica crimes de discriminação contra pessoas expostas politicamente, contra pessoas que respondem a investigação preliminar, termo circunstanciado, inquérito ou outro procedimento investigatório de infração penal, civil ou administrativa e contra quem é réu em processo judicial em curso. Altera a Lei nº 13.506, de 13 de novembro de 2017, para prescrever os procedimentos das instituições financeiras quando negarem abrir ou manter conta ou recusarem conceder crédito.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2364109",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158351",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cae81d7-f67c-46c4-8ed5-c9976b85b23b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cae81d7-f67c-46c4-8ed5-c9976b85b23b",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

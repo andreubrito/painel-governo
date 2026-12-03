@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-24-2023",
+ "rotulo": "OFS 24/2023",
+ "dica": "Submete ao Senado a indicação da juíza de direito Renata Gil de Alcantara Videira, do Tribunal de Justiça do Estado do Rio de Janeiro, para o Conselho Nacional de Justiça, no biênio 2023/2025, em vaga destinada a juiz estadual.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Renata Gil de Alcantara Videira para compor o Conselho Nacional de Justiça no biênio 2023/2025, em vaga destinada a juiz estadual, nos termos do art. 103-B, incisos IV e V, da Constituição. A indicação foi feita pelo Supremo Tribunal Federal em sessão administrativa realizada entre 19 e 21 de setembro de 2023.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160389",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f079df27-7d76-4b95-ab10-2267484dc146"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f079df27-7d76-4b95-ab10-2267484dc146",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

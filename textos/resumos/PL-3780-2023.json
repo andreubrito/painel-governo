@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3780-2023",
+ "rotulo": "PL 3780/2023",
+ "dica": "Aumenta no Código Penal as penas de furto, roubo, receptação, receptação de animal e interrupção ou perturbação de serviço telegráfico, telefônico, informático, telemático ou de informação de utilidade pública, e cria os crimes de recepção de animal doméstico e de fraude bancária.",
+ "ficha": "Muda o Código Penal para majorar as penas previstas para furto, roubo, receptação, receptação de animal e interrupção ou perturbação de serviço telegráfico, telefônico, informático, telemático ou de informação de utilidade pública. Também tipifica como crimes a recepção de animal doméstico e a fraude bancária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2376169",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160922",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b0da06f1-bcb5-4679-a898-26f16aee1834"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b0da06f1-bcb5-4679-a898-26f16aee1834",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

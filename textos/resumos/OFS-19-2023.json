@@ -1,0 +1,18 @@
+{
+ "chave": "OFS-19-2023",
+ "rotulo": "OFS 19/2023",
+ "dica": "Encaminha ao Senado a indicação de Alexandre Augusto Seijas de Andrade para o cargo de Diretor da Instituição Fiscal Independente, em vaga aberta com a saída de Daniel Veloso Couri.",
+ "ficha": "Encaminha ao Senado Federal a indicação de Alexandre Augusto Seijas de Andrade para ocupar o cargo de Diretor da Instituição Fiscal Independente. A vaga foi aberta com a saída de Daniel Veloso Couri. O encaminhamento é feito nos termos do art. 1º, § 2º a § 5º, da Resolução do Senado Federal nº 42, de 2016.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159527"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4994-2023",
+ "rotulo": "PL 4994/2023",
+ "dica": "Reconhece a rodovia BR-319-RO/AM como infraestrutura crítica, indispensável à segurança nacional, e obriga a garantir sua trafegabilidade: o poder público deve recompor e manter o pavimento e adaptar as obras de arte especiais.",
+ "ficha": "Determina procedimentos simplificados ou por adesão e compromisso para liberação e licenciamento de pequeno e médio potencial poluidor ligados à rodovia. Veda ligações anexas ao eixo da rodovia, ressalvado o acesso a propriedades legalmente constituídas, e enquadra a BR-319 como obra de infraestrutura prioritária em planos nacionais de desenvolvimento ou de aceleração econômica. Autoriza usar, na obra de recuperação, pavimentação e aumento de capacidade, doações em espécie recebidas pela União para conservação e uso sustentável da Amazônia Legal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395883",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161762",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344825"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344825",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

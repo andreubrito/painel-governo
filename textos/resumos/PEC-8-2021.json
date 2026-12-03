@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-8-2021",
+ "rotulo": "PEC 8/2021",
+ "dica": "Muda a Constituição para vedar decisão monocrática que suspenda lei ou ato dos presidentes da República, do Senado, da Câmara ou do Congresso, e fixar em até 6 meses o prazo para julgar o mérito após deferida cautelar em ações de controle de constitucionalidade.",
+ "ficha": "Altera os arts. 97, 102, 103 e 125 da Constituição. Veda decisão monocrática que suspenda a eficácia de lei ou ato do Presidente da República, do Senado, da Câmara ou do Congresso; no recesso, o Presidente do Tribunal pode decidir em caso de grave urgência, e o Tribunal deve resolver em 30 dias corridos após o reinício dos trabalhos, sob pena de perda de eficácia. Deferida cautelar em ação de controle de constitucionalidade de que trata o art. 102, o mérito deve ser julgado em até 6 meses, sob pena de perda de eficácia da cautelar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2410488",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/148030",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2371406"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2371406",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

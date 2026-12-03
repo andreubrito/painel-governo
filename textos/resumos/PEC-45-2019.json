@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-45-2019",
+ "rotulo": "PEC 45/2019",
+ "dica": "Muda o Sistema Tributário Nacional, em proposta de emenda à Constituição conhecida como reforma tributária.",
+ "ficha": "Altera o Sistema Tributário Nacional, por meio de emenda ao texto da Constituição Federal de 1988. A proposta é conhecida como reforma tributária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2196833",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158930",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9ef50764-55a6-4561-a03e-79a7ebfe577d"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9ef50764-55a6-4561-a03e-79a7ebfe577d",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

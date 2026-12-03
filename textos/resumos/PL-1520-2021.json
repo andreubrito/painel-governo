@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1520-2021",
+ "rotulo": "PL 1520/2021",
+ "dica": "Torna qualificado e hediondo o homicídio de criança de até doze anos de idade incompletos, com pena de reclusão de vinte a trinta anos.",
+ "ficha": "Acrescenta ao Código Penal, entre as hipóteses de homicídio qualificado, o homicídio cometido contra criança de até doze anos de idade incompletos, com pena de reclusão de vinte a trinta anos. Muda também a Lei dos Crimes Hediondos para incluir esse caso na lista de crimes hediondos, consumados ou tentados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2279142",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1997329"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1997329",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

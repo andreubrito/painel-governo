@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1768-2023",
+ "rotulo": "PL 1768/2023",
+ "dica": "Dispõe sobre a repactuação de dívidas oriundas de operações de crédito rural e altera a Lei nº 13.340, de 28 de setembro de 2016.",
+ "ficha": "Dispõe sobre a repactuação de dívidas oriundas de operações de crédito rural. Altera também a Lei nº 13.340, de 28 de setembro de 2016.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2355510",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161393",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f855466d-957d-4ed3-b972-b3bae787e8e4"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f855466d-957d-4ed3-b972-b3bae787e8e4",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

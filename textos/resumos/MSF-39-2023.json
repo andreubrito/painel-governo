@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-39-2023",
+ "rotulo": "MSF 39/2023",
+ "dica": "Submete ao Senado o nome de José Eduardo Guidi para exercer o cargo de Diretor de Infraestrutura Ferroviária do Departamento Nacional de Infraestrutura de Transportes (DNIT).",
+ "ficha": "Submete à apreciação do Senado o nome de José Eduardo Guidi para exercer o cargo de Diretor de Infraestrutura Ferroviária do Departamento Nacional de Infraestrutura de Transportes (DNIT). O pedido se baseia no art. 52, inciso III, alínea \"f\", da Constituição e no art. 88-A da Lei nº 10.233, de 5 de junho de 2001.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158390",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3b2dc73c-4935-460b-a788-0b6f898ccec5"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3b2dc73c-4935-460b-a788-0b6f898ccec5",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

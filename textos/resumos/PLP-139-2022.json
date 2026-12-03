@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-139-2022",
+ "rotulo": "PLP 139/2022",
+ "dica": "Acrescenta à Lei Complementar nº 91, de 22 de dezembro de 1997, regra para manter os coeficientes do FPM de Municípios com redução populacional aferida em censo demográfico, com redutor financeiro sobre eventuais ganhos.",
+ "ficha": "Acrescenta o art. 5º-A à Lei Complementar nº 91, de 22 de dezembro de 1997, para manter os coeficientes do Fundo de Participação dos Municípios (FPM) dos Municípios com redução populacional aferida em censo demográfico. Sobre eventuais ganhos decorrentes dessa manutenção, aplica-se um redutor financeiro. Altera também a Lei nº 14.133, de 1º de abril de 2021.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2337246",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157254",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/26626db9-cc8e-4670-abc0-607d3fe3196b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/26626db9-cc8e-4670-abc0-607d3fe3196b",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

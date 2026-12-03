@@ -1,0 +1,19 @@
+{
+ "chave": "REQ-4403-2023",
+ "rotulo": "REQ 4403/2023",
+ "dica": "Pede regime de urgência, nos termos do art. 155 do Regimento Interno da Câmara dos Deputados, para a apreciação do PL nº 4831 de 2023, que altera a Lei nº 9.074, de 7 de julho de 1995, e a Lei nº 10.848, de 15 de março de 2004.",
+ "ficha": "Requer regime de urgência, com base no art. 155 do Regimento Interno da Câmara dos Deputados (RICD), para apreciar o PL nº 4831 de 2023. Esse projeto altera a Lei nº 9.074, de 7 de julho de 1995, e a Lei nº 10.848, de 15 de março de 2004, e dá outras providências.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2415411",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2379898"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2379898",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

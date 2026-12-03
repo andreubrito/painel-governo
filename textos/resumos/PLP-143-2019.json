@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-143-2019",
+ "rotulo": "PLP 143/2019",
+ "dica": "Altera a Lei de Responsabilidade Fiscal para vedar a limitação de empenho e de movimentação financeira das despesas relativas ao Instituto Nacional de Propriedade Industrial (INPI).",
+ "ficha": "Muda a Lei de Responsabilidade Fiscal (Lei Complementar nº 101, de 4 de maio de 2000) para vedar a limitação de empenho e de movimentação financeira das despesas relativas ao Instituto Nacional de Propriedade Industrial (INPI).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2205254",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159364",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/78b2c5a8-ab35-4c85-b02f-d6b8b379b70d"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/78b2c5a8-ab35-4c85-b02f-d6b8b379b70d",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

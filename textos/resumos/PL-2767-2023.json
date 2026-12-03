@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2767-2023",
+ "rotulo": "PL 2767/2023",
+ "dica": "Regulamenta os programas de milhagem das companhias aéreas: fixa em três anos o prazo mínimo de validade dos pontos, exige aviso ao cliente seis meses antes do vencimento e proíbe a venda de pontos a terceiros.",
+ "ficha": "A companhia fica obrigada a informar todo mês, por meio eletrônico, o número de pontos do cliente e a divulgar em todos os locais de venda os pontos necessários ao resgate, que para um mesmo trecho não podem passar do dobro do exigido nos meses de menor movimento. Mudanças unilaterais só valem um ano após o anúncio. As taxas das passagens resgatadas não podem exceder as das passagens regulares, e é proibida taxa para transferir pontos de instituições financeiras.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2364571",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2277208"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2277208",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

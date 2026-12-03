@@ -6,15 +6,15 @@
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/1672576",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/136000",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1374739"
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2eeede32-6373-498c-9e26-b291e8609aca"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1374739",
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2eeede32-6373-498c-9e26-b291e8609aca",
  "fonte_lida_em": "2026-12-03",
  "escrito_em": "2026-12-03",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

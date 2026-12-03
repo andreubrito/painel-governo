@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-79-2023",
+ "rotulo": "MSF 79/2023",
+ "dica": "Submete ao Senado o nome de Paulo Picchetti para o cargo de Diretor do Banco Central do Brasil, na vaga do fim do mandato de Fernanda Magalhães Rumenos Guardado em 31 de dezembro de 2023.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Paulo Picchetti para exercer o cargo de Diretor do Banco Central do Brasil. A vaga decorre do término do mandato de Fernanda Magalhães Rumenos Guardado em 31 de dezembro de 2023. A indicação se apoia no art. 52, inciso III, alínea \"d\", da Constituição e no art. 4º, caput, da Lei Complementar nº 179, de 24 de fevereiro de 2021.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161128",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/78c1d3d9-45ae-4a4e-b917-b1667f4651c0"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/78c1d3d9-45ae-4a4e-b917-b1667f4651c0",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

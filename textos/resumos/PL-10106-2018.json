@@ -1,0 +1,19 @@
+{
+ "chave": "PL-10106-2018",
+ "rotulo": "PL 10106/2018",
+ "dica": "Muda a Lei Orgânica da Saúde (Lei nº 8.080, de 19 de setembro de 1990) para obrigar a publicação na internet de informações aos usuários do Sistema Único de Saúde (SUS).",
+ "ficha": "Altera a Lei nº 8.080, de 19 de setembro de 1990 (Lei Orgânica da Saúde), para dispor sobre a obrigatoriedade de publicação na internet de informações dirigidas aos usuários do Sistema Único de Saúde (SUS).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2173222",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1654890"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1654890",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

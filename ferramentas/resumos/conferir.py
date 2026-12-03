@@ -23,7 +23,7 @@ PROIBIDAS = [
 EXCECOES = [
     "ensino fundamental", "educação fundamental", "direito fundamental", "patrimônio histórico", "centro histórico",
     "sítio histórico", "acervo histórico", "conjunto histórico", "histórico escolar", "histórico de ", "histórico do ",
-    "histórico da ", "relevante interesse",
+    "histórico da ", "relevante interesse", "preceito fundamental", "direitos fundamentais",
 ]
 # Palavras com maiúscula que podem aparecer sem estar na fonte (nomes genéricos de instituições e atos).
 LIVRES = {

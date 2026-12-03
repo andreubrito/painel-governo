@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1434-2011",
+ "rotulo": "PL 1434/2011",
+ "dica": "Cria o Fundo Nacional de Assistência ao Estudante de Nível Superior (FUNAES), para apoiar estudantes de baixa renda com moradia estudantil, bolsas de manutenção, saúde, material didático e de pesquisa, restaurantes subsidiados e inclusão digital.",
+ "ficha": "Institui o FUNAES, destinado ao apoio a estudantes de baixa renda. Seus recursos virão do Orçamento da União, de doações de pessoas jurídicas tributadas com base no lucro real, que poderão ser deduzidas do imposto de renda e da contribuição social sobre o lucro líquido até o limite de um por cento, e de outras receitas. O órgão gestor, designado pelo Presidente da República, define os critérios que caracterizam os estudantes de baixa renda beneficiários.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/503670",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=876823"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=876823",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-38-2023",
+ "rotulo": "MSF 38/2023",
+ "dica": "Submete ao Senado o nome de Alfredo Cesar Martinho Leoni, Ministro de Primeira Classe da carreira de diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil no Sultanato de Omã.",
+ "ficha": "O Presidente da República submete à apreciação do Senado Federal a indicação de Alfredo Cesar Martinho Leoni, Ministro de Primeira Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil no Sultanato de Omã. A indicação se dá com base no art. 52, inciso IV, da Constituição, e no art. 39, combinado com o art. 41, da Lei nº 11.440, de 2006.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158168",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/13ee6f52-03a4-45d0-bd79-7648d2424e3f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/13ee6f52-03a4-45d0-bd79-7648d2424e3f",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

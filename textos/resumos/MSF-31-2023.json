@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-31-2023",
+ "rotulo": "MSF 31/2023",
+ "dica": "Submete ao Senado a indicação de Silvana Polich, Ministra de Segunda Classe do Quadro Especial da Carreira de Diplomata, para exercer o cargo de Embaixadora do Brasil na República da Croácia.",
+ "ficha": "Submete à apreciação do Senado a indicação de Silvana Polich, Ministra de Segunda Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixadora do Brasil na República da Croácia. O pedido se baseia no art. 52, inciso IV, da Constituição e na Lei nº 11.440, de 2006.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158036",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2fddd8a3-56cf-461c-a56a-60855b87fc68"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2fddd8a3-56cf-461c-a56a-60855b87fc68",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

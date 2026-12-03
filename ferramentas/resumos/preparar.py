@@ -156,10 +156,15 @@ def preparar(item, saida):
     cam = cam if cam and "erro" not in cam else None
     sen = sen if sen and "erro" not in sen else None
     teor, url_teor, nota, descartados = "", None, 0, []
-    for fonte in (cam, sen):  # Câmara primeiro; o Senado só se o da Câmara não tiver nota máxima
+    # Câmara primeiro; o Senado só se o da Câmara não tiver nota máxima. Com "NOVA EMENTA", o inteiro teor da
+    # Câmara é a versão original do projeto, e o do Senado é o texto que a Câmara aprovou: o Senado vem primeiro.
+    nova = tipo != "MPV" and "NOVA EMENTA" in ((cam or {}).get("ementa") or "")
+    for fonte in ((sen, cam) if nova else (cam, sen)):
         if fonte and fonte.get("url_teor") and nota < 2:
             txt = texto_pdf(fonte["url_teor"])
             n = teor_confere(txt, tipo, num, ano) if txt else 0
+            if nova and fonte is sen and n:
+                n = 2  # o texto que a Câmara aprovou não traz o número nem o ano do projeto de origem
             if n > nota:
                 if url_teor:
                     descartados.append(url_teor)

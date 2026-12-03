@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1019-2025",
+ "rotulo": "PL 1019/2025",
+ "dica": "Acrescenta um artigo à Lei nº 9.049, de 18 de maio de 1995, para facultar a afixação, na Cédula de Identidade, do registro da deficiência física do surdo.",
+ "ficha": "Altera a Lei nº 9.049, de 18 de maio de 1995, para acrescentar artigo. A afixação, na Cédula de Identidade, do registro da deficiência física do surdo passa a ser facultativa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/255291",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167568",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0a54b484-8cec-4997-ad80-3e4c02ab8c3c"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0a54b484-8cec-4997-ad80-3e4c02ab8c3c",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

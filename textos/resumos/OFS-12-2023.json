@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-12-2023",
+ "rotulo": "OFS 12/2023",
+ "dica": "Submete ao Senado Federal a indicação de João Paulo Santos Schoucair, Promotor de Justiça do Ministério Público do Estado da Bahia, para compor o Conselho Nacional de Justiça (CNJ), na vaga destinada ao Ministério Público estadual.",
+ "ficha": "A indicação é feita com base no artigo 103-B, inciso XI, da Constituição Federal, e foi encaminhada ao Senado Federal pelo Procurador-Geral da República. A vaga é para a composição bienal do CNJ, destinada ao Ministério Público estadual.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158155",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b5dcdfa1-5455-45d2-8ee6-4c5b0f5a4f5b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b5dcdfa1-5455-45d2-8ee6-4c5b0f5a4f5b",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

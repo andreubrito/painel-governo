@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-13-2023",
+ "rotulo": "MSF 13/2023",
+ "dica": "Submete ao Senado o nome do diplomata George Monteiro Prata, Ministro de Primeira Classe, para exercer o cargo de Embaixador do Brasil na República da Indonésia.",
+ "ficha": "Leva à apreciação do Senado Federal o nome de George Monteiro Prata, Ministro de Primeira Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para o cargo de Embaixador do Brasil na República da Indonésia. A mensagem do Presidente da República cita o art. 52, inciso IV, da Constituição e os arts. 39 e 41 da Lei nº 11.440, de 2006. Anexa, ainda, informações sobre a qualificação profissional do indicado.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157165",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/02dd101c-6784-4d44-a200-86a0500c0eb3"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/02dd101c-6784-4d44-a200-86a0500c0eb3",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

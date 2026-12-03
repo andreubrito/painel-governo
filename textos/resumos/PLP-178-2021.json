@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-178-2021",
+ "rotulo": "PLP 178/2021",
+ "dica": "Institui o Estatuto Nacional de Simplificação de Obrigações Tributárias Acessórias, com Nota Fiscal Brasil Eletrônica, Declaração Fiscal Digital e Registro Cadastral Unificado, e um comitê de 12 membros que define padrões nacionais.",
+ "ficha": "Institui o Estatuto Nacional de Simplificação de Obrigações Tributárias Acessórias, com a Nota Fiscal Brasil Eletrônica (NFB-e), a Declaração Fiscal Digital (DFD) e o Registro Cadastral Unificado (RCU). Cria um comitê ligado ao Ministério da Economia, com 12 membros: 4 da Receita Federal, 4 dos Estados e do Distrito Federal e 4 dos Municípios. Ele define padrões nacionais e regulamenta por resolução as obrigações acessórias de todos os entes, ressalvadas as competências do Comitê Gestor do Simples Nacional. União, Estados, Distrito Federal e Municípios passam a ter acesso às bases de dados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2304353",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155500",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2095275"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2095275",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

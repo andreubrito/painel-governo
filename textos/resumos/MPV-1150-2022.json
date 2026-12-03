@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1150-2022",
+ "rotulo": "MPV 1150/2022",
+ "dica": "Altera o Código Florestal para regulamentar prazos e condições de adesão ao Programa de Regularização Ambiental (PRA), e altera a Lei nº 11.428, de 22 de dezembro de 2006.",
+ "ficha": "Altera a Lei nº 12.651, de 25 de maio de 2012, o Código Florestal, para regulamentar prazos e condições da adesão ao Programa de Regularização Ambiental (PRA). O tema envolve o prazo e a inscrição de imóvel rural no Cadastro Ambiental Rural (CAR). Altera ainda a Lei nº 11.428, de 22 de dezembro de 2006.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345368",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155632",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479811"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479811",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

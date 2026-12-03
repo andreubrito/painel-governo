@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-89-2023",
+ "rotulo": "MSF 89/2023",
+ "dica": "Submete ao Senado o nome de Paulo Gustavo Gonet Branco para o cargo de Procurador-Geral da República, na vaga aberta com o término do mandato de Antônio Augusto Brandão de Aras.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Paulo Gustavo Gonet Branco para exercer o cargo de Procurador-Geral da República. A vaga decorre do término do mandato de Antônio Augusto Brandão de Aras. A indicação é feita nos termos do art. 128, § 1º, da Constituição.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161291",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/072c1e9d-2662-449b-a607-1b1acc3d9946"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/072c1e9d-2662-449b-a607-1b1acc3d9946",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-4-2023",
+ "rotulo": "OFS 4/2023",
+ "dica": "Submete ao Senado Federal o nome de Fernando da Silva Comin para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público dos Estados.",
+ "ficha": "O nome é submetido à apreciação do Senado Federal com base no artigo 130-A, inciso III, da Constituição Federal, para a vaga do CNMP destinada ao Ministério Público dos Estados.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157364",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/698e317a-ae0a-4296-8af5-08c951ab9d1f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/698e317a-ae0a-4296-8af5-08c951ab9d1f",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

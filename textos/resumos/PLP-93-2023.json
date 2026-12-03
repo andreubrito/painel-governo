@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-93-2023",
+ "rotulo": "PLP 93/2023",
+ "dica": "Institui o regime fiscal sustentável, chamado oficialmente de novo arcabouço fiscal, e altera a Lei de Responsabilidade Fiscal.",
+ "ficha": "Institui o regime fiscal sustentável, com fundamento no artigo 6º da Emenda Constitucional nº 126, de 21 de dezembro de 2022, e no artigo 163 da Constituição Federal. Trata de metas fiscais, resultado primário e limite de despesa. Altera a Lei de Responsabilidade Fiscal (Lei Complementar nº 101, de 4 de maio de 2000), com mudanças nos critérios de limitação de empenho, contingenciamento e movimentação financeira.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2357053",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157826",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6e18e715-76ec-48e1-9fe0-690611e52716"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6e18e715-76ec-48e1-9fe0-690611e52716",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

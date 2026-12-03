@@ -1,0 +1,18 @@
+{
+ "chave": "OFS-6-2023",
+ "rotulo": "OFS 6/2023",
+ "dica": "Submete ao Senado o nome de Marcus Vinícius Caetano Pestana da Silva para o cargo de Diretor-Executivo da Instituição Fiscal Independente do Senado Federal.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Marcus Vinícius Caetano Pestana da Silva para o cargo de Diretor-Executivo da Instituição Fiscal Independente do Senado Federal, nos termos do inciso I do § 2º do art. 1º da Resolução do Senado Federal nº 42, de 2016.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157637"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

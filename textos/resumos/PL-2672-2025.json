@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2672-2025",
+ "rotulo": "PL 2672/2025",
+ "dica": "Muda o Código Penal para tipificar de forma mais gravosa os crimes de lesão corporal, contra a honra, ameaça e desacato quando cometidos contra médicos e demais profissionais da saúde no exercício de sua profissão.",
+ "ficha": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal). Os crimes de lesão corporal, contra a honra, ameaça e desacato passam a ser tipificados de forma mais gravosa quando cometidos contra médicos e demais profissionais da saúde no exercício de sua profissão.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2121642",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168904",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/71d59cb8-aff2-4926-a922-71da4938746a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/71d59cb8-aff2-4926-a922-71da4938746a",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

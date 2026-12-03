@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-75-2023",
+ "rotulo": "MSF 75/2023",
+ "dica": "Submete ao Senado o nome de Maria Elisa Teófilo de Luna, Ministra de Primeira Classe da carreira de diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixadora do Brasil na República de Trinidad e Tobago.",
+ "ficha": "O Presidente da República submete à apreciação do Senado Federal o nome de Maria Elisa Teófilo de Luna, Ministra de Primeira Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixadora do Brasil na República de Trinidad e Tobago. A indicação se dá com base no art. 52, inciso IV, da Constituição, e no art. 39, combinado com o art. 41, da Lei nº 11.440, de 2006.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160911",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/23c3294f-3b9a-4ee4-b298-c6256b8aba14"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/23c3294f-3b9a-4ee4-b298-c6256b8aba14",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

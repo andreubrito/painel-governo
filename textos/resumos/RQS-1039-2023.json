@@ -1,0 +1,19 @@
+{
+ "chave": "RQS-1039-2023",
+ "rotulo": "RQS 1039/2023",
+ "dica": "Pede calendário especial, com dispensa de interstício, para a Proposta de Emenda à Constituição nº 8, de 2021, que dispõe sobre os pedidos de vista, a declaração de inconstitucionalidade e a concessão de medidas cautelares nos tribunais.",
+ "ficha": "Pede calendário especial, com dispensa de interstício, para a Proposta de Emenda à Constituição nº 8, de 2021. Essa proposta de emenda dispõe sobre os pedidos de vista, a declaração de inconstitucionalidade e a concessão de medidas cautelares nos tribunais.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161174",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9aa9ba72-7bb1-4324-b7ef-1879fff67375"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9aa9ba72-7bb1-4324-b7ef-1879fff67375",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

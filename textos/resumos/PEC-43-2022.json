@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-43-2022",
+ "rotulo": "PEC 43/2022",
+ "dica": "Acrescenta ao Ato das Disposições Constitucionais Transitórias o art. 121, que assegura prazo de vigência adicional aos instrumentos de permissão lotérica em vigor na data de publicação da emenda.",
+ "ficha": "Acrescenta o art. 121 ao Ato das Disposições Constitucionais Transitórias. Termos de credenciamento, contratos, aditivos e outras formas de ajuste de permissão lotérica em vigor na data de publicação, destinados à venda de serviços lotéricos, terão prazo de vigência adicional. Esse prazo conta do término do prazo do instrumento vigente, independentemente da data de seu termo inicial. A emenda entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155501",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5ca8942e-eebf-454a-a6fc-5ddd2e60ff63"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5ca8942e-eebf-454a-a6fc-5ddd2e60ff63",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

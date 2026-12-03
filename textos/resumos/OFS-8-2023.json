@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-8-2023",
+ "rotulo": "OFS 8/2023",
+ "dica": "Submete ao Senado Federal a indicação de Moacyr Rey Filho, Promotor de Justiça, para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público do Distrito Federal e Territórios.",
+ "ficha": "A indicação é feita com base no artigo 130-A, inciso II, da Constituição Federal. O indicado é Promotor de Justiça e a vaga é a destinada ao Ministério Público do Distrito Federal e Territórios no CNMP.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157944",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c2594c57-18cd-477d-9a04-e3f8db148fe9"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c2594c57-18cd-477d-9a04-e3f8db148fe9",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

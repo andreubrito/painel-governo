@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-281-2019",
+ "rotulo": "PLP 281/2019",
+ "dica": "Define os regimes de resolução de estabilização e de liquidação compulsória para instituições autorizadas a funcionar pelo Banco Central, pela Superintendência de Seguros Privados e pela Comissão de Valores Mobiliários, e indica a autoridade de resolução de cada caso.",
+ "ficha": "Os regimes se aplicam a instituições financeiras e demais autorizadas pelo Banco Central, operadoras de infraestruturas do mercado financeiro, administradoras de bolsas e de mercados de balcão organizado, seguradoras, sociedades de capitalização, resseguradoras locais e entidades abertas de previdência complementar. A autoridade de resolução poderá decretar o regime mais adequado, por exemplo, em caso de insolvência ou de insuficiência de liquidez da pessoa jurídica.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2236186",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1851535"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1851535",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

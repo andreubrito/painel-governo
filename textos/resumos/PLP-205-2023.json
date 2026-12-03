@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-205-2023",
+ "rotulo": "PLP 205/2023",
+ "dica": "Muda a Lei Paulo Gustavo para autorizar Estados, Distrito Federal e Municípios a executar os recursos até 31 de dezembro de 2024 e para determinar a devolução do saldo remanescente ao Tesouro Nacional.",
+ "ficha": "Altera a Lei Complementar nº 195, de 8 de julho de 2022 (Lei Paulo Gustavo). Estados, Distrito Federal e Municípios ficam autorizados a executar os recursos até 31 de dezembro de 2024. Encerrado o prazo, o saldo remanescente das contas específicas deve ser restituído em até 10 dias úteis à conta única do Tesouro Nacional, por Guia de Recolhimento da União eletrônica. Também define quais despesas contam como desenvolvimento do espaço ou das atividades culturais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2405607",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160251",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2362438"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2362438",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

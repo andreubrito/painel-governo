@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6256-2019",
+ "rotulo": "PL 6256/2019",
+ "dica": "Institui a Política Nacional de Linguagem Simples nos órgãos e entidades da administração pública direta e indireta de todos os entes federativos.",
+ "ficha": "Institui a Política Nacional de Linguagem Simples nos órgãos e entidades da administração pública direta e indireta de todos os entes federativos. A política trata da garantia de uso de linguagem simples pela administração pública e define finalidade, princípios e diretrizes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2231632",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161592",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ed1bfa07-56e9-435c-b54a-bf2d29334ac3"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ed1bfa07-56e9-435c-b54a-bf2d29334ac3",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-18-2023",
+ "rotulo": "OFS 18/2023",
+ "dica": "Submete ao Senado a indicação de Edvaldo Nilo de Almeida, eleito pelo Plenário da Câmara dos Deputados, para o Conselho Nacional do Ministério Público, na vaga destinada à Câmara dos Deputados.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Edvaldo Nilo de Almeida para compor o Conselho Nacional do Ministério Público, na vaga destinada à Câmara dos Deputados, nos termos do art. 130-A, inciso VI, da Constituição. O Plenário da Câmara o elegeu em sessão realizada em 15 de agosto de 2023.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159360",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7ca2d12c-ed8c-4a89-8045-905b8a5c7766"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7ca2d12c-ed8c-4a89-8045-905b8a5c7766",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

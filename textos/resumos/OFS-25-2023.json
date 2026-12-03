@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-25-2023",
+ "rotulo": "OFS 25/2023",
+ "dica": "Submete ao Senado a indicação do ministro Guilherme Augusto Caputo Bastos, do Tribunal Superior do Trabalho, para o Conselho Nacional de Justiça, na vaga destinada ao Ministro do Tribunal Superior do Trabalho.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Guilherme Augusto Caputo Bastos para compor o Conselho Nacional de Justiça, na vaga destinada ao Ministro do Tribunal Superior do Trabalho, nos termos do art. 103-B, inciso III, da Constituição. A indicação foi decidida pelo Pleno do Tribunal Superior do Trabalho e encaminhada ao Senado em ofício de 19 de outubro de 2023.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160914",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2ce09657-4495-48bb-8f15-f5f8147aaa4d"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2ce09657-4495-48bb-8f15-f5f8147aaa4d",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

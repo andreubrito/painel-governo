@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2876-2025",
+ "rotulo": "PL 2876/2025",
+ "dica": "Muda o art. 15 da Lei nº 10.826, de 22 de dezembro de 2003, para aumentar a pena de reclusão do crime de disparo de arma de fogo quando a arma for de uso restrito ou proibido.",
+ "ficha": "Dá nova redação ao art. 15 da Lei nº 10.826, de 22 de dezembro de 2003, que dispõe sobre registro, posse e comercialização de armas de fogo e munição, sobre o Sistema Nacional de Armas e define crimes. Aumenta a pena de reclusão para o crime de disparo de arma de fogo quando for de uso restrito ou proibido.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/264726",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169091",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=241394"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=241394",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

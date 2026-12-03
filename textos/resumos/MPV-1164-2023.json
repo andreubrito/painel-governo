@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1164-2023",
+ "rotulo": "MPV 1164/2023",
+ "dica": "Institui o Programa Bolsa Família, no Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, em substituição ao Programa Auxílio Brasil, e altera leis sobre assistência social e desconto em folha.",
+ "ficha": "Institui o Programa Bolsa Família, no âmbito do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, em substituição ao Programa Auxílio Brasil. Altera a Lei Orgânica da Assistência Social, a Lei nº 10.820, de 2003, sobre desconto em folha de pagamento, e a Lei nº 10.779, de 2003. Revoga dispositivos das Leis nºs 14.284, de 2021, e 14.342, de 2022, e da Medida Provisória nº 1.155, de 2023.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2349947",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156003",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479825"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479825",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "REQ-31-2023",
+ "rotulo": "REQ 31/2023",
+ "dica": "Pede que o deputado Fernando Marangoni seja incluído como coautor do PL 2880/2022, que prevê a criação de prêmios de incentivo às boas práticas na área de resíduos sólidos.",
+ "ficha": "Pede que o deputado Fernando Marangoni seja incluído como coautor do PL 2880/2022. Esse projeto altera a lei que institui a Política Nacional de Resíduos Sólidos (PNRS) para prever a criação de prêmios de incentivo às boas práticas na área de resíduos sólidos. O requerimento é feito com base no art. 102 do Regimento Interno da Câmara dos Deputados, e o autor do projeto, deputado Danilo Forte, concorda com o pedido.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2346838",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155826",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232253"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232253",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

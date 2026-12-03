@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-153-2015",
+ "rotulo": "PLP 153/2015",
+ "dica": "Muda a Lei Complementar nº 87, de 13 de setembro de 1996 (Lei Kandir): a União passaria a entregar aos Estados e seus Municípios o equivalente a 1% do total das exportações de bens do País no ano, como compensação de perdas de arrecadação do ICMS.",
+ "ficha": "Altera o art. 31 da Lei Complementar nº 87, de 13 de setembro de 1996 (Lei Kandir), para estabelecer a metodologia de compensação de perdas de arrecadação do ICMS pelos Estados. A União entregaria aos Estados e seus Municípios o equivalente a 1% do total das exportações de bens do País no ano. A parcela de cada Estado seria proporcional ao saldo de sua balança comercial com o exterior no ano anterior, em relação à soma dos saldos de todos os Estados e do Distrito Federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/1701755",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1380714"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1380714",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

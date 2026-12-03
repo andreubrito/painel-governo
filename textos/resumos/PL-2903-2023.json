@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2903-2023",
+ "rotulo": "PL 2903/2023",
+ "dica": "Regulamenta o art. 231 da Constituição Federal: define as terras indígenas, fixa regras para o reconhecimento e a demarcação e trata do uso e da gestão dessas terras.",
+ "ficha": "Define como terras indígenas as tradicionalmente ocupadas, as reservadas e as adquiridas. São tradicionalmente ocupadas as que, na data da promulgação da Constituição, eram ao mesmo tempo habitadas em caráter permanente, usadas em atividades produtivas, imprescindíveis à preservação de recursos ambientais e necessárias à reprodução física e cultural; a ausência da comunidade em 5 de outubro de 1988 afasta o enquadramento, salvo renitente esbulho comprovado. A demarcação conta obrigatoriamente com Estados e Municípios, com contraditório e ampla defesa aos interessados, e fica vedada a ampliação de terras já demarcadas.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157888",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/556323b2-eb89-488d-8340-7ad59dc929c8"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/556323b2-eb89-488d-8340-7ad59dc929c8",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

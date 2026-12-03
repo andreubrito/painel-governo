@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2470-2022",
+ "rotulo": "PL 2470/2022",
+ "dica": "Reduz a zero o PIS/Pasep e a Cofins sobre as receitas de empresas de recapagem, recauchutagem, remoldagem, duplagem e vulcanização de pneumáticos e sobre a compra de máquinas e equipamentos para seu ativo imobilizado. Exclui o Simples Nacional.",
+ "ficha": "Reduz a zero as alíquotas de PIS/Pasep e Cofins sobre as receitas dessas empresas e sobre a aquisição de máquinas, equipamentos, partes e peças destinados ao seu ativo imobilizado, e não vale para empresas do Simples Nacional. Os agentes financeiros oficiais de fomento deverão incluir, em suas linhas prioritárias de crédito, projetos dessas empresas, para capital de giro e investimentos, disponíveis em até 180 dias da publicação da lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2407560",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154726",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365996"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365996",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

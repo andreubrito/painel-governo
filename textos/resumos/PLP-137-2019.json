@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-137-2019",
+ "rotulo": "PLP 137/2019",
+ "dica": "Muda a Lei do Simples Nacional: a microempresa e a empresa de pequeno porte com empenhos liquidados e não pagos em até 30 dias pela administração pública passam a receber uma cédula de crédito microempresarial.",
+ "ficha": "A cédula é um título de crédito emitido pelo ente público devedor em favor da microempresa ou da empresa de pequeno porte, com promessa de pagamento em dinheiro e prazo máximo de 12 meses. Vale para empenhos liquidados por órgãos e entidades da União, dos Estados, do Distrito Federal e dos Municípios. Passados 15 dias da emissão sem pagamento, a empresa pode negociar o título, por endosso, em instituições financeiras conveniadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2419868",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/136886",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2392564"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2392564",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

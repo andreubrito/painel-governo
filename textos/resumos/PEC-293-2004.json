@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-293-2004",
+ "rotulo": "PEC 293/2004",
+ "dica": "Muda a Constituição em pontos do sistema tributário: prevê limites à carga tributária, veda tributar a importação de certas obras de arte, trata do ITR, da divisão da receita dos municípios e cria programa de renda mínima.",
+ "ficha": "Estabelece limites e mecanismos de controle da carga tributária nacional. Veda a tributação da importação de obras de arte de artistas brasileiros, ainda que produzidas no exterior, e de artistas estrangeiros sobre temas brasileiros. Define que, da receita pertencente aos Municípios, três quartos são creditados conforme lei complementar e um quarto conforme lei estadual. A União instituirá programa de renda mínima, que pode ser realizado por convênio com Estados, Distrito Federal e Municípios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/259094",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1668324"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1668324",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

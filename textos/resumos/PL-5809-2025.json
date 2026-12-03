@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5809-2025",
+ "rotulo": "PL 5809/2025",
+ "dica": "Muda a Lei dos Crimes Ambientais para tipificar como crime a comercialização de peixe ornamental e a venda, exportação, aquisição e guarda de espécimes da fauna silvestre quando praticado de forma permanente, em grande escala, em caráter nacional ou internacional.",
+ "ficha": "Altera a Lei nº 9.605, de 12 de fevereiro de 1998 (Lei dos Crimes Ambientais). Tipifica como crime a comercialização de peixe ornamental e a venda, exportação, aquisição e guarda de espécimes da fauna silvestre quando praticado de forma permanente, em grande escala, em caráter nacional ou internacional, e aumenta a pena quando houver tentativa de evitar o flagrante, entre outros pontos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/106701",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171599",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4cf2adbc-338d-453f-88de-1fd8f1c1c5a5"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4cf2adbc-338d-453f-88de-1fd8f1c1c5a5",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

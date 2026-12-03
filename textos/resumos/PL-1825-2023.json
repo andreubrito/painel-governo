@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1825-2023",
+ "rotulo": "PL 1825/2023",
+ "dica": "Institui a Semana Cultural Interescolar nos estabelecimentos de ensino fundamental e médio, como parte do calendário escolar, com realização em outubro.",
+ "ficha": "Institui a Semana Cultural Interescolar nos estabelecimentos de ensino fundamental e médio. O evento passa a integrar o calendário escolar e é realizado em outubro.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2355879",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161968",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/11f96f62-4a0a-4790-b3ec-704ab50f4339"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/11f96f62-4a0a-4790-b3ec-704ab50f4339",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

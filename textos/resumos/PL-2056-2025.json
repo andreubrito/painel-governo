@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2056-2025",
+ "rotulo": "PL 2056/2025",
+ "dica": "Define que imóveis de origem ilícita, localizados em áreas de favelas e periferias e incorporados ao patrimônio público, tenham como destinação prioritária o reaproveitamento social, e institui o Programa Justiça Restaurativa Territorial.",
+ "ficha": "A destinação deve observar, preferencialmente, espaços de uso coletivo, serviços públicos essenciais indicados pela população local ou o fortalecimento da presença institucional do Estado. Será precedida de avaliação técnica, estudo de impacto territorial e social e consulta comunitária. Proíbe instalar unidades permanentes de forças de segurança pública antes de atendidas as demais necessidades da comunidade local, salvo hipóteses excepcionais fundamentadas e precedidas de consulta comunitária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2503426",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171473",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897199"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897199",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}
