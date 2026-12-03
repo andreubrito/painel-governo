@@ -1,0 +1,146 @@
+"""Teste automático dos resumos: reprova número, sigla ou nome que não esteja na fonte.
+
+Uso: python3 -m ferramentas.resumos.conferir dados/resumos/rascunhos/lote-01.json [...]
+Sai com código 1 se algum resumo reprovar. A fonte de cada proposição é
+dados/resumos/fontes/<chave>.txt (ver INSTRUCOES.md).
+"""
+import json
+import os
+import re
+import sys
+import unicodedata
+
+FONTES = os.environ.get("RESUMOS_FONTES", "dados/resumos/fontes")
+LIMITES = {"dica": (2, 300), "ficha": (4, 700)}
+ESCALA = {"mil": 1e3, "milhão": 1e6, "milhões": 1e6, "bilhão": 1e9, "bilhões": 1e9, "trilhão": 1e12, "trilhões": 1e12}
+PROIBIDAS = [
+    "importante", "fundamental", "essencial", "histórico", "histórica", "polêmic", "crucial", "relevante",
+    "inovador", "ambicios", "positiv", "negativ", "benéfic", "prejudic", "controvers", "acertad",
+    "o governo defende", "a oposição", "base aliada", "governista", "deve ser aprovad", "deverá ser aprovad",
+    "provavelmente", "promete", "espera-se", "é esperado", "você", "nós ", "!", "?",
+]
+# Palavras com maiúscula que podem aparecer sem estar na fonte (nomes genéricos de instituições e atos).
+LIVRES = {
+    "câmara", "senado", "congresso", "nacional", "federal", "união", "brasil", "executivo", "legislativo",
+    "judiciário", "presidente", "presidência", "república", "constituição", "lei", "leis", "código",
+    "estado", "estados", "municípios", "distrito", "governo", "poder", "medida", "provisória", "projeto",
+    "proposta", "emenda", "decreto", "orçamento", "deputados", "senadores", "tesouro", "previdência",
+}
+SIGLAS_LIVRES = {"MP", "MPS", "MPV", "PL", "PLP", "PEC", "PLN", "PDL", "PLV", "CF", "RS", "R"}
+
+
+def sem_acento(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn").lower()
+
+
+def valor(tok):
+    """'11.012.000.000,00' -> 11012000000.0; '11,012' -> 11.012; '1.363' -> 1363.0."""
+    t = tok.strip(".,")
+    if "," in t:
+        t = t.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"\d{1,3}(\.\d{3})+", t):
+        t = t.replace(".", "")
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+
+def numeros_da_fonte(txt):
+    toks = re.findall(r"\d[\d.,]*\d|\d", txt)
+    digitos = {re.sub(r"\D", "", t).lstrip("0") or "0" for t in toks}
+    valores = {v for v in (valor(t) for t in toks) if v is not None}
+    return digitos, valores
+
+
+def confere_numero(tok, depois, digitos, valores):
+    d = re.sub(r"\D", "", tok).lstrip("0") or "0"
+    if d in digitos:
+        return True
+    v = valor(tok)
+    if v is None:
+        return False
+    if v in valores:
+        return True
+    m = re.match(r"\s*(mil|milhão|milhões|bilhão|bilhões|trilhão|trilhões)\b", depois)
+    if m:
+        escala = ESCALA[m.group(1)]
+        casas = len(tok.split(",")[1]) if "," in tok else 0
+        tolerancia = 0.5 * escala / (10 ** casas)
+        alvo = v * escala
+        return any(abs(alvo - s) <= tolerancia for s in valores)
+    return False
+
+
+def frases(t):
+    return [f for f in re.split(r"(?<=[.;:])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", t.strip()) if f]
+
+
+def conferir_texto(campo, texto, fonte, digitos, valores):
+    erros = []
+    if texto is None:
+        return erros
+    maxf, maxc = LIMITES[campo]
+    if len(texto) > maxc:
+        erros.append(f"{campo}: {len(texto)} caracteres (máximo {maxc})")
+    if len(frases(texto)) > maxf:
+        erros.append(f"{campo}: {len(frases(texto))} frases (máximo {maxf})")
+    baixo = texto.lower()
+    for p in PROIBIDAS:
+        if p in baixo:
+            erros.append(f"{campo}: expressão proibida '{p.strip()}'")
+    for m in re.finditer(r"\d[\d.,]*\d|\d", texto):
+        if not confere_numero(m.group(), texto[m.end():], digitos, valores):
+            erros.append(f"{campo}: número '{m.group()}' não está na fonte")
+    fonte_sa = sem_acento(fonte)
+    fonte_siglas = set(re.findall(r"\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}\b", fonte))
+    for f in frases(texto):
+        palavras = re.findall(r"\b[\wÀ-ÿ][\wÀ-ÿ-]*\b", f)
+        for i, w in enumerate(palavras):
+            if re.fullmatch(r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}s?", w):
+                base = w[:-1] if w.endswith("s") and w[:-1].isupper() else w
+                if base not in SIGLAS_LIVRES and base not in fonte_siglas and sem_acento(base) not in fonte_sa:
+                    erros.append(f"{campo}: sigla '{w}' não está na fonte")
+            elif i > 0 and w[0].isupper() and len(w) >= 3 and sem_acento(w) not in LIVRES:
+                if sem_acento(w) not in fonte_sa:
+                    erros.append(f"{campo}: nome '{w}' não está na fonte")
+    return erros
+
+
+def conferir_lote(caminho):
+    lote = json.load(open(caminho, encoding="utf-8"))
+    resultado = {}
+    for r in lote:
+        chave = r.get("chave")
+        fp = os.path.join(FONTES, f"{chave}.txt")
+        if not os.path.exists(fp):
+            resultado[chave] = [f"fonte {fp} não encontrada"]
+            continue
+        fonte = open(fp, encoding="utf-8").read()
+        digitos, valores = numeros_da_fonte(fonte)
+        erros = []
+        if r.get("dica") is None and r.get("ficha") is None:
+            if not r.get("sem_base"):
+                erros.append("sem texto e sem explicação em 'sem_base'")
+        for campo in ("dica", "ficha"):
+            erros += conferir_texto(campo, r.get(campo), fonte, digitos, valores)
+        resultado[chave] = erros
+    return resultado
+
+
+def main(args):
+    ruim = 0
+    for caminho in args:
+        for chave, erros in conferir_lote(caminho).items():
+            if erros:
+                ruim += 1
+                print(f"REPROVADO {chave}")
+                for e in erros:
+                    print(f"  - {e}")
+        print(f"{caminho}: conferido")
+    print("tudo aprovado" if not ruim else f"{ruim} resumo(s) reprovado(s)")
+    return 1 if ruim else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

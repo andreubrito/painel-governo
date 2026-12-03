@@ -1,0 +1,190 @@
+"""Prepara a fila de proposições para resumo e reúne o texto oficial de cada uma.
+
+Uso: python -m ferramentas.resumos.preparar [--limite N] [--saida dados/resumos/fontes]
+
+Lê os recortes já publicados no painel (carteira do Executivo, pauta e votações), monta a fila
+em ordem de prioridade e, para cada proposição, junta num arquivo de texto a ementa, as
+palavras-chave e o começo do inteiro teor (Câmara e, quando houver, Senado/Congresso).
+Esse arquivo é a única fonte que o redator do resumo pode usar. Fica em dados/, fora do git.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from coleta.http import baixar, em_paralelo, json_de  # noqa: E402
+
+SITE = "https://painel-governo.vercel.app/recortes/"
+CAMARA = "https://dadosabertos.camara.leg.br/api/v2"
+SENADO = "https://legis.senado.leg.br/dadosabertos"
+EM_ANDAMENTO = {"Câmara", "Senado", "Em tramitação", "Congresso", "Sanção"}
+LIMITE_TEOR = 9000       # caracteres do começo do inteiro teor
+LIMITE_JUSTIF = 3500     # caracteres da justificação ou exposição de motivos
+
+
+def fila():
+    """Chaves em ordem de prioridade, com o que o painel já sabe de cada uma."""
+    props = json_de(SITE + "proposicoes.json")["proposicoes"]
+    pauta = json_de(SITE + "pauta.json")
+    vot = json_de(SITE + "votacoes.json")["votacoes"]
+    info, ordem = {}, []
+
+    def por(chave, prioridade, **meta):
+        if chave not in info:
+            info[chave] = {"chave": chave, "prioridade": prioridade, **meta}
+            ordem.append(chave)
+
+    hoje = dt.date.today().isoformat()
+    # 1. carteira do Executivo ainda em tramitação
+    for p in sorted(props, key=lambda p: p.get("ult") or "", reverse=True):
+        if p.get("fase") in EM_ANDAMENTO:
+            por(p["chave"], 1, ementa=p.get("ementa"), fase=p.get("fase"), sit=p.get("sit"), executivo=True)
+    # 2. pauta desta semana em diante; 3. pauta das semanas anteriores
+    eventos = sorted(pauta.get("eventos", []), key=lambda e: e.get("data") or "")
+    for futuro in (True, False):
+        for e in (eventos if futuro else list(reversed(eventos))):
+            if ((e.get("data") or "") >= hoje) != futuro:
+                continue
+            for it in e.get("itens") or []:
+                if it.get("chave") and it.get("existe", True):
+                    por(it["chave"], 2 if futuro else 3, ementa=it.get("ementa"), executivo=bool(it.get("executivo")))
+    # 4. votadas, das mais recentes para as mais antigas
+    for v in sorted(vot, key=lambda v: (v.get("data") or "", v.get("hora") or ""), reverse=True):
+        if v.get("prop"):
+            por(v["prop"], 4, ementa=v.get("ementa"))
+    # 5. resto da carteira
+    for p in sorted(props, key=lambda p: p.get("ult") or "", reverse=True):
+        por(p["chave"], 5, ementa=p.get("ementa"), fase=p.get("fase"), sit=p.get("sit"), executivo=True)
+    return [info[c] for c in ordem]
+
+
+def texto_pdf(url):
+    """Texto de um PDF (ou HTML) oficial; vazio se não der."""
+    try:
+        dados = baixar(url, tentativas=3, tempo=90)
+    except Exception:
+        return ""
+    if dados[:4] == b"%PDF":
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+            f.write(dados)
+            f.flush()
+            r = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", f.name, "-"], capture_output=True, timeout=120)
+            txt = r.stdout.decode("utf-8", "replace")
+    else:
+        txt = re.sub(r"<[^>]+>", " ", dados.decode("utf-8", "replace"))
+    txt = re.sub(r"[ \t]+", " ", txt)
+    return re.sub(r"\n\s*\n+", "\n", txt).strip()
+
+
+def recorte_do_teor(txt):
+    """Começo do texto e, se houver, o começo da justificação ou da exposição de motivos."""
+    corpo = txt[:LIMITE_TEOR]
+    m = re.search(r"\n\s*(JUSTIFICA[ÇC][ÃA]O|EXPOSI[ÇC][ÃA]O DE MOTIVOS|E\.?M\.? n[ºo°])", txt[LIMITE_TEOR:], re.I)
+    if m:
+        ini = LIMITE_TEOR + m.start()
+        corpo += "\n[...]\n" + txt[ini:ini + LIMITE_JUSTIF]
+    return corpo
+
+
+def camara(tipo, num, ano):
+    q = urllib.parse.urlencode({"siglaTipo": tipo, "numero": num, "ano": ano})
+    achou = json_de(f"{CAMARA}/proposicoes?{q}", tentativas=3)["dados"]
+    if not achou:
+        return None
+    d = json_de(f"{CAMARA}/proposicoes/{achou[0]['id']}", tentativas=3)["dados"]
+    return {
+        "id": d["id"],
+        "ementa": d.get("ementa"),
+        "ementa_detalhada": d.get("ementaDetalhada"),
+        "palavras_chave": d.get("keywords"),
+        "url_teor": d.get("urlInteiroTeor"),
+        "url_pagina": f"https://www.camara.leg.br/propostas-legislativas/{d['id']}",
+        "situacao": (d.get("statusProposicao") or {}).get("descricaoSituacao"),
+    }
+
+
+def senado(tipo, num, ano):
+    q = urllib.parse.urlencode({"sigla": tipo, "numero": num, "ano": ano})
+    achou = json_de(f"{SENADO}/processo?{q}", tentativas=3, cabecalhos={"Accept": "application/json"})
+    if not achou:
+        return None
+    a = achou[0]
+    return {
+        "codigo_materia": a.get("codigoMateria"),
+        "ementa": a.get("ementa"),
+        "apelido": a.get("apelido"),
+        "situacao": a.get("situacaoAtual"),
+        "url_teor": a.get("urlDocumento"),
+        "url_pagina": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{a.get('codigoMateria')}",
+    }
+
+
+def preparar(item, saida):
+    tipo, num, ano = item["chave"].split("-")
+    try:
+        cam = camara(tipo, num, ano)
+    except Exception as e:
+        cam = {"erro": str(e)[:200]}
+    try:
+        sen = senado(tipo, num, ano)
+    except Exception as e:
+        sen = {"erro": str(e)[:200]}
+    cam = cam if cam and "erro" not in cam else None
+    sen = sen if sen and "erro" not in sen else None
+    teor, url_teor = "", None
+    for fonte in (cam, sen):
+        if fonte and fonte.get("url_teor") and not teor:
+            teor = texto_pdf(fonte["url_teor"])
+            url_teor = fonte["url_teor"] if teor else None
+    ementa = (cam or {}).get("ementa") or (sen or {}).get("ementa") or item.get("ementa") or ""
+    meta = {
+        "chave": item["chave"], "rotulo": f"{tipo} {num}/{ano}", "prioridade": item["prioridade"],
+        "ementa": ementa, "executivo": item.get("executivo", False),
+        "fontes": [u for u in [(cam or {}).get("url_pagina"), (sen or {}).get("url_pagina"), url_teor] if u],
+        "url_teor": url_teor, "tem_teor": bool(teor), "lido_em": dt.date.today().isoformat(),
+    }
+    partes = [f"PROPOSIÇÃO: {meta['rotulo']}", f"EMENTA OFICIAL: {ementa}"]
+    if (cam or {}).get("ementa_detalhada"):
+        partes.append(f"EMENTA DETALHADA (Câmara): {cam['ementa_detalhada']}")
+    if (cam or {}).get("palavras_chave"):
+        partes.append(f"PALAVRAS-CHAVE (Câmara): {cam['palavras_chave']}")
+    if (sen or {}).get("apelido"):
+        partes.append(f"APELIDO OFICIAL (Senado/Congresso): {sen['apelido']}")
+    partes.append(f"INTEIRO TEOR (começo{' e justificação' if '[...]' in recorte_do_teor(teor) else ''}), de {url_teor or 'não obtido'}:")
+    partes.append(recorte_do_teor(teor) if teor else "(inteiro teor não obtido: resuma só a partir da ementa)")
+    with open(os.path.join(saida, item["chave"] + ".txt"), "w", encoding="utf-8") as f:
+        f.write("\n\n".join(partes))
+    return meta
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limite", type=int, default=200)
+    ap.add_argument("--pular", type=int, default=0)
+    ap.add_argument("--saida", default="dados/resumos/fontes")
+    a = ap.parse_args()
+    os.makedirs(a.saida, exist_ok=True)
+    itens = fila()
+    print(f"fila: {len(itens)} proposições; prioridade 1: {sum(i['prioridade'] == 1 for i in itens)}, "
+          f"2: {sum(i['prioridade'] == 2 for i in itens)}, 3: {sum(i['prioridade'] == 3 for i in itens)}, "
+          f"4: {sum(i['prioridade'] == 4 for i in itens)}, 5: {sum(i['prioridade'] == 5 for i in itens)}")
+    alvo = itens[a.pular:a.pular + a.limite]
+    indice_p = os.path.join(os.path.dirname(a.saida), "indice.json")
+    indice = json.load(open(indice_p)) if os.path.exists(indice_p) else {}
+    for item, r in em_paralelo(lambda i: preparar(i, a.saida), alvo, 6):
+        if isinstance(r, Exception):
+            print("falhou", item["chave"], str(r)[:120])
+        else:
+            indice[item["chave"]] = r
+    json.dump(indice, open(indice_p, "w"), ensure_ascii=False, indent=1)
+    print(f"prontas: {len(indice)}; sem inteiro teor: {sum(not m['tem_teor'] for m in indice.values())}")
+
+
+if __name__ == "__main__":
+    main()
