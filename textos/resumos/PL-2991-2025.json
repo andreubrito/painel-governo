@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2991-2025",
+ "rotulo": "PL 2991/2025",
+ "dica": "Cria o programa federal de educação orçamentária e fiscal Orçamento é do Povo, com portal gratuito, cursos para professores, disciplina nas escolas e campanhas públicas.",
+ "ficha": "Cria o Programa Nacional de Educação Orçamentária e Fiscal Orçamento é do Povo, coordenado pela Controladoria-Geral da União. Prevê um portal gratuito sobre orçamento e tributos, cursos para professores e gestores públicos, conteúdo obrigatório sobre orçamento nos currículos escolares, campanhas de comunicação e conselhos escolares do orçamento nas escolas públicas. Os recursos virão de dotações do Ministério da Educação, da Controladoria-Geral da União e de fundos de transparência e controle social.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2527144",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2938762"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2938762",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-17-2026",
+ "rotulo": "PLN 17/2026",
+ "dica": "Acrescenta R$ 13.271.323.000,00 ao orçamento, como despesa nova, para os Ministérios da Agricultura e Pecuária e do Planejamento e Orçamento e para Operações Oficiais de Crédito, incluindo despesas ligadas ao Fies e a produtores rurais.",
+ "ficha": "Um dos itens, de R$ 1.323.000,00 no Ministério do Planejamento e Orçamento, paga a contribuição voluntária do Brasil ao Sistema Regular de Aportes Governamentais do Instituto Latino-Americano e do Caribe de Planejamento Econômico e Social. O apelido oficial cita também o Fies e os produtores rurais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2632544",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174655",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147064"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147064",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

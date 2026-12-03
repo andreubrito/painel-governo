@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2274-2026",
+ "rotulo": "PL 2274/2026",
+ "dica": "Permite criar um registro oficial de pessoas com fibromialgia, fadiga crônica ou síndrome complexa de dor regional, ligado aos sistemas digitais do governo e à Carteira de Identidade Nacional.",
+ "ficha": "Permite identificar oficialmente a pessoa com fibromialgia, fadiga crônica, síndrome complexa de dor regional ou doenças parecidas, para facilitar o acesso à saúde e garantir prioridade de atendimento. A identificação exige comprovação médica e pode ser ligada ao SUS, aos serviços digitais do Governo Federal e à Carteira de Identidade Nacional. Os dados seguem a lei de proteção de dados pessoais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2623183",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126321"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126321",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

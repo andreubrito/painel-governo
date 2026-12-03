@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-5-2026",
+ "rotulo": "PLN 5/2026",
+ "dica": "Acrescenta R$ 3.154.928,00 ao orçamento do Ministério da Integração e do Desenvolvimento Regional, para reforçar dotações, com dinheiro remanejado de outra dotação do orçamento.",
+ "ficha": "O valor reforça a ação de transferência dos recursos da cobrança às agências de águas, que beneficia a Agência Nacional de Águas e Saneamento Básico. O dinheiro vem da anulação de outra dotação orçamentária. Uma mensagem do Presidente da República reduziu o valor original, ao retirar a parte destinada a projetos públicos de irrigação de interesse social.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2618622",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173741",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3168832"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3168832",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

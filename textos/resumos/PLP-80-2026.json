@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-80-2026",
+ "rotulo": "PLP 80/2026",
+ "dica": "Prorroga até 8 de janeiro de 2032 a não cobrança do adicional ao frete para renovação da marinha mercante em navegações de cabotagem, fluvial e lacustre com origem ou destino em porto do Norte ou do Nordeste.",
+ "ficha": "Muda a lei que fixa o fim da não incidência do adicional ao frete para renovação da marinha mercante. A isenção passa a valer até 8 de janeiro de 2032 para a cabotagem e a navegação interior fluvial e lacustre quando a origem ou o destino for porto da Região Norte ou Nordeste. Beneficia o transporte de cargas nessas regiões.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2611992",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175516",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104722"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104722",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

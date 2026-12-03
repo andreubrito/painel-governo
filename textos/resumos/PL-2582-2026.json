@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2582-2026",
+ "rotulo": "PL 2582/2026",
+ "dica": "Garante à pessoa com autismo informações claras sobre os serviços do SUS, como lista de unidades, vagas, filas de espera e estoque de medicamentos, em meio digital.",
+ "ficha": "Acrescenta artigo à lei de proteção da pessoa com autismo para garantir informações atualizadas sobre os serviços do SUS: protocolos clínicos, lista de centros e ambulatórios com endereço e horário, procedimentos oferecidos, vagas mensais estimadas e critérios de prioridade. A pessoa poderá ver sua posição em fila de espera e a disponibilidade de medicamentos nas unidades. Tudo deve ficar em meio digital, como plataforma, aplicativo ou portal oficial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2627528",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136234"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136234",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

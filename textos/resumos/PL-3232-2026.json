@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3232-2026",
+ "rotulo": "PL 3232/2026",
+ "dica": "Cria uma política nacional, de adesão voluntária de Estados, Distrito Federal e Municípios, para usar drones e sensores na fiscalização de maus-tratos a animais, especialmente em áreas de difícil acesso.",
+ "ficha": "Cria a Política Nacional de Fiscalização Aérea Remota para a Proteção Animal, em que Estados, Distrito Federal e Municípios aderem se quiserem, sem novas obrigações para quem não aderir. A União pode firmar convênios e dar apoio técnico e financeiro aos que aderirem. A política prevê integrar informações entre órgãos ambientais, segurança pública e entidades de proteção animal, capacitar agentes e padronizar a guarda das informações. Dados pessoais seguem a Lei Geral de Proteção de Dados Pessoais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2634537",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151021"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151021",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

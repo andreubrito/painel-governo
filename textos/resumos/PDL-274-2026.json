@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-274-2026",
+ "rotulo": "PDL 274/2026",
+ "dica": "Aprova o acordo entre os países do MERCOSUL e Estados associados para reconhecer mutuamente medidas de proteção às mulheres em situações de violência de gênero.",
+ "ficha": "O acordo foi assinado em Assunção, Paraguai, em 20 de julho de 2022. Trata de cooperação jurídica entre os países para que medidas de proteção a mulheres vítimas de violência de gênero sejam reconhecidas entre eles. O texto também submete ao Congresso Nacional atos que possam levar à denúncia ou à revisão do acordo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2620905",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176152",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122361"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122361",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

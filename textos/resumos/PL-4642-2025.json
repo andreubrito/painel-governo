@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4642-2025",
+ "rotulo": "PL 4642/2025",
+ "dica": "Institui o Dia Nacional do Teólogo, comemorado todo ano em 30 de novembro em todo o país.",
+ "ficha": "Cria uma data comemorativa em homenagem aos teólogos, a ser celebrada anualmente em 30 de novembro. A justificação diz que essa data já é usada no país de forma convencional e que a lei passaria a fixá-la oficialmente no calendário brasileiro.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2562118",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3002220"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3002220",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

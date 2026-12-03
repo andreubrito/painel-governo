@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2673-2026",
+ "rotulo": "PL 2673/2026",
+ "dica": "Atualiza a lei dos sorteios e prêmios dados como propaganda. Dispensa autorização prévia para ações de menor valor, define quando a lei vale para promoções ligadas ao público brasileiro e flexibiliza a apuração dos sorteios.",
+ "ficha": "Dispensa de autorização prévia as promoções com prêmios de valor global até R$ 50 mil por marca, com valor corrigido todo ano pela inflação, desde que não haja fracionamento artificial de uma mesma campanha. Também dispensa, com comunicação prévia ao Ministério da Fazenda, quem teve promoção autorizada nos seis meses anteriores ou é supervisionado pelo Banco Central ou pela Comissão de Valores Mobiliários. Diz que a lei vale para promoções feitas no país ou direcionadas ao público brasileiro, e que o simples acesso a uma página a partir do Brasil não basta. Atinge empresas que fazem promoções e quem participa delas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2628478",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3138489"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3138489",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

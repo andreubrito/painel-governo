@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-235-2025",
+ "rotulo": "PDL 235/2025",
+ "dica": "Aprova o texto do tratado entre o Brasil e a Guiana sobre cooperação jurídica internacional em matéria civil, assinado em Georgetown.",
+ "ficha": "Dá a aprovação do Congresso Nacional ao tratado entre o Brasil e a Guiana sobre cooperação jurídica internacional em matéria civil, assinado em Georgetown, em 6 de maio de 2022. Também sujeita à aprovação do Congresso atos que possam levar à denúncia ou à revisão do tratado, e ajustes complementares que tragam encargos gravosos ao patrimônio nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2516578",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176672",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918125"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918125",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

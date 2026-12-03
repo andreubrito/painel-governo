@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3207-2025",
+ "rotulo": "PL 3207/2025",
+ "dica": "Cria um programa nacional para levar sensores, drones, satélites e programas de computador à agricultura familiar e às cooperativas, inclusive com subsídio para pequenos produtores comprarem essas tecnologias.",
+ "ficha": "Cria o Programa Nacional de Agricultura Digital e de Precisão, voltado à agricultura familiar e cooperativa. Os objetivos incluem ampliar o uso de sensores, drones, satélites e softwares, fazer parcerias com universidades e institutos técnicos federais, subsidiar a compra de tecnologia por pequenos produtores, indígenas e quilombolas e estimular a capacitação técnica. O Ministério da Agricultura coordena, com apoio de outras instituições, e o Poder Executivo poderá criar incentivos fiscais e linhas de crédito rural para quem participar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2531474",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2948198"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2948198",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

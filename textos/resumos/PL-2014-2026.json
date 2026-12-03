@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2014-2026",
+ "rotulo": "PL 2014/2026",
+ "dica": "Cria um rito judicial de tramitação prioritária para conter e responsabilizar conteúdo sabidamente falso ou manipulado, como deepfake, que ameace o processo eleitoral e a democracia.",
+ "ficha": "Define o que é ilícito informacional de dano democrático e prevê tramitação prioritária das ações quando houver indícios e urgência. Opinião, crítica, sátira e erro jornalístico corrigido de boa-fé não entram nessa definição. O texto mantém contraditório e ampla defesa e proíbe a censura prévia. Muda também a Lei das Eleições e o Marco Civil da Internet, com regras sobre conteúdo sintético e plataformas digitais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2618777",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118827"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118827",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

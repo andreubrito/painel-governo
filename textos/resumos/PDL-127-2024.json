@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-127-2024",
+ "rotulo": "PDL 127/2024",
+ "dica": "Aprova a renovação, por dez anos e sem exclusividade, da autorização da Associação Comunitária de Conchal para executar rádio comunitária no Município de Conchal, Estado de São Paulo.",
+ "ficha": "Aprova o ato que renova a autorização da Associação Comunitária de Conchal para executar serviço de radiodifusão comunitária. A renovação vale por dez anos, sem direito de exclusividade, no Município de Conchal, Estado de São Paulo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2426548",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165472",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406576"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406576",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

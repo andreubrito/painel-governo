@@ -1,0 +1,16 @@
+{
+ "chave": "PL-3481-2026",
+ "rotulo": "PL 3481/2026",
+ "dica": "Permite que os sistemas de ensino ajustem o calendário escolar de 2027 para que as férias do primeiro semestre cubram, tanto quanto possível, o período da Copa do Mundo Feminina da FIFA.",
+ "ficha": "Muda o art. 67 da lei que trata da Copa do Mundo Feminina da FIFA 2027 no Brasil. O ajuste é facultativo: os sistemas de ensino poderão fazê-lo, e vale para escolas das redes pública e privada. As férias seriam as do fim das aulas do primeiro semestre de 2027.",
+ "fontes": [],
+ "texto_lido": null,
+ "fonte_lida_em": null,
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

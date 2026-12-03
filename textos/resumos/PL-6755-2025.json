@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6755-2025",
+ "rotulo": "PL 6755/2025",
+ "dica": "Cria uma política nacional de incentivos para quem adota soluções de cidade esponja, que absorvem e reaproveitam a água da chuva. Estados e Municípios poderão dar descontos de tributos e outras vantagens.",
+ "ficha": "Os incentivos poderão ser descontos em tributos municipais ou estaduais, maior potencial de construção, prioridade em licenciamentos e prioridade em financiamentos públicos. Para receber, é preciso laudo ou certificação, registro em sistema público de monitoramento e termo de responsabilidade pela manutenção. Quem perder as condições perde o incentivo e devolve proporcionalmente o que recebeu. O apoio pode vir de fundos ambientais, de saneamento e de defesa civil, entre outras fontes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599358",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072270"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072270",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

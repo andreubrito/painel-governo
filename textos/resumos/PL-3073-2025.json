@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3073-2025",
+ "rotulo": "PL 3073/2025",
+ "dica": "Torna qualificado, com pena maior, o furto em benefício de terceiro, mediante pagamento ou na atividade empresarial, e aumenta a pena da receptação de celulares, cabos de energia e telecomunicações e outros bens.",
+ "ficha": "Altera o Código Penal para criar uma nova modalidade qualificada de furto: o feito em benefício de terceiro, mediante pagamento ou no exercício de atividade empresarial lícita ou ilícita. Na receptação, a pena aumenta de um terço até a metade quando o produto é celular ou outro aparelho informático com dados pessoais, cabos e equipamentos de energia elétrica ou telecomunicações, carga comercial ou de transporte, ou itens como fármacos, combustíveis, minérios, cigarros, armas ou veículos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2528486",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170381",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942161"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942161",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

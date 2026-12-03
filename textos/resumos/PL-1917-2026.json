@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1917-2026",
+ "rotulo": "PL 1917/2026",
+ "dica": "Define critérios para produtores rurais obterem gratuidade da justiça em ações sobre dívidas rurais, e limita as custas a 1% do valor da causa quando a gratuidade integral for negada.",
+ "ficha": "Define critérios para a concessão de gratuidade da justiça a produtores rurais em ações sobre prorrogação de crédito rural, renegociação de dívidas, revisão de contratos e embargos em financiamentos agropecuários. Presume-se que o produtor não tem recursos se comprovar, por exemplo, frustração de safra, situação de emergência ou calamidade no município, ou custas de 10% ou mais da renda líquida anual. Se o juiz negar a gratuidade integral, o produtor pode pagar as custas ao final ou parcelá-las, e elas ficam limitadas a 1% do valor da causa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2617564",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3116222"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3116222",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

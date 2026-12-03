@@ -1,6 +1,6 @@
 """Prepara a fila de proposições para resumo e reúne o texto oficial de cada uma.
 
-Uso: python -m ferramentas.resumos.preparar [--limite N] [--saida dados/resumos/fontes]
+Uso: python -m ferramentas.resumos.preparar [--limite N] [--pular N] [--indice arquivo] [--chaves MPV-1389-2026 ...]
 
 Lê os recortes já publicados no painel (carteira do Executivo, pauta e votações), monta a fila
 em ordem de prioridade e, para cada proposição, junta num arquivo de texto a ementa, as
@@ -82,6 +82,22 @@ def texto_pdf(url):
     return re.sub(r"\n\s*\n+", "\n", txt).strip()
 
 
+COMUNS = {"de", "a", "o", "que", "e", "do", "da", "em", "para", "no", "na", "os", "as", "dos", "das", "por", "com",
+          "ao", "se", "lei", "art"}
+
+
+def teor_confere(txt, tipo, num):
+    """O texto é legível e é desta proposição? PDF com fonte embutida às vezes sai como lixo, e a Câmara
+    já serviu o texto de uma medida provisória no lugar de outra."""
+    toks = re.findall(r"[A-Za-zÀ-ÿ]+", txt[:4000].lower())
+    if len(toks) < 40 or sum(t in COMUNS for t in toks) / len(toks) < 0.12:
+        return False
+    if tipo == "MPV":  # o texto da MP traz "MEDIDA PROVISÓRIA Nº 1.389" no começo
+        n = int(num)
+        return any(re.search(r"(?<![\d.])" + re.escape(x) + r"(?!\d)", txt[:5000]) for x in {str(n), f"{n:,}".replace(",", ".")})
+    return True
+
+
 def recorte_do_teor(txt):
     """Começo do texto e, se houver, o começo da justificação ou da exposição de motivos."""
     corpo = txt[:LIMITE_TEOR]
@@ -137,17 +153,21 @@ def preparar(item, saida):
         sen = {"erro": str(e)[:200]}
     cam = cam if cam and "erro" not in cam else None
     sen = sen if sen and "erro" not in sen else None
-    teor, url_teor = "", None
+    teor, url_teor, descartados = "", None, []
     for fonte in (cam, sen):
         if fonte and fonte.get("url_teor") and not teor:
-            teor = texto_pdf(fonte["url_teor"])
-            url_teor = fonte["url_teor"] if teor else None
+            txt = texto_pdf(fonte["url_teor"])
+            if txt and teor_confere(txt, tipo, num):
+                teor, url_teor = txt, fonte["url_teor"]
+            elif txt:
+                descartados.append(fonte["url_teor"])
     ementa = (cam or {}).get("ementa") or (sen or {}).get("ementa") or item.get("ementa") or ""
     meta = {
         "chave": item["chave"], "rotulo": f"{tipo} {num}/{ano}", "prioridade": item["prioridade"],
         "ementa": ementa, "executivo": item.get("executivo", False),
         "fontes": [u for u in [(cam or {}).get("url_pagina"), (sen or {}).get("url_pagina"), url_teor] if u],
-        "url_teor": url_teor, "tem_teor": bool(teor), "lido_em": dt.date.today().isoformat(),
+        "url_teor": url_teor, "tem_teor": bool(teor), "teor_descartado": descartados,
+        "lido_em": dt.date.today().isoformat(),
     }
     partes = [f"PROPOSIÇÃO: {meta['rotulo']}", f"EMENTA OFICIAL: {ementa}"]
     if (cam or {}).get("ementa_detalhada"):
@@ -157,7 +177,9 @@ def preparar(item, saida):
     if (sen or {}).get("apelido"):
         partes.append(f"APELIDO OFICIAL (Senado/Congresso): {sen['apelido']}")
     partes.append(f"INTEIRO TEOR (começo{' e justificação' if '[...]' in recorte_do_teor(teor) else ''}), de {url_teor or 'não obtido'}:")
-    partes.append(recorte_do_teor(teor) if teor else "(inteiro teor não obtido: resuma só a partir da ementa)")
+    partes.append(recorte_do_teor(teor) if teor else
+                  "(inteiro teor ilegível ou de outro ato: resuma só a partir da ementa)" if descartados else
+                  "(inteiro teor não obtido: resuma só a partir da ementa)")
     with open(os.path.join(saida, item["chave"] + ".txt"), "w", encoding="utf-8") as f:
         f.write("\n\n".join(partes))
     return meta
@@ -168,14 +190,18 @@ def main():
     ap.add_argument("--limite", type=int, default=200)
     ap.add_argument("--pular", type=int, default=0)
     ap.add_argument("--saida", default="dados/resumos/fontes")
+    ap.add_argument("--indice", help="arquivo do índice (padrão: indice.json ao lado da saída)")
+    ap.add_argument("--chaves", nargs="*", help="prepara de novo só estas chaves (ex.: MPV-1389-2026)")
     a = ap.parse_args()
     os.makedirs(a.saida, exist_ok=True)
     itens = fila()
+    if a.chaves:
+        itens = [i for i in itens if i["chave"] in set(a.chaves)]
     print(f"fila: {len(itens)} proposições; prioridade 1: {sum(i['prioridade'] == 1 for i in itens)}, "
           f"2: {sum(i['prioridade'] == 2 for i in itens)}, 3: {sum(i['prioridade'] == 3 for i in itens)}, "
           f"4: {sum(i['prioridade'] == 4 for i in itens)}, 5: {sum(i['prioridade'] == 5 for i in itens)}")
     alvo = itens[a.pular:a.pular + a.limite]
-    indice_p = os.path.join(os.path.dirname(a.saida), "indice.json")
+    indice_p = a.indice or os.path.join(os.path.dirname(a.saida), "indice.json")
     indice = json.load(open(indice_p)) if os.path.exists(indice_p) else {}
     for item, r in em_paralelo(lambda i: preparar(i, a.saida), alvo, 6):
         if isinstance(r, Exception):

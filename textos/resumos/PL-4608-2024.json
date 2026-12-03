@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4608-2024",
+ "rotulo": "PL 4608/2024",
+ "dica": "Permite que escolas públicas e privadas reprovem alunos por mau comportamento, mesmo com bom desempenho, com decisão do Conselho Escolar e acompanhamento educativo.",
+ "ficha": "Permite que escolas públicas e privadas retenham alunos na série ou ano por comportamento considerado inadequado, independentemente das notas. A decisão cabe ao Conselho Escolar, formado por professores e representantes de pais e alunos, e deve vir com processo educativo, participação dos responsáveis e plano de intervenção. As escolas deverão registrar as ocorrências de mau comportamento e as intervenções realizadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2473346",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829415"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829415",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

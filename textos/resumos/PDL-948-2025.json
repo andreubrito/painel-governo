@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-948-2025",
+ "rotulo": "PDL 948/2025",
+ "dica": "Aprova a renovação da autorização de uma associação para operar uma rádio comunitária em Ribeirão, em Pernambuco, por dez anos, sem exclusividade.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que renova a autorização da Associação Comunitária de Radiodifusão de Ribeirão para executar serviço de radiodifusão comunitária em Ribeirão (PE). A renovação vale por dez anos e não dá direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2583466",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174014",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043700"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043700",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

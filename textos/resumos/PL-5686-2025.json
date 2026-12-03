@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5686-2025",
+ "rotulo": "PL 5686/2025",
+ "dica": "Protege o produtor rural na cobrança de dívidas de crédito rural: define garantias preferenciais, permite mediação antes da execução extrajudicial e assegura a posse do imóvel durante a execução.",
+ "ficha": "Estabelece que, na execução extrajudicial de crédito rural, as garantias preferenciais são o penhor de safra e a Cédula de Produto Rural, e que o produtor mantém a posse do imóvel. Antes de executar, o credor poderá recorrer à mediação ou à arbitragem. O produtor tem direito à revisão de encargos abusivos e ao parcelamento ou renegociação da dívida, e fica proibida a execução extrajudicial de hipoteca contra produtores e cooperativas, com mediação ou renegociação quando houver prejuízo em duas ou mais safras seguidas por eventos climáticos. Atinge produtores rurais, cooperativas e instituições financeiras.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2581935",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040075"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040075",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

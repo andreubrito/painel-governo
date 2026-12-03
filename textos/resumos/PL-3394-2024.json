@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3394-2024",
+ "rotulo": "PL 3394/2024",
+ "dica": "Aumenta a alíquota da contribuição sobre o lucro das empresas e a do imposto de renda retido na fonte sobre juros sobre capital próprio, que passa a ser de 20%. Revoga também uma regra de dedução de taxa.",
+ "ficha": "Eleva a alíquota da Contribuição Social sobre o Lucro Líquido para bancos, seguradoras e demais empresas. Sobe para 20% o imposto de renda retido na fonte sobre juros sobre capital próprio. Revoga a regra que permite deduzir de contribuições a taxa paga pelos equipamentos contadores de produção. Afeta as pessoas jurídicas que pagam esses tributos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2456220",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471871"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471871",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

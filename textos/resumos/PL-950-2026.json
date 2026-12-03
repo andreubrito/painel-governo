@@ -1,0 +1,19 @@
+{
+ "chave": "PL-950-2026",
+ "rotulo": "PL 950/2026",
+ "dica": "Cria um programa para transformar dívidas de crédito rural de produtores afetados por crises em títulos, com prazo de até 25 anos para pagar e carência de até 3 anos para começar a amortizar.",
+ "ficha": "Cria o Programa de Securitização das Dívidas Rurais, para reestruturar e alongar dívidas de crédito rural de custeio, investimento ou comercialização contratadas até a publicação da lei. A adesão depende de pedido do produtor. As dívidas podem virar títulos, com prazo total de até 25 anos, carência de até 3 anos, juros favorecidos definidos pelo Conselho Monetário Nacional e amortização extraordinária sem penalidade, e ficam suspensos processos e inscrições em cadastros de devedores por no máximo 180 dias, prorrogáveis. Atinge produtores rurais, pessoas físicas ou jurídicas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2606946",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092605"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092605",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

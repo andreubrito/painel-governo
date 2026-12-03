@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3672-2025",
+ "rotulo": "PL 3672/2025",
+ "dica": "Cria uma bolsa para jovens de dezoito a vinte e nove anos que concluíram o ensino médio público em situação de vulnerabilidade, vinculada à frequência em cursos de capacitação e empreendedorismo.",
+ "ficha": "Cria uma bolsa para jovens de dezoito a vinte e nove anos que concluíram o ensino médio público, estão no Cadastro Único, fizeram o Enem, receberam o incentivo financeiro-educacional durante o ensino médio e não estão no ensino superior. A bolsa depende de frequência mínima de 80% em cursos de capacitação e empreendedorismo, com no mínimo cento e sessenta horas, oferecidos pelos Institutos Federais. Ao fim do curso, o jovem apresenta um plano de negócios. Valores e regras serão definidos em regulamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2539206",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2964935"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2964935",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

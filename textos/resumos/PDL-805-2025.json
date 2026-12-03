@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-805-2025",
+ "rotulo": "PDL 805/2025",
+ "dica": "Aprova a concessão de permissão a uma empresa para explorar uma rádio no município de São Cristóvão, em Sergipe, por dez anos, sem exclusividade.",
+ "ficha": "Aprova o ato do Ministério da Ciência, Tecnologia, Inovações e Comunicações que dá à G R Sistema de Comunicação Ltda. a permissão para explorar serviço de rádio em frequência modulada em São Cristóvão (SE). A permissão vale por dez anos e não dá direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2570166",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173411",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3018268"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3018268",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

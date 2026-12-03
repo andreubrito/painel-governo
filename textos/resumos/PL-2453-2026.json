@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2453-2026",
+ "rotulo": "PL 2453/2026",
+ "dica": "Isenta de impostos federais a compra de celulares, tablets e equipamentos em Braille por pessoas com deficiência visual e cria programa para subsidiar essas tecnologias.",
+ "ficha": "Isenta do Imposto de Importação, do IPI, do PIS e da Cofins smartphones e tablets com certificação de acessibilidade, máquinas e displays Braille e programas leitores de tela, quando comprados por pessoa com deficiência visual cadastrada. Pessoas físicas podem ter até um aparelho e um equipamento Braille a cada quatro anos. Cria o ProTAC, que subsidia a compra dessas tecnologias e apoia sua produção nacional. A Receita Federal fiscaliza e pode cancelar a isenção.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2625616",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131954"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131954",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

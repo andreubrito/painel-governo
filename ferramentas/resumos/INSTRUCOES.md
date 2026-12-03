@@ -11,18 +11,19 @@ Cada proposição tem um arquivo em `dados/resumos/fontes/<chave>.txt` com a eme
 Para cada proposição, dois textos em português do Brasil, em linguagem simples, para quem não é do Congresso:
 
 - **`dica`**: uma ou duas frases, até 300 caracteres. Diz o que a proposição faz de concreto: o que cria, muda, autoriza, proíbe ou libera, e para quem. É o texto que abre quando o cursor para sobre a proposição.
-- **`ficha`**: até quatro frases, até 700 caracteres. Repete o essencial da dica e acrescenta o que muda na prática e quem é afetado, sempre com base na fonte.
+- **`ficha`**: até quatro frases, até 700 caracteres. Repete o essencial da dica e acrescenta o que muda na prática, sempre com base no que o texto da proposição determina. Diga quem é afetado só quando o próprio texto disser; não deduza público, finalidade nem efeito ("afeta quem…", "busca proteger…", "protege…") a partir da justificação.
 
 Comece pelo verbo ("Cria…", "Muda…", "Libera…", "Autoriza…"). Não repita a sigla nem o número da proposição: a tela já mostra. Troque jargão por palavra comum ("crédito extraordinário" → "acrescenta ao orçamento, como despesa urgente"; "altera a Lei nº X" → diga o que muda nela). Quando a fonte só diz "para os fins que especifica" e o inteiro teor mostra os fins, diga quais são.
 
 ## O que não pode
 
-- **Nenhum número que não esteja na fonte.** Todo valor, data, percentual, prazo, quantidade e número de lei tem de aparecer na fonte. Pode escrever "R$ 11,012 bilhões" quando a fonte diz "R$ 11.012.000.000,00"; não pode somar, dividir, estimar nem arredondar de cabeça.
+- **Nenhum número que não esteja na fonte.** Todo valor, data, percentual, prazo, quantidade e número de lei tem de aparecer na fonte. Pode escrever "R$ 11,012 bilhões" quando a fonte diz "R$ 11.012.000.000,00"; não pode somar, dividir, estimar nem arredondar: "R$ 685,92 milhões" para "R$ 685.921.344,00" é arredondamento e reprova. Quando a conversão não for exata, escreva o valor como está na fonte.
 - **Nenhum nome que não esteja na fonte**: órgão, programa, lei, pessoa, lugar.
 - Situação, prazo, relator, votação, regime de urgência: não entram. Vêm dos dados do painel, não do resumo.
 - Sem juízo de valor: nada de "importante", "histórico", "polêmico", "fundamental", "essencial", "positivo", "benéfico", "polêmica".
 - Sem posição do governo, da oposição ou de partido; sem previsão ("deve ser aprovada", "promete", "espera-se").
-- Sem argumento da justificação apresentado como fato: "o autor argumenta que…" só se for indispensável; o normal é descrever o que o texto faz.
+- Sem argumento da justificação apresentado como fato: "o autor argumenta que…" só se for indispensável; o normal é descrever o que o texto faz. Finalidade, diagnóstico e público-alvo citados só na justificação ou na exposição de motivos não entram.
+- Não generalize: se a regra vale para um órgão, um caso ou um prazo, diga isso; não estenda a todos.
 - Sem pergunta, exclamação, "você" ou "nós".
 
 Se a fonte não bastar para dizer o que a proposição faz (inteiro teor ausente e ementa genérica), escreva `"dica": null, "ficha": null` e explique em `"sem_base"`. A tela mostrará a ementa oficial.

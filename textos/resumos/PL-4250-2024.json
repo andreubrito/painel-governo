@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4250-2024",
+ "rotulo": "PL 4250/2024",
+ "dica": "Torna crime hediondo o furto de fios de cobre, com pena de reclusão de 3 a 8 anos e multa, aumenta a pena de quem recebe fio de cobre roubado e só permite o comércio de fios por estabelecimentos registrados.",
+ "ficha": "Muda o Código Penal para tornar crime hediondo o furto de fios de cobre e aumenta a pena da receptação quando envolve fios de cobre. Só estabelecimentos registrados e licenciados poderão comprar e vender fios de cobre. Comerciantes de metais recicláveis devem exigir identificação e comprovante de origem e guardar registro das transações. Quem comprar ou vender sem documentação sofre multa e pode ter as atividades suspensas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2466904",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816039"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816039",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

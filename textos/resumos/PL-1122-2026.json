@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1122-2026",
+ "rotulo": "PL 1122/2026",
+ "dica": "Declara a Festa do Tomate, de Paty do Alferes (RJ), como Manifestação da Cultura Nacional.",
+ "ficha": "É um reconhecimento honorífico: o texto declara a festa, realizada no município de Paty do Alferes, no Rio de Janeiro, como Manifestação da Cultura Nacional. A justificação diz que ela acontece todo ano no feriado de Corpus Christi, foi criada em 1988 e atrai turistas à cidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2608337",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3095861"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3095861",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-430-2025",
+ "rotulo": "PL 430/2025",
+ "dica": "Cria um programa para que empresas e pessoas doem dinheiro a projetos de hospitais públicos e entidades de saúde sem fins lucrativos, com dedução no imposto de renda.",
+ "ficha": "Institui a Lei Mais Saúde, que capta recursos privados para obras, equipamentos, capacitação e pesquisa em hospitais públicos, filantrópicos e entidades de saúde sem fins lucrativos. Os projetos são aprovados por uma comissão ligada ao Ministério da Saúde. Empresas tributadas pelo lucro real podem deduzir do imposto de renda as doações aos projetos aprovados. Os recursos não substituem o dinheiro público da saúde.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2483889",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2855043"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2855043",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

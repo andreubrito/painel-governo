@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-481-2025",
+ "rotulo": "PDL 481/2025",
+ "dica": "Aprova a renovação da permissão da Limeira FM Stereo Ltda para executar rádio em frequência modulada no Município de Limeira, Estado de São Paulo.",
+ "ficha": "Aprova o ato que renova a permissão da Limeira FM Stereo Ltda para executar serviço de radiodifusão sonora em frequência modulada, no Município de Limeira, Estado de São Paulo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2535368",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174735",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955225"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955225",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6666-2025",
+ "rotulo": "PL 6666/2025",
+ "dica": "Cria a Política Nacional de Promoção da Arte Inclusiva, para apoiar artistas com deficiência e projetos culturais acessíveis, com recursos como audiodescrição e Libras.",
+ "ficha": "Institui política nacional para incentivar artistas com deficiência e projetos culturais acessíveis. Prevê a inclusão desses artistas em editais e programas culturais e estimula recursos como audiodescrição, Libras, legendagem e sinalização tátil. O Poder Executivo poderá criar linhas de apoio financeiro. Espaços culturais públicos que receberem recursos federais devem adotar, aos poucos, medidas de acessibilidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599043",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071692"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071692",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

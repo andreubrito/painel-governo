@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1883-2024",
+ "rotulo": "PL 1883/2024",
+ "dica": "Cria uma política nacional para cuidar da saúde mental de quem é atingido por desastres ambientais, com ações de prevenção e de apoio depois do desastre, ligadas ao SUS e à Defesa Civil.",
+ "ficha": "Cria a Política Nacional de Resiliência Psicossocial. Ela estimula planos de ação preventivos nos serviços de saúde mental, qualificação de equipes locais, uso de residências terapêuticas como moradia temporária e atendimento psicossocial nos abrigos. Também muda a lei da Política Nacional de Proteção e Defesa Civil e a CLT.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2434380",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424922"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424922",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

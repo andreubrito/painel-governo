@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5894-2025",
+ "rotulo": "PL 5894/2025",
+ "dica": "Institui o Plano Nacional de Cultura para o decênio 2025-2035, com princípios e diretrizes para a política cultural e para a integração das ações do Poder Público.",
+ "ficha": "Estabelece princípios, como o respeito à diversidade cultural e o reconhecimento dos mestres das culturas tradicionais como trabalhadores da cultura. Define diretrizes, como ampliar o acesso da população às políticas culturais, reduzir desigualdades territoriais na distribuição de recursos e simplificar os procedimentos de acesso. Prevê governança participativa pelo Sistema Nacional de Cultura. Afeta agentes culturais e o Poder Público.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2586419",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175950",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049235"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049235",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

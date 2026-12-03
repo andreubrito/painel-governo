@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-808-2025",
+ "rotulo": "PDL 808/2025",
+ "dica": "Aprova a renovação da concessão de uma fundação para explorar rádio no município de Estância, em Sergipe, por dez anos, sem exclusividade.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que renova a concessão da Fundação de Educação e Cultura para explorar o serviço de rádio em Estância (SE). O serviço começou em onda média e depois foi adaptado para frequência modulada. A renovação vale por dez anos e não dá direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2570180",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173423",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3018282"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3018282",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-519-2023",
+ "rotulo": "PDL 519/2023",
+ "dica": "Aprova a autorização, por dez anos e sem exclusividade, para a Associação Comunitária de Sumaré executar rádio comunitária no Município de Sumaré, Estado de São Paulo.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que autoriza a Associação Comunitária de Sumaré a executar serviço de radiodifusão comunitária. A autorização vale por dez anos, sem direito de exclusividade, no Município de Sumaré, Estado de São Paulo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2414748",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165438",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2378301"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2378301",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-814-2024",
+ "rotulo": "PL 814/2024",
+ "dica": "Permite reconhecer em cartório de notas a propriedade de veículo com mais de trinta anos que não consta no Renavam (usucapião extrajudicial) e facilita a importação e o registro de veículos de coleção.",
+ "ficha": "Cria o pedido de usucapião de veículo com mais de trinta anos de fabricação e fora do Renavam, feito perante o tabelião de notas, com advogado, documentos da posse, laudo de identificação veicular e prova de que não há investigação ou condenação por crime contra o patrimônio. Há edital eletrônico e aviso ao Estado para se manifestar; depois a ata notarial serve para registrar e licenciar o veículo. Veículo de coleção com circulação vedada em via pública fica dispensado de certos requisitos de emissões e de equipamentos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2421539",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2396282"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2396282",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

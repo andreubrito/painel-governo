@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4878-2025",
+ "rotulo": "PL 4878/2025",
+ "dica": "Cria um programa nacional contra o câncer do colo do útero entre mulheres negras e indígenas, com vacinação contra HPV, exames e registro de raça e cor nos sistemas de saúde.",
+ "ficha": "Cria, no Sistema Único de Saúde, um programa de prevenção e enfrentamento do câncer do colo uterino entre mulheres negras e indígenas. O Ministério da Saúde deve priorizar a vacinação contra HPV em territórios indígenas, comunidades quilombolas, sistemas prisionais e socioeducativos e regiões urbanas com baixa cobertura. O programa oferece exames de forma regular e descentralizada, inclusive com autocoleta, e campanhas em línguas indígenas. Torna obrigatório registrar e divulgar raça e cor nos sistemas de saúde e nos registros de câncer.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2566205",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010644"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010644",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

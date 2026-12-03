@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-1-2025",
+ "rotulo": "PEC 1/2025",
+ "dica": "Muda a Constituição para que os recursos da União ao Fundo Constitucional do Distrito Federal sejam corrigidos todo ano pela variação da receita corrente líquida da União.",
+ "ficha": "O Fundo Constitucional do Distrito Federal financia a polícia civil, a polícia penal, a polícia militar, o corpo de bombeiros e a assistência financeira a serviços públicos do Distrito Federal. Pelo texto, o valor repassado pela União a cada ano será corrigido pela variação da receita corrente líquida, medida nos doze meses encerrados em junho do ano anterior ao repasse. A mudança vale a partir da publicação da emenda.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166999",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/111c780f-39e8-4daf-8d88-079dee9689f3"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/111c780f-39e8-4daf-8d88-079dee9689f3",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

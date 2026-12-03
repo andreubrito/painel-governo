@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1384-2026",
+ "rotulo": "MPV 1384/2026",
+ "dica": "Acrescenta R$ 924.985.960,00 ao orçamento, como despesa urgente, para comprar alimentos e distribuí-los a famílias, diante dos eventos climáticos extremos previstos com o El Niño.",
+ "ficha": "O valor vai para os ministérios do Desenvolvimento Agrário e Agricultura Familiar e do Desenvolvimento e Assistência Social, Família e Combate à Fome. A maior parte, na Companhia Nacional de Abastecimento, serve para formar estoques públicos, com compra de alimentos como arroz e milho. Outra parte paga a distribuição de alimentos a famílias em situação de insegurança alimentar por emergência ou calamidade pública e a compra de alimentos da agricultura familiar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2643435",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175455",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/602d04d6-2cc2-4636-8081-cf13fd0b8c35"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/602d04d6-2cc2-4636-8081-cf13fd0b8c35",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

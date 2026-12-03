@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-1196-2025",
+ "rotulo": "PDL 1196/2025",
+ "dica": "Aprova a autorização, por dez anos, para a Associação Comunitária de Radiodifusão de Forquetinha operar rádio comunitária em Forquetinha, no Rio Grande do Sul.",
+ "ficha": "Aprova o ato do governo que autoriza a Associação Comunitária de Radiodifusão de Forquetinha a executar, por dez anos e sem direito de exclusividade, serviço de radiodifusão comunitária. A rádio funcionará no Município de Forquetinha, no Rio Grande do Sul.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2596126",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066402"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066402",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

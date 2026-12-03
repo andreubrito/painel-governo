@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1850-2024",
+ "rotulo": "PL 1850/2024",
+ "dica": "Obriga as emissoras de televisão a exibir, todos os dias, campanha sobre plataformas que dão a pessoas surdas acesso a conteúdo em Libras.",
+ "ficha": "Obriga as emissoras de televisão a fazer ao menos duas inserções informativas por dia, de no mínimo 30 segundos cada, com campanha nacional permanente sobre plataformas que permitam a pessoas surdas acessar conteúdo multimídia em Libras. A campanha inclui a acessibilidade de computadores, aparelhos móveis e páginas na internet, e a regra entra no Código Brasileiro de Telecomunicações.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2434115",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424280"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424280",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

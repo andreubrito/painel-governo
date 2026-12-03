@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1864-2025",
+ "rotulo": "PL 1864/2025",
+ "dica": "Torna crime promover, organizar ou divulgar desafios, jogos ou competições que estimulem crimes, violência, automutilação ou risco à vida, inclusive nas redes sociais, com pena de detenção de 6 meses a 2 anos e multa.",
+ "ficha": "Muda o crime de incitação ao crime no Código Penal para incluir quem promove, organiza ou divulga desafios que estimulem atos criminosos, violência, automutilação ou risco à vida de terceiros, inclusive pela internet. A pena sobe se o desafio causar lesão corporal ou morte, e aumenta em um terço quando a vítima é criança, adolescente, idoso ou pessoa com deficiência. A multa dobra se houver fins lucrativos ou se a plataforma digital não remover o conteúdo após notificação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2500297",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891801"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891801",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

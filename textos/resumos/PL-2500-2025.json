@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2500-2025",
+ "rotulo": "PL 2500/2025",
+ "dica": "Endurece a progressão de regime e o livramento condicional de reincidentes em crimes contra o patrimônio cometidos com violência ou grave ameaça à pessoa. Exige reparar o dano e cumprir parte maior da pena.",
+ "ficha": "A progressão de regime fica condicionada à reparação do dano ou à devolução do produto do crime, com os acréscimos legais, e ao cumprimento de metade da pena em regime fechado. O livramento condicional só vale após cumprir 2/3 da pena. Na Lei de Execução Penal, fixa o mínimo de 50% da pena. Afeta condenados reincidentes nesses crimes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2515664",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916635"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916635",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

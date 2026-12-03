@@ -2,9 +2,10 @@
 
 Uso: python3 -m ferramentas.resumos.montar [--pagina caminho.html]
 
-- Rascunhos: dados/resumos/rascunhos/lote-*.json (do redator).
-- Segunda leitura: dados/resumos/segunda_leitura/lote-*.json, lista de {chave, veredito, motivo}.
-- Fonte e metadados: dados/resumos/fontes/<chave>.txt e dados/resumos/indice.json.
+- Rascunhos: dados/resumos/rascunhos/lote-*.json (do redator) e refazer-*.json (reescritos depois de
+  reprovados; substituem a primeira versão).
+- Segunda leitura: dados/resumos/segunda_leitura/<mesmo nome>.json, lista de {chave, veredito, motivo}.
+- Fonte e metadados: dados/resumos/fontes/<chave>.txt e dados/resumos/indice*.json.
 Só entra em textos/resumos/ o resumo aprovado no teste e não reprovado na segunda leitura.
 A leitura humana começa "pendente": nada daqui vai ao site sem ela.
 """
@@ -22,20 +23,31 @@ GRUPOS = {1: "Carteira do Executivo em tramitação", 2: "Pauta das próximas se
           4: "Votadas recentemente", 5: "Demais proposições da carteira"}
 
 
+def _ordem(f):
+    """lote-07 antes de refazer-01: a versão refeita substitui a primeira."""
+    nome = os.path.basename(f)
+    return (nome.startswith("refazer"), nome)
+
+
 def carregar():
-    indice = json.load(open("dados/resumos/indice.json", encoding="utf-8"))
+    # indice.json, depois os índices de rodadas paralelas (indice-3.json) e o das fontes refeitas
+    indice = {}
+    for f in sorted(glob.glob("dados/resumos/indice*.json"), key=lambda f: ("refeito" in f, f)):
+        indice.update(json.load(open(f, encoding="utf-8")))
     rasc, segunda = {}, {}
-    for f in sorted(glob.glob("dados/resumos/rascunhos/lote-*.json")):
+    for f in sorted(glob.glob("dados/resumos/rascunhos/*.json"), key=_ordem):
         lote = os.path.basename(f)[:-5]
         try:
             for r in json.load(open(f, encoding="utf-8")):
                 rasc[r["chave"]] = {**r, "lote": lote}
         except Exception as e:
             print("rascunho ilegível", f, e)
-    for f in sorted(glob.glob("dados/resumos/segunda_leitura/lote-*.json")):
+    # a segunda leitura vale só para o texto que ela leu: mesmo arquivo, mesma chave
+    for f in glob.glob("dados/resumos/segunda_leitura/*.json"):
+        lote = os.path.basename(f)[:-5]
         try:
             for r in json.load(open(f, encoding="utf-8")):
-                segunda[r["chave"]] = r
+                segunda[(lote, r["chave"])] = r
         except Exception as e:
             print("segunda leitura ilegível", f, e)
     return indice, rasc, segunda
@@ -55,7 +67,7 @@ def montar():
         for campo in ("dica", "ficha"):
             erros += conferir_texto(campo, r.get(campo), fonte, dig, val)
         sem_texto = r.get("dica") is None
-        s = segunda.get(chave, {})
+        s = segunda.get((r["lote"], chave), {})
         veredito = (s.get("veredito") or "pendente").lower()
         situacao = ("sem base" if sem_texto else "reprovado no teste" if erros
                     else "reprovado na segunda leitura" if veredito == "reprovado" else

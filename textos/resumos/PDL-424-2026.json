@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-424-2026",
+ "rotulo": "PDL 424/2026",
+ "dica": "Aprova a renovação, por dez anos, da autorização da Associação Cultural Rádio Comunitária Turvo para o serviço de rádio comunitária em Turvo, no Paraná.",
+ "ficha": "Aprova o ato do governo que renova, por dez anos e sem direito de exclusividade, a autorização da Associação Cultural Rádio Comunitária Turvo. A entidade continua autorizada a executar serviço de radiodifusão comunitária no Município de Turvo, no Paraná.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2626981",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3134459"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3134459",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2644-2024",
+ "rotulo": "PL 2644/2024",
+ "dica": "Cria um programa nacional que distribui, de graça, pulseiras com código de acesso a dados de saúde para idosos e pessoas com Alzheimer, Parkinson, epilepsia ou autismo.",
+ "ficha": "Cria o Programa Nacional de Pulseiras de Identificação Emergencial. A pulseira traz um código, como um QR Code, que profissionais autorizados leem para ver nome, endereço, telefone de emergência, doenças, tipo sanguíneo e alergias. A distribuição é gratuita, em unidades públicas de saúde e centros de assistência social, e o Ministério da Saúde regulamenta o sistema e faz campanhas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2444357",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2444432"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2444432",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

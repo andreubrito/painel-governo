@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5974-2023",
+ "rotulo": "PL 5974/2023",
+ "dica": "Permite reproduzir obras literárias, artísticas ou científicas em linguagem simples, sem fins comerciais, para uso exclusivo de pessoas com deficiência intelectual, sem que isso seja violação de direito autoral.",
+ "ficha": "Acrescenta uma exceção à lei de direitos autorais: pode-se reproduzir obras literárias, artísticas ou científicas em linguagem simples, desde que sem fins comerciais e para uso exclusivo de pessoas com deficiência intelectual. Quem adapta o texto deixa de violar o direito do autor nesse caso. Beneficia pessoas com deficiência intelectual, que ganham acesso a obras em texto mais fácil de entender.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2412504",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2374424"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2374424",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

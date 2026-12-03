@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1389-2026",
+ "rotulo": "MPV 1389/2026",
+ "dica": "Acrescenta R$ 6,605 bilhões ao orçamento, como despesa urgente, para o Ministério de Minas e Energia pagar subsídios à produção e à importação de combustíveis derivados do petróleo, como o óleo diesel.",
+ "ficha": "O dinheiro paga subvenção econômica à produção e à importação de óleo diesel e outros derivados de petróleo, para o abastecimento do mercado interno. Beneficia produtores e importadores desses combustíveis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2646241",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175758",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3179188"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3179188",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

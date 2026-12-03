@@ -1,0 +1,19 @@
+{
+ "chave": "PL-442-2026",
+ "rotulo": "PL 442/2026",
+ "dica": "Fixa prazo máximo de 24 horas para o juiz analisar o pedido de medida protetiva de urgência quando houver indício de risco elevado à vida ou à integridade física da mulher.",
+ "ficha": "Muda a Lei Maria da Penha. O risco elevado deve estar registrado em protocolo de avaliação de risco ou no expediente policial. O texto cita como exemplos ameaça de morte, violência física anterior ou descumprimento de medidas protetivas, tentativa de estrangulamento, sufocação ou uso de arma, e perseguição reiterada. A classificação pode ser feita pela autoridade policial, equipe técnica, Ministério Público ou outro órgão competente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2602176",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081117"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081117",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-522-2024",
+ "rotulo": "PL 522/2024",
+ "dica": "Obriga eventos com música ao vivo a reservar 30% da programação a artistas mulheres ou a grupos com mulheres, sob pena de multa de 6% da receita do evento.",
+ "ficha": "A cota vale para eventos com pelo menos 3 artistas ou grupos. Grupo misto conta na cota se as mulheres forem ao menos 30% dos integrantes. A autoridade federal de cultura fiscaliza e aplica a lei. Quem descumprir paga multa de 6% de toda a receita do evento, destinada ao Fundo Nacional de Cultura.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2419056",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390873"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390873",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

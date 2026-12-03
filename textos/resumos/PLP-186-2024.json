@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-186-2024",
+ "rotulo": "PLP 186/2024",
+ "dica": "Inclui a assistência social entre as áreas em que a reposição de servidores por aposentadoria ou falecimento fica livre das travas da Lei de Responsabilidade Fiscal.",
+ "ficha": "Hoje a exceção vale para educação, saúde e segurança. O texto acrescenta a assistência social: poderão ser repostos, com as mesmas regras de exceção, os servidores dessa área que se aposentarem ou morrerem. A mudança vale para provimento de cargo público, admissão ou contratação de pessoal, e atinge governos que têm limite de gasto com pessoal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2467795",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2818216"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2818216",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

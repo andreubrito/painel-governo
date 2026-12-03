@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-806-2025",
+ "rotulo": "PDL 806/2025",
+ "dica": "Aprova a autorização, por dez anos e sem exclusividade, para a Associação Piranguinhense de Radiofusão executar rádio comunitária no Município de Piranguinho, Estado de Minas Gerais.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que autoriza a Associação Piranguinhense de Radiofusão a executar serviço de radiodifusão comunitária. A autorização vale por dez anos, sem direito de exclusividade, no Município de Piranguinho, Estado de Minas Gerais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2570169",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174742",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3018271"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3018271",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

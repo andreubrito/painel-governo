@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3716-2026",
+ "rotulo": "PL 3716/2026",
+ "dica": "Revoga a regra que atribui só ao setor de geração de energia elétrica o custo de implantar sistemas de armazenamento de energia, como baterias.",
+ "ficha": "Revoga um parágrafo da lei de comercialização de energia elétrica que define que o custo de implantar sistemas de armazenamento de energia recai de forma exclusiva sobre a geração de energia. Com a revogação, o texto deixa de fixar essa regra de rateio do custo. O projeto muda só essa regra e não cria outra no lugar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2639692",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162743"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162743",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

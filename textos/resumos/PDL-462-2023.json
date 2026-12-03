@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-462-2023",
+ "rotulo": "PDL 462/2023",
+ "dica": "Aprova a autorização, por dez anos e sem exclusividade, para a Associação Comunitária Cultural Ação e Cidadania de Vinhedo executar rádio comunitária no Município de Vinhedo, Estado de São Paulo.",
+ "ficha": "Aprova o ato do Ministério da Ciência, Tecnologia, Inovações e Comunicações que autoriza a associação a executar serviço de radiodifusão comunitária em Vinhedo, Estado de São Paulo. A autorização vale por dez anos, sem direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2406628",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163654",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364419"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364419",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

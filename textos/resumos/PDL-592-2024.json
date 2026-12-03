@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-592-2024",
+ "rotulo": "PDL 592/2024",
+ "dica": "Aprova a renovação da permissão de uma empresa para operar uma rádio no município de Pedro Gomes, em Mato Grosso do Sul, por dez anos, sem exclusividade.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que renova a permissão da Sistema de Radiodifusão Ribas do Rio Pardo Ltda. para executar serviço de rádio em frequência modulada em Pedro Gomes (MS). A renovação vale por dez anos e não dá direito de exclusividade à empresa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2477140",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171052",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836502"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836502",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

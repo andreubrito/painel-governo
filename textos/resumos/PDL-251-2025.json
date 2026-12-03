@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-251-2025",
+ "rotulo": "PDL 251/2025",
+ "dica": "Aprova a renovação, por dez anos, da concessão do Sistema Norte de Rádio Ltda. para o serviço de rádio em frequência modulada em Serra, no Espírito Santo.",
+ "ficha": "Aprova o ato do governo que renova, por dez anos e sem direito de exclusividade, a concessão do Sistema Norte de Rádio Ltda. A concessão era de rádio em onda média, depois adaptada para frequência modulada. A emissora continua autorizada a funcionar no Município de Serra, no Espírito Santo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2518461",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2921710"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2921710",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

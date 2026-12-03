@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2783-2023",
+ "rotulo": "PL 2783/2023",
+ "dica": "Autoriza agentes de segurança pública a trocar de lugar entre Estados e o Distrito Federal, por meio de acordos entre eles, mantendo o cargo e a remuneração do Estado de origem.",
+ "ficha": "Autoriza a permuta de agentes de segurança pública entre os Estados e o Distrito Federal, que firmarão acordos entre si. Os agentes continuam nos cargos do Estado de origem, que segue pagando sua remuneração. A troca ocorre em níveis hierárquicos parecidos, e as promoções seguem os critérios do Estado de origem, após relatório do Estado de destino.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2364986",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2277950"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2277950",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

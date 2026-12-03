@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3731-2026",
+ "rotulo": "PL 3731/2026",
+ "dica": "Cria o programa Passaporte Esportivo Jovem, que apoia crianças, adolescentes e jovens com despesas como inscrição, transporte e hospedagem para participar de competições esportivas.",
+ "ficha": "Institui programa para ampliar o acesso de crianças, adolescentes e jovens de até vinte e nove anos a competições esportivas, paradesportivas e surdodesportivas. O apoio pode cobrir inscrição, transporte, hospedagem, alimentação, seguro, uniforme e acessibilidade. Têm prioridade atletas de famílias de baixa renda e da rede pública de ensino. O apoio depende da disponibilidade orçamentária e não pode pagar premiação, dívida ou multa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2639823",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162936"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162936",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1838-2026",
+ "rotulo": "PL 1838/2026",
+ "dica": "Limita a duração normal do trabalho a oito horas diárias e quarenta horas semanais e garante dois repousos semanais remunerados de vinte e quatro horas, sem reduzir salários.",
+ "ficha": "Altera a CLT e leis de categorias como radialistas, atletas profissionais, trabalhadores domésticos, tripulantes de voo e vigilantes. Os dois repousos semanais devem coincidir, preferencialmente, com sábado e domingo. A regra vale para contratos em vigor e não reduz salários nem pisos salariais. Por negociação coletiva, continua possível a jornada de doze horas de trabalho por trinta e seis de descanso, respeitada a média mensal de quarenta horas semanais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2616127",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3113430"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3113430",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-215-2026",
+ "rotulo": "PDL 215/2026",
+ "dica": "Aprova a autorização, por dez anos, para a Associação Pró Cerrito de Desenvolvimento Comunitário operar rádio comunitária em Cerrito, no Rio Grande do Sul.",
+ "ficha": "Aprova o ato do governo que autoriza a Associação Pró Cerrito de Desenvolvimento Comunitário a executar, por dez anos e sem direito de exclusividade, serviço de radiodifusão comunitária. A rádio funcionará no Município de Cerrito, no Rio Grande do Sul.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2615095",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111458"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111458",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

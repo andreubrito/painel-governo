@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3674-2023",
+ "rotulo": "PL 3674/2023",
+ "dica": "Permite que guardas municipais façam abordagens e revistas de suspeitos de infrações penais e torna válidas as provas obtidas em abordagem motivada por fundada suspeita.",
+ "ficha": "Muda o Estatuto Geral das Guardas Municipais para incluir entre as atribuições da guarda fazer abordagens e revistar suspeitos de prática de infrações penais. Muda também o Código de Processo Penal para declarar válidas as provas obtidas em abordagem feita por guardas municipais motivada por fundada suspeita de infração penal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374956",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2303761"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2303761",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

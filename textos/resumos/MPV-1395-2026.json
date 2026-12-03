@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1395-2026",
+ "rotulo": "MPV 1395/2026",
+ "dica": "Acrescenta R$ 7,52 bilhões ao orçamento, como despesa urgente, para o Ministério de Minas e Energia pagar subvenção econômica à produção e à importação de combustíveis derivados de petróleo.",
+ "ficha": "O valor vai para a Agência Nacional do Petróleo, Gás Natural e Biocombustíveis: R$ 1,35 bilhão para a subvenção à produção e à importação de combustíveis derivados de petróleo e R$ 6,17 bilhões para a do óleo diesel de uso rodoviário. Beneficia produtores e importadores desses combustíveis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2647392",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175930",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183319"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183319",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

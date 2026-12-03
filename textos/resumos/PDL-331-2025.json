@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-331-2025",
+ "rotulo": "PDL 331/2025",
+ "dica": "Aprova o texto do acordo sobre medidas dos Estados de porto para prevenir, impedir e eliminar a pesca ilegal, não declarada e não regulamentada, celebrado em Roma.",
+ "ficha": "Dá a aprovação do Congresso Nacional ao acordo celebrado na Conferência da FAO, em Roma, em 22 de novembro de 2009, sobre medidas dos Estados de porto contra a pesca ilegal, não declarada e não regulamentada. O tema inclui o enfrentamento da pesca ilegal e o comércio internacional. Também sujeita à aprovação do Congresso atos que possam levar à denúncia ou à revisão do acordo, e ajustes complementares que tragam encargos gravosos ao patrimônio nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2525550",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175954",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2935902"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2935902",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

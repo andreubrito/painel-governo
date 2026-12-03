@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4920-2024",
+ "rotulo": "PL 4920/2024",
+ "dica": "Fixa em cinquenta e cinco anos a idade mínima para militares das Forças Armadas irem à reserva remunerada a pedido, cria auxílio-reclusão e limita a transferência de pensão militar.",
+ "ficha": "Altera a Lei nº 3.765, de 4 de maio de 1960, e estabelece que a idade mínima para militares das Forças Armadas irem à reserva remunerada, a pedido, é de cinquenta e cinco anos. Para quem está na ativa há regras de transição, com acréscimo de 9% ao tempo de serviço que falta até 2031 e idade mínima plena a partir de 1º de janeiro de 2032. Cria auxílio-reclusão de metade da última remuneração do ex-militar que perdeu posto e patente, durante a pena, e limita a transferência da pensão aos beneficiários da primeira ordem de prioridade. A contribuição mensal para a assistência médico-hospitalar e social será de 3,5%.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2480445",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2843514"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2843514",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

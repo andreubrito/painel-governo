@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3140-2025",
+ "rotulo": "PL 3140/2025",
+ "dica": "Cria um programa nacional de ambientes seguros e inclusivos para pessoas LGBTQIAPN+ e mulheres e o Selo BR Diversa, para bares, hotéis, eventos e outros estabelecimentos que capacitarem suas equipes.",
+ "ficha": "O programa promove formação das equipes de bares, restaurantes, hotéis, casas noturnas e eventos em direitos da diversidade. O Selo BR Diversa é de inscrição voluntária, vale por 2 anos e exige reciclagens semestrais para ser renovado. Prevê um canal público de denúncias e um comitê gestor com poder público, sociedade civil e entidades dos setores envolvidos. Também prevê mapeamentos de entidades e de celebrações e um observatório de saúde e bem-estar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2529531",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2945305"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2945305",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

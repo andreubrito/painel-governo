@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3612-2023",
+ "rotulo": "PL 3612/2023",
+ "dica": "Permite ao juiz bloquear bens, contas bancárias e ativos financeiros de investigados ou acusados de crimes contra o Estado Democrático de Direito, quando houver indícios suficientes de autoria ou de financiamento.",
+ "ficha": "O juiz pode agir por conta própria, a pedido do Ministério Público ou da União, ou por representação da autoridade policial, em qualquer fase, inclusive antes da denúncia. A medida alcança bens em nome de interpostas pessoas e, havendo indícios veementes de uso no crime, bens e contas de pessoas jurídicas. Aplicam-se, no que couber, procedimentos já previstos em outra lei para esse tipo de medida.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374349",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2302193"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2302193",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

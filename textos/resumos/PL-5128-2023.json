@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5128-2023",
+ "rotulo": "PL 5128/2023",
+ "dica": "Acaba com a exigência de assinatura digital com certificado da ICP-Brasil nos atos das investigações de defesa comercial. Passa a valer o meio eletrônico, conforme regulamentação da Secretaria de Comércio Exterior.",
+ "ficha": "Retira da lei a obrigação de usar certificação digital da ICP-Brasil para assinar atos das investigações de defesa comercial. Poderão ser usados outros mecanismos de assinatura digital já adotados na administração pública. Afeta a indústria nacional, importadores, exportadores e seus representantes legais, além das autoridades envolvidas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2398612",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349115"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349115",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

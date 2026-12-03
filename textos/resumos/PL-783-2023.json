@@ -1,0 +1,19 @@
+{
+ "chave": "PL-783-2023",
+ "rotulo": "PL 783/2023",
+ "dica": "Muda a lei do imposto sobre propriedade rural. Define como pequena gleba o imóvel de até quatro módulos fiscais, isenta quem não tem área aproveitável e altera a tabela de alíquotas por tamanho e uso da terra.",
+ "ficha": "Altera a lei do Imposto sobre a Propriedade Territorial Rural. Passa a considerar pequenas glebas rurais os imóveis de até quatro módulos fiscais e ajusta a regra do conjunto de imóveis de um mesmo dono que os explora sozinho ou com a família. Declara isento do imposto o imóvel sem área aproveitável e traz nova tabela de alíquotas, que varia com a área total e o grau de utilização da terra. Atinge proprietários de imóveis rurais, em especial pequenos produtores.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2349786",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238878"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238878",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

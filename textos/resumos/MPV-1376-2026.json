@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1376-2026",
+ "rotulo": "MPV 1376/2026",
+ "dica": "Autoriza linhas de crédito rural para produtores e cooperativas pagarem dívidas rurais, e a participação da União em fundo garantidor de operações de crédito rural.",
+ "ficha": "Os beneficiários são produtores rurais e cooperativas de produção agropecuária com perdas em duas ou mais safras, que reduziram em no mínimo 30% a renda bruta esperada, por eventos climáticos extremos ou por queda de preços. Os limites são de R$ 400.000,00 para agricultores familiares do Pronaf, R$ 2.000.000,00 para o Pronamp e R$ 4.000.000,00 para os demais, com juros de 6%, 9% e 12% ao ano.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2639957",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175190",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163739"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163739",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4388-2025",
+ "rotulo": "PL 4388/2025",
+ "dica": "Cria um programa para mulheres trabalhadoras informais atingidas por eventos climáticos extremos, com auxílio em dinheiro, microcrédito sem juros, kit para retomar o trabalho e isenção de tributos federais.",
+ "ficha": "O auxílio equivale a um quarto do salário mínimo, por até seis meses, e pode ser prorrogado uma vez. O microcrédito vai até R$ 10.000,00, sem juros, com carência de doze meses. Também há isenção de taxas de licenciamento e tributos federais por 12 meses e prioridade em cursos de capacitação. O acesso é por cadastro simplificado, com autodeclaração, e os benefícios dependem de disponibilidade orçamentária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2555987",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991038"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991038",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

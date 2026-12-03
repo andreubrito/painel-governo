@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5020-2025",
+ "rotulo": "PL 5020/2025",
+ "dica": "Cria um procedimento simplificado para dar título de propriedade a pequenos produtores que ocupam há anos imóveis rurais de até quatro módulos fiscais, fora da Amazônia Legal.",
+ "ficha": "Permite regularizar, por pedido administrativo ao Incra, imóveis rurais de até quatro módulos fiscais fora da Amazônia Legal. Podem pedir quem tem a posse há pelo menos cinco anos, usa a área para agropecuária, extrativismo ou moradia e não tem outro imóvel rural. O Incra expede um Título de Domínio Rural Simplificado, com proibição de vender por dez anos, salvo herança, e o beneficiário tem assistência técnica gratuita e prioridade no crédito rural. Ficam de fora terras indígenas e quilombolas, imóveis embargados e áreas em disputa judicial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2568082",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3015217"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3015217",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-591-2021",
+ "rotulo": "PL 591/2021",
+ "dica": "Cria o marco regulatório dos serviços postais e organiza o sistema nacional que os reúne. Autoriza o Poder Executivo a transformar a Empresa Brasileira de Correios e Telégrafos em sociedade de economia mista.",
+ "ficha": "Trata do serviço postal universal e do serviço parapostal. Autoriza a transformação da empresa de correios em sociedade de economia mista ligada ao Ministério das Comunicações, com o nome Correios do Brasil. Muda leis sobre telecomunicações e serviços postais e sobre as carreiras de regulação e fiscalização, e revoga leis e decretos-lei antigos sobre o tema.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2270894",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/149593",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1972837"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1972837",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

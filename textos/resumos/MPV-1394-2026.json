@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1394-2026",
+ "rotulo": "MPV 1394/2026",
+ "dica": "Proíbe, em todo o território nacional, explorar, oferecer, intermediar e fazer publicidade de loterias de apostas de quota fixa (as bets), e cria um comitê para fiscalizar a exploração e a publicidade ilegais.",
+ "ficha": "Proíbe a exploração, a oferta, a intermediação e a publicidade de loterias de apostas de quota fixa no território nacional. Institui o Comitê Interinstitucional de Fiscalização da Exploração e da Publicidade Ilegal de Apostas de Quota Fixa e muda a Lei nº 14.790, de 29 de dezembro de 2023. Quem opera, intermedia ou anuncia essas apostas fica proibido de fazê-lo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2647155",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175871",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182104"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182104",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

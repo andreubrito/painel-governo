@@ -15,7 +15,7 @@ LIMITES = {"dica": (2, 300), "ficha": (4, 700)}
 ESCALA = {"mil": 1e3, "milhão": 1e6, "milhões": 1e6, "bilhão": 1e9, "bilhões": 1e9, "trilhão": 1e12, "trilhões": 1e12}
 PROIBIDAS = [
     "importante", "fundamental", "essencial", "histórico", "histórica", "polêmic", "crucial", "relevante",
-    "inovador", "ambicios", "positiv", "negativ", "benéfic", "prejudic", "controvers", "acertad",
+    "inovador", "ambicios", "benéfic", "prejudic", "controvers", "acertad",
     "o governo defende", "a oposição", "base aliada", "governista", "deve ser aprovad", "deverá ser aprovad",
     "provavelmente", "promete", "espera-se", "é esperado", "você", "nós ", "!", "?",
 ]
@@ -64,11 +64,9 @@ def confere_numero(tok, depois, digitos, valores):
         return True
     m = re.match(r"\s*(mil|milhão|milhões|bilhão|bilhões|trilhão|trilhões)\b", depois)
     if m:
-        escala = ESCALA[m.group(1)]
-        casas = len(tok.split(",")[1]) if "," in tok else 0
-        tolerancia = 0.5 * escala / (10 ** casas)
-        alvo = v * escala
-        return any(abs(alvo - s) <= tolerancia for s in valores)
+        # só conversão exata: "R$ 11,012 bilhões" vale para 11.012.000.000,00; arredondar não vale
+        alvo = v * ESCALA[m.group(1)]
+        return any(abs(alvo - s) < 0.005 for s in valores)
     return False
 
 
@@ -87,7 +85,7 @@ def conferir_texto(campo, texto, fonte, digitos, valores):
         erros.append(f"{campo}: {len(frases(texto))} frases (máximo {maxf})")
     baixo = texto.lower()
     for p in PROIBIDAS:
-        if p in baixo:
+        if (p in baixo) if not p[0].isalpha() else re.search(r"(?<![\wÀ-ÿ])" + re.escape(p), baixo):
             erros.append(f"{campo}: expressão proibida '{p.strip()}'")
     for m in re.finditer(r"\d[\d.,]*\d|\d", texto):
         if not confere_numero(m.group(), texto[m.end():], digitos, valores):

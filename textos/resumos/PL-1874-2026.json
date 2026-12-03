@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1874-2026",
+ "rotulo": "PL 1874/2026",
+ "dica": "Cria o Regime de Ingresso por Acesso Aberto: nas instituições federais de ensino superior, quem concluiu o ensino médio tem matrícula automática em cursos fora da lista de alta demanda, sem vestibular.",
+ "ficha": "Substitui aos poucos o vestibular. Nas instituições federais de ensino superior, quem concluiu o ensino médio tem matrícula automática nos cursos que não são de alta demanda, dentro das vagas; se houver mais inscritos que vagas, a escolha segue critérios do edital, sem prova. Cursos de alta demanda podem manter processo seletivo e reservam pelo menos 50% das vagas a quem cursou todo o ensino médio em escola pública. Cria também bolsas para cursos de graduação estratégicos, definidos pelo Poder Executivo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2616940",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3114641"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3114641",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

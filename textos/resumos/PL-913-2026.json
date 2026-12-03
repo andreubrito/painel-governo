@@ -1,0 +1,19 @@
+{
+ "chave": "PL-913-2026",
+ "rotulo": "PL 913/2026",
+ "dica": "Manda o Ministério da Agricultura consultar a Embrapa, a confederação da agricultura e entidades do setor leiteiro antes de definir o preço mínimo do leite, que iniciaria em R$ 2,50 por litro.",
+ "ficha": "Acrescenta regra à lei sobre preços mínimos: para definir o preço mínimo do leite, o Ministério da Agricultura deve consultar antes, com antecedência mínima de 30 dias, o Centro de Inteligência do Leite da Embrapa, a Confederação da Agricultura e Pecuária do Brasil e entidades do setor leiteiro. A consulta serve para apurar o custo médio nacional de produção por litro, que passa a ser referência mínima para a política de garantia de preços. O preço mínimo iniciaria em R$ 2,50. Atinge produtores de leite.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2606506",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091768"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091768",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

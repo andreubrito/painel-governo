@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1062-2026",
+ "rotulo": "PL 1062/2026",
+ "dica": "Cria uma linha especial de crédito rural para investimento de apicultores e meliponicultores da agricultura familiar, com juros de 3% ao ano e prazo de pagamento de pelo menos seis anos.",
+ "ficha": "Cria linha de crédito rural para financiar investimentos de apicultores e meliponicultores que atendam aos requisitos da lei da agricultura familiar. As condições são prazo de pagamento de no mínimo 6 anos, com até 2 de carência, juros de 3% ao ano, bônus de adimplência de 15% sobre as parcelas pagas no vencimento e limite de R$ 450 mil por beneficiário. Os financiamentos terão projeto simplificado, e o financiado deve contratar assistência técnica e extensão rural. Atinge produtores de mel.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2607680",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094538"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094538",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3450-2023",
+ "rotulo": "PL 3450/2023",
+ "dica": "Cria o Programa Parada Segura: motoristas de aplicativo poderão embarcar e desembarcar passageiros prioritários em qualquer local, desde que seguro, e esperar passageiros em áreas de shoppings, hospitais e eventos.",
+ "ficha": "Cria o Programa Parada Segura. Gestantes, pessoas com deficiência ou mobilidade reduzida, maiores de 60 anos, lactantes, pessoas com criança de colo e pessoas com autismo poderão pedir embarque ou desembarque em qualquer local, se houver segurança. O motorista pode pedir comprovação e só pode recusar se houver risco. Motoristas cadastrados também poderão esperar passageiros em áreas de shoppings, hospitais e eventos esportivos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2372980",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2297670"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2297670",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

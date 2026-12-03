@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1399-2026",
+ "rotulo": "MPV 1399/2026",
+ "dica": "Fixa as alíquotas do Imposto Seletivo para 2027, de forma gradual, sobre veículos, aeronaves, embarcações, produtos fumígenos, bebidas alcoólicas, bebidas açucaradas e bens minerais extraídos.",
+ "ficha": "Estabelece alíquotas e normas complementares do Imposto Seletivo para o ano-calendário de 2027, em regime de implementação gradual. Zera a alíquota para veículos comprados por pessoas com deficiência ou com transtorno do espectro autista e por motoristas de táxi, e para veículos, embarcações e aeronaves sustentáveis. O imposto não incide sobre caminhões. Afeta os setores tributados e quem compra esses produtos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2651183",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176208",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3190528"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3190528",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

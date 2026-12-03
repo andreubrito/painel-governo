@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4075-2024",
+ "rotulo": "PL 4075/2024",
+ "dica": "Cria o Programa \"Horta nas Mãos\", que incentiva hortas em escolas públicas de educação básica e em centros comunitários que atendam crianças e adolescentes, com adesão facultativa de escolas e comunidades.",
+ "ficha": "Cria o Programa \"Horta nas Mãos\", para incentivar hortas em escolas públicas e comunidades. O programa será implementado em colaboração com Estados e Municípios, e a adesão de escolas e comunidades é facultativa. O Poder Executivo poderá disponibilizar recursos para kits de cultivo, capacitação, infraestrutura e materiais pedagógicos. Escolas e comunidades participantes podem vender os produtos das hortas em feiras locais e usar o valor obtido na melhoria das instalações e na manutenção do projeto.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2464171",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2489528"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2489528",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

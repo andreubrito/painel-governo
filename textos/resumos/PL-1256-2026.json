@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1256-2026",
+ "rotulo": "PL 1256/2026",
+ "dica": "Reconhece a situação de insegurança hídrica da Metade Sul do Rio Grande do Sul e cria um programa federal de obras e ações para garantir acesso permanente à água à população da região.",
+ "ficha": "Reconhece a situação de insegurança hídrica da Metade Sul do Rio Grande do Sul e cria um programa para garantir à população da região acesso permanente à água. Prevê investimentos federais, em cooperação com municípios e Estado, em reservatórios, açudes, tratamento e distribuição de água, cisternas e tecnologias de irrigação. Tem como público prioritário agricultores familiares, pequenos produtores, populações tradicionais e núcleos urbanos em situação de insegurança hídrica. Também prevê capacitação, pesquisa e incentivo às chamadas fazendas de água.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2610310",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100365"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100365",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

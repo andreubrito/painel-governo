@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-622-2025",
+ "rotulo": "PDL 622/2025",
+ "dica": "Aprova a renovação, por quinze anos e sem exclusividade, da concessão da Fundação Educativa e Cultural de Araras para serviço de sons e imagens com fins exclusivamente educativos em Araras, Estado de São Paulo.",
+ "ficha": "Aprova o ato, feito por decreto, que renova a concessão da Fundação Educativa e Cultural de Araras para executar serviço de radiodifusão de sons e imagens, com fins exclusivamente educativos. A renovação vale por quinze anos, sem direito de exclusividade, e conta a partir de 18 de dezembro de 2017. A emissora atua no Município de Araras, Estado de São Paulo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2550987",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175002",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2982171"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2982171",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

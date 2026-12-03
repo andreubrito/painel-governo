@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4338-2023",
+ "rotulo": "PL 4338/2023",
+ "dica": "Cria um programa para ajudar fábricas de amônia e ureia, usadas em fertilizantes, a comprar gás natural mais barato. A União pode pagar parte do preço do gás, até um limite anual.",
+ "ficha": "Cria um programa emergencial para a fabricação de amônia e ureia. A União fica autorizada a pagar uma subvenção que cobre a diferença entre o preço contratado do gás natural e um valor de referência, com limite de R$ 1,7 bilhão por ano. A empresa que cuida da parte da União no petróleo e no gás poderá vender esse gás em leilão entre os fabricantes do programa. Beneficia fabricantes de amônia e ureia e quem investir em novas fábricas, e busca garantir fertilizantes ao setor agrícola.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2386002",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324556"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324556",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

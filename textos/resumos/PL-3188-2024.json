@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3188-2024",
+ "rotulo": "PL 3188/2024",
+ "dica": "Cria a Política Nacional de Monitoramento e Remediação de Solos Pós-Enchentes, com análises de solo, água e alimentos em áreas atingidas por enchentes e apoio técnico e financeiro a agricultores.",
+ "ficha": "Cria uma política nacional para analisar, monitorar e recuperar solos e alimentos em áreas afetadas por enchentes. Prevê análises periódicas de solo, água e alimentos, pontos de coleta em áreas de cultivo e relatórios públicos regulares sobre a qualidade do solo e da água. A União, com Estados e Municípios, dará apoio técnico e financeiro aos agricultores para recuperar solos contaminados. Também prevê campanhas educativas e fiscalização mais intensa do uso de produtos químicos na agricultura, com penalidades.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2453445",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465315"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465315",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3009-2024",
+ "rotulo": "PL 3009/2024",
+ "dica": "Disciplina quando as emissoras de rádio e televisão podem ser convocadas para formar cadeia em pronunciamentos oficiais e proíbe promoção pessoal e propaganda nesses pronunciamentos.",
+ "ficha": "A convocação vale só para pronunciamentos do Presidente da República e dos Presidentes da Câmara dos Deputados, do Senado Federal e do Supremo Tribunal Federal, ou de ministro de Estado autorizado pelo Presidente da República. Ficam vedados nomes, símbolos e imagens de promoção pessoal e propaganda eleitoral ou partidária. Em anos eleitorais, descumprir as regras é abuso do poder político, e candidato pode ter registro ou diploma cancelado. O descumprimento entra também na Lei dos Crimes de Responsabilidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2450515",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458372"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458372",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

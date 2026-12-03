@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-996-2026",
+ "rotulo": "PDL 996/2026",
+ "dica": "Aprova o texto da convenção da Organização Internacional do Trabalho sobre igualdade de oportunidades e de tratamento para trabalhadores homens e mulheres com responsabilidades familiares.",
+ "ficha": "Dá a aprovação do Congresso Nacional à Convenção nº 156, de 1981, da Organização Internacional do Trabalho, assinada em Genebra, em 23 de junho de 1981. Também sujeita à aprovação do Congresso atos que possam levar à denúncia ou à revisão da convenção, e ajustes complementares que tragam encargos gravosos ao patrimônio nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2645239",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175720",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176396"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176396",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

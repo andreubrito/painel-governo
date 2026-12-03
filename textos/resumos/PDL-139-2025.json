@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-139-2025",
+ "rotulo": "PDL 139/2025",
+ "dica": "Susta, por decreto legislativo, os efeitos da portaria do Ministério da Justiça e Segurança Pública que instituiu o Programa Nacional das Salas Lilás, de atendimento a mulheres e meninas em situação de violência.",
+ "ficha": "O texto não cria regra nova: apenas retira os efeitos da portaria do Ministério da Justiça e Segurança Pública que instituiu o Programa Nacional das Salas Lilás. Esse programa é voltado ao atendimento de mulheres e meninas em situação de violência. Se for aprovado, a portaria deixa de valer.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2490884",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2874971"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2874971",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

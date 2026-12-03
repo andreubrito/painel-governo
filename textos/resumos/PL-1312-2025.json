@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1312-2025",
+ "rotulo": "PL 1312/2025",
+ "dica": "Autoriza a Caixa Econômica Federal a criar a Fundação CAIXA, entidade sem fins lucrativos para apoiar ações e políticas públicas contra desigualdades, em áreas como educação, cultura e esporte.",
+ "ficha": "Autoriza a Caixa Econômica Federal a constituir a Fundação CAIXA, pessoa jurídica de direito privado, sem fins lucrativos, com sede e foro no Distrito Federal. Ela terá o objetivo de reduzir desigualdades sociais, econômicas e regionais e apoiar projetos e políticas públicas de acesso a cidades, educação, assistência social, cultura, esporte, ciência, tecnologia e inovação. O patrimônio inicial é doado pela Caixa, que e suas subsidiárias podem fazer contribuições periódicas, não reembolsáveis. O pessoal seguirá o regime da Consolidação das Leis do Trabalho.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2490985",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170589",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2875106"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2875106",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

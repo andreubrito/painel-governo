@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1826-2025",
+ "rotulo": "PL 1826/2025",
+ "dica": "Reconhece como patrimônio cultural e imaterial do Brasil a Procissão do Senhor Bom Jesus da Lapa, feita todo ano em Iaciara, em Goiás.",
+ "ficha": "O texto reconhece a procissão como expressão de fé popular, religiosidade e tradição comunitária. O objetivo é valorizar a memória coletiva, a devoção popular e os vínculos culturais da celebração com a identidade da região. A justificação afirma que o reconhecimento não gera obrigações administrativas ao Estado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2499914",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2890772"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2890772",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

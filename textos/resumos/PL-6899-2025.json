@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6899-2025",
+ "rotulo": "PL 6899/2025",
+ "dica": "Obriga companhias aéreas a transportar de graça as ajudas técnicas de pessoas com deficiência, como cadeira de rodas e próteses, na cabine junto ao passageiro sempre que possível.",
+ "ficha": "Companhias aéreas devem transportar gratuitamente cadeiras de rodas, próteses, aparelhos auditivos e outros equipamentos de pessoas com deficiência, sem cobrança extra, limite de bagagem ou taxa de despacho. Se não couber na cabine, o item vai ao compartimento de carga de forma prioritária e identificada. Operador aeroportuário e companhia respondem juntos por danos ou extravio, com indenização imediata. Descumprir gera advertência, multa de até R$ 50.000,00 por infração e outras sanções.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599502",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072418"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072418",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

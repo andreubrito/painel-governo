@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1169-2023",
+ "rotulo": "PL 1169/2023",
+ "dica": "Cria um protocolo para funcionários de empresas de transporte aéreo, marítimo e terrestre agirem em casos de violência contra a mulher a bordo, como chamar a segurança pública e dar voz de prisão ao agressor.",
+ "ficha": "Ao presenciar crimes contra a mulher, como importunação sexual e estupro, os funcionários devem acionar de imediato os agentes de segurança pública; o condutor, quem ele designar ou qualquer pessoa pode dar voz de prisão ao agressor. Se crianças ou adolescentes forem vítimas ou testemunhas, devem chamar o conselho tutelar. As empresas devem divulgar dados dos casos, capacitar os funcionários todo ano, afixar avisos de que esses atos são crimes e manter reuniões com órgãos de segurança e entidades de apoio às vítimas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2351470",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2244028"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2244028",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

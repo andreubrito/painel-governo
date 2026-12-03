@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2122-2025",
+ "rotulo": "PL 2122/2025",
+ "dica": "Cria uma política para cuidar da saúde emocional de jovens e combater a violência escolar. Muda leis da educação para reforçar psicólogos e assistentes sociais nas escolas públicas e o ensino do uso seguro da internet.",
+ "ficha": "Cria uma política voltada à saúde emocional e à prevenção da violência entre jovens. Diz que as escolas públicas de educação básica terão equipes de psicologia e serviço social, que dão apoio emocional aos estudantes e atuam contra o bullying e o cyberbullying. Também inclui, nas leis da educação, o ensino do uso consciente e seguro das tecnologias digitais e o combate à desinformação. Atinge estudantes, escolas e redes públicas de ensino.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2504603",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171116",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2899094"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2899094",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

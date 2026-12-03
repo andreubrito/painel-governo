@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6017-2026",
+ "rotulo": "PL 6017/2026",
+ "dica": "Reestrutura a Carreira de Finanças e Controle, com novas regras de concurso e de formação para auditor e técnico, e autoriza cargos em comissão em três órgãos.",
+ "ficha": "Define concurso em etapa única para Técnico Federal de Finanças e Controle e em duas etapas para Auditor Federal de Finanças e Controle, com exame de conhecimentos e curso de formação. Exige programa de formação inicial para aprovação no estágio probatório. Lista as atribuições do auditor, como controle interno, correição, ouvidoria e integridade. Autoriza cargos em comissão para o Ministério da Fazenda, o Ministério do Planejamento e Orçamento e a Casa Civil da Presidência da República.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2660568",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206951"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206951",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

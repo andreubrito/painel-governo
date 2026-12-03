@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1383-2026",
+ "rotulo": "MPV 1383/2026",
+ "dica": "Acrescenta R$ 360 milhões ao orçamento do Ministério da Integração e do Desenvolvimento Regional, como despesa urgente, para atender a população atingida por eventos climáticos extremos.",
+ "ficha": "O dinheiro vai para o Ministério da Integração e do Desenvolvimento Regional, que o usa em ações de atendimento a quem foi atingido por eventos climáticos extremos em todo o país. Os temas ligados ao crédito incluem repasse de recursos a entes federados em situação de emergência ou calamidade pública, por desastre ambiental ou fenômeno meteorológico adverso. O valor total é de R$ 360.000.000,00.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2643429",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175449",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3171692"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3171692",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

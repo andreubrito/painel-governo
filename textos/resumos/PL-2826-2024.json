@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2826-2024",
+ "rotulo": "PL 2826/2024",
+ "dica": "Muda o Código Penal para punir quem usa embarcação ou aeronave controlada a distância para disparar arma de fogo ou lançar explosivo, e cria crime para quem dirige aeronave sem licença.",
+ "ficha": "Altera o crime de atentado contra a segurança de transporte marítimo, fluvial ou aéreo, para incluir embarcação ou aeronave controlada a distância. Na mesma pena incorre quem adquire, prepara ou usa esse tipo de veículo para disparar arma de fogo ou lançar explosivo. Cria o crime de dirigir aeronave sem a licença exigida ou com a licença cassada, com pena de detenção ou multa. Revoga dois artigos da Lei das Contravenções Penais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2448532",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2453342"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2453342",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

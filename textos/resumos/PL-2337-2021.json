@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2337-2021",
+ "rotulo": "PL 2337/2021",
+ "dica": "Muda as regras do imposto de renda de pessoas físicas e jurídicas e da contribuição sobre o lucro líquido. Passa a tributar lucros e dividendos pagos a sócios e acaba com a dedução de juros sobre capital próprio.",
+ "ficha": "Lucros e dividendos pagos pelas empresas ficam sujeitos a imposto de renda retido na fonte de 20%. Os lucros pagos a pessoas físicas por microempresas e empresas de pequeno porte ficam isentos até R$ 20 mil por mês. O texto também trata de ganho de capital, de rendimentos de aplicações financeiras, da alíquota do imposto das empresas e da tabela do imposto de renda da pessoa física.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2288389",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/149730",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2034420"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2034420",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

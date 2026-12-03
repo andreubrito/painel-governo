@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-32-2026",
+ "rotulo": "PLN 32/2026",
+ "dica": "Reforça em R$ 223.198,00 o orçamento do Conselho Nacional do Ministério Público, com dinheiro de outra dotação cancelada, para atender a execução orçamentária da ação Ativos Civis da União.",
+ "ficha": "Abre crédito suplementar de R$ 223.198,00 para reforçar uma dotação do Conselho Nacional do Ministério Público que já consta da lei orçamentária vigente. O objetivo é atender e otimizar as necessidades de execução orçamentária da ação Ativos Civis da União. Os recursos vêm da anulação de outra dotação orçamentária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2651424",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175946",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/24131c4d-e30d-4bde-9af9-e7ec65b41159"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/24131c4d-e30d-4bde-9af9-e7ec65b41159",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

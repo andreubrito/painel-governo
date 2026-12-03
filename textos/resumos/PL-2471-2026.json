@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2471-2026",
+ "rotulo": "PL 2471/2026",
+ "dica": "Faz da suspensão da inscrição em conselho profissional um efeito da condenação por crime com violência contra a mulher, da condenação definitiva até o cumprimento da pena.",
+ "ficha": "Muda o Código Penal para que a condenação por crime praticado com violência contra a mulher tenha como efeito a suspensão da inscrição do condenado em conselho profissional, da condenação definitiva até o cumprimento da pena. O texto também torna automáticos alguns efeitos da condenação já previstos. Atinge profissionais de categorias com conselho que forem condenados por esses crimes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2625877",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132515"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132515",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3834-2025",
+ "rotulo": "PL 3834/2025",
+ "dica": "Ajusta a lei do licenciamento ambiental: os entes federativos definem tipos de atividade, porte e potencial poluidor, e a licença de atividade de baixo potencial poluidor e pequeno ou médio porte pode ser renovada automaticamente.",
+ "ficha": "Altera a Lei nº 15.190, de 8 de agosto de 2025, sobre licenciamento ambiental. Define porte e potencial poluidor da atividade e manda os entes federativos fixarem os tipos de atividade sujeitos a licença, os critérios, as licenças específicas e os estudos exigidos. Permite renovar automaticamente, por declaração eletrônica, a licença de atividade de baixo potencial poluidor e pequeno ou médio porte. Prevê procedimentos simplificados e prioridade de análise para água e esgoto e exige condicionantes proporcionais aos impactos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2541985",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969810"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969810",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

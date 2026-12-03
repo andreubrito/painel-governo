@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5756-2026",
+ "rotulo": "PL 5756/2026",
+ "dica": "Amplia o prazo para estados e Distrito Federal aplicarem os recursos recebidos da União para internet com fins educacionais nas escolas públicas, antes de ter de devolvê-los.",
+ "ficha": "Muda a lei que repassou dinheiro da União aos estados e ao Distrito Federal para garantir internet com fins educacionais a escolas, alunos e professores da rede pública, por causa da pandemia de covid-19. O texto alonga o prazo para aplicar esses recursos. O que não for aplicado, ou for usado fora do que a lei permite, deve ser devolvido aos cofres da União, na forma de regulamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2655695",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176199",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199597"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199597",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

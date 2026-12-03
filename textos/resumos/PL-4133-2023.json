@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4133-2023",
+ "rotulo": "PL 4133/2023",
+ "dica": "Define diretrizes para a política industrial, tecnológica e de comércio exterior: o Executivo apresenta ao Legislativo, a cada mandato presidencial, uma política com objetivos, metas e instrumentos, e presta contas todo ano.",
+ "ficha": "No fim do primeiro ano de cada mandato presidencial, o Poder Executivo Federal apresenta ao Poder Legislativo a política industrial, tecnológica e de comércio exterior, com objetivos e metas medidos por indicadores como produção, empregos criados, conteúdo nacional, competitividade e redução de gases de efeito estufa. A política deve apontar os instrumentos usados para cada objetivo, como compras públicas, financiamentos de bancos públicos e subvenções e desonerações fiscais. O Executivo presta contas ao Congresso Nacional todo ano, com relatório sobre o cumprimento das metas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2382675",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175231",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318092"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318092",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

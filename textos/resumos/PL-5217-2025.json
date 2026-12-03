@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5217-2025",
+ "rotulo": "PL 5217/2025",
+ "dica": "Define as tarefas e a carreira dos Auxiliares de Educação Infantil, que apoiam o professor em creches e pré-escolas, sem poder assumir a turma no lugar dele.",
+ "ficha": "Define o que fazem os Auxiliares de Educação Infantil: acolher as crianças, organizar salas e materiais, ajudar na higiene e na alimentação e apoiar as atividades do professor. Eles não podem assumir a turma nem substituir o professor habilitado. Os sistemas de ensino deverão criar carreiras próprias, com ensino médio como formação mínima, plano de cargos e salários e formação continuada dentro da jornada de trabalho.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2572618",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023208"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023208",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

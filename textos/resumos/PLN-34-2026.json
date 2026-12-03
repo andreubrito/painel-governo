@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-34-2026",
+ "rotulo": "PLN 34/2026",
+ "dica": "Acrescenta R$ 15.262.700,00 ao Orçamento de Investimento da União, em favor da BB Ativos S.A., da Transportadora Brasileira Gasoduto Bolívia-Brasil S.A. – TBG e da Companhia Docas do Ceará – CDC, para reforçar dotações.",
+ "ficha": "Abre crédito suplementar, que reforça dotações já existentes na lei orçamentária vigente, no valor de R$ 15.262.700,00. Os recursos vêm de geração própria e da anulação parcial de outras dotações. Beneficia a BB Ativos S.A., a Transportadora Brasileira Gasoduto Bolívia-Brasil S.A. – TBG e a Companhia Docas do Ceará – CDC.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2650403",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175980",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189076"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189076",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

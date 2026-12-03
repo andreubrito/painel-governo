@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4030-2023",
+ "rotulo": "PL 4030/2023",
+ "dica": "Cria o Programa Moeda Verde, que permite à população trocar resíduos recicláveis por alimentos, em parceria entre o poder público, cooperativas de catadores e a iniciativa privada.",
+ "ficha": "O programa é permanente e busca estimular a coleta seletiva entre pessoas em vulnerabilidade social, melhorar a coleta em áreas de difícil acesso e gerar trabalho e renda nas cooperativas de catadores. As parcerias dão prioridade a produtores de frutas, legumes e hortaliças de áreas urbanas e periurbanas. Os órgãos responsáveis mantêm cadastro dos beneficiários e divulgam na internet, todo mês, o volume de resíduos coletados e de alimentos doados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2381017",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2315433"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2315433",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-03",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}
