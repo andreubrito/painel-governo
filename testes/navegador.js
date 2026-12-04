@@ -6,8 +6,9 @@
    nem evento cancelado nos alertas; a Pauta recolhe cancelados e adiados; o cabeçalho acompanha a rolagem e é o
    mesmo nos simuladores; a busca sugere ao digitar, tolera erro de digitação, acha MP pelo apelido, abre a ficha
    pelo número e só baixa o índice de proposições quando precisa; os atalhos das páginas longas levam ao lugar; e o
-   atalho "Pular para o conteúdo" aparece ao receber o foco do teclado; e o resumo das proposições abre com o cursor e
-   com o Tab no computador, no botão Resumo no celular, e aparece na ficha.
+   atalho "Pular para o conteúdo" aparece ao receber o foco do teclado; o resumo das proposições abre com o cursor e
+   com o Tab no computador, no botão Resumo no celular, e aparece na ficha; e a dica do nome do parlamentar abre com o
+   cursor e com o Tab, com a miniatura da foto, cargo, situação e fonte com data.
    Em tela estreita (até 860 px), cada rota do painel é medida: nenhum texto abaixo de 13 px, todo controle com pelo
    menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px. E o acabamento: faixas de cadeiras
    com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
@@ -510,6 +511,53 @@ const ROTAS_PADRAO = [
           confere(fi.visivel && fi.igual && fi.fonte, `${L} resumo: a ficha de ${alvo.k} mostra "Em poucas palavras" com o texto e o link do texto oficial`, fi);
         }
       } catch (e) { confere(false, `${L} resumo das proposições`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
+    // dica do parlamentar: no computador, o cursor parado ou o foco do teclado sobre o nome abre foto, cargo, partido,
+    // situação e voto com o governo, com fonte e data; a foto é a miniatura servida pelo próprio site, leve
+    {
+      const ctx = await nav.newContext({ viewport: { width: 1280, height: 844 }, extraHTTPHeaders: extra });
+      const pg = await ctx.newPage();
+      try {
+        await pg.goto(base + '/congresso/bancadas', { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForTimeout(300);
+        const alvos = await pg.evaluate(async () => {
+          const d = await (await fetch('/recortes/parlamentares_dica.json')).json();
+          const idDe = a => new URL(a.href).searchParams.get('id');
+          const achar = casa => [...document.querySelectorAll('#conteudo a[href^="/parlamentar?id="]')]
+            .find(x => idDe(x).startsWith(casa) && d.itens[idDe(x)] && d.itens[idDe(x)][12] && x.getBoundingClientRect().width > 0);
+          return ['camara-', 'senado-'].map((casa, i) => { const a = achar(casa); if (!a) return null; a.setAttribute('data-teste-parl', String(i)); return { id: idDe(a), nome: d.itens[idDe(a)][0] }; });
+        });
+        for (const [i, alvo] of alvos.entries()) {
+          if (!alvo) { confere(false, `1280 dica do parlamentar: Bancadas tem nome ${i ? 'de senador' : 'de deputado'} com dica e foto`, alvos); continue; }
+          const a = pg.locator(`[data-teste-parl="${i}"]`);
+          await a.scrollIntoViewIfNeeded();
+          const mede = () => pg.evaluate(([id, i]) => {
+            const e = document.getElementById('dicaProp');
+            if (!e || e.hidden) return { aberta: false };
+            const r = e.getBoundingClientRect(), img = e.querySelector('.dica-p__foto');
+            const foto = img && performance.getEntriesByName(img.src)[0];
+            return { aberta: true, nome: (e.querySelector('.dica-p__nome') || {}).textContent, linhas: e.querySelectorAll('.dica-p__lin').length,
+              foto: !!img && img.complete && img.naturalWidth > 0 && new URL(img.src).pathname === `/recortes/fotos/${id}.webp`,
+              kb: foto ? Math.round((foto.encodedBodySize || foto.transferSize || 0) / 102.4) / 10 : null,
+              fonte: /^Fonte: .+ · dados coletados em \d{2}\/\d{2}\/\d{4}$/.test((e.querySelector('.dica__selo') || {}).textContent || ''),
+              dentro: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight,
+              descrito: document.querySelector(`[data-teste-parl="${i}"]`).getAttribute('aria-describedby') === 'dicaProp' };
+          }, [alvo.id, i]);
+          await a.hover(); await pg.waitForTimeout(900);
+          const m1 = await mede();
+          confere(m1.aberta && m1.nome === alvo.nome && m1.linhas >= 1 && m1.foto && m1.kb != null && m1.kb <= 8 && m1.fonte && m1.dentro && m1.descrito,
+            `1280 dica do parlamentar: o cursor parado sobre ${alvo.nome} abre foto (${m1.kb} KB), cargo, situação e fonte com data, dentro da tela`, m1);
+          await pg.mouse.move(2, 400); await pg.waitForTimeout(200);
+          const m2 = await mede();
+          confere(!m2.aberta, `1280 dica do parlamentar: fecha quando o cursor sai de ${alvo.nome}`, m2);
+          await a.focus(); await pg.waitForTimeout(900);
+          const m3 = await mede();
+          await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+          const m4 = await mede();
+          confere(m3.aberta && m3.nome === alvo.nome && !m4.aberta, `1280 dica do parlamentar: o foco do teclado abre a dica de ${alvo.nome} e Esc fecha`, { m3, m4 });
+        }
+      } catch (e) { confere(false, '1280 dica do parlamentar', { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
   }

@@ -2,7 +2,7 @@
 
 Lê o Modelo (tratamento/modelo.py) e grava em <saida>/:
   meta.json, busca.json, hoje.json, bancadas.json, comissoes.json, governismo.json,
-  votacoes.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json,
+  votacoes.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
   partido/<sigla>.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json
 A saúde dos dados (saude.json) e as fontes (fontes.json) são gravadas pelo pipeline.
 """
@@ -98,8 +98,9 @@ def segunda(d):
 
 
 class Recortes:
-    def __init__(self, m, saida, fontes_meta):
+    def __init__(self, m, saida, fontes_meta, fotos=None):
         self.m, self.saida, self.fontes_meta = m, saida, fontes_meta
+        self.fotos = fotos or set()   # ids com miniatura da foto em <saida>/fotos/ (recortes/fotos.py)
         self.hoje = m.hoje
         self.cont = Counter()
         # sigla do órgão da Câmara → nome por extenso (vazio quando a base ainda não tem os nomes: a tela mostra a sigla)
@@ -261,6 +262,24 @@ class Recortes:
         idx.sort(key=lambda x: chave_busca(x["nome"]))
         gravar(self.saida, "parlamentares.json", {"parlamentares": idx, "fonte": self._fonte("camara", "senado")})
         self.cont["parlamentares"] = len(idx)
+        self._dica_parlamentares()
+
+    def _dica_parlamentares(self):
+        """parlamentares_dica.json: o que a dica sobre o nome de um parlamentar mostra (site/js/painel.js). Só dado das
+        Casas e do TSE, numa linha por parlamentar; o texto é montado no site com regra fixa."""
+        itens = {}
+        for pid, p in self.m.parl.items():
+            g = p.get("governismo") or {}
+            gp = self._gov_partido(p["casa"], p["partido"]) if g.get("votos") else {}
+            itens[pid] = [p["nome"], p["casa"], p.get("sexo"), p.get("partido"), p.get("uf"), 1 if p.get("em_exercicio") else 0,
+                          None if p.get("em_exercicio") else _fora_de_exercicio(p.get("situacao")), g.get("taxa"), g.get("votos") or 0,
+                          gp.get("taxa"), cargo_de_destaque(p), composicao_2027(p), 1 if pid in self.fotos else 0]
+        datas = {f: (self.fontes_meta.get(f) or {}).get("atualizado_em") for f in ("camara", "senado", "tse")}
+        gravar(self.saida, "parlamentares_dica.json", {
+            "campos": ["nome", "casa", "sexo", "partido", "uf", "em_exercicio", "situacao", "governismo", "votos_com_orientacao",
+                       "governismo_bancada", "cargo", "composicao_2027", "foto"],
+            "itens": itens, "datas": datas})
+        self.cont["fotos"] = sum(1 for x in itens.values() if x[-1])
 
     def _gov_partido(self, casa, part):
         d = (self.gov_partidos.get(casa) or {}).get(part) or {}
@@ -711,6 +730,82 @@ class Recortes:
 DEFINICAO_GOVERNISMO = ("Votações nominais do Plenário em que a liderança do Governo orientou Sim ou Não. "
                         "Taxa = votos iguais à orientação ÷ votos registrados (Sim, Não, Abstenção e Obstrução). "
                         "Ausências e votações com orientação liberada ficam fora.")
+
+
+_LIDERANCA_ESPECIAL = ("Governo", "Maioria", "Minoria", "Oposição", "Bancada Feminina")
+
+
+def _nome_lideranca(cargo, bancada, p):
+    """Cargo de liderança por extenso, a partir do título e da bancada que a Casa informa.
+    Câmara: título ("Líder", "Vice-Líder", "Presidente") e bancada ("PL", "Governo na CD", "Maioria no CN", federação
+    ou bloco). Senado: tipo ("Líder do Senado Federal") e unidade ("Liderança do Governo no Senado Federal",
+    "Liderança de Partido no Senado Federal", que não diz o partido)."""
+    cargo, bancada = (cargo or "").strip(), (bancada or "").strip()
+    local = lambda s: (s.replace(" no Senado Federal", " no Senado").replace(" no Congresso Nacional", " no Congresso")
+                       .replace(" na CD", " na Câmara").replace(" no CN", " no Congresso"))
+    titulo = "Vice-líder" if cargo.lower().startswith(("vice", "1º vice", "2º vice")) else "Líder em exercício" if "exercício" in cargo else cargo.split(" do ")[0]
+    if bancada.startswith("Liderança "):          # Senado
+        un = bancada[len("Liderança "):]
+        if un.startswith("de Partido"):
+            return f"{titulo} do {p.get('partido')} no Senado"
+        if un.startswith("de Bloco"):
+            return f"{titulo} do {p['bloco']}" if p.get("bloco") else f"{titulo} de bloco no Senado"
+        return f"{titulo} {local(un)}"
+    if any(bancada.startswith(x + " n") for x in _LIDERANCA_ESPECIAL):   # Câmara: Governo na CD, Maioria no CN...
+        art = "da" if bancada.startswith(("Maioria", "Minoria", "Oposição", "Bancada")) else "do"
+        return f"{titulo} {art} {local(bancada)}"
+    if "," in bancada:
+        return f"{titulo} de bloco na Câmara"
+    if bancada.startswith("Federação"):
+        return f"{titulo} da {bancada.split(' - ')[0]}"
+    if titulo == "Líder Administrativo":
+        return f"Líder administrativo do {bancada}"
+    return f"{titulo} do {bancada}"
+
+
+def cargo_de_destaque(p):
+    """Um cargo só, o de mais peso, para a dica do nome: liderança do Governo, da Maioria, da Minoria ou da Oposição;
+    liderança de partido, bloco ou federação; presidência de partido; presidência de comissão; vice-liderança do Governo."""
+    lid = p.get("liderancas") or []
+    peso = []
+    for l in lid:
+        cargo, bancada = l.get("cargo") or "", l.get("bancada") or ""
+        vice = cargo.lower().startswith(("vice", "1º vice", "2º vice"))
+        especial = any(x in bancada for x in _LIDERANCA_ESPECIAL)
+        if not vice and cargo.startswith("Líder"):
+            peso.append((0 if especial else 1, _nome_lideranca(cargo, bancada, p)))
+        elif cargo in ("Presidente", "Representante") and bancada:
+            peso.append((2, f"{cargo} do {bancada}"))
+        elif vice and "Governo" in bancada:
+            peso.append((4, _nome_lideranca(cargo, bancada, p)))
+    for c in p.get("comissoes") or []:
+        if c.get("cargo") == "Presidente" and c.get("sigla"):
+            peso.append((3, f"Presidente da {c['sigla']}"))
+    return min(peso)[1] if peso else None
+
+
+def composicao_2027(p):
+    """A situação na composição eleita para 2027 (resultado oficial do TSE), como a ficha mostra."""
+    f = p.get("sexo") == "F"
+    if p.get("eleito_2027"):
+        e = p["eleito_2027"]
+        return f"{'Eleita' if f else 'Eleito'} para a Câmara de 2027" + (f", pelo {e['partido']}" if e.get("partido") else "")
+    if p.get("senado_2027"):
+        s = p["senado_2027"]
+        origem = (s.get("origem") or "").strip()
+        if origem.startswith("eleito"):
+            return f"{'Eleita' if f else 'Eleito'} em 2026 para o Senado" + (f", pelo {s['partido']}" if s.get("partido") else "")
+        return "No Senado com " + origem + (f" ({s['partido']})" if s.get("partido") else "")
+    if p.get("casa") == "camara" and p.get("em_exercicio"):
+        return "Fora da Câmara eleita para 2027"
+    return None
+
+
+def _fora_de_exercicio(s):
+    """A situação de quem não está em exercício, em texto de leitura: a Câmara manda "SUPLENCIA" e "VACANCIA"."""
+    s = (s or "").strip()
+    s = {"SUPLENCIA": "suplência", "VACANCIA": "vacância"}.get(s.upper(), s.lower())
+    return "Fora de exercício" if s in ("", "fora de exercício", "exercício") else f"Fora de exercício: {s}"
 
 
 def _partido_em(p, data):
