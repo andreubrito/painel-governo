@@ -208,59 +208,175 @@ class Recortes:
         gravar(self.saida, "votacoes.json", {"votacoes": lista, "fonte": self._fonte("camara", "senado", rapida=True),
                                              "definicao": DEFINICAO_GOVERNISMO})
         self.cont["votacoes"] = len(lista)
-        # governismo por partido, ano e Casa
+        # governismo por partido, ano e Casa (e por trimestre, para a linha da bancada na ficha)
         gp = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: [0, 0])))
+        gt = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: [0, 0])))
         for it in lista:
             if not it["pp"]:
                 continue
             for part, (a, n) in it["pp"].items():
-                x = gp[it["casa"]][part][(it["data"] or "")[:4]]
-                x[0] += a
-                x[1] += n
+                for x in (gp[it["casa"]][part][(it["data"] or "")[:4]], gt[it["casa"]][part][trimestre(it["data"])]):
+                    x[0] += a
+                    x[1] += n
         self.gov_partidos = {casa: {part: {ano: {"al": a, "n": n, "taxa": round(100 * a / n, 1) if n else None} for ano, (a, n) in sorted(anos.items())}
                                     for part, anos in d.items()} for casa, d in gp.items()}
+        self.gov_partidos_tri = gt
         gravar(self.saida, "governismo.json", {"partidos": self.gov_partidos, "definicao": DEFINICAO_GOVERNISMO, "fonte": self._fonte("camara", "senado", rapida=True)})
 
     # ------------------------------------------------------------------ parlamentares
+    def _medidas(self):
+        """Medidas de cada parlamentar calculadas com os votos nominais do Plenário, para a ficha e a régua da Casa.
+
+        fidelidade: voto igual ao da maioria dos colegas do mesmo partido na mesma votação. Maioria = mais da metade dos
+          votos registrados (Sim, Não, Abstenção e Obstrução) dos colegas, sem contar o da própria pessoa; a votação
+          entra só se ao menos dois colegas votaram e houve essa maioria. Partido de cada um na data da votação.
+        participação: votações nominais em que registrou voto (inclusive abstenção, obstrução e o voto do Presidente)
+          ÷ votações nominais realizadas enquanto estava em exercício. Na Câmara a base é o período de exercício; no
+          Senado, a lista de cada votação, que traz todos os senadores em exercício.
+        governismo por trimestre: a taxa do modelo (tratamento/modelo.py), contada por trimestre."""
+        m = self.m
+        self.fid = defaultdict(lambda: [0, 0])
+        self.part = defaultdict(lambda: [0, 0])
+        self.gov_tri = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+        self.maioria = {}          # (vid, pid) → voto da maioria dos colegas de partido, quando houve maioria
+        deps = [p for p in m.parl.values() if p["casa"] == "camara" and p.get("exercicio")]
+        for vid, v in m.votacoes.items():
+            vs = m.votos.get(vid) or []
+            if not vs:
+                continue
+            porp = defaultdict(Counter)
+            for pid, voto, part, uf in vs:
+                if voto in REGISTRADOS:
+                    porp[part][voto] += 1
+            og, tri = v.get("orient_gov"), trimestre(v.get("data"))
+            for pid, voto, part, uf in vs:
+                if voto not in REGISTRADOS:
+                    continue
+                c = porp[part]
+                tot = sum(c.values()) - 1
+                if tot >= 2:
+                    op = next((k for k, n in c.items() if 2 * (n - (k == voto)) > tot), None)
+                    if op:
+                        self.maioria[(vid, pid)] = op
+                        self.fid[pid][0] += voto == op
+                        self.fid[pid][1] += 1
+                if og in ("S", "N"):
+                    x = self.gov_tri[pid][tri]
+                    x[0] += voto == og
+                    x[1] += 1
+            if v["casa"] == "camara":
+                votou = {x[0]: x[1] for x in vs}
+                for p in deps:
+                    if p["id"] in votou or m.em_exercicio_em(p["id"], v["data"]):
+                        self.part[p["id"]][1] += 1
+                        self.part[p["id"]][0] += votou.get(p["id"], "X") != "X"
+            else:
+                for pid, voto, part, uf in vs:
+                    self.part[pid][1] += 1
+                    self.part[pid][0] += voto != "X"
+
+    def _desfecho(self, k, casa, sen=None):
+        """Grupo de desfecho de uma proposição de autoria: norma, aprovada (na Casa de origem; segue na outra Casa, no
+        Congresso ou na sanção), tramitacao (na Casa de origem), encerrada (arquivada, retirada, prejudicada, rejeitada)
+        ou sem (a fonte não informa). sen: o item da lista de autorias do Senado, quando é dela que a proposição vem."""
+        if sen is not None:
+            sit = (sen.get("situacaoAtual") or "").upper()
+            if sen.get("normaGerada") or "NORMA JUR" in sit:
+                return "norma"
+            if sit.startswith(("REMETIDA À CÂMARA", "REMETIDA À SANÇÃO")) or sit == "APROVADA":
+                return "aprovada"
+            if sen.get("tramitando") == "Sim":
+                return "tramitacao"
+            return "encerrada" if sit else "sem"
+        fase = self._fase(self.m.props[k])
+        if fase in ("Norma jurídica", "Convertida em lei"):
+            return "norma"
+        origem = "Câmara" if casa == "camara" else "Senado"
+        if fase in (origem, "Em tramitação"):
+            return "tramitacao"
+        if fase in EM_ANDAMENTO:
+            return "aprovada"
+        return "sem" if fase == "—" else "encerrada"
+
     def _parlamentares(self):
         m = self.m
+        self._medidas()
+        taxa = lambda a, n: round(100 * a / n, 1) if n else None
         idx = []
         for pid, p in m.parl.items():
             g = p.get("governismo") or {}
-            idx.append({"id": pid, "nome": p["nome"], "partido": p["partido"], "uf": p.get("uf"), "casa": p["casa"],
-                        "ex": bool(p.get("em_exercicio")), "gov": g.get("taxa"), "nv": g.get("votos"), "foto": p.get("foto")})
+            fid, presenca = self.fid.get(pid) or [0, 0], self.part.get(pid) or [0, 0]
+
+            # votos: os mais recentes e, para os filtros da ficha, os mais recentes contra a orientação do Governo e
+            # contra a maioria do partido
+            meus = sorted(self.votos_por_parl.get(pid, []), key=lambda x: (m.votacoes[x[0]]["data"] or "", m.votacoes[x[0]].get("hora") or ""), reverse=True)
+            contra_gov = [x for x in meus if m.votacoes[x[0]].get("orient_gov") in ("S", "N") and x[1] in REGISTRADOS and x[1] != m.votacoes[x[0]]["orient_gov"]]
+            contra_part = [x for x in meus if self.maioria.get((x[0], pid)) not in (None, x[1]) and x[1] in REGISTRADOS]
+            escolhidos = {x[0] for x in meus[:VOTOS_NA_FICHA]} | {x[0] for x in contra_gov[:VOTOS_POR_FILTRO]} | {x[0] for x in contra_part[:VOTOS_POR_FILTRO]}
             votos = []
-            for vid, voto, part in sorted(self.votos_por_parl.get(pid, []), key=lambda x: (m.votacoes[x[0]]["data"] or "", m.votacoes[x[0]].get("hora") or ""), reverse=True)[:40]:
+            for vid, voto, part in meus:
+                if vid not in escolhidos:
+                    continue
                 v = m.votacoes[vid]
-                votos.append({"id": vid, "data": v["data"], "rot": self._rot_vot(v), "prop": v.get("prop"), "desc": curto(v.get("descricao"), 110),
-                              "voto": voto, "og": v.get("orient_gov"), "res": v.get("resultado"), "partido": part})
-            aut = []
-            for k, primeiro in sorted(self.autorias.get(pid, []), key=lambda x: m.props[x[0]].get("apresentacao") or "", reverse=True)[:80]:
-                pr = m.props[k]
-                aut.append({"chave": k, "ementa": curto(pr.get("ementa"), 180), "data": pr.get("apresentacao"), "primeiro": primeiro,
-                            "situacao": (pr.get("camara") or {}).get("situacao") or (pr.get("senado") or {}).get("situacao")})
+                votos.append({"id": vid, "data": v["data"], "rot": self._rot_vot(v), "desc": curto(v.get("descricao"), 110),
+                              "voto": voto, "og": v.get("orient_gov"), "mp": self.maioria.get((vid, pid)), "partido": part})
+
+            # proposições de autoria, cada uma com o desfecho; vão para a ficha as mais recentes de cada desfecho
+            todas = {}
             if p["casa"] == "senado":
-                for x in (m.autorias_senado.get(p["cod"]) if hasattr(m, "autorias_senado") else []) or []:
+                for x in m.autorias_senado.get(p["cod"]) or []:
                     mm = re.match(r"(\w+) (\d+)/(\d{4})", x.get("identificacao") or "")
                     if not mm:
                         continue
                     k = f"{mm.group(1)}-{int(mm.group(2))}-{mm.group(3)}"
-                    aut.append({"chave": k, "ementa": curto(x.get("ementa"), 180), "data": x.get("dataApresentacao"),
-                                "primeiro": (x.get("autoria") or "").replace("Senadora ", "Senador ").startswith(f"Senador {p['nome']}"),
-                                "situacao": x.get("situacaoAtual"), "senado_url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None,
-                                "existe": k in m.props})
-                aut.sort(key=lambda a: a.get("data") or "", reverse=True)
-                aut = aut[:80]
+                    todas.setdefault(k, {"chave": k, "ementa": curto(x.get("ementa"), 180), "data": x.get("dataApresentacao"),
+                                         "primeiro": (x.get("autoria") or "").replace("Senadora ", "Senador ").startswith(f"Senador {p['nome']}"),
+                                         "situacao": x.get("situacaoAtual"), "desfecho": self._desfecho(k, "senado", x),
+                                         "senado_url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None,
+                                         "existe": k in m.props})
+            for k, primeiro in self.autorias.get(pid, []):
+                if k in todas:
+                    continue
+                pr = m.props[k]
+                todas[k] = {"chave": k, "ementa": curto(pr.get("ementa"), 180), "data": pr.get("apresentacao"), "primeiro": primeiro,
+                            "situacao": (pr.get("camara") or {}).get("situacao") or (pr.get("senado") or {}).get("situacao"),
+                            "desfecho": self._desfecho(k, p["casa"])}
+            todas = sorted(todas.values(), key=lambda a: a.get("data") or "", reverse=True)
+            desfecho = Counter(a["desfecho"] for a in todas)
+            levar = {a["chave"] for a in todas[:AUTORIAS_NA_FICHA]}
+            for grupo in desfecho:
+                levar |= {a["chave"] for a in [x for x in todas if x["desfecho"] == grupo][:AUTORIAS_NA_FICHA]}
+            aut = [a for a in todas if a["chave"] in levar]
+
             rel = [{"chave": k, "ementa": curto(m.props[k].get("ementa"), 160), "situacao": (m.props[k].get("camara") or {}).get("situacao"),
                     "orgao": (m.props[k].get("camara") or {}).get("orgao"),
                     "orgao_nome": self.nome_org.get((m.props[k].get("camara") or {}).get("orgao"))} for k in self.relatorias.get(pid, [])][:40]
+            n_com = sum(1 for c in p.get("comissoes") or [] if (c.get("cargo") or "") != "Suplente")
+            meio = taxa(*fid)
+
+            idx.append({"id": pid, "nome": p["nome"], "partido": p["partido"], "uf": p.get("uf"), "casa": p["casa"],
+                        "ex": bool(p.get("em_exercicio")), "gov": g.get("taxa"), "nv": g.get("votos"), "foto": p.get("foto"),
+                        "fid": meio, "nf": fid[1], "par": taxa(*presenca), "np": presenca[1], "na": len(todas),
+                        "nr": len(self.relatorias.get(pid, [])) if p["casa"] == "camara" else None, "nc": n_com})
+            trimestres = []
+            bancada = (self.gov_partidos_tri.get(p["casa"]) or {}).get(p["partido"]) or {}
+            for t in sorted(set(self.gov_tri.get(pid, {})) | (set(bancada) if self.gov_tri.get(pid) else set())):
+                a, n = (self.gov_tri.get(pid) or {}).get(t, [0, 0])
+                ba, bn = bancada.get(t, [0, 0])
+                trimestres.append({"t": t, "al": a, "n": n, "taxa": taxa(a, n), "b_n": bn, "b_taxa": taxa(ba, bn)})
             ficha = dict(p)
-            ficha.update({"votos": votos, "autorias": aut, "n_autorias": len(self.autorias.get(pid, [])) if p["casa"] == "camara" else len(aut),
-                          "relatorias": rel, "fonte": self._fonte(p["casa"]) if p["casa"] else None,
+            ficha.update({"votos": votos, "n_votos_contra_governo": len(contra_gov), "n_votos_contra_partido": len(contra_part),
+                          "autorias": aut, "n_autorias": len(todas), "n_primeiro_autor": sum(1 for a in todas if a["primeiro"]),
+                          "desfecho": dict(desfecho), "relatorias": rel, "n_comissoes_titular": n_com,
+                          "fidelidade": {"iguais": fid[0], "votos": fid[1], "taxa": meio},
+                          "participacao": {"votou": presenca[0], "votacoes": presenca[1], "taxa": taxa(*presenca)},
+                          "governismo_trimestre": trimestres,
+                          "fonte": self._fonte(p["casa"]) if p["casa"] else None,
                           "governismo_partido": self._gov_partido(p["casa"], p["partido"])})
             gravar(self.saida, f"parlamentar/{pid}.json", ficha)
         idx.sort(key=lambda x: chave_busca(x["nome"]))
-        gravar(self.saida, "parlamentares.json", {"parlamentares": idx, "fonte": self._fonte("camara", "senado")})
+        gravar(self.saida, "parlamentares.json", {"parlamentares": idx, "reguas": reguas(idx), "minimo_votos": MINIMO_VOTOS_REGUA,
+                                                  "fonte": self._fonte("camara", "senado")})
         self.cont["parlamentares"] = len(idx)
         self._dica_parlamentares()
 
@@ -725,6 +841,41 @@ class Recortes:
         gravar(self.saida, "busca.json", {"itens": it})
         gravar(self.saida, "busca_proposicoes.json", {"itens": props})
         self.cont["busca"] = len(it) + len(props)
+
+
+REGISTRADOS = ("S", "N", "A", "O")   # votos que contam no voto com o governo e na fidelidade ao partido
+VOTOS_NA_FICHA = 40                  # votos mais recentes na ficha
+VOTOS_POR_FILTRO = 60                # e, para cada filtro da ficha (contra o Governo, contra o partido), os mais recentes dele
+AUTORIAS_NA_FICHA = 80               # proposições de autoria mais recentes na ficha, no total e em cada desfecho
+MINIMO_VOTOS_REGUA = 30              # quem tem menos votos que isso fica fora da mediana da Casa e do gráfico de posição
+
+
+def trimestre(data):
+    """'2024-05-17' → '2024-2'."""
+    return f"{data[:4]}-{(int(data[5:7]) - 1) // 3 + 1}" if data and len(data) >= 7 else "?"
+
+
+def _mediana(xs):
+    xs = sorted(x for x in xs if x is not None)
+    if not xs:
+        return None
+    meio = len(xs) // 2
+    return round(xs[meio] if len(xs) % 2 else (xs[meio - 1] + xs[meio]) / 2, 1)
+
+
+def reguas(idx):
+    """Régua de cada Casa para os números do alto da ficha: a mediana dos parlamentares em exercício. Nas taxas, só
+    entra quem tem ao menos MINIMO_VOTOS_REGUA votos na base da taxa."""
+    out = {}
+    for casa in ("camara", "senado"):
+        ex = [x for x in idx if x["casa"] == casa and x["ex"]]
+        taxa = lambda campo, base: [x[campo] for x in ex if (x.get(base) or 0) >= MINIMO_VOTOS_REGUA]
+        out[casa] = {"em_exercicio": len(ex), "gov": _mediana(taxa("gov", "nv")), "n_gov": len(taxa("gov", "nv")),
+                     "fid": _mediana(taxa("fid", "nf")), "n_fid": len(taxa("fid", "nf")),
+                     "par": _mediana(taxa("par", "np")), "n_par": len(taxa("par", "np")),
+                     "na": _mediana([x["na"] for x in ex]), "nc": _mediana([x["nc"] for x in ex]),
+                     "nr": _mediana([x["nr"] for x in ex]) if casa == "camara" else None}
+    return out
 
 
 DEFINICAO_GOVERNISMO = ("Votações nominais do Plenário em que a liderança do Governo orientou Sim ou Não. "

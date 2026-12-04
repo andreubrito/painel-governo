@@ -8,7 +8,8 @@
    pelo número e só baixa o índice de proposições quando precisa; os atalhos das páginas longas levam ao lugar; e o
    atalho "Pular para o conteúdo" aparece ao receber o foco do teclado; o resumo das proposições abre com o cursor e
    com o Tab no computador, no botão Resumo no celular, e aparece na ficha; e a dica do nome do parlamentar abre com o
-   cursor e com o Tab, com a miniatura da foto, cargo, situação e fonte com data.
+   cursor e com o Tab, com a miniatura da foto, cargo, situação e fonte com data; e a ficha do parlamentar mostra os
+   números com a mediana da Casa, os gráficos de posição e por trimestre, os filtros de voto e o desfecho das autorias.
    Em tela estreita (até 860 px), cada rota do painel é medida: nenhum texto abaixo de 13 px, todo controle com pelo
    menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px. E o acabamento: faixas de cadeiras
    com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
@@ -513,6 +514,77 @@ const ROTAS_PADRAO = [
           confere(fi.visivel && fi.igual && fi.fonte, `${L} resumo: a ficha de ${alvo.k} mostra "Em poucas palavras" com o texto e o link do texto oficial`, fi);
         }
       } catch (e) { confere(false, `${L} resumo das proposições`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
+    // ficha do parlamentar: números do alto com a mediana da Casa (a mesma de parlamentares.json), os dois gráficos
+    // desenhados, os filtros de voto (contra o Governo, contra a maioria do partido) só com as linhas do filtro e na URL,
+    // e o desfecho das autorias somando o total e filtrando a lista. No celular, os números ficam dois a dois
+    for (const w of [1280, 390]) {
+      const L = String(w);
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
+      const pg = await ctx.newPage();
+      try {
+        // um deputado em exercício com muitas autorias, para o desfecho ter mais de um grupo (o primeiro em ordem alfabética)
+        await pg.goto(base + '/sobre', { waitUntil: 'networkidle', timeout: 60000 });
+        const id = await pg.evaluate(async () => ((await (await fetch('/recortes/parlamentares.json')).json()).parlamentares
+          .find(x => x.casa === 'camara' && x.ex && x.na >= 20 && x.nv >= 100) || {}).id);
+        await pg.goto(base + '/parlamentar?id=' + id, { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForTimeout(500);
+        const a = await pg.evaluate(async id => {
+          const [f, idx] = await Promise.all([fetch(`/recortes/parlamentar/${id}.json`).then(r => r.json()), fetch('/recortes/parlamentares.json').then(r => r.json())]);
+          const r = idx.reguas[f.casa];
+          const cif = [...document.querySelectorAll('.cifras--ficha .cifra')];
+          const reg = cif.map(c => (c.querySelector('.cifra__regua') || {}).textContent || '');
+          const fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+          const caixas = cif.map(c => c.getBoundingClientRect());
+          const svg = s => { const e = document.querySelector(s + ' svg'); return e ? Math.round(e.getBoundingClientRect().height) : 0; };
+          return {
+            cifras: cif.length, gov: reg[0] === `mediana da Câmara: ${fmt(r.gov)}`, fid: reg[1] === `mediana da Câmara: ${fmt(r.fid)}`, par: reg[2] === `mediana da Câmara: ${fmt(r.par)}`,
+            taxa: (cif[0].querySelector('.cifra__n') || {}).textContent === fmt(f.governismo.taxa),
+            dentro: caixas.every(b => b.left >= 0 && b.right <= innerWidth + 1 && b.width > 0),
+            doisAdois: caixas.length > 1 && Math.abs(caixas[0].top - caixas[1].top) < 2,
+            posicao: svg('#gPos'), trimestre: svg('#gTri'), frase: /^Entre os \d[\d.]* outros deputados/.test((document.getElementById('posFrase') || {}).textContent || ''),
+            nContra: f.n_votos_contra_governo, nPartido: f.n_votos_contra_partido, desf: f.desfecho, total: f.n_autorias,
+          };
+        }, id);
+        confere(a.cifras === 6 && a.gov && a.fid && a.par && a.taxa && a.dentro && (w > 860 || a.doisAdois),
+          `${L} ficha do parlamentar: seis números no alto com a mediana da Câmara igual à da base${w <= 860 ? ', dois a dois' : ''}`, a);
+        confere(a.posicao >= 120 && a.trimestre >= 150 && a.frase, `${L} ficha do parlamentar: gráfico de posição entre os colegas e gráfico por trimestre desenhados`, a);
+        // filtros de voto: cada um mostra só as linhas dele, com a contagem do total, e fica na URL
+        for (const [fil, col, n] of [['governo', 'Com o governo', a.nContra], ['partido', 'Maioria do partido', a.nPartido]]) {
+          await pg.click(`#votos [data-votos="${fil}"]`); await pg.waitForTimeout(200);
+          const v = await pg.evaluate(([fil, col]) => {
+            const ehLista = !!document.querySelector('#tVotos .blocos');
+            const linhas = ehLista ? [...document.querySelectorAll('#tVotos .blk')] : [...document.querySelectorAll('#tVotos tbody tr')];
+            const iCol = [...document.querySelectorAll('#tVotos th')].findIndex(th => th.textContent.trim() === col);
+            const marcadas = linhas.filter(l => (ehLista ? l : l.children[iCol]).querySelector('.diverge')).length;
+            return { url: new URL(location.href).searchParams.get('votos') === fil, apertado: document.querySelector(`#votos [data-votos="${fil}"]`).getAttribute('aria-pressed') === 'true',
+              linhas: linhas.length, marcadas, contagem: (document.querySelector('#tVotos .contagem') || {}).textContent || '' };
+          }, [fil, col]);
+          const okCont = n ? new RegExp(`(de ${n.toLocaleString('pt-BR')} votos|^${n.toLocaleString('pt-BR')} votos?) contra`).test(v.contagem) : true;
+          confere(v.url && v.apertado && (n ? v.linhas > 0 && v.marcadas === v.linhas && okCont : true),
+            `${L} ficha do parlamentar: o filtro "${fil}" mostra só os votos dele (${v.linhas} na tela, ${n} no total) e fica na URL`, v);
+        }
+        // desfecho das autorias: os números somam o total e cada um filtra a lista
+        const d = await pg.evaluate(() => [...document.querySelectorAll('#desf [data-aut]')].map(b => ({ id: b.dataset.aut, n: +b.querySelector('.cifra__n').textContent.replace(/\D/g, '') })));
+        const soma = d.reduce((t, x) => t + x.n, 0);
+        confere(d.length > 0 && soma === a.total, `${L} ficha do parlamentar: os desfechos das autorias somam o total (${soma} de ${a.total})`, { d, total: a.total });
+        if (d.length) {
+          const alvo = d[d.length - 1];
+          await pg.click(`#desf [data-aut="${alvo.id}"]`); await pg.waitForTimeout(200);
+          const e = await pg.evaluate(id => {
+            const ehLista = !!document.querySelector('#tAut .blocos');
+            const iCol = [...document.querySelectorAll('#tAut th')].findIndex(th => th.textContent.trim() === 'Desfecho');
+            const valores = ehLista ? [...document.querySelectorAll('#tAut .blk')].map(b => [...b.querySelectorAll('.blk__par')].map(x => x.textContent).find(t => t.startsWith('Desfecho')) || '')
+              : [...document.querySelectorAll('#tAut tbody tr')].map(tr => tr.children[iCol].textContent.trim());
+            return { url: new URL(location.href).searchParams.get('aut') === id, apertado: document.querySelector(`#desf [data-aut="${id}"]`).getAttribute('aria-pressed') === 'true', valores: [...new Set(valores)] };
+          }, alvo.id);
+          confere(e.url && e.apertado && e.valores.length === 1, `${L} ficha do parlamentar: o desfecho "${alvo.id}" filtra a lista das autorias e fica na URL`, e);
+          await pg.click(`#desf [data-aut="${alvo.id}"]`); await pg.waitForTimeout(150);
+          const e2 = await pg.evaluate(() => !new URL(location.href).searchParams.get('aut'));
+          confere(e2, `${L} ficha do parlamentar: tocar de novo no desfecho tira o filtro`, e2);
+        }
+      } catch (e) { confere(false, `${L} ficha do parlamentar`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
     // dica do parlamentar: no computador, o cursor parado ou o foco do teclado sobre o nome abre foto, cargo, partido,

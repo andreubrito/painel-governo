@@ -583,7 +583,9 @@ def _voto(v):
         return "A"
     if v.startswith("obstru"):
         return "O"
-    if v.startswith("art. 17") or v.startswith("presidente"):
+    # Câmara: "Artigo 17" (o Presidente não vota, art. 17 do Regimento; é assim que vêm os arquivos anuais e a API);
+    # Senado: "Presidente (art. 51 RISF)"
+    if v.startswith(("art. 17", "artigo 17", "presidente")):
         return "P"
     return "X"  # ausência, licença, missão, não registrou voto etc.
 

@@ -409,6 +409,24 @@ div.blk__tit{margin-top:2px}
 .grafico{width:100%;height:320px}
 .grafico--baixo{height:220px}
 .grafico--alto{height:520px}
+.grafico--pontos{height:170px}
+/* ficha do parlamentar (parlamentar.js): números do alto com a régua da Casa, legenda do gráfico de posição e a barra
+   de desfecho das proposições de autoria, um segmento por desfecho nos tons da Casa */
+.bloco--cifras{padding-top:24px}
+.cifras--ficha{gap:18px 44px}
+.cifra__regua{display:block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0;font-size:12.5px;color:var(--sec)}
+.leg__p{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.leg__l{display:inline-block;width:0;height:12px;margin:0 7px 0 4px;border-left:1.5px dashed var(--ink);vertical-align:-2px}
+.desf-cx{--t1:var(--marca);--t2:var(--marca-2);--t3:var(--marca-3);--t4:var(--marca-4);margin:0 0 16px}
+.desf-cx--camara{--t1:var(--camara);--t2:var(--camara-2);--t3:var(--camara-3);--t4:var(--camara-4)}
+.desf-cx--senado{--t1:var(--senado);--t2:var(--senado-2);--t3:var(--senado-3);--t4:var(--senado-4)}
+.desf{display:flex;height:14px;margin:2px 0 12px}
+.desf__s{display:block;flex:1 1 0;min-width:3px;height:100%;border-right:2px solid var(--fundo)}
+.desf__s:last-child{border-right:0}
+.desf--norma{background:var(--t1)} .desf--aprovada{background:var(--t2)} .desf--tramitacao{background:var(--t4)} .desf--encerrada{background:var(--marca-3)} .desf--sem{background:var(--line)}
+.desf__bts{display:flex;flex-wrap:wrap;gap:10px 30px}
+.desf__tom{display:inline-block;width:11px;height:11px;margin-right:7px;vertical-align:2px}
 
 /* tramitação: linha do tempo */
 .tempo{list-style:none;margin:0;padding:0;border-left:2px solid var(--marca)}
@@ -469,6 +487,7 @@ div.blk__tit{margin-top:2px}
   .soma__grupo > .cifra{display:flex;align-items:baseline;gap:9px;justify-self:start}
   .soma__grupo > .cifra .cifra__r{margin:0}
   .soma__partes{padding-top:0;gap:6px 22px}
+  .cifras--ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
 }
 /* ---------- letra e toque em tela estreita ----------
    Até 860 px a página é lida de perto e tocada com o dedo. O texto corrente sobe para 15 a 16 px, nada fica abaixo de
@@ -482,7 +501,8 @@ div.blk__tit{margin-top:2px}
   .bloco__sub,.tab{font-size:14.5px}
   .linha-barra{grid-template-columns:minmax(70px,128px) minmax(0,1fr) 50px;font-size:14px}
   .item__lado,.blk__meta,.blk__l1,.contagem,.tab-ordem,.tempo p{font-size:14px}
-  .nota,.cifra__r,.item__quando,.rodape,.faixa-rot,.blk small,.atalhos small{font-size:13.5px}
+  .nota,.cifra__r,.cifra__regua,.leg,.item__quando,.rodape,.faixa-rot,.blk small,.atalhos small{font-size:13.5px}
+  .desf__bts .cifra{min-height:44px}
   .fonte,.tab small,.tempo time,.tempo small,.faixa__eixo,.faixa > span > i,.item__tit small,.item__lado small{font-size:13px}
   .tag,.atalhos__rot,.atalhos__grupo b,.sobretit,.casa__nome,.dados dt,.tab th,.campo > span,.resumo__rot{font-size:13px;font-stretch:106%;letter-spacing:.04em}
   .tag{line-height:19px}
