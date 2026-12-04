@@ -23,6 +23,8 @@
 const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
+// selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
+const SELO_RESUMO = /^Fonte: texto oficial, lido em \d\d\/\d\d\/\d{4}$/;
 const ROTAS_PADRAO = [
   '/', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
   '/congresso/votacoes', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
@@ -474,7 +476,7 @@ const ROTAS_PADRAO = [
           });
           await a.hover(); await pg.waitForTimeout(800);
           const m1 = await mede();
-          confere(m1.aberta && m1.texto === alvo.dica && /Resumo feito por IA a partir do texto oficial/.test(m1.selo) && m1.dentro && m1.descrito, `${L} resumo: o cursor parado sobre ${alvo.k} abre a dica com o resumo e o selo, dentro da tela (${alvo.n} resumos publicados)`, m1);
+          confere(m1.aberta && m1.texto === alvo.dica && SELO_RESUMO.test(m1.selo) && m1.dentro && m1.descrito, `${L} resumo: o cursor parado sobre ${alvo.k} abre a dica com o resumo, a fonte e a data, dentro da tela (${alvo.n} resumos publicados)`, m1);
           await pg.mouse.move(2, 400); await pg.waitForTimeout(200);
           const m2 = await mede();
           confere(!m2.aberta, `${L} resumo: a dica fecha quando o cursor sai`, m2);
@@ -492,9 +494,9 @@ const ROTAS_PADRAO = [
             const e = document.querySelector('.folha');
             if (!e || e.hidden) return { aberta: false };
             const r = e.getBoundingClientRect(), ab = e.querySelector('a.bt');
-            return { aberta: true, texto: e.querySelector('.folha__txt').textContent, dentro: r.left >= 0 && r.right <= document.documentElement.clientWidth + 1 && r.bottom <= innerHeight + 1, ficha: ab && ab.getAttribute('href'), alturas: [...e.querySelectorAll('.bt')].map(x => Math.round(x.getBoundingClientRect().height)), letra: Math.min(...[...e.querySelectorAll('p')].map(x => parseFloat(getComputedStyle(x).fontSize))), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+            return { aberta: true, texto: e.querySelector('.folha__txt').textContent, selo: (e.querySelector('.dica__selo') || {}).textContent, dentro: r.left >= 0 && r.right <= document.documentElement.clientWidth + 1 && r.bottom <= innerHeight + 1, ficha: ab && ab.getAttribute('href'), alturas: [...e.querySelectorAll('.bt')].map(x => Math.round(x.getBoundingClientRect().height)), letra: Math.min(...[...e.querySelectorAll('p')].map(x => parseFloat(getComputedStyle(x).fontSize))), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
           });
-          confere(bt.dentro && bt.letra >= 13 && f.aberta && f.texto === alvo.dica && f.dentro && f.ficha === '/proposicao?id=' + encodeURIComponent(alvo.k) && f.alturas.length === 2 && f.alturas.every(h => h >= 44) && f.letra >= 13 && f.sobra <= 0, `${L} resumo: o botão Resumo de ${alvo.k} abre a folha com o resumo, o selo e o caminho da ficha`, { bt, f });
+          confere(bt.dentro && bt.letra >= 13 && f.aberta && f.texto === alvo.dica && SELO_RESUMO.test(f.selo) && f.dentro && f.ficha === '/proposicao?id=' + encodeURIComponent(alvo.k) && f.alturas.length === 2 && f.alturas.every(h => h >= 44) && f.letra >= 13 && f.sobra <= 0, `${L} resumo: o botão Resumo de ${alvo.k} abre a folha com o resumo, a fonte, a data e o caminho da ficha`, { bt, f });
           await pg.click('.folha [data-fechar]'); await pg.waitForTimeout(150);
           const g = await pg.evaluate(() => ({ fechada: document.querySelector('.folha').hidden, foco: !!document.activeElement && document.activeElement.classList.contains('resumo-bt') }));
           confere(g.fechada && g.foco, `${L} resumo: Fechar recolhe a folha e devolve o foco ao botão`, g);
@@ -505,7 +507,7 @@ const ROTAS_PADRAO = [
           const fi = await pg.evaluate(async k => {
             const r = (await (await fetch(`/recortes/resumos/${parseInt(k.split('-')[1], 10) % P.CFG.resumos.fatias}.json`)).json())[k];
             const e = document.getElementById('emPoucas'), t = e && e.querySelector('.em-poucas');
-            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent === r.ficha, fonte: !!e && /Resumo feito por IA a partir do/.test(e.textContent) && !!e.querySelector('.fonte a[href^="http"]') };
+            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent === r.ficha, fonte: !!e && /^Fonte: texto oficial, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
           }, alvo.k);
           confere(fi.visivel && fi.igual && fi.fonte, `${L} resumo: a ficha de ${alvo.k} mostra "Em poucas palavras" com o texto e o link do texto oficial`, fi);
         }

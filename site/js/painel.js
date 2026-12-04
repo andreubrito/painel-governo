@@ -640,15 +640,16 @@
     if (!dicas) dicas = json('resumos/dicas.json').then(d => d.itens || {}).catch(() => { dicas = null; return {}; });
     return dicas;
   }
-  // { dica, ficha, texto_lido, fonte_lida_em, em_revisao } da proposição, ou null
+  // { dica, ficha, texto_lido, fonte_lida_em } da proposição, ou null
   async function resumoCompleto(k) {
     if (!RC.n || !k) return null;
     const n = parseInt(String(k).split('-')[1], 10);
     if (isNaN(n)) return null;
     try { return (await json(`resumos/${n % RC.fatias}.json`))[k] || null; } catch (e) { return null; }
   }
-  function seloResumo(lidaEm, emRevisao) {
-    return `Resumo feito por IA a partir do texto oficial${lidaEm ? ' lido em ' + data(lidaEm) : ''}${emRevisao ? ' · em revisão' : ''}`;
+  // fonte e data do resumo, como em todo bloco do painel
+  function seloResumo(lidaEm) {
+    return `Fonte: texto oficial${lidaEm ? ', lido em ' + data(lidaEm) : ''}`;
   }
   function chaveDoLink(a) { try { return new URL(a.href, location.href).searchParams.get('id'); } catch (e) { return null; } }
   const foraDaDica = a => !!a.closest('.cs, .cs-nav, .folha');
@@ -661,7 +662,7 @@
     resumos().then(async ds => {
       const r = ds[k];
       let corpo;
-      if (r) corpo = `<p class="dica__txt">${esc(r[0])}</p><p class="dica__selo">${esc(seloResumo(r[1], r[2]))}</p>`;
+      if (r) corpo = `<p class="dica__txt">${esc(r[0])}</p><p class="dica__selo">${esc(seloResumo(r[1]))}</p>`;
       else {
         const p = await proposicaoDaBase(k);
         if (!p || !p.ementa) return;
@@ -758,7 +759,7 @@
         document.body.appendChild(folhaEl);
       }
       folhaEl.innerHTML = `<div class="folha__corpo" tabindex="-1"><p class="folha__rot" id="folhaRot">${esc(rotProp(k))}</p><p class="folha__txt">${esc(r[0])}</p>`
-        + `<p class="dica__selo">${esc(seloResumo(r[1], r[2]))}</p><div class="folha__acoes"><a class="bt bt--pri" href="/proposicao?id=${encodeURIComponent(k)}">Abrir a ficha</a>`
+        + `<p class="dica__selo">${esc(seloResumo(r[1]))}</p><div class="folha__acoes"><a class="bt bt--pri" href="/proposicao?id=${encodeURIComponent(k)}">Abrir a ficha</a>`
         + '<button class="bt" type="button" data-fechar>Fechar</button></div></div>';
       folhaEl.hidden = false;
       folhaDe = b;
