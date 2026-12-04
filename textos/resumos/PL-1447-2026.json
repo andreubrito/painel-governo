@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1447-2026",
+ "rotulo": "PL 1447/2026",
+ "dica": "Obriga estabelecimentos de saúde que fazem partos a coletar a impressão digital da parturiente e a impressão plantar do recém-nascido e vinculá-las à Declaração de Nascido Vivo.",
+ "ficha": "Os estabelecimentos de saúde, públicos e privados, que realizam partos coletam as impressões no momento do nascimento, por sistema biométrico digital quando tecnicamente possível, ou por tinta ou carimbo. Os dados são usados só para confirmar identidades, prevenir falsificação documental e substituição de recém-nascidos e apoiar a identificação civil, com acesso restrito aos órgãos autorizados e observância da LGPD. O Poder Executivo regulamenta. Vale 180 dias após a publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173357",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e21bad82-5613-4470-a937-329011950801"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e21bad82-5613-4470-a937-329011950801",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

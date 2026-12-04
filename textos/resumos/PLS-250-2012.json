@@ -1,0 +1,18 @@
+{
+ "chave": "PLS-250-2012",
+ "rotulo": "PLS 250/2012",
+ "dica": "Obriga o SUS a distribuir protetor solar para pessoas com albinismo.",
+ "ficha": "Determina a obrigatoriedade de distribuição de protetor solar pelo SUS para pessoas com albinismo.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/106499"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

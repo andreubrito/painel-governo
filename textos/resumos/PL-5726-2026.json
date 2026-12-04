@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5726-2026",
+ "rotulo": "PL 5726/2026",
+ "dica": "Cria crime para quem produzir, divulgar, vender ou armazenar conteúdo sexual, mesmo gerado por inteligência artificial, que retrate pessoa com deficiência, real ou fictícia, de forma degradante; pena de reclusão de 2 a 5 anos e multa.",
+ "ficha": "Acrescenta o art. 88-A ao Estatuto da Pessoa com Deficiência. Incorre nas mesmas penas quem hospeda, indexa, impulsiona ou monetiza o conteúdo, ou o mantém disponível após notificação sem providenciar a remoção. A pena aumenta de um terço até a metade se houver finalidade lucrativa ou divulgação em larga escala. Não é preciso identificar pessoa real: basta que o conteúdo represente, de modo reconhecível, pessoa com deficiência.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176161",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/07c4a170-2679-4693-877b-b1c3a5cac385"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/07c4a170-2679-4693-877b-b1c3a5cac385",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

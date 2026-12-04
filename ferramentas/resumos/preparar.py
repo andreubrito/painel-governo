@@ -2,7 +2,7 @@
 
 Uso: python -m ferramentas.resumos.preparar [--limite N] [--pular N] [--indice arquivo] [--chaves MPV-1389-2026 ...]
 
-Lê os recortes já publicados no painel (carteira do Executivo, pauta e votações), monta a fila
+Lê os recortes já publicados no painel (Hoje, carteira do Executivo, prazos, pauta e votações), monta a fila
 em ordem de prioridade e, para cada proposição, junta num arquivo de texto a ementa, as
 palavras-chave e o começo do inteiro teor (Câmara e, quando houver, Senado/Congresso).
 Esse arquivo é a única fonte que o redator do resumo pode usar. Fica em dados/, fora do git.
@@ -40,11 +40,32 @@ def fila():
             info[chave] = {"chave": chave, "prioridade": prioridade, **meta}
             ordem.append(chave)
 
+    prazos = json_de(SITE + "prazos.json")
+    dia = json_de(SITE + "hoje.json")
+
+    def de_ficha(k):
+        # veto (VET-...) leva à página do Congresso, não à ficha: o resumo é do projeto vetado
+        return k and not k.startswith("VET-")
+
     hoje = dt.date.today().isoformat()
-    # 1. carteira do Executivo ainda em tramitação
+    # 1. página Hoje (prazos da semana e andamentos de peso) e carteira do Executivo ainda em tramitação
+    for it in (dia.get("prazos_7") or []) + (dia.get("andamentos") or []):
+        if de_ficha(it.get("chave")):
+            por(it["chave"], 1, ementa=it.get("ementa"))
+    for it in dia.get("vetos_novos") or []:
+        if de_ficha(it.get("materia")):
+            por(it["materia"], 1)
     for p in sorted(props, key=lambda p: p.get("ult") or "", reverse=True):
         if p.get("fase") in EM_ANDAMENTO:
             por(p["chave"], 1, ementa=p.get("ementa"), fase=p.get("fase"), sit=p.get("sit"), executivo=True)
+    # 2. página Prazos: sanção, medidas provisórias, outros prazos e o projeto de cada veto
+    for g in ("sancao", "mpvs", "outros"):
+        for it in prazos.get(g) or []:
+            if de_ficha(it.get("chave")):
+                por(it["chave"], 2, ementa=it.get("ementa"))
+    for it in prazos.get("vetos") or []:
+        if de_ficha(it.get("materia_vetada")):
+            por(it["materia_vetada"], 2)
     # 2. pauta desta semana em diante; 3. pauta das semanas anteriores
     eventos = sorted(pauta.get("eventos", []), key=lambda e: e.get("data") or "")
     for futuro in (True, False):

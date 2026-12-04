@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2951-2024",
+ "rotulo": "PL 2951/2024",
+ "dica": "Institui o seguro rural para cobrir prejuízos com bens usados na atividade rural e com fenômenos naturais, pragas e doenças. Os contratos fixam prazo de até 15 dias para regular sinistros que não dependam de colheita, corte ou liberação da área para vistoria.",
+ "ficha": "Os contratos deverão conter a lista de documentos obrigatórios do segurado e o prazo máximo de 30 dias para liquidar os sinistros, contado da entrega dos documentos ou, quando necessária, da vistoria presencial, o que ocorrer por último. As despesas com a subvenção econômica terão caráter obrigatório, à conta das dotações do Ministério da Agricultura e Pecuária. O produtor rural deverá fornecer dados da atividade agropecuária para acessar a subvenção.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2596615",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164777",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067644"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067644",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

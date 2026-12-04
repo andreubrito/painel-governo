@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5961-2025",
+ "rotulo": "PL 5961/2025",
+ "dica": "Autoriza o Poder Executivo a criar o Fundo de Crédito à Exportação, para assegurar recursos a exportadores de bens e serviços, com o BNDES como agente financeiro, e autoriza o BNDES a constituir subsidiárias.",
+ "ficha": "O fundo, de natureza contábil e financeira, poderá apoiar capital de giro, compra de máquinas e equipamentos e projetos de investimento, em apoio financeiro reembolsável. Terá Comitê Gestor coordenado pelo Ministério do Desenvolvimento, Indústria, Comércio e Serviços. A lei autoriza o BNDES a constituir subsidiárias integrais ou controladas e muda a Lei nº 12.712 quanto às garantias do Seguro de Crédito à Exportação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2625609",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171732",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131944"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131944",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

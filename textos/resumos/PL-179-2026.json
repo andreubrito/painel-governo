@@ -1,0 +1,20 @@
+{
+ "chave": "PL-179-2026",
+ "rotulo": "PL 179/2026",
+ "dica": "Reestrutura a remuneração da Carreira Legislativa da Câmara: extingue a Gratificação de Representação e institui a Gratificação de Desempenho e Alinhamento Estratégico, de 40% a 100% do maior vencimento básico do cargo.",
+ "ficha": "A nova gratificação é devida a analistas e técnicos legislativos; a Mesa Diretora regulamenta os percentuais acima do mínimo. A Gratificação de Atividade Legislativa passa a ser calculada pelo fator 0,74 sobre o vencimento básico. Há novas tabelas de vencimentos e reenquadramento dos secretários parlamentares. Servidores efetivos com função comissionada FC-4 ou superior terão licença compensatória de até 1 dia para cada 3 de exercício, limitada a 10 dias por mês.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600426",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172520",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077770"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077770",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5701-2026",
+ "rotulo": "PL 5701/2026",
+ "dica": "Define assédio eleitoral nas relações de trabalho e nos contratos com dependência econômica, prevê multa e proibição de contratar com o poder público para quem o praticar e cria crime de retaliação por motivação ideológica ou eleitoral.",
+ "ficha": "Constitui assédio eleitoral constranger, ameaçar, punir ou recompensar para influenciar o voto, a opinião ou a participação política de trabalhador. Reconhecido o assédio, o trabalhador tem direito à manutenção do contrato por 12 meses e à reintegração. As sanções incluem multa de 1% a 20% do faturamento bruto do último exercício e proibição de licitar e contratar por 1 a 5 anos. O novo art. 301-A do Código Eleitoral prevê detenção de 3 meses a 1 ano e multa.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176148",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ac6752c1-41b7-4b56-bd0c-b22e581ef876"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ac6752c1-41b7-4b56-bd0c-b22e581ef876",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

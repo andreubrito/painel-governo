@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5868-2025",
+ "rotulo": "PL 5868/2025",
+ "dica": "Define direitos de pessoas com diabetes tipo 1: acesso a medicamentos e insumos, porte de glicosímetro e insulina na escola e no trabalho, pausas para monitorar a glicemia e laudo médico com validade indeterminada.",
+ "ficha": "O enquadramento como pessoa com deficiência depende dos critérios do Estatuto da Pessoa com Deficiência, e benefícios financeiros dependem de avaliação biopsicossocial específica. Veda discriminação pela doença ou pelo uso dos insumos. Pais ou responsáveis têm direito à adaptação da jornada de trabalho, e a pessoa pode pedir a inclusão de condições de saúde na Carteira de Identidade Nacional. A lei entra em vigor 180 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2596617",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171659",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067653"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067653",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

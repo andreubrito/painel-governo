@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1049-2026",
+ "rotulo": "PL 1049/2026",
+ "dica": "Institui a Política Nacional para Estudantes com Altas Habilidades ou Superdotação, com identificação precoce e atendimento educacional especializado, e cria o cadastro nacional desses estudantes. Estados e Municípios aderem se quiserem.",
+ "ficha": "A política prevê triagem educacional, de caráter pedagógico e não diagnóstico, feita ao menos uma vez ao ano pelas redes de ensino que aderirem. A formalização da identificação ocorre por avaliação especializada e multidisciplinar. A adesão de Estados, Distrito Federal e Municípios é voluntária, mediante termo com o Poder Executivo federal, e a União presta apoio técnico e financeiro, conforme as disponibilidades. Cria também o Cadastro Nacional de Estudantes com Altas Habilidades ou Superdotação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2607606",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173219",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094366"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094366",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

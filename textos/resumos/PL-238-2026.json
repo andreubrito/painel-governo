@@ -1,0 +1,19 @@
+{
+ "chave": "PL-238-2026",
+ "rotulo": "PL 238/2026",
+ "dica": "Obriga os hospitais do País a instituir e manter um Programa de Prevenção de Erros de Medicação, elaborado pelo Núcleo de Segurança do Paciente do hospital.",
+ "ficha": "O programa é o conjunto de ações de desenvolvimento, implantação e monitoramento de políticas, estratégias, tecnologias, procedimentos e medidas de prevenção de erros de medicação. Erro de medicação é qualquer evento evitável que possa causar ou induzir o uso inapropriado de medicamento. O programa integra as Boas Práticas de Funcionamento dos serviços de saúde, com princípios como melhoria contínua, cultura de segurança do paciente e participação da farmácia clínica na avaliação das prescrições.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172528",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d06facbd-f254-494c-b492-e44158962a84"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d06facbd-f254-494c-b492-e44158962a84",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

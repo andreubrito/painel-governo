@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5307-2019",
+ "rotulo": "PL 5307/2019",
+ "dica": "Institui a Política Nacional de Conscientização e Orientação sobre as Doenças Inflamatórias Intestinais (Doença de Crohn e Retocolite Ulcerativa), com campanhas de divulgação, mutirões de colonoscopias e exames priorizados nos casos suspeitos.",
+ "ficha": "A política é executada de forma integrada por União, Estados, Distrito Federal e Municípios, por meio do SUS, e havendo suspeita clínica, os exames laboratoriais e de imagem devem ser feitos em no máximo trinta dias da consulta. Hospitais públicos designam data e local para encontros mensais entre associações e pacientes recém diagnosticados. Portadores presos ficam em celas separadas em períodos de crise. As campanhas se intensificam a cada mês de maio.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2222726",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159476",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1814294"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1814294",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

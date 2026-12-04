@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3220-2019",
+ "rotulo": "PL 3220/2019",
+ "dica": "Disciplina o compartilhamento de postes e outra infraestrutura aérea das distribuidoras de energia elétrica com prestadoras de telecomunicações. O interessado firma contrato com o titular do ativo, e a Aneel fixa o valor máximo cobrado das prestadoras de telecomunicações.",
+ "ficha": "O titular do ativo gere a infraestrutura e informa as condições técnicas e econômicas de forma transparente e não discriminatória. A Aneel define a parcela a compartilhar, as obrigações das partes e o valor máximo; na definição desse valor, é vedado o subsídio cruzado entre energia elétrica e telecomunicações. A Aneel poderá determinar a cessão do direito de exploração comercial se comprovado desempenho inadequado da distribuidora na gestão.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2617269",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/137047",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115561"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115561",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6144-2025",
+ "rotulo": "PL 6144/2025",
+ "dica": "Assegura aos aeroclubes instalados há mais de dez anos em aeródromos públicos a permanência e o uso gratuito das áreas essenciais à sua atividade, e prevê reconhecimento e incentivos para essas entidades.",
+ "ficha": "Muda a Lei nº 7.565: o uso gratuito será formalizado em contrato com prazo mínimo de 30 anos, renovável, e a realocação só será permitida com necessidade operacional comprovada e anuência da autoridade de aviação civil, com custo para o administrador do aeródromo ou o poder concedente. Aeroclubes com atividade contínua há pelo menos 10 anos poderão ser reconhecidos como Patrimônio Aeronáutico Nacional de Interesse Público. Institui o Dia Nacional dos Aeroclubes, em 14 de outubro.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171929",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/063c6d7d-b744-45ed-8787-be8c6b651875"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/063c6d7d-b744-45ed-8787-be8c6b651875",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

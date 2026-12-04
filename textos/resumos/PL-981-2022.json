@@ -1,0 +1,19 @@
+{
+ "chave": "PL-981-2022",
+ "rotulo": "PL 981/2022",
+ "dica": "Obriga sítios e aplicações de internet de empresas com sede ou representação comercial no País e de órgãos de governo a serem acessíveis a pessoas com deficiência, com advertência, multa e bloqueio para quem descumprir.",
+ "ficha": "Muda o Estatuto da Pessoa com Deficiência. Os sítios e aplicações, inclusive para dispositivos móveis, devem seguir as melhores práticas e diretrizes de acessibilidade adotadas internacionalmente e exibir símbolo de acessibilidade em destaque. O poder público manterá canal simplificado e acessível para denúncias. O descumprimento sujeita a advertência com prazo para adequação, multa e bloqueio do acesso, considerados a capacidade econômica do infrator, o grau de inadequação e a quantidade de acessos ou usuários.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/152780",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/40ff74d7-bbc1-44cd-954f-c067fb61de3e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/40ff74d7-bbc1-44cd-954f-c067fb61de3e",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

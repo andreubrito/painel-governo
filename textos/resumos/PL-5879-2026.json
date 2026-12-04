@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5879-2026",
+ "rotulo": "PL 5879/2026",
+ "dica": "Institui a Política Nacional de Integração Academia-Mercado e Formação de Talentos Multidisciplinares, que aproxima o ensino superior e a educação profissional das demandas do setor produtivo, com trilhas de negócios, desafios reais e microcredenciais.",
+ "ficha": "Instituições de ensino poderão organizar trilhas formativas em competências de negócios, abertas a estudantes de qualquer curso e certificadas por microcredenciais registradas no histórico escolar, e firmar Termo de Cooperação com empresas. O desafio real, proposto por empresa, organização da sociedade civil ou órgão público, é desenvolvido como componente curricular. É vedado usar desafio real ou residência profissional para substituir posto de trabalho regular.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176438",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a64a5ecf-6b61-4d0c-8953-12639c990fac"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a64a5ecf-6b61-4d0c-8953-12639c990fac",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

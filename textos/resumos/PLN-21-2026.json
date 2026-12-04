@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-21-2026",
+ "rotulo": "PLN 21/2026",
+ "dica": "Acrescenta R$ 2.284.945,00 ao Orçamento da Seguridade Social da União, como despesa nova (crédito especial), em favor das Justiças Eleitoral e do Distrito Federal e dos Territórios, com recursos da anulação de dotações orçamentárias.",
+ "ficha": "Abre crédito especial de R$ 2.284.945,00 ao Orçamento da Seguridade Social da União (Lei nº 15.346, de 14 de janeiro de 2026), em favor das Justiças Eleitoral e do Distrito Federal e dos Territórios, para atender às programações do Anexo I. Os recursos decorrem da anulação de dotações orçamentárias, indicadas no Anexo II.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2641291",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175219",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165197"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165197",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

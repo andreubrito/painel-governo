@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3401-2023",
+ "rotulo": "PL 3401/2023",
+ "dica": "Institui o Dia da Diversidade Surda, a ser comemorado anualmente no dia 10 de agosto.",
+ "ficha": "Institui o Dia da Diversidade Surda, a ser comemorado anualmente no dia 10 de agosto. A lei passa a valer na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2372660",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172288",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2296840"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2296840",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5824-2026",
+ "rotulo": "PL 5824/2026",
+ "dica": "Institui o Dia Nacional da Cachaça Brasileira, a ser celebrado todos os anos em 13 de setembro.",
+ "ficha": "Cria a data comemorativa anual do Dia Nacional da Cachaça Brasileira, em 13 de setembro. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176325",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0251e8ac-fe70-43c2-831c-55c33fa66b31"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0251e8ac-fe70-43c2-831c-55c33fa66b31",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

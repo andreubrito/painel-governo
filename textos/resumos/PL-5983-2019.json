@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5983-2019",
+ "rotulo": "PL 5983/2019",
+ "dica": "Regulamenta a profissão de acupuntura: define a atividade, diz quem pode exercê-la e quais são as atribuições do profissional.",
+ "ficha": "Define acupuntura como técnicas de estimulação de pontos específicos do corpo com agulhas e outros instrumentos. Assegura o exercício a quem tem diploma superior ou técnico em acupuntura, a profissionais de saúde de nível superior com título de especialista reconhecido e a quem exerça a atividade, de forma comprovada e ininterrupta, há pelo menos 5 anos até a publicação da lei. Outras profissões de saúde podem usar procedimentos isolados da acupuntura, após curso específico de extensão.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/139802",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dee5143e-61ee-4a29-b096-18074df42fcd"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dee5143e-61ee-4a29-b096-18074df42fcd",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6005-2026",
+ "rotulo": "PL 6005/2026",
+ "dica": "Garante a empregados expostos a calor excessivo pausas de recuperação térmica, água potável gratuita, aclimatização e treinamento, com regras próprias durante alertas de calor extremo. Altera a CLT.",
+ "ficha": "Acrescenta à CLT o art. 178-A. Durante alerta de calor extremo, em atividades a céu aberto ou em ambientes sem controle térmico, o empregador deve conceder pausa de ao menos 5 minutos a cada 50 minutos trabalhados. O empregado com sinais de doença do calor ou diante de risco grave e iminente pode interromper a atividade sem perder remuneração nem sofrer penalidade. Infrações sujeitam às penalidades do art. 201 da CLT.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176628",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d4265ae5-a5b5-4e57-93b9-46713cb2aadd"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d4265ae5-a5b5-4e57-93b9-46713cb2aadd",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

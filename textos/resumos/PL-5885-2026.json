@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5885-2026",
+ "rotulo": "PL 5885/2026",
+ "dica": "Institui a Política Nacional de Turismo de Base Comunitária, atividade turística com participação direta e predominante da comunidade local. O público prioritário inclui povos indígenas, quilombolas, povos e comunidades tradicionais, agricultores familiares e pescadores artesanais, entre outros.",
+ "ficha": "Contratar mão de obra local, isoladamente, não caracteriza turismo de base comunitária. A política poderá ser implementada em territórios indígenas, quilombolas e de povos e comunidades tradicionais, assentamentos da reforma agrária, unidades de conservação e áreas urbanas, rurais, costeiras, insulares, ribeirinhas, florestais ou de fronteira. Entre os objetivos estão ampliar a geração de trabalho e renda nas comunidades anfitriãs e estimular o cadastramento, a certificação, a capacitação, a promoção e o acesso a crédito pelos empreendimentos.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176446",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7c738d2e-2196-4da4-a7ec-c40cec11c6be"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7c738d2e-2196-4da4-a7ec-c40cec11c6be",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

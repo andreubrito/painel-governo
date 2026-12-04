@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4872-2024",
+ "rotulo": "PL 4872/2024",
+ "dica": "Muda o Código Penal para criminalizar a subtração de fios e cabos de energia elétrica ou de telecomunicações e de equipamentos de rede, com pena de reclusão de 3 a 8 anos no furto e regras para roubo, receptação e interrupção do serviço.",
+ "ficha": "No furto, a pena é de reclusão de 3 a 8 anos. No roubo, a subtração desses itens entra entre as hipóteses do § 2º do art. 157. Na receptação, quem transporta, oculta, tem em depósito ou expõe à venda esses materiais sem comprovar a origem fica sujeito a reclusão de 4 a 8 anos e multa. A pena de interromper serviço de telecomunicações é aplicada em dobro se houver calamidade pública ou subtração, dano ou destruição de equipamentos instalados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2092056",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166700",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1477337"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1477337",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

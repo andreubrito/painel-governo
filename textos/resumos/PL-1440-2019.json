@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1440-2019",
+ "rotulo": "PL 1440/2019",
+ "dica": "Cria um fundo contábil de desenvolvimento econômico para os Municípios das mesorregiões Norte e Noroeste Fluminense e classifica essas mesorregiões como áreas de semiárido.",
+ "ficha": "Estabelece a classificação climática das mesorregiões Norte e Noroeste Fluminense, no Rio de Janeiro, como áreas de semiárido, e lista os Municípios de cada uma. Cria o Fundo de Desenvolvimento Econômico dessas mesorregiões, de natureza contábil, para destinar recursos a atividades produtivas. O fundo recebe contribuições, doações, financiamentos e outras origens de entidades públicas ou privadas, nacionais ou estrangeiras, sem condicionalidades em políticas públicas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2193793",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154712",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1718425"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1718425",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

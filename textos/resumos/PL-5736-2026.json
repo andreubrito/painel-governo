@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5736-2026",
+ "rotulo": "PL 5736/2026",
+ "dica": "Amplia a proibição de assumir cargo, emprego ou função pública para condenados por crimes contra a mulher: vale da condenação por órgão colegiado ou trânsito em julgado até 8 anos após cumprir ou extinguir a pena.",
+ "ficha": "Muda o art. 92 do Código Penal e veda também a diplomação em mandato eletivo entre o trânsito em julgado e o cumprimento ou a extinção da pena. As vedações alcançam condenados por violência doméstica e familiar contra a mulher e por crime contra a dignidade sexual cuja vítima seja mulher. Abrangem cargos efetivos, temporários ou em comissão, inclusive por concurso, e não são afastadas por reabilitação antes do prazo. Valem para crimes praticados a partir da vigência.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176165",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/61f5c2d8-e99a-4a32-9abf-cc04148a0841"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/61f5c2d8-e99a-4a32-9abf-cc04148a0841",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2816-2023",
+ "rotulo": "PL 2816/2023",
+ "dica": "Inclui os zootecnistas na lei do salário mínimo dos diplomados em Engenharia, Química, Arquitetura, Agronomia e Veterinária (Lei nº 4.950-A, de 1966).",
+ "ficha": "O salário mínimo fixado nessa lei passa a valer também para os diplomados em cursos superiores de Zootecnia. A lei distingue os diplomados em cursos universitários de 4 anos ou mais e os de menos de 4 anos. A ementa da lei passa a citar a Zootecnia.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2477373",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157735",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2837335"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2837335",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

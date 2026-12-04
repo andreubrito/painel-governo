@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3762-2026",
+ "rotulo": "PL 3762/2026",
+ "dica": "Institui a Política Nacional Escola das Adolescências: a União apoia, técnica e financeiramente, Estados, Distrito Federal e Municípios que aderirem, em ações para os anos finais do ensino fundamental.",
+ "ficha": "A adesão é voluntária e exige programa específico na rede de ensino e compartilhamento de dados com o órgão federal competente. O apoio da União é supletivo e redistributivo e prioriza resultados de aprendizagem, características dos estudantes e necessidades de infraestrutura das escolas. As ações incluem formação de profissionais da educação, materiais didáticos e melhorias na infraestrutura escolar.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175204",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5d96a7f8-5026-4cd0-b892-660251566e58"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5d96a7f8-5026-4cd0-b892-660251566e58",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

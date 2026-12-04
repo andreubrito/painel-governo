@@ -1,6 +1,6 @@
 """Separa os resumos reprovados em lotes para reescrever, com o motivo de cada reprovação.
 
-Uso: python3 -m ferramentas.resumos.refazer [--tamanho 25] [--chaves MPV-1389-2026 ...]
+Uso: python3 -m ferramentas.resumos.refazer [--tamanho 25] [--chaves MPV-1389-2026 ...] [--outra-vez]
 
 Lê dados/resumos/relatorio.json (gerado por montar.py). Para cada resumo reprovado no teste ou na
 segunda leitura que ainda não foi reescrito, grava:
@@ -9,6 +9,7 @@ segunda leitura que ainda não foi reescrito, grava:
 Com --chaves, entram também essas chaves: as que tiveram a fonte oficial refeita, que são reescritas a partir
 da fonte nova mesmo que já tenham sido reescritas antes.
 Fora isso, cada chave é reescrita uma vez só: se reprovar de novo, a tela mostra a ementa oficial.
+Com --outra-vez, as reprovadas que já foram reescritas ganham mais uma reescrita, com o motivo da última reprovação.
 """
 import argparse
 import glob
@@ -23,6 +24,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tamanho", type=int, default=25)
     ap.add_argument("--chaves", nargs="*", default=[])
+    ap.add_argument("--outra-vez", action="store_true", help="reescreve de novo as reprovadas que já foram reescritas")
     a = ap.parse_args()
     rel = {i["chave"]: i for i in json.load(open("dados/resumos/relatorio.json", encoding="utf-8"))}
     ja = set()
@@ -30,7 +32,7 @@ def main():
         ja |= set(open(f).read().split())
     fila = [c for c, i in rel.items() if i["situacao"] in ("reprovado no teste", "reprovado na segunda leitura")]
     forcar = [c for c in a.chaves if c in rel]
-    fila = [c for c in fila if c not in ja and c not in forcar] + forcar
+    fila = [c for c in fila if (a.outra_vez or c not in ja) and c not in forcar] + forcar
     os.makedirs(PASTA, exist_ok=True)
     n0 = len(glob.glob(os.path.join(LOTES, "refazer-*.txt")))
     feitos = []

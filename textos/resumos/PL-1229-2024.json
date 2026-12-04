@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1229-2024",
+ "rotulo": "PL 1229/2024",
+ "dica": "Muda o Código de Trânsito: o condutor envolvido em sinistro de trânsito ou alvo de fiscalização será submetido a teste, exame clínico, perícia ou outro procedimento que certifique influência de álcool ou outra substância que determine dependência.",
+ "ficha": "O crime previsto no art. 302, § 3º será inafiançável e insuscetível de graça, indulto e anistia. A prisão em flagrante será imposta nos casos desse parágrafo. A verificação de embriaguez poderá ser feita por teste de alcoolemia ou toxicológico, exame clínico, perícia, vídeo, prova testemunhal ou outros meios de prova, observado o direito à contraprova.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163060",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9a0af1a3-42c4-4b09-bd0c-bfd17ccec6fa"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9a0af1a3-42c4-4b09-bd0c-bfd17ccec6fa",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

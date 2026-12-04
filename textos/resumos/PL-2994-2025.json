@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2994-2025",
+ "rotulo": "PL 2994/2025",
+ "dica": "Fixa em no mínimo 40% a parcela do Funpen para infraestrutura prisional e determina que o preso não provisório ressarça o Estado pelas despesas de sua manutenção no estabelecimento prisional.",
+ "ficha": "Pelo menos metade desses recursos deve ir para estabelecimentos penais industriais, inclusive por parcerias público-privadas. Se recursos do Funpen forem usados na construção de novo estabelecimento penal, os entes devem garantir espaços internos para indústrias com vagas de trabalho e capacitação aos presos. A remuneração do trabalho do preso poderá servir ao ressarcimento; o não pago vira dívida de valor, cobrada como dívida ativa. Sem recursos próprios do preso, o remanescente é remido ao fim da pena.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169227",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cb3ec48-b842-4f2d-81a6-0813ccdb6795"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cb3ec48-b842-4f2d-81a6-0813ccdb6795",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

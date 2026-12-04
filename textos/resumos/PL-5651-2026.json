@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5651-2026",
+ "rotulo": "PL 5651/2026",
+ "dica": "Institui a Política Nacional de Qualificação e Empreendedorismo Jovem (PNQUE), para pessoas de 16 a 29 anos, integrando qualificação profissional, intermediação de mão de obra e apoio ao empreendedorismo.",
+ "ficha": "Cada jovem inscrito terá trilha formativa individualizada, que poderá incluir curso de qualificação e, após a conclusão do curso, encaminhamento automático às vagas compatíveis registradas no Sine. O eixo de empreendedorismo compreende capacitação, mentoria por no mínimo 12 meses após a formalização e acesso preferencial a linhas de microcrédito produtivo orientado. A participação em curso da PNQUE não será considerada renda para fins de elegibilidade ou permanência em programas de transferência de renda, observada a legislação específica de cada programa.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176080",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0e5548c2-8ce4-44f5-87b2-cbcb3e8497fd"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0e5548c2-8ce4-44f5-87b2-cbcb3e8497fd",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

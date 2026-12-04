@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5611-2026",
+ "rotulo": "PL 5611/2026",
+ "dica": "Institui a Política Nacional de Promoção de Produtos de Baixo Carbono, com certificação e selo, registro nacional de declarações de carbono e estímulo à demanda por esses produtos, e altera as Leis nº 12.187, de 2009, e nº 14.133, de 2021.",
+ "ficha": "O Governo Federal fica autorizado a instituir programa de certificação coordenado pelo Inmetro; o produto com intensidade de carbono igual ou inferior ao valor de referência pode usar o selo \"Baixo Carbono – Brasil\". Declaração falsa ou enganosa ou uso indevido do selo sujeita a advertência, multa de até 4% do faturamento bruto, limitada a R$ 50.000.000,00 por infração, e cancelamento da certificação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175991",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/42ba6563-beef-410a-babf-b41e664e34c3"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/42ba6563-beef-410a-babf-b41e664e34c3",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

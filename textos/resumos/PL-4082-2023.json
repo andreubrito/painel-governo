@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4082-2023",
+ "rotulo": "PL 4082/2023",
+ "dica": "Muda a lei da ação civil pública e a de improbidade administrativa para prever a condenação em custas processuais e honorários sucumbenciais dos autores das ações, com exceção das associações civis, mesmo sem má-fé.",
+ "ficha": "Altera a Lei nº 7.347, de 24 de julho de 1985, e a Lei nº 8.429, de 2 de junho de 1992, para prever a condenação em custas processuais e honorários sucumbenciais dos autores das ações civis públicas e de improbidade administrativa, com exceção das associações civis. Em caso de improcedência, integral ou parcial, a condenação ocorre independentemente de má-fé. Se o autor for o Ministério Público, a improcedência implica sua condenação nas despesas processuais e honorários sucumbenciais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2382143",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2317092"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2317092",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

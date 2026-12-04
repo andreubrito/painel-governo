@@ -1,0 +1,20 @@
+{
+ "chave": "AVN-22-2026",
+ "rotulo": "AVN 22/2026",
+ "dica": "Encaminha cópia do Acórdão 2941/2026, do Tribunal de Contas da União, sobre o acompanhamento dos resultados fiscais da União no 3º bimestre de 2026, para subsidiar a Comissão Mista de Planos, Orçamentos Públicos e Fiscalização e o relatório sobre as contas do Presidente da República.",
+ "ficha": "O acórdão recomenda ao Ministério da Previdência Social e ao Instituto Nacional do Seguro Social que aperfeiçoem a elaboração e a revisão das projeções de despesas do Regime Geral de Previdência Social. Informa projeção de resultado primário formal de superávit de R$ 10,8 bilhões para 2026 e necessidade de bloqueio orçamentário de R$ 17,9 bilhões. Informa ainda que a arrecadação com as novas hipóteses de incidência do Imposto sobre a Renda na fonte sobre lucros e dividendos, instituídas pela Lei 15.270/2025, alcançou R$ 3,16 bilhões até julho de 2026.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2653665",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176348",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195437"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195437",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

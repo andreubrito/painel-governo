@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5686-2025",
+ "rotulo": "PL 5686/2025",
+ "dica": "Na execução extrajudicial de crédito rural, manda observar preferencialmente o penhor de safra e a Cédula de Produto Rural e assegura ao produtor a posse do imóvel. Afasta a execução extrajudicial de hipoteca de quem comprovar prejuízo em duas ou mais safras seguidas por eventos climáticos.",
+ "ficha": "Na execução extrajudicial de crédito rural, devem ser observadas preferencialmente as garantias de penhor de safra e Cédula de Produto Rural, e o produtor mantém a posse do imóvel durante a execução vinculada a elas. Antes da execução, o agente de garantia poderá submeter a demanda a mediação ou arbitragem. Fica vedada a alienação do imóvel durante a negociação, salvo consentimento expresso do produtor. Não se aplica a execução extrajudicial de hipoteca a produtores rurais e cooperativas que comprovarem prejuízo em duas ou mais safras consecutivas decorrentes de eventos climáticos adversos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2581935",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040075"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040075",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

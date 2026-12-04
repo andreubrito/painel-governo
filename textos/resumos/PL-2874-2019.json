@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2874-2019",
+ "rotulo": "PL 2874/2019",
+ "dica": "Institui a política nacional de combate à perda e ao desperdício de alimentos, com programas e parcerias para reduzi-los, cria o Selo Doador de Alimentos, altera a Lei nº 9.249, de 1995, e revoga a Lei nº 14.016, de 2020.",
+ "ficha": "A política busca aumentar o aproveitamento dos alimentos e promover a doação, prioritariamente para consumo humano. O poder público federal fica autorizado a firmar programas e parcerias com Estados, Distrito Federal, Municípios e entidades; Estados e Distrito Federal poderão reduzir ou isentar o ICMS das doações. Os programas priorizam incentivos fiscais a doadores e instituições receptoras e incentivos de crédito a bancos de alimentos, conforme a disponibilidade orçamentária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2465241",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/136744",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2531966"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2531966",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

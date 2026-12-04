@@ -1,0 +1,19 @@
+{
+ "chave": "PLC-49-2018",
+ "rotulo": "PLC 49/2018",
+ "dica": "Inclui a segurança viária e os agentes de trânsito municipais entre os projetos apoiados pelo Fundo Nacional de Segurança Pública.",
+ "ficha": "Muda a Lei nº 10.201. O reequipamento, o treinamento e a qualificação passam a alcançar também os agentes de trânsito municipais, ao lado de polícias, bombeiros e guardas municipais. Entra na lista a manutenção da ordem pública e a preservação da incolumidade das pessoas e do patrimônio nas vias urbanas e rurais. Acrescenta ainda um inciso sobre o Município que cria e mantém órgão ou entidade de segurança viária com agentes de trânsito em carreira.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/133189",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/22bdf0e6-0037-4c60-a0cb-a6f7571037ef"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/22bdf0e6-0037-4c60-a0cb-a6f7571037ef",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

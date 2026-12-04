@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4731-2023",
+ "rotulo": "PL 4731/2023",
+ "dica": "Isenta do IPI fogões, refrigeradores, máquinas de lavar roupa, tanquinhos, cadeiras, sofás, mesas e armários fabricados no país e destinados a residentes em áreas atingidas por desastres naturais ou eventos climáticos extremos.",
+ "ficha": "Áreas atingidas são as referidas em decretos de emergência ou calamidade pública declarados pelo poder público local e reconhecidos pelo Poder Executivo federal. A isenção vale para pessoas físicas residentes nesses Municípios e se estende a microempreendedores individuais com domicílio fiscal neles. Exige comprovar que a residência foi diretamente atingida e só pode ser usada uma vez por um membro de cada família, para cada produto, salvo novo desastre na mesma localidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2391619",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163847",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/235c7cbd-cf56-417e-a864-447929791359"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/235c7cbd-cf56-417e-a864-447929791359",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

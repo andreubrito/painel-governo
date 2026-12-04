@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1675-2023",
+ "rotulo": "PL 1675/2023",
+ "dica": "Regulamenta a atividade de psicopedagogia, de exercício livre em todo o território nacional, observadas as regras da lei, e lista quem pode exercê-la, entre eles os graduados em psicopedagogia. O psicopedagogo deve manter sigilo sobre os fatos que souber no exercício da atividade.",
+ "ficha": "Podem exercer a atividade os graduados em psicopedagogia e os diplomados em psicologia, pedagogia, licenciatura ou fonoaudiologia com especialização em psicopedagogia de no mínimo 600 horas, concluída até 60 meses após a publicação da lei, entre outros. Atuais ocupantes de cargos ou funções de psicopedagogo podem continuar no exercício. As informações obtidas só podem ser compartilhadas com outros profissionais envolvidos no atendimento se o cliente autorizar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2616937",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156730",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3114638"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3114638",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

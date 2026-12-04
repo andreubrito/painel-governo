@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1099-2024",
+ "rotulo": "PL 1099/2024",
+ "dica": "Cria o Cadastro Nacional de Pessoas Condenadas por Violência contra a Mulher, um banco de dados gerido pela União com nomes de condenados por sentença penal transitada em julgado.",
+ "ficha": "O banco de dados reúne nomes de condenados por crimes como feminicídio, estupro, importunação sexual, assédio sexual, perseguição e violência psicológica contra a mulher, com nome completo, documentos, filiação, fotografia, impressões digitais, endereço e relação com a vítima. Incorpora informações dos bancos dos órgãos de segurança pública federais e estaduais e é atualizado periodicamente para consulta dos interessados. Vale 60 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2424751",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164280",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2404234"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2404234",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

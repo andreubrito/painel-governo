@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5696-2023",
+ "rotulo": "PL 5696/2023",
+ "dica": "Muda a Lei de Diretrizes e Bases da Educação Nacional e a lei da alimentação escolar para garantir água potável nas escolas e permitir o uso de recursos financeiros em saneamento básico nas escolas, inclusive em caráter emergencial.",
+ "ficha": "Inclui a oferta de água potável, conforme as normas do Ministério da Saúde, entre os itens do art. 4º da Lei de Diretrizes e Bases da Educação Nacional e a garantia de água tratada e potável entre as diretrizes da alimentação escolar. Estados, Distrito Federal e municípios devem promover infraestrutura e ações de saneamento nos estabelecimentos sob sua responsabilidade. O poder público deve incentivar sistemas de aproveitamento da água da chuva, sempre que viável.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2406521",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163142",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/68f4a1d4-e3de-4b39-956e-e2949b87b824"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/68f4a1d4-e3de-4b39-956e-e2949b87b824",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

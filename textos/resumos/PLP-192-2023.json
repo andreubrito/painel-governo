@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-192-2023",
+ "rotulo": "PLP 192/2023",
+ "dica": "Muda a Lei das Inelegibilidades e a Lei das Eleições: o tempo entre a decisão colegiada e o trânsito em julgado conta nos 8 anos de inelegibilidade, o acúmulo com condenações posteriores tem limite de 12 anos e o pré-candidato pode pedir declaração de elegibilidade.",
+ "ficha": "Computa-se nos 8 anos de inelegibilidade o tempo entre a decisão de órgão colegiado e o trânsito em julgado, regra aplicada imediatamente aos processos em curso e aos já transitados. Ações pelos mesmos fatos ou conexos, que possam acarretar suspensão dos direitos políticos e inelegibilidade pelas alíneas e e l, geram inelegibilidade a partir da primeira condenação colegiada, sem nova restrição por sanções posteriores. O pré-candidato com dúvida razoável sobre sua capacidade eleitoral passiva, ou seu partido, pode dirigir à Justiça Eleitoral requerimento de declaração de elegibilidade a qualquer tempo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2387067",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160067",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/33ff3671-7a8e-4a78-9e51-0cf90a787232"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/33ff3671-7a8e-4a78-9e51-0cf90a787232",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1469-2020",
+ "rotulo": "PL 1469/2020",
+ "dica": "Fixa idade máxima nacional para ingresso nas polícias e bombeiros militares, medida na posse: 35 anos para oficiais e praças e 40 anos para oficiais médicos, de saúde ou outras especializações.",
+ "ficha": "Acrescenta o art. 12-A ao Decreto-Lei nº 667. Além dos requisitos da legislação estadual ou distrital, o ingresso nas carreiras das polícias militares e dos corpos de bombeiros militares exige idade máxima, aferida na data da posse: 35 anos nos quadros de oficiais, 40 anos nos de oficiais médicos, de saúde ou outras especializações e 35 anos nos de praças.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2242794",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166507",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/477d495d-ee18-47e7-85b0-f05fabcf74af"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/477d495d-ee18-47e7-85b0-f05fabcf74af",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

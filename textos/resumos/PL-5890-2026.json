@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5890-2026",
+ "rotulo": "PL 5890/2026",
+ "dica": "Permite aplicar recursos do Fundo Penitenciário Nacional (Funpen) em quaisquer outras despesas correntes necessárias ao custeio dos estabelecimentos e unidades penais, inclusive despesas com pessoal.",
+ "ficha": "Acrescenta o inciso XVIII ao art. 3º da Lei Complementar nº 79, que lista as aplicações do Funpen. A nova hipótese cobre despesas correntes necessárias ao funcionamento dos estabelecimentos e unidades penais do sistema penitenciário nacional, inclusive despesas com pessoal. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176448",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/28bb28f8-a622-4fd2-8479-4f93ff7ca9e0"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/28bb28f8-a622-4fd2-8479-4f93ff7ca9e0",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
