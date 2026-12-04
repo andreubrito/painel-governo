@@ -224,7 +224,7 @@
     const outros = pares.filter(x => x.partido !== p.partido);
     const acima = pares.filter(x => x.gov > g.taxa).length, abaixo = pares.filter(x => x.gov < g.taxa).length;
     const faixa = doPartido.length ? ` Os ${num(doPartido.length)} colegas do ${esc(p.partido)} com ao menos ${num(o.min)} votos vão de ${pct(Math.min(...doPartido.map(x => x.gov)))} a ${pct(Math.max(...doPartido.map(x => x.gov)))}.` : '';
-    const frase = `Entre os ${num(pares.length)} outros ${o.colegas} em exercício com ao menos ${num(o.min)} votos com orientação, ${num(acima)} votaram mais com o governo e ${num(abaixo)}, menos.${faixa}`
+    const frase = `Entre os ${num(pares.length)} ${p.em_exercicio ? 'outros ' : ''}${o.colegas} em exercício com ao menos ${num(o.min)} votos com orientação, ${num(acima)} votaram mais com o governo e ${num(abaixo)}, menos.${faixa}`
       + (g.votos < o.min ? ` ${esc(p.nome)} tem só ${num(g.votos)} votos com orientação: a comparação vale pouco.` : '');
     document.getElementById('posFrase').innerHTML = frase;
     const el = document.getElementById('gPos');

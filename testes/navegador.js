@@ -543,7 +543,7 @@ const ROTAS_PADRAO = [
             taxa: (cif[0].querySelector('.cifra__n') || {}).textContent === fmt(f.governismo.taxa),
             dentro: caixas.every(b => b.left >= 0 && b.right <= innerWidth + 1 && b.width > 0),
             doisAdois: caixas.length > 1 && Math.abs(caixas[0].top - caixas[1].top) < 2,
-            posicao: svg('#gPos'), trimestre: svg('#gTri'), frase: /^Entre os \d[\d.]* outros deputados/.test((document.getElementById('posFrase') || {}).textContent || ''),
+            posicao: svg('#gPos'), trimestre: svg('#gTri'), frase: /^Entre os \d[\d.]* (outros )?deputados/.test((document.getElementById('posFrase') || {}).textContent || ''),
             nContra: f.n_votos_contra_governo, nPartido: f.n_votos_contra_partido, desf: f.desfecho, total: f.n_autorias,
           };
         }, id);
