@@ -515,3 +515,27 @@ div.blk__tit{margin-top:2px}
   .filtros .campo{flex:1 1 140px}
   .filtros .campo .sel,.filtros .campo .inp{width:100%;max-width:none}
 }
+/* ---------- resumo das proposições (painel.js) ----------
+   No computador, a dica abre com o cursor parado sobre o link da proposição, ou com o foco do teclado, e não recebe
+   clique. Em tela estreita ou de toque, o botão "Resumo" ao lado do título do item abre a folha na base da tela. */
+.dica{position:fixed;z-index:75;left:0;top:0;width:max-content;max-width:min(400px,calc(100vw - 24px));padding:11px 14px 12px;background:var(--branco);border:1.5px solid var(--marca);border-top-width:4px;pointer-events:none}
+.dica__rot{margin:0 0 4px;font-size:12px;font-weight:800;font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;color:var(--marca)}
+.dica__txt{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
+.dica__selo{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:var(--sec)}
+.dica__selo--alto{margin:0 0 3px}
+.resumo-bt{display:none;position:relative;align-items:center;height:26px;margin-left:8px;padding:0 8px;border:1px solid var(--marca-3);border-radius:0;background:var(--branco);color:var(--marca);font-size:13px;font-weight:700;line-height:1;vertical-align:1px;white-space:nowrap}
+.resumo-bt::after{content:"";position:absolute;left:-4px;right:-4px;top:-9px;bottom:-9px}   /* toque de 44 px */
+.resumo-bt[aria-expanded="true"]{background:var(--marca);color:var(--branco);border-color:var(--marca)}
+.folha{position:fixed;z-index:76;left:0;right:0;bottom:0;max-height:72vh;overflow-y:auto;overscroll-behavior:contain;background:var(--branco);border-top:4px solid var(--marca);padding:16px var(--m) calc(18px + env(safe-area-inset-bottom,0px))}
+.folha__corpo{max-width:680px;margin:0 auto}
+.folha__corpo:focus{outline:0}
+.folha__rot{margin:0;font-size:13px;font-weight:800;font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;color:var(--marca)}
+.folha__txt{margin:6px 0 0;font-size:17px;line-height:1.45}
+.folha .dica__selo{font-size:13px}
+.folha__acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.em-poucas{margin:0;font-size:17px;line-height:1.5;max-width:75ch}
+@media (max-width:860px),(hover:none){
+  .resumo-bt{display:inline-flex}
+  .dica__rot,.dica__selo{font-size:13px}
+}
+@media print{.resumo-bt,.dica,.folha{display:none!important}}

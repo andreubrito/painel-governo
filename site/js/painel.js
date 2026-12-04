@@ -628,9 +628,168 @@
   }
   document.addEventListener('DOMContentLoaded', iniciarTopo);
 
+  // ---------- resumo das proposições: dica ao parar o cursor, foco do teclado e botão "Resumo" no celular ----------
+  // O texto foi escrito antes, por IA, a partir do texto oficial, e conferido por teste e por segunda leitura
+  // (ferramentas/resumos). Nada de IA roda no site: aqui só se mostra o que scripts/montar_site.py publicou em
+  // recortes/resumos/. Sem resumo, a dica mostra a ementa oficial, com esse rótulo.
+  const PROP = 'a[href^="/proposicao?id="]';
+  const RC = CFG.resumos || {};
+  let dicas = null;
+  function resumos() {
+    if (!RC.n) return Promise.resolve({});
+    if (!dicas) dicas = json('resumos/dicas.json').then(d => d.itens || {}).catch(() => { dicas = null; return {}; });
+    return dicas;
+  }
+  // { dica, ficha, texto_lido, fonte_lida_em, em_revisao } da proposição, ou null
+  async function resumoCompleto(k) {
+    if (!RC.n || !k) return null;
+    const n = parseInt(String(k).split('-')[1], 10);
+    if (isNaN(n)) return null;
+    try { return (await json(`resumos/${n % RC.fatias}.json`))[k] || null; } catch (e) { return null; }
+  }
+  function seloResumo(lidaEm, emRevisao) {
+    return `Resumo feito por IA a partir do texto oficial${lidaEm ? ' lido em ' + data(lidaEm) : ''}${emRevisao ? ' · em revisão' : ''}`;
+  }
+  function chaveDoLink(a) { try { return new URL(a.href, location.href).searchParams.get('id'); } catch (e) { return null; } }
+  const foraDaDica = a => !!a.closest('.cs, .cs-nav, .folha');
+
+  // dica flutuante (computador): abre com o cursor parado 0,3 s sobre o link ou com o foco do teclado
+  let dicaEl = null, dicaAlvo = null, dicaT = 0, ultimoToque = 0;
+  function mostrarDicaEm(a) {
+    const k = chaveDoLink(a);
+    if (!k) return;
+    resumos().then(async ds => {
+      const r = ds[k];
+      let corpo;
+      if (r) corpo = `<p class="dica__txt">${esc(r[0])}</p><p class="dica__selo">${esc(seloResumo(r[1], r[2]))}</p>`;
+      else {
+        const p = await proposicaoDaBase(k);
+        if (!p || !p.ementa) return;
+        corpo = `<p class="dica__selo dica__selo--alto">Ementa oficial</p><p class="dica__txt">${esc(p.ementa)}</p>`;
+      }
+      if (dicaAlvo !== a || !a.isConnected) return;   // o cursor ou o foco já saiu
+      if (!dicaEl) {
+        dicaEl = document.createElement('div');
+        dicaEl.id = 'dicaProp'; dicaEl.className = 'dica'; dicaEl.setAttribute('role', 'tooltip'); dicaEl.hidden = true;
+        document.body.appendChild(dicaEl);
+      }
+      dicaEl.innerHTML = `<p class="dica__rot">${esc(rotProp(k))}</p>${corpo}`;
+      dicaEl.hidden = false;
+      a.setAttribute('aria-describedby', 'dicaProp');
+      // abaixo do link; sem espaço embaixo, acima; nunca fora da tela
+      const rl = a.getBoundingClientRect(), larg = document.documentElement.clientWidth;
+      dicaEl.style.left = '0px'; dicaEl.style.top = '0px';
+      const w = dicaEl.offsetWidth, h = dicaEl.offsetHeight;
+      let y = rl.bottom + 8;
+      if (y + h > window.innerHeight - 8 && rl.top - h - 8 >= 8) y = rl.top - h - 8;
+      dicaEl.style.left = Math.round(Math.max(12, Math.min(rl.left, larg - w - 12))) + 'px';
+      dicaEl.style.top = Math.round(y) + 'px';
+    });
+  }
+  function esconderDica() {
+    clearTimeout(dicaT);
+    if (dicaAlvo) dicaAlvo.removeAttribute('aria-describedby');
+    dicaAlvo = null;
+    if (dicaEl) dicaEl.hidden = true;
+  }
+  function agendarDica(a) {
+    if (a === dicaAlvo) return;
+    esconderDica();
+    dicaAlvo = a;
+    dicaT = setTimeout(() => mostrarDicaEm(a), 300);
+  }
+  const linkDe = ev => (ev.target && ev.target.closest ? ev.target.closest(PROP) : null);
+  document.addEventListener('pointerover', ev => {
+    if (ev.pointerType !== 'mouse') return;
+    const a = linkDe(ev);
+    if (a && !foraDaDica(a)) agendarDica(a);
+  });
+  document.addEventListener('pointerout', ev => {
+    const a = linkDe(ev);
+    if (a && a === dicaAlvo && !(ev.relatedTarget && a.contains(ev.relatedTarget)) && document.activeElement !== a) esconderDica();
+  });
+  document.addEventListener('pointerdown', () => { ultimoToque = Date.now(); esconderDica(); }, true);
+  document.addEventListener('focusin', ev => {
+    const a = linkDe(ev);
+    if (a && !foraDaDica(a) && Date.now() - ultimoToque > 600) agendarDica(a);   // foco vindo de toque ou clique não abre a dica
+    else if (dicaAlvo && a !== dicaAlvo) esconderDica();
+  });
+  document.addEventListener('focusout', ev => { if (ev.target === dicaAlvo) esconderDica(); });
+  window.addEventListener('scroll', () => { if (dicaEl && !dicaEl.hidden) esconderDica(); }, { passive: true });
+
+  // botão "Resumo" (celular e tela de toque): ao lado do link que é título de item de lista; abre uma folha na base da tela
+  const TITULO = '.item__tit, .blk__tit, .blk__l1';
+  let marcarPendente = false;
+  function botoesResumo() {
+    marcarPendente = false;
+    const raiz = document.getElementById('conteudo');
+    if (!raiz || !RC.n) return;
+    const links = [...raiz.querySelectorAll(PROP)].filter(a => !a.dataset.resumo && a.closest(TITULO) && !a.closest('table') && /\d\/\d{4}/.test(a.textContent));
+    if (!links.length) return;
+    links.forEach(a => { a.dataset.resumo = '1'; });
+    resumos().then(ds => links.forEach(a => {
+      const k = chaveDoLink(a);
+      if (!k || !ds[k] || !a.isConnected) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'resumo-bt'; b.textContent = 'Resumo'; b.dataset.chave = k;
+      b.setAttribute('aria-label', 'Resumo de ' + rotProp(k));
+      b.setAttribute('aria-haspopup', 'dialog');
+      a.after(b);
+    }));
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(() => {
+      if (marcarPendente) return;
+      marcarPendente = true;
+      requestAnimationFrame(botoesResumo);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  document.addEventListener('DOMContentLoaded', botoesResumo);
+
+  let folhaEl = null, folhaDe = null;
+  function abrirFolha(b) {
+    const k = b.dataset.chave;
+    resumos().then(ds => {
+      const r = ds[k];
+      if (!r) return;
+      if (!folhaEl) {
+        folhaEl = document.createElement('div');
+        folhaEl.className = 'folha'; folhaEl.setAttribute('role', 'dialog'); folhaEl.setAttribute('aria-labelledby', 'folhaRot'); folhaEl.hidden = true;
+        document.body.appendChild(folhaEl);
+      }
+      folhaEl.innerHTML = `<div class="folha__corpo" tabindex="-1"><p class="folha__rot" id="folhaRot">${esc(rotProp(k))}</p><p class="folha__txt">${esc(r[0])}</p>`
+        + `<p class="dica__selo">${esc(seloResumo(r[1], r[2]))}</p><div class="folha__acoes"><a class="bt bt--pri" href="/proposicao?id=${encodeURIComponent(k)}">Abrir a ficha</a>`
+        + '<button class="bt" type="button" data-fechar>Fechar</button></div></div>';
+      folhaEl.hidden = false;
+      folhaDe = b;
+      b.setAttribute('aria-expanded', 'true');
+      folhaEl.querySelector('[data-fechar]').onclick = () => fecharFolha(true);
+      folhaEl.querySelector('.folha__corpo').focus({ preventScroll: true });
+    });
+  }
+  function fecharFolha(devolverFoco) {
+    if (!folhaEl || folhaEl.hidden) return;
+    folhaEl.hidden = true;
+    if (folhaDe) {
+      folhaDe.setAttribute('aria-expanded', 'false');
+      if (devolverFoco && folhaDe.isConnected) folhaDe.focus({ preventScroll: true });
+    }
+    folhaDe = null;
+  }
+  document.addEventListener('click', ev => {
+    const b = ev.target && ev.target.closest ? ev.target.closest('.resumo-bt') : null;
+    if (b) { ev.preventDefault(); if (folhaDe === b && !folhaEl.hidden) fecharFolha(true); else abrirFolha(b); return; }
+    if (folhaEl && !folhaEl.hidden && !folhaEl.contains(ev.target)) fecharFolha(false);   // toque fora fecha
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape') return;
+    if (folhaEl && !folhaEl.hidden) fecharFolha(true);
+    if (dicaAlvo) esconderDica();
+  });
+
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     lParl, lPart, lProp, lVot, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
-    carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora,
+    carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
   };
 })();
