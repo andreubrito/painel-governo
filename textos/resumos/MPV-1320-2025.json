@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1320-2025",
+ "rotulo": "MPV 1320/2025",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 37.998.000,00 para o Ministério do Desenvolvimento Agrário e Agricultura Familiar pagar assistência técnica e extensão rural na Região Norte, no enfrentamento da praga vassoura de bruxa da mandioca no Amapá e no Pará.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 37.998.000,00 em favor do Ministério do Desenvolvimento Agrário e Agricultura Familiar, na ação de Assistência Técnica e Extensão Rural na Região Norte. O crédito é destinado ao enfrentamento da praga vassoura de bruxa da mandioca junto aos povos indígenas, comunidades quilombolas e agricultores familiares dos estados do Amapá e do Pará.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2564536",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170630",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055044"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055044",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

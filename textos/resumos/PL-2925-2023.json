@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2925-2023",
+ "rotulo": "PL 2925/2023",
+ "dica": "Altera as leis da CVM e das sociedades anônimas: administradores de emissores respondem civilmente por prejuízos de investidores causados por infração dos emissores à legislação do mercado; prevê ação civil coletiva de investidores e arbitragem pública nessa ação.",
+ "ficha": "Administradores de emissores de valores mobiliários respondem civilmente pelos prejuízos sofridos por investidores em decorrência de ação ou omissão dos emissores em infração à legislação e à regulamentação do mercado de valores mobiliários, desde que comprovados culpa ou dolo. Podem propor a ação coletiva investidores com participação mínima definida ou valor de pelo menos R$ 50.000.000,00, atualizados pelo IPCA. Estatutos e instrumentos de emissão podem prever arbitragem para essa ação, e o procedimento é público; a CVM pode dispor sobre os casos de confidencialidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2367421",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2284015"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2284015",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

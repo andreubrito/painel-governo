@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-45-2024",
+ "rotulo": "PEC 45/2024",
+ "dica": "Muda a Constituição: só lei complementar de caráter nacional poderá excetuar parcelas indenizatórias do limite de remuneração, e 30% da arrecadação da União com contribuições sociais, taxas e receitas patrimoniais, entre outras, ficam desvinculados até 31 de dezembro de 2032.",
+ "ficha": "Altera artigos da Constituição e do ADCT. Só lei complementar de caráter nacional poderá excetuar parcelas indenizatórias dos limites de remuneração, e ficam vedadas deduções não previstas em lei na comprovação de renda para o benefício do inciso V do art. 203. Até 20% da complementação do Fundeb poderão ser repassados a ações de fomento a matrículas em tempo integral na educação básica pública. Até 2032, criação, alteração ou prorrogação de vinculação de receitas a despesas não poderá elevar a despesa primária acima da variação do limite de despesas primárias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2474283",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830980"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830980",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -2,7 +2,7 @@
  "chave": "MPV-1220-2024",
  "rotulo": "MPV 1220/2024",
  "dica": "Cria a Secretaria Extraordinária da Presidência da República para Apoio à Reconstrução do Rio Grande do Sul, que coordena e planeja as ações federais e articula os Governos federal, estadual e municipais. Ela se extingue dois meses após o fim da calamidade.",
- "ficha": "Cria a Secretaria Extraordinária para Apoio à Reconstrução do Rio Grande do Sul, que coordena e planeja ações da administração federal, articula Ministérios e os Governos federal, estadual e municipais, dialoga com a sociedade civil e promove estudos técnicos com universidades. Transforma quatro CCE-13 e seis CCE-5 em cargos, entre eles o de Ministro de Estado e o de Secretário-Executivo, sem aumento de despesa. A Secretaria se extingue dois meses após o encerramento da calamidade pública reconhecida pelo Decreto Legislativo nº 36.",
+ "ficha": "Cria a Secretaria Extraordinária para Apoio à Reconstrução do Rio Grande do Sul, que coordena e planeja ações da administração federal, articula Ministérios e os Governos federal, estadual e municipais, dialoga com a sociedade civil e promove estudos técnicos com universidades. Transforma quatro CCE-13 e seis CCE-5, o que cria dois cargos, Ministro de Estado e Secretário-Executivo da Secretaria, sem aumento de despesa. A Secretaria se extingue dois meses após o encerramento da calamidade pública reconhecida pelo Decreto Legislativo nº 36.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2434260",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/163671",
@@ -14,7 +14,7 @@
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

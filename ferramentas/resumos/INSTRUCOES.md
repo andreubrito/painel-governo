@@ -17,7 +17,7 @@ Comece pelo verbo ("Cria…", "Muda…", "Libera…", "Autoriza…"). Não repit
 
 ## O que não pode
 
-- **Nenhum número que não esteja na fonte.** Todo valor, data, percentual, prazo, quantidade e número de lei tem de aparecer na fonte. Pode escrever "R$ 11,012 bilhões" quando a fonte diz "R$ 11.012.000.000,00"; não pode somar, dividir, estimar nem arredondar: "R$ 685,92 milhões" para "R$ 685.921.344,00" é arredondamento e reprova. Quando a conversão não for exata, escreva o valor como está na fonte.
+- **Nenhum número que não esteja na fonte.** Todo valor, data, percentual, prazo, quantidade e número de lei tem de aparecer na fonte. Pode escrever "R$ 11,012 bilhões" quando a fonte diz "R$ 11.012.000.000,00"; não pode somar, dividir, estimar nem arredondar: "R$ 685,92 milhões" para "R$ 685.921.344,00" é arredondamento e reprova. Quando a conversão não for exata, escreva o valor como está na fonte. Quantidade por extenso também é número: "três leis", "quatro ministérios" ou "dois parágrafos" só valem se a fonte diz "três", "quatro" ou "dois"; não conte itens, cite-os ou escreva sem a quantidade ("altera leis", "em favor dos ministérios").
 - **Nenhum nome que não esteja na fonte**: órgão, programa, lei, pessoa, lugar.
 - Situação, prazo, relator, votação, regime de urgência: não entram. Vêm dos dados do painel, não do resumo.
 - Sem juízo de valor: nada de "importante", "histórico", "polêmico", "fundamental", "essencial", "positivo", "benéfico", "polêmica".

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1250-2024",
+ "rotulo": "MPV 1250/2024",
+ "dica": "Estende o Apoio Financeiro às famílias desalojadas ou desabrigadas aos Municípios do Rio Grande do Sul com calamidade pública ou emergência reconhecida pelo Poder Executivo federal que não estavam na Medida Provisória nº 1.219 nem na Medida Provisória nº 1.228.",
+ "ficha": "O Apoio Financeiro previsto na Medida Provisória nº 1.228, de 6 de junho de 2024, passa a abranger os Municípios do Rio Grande do Sul com estado de calamidade pública ou situação de emergência reconhecida pelo Poder Executivo federal até a publicação desta medida, não abrangidos pela Medida Provisória nº 1.219 nem pela Medida Provisória nº 1.228.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2451194",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164893",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2460961"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2460961",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

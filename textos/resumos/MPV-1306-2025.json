@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1306-2025",
+ "rotulo": "MPV 1306/2025",
+ "dica": "Abre crédito extraordinário de R$ 3.312.824.545,00 em favor do Ministério da Previdência Social, para o Instituto Nacional do Seguro Social ressarcir beneficiários do Regime Geral de Previdência Social por descontos indevidos.",
+ "ficha": "Acrescenta R$ 3.312.824.545,00 ao orçamento do Instituto Nacional do Seguro Social, como despesa urgente, na ação Ressarcimento aos Beneficiários do Regime Geral de Previdência Social por Descontos Indevidos. O valor é aberto em favor do Ministério da Previdência Social e entra no Orçamento da Seguridade Social.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2537826",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169657",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2961607"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2961607",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

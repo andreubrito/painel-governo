@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1382-2026",
+ "rotulo": "MPV 1382/2026",
+ "dica": "Autoriza a União a aumentar em até R$ 2 bilhões sua participação no Fundo Garantidor para Investimentos e em até R$ 750 milhões no Fundo Garantidor de Operações, e muda regras do Desenrola Adimplentes, do Novo Desenrola Brasil e do Minha Casa, Minha Vida.",
+ "ficha": "Autoriza a União, observada a disponibilidade orçamentária e financeira, a elevar sua participação em até R$ 2 bilhões no Fundo Garantidor para Investimentos, para cobrir operações do Peac-FGI, e em até R$ 750 milhões no Fundo Garantidor de Operações. Permite combinar recursos das instituições financeiras habilitadas com os da União no Desenrola Adimplentes e amplia para 31 de agosto de 2027 o prazo das ações de educação financeira do Novo Desenrola Brasil. Muda ainda regras do Minha Casa, Minha Vida, entre elas a adoção, pelo Ministério das Cidades, dos procedimentos para inscrever na Dívida Ativa da União as instituições ou agentes inadimplentes que não atenderem à notificação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2641811",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175332",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3167965"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3167965",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

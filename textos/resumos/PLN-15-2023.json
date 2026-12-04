@@ -2,7 +2,7 @@
  "chave": "PLN-15-2023",
  "rotulo": "PLN 15/2023",
  "dica": "Abre crédito especial de R$ 89.300.000,00 no Orçamento Fiscal da União, em favor de Encargos Financeiros da União, para contribuições a organismos internacionais, com recursos da anulação de dotação orçamentária.",
- "ficha": "Abre crédito especial de R$ 89.300.000,00 no Orçamento Fiscal da União, em favor de Encargos Financeiros da União, para cinco contribuições a organismos internacionais, a saber, Fundo Africano de Desenvolvimento, R$ 51.000.000, Instituto Social do Mercosul, R$ 16.300.000, Tribunal Permanente de Revisão do Mercosul, R$ 9.200.000, Protocolo para Eliminar o Comércio Ilícito de Produtos do Tabaco, R$ 7.700.000, e Fundo Índia-Brasil-África do Sul, R$ 5.100.000.",
+ "ficha": "Abre crédito especial de R$ 89.300.000,00 no Orçamento Fiscal da União, em favor de Encargos Financeiros da União, para contribuições a organismos internacionais, a saber, Fundo Africano de Desenvolvimento, R$ 51.000.000, Instituto Social do Mercosul, R$ 16.300.000, Tribunal Permanente de Revisão do Mercosul, R$ 9.200.000, Protocolo para Eliminar o Comércio Ilícito de Produtos do Tabaco, R$ 7.700.000, e Fundo Índia-Brasil-África do Sul, R$ 5.100.000.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2373807",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/158736",
@@ -14,7 +14,7 @@
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

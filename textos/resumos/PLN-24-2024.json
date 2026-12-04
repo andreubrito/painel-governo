@@ -1,8 +1,8 @@
 {
  "chave": "PLN-24-2024",
  "rotulo": "PLN 24/2024",
- "dica": "Abre crédito suplementar de R$ 37.000.000,00 no Orçamento da Seguridade Social para o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome custear ações de qualificação profissional do Programa Acredita no Primeiro Passo.",
- "ficha": "Abre crédito suplementar de R$ 37.000.000,00 no Orçamento da Seguridade Social da União, em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, para o Programa Acredita no Primeiro Passo. O crédito cobre ações de qualificação profissional, ofertadas por meio de parcerias com repasse de recursos do Ministério. Os recursos vêm da anulação de dotação orçamentária.",
+ "dica": "Abre crédito suplementar de R$ 37.000.000,00 ao Orçamento da Seguridade Social da União, em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, para reforçar dotações da lei orçamentária vigente. Os recursos vêm da anulação de dotação.",
+ "ficha": "Abre ao Orçamento da Seguridade Social da União crédito suplementar de R$ 37.000.000,00, em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, para atender à programação constante do Anexo I. Os recursos necessários vêm da anulação de dotação orçamentária, indicada no Anexo II. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2452873",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165017",
@@ -14,7 +14,7 @@
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

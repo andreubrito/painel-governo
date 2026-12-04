@@ -33,6 +33,12 @@ LIVRES = {
     "proposta", "emenda", "decreto", "orçamento", "deputados", "senadores", "tesouro", "previdência",
 }
 SIGLAS_LIVRES = {"MP", "MPS", "MPV", "PL", "PLP", "PEC", "PLN", "PDL", "PLV", "CF", "RS", "R"}
+# Quantidade por extenso também é número: "três leis" só vale se a fonte diz "três" (contar itens não vale).
+EXTENSO = re.compile(
+    r"(?<![\wÀ-ÿ])(dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|"
+    r"dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|"
+    r"cento|duzentos|duzentas|trezentos|trezentas|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|"
+    r"novecentos|dobro|triplo|metade)(?![\wÀ-ÿ])", re.I)
 
 
 def sem_acento(s):
@@ -100,6 +106,9 @@ def conferir_texto(campo, texto, fonte, digitos, valores):
             erros.append(f"{campo}: número '{m.group()}' não está na fonte")
     fonte = re.sub(r"-\s*\n\s*", "-", fonte)  # palavra com hífen quebrada no fim da linha do PDF
     fonte_sa = sem_acento(fonte)
+    for m in EXTENSO.finditer(texto):
+        if not re.search(r"(?<![a-z])" + sem_acento(m.group()) + r"(?![a-z])", fonte_sa):
+            erros.append(f"{campo}: quantidade '{m.group()}' não está na fonte (não conte itens)")
     fonte_siglas = set(re.findall(r"\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}\b", fonte))
     for f in frases(texto):
         palavras = re.findall(r"\b[\wÀ-ÿ][\wÀ-ÿ-]*\b", f)

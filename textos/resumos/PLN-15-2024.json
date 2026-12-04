@@ -1,8 +1,8 @@
 {
  "chave": "PLN-15-2024",
  "rotulo": "PLN 15/2024",
- "dica": "Abre crédito suplementar de R$ 227.000.000,00 para o Ministério do Desenvolvimento Agrário e Agricultura Familiar, no INCRA, para obter terras para assentamentos da reforma agrária e atender o Pronera. Os recursos vêm da anulação de dotações.",
- "ficha": "Abre crédito suplementar de R$ 227.000.000,00 no Orçamento Fiscal da União, em favor do Ministério do Desenvolvimento Agrário e Agricultura Familiar, no Instituto Nacional de Colonização e Reforma Agrária. O crédito cobre despesas com a obtenção de terras para assentamentos da reforma agrária, por compra direta ou desapropriação, e com o Programa Nacional de Educação na Reforma Agrária. Os recursos vêm da anulação de dotações do Fundo Nacional de Saúde.",
+ "dica": "Abre crédito suplementar de R$ 227.000.000,00 ao Orçamento Fiscal da União, em favor do Ministério do Desenvolvimento Agrário e Agricultura Familiar, para reforçar dotações da lei orçamentária vigente. Os recursos vêm da anulação de dotações.",
+ "ficha": "Abre ao Orçamento Fiscal da União crédito suplementar de R$ 227.000.000,00, em favor do Ministério do Desenvolvimento Agrário e Agricultura Familiar, para reforçar dotações da lei orçamentária vigente. O valor atende às programações constantes do Anexo I. Os recursos necessários vêm da anulação de dotações orçamentárias, indicada no Anexo II. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2440810",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/164131",
@@ -14,7 +14,7 @@
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

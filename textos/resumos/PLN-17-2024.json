@@ -1,8 +1,8 @@
 {
  "chave": "PLN-17-2024",
  "rotulo": "PLN 17/2024",
- "dica": "Abre crédito suplementar de R$ 32.998.452,00 para reforçar dotações do Tribunal de Contas da União e das Justiças Federal e Eleitoral, incluindo R$ 150.000,00 para ajuda de custo para moradia ou auxílio-moradia no Tribunal. Os recursos vêm da anulação de outras dotações.",
- "ficha": "Abre crédito suplementar de R$ 32.998.452,00 no Orçamento Fiscal da União, em favor do Tribunal de Contas da União e das Justiças Federal e Eleitoral. O Tribunal recebe R$ 150.000 na ação de ajuda de custo para moradia ou auxílio-moradia a agentes públicos. O reforço da Justiça Federal inclui a adesão à ata de registro de preços para solução de backup, e o da Justiça Eleitoral, o reajuste de contrato de reforma no Tribunal Regional Eleitoral da Bahia e a manutenção de equipamentos de informática no de Mato Grosso. Os recursos vêm da anulação de outras dotações.",
+ "dica": "Abre crédito suplementar de R$ 32.998.452,00 ao Orçamento Fiscal da União, em favor do Tribunal de Contas da União e das Justiças Federal e Eleitoral, para reforçar dotações da lei orçamentária vigente. Os recursos vêm da anulação de dotações.",
+ "ficha": "Abre ao Orçamento Fiscal da União crédito suplementar de R$ 32.998.452,00, em favor do Tribunal de Contas da União e das Justiças Federal e Eleitoral, para reforçar dotações da lei orçamentária vigente. O valor atende às programações constantes do Anexo I. Os recursos necessários vêm da anulação de dotações orçamentárias, indicada no Anexo II. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2449376",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/164345",
@@ -14,7 +14,7 @@
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1297-2025",
+ "rotulo": "MPV 1297/2025",
+ "dica": "Abre crédito extraordinário de R$ 27.441.492,00 em favor do Supremo Tribunal Federal, para reforçar a segurança institucional do tribunal.",
+ "ficha": "Acrescenta R$ 27.441.492,00 ao orçamento do tribunal, como despesa urgente, na ação Apreciação e Julgamento de Causas no Supremo Tribunal Federal, em Brasília. O crédito é aberto em favor do Supremo Tribunal Federal, para o reforço da segurança institucional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2498336",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168136",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2888192"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2888192",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

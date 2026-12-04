@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-293-2004",
+ "rotulo": "PEC 293/2004",
+ "dica": "Muda a Constituição no sistema tributário: inclui entre as matérias de lei complementar estabelecer limites e mecanismos de controle da carga tributária, veda imposto sobre a importação de certas obras de arte e prevê programa de renda mínima da União.",
+ "ficha": "Inclui entre as matérias de lei complementar estabelecer limites e mecanismos de aferição e controle da carga tributária nacional. Veda impostos sobre a importação de obras de arte de artistas brasileiros, ainda que produzidas no exterior, e de artistas estrangeiros que versem sobre temas brasileiros. Das parcelas de receita dos Municípios mencionadas no inciso IV do art. 158, três quartos são creditados conforme lei complementar e um quarto conforme lei estadual. A União instituirá programa de renda mínima, que pode ser realizado por convênio com Estados, Distrito Federal e Municípios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/259094",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1668324"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1668324",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
