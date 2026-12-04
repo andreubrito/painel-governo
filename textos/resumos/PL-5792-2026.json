@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5792-2026",
+ "rotulo": "PL 5792/2026",
+ "dica": "Muda a Lei das Eleições para incentivar candidaturas de pessoas com deficiência: exclui do limite de gastos as despesas com suporte, tecnologias assistivas e atendente pessoal e prevê acessibilidade na propaganda e nos debates.",
+ "ficha": "Partidos e federações incentivarão essas candidaturas, e a condição de pessoa com deficiência será informada no registro de candidatura. As despesas excluídas do limite de gastos são contabilizadas na prestação de contas. Emissoras de debate adotam providências para garantir igualdade de condições, e partidos asseguram recursos de acessibilidade no horário eleitoral gratuito. O Tribunal Superior Eleitoral promove propaganda institucional para incentivar a participação de pessoas com deficiência na política.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176241",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/07148b3d-5d0e-4579-9ef3-4d8e3920f6de"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/07148b3d-5d0e-4579-9ef3-4d8e3920f6de",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

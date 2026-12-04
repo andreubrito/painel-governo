@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5821-2026",
+ "rotulo": "PL 5821/2026",
+ "dica": "Regula a atividade de criador comercial de animais da fauna silvestre nativa e exótica: exige registro prévio no órgão ambiental, identificação individual dos animais e rastreabilidade, com registro simplificado para o pequeno criador.",
+ "ficha": "O criador amador cadastrado pode migrar para a categoria comercial por procedimento simplificado. A venda exige documentação fiscal e comprovantes de origem e de sanidade, e fica vedada a comercialização de espécimes de origem ilegal, não identificados ou provenientes de criador amador. A atividade poderá ter regime simplificado de tributação, se compatível com a Lei Complementar nº 123. O descumprimento pode levar à suspensão ou ao cancelamento do registro.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176322",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/42b2a513-5bad-4689-83db-981a9f97ed53"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/42b2a513-5bad-4689-83db-981a9f97ed53",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

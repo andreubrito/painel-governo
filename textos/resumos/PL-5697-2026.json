@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5697-2026",
+ "rotulo": "PL 5697/2026",
+ "dica": "Cria regras de transparência e acompanhamento do patrimônio de candidatos a cargos eletivos e de agentes públicos, com declarações de bens, demonstrativo público e análise de variações patrimoniais sem explicação aparente.",
+ "ficha": "Candidatos e agentes públicos sujeitos à declaração patrimonial informam bens, dívidas e rendimentos, com atualização anual e declaração de encerramento ao fim do mandato, cargo ou função. Órgãos competentes divulgam, em meio eletrônico, demonstrativo com patrimônio total, obrigações e variação patrimonial, sem dados bancários individualizados. A análise de risco que aponta inconsistências não presume culpa.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176147",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a84e662a-65a1-4386-91fe-46d0f48c4577"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a84e662a-65a1-4386-91fe-46d0f48c4577",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

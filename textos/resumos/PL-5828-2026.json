@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5828-2026",
+ "rotulo": "PL 5828/2026",
+ "dica": "Dispensa, para a garantia provisória de emprego, o afastamento por mais de 15 dias e o benefício por incapacidade temporária acidentário quando for reconhecido o nexo causal ou concausal entre a doença ocupacional e o trabalho.",
+ "ficha": "Acrescenta o art. 118-A à Lei nº 8.213. A garantia provisória de emprego do art. 118 passa a valer sem exigir afastamento por mais de 15 dias nem benefício, desde que seja reconhecido, ainda que após o fim do contrato, o nexo causal ou concausal entre a doença ocupacional e as atividades exercidas no emprego.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176336",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5a4c49fa-d1d5-4295-8d58-a10f2a16042b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5a4c49fa-d1d5-4295-8d58-a10f2a16042b",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

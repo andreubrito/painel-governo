@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5780-2026",
+ "rotulo": "PL 5780/2026",
+ "dica": "Aumenta a pena do crime de invasão de dispositivo informático, de um terço até a metade, quando for praticado contra pessoa com deficiência.",
+ "ficha": "Acrescenta o § 6º ao art. 154-A do Código Penal. A pessoa com deficiência é a definida no art. 2º do Estatuto da Pessoa com Deficiência. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176223",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/548d6835-bdde-4c1c-b8ce-6161bbbe3f10"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/548d6835-bdde-4c1c-b8ce-6161bbbe3f10",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

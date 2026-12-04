@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5789-2026",
+ "rotulo": "PL 5789/2026",
+ "dica": "Muda a lei do sistema de garantia de direitos da criança e do adolescente vítima ou testemunha de violência: distingue escuta especializada, oitiva humanizada policial e depoimento especial e define quando cada uma ocorre.",
+ "ficha": "A escuta especializada é de natureza protetiva, feita pela rede de atendimento sem finalidade de produzir prova, e não pode ser requisitada pelo Judiciário ou pelo Ministério Público no lugar do depoimento especial. A oitiva humanizada policial é excepcional, no curso da investigação, e cabe em flagrante delito, autoria desconhecida ou insuficiência de descrição do fato. Na revelação espontânea, a criança só é chamada a confirmar os fatos, para fins de prova, em depoimento especial perante a autoridade judicial.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176233",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4eb5bc6f-ebc1-4801-bf1e-b3167192d8ee"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4eb5bc6f-ebc1-4801-bf1e-b3167192d8ee",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

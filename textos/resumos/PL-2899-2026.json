@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2899-2026",
+ "rotulo": "PL 2899/2026",
+ "dica": "Declara o Município de Condado, em Pernambuco, Capital Nacional do Folguedo Cavalo-Marinho.",
+ "ficha": "Dá ao Município de Condado, no Estado de Pernambuco, o título de Capital Nacional do Folguedo Cavalo-Marinho. A lei entra em vigor na data da sua publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174463",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e052c47d-61a9-4bc2-b38c-fac2ea7893be"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e052c47d-61a9-4bc2-b38c-fac2ea7893be",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

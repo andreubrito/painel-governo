@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2336-2023",
+ "rotulo": "PL 2336/2023",
+ "dica": "Regulamenta a profissão de condutor de ambulância: exige idade acima de 21 anos, ensino médio, CNH categoria D ou E e curso de treinamento previsto no Código de Trânsito Brasileiro.",
+ "ficha": "Cada ambulância deverá ter no mínimo duas pessoas: o condutor e um membro da equipe de saúde. O registro no Caged será obrigatório, pela CBO 7823-20, e a categoria passa a pertencer à área da saúde. As exigências de ensino médio e de curso de treinamento só passam a valer 60 meses após a publicação da lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2359820",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166097",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267897"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267897",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

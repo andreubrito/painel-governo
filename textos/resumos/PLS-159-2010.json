@@ -1,0 +1,18 @@
+{
+ "chave": "PLS-159-2010",
+ "rotulo": "PLS 159/2010",
+ "dica": "Muda a lei que regula a venda de alimentos para lactentes e crianças de primeira infância e de produtos de puericultura para proibir a venda e a oferta de mamadeiras, bicos e chupetas com bisfenol-A.",
+ "ficha": "Altera a Lei nº 11.265, que regulamenta a comercialização de alimentos para lactentes e crianças de primeira infância e de produtos de puericultura correlatos. Passa a proibir a comercialização e a oferta de mamadeiras, bicos e chupetas que contenham bisfenol-A em sua composição.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/97119"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

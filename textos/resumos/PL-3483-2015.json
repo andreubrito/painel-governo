@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3483-2015",
+ "rotulo": "PL 3483/2015",
+ "dica": "Exige autorização prévia do órgão sanitário federal para produzir, importar e vender implantes cirúrgicos, define requisitos dos materiais e obriga profissionais e serviços de saúde a notificar falhas.",
+ "ficha": "Os materiais dos implantes cirúrgicos devem ser biocompatíveis, biofuncionais, bioinertes, atóxicos e mecanicamente adequados; fica vedado usar materiais de elevada toxicidade ou alergênicos. Produção, importação e comercialização dependem de autorização prévia do órgão sanitário federal. Profissionais e serviços de saúde, públicos ou privados, devem notificar as autoridades sanitárias sobre todas as falhas detectadas. Descumprir a lei é infração sanitária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2026111",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1406836"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1406836",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

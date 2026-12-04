@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5981-2026",
+ "rotulo": "PL 5981/2026",
+ "dica": "Permite ao juiz, em caráter excepcional e a pedido do filho maior e capaz, excluir o genitor do registro civil quando provado que manter a filiação revitimiza o filho por graves violações de seus direitos praticadas por esse genitor.",
+ "ficha": "Muda o Código Civil e a Lei de Registros Públicos. A exclusão exige prova inequívoca e vale para o registro do requerente e suas certidões, sem alterar os registros de seus descendentes; os direitos pessoais, patrimoniais e sucessórios continuam preservados. A decisão é averbada no assento de nascimento, e a informação de origem fica sob sigilo, com acesso só por autorização judicial. A lei entra em vigor noventa dias após a publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176609",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e1e48944-83e1-4e69-9140-c863a6f71a02"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e1e48944-83e1-4e69-9140-c863a6f71a02",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-493-2024",
+ "rotulo": "PL 493/2024",
+ "dica": "Revoga o benefício fiscal dos arts. 7º a 10 da Lei nº 12.546 e a Lei nº 14.784, e desonera parcialmente a contribuição previdenciária sobre a folha de pagamento de empresas de atividades listadas, com alíquotas que sobem de 2024 a 2027.",
+ "ficha": "Revoga o benefício fiscal dos arts. 7º a 10 da Lei nº 12.546, a Lei nº 14.784 e o § 21 do art. 8º da Lei nº 10.865. Empresas das atividades dos Anexos I e II podem aplicar alíquota reduzida da contribuição sobre a folha, que sobe de 2024 a 2027: de 10% a 17,5% no Anexo I e de 15% a 18,75% no Anexo II, sobre o salário de contribuição até 1 salário mínimo. A empresa firma termo de manter número de empregados igual ou superior ao de 1º de janeiro de cada ano.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2418928",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390502"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390502",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

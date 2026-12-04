@@ -53,7 +53,7 @@ def ler_resumos(cfg):
     if not os.path.isdir(pasta):
         return itens
     for a in sorted(os.listdir(pasta)):
-        if not a.endswith(".json"):
+        if not re.fullmatch(r"[A-Z]+-\d+-\d{4}\.json", a):   # sem-resumo.json e LEIA-ME.md ficam de fora
             continue
         r = json.loads(ler(os.path.join(pasta, a)))
         c = r.get("conferencia") or {}

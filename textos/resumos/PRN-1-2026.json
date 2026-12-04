@@ -1,0 +1,19 @@
+{
+ "chave": "PRN-1-2026",
+ "rotulo": "PRN 1/2026",
+ "dica": "Torna contínuo o funcionamento da Comissão Permanente Mista de Combate à Violência contra a Mulher e padroniza as regras de organização dela e das comissões mistas sobre Mudanças Climáticas e sobre Migrações Internacionais e Refugiados.",
+ "ficha": "A comissão de combate à violência contra a mulher passa a ter 22 membros, 11 deputados e 11 senadores, com igual número de suplentes. Nas comissões, a Mesa do Congresso Nacional fixa as representações partidárias no início da primeira e da terceira sessões legislativas. A Presidência e a Vice-Presidência se alternam entre Senado e Câmara, com mandato bianual na comissão da violência contra a mulher e anual nas de mudanças climáticas e de migrações.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176681",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/579b84fa-1506-4231-bd88-bdf7c1ba8a76"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/579b84fa-1506-4231-bd88-bdf7c1ba8a76",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

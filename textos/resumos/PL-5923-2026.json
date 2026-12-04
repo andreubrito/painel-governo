@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5923-2026",
+ "rotulo": "PL 5923/2026",
+ "dica": "Faz as regras do Código de Defesa do Consumidor prevalecerem sobre o Código Brasileiro de Aeronáutica na responsabilidade civil das companhias aéreas por falhas no transporte de passageiros, ressalvados os tratados internacionais aplicáveis.",
+ "ficha": "Acrescenta artigos ao Código de Defesa do Consumidor e ao Código Brasileiro de Aeronáutica. Em caso de conflito sobre a responsabilidade das empresas de transporte aéreo, valem as regras do consumidor, com reparação dos danos patrimoniais e extrapatrimoniais. A responsabilidade do fornecedor independe de culpa, e caso fortuito ou força maior não a afasta, por si só, nas falhas de informação, assistência, reacomodação e reembolso. Ficam vedadas limitações à reparação em desconformidade com a lei.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176521",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/701dc6fc-d76a-4153-8fc6-45c4b1c4922e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/701dc6fc-d76a-4153-8fc6-45c4b1c4922e",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

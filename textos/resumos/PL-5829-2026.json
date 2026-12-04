@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5829-2026",
+ "rotulo": "PL 5829/2026",
+ "dica": "Obriga a unidade pública que dispensa medicamentos, quando faltar remédio de uso contínuo prescrito ao usuário do SUS, a informar o paciente, orientar onde obtê-lo em outra unidade, encaminhá-lo a profissional de saúde e registrar a falta.",
+ "ficha": "Acrescenta o art. 6º-B à Lei nº 8.080. A informação inclui a previsão de regularização do fornecimento. O encaminhamento segue os fluxos existentes no SUS, com prioridade pela condição clínica, quando a falta puder comprometer a continuidade segura do tratamento. A falta do medicamento não autoriza substituição automática nem mudança de tratamento sem avaliação de profissional habilitado.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176337",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e2b4bd4b-c9c7-4026-ac94-fb03f786e161"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e2b4bd4b-c9c7-4026-ac94-fb03f786e161",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

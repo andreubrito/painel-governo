@@ -1,0 +1,18 @@
+{
+ "chave": "PLS-135-2010",
+ "rotulo": "PLS 135/2010",
+ "dica": "Fixa o piso nacional de salário dos vigilantes, alterando a Lei nº 7.102.",
+ "ficha": "Altera a Lei nº 7.102 para fixar o piso nacional de salário dos vigilantes. Tem como apelido oficial Estatuto da segurança privada.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/96852"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

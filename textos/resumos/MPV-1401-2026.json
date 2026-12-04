@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1401-2026",
+ "rotulo": "MPV 1401/2026",
+ "dica": "Muda a lei de contratação temporária para permitir a prorrogação de contratos por tempo determinado destinados ao combate a emergências ambientais, pelo prazo necessário à superação da situação, desde que não exceda dois anos.",
+ "ficha": "Muda a Lei nº 8.745, de 9 de dezembro de 1993, para permitir a prorrogação de contratos por tempo determinado destinados ao combate a emergências ambientais, até o limite de dois anos. Vale também para esses contratos já vigentes na data de entrada em vigor da medida, contando o período já transcorrido. As prorrogações dependem de disponibilidade orçamentária e financeira.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2660822",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176648",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207520"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207520",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

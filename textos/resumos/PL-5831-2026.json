@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5831-2026",
+ "rotulo": "PL 5831/2026",
+ "dica": "Institui o Programa Nacional de Acolhimento Especializado da Pessoa com Deficiência em Situação de Dependência, que disciplina o acesso a vaga em residência inclusiva ou em serviço equivalente do SUAS, com pedido analisado pelo órgão gestor local da assistência social.",
+ "ficha": "O pedido pode ser concedido se houver, cumulativamente, dependência significativa e contínua de terceiro, esgotamento ou insuficiência da capacidade protetiva familiar, ausência ou insuficiência de rede de apoio e insuficiência dos serviços disponíveis. Sem vaga, a pessoa é encaminhada a instituição privada adequada, com custeio público subsidiário e transitório até a vaga. Fica vedado o encaminhamento a unidade asilar. Em risco iminente, o acolhimento pode ser emergencial.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176339",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b00691b0-f2bf-4988-9b0f-aadaceaed7a1"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b00691b0-f2bf-4988-9b0f-aadaceaed7a1",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5755-2026",
+ "rotulo": "PL 5755/2026",
+ "dica": "Cria incentivo fiscal para empresa que adotar medida de apoio a empregado cuidador familiar de pessoa com 80 anos ou mais, como licença remunerada, jornada flexível, banco de horas ou redução da jornada.",
+ "ficha": "A empresa tributada com base no lucro real que comprovar a medida pode deduzir do IRPJ e da CSLL os custos diretos com remuneração, horas não trabalhadas e encargos, até 4% do imposto devido. Cria o Certificado Empresa Cuidadora. É cuidador familiar o empregado cônjuge, companheiro, filho, enteado ou parente até o segundo grau do idoso. O incentivo depende de estimativa de impacto orçamentário e de previsão da renúncia de receita.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176197",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/61fe55d6-ae62-4515-b06f-d4190f5af2a0"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/61fe55d6-ae62-4515-b06f-d4190f5af2a0",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

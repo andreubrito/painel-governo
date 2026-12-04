@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5948-2026",
+ "rotulo": "PL 5948/2026",
+ "dica": "Confere ao Município de Itapiranga, no Estado de Santa Catarina, o título de Berço Nacional da Oktoberfest.",
+ "ficha": "Confere ao Município de Itapiranga, no Estado de Santa Catarina, o título de Berço Nacional da Oktoberfest. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176536",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a47feaba-500a-4011-af0e-3f9f16968aad"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a47feaba-500a-4011-af0e-3f9f16968aad",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

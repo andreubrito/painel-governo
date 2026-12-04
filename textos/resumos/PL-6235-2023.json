@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6235-2023",
+ "rotulo": "PL 6235/2023",
+ "dica": "Institui a Letra de Crédito do Desenvolvimento (LCD), título de crédito emitido por bancos de desenvolvimento, com emissão limitada a R$ 10 bilhões por ano por instituição financeira, e define a tributação dos rendimentos pelo Imposto sobre a Renda na fonte.",
+ "ficha": "A LCD é título de crédito nominativo, transferível e de livre negociação, emitido sob a forma escritural, com vencimento não inferior a 12 meses. Seus rendimentos pagam Imposto sobre a Renda exclusivamente na fonte: 0% para pessoa física residente no País e 15% para pessoa jurídica. A emissora divulga relatório anual de efetividade. Altera as Leis nºs 13.483, de 21 de setembro de 2017, e 11.076, de 30 de dezembro de 2004.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2416733",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164069",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cb4bb8e-ba4a-4152-ad50-055f764a79ab"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cb4bb8e-ba4a-4152-ad50-055f764a79ab",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

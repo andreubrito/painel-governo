@@ -1,0 +1,20 @@
+{
+ "chave": "PL-429-2024",
+ "rotulo": "PL 429/2024",
+ "dica": "Estabelece as custas na Justiça Federal de primeiro e segundo graus, cria o Fundo Especial da Justiça Federal (Fejufe) e revoga a Lei nº 9.289, de 4 de julho de 1996.",
+ "ficha": "As custas são pagas por Guia de Recolhimento da União, calculadas por percentuais e valores de anexos e corrigidas a cada 2 anos pelo IPCA. São isentos, entre outros, a União, os Estados, os Municípios, o Ministério Público, a Defensoria Pública e quem provar insuficiência de recursos. O Fejufe, subordinado ao Conselho da Justiça Federal, financia a modernização e o aparelhamento da Justiça Federal de 1º e 2º graus.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/582036",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162188",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/70cde4cf-b361-4879-8ecc-080feaf7e965"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/70cde4cf-b361-4879-8ecc-080feaf7e965",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

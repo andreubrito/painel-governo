@@ -1,0 +1,19 @@
+{
+ "chave": "PLS-68-2017",
+ "rotulo": "PLS 68/2017",
+ "dica": "Institui a Lei Geral do Esporte, que trata do Sistema Nacional do Esporte, da ordem econômica esportiva, da integridade esportiva e do plano nacional para a cultura de paz no esporte.",
+ "ficha": "Define esporte como toda forma de atividade predominantemente física, informal ou organizada, com fins recreativos, de promoção da saúde ou de alto rendimento. Reconhece o direito de todos à prática esportiva e divide a prática em três níveis: formação, excelência e vivência esportiva. Cria o Sistema Nacional do Esporte, integrado pelos entes federativos, seus conselhos e fundos de esporte e pelas organizações da área.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/128465",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/43114a87-6ae6-4ccb-8644-8d8261222f4a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/43114a87-6ae6-4ccb-8644-8d8261222f4a",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

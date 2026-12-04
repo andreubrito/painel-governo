@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2246-2022",
+ "rotulo": "PL 2246/2022",
+ "dica": "Obriga os sistemas de ensino a criar, na educação básica e superior, regime escolar especial para estudantes impedidos de frequentar aulas por motivo de saúde, mães lactantes e pais e mães de filhos de até 3 anos.",
+ "ficha": "Acrescenta o art. 81-A à Lei de Diretrizes e Bases da Educação Nacional. O regime inclui a possibilidade de classes hospitalares e de atendimento em casa, enquanto durar o tratamento, a lactância ou a necessidade de atenção à criança, com avaliação escolar e adaptações pedagógicas. O acesso depende de comprovação da situação e de que o regime é necessário para manter as atividades escolares, nos termos do regulamento.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154437",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bf8b2840-8c32-4cc1-8a0b-1c01e5c8d02a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bf8b2840-8c32-4cc1-8a0b-1c01e5c8d02a",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

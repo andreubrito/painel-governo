@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2083-2026",
+ "rotulo": "PL 2083/2026",
+ "dica": "Institui o Agosto Violeta, mês de conscientização sobre altas habilidades ou superdotação, cria o Dia Nacional das Pessoas com Altas Habilidades ou Superdotação, em 10 de agosto, e a Semana Nacional que inclui essa data.",
+ "ficha": "As celebrações têm como objetivos conscientizar a sociedade, estimular políticas públicas de identificação precoce e de atendimento educacional especializado, disseminar evidências científicas e capacitar profissionais da educação. Poderão ser promovidas campanhas, palestras, seminários, formação continuada de educadores, parcerias entre órgãos públicos, instituições e iniciativa privada, e iluminação de prédios públicos e monumentos em violeta durante agosto.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173810",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b362ea3b-9db5-4947-a916-dae757c99533"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b362ea3b-9db5-4947-a916-dae757c99533",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

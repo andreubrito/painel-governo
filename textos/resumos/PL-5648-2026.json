@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5648-2026",
+ "rotulo": "PL 5648/2026",
+ "dica": "Exige que candidato e cônjuge ou companheiro, se houver, apresentem no registro de candidatura autorização para a Justiça Eleitoral receber seus dados bancários e o histórico de chamadas e mensagens.",
+ "ficha": "Os dados financeiros compartilhados cobrem os cinco anos anteriores. Os registros de chamadas e mensagens vêm das operadoras telefônicas, pelos cinco anos anteriores, e dos provedores de aplicações de internet, pelos seis meses anteriores. Autorizações adicionais, por prazo equivalente ao mandato, são desconsideradas se o candidato não for eleito. A Justiça Eleitoral divulga os documentos em seu sítio eletrônico.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176045",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b577403b-ae50-4ac5-8988-5537167de35b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b577403b-ae50-4ac5-8988-5537167de35b",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6070-2025",
+ "rotulo": "PL 6070/2025",
+ "dica": "Muda o plano de carreira dos servidores do Senado Federal: institui a Gratificação de Desempenho e Alinhamento Estratégico e uma licença compensatória para ocupantes de cargos em comissão e funções comissionadas, entre outros pontos.",
+ "ficha": "Altera a Lei nº 12.300. A gratificação de desempenho será de no mínimo 40% e no máximo 100% do vencimento básico, conforme critérios fixados por ato do Presidente do Senado Federal; até esse ato, será de 40%. A licença compensatória será de 1 dia para cada 10 dias de exercício, no mínimo, e de 1 dia para cada 3, no máximo, e os dias não gozados poderão ser indenizados. A carreira legislativa passa a integrar as carreiras típicas de Estado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2593628",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171880",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3062408"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3062408",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5482-2020",
+ "rotulo": "PL 5482/2020",
+ "dica": "Estabelece regras para o uso, a conservação, a proteção e a recuperação do bioma Pantanal, com objetivos de políticas públicas, diretrizes e combate ao desmatamento não autorizado.",
+ "ficha": "A delimitação do bioma é a do Mapa de Biomas do IBGE, e a lei se soma à legislação ambiental vigente, em especial o Código Florestal. Entre os objetivos das políticas públicas estão apoio a atividades econômicas compatíveis com a proteção do bioma, segurança jurídica às atividades já consolidadas e fomento à bioeconomia e ao turismo sustentáveis. Prevê a criação do Selo Pantanal Sustentável.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2450065",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/145842",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2456311"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2456311",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2352-2023",
+ "rotulo": "PL 2352/2023",
+ "dica": "Muda o Código Brasileiro de Telecomunicações para permitir que emissoras de radiodifusão peçam a promoção de classe, ampliando o alcance do sinal, mediante pagamento da diferença de preços mínimos.",
+ "ficha": "O pedido será analisado se a alteração visar melhor atender à comunidade do município ou região, e deve vir com justificativa. A promoção pode ser autorizada a qualquer tempo, mediante pagamento de valor adicional, na forma do regulamento. O pagamento é devido por emissoras de rádio em FM ou onda média e de sons e imagens; entidades com outorga não onerosa ficam desobrigadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2359938",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166518",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268150"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268150",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

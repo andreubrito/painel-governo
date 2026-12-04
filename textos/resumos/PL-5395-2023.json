@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5395-2023",
+ "rotulo": "PL 5395/2023",
+ "dica": "Institui a Política Nacional de Assistência Estudantil (PNAES), no âmbito do Ministério da Educação, para ampliar e garantir a permanência e a conclusão de curso de estudantes da educação superior e da educação profissional pública federal.",
+ "ficha": "Abrange programas como o de Assistência Estudantil, a Bolsa Permanência, o Estudantil de Moradia e o de Atenção à Saúde Mental dos Estudantes. O benefício direto do Programa de Assistência Estudantil cobre moradia, alimentação, transporte, saúde, inclusão digital, entre outros. O estudante deve atender ao menos um requisito, como ser egresso da rede pública de educação básica ou integrar grupo familiar com renda per capita de até 1 salário mínimo.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160921",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/90a75aeb-3318-4e6f-aa5f-9b2e74cf5222"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/90a75aeb-3318-4e6f-aa5f-9b2e74cf5222",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
