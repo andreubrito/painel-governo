@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2978-2023",
+ "rotulo": "PL 2978/2023",
+ "dica": "Muda a lei da Sociedade Anônima do Futebol: ela não responde pelas obrigações do clube de origem, salvo as expressamente transferidas, e o clube paga as dívidas anteriores com receitas próprias e parte das receitas vindas da sociedade.",
+ "ficha": "O clube recebe 50% dos dividendos e de outras remunerações pagos pela sociedade para quitar as obrigações anteriores. A sociedade deve ter ao menos um membro independente no conselho de administração e um no conselho fiscal, conforme a Comissão de Valores Mobiliários. Administrador residente no exterior deve constituir representante no País para receber citações durante a gestão e nos 6 anos seguintes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2439777",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158031",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435462"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435462",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

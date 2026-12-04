@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1765-2019",
+ "rotulo": "PL 1765/2019",
+ "dica": "Prorroga até 8 de janeiro de 2027 a não incidência do Adicional ao Frete para Renovação da Marinha Mercante nas navegações de cabotagem, interior fluvial e lacustre com origem ou destino final em porto das Regiões Norte ou Nordeste.",
+ "ficha": "Muda o art. 11 da Lei nº 11.482, de 2007, para estender até 8 de janeiro de 2027 o prazo previsto no art. 17 da Lei nº 9.432, de 1997, de não incidência do adicional. Vale para as navegações de cabotagem, interior fluvial e lacustre cuja origem ou destino final seja porto localizado na Região Norte ou Nordeste. O montante do benefício será reduzido em pelo menos 10% ao ano, a partir de 8 de janeiro de 2022.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2195468",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154449",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1724106"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1724106",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

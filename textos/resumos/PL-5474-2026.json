@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5474-2026",
+ "rotulo": "PL 5474/2026",
+ "dica": "Veta a nomeação para cargo público federal de pessoa com condenação criminal transitada em julgado por crime cometido com violência doméstica e familiar contra a mulher.",
+ "ficha": "Inclui a ausência dessa condenação entre os requisitos para investidura em cargo público na Lei nº 8.112, de 1990, e põe critério de mesmo teor na Lei nº 14.204, de 2021. O requisito deixa de ser exigível com o cumprimento integral da pena ou a extinção da punibilidade do agente, por qualquer razão.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175868",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/20eef122-8571-4e96-9b70-bb3b4dfe2bd1"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/20eef122-8571-4e96-9b70-bb3b4dfe2bd1",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

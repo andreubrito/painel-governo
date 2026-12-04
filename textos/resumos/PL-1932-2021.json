@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1932-2021",
+ "rotulo": "PL 1932/2021",
+ "dica": "Muda a Lei nº 8.080 para determinar que o abastecimento de medicamentos e de produtos para a saúde seja controlado por sistema integrado que acompanha consumo e estoque em tempo real.",
+ "ficha": "Acrescenta parágrafos ao art. 19-M da Lei nº 8.080. O sistema agrega dados por Estados e pelo Distrito Federal e tem administração compartilhada entre todas as esferas de gestão do SUS. Essas esferas devem dar à população acesso pela internet às informações sobre estoques de medicamentos, de fórmulas nutricionais e de demais produtos para a saúde nas farmácias e almoxarifados sob sua responsabilidade. Vale 180 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2305879",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/148567",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2100771"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2100771",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

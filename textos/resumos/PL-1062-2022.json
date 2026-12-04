@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1062-2022",
+ "rotulo": "PL 1062/2022",
+ "dica": "Inclui a disponibilidade de creches para filhos e tutelados de estudantes, professores e demais funcionários entre os critérios de avaliação das instituições de educação superior no Sinaes.",
+ "ficha": "Acrescenta o inciso XI ao art. 3º da Lei nº 10.861, que institui o Sistema Nacional de Avaliação da Educação Superior (Sinaes): a disponibilidade de creches para filhos e tutelados de estudantes, professores e demais funcionários passa a ser um dos aspectos da avaliação das instituições. Entra em vigor noventa dias após a publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/152873",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/333a0ba6-0aa6-411f-9f8c-3f066f15ae90"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/333a0ba6-0aa6-411f-9f8c-3f066f15ae90",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -39,13 +39,13 @@
       <section class="bloco"><div class="bloco__top"><h2>Votações nominais em Plenário</h2></div><div id="tVot"></div>${fonteDe(['camara', 'senado'], meta)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Tramitação na Câmara</h2>${(p.tramitacao || []).length > 12 ? '<button class="lnk" type="button" id="tramTudo">Mostrar todos os andamentos</button>' : ''}</div><div id="tram"></div>${fonteDe(['camara'], meta, 'tramitação oficial', !!p.executivo)}</section>`;
     document.getElementById('acoes').prepend(P.botaoAcompanhar('proposicao', k, rotProp(k)));
-    // "Em poucas palavras": resumo escrito antes por IA a partir do texto oficial e conferido (ver /sobre#resumos)
+    // "Em poucas palavras": resumo escrito antes a partir do texto oficial e conferido (método em /sobre#resumos)
     P.resumoCompleto(k).then(r => {
       const el = document.getElementById('emPoucas');
       if (!r || !el) return;
       const texto = r.texto_lido ? `<a href="${esc(r.texto_lido)}" target="_blank" rel="noopener">texto oficial</a>` : 'texto oficial';
       el.innerHTML = `<div class="bloco__top"><h2>Em poucas palavras</h2></div><p class="em-poucas">${esc(r.ficha)}</p>
-        <p class="fonte">Resumo feito por IA a partir do ${texto}${r.fonte_lida_em ? ', lido em ' + data(r.fonte_lida_em) : ''}. Conferido por teste automático e por uma segunda leitura${r.em_revisao ? '; ainda em revisão' : ''}. <a href="/sobre#resumos">Como é feito</a></p>`;
+        <p class="fonte">Fonte: ${texto}${r.fonte_lida_em ? ', lido em ' + data(r.fonte_lida_em) : ''}.</p>`;
       el.hidden = false;
     });
     P.tabela('#tVot', {

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5877-2026",
+ "rotulo": "PL 5877/2026",
+ "dica": "Define litigância abusiva e litigância predatória no Código de Processo Civil, lista condutas que as caracterizam e prevê sanções após contraditório e decisão fundamentada.",
+ "ficha": "Litigância abusiva é o exercício do direito de ação, de defesa ou de recurso com desvio ou manifesto excesso dos limites de sua finalidade. A predatória é a abusiva praticada de forma reiterada e organizada, por padrão comum, com propósito de obter vantagem indevida. Havendo indícios, o juiz pode determinar emenda da petição ou juntada de documentos e ouvir a parte. Altera também o Estatuto da Advocacia e a Lei nº 9.099.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176437",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4df9e726-b2b5-418e-8b99-a12474c3810e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4df9e726-b2b5-418e-8b99-a12474c3810e",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

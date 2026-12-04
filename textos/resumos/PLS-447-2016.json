@@ -1,0 +1,19 @@
+{
+ "chave": "PLS-447-2016",
+ "rotulo": "PLS 447/2016",
+ "dica": "Regulamenta a profissão de operador de telemarketing ou teleatendimento, com jornada de seis horas diárias, equipamentos e exames de audiometria gratuitos e piso salarial de R$ 5,85 por hora.",
+ "ficha": "O empregador deve fornecer gratuitamente conjuntos individuais de microfone e fone de ouvido, substituídos a cada quatro meses, e exames de audiometria na admissão, a cada seis meses e na rescisão. A jornada é de seis horas diárias e trinta e seis semanais, com pausas de dez minutos. A hora extra tem acréscimo mínimo de oitenta por cento. Prevê adicional de penosidade de vinte a quarenta por cento sobre o salário normal.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/127746",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ff82bcf1-53f5-419f-94c6-75a05df7e31e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ff82bcf1-53f5-419f-94c6-75a05df7e31e",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

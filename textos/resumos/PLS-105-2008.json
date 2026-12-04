@@ -1,0 +1,19 @@
+{
+ "chave": "PLS-105-2008",
+ "rotulo": "PLS 105/2008",
+ "dica": "Prevê incentivo ao empreendedorismo entre as medidas de apoio às pessoas com deficiência, alterando o art. 2º da Lei nº 7.853.",
+ "ficha": "Altera o art. 2º da Lei nº 7.853, que dispõe sobre o apoio às pessoas com deficiência, para prever incentivo ao empreendedorismo.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/84392",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/39415600-5005-4013-9c7d-b4dd4593b1ca"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/39415600-5005-4013-9c7d-b4dd4593b1ca",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

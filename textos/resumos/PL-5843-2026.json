@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5843-2026",
+ "rotulo": "PL 5843/2026",
+ "dica": "Institui a Política de Incentivo à Inclusão Profissional das Pessoas com Deficiência na Administração Pública Federal, com seleção acessível, adaptações no trabalho e capacitação de gestores e equipes.",
+ "ficha": "Órgãos e entidades federais devem promover medidas como processos de recrutamento acessíveis, com adaptações razoáveis, ações de sensibilização e adaptação de ambientes e rotinas. A política abrange cargos efetivos por concurso, cargos em comissão, contratações por tempo determinado, estágio e contratos de serviços. Onde não houver reserva legal, os órgãos poderão instituir reserva de vagas com percentuais próprios. Não cria cargos automaticamente.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176369",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4e5d4ccf-5571-4a49-93f6-cbfa177c8c3b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4e5d4ccf-5571-4a49-93f6-cbfa177c8c3b",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

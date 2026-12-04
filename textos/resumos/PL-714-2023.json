@@ -1,0 +1,20 @@
+{
+ "chave": "PL-714-2023",
+ "rotulo": "PL 714/2023",
+ "dica": "Altera o art. 310 do Código de Processo Penal para tornar obrigatória a decretação de prisão preventiva na audiência de custódia em casos de crimes hediondos, roubo, associação criminosa qualificada e reincidência criminal.",
+ "ficha": "Altera o art. 310 do Código de Processo Penal para tornar obrigatória a decretação de prisão preventiva na audiência de custódia em casos de crimes hediondos, roubo, associação criminosa qualificada e quando for configurada reincidência criminal. Os responsáveis pela prisão em flagrante permanecem à disposição do juiz durante a audiência, para serem ouvidos quando houver evidências de excesso ou ilegalidade no ato da prisão. Para aplicar o § 2º, reincidência são os crimes praticados antes pelo preso, sem necessidade de condenação definitiva ou trânsito em julgado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2349506",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166699",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238206"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238206",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

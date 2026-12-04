@@ -7,7 +7,8 @@ Uso: python3 -m ferramentas.resumos.montar [--pagina caminho.html]
 - Segunda leitura: dados/resumos/segunda_leitura/<mesmo nome>.json, lista de {chave, veredito, motivo}.
 - Fonte e metadados: dados/resumos/fontes/<chave>.txt e dados/resumos/indice*.json.
 Só entra em textos/resumos/ o resumo aprovado no teste e não reprovado na segunda leitura.
-A leitura humana começa "pendente": nada daqui vai ao site sem ela.
+A leitura humana começa "pendente"; um resumo que não mudou guarda a leitura humana e a data em que foi escrito.
+O que vai ao site depende de resumos.exige_leitura_humana em config/site.json (ver scripts/montar_site.py).
 """
 import argparse
 import datetime as dt
@@ -20,7 +21,8 @@ import re
 from ferramentas.resumos.conferir import FONTES, conferir_texto, numeros_da_fonte
 
 SAIDA = "textos/resumos"
-GRUPOS = {1: "Carteira do Executivo em tramitação", 2: "Pauta das próximas sessões", 3: "Pauta das últimas semanas",
+SEM_RESUMO = os.path.join(SAIDA, "sem-resumo.json")   # chaves que ficam com a ementa oficial, e por quê
+GRUPOS = {1: "Hoje e carteira do Executivo em tramitação", 2: "Prazos e pauta das próximas sessões", 3: "Pauta das últimas semanas",
           4: "Votadas recentemente", 5: "Demais proposições da carteira"}
 
 
@@ -63,6 +65,21 @@ def meta_da_fonte(fonte):
             "url_teor": teor.group(1) if teor else None, "fontes": [teor.group(1)] if teor else []}
 
 
+def sem_resumo(relatorio, hoje):
+    """Guarda no repositório as proposições que ficam sem resumo: sem base na fonte ou reprovadas de novo depois
+    da reescrita. A rodada seguinte (ferramentas/resumos/faltam.py) não as tenta outra vez; uma aprovada sai da lista."""
+    lista = json.load(open(SEM_RESUMO, encoding="utf-8")) if os.path.exists(SEM_RESUMO) else {}
+    for i in relatorio:
+        if i["situacao"] in ("aprovado nas duas", "aprovado no teste"):
+            lista.pop(i["chave"], None)
+        elif i["situacao"] == "sem base" or i["lote"].startswith("refazer"):
+            motivo = i["sem_base"] if i["situacao"] == "sem base" else "; ".join(i["erros"]) or i.get("motivo") or ""
+            lista[i["chave"]] = {"situacao": i["situacao"], "motivo": motivo, "em": lista.get(i["chave"], {}).get("em") or hoje}
+    with open(SEM_RESUMO, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(lista.items())), f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
 def montar():
     indice, rasc, segunda = carregar()
     os.makedirs(SAIDA, exist_ok=True)
@@ -92,16 +109,21 @@ def montar():
         relatorio.append(item)
         destino = os.path.join(SAIDA, f"{chave}.json")
         if situacao in ("aprovado nas duas", "aprovado no teste"):
+            antes = json.load(open(destino, encoding="utf-8")) if os.path.exists(destino) else {}
+            igual = antes.get("dica") == item["dica"] and antes.get("ficha") == item["ficha"]
+            humana = {k: v for k, v in (antes.get("conferencia") or {}).items() if k.startswith("leitura_humana")} if igual else {}
             json.dump({
                 "chave": chave, "rotulo": item["rotulo"], "dica": item["dica"], "ficha": item["ficha"],
                 "fontes": item["fontes"], "texto_lido": item["texto_lido"], "fonte_lida_em": item["fonte_lida_em"],
-                "escrito_em": hoje, "feito_por": "IA, a partir do texto oficial",
+                "escrito_em": antes.get("escrito_em") if igual and antes.get("escrito_em") else hoje,
+                "feito_por": "IA, a partir do texto oficial",
                 "conferencia": {"teste_automatico": "aprovado", "segunda_leitura": veredito,
-                                "leitura_humana": "pendente"},
+                                "leitura_humana": "pendente", **humana},
             }, open(destino, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             open(destino, "a").write("\n")
         elif os.path.exists(destino):
             os.remove(destino)
+    sem_resumo(relatorio, hoje)
     relatorio.sort(key=lambda i: (i["prioridade"] or 9, i["lote"]))
     json.dump(relatorio, open("dados/resumos/relatorio.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     cont = {}

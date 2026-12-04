@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2796-2021",
+ "rotulo": "PL 2796/2021",
+ "dica": "Cria o marco legal da indústria de jogos eletrônicos, que abrange fabricação, importação, comercialização e desenvolvimento, e altera as Leis nºs 8.313, de 1991, 8.685, de 1993, e 9.279, de 1996.",
+ "ficha": "Trata também do uso de jogos eletrônicos em ambiente escolar, em terapia ocupacional e em treinamento de condução de veículo e de máquina, além de tributação, formação de recursos humanos, patentes de produto e registro de jogos eletrônicos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2293861",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154931",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/50f5d490-feba-479e-9a7d-74c52ae841e8"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/50f5d490-feba-479e-9a7d-74c52ae841e8",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2288-2026",
+ "rotulo": "PL 2288/2026",
+ "dica": "Inscreve o nome de Herbert José de Souza, o Betinho, no Livro dos Heróis e Heroínas da Pátria.",
+ "ficha": "O Livro dos Heróis e Heroínas da Pátria fica depositado no Panteão da Pátria e da Liberdade Tancredo Neves, em Brasília, Distrito Federal. A lei entra em vigor na data de sua publicação oficial.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174084",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/409ba63c-31ec-4bcb-9cd5-a13110322d83"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/409ba63c-31ec-4bcb-9cd5-a13110322d83",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

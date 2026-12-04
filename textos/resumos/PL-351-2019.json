@@ -1,0 +1,20 @@
+{
+ "chave": "PL-351-2019",
+ "rotulo": "PL 351/2019",
+ "dica": "Institui a Força Nacional do Sistema Único de Saúde (FN-SUS), programa de cooperação para prevenção, assistência e repressão a situações epidemiológicas, de desastres ou de desassistência, com adesão voluntária dos entes federados.",
+ "ficha": "O órgão gestor convoca a FN-SUS em emergência em saúde pública de importância nacional e em outras situações de emergência em saúde pública. Podem compor a força servidores e empregados públicos de hospitais federais e do Ministério da Saúde, pessoal contratado temporariamente, servidores dos entes que aderirem, profissionais de hospitais do PROADI-SUS e voluntários com formação em saúde. Os servidores públicos federais convocados que se afastarem da sede têm diárias e passagens pagas com dotações do Ministério da Saúde.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2190908",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169659",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707269"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707269",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

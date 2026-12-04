@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2762-2019",
+ "rotulo": "PL 2762/2019",
+ "dica": "Passa a considerar experiência profissional o estágio curricular feito pelo estudante, na admissão do primeiro emprego.",
+ "ficha": "Acrescenta o art. 6-A à Lei nº 11.788, de 2008. O estágio curricular conta como experiência profissional quando realizado por estudante de educação especial, de ensino médio, de ensino superior e da modalidade profissional de educação de jovens, na admissão do primeiro emprego.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2200836",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159480",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1743753"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1743753",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

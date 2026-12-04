@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-12-2023",
+ "rotulo": "PLN 12/2023",
+ "dica": "Troca o Anexo V da Lei nº 14.535, de 17 de janeiro de 2023, que estima a receita e fixa a despesa da União para 2023, por um novo anexo.",
+ "ficha": "O Anexo V à Lei nº 14.535, de 17 de janeiro de 2023, que estima a receita e fixa a despesa da União para o exercício financeiro de 2023, passa a vigorar na forma do anexo da proposta. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2371814",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158501",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2294229"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2294229",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

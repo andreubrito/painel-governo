@@ -1,0 +1,19 @@
+{
+ "chave": "PL-781-2022",
+ "rotulo": "PL 781/2022",
+ "dica": "Inclui o atendimento individualizado periódico entre os serviços de apoio especializado da educação especial, inclusive na educação de jovens e adultos e no ensino remoto.",
+ "ficha": "Acrescenta um parágrafo ao art. 58 da lei de diretrizes e bases da educação nacional (Lei nº 9.394). Os serviços de apoio especializado previstos nesse artigo passam a incluir atendimento individualizado periódico, inclusive na educação de jovens e adultos e em situações de ensino remoto. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/152539",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7c3b0400-cf95-4dcb-8de5-a9cb231c4119"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7c3b0400-cf95-4dcb-8de5-a9cb231c4119",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

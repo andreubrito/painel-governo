@@ -10,7 +10,7 @@
   "recesso": [["2026-12-23", "2027-02-01"]],
   "fuso": "America/Sao_Paulo",
   "resumos": {
-    "em_revisao": true,
-    "nota": "Com true, os resumos aprovados no teste e na segunda leitura aparecem no site antes da leitura humana, com o selo 'em revisão' (decisão do André em 04/12/2026, para ler direto no site). Com false, só os que ele aprovou."
+    "exige_leitura_humana": false,
+    "nota": "Com false, vai ao site todo resumo aprovado no teste automático e na segunda leitura, sem selo: o André aprovou em bloco os 1.669 primeiros em 04/12/2026 e pediu os seguintes pelo mesmo método. Com true, só os que ele marcar como aprovados. O que ele reprovar nunca vai."
   }
 }

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4107-2019",
+ "rotulo": "PL 4107/2019",
+ "dica": "Muda a lei da Política Nacional de Incentivo à Produção de Cacau de Qualidade para ampliar o mercado do cacau e fomentar a produtividade e a produção sustentável do cacaueiro.",
+ "ficha": "Entre as diretrizes entra a constituição de um fundo nacional de apoio à pesquisa, extensão agrícola e promoção do cacau. A CEPLAC fica responsável pelo Planejamento Estratégico Quinquenal do Cacau e deve receber recursos humanos e financeiros. Agricultores familiares, pequenos e médios produtores têm prioridade de acesso a crédito, com assistência técnica e extensão rural. Prevê também estimular o chocolate na merenda escolar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2244088",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/137797",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/faef9855-9715-45a2-a916-3606f6c19c06"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/faef9855-9715-45a2-a916-3606f6c19c06",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

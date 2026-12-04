@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4871-2024",
+ "rotulo": "PL 4871/2024",
+ "dica": "Assegura à pessoa natural o direito de optar pela portabilidade automática de salários, proventos e pensões e o direito de pedir débito automático entre instituições para pagar parcelas de crédito contratado.",
+ "ficha": "Todas as instituições financeiras ou autorizadas pelo Banco Central devem oferecer a adesão à portabilidade pelos canais digitais. A instituição não pode recusá-la, salvo com justificativa clara e objetiva comunicada em até 2 dias úteis. O compartilhamento de informações exige autorização prévia e expressa do beneficiário. O débito automático das parcelas exige autorização individualizada para cada crédito, em termo específico e com prazo.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166693",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/500d70cc-aa31-4df4-8048-f8b5dc0b758e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/500d70cc-aa31-4df4-8048-f8b5dc0b758e",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

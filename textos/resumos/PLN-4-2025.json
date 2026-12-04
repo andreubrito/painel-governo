@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-4-2025",
+ "rotulo": "PLN 4/2025",
+ "dica": "Dá nova redação ao inciso I do art. 85 da lei de diretrizes orçamentárias de 2025 (Lei nº 15.080), que trata de entidades incumbidas de atuar diretamente no desenvolvimento ou na produção de fármacos, medicamentos e outros produtos e serviços destinados ao SUS.",
+ "ficha": "Altera a Lei nº 15.080, de 30 de dezembro de 2024. O inciso I do art. 85 passa a tratar das entidades incumbidas, em seus estatutos ou regimentos, de atuar diretamente no desenvolvimento ou na produção de fármacos, medicamentos, produtos de terapia celular, de engenharia tecidual ou de terapia gênica, dispositivos médicos definidos em legislação específica ou de outros produtos e serviços considerados prioritários para o Complexo Econômico-Industrial da Saúde, destinados ao SUS.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2527659",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169260",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2940048"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2940048",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

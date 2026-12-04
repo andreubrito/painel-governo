@@ -1,0 +1,19 @@
+{
+ "chave": "PLS-264-2017",
+ "rotulo": "PLS 264/2017",
+ "dica": "Cria ajuda de custo do SUS para o paciente que precisa ir a outro município para tratamento de saúde, cobrindo transporte, alimentação e pernoite, e também de um acompanhante, se solicitado.",
+ "ficha": "A ajuda cobre transporte aéreo, terrestre e fluvial e diárias de alimentação e pernoite. Exige indicação de médico do SUS, autorização do gestor municipal ou estadual e garantia de atendimento no município de referência, e só vale depois de esgotados os meios de tratamento no município de residência. Não é paga em deslocamento menor que 50 Km nem entre municípios de uma mesma região metropolitana. A União padroniza os valores, reajustados anualmente pela inflação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/130305",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b5edda3b-227b-465d-ad7a-db64f69d2b64"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b5edda3b-227b-465d-ad7a-db64f69d2b64",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5760-2023",
+ "rotulo": "PL 5760/2023",
+ "dica": "Manda inscrever imediatamente, para receber de forma automática o Benefício de Prestação Continuada, todas as mulheres resgatadas do trabalho escravo ou análogo à escravidão por órgãos governamentais, até alcançarem o direito à aposentadoria.",
+ "ficha": "A concessão do benefício ocorre sem prejuízo das investigações e dos processos judiciais. A lei entra em vigor 60 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2407561",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166703",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365997"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365997",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

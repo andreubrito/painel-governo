@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2628-2022",
+ "rotulo": "PL 2628/2022",
+ "dica": "Estabelece regras de proteção para crianças e adolescentes em produtos e serviços de tecnologia da informação direcionados a eles ou que possam ser usados por eles, como aplicações de internet e jogos eletrônicos conectados.",
+ "ficha": "Os fornecedores devem tomar medidas razoáveis para prevenir o acesso a conteúdos de exploração e abuso sexual, violência, intimidação virtual, jogos de azar e publicidade enganosa, e configurar por padrão o modelo mais protetivo de privacidade. Provedores com conteúdo pornográfico devem impedir contas de crianças e adolescentes, com mecanismos confiáveis de verificação de idade. Os dados dessa verificação só podem servir a essa finalidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2477340",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154901",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2837130"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2837130",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

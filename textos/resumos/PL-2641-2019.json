@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2641-2019",
+ "rotulo": "PL 2641/2019",
+ "dica": "Muda a Lei de Licitações: na compra, pelo SUS, de equipamento de diagnóstico ou terapia acima do valor do inciso II do art. 75, o edital deve demonstrar a capacidade instalada para operá-lo ou trazer um plano de atendimento aos requisitos de operação.",
+ "ficha": "O plano deve conter adequação orçamentária para manutenção e operação, cronograma de treinamento ou contratação de pessoal e cronograma de obra concluída antes da entrega. Em até 6 meses da entrega ou instalação, o contratante deve demonstrar profissionais habilitados, contrato de manutenção e reparo por 5 anos e instalação em espaço adequado. Agentes públicos que descumprirem ficam sujeitos às sanções da Lei nº 8.429, de 1992.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2365188",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/136589",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2278553"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2278553",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

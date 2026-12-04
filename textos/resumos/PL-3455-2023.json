@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3455-2023",
+ "rotulo": "PL 3455/2023",
+ "dica": "Autoriza criar a Universidade Federal da Fronteira Norte (Unifron), autarquia com sede em Oiapoque, no Amapá, por transformação do campus de Oiapoque da Universidade Federal do Amapá (Unifap).",
+ "ficha": "Autoriza criar a Unifron, autarquia vinculada ao Ministério da Educação. As unidades de ensino, os cursos e os alunos do campus de Oiapoque da Unifap passam a integrá-la, e os bens e direitos do campus são transferidos a ela. A implantação fica sujeita à existência de dotação específica no orçamento da União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2453589",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158643",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465507"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465507",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4527-2019",
+ "rotulo": "PL 4527/2019",
+ "dica": "Cria no Código de Processo Civil regras para audiências públicas em processos judiciais: juiz ou relator podem convocá-las para ouvir terceiros atingidos pela decisão ou especialistas, com antecedência mínima de trinta dias, salvo urgência.",
+ "ficha": "A convocação é feita na plataforma de editais, com ampla divulgação. A audiência é aberta ao público, ressalvados os casos de sigilo, e o Ministério Público é intimado. Juiz ou relator garantem o contraditório e selecionam quem será ouvido. Ocorre em horário apropriado ao público e é registrada em ata e em gravação de áudio e vídeo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2215659",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/140301",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1790538"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1790538",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-465-2021",
+ "rotulo": "PDL 465/2021",
+ "dica": "Aprova o ato que renova a autorização da Associação Cultural e Comunitária Prima para executar, por dez anos e sem exclusividade, serviço de radiodifusão comunitária em Monte Mor (SP).",
+ "ficha": "Aprova a portaria do Ministério das Comunicações nº 2.624, de 29 de junho de 2015, que renova, a partir de 12 de dezembro de 2011, a autorização da Associação Cultural e Comunitária Prima para executar serviço de radiodifusão comunitária no Município de Monte Mor, Estado de São Paulo. O prazo é de dez anos, sem direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2294847",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168498",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2059327"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2059327",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

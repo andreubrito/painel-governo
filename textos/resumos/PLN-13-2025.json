@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-13-2025",
+ "rotulo": "PLN 13/2025",
+ "dica": "Muda o art. 4º da lei orçamentária de 2025: inclui o remanejamento entre despesas primárias obrigatórias com controle de fluxo e despesas primárias discricionárias de ações e serviços públicos de saúde, e dispensa requisitos para emendas RP 7 e RP 8 que suplementem ações listadas.",
+ "ficha": "Altera a Lei nº 15.121, de 10 de abril de 2025. No art. 4º, inclui o remanejamento entre despesas primárias obrigatórias com controle de fluxo, excluídos os benefícios aos servidores, e despesas primárias discricionárias, no âmbito de ações e serviços públicos de saúde. Para emendas RP 7 e RP 8, dispensa os requisitos dos incisos II e IV do § 9º quando os recursos suplementarem a manutenção de contratos de gestão com a Agência Brasileira de Apoio à Gestão do SUS, a atenção à saúde nos serviços ambulatoriais e hospitalares do Ministério da Saúde ou a estruturação de unidades de atenção especializada em saúde.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2547104",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169921",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2976585"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2976585",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

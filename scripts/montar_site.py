@@ -45,35 +45,35 @@ FATIAS_RESUMO = 64   # recortes/resumos/<número % 64>.json: a ficha baixa só a
 
 def ler_resumos(cfg):
     """Os resumos que vão ao site, de textos/resumos/<chave>.json. Entra só o que passou no teste automático e na
-    segunda leitura (ferramentas/resumos). O que ainda espera a leitura humana só entra com resumos.em_revisao
-    em config/site.json, e aparece com o selo "em revisão"; o que a leitura humana reprovou nunca entra."""
+    segunda leitura (ferramentas/resumos). Com resumos.exige_leitura_humana em config/site.json, entra só o que o
+    André aprovou; o que a leitura humana reprovou nunca entra."""
     pasta = os.path.join(RAIZ, "textos", "resumos")
-    em_revisao = bool((cfg.get("resumos") or {}).get("em_revisao"))
+    exige = bool((cfg.get("resumos") or {}).get("exige_leitura_humana"))
     itens = {}
     if not os.path.isdir(pasta):
         return itens
     for a in sorted(os.listdir(pasta)):
-        if not a.endswith(".json"):
+        if not re.fullmatch(r"[A-Z]+-\d+-\d{4}\.json", a):   # sem-resumo.json e LEIA-ME.md ficam de fora
             continue
         r = json.loads(ler(os.path.join(pasta, a)))
         c = r.get("conferencia") or {}
         humana = c.get("leitura_humana")
         if c.get("teste_automatico") != "aprovado" or c.get("segunda_leitura") != "aprovado" or humana == "reprovado":
             continue
-        if humana != "aprovado" and not em_revisao:
+        if humana != "aprovado" and exige:
             continue
         if not r.get("dica") or not re.fullmatch(r"[A-Z]+-\d+-\d{4}", r.get("chave") or ""):
             continue
         itens[r["chave"]] = {"dica": r["dica"], "ficha": r.get("ficha") or r["dica"], "texto_lido": r.get("texto_lido"),
-                             "fonte_lida_em": r.get("fonte_lida_em"), "em_revisao": humana != "aprovado"}
+                             "fonte_lida_em": r.get("fonte_lida_em")}
     return itens
 
 
 def gravar_resumos(saida, itens):
     pasta = os.path.join(saida, "recortes", "resumos")
     os.makedirs(pasta, exist_ok=True)
-    # dicas.json: [dica, data em que o texto oficial foi lido, 1 se ainda em revisão], para o cursor e o botão Resumo
-    dicas = {k: [r["dica"], r["fonte_lida_em"], 1 if r["em_revisao"] else 0] for k, r in itens.items()}
+    # dicas.json: [dica, data em que o texto oficial foi lido], para o cursor e o botão Resumo
+    dicas = {k: [r["dica"], r["fonte_lida_em"]] for k, r in itens.items()}
     gravar(os.path.join(pasta, "dicas.json"), json.dumps({"itens": dicas}, ensure_ascii=False, separators=(",", ":")))
     fatias = {}
     for k, r in itens.items():
