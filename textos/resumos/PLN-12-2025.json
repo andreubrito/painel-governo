@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-12-2025",
+ "rotulo": "PLN 12/2025",
+ "dica": "Abre crédito suplementar de R$ 2.151.590.306,00 no Orçamento Fiscal da União, para reforçar dotações da Presidência da República, dos ministérios da Justiça e Segurança Pública, da Cultura, do Esporte e da Integração e do Desenvolvimento Regional e de Operações Oficiais de Crédito.",
+ "ficha": "Os recursos vêm da incorporação de superávit financeiro do exercício de 2024, de R$ 2.141.478.225,00, e da anulação de dotações orçamentárias, de R$ 10.112.081,00. Entre as programações reforçadas estão contribuições à Agência Internacional Antidoping, à Comunidade de Países de Língua Portuguesa e à Organização dos Estados Ibero-Americanos para a Educação, a Ciência e a Cultura.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2537003",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169610",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2958276"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2958276",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

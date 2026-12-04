@@ -1,8 +1,8 @@
 {
  "chave": "PL-2308-2023",
  "rotulo": "PL 2308/2023",
- "dica": "Institui o marco legal do hidrogênio de baixa emissão de carbono, com a Política Nacional do Hidrogênio de Baixa Emissão de Carbono e incentivos para a indústria desse hidrogênio, e altera as Leis nºs 9.427 e 9.478.",
- "ficha": "Institui o marco legal do hidrogênio de baixa emissão de carbono e a Política Nacional do Hidrogênio de Baixa Emissão de Carbono. Institui o Regime Especial de Incentivos para a Produção de Hidrogênio de Baixa Emissão de Carbono (Rehidro) e cria o Programa de Desenvolvimento do Hidrogênio de Baixa Emissão de Carbono (PHBC). Altera as Leis nºs 9.427 e 9.478.",
+ "dica": "Institui o marco legal do hidrogênio de baixa emissão de carbono e a Política Nacional do Hidrogênio de Baixa Emissão de Carbono, com o Regime Especial de Incentivos (Rehidro) e o Programa PHBC, e altera as Leis nºs 9.427 e 9.478.",
+ "ficha": "Define hidrogênio de baixa emissão de carbono como hidrogênio combustível ou insumo industrial com emissão de GEE, conforme análise do ciclo de vida, de valor inicial menor ou igual a 4 kgCO2eq/kgH2. Entre os princípios da política estão a neutralidade tecnológica na definição de incentivos e a previsibilidade na formulação de regulamentos. A política integra a Política Energética Nacional e, entre seus objetivos, está fomentar a produção nacional de fertilizantes nitrogenados a partir desse hidrogênio.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2359608",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/161391",
@@ -10,7 +10,7 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/643ee0c7-9d60-4621-b74a-e9054cc7344a",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

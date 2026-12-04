@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1331-2025",
+ "rotulo": "MPV 1331/2025",
+ "dica": "Libera a movimentação da conta do FGTS do trabalhador que optou pelo saque-aniversário e teve o contrato de trabalho extinto ou suspenso entre 1º de janeiro de 2020 e a entrada em vigor da medida, com pagamento automático em duas etapas.",
+ "ficha": "Libera a movimentação da conta vinculada do FGTS relativa ao contrato extinto ou suspenso, nas hipóteses dos incisos I, I-A, II, IX e X do art. 20 da Lei nº 8.036, de 11 de maio de 1990, para o trabalhador que optou pelo saque-aniversário. O agente operador fica autorizado a pagar automaticamente até R$ 1.800,00 do saldo disponível até 30 de dezembro de 2025 e o restante até 12 de fevereiro de 2026. Quem fez alienação ou cessão fiduciária mantém a totalidade das garantias compromissadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599846",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172325",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075210"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075210",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

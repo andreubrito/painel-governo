@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1255-2024",
+ "rotulo": "MPV 1255/2024",
+ "dica": "Autoriza quotas diferenciadas de depreciação acelerada para navios-tanque novos produzidos no Brasil e empregados exclusivamente na cabotagem de petróleo e derivados. O Poder Executivo pode autorizá-las por decreto, com renúncia fiscal limitada a R$ 1.600.000.000,00.",
+ "ficha": "Muda a Lei nº 9.478 e a Lei nº 14.871. O Conselho Nacional de Política Energética define os índices mínimos de conteúdo local dos navios-tanque beneficiados. O decreto vale para contratos de aquisição celebrados até 31 de dezembro de 2026 e navios que entrem em operação a partir de 1º de janeiro de 2027. O limite de renúncia vale de 1º de janeiro de 2027 a 31 de dezembro de 2031, e as empresas precisam ser habilitadas antes pelo Poder Executivo federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2455141",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165159",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2475386"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2475386",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

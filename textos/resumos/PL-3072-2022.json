@@ -1,8 +1,8 @@
 {
  "chave": "PL-3072-2022",
  "rotulo": "PL 3072/2022",
- "dica": "Altera a Lei nº 9.797, de 6 de maio de 1999, para dispor sobre o direito à informação a respeito da possibilidade de realização da cirurgia plástica reparadora da mama no caso de mutilação decorrente de tratamento de câncer.",
- "ficha": "Altera a Lei nº 9.797, de 6 de maio de 1999, para dispor sobre o direito à informação a respeito da possibilidade de realização da cirurgia plástica reparadora da mama no caso de mutilação decorrente de tratamento de câncer.",
+ "dica": "Obriga hospitais, clínicas e consultórios que atendem pacientes com câncer de mama a informar sobre a possibilidade de cirurgia plástica reparadora da mama pela rede do SUS, e prevê multa para quem descumprir.",
+ "ficha": "Altera a Lei nº 9.797, de 6 de maio de 1999. A informação deve ser dada por placas, cartazes, informativos, propagandas ou outros meios, com os direitos previstos na lei, e também pelo médico assistente responsável pela mastectomia, mediante termo de ciência documentado em prontuário médico. O descumprimento sujeita o infrator a multa, conforme regulamento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2345281",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/160997",
@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/09d60c03-a659-4a9b-b168-98cfa6341aee",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

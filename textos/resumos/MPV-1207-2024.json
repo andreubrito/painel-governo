@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1207-2024",
+ "rotulo": "MPV 1207/2024",
+ "dica": "Muda as regras da Embratur: torna dispensável a licitação quando órgãos e entidades públicas a contratam para suas atividades, inclui recursos do Orçamento Geral da União entre suas receitas e acrescenta competências, como apoiar grandes eventos de importância internacional.",
+ "ficha": "Altera a Lei nº 14.002 e a Lei nº 11.771 sobre a Agência Brasileira de Promoção Internacional do Turismo (Embratur). A contratação da Embratur por órgãos e entidades públicas para suas atividades terá licitação dispensável, e recursos do Orçamento Geral da União passam a integrar suas receitas. Entre as competências entram articular-se com agentes econômicos e com o público interessado nos destinos turísticos a promover no exterior e apoiar a preparação e a logística de grandes eventos de importância internacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2418771",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162243",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b56fd00d-3522-41fc-b751-509035672214"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b56fd00d-3522-41fc-b751-509035672214",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

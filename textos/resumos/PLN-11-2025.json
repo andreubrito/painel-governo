@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-11-2025",
+ "rotulo": "PLN 11/2025",
+ "dica": "Acrescenta R$ 3.309.800,00 ao Orçamento de Investimento da União, em favor da Petrobras Biocombustível, para manutenção de bens móveis, veículos, máquinas e equipamentos e de ativos de informática, com dotação parcialmente anulada.",
+ "ficha": "Abre crédito suplementar de R$ 3.309.800,00 ao Orçamento de Investimento da União em favor da Petrobras Biocombustível S.A. Destina R$ 2.285.000 à manutenção e adequação de bens móveis, veículos, máquinas e equipamentos e R$ 1.024.800 à de ativos de informática, informação e teleprocessamento. O dinheiro vem do cancelamento parcial da dotação da ação de manutenção e adequação da infraestrutura operacional das usinas de biodiesel.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2536656",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169546",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957497"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957497",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

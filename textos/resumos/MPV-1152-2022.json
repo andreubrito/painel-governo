@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1152-2022",
+ "rotulo": "MPV 1152/2022",
+ "dica": "Estabelece novo marco legal de preços de transferência para o IRPJ e a CSLL: nas transações com partes relacionadas no exterior, os termos e condições devem ser os que seriam estabelecidos entre partes não relacionadas em transações comparáveis.",
+ "ficha": "Vale para a base de cálculo do IRPJ e da CSLL das pessoas jurídicas domiciliadas no Brasil que realizam transações controladas com partes relacionadas no exterior. Transação controlada é qualquer relação comercial ou financeira entre partes relacionadas, como controlador e controladas, matriz e filiais e coligadas. A transação pode ser desconsiderada ou substituída por outra quando partes não relacionadas, agindo de forma comercialmente racional, não a teriam realizado como foi delineada. Altera as Leis nºs 9.430, 12.973 e 12.249 e revoga dispositivos de outras leis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345468",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155647",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479813"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479813",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

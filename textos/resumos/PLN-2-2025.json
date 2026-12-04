@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-2-2025",
+ "rotulo": "PLN 2/2025",
+ "dica": "Define as diretrizes para elaborar e executar o orçamento federal de 2026: meta de superavit primário de R$ 34.264.603.518,00 para o Governo Central e de deficit primário de R$ 6.751.953.524,00 para o Programa de Dispêndios Globais.",
+ "ficha": "Define as diretrizes para elaborar e executar a Lei Orçamentária de 2026. Para os orçamentos Fiscal e da Seguridade Social, a meta é superavit primário de R$ 34.264.603.518,00 para o Governo Central, com tolerância na execução entre resultado primário de R$ 0,00 e superavit de R$ 68.529.207.037,00; para o Programa de Dispêndios Globais, a meta é deficit primário de R$ 6.751.953.524,00. O texto trata ainda de estrutura dos orçamentos, transferências, dívida pública federal, despesas com pessoal, fiscalização pelo Poder Legislativo e transparência.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2498258",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168120",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887907"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887907",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

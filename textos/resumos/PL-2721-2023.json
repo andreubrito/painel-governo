@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/731e4d55-209c-4110-8ea2-24ed3a8cc89c",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

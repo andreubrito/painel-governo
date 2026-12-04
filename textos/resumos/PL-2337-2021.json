@@ -1,8 +1,8 @@
 {
  "chave": "PL-2337-2021",
  "rotulo": "PL 2337/2021",
- "dica": "Muda as regras do imposto de renda de pessoas físicas e jurídicas e da contribuição sobre o lucro líquido. Passa a tributar lucros e dividendos pagos a sócios e acaba com a dedução de juros sobre capital próprio.",
- "ficha": "Lucros e dividendos pagos pelas empresas ficam sujeitos a imposto de renda retido na fonte de 20%. Os lucros pagos a pessoas físicas por microempresas e empresas de pequeno porte ficam isentos até R$ 20 mil por mês. O texto também trata de ganho de capital, de rendimentos de aplicações financeiras, da alíquota do imposto das empresas e da tabela do imposto de renda da pessoa física.",
+ "dica": "Cria imposto de renda de 15% retido na fonte sobre lucros e dividendos pagos ou creditados a partir de 1º de janeiro de 2022, com exceções, e muda regras do imposto de renda de pessoas físicas e jurídicas e da CSLL.",
+ "ficha": "O imposto atinge também lucros e dividendos remetidos a beneficiários no exterior e é considerado devido exclusivamente na fonte. Ficam de fora, entre outros, lucros distribuídos à empresa controladora ou sob controle comum e à titular de 10% ou mais do capital votante. Pessoas físicas residentes no País ficam isentas dos lucros recebidos de empresa no lucro presumido com receita bruta do ano anterior abaixo do limite previsto no inciso II do art. 3º da Lei Complementar nº 123, de 14 de dezembro de 2006.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2288389",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/149730",
@@ -10,7 +10,7 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/fe36c9bb-87b5-4782-863c-b3c255b6bdf7",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

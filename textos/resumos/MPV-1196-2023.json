@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1196-2023",
+ "rotulo": "MPV 1196/2023",
+ "dica": "Acrescenta R$ 50 milhões ao orçamento, como despesa urgente, para o Ministério da Defesa custear o emprego do Comando da Aeronáutica em transporte aéreo logístico de pessoas, animais domésticos e materiais e apoio humanitário na região de conflito no Oriente Médio.",
+ "ficha": "Acrescenta R$ 50 milhões ao orçamento, como despesa urgente, em favor do Ministério da Defesa. O valor vai para o Comando da Aeronáutica empregar-se em transporte aéreo logístico de pessoas, animais domésticos e materiais e em apoio humanitário na região de conflito no Oriente Médio.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2404651",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161147",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479857"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479857",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

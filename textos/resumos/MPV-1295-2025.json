@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1295-2025",
+ "rotulo": "MPV 1295/2025",
+ "dica": "Estabelece regras para o Propag: a União pode contratar o BNDES, sem licitação, para avaliar participações societárias oferecidas pelos Estados, e o Banco do Brasil cria e administra o Fundo de Equalização Federativa e o Fundo Garantidor Federativo.",
+ "ficha": "O BNDES recebe remuneração pactuada em contrato, e o valor usado para amortizar a dívida do Estado é o valor líquido, depois de descontados essa remuneração e os custos da avaliação. Estados que não comprovarem o uso dos recursos do fundo nas finalidades previstas ou o cumprimento das metas pactuadas têm os valores retidos em conta específica. O valor máximo garantido pelo Fundo Garantidor Federativo não pode passar de seis vezes o patrimônio líquido ajustado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2497774",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168106",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d8382b17-e8dd-4043-858d-1b3ee43572dd"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d8382b17-e8dd-4043-858d-1b3ee43572dd",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

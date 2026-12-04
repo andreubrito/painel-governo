@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1200-2023",
+ "rotulo": "MPV 1200/2023",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 93.143.160.563,00 em favor dos Ministérios da Previdência Social, da Saúde e do Desenvolvimento e Assistência Social, Família e Combate à Fome e de Encargos Financeiros da União, principalmente para pagar precatórios.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 93.143.160.563,00. Encargos Financeiros da União recebe R$ 64.878.180.588, sendo R$ 64.164.058.396 para sentenças judiciais transitadas em julgado (precatórios) e R$ 714.122.192 para a contribuição da União ao custeio do regime de previdência dos servidores públicos federais decorrente do pagamento de precatórios e requisições de pequeno valor. O Fundo do Regime Geral de Previdência Social recebe R$ 27.699.289.188 para precatórios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2416065",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161759",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479861"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479861",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

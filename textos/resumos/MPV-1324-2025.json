@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1324-2025",
+ "rotulo": "MPV 1324/2025",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 230.380.000,00 para o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, em ações de segurança alimentar: inclusão produtiva rural, distribuição de alimentos e compra de alimentos da agricultura familiar.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 230.380.000,00 em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome. Vão R$ 49.680.000 para inclusão produtiva rural e R$ 60.000.000 para distribuição de alimentos a grupos populacionais tradicionais e específicos e a famílias em situação de insegurança alimentar e nutricional advindas de situações de emergência ou calamidade pública. Outros R$ 120.700.000 vão para aquisição e distribuição de alimentos da agricultura familiar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2582520",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171529",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055049"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055049",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

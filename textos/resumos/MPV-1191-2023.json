@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1191-2023",
+ "rotulo": "MPV 1191/2023",
+ "dica": "Acrescenta R$ 259.000.000,00 ao orçamento do Ministério da Integração e do Desenvolvimento Regional, como despesa urgente, para ações de proteção e defesa civil em municípios afetados por desastres climáticos.",
+ "ficha": "Acrescenta R$ 259.000.000,00 ao orçamento do Ministério da Integração e do Desenvolvimento Regional, como despesa urgente. O valor vai para a ação Ações de Proteção e Defesa Civil, do programa Gestão de Riscos e de Desastres, voltada a municípios afetados por desastres climáticos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2399401",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160702",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479852"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479852",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

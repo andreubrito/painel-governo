@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2617-2023",
+ "rotulo": "PL 2617/2023",
+ "dica": "Institui o Programa Escola em Tempo Integral, no Ministério da Educação, e autoriza a União a transferir recursos a Estados, Distrito Federal e Municípios para criar matrículas em tempo integral na educação básica.",
+ "ficha": "Considera tempo integral a matrícula em que o estudante fica na escola ou em atividades escolares por 7 horas diárias ou mais, ou 35 horas semanais ou mais, em 2 turnos. Os repasses, feitos pelo FNDE em 2 parcelas, dependem da disponibilidade orçamentária. Na Lei nº 11.273, de 6 de fevereiro de 2006, fixa limite de até R$ 1.200,00 mensais para participantes de projetos de pesquisa em metodologias educacionais na formação de professores. Altera também as Leis nºs 13.415, de 16 de fevereiro de 2017, e 14.172, de 10 de junho de 2021.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2362716",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158654",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/85fa6c4d-8c2e-4f62-a96d-3407491831b0"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/85fa6c4d-8c2e-4f62-a96d-3407491831b0",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

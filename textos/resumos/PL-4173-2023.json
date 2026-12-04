@@ -2,7 +2,7 @@
  "chave": "PL-4173-2023",
  "rotulo": "PL 4173/2023",
  "dica": "Trata da tributação de aplicações em fundos de investimento no País e da renda de pessoas físicas residentes no País em aplicações financeiras, entidades controladas e trusts no exterior.",
- "ficha": "Dispõe sobre a tributação de aplicações em fundos de investimento no País e da renda auferida por pessoas físicas residentes no País em aplicações financeiras, entidades controladas e trusts no exterior. Altera as Leis nº 11.033, de 21 de dezembro de 2004, nº 8.668, de 25 de junho de 1993, e nº 10.406, de 10 de janeiro de 2002 (Código Civil), e revoga dispositivos de outras leis, de um decreto-lei e de medidas provisórias.",
+ "ficha": "A pessoa física residente no País declara separadamente, na Declaração de Ajuste Anual, os rendimentos de aplicações financeiras e de lucros e dividendos de entidades controladas no exterior, sujeitos ao Imposto sobre a Renda das Pessoas Físicas à alíquota de 15%, sem dedução da base de cálculo. O imposto pago no exterior pode ser deduzido, se houver compensação prevista em acordo internacional ou reciprocidade. Altera as Leis nºs 11.033, 8.668 e 10.406 (Código Civil).",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2383287",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/160970",
@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a4ccbc6a-35d4-449c-8cc9-aef6549c39b6",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

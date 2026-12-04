@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-16-2023",
+ "rotulo": "PLN 16/2023",
+ "dica": "Abre crédito suplementar de R$ 11.639.590,00 ao Orçamento Fiscal da União, em favor da Justiça Federal, do Ministério Público da União e do Conselho Nacional do Ministério Público, com recursos de dotações anuladas.",
+ "ficha": "Reforça dotações para reformas de edifícios-sede da Justiça Federal em Rio Grande e Curitiba, auxílio-moradia no Tribunal Regional Federal da 1ª Região e recuperação do edifício-sede do Tribunal Regional Federal da 4ª Região, em Porto Alegre. Também atende obras de sedes do Ministério Público Federal, em Natal, e do Ministério Público Militar, em Bagé, e campanhas de fortalecimento da imagem institucional do Conselho Nacional do Ministério Público.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2373809",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158737",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2299640"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2299640",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

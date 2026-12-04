@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-24-2025",
+ "rotulo": "PLN 24/2025",
+ "dica": "Acrescenta R$ 46.769.856,00 ao Orçamento de Investimento da União, em crédito suplementar, em favor do Banco da Amazônia, do Serpro e da Companhia Docas do Rio Grande do Norte, com geração própria e dotações parcialmente anuladas.",
+ "ficha": "Abre crédito suplementar de R$ 46.769.856,00 ao Orçamento de Investimento da União. O Banco da Amazônia S.A. recebe R$ 33.327.431, incluindo R$ 24.177.431 para ativos de informática, informação e teleprocessamento e R$ 8.950.000 para a infraestrutura de atendimento. O Serviço Federal de Processamento de Dados recebe R$ 12.245.828 para bens imóveis e a Companhia Docas do Rio Grande do Norte, R$ 1.196.597. Os recursos vêm de geração própria e de anulação parcial de dotações.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2571326",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170918",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021159"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021159",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1283-2024",
+ "rotulo": "MPV 1283/2024",
+ "dica": "Acrescenta R$ 168.268.040,00 ao orçamento, como despesa urgente, para o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome pagar o BPC e a Renda Mensal Vitalícia a idosos e pessoas com deficiência no Rio Grande do Sul.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento como despesa urgente, R$ 168.268.040,00 no Fundo Nacional de Assistência Social. São R$ 63.933.948 para o BPC à Pessoa Idosa e a Renda Mensal Vitalícia por Idade, com 45.279 beneficiários atendidos, e R$ 104.334.092 para o BPC à Pessoa com Deficiência e a Renda Mensal Vitalícia por Invalidez, com 73.891. As duas programações são no Estado do Rio Grande do Sul.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481869",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166959",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848982"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848982",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-31-2024",
+ "rotulo": "PLN 31/2024",
+ "dica": "Muda a LDO 2024 para tratar do contrato de gestão previsto no art. 47 da Lei Complementar nº 101: o repasse do controlador à estatal segue nos Orçamentos Fiscal e da Seguridade Social, e o prazo de projetos de crédito ligados a ele vai a 29 de novembro de 2024.",
+ "ficha": "Altera a Lei nº 14.791 (LDO 2024). As despesas de repasse do controlador às estatais que firmarem contrato de gestão integram os Orçamentos Fiscal e da Seguridade Social. O contrato deve fixar objetivos, metas de desempenho, bens e serviços a fornecer e prazo de vigência, e a estatal o envia à Comissão Mista de Orçamento em trinta dias corridos após a aprovação. Projetos de crédito para essas despesas têm prazo até 29 de novembro de 2024, em vez de 15 de outubro de 2024, e o § 3º do art. 6º é revogado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2461186",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165624",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482665"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482665",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

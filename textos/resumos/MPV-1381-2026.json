@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1381-2026",
+ "rotulo": "MPV 1381/2026",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 3.473.000.000,00 para o Ministério de Minas e Energia pagar, pela ANP, a subvenção econômica à produção e à importação de combustíveis derivados de petróleo e de óleo diesel de uso rodoviário.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 3.473.000.000,00 para o Ministério de Minas e Energia, na unidade da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis. Desse total, R$ 1.243.000.000,00 são para a subvenção econômica à produção e à importação de combustíveis derivados de petróleo, prevista na Medida Provisória nº 1.358, de 2026, e R$ 2.230.000.000,00 para a subvenção econômica à produção e à importação de óleo diesel de uso rodoviário, prevista na Medida Provisória nº 1.363, de 2026.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2641748",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175319",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/430dabf5-ef92-4d06-a776-bdcde1371fcb"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/430dabf5-ef92-4d06-a776-bdcde1371fcb",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

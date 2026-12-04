@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1266-2024",
+ "rotulo": "MPV 1266/2024",
+ "dica": "Permite prorrogar por mais um ano, em caráter excepcional, os prazos de suspensão, isenção ou redução a zero de tributos do drawback para empresas com domicílio no Rio Grande do Sul.",
+ "ficha": "Permite prorrogar por mais um ano, em caráter excepcional, os prazos dos regimes de drawback nas modalidades de suspensão e isenção para empresas com domicílio no Rio Grande do Sul. Vale para prazos já prorrogados antes e com termo final entre 24 de abril e 31 de dezembro de 2024. Na suspensão, alcança também fabricantes-intermediários fora do estado que forneçam a industriais-exportadoras do Rio Grande do Sul, e a análise de encerramento do ato concessório não pode estar concluída.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2462407",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165735",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2488991"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2488991",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

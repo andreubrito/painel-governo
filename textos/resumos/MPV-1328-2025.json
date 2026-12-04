@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1328-2025",
+ "rotulo": "MPV 1328/2025",
+ "dica": "Autoriza destinar até R$ 6.000.000.000,00 a financiamentos, pelo BNDES, para compra de caminhões novos ou seminovos para renovação de frota, e muda a medida provisória que criou linhas de crédito rural para dívidas de produtores rurais.",
+ "ficha": "Autoriza destinar até R$ 6.000.000.000,00, conforme a disponibilidade orçamentária, a financiamentos para compra de caminhões novos ou seminovos, com o Ministério da Fazenda como gestor e o BNDES como agente financeiro. Caminhões novos só podem ser de fabricação nacional; seminovos só podem ser financiados a transportador autônomo de cargas e a pessoas físicas associadas a cooperativas de transporte rodoviário de cargas. Os financiamentos devem ser protocolados no BNDES até 30 de junho de 2026. Também permite liquidar, pela linha de crédito rural da Medida Provisória nº 1.314, de 5 de setembro de 2025, operações contratadas de 1º de julho de 2024 a 30 de junho de 2025.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2597834",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172120",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075205"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075205",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

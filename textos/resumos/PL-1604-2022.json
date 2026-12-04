@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1604-2022",
+ "rotulo": "PL 1604/2022",
+ "dica": "Muda a Lei Maria da Penha: as medidas protetivas de urgência são concedidas a partir do depoimento ou das alegações escritas da ofendida e só podem ser negadas se comprovada a inexistência de risco. A lei vale qualquer que seja a causa da violência.",
+ "ficha": "As medidas protetivas de urgência serão concedidas em análise sumária, independentemente da tipificação penal da violência, de ação penal ou cível, de inquérito policial ou de boletim de ocorrência, e vigorarão enquanto persistir o risco à ofendida ou a seus dependentes. Novo art. 40-A: a lei se aplica a todas as situações do art. 5º, independentemente da causa ou motivação dos atos de violência ou da condição do ofensor ou da ofendida. Toda situação de violência doméstica e familiar contra a mulher configura violência baseada no gênero.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345499",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/153558",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2228740"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2228740",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

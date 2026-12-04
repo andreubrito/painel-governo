@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-8-2024",
+ "rotulo": "PLN 8/2024",
+ "dica": "Abre crédito especial de R$ 94.835.105,00 para diversos órgãos do Poder Executivo, com recursos da anulação de outras dotações, para novas despesas como contribuições a organismos internacionais, obra da Polícia Federal e construção de porto.",
+ "ficha": "Abre crédito especial de R$ 94.835.105,00 nos Orçamentos Fiscal e da Seguridade Social da União, com recursos da anulação de dotações. Inclui novas programações como a contribuição voluntária à Organização dos Estados Ibero-Americanos (OEI), um pátio multipropósito da Polícia Federal no Rio de Janeiro, a compra do prédio da Ancine e a construção do Porto (IP4) nos Estados do Amazonas, Pará, Bahia, Pernambuco e Alagoas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2431160",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163337",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2417018"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2417018",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

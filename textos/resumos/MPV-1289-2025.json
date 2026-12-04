@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1289-2025",
+ "rotulo": "MPV 1289/2025",
+ "dica": "Abre crédito extraordinário de R$ 4.177.883.185,00 em favor de Operações Oficiais de Crédito, para pagar subvenção econômica em operações de crédito rural: custeio agropecuário, comercialização de produtos agropecuários, investimento rural e agroindustrial e Pronaf.",
+ "ficha": "O valor se divide em R$ 763.519.299 para custeio agropecuário, R$ 17.001.719 para comercialização de produtos agropecuários, R$ 2.751.580.197 para investimento rural e agroindustrial e R$ 645.781.970 para o Programa Nacional de Fortalecimento da Agricultura Familiar. As subvenções têm base na Lei nº 8.427.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2485223",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167342",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2861093"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2861093",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1322-2025",
+ "rotulo": "MPV 1322/2025",
+ "dica": "Autoriza o IBGE a prorrogar, por até um ano, até 509 contratos temporários de Agente de Pesquisa e Mapeamento e até 33 de Supervisor de Coleta e Qualidade, e o Ministério da Gestão a prorrogar até 27 contratos da Comissão Especial dos Ex-Territórios Federais.",
+ "ficha": "Autoriza prorrogar contratos por tempo determinado, por até um ano: no IBGE, até 509 de Agente de Pesquisa e Mapeamento e até 33 de Supervisor de Coleta e Qualidade; no Ministério da Gestão e da Inovação em Serviços Públicos, até 27 de profissionais da Comissão Especial dos Ex-Territórios Federais de Rondônia, do Amapá e de Roraima. No IBGE, vale para contratos vigentes que vençam antes de 31 de março de 2026, sem passar de 31 de dezembro de 2026; no Ministério, sem passar de 31 de dezembro de 2027. As prorrogações dependem de disponibilidade orçamentária e financeira.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2579792",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171408",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055047"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055047",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

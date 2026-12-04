@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1249-2024",
+ "rotulo": "MPV 1249/2024",
+ "dica": "Muda a lei do Programa Mover: no regime de autopeças não produzidas, a importação pode ser feita diretamente pela empresa habilitada, por encomenda ou por sua conta e ordem, aplicado o equivalente tributário.",
+ "ficha": "Muda o art. 26 da Lei nº 14.902, de 27 de junho de 2024. Dentro do regime de autopeças não produzidas, a empresa habilitada pode importar diretamente, por encomenda ou por conta e ordem, com o equivalente tributário. Nas importações por encomenda ou por conta e ordem, a condição de realizar os investimentos do art. 27 recai sobre a empresa habilitada encomendante ou adquirente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2450712",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164852",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2460960"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2460960",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

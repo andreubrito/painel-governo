@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-1-2025",
+ "rotulo": "PLN 1/2025",
+ "dica": "Acrescenta dois incisos ao § 2º do art. 139 da lei de diretrizes orçamentárias de 2025 (Lei nº 15.080): benefícios tributários das Leis nº 8.248, 11.484, 13.969 e 14.968 e benefícios tributários de proposições do Poder Executivo federal ligados à redução do imposto de renda de pessoas físicas.",
+ "ficha": "O inciso IV do § 2º do art. 139 trata dos benefícios tributários previstos nas Leis nº 8.248, 11.484, 13.969 e 14.968. O inciso V trata dos benefícios tributários de proposições legislativas apresentadas pelo Poder Executivo federal associados à redução do imposto sobre a renda das pessoas físicas. O art. 139 disciplina a proposição legislativa de benefícios tributários.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2487595",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167619",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869040"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869040",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

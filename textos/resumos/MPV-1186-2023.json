@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1186-2023",
+ "rotulo": "MPV 1186/2023",
+ "dica": "Autoriza as autoridades do Sistema Unificado de Atenção à Sanidade Agropecuária a restringir o trânsito de produtos agropecuários e tomar outras medidas em emergência fitossanitária ou zoossanitária, e dispensa processo seletivo em contratações temporárias.",
+ "ficha": "Permite às autoridades do Suasa adotar medidas como estudo epidemiológico, restrição temporária de trânsito de produtos agropecuários e ações compulsórias de controle, sob pena de responsabilização de quem não as cumprir. A União pode doar materiais e insumos a órgãos mobilizados, mesmo sem adimplência. O Ministério da Agricultura e Pecuária pode pagar diárias, passagens e combustível a servidores de outros entes em operações que convocar. Contratação temporária nesses casos dispensa processo seletivo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2401390",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159865",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479847"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479847",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

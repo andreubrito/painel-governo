@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1184-2023",
+ "rotulo": "MPV 1184/2023",
+ "dica": "Define o Imposto de Renda sobre rendimentos de fundos de investimento: retenção na fonte no último dia útil de maio e novembro, ou antes, na distribuição, amortização, resgate ou alienação de cotas, com regime específico para FIP, FIA e ETF.",
+ "ficha": "Sujeita os rendimentos de fundos de investimento, abertos ou fechados, à retenção de Imposto de Renda na fonte no último dia útil de maio e novembro, com alíquota de 15%, ou 20% nos fundos de que trata o art. 6º da Lei nº 11.053, de 2004. Antes dessas datas, a retenção ocorre na distribuição de rendimentos, amortização, resgate ou alienação de cotas. Rendimentos das carteiras dos fundos ficam isentos. FIP, FIA e ETF, exceto os de renda fixa, têm regime específico, sem tributação periódica.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2383267",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159508",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479845"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479845",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

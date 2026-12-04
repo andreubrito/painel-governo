@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1178-2023",
+ "rotulo": "MPV 1178/2023",
+ "dica": "Altera a Medida Provisória nº 1.175, de 5 de junho de 2023: fixa em R$ 800.000.000,00 os recursos para desconto patrocinado na compra de automóvel ou veículo comercial leve sustentável novo e permite autorizar o desconto sem restrição de grupos.",
+ "ficha": "Muda a Medida Provisória nº 1.175, de 5 de junho de 2023, sobre desconto patrocinado na compra de veículos sustentáveis. O Ministério do Desenvolvimento, Indústria, Comércio e Serviços poderá prorrogar os prazos do art. 11 e autorizar, a qualquer momento, o desconto sem restrição de grupos. Os recursos para desconto na compra de automóvel ou veículo comercial leve sustentável novo passam a R$ 800.000.000,00. Também muda os valores por metro cúbico de PIS/Pasep e Cofins dos arts. 19 e 20, com efeitos a partir de 1º de outubro de 2023.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2372048",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158532",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479839"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479839",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

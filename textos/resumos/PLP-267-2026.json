@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-267-2026",
+ "rotulo": "PLP 267/2026",
+ "dica": "Concede remissão integral de créditos da União inscritos em Dívida Ativa até 13 de outubro de 2026, de responsabilidade de pessoas naturais enquadradas como microempreendedor individual (MEI), com juros, multas e encargo legal.",
+ "ficha": "Concede remissão integral de créditos da União inscritos em Dívida Ativa até 13 de outubro de 2026, de pessoas naturais enquadradas como MEI, abrangendo as dívidas do art. 18-A, § 3º, inciso V, alínea a, da Lei Complementar nº 123 e obrigações acessórias, como juros, multas e encargo legal. O beneficiário deve manter em dia os recolhimentos com vencimento nos seis meses seguintes à entrada em vigor, sob pena de cancelamento; a baixa na Dívida Ativa depende de requerimento com prova de desistência das ações judiciais em curso. Não há direito à restituição de valores já pagos. Altera também regras de licitação da Lei Complementar nº 123 para microempresas, empresas de pequeno porte e MEI.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2647522",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183630"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183630",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

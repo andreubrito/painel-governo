@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1183-2023",
+ "rotulo": "MPV 1183/2023",
+ "dica": "Acrescenta R$ 140.230.300,00 ao orçamento do Ministério da Defesa, como despesa urgente, para o emprego das Forças Armadas em apoio a ações emergenciais na Terra Indígena Yanomami.",
+ "ficha": "Acrescenta R$ 140.230.300,00 ao orçamento do Ministério da Defesa, como despesa urgente. O valor vai para a ação Emprego das Forças Armadas em Apoio a Ações Emergenciais em Terras Indígenas, do programa Cooperação com o Desenvolvimento Nacional, para o apoio na Terra Indígena Yanomami.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2375081",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158879",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479844"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479844",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

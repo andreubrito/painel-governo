@@ -1,8 +1,8 @@
 {
  "chave": "PL-2685-2022",
  "rotulo": "PL 2685/2022",
- "dica": "Institui o Programa Emergencial de Renegociação de Dívidas de Pessoas Físicas Inadimplentes, o Desenrola Brasil, e estabelece normas para facilitar o acesso a crédito e reduzir riscos de inadimplemento e de superendividamento.",
- "ficha": "Institui o Programa Emergencial de Renegociação de Dívidas de Pessoas Físicas Inadimplentes, chamado Desenrola Brasil. Estabelece normas para facilitar o acesso a crédito e mitigar os riscos de inadimplemento e de superendividamento de pessoas físicas. Altera a Consolidação das Leis do Trabalho, o Código Civil e as Leis nºs 10.522, de 19 de julho de 2002, e 12.087, de 11 de novembro de 2009. Revoga dispositivo do Código Eleitoral e a Medida Provisória nº 1.176, de 5 de junho de 2023.",
+ "dica": "Cria o Desenrola Brasil, programa para renegociar dívidas privadas de pessoas físicas inscritas em cadastros de inadimplentes. O programa dura até 31 de dezembro de 2023.",
+ "ficha": "Cria o Desenrola Brasil, programa para renegociar dívidas privadas de pessoas físicas inscritas em cadastros de inadimplentes, com duração até 31 de dezembro de 2023. A Faixa 1 cobre dívidas de quem tem renda mensal de até 2 salários mínimos ou está no CadÚnico, e o crédito para quitá-las tem juros de no máximo 1,99% ao mês. Os credores devem excluir dos cadastros as dívidas renegociadas. Altera ainda a Consolidação das Leis do Trabalho, o Código Civil e outras leis, e revoga a Medida Provisória nº 1.176, de 5 de junho de 2023.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2336393",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/159868",
@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4631fdff-1296-405d-a32f-3472845b0127",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

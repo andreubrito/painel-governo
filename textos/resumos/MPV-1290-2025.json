@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1290-2025",
+ "rotulo": "MPV 1290/2025",
+ "dica": "Libera a movimentação da conta vinculada do FGTS do trabalhador que optou pelo saque-aniversário e teve contrato de trabalho extinto ou suspenso entre 1º de janeiro de 2020 e a entrada em vigor da medida.",
+ "ficha": "O pagamento automático de até R$ 3.000,00 do saldo disponível é feito em 6 de março de 2025 a quem tem conta bancária cadastrada para receber recursos do FGTS, e o valor remanescente em 17 de junho de 2025. Quem não tem conta cadastrada recebe nos canais físicos da Caixa Econômica Federal, conforme calendário a ser divulgado. Mantém-se a totalidade das garantias de quem fez alienação ou cessão fiduciária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2485868",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167436",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868073"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868073",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1363-2026",
+ "rotulo": "MPV 1363/2026",
+ "dica": "Autoriza a União a pagar subvenção de R$ 1,12 por litro de óleo diesel de uso rodoviário comercializado por produtores e importadores, de 1º de junho a 31 de dezembro de 2026, para estabilizar preço e oferta diante do conflito no Oriente Médio.",
+ "ficha": "Autoriza a União a conceder subvenção econômica de R$ 1,12 por litro de óleo diesel de uso rodoviário comercializado por produtores e importadores autorizados pela ANP, de 1º de junho a 31 de dezembro de 2026. Quem adere deduz o valor do preço de venda e identifica o desconto na nota fiscal eletrônica; a ANP paga em até trinta dias do requerimento. Ato do Ministro da Fazenda pode interromper a subvenção ou alterar o valor ao fim de cada período de dois meses, com aviso prévio de quinze dias. A medida também adia para 4 de dezembro de 2026 as tarifas de navegação aérea das companhias aéreas nacionais com vencimento em setembro, outubro e novembro.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2629391",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174397",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140616"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140616",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

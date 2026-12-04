@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1258-2024",
+ "rotulo": "MPV 1258/2024",
+ "dica": "Acrescenta R$ 514.474.666,00 ao orçamento, como despesa urgente, para ações na Amazônia Legal de ministérios como os da Justiça e Segurança Pública, do Meio Ambiente e Mudança do Clima e da Defesa.",
+ "ficha": "Acrescenta R$ 514.474.666,00 ao orçamento, como despesa urgente. Entre os itens, todos na Amazônia Legal, estão R$ 154.750.049 para o emprego conjunto ou combinado das Forças Armadas, R$ 130.000.000 para ações de proteção e defesa civil, R$ 45.895.000 para fiscalização ambiental e prevenção e combate a incêndios florestais pelo Instituto Chico Mendes e R$ 42.153.192 para prevenção e controle de incêndios florestais em áreas federais pelo Ibama.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2458708",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165515",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479129"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479129",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

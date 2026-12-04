@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-245-2019",
+ "rotulo": "PLP 245/2019",
+ "dica": "Regulamenta a aposentadoria especial no Regime Geral de Previdência Social: exige 15, 20 ou 25 anos de exposição a agentes nocivos à saúde, com idade mínima ou pontos, e fixa regra própria para vigilância e guarda municipal.",
+ "ficha": "Define a aposentadoria especial para quem trabalha exposto a agentes químicos, físicos e biológicos nocivos à saúde: 180 contribuições mensais e 15, 20 ou 25 anos de exposição, com idade mínima ou soma de pontos. Segurado empregado em vigilância ostensiva, transporte de valores ou guarda municipal se aposenta aos 60 anos de idade e 25 de contribuição. Atividade perigosa segundo a legislação trabalhista não basta para ser considerada especial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2363310",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/139697",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2274857"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2274857",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

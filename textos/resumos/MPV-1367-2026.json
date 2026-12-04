@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1367-2026",
+ "rotulo": "MPV 1367/2026",
+ "dica": "Acrescenta R$ 337.483.432,00 ao orçamento, como despesa urgente, para o Ministério do Meio Ambiente e Mudança do Clima pagar ações de prevenção e combate a incêndios florestais e de fiscalização ambiental do Ibama e do ICMBio.",
+ "ficha": "Acrescenta R$ 337.483.432,00 ao orçamento, como despesa urgente, em favor do Ministério do Meio Ambiente e Mudança do Clima. Ao Ibama vão R$ 194.417.722, sendo R$ 149.274.818 para prevenção e controle de incêndios florestais nas áreas federais prioritárias e R$ 45.142.904 para controle e fiscalização ambiental. Ao Instituto Chico Mendes de Conservação da Biodiversidade vão R$ 143.065.710, para fiscalização ambiental e prevenção e combate a incêndios florestais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2632301",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174624",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157740"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157740",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

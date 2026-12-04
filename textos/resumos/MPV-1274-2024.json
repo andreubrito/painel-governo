@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1274-2024",
+ "rotulo": "MPV 1274/2024",
+ "dica": "Muda a lei da Política Nacional Aldir Blanc de Fomento à Cultura: a União entregará R$ 15 bilhões a estados, Distrito Federal e municípios a partir de 2023, com programação de até R$ 3 bilhões por ano.",
+ "ficha": "Muda a Lei nº 14.399, de 8 de julho de 2022. A União entrega aos Estados, ao Distrito Federal e aos Municípios R$ 15 bilhões a partir de 2023, com programação orçamentária de até R$ 3 bilhões a cada ano, e esses entes devem comprovar a destinação de recursos próprios à cultura. Até 2026 o repasse pode ir a estrutura definida pelo ente que não tenha fundo de cultura; a partir de 2027 só recebem os entes que dispuserem de fundo. Recursos não destinados por descumprimento de prazos são redistribuídos aos demais entes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2471167",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166208",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825400"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825400",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

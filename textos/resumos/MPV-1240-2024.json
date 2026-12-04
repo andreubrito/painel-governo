@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1240-2024",
+ "rotulo": "MPV 1240/2024",
+ "dica": "Muda o Código Brasileiro de Aeronáutica: dispensa acordo bilateral prévio ou tratamento recíproco para usar tripulação estrangeira em serviços aéreos no País em situação de emergência, calamidade pública ou emergência ambiental.",
+ "ficha": "Muda o art. 157 da Lei nº 7.565, de 19 de dezembro de 1986. Operadores brasileiros ou estrangeiros ficam dispensados de acordo bilateral prévio ou de tratamento recíproco para usar tripulação estrangeira nos serviços aéreos prestados no País quando houver situação de emergência ou estado de calamidade pública reconhecidos pelo Poder Executivo federal, ou emergência ambiental declarada na forma da Lei nº 8.745, de 9 de dezembro de 1993.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2448255",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164637",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458984"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458984",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

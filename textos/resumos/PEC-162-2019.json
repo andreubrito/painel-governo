@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-162-2019",
+ "rotulo": "PEC 162/2019",
+ "dica": "Altera o inciso VIII-A do art. 93 da Constituição para permitir a permuta entre juízes de direito vinculados a diferentes tribunais, em comarca de igual entrância e dentro do mesmo segmento de justiça.",
+ "ficha": "Muda a redação do inciso VIII-A do art. 93 da Constituição Federal. A remoção a pedido ou a permuta de magistrados de comarca de igual entrância, dentro do mesmo segmento de justiça, inclusive entre juízes de segundo grau vinculados a diferentes tribunais, na justiça estadual, federal ou do trabalho, deve atender, no que couber, ao disposto nas alíneas a, b, c e e do inciso II do art. 93 e no art. 94.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2224532",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154406",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a119ef4d-c432-4dc1-a5ca-35150b3b29f4"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a119ef4d-c432-4dc1-a5ca-35150b3b29f4",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

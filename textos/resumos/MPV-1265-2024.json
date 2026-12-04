@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1265-2024",
+ "rotulo": "MPV 1265/2024",
+ "dica": "Acrescenta R$ 383.000.000,00 ao orçamento do Ministério da Integração e do Desenvolvimento Regional, como despesa urgente, para ações de proteção e defesa civil no Estado do Rio Grande do Sul em calamidade pública.",
+ "ficha": "Acrescenta R$ 383.000.000,00 ao orçamento do Ministério da Integração e do Desenvolvimento Regional, como despesa urgente. O valor vai todo para a programação Ações de Proteção e Defesa Civil, no Estado do Rio Grande do Sul, em calamidade pública.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2462212",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165727",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2485038"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2485038",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

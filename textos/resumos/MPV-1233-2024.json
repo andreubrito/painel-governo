@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1233-2024",
+ "rotulo": "MPV 1233/2024",
+ "dica": "Acrescenta R$ 17.587.897.059,00 ao orçamento, como despesa urgente, para os Ministérios da Fazenda, das Cidades, de Portos e Aeroportos e Operações Oficiais de Crédito, em ações no Estado do Rio Grande do Sul.",
+ "ficha": "Abre crédito extraordinário de R$ 17.587.897.059,00. As maiores programações são R$ 15.000.000.000 em financiamentos para mitigação e adaptação às mudanças climáticas e enfrentamento de calamidades públicas e R$ 2.000.000.000 para o Fundo de Arrendamento Residencial. O Anexo inclui ainda R$ 200.000.000 em subvenção a fundos de financiamento de projetos climáticos e R$ 6.000.000 de apoio à operação da Base Aérea de Canoas/RS.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2441212",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164148",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451166"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451166",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2630-2020",
+ "rotulo": "PL 2630/2020",
+ "dica": "Institui a Lei Brasileira de Liberdade, Responsabilidade e Transparência na Internet: redes sociais e serviços de mensageria privada devem vedar contas inautênticas e automatizadas não identificadas e identificar conteúdos impulsionados e publicitários.",
+ "ficha": "Estabelece normas e mecanismos de transparência para provedores de redes sociais e de serviços de mensageria privada. Eles devem adotar medidas para vedar contas inautênticas e contas automatizadas não identificadas como tais, e para identificar os conteúdos impulsionados e publicitários. A lei não se aplica a provedores com menos de 2.000.000 de usuários registrados, para os quais serve de parâmetro para programa de boas práticas. Mensageria vinculada exclusivamente a números de celular deve suspender contas de usuários com contrato rescindido.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2256735",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/141944",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1909983"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1909983",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

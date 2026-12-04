@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-30-2023",
+ "rotulo": "PLN 30/2023",
+ "dica": "Abre crédito especial de R$ 387.140,00 aos Orçamentos Fiscal e da Seguridade Social da União, em favor da Presidência da República e dos Ministérios da Educação, da Saúde e das Comunicações, com recursos de dotações anuladas.",
+ "ficha": "Inclui novas programações. Na Presidência da República, atende despesas com Benefícios Obrigatórios aos Servidores Civis, Empregados, Militares e seus Dependentes, relativas a servidores em exercício no exterior. Nos Ministérios da Educação, da Saúde e das Comunicações, custeia Benefícios e Pensões Indenizatórias Decorrentes de Legislação Especial e/ou Decisões Judiciais, para regularizar a execução dessas despesas em suas unidades orçamentárias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395829",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160480",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344732"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344732",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

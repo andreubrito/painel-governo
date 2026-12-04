@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-25-2024",
+ "rotulo": "PLN 25/2024",
+ "dica": "Dispensa as agências financeiras oficiais de fomento de observar impedimentos e restrições legais para dar crédito a pessoas e empresas de municípios com calamidade pública ou emergência reconhecida, no contexto do Decreto Legislativo nº 36, de 7 de maio de 2024.",
+ "ficha": "Altera a Lei nº 14.791, de 29 de dezembro de 2023, que traz as diretrizes do orçamento de 2024. As agências financeiras oficiais de fomento ficam dispensadas de observar impedimentos e restrições legais ao crédito, na contratação, renovação ou renegociação, de pessoas físicas e jurídicas dos municípios com calamidade pública ou emergência reconhecida pelo Poder Executivo federal, observado o art. 195, § 3º, da Constituição. O afastamento da regularidade ao FGTS vale só para débitos com fatos geradores após 1º de abril de 2024.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2452876",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165018",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2464429"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2464429",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

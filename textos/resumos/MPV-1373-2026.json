@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1373-2026",
+ "rotulo": "MPV 1373/2026",
+ "dica": "Cria o Desenrola Adimplentes, que incentiva pessoas físicas sem vínculo formal de emprego a trocar dívidas por nova operação de crédito em condições mais vantajosas, e o Fies Empreendedor, linha de crédito para beneficiários adimplentes do Fies.",
+ "ficha": "Cria o Desenrola Adimplentes e o Fies Empreendedor. A União fica autorizada a destinar até R$ 3.000.000.000,00 para a linha de crédito do Desenrola Adimplentes, por meio do Banco do Brasil e da Caixa Econômica Federal. Participam pessoas físicas sem vínculo empregatício formal ativo, que não ocupem cargo público nem recebam aposentadoria ou pensão, com dívida de crédito pessoal sem consignação de saldo devedor de até R$ 15.000,00 por instituição financeira. A nova operação tem taxa nominal de juros máxima de 1,99% ao mês.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2635466",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174901",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157733"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157733",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1234-2024",
+ "rotulo": "MPV 1234/2024",
+ "dica": "Inclui no Apoio Financeiro do Rio Grande do Sul as trabalhadoras e os trabalhadores domésticos inscritos no eSocial até 31 de maio de 2024 e os pescadores artesanais que recebem o Seguro Defeso, em Municípios com calamidade ou emergência reconhecida.",
+ "ficha": "Altera a MP nº 1.230 para tornar elegíveis ao Apoio Financeiro os trabalhadores domésticos inscritos no eSocial até 31 de maio de 2024 e os pescadores profissionais artesanais beneficiários do Seguro Defeso na data de publicação, nos Municípios com calamidade pública ou situação de emergência em áreas efetivamente atingidas, reconhecidas pelo Poder Executivo federal. Pescadores que recebem parcelas do seguro-desemprego do período de defeso ficam de fora.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2441857",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164218",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451168"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451168",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

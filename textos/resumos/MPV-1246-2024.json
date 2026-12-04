@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1246-2024",
+ "rotulo": "MPV 1246/2024",
+ "dica": "Acrescenta R$ 230.891.005,00 ao orçamento, como despesa urgente, para o Ministério da Agricultura e Pecuária: subvenção ao prêmio do seguro rural e recuperação de unidades da Embrapa, em ações no Rio Grande do Sul.",
+ "ficha": "Abre crédito extraordinário de R$ 230.891.005,00. Desse total, R$ 210.891.005 são para a subvenção econômica ao prêmio do seguro rural no Rio Grande do Sul. Os outros R$ 20.000.000 vão à Embrapa: R$ 5.994.500 para pesquisa, desenvolvimento e transferência de tecnologias para a agropecuária e R$ 14.005.500 para manutenção e modernização da infraestrutura física de unidades.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2450134",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164789",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458990"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458990",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

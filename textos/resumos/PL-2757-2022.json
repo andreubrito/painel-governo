@@ -1,8 +1,8 @@
 {
  "chave": "PL-2757-2022",
  "rotulo": "PL 2757/2022",
- "dica": "Muda as Leis nº 11.952, de 25 de junho de 2009, e nº 8.629, de 25 de fevereiro de 1993, para tratar da extinção de cláusulas resolutivas constantes de títulos fundiários, e também a Lei nº 13.465, de 11 de julho de 2017.",
- "ficha": "Altera as Leis nº 11.952, de 25 de junho de 2009, e nº 8.629, de 25 de fevereiro de 1993, para dispor sobre a extinção de cláusulas resolutivas constantes de títulos fundiários. Também altera a Lei nº 13.465, de 11 de julho de 2017.",
+ "dica": "Altera as Leis nºs 11.952, de 25 de junho de 2009, e 8.629, de 25 de fevereiro de 1993, e a Lei nº 13.465, de 11 de julho de 2017, para dispor sobre a extinção de cláusulas resolutivas constantes de títulos fundiários.",
+ "ficha": "Muda as Leis nºs 11.952, de 25 de junho de 2009, e 8.629, de 25 de fevereiro de 1993, para dispor sobre a extinção de cláusulas resolutivas constantes de títulos fundiários. Também altera a Lei nº 13.465, de 11 de julho de 2017.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2344909",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155086",
@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0af0f597-2ea2-410f-a96a-c9a82b4d4c7b",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

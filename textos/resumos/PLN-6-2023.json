@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-6-2023",
+ "rotulo": "PLN 6/2023",
+ "dica": "Abre crédito especial de R$ 807.900,00 ao Orçamento Fiscal da União, em favor das Justiças Eleitoral e do Trabalho, para obras e projetos em imóveis na Paraíba e no Rio Grande do Sul, com recursos da anulação de outras dotações.",
+ "ficha": "Abre crédito especial de R$ 807.900,00 no Orçamento Fiscal, em favor das Justiças Eleitoral e do Trabalho. Os recursos vêm da anulação de outras dotações orçamentárias. No Tribunal Regional Eleitoral da Paraíba, o crédito atende a recuperação estrutural dos imóveis dos Cartórios Eleitorais de Sousa e de Jacaraú. No Tribunal Regional do Trabalho da 4ª Região, no Rio Grande do Sul, atende a elaboração dos projetos executivos e complementares de construção do Edifício-Sede do Fórum Trabalhista de Santa Rosa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2362044",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157383",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2271949"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2271949",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

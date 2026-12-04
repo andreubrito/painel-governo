@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1987-2023",
+ "rotulo": "PL 1987/2023",
+ "dica": "Cria funções comissionadas no Quadro de Pessoal do Tribunal de Justiça do Distrito Federal e dos Territórios.",
+ "ficha": "Cria funções comissionadas no Quadro de Pessoal do Tribunal de Justiça do Distrito Federal e dos Territórios (TJDFT).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2357055",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157527",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2260150"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2260150",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

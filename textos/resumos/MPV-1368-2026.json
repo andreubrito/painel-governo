@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1368-2026",
+ "rotulo": "MPV 1368/2026",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 8.000.000.000,00 para o Ministério de Portos e Aeroportos, pelo Fundo Nacional de Aviação Civil, conceder empréstimo a empresas prestadoras de serviços aéreos regulares no mercado brasileiro.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 8.000.000.000,00 para o Ministério de Portos e Aeroportos, na unidade do Fundo Nacional de Aviação Civil. A programação é de apoio financeiro reembolsável, mediante concessão de empréstimo a empresas prestadoras de serviços aéreos regulares no mercado brasileiro. A medida trata de empréstimo a companhias aéreas brasileiras para neutralizar o impacto no custo do querosene de aviação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2634391",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174784",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157738"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157738",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

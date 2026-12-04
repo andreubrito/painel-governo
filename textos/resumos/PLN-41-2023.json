@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-41-2023",
+ "rotulo": "PLN 41/2023",
+ "dica": "Abre crédito suplementar de R$ 405.538.500,00 ao Orçamento Fiscal da União, em favor do Ministério do Turismo e de Operações Oficiais de Crédito, com recursos de outras dotações orçamentárias anuladas.",
+ "ficha": "Reforça dotações do orçamento vigente. No Ministério do Turismo, o dinheiro atende o Apoio a Projetos de Infraestrutura Turística: obras e serviços de infraestrutura turística, tarifas de serviços da Caixa Econômica Federal e complemento de empenho parcial para cumprir decisão judicial. Em Operações Oficiais de Crédito, atende a Concessão de Crédito-Instalação às Famílias Assentadas, para 5.711 famílias do Plano Nacional de Reforma Agrária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395843",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160491",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344752"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344752",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

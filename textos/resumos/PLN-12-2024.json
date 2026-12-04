@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-12-2024",
+ "rotulo": "PLN 12/2024",
+ "dica": "Muda regras da lei orçamentária de 2024 sobre créditos suplementares: autoriza suplementar dotações por causa do art. 14 da Lei Complementar nº 200, de 2023, dispensa requisitos para a defesa civil no Rio Grande do Sul e muda o Anexo V.",
+ "ficha": "Altera o art. 4º da lei orçamentária de 2024, sobre abertura de créditos suplementares. Autoriza suplementar dotações em razão do art. 14 da Lei Complementar nº 200, de 2023, e limita a 30% do valor do subtítulo a anulação de despesas primárias discricionárias para atender despesas não listadas. Dispensa requisitos para o Novo PAC e para a ação de proteção e defesa civil no Rio Grande do Sul. Muda o Anexo V e revoga o inciso VII do § 3º e o § 7º do art. 4º.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2431964",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163383",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2418881"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2418881",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-19-2024",
+ "rotulo": "PLN 19/2024",
+ "dica": "Altera a lei orçamentária de 2024: o limite de anulação de dotações não vale quando se anulam despesas discricionárias bloqueadas para reforçar despesas obrigatórias. Também muda o Anexo V, que lista autorizações de despesas com pessoal.",
+ "ficha": "Altera a Lei nº 14.822, de 22 de janeiro de 2024, que estima a receita e fixa a despesa da União para 2024. Acrescenta ao art. 4º um parágrafo: o limite de anulação de dotações do inciso I do § 2º não se aplica quando a anulação envolver despesas primárias discricionárias bloqueadas, para suplementar despesas primárias obrigatórias. Também muda o Anexo V, com as autorizações específicas de despesas de pessoal e encargos sociais para 2024.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2448128",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164620",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2452482"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2452482",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

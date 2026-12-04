@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1338-2026",
+ "rotulo": "MPV 1338/2026",
+ "dica": "Institui apoio financeiro de R$ 7.300,00, em parcela única, às famílias residentes em áreas atingidas que tiveram dano material ou perda de bens nos municípios da Zona da Mata mineira com calamidade pública reconhecida pelo Poder Executivo federal.",
+ "ficha": "Institui apoio financeiro de R$ 7.300,00, em parcela única e com um recebimento por família, para famílias residentes em áreas inundadas ou danificadas por enxurradas ou deslizamentos nos municípios da Zona da Mata de Minas Gerais com calamidade pública reconhecida pelo Poder Executivo federal. A concessão depende de informações do Poder Executivo municipal e de autodeclaração do responsável familiar. O pagamento é feito pela Caixa Econômica Federal, sob responsabilidade do Ministério da Integração e do Desenvolvimento Regional, e o valor não conta como renda para o Cadastro Único nem para o benefício de prestação continuada.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2607473",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172953",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094409"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094409",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

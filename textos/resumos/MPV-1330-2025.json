@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1330-2025",
+ "rotulo": "MPV 1330/2025",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 60.460.000,00 para o Ministério do Meio Ambiente e Mudança do Clima: ações do Ibama e do Instituto Chico Mendes de prevenção e combate a incêndios florestais e de fiscalização ambiental.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 60.460.000,00 em favor do Ministério do Meio Ambiente e Mudança do Clima. Ao Ibama vão R$ 40.460.000: R$ 35.490.000 para prevenção e controle de incêndios florestais nas áreas federais prioritárias e R$ 4.970.000 para controle e fiscalização ambiental. Ao Instituto Chico Mendes de Conservação da Biodiversidade vão R$ 20.000.000 para fiscalização ambiental e prevenção e combate a incêndios florestais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2598718",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172232",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075209"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075209",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

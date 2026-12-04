@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1327-2025",
+ "rotulo": "MPV 1327/2025",
+ "dica": "Muda o Código de Trânsito: a CNH e a Autorização para Conduzir Ciclomotor valem dez anos para quem tem menos de cinquenta, cinco anos de cinquenta a menos de setenta e três anos a partir dos setenta. Há renovação automática para quem está no RNPC.",
+ "ficha": "Muda o Código de Trânsito Brasileiro. A CNH e a Autorização para Conduzir Ciclomotor passam a valer dez, cinco ou três anos, conforme a idade do condutor. O condutor cadastrado no Registro Nacional Positivo de Condutores terá a habilitação renovada automaticamente, dispensado dos procedimentos do art. 147; isso não vale a partir dos setenta anos e, a partir dos cinquenta, vale para uma única renovação. A CNH poderá ser emitida em meio físico ou digital, a critério do condutor.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2595101",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172005",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075203"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075203",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

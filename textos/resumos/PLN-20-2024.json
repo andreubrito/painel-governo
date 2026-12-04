@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-20-2024",
+ "rotulo": "PLN 20/2024",
+ "dica": "Abre crédito especial de R$ 685.000,00 para o Tribunal de Contas da União pagar benefícios a servidores no exterior, entre eles a Indenização de Representação no Exterior e o Auxílio-Familiar no Exterior. O valor vem da anulação de dotação da mesma ação no âmbito nacional.",
+ "ficha": "Abre crédito especial de R$ 685.000,00 no Orçamento Fiscal da União, em favor do Tribunal de Contas da União, na ação Benefícios Obrigatórios aos Servidores Civis, Empregados, Militares e seus Dependentes, no Exterior. O crédito trata da Indenização de Representação no Exterior e do Auxílio-Familiar no Exterior para a representação do Tribunal na ONU. Os recursos vêm da anulação de dotação da mesma ação no âmbito nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2448739",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164696",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2453832"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2453832",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,8 +1,8 @@
 {
  "chave": "PL-1768-2023",
  "rotulo": "PL 1768/2023",
- "dica": "Dispõe sobre a repactuação de dívidas oriundas de operações de crédito rural e altera a Lei nº 13.340, de 28 de setembro de 2016.",
- "ficha": "Dispõe sobre a repactuação de dívidas oriundas de operações de crédito rural. Altera também a Lei nº 13.340, de 28 de setembro de 2016.",
+ "dica": "Autoriza a repactuação de dívidas de crédito rural contratadas até 31 de dezembro de 2022 por produtores rurais ou por suas cooperativas ou associações, nas condições que especifica, e altera a Lei nº 13.340, de 28 de setembro de 2016.",
+ "ficha": "Para empreendimentos na área de atuação da Sudene e da Sudam, a repactuação vale para dívidas de agricultores familiares, miniprodutores e pequenos e médios produtores, de valor original de até R$ 60.000,00. As condições incluem rebate no saldo devedor, bônus de adimplência e juros de 3% ao ano, com prazo de 10 anos, incluídos 2 de carência, conforme a faixa de valor e o período de contratação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2355510",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/161393",
@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f855466d-957d-4ed3-b972-b3bae787e8e4",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

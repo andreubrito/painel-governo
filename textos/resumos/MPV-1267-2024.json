@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1267-2024",
+ "rotulo": "MPV 1267/2024",
+ "dica": "Autoriza usar até R$ 150 milhões de valores não usados do FGO para cobrir operações do Pronampe com empresas que tiveram prejuízos pela interrupção de energia elétrica na Região Metropolitana de São Paulo em outubro de 2024.",
+ "ficha": "Muda a Lei nº 13.999, de 18 de maio de 2020, para permitir usar até R$ 150 milhões de valores não usados do FGO, ou recuperados, em patrimônio segregado que cobre operações do Pronampe contratadas até 31 de dezembro de 2024 com beneficiários que tiveram perdas materiais pela interrupção de energia elétrica na Região Metropolitana de São Paulo em outubro de 2024. Para as operações vigentes do Pronampe na região, admite prorrogar e suspender o pagamento de parcelas por dois meses, mantida a garantia do FGO.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2463449",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165843",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2488993"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2488993",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4043-2024",
+ "rotulo": "PL 4043/2024",
+ "dica": "Permite diferenciar por bem e por porte de empresa o percentual do Reintegra, que poderá variar entre 0,1% e 3%, e prevê que o Reintegra será extinto quando implementadas condições ligadas a contribuições previstas na Constituição.",
+ "ficha": "Muda o art. 22 da Lei nº 13.043 para dizer que o percentual do Reintegra poderá variar entre 0,1% e 3%, admitidas diferenciações por bem e por porte de empresa. Cria o art. 28-A: o Reintegra será extinto quando efetivamente implementadas a cobrança da contribuição prevista no art. 195, caput, inciso V, da Constituição e a extinção de outras contribuições previstas na Constituição, incluída a do Programa de Integração Social.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2463709",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2488438"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2488438",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

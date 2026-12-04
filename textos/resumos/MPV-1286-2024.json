@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1286-2024",
+ "rotulo": "MPV 1286/2024",
+ "dica": "Cria a Carreira de Desenvolvimento Socioeconômico, a Carreira de Desenvolvimento das Políticas de Justiça e Defesa e a Carreira de Fiscalização da Comissão de Valores Mobiliários e altera remuneração e estrutura de cargos e carreiras do Poder Executivo federal.",
+ "ficha": "Altera a remuneração de servidores e empregados públicos, de cargos em comissão, de funções de confiança e de gratificações do Poder Executivo federal, e unifica regras de incorporação de gratificações de desempenho. Transforma cargos efetivos vagos em outros cargos efetivos, cargos em comissão e funções de confiança. Muda a regra de designação dos membros dos conselhos de entidades fechadas de previdência complementar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481873",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166962",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848985"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848985",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

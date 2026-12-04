@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2342-2022",
+ "rotulo": "PL 2342/2022",
+ "dica": "Cria no quadro do Conselho Nacional de Justiça 20 funções comissionadas FC-6, 20 cargos de Analista Judiciário e 50 de Técnico Judiciário, e muda regras de vantagens pessoais de servidores do Poder Judiciário na Lei nº 11.416.",
+ "ficha": "Cria no Quadro de Pessoal do Conselho Nacional de Justiça 20 funções comissionadas de nível FC-6, 20 cargos efetivos de Analista Judiciário e 50 de Técnico Judiciário. Os cargos são criados e providos aos poucos, de 2023 a 2026, e dependem de autorização na lei orçamentária anual de cada ano. Também muda a Lei nº 11.416: vantagens pessoais incorporadas não serão reduzidas, absorvidas ou compensadas por reajuste, e o Adicional de Qualificação de certos técnicos judiciários vira vantagem pessoal de 5% do vencimento básico.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2334279",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157532",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/aa9e5746-e6c8-474c-82c3-eb9e0736b4dc"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/aa9e5746-e6c8-474c-82c3-eb9e0736b4dc",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

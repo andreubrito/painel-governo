@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1311-2025",
+ "rotulo": "MPV 1311/2025",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 30.590.400,00 para o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, em inclusão produtiva rural e distribuição de alimentos na Região Norte, no enfrentamento da emergência fitossanitária no Amapá e no Pará.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 30.590.400,00 em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome. Vão R$ 17.590.400 para inclusão produtiva rural na Região Norte e R$ 13.000.000 para distribuição de alimentos a grupos populacionais tradicionais e específicos e a famílias em situação de insegurança alimentar e nutricional advindas de situações de emergência ou calamidade pública, também na Região Norte.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2555416",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170227",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055026"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055026",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

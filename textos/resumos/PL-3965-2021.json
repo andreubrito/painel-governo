@@ -1,8 +1,8 @@
 {
  "chave": "PL-3965-2021",
  "rotulo": "PL 3965/2021",
- "dica": "Muda o Código de Trânsito Brasileiro para permitir que recursos arrecadados com multas de trânsito sejam destinados ao custeio da habilitação de condutores de baixa renda.",
- "ficha": "Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro). Permite a destinação de recursos arrecadados com multas de trânsito para o custeio da habilitação de condutores de baixa renda.",
+ "dica": "Muda o Código de Trânsito Brasileiro para permitir que a receita das multas de trânsito custeie a habilitação de candidatos de baixa renda, que são os incluídos no Cadastro Único para Programas Sociais do Governo Federal (CadÚnico).",
+ "ficha": "A lista de aplicações exclusivas da receita das multas passa a incluir o custeio do processo de habilitação de condutores de baixa renda, ao lado de sinalização, engenharia de tráfego, policiamento, fiscalização, renovação de frota e educação de trânsito. O custeio cobre as taxas e demais despesas do processo de formação de condutores e de concessão do documento de habilitação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2306513",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157536",
@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/291d741b-ae81-46c9-bd74-fa8f805f5b0e",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,8 +1,8 @@
 {
  "chave": "PL-5497-2019",
  "rotulo": "PL 5497/2019",
- "dica": "Prorroga até 31 de dezembro de 2031 a obrigação de exibir obras cinematográficas brasileiras de longa metragem nas salas de cinema e a de distribuidoras de vídeo doméstico manterem obras brasileiras entre seus títulos.",
- "ficha": "Altera a Medida Provisória nº 2.228-1, de 6 de setembro de 2001, que estabelece princípios gerais da Política Nacional do Cinema. Até 31 de dezembro de 2031, as empresas donas, locatárias ou arrendatárias de salas de exibição comercial exibem filmes brasileiros de longa metragem por um número de dias fixado a cada ano por decreto. Se o Poder Executivo não editar o decreto até 31 de dezembro, ele é prorrogado para o ano seguinte. Até a mesma data, as distribuidoras de vídeo doméstico mantêm um percentual anual de obras brasileiras entre seus títulos e as lançam comercialmente.",
+ "dica": "Prorroga até 31 de dezembro de 2033 a obrigação de empresas donas, locatárias ou arrendatárias de salas de exibição comercial exibirem filmes brasileiros de longa-metragem, com número mínimo de sessões fixado a cada ano por decreto.",
+ "ficha": "Altera a Medida Provisória nº 2.228-1, de 6 de setembro de 2001, que estabelece princípios gerais da Política Nacional do Cinema. Se o regulamento não for publicado com a regularidade anual, continuam em vigor os quantitativos do último regulamento. O descumprimento sujeita a advertência ou a multa de 5% da receita bruta média diária do complexo cinematográfico, multiplicada pelo número de sessões de descumprimento. A Ancine afere o cumprimento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2224999",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/160386",
@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/57dfebb6-d2f3-4258-9ee1-6afe8ef91805",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

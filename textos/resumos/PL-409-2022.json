@@ -1,8 +1,8 @@
 {
  "chave": "PL-409-2022",
  "rotulo": "PL 409/2022",
- "dica": "Aprova o Plano Nacional do Esporte, que fixa princípios, objetivos e metas para as políticas públicas de esporte e deve ser renovado a cada dez anos.",
- "ficha": "Define como princípios a autonomia das entidades do esporte e o esporte como direito social, e como objetivos democratizar o acesso ao esporte, descentralizar a gestão, combater o sedentarismo e promover a educação antidopagem. União, Estados, Distrito Federal e Municípios atuam em colaboração, com adesão voluntária por termo. A ementa atualizada diz que também altera as Leis nºs 13.756, de 12 de dezembro de 2018, e 11.438, de 29 de dezembro de 2006.",
+ "dica": "Aprova o Plano Nacional do Esporte, que deve ser atualizado e renovado a cada 10 anos, e muda as Leis nºs 13.756, de 12 de dezembro de 2018, e 11.438, de 29 de dezembro de 2006, que tratam do financiamento do plano.",
+ "ficha": "Define como princípios, entre outros, a autonomia das entidades do Sistema Nacional do Desporto e o esporte como direito social, e como objetivos, entre outros, democratizar e universalizar o acesso ao esporte, descentralizar a gestão e combater o sedentarismo. União, Estados, Distrito Federal e Municípios atuam em colaboração, e Estados, Distrito Federal e Municípios se vinculam ao plano por termo de adesão voluntária. Na Lei nº 13.756, veda o contingenciamento de recursos do esporte.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2316624",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/154446",
@@ -10,7 +10,7 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/79340633-03f3-48eb-b23a-50eee4f848b3",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

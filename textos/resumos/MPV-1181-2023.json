@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1181-2023",
+ "rotulo": "MPV 1181/2023",
+ "dica": "Altera as tabelas de remuneração das forças de segurança do Distrito Federal e dos extintos Territórios Federais, muda regras de pessoal da Funai e institui o Programa de Enfrentamento à Fila da Previdência Social.",
+ "ficha": "Altera os anexos que fixam a remuneração da Polícia Militar, do Corpo de Bombeiros Militar e da Polícia Civil do Distrito Federal e da Polícia Militar e do Corpo de Bombeiros Militar dos extintos Territórios Federais. Reserva de 10% a 30% das vagas de concursos da Funai a indígenas. Institui o Programa de Enfrentamento à Fila da Previdência Social, com o PERF-INSS de R$ 68,00 e o PERF-PMF de R$ 75,00.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374255",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158813",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479842"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479842",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

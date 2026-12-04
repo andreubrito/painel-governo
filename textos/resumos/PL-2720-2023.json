@@ -1,8 +1,8 @@
 {
  "chave": "PL-2720-2023",
  "rotulo": "PL 2720/2023",
- "dica": "Tipifica crimes de discriminação contra pessoas expostas politicamente, contra quem responde a investigação ou procedimento investigatório e contra réus em processo judicial em curso. Altera a Lei nº 13.506, de 13 de novembro de 2017.",
- "ficha": "Tipifica crimes de discriminação contra pessoas expostas politicamente, contra pessoas que respondem a investigação preliminar, termo circunstanciado, inquérito ou outro procedimento investigatório de infração penal, civil ou administrativa e contra quem é réu em processo judicial em curso. Altera a Lei nº 13.506, de 13 de novembro de 2017, para prescrever os procedimentos das instituições financeiras quando negarem abrir ou manter conta ou recusarem conceder crédito.",
+ "dica": "Tipifica como crime, com reclusão de 2 a 4 anos e multa, negar conta corrente, crédito ou outro serviço a alguém por ser pessoa exposta politicamente, investigada ou ré em processo em curso. Obriga o banco a justificar por escrito a negativa de conta ou crédito.",
+ "ficha": "Tipifica crimes de discriminação contra pessoas expostas politicamente, contra quem responde a investigação ou procedimento investigatório de infração penal, civil ou administrativa e contra réus em processo judicial em curso. Negar-lhes conta corrente, crédito ou outro serviço por essa condição tem pena de reclusão de 2 a 4 anos e multa. Altera a Lei nº 13.506, de 13 de novembro de 2017: a instituição financeira que negar abrir ou manter conta, ou recusar crédito, deve entregar ao solicitante documento escrito com a motivação em até 5 dias úteis, sob multa de R$ 10.000,00 por dia de atraso. A regra vale também para administradoras de meios de pagamento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2364109",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/158351",
@@ -10,7 +10,7 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cae81d7-f67c-46c4-8ed5-c9976b85b23b",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

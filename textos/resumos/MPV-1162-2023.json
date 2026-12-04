@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1162-2023",
+ "rotulo": "MPV 1162/2023",
+ "dica": "Dispõe sobre o Programa Minha Casa, Minha Vida, programa habitacional, e altera o Decreto-Lei nº 3.365, de 1941, e diversas leis, entre elas as Leis nº 6.015, de 1973, nº 10.406, de 2002, e nº 14.133, de 2021.",
+ "ficha": "Dispõe sobre o Programa Minha Casa, Minha Vida, programa habitacional. Altera o Decreto-Lei nº 3.365, de 21 de junho de 1941, e diversas leis, entre elas a Lei nº 4.591, de 16 de dezembro de 1964, a Lei nº 6.015, de 31 de dezembro de 1973, a Lei nº 8.036, de 11 de maio de 1990, a Lei nº 10.406, de 10 de janeiro de 2002, e a Lei nº 14.133, de 1º de abril de 2021.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2348811",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155886",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479823"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479823",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

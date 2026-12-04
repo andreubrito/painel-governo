@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1201-2023",
+ "rotulo": "MPV 1201/2023",
+ "dica": "Perdoa totalmente o Imposto de Importação e o Imposto sobre Produtos Industrializados lançados de ofício quando a origem de produtos automotivos importados do Paraguai é desqualificada, nas importações amparadas por Certificado de Origem apresentado até 23 de setembro de 2020.",
+ "ficha": "Concede remissão total dos créditos tributários do Imposto de Importação e do Imposto sobre Produtos Industrializados decorrentes de lançamento de ofício, quando ocorrer a desqualificação da origem de importações de produtos automotivos da República do Paraguai, amparadas por Certificado de Origem apresentado até 23 de setembro de 2020 para reconhecimento de preferência tarifária ao amparo do Regime de Origem do Mercosul.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2416522",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161790",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479862"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479862",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

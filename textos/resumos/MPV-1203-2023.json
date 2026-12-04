@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1203-2023",
+ "rotulo": "MPV 1203/2023",
+ "dica": "Cria as carreiras de Especialista em Indigenismo (nível superior) e de Técnico em Indigenismo (nível intermediário), com jornada de quarenta horas semanais, e a Carreira de Tecnologia da Informação. Também muda a remuneração de cargos e carreiras específicos.",
+ "ficha": "Cria a Carreira de Especialista em Indigenismo, de nível superior, e a de Técnico em Indigenismo, de nível intermediário, com jornada de quarenta horas semanais. Os cargos de Indigenista Especializado e de Agente em Indigenismo do Plano Geral de Cargos do Poder Executivo são reorganizados nesses cargos. Cria também o Plano Especial de Cargos da Funai e a Carreira de Tecnologia da Informação, e muda a remuneração do Analista Técnico de Políticas Sociais e das carreiras e do plano especial da Agência Nacional de Mineração.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2416809",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161857",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479864"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479864",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

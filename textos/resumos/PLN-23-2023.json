@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-23-2023",
+ "rotulo": "PLN 23/2023",
+ "dica": "Abre crédito especial de R$ 129.908.544,00 ao Orçamento da Seguridade Social da União, em favor do Ministério da Previdência Social, para os Pagamentos Extraordinários por Redução de Fila do INSS e da Perícia Médica Federal.",
+ "ficha": "Inclui nova programação para o PERF-INSS e o PERF-PMF, pagamentos extraordinários por redução de fila. Segundo a Medida Provisória nº 1.181, de 18 de julho de 2023, o PERF-INSS corresponde a R$ 68,00 e o PERF-PMF a R$ 75,00, pagos conforme tabela de correlação de processos ou serviços concluídos. Os recursos vêm da anulação de dotação orçamentária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2375398",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158909",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305114"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305114",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

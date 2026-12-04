@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1292-2023",
+ "rotulo": "PL 1292/2023",
+ "dica": "Altera o marco legal da microgeração e minigeração distribuída: a distribuidora não pode recusar pedido por falha sanável, e o interessado tem 30 dias para corrigir. Muda também regras de tarifa, valor mínimo e custo de transporte.",
+ "ficha": "Muda a Lei nº 14.300, de 6 de janeiro de 2022. A distribuidora não pode recusar o pedido por vício formal sanável ou falta de documentos: notifica as pendências, que o acessante corrige em até 30 dias. A distribuidora tem até 30 dias para operacionalizar a mudança de percentuais ou a realocação de créditos pedida pelo consumidor-gerador. Não se aplica custo de transporte à injeção de energia da microgeração distribuída.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2352292",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2246677"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2246677",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

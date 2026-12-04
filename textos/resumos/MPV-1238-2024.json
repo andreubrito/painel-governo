@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1238-2024",
+ "rotulo": "MPV 1238/2024",
+ "dica": "Acrescenta R$ 1.348.356.276,00 ao orçamento, como despesa urgente, para diversos órgãos do Poder Judiciário, entre eles o Supremo Tribunal Federal, o Superior Tribunal de Justiça, a Justiça Federal e a Justiça do Trabalho.",
+ "ficha": "Acrescenta R$ 1.348.356.276,00 ao orçamento, como despesa urgente, no Programa de Gestão e Manutenção do Poder Judiciário. Entre os itens estão R$ 435.397.612 para a Justiça Federal de Primeiro Grau, R$ 52.900.000 para o Tribunal Superior do Trabalho, R$ 9.515.368 para o Superior Tribunal de Justiça e R$ 6.634.407 para o Supremo Tribunal Federal, além de tribunais regionais do trabalho e da Justiça Militar da União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2446439",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164441",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451175"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451175",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

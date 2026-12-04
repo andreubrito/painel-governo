@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1825-2022",
+ "rotulo": "PL 1825/2022",
+ "dica": "Institui a Lei Geral do Esporte, que trata do Sistema Nacional do Esporte, da ordem econômica esportiva, da integridade esportiva e do Plano Nacional para a Cultura de Paz no Esporte.",
+ "ficha": "Institui a Lei Geral do Esporte e divide a prática esportiva em três níveis, sem hierarquia entre si: formação esportiva, excelência esportiva e esporte para toda a vida. Diz que todos têm direito à prática esportiva e que promover atividades físicas para todos, notadamente para pessoas com deficiência e em vulnerabilidade social, é dever do Estado. Na formação esportiva, o menor de 12 a 14 anos não pode ser alojado nas dependências do clube, e sua participação em competições depende de autorização dos pais ou responsáveis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2330849",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156611",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2193136"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2193136",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

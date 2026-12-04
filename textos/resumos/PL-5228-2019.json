@@ -1,8 +1,8 @@
 {
  "chave": "PL-5228-2019",
  "rotulo": "PL 5228/2019",
- "dica": "Altera a Consolidação das Leis do Trabalho (CLT) para instituir o contrato de primeiro emprego e o contrato de recolocação profissional.",
- "ficha": "Muda a Consolidação das Leis do Trabalho (CLT), aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para criar duas modalidades de contrato: o de primeiro emprego e o de recolocação profissional. A proposição tem o apelido oficial de Lei Bruno Covas.",
+ "dica": "Altera a CLT para instituir o contrato de primeiro emprego e o contrato de recolocação profissional. A proposição tem o apelido oficial de Lei Bruno Covas.",
+ "ficha": "Altera a Consolidação das Leis do Trabalho (CLT), aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para instituir o contrato de primeiro emprego e o contrato de recolocação profissional. A proposição tem o apelido oficial de Lei Bruno Covas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2285157",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/138998",
@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/8c6f0973-af0a-4b18-9552-3c24767b6c68",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

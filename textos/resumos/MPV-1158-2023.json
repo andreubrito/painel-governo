@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1158-2023",
+ "rotulo": "MPV 1158/2023",
+ "dica": "Muda a composição do Conselho Monetário Nacional, vincula o Coaf administrativamente ao Ministério da Fazenda e fixa regras para o tratamento de dados pessoais pelo Coaf.",
+ "ficha": "O Conselho Monetário Nacional passa a ter o Ministro da Fazenda, que o preside, o Ministro do Planejamento e Orçamento e o Presidente do Banco Central. O Coaf mantém autonomia técnica e operacional e passa a se vincular administrativamente ao Ministério da Fazenda, cujo Ministro escolhe e nomeia o presidente e os membros do Plenário. O acervo, os direitos e as obrigações do Coaf são transferidos ao Ministério da Fazenda, e o Banco Central presta apoio técnico e administrativo até 31 de dezembro de 2023. O tratamento de dados pessoais pelo Coaf segue regras como uso estritamente necessário e proibição de fins discriminatórios, ilícitos ou abusivos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345555",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155688",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479819"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479819",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

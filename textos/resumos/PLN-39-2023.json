@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-39-2023",
+ "rotulo": "PLN 39/2023",
+ "dica": "Abre crédito suplementar de R$ 784.013.628,00 aos Orçamentos Fiscal e da Seguridade Social da União, em favor de diversos órgãos do Poder Executivo, com excesso de arrecadação, superávit financeiro de 2022 e anulação de dotações.",
+ "ficha": "Os recursos vêm de excesso de arrecadação (R$ 94.306.030,00), superávit financeiro apurado no balanço patrimonial de 2022 (R$ 51.734.042,00) e anulação de dotações orçamentárias (R$ 637.973.556,00). O crédito atende, entre outros, a Presidência da República e os Ministérios da Educação (educação infantil, hospitais universitários federais, universidades e institutos federais), da Justiça e Segurança Pública, de Minas e Energia, dos Transportes e da Cultura.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395841",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160489",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344749"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344749",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

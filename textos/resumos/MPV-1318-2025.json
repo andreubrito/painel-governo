@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1318-2025",
+ "rotulo": "MPV 1318/2025",
+ "dica": "Institui o REDATA, regime especial de tributação para quem instalar ou ampliar serviços de datacenter no país, com benefícios condicionados a compromissos, e destina ao Fundo Nacional para a Criança e o Adolescente as multas do Estatuto Digital da Criança e do Adolescente.",
+ "ficha": "Muda a Lei nº 11.196, de 21 de novembro de 2005, para criar o REDATA. Pode ser habilitada a empresa que implemente projeto de instalação ou ampliação de serviços de datacenter no território nacional, não seja optante do Simples e esteja regular com os tributos federais. Para a habilitação, ela assume compromissos como disponibilizar ao mercado interno no mínimo 10% da capacidade instalada com os benefícios e usar energia elétrica de fontes limpas ou renováveis. As multas da Lei nº 15.211 vão ao Fundo Nacional para a Criança e o Adolescente por cinco anos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2562174",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170521",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055041"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055041",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

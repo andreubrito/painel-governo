@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1359-2026",
+ "rotulo": "MPV 1359/2026",
+ "dica": "Autoriza a União a destinar até R$ 30.000.000.000,00 para linhas de financiamento reembolsável a profissionais de transporte privado individual de passageiros, taxistas e cooperativas de taxistas comprarem veículos novos que atendam a critérios de sustentabilidade.",
+ "ficha": "Autoriza a União, observada a disponibilidade orçamentária e financeira, a destinar até R$ 30.000.000.000,00 para essas linhas de financiamento. O Ministério da Fazenda é o órgão gestor dos recursos e o BNDES, o agente financeiro; condições, encargos e prazos são definidos pelo Conselho Monetário Nacional. O acesso fica limitado a um veículo por beneficiário, ou por cooperado no caso das cooperativas, e as linhas devem ser contratadas em até cento e vinte dias da publicação. O Conselho Monetário Nacional poderá fixar condições diferenciadas de taxas, prazos e carência para aquisição de veículo por mulheres.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2625945",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174220",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136443"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136443",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

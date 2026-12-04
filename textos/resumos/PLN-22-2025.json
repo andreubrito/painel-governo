@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-22-2025",
+ "rotulo": "PLN 22/2025",
+ "dica": "Abre crédito especial de R$ 600 mil para as Justiças Eleitoral, do Trabalho e do Distrito Federal e dos Territórios: conservação de infraestrutura de tribunais eleitorais, fórum trabalhista em Rio Verde e complexo de armazenamento do TJDFT.",
+ "ficha": "Abre crédito especial de R$ 600 mil. Destina R$ 240.000 ao Tribunal Regional Eleitoral de Goiás e R$ 110.000 ao do Piauí, para conservação e recuperação de infraestrutura, R$ 100.000 à construção do Fórum Trabalhista de Rio Verde, em Goiás, e R$ 150.000 à construção do Complexo de Armazenamento do TJDFT. Os recursos vêm de excesso de arrecadação, de R$ 150.000, e da anulação de dotações, de R$ 450.000.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2571322",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170916",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021154"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021154",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

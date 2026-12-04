@@ -1,0 +1,20 @@
+{
+ "chave": "PL-709-2023",
+ "rotulo": "PL 709/2023",
+ "dica": "Muda a Lei nº 8.629, de 25 de fevereiro de 1993: quem for identificado como participante de invasão ou esbulho de imóvel rural, público ou privado, fica impedido por 8 anos de licitar ou contratar com o poder público, de receber benefícios do governo federal e de se inscrever em concurso público.",
+ "ficha": "O impedimento dura 8 anos, contados da cessação da conduta, e inclui também participar do Programa Nacional de Reforma Agrária, receber benefícios ou incentivos fiscais ou creditícios e ser nomeado em cargo público comissionado. Fica impedido de receber programas de transferência direta de renda até a cessação da conduta. Pessoa jurídica que auxiliar ou participar da invasão não recebe recursos públicos. Fica proibido repassar recursos públicos a movimentos não constituídos na forma da lei e sem inscrição no CNPJ.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2349493",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163848",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3104bbba-ceb6-4ef9-9616-b8bfed7abc1b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3104bbba-ceb6-4ef9-9616-b8bfed7abc1b",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3723-2019",
+ "rotulo": "PL 3723/2019",
+ "dica": "Muda o Estatuto do Desarmamento e o Código Penal: define tipos de arma, calibre e munição e torna obrigatório o registro de arma de fogo, exceto das obsoletas, no Sinarm pela Polícia Federal ou, para colecionadores, atiradores e caçadores, entre outros, no Sigma pelo Comando do Exército.",
+ "ficha": "As armas, calibres e artefatos de uso proibido são de uso exclusivo das Forças Armadas, e o Comando do Exército faz seus registros. O registro de arma de fogo é ato administrativo vinculado e permanente, e a arma pode ser transferida a novo adquirente a qualquer tempo, independentemente de prazos. O acesso aos bancos de dados com cadastros de acervo dos colecionadores, atiradores e caçadores fica restrito a servidor credenciado e depende de registro prévio da motivação. Revoga dispositivos das Leis nºs 7.102 e 7.170.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2209381",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/140042",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/36f29373-e199-4c38-8fd2-d59b6164e802"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/36f29373-e199-4c38-8fd2-d59b6164e802",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

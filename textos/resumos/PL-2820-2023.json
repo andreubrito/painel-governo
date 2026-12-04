@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2820-2023",
+ "rotulo": "PL 2820/2023",
+ "dica": "Altera a CLT, o Código Civil e a Lei nº 10.522 para facilitar o acesso ao crédito em instituições financeiras: dispensa a RAIS nas operações de crédito e amplia quem fica dispensado de certidões de quitação de tributos federais.",
+ "ficha": "Nas contratações de operações de crédito com instituições financeiras, o § 1º do art. 362 da CLT deixa de valer, o que dispensa a RAIS. A dispensa prevista no art. 4º da Lei nº 10.522 passa a valer também para mini e pequenos produtores rurais, agricultores familiares e pessoas físicas com atividade econômica de receita até o limite das empresas de pequeno porte, por cento e oitenta dias após a consulta ao Cadin. Muda ainda o contrato de comissão do Código Civil e revoga o inciso IV do § 1º do art. 7º do Código Eleitoral.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2365706",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2279489"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2279489",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

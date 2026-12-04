@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2249-2023",
+ "rotulo": "PL 2249/2023",
+ "dica": "Altera as regras da pena de perdimento de mercadoria, veículo e moeda: aplicação por Auditor-Fiscal, impugnação em vinte dias, julgamento em primeira instância e recurso à segunda instância, também em vinte dias.",
+ "ficha": "Altera o Decreto-Lei nº 1.455, a Lei nº 10.833 e a Lei nº 14.286 sobre a pena de perdimento de mercadoria, veículo e moeda, aplicada por Auditor-Fiscal da Receita Federal do Brasil em auto de infração com termo de apreensão. Cabe impugnação em vinte dias da ciência, e sem ela o autuado é considerado revel. Decisão desfavorável de primeira instância admite recurso à segunda instância em vinte dias. No transporte rodoviário, o veículo fica retido até o recolhimento da multa ou o deferimento da impugnação ou do recurso.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2358921",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158137",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265679"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265679",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

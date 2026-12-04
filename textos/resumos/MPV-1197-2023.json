@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1197-2023",
+ "rotulo": "MPV 1197/2023",
+ "dica": "Acrescenta R$ 879.245.007,00 ao orçamento, como despesa urgente, para transferência temporária aos Estados e ao Distrito Federal, como compensação pelos efeitos da Lei Complementar nº 194, de 2022.",
+ "ficha": "Acrescenta R$ 879.245.007,00 ao orçamento, como despesa urgente, em favor de Transferências a Estados, Distrito Federal e Municípios. O valor é uma transferência temporária aos Estados e ao Distrito Federal a título de compensação pelos efeitos da Lei Complementar nº 194, de 2022, em razão da queda de arrecadação do ICMS.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2406146",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161220",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479858"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479858",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-6-2024",
+ "rotulo": "PLN 6/2024",
+ "dica": "Abre crédito especial de R$ 1.895.000,00 no Orçamento Fiscal da União para o Ministério Público da União e a Defensoria Pública da União, com recursos da anulação de outras dotações.",
+ "ficha": "Abre crédito especial de R$ 1.895.000,00 e inclui novas categorias de programação no orçamento do Ministério Público da União e da Defensoria Pública da União, com recursos da anulação de dotações. No Ministério Público da União, paga a retribuição no exterior de servidores civis e empregados em serviço da União no exterior. Na Defensoria, paga contribuições regulares a entidades nacionais e internacionais das quais ela é membro associado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2431155",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163335",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2417012"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2417012",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

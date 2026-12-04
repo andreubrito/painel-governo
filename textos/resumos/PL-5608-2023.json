@@ -1,8 +1,8 @@
 {
  "chave": "PL-5608-2023",
  "rotulo": "PL 5608/2023",
- "dica": "Cria o Programa Empresa Rosa e o Selo Rosa para incentivar a contratação e a reinserção no mercado de trabalho de mulheres diagnosticadas com câncer de mama, em tratamento ou em período de espera de remissão.",
- "ficha": "Cria o Programa Empresa Rosa, implementado em parceria com órgãos e entidades públicas federais, estaduais e municipais; as empresas que aderirem devem cumprir requisitos mínimos, como igualdade de oportunidades e seleção sem discriminação. Cria o Selo Rosa, com validade de dois anos, renovável, para empresas com mais de 10 empregados, política de contratação das mulheres e relatório anual. Os benefícios do Selo, como incentivos fiscais e creditícios, serão definidos em regulamento. A empresa participante poderá adotar trabalho remoto, jornada reduzida e horários flexíveis.",
+ "dica": "Cria o Programa Empresa Rosa, para incentivar a contratação e a reinserção no mercado de trabalho de mulheres com diagnóstico, em tratamento ou em período de espera de remissão de câncer de mama, e institui o Selo Rosa para empresas que as incentivam.",
+ "ficha": "As empresas que aderirem ao programa devem cumprir requisitos mínimos, como igualdade de oportunidades e seleção e contratação sem discriminação. O Selo Rosa vale por 2 anos, renovável por igual período, e exige que a empresa tenha mais de 10 empregados, política de contratação, manutenção e reinserção dessas mulheres e relatório anual. Quem recebe o selo tem, nos termos do regulamento, reconhecimento público e acesso a programas de capacitação. A empresa participante pode adotar trabalho remoto, jornada reduzida e horário flexível, sem redução de remuneração.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2405120",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/162645",
@@ -10,7 +10,7 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e279c7ac-be78-487d-b3cb-3820d979c2a7",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

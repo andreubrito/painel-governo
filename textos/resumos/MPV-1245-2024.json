@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1245-2024",
+ "rotulo": "MPV 1245/2024",
+ "dica": "Aumenta em R$ 1.000.000.000,00 o limite da subvenção econômica da MP nº 1.216, para descontos em financiamentos do Pronampe contratados até 31 de dezembro de 2024 por mutuários com renda ou faturamento limitados.",
+ "ficha": "Eleva em R$ 1.000.000.000,00 o limite da subvenção da MP nº 1.216. O aumento vale só para descontos, limitados por beneficiário, dados na contratação de financiamentos do Pronampe feitos até 31 de dezembro de 2024, para mutuários com renda ou faturamento até valor fixado pelo Poder Executivo federal. Ato do Ministro da Fazenda define os critérios de alocação conforme as perdas materiais, e o Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte distribui os recursos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2450069",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164787",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458989"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458989",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

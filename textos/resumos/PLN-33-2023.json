@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-33-2023",
+ "rotulo": "PLN 33/2023",
+ "dica": "Abre crédito especial de R$ 3.143.559,00 ao Orçamento Fiscal da União, em favor dos Ministérios da Justiça e Segurança Pública e da Integração e do Desenvolvimento Regional, com recursos de dotações de emendas individuais anuladas.",
+ "ficha": "Inclui novas programações referentes a emendas individuais, conforme solicitação de seus autores: apoio ao Sistema Penitenciário Nacional, no Ministério da Justiça e Segurança Pública, e apoio a projetos de desenvolvimento sustentável local integrado, no Departamento Nacional de Obras Contra as Secas (DNOCS), do Ministério da Integração e do Desenvolvimento Regional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395834",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160483",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344742"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344742",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

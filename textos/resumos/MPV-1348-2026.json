@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1348-2026",
+ "rotulo": "MPV 1348/2026",
+ "dica": "Destina ao fundo de aparelhamento da Polícia Federal (FUNAPOL) parte da arrecadação das apostas de quota fixa, 1% em 2026 e 2% em 2027, permite usá-lo na saúde de servidores e autoriza até R$ 200 milhões do Tesouro para ele em 2026.",
+ "ficha": "Inclui entre as receitas do Fundo para Aparelhamento e Operacionalização das Atividades-fim da Polícia Federal (FUNAPOL) valores da loteria de apostas de quota fixa: 1% da arrecadação em 2026 e 2% em 2027. Os recursos do fundo poderão custear a saúde dos servidores da Polícia Federal, inclusive com ressarcimento de gastos comprovados, e a retribuição por atividade extraordinária, desde que instituída em lei. Por ato do Ministério da Justiça e Segurança Pública, o custeio da saúde pode abranger servidores da Polícia Rodoviária Federal e da Polícia Penal Federal. Autoriza o Poder Executivo a ampliar em 2026 as dotações do fundo com recursos livres do Tesouro Nacional, até R$ 200 milhões.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2613550",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173493",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117421"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117421",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-7-2023",
+ "rotulo": "PLN 7/2023",
+ "dica": "Abre crédito suplementar de R$ 5.381.500,00 ao Orçamento Fiscal da União, em favor da Justiça Federal e do Ministério Público da União, para reforçar dotações já previstas, com recursos da anulação de outras dotações.",
+ "ficha": "Abre crédito suplementar de R$ 5.381.500,00 no Orçamento Fiscal, em favor da Justiça Federal e do Ministério Público da União, reforçando dotações da lei orçamentária vigente. Os recursos vêm da anulação de outras dotações. Na Justiça Federal, o valor atende a conclusão da construção do Edifício-Sede da Subseção Judiciária de Juína-MT, a substituição da climatização e a finalização da reforma do Edifício-Sede em Uberaba-MG e o auxílio-moradia nos Tribunais Regionais Federais da 1ª e da 6ª Região. No Ministério Público Militar, atende a segunda etapa da obra do Edifício-Sede da Procuradoria da Justiça Militar no Rio de Janeiro.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2362062",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157385",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2271975"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2271975",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

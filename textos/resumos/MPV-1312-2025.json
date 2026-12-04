@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1312-2025",
+ "rotulo": "MPV 1312/2025",
+ "dica": "Acrescenta R$ 83,5 milhões ao orçamento, como despesa urgente, em favor do Ministério da Agricultura e Pecuária, para fortalecer o Sistema Unificado de Atenção à Sanidade Agropecuária (Suasa) em emergências fitossanitária e zoossanitária.",
+ "ficha": "Abre crédito extraordinário de R$ 83,5 milhões em favor do Ministério da Agricultura e Pecuária, isto é, acrescenta esse valor ao orçamento como despesa urgente. O dinheiro vai para a ação Fortalecimento do Sistema Unificado de Atenção à Sanidade Agropecuária, no programa Defesa Agropecuária, voltada a emergências fitossanitária e zoossanitária. A ação atende à prevenção e ao combate a emergências agropecuárias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2555417",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170228",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055032"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055032",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-20-2025",
+ "rotulo": "PLN 20/2025",
+ "dica": "Abre crédito especial de R$ 43.632.528,00 ao Orçamento de Investimento da União, em favor da CODERN, da EMGEPRON e da ALADA, sobretudo para benfeitorias da EMGEPRON em Iperó, com aporte de capital, financiamento de estatal e aportes da controladora.",
+ "ficha": "Abre crédito especial de R$ 43.632.528,00 ao Orçamento de Investimento da União. A Empresa Gerencial de Projetos Navais recebe R$ 37.132.528 para benfeitorias em bens da União, no Município de Iperó. A Empresa de Projetos Aeroespaciais do Brasil recebe R$ 500.000 para manutenção e adequação de bens imóveis, bens móveis e ativos de informática, e a Companhia Docas do Estado do Rio Grande do Norte, R$ 6.000.000. Os recursos vêm de aporte de capital da União, de financiamento de outra estatal e de aportes da controladora.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2571319",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170913",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021150"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021150",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

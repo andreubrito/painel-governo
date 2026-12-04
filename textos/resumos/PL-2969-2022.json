@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2969-2022",
+ "rotulo": "PL 2969/2022",
+ "dica": "Transforma 23 cargos vagos de Analista do Ministério Público da União em 4 cargos de Procurador da Justiça Militar, 2 de Promotor da Justiça Militar e 17 cargos em comissão CC-1, no Ministério Público Militar.",
+ "ficha": "Transforma 23 cargos vagos de Analista do Ministério Público da União em 4 cargos de Procurador da Justiça Militar, 2 de Promotor da Justiça Militar e 17 cargos em comissão CC-1, no Ministério Público Militar. Os cargos em comissão só podem ser preenchidos por servidores efetivos. Também altera a Lei nº 13.316, de 20 de julho de 2016, para prever nível superior para o cargo de Técnico do Ministério Público da União e do Conselho Nacional do Ministério Público.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2342228",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156475",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/79065819-c28c-4811-b9de-a146b8a0c6f5"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/79065819-c28c-4811-b9de-a146b8a0c6f5",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

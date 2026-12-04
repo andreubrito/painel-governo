@@ -1,8 +1,8 @@
 {
  "chave": "PL-1269-2022",
  "rotulo": "PL 1269/2022",
- "dica": "Muda a Lei nº 13.097, de 19 de janeiro de 2015, para garantir a eficácia dos negócios jurídicos sobre imóveis em cuja matrícula não conste averbação, por decisão judicial, de qualquer tipo de constrição judicial.",
- "ficha": "Altera a Lei nº 13.097, de 19 de janeiro de 2015. Os negócios jurídicos relativos a imóveis continuam eficazes quando a matrícula do imóvel não traz averbação, mediante decisão judicial, de nenhum tipo de constrição judicial.",
+ "dica": "Altera a Lei nº 13.097, de 19 de janeiro de 2015, para garantir a eficácia dos negócios jurídicos relativos a imóveis em cuja matrícula inexista averbação, mediante decisão judicial, de qualquer tipo de constrição judicial.",
+ "ficha": "Muda a Lei nº 13.097, de 19 de janeiro de 2015. Os negócios jurídicos relativos a imóveis, como a transferência e a troca de direitos reais, têm a eficácia garantida quando a matrícula do imóvel não traz averbação, feita por decisão judicial, de nenhum tipo de constrição judicial.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2323391",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157079",
@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ef0f4503-1c47-4b72-a919-706673b41e4c",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6446-2019",
+ "rotulo": "PL 6446/2019",
+ "dica": "Obriga fornecedores de mapas para GPS e sistemas similares de navegação por satélite comercializados no Brasil a oferecer ao usuário alerta de aproximação de áreas com elevado índice de ocorrência de crimes.",
+ "ficha": "As coordenadas das áreas devem ser ofertadas gratuitamente aos desenvolvedores de mapa, exclusivamente pelo Poder Público, em repositórios públicos na internet, em formato de dados abertos e com informações objetivas sobre o número de ocorrências policiais georreferenciadas. O descumprimento gera multa, com valores e critérios fixados em regulamento; não é descumprimento a falta do recurso causada por falha do Poder Público no fornecimento ou na atualização dos dados. A lei entra em vigor 360 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2234112",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1846871"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1846871",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

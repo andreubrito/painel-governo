@@ -1,8 +1,8 @@
 {
  "chave": "PEC-44-2023",
  "rotulo": "PEC 44/2023",
- "dica": "Muda o art. 166 da Constituição Federal e acrescenta o art. 138 ao Ato das Disposições Constitucionais Transitórias para destinar parte dos recursos das emendas individuais e de bancadas estaduais e do orçamento da União a ações de prevenção e resposta a desastres.",
- "ficha": "Muda o art. 166 da Constituição Federal e acrescenta o art. 138 ao Ato das Disposições Constitucionais Transitórias. Destina parte dos recursos das emendas individuais e de bancadas estaduais e do orçamento da União a ações de prevenção, mitigação, preparação, resposta e recuperação de desastres.",
+ "dica": "Destina 5% das emendas individuais e 5% do montante das emendas de bancada a ações de prevenção, mitigação, preparação, resposta e recuperação de desastres, e manda repassar os recursos da União para essas ações de forma direta e imediata, sem convênio.",
+ "ficha": "Por 10 anos, desvincula, a cada ano, até 10% dos recursos de fundos e receitas listados para ações de preparação, mitigação e prevenção de desastres e até 5% para resposta e recuperação. O orçamento deve alocar ao Fundo Nacional para Calamidades Públicas, Proteção e Defesa Civil (Funcap) valor pelo menos igual ao mínimo destinado a preparação, mitigação e prevenção. Muda o art. 166 da Constituição e acrescenta o art. 138 ao Ato das Disposições Constitucionais Transitórias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2388029",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/164770",
@@ -10,7 +10,7 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7af4a9ac-7084-4690-b9f3-4a3854df86cf",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

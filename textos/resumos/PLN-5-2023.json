@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-5-2023",
+ "rotulo": "PLN 5/2023",
+ "dica": "Abre crédito especial de R$ 7,3 bilhões ao Orçamento da Seguridade Social, em favor do Ministério da Saúde, para a assistência financeira da União a Estados, Distrito Federal e Municípios no pagamento do piso salarial da enfermagem.",
+ "ficha": "Abre crédito especial de R$ 7.300.000.000,00 no Orçamento da Seguridade Social, em favor do Ministério da Saúde, no Fundo Nacional de Saúde. O dinheiro vem da incorporação do superávit financeiro de 2022 referente à capitalização do Fundo Social. A programação é a assistência financeira complementar aos Estados, ao Distrito Federal e aos Municípios para o pagamento do piso salarial dos profissionais da enfermagem.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2357615",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157016",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2261128"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2261128",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

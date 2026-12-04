@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1371-2026",
+ "rotulo": "MPV 1371/2026",
+ "dica": "Muda o título da ação orçamentária 00ED da Medida Provisória nº 1.354, de 30 de abril de 2026, para 'Integralização de cotas do Fundo Garantidor para Investimentos – FGI no âmbito do Programa Emergencial de Acesso a Crédito – PEAC-FGI'.",
+ "ficha": "Altera a Medida Provisória nº 1.354, de 30 de abril de 2026, que abre crédito extraordinário em favor de Encargos Financeiros da União e de Operações Oficiais de Crédito. O título da ação orçamentária 00ED passa a ser 'Integralização de cotas do Fundo Garantidor para Investimentos – FGI no âmbito do Programa Emergencial de Acesso a Crédito – PEAC-FGI', com o valor de R$ 2.000.000.000,00 constante do anexo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2634698",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174852",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157735"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157735",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

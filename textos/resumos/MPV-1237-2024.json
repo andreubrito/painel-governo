@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1237-2024",
+ "rotulo": "MPV 1237/2024",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 2.036.694.007,00 em favor da Justiça Federal, da Defensoria Pública da União, do Ministério do Trabalho e Emprego e de Encargos Financeiros da União, para ações ligadas à calamidade pública no Rio Grande do Sul.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 2.036.694.007,00. Do total, R$ 1.220.367.701 são para apoio financeiro a trabalhadores e pescadores artesanais residentes em áreas em situação de calamidade pública no Rio Grande do Sul e R$ 800.000.000 para indenizações e restituições do Proagro. A Justiça Federal recebe R$ 8.460.000 e o Tribunal Regional Federal da 4a. Região R$ 6.916.000 para recuperar unidades no estado; a Defensoria Pública da União recebe R$ 950.306 para assistência jurídica ao cidadão.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2446438",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164439",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451174"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451174",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

@@ -98,6 +98,7 @@ def conferir_texto(campo, texto, fonte, digitos, valores):
     for m in re.finditer(r"\d[\d.,]*\d|\d", texto):
         if not confere_numero(m.group(), texto[m.end():], digitos, valores):
             erros.append(f"{campo}: número '{m.group()}' não está na fonte")
+    fonte = re.sub(r"-\s*\n\s*", "-", fonte)  # palavra com hífen quebrada no fim da linha do PDF
     fonte_sa = sem_acento(fonte)
     fonte_siglas = set(re.findall(r"\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}\b", fonte))
     for f in frases(texto):

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-8-2025",
+ "rotulo": "PLN 8/2025",
+ "dica": "Abre crédito especial de R$ 22.923.351,00, com dotações anuladas, para contribuição a organismo internacional de juventude, auxílio-moradia, trecho da BR-070/GO, aeroporto regional da Serra Gaúcha/RS e obras da Fundação Nacional dos Povos Indígenas.",
+ "ficha": "Abre crédito especial de R$ 22.923.351,00 em favor da Presidência da República e dos Ministérios da Educação, dos Transportes, de Portos e Aeroportos e dos Povos Indígenas. Destina R$ 2.000.000 à contribuição voluntária ao Organismo Internacional de Juventude para Iberoamérica, R$ 5.000.000 à adequação de trecho da BR-070/GO, R$ 15.000.000 ao Novo Aeroporto Regional da Serra Gaúcha/RS, R$ 897.551 a unidades administrativas da Fundação Nacional dos Povos Indígenas e R$ 25.800 a auxílio-moradia na Universidade Federal da Grande Dourados. Os recursos vêm da anulação de dotações.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2532169",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169445",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949512"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949512",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

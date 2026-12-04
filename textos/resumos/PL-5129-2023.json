@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5129-2023",
+ "rotulo": "PL 5129/2023",
+ "dica": "Permite que empresa tributada pelo lucro real, habilitada pela Receita Federal, que receba subvenção da União, de estado, do Distrito Federal ou de município para implantar ou expandir empreendimento apure crédito fiscal, compensável com tributos federais ou ressarcível em dinheiro.",
+ "ficha": "O crédito é o produto das receitas de subvenção e da alíquota do IRPJ. Só entram receitas reconhecidas após a conclusão da implantação ou expansão e o pedido de habilitação, e não as reconhecidas após 31 de dezembro de 2028. O valor do crédito não entra na base de cálculo do IRPJ, da CSLL, do PIS/Pasep e da Cofins. O que não for compensado é ressarcido pela Receita Federal no quadragésimo oitavo mês.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2398615",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349119"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349119",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1254-2024",
+ "rotulo": "MPV 1254/2024",
+ "dica": "Abre crédito extraordinário de R$ 1.976.872.000,00 em favor de Operações Oficiais de Crédito para subvenção econômica a operações de crédito rural no Rio Grande do Sul, em calamidade pública. R$ 1.243.059.000 vão para o Pronaf.",
+ "ficha": "Abre crédito extraordinário de R$ 1.976.872.000,00 em favor de Operações Oficiais de Crédito, para subvenção econômica no Estado do Rio Grande do Sul, em calamidade pública. O Pronaf recebe R$ 1.243.059.000. As operações de custeio agropecuário recebem R$ 391.844.000, as de investimento rural e agroindustrial, R$ 341.949.000, e as de comercialização de produtos agropecuários, R$ 20.000.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2454452",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165141",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2475387"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2475387",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

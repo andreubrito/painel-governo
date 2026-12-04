@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1231-2024",
+ "rotulo": "MPV 1231/2024",
+ "dica": "Acrescenta R$ 124.060.365,00 ao orçamento, como despesa urgente, para apoio financeiro da União aos Municípios do Rio Grande do Sul com calamidade pública reconhecida pelo Poder Executivo federal.",
+ "ficha": "Abre crédito extraordinário de R$ 124.060.365,00 em favor de Transferências a Estados, Distrito Federal e Municípios. A programação do Anexo é o apoio financeiro aos Municípios do Estado do Rio Grande do Sul com estado de calamidade pública reconhecido pelo Poder Executivo federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2440543",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164115",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451160"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451160",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

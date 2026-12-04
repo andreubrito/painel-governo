@@ -1,8 +1,8 @@
 {
  "chave": "PL-327-2021",
  "rotulo": "PL 327/2021",
- "dica": "Institui o Programa de Aceleração da Transição Energética (Paten) e altera as Leis nºs 13.988, de 14 de abril de 2020, 11.484, de 31 de maio de 2007, e 9.991, de 24 de julho de 2000.",
- "ficha": "Institui o Programa de Aceleração da Transição Energética (Paten). Altera a Lei nº 13.988, de 14 de abril de 2020, a Lei nº 11.484, de 31 de maio de 2007, e a Lei nº 9.991, de 24 de julho de 2000.",
+ "dica": "Institui o Programa de Aceleração da Transição Energética (Paten), para financiar projetos de desenvolvimento sustentável, e cria o Fundo Verde, fundo de aval administrado pelo BNDES, formado por créditos que empresas têm contra a União.",
+ "ficha": "Empresas com projeto aprovado podem integralizar ao Fundo Verde precatórios, direitos creditórios de decisões judiciais transitadas em julgado contra a União e créditos tributários com pedido de restituição deferido pela Receita Federal, e recebem quotas de valor equivalente. O crédito integralizado não pode ser usado em compensações enquanto estiver no fundo. A remuneração do administrador não pode passar de 1% ao ano sobre o valor dos ativos do fundo. Altera as Leis nºs 13.988, 11.484 e 9.991.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2269745",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/162766",
@@ -10,7 +10,7 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0bf4aacc-80bb-4696-8f3d-ccde37c8c163",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

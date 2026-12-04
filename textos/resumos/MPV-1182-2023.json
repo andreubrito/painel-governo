@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1182-2023",
+ "rotulo": "MPV 1182/2023",
+ "dica": "Cria a loteria de aposta de quota fixa, explorada em ambiente concorrencial e sem limite de outorgas, com autorização onerosa do Ministério da Fazenda a empresas nacionais ou estrangeiras estabelecidas no País, em meio físico e virtual.",
+ "ficha": "Altera a Lei nº 13.756, de 2018, e cria a aposta de quota fixa como serviço público, concedida, permitida ou autorizada de forma onerosa pelo Ministério da Fazenda. Quem recusar ou atrasar informações pedidas pela Fazenda paga multa diária de R$ 10.000,00. Cobra contribuição para a seguridade social de 10% e destina 1,63% ao Sistema Nacional do Esporte e aos atletas, no máximo 82% ao custeio do agente operador e 3% ao Ministério do Esporte.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374417",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158825",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479843"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479843",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

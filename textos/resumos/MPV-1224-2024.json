@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1224-2024",
+ "rotulo": "MPV 1224/2024",
+ "dica": "Autoriza a Conab a vender diretamente, como alternativa, o arroz beneficiado importado dos estoques públicos a mercados de vizinhança, supermercados, hipermercados, atacarejos e outros comércios com ampla rede de pontos de venda nas regiões metropolitanas.",
+ "ficha": "Alternativamente ao previsto na MP nº 1.217, o arroz beneficiado dos estoques públicos pode ser vendido diretamente pela Conab a mercados de vizinhança, supermercados, hipermercados, atacarejos e outros estabelecimentos, incluindo equipamentos públicos de abastecimento, com ampla rede de pontos de venda nas regiões metropolitanas. Os compradores só podem revender esse arroz ao consumidor final, nos termos do ato previsto no art. 2º da MP nº 1.217.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2436517",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163831",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2431866"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2431866",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

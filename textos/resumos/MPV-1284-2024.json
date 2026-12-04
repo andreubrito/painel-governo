@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1284-2024",
+ "rotulo": "MPV 1284/2024",
+ "dica": "Acrescenta R$ 357.443.320,00 ao orçamento, como despesa urgente, para ministérios e Operações Oficiais de Crédito enfrentarem o estado de calamidade pública no Rio Grande do Sul.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento como despesa urgente, R$ 357.443.320,00 para ações no Estado do Rio Grande do Sul. Os maiores valores são R$ 120.197.000 para crédito-instalação às famílias assentadas, R$ 71.752.607 para apoio financeiro a famílias desalojadas ou desabrigadas e R$ 60.000.000 para o funcionamento do transporte ferroviário urbano de passageiros da TRENSURB. O restante vai para o INCRA, o INMETRO e a estruturação da rede do Sistema Único de Assistência Social.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481870",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166960",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848983"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848983",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

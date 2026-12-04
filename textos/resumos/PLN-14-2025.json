@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-14-2025",
+ "rotulo": "PLN 14/2025",
+ "dica": "Abre crédito suplementar de R$ 42.228.328.634,00 no Orçamento da Seguridade Social, para reforçar dotações dos ministérios da Previdência Social e do Desenvolvimento e Assistência Social, Família e Combate à Fome.",
+ "ficha": "O reforço é de R$ 22.228.328.634 para Benefícios Previdenciários e de R$ 20.000.000.000 para a transferência de renda às famílias beneficiárias do Programa Bolsa Família. Os recursos decorrem de anulação de dotações orçamentárias. O texto também autoriza a receita de operações de crédito por emissão de títulos do Tesouro Nacional, até o mesmo valor.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2574434",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170201",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3026592"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3026592",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

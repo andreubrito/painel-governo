@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1355-2026",
+ "rotulo": "MPV 1355/2026",
+ "dica": "Cria o Novo Desenrola Brasil, que incentiva a renegociação de dívidas em atraso de pessoas físicas com renda mensal de até cinco salários mínimos, com nova operação de crédito de até R$ 15.000,00 e juros de até 1,99% ao mês.",
+ "ficha": "Cria o Novo Desenrola Brasil, vinculado ao Ministério da Fazenda. Destina-se a pessoas físicas com renda mensal de até cinco salários mínimos, com contratos celebrados até 31 de janeiro de 2026 e parcelas em atraso entre noventa e um e setecentos e vinte dias, em cartão de crédito, cheque especial ou crédito pessoal sem consignação, entre outras modalidades. A nova operação tem desconto na dívida original, juros de até 1,99% ao mês, prazo de doze a quarenta e oito meses e valor de até R$ 15.000,00. Quem aderir se compromete a não usar plataformas de apostas de quota fixa por doze meses.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2620929",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173846",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3124365"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3124365",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,8 +1,8 @@
 {
  "chave": "PL-4188-2021",
  "rotulo": "PL 4188/2021",
- "dica": "Muda regras de garantias de crédito: trata da execução extrajudicial de créditos garantidos por hipoteca, da busca e apreensão extrajudicial de bens móveis na alienação fiduciária, do resgate antecipado de Letra Financeira e da emissão de debêntures.",
- "ficha": "Aprimora as regras de garantia e trata da execução extrajudicial de créditos garantidos por hipoteca e de garantia imobiliária em concurso de credores. Define o procedimento de busca e apreensão extrajudicial de bens móveis quando há inadimplemento de contrato de alienação fiduciária. Trata do resgate antecipado de Letra Financeira, do procedimento de emissão de debêntures e da alíquota de imposto de renda sobre rendimentos de fundos de investimento em participações qualificados com cotistas residentes ou domiciliados no exterior. Altera, entre outras, o Código Civil, a Lei de Registros Públicos e o Código de Processo Civil.",
+ "dica": "Muda regras de garantias de crédito: trata da execução extrajudicial de créditos garantidos por hipoteca, da busca e apreensão extrajudicial de bens móveis na alienação fiduciária, do resgate antecipado de Letra Financeira e do procedimento de emissão de debêntures.",
+ "ficha": "Trata do aprimoramento das regras de garantia e da execução extrajudicial de créditos garantidos por hipoteca e de garantia imobiliária em concurso de credores. Define o procedimento de busca e apreensão extrajudicial de bens móveis quando há inadimplemento de contrato de alienação fiduciária. Trata do resgate antecipado de Letra Financeira, da emissão de debêntures e da alíquota de imposto de renda sobre rendimentos de fundos de investimento em participações qualificados com cotistas residentes ou domiciliados no exterior.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2309053",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/154430",
@@ -10,11 +10,11 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/79b7aeba-e24f-410b-9e19-f3dff694950a",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
-  "segunda_leitura": "pendente",
+  "segunda_leitura": "aprovado",
   "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1357-2026",
+ "rotulo": "MPV 1357/2026",
+ "dica": "Permite que ato do Ministro da Fazenda altere as alíquotas da tributação simplificada das remessas postais internacionais, inclusive reduzindo-as a zero até US$ 50,00 e a 30% até US$ 3.000,00.",
+ "ficha": "Muda o Decreto-Lei nº 1.804, de 3 de setembro de 1980. Ato do Ministro da Fazenda poderá alterar as alíquotas da tributação simplificada das remessas postais internacionais, inclusive reduzindo-as a zero na faixa de até US$ 50,00 e a 30% na faixa de até US$ 3.000,00, para diferenciar produtos importados por via postal ou conforme a adesão a programa de conformidade da Secretaria Especial da Receita Federal do Brasil. A tributação simplificada, com alíquotas constantes ou progressivas conforme o valor da remessa, fica limitada a US$ 3.000,00 por bem contido em remessas postais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2624161",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174123",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131650"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131650",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

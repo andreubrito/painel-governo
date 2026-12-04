@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1270-2024",
+ "rotulo": "MPV 1270/2024",
+ "dica": "Acrescenta R$ 87 milhões ao orçamento, como despesa urgente, para o Ministério da Integração e do Desenvolvimento Regional custear ações de proteção e defesa civil em municípios afetados por seca, incêndios florestais e chuvas intensas.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento como despesa urgente, R$ 87.000.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional. O valor vai para ações de proteção e defesa civil de abrangência nacional. A programação indica população beneficiada de 742.827.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2464081",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165900",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2633980"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2633980",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-175-2023",
+ "rotulo": "PLP 175/2023",
+ "dica": "Altera a Lei Complementar nº 172, de 15 de abril de 2020, para que a transposição e a transferência de saldos financeiros se apliquem até o final do exercício financeiro de 2024.",
+ "ficha": "Dá prazo a Estados, ao Distrito Federal e aos Municípios para executar atos de transposição e de transferência de saldos financeiros até o final de 2024. Dispensa os saldos de repasses feitos até 31 de dezembro de 2022 do Fundo Nacional de Saúde aos fundos de saúde locais do cumprimento do inciso I do art. 2º da lei. Exige que informem ao Ministério da Saúde a nova destinação; sem isso, perdem o benefício.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2382257",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162245",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3fbd787d-4047-4be6-b092-59b9370ab38f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3fbd787d-4047-4be6-b092-59b9370ab38f",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

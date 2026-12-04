@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1302-2025",
+ "rotulo": "MPV 1302/2025",
+ "dica": "Abre crédito extraordinário de R$ 15.000.000,00 em favor do Ministério dos Direitos Humanos e da Cidadania, para ação emergencial de acolhimento de brasileiros deportados dos Estados Unidos.",
+ "ficha": "Acrescenta R$ 15.000.000,00 ao orçamento do ministério, como despesa urgente, na ação Promoção e Defesa dos Direitos Humanos para Todos e Reparação de Violações. O valor atende ao acolhimento humanitário de brasileiros deportados dos Estados Unidos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2521222",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168981",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2961605"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2961605",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

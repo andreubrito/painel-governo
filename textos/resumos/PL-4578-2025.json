@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4578-2025",
+ "rotulo": "PL 4578/2025",
+ "dica": "Define diretrizes para o desenvolvimento do futebol feminino, atribui tarefas ao Ministério do Esporte, limita a inscrição de atletas não profissionais em competições oficiais e altera a Lei nº 14.597 (Lei Geral do Esporte).",
+ "ficha": "Define o futebol feminino como prioridade da política pública esportiva e assegura às organizações formadoras os mesmos direitos e benefícios das de futebol masculino. Limita a inscrição de atletas não profissionais nas competições oficiais a, no máximo, quatro por equipe na principal divisão nacional, seis nas demais divisões nacionais e na principal divisão estadual e oito nas demais competições profissionais. Cabe ao Ministério do Esporte promover condições para o futebol feminino e elaborar protocolos contra a discriminação e a violência contra mulheres. Acrescenta itens ao art. 99 da Lei nº 14.597, como laudos anuais de segurança dos alojamentos ao Ministério Público.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2560976",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175678",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3000322"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3000322",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

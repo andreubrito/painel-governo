@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1329-2025",
+ "rotulo": "MPV 1329/2025",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 59.356.642,00 para o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, em ações no Estado do Paraná: inclusão produtiva rural, alimentos da agricultura familiar e SUAS.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 59.356.642,00 em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, para ações no Estado do Paraná, entre elas em Rio Bonito do Iguaçu, atingido por tornado. Na administração direta, R$ 45.500.000 vão para inclusão produtiva rural e para aquisição e distribuição de alimentos da agricultura familiar. No Fundo Nacional de Assistência Social, R$ 13.856.642 vão para proteção social básica, proteção social especial e fortalecimento da gestão do SUAS.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2598708",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172231",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075207"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075207",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

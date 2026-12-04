@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1175-2023",
+ "rotulo": "MPV 1175/2023",
+ "dica": "Cria mecanismo de desconto patrocinado na compra de veículos sustentáveis por pessoas físicas e jurídicas, aplicável por cento e vinte dias, de R$ 2.000,00 a R$ 8.000,00 para automóveis e veículos comerciais leves.",
+ "ficha": "O automóvel ou veículo comercial leve sustentável novo recebe de R$ 2.000,00 a R$ 8.000,00 de desconto, conforme a faixa de pontos obtida em fonte de energia, consumo energético, preço público sugerido e densidade produtiva. Na compra de veículo novo para transporte de cargas ou de passageiros, o desconto, de R$ 33.600,00 a R$ 99.400,00, exige entregar à concessionária veículo de mesma categoria, em condições de rodagem, com emplacamento original de mais de vinte anos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2367594",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157954",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479836"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479836",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

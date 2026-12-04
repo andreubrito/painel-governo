@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-7-2025",
+ "rotulo": "PLN 7/2025",
+ "dica": "Abre crédito especial de R$ 4.730.282,00 para a Justiça Eleitoral e a Justiça do Trabalho: conservação de infraestrutura de tribunais eleitorais no Distrito Federal, Mato Grosso do Sul e Pará, cartório em Nova Andradina e sede de Vara do Trabalho em Goiás.",
+ "ficha": "Abre crédito especial de R$ 4.730.282,00 em favor das Justiças Eleitoral e do Trabalho. Na Justiça Eleitoral, destina R$ 1.800.000 ao Tribunal Regional Eleitoral do Distrito Federal, R$ 640.000 ao de Mato Grosso do Sul, incluindo R$ 240.000 para ampliar o Cartório Eleitoral em Nova Andradina, e R$ 990.282 ao do Pará, para conservação e recuperação de infraestrutura. Na Justiça do Trabalho, destina R$ 1.300.000 à construção do edifício da nova sede da Vara do Trabalho de Goiás. Os recursos vêm da anulação de dotações.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2532165",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169444",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949508"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949508",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

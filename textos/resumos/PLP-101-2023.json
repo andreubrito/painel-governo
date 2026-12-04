@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-101-2023",
+ "rotulo": "PLP 101/2023",
+ "dica": "Permite que cooperativas sejam autorizadas a operar seguros, só para associados e só em seguros agrícolas, de saúde, de acidentes do trabalho e nos ramos definidos pelo CNSP; fixa limite para multas da SUSEP e permite termo de compromisso no lugar de penalidades.",
+ "ficha": "Muda o Decreto-Lei nº 73, de 21 de novembro de 1966. Cooperativas constituídas só para essa finalidade poderão ser autorizadas a operar seguros agrícolas, de saúde, de acidentes do trabalho e dos ramos definidos pelo CNSP, vendendo apenas a associados. A multa da SUSEP não passará do maior entre R$ 50 milhões, o dobro do valor do contrato ou da operação irregular, três vezes a vantagem obtida ou o dobro do prejuízo dos consumidores. A SUSEP poderá firmar termo de compromisso no lugar de penalidades.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2358920",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265677"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265677",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "pendente",
+  "leitura_humana": "pendente"
+ }
+}

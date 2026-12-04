@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1269-2024",
+ "rotulo": "MPV 1269/2024",
+ "dica": "Acrescenta R$ 5 bilhões ao orçamento, como despesa urgente, em favor de Operações Oficiais de Crédito, para financiar ações de mitigação e adaptação às mudanças climáticas e de enfrentamento de calamidades públicas no Rio Grande do Sul.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento como despesa urgente, R$ 5.000.000.000,00 em favor de Operações Oficiais de Crédito, nos recursos sob supervisão do Ministério da Fazenda. A programação é de financiamento de operações para apoiar ações de mitigação e adaptação às mudanças climáticas e de enfrentamento das consequências sociais e econômicas de calamidades públicas, no Estado do Rio Grande do Sul.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2463815",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165879",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2633956"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2633956",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

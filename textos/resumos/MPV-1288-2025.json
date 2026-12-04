@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1288-2025",
+ "rotulo": "MPV 1288/2025",
+ "dica": "Torna prática abusiva exigir preço superior, valor ou encargo adicional por pagamento em Pix à vista, determina que não incide tributo no uso do Pix e atribui ao Banco Central normatizar a infraestrutura digital pública e a privacidade das informações do Pix.",
+ "ficha": "Fornecedores, em estabelecimentos físicos ou virtuais, que exigirem preço superior, valor ou encargo adicional pelo Pix à vista ficam sujeitos às penalidades do direito do consumidor e devem informar os consumidores sobre essa vedação. Ato do Secretário Nacional do Consumidor do Ministério da Justiça e Segurança Pública regulamentará a regra e disponibilizará canal digital de orientação e denúncias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481937",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166983",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848987"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848987",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

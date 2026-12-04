@@ -1,8 +1,8 @@
 {
  "chave": "PL-1536-2024",
  "rotulo": "PL 1536/2024",
- "dica": "Perdoa as parcelas vencidas e vincendas em 2024 de financiamentos de custeio agropecuário e adia o pagamento das de comercialização e de investimento rural, para produtores de áreas atingidas por eventos climáticos extremos no Rio Grande do Sul.",
- "ficha": "Concede remissão (perdão) das parcelas vencidas e vincendas em 2024 de financiamentos de custeio agropecuário e posterga o pagamento das parcelas de financiamentos de comercialização e de investimento rural. Vale para produtores rurais que desenvolvem suas atividades em áreas efetivamente atingidas pelos eventos climáticos extremos ocorridos nos Municípios do Estado do Rio Grande do Sul com estado de calamidade pública ou situação de emergência reconhecidos pelo Poder Executivo federal.",
+ "dica": "Perdoa as parcelas de financiamentos de custeio agropecuário vencidas e vincendas em 2024 e adia as de comercialização e de investimento rural, para produtores de áreas atingidas por eventos climáticos extremos em Municípios do Rio Grande do Sul em calamidade pública ou emergência.",
+ "ficha": "O pagamento das parcelas de comercialização e de investimento fica adiado para 2 anos após a publicação da lei, com os mesmos encargos financeiros, sem multa nem mora. Os benefícios dependem de laudo técnico de constatação de perdas materiais. Ficam suspensas as execuções judiciais e fiscais das parcelas adiadas durante o adiamento. A União fica autorizada a assumir o custo, e os benefícios são concedidos à medida que ele for assumido.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2430859",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/164305",
@@ -10,7 +10,7 @@
  ],
  "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a5a87a50-c9fb-4448-8e6a-d2b680d0125e",
  "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
