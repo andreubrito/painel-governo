@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2583-2020",
+ "rotulo": "PL 2583/2020",
+ "dica": "Institui a Estratégia Nacional de Saúde e cria as Empresas Estratégicas de Saúde, credenciadas pelo Ministério da Saúde, que terão acesso a regimes tributários especiais e preferência em compras públicas.",
+ "ficha": "Institui a Estratégia Nacional de Saúde, com diretrizes como o incentivo à pesquisa e ao desenvolvimento de um parque industrial na área da saúde. As Empresas Estratégicas de Saúde, credenciadas pelo Ministério da Saúde, devem, entre outras condições, ter 51% das cotas ou ações com direito a voto controladas por capital nacional. Elas terão acesso a regimes especiais tributários e a financiamentos, e vencem a licitação quando o preço for até 10% superior ao menor valor apresentado por empresas que não sejam desse tipo. Os benefícios do regime tributário podem ser usados por até 20 anos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2252295",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169609",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1892820"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1892820",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

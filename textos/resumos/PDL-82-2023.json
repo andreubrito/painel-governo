@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-82-2023",
+ "rotulo": "PDL 82/2023",
+ "dica": "Susta os efeitos da Portaria nº 1.632, de 15 de dezembro de 2022, do Ministério da Infraestrutura, que altera a portaria que revoga a atribuição, à Infraero, da exploração do Aeroporto Carlos Prates, em Belo Horizonte, Minas Gerais.",
+ "ficha": "Com base no art. 49, inciso V, da Constituição Federal, susta os efeitos da Portaria nº 1.632, de 15 de dezembro de 2022, do Ministério da Infraestrutura. Essa portaria altera a Portaria nº 1, de 13 de janeiro de 2021, que revoga a atribuição, à Infraero, da exploração do Aeroporto Carlos Prates (SBPR), localizado no Município de Belo Horizonte, Minas Gerais. O decreto legislativo entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2352568",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2247612"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2247612",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1176-2023",
+ "rotulo": "MPV 1176/2023",
+ "dica": "Institui o Desenrola Brasil, programa do Ministério da Fazenda para incentivar a renegociação de dívidas privadas de pessoas físicas inscritas em cadastros de inadimplentes, e altera a Lei nº 12.087, de 11 de novembro de 2009.",
+ "ficha": "Credores habilitados oferecem descontos ou a exclusão de créditos de pequeno valor dos cadastros de inadimplentes; devedores quitam com recursos próprios ou com nova operação de crédito junto a agente financeiro habilitado. Na Faixa 1, entram dívidas de quem estava inscrito em cadastro de inadimplentes até 31 de dezembro de 2022 e tem renda mensal de até dois salários mínimos ou consta no CadÚnico, com garantia do FGO de até R$ 5.000,00 por devedor.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2367598",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157955",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479837"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479837",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

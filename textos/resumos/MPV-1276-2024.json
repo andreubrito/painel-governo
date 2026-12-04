@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1276-2024",
+ "rotulo": "MPV 1276/2024",
+ "dica": "Permite que o Fundo Nacional do Meio Ambiente repasse recursos a entes subnacionais, sem convênio, para projetos de prevenção e combate a incêndios florestais, e mantém a proteção jurídica da vegetação nativa atingida por incêndio.",
+ "ficha": "Autoriza o Fundo Nacional do Meio Ambiente a transferir recursos a entes subnacionais, em conta específica e sem convênio, para projetos de prevenção, preparação e combate a incêndios florestais. A transferência exige requerimento, declaração de situação de emergência ambiental pelo Ministro do Meio Ambiente e Mudança do Clima e plano operativo aprovado, e o valor é devolvido em caso de vício, inexecução ou falta de prestação de contas. Inclui emendas parlamentares entre as fontes do fundo e prevê que a vegetação nativa mantém o grau de proteção jurídica anterior ao incêndio.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2471169",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166210",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2833829"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2833829",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

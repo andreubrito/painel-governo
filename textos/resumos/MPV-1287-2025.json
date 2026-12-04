@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1287-2025",
+ "rotulo": "MPV 1287/2025",
+ "dica": "Institui apoio financeiro, em parcela única de R$ 60.000,00, à pessoa nascida entre 1º de janeiro de 2015 e 31 de dezembro de 2024 com deficiência decorrente de síndrome congênita causada pela infecção da mãe pelo vírus Zika na gestação.",
+ "ficha": "O requerimento é feito no INSS, conforme ato conjunto do Ministério da Saúde, do Ministério da Previdência Social e do INSS, com constatação da relação entre a síndrome e a infecção e da deficiência. O pagamento não conta no cálculo de renda do CadÚnico, do benefício de prestação continuada e do Bolsa Família e, salvo opção, não se acumula com indenização judicial da mesma natureza. Fica restrito ao exercício de 2025.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481880",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166971",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848986"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848986",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

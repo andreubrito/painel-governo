@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1205-2023",
+ "rotulo": "MPV 1205/2023",
+ "dica": "Cria o Programa Mobilidade Verde e Inovação (MOVER), com requisitos obrigatórios para vender veículos novos produzidos no País e importar veículos novos, incentivos à pesquisa, regime de autopeças não produzidas e o Fundo Nacional de Desenvolvimento Industrial e Tecnológico (FNDIT).",
+ "ficha": "O Poder Executivo federal fixará requisitos obrigatórios de eficiência energética e emissão de dióxido de carbono, reciclabilidade, rotulagem veicular integrada, desempenho estrutural e tecnologias assistivas à direção, comprovados perante o Ministério do Desenvolvimento, Indústria, Comércio e Serviços. Valem para veículos novos produzidos no País e para importados classificados nos códigos 87.01 a 87.05 da TIPI. A partir de 2027, haverá também requisitos de pegada de carbono do produto. A importação por pessoa física fica dispensada do ato de registro de compromissos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2416811",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161859",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479866"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479866",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

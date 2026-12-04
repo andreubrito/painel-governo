@@ -1,0 +1,19 @@
+{
+ "chave": "PRC-86-2025",
+ "rotulo": "PRC 86/2025",
+ "dica": "Declara a perda do mandato do deputado Glauber Braga por procedimento incompatível com o decoro parlamentar.",
+ "ficha": "Projeto de resolução que declara a perda do mandato do deputado Glauber Braga, do Partido Socialismo e Liberdade, por procedimento incompatível com o decoro parlamentar. Tem como fundamento o art. 55, inciso II, da Constituição Federal, o Regimento Interno da Câmara dos Deputados e o Código de Ética e Decoro Parlamentar da Câmara dos Deputados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2595686",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3065558"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3065558",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

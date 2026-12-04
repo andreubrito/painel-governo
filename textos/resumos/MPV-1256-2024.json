@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1256-2024",
+ "rotulo": "MPV 1256/2024",
+ "dica": "Acrescenta R$ 510.000.000,00 ao orçamento, como despesa urgente, para o Ministério de Minas e Energia e Encargos Financeiros da União: R$ 500.000.000 em cotas do Fundo Garantidor para Investimentos e R$ 10.000.000 para a CPRM no Rio Grande do Sul.",
+ "ficha": "Acrescenta R$ 510.000.000,00 ao orçamento, como despesa urgente. R$ 500.000.000 vão para integralizar cotas do Fundo Garantidor para Investimentos para pequenas e médias empresas, no âmbito de programa emergencial de acesso a crédito, no Estado do Rio Grande do Sul. R$ 10.000.000 vão para a Companhia de Pesquisa de Recursos Minerais: R$ 4.000.000 em previsão e alerta de eventos hidrológicos críticos e R$ 6.000.000 em mapeamentos para prevenção de desastres.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2457327",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165350",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2475384"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2475384",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

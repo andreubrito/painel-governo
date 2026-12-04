@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-93-2024",
+ "rotulo": "MSF 93/2024",
+ "dica": "Submete ao Senado a indicação de José Fernando de Mendonça Gomes Júnior para o cargo de Diretor da Agência Nacional de Mineração (ANM), na vaga decorrente do término do mandato de Guilherme Santana Lopes Gomes.",
+ "ficha": "Submete à apreciação do Senado o nome de José Fernando de Mendonça Gomes Júnior para o cargo de Diretor da Agência Nacional de Mineração (ANM), na vaga decorrente do término do mandato de Guilherme Santana Lopes Gomes. A indicação se apoia no art. 52, inciso III, alínea f, da Constituição, combinado com o art. 5º da Lei 9.986, de 18 de julho de 2000, e com o art. 7º da Lei nº 13.575, de 26 de dezembro de 2017.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166756",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/de0b3058-797b-4b79-a6d9-49ff9c246eeb"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/de0b3058-797b-4b79-a6d9-49ff9c246eeb",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

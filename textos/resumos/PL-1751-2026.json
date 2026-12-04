@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1751-2026",
+ "rotulo": "PL 1751/2026",
+ "dica": "Obriga que ao menos 5% do gasto público em alimentos do Programa de Aquisição de Alimentos vá para alimentos típicos dos biomas locais e de valor cultural para as comunidades.",
+ "ficha": "Determina que no mínimo 5% do valor gasto com alimentos adquiridos pelo Poder Público no Programa de Aquisição de Alimentos seja destinado a alimentos típicos dos biomas dos municípios beneficiados, com prioridade para espécies regionais de valor cultural para as comunidades locais. O Grupo Gestor do programa identifica esses alimentos. O percentual não é exigido quando não houver fornecedores habilitados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2615249",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111744"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111744",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

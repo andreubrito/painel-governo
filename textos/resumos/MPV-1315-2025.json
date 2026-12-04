@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1315-2025",
+ "rotulo": "MPV 1315/2025",
+ "dica": "Aumenta em R$ 800.000.000,00 o limite de renúncia fiscal da depreciação acelerada para navios-tanque novos produzidos no Brasil, usados na cabotagem de petróleo e derivados, e para embarcações de apoio marítimo, de 1º de janeiro de 2027 a 31 de dezembro de 2031.",
+ "ficha": "Muda a Lei nº 14.871, de 28 de maio de 2024. O Poder Executivo poderá autorizar, por decreto, quotas diferenciadas de depreciação acelerada para navios-tanque novos e embarcações de apoio marítimo produzidos no Brasil, conforme índices mínimos de conteúdo local definidos pelo CNPE. Para navios-tanque, vale para contratos celebrados até 31 de dezembro de 2026 e embarcações que entrem em operação a partir de 1º de janeiro de 2027. Soma R$ 800.000.000,00 ao limite de renúncia fiscal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2561008",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170467",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055038"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055038",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

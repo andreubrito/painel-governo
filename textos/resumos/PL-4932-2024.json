@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4932-2024",
+ "rotulo": "PL 4932/2024",
+ "dica": "Proíbe o uso de aparelhos eletrônicos portáteis pessoais, inclusive celulares, por estudantes durante a aula, o recreio e os intervalos em todas as etapas da educação básica; em sala de aula o uso é permitido para fins estritamente pedagógicos ou didáticos.",
+ "ficha": "A proibição vale em estabelecimentos públicos e privados de ensino da educação básica e não se aplica a situações de estado de perigo, estado de necessidade ou caso de força maior. O uso é permitido, dentro ou fora da sala de aula, para garantir acessibilidade, inclusão, atender às condições de saúde dos estudantes e garantir direitos fundamentais. As redes de ensino e as escolas deverão elaborar estratégias sobre sofrimento psíquico e saúde mental, oferecer treinamentos periódicos e disponibilizar espaços de escuta e de acolhimento.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166801",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5352a1db-8842-493e-af54-9649cfc53684"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5352a1db-8842-493e-af54-9649cfc53684",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

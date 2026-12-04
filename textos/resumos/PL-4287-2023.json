@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4287-2023",
+ "rotulo": "PL 4287/2023",
+ "dica": "Prevê a autorregularização incentivada de tributos administrados pela Secretaria Especial da Receita Federal do Brasil do Ministério da Fazenda, com adesão por confissão do débito e pagamento ou parcelamento, acrescido de juros de mora.",
+ "ficha": "Dispõe sobre a autorregularização incentivada de tributos administrados pela Secretaria Especial da Receita Federal do Brasil do Ministério da Fazenda. O sujeito passivo adere por meio da confissão do débito e do pagamento ou parcelamento do valor, com acréscimo de juros de mora. Trata também da cessão de precatórios e de créditos de prejuízo fiscal e de base de cálculo negativa da Contribuição Social sobre o Lucro Líquido (CSLL) de pessoa jurídica.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2391935",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159688",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c818dc00-c1c6-4271-b61a-69d140e0d0e8"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c818dc00-c1c6-4271-b61a-69d140e0d0e8",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

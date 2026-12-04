@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1213-2024",
+ "rotulo": "PL 1213/2024",
+ "dica": "Cria as carreiras de Especialista em Indigenismo, de Técnico em Indigenismo e de Tecnologia da Informação, o Plano Especial de Cargos da Funai e a Polícia Penal Federal, e altera a remuneração de carreiras como as de Policial Federal e de Policial Rodoviário Federal.",
+ "ficha": "Cria as carreiras de Especialista em Indigenismo, de nível superior, e de Técnico em Indigenismo, de nível intermediário, com jornada de 40 horas semanais, além do Plano Especial de Cargos da Funai (PECFunai) e do quadro suplementar da Fundação Nacional dos Povos Indígenas (Funai). Cria a Polícia Penal Federal e a carreira de Policial Penal Federal. Altera a remuneração das carreiras de Policial Federal e de Policial Rodoviário Federal e do Plano Especial de Cargos da Agência Nacional de Mineração.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2425883",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163834",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/305c225c-81af-47e9-ab34-5efaa4e83f67"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/305c225c-81af-47e9-ab34-5efaa4e83f67",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

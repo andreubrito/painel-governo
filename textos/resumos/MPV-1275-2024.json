@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1275-2024",
+ "rotulo": "MPV 1275/2024",
+ "dica": "Acrescenta R$ 118.206.027,00 ao orçamento, como despesa urgente, para a Defensoria Pública da União e os Ministérios do Planejamento e Orçamento e da Integração e do Desenvolvimento Regional, em ações no Rio Grande do Sul em calamidade pública.",
+ "ficha": "Acrescenta R$ 118.206.027,00 ao orçamento, como despesa urgente. R$ 107.047.354 vão para o apoio a estudos, projetos e obras dos entes federados para contenção ou amortecimento de cheias e inundações e de erosões marinhas e fluviais. O restante inclui a recuperação da unidade da Defensoria em Porto Alegre, a atuação extrajudicial para as vítimas da calamidade e despesas do Instituto Brasileiro de Geografia e Estatística.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2471168",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166209",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2833827"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2833827",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

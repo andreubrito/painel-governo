@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1666-2025",
+ "rotulo": "PL 1666/2025",
+ "dica": "Revoga a Lei nº 15.079, de 27 de dezembro de 2024, extinguindo o Adicional da CSLL adotado na adaptação às Regras GloBE, e autoriza converter certos incentivos fiscais em crédito financeiro.",
+ "ficha": "Revoga a Lei nº 15.079, de 27 de dezembro de 2024, extinguindo o Adicional da CSLL. Autoriza o Poder Executivo, a partir de 2026, a converter incentivos fiscais da Medida Provisória nº 2.199-14, de 24 de agosto de 2001, em crédito financeiro, que poderá ser compensado com débitos de tributos administrados pela Secretaria Especial da Receita Federal do Brasil ou ressarcido em dinheiro. Permite afastar, excepcionalmente, a qualificação de país com tributação favorecida para países que fomentem o desenvolvimento nacional por meio de investimentos significativos no Brasil. Altera também a Lei nº 12.973.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2497369",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2885938"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2885938",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

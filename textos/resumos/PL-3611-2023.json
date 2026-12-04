@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3611-2023",
+ "rotulo": "PL 3611/2023",
+ "dica": "Cria os crimes de incitação a golpe de Estado, de financiamento de golpe e de tentativa de impedir autoridades de exercer suas funções. Aumenta a multa e institui efeitos da condenação nos crimes contra o Estado Democrático de Direito.",
+ "ficha": "Incitar publicamente esses crimes e financiá-los passam a ser crimes com pena de reclusão e multa. A condenação gera perda automática de cargo, função ou mandato e interdição para função pública por 8 anos após cumprir a pena. O juiz pode ainda proibir o condenado de contratar com o Poder Público e de receber benefícios, por 1 a 5 anos. Atinge autores, líderes e financiadores.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374348",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2302190"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2302190",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

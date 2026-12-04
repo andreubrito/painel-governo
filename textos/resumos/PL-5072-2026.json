@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5072-2026",
+ "rotulo": "PL 5072/2026",
+ "dica": "Cria o Passe Enem, que dá transporte público coletivo gratuito aos participantes com inscrição confirmada no Enem nos dias de prova, com custo pago pela União.",
+ "ficha": "Garante uma viagem de ida e uma de volta por dia de prova, em transporte municipal, metropolitano e interestadual urbano, sem exigir matrícula nem comprovação de renda. A comprovação é feita com documento oficial e comprovante de inscrição. Táxi, aplicativo e transporte fretado ficam de fora. A União paga por subsídio direto ao participante, repasse a estados e municípios ou reembolso das viagens validadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2643736",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172248"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172248",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

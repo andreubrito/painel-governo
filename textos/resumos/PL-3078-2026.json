@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3078-2026",
+ "rotulo": "PL 3078/2026",
+ "dica": "Obriga União, Estados, Distrito Federal e Municípios a mostrar em quadro separado, no orçamento e no relatório de execução, quanto gastam com crianças e adolescentes.",
+ "ficha": "Cada governo deve incluir na proposta de orçamento anual o quadro Orçamento Criança, e publicar o quadro de execução na mesma data do relatório de execução orçamentária. Os quadros reúnem despesas de educação, saúde e assistência social e ações voltadas a crianças e adolescentes de até 18 anos incompletos e suas famílias. O Poder Executivo federal consolida os dados nacionais todo ano, com relatório analítico.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2632236",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3146365"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3146365",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

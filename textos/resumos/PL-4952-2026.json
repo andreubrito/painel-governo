@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4952-2026",
+ "rotulo": "PL 4952/2026",
+ "dica": "Transforma os Centros Federais de Educação Tecnológica de Minas Gerais e do Rio de Janeiro em universidades federais de ciência e inovação, com oferta de educação de nível médio e superior. Cursos, alunos e cargos passam para as novas universidades.",
+ "ficha": "Transforma os Centros Federais de Educação Tecnológica de Minas Gerais e do Rio de Janeiro na Universidade Federal de Ciência e Inovação de Minas Gerais e na Universidade Federal de Ciência e Inovação do Rio de Janeiro, que devem garantir a oferta de educação profissional técnica de nível médio. As unidades acadêmicas, os cursos, os alunos e os cargos e funções dos centros passam para as universidades. A implantação depende de dotação específica no Orçamento Geral da União. Altera a Lei nº 11.892 e revoga o inciso III do art. 1º e o art. 18 dessa lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2642329",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175729",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169587"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169587",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

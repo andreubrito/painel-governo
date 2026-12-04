@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-2-2026",
+ "rotulo": "PLN 2/2026",
+ "dica": "Fixa as regras para elaborar e executar o orçamento da União de 2027, com meta de superávit primário (sobra de receitas sobre despesas, antes dos juros) de R$ 73.216.092.959,00 para o Governo Central.",
+ "ficha": "Estabelece as diretrizes do orçamento da União de 2027: metas e prioridades, estrutura dos orçamentos, transferências, dívida pública federal, despesas com pessoal, fiscalização e transparência. Fixa meta de superávit primário de R$ 73.216.092.959,00 para o Governo Central, com tolerância entre R$ 36.608.046.480,00 e R$ 109.824.139.439,00 na execução. Para o Orçamento de Investimento, a meta é de déficit primário de R$ 7.555.171.729,00. As prioridades são o Novo PAC e metas do Plano Plurianual 2024-2027.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2617137",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173677",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115187"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115187",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2403-2026",
+ "rotulo": "PL 2403/2026",
+ "dica": "Cria um sistema federal para acompanhar casos de automutilação e suicídio e obriga escolas a notificar esses casos também quando o aluno é maior de idade.",
+ "ficha": "Cria um sistema federal que busca ativamente pessoas em risco, acompanha os casos e encaminha para a saúde e a assistência social. Escolas passam a notificar casos de automutilação e suicídio de alunos maiores de idade às autoridades de saúde e de educação. Para menores de dezoito anos, a comunicação continua indo ao conselho tutelar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2624859",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3130300"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3130300",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-2-2026",
+ "rotulo": "OFS 2/2026",
+ "dica": "Submete ao Senado a indicação de Paulo Regis Machado Botelho, Desembargador do Tribunal Regional do Trabalho da 7ª Região, para compor o Conselho Nacional de Justiça.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Paulo Regis Machado Botelho, Desembargador do Tribunal Regional do Trabalho da 7ª Região, para compor o Conselho Nacional de Justiça. A indicação cita o art. 103-B, inciso VIII, da Constituição Federal. O ofício do Presidente do Tribunal Superior do Trabalho informa que o Pleno desse Tribunal decidiu indicar o nome dele.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173114",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2e2d4937-0f3f-43a0-9a40-bc2a2a4b0f66"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2e2d4937-0f3f-43a0-9a40-bc2a2a4b0f66",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

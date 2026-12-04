@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6168-2025",
+ "rotulo": "PL 6168/2025",
+ "dica": "Cria um programa para pagar, total ou parcialmente, o georreferenciamento de pequenos imóveis rurais, o levantamento de medidas exigido para certificar o imóvel.",
+ "ficha": "Cria o Programa Nacional de Apoio ao Georreferenciamento de Pequenos Imóveis Rurais, que subsidia o custo dos levantamentos topográficos necessários à certificação do imóvel. Podem receber o apoio proprietários, posseiros ou detentores de imóveis com menos de 25 hectares. O pagamento pode ser feito direto ao profissional ou à empresa credenciada escolhida pelo beneficiário, ou por convênios com órgãos públicos estaduais e municipais, cooperativas e associações. O objetivo é reduzir custos de agricultores familiares e pequenos proprietários e facilitar a regularização das terras e o acesso ao crédito rural.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2592263",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3059211"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3059211",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

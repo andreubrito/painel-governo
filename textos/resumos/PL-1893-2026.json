@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1893-2026",
+ "rotulo": "PL 1893/2026",
+ "dica": "Cria regras para a negociação das relações de trabalho no setor público, com negociação anual no mínimo, e garante a livre associação sindical a servidores e empregados públicos.",
+ "ficha": "Vale para a administração direta, autárquica e fundacional da União, dos Estados, do Distrito Federal e dos Municípios, e não para as empresas estatais. A negociação entre a administração e os sindicatos dos servidores é permanente e estruturada, com participação preferencialmente paritária, mediador em caso de impasse e termo de acordo ao final. A representação sindical compreende sindicatos, federações, confederações e centrais sindicais. Muda a Lei nº 8.112, de 11 de dezembro de 1990, para assegurar ao servidor licença com remuneração para exercer mandato em sindicato, federação ou confederação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2617268",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

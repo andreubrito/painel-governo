@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-121-2024",
+ "rotulo": "PLP 121/2024",
+ "dica": "Institui o Programa de Pleno Pagamento de Dívidas dos Estados (Propag), para revisar os termos das dívidas dos Estados e do Distrito Federal com a União, e prevê a criação de um fundo de equalização federativa.",
+ "ficha": "Institui o Programa de Pleno Pagamento de Dívidas dos Estados (Propag), com os objetivos de apoiar a recuperação fiscal dos Estados e do Distrito Federal e de criar condições estruturais de incremento de produtividade, de enfrentamento das mudanças climáticas e de melhoria da infraestrutura, da segurança pública e da educação. O ingresso ocorre por adesão do Estado, que poderá aderir em até 120 dias a partir da publicação da lei complementar. Nesse período, o Estado poderá pagar a dívida com moeda corrente, participações societárias, bens móveis ou imóveis, cessão de créditos e recebíveis da dívida ativa, estes até o limite de 10% do montante apurado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2454400",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164599",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467860"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467860",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

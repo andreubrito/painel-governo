@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1151-2022",
+ "rotulo": "MPV 1151/2022",
+ "dica": "Muda as leis de gestão de florestas públicas, do Instituto Chico Mendes e do Fundo Nacional sobre Mudança do Clima: permite incluir créditos de carbono e serviços ambientais no objeto das concessões florestais.",
+ "ficha": "Nas concessões florestais, permite incluir no objeto o direito de comercializar créditos de carbono e serviços ambientais e a exploração de produtos e serviços florestais não madeireiros, como restauração florestal, turismo e visitação. Veda a declaração de inexigibilidade de licitação nas licitações para concessão florestal. A critério do Poder Executivo, o Plano Anual de Outorga Florestal pode passar a vigorar por quatro anos. As concessões em unidades de conservação poderão incluir o direito de desenvolver e comercializar créditos de carbono e serviços ambientais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345378",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155634",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479812"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479812",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

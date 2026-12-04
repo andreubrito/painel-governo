@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1221-2024",
+ "rotulo": "MPV 1221/2024",
+ "dica": "Autoriza a administração pública, em estado de calamidade, a dispensar licitação, reduzir à metade prazos de propostas, prorrogar contratos por até doze meses, firmar contrato verbal de até R$ 100.000,00 e usar regras especiais de registro de preços.",
+ "ficha": "Depois do reconhecimento da calamidade e de ato específico do Poder Executivo federal ou do Chefe do Executivo do Estado ou do Distrito Federal, a administração pública pode comprar bens e contratar obras e serviços com regras excepcionais. Na fase preparatória, dispensa estudos técnicos preliminares para obras e serviços comuns e admite termo de referência simplificado. Presumem-se comprovadas as condições da dispensa de licitação. Órgãos federais podem aderir a atas de registro de preços de Estados, do Distrito Federal e de Municípios atingidos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2434642",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163708",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2427343"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2427343",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

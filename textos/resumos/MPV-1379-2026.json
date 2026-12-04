@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1379-2026",
+ "rotulo": "MPV 1379/2026",
+ "dica": "Amplia em até R$ 13,5 bilhões o limite de recursos da União para as linhas de financiamento do Plano Brasil Soberano, que apoiam empresas exportadoras atingidas por tarifas comerciais.",
+ "ficha": "O valor adicional vem de devoluções à União e se soma ao que já foi transferido. Pode ser combinado com recursos do BNDES. O plano de aplicação será proposto pelo BNDES e aprovado por conselho interministerial. Afeta empresas exportadoras e seus fornecedores.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2641546",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175261",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3166455"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3166455",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

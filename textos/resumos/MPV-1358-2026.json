@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1358-2026",
+ "rotulo": "MPV 1358/2026",
+ "dica": "Autoriza, em 2026, subvenção econômica a produtores e importadores de combustíveis derivados de petróleo, equivalente aos tributos federais deduzidos do preço de venda, diante do choque no mercado internacional de energia ligado ao conflito no Oriente Médio.",
+ "ficha": "Autoriza o Poder Executivo federal a conceder subvenção equivalente a parcelas de PIS/Pasep, Cofins e Cide-Combustíveis sobre gasolinas e de PIS/Pasep e Cofins sobre óleo diesel de uso rodoviário, deduzidas do preço de venda; o Ministro da Fazenda define os valores por ato. A subvenção vale por dois meses, contados do ato, e pode ser prorrogada por ato do Poder Executivo federal. As despesas correm à conta das dotações da ANP. Altera também a Medida Provisória nº 1.355, com multa de 1% ao dia sobre valores não transferidos ao FGO no prazo fixado pelo Ministro da Fazenda.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2624751",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174149",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131648"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131648",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

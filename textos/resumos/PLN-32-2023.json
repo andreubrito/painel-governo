@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-32-2023",
+ "rotulo": "PLN 32/2023",
+ "dica": "Abre crédito suplementar de R$ 5.087.628,00 ao Orçamento Fiscal da União, em favor das Justiças Federal e do Trabalho e do Ministério Público da União, com recursos de dotações anuladas.",
+ "ficha": "Reforça dotações da Justiça Federal para reformar o edifício-sede em Juína, contratar a fiscalização da manutenção predial em Uberlândia e complementar ajuda de custo para moradia a agentes públicos. Na Justiça do Trabalho, atende segurança institucional, suporte ao firewall, auxílio-moradia e remoções de magistrados e servidores. No Ministério Público Militar, a continuidade da construção do edifício-sede da Procuradoria de Justiça Militar no Rio de Janeiro.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395832",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160482",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344734"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344734",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

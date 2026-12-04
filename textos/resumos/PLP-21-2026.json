@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-21-2026",
+ "rotulo": "PLP 21/2026",
+ "dica": "Institui, de forma opcional, um regime em que associações civis desportivas sem fins lucrativos pagam IRPJ, CSLL, PIS/PASEP e COFINS de modo unificado, com alíquota de 5% sobre a receita bruta mensal.",
+ "ficha": "Institui o Regime Especial de Tributação para Associações Desportivas, opcional, para associações civis desportivas sem fins lucrativos que mantenham equipes de competição. As optantes pagam mensalmente, de forma unificada, IRPJ, CSLL, PIS/PASEP e COFINS, com alíquota de 5% sobre a receita bruta mensal, e continuam sujeitas ao IBS e à CBS. A opção exige cumprir um dos requisitos sobre modalidades olímpicas ou paralímpicas, apresentar balanços e manter contabilidade segregada por modalidade. Altera também o art. 31 da Lei nº 14.193, de 2021.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2601990",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174480",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3080895"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3080895",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

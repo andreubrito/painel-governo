@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-177-2023",
+ "rotulo": "PLP 177/2023",
+ "dica": "Muda a Lei Complementar nº 78, de 30 de dezembro de 1993: o número de deputados federais não será inferior a 513, com base em recenseamento no segundo ano de cada legislatura, e o censo de 2022 é desconsiderado nos cálculos.",
+ "ficha": "Nenhum Estado perde a representação obtida na eleição anterior. O Tribunal Superior Eleitoral faz os cálculos até um ano antes das eleições, e qualquer partido político pode impugná-los perante o Tribunal de Contas da União. Quem não for incluído no recenseamento sofre penalidades, como suspensão do CPF e do título eleitoral, até regularizar a situação. Se a contagem não for feita, valem os mesmos números de representantes da eleição anterior.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2383019",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168472",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318934"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318934",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

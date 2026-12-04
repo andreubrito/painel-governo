@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-29-2025",
+ "rotulo": "PLN 29/2025",
+ "dica": "Muda o anexo da lei orçamentária de 2025 sobre pessoal para ajustar despesas do Superior Tribunal de Justiça com cargos vagos e mostrar o impacto de funções comissionadas que outro projeto de lei cria.",
+ "ficha": "Troca o Anexo V da lei orçamentária de 2025 a pedido do Superior Tribunal de Justiça. Ajusta as despesas previstas para cargos vagos e inclui o impacto orçamentário de outro projeto de lei, que trata da criação de 330 funções comissionadas FC6 no quadro de pessoal do tribunal. Segundo a exposição de motivos, a despesa prevista não aumenta, porque há só redistribuição dentro de uma mesma programação do órgão.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2574215",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171159",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3026371"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3026371",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

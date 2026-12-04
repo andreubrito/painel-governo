@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3995-2024",
+ "rotulo": "PL 3995/2024",
+ "dica": "Cria a política de governança da administração pública federal, com princípios e diretrizes para dirigir, monitorar e prestar contas da gestão. Vale também para o Legislativo, o Judiciário, o Tribunal de Contas da União, o Ministério Público da União e a Defensoria Pública da União.",
+ "ficha": "Estabelece a política de governança da administração pública federal direta, autárquica e fundacional. Define governança pública, valor público, alta administração e gestão de riscos. Fixa princípios, como integridade, transparência e prestação de contas, e diretrizes, como simplificação administrativa e monitoramento do desempenho das políticas. As regras valem também para o Poder Legislativo federal, o Poder Judiciário federal, o Tribunal de Contas da União, o Ministério Público da União e a Defensoria Pública da União.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165772",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5bff2c51-ec0d-42b8-a764-2401956a771e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5bff2c51-ec0d-42b8-a764-2401956a771e",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

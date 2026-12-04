@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1291-2025",
+ "rotulo": "MPV 1291/2025",
+ "dica": "Altera a lei do pré-sal para incluir entre os destinos do Fundo Social ações de mitigação e adaptação às mudanças climáticas, infraestrutura social e habitação de interesse social, e muda a administração do fundo.",
+ "ficha": "Altera a Lei nº 12.351, de 22 de dezembro de 2010. Inclui entre as destinações do Fundo Social a mitigação e adaptação às mudanças climáticas e o enfrentamento das consequências sociais e econômicas de calamidades públicas, a infraestrutura social e a habitação de interesse social. O Conselho Deliberativo do Fundo Social propõe a alocação dos recursos no projeto de lei orçamentária anual e publica o plano anual de aplicação e o relatório anual. Revoga os arts. 48, 50 a 57, 59 e 60 da lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2485960",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167447",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868074"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868074",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

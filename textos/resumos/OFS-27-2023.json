@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-27-2023",
+ "rotulo": "OFS 27/2023",
+ "dica": "Submete ao Senado a indicação de Guilherme Guimarães Feliciano, juiz titular da 1ª Vara do Trabalho de Taubaté/SP, para o Conselho Nacional de Justiça, na vaga destinada ao juiz do trabalho.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Guilherme Guimarães Feliciano para compor o Conselho Nacional de Justiça, na vaga destinada ao juiz do trabalho, nos termos do art. 103-B, inciso IX, da Constituição. A indicação foi decidida pelo Pleno do Tribunal Superior do Trabalho e encaminhada ao Senado em ofício de 19 de outubro de 2023.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160916",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f32418a1-dee7-4ae9-b87f-a29c3ed89901"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f32418a1-dee7-4ae9-b87f-a29c3ed89901",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

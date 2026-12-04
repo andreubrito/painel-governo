@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3453-2021",
+ "rotulo": "PL 3453/2021",
+ "dica": "Em julgamento de matéria penal ou processual penal em órgão colegiado, havendo empate, prevalece a decisão mais favorável ao indivíduo imputado. Também permite que qualquer autoridade judicial conceda habeas corpus de ofício.",
+ "ficha": "Altera a Lei nº 8.038, de 28 de maio de 1990, e o Código de Processo Penal. A decisão de Turma do Supremo Tribunal Federal e do Superior Tribunal de Justiça será tomada pelo voto da maioria absoluta de seus membros. Em empate nos julgamentos penais ou processuais penais de órgãos colegiados, prevalece a decisão mais favorável ao indivíduo imputado, proclamada de imediato, ainda que o julgamento tenha sido tomado sem todos os integrantes. Cria o art. 647-A: qualquer autoridade judicial, no âmbito de sua competência, pode expedir de ofício ordem de habeas corpus, individual ou coletivo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2301683",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156587",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0c95aa47-2e14-4535-8ccb-926eba615d1c"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0c95aa47-2e14-4535-8ccb-926eba615d1c",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

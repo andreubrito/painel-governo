@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-330-2022",
+ "rotulo": "PDL 330/2022",
+ "dica": "Susta a Instrução Normativa nº 125, de 23 de março de 2021, da Secretaria de Defesa Agropecuária do Ministério da Agricultura, Pecuária e Abastecimento, que atualiza os requisitos fitossanitários para importar amêndoas de cacau da Costa do Marfim.",
+ "ficha": "Susta a Instrução Normativa nº 125, de 23 de março de 2021, da Secretaria de Defesa Agropecuária do Ministério da Agricultura, Pecuária e Abastecimento. Essa norma atualiza os requisitos fitossanitários para a importação de amêndoas fermentadas e secas de cacau produzidas na Costa do Marfim. O decreto legislativo entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2334815",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173695",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2205718"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2205718",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

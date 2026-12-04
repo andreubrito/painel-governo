@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2144-2023",
+ "rotulo": "PL 2144/2023",
+ "dica": "Aumenta as penas dos crimes de importunação sexual, assédio sexual, registro não autorizado da intimidade sexual, estupro de vulnerável, corrupção de menores e divulgação de cena de estupro, de sexo ou de pornografia, alterando o Código Penal.",
+ "ficha": "Muda os arts. 215-A, 216-A, 216-B, 217-A, 218 e 218-C do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal). Importunação sexual, corrupção de menores e divulgação de cena de estupro, de sexo ou de pornografia passam a ter reclusão de 4 a 8 anos; assédio sexual, detenção de 4 a 6 anos; registro não autorizado da intimidade sexual, detenção de 5 a 10 anos e multa; estupro de vulnerável, reclusão de 12 a 20 anos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2358337",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161604",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bfcbfe56-2efe-4a41-afa8-094ab8a8c467"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bfcbfe56-2efe-4a41-afa8-094ab8a8c467",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

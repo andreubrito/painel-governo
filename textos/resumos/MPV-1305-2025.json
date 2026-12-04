@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1305-2025",
+ "rotulo": "MPV 1305/2025",
+ "dica": "Isenta por cinco anos, a contar da publicação, as taxas de verificação inicial e subsequente de taxímetro, e muda a Lei do Taxista: em municípios com mais de cinquenta mil habitantes, o taxímetro é obrigatório e verificado a cada dois anos.",
+ "ficha": "Isenta os contribuintes das taxas de serviços metrológicos da verificação inicial e subsequente de taxímetro (código 222 do Anexo II da Lei nº 12.249, de 11 de junho de 2010). A isenção vale por cinco anos, contados da publicação. O Instituto Nacional de Metrologia, Qualidade e Tecnologia acompanha os efeitos do benefício. Dá nova redação ao art. 8º da Lei nº 12.468, de 26 de agosto de 2011: nos municípios com mais de cinquenta mil habitantes, é obrigatório o uso de taxímetro, verificado a cada dois anos pelo órgão metrológico competente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2536009",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169576",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959263"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959263",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

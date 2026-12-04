@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1365-2026",
+ "rotulo": "MPV 1365/2026",
+ "dica": "Acrescenta R$ 1 bilhão ao orçamento, como despesa urgente, em favor de Operações Oficiais de Crédito, para financiar o capital de giro dos prestadores de serviços aéreos regulares.",
+ "ficha": "Acrescenta R$ 1 bilhão ao orçamento, como despesa urgente, em favor de Operações Oficiais de Crédito. O valor fica em Recursos sob Supervisão do Ministério da Fazenda e se destina a financiamento de capital de giro aos prestadores de serviços aéreos regulares.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2630089",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174454",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142923"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142923",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

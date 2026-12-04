@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4589-2024",
+ "rotulo": "PL 4589/2024",
+ "dica": "Cria um sistema de inteligência artificial ligado ao Cadastro Único para identificar necessidades urgentes de famílias vulneráveis e encaminhar serviços públicos de forma automática.",
+ "ficha": "O sistema analisa dados sociais para antecipar demandas de saúde, educação, moradia e segurança alimentar e automatiza encaminhamentos, como consultas médicas, cestas básicas e matrículas escolares. É gerido pelo Poder Executivo federal, com possibilidade de parcerias com empresas. A implantação começa por projetos-piloto em municípios de alta vulnerabilidade social e segue as regras de proteção de dados pessoais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2473135",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2828907"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2828907",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1278-2024",
+ "rotulo": "MPV 1278/2024",
+ "dica": "Autoriza a União a participar de fundo privado, que pode ser administrado pela Caixa Econômica Federal, para apoiar a recuperação de infraestruturas em áreas afetadas por eventos climáticos extremos e obras de mitigação e adaptação às mudanças climáticas.",
+ "ficha": "Autoriza a União a participar de fundo de natureza privada, com patrimônio próprio, que pode ser criado e administrado pela Caixa Econômica Federal. Institui o Comitê Gestor, que define critérios e plano de aplicação dos recursos, e cria o Comitê de Participação do Fundo. Autoriza a União a integralizar até R$ 6,5 bilhões no fundo para atender consequências dos eventos climáticos no Rio Grande do Sul. Valores não usados ou usados fora do plano voltam à União por resgate de cotas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2479428",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166626",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848977"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848977",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-257-2019",
+ "rotulo": "PLP 257/2019",
+ "dica": "Permite ao Poder Executivo abrir créditos suplementares, que reforçam verbas do orçamento, para despesas primárias discricionárias da subfunção Defesa Civil do órgão responsável pela proteção e gestão de riscos e desastres.",
+ "ficha": "Acrescenta o artigo 10-A à Lei de Responsabilidade Fiscal (Lei Complementar nº 101, de 4 de maio de 2000). O Poder Executivo poderá abrir esses créditos por meio de anulação total de dotações, reserva de contingência, superávit financeiro ou excesso de arrecadação, nos termos da lei de diretrizes orçamentárias e da lei orçamentária anual e observada a legislação fiscal. A lei entra em vigor em 1º de janeiro do ano seguinte ao da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2384672",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/139838",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2321555"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2321555",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

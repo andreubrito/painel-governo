@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-56-2025",
+ "rotulo": "MSF 56/2025",
+ "dica": "Submete ao Senado Federal a indicação de Pedro de Castro da Cunha e Menezes, diplomata, para exercer o cargo de Embaixador do Brasil na República da Namíbia.",
+ "ficha": "Submete ao Senado Federal a indicação de Pedro de Castro da Cunha e Menezes, Ministro de Segunda Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil na República da Namíbia. A indicação é feita com base no art. 52, inciso IV, da Constituição Federal e no art. 39, combinado com o art. 46, da Lei nº 11.440, de 2006.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169936",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/34010ab4-7adb-41f0-8ac6-37c422974a46"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/34010ab4-7adb-41f0-8ac6-37c422974a46",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

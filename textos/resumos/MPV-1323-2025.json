@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1323-2025",
+ "rotulo": "MPV 1323/2025",
+ "dica": "Muda as regras do seguro-desemprego do pescador artesanal no período de defeso: pede registro biométrico e inscrição no CadÚnico, exige domicílio em município da área do defeso ou vizinho a ela e limita a despesa a cada exercício.",
+ "ficha": "Muda a lei do seguro-desemprego do pescador artesanal. Ao requerente serão solicitados registro biométrico e inscrição no CadÚnico, e só tem direito quem comprovar domicílio em município abrangido ou limítrofe à área do defeso. A concessão e a manutenção ficam condicionadas a relatório periódico sobre a venda do pescado. Quem usar meios fraudulentos fica impedido de requerer o benefício por três anos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2581700",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171467",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055048"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055048",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

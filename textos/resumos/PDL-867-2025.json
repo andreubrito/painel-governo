@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-867-2025",
+ "rotulo": "PDL 867/2025",
+ "dica": "Aprova a autorização, por dez anos e sem exclusividade, para a Associação Comunitária de Radiodifusão Itaberaba FM executar rádio comunitária no Município de Itaberaba, Estado da Bahia.",
+ "ficha": "Aprova o ato do Ministério da Ciência, Tecnologia, Inovações e Comunicações que autoriza a Associação Comunitária de Radiodifusão Itaberaba FM a executar serviço de radiodifusão comunitária. A autorização vale por dez anos, sem direito de exclusividade, no Município de Itaberaba, Estado da Bahia.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2575465",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174747",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3028311"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3028311",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

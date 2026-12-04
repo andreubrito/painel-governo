@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1229-2024",
+ "rotulo": "MPV 1229/2024",
+ "dica": "Determina que a União entregue, em parcela única, apoio financeiro aos Municípios gaúchos com calamidade pública reconhecida que não foram contemplados pela MP nº 1.222, com valor igual ao do Fundo de Participação de abril de 2024.",
+ "ficha": "A União entrega a cada Município do Rio Grande do Sul com calamidade pública reconhecida pela Portaria nº 1.802, de 31 de maio de 2024, e fora da MP nº 1.222 um valor igual ao creditado em abril de 2024 do Fundo de Participação, antes de descontos. O recurso é livre de vinculação a atividades ou setores. A Secretaria do Tesouro Nacional deposita em parcela única, desde que haja dotação orçamentária e recursos financeiros.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2438891",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164005",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435478"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435478",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

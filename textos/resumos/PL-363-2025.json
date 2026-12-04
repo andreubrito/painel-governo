@@ -1,0 +1,20 @@
+{
+ "chave": "PL-363-2025",
+ "rotulo": "PL 363/2025",
+ "dica": "Muda a Política Nacional Aldir Blanc de Fomento à Cultura: a União entregará a Estados, Distrito Federal e Municípios R$ 15 bilhões a partir de 2023, com programação orçamentária de até R$ 3 bilhões a cada ano.",
+ "ficha": "Muda a Lei nº 14.399, de 8 de julho de 2022. Estabelece que a União entregará aos Estados, ao Distrito Federal e aos Municípios o valor total de R$ 15 bilhões a partir de 2023, com programação orçamentária de até R$ 3 bilhões a cada ano. A partir de 2027, só receberão os recursos os entes que tiverem fundo de cultura, e todos deverão comprovar, anualmente, a destinação de recursos orçamentários próprios para a cultura. Revoga o parágrafo 1º do artigo 14.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2483495",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168336",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2853396"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2853396",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

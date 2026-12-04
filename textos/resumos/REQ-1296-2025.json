@@ -1,0 +1,19 @@
+{
+ "chave": "REQ-1296-2025",
+ "rotulo": "REQ 1296/2025",
+ "dica": "Pede que o Projeto de Lei nº 2, de 2025, do Superior Tribunal de Justiça, sobre cargos da magistratura da Justiça Federal da 1ª Região e a 2ª Turma Recursal dos Juizados Especiais Federais do Piauí, seja apreciado em regime de urgência.",
+ "ficha": "Requerimento dos Líderes, com base no artigo 155 do Regimento Interno da Câmara dos Deputados, para que o Projeto de Lei nº 2, de 2025, de autoria do Superior Tribunal de Justiça, seja apreciado em regime de urgência. O projeto dispõe sobre a reestruturação de cargos da magistratura no quadro permanente da Justiça Federal da 1ª Região e sobre a criação da 2ª Turma Recursal dos Juizados Especiais Federais da Seção Judiciária do Piauí.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2494658",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880931"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880931",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

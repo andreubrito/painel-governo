@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4527-2025",
+ "rotulo": "PL 4527/2025",
+ "dica": "Acrescenta o art. 11-C à Lei nº 12.587, de 3 de janeiro de 2012: em municípios com mais de 500.000 habitantes, o transporte de passageiros por aplicativo com motocicleta só pode ser autorizado mediante estudo prévio de impacto.",
+ "ficha": "O estudo deve atestar a existência de rede hospitalar com capacidade compatível com o aumento estimativo de vítimas de acidentes de trânsito decorrente da autorização; baixa exposição do passageiro a risco de acidentes diante do sistema municipal de mobilidade urbana; e número de mortes por 100.000 habitantes abaixo de 4 óbitos por ano, segundo publicação do IPEA. A regra vale para municípios com população superior a 500.000 habitantes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2560150",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998356"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998356",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

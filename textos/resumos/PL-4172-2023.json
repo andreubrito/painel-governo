@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4172-2023",
+ "rotulo": "PL 4172/2023",
+ "dica": "Institui um pacto nacional para retomar obras e serviços de engenharia da educação básica e profissionalizante e da saúde; na educação, abrange os paralisados ou inacabados que receberam repasses do FNDE.",
+ "ficha": "Estados, Distrito Federal e Municípios com obras paralisadas ou inacabadas poderão manifestar ao FNDE interesse em retomá-las, com novo termo de compromisso (obra inacabada) ou termo aditivo (obra paralisada) e repactuação de valores e prazos. A repactuação de prazos terá vigência máxima de 24 meses, com uma única prorrogação, pelo FNDE, por igual período. Empresas declaradas inidôneas não participam do pacto em licitação. Altera também a Lei nº 10.260, de 12 de julho de 2001.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2383286",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159902",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c862a033-aa1c-4027-92a3-8bf82f592dca"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c862a033-aa1c-4027-92a3-8bf82f592dca",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

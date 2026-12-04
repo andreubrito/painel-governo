@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-28-2026",
+ "rotulo": "PLN 28/2026",
+ "dica": "Acrescenta R$ 39.002.919,00 ao orçamento da União, como crédito suplementar, em favor de diversos órgãos do Poder Executivo federal e de transferências a Estados, Distrito Federal e Municípios.",
+ "ficha": "Abre aos Orçamentos Fiscal e da Seguridade Social da União crédito suplementar de R$ 39.002.919,00, para reforço de dotações da Lei Orçamentária vigente. O valor vai para diversos órgãos do Poder Executivo federal e para transferências a Estados, Distrito Federal e Municípios, nas programações do Anexo I. Os recursos vêm da anulação de dotações orçamentárias, indicadas no Anexo II.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2651656",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175942",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/88052c4b-aed8-4070-9dcc-b95054977575"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/88052c4b-aed8-4070-9dcc-b95054977575",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

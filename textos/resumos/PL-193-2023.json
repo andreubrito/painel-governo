@@ -1,0 +1,19 @@
+{
+ "chave": "PL-193-2023",
+ "rotulo": "PL 193/2023",
+ "dica": "Muda a Lei dos Partidos Políticos para simplificar a desfiliação: o filiado a pede por escrito ao diretório municipal, inclusive pela internet, sem justificativa, e o partido tem 5 dias úteis para providenciá-la.",
+ "ficha": "Muda o art. 21 da Lei dos Partidos Políticos. O filiado faz solicitação escrita ao diretório municipal, que pode ser feita pela internet, sempre gratuita e por formulário padronizado, sem exigência de justificativa, e dívida de contribuições partidárias não veda a desfiliação. O partido providencia a desfiliação em até 5 dias úteis e fornece recibo eletrônico. Se não cumprir o prazo ou não disponibilizar o serviço pela internet, mesmo por falha técnica, o filiado poderá pedir à Justiça Eleitoral, que notificará o partido e fornecerá a declaração de desfiliação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2346932",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232384"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232384",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

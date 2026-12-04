@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4854-2025",
+ "rotulo": "PL 4854/2025",
+ "dica": "Garante às gestantes atendidas pelo SUS a oferta de cesariana a pedido, analgesia no parto normal e informação clara sobre os riscos e benefícios de cada tipo de parto.",
+ "ficha": "Define diretrizes de parto humanizado nos serviços públicos de saúde e nos privados que atendem pelo SUS. A gestante pode escolher cesariana a partir da trigésima nona semana, com consentimento informado, e analgesia no parto normal, quando indicada e disponível. Os serviços devem informar a gestante sobre seus direitos. Descumprir a lei é infração sanitária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2565717",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009947"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009947",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

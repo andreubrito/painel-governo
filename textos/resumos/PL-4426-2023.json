@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4426-2023",
+ "rotulo": "PL 4426/2023",
+ "dica": "Institui o Programa de Enfrentamento à Fila da Previdência Social (PEFPS), com pagamento extraordinário a servidores por processos e perícias concluídos, e dispõe sobre a transformação de cargos efetivos vagos do Poder Executivo federal.",
+ "ficha": "Integram o PEFPS processos administrativos com prazo de análise superior a 45 dias ou prazo judicial expirado. O PERF-INSS corresponde a R$ 68,00 e o PERF-PMF a R$ 75,00, pagos conforme tabela de processos ou serviços concluídos, sem incorporação à remuneração, às aposentadorias e às pensões. Revoga a Medida Provisória nº 1.181, de 18 de julho de 2023.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2387035",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160545",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9744809b-cb9e-4304-aea4-af163d138c1e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9744809b-cb9e-4304-aea4-af163d138c1e",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

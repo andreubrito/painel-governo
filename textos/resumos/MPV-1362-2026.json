@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1362-2026",
+ "rotulo": "MPV 1362/2026",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 30.000.000.000,00 em favor de Operações Oficiais de Crédito para financiar a compra de veículos novos por profissionais de transporte privado individual de passageiros, taxistas e cooperativas de taxistas.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 30.000.000.000,00 em favor de Operações Oficiais de Crédito, nos recursos sob supervisão do Ministério da Fazenda. A programação é o financiamento a profissionais de transporte remunerado privado individual de passageiros, taxistas e cooperativas de taxistas para a aquisição de veículos automotores novos, no âmbito do Programa Move Brasil.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2627586",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174301",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140243"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140243",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

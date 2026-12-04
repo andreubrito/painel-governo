@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1293-2025",
+ "rotulo": "MPV 1293/2025",
+ "dica": "Reajusta os soldos dos militares das Forças Armadas, com nova tabela por posto ou graduação a partir de 1º de abril de 2025 e outra a partir de 1º de janeiro de 2026.",
+ "ficha": "Troca a tabela de soldos que consta da Lei nº 13.954, de 16 de dezembro de 2019. O soldo de Coronel e Capitão de Mar e Guerra passa de R$ 11.451,00 para R$ 11.966,00 em abril de 2025 e R$ 12.505,00 em janeiro de 2026. O de Soldado do Exército e Soldado de Segunda Classe (engajado) passa de R$ 1.765,00 para R$ 1.844,00 e R$ 1.927,00. Os efeitos financeiros dependem da vigência da Lei Orçamentária Anual de 2025 e começam em 1º de abril de 2025.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2490699",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167786",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2886081"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2886081",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

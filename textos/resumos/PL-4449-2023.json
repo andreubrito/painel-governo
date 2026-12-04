@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4449-2023",
+ "rotulo": "PL 4449/2023",
+ "dica": "Institui o Programa Renda Básica Energética (REBE), que garante eletricidade a famílias em vulnerabilidade social na faixa de consumo de até 220 kWh por mês e substitui o benefício da Tarifa Social de Energia Elétrica (TSEE) durante o programa.",
+ "ficha": "O programa funciona com centrais geradoras de energia renovável, preferencialmente solar, cuja energia é convertida em créditos distribuídos às famílias beneficiárias, na forma do regulamento. A ENBPar fica responsável pela gestão financeira e operacional. O BNDES disponibiliza linhas favorecidas de financiamento, e o Poder Executivo estabelece conteúdo nacional de no mínimo 70% nas obras, bens e serviços do programa. Altera as Leis nº 10.438 e nº 14.182.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2387421",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327487"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327487",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

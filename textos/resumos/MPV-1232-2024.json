@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1232-2024",
+ "rotulo": "MPV 1232/2024",
+ "dica": "Permite converter contratos de energia de distribuidoras dos Sistemas Isolados em Contratos de Energia de Reserva e cria regras para transferir o controle de concessionária de distribuição em dificuldade, com cobertura da CCC.",
+ "ficha": "Altera as Leis nº 12.111 e nº 12.783. Contratos de compra e venda de energia lastreados em termelétricas com gasoduto reembolsado pela CCC poderão, a critério do vendedor, virar Contratos de Energia de Reserva. Se a Aneel reconhecer a perda das condições da concessionária de distribuição, o plano de transferência do controle societário, por valor simbólico, exigirá termo aditivo ao contrato, que poderá prever cobertura da CCC por até três ciclos tarifários.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2440620",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164120",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451164"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451164",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

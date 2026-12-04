@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-9-2026",
+ "rotulo": "PLN 9/2026",
+ "dica": "Acrescenta R$ 4.208.728,00 ao orçamento, como despesa nova, para o Tribunal Regional Eleitoral de Alagoas comprar um imóvel contíguo à antiga sede e o Tribunal Regional do Trabalho do Paraná comprar um terreno do IBGE.",
+ "ficha": "O terreno servirá à futura obra de ampliação do edifício sede do tribunal do trabalho. O crédito inclui valores para demolição, levantamento planialtimétrico e projetos arquitetônicos. Os recursos vêm da anulação de dotações orçamentárias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2623362",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174075",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126714"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126714",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2159-2021",
+ "rotulo": "PL 2159/2021",
+ "dica": "Estabelece a Lei Geral do Licenciamento Ambiental, com normas gerais para licenciar atividades e empreendimentos que usam recursos ambientais ou podem poluir ou degradar o meio ambiente, válidas para a União, os Estados, o Distrito Federal e os Municípios.",
+ "ficha": "Define as formas de participação pública no licenciamento: audiência pública, consulta pública, reunião participativa e tomada de subsídios técnicos. Define também estudos ambientais, como o estudo prévio de impacto ambiental (EIA) e o Relatório de Impacto Ambiental (Rima). Para licenciamentos minerários de grande porte ou de alto risco, prevalecem as disposições do Conama até que seja promulgada lei específica. Altera as Leis nºs 9.605 e 9.985 e revoga dispositivo da Lei nº 7.661.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/257161",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/148785",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d663bfce-d4fd-442c-b44f-6c337bf5ba5e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d663bfce-d4fd-442c-b44f-6c337bf5ba5e",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

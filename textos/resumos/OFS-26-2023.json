@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-26-2023",
+ "rotulo": "OFS 26/2023",
+ "dica": "Submete ao Senado a indicação do desembargador Alexandre Teixeira de Freitas Bastos Cunha, do Tribunal Regional do Trabalho da 1ª Região, para o Conselho Nacional de Justiça, na vaga destinada ao juiz de Tribunal Regional do Trabalho.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Alexandre Teixeira de Freitas Bastos Cunha para compor o Conselho Nacional de Justiça, na vaga destinada ao juiz do Tribunal Regional do Trabalho, nos termos do art. 103-B, inciso VIII, da Constituição. A indicação foi decidida pelo Pleno do Tribunal Superior do Trabalho e encaminhada ao Senado em ofício de 19 de outubro de 2023.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160915",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3ee7c974-44cc-4feb-b1ba-ef58b623d5b0"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3ee7c974-44cc-4feb-b1ba-ef58b623d5b0",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

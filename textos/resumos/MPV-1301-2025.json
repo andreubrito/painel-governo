@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1301-2025",
+ "rotulo": "MPV 1301/2025",
+ "dica": "Institui o Programa Agora Tem Especialistas, de adesão por hospitais privados, com ou sem fins lucrativos, que farão atendimentos médico-hospitalares pelas regras do SUS, e muda o nome do Hospital Nossa Senhora da Conceição S.A. para Grupo Hospitalar Conceição S.A.",
+ "ficha": "Hospitais privados aderentes poderão usar créditos financeiros, relativos ao valor dos atendimentos, na compensação de tributos federais, até o limite anual de R$ 2 bilhões. Quem tiver débito com a seguridade social precisa se regularizar antes de aderir. O programa vigora até 31 de dezembro de 2030, e a atuação em desacordo sujeita o titular a multa de, no máximo, 20% do valor do crédito financeiro. O Grupo Hospitalar Conceição S.A. atua exclusivamente no âmbito do SUS.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2519886",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168901",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2931755"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2931755",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

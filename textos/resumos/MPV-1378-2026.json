@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1378-2026",
+ "rotulo": "MPV 1378/2026",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 547.000.000,00 para o Ministério da Previdência Social, no INSS, ressarcir beneficiários do Regime Geral de Previdência Social por descontos indevidos.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 547.000.000,00 para o Ministério da Previdência Social, na unidade do Instituto Nacional do Seguro Social. A programação é o ressarcimento aos beneficiários do Regime Geral de Previdência Social por descontos indevidos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2641178",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175246",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3166454"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3166454",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

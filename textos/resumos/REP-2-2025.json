@@ -1,0 +1,18 @@
+{
+ "chave": "REP-2-2025",
+ "rotulo": "REP 2/2025",
+ "dica": "Representa contra a deputada Carla Zambelli, em razão de condenação criminal transitada em julgado.",
+ "ficha": "Representação em desfavor da deputada federal Carla Zambelli, do Partido Liberal, em razão de condenação criminal transitada em julgado. Está classificada como processo disciplinar do processo legislativo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2525122"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

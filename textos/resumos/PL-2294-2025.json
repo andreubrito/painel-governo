@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2294-2025",
+ "rotulo": "PL 2294/2025",
+ "dica": "Obriga as empresas de telefonia a manter cadastro com biometria dos usuários e a bloquear ou rastrear linhas usadas em crimes cibernéticos, mediante pedido da polícia.",
+ "ficha": "Obriga as operadoras de telefonia fixa e móvel a manter cadastro atualizado a cada 6 meses, com documento, CPF ou CNPJ e imagem e vídeo do titular. Elas devem informar os usuários sobre os riscos de linhas usadas por terceiros e entregar dados a juiz, Ministério Público ou polícia. A polícia pode requisitar, em 24 horas, o bloqueio ou o rastreamento da linha usada em crime cibernético. Quem descumprir paga multa de R$ 100 mil a R$ 100 milhões por infração.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2508585",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2906061"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2906061",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1743-2024",
+ "rotulo": "PL 1743/2024",
+ "dica": "Muda a diretoria do Conselho Federal da OAB: a Secretaria-Geral Adjunta passa a ser Corregedoria-Geral e são acrescentados os cargos de Diretor Administrativo e Diretor Executivo.",
+ "ficha": "Altera o art. 55 da Lei nº 8.906, de 4 de julho de 1994 (Estatuto da Advocacia e da OAB). A Diretoria do Conselho Federal passa a ter Presidente, Vice-Presidente, Secretário-Geral, Corregedor-Geral, Diretor Tesoureiro, Diretor Administrativo e Diretor Executivo. Acrescenta parágrafo único ao art. 57, que faculta aos Conselhos Seccionais criar diretorias regimentais temporárias, de caráter temático.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2432865",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172692",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2421784"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2421784",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

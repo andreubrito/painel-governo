@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1375-2026",
+ "rotulo": "MPV 1375/2026",
+ "dica": "Amplia a lista de carreiras e planos de cargos que recebem a indenização da Lei nº 12.855, de 2013, de R$ 91,00 por dia de efetivo trabalho em localidades estratégicas, e transforma 254 cargos efetivos vagos em 50.",
+ "ficha": "Inclui na indenização da Lei nº 12.855 o Plano de Carreiras e Cargos da Agência Brasileira de Inteligência, a Carreira de Auditoria Federal de Finanças e Controle e a Carreira de Analista Técnico do Poder Executivo Federal em exercício na Polícia Federal, na Polícia Rodoviária Federal e na Secretaria Especial da Receita Federal do Brasil. O valor é de R$ 91,00 por dia de efetivo trabalho em unidades situadas em localidades estratégicas. Convalida os pagamentos feitos aos analistas técnicos de 31 de março de 2026 até a entrada em vigor da medida. Transforma 254 cargos vagos de Agente Administrativo em 50 cargos de Inspetor Federal do Mercado de Capitais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2637101",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174944",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157732"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157732",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

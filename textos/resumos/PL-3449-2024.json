@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3449-2024",
+ "rotulo": "PL 3449/2024",
+ "dica": "Permite que ato do Ministro da Fazenda altere alíquotas de importação por remessa postal, inclusive de medicamentos importados por pessoa física para uso próprio, e prevê a importação de veículos e de autopeças por encomenda ou por conta e ordem.",
+ "ficha": "Altera o Decreto-Lei nº 1.804, de 3 de setembro de 1980, para permitir que ato do Ministro da Fazenda altere as alíquotas de medicamentos importados por pessoa física para uso próprio, sem os limites mínimos de alíquotas do § 2º-A, e as alíquotas desse parágrafo, respeitadas as mínimas de 20% e 60% para as respectivas faixas. Altera a Lei nº 14.902, de 27 de junho de 2024, para permitir a importação de veículos, direta ou por intermédio de pessoa jurídica importadora por conta e ordem ou por encomenda. No regime de autopeças não produzidas, a importação poderá ser feita pela empresa habilitada diretamente, por encomenda ou por sua conta e ordem.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2456554",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166094",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472711"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472711",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

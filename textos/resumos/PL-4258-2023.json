@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4258-2023",
+ "rotulo": "PL 4258/2023",
+ "dica": "Proíbe a empresa de deduzir os juros pagos como remuneração do capital próprio no cálculo do lucro real e da base da contribuição sobre o lucro líquido. Revoga a regra que permitia essa dedução.",
+ "ficha": "A proibição vale a partir de 1º de janeiro de 2024. Os juros referentes ao ano-calendário de 2023 continuam dedutíveis, mesmo se pagos em 2024, e nesse caso ficam sujeitos ao imposto de renda na fonte. Afeta as pessoas jurídicas que usam essa dedução.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2384817",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322068"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322068",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

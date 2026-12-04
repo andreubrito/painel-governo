@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5761-2025",
+ "rotulo": "PL 5761/2025",
+ "dica": "Dá ao Campus Tefé do Instituto Federal do Amazonas o nome de Instituto Federal de Educação do Amazonas Professora Virgilina Façanha Mendes.",
+ "ficha": "Muda o nome do Campus Tefé do Instituto Federal de Educação, Ciência e Tecnologia do Amazonas para Instituto Federal de Educação do Amazonas Professora Virgilina Façanha Mendes. A lei não cria obrigações novas e trata apenas da denominação do campus.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2611102",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171544",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102416"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102416",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

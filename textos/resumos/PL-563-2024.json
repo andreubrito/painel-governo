@@ -1,0 +1,19 @@
+{
+ "chave": "PL-563-2024",
+ "rotulo": "PL 563/2024",
+ "dica": "Cria um programa que dispensa mulheres do pagamento dos custos para obter a Carteira Nacional de Habilitação nas categorias C, D e E, pago com parte das multas de trânsito.",
+ "ficha": "A gratuidade cobre exames, cursos teórico-técnico e de prática de direção, e provas. As vagas anuais são limitadas a 0,02% da população de cada Estado e do Distrito Federal. A candidata precisa ter ao menos 1 ano de habilitação na categoria B, não ter mais de uma infração gravíssima nos últimos 12 meses e não estar impedida judicialmente. O custo sai de 10% do valor das multas de trânsito arrecadadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2419250",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391441"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391441",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

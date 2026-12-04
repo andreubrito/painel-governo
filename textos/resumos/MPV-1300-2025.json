@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1300-2025",
+ "rotulo": "MPV 1300/2025",
+ "dica": "Altera leis do setor elétrico: a escolha do fornecedor de energia passa a ser livre para consumidores atendidos por tensão inferior a 2,3 kV, a partir de 1º de agosto de 2026 para industriais e comerciais e de 1º de dezembro de 2027 para os demais, e trata do Supridor de Última Instância.",
+ "ficha": "Até 1º de julho de 2026, deve ser feita a separação tarifária e contábil ou a separação contratual entre a comercialização regulada de energia e a distribuição. A atividade do Supridor de Última Instância (SUI) será autorizada e fiscalizada pela ANEEL, e seus custos serão rateados entre os consumidores do ambiente de contratação livre, por encargo tarifário. Consumidor com demanda contratada agregada igual ou superior a 30.000 kW pode ser equiparado a autoprodutor, nas condições previstas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2515300",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168719",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2931807"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2931807",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

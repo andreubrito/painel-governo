@@ -1,0 +1,18 @@
+{
+ "chave": "OFS-1-2024",
+ "rotulo": "OFS 1/2024",
+ "dica": "Submete ao Senado Federal a indicação de Marcello Terto e Silva para o Conselho Nacional de Justiça (CNJ), na vaga destinada à OAB.",
+ "ficha": "Submete ao Senado Federal, nos termos do art. 103-B, inciso XII, da Constituição Federal, a indicação de Marcello Terto e Silva para compor o Conselho Nacional de Justiça (CNJ), na vaga destinada à OAB.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163221"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

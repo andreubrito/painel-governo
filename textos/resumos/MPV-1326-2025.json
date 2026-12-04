@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1326-2025",
+ "rotulo": "MPV 1326/2025",
+ "dica": "Reajusta a remuneração das forças de segurança pública do Distrito Federal e da Polícia Militar e do Corpo de Bombeiros Militar dos ex-Territórios Federais e do antigo Distrito Federal, reajusta o auxílio-moradia dos militares e extingue cargos efetivos vagos.",
+ "ficha": "Troca as tabelas de soldo e de vantagens das forças de segurança pública do Distrito Federal e da Polícia Militar e do Corpo de Bombeiros Militar dos ex-Territórios Federais e do antigo Distrito Federal, com novos valores a partir de 1º de dezembro de 2025 e de 1º de janeiro de 2026. Reajusta também o auxílio-moradia dos militares do Distrito Federal e dos ex-Territórios Federais do Amapá, Rondônia e Roraima e do antigo Distrito Federal. Extingue cargos efetivos vagos, relacionados em anexo da medida.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2589912",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171843",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075200"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075200",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6601-2025",
+ "rotulo": "PL 6601/2025",
+ "dica": "Regulamenta a profissão de Trabalhador em Refeições Coletivas, de quem atua em cozinhas de produção e fornecimento de refeições em larga escala, com regras sobre piso salarial, jornada, intervalo e adicionais.",
+ "ficha": "Regulamenta a profissão de Trabalhador em Refeições Coletivas, de quem atua em cozinhas de unidades de produção e fornecimento de refeições em larga escala. No âmbito privado, o piso salarial é definido por negociação coletiva; na Administração Pública, a fixação do piso observa o regime jurídico do vínculo e a legislação aplicável. Trata de jornada e de intervalo para refeição e descanso, e prevê adicional de insalubridade, observada a legislação trabalhista, para condições como pisos molhados, câmaras frias e fontes de calor intenso.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2598651",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174165",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070886"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070886",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

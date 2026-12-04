@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5496-2013",
+ "rotulo": "PL 5496/2013",
+ "dica": "Acrescenta artigos à CLT para facultar contrato de trabalho por prazo determinado, em qualquer atividade da empresa, na admissão de jovens de 16 a 24 anos sem vínculo empregatício anterior, com duração máxima de 2 anos.",
+ "ficha": "Acrescenta artigos à CLT. O contrato por prazo determinado para jovens de 16 a 24 anos sem vínculo anterior poderá durar no máximo 2 anos, com sucessivas prorrogações nesse período. É vedado usá-lo para substituir pessoal regular e permanente contratado por prazo indeterminado, e o empregador deve anotar essa condição na CTPS. A inobservância dos requisitos faz o contrato produzir os efeitos de contrato por prazo indeterminado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/575585",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1084786"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1084786",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

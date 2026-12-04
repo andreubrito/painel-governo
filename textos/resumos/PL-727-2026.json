@@ -1,0 +1,20 @@
+{
+ "chave": "PL-727-2026",
+ "rotulo": "PL 727/2026",
+ "dica": "Autoriza mulheres maiores de 16 anos a comprar, ter e portar spray de pimenta ou de extratos vegetais legalizado pela ANVISA, só para defesa pessoal; as menores de 18 anos precisam de autorização expressa do responsável legal.",
+ "ficha": "A compra exige documento oficial com foto, comprovante de residência fixa e autodeclaração de inexistência de condenação por crime doloso violento, e o estabelecimento mantém registro da venda por 5 anos. O uso só é lícito para repelir agressão injusta, atual ou iminente, de forma proporcional e moderada. Fora dessas hipóteses, a usuária fica sujeita a advertência, multa de 1 a 10 salários-mínimos e apreensão do dispositivo. Acrescenta o art. 19-A ao Estatuto do Desarmamento, que afasta a aplicação dessa lei a esses dispositivos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2604314",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173217",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087302"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087302",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

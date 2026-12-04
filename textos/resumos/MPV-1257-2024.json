@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1257-2024",
+ "rotulo": "MPV 1257/2024",
+ "dica": "Acrescenta R$ 5.131.822.721,00 ao orçamento, como despesa urgente, para os Ministérios da Previdência Social, da Saúde e do Desenvolvimento e Assistência Social, Família e Combate à Fome, Encargos Financeiros da União e Transferências a Estados, DF e Municípios.",
+ "ficha": "Acrescenta R$ 5.131.822.721,00 ao orçamento, como despesa urgente, para as programações do anexo. Elas tratam do pagamento antecipado de precatórios no Estado do Rio Grande do Sul e de uma transferência temporária de R$ 674.480.000 aos Estados e ao Distrito Federal, como compensação financeira pela perda de arrecadação do ICMS.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2458405",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165411",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479128"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479128",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

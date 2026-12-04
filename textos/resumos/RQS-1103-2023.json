@@ -1,0 +1,19 @@
+{
+ "chave": "RQS-1103-2023",
+ "rotulo": "RQS 1103/2023",
+ "dica": "Pede o encerramento da discussão do projeto de lei que regula a modalidade lotérica das apostas de quota fixa.",
+ "ficha": "Requer, com base no art. 275, II, do Regimento Interno do Senado Federal, o encerramento da discussão do projeto de lei sobre a modalidade lotérica denominada apostas de quota fixa. Esse projeto altera as Leis nºs 5.768, de 20 de dezembro de 1971, e 13.756, de 12 de dezembro de 2018, e a Medida Provisória nº 2.158-35, de 24 de agosto de 2001, e revoga dispositivos do Decreto-Lei nº 204, de 27 de fevereiro de 1967.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161568",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/94f0a54f-e0bb-425b-b5e5-1da4fd17ebd4"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/94f0a54f-e0bb-425b-b5e5-1da4fd17ebd4",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

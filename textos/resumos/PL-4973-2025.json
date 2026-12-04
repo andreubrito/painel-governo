@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4973-2025",
+ "rotulo": "PL 4973/2025",
+ "dica": "Obriga planos de saúde a cobrir medicamentos orais modificadores do curso da doença, como os usados em doenças imunomediadas, doenças crônicas de alta complexidade e doenças raras, quando solicitados e justificados pelo médico assistente.",
+ "ficha": "Altera a Lei nº 9.656, de 3 de junho de 1998, para incluir a cobertura de medicamentos orais modificadores do curso da doença, incluindo os medicamentos alvo específicos orais usados em doenças imunomediadas, doenças crônicas de alta complexidade e doenças raras. A cobertura vale desde que o médico assistente solicite e justifique o medicamento. Inclui também a cobertura de terapias orais alvo específicas, inclusive de uso domiciliar ou ambulatorial, para essas doenças, como procedimentos cuja necessidade esteja relacionada à continuidade da assistência prestada em âmbito de internação hospitalar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2567616",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013593"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013593",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

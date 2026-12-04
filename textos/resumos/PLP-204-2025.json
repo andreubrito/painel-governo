@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-204-2025",
+ "rotulo": "PLP 204/2025",
+ "dica": "Autoriza o Poder Executivo a descontar despesas com projetos estratégicos em defesa nacional da meta de resultado primário e do limite de despesas da Lei Complementar nº 200, até o menor entre a dotação do Novo Programa de Aceleração do Crescimento no Ministério da Defesa e R$ 5 bilhões.",
+ "ficha": "Vale do exercício seguinte ao da publicação até o sexto exercício posterior. Para 2025, não conta na meta de resultado primário e no limite de despesas montante de até 60% do limite de R$ 5 bilhões; o empenhado é descontado do limite de 2026. As dotações descontadas serão obrigatoriamente despesas de capital. Os projetos devem contribuir com a Base Industrial de Defesa e podem ser custeados com fundos públicos vinculados ao Ministério da Defesa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2576234",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170654",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029917"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029917",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

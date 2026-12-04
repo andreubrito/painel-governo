@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1147-2022",
+ "rotulo": "MPV 1147/2022",
+ "dica": "Reduz a 0% o PIS/Pasep e a Cofins sobre as receitas do transporte aéreo regular de passageiros e reduz essas alíquotas nas operações com diesel, gasolina, álcool e outros combustíveis. Altera a lei do Perse.",
+ "ficha": "Reduz a 0% as alíquotas de PIS/Pasep e Cofins sobre as receitas do transporte aéreo regular de passageiros e reduz essas alíquotas nas operações com óleo diesel, biodiesel, gás liquefeito de petróleo, álcool, querosene de aviação, gás natural veicular e gasolina. Exclui o ICMS da base de cálculo dos créditos de PIS/Pasep e Cofins. Altera a lei do Programa Emergencial de Retomada do Setor de Eventos (Perse) e revoga dispositivos das Medidas Provisórias nºs 1.157, 1.159 e 1.163, de 2023.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2344938",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155580",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479808"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479808",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

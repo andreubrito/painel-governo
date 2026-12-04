@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4694-2025",
+ "rotulo": "PL 4694/2025",
+ "dica": "Define para quem as plataformas devem comunicar graves violações de direitos de crianças e adolescentes na internet: a autoridade administrativa e, em casos de emergência, a polícia e o Ministério Público.",
+ "ficha": "Acrescenta um artigo ao ECA Digital. A comunicação de graves violações contra crianças e adolescentes no ambiente digital vai à autoridade administrativa autônoma. Casos de risco iminente à vida, à integridade física ou à liberdade da vítima vão também direto à polícia e ao Ministério Público. Um regulamento define prazos, formatos, guarda e sigilo das informações, acesso das autoridades e integração com o Disque 100, e a autoridade faz relatório anual com dados anonimizados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2562896",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004167"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004167",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

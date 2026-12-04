@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-25-2023",
+ "rotulo": "PLN 25/2023",
+ "dica": "Abre crédito especial de R$ 126.683.985,00 no Orçamento Fiscal da União, em favor dos Ministérios da Justiça e Segurança Pública, dos Transportes, da Integração e do Desenvolvimento Regional, das Cidades e de Portos e Aeroportos.",
+ "ficha": "Abre crédito especial de R$ 126.683.985,00 no Orçamento Fiscal da União. O Fundo Nacional de Segurança Pública fica com R$ 90.000.000, no Projeto Bolsa Formação (Pronasci 2); o Ministério dos Transportes, com R$ 17.685.346, sendo R$ 15.000.000 para a VALEC e R$ 2.685.346 para o DNIT; o Fundo Nacional de Aviação Civil, com R$ 9.448.639; o Ministério da Integração e do Desenvolvimento Regional, com R$ 6.750.000; e o Ministério das Cidades, com R$ 2.800.000. Os recursos vêm da anulação de dotações.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2375401",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158913",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305122"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305122",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

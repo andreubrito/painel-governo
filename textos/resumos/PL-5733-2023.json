@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5733-2023",
+ "rotulo": "PL 5733/2023",
+ "dica": "Cria no Código de Trânsito Brasileiro a desvinculação do auto de infração do veículo em casos como o perdimento do bem e as infrações de circulação e conduta cometidas na direção de veículos locados.",
+ "ficha": "Acrescenta o art. 131-A ao Código de Trânsito Brasileiro, que desvincula o auto de infração do veículo quando a infração for do embarcador ou transportador que não é o proprietário, em perdimento do bem, nas condições do parágrafo único do art. 124 e em infrações de circulação e conduta com veículos locados. Se o devedor não quitar multas vencidas, fica proibido de obter ou renovar habilitação e de registrar ou licenciar veículo de sua propriedade. O Contran regulamenta, com cronograma de implantação não superior a 12 meses.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2406914",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365064"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365064",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1769-2019",
+ "rotulo": "PL 1769/2019",
+ "dica": "Define os produtos derivados de cacau e o mínimo de sólidos de cacau em cada tipo de chocolate, como 35% no amargo ou meio amargo e 25% no ao leite, e permite informar no rótulo o percentual de cacau.",
+ "ficha": "Define nibs, massa, manteiga e pó de cacau, tipos de chocolate e bombons. Chocolate amargo ou meio amargo deve ter no mínimo 35% de sólidos totais de cacau, chocolate ao leite no mínimo 25% e chocolate em pó no mínimo 32%. Os rótulos de certos produtos podem informar \"Contém X% de cacau\". Quem descumprir fica sujeito às sanções do Código de Defesa do Consumidor e à legislação sanitária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2503833",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/135966",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897992"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897992",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-39-2024",
+ "rotulo": "PLN 39/2024",
+ "dica": "Muda a lei de diretrizes orçamentárias de 2024: o valor do Fundo Partidário na Lei Orçamentária de 2024 corresponde ao valor de 2023 corrigido na forma do art. 4º da Lei Complementar nº 200, de 30 de agosto de 2023.",
+ "ficha": "Muda o art. 28 da Lei nº 14.791, de 29 de dezembro de 2023, com um novo § 4º. As dotações do Fundo Especial de Assistência Financeira aos Partidos Políticos, o Fundo Partidário, constantes do projeto da Lei Orçamentária de 2024 e aprovadas na respectiva lei, correspondem ao valor da Lei Orçamentária de 2023 corrigido na forma do art. 4º da Lei Complementar nº 200, de 30 de agosto de 2023.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2476583",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166397",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2835502"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2835502",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

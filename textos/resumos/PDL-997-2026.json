@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-997-2026",
+ "rotulo": "PDL 997/2026",
+ "dica": "Aprova o texto da convenção da Organização Internacional do Trabalho sobre a eliminação da violência e do assédio no mundo do trabalho.",
+ "ficha": "Dá a aprovação do Congresso Nacional à Convenção nº 190 da Organização Internacional do Trabalho, assinada em Genebra, em 21 de junho de 2019. A aprovação vale com o entendimento de que a palavra gênero, na convenção, trata só das relações entre homens e mulheres. Também sujeita à aprovação do Congresso atos que possam levar à denúncia ou à revisão da convenção.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2645240",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175722",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176397"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176397",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6256-2019",
+ "rotulo": "PL 6256/2019",
+ "dica": "Institui a Política Nacional de Linguagem Simples, que obriga órgãos e entidades da administração pública direta e indireta de todos os entes federativos a usar técnicas de linguagem simples na comunicação com o cidadão.",
+ "ficha": "Cada órgão ou entidade deve definir, em 90 dias da publicação, um encarregado pelo tratamento da informação em linguagem simples, que treina os comunicadores e supervisiona o cumprimento da lei. Os documentos oficiais dirigidos à população devem ter, sempre que possível, versão em linguagem simples. Municípios com menos de 50.000 habitantes ficam desobrigados se o cumprimento exigir aumento de despesas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2231632",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161592",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ed1bfa07-56e9-435c-b54a-bf2d29334ac3"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ed1bfa07-56e9-435c-b54a-bf2d29334ac3",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

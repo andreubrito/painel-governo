@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-1-2025",
+ "rotulo": "MSF 1/2025",
+ "dica": "Submete ao Senado Federal a indicação de Ricardo José Lustosa Leal, Ministro de Segunda Classe do Quadro Especial da Carreira de Diplomata, para exercer o cargo de Embaixador do Brasil na República Democrática de Timor-Leste.",
+ "ficha": "Submete ao Senado Federal, nos termos do art. 52, inciso IV, da Constituição Federal, e do art. 39, combinado com o art. 46, da Lei nº 11.440, de 2006, a indicação de Ricardo José Lustosa Leal, Ministro de Segunda Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil na República Democrática de Timor-Leste, por período não superior a 5 anos consecutivos.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167953",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9329c5e1-5a00-4096-bf5b-4e19ad28c384"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9329c5e1-5a00-4096-bf5b-4e19ad28c384",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6946-2025",
+ "rotulo": "PL 6946/2025",
+ "dica": "Cria um programa nacional de apoio a negócios de tecnologia e sustentabilidade na Amazônia Legal, com crédito, subvenção, bolsas, polos regionais e um conselho de acompanhamento.",
+ "ficha": "Institui um programa federal para apoiar e financiar iniciativas de empreendedorismo sustentável e tecnológico na Amazônia Legal. Entre as metas da União estão apoiar no mínimo 500 empreendimentos, destinar pelo menos 40% dos recursos federais de inovação à região, criar um polo de inovação em cada Estado e oferecer dez mil bolsas de capacitação a jovens. Prevê crédito com juros diferenciados, subvenção, compras públicas e um conselho com governo, universidades, comunidades e empresas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599550",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072466"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072466",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

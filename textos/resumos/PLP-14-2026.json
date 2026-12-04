@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-14-2026",
+ "rotulo": "PLP 14/2026",
+ "dica": "Fixa, nas vendas da indústria química e petroquímica, alíquotas de PIS/Pasep e Cofins de 0,62% e 2,83% para os fatos geradores de março a dezembro de 2026 e limita a renúncia fiscal desse benefício a R$ 1,1 bilhão em 2026.",
+ "ficha": "Muda a Lei nº 11.196, de 21 de novembro de 2005, para fixar alíquotas de PIS/Pasep e Cofins de 1,52% e 7% (janeiro de 2025 a fevereiro de 2026) e de 0,62% e 2,83% (março a dezembro de 2026) nas vendas da indústria química e petroquímica. Muda a Lei nº 10.865, de 30 de abril de 2004, para aplicar essas mesmas alíquotas na importação de produtos listados, quando feita por indústrias químicas. Limita a renúncia fiscal do benefício do art. 57-D da Lei nº 11.196 a R$ 1,1 bilhão em 2026. Afasta, para esta lei e os atos do Poder Executivo dela decorrentes, a aplicação de regras da Lei de Responsabilidade Fiscal e da Lei nº 15.321, de 31 de dezembro de 2025.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2601040",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172696",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078874"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078874",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-13-2024",
+ "rotulo": "PLN 13/2024",
+ "dica": "Reforça com R$ 2.854.421.588,00 dotações dos Ministérios da Saúde e da Integração e do Desenvolvimento Regional, com recursos da anulação de outras dotações.",
+ "ficha": "Reforça com R$ 2.854.421.588,00 os Orçamentos Fiscal e da Seguridade Social da União. No Ministério da Saúde, R$ 2.300.000 vão para a Fundação Nacional de Saúde, em sistemas de abastecimento de água em municípios com até 50.000 habitantes, e R$ 2.846.021.588 para o Fundo Nacional de Saúde, no custeio de Assistência Hospitalar e Ambulatorial e de Atenção Primária à Saúde. No DNOCS, R$ 6.100.000 vão para infraestruturas de segurança hídrica.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2436921",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163859",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2430255"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2430255",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

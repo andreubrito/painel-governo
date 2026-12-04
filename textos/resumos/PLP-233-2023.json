@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-233-2023",
+ "rotulo": "PLP 233/2023",
+ "dica": "Dispõe sobre o Seguro Obrigatório para Proteção de Vítimas de Acidentes de Trânsito (SPVAT), de contratação obrigatória por todos os proprietários de veículos automotores de vias terrestres, com indenização por morte, por invalidez permanente e reembolso de despesas.",
+ "ficha": "A indenização é paga mediante simples prova do acidente e do dano, sem depender de dolo ou culpa, por crédito em conta, em até 30 dias após o agente operador receber os documentos exigidos. Os valores são estabelecidos pelo Conselho Nacional de Seguros Privados. O seguro é coberto por fundo mutualista, com a Caixa Econômica Federal como agente operador. Quitar o prêmio é requisito para o licenciamento anual, a transferência de propriedade e a baixa de registro do veículo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2400758",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163100",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/647e4eed-a2d5-4a03-8ffc-d2238bd82436"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/647e4eed-a2d5-4a03-8ffc-d2238bd82436",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

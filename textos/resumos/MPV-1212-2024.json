@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1212-2024",
+ "rotulo": "MPV 1212/2024",
+ "dica": "Permite que certos empreendimentos de geração de energia prorroguem por trinta e seis meses o prazo para começar a operar, se aportarem garantia e iniciarem as obras em até dezoito meses. Autoriza a CCEE a antecipar recebíveis da CDE.",
+ "ficha": "Permite que certos empreendimentos de geração de energia prorroguem por trinta e seis meses o prazo para iniciar a operação, mediante requerimento à Aneel, garantia de cinco por cento do valor estimado e início das obras em até dezoito meses. Fixa aporte anual de R$ 295.000.000,00 da concessionária do contrato de concessão da Eletronorte para reduzir custos de geração de energia na Amazônia Legal. Autoriza a CCEE a antecipar recebíveis da CDE, com prioridade para quitar a Conta-Covid e a Conta Escassez Hídrica.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2425358",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162983",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2405604"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2405604",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

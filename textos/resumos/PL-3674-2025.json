@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3674-2025",
+ "rotulo": "PL 3674/2025",
+ "dica": "Muda a lei do piso salarial do magistério público da educação básica para que o piso valha para jornada de no máximo 30 horas semanais.",
+ "ficha": "Altera o art. 2º, §§ 1º e 2º, da Lei nº 11.738, de 16 de julho de 2008. O piso salarial profissional nacional passa a ser o valor abaixo do qual União, Estados, Distrito Federal e Municípios não poderão fixar o vencimento inicial das carreiras do magistério público da educação básica, para jornada de no máximo 30 horas semanais. A nova redação do § 2º define como profissionais do magistério os que exercem docência ou suporte pedagógico à docência nas unidades escolares de educação básica, inclusive os contratados em regime temporário e terceirizados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2539230",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2965175"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2965175",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

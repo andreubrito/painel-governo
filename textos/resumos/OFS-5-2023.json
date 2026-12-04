@@ -1,0 +1,18 @@
+{
+ "chave": "OFS-5-2023",
+ "rotulo": "OFS 5/2023",
+ "dica": "Submete ao Senado Federal o nome de Ivana Lúcia Franco Cei para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público dos Estados.",
+ "ficha": "O nome é submetido à apreciação do Senado Federal com base no artigo 130-A, inciso III, da Constituição Federal, para a vaga do CNMP destinada ao Ministério Público dos Estados.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157365"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

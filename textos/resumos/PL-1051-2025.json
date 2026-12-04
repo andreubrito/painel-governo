@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1051-2025",
+ "rotulo": "PL 1051/2025",
+ "dica": "Cria um comitê para analisar investimentos de estrangeiros em empresas brasileiras. O comitê pode restringir, condicionar ou vetar os que afetem a segurança nacional, a ordem pública ou setores estratégicos.",
+ "ficha": "Cria o Comitê de Triagem e Cooperação para Investimentos Estrangeiros Diretos no Brasil, formado por representantes de ministérios, pelos presidentes das comissões de relações exteriores da Câmara e do Senado e por representantes da sociedade civil. Investimentos estrangeiros em setores sensíveis, como defesa, energia, telecomunicações, transportes e saúde, terão de ser notificados ao comitê; nos demais setores, a notificação é voluntária. O comitê avalia os riscos de cada caso e pode restringir, condicionar ou vetar a operação. Atinge investidores estrangeiros e empresas brasileiras que os recebem.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2487308",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868538"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868538",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

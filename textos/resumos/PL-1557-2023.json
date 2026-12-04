@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1557-2023",
+ "rotulo": "PL 1557/2023",
+ "dica": "Muda o Estatuto da Pessoa com Deficiência para prever que serviços de habilitação e reabilitação possam ser oferecidos à distância, por telerreabilitação.",
+ "ficha": "Altera a Lei Brasileira de Inclusão para dizer que os serviços de habilitação e reabilitação, sempre que necessários, podem ser oferecidos por telerreabilitação. A oferta deve seguir as condições da lei que autoriza a prática da telessaúde. Atinge pessoas com deficiência que precisam de terapias de reabilitação e os serviços de saúde que as prestam.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2354501",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168536",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2253516"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2253516",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

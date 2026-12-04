@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-31-2025",
+ "rotulo": "MSF 31/2025",
+ "dica": "Submete ao Senado o nome de Carlos Augusto Pires Brandão para exercer o cargo de Ministro do Superior Tribunal de Justiça, na vaga aberta com a aposentadoria da Ministra Assusete Dumont Reis Magalhães.",
+ "ficha": "O nome é submetido ao Senado com base no art. 104, parágrafo único, inciso I, da Constituição. Carlos Augusto Pires Brandão é Juiz do Tribunal Regional Federal da 1ª Região, com sede em Brasília, Distrito Federal. A vaga no Superior Tribunal de Justiça decorre da aposentadoria da Ministra Assusete Dumont Reis Magalhães.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169571",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9d21f947-cf44-4040-b084-ad845a0af17d"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9d21f947-cf44-4040-b084-ad845a0af17d",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

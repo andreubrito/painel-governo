@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1370-2026",
+ "rotulo": "MPV 1370/2026",
+ "dica": "Institui o Exame Nacional de Avaliação da Formação Médica (Enamed), aplicado ao fim do quarto e do sexto ano de Medicina. Nível proficiente na segunda etapa passa a ser requisito para exercer a Medicina, para quem ingressar no curso a partir de 19 de junho de 2026.",
+ "ficha": "O Enamed é aplicado semestralmente pelo Ministério da Educação, em duas etapas: ao fim do quarto ano de graduação e ao fim do sexto. A nota individual é informada ao participante e, em caráter restrito, à sua instituição; a primeira nota da segunda etapa consta do histórico escolar. Médicos graduados com diploma reconhecido nacionalmente e obtido antes de 19 de junho de 2026 não fazem o exame. Curso de Medicina com avaliação não satisfatória na segunda etapa passa por processo de supervisão, e a nota da segunda etapa pode ser usada no processo seletivo para acesso direto à Residência Médica.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2634542",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174819",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157736"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157736",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

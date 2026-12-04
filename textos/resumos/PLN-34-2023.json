@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-34-2023",
+ "rotulo": "PLN 34/2023",
+ "dica": "Abre crédito especial de R$ 50.785.329,00 ao Orçamento Fiscal da União, em favor das Justiças Federal, Eleitoral e do Trabalho, para comprar e construir imóveis-sede, com recursos de dotações anuladas.",
+ "ficha": "Inclui novas programações no orçamento: na Justiça Federal, compra dos edifícios-sede em Tupã e em Corumbá; na Justiça Eleitoral, compra de terreno anexo ao edifício-sede do TRE-GO, em Goiânia; na Justiça do Trabalho, compra de imóvel para o Fórum Trabalhista do Recife e construção do edifício-sede do Fórum Trabalhista de Manaus. Os recursos vêm da anulação de dotações orçamentárias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395835",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160484",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344743"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344743",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

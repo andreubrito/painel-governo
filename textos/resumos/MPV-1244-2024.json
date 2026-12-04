@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1244-2024",
+ "rotulo": "MPV 1244/2024",
+ "dica": "Acrescenta R$ 1.253.601.800,00 ao orçamento, como despesa urgente, para ações no Rio Grande do Sul: R$ 578.000.000 em proteção e defesa civil e R$ 600.000.000 para o Fundo Garantidor de Operações cobrir operações do Pronaf e do Pronamp.",
+ "ficha": "Abre crédito extraordinário de R$ 1.253.601.800,00 em favor de ministérios, do Banco Central do Brasil e de Encargos Financeiros da União. Além de R$ 578.000.000 para ações de proteção e defesa civil e R$ 600.000.000 de cotas no Fundo Garantidor de Operações, há R$ 46.699.800 para a administração do Ministério da Gestão, R$ 14.678.000 para o Arquivo Nacional, R$ 13.380.000 para o Incra e R$ 844.000 para o Banco Central.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2449941",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164784",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458988"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458988",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

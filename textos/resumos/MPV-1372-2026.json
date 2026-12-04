@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1372-2026",
+ "rotulo": "MPV 1372/2026",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 550.000.000,00 para o Ministério de Minas e Energia pagar, pela ANP, a subvenção econômica à importação de óleo diesel de uso rodoviário.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 550.000.000,00 para o Ministério de Minas e Energia, na unidade da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis. A programação é a subvenção econômica à importação de óleo diesel de uso rodoviário, prevista na Medida Provisória nº 1.349, de 2026.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2635439",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174900",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157734"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157734",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

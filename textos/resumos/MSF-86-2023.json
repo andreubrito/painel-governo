@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-86-2023",
+ "rotulo": "MSF 86/2023",
+ "dica": "Submete ao Senado o nome de Glivânia Maria de Oliveira, Ministra de Primeira Classe da carreira de diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixadora do Brasil na República Bolivariana da Venezuela.",
+ "ficha": "O Presidente da República submete à apreciação do Senado Federal o nome de Glivânia Maria de Oliveira, Ministra de Primeira Classe da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixadora do Brasil na República Bolivariana da Venezuela. A indicação se dá com base no art. 52, inciso IV, da Constituição, e no art. 39, combinado com o art. 41, da Lei nº 11.440, de 2006.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161286",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/56d1168b-9b95-47fd-b467-efe9f250a0ab"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/56d1168b-9b95-47fd-b467-efe9f250a0ab",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

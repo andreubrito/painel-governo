@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-2-2016",
+ "rotulo": "PEC 2/2016",
+ "dica": "Inclui o saneamento básico entre os direitos sociais listados no artigo 6º da Constituição, ao lado de educação, saúde, alimentação, trabalho, moradia e outros.",
+ "ficha": "Muda o artigo 6º da Constituição para incluir o saneamento básico entre os direitos sociais. A lista passa a ser: a educação, a saúde, o saneamento básico, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância e a assistência aos desamparados. A emenda entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/124779",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7b6c163e-d9f3-49b4-b781-2a75250e3d28"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7b6c163e-d9f3-49b4-b781-2a75250e3d28",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

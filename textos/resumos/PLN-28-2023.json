@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-28-2023",
+ "rotulo": "PLN 28/2023",
+ "dica": "Institui o Plano Plurianual da União para 2024 a 2027, que define diretrizes, programas, objetivos e metas para orientar a atuação governamental no quadriênio.",
+ "ficha": "Lista como prioridades da administração pública federal: combate à fome e redução das desigualdades; educação básica; saúde, na atenção primária e na especializada; Novo PAC; neoindustrialização, trabalho, emprego e renda; e combate ao desmatamento e enfrentamento da emergência climática. As agendas transversais são crianças e adolescentes, mulheres, igualdade racial, povos indígenas e meio ambiente. As leis de diretrizes orçamentárias e os orçamentos anuais devem ser compatíveis com o plano.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2384710",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159634",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2321875"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2321875",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-17-2023",
+ "rotulo": "OFS 17/2023",
+ "dica": "Submete ao Senado a indicação de Daiane Nogueira de Lira, eleita pelo Plenário da Câmara dos Deputados, para compor o Conselho Nacional de Justiça.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Daiane Nogueira de Lira para compor o Conselho Nacional de Justiça. O Plenário da Câmara dos Deputados a elegeu para essa vaga em sessão realizada em 15 de agosto de 2023, e a Câmara comunicou o resultado ao Presidente do Senado em ofício de 16 de agosto de 2023.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159359",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0107e100-3ffd-4171-b9b8-aa7554d9973a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0107e100-3ffd-4171-b9b8-aa7554d9973a",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

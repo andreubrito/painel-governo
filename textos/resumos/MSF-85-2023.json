@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-85-2023",
+ "rotulo": "MSF 85/2023",
+ "dica": "Submete ao Senado o nome de Caio Mário Trivellato Seabra Filho para o cargo de Diretor da Agência Nacional de Mineração, na vaga aberta com o término do mandato de Ronaldo Jorge da Silva Lima.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Caio Mário Trivellato Seabra Filho para exercer o cargo de Diretor da Agência Nacional de Mineração. A vaga decorre do término do mandato de Ronaldo Jorge da Silva Lima. A indicação se apoia no art. 52, inciso III, alínea \"f\", da Constituição, no art. 5º da Lei nº 9.986, de 18 de julho de 2000, e no art. 7º da Lei nº 13.575, de 26 de dezembro de 2017.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161284",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/83446c10-6037-4a68-a6b3-efa614dfc5d1"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/83446c10-6037-4a68-a6b3-efa614dfc5d1",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-9-2025",
+ "rotulo": "PLN 9/2025",
+ "dica": "Acrescenta R$ 500 mil ao orçamento da Presidência da República, na ação Retribuição no Exterior (despesas com pessoal civil no exterior), com dinheiro retirado da ação Ativos Civis da União.",
+ "ficha": "Abre crédito especial de R$ 500 mil em favor da Presidência da República, incluindo no orçamento a ação Retribuição no Exterior, no Programa de Gestão e Manutenção do Poder Executivo. Os recursos vêm da anulação de dotação da ação Ativos Civis da União, do mesmo programa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2532172",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169446",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949515"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949515",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

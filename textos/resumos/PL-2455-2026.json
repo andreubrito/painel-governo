@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2455-2026",
+ "rotulo": "PL 2455/2026",
+ "dica": "Garante comissão ao leiloeiro público oficial em caso de acordo, remição ou adjudicação do bem, mudando o Código de Processo Civil.",
+ "ficha": "Muda o Código de Processo Civil para garantir comissão ao leiloeiro público oficial quando há acordo entre as partes ou remição depois da publicação do edital do leilão. A comissão é calculada sobre o valor da segunda praça, se o edital assim determinar, e deve ser paga antes de o juiz homologar o acordo. Em caso de adjudicação do bem, a comissão é calculada sobre o menor valor entre a dívida atualizada e a avaliação do bem.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2625631",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132007"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132007",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

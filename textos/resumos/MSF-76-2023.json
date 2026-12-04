@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-76-2023",
+ "rotulo": "MSF 76/2023",
+ "dica": "Submete ao Senado o nome de Maria Cristina de Castro Martins, Ministra de Segunda Classe da carreira de diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixadora do Brasil na República Cooperativa da Guiana.",
+ "ficha": "O Presidente da República submete à apreciação do Senado Federal o nome de Maria Cristina de Castro Martins, Ministra de Segunda Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixadora do Brasil na República Cooperativa da Guiana. A indicação se dá com base no art. 52, inciso IV, da Constituição, e no art. 39, combinado com o art. 46, da Lei nº 11.440, de 2006.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160912",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/38ca7c83-ba52-460f-b213-b0bf0c63d00a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/38ca7c83-ba52-460f-b213-b0bf0c63d00a",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

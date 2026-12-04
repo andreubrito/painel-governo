@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6012-2023",
+ "rotulo": "PL 6012/2023",
+ "dica": "Torna o Pronampe política oficial de crédito permanente e permite destinar o valor não usado na garantia das operações, e os valores recuperados, ao incentivo financeiro educacional do ensino médio público, mantendo ao menos 50% na garantia do Pronampe a partir de 1º de janeiro de 2025.",
+ "ficha": "O incentivo financeiro educacional é na modalidade de poupança, para a permanência e a conclusão escolar de estudantes matriculados no ensino médio público. Autoriza a União a aumentar sua participação no Fundo Garantidor de Operações (FGO) para cobrir operações do Pronampe, até o limite das dotações incluídas ou acrescidas por emendas parlamentares na lei orçamentária anual. O FGO integraliza R$ 4 bilhões em cotas no Fipem, observados os recursos disponíveis ainda não vinculados a garantias já contratadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2467306",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161609",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816800"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816800",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1228-2024",
+ "rotulo": "MPV 1228/2024",
+ "dica": "Institui Apoio Financeiro de R$ 5.100,00, em parcela única, para famílias desalojadas ou desabrigadas em Municípios do Rio Grande do Sul com calamidade ou emergência reconhecida, não abrangidos pela MP nº 1.219. Um recebimento por família.",
+ "ficha": "Institui o Apoio Financeiro de R$ 5.100,00 em parcela única, limitado a um recebimento por família. O acesso depende de informações do Município e de autodeclaração do responsável familiar, com comprovante de endereço. O pagamento é feito pela Caixa Econômica Federal, preferencialmente à mulher, e vale mesmo para quem recebe outro benefício. Informação falsa obriga a devolver o valor à União, e o valor não conta como renda no CadÚnico nem no Benefício de Prestação Continuada.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2438890",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164004",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435474"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435474",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

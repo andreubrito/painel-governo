@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4145-2025",
+ "rotulo": "PL 4145/2025",
+ "dica": "Cria o PROFORCAM, programa da União para apoiar a modernização, a transparência e a eficiência das Câmaras Municipais, priorizando Municípios com até 50 mil habitantes ou situados em regiões de menor desenvolvimento.",
+ "ficha": "O programa apoia a digitalização de processos legislativos, portais de transparência em dados abertos e a capacitação de vereadores e servidores. Seus recursos poderão ser aplicados por meio de transferências voluntárias da União aos Municípios, emendas parlamentares individuais e de bancada e cooperação técnica com o Senado Federal, a Câmara dos Deputados, Escolas do Legislativo e instituições de ensino superior. O Ministério da Gestão e da Inovação em Serviços Públicos coordena o programa. A adesão do Município é voluntária e exige requerimento com plano de trabalho.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2550867",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2981918"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2981918",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

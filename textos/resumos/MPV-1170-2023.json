@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1170-2023",
+ "rotulo": "MPV 1170/2023",
+ "dica": "Altera a remuneração de servidores e de empregados públicos do Poder Executivo federal, com novas tabelas para diversos planos de cargos e carreiras, e traz outras regras.",
+ "ficha": "Altera a remuneração de servidores e de empregados públicos do Poder Executivo federal e traz outras regras. Substitui tabelas de remuneração de diversos planos de cargos e carreiras, entre eles os do Inmetro, do INPI, da Fiocruz, das agências reguladoras, da Advocacia-Geral da União, da Polícia Rodoviária Federal e da Funai.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2359126",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157175",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479831"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479831",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

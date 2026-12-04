@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-359-2024",
+ "rotulo": "PDL 359/2024",
+ "dica": "Aprova o texto do Protocolo de 30 de novembro de 1972 que altera a Convenção assinada em Paris em 22 de novembro de 1928 sobre Exposições Internacionais, alterada pelas Emendas de 24 de junho de 1982 e de 31 de maio de 1988.",
+ "ficha": "Aprova o texto do Protocolo de 30 de novembro de 1972 para alterar a Convenção assinada em Paris em 22 de novembro de 1928 sobre Exposições Internacionais. No segundo parágrafo do preâmbulo do Protocolo, a palavra “suplementar” será substituída por “substituir”. Ficam sujeitos à aprovação do Congresso Nacional quaisquer atos que possam resultar em denúncia ou revisão do Protocolo, bem como ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2462204",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171234",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484555"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484555",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

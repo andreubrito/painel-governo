@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-31-2025",
+ "rotulo": "PLN 31/2025",
+ "dica": "Substitui o Anexo V da lei orçamentária de 2025 (Lei nº 15.121), que reúne as autorizações específicas para despesas de pessoal e encargos sociais, como criação e provimento de cargos, funções e gratificações e concessão de vantagens e aumentos de remuneração.",
+ "ficha": "O novo anexo traz as autorizações para 2025 do Poder Legislativo, do Poder Judiciário, do Ministério Público da União e Conselho Nacional do Ministério Público, da Defensoria Pública da União e do Poder Executivo. No Poder Executivo, constam cargos efetivos vagos, criação de cargos no Ministério da Educação e fixação de efetivos militares.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2585357",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171668",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047863"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047863",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

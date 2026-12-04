@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-83-2023",
+ "rotulo": "MSF 83/2023",
+ "dica": "Submete ao Senado o nome de Diogo Thomson de Andrade para o cargo de Conselheiro do Conselho Administrativo de Defesa Econômica, com mandato de quatro anos, na vaga do fim do mandato de Luis Henrique Bertolino Braido.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Diogo Thomson de Andrade para exercer o cargo de Conselheiro do Conselho Administrativo de Defesa Econômica, com mandato de quatro anos. A vaga decorre do término do mandato de Luis Henrique Bertolino Braido. A indicação se apoia no art. 52, inciso III, alínea \"f\", da Constituição e no art. 6º da Lei nº 12.529, de 30 de novembro de 2011.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161238",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a54bb4eb-f1aa-457c-ba50-6e9b277325fe"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a54bb4eb-f1aa-457c-ba50-6e9b277325fe",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1180-2023",
+ "rotulo": "MPV 1180/2023",
+ "dica": "Acrescenta R$ 280.000.000,00 ao orçamento do Ministério da Integração e do Desenvolvimento Regional, como despesa urgente, para ações de proteção e defesa civil em municípios afetados por desastres naturais.",
+ "ficha": "Acrescenta R$ 280.000.000,00 ao orçamento do Ministério da Integração e do Desenvolvimento Regional, como despesa urgente. O valor vai para a ação Ações de Proteção e Defesa Civil, do programa Gestão de Riscos e de Desastres, com recursos do superávit financeiro do exercício de 2022, referente a Recursos Livres da União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374198",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158805",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479841"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479841",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

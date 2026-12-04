@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-5-2024",
+ "rotulo": "MSF 5/2024",
+ "dica": "Submete ao Senado Federal o nome de André Luís Macagnan Freire para Procurador-Chefe da Procuradoria Federal Especializada junto ao Conselho Administrativo de Defesa Econômica (CADE), com mandato de dois anos.",
+ "ficha": "Pede a apreciação do Senado, nos termos do art. 52, inciso III, alínea \"f\", da Constituição, combinado com o art. 16 da Lei nº 12.529, do nome de André Luís Macagnan Freire para Procurador-Chefe da Procuradoria Federal Especializada junto ao CADE, com mandato de dois anos, na vaga decorrente do término do mandato de Juliana Oliveira Domingues em 13 de abril de 2024.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163254",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c4e155df-c6c1-44f0-8d1f-1172ed14894f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c4e155df-c6c1-44f0-8d1f-1172ed14894f",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

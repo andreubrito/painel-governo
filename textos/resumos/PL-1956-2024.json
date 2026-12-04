@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1956-2024",
+ "rotulo": "PL 1956/2024",
+ "dica": "Altera leis do setor elétrico: permite a certos empreendimentos de geração pedir trinta e seis meses a mais para iniciar a operação, autoriza a CCEE a negociar a antecipação de recebíveis da CDE e revoga a Medida Provisória nº 1.212.",
+ "ficha": "Permite a certos empreendimentos de geração pedir trinta e seis meses a mais para iniciar a operação, se aportarem garantia de fiel cumprimento de 5% do valor estimado e iniciarem as obras em até dezoito meses. Autoriza a CCEE a negociar a antecipação dos recebíveis da CDE, para a modicidade tarifária dos consumidores do ambiente regulado, prioritariamente na quitação antecipada da Conta-Covid e da Conta Escassez Hídrica. Assegura usinas a carvão mineral já em funcionamento nos leilões de reserva de capacidade, se apresentarem programa de transição para gás natural. Revoga a Medida Provisória nº 1.212.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2434970",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2426362"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2426362",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

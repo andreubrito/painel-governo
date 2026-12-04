@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-108-2021",
+ "rotulo": "PLP 108/2021",
+ "dica": "Eleva para R$ 130.000,00 a receita bruta anual máxima do MEI e permite que ele mantenha contrato com até 2 empregados, cada um recebendo exclusivamente um salário-mínimo ou o piso da categoria.",
+ "ficha": "Muda a Lei Complementar nº 123 para permitir o enquadramento como MEI de quem teve receita bruta de até R$ 130.000,00 no ano-calendário anterior. No início de atividades, o limite é R$ 10.833,33 multiplicado pelo número de meses até o fim do ano-calendário. O MEI pode manter contrato com até 2 empregados; no afastamento legal de um ou de ambos, pode contratar número equivalente, inclusive por prazo determinado, até cessar o afastamento. A lei complementar entra em vigor em 1º de janeiro de 2022.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2295251",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/149107",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2060759"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2060759",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

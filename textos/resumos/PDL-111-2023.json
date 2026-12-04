@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-111-2023",
+ "rotulo": "PDL 111/2023",
+ "dica": "Faz perder o efeito os parágrafos 13 ao 17 do art. 6º do Decreto nº 11.467, de 5 de abril de 2023, que atualiza a regulação das leis de saneamento.",
+ "ficha": "Susta os parágrafos 13 ao 17 do art. 6º do Decreto nº 11.467, de 5 de abril de 2023, que atualiza a regulação das leis de saneamento, incluindo a prestação regionalizada dos serviços públicos de saneamento básico. Com isso, esses parágrafos deixam de produzir efeitos. O decreto legislativo entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2355347",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2256705"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2256705",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "REQ-3458-2023",
+ "rotulo": "REQ 3458/2023",
+ "dica": "Pede a aprovação de moção de repúdio contra os atos de guerra promovidos pelo grupo Hamas, em 7 de outubro, ao Estado de Israel, a partir da Faixa de Gaza.",
+ "ficha": "Pede que a Câmara dos Deputados, ouvido o Plenário, registre em seus anais moção de repúdio contra os atos de guerra promovidos pelo grupo Hamas, em 7 de outubro, ao Estado de Israel, a partir da Faixa de Gaza.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2394478",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2341834"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2341834",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

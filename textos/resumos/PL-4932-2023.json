@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4932-2023",
+ "rotulo": "PL 4932/2023",
+ "dica": "Cria regras para autorizar empresas de criptoativos, obriga o uso de conta bancária em nome do cliente nas transferências e separa o patrimônio do cliente do da empresa.",
+ "ficha": "Altera a lei dos serviços de ativos virtuais para exigir que a autorização só saia para empresa constituída no Brasil e que cumpra requisitos, como origem lícita do capital e capacidade técnica dos administradores. Toda transferência de dinheiro entre cliente e empresa deve passar por conta em nome do cliente em instituição autorizada pelo Banco Central. Os bens do cliente ficam separados do patrimônio da empresa e não respondem por dívidas dela. Proíbe oferecer derivativos sem autorização da CVM.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395230",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166179",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2343259"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2343259",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

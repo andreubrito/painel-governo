@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-978-2025",
+ "rotulo": "PDL 978/2025",
+ "dica": "Aprova o decreto que renova, a partir de 29 de abril de 2016, a concessão da Rádio e Televisão Aracaju Ltda., posteriormente transferida à Fundação João Paulo II, para explorar televisão por quinze anos, sem exclusividade, em Aracaju, Sergipe.",
+ "ficha": "Aprova o ato constante do Decreto nº 12.351, de 08 de janeiro de 2025. O decreto renova, a partir de 29 de abril de 2016, a concessão outorgada à Rádio e Televisão Aracaju Ltda., posteriormente transferida à Fundação João Paulo II, para explorar, pelo prazo de quinze anos e sem direito de exclusividade, serviço de radiodifusão de sons e imagens no Município de Aracaju, Estado de Sergipe. O decreto legislativo entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2583503",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173433",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043738"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043738",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

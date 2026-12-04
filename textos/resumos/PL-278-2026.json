@@ -1,0 +1,20 @@
+{
+ "chave": "PL-278-2026",
+ "rotulo": "PL 278/2026",
+ "dica": "Cria o Regime Especial de Tributação para Serviços de Datacenter (REDATA), para pessoas jurídicas que instalem ou ampliem serviços de datacenter no território nacional, e altera a Lei nº 15.211, de 17 de setembro de 2025.",
+ "ficha": "Muda a Lei nº 11.196, de 21 de novembro de 2005, para criar o REDATA, ao qual poderá ser habilitada a pessoa jurídica que implemente projeto de instalação ou ampliação de serviços de datacenter no território nacional. Para a habilitação, a empresa assume compromissos como disponibilizar ao mercado interno no mínimo 10% da capacidade a ser instalada com os benefícios do regime, atender toda a sua demanda de energia elétrica com fontes limpas ou renováveis e investir 2% do valor dos produtos adquiridos ou importados com benefício do regime em pesquisa, desenvolvimento e inovação. A adesão exige regularidade fiscal e é vedada a optante do Simples. Também altera a Lei nº 15.211.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600838",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172786",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078531"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078531",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-64-2025",
+ "rotulo": "MSF 64/2025",
+ "dica": "Submete ao Senado Federal a indicação de Fernando Meirelles de Azevedo Pimentel, diplomata, para exercer o cargo de Embaixador do Brasil na República da Coreia.",
+ "ficha": "Submete ao Senado Federal a indicação de Fernando Meirelles de Azevedo Pimentel, Ministro de Primeira Classe da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil na República da Coreia. A indicação é feita com base no art. 52, inciso IV, da Constituição Federal e no art. 39, combinado com o art. 41, da Lei nº 11.440, de 2006.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170533",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0cd9ec79-d6b9-436d-99d0-0963f41657cf"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0cd9ec79-d6b9-436d-99d0-0963f41657cf",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

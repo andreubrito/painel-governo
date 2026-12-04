@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6240-2013",
+ "rotulo": "PL 6240/2013",
+ "dica": "Cria no Código Penal o crime de desaparecimento forçado de pessoa, com pena de reclusão de 6 a 12 anos e multa, e o inclui entre os crimes hediondos.",
+ "ficha": "O crime é privar alguém de liberdade na condição de agente do Estado, de suas instituições ou de grupo armado ou paramilitar, ocultando ou negando a privação ou deixando de prestar informação sobre a condição, sorte ou paradeiro da pessoa. A pena é de 12 a 24 anos se houver tortura ou meio cruel, ou lesão corporal grave ou gravíssima, e de 20 a 30 anos se resultar morte. Os delitos são imprescritíveis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/589982",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1123680"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1123680",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

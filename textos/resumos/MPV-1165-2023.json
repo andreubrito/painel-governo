@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1165-2023",
+ "rotulo": "MPV 1165/2023",
+ "dica": "Institui a Estratégia Nacional de Formação de Especialistas para a Saúde, no âmbito do Programa Mais Médicos, e altera as Leis nºs 12.871, 13.959 e 13.958 para criar novos incentivos e regras no Projeto Mais Médicos para o Brasil e no Revalida.",
+ "ficha": "Institui a Estratégia Nacional de Formação de Especialistas para a Saúde, no âmbito do Programa Mais Médicos. Altera as Leis nºs 12.871, de 22 de outubro de 2013, 13.959, de 18 de dezembro de 2019, e 13.958, de 18 de dezembro de 2019, para criar novos incentivos e regras no Projeto Mais Médicos para o Brasil e no Exame Nacional de Revalidação de Diplomas Médicos Expedidos por Instituição de Educação Superior Estrangeira (Revalida). Transforma a Agência para o Desenvolvimento da Atenção Primária à Saúde (Adaps) em Agência Brasileira de Apoio à Gestão do SUS (AGSUS).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2351990",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156368",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479826"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479826",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

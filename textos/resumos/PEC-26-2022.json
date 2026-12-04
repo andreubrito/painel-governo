@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-26-2022",
+ "rotulo": "PEC 26/2022",
+ "dica": "Acrescenta ao art. 96 da Constituição que, nos Tribunais de Justiça com 150 ou mais desembargadores, os cargos diretivos são eleitos entre os membros do tribunal pleno, por maioria absoluta e voto direto e secreto, para mandato de dois anos.",
+ "ficha": "Acrescenta um parágrafo único ao art. 96 da Constituição. Nos Tribunais de Justiça compostos por 150 ou mais desembargadores, a eleição para os cargos diretivos será feita entre os membros do tribunal pleno, por maioria absoluta e por voto direto e secreto, para mandato de dois anos. Fica vedada mais de uma recondução sucessiva.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2336481",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155131",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2212368"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2212368",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

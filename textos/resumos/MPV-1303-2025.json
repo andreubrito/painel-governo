@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1303-2025",
+ "rotulo": "MPV 1303/2025",
+ "dica": "Dispõe sobre a tributação de aplicações financeiras e ativos virtuais. Os rendimentos de aplicações financeiras no País ficam sujeitos à retenção de 17,5% de imposto sobre a renda na fonte, e a pessoa física os declara separadamente dos demais.",
+ "ficha": "Sobre os rendimentos de aplicações financeiras no País, a pessoa física paga imposto sobre a renda à alíquota de 17,5% no ajuste anual, descontado o que foi retido na fonte, sem nenhuma dedução da base de cálculo. Perdas realizadas a partir de 1º de janeiro de 2026 podem ser compensadas com rendimentos de outras aplicações financeiras e, se sobrarem, em até cinco períodos de apuração posteriores. Os rendimentos auferidos até 31 de dezembro de 2025 seguem as regras vigentes até essa data.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2525180",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169059",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934711"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934711",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

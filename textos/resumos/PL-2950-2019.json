@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2950-2019",
+ "rotulo": "PL 2950/2019",
+ "dica": "Obriga o empreendedor de atividade que possa causar significativa degradação ambiental a adotar, a critério do órgão licenciador, medidas para proteger animais em desastre, e cria crime de maus-tratos ligado a desastre.",
+ "ficha": "Estabelece normas gerais de proteção aos animais em situação de desastre. O empreendedor cuja atividade possa causar significativa degradação ambiental deve adotar, a critério do órgão ambiental licenciador, medidas preventivas, como plano de ação de emergência e treinamento, e reparadoras, como busca e salvamento, água, alimentos, atendimento veterinário e abrigos. O descumprimento configura o crime do art. 32 da Lei nº 9.605, de 12 de fevereiro de 1998. Altera também a Lei nº 12.334, de 20 de setembro de 2010, para incluir material informativo sobre cuidados com animais em desastre.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2244008",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/136839",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/619dddd4-7a4d-469b-ae04-c56f676d73f0"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/619dddd4-7a4d-469b-ae04-c56f676d73f0",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

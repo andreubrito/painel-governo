@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3935-2008",
+ "rotulo": "PL 3935/2008",
+ "dica": "Fixa a licença-paternidade em 15 dias consecutivos, sem prejuízo do emprego e do salário, contados da data do nascimento, e veda a dispensa imotivada do empregado por 30 dias após o término da licença.",
+ "ficha": "Acrescenta os arts. 473-A a 473-C à CLT. A licença-paternidade é de 15 dias consecutivos, começa na data do nascimento e independe de autorização do empregador, bastando notificar o fato com cópia da certidão de nascimento. É vedada a dispensa imotivada por 30 dias após a licença. O pai adotante também tem o direito, mediante comunicação com a certidão de nascimento ou documento oficial de adoção, independentemente da idade do adotado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/408349",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=594922"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=594922",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

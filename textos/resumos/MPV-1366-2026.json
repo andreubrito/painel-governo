@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1366-2026",
+ "rotulo": "MPV 1366/2026",
+ "dica": "Autoriza o Fundo de Investimento em Infraestrutura Social a financiar a renovação de frota e a infraestrutura do transporte urbano individual de passageiros ou de cargas, e o Fundo Garantidor de Operações a garantir essas operações.",
+ "ficha": "Inclui entre as atividades do Fundo de Investimento em Infraestrutura Social a renovação de frota e a infraestrutura ligada à produtividade e à descarbonização do transporte urbano individual de passageiros ou de cargas, por linhas de financiamento reembolsável. Autoriza usar recursos não comprometidos do Fundo Garantidor de Operações na cobertura dessas operações, com garantia de até 100% de cada operação, limitada a 50% da carteira garantida de cada instituição financeira. O BNDES, o Banco do Brasil e a Caixa Econômica Federal são os agentes financeiros e podem habilitar outros agentes ou fintechs. O Ministério do Desenvolvimento, Indústria, Comércio e Serviços habilita fabricantes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2632300",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174622",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157741"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157741",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

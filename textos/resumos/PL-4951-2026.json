@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4951-2026",
+ "rotulo": "PL 4951/2026",
+ "dica": "Cria a Universidade Federal da Fronteira Norte, por desmembramento da Universidade Federal do Amapá, com sede em Oiapoque (AP). O campus de Oiapoque da Unifap passa a integrá-la.",
+ "ficha": "Cria a Universidade Federal da Fronteira Norte, autarquia vinculada ao Ministério da Educação, por desmembramento da Universidade Federal do Amapá, com sede e foro no Município de Oiapoque, Estado do Amapá. O campus de Oiapoque da Unifap passa a integrá-la, com a redistribuição automática dos cursos, dos alunos matriculados e dos cargos ocupados e vagos disponibilizados para o funcionamento do campus. A implantação depende de dotação específica no Orçamento Geral da União. A universidade deve enviar ao Ministério da Educação as propostas de estatuto e de regimento geral em cento e oitenta dias, contados da nomeação do Reitor e do Vice-Reitor pro tempore.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2642328",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175728",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169586"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169586",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1350-2026",
+ "rotulo": "MPV 1350/2026",
+ "dica": "Permite que o Fundo Garantidor da Habitação Popular garanta parte do risco de crédito para melhorias de moradias em áreas urbanas, para famílias de renda prevista na lei do programa habitacional.",
+ "ficha": "Altera a lei do programa Minha Casa, Minha Vida para incluir, entre as funções do fundo, garantir parte do risco de operações de crédito para melhorias habitacionais em áreas urbanas. Os mutuários são os de renda familiar mensal prevista na Lei nº 14.620, de 13 de julho de 2023. O fundo é privado e administrado pela Caixa Econômica Federal. Afeta famílias que querem reformar a casa e as instituições que concedem o crédito.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2616962",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173672",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117426"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117426",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

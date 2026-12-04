@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4709-2025",
+ "rotulo": "PL 4709/2025",
+ "dica": "Cria medidas contra o golpe do falso advogado e fraudes com credenciais de processos eletrônicos: bloqueio de valores por ordem do juiz, padrões de segurança nos tribunais e o Cadastro Nacional de Condenados por Estelionato Eletrônico.",
+ "ficha": "Em investigações dessas fraudes, o juiz poderá, a requerimento do Ministério Público ou da autoridade policial, bloquear valores e chaves de pagamento dos investigados por até 72 horas, renovável por igual período. Os tribunais deverão adotar padrões mínimos de segurança para acesso a processos eletrônicos, como autenticação multifator e registro de acessos por 5 anos. Cria, no Ministério da Justiça e Segurança Pública, o cadastro de pessoas com condenação penal transitada em julgado por crimes previstos nos arts. 154-C, 171-C e 282-B do CP e correlatos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2563330",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173562",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004912"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004912",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

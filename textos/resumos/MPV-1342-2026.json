@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1342-2026",
+ "rotulo": "MPV 1342/2026",
+ "dica": "Acrescenta R$ 1,305 bilhão ao orçamento, como despesa urgente, para assistência social e moradia em Minas Gerais, garantia de financiamentos a pessoas e empresas afetadas por eventos climáticos de fevereiro e março de 2026 e outros financiamentos.",
+ "ficha": "Acrescenta R$ 1,305 bilhão ao orçamento, como despesa urgente, em favor de ministérios, de Encargos Financeiros da União e de Operações Oficiais de Crédito. No Estado de Minas Gerais, vão R$ 3.000.000 para proteção socioassistencial em emergências e calamidades públicas, R$ 2.000.000 para o Sistema Único de Assistência Social e R$ 500 milhões para cotas do Fundo de Arrendamento Residencial. Vão ainda R$ 300 milhões para cotas do Fundo Garantidor de Operações, para garantir financiamento a pessoas físicas ou jurídicas afetadas pelos eventos climáticos de fevereiro e março de 2026, e R$ 500 milhões para financiamentos de ações de mitigação e adaptação às mudanças climáticas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2610017",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173107",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/772470ea-6c54-4fcc-b448-363820dfca76"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/772470ea-6c54-4fcc-b448-363820dfca76",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

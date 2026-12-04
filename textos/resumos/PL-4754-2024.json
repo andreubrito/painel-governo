@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4754-2024",
+ "rotulo": "PL 4754/2024",
+ "dica": "Torna automática a perda de cargo, função pública ou mandato eletivo de quem for condenado por estupro de vulnerável, sem precisar constar da sentença.",
+ "ficha": "Acrescenta um parágrafo ao artigo do Código Penal sobre efeitos da condenação. Hoje a perda de cargo, função ou mandato é um efeito que precisa ser declarado na sentença. Com a mudança, ela ocorre sempre que houver condenação por esse crime. Afeta agentes públicos e detentores de mandato condenados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2476909",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836245"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836245",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

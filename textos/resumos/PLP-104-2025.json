@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-104-2025",
+ "rotulo": "PLP 104/2025",
+ "dica": "Inclui a sardinha em conserva na lista de produtos da cesta básica isentos de CBS e IBS, mudando o item 20 do Anexo I da Lei Complementar nº 214, de 16 de janeiro de 2025.",
+ "ficha": "Inclui a sardinha em conserva, código NCM/SH 1604.13, na lista de produtos da cesta básica isentos de incidência da CBS e do IBS, conforme o art. 125 e o Anexo I da Lei Complementar nº 214, de 16 de janeiro de 2025. Para isso, muda o item 20 desse anexo, que trata de peixes e carnes de peixes e de conservas de peixes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2501880",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2894244"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2894244",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

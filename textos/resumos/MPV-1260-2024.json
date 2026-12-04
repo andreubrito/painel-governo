@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1260-2024",
+ "rotulo": "MPV 1260/2024",
+ "dica": "Acrescenta R$ 1.659.821.159,00 ao orçamento, como despesa urgente, para os Ministérios da Agricultura e Pecuária, da Ciência, Tecnologia e Inovação, do Desenvolvimento Agrário e Agricultura Familiar, de Portos e Aeroportos e para Operações Oficiais de Crédito.",
+ "ficha": "Acrescenta R$ 1.659.821.159,00 ao orçamento, como despesa urgente. Entre os itens estão R$ 998.121.600 para a formação de estoques públicos pela Companhia Nacional de Abastecimento, R$ 425.968.000 em transferência de recursos reconhecidos pelo Poder Concedente à concessionária do Aeroporto Internacional de Porto Alegre, R$ 84.768.000 para crédito-instalação às famílias assentadas e R$ 74.721.024 para gestão ambiental no público da reforma agrária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2459456",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165572",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2480886"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2480886",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

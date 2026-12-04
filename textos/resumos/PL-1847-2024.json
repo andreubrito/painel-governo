@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1847-2024",
+ "rotulo": "PL 1847/2024",
+ "dica": "Estabelece transição para a contribuição substitutiva da Lei nº 12.546: de 2025 a 2027, as empresas dos arts. 7º e 8º poderão contribuir sobre a receita bruta com 80%, 60% e 40% das alíquotas e pagar 25%, 50% e 75% das alíquotas do art. 22 da Lei nº 8.212.",
+ "ficha": "Nos exercícios de 2025 a 2027, as empresas referidas nos arts. 7º e 8º da Lei nº 12.546, de 14 de dezembro de 2011, poderão contribuir sobre a receita bruta em substituição parcial às contribuições dos incisos I e III do art. 22 da Lei nº 8.212, de 24 de julho de 1991, na proporção de 80%, 60% e 40% das alíquotas dos arts. 7º-A e 8º-A e de 25%, 50% e 75% das alíquotas do art. 22. O acréscimo da Cofins-Importação será de 0,8% em 2025, 0,6% em 2026 e 0,4% em 2027.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2454704",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163641",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2468612"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2468612",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

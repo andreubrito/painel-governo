@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-164-2012",
+ "rotulo": "PLP 164/2012",
+ "dica": "Muda a Lei de Responsabilidade Fiscal (Lei Complementar nº 101, de 4 de maio de 2000) para definir os casos em que os valores de parcerias ou de contratações firmadas pelo poder público não são considerados no cômputo dos limites de despesa com pessoal.",
+ "ficha": "Muda a Lei Complementar nº 101, de 4 de maio de 2000 (Lei de Responsabilidade Fiscal). Define em quais casos os valores de parcerias ou de contratações firmadas pelo poder público não entram no cômputo dos limites de despesa com pessoal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/541855",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=984052"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=984052",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

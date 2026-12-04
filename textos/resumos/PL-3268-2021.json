@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3268-2021",
+ "rotulo": "PL 3268/2021",
+ "dica": "Declara feriado nacional o dia 20 de novembro, para a celebração do Dia Nacional de Zumbi e da Consciência Negra.",
+ "ficha": "Declara feriado nacional o dia 20 de novembro, em que se celebra o Dia Nacional de Zumbi e da Consciência Negra. A lei entraria em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2299903",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2077958"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2077958",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

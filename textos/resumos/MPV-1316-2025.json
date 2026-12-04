@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1316-2025",
+ "rotulo": "MPV 1316/2025",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 12.000.000.000,00 em favor de Operações Oficiais de Crédito, para financiar a liquidação ou a amortização de dívidas de produtores rurais afetados por eventos adversos.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 12.000.000.000,00 em favor de Operações Oficiais de Crédito. O valor vai para financiamento destinado à liquidação ou à amortização de dívidas de produtores rurais afetados por eventos adversos, no programa Operações Especiais: Financiamentos com Retorno, e viabiliza a criação de linha de crédito rural.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2561651",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170500",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055039"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055039",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

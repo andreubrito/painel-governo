@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1336-2026",
+ "rotulo": "MPV 1336/2026",
+ "dica": "Fixa que as aplicações do FGTS em crédito para hospitais filantrópicos e para instituições sem fins lucrativos que atuam com pessoas com deficiência e participam de forma complementar do SUS ocorrerão até o final de 2030.",
+ "ficha": "Fixa o fim de 2030 como limite para as aplicações do FGTS em operações de crédito destinadas às entidades hospitalares filantrópicas e às instituições sem fins lucrativos que atuam no campo para pessoas com deficiência e participam de forma complementar do SUS. A regra entra na Lei nº 8.036, de 11 de maio de 1990, como art. 9º-C.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2601389",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172609",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3079716"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3079716",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

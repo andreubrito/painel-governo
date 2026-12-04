@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1253-2024",
+ "rotulo": "MPV 1253/2024",
+ "dica": "Acrescenta R$ 308.250.000,00 ao orçamento do Ministério da Saúde, como despesa urgente, para estruturar unidades de atenção especializada e a rede de atenção primária no Estado do Rio Grande do Sul em calamidade pública.",
+ "ficha": "Acrescenta R$ 308.250.000,00 ao orçamento do Ministério da Saúde, como despesa urgente, no Fundo Nacional de Saúde. R$ 115.650.000 vão para a estruturação de unidades de atenção especializada em saúde e R$ 192.600.000 para a estruturação da rede de serviços de atenção primária à saúde, ambos no Estado do Rio Grande do Sul.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2453607",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165075",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2475391"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2475391",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

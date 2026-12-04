@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-303-2025",
+ "rotulo": "PDL 303/2025",
+ "dica": "Aprova o Decreto nº 12.195, de 20 de setembro de 2024, que renova a concessão da Fundação Cultural e Educativa Senador Canedo para radiodifusão de sons e imagens com fins exclusivamente educativos em Goiânia, Estado de Goiás.",
+ "ficha": "Aprova o ato do Decreto nº 12.195, de 20 de setembro de 2024. O decreto renova, a partir de 1º de janeiro de 2018, a concessão da Fundação Cultural e Educativa Senador Canedo para executar, pelo prazo de quinze anos, sem direito de exclusividade, radiodifusão de sons e imagens, com fins exclusivamente educativos, no Município de Goiânia, Estado de Goiás.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2519642",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923602"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923602",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

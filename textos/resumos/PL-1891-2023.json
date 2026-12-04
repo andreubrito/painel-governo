@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1891-2023",
+ "rotulo": "PL 1891/2023",
+ "dica": "Acrescenta parágrafos aos artigos 213 (estupro) e 217-A (estupro de vulnerável) do Código Penal para dizer que as penas valem mesmo quando o crime é praticado à distância, inclusive por meios digitais.",
+ "ficha": "Altera o Código Penal com um parágrafo novo no artigo 213 e outro no artigo 217-A. Cada um diz que as penas do artigo se aplicam mesmo que o crime seja praticado à distância, inclusive por meios digitais, como sites da rede mundial de computadores e aplicações de internet. Os parágrafos recebem os títulos \"Estupro Virtual\" e \"Estupro Virtual de Vulnerável\".",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2356369",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2258848"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2258848",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-36-2025",
+ "rotulo": "MSF 36/2025",
+ "dica": "Submete ao Senado a indicação de Renata Sousa Cordeiro para o cargo de Ouvidora da Agência Nacional de Transportes Aquaviários (ANTAQ), na vaga decorrente do término do mandato de Joelma Maria Costa Barbosa.",
+ "ficha": "Submete à apreciação do Senado o nome de Renata Sousa Cordeiro para o cargo de Ouvidora da Agência Nacional de Transportes Aquaviários (ANTAQ), na vaga decorrente do término do mandato de Joelma Maria Costa Barbosa. A indicação se apoia no art. 52, inciso III, alínea f, da Constituição, combinado com o art. 23 da Lei nº 13.848, de 25 de junho de 2019.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169592",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bf111609-fe9b-4332-92b4-d0e7933b9d8e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bf111609-fe9b-4332-92b4-d0e7933b9d8e",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

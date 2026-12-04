@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1246-2021",
+ "rotulo": "PL 1246/2021",
+ "dica": "Obriga empresas públicas, sociedades de economia mista, suas subsidiárias e controladas a reservar 30% das vagas de titulares do conselho de administração para mulheres; companhias abertas podem aderir. Altera as Leis nºs 6.404 e 13.303.",
+ "ficha": "Obriga empresas públicas, sociedades de economia mista, suas subsidiárias e controladas, e outras companhias com maioria do capital votante da União, de Estado ou de Município, a reservar 30% das vagas de titulares do conselho de administração para mulheres; companhias abertas podem aderir. Do total reservado, pelo menos 30% vão para mulheres negras ou com deficiência. A reserva pode ser preenchida aos poucos: 10% a partir da primeira eleição do conselho após a lei, 20% da segunda e 30% da terceira. Conselho de empresa estatal que descumprir a lei fica impedido de deliberar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2277019",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159377",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/94538e10-1e93-4d36-b2f4-cebcf90cd658"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/94538e10-1e93-4d36-b2f4-cebcf90cd658",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-38-2023",
+ "rotulo": "PLN 38/2023",
+ "dica": "Abre crédito especial de R$ 73.005.655,00 ao Orçamento Fiscal da União, em favor dos Ministérios da Justiça e Segurança Pública, da Defesa, das Cidades e de Portos e Aeroportos, para programações de emendas de bancada estadual.",
+ "ficha": "Inclui novas programações no orçamento, com recursos da anulação de dotações de emendas de bancada estadual. Atende segurança pública no Estado do Acre e apoio ao Sistema Penitenciário Nacional (Justiça); infraestrutura básica em Alto Alegre, Roraima (Defesa); implantação e qualificação viária e subvenção para ampliar o acesso ao financiamento habitacional, no Estado de Goiás (Cidades); e reforma, ampliação e reaparelhamento do Aeroporto de Santa Rosa (Portos e Aeroportos).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395839",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160488",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344747"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344747",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

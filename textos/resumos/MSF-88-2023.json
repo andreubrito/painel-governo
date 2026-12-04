@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-88-2023",
+ "rotulo": "MSF 88/2023",
+ "dica": "Submete ao Senado o nome de Flávio Dino de Castro e Costa para o cargo de Ministro do Supremo Tribunal Federal, na vaga aberta com a aposentadoria da Ministra Rosa Maria Pires Weber.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Flávio Dino de Castro e Costa para exercer o cargo de Ministro do Supremo Tribunal Federal. A vaga decorre da aposentadoria da Ministra Rosa Maria Pires Weber. A indicação é feita nos termos do art. 52, inciso III, alínea \"a\", e do art. 101, parágrafo único, da Constituição.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161290",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1bb659ca-e6f0-47cd-ba49-9dda60658e1b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1bb659ca-e6f0-47cd-ba49-9dda60658e1b",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

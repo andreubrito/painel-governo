@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-464-2025",
+ "rotulo": "PDL 464/2025",
+ "dica": "Aprova a renovação, por dez anos e sem exclusividade, da concessão de rádio em onda média de âmbito Regional em Limeira (SP), hoje com a Galle - Sistema de Comunicação Ltda.",
+ "ficha": "Aprova o ato que renova a concessão dada à Rádio Jornal do Povo Ltda, depois transferida à Galle - Sistema de Comunicação Ltda. O serviço é de radiodifusão sonora em onda média de âmbito Regional, no Município de Limeira, Estado de São Paulo. A renovação vale por dez anos, sem direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2535351",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174730",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955206"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955206",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

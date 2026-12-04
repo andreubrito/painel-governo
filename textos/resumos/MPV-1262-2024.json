@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1262-2024",
+ "rotulo": "MPV 1262/2024",
+ "dica": "Institui o Adicional da CSLL para estabelecer tributação mínima efetiva de 15%, no processo de adaptação às Regras GloBE, sobre grupos de empresas multinacionais.",
+ "ficha": "Institui o Adicional da Contribuição Social sobre o Lucro Líquido, mantida a destinação, para estabelecer tributação mínima efetiva de 15%. Aplica-se a entidades de grupo de empresas multinacional com receitas anuais de 750.000.000,00 € ou mais nas demonstrações consolidadas em pelo menos dois dos quatro anos fiscais anteriores. Ato da Secretaria Especial da Receita Federal do Brasil regulamenta pontos como conversão de moedas, ajustes ao lucro e regras simplificadoras.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2460058",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165615",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484363"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484363",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-7015-2025",
+ "rotulo": "PL 7015/2025",
+ "dica": "Obriga as emissoras de rádio e televisão a veicular, ao menos uma vez por semana, mensagem institucional com a agenda das reuniões deliberativas do Plenário da Câmara dos Deputados.",
+ "ficha": "Obriga as emissoras de rádio e televisão a veicular, ao menos uma vez por semana, mensagem institucional com a agenda das reuniões deliberativas do Plenário da Câmara dos Deputados. A mensagem terá de quinze a trinta segundos, será exibida entre 6h e 22h e informará datas, horários e temas, com legendas e locução. A Câmara produz o conteúdo e o disponibiliza por meio eletrônico até quarenta e oito horas antes, sem ônus adicional às emissoras. O descumprimento sujeita a emissora a advertência, multa ou inclusão da infração no processo de renovação da concessão, permissão ou autorização.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599619",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072541"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072541",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

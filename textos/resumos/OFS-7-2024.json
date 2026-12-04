@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-7-2024",
+ "rotulo": "OFS 7/2024",
+ "dica": "Submete ao Senado Federal a indicação de Rodrigo Badaró Almeida de Castro para o Conselho Nacional de Justiça (CNJ), na vaga destinada ao Senado Federal.",
+ "ficha": "Submete ao Senado Federal, nos termos do art. 103-B, inciso XIII, da Constituição Federal, a indicação de Rodrigo Badaró Almeida de Castro para compor o Conselho Nacional de Justiça (CNJ), na vaga destinada ao Senado Federal. A indicação recai sobre a vaga ocupada por Luiz Fernando Bandeira de Mello Filho, cujo mandato se encerra em fevereiro de 2025. O indicado é advogado e foi conselheiro do Conselho Nacional do Ministério Público entre 2022 e 2024.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166335",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3747c057-273c-45ab-9b26-be2b2285d305"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3747c057-273c-45ab-9b26-be2b2285d305",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

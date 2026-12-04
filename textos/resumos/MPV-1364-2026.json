@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1364-2026",
+ "rotulo": "MPV 1364/2026",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 49.200.000,00 para o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome comprar e distribuir alimentos da agricultura familiar e apoiar a inclusão produtiva rural na Região Nordeste.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 49.200.000,00 para o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome. Desse total, R$ 40.000.000,00 são para aquisição e distribuição de alimentos da agricultura familiar, com 3.000 famílias agricultoras beneficiadas no programa de trabalho, e R$ 9.200.000,00 para inclusão produtiva rural, com 2.000 famílias atendidas, ambas na Região Nordeste. A medida trata da segurança alimentar de famílias atingidas por eventos climáticos extremos em Pernambuco e na Paraíba.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2629561",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174408",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141844"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141844",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

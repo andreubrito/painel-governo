@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1230-2024",
+ "rotulo": "MPV 1230/2024",
+ "dica": "Institui o Apoio Financeiro a trabalhadores com vínculo formal de emprego e estagiários no Rio Grande do Sul: duas parcelas de R$ 1.412,00, em julho e agosto de 2024, pagas diretamente ao empregado.",
+ "ficha": "Institui o Apoio Financeiro para enfrentar a calamidade no Rio Grande do Sul, com duas parcelas de R$ 1.412,00 em julho e agosto de 2024, pagas pela Caixa Econômica Federal. Vale para empregos em estabelecimentos de áreas efetivamente atingidas, e a empresa precisa aderir e manter os vínculos por, no mínimo, dois meses após o pagamento. Empresas públicas e sociedades de economia mista não podem aderir. Prorroga por cento e vinte dias convenções e acordos coletivos firmados nesses Municípios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2439047",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164009",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435480"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435480",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

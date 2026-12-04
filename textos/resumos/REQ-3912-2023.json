@@ -1,0 +1,19 @@
+{
+ "chave": "REQ-3912-2023",
+ "rotulo": "REQ 3912/2023",
+ "dica": "Pede urgência, nos termos do art. 155 do Regimento Interno da Câmara dos Deputados, para a apreciação imediata do PL nº 4.932, de 2023, que estabelece requisitos para autorizar o funcionamento de prestadores de serviços de ativos virtuais.",
+ "ficha": "Requer regime de urgência para apreciar de imediato o PL nº 4.932, de 2023. Esse projeto também obriga a transferência de recursos entre usuários e prestadores por meio de contas de depósito ou de pagamento individualizadas, dispõe sobre a segregação patrimonial entre prestadores e usuários e proíbe a oferta ou a negociação de derivativos por prestadores sem autorização da Comissão de Valores Mobiliários.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2403068",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2357922"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2357922",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

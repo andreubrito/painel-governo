@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1024-2020",
+ "rotulo": "PL 1024/2020",
+ "dica": "Muda a lei das profissões de engenheiro, arquiteto e engenheiro-agrônomo para permitir registro provisório a estrangeiros contratados e fixar prazos para o CREA expedir registros.",
+ "ficha": "Estrangeiros contratados com visto temporário de trabalho, habilitados no país de origem, poderão obter registro provisório. O CREA terá noventa dias para expedir o registro; sem resposta nesse prazo, o profissional poderá exercer a profissão até a manifestação do CREA. Decisões do CONFEA sobre atribuições profissionais exigirão dois terços de seus membros. O conselho passa a incluir os grupos da Geologia, da Geografia e da Meteorologia.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2242049",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174059",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1870516"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1870516",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

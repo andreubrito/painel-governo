@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3-2024",
+ "rotulo": "PL 3/2024",
+ "dica": "Muda a lei de falências para aprimorar a falência. Amplia os deveres do administrador judicial, prevê que a assembleia de credores eleja um gestor fiduciário, cria o plano de falência e dá novas atribuições ao Comitê de Credores.",
+ "ficha": "O administrador judicial deve, entre outros deveres, vender os bens da massa falida em até 180 dias, salvo outro prazo no plano de falência, e prestar contas. Não pode ser administrador, gestor fiduciário nem integrar o Comitê de Credores quem, nos últimos cinco anos, em falência ou recuperação judicial anterior, foi destituído, deixou de prestar contas no prazo ou teve contas desaprovadas. Os membros do Comitê de Credores terão acesso amplo e irrestrito a documentos e informações.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2416826",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162994",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2383303"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2383303",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

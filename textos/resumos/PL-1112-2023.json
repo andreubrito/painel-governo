@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1112-2023",
+ "rotulo": "PL 1112/2023",
+ "dica": "Muda a Lei de Execução Penal para exigir o cumprimento de 80% da pena na progressão de regime de quem for condenado por homicídio contra autoridade ou agente descrito nos arts. 142 e 144 da Constituição Federal, integrantes do sistema prisional e da Força Nacional de Segurança Pública.",
+ "ficha": "Acrescenta um inciso ao art. 112 da Lei de Execução Penal: 80% da pena, se o apenado for condenado por homicídio contra autoridade ou agente descrito nos arts. 142 e 144 da Constituição Federal, integrantes do sistema prisional e da Força Nacional de Segurança Pública, no exercício da função ou em decorrência dela. A regra vale também para homicídio contra cônjuge, companheiro ou parente consanguíneo até terceiro grau dessas pessoas, em razão dessa condição.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2351284",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169455",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2243230"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2243230",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

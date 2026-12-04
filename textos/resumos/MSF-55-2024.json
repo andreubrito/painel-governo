@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-55-2024",
+ "rotulo": "MSF 55/2024",
+ "dica": "Submete ao Senado Federal o nome da Ministra de Primeira Classe Ana Maria de Souza Bierrenbach para exercer o cargo de Embaixadora do Brasil na República de Chipre.",
+ "ficha": "Submete ao Senado Federal, nos termos do art. 52, inciso IV, da Constituição Federal, e do art. 39, combinado com o art. 41 da Lei nº 11.440, de 2006, o nome de Ana Maria de Souza Bierrenbach, Ministra de Primeira Classe da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixadora do Brasil na República de Chipre, por período não superior a 5 anos consecutivos. O atual ocupante do cargo, Eduardo Augusto Ibiapina de Seixas, será removido.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166256",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0b420b4c-dda2-43d2-ad3b-203b704699f1"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0b420b4c-dda2-43d2-ad3b-203b704699f1",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

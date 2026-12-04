@@ -1,0 +1,19 @@
+{
+ "chave": "PLS-332-2018",
+ "rotulo": "PLS 332/2018",
+ "dica": "Veda a cobrança do ICMS na transferência de mercadoria entre estabelecimentos do mesmo contribuinte: a saída para outro estabelecimento do mesmo titular não é considerada fato gerador do imposto.",
+ "ficha": "Altera o art. 12 da Lei Complementar nº 87, de 13 de setembro de 1996, para dizer que não se considera ocorrido o fato gerador do ICMS na saída de mercadoria de um estabelecimento de contribuinte para outro estabelecimento do mesmo titular. Também revoga o § 4º do art. 13 da mesma lei. A lei complementar entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/133899",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0d51208f-4a8d-4291-91fc-068324f7503f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0d51208f-4a8d-4291-91fc-068324f7503f",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

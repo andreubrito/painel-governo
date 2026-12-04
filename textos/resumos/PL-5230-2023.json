@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5230-2023",
+ "rotulo": "PL 5230/2023",
+ "dica": "Muda a Lei de Diretrizes e Bases da Educação Nacional para o ensino médio: revoga os itinerários formativos, introduz os Percursos de Aprofundamento e Integração de Estudos e proíbe a educação a distância na formação geral básica. Altera também as Leis nºs 14.818, 12.711, 11.096 e 14.640.",
+ "ficha": "Prevê a oferta do ensino médio noturno e nas modalidades Educação de Jovens e Adultos, quilombola, do campo, das águas, das florestas e indígena. Regulamenta o uso de educação a distância nos Percursos de Aprofundamento e Integração de Estudos e vincula a oferta deles à educação profissional e tecnológica.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2399598",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162808",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6386fbd0-bde9-4aac-81e7-ad6b2512d49c"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6386fbd0-bde9-4aac-81e7-ad6b2512d49c",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

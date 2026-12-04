@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3802-2023",
+ "rotulo": "PL 3802/2023",
+ "dica": "Inclui, entre as medidas protetivas de urgência da Lei Maria da Penha, a proibição de frequentar bares e boates em momento recreativo.",
+ "ficha": "Acrescenta a alínea \"d\" ao inciso III do art. 22 da Lei Maria da Penha, com a proibição de frequentar bares e boates em momento recreativo. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2376432",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2307718"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2307718",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

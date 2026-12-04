@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-62-2023",
+ "rotulo": "MSF 62/2023",
+ "dica": "Submete ao Senado Federal o nome de José Afrânio Vilela, desembargador do Tribunal de Justiça do Estado de Minas Gerais, para ministro do Superior Tribunal de Justiça, na vaga decorrente do falecimento do Ministro Paulo de Tarso Vieira Sanseverino.",
+ "ficha": "Submete à apreciação do Senado Federal, nos termos do art. 104, parágrafo único, inciso I, da Constituição, o nome de José Afrânio Vilela, desembargador do Tribunal de Justiça do Estado de Minas Gerais, para exercer o cargo de ministro do Superior Tribunal de Justiça, na vaga decorrente do falecimento do Ministro Paulo de Tarso Vieira Sanseverino.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159985",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2d949258-30d3-4a77-877f-04c05564b412"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2d949258-30d3-4a77-877f-04c05564b412",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

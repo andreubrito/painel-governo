@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1333-2026",
+ "rotulo": "MPV 1333/2026",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 250.000.000,00 para o Ministério da Integração e do Desenvolvimento Regional: R$ 220.000.000 em proteção e defesa civil e R$ 30.000.000 em infraestrutura de segurança hídrica em Minas Gerais.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 250.000.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional. Desse total, R$ 220.000.000 vão para Ações de Proteção e Defesa Civil, em âmbito nacional, e R$ 30.000.000 para o Departamento Nacional de Obras Contra as Secas (DNOCS) implantar infraestruturas para segurança hídrica no Estado de Minas Gerais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599888",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172340",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075214"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075214",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

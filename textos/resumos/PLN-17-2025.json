@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-17-2025",
+ "rotulo": "PLN 17/2025",
+ "dica": "Acrescenta R$ 62.726.592,00 ao orçamento do Ministério da Fazenda para a gestão das soluções informatizadas da Receita Federal e do Conselho Administrativo de Recursos Fiscais, com verba retirada da transformação digital no SUS.",
+ "ficha": "Abre crédito suplementar de R$ 62.726.592,00 em favor do Ministério da Fazenda, para a gestão das soluções informatizadas da Secretaria Especial da Receita Federal do Brasil e do Conselho Administrativo de Recursos Fiscais. Os recursos vêm da anulação de dotação do Ministério da Saúde, na ação de transformação digital no SUS, no Fundo Nacional de Saúde.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2557821",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170409",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2994624"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2994624",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

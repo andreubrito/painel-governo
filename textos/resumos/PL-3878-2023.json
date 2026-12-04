@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3878-2023",
+ "rotulo": "PL 3878/2023",
+ "dica": "Obriga condutores de transporte urbano e taxistas a assistir passageiros em situação de vulnerabilidade ou perigo, levando-os a atendimento médico-hospitalar ou a local seguro e acionando a autoridade pública.",
+ "ficha": "Muda a lei de mobilidade urbana e a lei dos taxistas. O condutor deve assistir o usuário em vulnerabilidade, desamparo, risco pessoal ou perigo iminente, encaminhando-o a atendimento médico-hospitalar ou a local seguro e acionando a autoridade pública. A lei de mobilidade passa a prever campanhas educativas e de conscientização para motoristas e usuários sobre o respeito à integridade física dos passageiros e a obrigação de pedir socorro.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2377595",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309682"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309682",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-41-2025",
+ "rotulo": "PL 41/2025",
+ "dica": "Autoriza criar a Carteira Nacional de Docente no Brasil (CNDB), documento de identificação dos professores da educação pública e privada, com fé pública e validade em todo o território nacional.",
+ "ficha": "Autoriza criar a Carteira Nacional de Docente no Brasil (CNDB), documento de identificação dos professores da educação pública e privada, com fé pública e validade em todo o território nacional. A carteira terá, no mínimo, nome, filiação, local e data de nascimento, instituição de ensino, CPF, fotografia 3x4 cm e QR Code. Regulamento define expedição, validade e modelo. Estados, Distrito Federal e Municípios fornecem dados à União, conforme ato do Ministro de Estado da Educação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2503832",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167031",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897991"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897991",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

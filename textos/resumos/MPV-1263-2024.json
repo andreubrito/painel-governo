@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1263-2024",
+ "rotulo": "MPV 1263/2024",
+ "dica": "Institui auxílio extraordinário de parcela única de R$ 2.824,00 a pescadores e pescadoras artesanais do Seguro-Defeso cadastrados em municípios da Região Norte em situação de emergência por seca ou estiagem.",
+ "ficha": "Institui o Auxílio Extraordinário, pago em parcela única de R$ 2.824,00 a quem recebeu o Seguro-Defeso do período vigente ou imediatamente anterior, em municípios da Região Norte com emergência por seca ou estiagem reconhecida pelo Poder Executivo federal. O pagamento é feito pela Caixa Econômica Federal, em conta poupança social digital aberta em nome do beneficiário, sem descontos para quitar dívidas. É devido mesmo a quem tenha outros benefícios e não conta como renda no CadÚnico nem no Benefício de Prestação Continuada.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2461227",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165634",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484364"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484364",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

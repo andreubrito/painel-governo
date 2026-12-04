@@ -1,0 +1,19 @@
+{
+ "chave": "PL-894-2026",
+ "rotulo": "PL 894/2026",
+ "dica": "Cria uma linha de crédito especial do Pronaf para agricultores familiares que produzem cacau, com prioridade e condições diferenciadas para quem tem o Selo Verde Cacau.",
+ "ficha": "Cria a linha Pronaf Cacau, para financiar a produção, o beneficiamento e a comercialização de cacau por agricultores familiares. Tem uma modalidade de custeio, com limite de R$ 80 mil por beneficiário por safra, e outra de investimento, com limite de R$ 400 mil. Quem tem o Selo Verde Cacau tem prioridade, há bônus de adimplência de 15% para quem paga em dia, e fica proibida a exigência de garantia real em custeio abaixo de R$ 30 mil. Atinge cacauicultores familiares, que terão assistência técnica gratuita.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2606279",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091385"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091385",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

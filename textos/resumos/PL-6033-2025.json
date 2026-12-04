@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6033-2025",
+ "rotulo": "PL 6033/2025",
+ "dica": "Muda a lei da Taxa de Fiscalização dos Produtos Controlados para que o valor das taxas e multas seja creditado ao Fundo do Exército, quando arrecadado pelo Exército, ou ao FUNAPOL, quando arrecadado pela Polícia Federal.",
+ "ficha": "Altera a Lei nº 10.834, de 2003: os recursos das taxas e multas vão ao Fundo do Exército, quando arrecadados pelo Exército, ou ao FUNAPOL, quando arrecadados pela Polícia Federal, e só podem ser usados em custeio e investimento na fiscalização de produtos controlados e atividades correlatas. O texto traz tabela de taxas e multas e muda artigos da Lei nº 10.826, de 2003, sobre as competências da Polícia Federal e do Comando do Exército, inclusive quanto a colecionadores, atiradores e caçadores.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2589424",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054774"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054774",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

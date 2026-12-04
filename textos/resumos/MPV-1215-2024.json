@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1215-2024",
+ "rotulo": "MPV 1215/2024",
+ "dica": "Autoriza o Ministério da Saúde a prorrogar até mil setecentos e oitenta e seis contratos por tempo determinado de profissionais de saúde dos hospitais federais e institutos nacionais no Estado do Rio de Janeiro, acima do limite de prazo da Lei nº 8.745.",
+ "ficha": "A prorrogação vale para contratos firmados com base na Lei nº 8.745 por necessidade temporária de excepcional interesse público e vigentes em 1º de maio de 2024. Não depende de a declaração formal de emergência em saúde pública, que motivou os contratos, continuar em vigor. Não pode passar de 31 de dezembro de 2024 e fica condicionada à disponibilidade orçamentária e financeira.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2431107",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163340",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2416908"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2416908",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

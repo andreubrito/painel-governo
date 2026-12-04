@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3799-2023",
+ "rotulo": "PL 3799/2023",
+ "dica": "Fixa limites máximos de alunos por turma na educação básica: 10 crianças na creche e 25 alunos na pré-escola e nas etapas seguintes, até o ensino médio.",
+ "ficha": "Muda o parágrafo único do art. 25 da Lei nº 9.394, de 20 de dezembro de 1996. Cabe ao sistema de ensino, à vista das condições disponíveis e das características regionais e locais, estabelecer parâmetro respeitando os limites de 10 crianças por turma na creche e 25 alunos na pré-escola e nas etapas seguintes, até o ensino médio. Os sistemas de ensino têm 3 anos, a contar da publicação da lei, para cumprir a regra.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2376412",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2307678"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2307678",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

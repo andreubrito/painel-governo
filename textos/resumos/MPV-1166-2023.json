@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1166-2023",
+ "rotulo": "MPV 1166/2023",
+ "dica": "Institui o Programa de Aquisição de Alimentos: o Poder Executivo federal, estadual, distrital e municipal poderá comprar diretamente alimentos de agricultores familiares e outros beneficiários, a preços compatíveis com o mercado local ou regional.",
+ "ficha": "Institui o Programa de Aquisição de Alimentos (PAA), cujos alimentos terão como destino ações de segurança alimentar e nutricional, formação de estoques ou demandas da administração pública. Terão prioridade de acesso agricultores familiares inscritos no CadÚnico e, entre os agricultores familiares, povos indígenas, quilombolas, assentados, negros, mulheres e juventude rural. A União paga os fornecedores e arca com ICMS e com as contribuições do produtor rural ao INSS e ao Senar, e a medida altera ainda as Leis nº 12.512 e nº 14.133.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2352832",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156433",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479827"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479827",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

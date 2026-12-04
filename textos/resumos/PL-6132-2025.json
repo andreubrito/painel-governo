@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6132-2025",
+ "rotulo": "PL 6132/2025",
+ "dica": "Cria a Universidade Federal Indígena (Unind), autarquia vinculada ao Ministério da Educação, com sede em Brasília, para ministrar ensino superior, desenvolver pesquisa e promover extensão. Poderá ter campi nas regiões do Brasil.",
+ "ficha": "Cria a Unind, autarquia vinculada ao Ministério da Educação, com sede e foro em Brasília. Os cargos de Reitor e Vice-Reitor serão ocupados obrigatoriamente por docentes indígenas. A Unind poderá ter processos seletivos próprios, ouvidas as comunidades indígenas, com critérios que assegurem percentual mínimo de seleção de candidatos indígenas. Os cargos de professor e de técnico-administrativo serão criados por lei específica, e a implantação depende de dotação específica no Orçamento Geral da União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2591970",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172691",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058412"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058412",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

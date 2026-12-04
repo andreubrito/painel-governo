@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-40-2023",
+ "rotulo": "PLN 40/2023",
+ "dica": "Abre crédito especial de R$ 15.223.151.367,00 no Orçamento Fiscal da União em favor de vários ministérios, de Encargos Financeiros da União e de Transferências a Estados, Distrito Federal e Municípios, para as programações do Anexo I.",
+ "ficha": "Abre crédito especial de R$ 15.223.151.367,00 no Orçamento Fiscal da União, em favor dos Ministérios da Agricultura e Pecuária, da Educação, da Justiça e Segurança Pública, dos Transportes, da Cultura, da Defesa e de Portos e Aeroportos, de Encargos Financeiros da União e de Transferências a Estados, Distrito Federal e Municípios. Os recursos vêm de excesso de arrecadação de Recursos Livres da União, R$ 15.015.712.351,00, e da anulação de dotações orçamentárias, R$ 207.439.016,00.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395842",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160490",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2355031"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2355031",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

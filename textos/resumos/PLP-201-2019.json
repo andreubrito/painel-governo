@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-201-2019",
+ "rotulo": "PLP 201/2019",
+ "dica": "Muda a Lei de Responsabilidade Fiscal para prever a garantia de mecanismos que viabilizem a participação popular e a realização de audiências públicas durante a elaboração e a discussão de planos, leis de diretrizes orçamentárias e orçamentos.",
+ "ficha": "Dá nova redação ao inciso I do § 1º do art. 48 da Lei Complementar nº 101, de 4 de maio de 2000 (Lei de Responsabilidade Fiscal). O inciso passa a falar em garantia de mecanismos que viabilizem a participação popular e a realização de audiências públicas durante os processos de elaboração e discussão de planos, leis de diretrizes orçamentárias e orçamentos. A lei complementar entra em vigor no exercício financeiro subsequente à sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2495729",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/138472",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2883002"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2883002",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

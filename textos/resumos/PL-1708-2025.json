@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1708-2025",
+ "rotulo": "PL 1708/2025",
+ "dica": "Autoriza o Banco do Nordeste do Brasil a criar subsidiárias integrais ou controladas para atividades do seu objeto social ou correlatas.",
+ "ficha": "Autoriza o Banco do Nordeste do Brasil S.A. a constituir subsidiárias integrais ou controladas, para atividades do seu objeto social ou a ele correlatas. Os negócios para isso podem ocorrer por qualquer forma de aquisição de ações ou participações societárias prevista em lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2497993",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887413"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887413",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

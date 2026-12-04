@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1153-2022",
+ "rotulo": "MPV 1153/2022",
+ "dica": "Adia a exigência do exame toxicológico periódico: o art. 165-B do Código de Trânsito Brasileiro só passa a ser aplicado a partir de 1º de julho de 2025. Muda também a composição do Contran e regras do seguro de cargas.",
+ "ficha": "Posterga a exigência do exame toxicológico periódico para obter e renovar a Carteira Nacional de Habilitação: o art. 165-B do Código de Trânsito Brasileiro só é aplicado a partir de 1º de julho de 2025. No Código, o Contran passa a ser composto pelos ministros responsáveis por áreas de competência e presidido pelo ministro ao qual estiver subordinado o órgão máximo executivo de trânsito da União. Na lei do seguro de cargas, veda que o contratante do transporte atue, na mesma operação, como administrador do serviço.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345484",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155648",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479814"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479814",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

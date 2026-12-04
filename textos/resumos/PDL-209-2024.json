@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-209-2024",
+ "rotulo": "PDL 209/2024",
+ "dica": "Aprova a autorização, por dez anos e sem exclusividade, para a Associação Comunitária de Radiodifusão Itaimbé executar rádio comunitária no Município de Praia Grande, Estado de Santa Catarina.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que autoriza a Associação Comunitária de Radiodifusão Itaimbé a executar serviço de radiodifusão comunitária. A autorização vale por dez anos, sem direito de exclusividade, no Município de Praia Grande, Estado de Santa Catarina.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2430240",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166821",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2414392"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2414392",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

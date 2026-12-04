@@ -1,0 +1,18 @@
+{
+ "chave": "REQ-2779-2025",
+ "rotulo": "REQ 2779/2025",
+ "dica": "Pede que seja dispensado o intervalo entre o primeiro e o segundo turno de votação da Proposta de Emenda à Constituição nº 66, de 2023.",
+ "ficha": "Pede a dispensa do intervalo entre o primeiro e o segundo turno de deliberação da Proposta de Emenda à Constituição nº 66, de 2023.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2536848"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

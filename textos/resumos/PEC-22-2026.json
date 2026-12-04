@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-22-2026",
+ "rotulo": "PEC 22/2026",
+ "dica": "Muda as regras de transição da Constituição para manter o IPI sobre bens nocivos à saúde ou ao meio ambiente até começar a cobrança do Imposto Seletivo, que então substitui o IPI nesses produtos.",
+ "ficha": "Altera o Ato das Disposições Constitucionais Transitórias. Quando as alíquotas do IPI forem zeradas, continuam com IPI os produtos de industrialização incentivada na Zona Franca de Manaus e os bens nocivos à saúde ou ao meio ambiente. Quando as alíquotas do Imposto Seletivo passarem a valer, ele é cobrado e o IPI cessa sobre esses bens nocivos. A exposição de motivos cita produtos do tabaco, bebidas alcoólicas destiladas e veículos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2651102",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3190384"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3190384",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1202-2026",
+ "rotulo": "PL 1202/2026",
+ "dica": "Cria uma política de incentivo à irrigação para agricultores familiares e pequenos e médios produtores rurais, com linhas de crédito para pivô central, poços artesianos e outras estruturas de água.",
+ "ficha": "Cria uma política nacional de incentivo à irrigação para agricultores familiares e pequenos e médios produtores rurais. A União poderá abrir linhas especiais de crédito rural para sistemas de irrigação, poços artesianos, reservatórios, bombeamento e projetos técnicos, com juros reduzidos, prazos maiores e carência. Terão prioridade os agricultores familiares, os pequenos e médios produtores, cooperativas e produtores de regiões afetadas por estiagens. As condições do crédito serão definidas em regulamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2609260",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3098606"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3098606",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

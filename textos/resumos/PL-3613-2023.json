@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3613-2023",
+ "rotulo": "PL 3613/2023",
+ "dica": "Agrava o tratamento penal de crimes praticados nas dependências de instituição de ensino: o local passa a agravar a pena, a qualificar o homicídio, a aumentar a pena da lesão corporal dolosa e a tornar hediondas lesões gravíssimas ou seguidas de morte.",
+ "ficha": "Muda o Código Penal e a Lei dos Crimes Hediondos para endurecer a pena de crimes cometidos nas dependências de instituição de ensino. O homicídio ali cometido tem a pena aumentada de 1/3 até a metade se a vítima é pessoa com deficiência ou com condição de vulnerabilidade, e de 2/3 se o autor é familiar, tem autoridade sobre a vítima ou é professor ou funcionário da instituição. A lesão corporal dolosa ali praticada tem a pena aumentada de 1/3 a 2/3, ou de 2/3 ao dobro nesses mesmos casos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374350",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164281",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/41bceda6-1007-43c6-a0f8-23da44afcb06"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/41bceda6-1007-43c6-a0f8-23da44afcb06",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

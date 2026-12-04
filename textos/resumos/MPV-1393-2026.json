@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1393-2026",
+ "rotulo": "MPV 1393/2026",
+ "dica": "Cria o Desenrola Brasil 3.0, que autoriza a União a comprar carteiras de dívidas atrasadas de pessoas físicas, com deságio, para renegociá-las, e prevê medidas de crédito responsável.",
+ "ficha": "A União poderá comprar carteiras de dívidas de pessoas físicas, de instituições financeiras e de outros credores, como serviços públicos e comércio varejista, em disputa pelo maior deságio. Valem dívidas com valor original inferior a R$ 10.000,00 e deságio mínimo de 90%. O Conselho Monetário Nacional adotará medidas de crédito responsável. A medida também dá novo prazo ao Desenrola Adimplentes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2647154",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175870",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182103"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182103",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

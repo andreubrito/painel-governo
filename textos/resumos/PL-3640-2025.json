@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3640-2025",
+ "rotulo": "PL 3640/2025",
+ "dica": "Estabelece que o mapeamento, a organização e a divulgação de dados sobre os impactos da crise climática na vida de meninas e mulheres considerem marcadores como raça ou etnia, faixa etária, região ou bioma e classe social.",
+ "ficha": "Lista os dados a levantar, como registros de violência, mortalidade materna, participação no mercado de trabalho, moradia e escolaridade, e elementos de avaliação, como mulheres expostas a riscos de catástrofes climáticas e perdas e danos por eventos extremos. Estados e Municípios deverão articular suas políticas públicas em torno dos resultados anuais do levantamento, respeitada a autonomia financeira e orçamentária. Os resultados serão disseminados pelas escolas públicas e privadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2539000",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173281",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2963629"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2963629",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

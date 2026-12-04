@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-10-2024",
+ "rotulo": "MSF 10/2024",
+ "dica": "Submete ao Senado Federal o nome de Samara Furtado Carneiro para o cargo de Ouvidora da Agência Nacional de Vigilância Sanitária (ANVISA), na vaga decorrente do término do mandato de Daniela Hoffmann Lobato Chaves Lopes.",
+ "ficha": "Pede a apreciação do Senado, nos termos do art. 52, inciso III, alínea \"f\", da Constituição, combinado com o art. 23 da Lei nº 13.848, do nome de Samara Furtado Carneiro para Ouvidora da Agência Nacional de Vigilância Sanitária (ANVISA), na vaga decorrente do término do mandato de Daniela Hoffmann Lobato Chaves Lopes.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163851",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/8ccd79ec-e52a-4a25-90bd-0cd65f2323f9"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/8ccd79ec-e52a-4a25-90bd-0cd65f2323f9",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

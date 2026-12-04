@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-934-2025",
+ "rotulo": "PDL 934/2025",
+ "dica": "Aprova o texto do Acordo de Escazú, acordo regional sobre acesso à informação, participação pública e acesso à justiça em assuntos ambientais na América Latina e no Caribe, assinado em Nova York em 27 de setembro de 2018.",
+ "ficha": "Aprova o texto do Acordo de Escazú, assinado em Nova York em 27 de setembro de 2018. O decreto declara que o Brasil, ao ratificar, aplicará todas as disposições conforme a Constituição Federal e a legislação brasileira, observados a soberania nacional, a segurança jurídica e a proteção de informações sensíveis e estratégicas. Diz que a ratificação não limita as competências nacionais nem afasta as normas internas de proteção de dados, inclusive a Lei nº 13.709. Atos que possam levar à denúncia ou à revisão do Acordo dependem de aprovação do Congresso Nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2581961",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171607",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040112"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040112",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

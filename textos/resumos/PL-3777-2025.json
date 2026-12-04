@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3777-2025",
+ "rotulo": "PL 3777/2025",
+ "dica": "Cria a Semana Nacional da Cidadania Digital nas Escolas, na terceira semana de agosto de cada ano, para ensinar estudantes, professores e famílias a usar a tecnologia digital com segurança.",
+ "ficha": "Cria a Semana Nacional da Cidadania Digital nas Escolas, todo ano na terceira semana de agosto. Haverá palestras, oficinas e debates sobre segurança na internet, cyberbullying e bem-estar digital, além de materiais educativos e parcerias com meios de comunicação. Escolas públicas e privadas podem entrar na programação conforme sua realidade local. Atinge estudantes, professores e famílias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2541073",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967909"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967909",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

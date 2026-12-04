@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5893-2025",
+ "rotulo": "PL 5893/2025",
+ "dica": "Cria o Plano Especial de Cargos do Ministério da Educação, com cargos de nível superior, intermediário e auxiliar do quadro de pessoal do ministério, e o Quadro Suplementar do Ministério da Educação para os servidores não enquadrados no novo plano.",
+ "ficha": "Os servidores que entraram por concurso público são enquadrados no novo plano, mantidas denominações, atribuições e requisitos de formação. Os demais formam o Quadro Suplementar e permanecem nos planos a que pertencem. Cargos vagos de nível superior viram Técnico em Assuntos Educacionais, e os de nível auxiliar são extintos quando vagarem. A remuneração tem vencimento básico e Gratificação de Desempenho de Atividades Educacionais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2586418",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049234"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049234",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

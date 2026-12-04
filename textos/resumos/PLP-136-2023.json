@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-136-2023",
+ "rotulo": "PLP 136/2023",
+ "dica": "Fixa em R$ 27.014.900.000,00 a compensação da União aos Estados e ao Distrito Federal pela redução da arrecadação do ICMS decorrente da Lei Complementar nº 194, de 23 de junho de 2022, por dedução de parcelas de contratos de dívida ou transferência direta.",
+ "ficha": "Recebem por transferência direta os Estados e o Distrito Federal sem contrato de dívida administrado pela Secretaria do Tesouro Nacional do Ministério da Fazenda ou com parcelas insuficientes. Quem recebeu mais que o previsto no Anexo, por tutela de urgência no Supremo Tribunal Federal, deve incorporar a diferença ao saldo devedor, refinanciá-la ou firmar convênio com a União para obra. Trata ainda de transferências por redução das receitas do FPM e do FPE e de regras do ICMS.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2372071",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160102",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/45a42c7c-5caf-4b1b-86c7-9f3c4800bfd0"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/45a42c7c-5caf-4b1b-86c7-9f3c4800bfd0",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

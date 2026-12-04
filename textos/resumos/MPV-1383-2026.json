@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1383-2026",
+ "rotulo": "MPV 1383/2026",
+ "dica": "Acrescenta R$ 360.000.000,00 ao orçamento do Ministério da Integração e do Desenvolvimento Regional, como despesa urgente, para a ação Ações de Proteção e Defesa Civil.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 360.000.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional. O dinheiro atende à programação do anexo, que é a ação Ações de Proteção e Defesa Civil. O apelido oficial da medida fala em atendimento à população atingida por eventos climáticos extremos em todo o país.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2643429",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175449",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c47a89ff-a52e-49a5-9bc1-29958aecf026"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c47a89ff-a52e-49a5-9bc1-29958aecf026",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

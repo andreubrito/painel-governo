@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2426-2023",
+ "rotulo": "PL 2426/2023",
+ "dica": "Obriga a autoridade policial a informar ao Ministério Público, em 24 horas, indícios de violência doméstica ou familiar contra criança, adolescente ou pessoa incapaz; o Ministério Público tem 24 horas para levar ao juiz, que tem 24 horas para decidir sobre medidas cautelares.",
+ "ficha": "Muda o Código de Processo Penal e o Estatuto da Criança e do Adolescente. A autoridade policial deve informar ao Ministério Público, em 24 horas, indícios de violência doméstica ou familiar contra criança, adolescente ou pessoa incapaz; este leva ao juiz em 24 horas, e o juiz tem 24 horas para decidir sobre medidas cautelares. No Estatuto, o encaminhamento do inciso IV pelo Conselho Tutelar deve ocorrer em até 24 horas, havendo indícios de violência doméstica e familiar. A inobservância dos prazos acarreta sanções administrativas e penais previstas em regulamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2361020",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269918"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269918",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

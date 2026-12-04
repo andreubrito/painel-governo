@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-18-2025",
+ "rotulo": "PLN 18/2025",
+ "dica": "Acrescenta R$ 3.036.965,00 ao Orçamento de Investimento da União, em favor da Companhia Docas do Ceará, para estudos e projetos de infraestrutura portuária e manutenção de bens móveis, com dotações parcialmente anuladas.",
+ "ficha": "Abre crédito suplementar de R$ 3.036.965,00 ao Orçamento de Investimento da União em favor da Companhia Docas do Ceará. Destina R$ 2.639.963 a estudos e projetos para infraestrutura portuária e R$ 397.002 à manutenção e adequação de bens móveis, veículos, máquinas e equipamentos. Os recursos vêm da anulação parcial de dotações, entre elas a de manutenção de bens imóveis, de R$ 135.525.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2563249",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170566",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004763"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004763",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

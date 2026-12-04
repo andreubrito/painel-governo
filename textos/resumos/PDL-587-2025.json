@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-587-2025",
+ "rotulo": "PDL 587/2025",
+ "dica": "Aprova a portaria do Ministério das Comunicações que renova, a partir de 15 de março de 2015, a concessão da Rádio Voz de Itabaiana Ltda. para explorar rádio por dez anos, sem exclusividade, no Município de Itabaiana, Estado de Sergipe.",
+ "ficha": "Aprova o ato constante da Portaria do Ministério das Comunicações nº 13.222, de 17 de maio de 2024. A portaria renova, a partir de 15 de março de 2015, a concessão da Rádio Voz de Itabaiana Ltda. para explorar, pelo prazo de dez anos e sem direito de exclusividade, serviço de radiodifusão sonora em onda média, posteriormente adaptado para frequência modulada, no Município de Itabaiana, Estado de Sergipe. O decreto legislativo entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2547295",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173406",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2976891"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2976891",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

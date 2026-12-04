@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-14-2024",
+ "rotulo": "PLN 14/2024",
+ "dica": "Abre crédito especial de R$ 67.352.000,00 no Orçamento de Investimento da União para a Petrobras Netherlands B.V., na ação de exploração marítima e terrestre de petróleo e gás natural no exterior, paga com geração própria da empresa.",
+ "ficha": "Abre crédito especial de R$ 67.352.000,00 no Orçamento de Investimento da União, em favor da empresa Petrobras Netherlands B.V., incluindo programações na lei orçamentária vigente. O valor vai para a ação Exploração Marítima e Terrestre de Petróleo e Gás Natural, no Exterior, do programa Petróleo, Gás, Derivados e Biocombustíveis. A receita que o cobre é a geração própria da empresa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2438529",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163975",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433309"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433309",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

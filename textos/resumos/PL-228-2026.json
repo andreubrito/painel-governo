@@ -1,0 +1,19 @@
+{
+ "chave": "PL-228-2026",
+ "rotulo": "PL 228/2026",
+ "dica": "Acrescenta artigo ao Código de Defesa do Consumidor para obrigar instituições financeiras ou de pagamento que intermediam pagamentos no comércio eletrônico a adotar mecanismos que permitam ao consumidor verificar antes a autenticidade da transação.",
+ "ficha": "Acrescenta o art. 35-A à Lei nº 8.078, de 11 de setembro de 1990. As instituições financeiras ou de pagamento que intermediam pagamentos no comércio eletrônico devem adotar mecanismos de validação que mostrem ao consumidor, antes da confirmação do pagamento, dados do fornecedor: nome fantasia e razão social ou nome completo, CNPJ ou CPF, telefone, endereço físico e endereço eletrônico, se houver. Devem também manter, por no mínimo cinco anos, registros que permitam rastrear a transação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600648",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078173"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078173",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

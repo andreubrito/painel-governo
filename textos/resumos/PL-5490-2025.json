@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5490-2025",
+ "rotulo": "PL 5490/2025",
+ "dica": "Cria no quadro de pessoal do Conselho Nacional de Justiça 50 cargos efetivos de analista judiciário, 70 de técnico judiciário, 20 cargos em comissão CJ-3 e 100 funções comissionadas FC-6.",
+ "ficha": "A criação e o provimento serão implementados gradativamente na forma do anexo e condicionados à autorização expressa, em anexo próprio, da lei orçamentária anual de cada ano, nos termos da lei de diretrizes orçamentárias. As despesas correrão à conta das dotações do CNJ no Orçamento Geral da União, observados o art. 169 da Constituição Federal e a Lei Complementar nº 101.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2578879",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172969",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3034087"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3034087",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

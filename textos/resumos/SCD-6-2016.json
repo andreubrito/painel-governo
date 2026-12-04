@@ -1,0 +1,19 @@
+{
+ "chave": "SCD-6-2016",
+ "rotulo": "SCD 6/2016",
+ "dica": "Institui o Estatuto da Segurança Privada e da Segurança das Instituições Financeiras, com regras para os serviços de segurança privada e para a segurança das instituições financeiras autorizadas a funcionar no País; muda leis e revoga outras.",
+ "ficha": "Institui o Estatuto da Segurança Privada e da Segurança das Instituições Financeiras. A prestação de serviços de segurança privada depende de autorização prévia da Polícia Federal, que controla e fiscaliza a atividade, e é vedada de forma cooperada ou autônoma. O transporte de numerário das instituições financeiras exige veículos especiais blindados com no mínimo quatro vigilantes, e é vedada a locomoção desses veículos entre as vinte e as oito horas, salvo casos previstos em regulamento.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/127734",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d20d1936-e0bd-4afa-a002-4a5de896b841"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d20d1936-e0bd-4afa-a002-4a5de896b841",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

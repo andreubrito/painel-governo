@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-68-2024",
+ "rotulo": "PLP 68/2024",
+ "dica": "Institui o Imposto sobre Bens e Serviços (IBS), de competência compartilhada entre Estados, Municípios e Distrito Federal, a Contribuição Social sobre Bens e Serviços (CBS), de competência da União, e o Imposto Seletivo (IS).",
+ "ficha": "Regulamenta a reforma tributária ao instituir o IBS, a CBS e o Imposto Seletivo. O IBS e a CBS incidem sobre operações onerosas com bens ou com serviços e sobre operações não onerosas expressamente previstas, como o fornecimento de brindes e bonificações e a doação por contribuinte para parte relacionada. Não incidem, por exemplo, sobre a transmissão de participação societária e sobre a transferência de bens entre estabelecimentos do mesmo contribuinte. Devem evitar distorcer as decisões de consumo e de organização da atividade econômica, ressalvadas as exceções previstas na Constituição e na lei complementar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2430143",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164914",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2414157"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2414157",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

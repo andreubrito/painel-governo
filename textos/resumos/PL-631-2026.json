@@ -1,0 +1,19 @@
+{
+ "chave": "PL-631-2026",
+ "rotulo": "PL 631/2026",
+ "dica": "Cria regras para os planos de saúde de animais de estimação: exige autorização de um órgão federal, plano de referência, contratos claros e proíbe negar urgência e emergência.",
+ "ficha": "Operadoras de planos veterinários dependem de autorização prévia para funcionar. Devem oferecer um plano de referência com consultas de clínica geral, exames laboratoriais básicos, vacinas e urgência e emergência. O contrato deve listar o que é coberto e excluído, os períodos de carência e os critérios de reajuste anual, baseados em índice oficial de inflação. É proibido negar urgência e emergência na carência e excluir doenças preexistentes declaradas pelo tutor.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2603689",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3085788"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3085788",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1195-2023",
+ "rotulo": "MPV 1195/2023",
+ "dica": "Acrescenta R$ 300 milhões ao orçamento, como despesa urgente, para o Ministério da Previdência Social pagar, pelo Instituto Nacional do Seguro Social, auxílio extraordinário a pescadores e pescadoras profissionais artesanais do Seguro Defeso cadastrados em municípios da Região Norte.",
+ "ficha": "Acrescenta R$ 300 milhões ao orçamento, como despesa urgente, em favor do Ministério da Previdência Social. O valor vai para auxílio extraordinário a pescadores e pescadoras profissionais artesanais beneficiários do Seguro-Desemprego do Pescador Artesanal (Seguro Defeso) cadastrados em municípios da Região Norte, atingidos pela seca.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2403747",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161055",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479856"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479856",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

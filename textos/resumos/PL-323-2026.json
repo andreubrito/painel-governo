@@ -1,0 +1,19 @@
+{
+ "chave": "PL-323-2026",
+ "rotulo": "PL 323/2026",
+ "dica": "Cria um fundo nacional para financiar educação digital e inteligência artificial, com foco em soberania digital, redução de desigualdades regionais e cooperativas de tecnologia.",
+ "ficha": "Cria o fundo FinEducaDigital para massificar a educação digital, tecnológica e midiática. Entre os objetivos estão incentivar a soberania digital e a autonomia tecnológica, ampliar o acesso à conectividade e à educação digital, reduzir desigualdades regionais, atender a população rural, dos sertões e das favelas e subsidiar cooperativas de tecnologia da informação e comunicação em todos os municípios. Prioriza soluções baseadas na economia solidária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2601059",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078931"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078931",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

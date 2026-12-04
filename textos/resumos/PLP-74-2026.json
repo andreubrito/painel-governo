@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-74-2026",
+ "rotulo": "PLP 74/2026",
+ "dica": "Ressalva, em 2026, regras fiscais da Lei nº 15.321 e da Lei Complementar nº 101 para proposições com renúncia de receita já considerada na Lei Orçamentária de 2026 ou compensada, e para as que criem certas despesas obrigatórias, entre elas as de licença-paternidade.",
+ "ficha": "Ressalva do art. 29, inciso I, da Lei nº 15.321 as proposições com renúncias de receita consideradas na estimativa da Lei Orçamentária Anual de 2026 ou com medida de compensação. Ressalva do art. 14-A da Lei Complementar nº 101 as que concedam benefício tributário em 2026, atendam a esses critérios e se enquadrem nos regimes de áreas de livre comércio e bens de capital da Lei Complementar nº 214. Ressalva do art. 29, inciso II, da Lei nº 15.321 as que criem despesas obrigatórias de ressarcimento de tributos por desoneração contratualmente assumida pela República Federativa do Brasil ou disponham sobre licença-paternidade e salário-paternidade, atendido o art. 195, § 5º, da Constituição.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2611313",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175732",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102864"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102864",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

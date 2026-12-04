@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2253-2022",
+ "rotulo": "PL 2253/2022",
+ "dica": "Muda a Lei de Execução Penal: dispõe sobre a monitoração eletrônica do preso, exige exame criminológico e boa conduta carcerária para a progressão de regime e extingue o benefício da saída temporária.",
+ "ficha": "Altera a Lei nº 7.210, de 11 de julho de 1984. O preso só tem direito à progressão de regime se tiver boa conduta carcerária, comprovada pelo diretor do estabelecimento, e pelos resultados do exame criminológico. Para o regime aberto, o juiz pode estabelecer, entre as condições especiais, a fiscalização por monitoramento eletrônico. O benefício da saída temporária é extinto.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/493361",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154451",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/adb483c5-35f0-42dc-b4eb-de9a1f91a436"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/adb483c5-35f0-42dc-b4eb-de9a1f91a436",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

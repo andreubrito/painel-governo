@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4782-2025",
+ "rotulo": "PL 4782/2025",
+ "dica": "Cria o Registro Nacional Habitacional, que obriga todos os residentes no país a informar pelo gov.br onde moram, usando geolocalização, num sistema ligado ao Ministério do Desenvolvimento Social.",
+ "ficha": "Cria o Sistema Nacional de Registro e a Autoridade Nacional de Registro Habitacional, para registrar a residência de todas as pessoas no Brasil. O registro reúne dados pessoais, endereços atuais e anteriores e datas de mudança. O residente captura a localização pela plataforma gov.br e apresenta documentos, como contrato de aluguel ou matrícula do imóvel. Dados só podem ser repassados a terceiros por lei ou ordem judicial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2564794",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008142"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008142",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

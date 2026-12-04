@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1740-2026",
+ "rotulo": "PL 1740/2026",
+ "dica": "Cria uma campanha nacional de conscientização sobre a inclusão de pessoas com deficiência nas escolas de educação básica, públicas e privadas.",
+ "ficha": "Institui campanha para combater preconceito, discriminação e capacitismo contra pessoas com deficiência nas escolas de educação básica e para divulgar seus direitos. Pode incluir palestras, oficinas e materiais em formatos acessíveis, além de orientação a professores, gestores e famílias. A União pode dar apoio técnico a Estados, Distrito Federal e Municípios. A campanha pode entrar no calendário escolar e deve seguir normas de acessibilidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2615043",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111406"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111406",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

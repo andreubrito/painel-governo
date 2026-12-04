@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-18-2026",
+ "rotulo": "PLN 18/2026",
+ "dica": "Altera o art. 4º da Lei nº 15.346, de 14 de janeiro de 2026, que estima a receita e fixa a despesa da União para 2026, para ajustar as autorizações de suplementação e remanejamento.",
+ "ficha": "Muda o art. 4º da Lei nº 15.346, de 14 de janeiro de 2026: no inciso III do § 1º, as alíneas e a h tratam de despesas equiparadas por decisão judicial às da alínea d, executadas no exterior pelo Ministério das Relações Exteriores, de projetos estratégicos em defesa nacional no Ministério da Defesa e das subfunções 125, 541, 542 e 543 no Ministério do Meio Ambiente e Mudança do Clima. Muda também o inciso II do § 2º, sobre anulação de dotações, e acrescenta ao § 3º o inciso VII, sobre as ações 0A81 (PRONAF) e 0A84 (PROEX).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2634107",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174743",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3149930"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3149930",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

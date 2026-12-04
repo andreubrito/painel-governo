@@ -1,0 +1,18 @@
+{
+ "chave": "RQS-988-2023",
+ "rotulo": "RQS 988/2023",
+ "dica": "Pede calendário especial para a Proposta de Emenda à Constituição nº 45, de 2019.",
+ "ficha": "Pede calendário especial para a Proposta de Emenda à Constituição nº 45, de 2019.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160887"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

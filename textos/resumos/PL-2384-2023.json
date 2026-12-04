@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2384-2023",
+ "rotulo": "PL 2384/2023",
+ "dica": "Disciplina a proclamação de resultados de empate no Carf. Quando o voto de qualidade favorece a Fazenda Pública, exclui as multas e permite pagar em até 12 parcelas, sem juros de mora até o acordo, se o contribuinte se manifestar em 90 dias.",
+ "ficha": "Disciplina a proclamação do resultado de julgamentos com empate no Carf. Quando o empate é resolvido a favor da Fazenda Pública pelo voto de qualidade, exclui as multas e cancela a representação fiscal para fins penais. Se o contribuinte se manifestar para pagar em 90 dias, os juros de mora são excluídos até a data do acordo e o pagamento pode ser feito em até 12 parcelas mensais. Contribuintes com capacidade de pagamento ficam dispensados de garantia para discutir esses créditos judicialmente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2360503",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158907",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/27719d14-2687-47d7-9dc1-47d588795b9c"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/27719d14-2687-47d7-9dc1-47d588795b9c",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

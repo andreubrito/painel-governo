@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1213-2024",
+ "rotulo": "MPV 1213/2024",
+ "dica": "Cria o Programa Acredita no Primeiro Passo, para famílias inscritas no CadÚnico, com garantia do Fundo Garantidor de Operações a microcrédito, e institui o Eco Invest Brasil, o Procred 360 e o Desenrola Pequenos Negócios.",
+ "ficha": "Cria o Programa Acredita no Primeiro Passo, no Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, com foco em territórios de alta vulnerabilidade e prioridade a mulheres, jovens, negros e populações tradicionais e ribeirinhas inscritos no CadÚnico. Autoriza a União a aumentar sua participação no FGO em até R$ 1.000.000.000,00 para garantir operações de crédito do programa; o FGO só garante se ao menos cinquenta por cento das operações forem de mulheres. Institui ainda o Eco Invest Brasil, o Procred 360 e o Desenrola Pequenos Negócios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2428579",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163173",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/74e6d76e-b699-4ae1-b14a-0487c9ddd418"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/74e6d76e-b699-4ae1-b14a-0487c9ddd418",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

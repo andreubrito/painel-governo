@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2234-2024",
+ "rotulo": "PL 2234/2024",
+ "dica": "Muda o art. 54 do Estatuto da Criança e do Adolescente (ECA) para prever educação básica obrigatória e gratuita dos quatro aos dezessete anos de idade, inclusive oferta gratuita a quem não teve acesso na idade própria, e revoga o inciso II.",
+ "ficha": "Muda o art. 54 do ECA e revoga o inciso II. O inciso I passa a prever educação básica obrigatória e gratuita dos quatro aos dezessete anos de idade. O inciso VII prevê atendimento ao educando em todas as etapas da educação básica, por programas suplementares de material didático-escolar, transporte, alimentação e assistência à saúde. O § 3º diz que o poder público deve recensear esses educandos, fazer-lhes a chamada e zelar, junto aos pais ou responsável, pela frequência à escola.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2438787",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172593",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433747"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433747",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3025-2023",
+ "rotulo": "PL 3025/2023",
+ "dica": "Cria regras de controle da origem, compra, venda e transporte de ouro: a primeira venda do ouro de garimpo é só para instituições financeiras autorizadas, com nota fiscal eletrônica e guia de transporte.",
+ "ficha": "Define que, no regime de permissão de lavra garimpeira, o ouro é ativo financeiro ou instrumento cambial até a primeira venda, feita só a instituição do Sistema Financeiro Nacional autorizada pelo Banco Central do Brasil. Torna obrigatória a nota fiscal eletrônica nas operações com ouro e exige guia de transporte e custódia, emitida pelo vendedor a cada transação. O ouro transportado sem a guia, em desacordo com ela ou para fora da região produtora antes da primeira compra pode ser apreendido. Altera também a Lei nº 7.766.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2368697",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173840",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2286678"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2286678",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

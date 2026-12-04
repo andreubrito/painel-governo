@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6133-2025",
+ "rotulo": "PL 6133/2025",
+ "dica": "Cria a Universidade Federal do Esporte (UFEsporte), autarquia vinculada ao Ministério da Educação, com sede em Brasília, para promover ensino, pesquisa, extensão e inovação no campo da Ciência do Esporte.",
+ "ficha": "Cria a UFEsporte, autarquia vinculada ao Ministério da Educação, com sede e foro em Brasília, podendo instalar campi progressivamente em outras unidades federativas. Entre suas finalidades estão formar pessoas para a gestão de políticas públicas de esporte e promover a equidade de gênero e a equidade étnico-racial no esporte. Entre seus recursos estão os da arrecadação das apostas de quota fixa provenientes do Ministério do Esporte. Os cargos de professor e de técnico-administrativo serão criados por lei específica, e a implantação depende de dotação específica no Orçamento Geral da União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2591974",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172697",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058416"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058416",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

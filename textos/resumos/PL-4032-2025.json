@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4032-2025",
+ "rotulo": "PL 4032/2025",
+ "dica": "Obriga as ligações de telemarketing a usar um prefixo próprio de três dígitos e proíbe ligar sem consentimento prévio, fora de certos horários ou para números bloqueados.",
+ "ficha": "Obriga que as ligações de telemarketing ativo usem numeração própria, com prefixo de três dígitos definido pela Anatel, visível no visor do consumidor e sem uso compartilhado entre empresas. Proíbe ligar sem consentimento prévio do consumidor, fora dos horários de 9h às 19h em dias úteis e de 10h às 16h aos sábados, em domingos e feriados nacionais, ou para números em cadastros de bloqueio. O consentimento deve ser guardado por no mínimo 5 anos. Prevê sanções às empresas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2547158",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2976716"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2976716",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

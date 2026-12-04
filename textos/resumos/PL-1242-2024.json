@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1242-2024",
+ "rotulo": "PL 1242/2024",
+ "dica": "Permite que as secretarias de segurança pública dos Estados e do Distrito Federal ofereçam aplicativo para informar violência doméstica contra a mulher, com acessibilidade para mulheres com deficiência.",
+ "ficha": "Autoriza as Secretarias de Segurança Pública dos Estados e do Distrito Federal a oferecer aplicativo para informar rapidamente casos de violência doméstica e familiar contra a mulher. O aplicativo registra dados sobre o agressor, o tipo de violência e a localização da vítima, e traz recursos para mulheres com deficiência, como texto, voz e Libras. As informações vão automaticamente aos órgãos competentes. O custo pode sair do Fundo Nacional de Segurança Pública.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2426719",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406911"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406911",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

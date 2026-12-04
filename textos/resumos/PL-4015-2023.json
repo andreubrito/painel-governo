@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4015-2023",
+ "rotulo": "PL 4015/2023",
+ "dica": "Reconhece como atividade de risco permanente as atribuições do Poder Judiciário e do Ministério Público, prevê programa de proteção a seus membros e agrava as penas de homicídio e de lesão corporal dolosa contra eles, no exercício da função ou em decorrência dela.",
+ "ficha": "Homicídio contra membro da magistratura ou do Ministério Público, ou contra cônjuge, companheiro ou parente até o terceiro grau, em razão dessa condição, passa a ser qualificado; na lesão corporal dolosa, a pena aumenta de um a dois terços. A proteção pessoal pode incluir escolta, colete balístico, veículo blindado, remoção provisória e trabalho remoto. A multa por infração à Lei Geral de Proteção de Dados contra dados pessoais desses membros é aplicada em dobro. Regras penais semelhantes valem para agentes descritos nos arts. 142 e 144 da Constituição, do sistema prisional e da Força Nacional de Segurança Pública.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/1197773",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159291",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/aa6a3515-3bc1-485a-be68-2cac8d1eb3cd"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/aa6a3515-3bc1-485a-be68-2cac8d1eb3cd",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

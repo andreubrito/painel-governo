@@ -1,0 +1,19 @@
+{
+ "chave": "PL-806-2026",
+ "rotulo": "PL 806/2026",
+ "dica": "Muda a lei do seguro-defeso: o benefício dura todo o período de paralisação da pesca, cria um cadastro nacional de pescadores artesanais e marisqueiras e proíbe programas sociais a quem fraudar.",
+ "ficha": "Altera a lei do seguro-desemprego do pescador artesanal para que o benefício seja pago durante todo o período de paralisação obrigatória da pesca. Cria o Cadastro Nacional de Pescadores Artesanais e Marisqueiras, obrigatório para conceder e acompanhar os benefícios. Quem obtiver ou tentar obter o benefício por fraude ou má-fé fica impedido de participar de programas sociais federais, estaduais e municipais, sem prejuízo de sanções penais e cíveis. A aplicação depende de ato que fixe a paralisação, do cadastro atualizado e de regulamentação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2605323",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089571"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089571",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

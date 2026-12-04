@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-32-2024",
+ "rotulo": "PLN 32/2024",
+ "dica": "Abre crédito suplementar de R$ 13.261.923,00 para reforçar dotações das Justiças Federal e Eleitoral, entre elas a conservação de ativos de infraestrutura e a construção do edifício-sede II da Seção Judiciária em Salvador (BA). Os recursos vêm da anulação de outras dotações.",
+ "ficha": "Abre crédito suplementar de R$ 13.261.923,00 no Orçamento Fiscal da União. Recebem reforço a Justiça Federal de Primeiro Grau (R$ 7.498.000, incluindo R$ 2.500.000 para o edifício-sede II em Salvador), o Tribunal Regional Federal da 4ª Região (R$ 2.260.000) e o da 6ª Região (R$ 1.000.922), e o Tribunal Regional Eleitoral de Mato Grosso (R$ 326.099) e o do Rio de Janeiro (R$ 2.176.902). Os recursos vêm da anulação de outras dotações das mesmas áreas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2462169",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165720",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484466"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484466",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-44-2025",
+ "rotulo": "MSF 44/2025",
+ "dica": "Submete ao Senado a indicação de Gentil Nogueira de Sá Júnior para o cargo de Diretor da Agência Nacional de Energia Elétrica (ANEEL), na vaga decorrente do término do mandato de Ricardo Lavorato Tili.",
+ "ficha": "Submete à apreciação do Senado o nome de Gentil Nogueira de Sá Júnior para o cargo de Diretor da Agência Nacional de Energia Elétrica (ANEEL), na vaga decorrente do término do mandato de Ricardo Lavorato Tili. A indicação se apoia no art. 52, inciso III, alínea f, da Constituição, combinado com o parágrafo único do art. 5º da Lei nº 9.427, de 26 de dezembro de 1996.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169668",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/cf8230f1-3f4a-4118-9071-198f195844a7"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/cf8230f1-3f4a-4118-9071-198f195844a7",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

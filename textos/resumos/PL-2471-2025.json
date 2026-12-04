@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2471-2025",
+ "rotulo": "PL 2471/2025",
+ "dica": "Torna crime de trânsito organizar, convocar ou participar de encontro de veículos em via pública que promova manobras perigosas, bloqueio de vias ou condução temerária e crie risco para as pessoas.",
+ "ficha": "Estende as penas de um crime já previsto no Código de Trânsito Brasileiro a quem organiza, convoca ou participa de evento ou aglomeração de veículos em via pública, com ou sem autorização, que de forma coletiva ou reiterada promova manobras perigosas, bloqueio de vias, perturbação da ordem pública ou condução temerária. Define perturbação da ordem pública, o que inclui acelerações repetidas e bruscas que causem ruído excessivo. A justificação cita o chamado \"rolezinho\" ou \"rolê motorizado\".",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2515460",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916244"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916244",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5789-2023",
+ "rotulo": "PL 5789/2023",
+ "dica": "Institui o plano regional de desenvolvimento do Nordeste para o período de 2024 a 2027, que orienta a ação do governo na área da Sudene. Busca reduzir desigualdades e gerar emprego e renda.",
+ "ficha": "Entre os objetivos do plano estão reduzir a mortalidade materno-infantil e o analfabetismo, melhorar a habitação, universalizar o saneamento básico e o acesso à educação, e reforçar a infraestrutura hídrica e logística. Anexos trazem eixos, programas, metas e projetos, que não limitam a execução das despesas no orçamento. Abrange a área de atuação da Sudene.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2408364",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2367243"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2367243",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

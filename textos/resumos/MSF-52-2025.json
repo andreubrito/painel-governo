@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-52-2025",
+ "rotulo": "MSF 52/2025",
+ "dica": "Submete ao Senado a indicação de Lenise Barcellos de Mello Secchin para o cargo de Diretora da Agência Nacional de Saúde Suplementar (ANS), na vaga decorrente do término do mandato de Alexandre Fioranelli.",
+ "ficha": "Submete à apreciação do Senado o nome de Lenise Barcellos de Mello Secchin para o cargo de Diretora da Agência Nacional de Saúde Suplementar (ANS), na vaga decorrente do término do mandato de Alexandre Fioranelli. A indicação se apoia no art. 52, inciso III, alínea f, da Constituição, combinado com o art. 6º da Lei nº 9.961, de 28 de janeiro de 2000.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169847",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/60b00fbd-dc38-4c60-9e95-bb506038cd5c"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/60b00fbd-dc38-4c60-9e95-bb506038cd5c",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

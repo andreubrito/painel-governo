@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-337-2017",
+ "rotulo": "PLP 337/2017",
+ "dica": "Altera a Lei Orgânica da Advocacia-Geral da União para inserir a Procuradoria-Geral Federal e a Procuradoria-Geral do Banco Central como órgãos de direção superior e prever o Vice Advogado-Geral da União.",
+ "ficha": "Altera a Lei Complementar nº 73, de 10 de fevereiro de 1993, a Lei Orgânica da Advocacia-Geral da União. Insere a Procuradoria-Geral Federal e a Procuradoria-Geral do Banco Central como órgãos de direção superior. Prevê o Vice Advogado-Geral da União, nomeado pelo Presidente da República, que substitui o Advogado-Geral da União nas ausências e nos impedimentos. Revoga dispositivos das Leis nº 9.028, de 1995 e 10.480, de 2002.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2122125",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1520485"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1520485",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

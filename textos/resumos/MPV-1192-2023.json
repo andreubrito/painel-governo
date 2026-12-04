@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1192-2023",
+ "rotulo": "MPV 1192/2023",
+ "dica": "Cria o Auxílio Extraordinário: parcela única de R$ 2.640,00 para pescadores artesanais que recebem o Seguro Defeso e estão cadastrados em municípios da Região Norte em situação de emergência por seca ou estiagem reconhecida pelo Poder Executivo federal.",
+ "ficha": "Cria o Auxílio Extraordinário, de R$ 2.640,00 em parcela única, para pescadores e pescadoras profissionais artesanais beneficiários do Seguro Defeso nos municípios listados no anexo, na Região Norte. O INSS emite a lista e paga; a Dataprev processa. O auxílio é devido mesmo a quem tem outros benefícios e não conta como renda para o Cadastro Único nem para o Benefício de Prestação Continuada. As despesas saem das dotações do Ministério da Previdência Social.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2401138",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160787",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479853"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479853",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

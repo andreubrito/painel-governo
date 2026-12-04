@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4880-2025",
+ "rotulo": "PL 4880/2025",
+ "dica": "Muda a Lei nº 15.211, de 17 de setembro de 2025, para obrigar fornecedores de tecnologia da informação com upload, compartilhamento ou transmissão de conteúdo audiovisual a ter sistemas automatizados de detecção de material de abuso sexual infantil.",
+ "ficha": "Obriga fornecedores de produtos ou serviços de tecnologia da informação com upload, compartilhamento ou transmissão de conteúdo audiovisual a implementar sistemas automatizados de detecção que incluam, no mínimo, comparação por hash criptográfico, detecção de nudez com estimativa de idade, análise contextual e aprendizado de máquina. Os sistemas devem ser auditáveis por terceiros credenciados, com prazo de 90, 180 ou 360 dias, conforme o número de usuários cadastrados. Amplia os itens dos relatórios, como o tempo médio entre detecção e remoção, e determina painel público online da autoridade administrativa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2566319",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010839"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010839",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

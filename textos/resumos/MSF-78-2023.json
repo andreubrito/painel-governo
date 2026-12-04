@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-78-2023",
+ "rotulo": "MSF 78/2023",
+ "dica": "Submete ao Senado o nome de Rodrigo Alves Teixeira para o cargo de Diretor do Banco Central do Brasil, na vaga do fim do mandato de Maurício Costa de Moura em 31 de dezembro de 2023.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Rodrigo Alves Teixeira para exercer o cargo de Diretor do Banco Central do Brasil. A vaga decorre do término do mandato de Maurício Costa de Moura em 31 de dezembro de 2023. A indicação se apoia no art. 52, inciso III, alínea \"d\", da Constituição e no art. 4º, caput, da Lei Complementar nº 179, de 24 de fevereiro de 2021.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161127",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f91f0a47-16c8-4c45-bc2e-a4f9766a6f74"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f91f0a47-16c8-4c45-bc2e-a4f9766a6f74",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

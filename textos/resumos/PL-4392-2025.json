@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4392-2025",
+ "rotulo": "PL 4392/2025",
+ "dica": "Altera o Estatuto do Pantanal: aplica dispositivos de proteção do bioma à Região Hidrográfica do Alto Paraguai quando indispensáveis ao regime hídrico, torna mais restritivos os requisitos para supressão de vegetação e autoriza programa de compensação de reserva legal.",
+ "ficha": "Os requisitos para corte e supressão de vegetação no bioma devem ser mais restritivos que os da legislação geral. Ficam vedados o corte e a supressão quando o proprietário ou posseiro não cumprir a legislação ambiental ou houver infração administrativa transitada em julgado nos últimos 3 anos, ou embargo, por supressão irregular no imóvel. As Áreas de Preservação Permanente seguem as métricas da Lei Federal nº 12.651, de 2012, com formações do Pantanal, como faixa de 100 metros no entorno de baías, lagos e lagoas. No programa de compensação, a área excedente deve equivaler ao dobro da área em déficit de reserva legal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2556071",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991249"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991249",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

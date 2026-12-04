@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1271-2024",
+ "rotulo": "MPV 1271/2024",
+ "dica": "Obriga empresas de comércio eletrônico que fazem remessas internacionais no regime de tributação simplificada a informar a Receita antes da chegada e repassar os tributos do destinatário; zera, até 31 de março de 2025, o Imposto de Importação de medicamentos que pessoa física importa nesse regime.",
+ "ficha": "A empresa de comércio eletrônico que fizer remessas internacionais no regime de tributação simplificada deve prestar as informações da declaração de importação antes da chegada da remessa ao País e repassar os tributos federais e estaduais cobrados do destinatário. Até 31 de março de 2025, a alíquota do Imposto de Importação fica em 0% para medicamentos importados nesse regime por pessoa física, para uso próprio ou individual, de valor até US$ 10.000,00. A Receita Federal pode regulamentar e fixar prazo de adaptação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2464758",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165933",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2633993"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2633993",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

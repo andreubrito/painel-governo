@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2139-2025",
+ "rotulo": "PL 2139/2025",
+ "dica": "Obriga plataformas digitais acessíveis a crianças e adolescentes a emitir alertas de pausa após uso contínuo e a oferecer ferramentas de limite de tempo.",
+ "ficha": "Obriga as plataformas digitais que permitam acesso de crianças e adolescentes a mostrar alertas visuais e sonoros após mais de 60 minutos de uso contínuo e mensagens educativas sobre pausas e bem-estar. Elas devem oferecer, sem custo extra, ferramentas para os usuários e seus responsáveis definirem limites diários de acesso. A regra não interfere no conteúdo. Quem descumprir sofre as sanções do Código de Defesa do Consumidor.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2504727",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2899313"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2899313",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

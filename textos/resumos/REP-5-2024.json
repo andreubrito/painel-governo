@@ -1,0 +1,19 @@
+{
+ "chave": "REP-5-2024",
+ "rotulo": "REP 5/2024",
+ "dica": "Representação do Partido Novo contra o deputado Glauber Braga, com alegação de quebra de decoro parlamentar.",
+ "ficha": "Representação apresentada pelo Partido Novo contra o deputado federal Glauber Braga, do Partido Socialismo e Liberdade, com alegação de quebra de decoro parlamentar. Pede que seja recebida e encaminhada ao Conselho de Ética e Decoro Parlamentar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2428478",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2411276"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2411276",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

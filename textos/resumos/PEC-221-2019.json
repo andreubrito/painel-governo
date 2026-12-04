@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-221-2019",
+ "rotulo": "PEC 221/2019",
+ "dica": "Muda o art. 7º da Constituição para fixar a duração do trabalho normal em no máximo oito horas diárias e 36 semanais, mantida a compensação de horários e a redução da jornada por acordo ou convenção coletiva. Entra em vigor 10 anos após a publicação.",
+ "ficha": "A redação proposta fixa a duração do trabalho normal em no máximo oito horas diárias e 36 semanais, facultadas a compensação de horários e a redução da jornada, mediante acordo ou convenção coletiva de trabalho. A mudança só entra em vigor 10 anos após a data de publicação. Seu apelido oficial é “Fim da escala 6x1”.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2233802",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174386",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1845483"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1845483",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

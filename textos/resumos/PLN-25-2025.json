@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-25-2025",
+ "rotulo": "PLN 25/2025",
+ "dica": "Acrescenta R$ 13,5 milhões ao orçamento do Superior Tribunal de Justiça, em crédito suplementar, para a assistência médica e odontológica a servidores civis, empregados, militares e seus dependentes, com dinheiro da ação Construção do Bloco G da Sede.",
+ "ficha": "Abre crédito suplementar de R$ 13,5 milhões em favor do Superior Tribunal de Justiça, para a ação Assistência Médica e Odontológica aos Servidores Civis, Empregados, Militares e seus Dependentes. Os recursos vêm da anulação de dotação da ação Construção do Bloco G da Sede do STJ.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2571327",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170919",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021160"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021160",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

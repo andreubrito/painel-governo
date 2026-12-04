@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2250-2023",
+ "rotulo": "PL 2250/2023",
+ "dica": "Permite oferecer como garantia de empréstimos o direito de resgate de planos de previdência complementar aberta, seguros de pessoas, Fapi e títulos de capitalização. Só vale para crédito de instituições financeiras.",
+ "ficha": "Permite que participantes de previdência complementar aberta, segurados de seguros de pessoas, cotistas de Fundo de Aposentadoria Programada Individual (FAPI) e titulares de títulos de capitalização deem o direito de resgate como garantia de operações de crédito de instituições financeiras. O valor dado em garantia não pode ser resgatado antes da quitação ou da troca da garantia, nem portado sem anuência de quem concedeu o crédito. Revoga os arts. 84 a 87 da Lei nº 11.196, de 21 de novembro de 2005.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2358922",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158138",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265680"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265680",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-19-2025",
+ "rotulo": "PLN 19/2025",
+ "dica": "Altera o Plano Plurianual da União para 2024 a 2027, mudando indicadores, metas e objetivos, e permite ajustar por ato gerencial a ligação entre objetivo estratégico e programa.",
+ "ficha": "Muda a lei que institui o Plano Plurianual da União para o período de 2024 a 2027. Altera tabelas da dimensão estratégica, como indicadores-chave nacionais e metas, os objetivos específicos e seus atributos e outro anexo da lei. Também permite mudar por ato gerencial, no SIOP, a ligação entre objetivo estratégico e programa finalístico, informando a Comissão Mista de Planos, Orçamentos Públicos e Fiscalização.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2571318",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170912",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021149"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021149",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

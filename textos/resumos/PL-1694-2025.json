@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1694-2025",
+ "rotulo": "PL 1694/2025",
+ "dica": "Aumenta para 105 os Desembargadores do Tribunal Regional do Trabalho da 2ª Região, em São Paulo, transformando 27 cargos vagos de Juiz do Trabalho Substituto em 11 cargos de Desembargador do Trabalho.",
+ "ficha": "Aumenta para 105 os Desembargadores do Trabalho do Tribunal Regional do Trabalho da 2ª Região, com sede em São Paulo, e transforma 27 cargos vagos de Juiz do Trabalho Substituto em 11 de Desembargador. As sobras orçamentárias da transformação criam os cargos em comissão e as funções comissionadas do Anexo Único da lei. As despesas correm à conta do orçamento do Tribunal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2497816",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169092",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2886932"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2886932",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

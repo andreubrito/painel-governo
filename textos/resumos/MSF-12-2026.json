@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-12-2026",
+ "rotulo": "MSF 12/2026",
+ "dica": "Submete ao Senado o nome de Tarcijany Linhares Aguiar Machado para exercer o cargo de Defensora Pública-Geral Federal na Defensoria Pública da União, na vaga decorrente do término do mandato de Leonardo Cardoso de Magalhães.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Tarcijany Linhares Aguiar Machado, Defensora Pública Federal, para exercer o cargo de Defensora Pública-Geral Federal na Defensoria Pública da União. A vaga decorre do término do mandato de Leonardo Cardoso de Magalhães. A indicação cita o art. 52, inciso III, alínea \"f\", da Constituição Federal, combinado com o art. 6º da Lei Complementar nº 80, de 12 de janeiro de 1994.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173586",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/30eae81b-6427-4ff9-b874-2496725f3bd0"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/30eae81b-6427-4ff9-b874-2496725f3bd0",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-28-2025",
+ "rotulo": "PLN 28/2025",
+ "dica": "Abre crédito especial de R$ 600 mil ao Orçamento de Investimento da União, em favor da Telebras, para a ação Benfeitorias em Bens da União por Empresas Estatais, com recursos de geração própria da empresa.",
+ "ficha": "Abre crédito especial de R$ 600 mil ao Orçamento de Investimento da União em favor da Telecomunicações Brasileiras S.A. – Telebras. O valor vai para a ação Benfeitorias em Bens da União por Empresas Estatais, no programa Comunicações para Inclusão e Transformação, do Ministério das Comunicações. Os recursos decorrem de Geração Própria.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2572044",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170960",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3022311"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3022311",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

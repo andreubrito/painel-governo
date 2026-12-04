@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1465-2024",
+ "rotulo": "PL 1465/2024",
+ "dica": "Estabelece princípios, direitos e deveres para o desenvolvimento e o uso de inteligência artificial no Brasil, inclusive o direito de pessoas afetadas a receber explicação e contestar decisões.",
+ "ficha": "Estabelece princípios, garantias, direitos e deveres para o desenvolvimento, a implementação e o uso de inteligência artificial no Brasil. Define termos como sistema de inteligência artificial, fornecedor, operador e usuário. Garante a quem é afetado por esses sistemas informação prévia, explicação sobre decisões, direito de contestar e participação humana nas decisões. Atinge fornecedores e operadores, públicos e privados, e os usuários.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2430325",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2414736"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2414736",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

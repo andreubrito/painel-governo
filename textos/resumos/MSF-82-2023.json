@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-82-2023",
+ "rotulo": "MSF 82/2023",
+ "dica": "Submete ao Senado o nome de Camila Cabral Pires Alves para o cargo de Conselheira do Conselho Administrativo de Defesa Econômica, com mandato de quatro anos, na vaga do fim do mandato de Sérgio Costa Ravagnani.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Camila Cabral Pires Alves para exercer o cargo de Conselheira do Conselho Administrativo de Defesa Econômica, com mandato de quatro anos. A vaga decorre do término do mandato de Sérgio Costa Ravagnani. A indicação se apoia no art. 52, inciso III, alínea \"f\", da Constituição e no art. 6º da Lei nº 12.529, de 30 de novembro de 2011.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161237",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a4f360d7-63db-43c4-bc4a-0a114240079a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a4f360d7-63db-43c4-bc4a-0a114240079a",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

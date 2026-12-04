@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-7-2026",
+ "rotulo": "PLN 7/2026",
+ "dica": "Muda a lei de diretrizes orçamentárias de 2026 para que as vedações do art. 29 não valham para as medidas da Copa do Mundo Feminina da FIFA 2027 e para dispensar transferências ao Primeiro Hospital Inteligente do Brasil de uma declaração de funcionamento contínuo.",
+ "ficha": "Altera a lei de diretrizes orçamentárias de 2026 (Lei nº 15.321, de 31 de dezembro de 2025). As vedações do art. 29 não se aplicam às medidas necessárias para a realização da Copa do Mundo Feminina da FIFA 2027 no Brasil. A exigência do art. 94, inciso VIII, de apresentar declaração de funcionamento contínuo nos últimos três anos não se aplica às transferências destinadas ao Primeiro Hospital Inteligente do Brasil, de que trata a Resolução nº 39, de 18 de dezembro de 2025, do Senado Federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2618626",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173743",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118529"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118529",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

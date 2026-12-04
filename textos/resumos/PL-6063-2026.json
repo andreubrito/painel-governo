@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6063-2026",
+ "rotulo": "PL 6063/2026",
+ "dica": "Determina que a previsão orçamentária de recursos do Fundo Partidário seja consignada no Anexo do Poder Executivo.",
+ "ficha": "Muda o art. 40 da Lei nº 9.096, de 19 de setembro de 1995, a Lei Orgânica dos Partidos Políticos. Pelo novo texto, a previsão orçamentária de recursos para o Fundo Partidário deve ser consignada no Anexo do Poder Executivo. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2661298",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208619"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208619",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

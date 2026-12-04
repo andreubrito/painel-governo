@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1292-2025",
+ "rotulo": "MPV 1292/2025",
+ "dica": "Altera a lei do crédito consignado para que a operacionalização do crédito de empregados da CLT, trabalhadores rurais e domésticos e diretores não empregados com direito ao FGTS ocorra em plataformas digitais mantidas por agentes operadores públicos, sem prejuízo dos canais próprios.",
+ "ficha": "Empregadores devem fazer os procedimentos para descontar as prestações, inclusive nas verbas rescisórias, e fornecer informações da folha de pagamento. O empregado autoriza o desconto e consente em compartilhar dados pessoais com agentes operadores públicos e instituições habilitadas. Autorizações de desconto feitas fora das plataformas devem ser averbadas nelas, sob pena de nulidade. Fica autorizada a portabilidade das operações averbadas, com taxa de juros inferior à da operação originária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2486800",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167531",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868075"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868075",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

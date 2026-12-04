@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1466-2025",
+ "rotulo": "PL 1466/2025",
+ "dica": "Cria a Carreira de Desenvolvimento Socioeconômico, a Carreira de Desenvolvimento das Políticas de Justiça e Defesa e a Carreira de Fiscalização da Comissão de Valores Mobiliários, e altera a remuneração de servidores e empregados públicos do Poder Executivo federal.",
+ "ficha": "Cria as carreiras de Desenvolvimento Socioeconômico, Desenvolvimento das Políticas de Justiça e Defesa e Fiscalização da Comissão de Valores Mobiliários. Altera a remuneração de servidores e empregados públicos, de cargos em comissão, de funções de confiança e de gratificações do Poder Executivo federal, e reestrutura cargos efetivos, planos de cargos e carreiras. Unifica as regras de incorporação de gratificações de desempenho e muda as do Sistema de Desenvolvimento na Carreira e a designação dos membros dos conselhos deliberativos e fiscais das entidades fechadas de previdência complementar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2494408",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168821",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880102"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880102",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

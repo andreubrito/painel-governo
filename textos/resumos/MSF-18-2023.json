@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-18-2023",
+ "rotulo": "MSF 18/2023",
+ "dica": "Submete ao Senado o nome do diplomata Michel Arslanian Neto, Ministro de Primeira Classe, para Delegado Permanente do Brasil junto à Organização de Aviação Civil Internacional, em Montreal, Canadá.",
+ "ficha": "Encaminha ao Senado Federal, para apreciação, o nome de Michel Arslanian Neto, Ministro de Primeira Classe da Carreira de Diplomata do Ministério das Relações Exteriores, para o cargo de Delegado Permanente do Brasil junto à Organização de Aviação Civil Internacional, em Montreal, Canadá. A mensagem do Presidente da República cita o art. 52, inciso IV, da Constituição e os arts. 39 e 41 da Lei nº 11.440, de 2006, e anexa as informações de qualificação profissional.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157170",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9f77357f-8ee3-4124-aa40-359df990a3f5"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9f77357f-8ee3-4124-aa40-359df990a3f5",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

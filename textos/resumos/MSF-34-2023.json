@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-34-2023",
+ "rotulo": "MSF 34/2023",
+ "dica": "Submete ao Senado o nome de Cristiano Zanin Martins para exercer o cargo de Ministro do Supremo Tribunal Federal, na vaga decorrente da aposentadoria do Ministro Enrique Ricardo Lewandowski.",
+ "ficha": "Submete à apreciação do Senado o nome de Cristiano Zanin Martins para exercer o cargo de Ministro do Supremo Tribunal Federal, na vaga decorrente da aposentadoria do Ministro Enrique Ricardo Lewandowski. O pedido se baseia no art. 52, inciso III, alínea \"a\", e no art. 101, parágrafo único, da Constituição.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158049",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6439c368-62a3-4b28-a4fd-cbe66067b420"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6439c368-62a3-4b28-a4fd-cbe66067b420",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

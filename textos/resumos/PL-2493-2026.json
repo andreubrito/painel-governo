@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2493-2026",
+ "rotulo": "PL 2493/2026",
+ "dica": "Cria o crime de induzir ou instigar a mulher, cônjuge ou companheira, por violência psicológica, ao suicídio ou à automutilação, ou ajudá-la a isso, com pena de reclusão maior se houver lesão grave ou morte.",
+ "ficha": "Acrescenta ao Código Penal esse crime, com pena maior quando há lesão grave, tentativa de suicídio ou morte, e aumento de até o dobro em casos como motivo torpe ou fútil, reincidência ou medida protetiva em vigor. Muda o Código de Processo Penal: em morte violenta de mulher ou suicídio ligado a violência doméstica, a investigação deve fazer perícia no local, ouvir familiares, amigos e colegas e avisar a família antes de qualquer pedido de arquivamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2626137",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132976"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132976",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

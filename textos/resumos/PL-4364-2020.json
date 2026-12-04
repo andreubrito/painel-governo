@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4364-2020",
+ "rotulo": "PL 4364/2020",
+ "dica": "Institui a Política Nacional de Cuidado Integral às Pessoas com Doença de Alzheimer e Outras Demências e altera a Lei Orgânica da Assistência Social.",
+ "ficha": "Institui a Política Nacional de Cuidado Integral às Pessoas com Doença de Alzheimer e Outras Demências e altera a Lei nº 8.742, de 7 de dezembro de 1993 (Lei Orgânica da Assistência Social). Trata de conscientização sobre a doença, identificação de demências por profissionais e serviços de saúde e notificação da doença de Alzheimer no Sistema Único de Saúde.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2307641",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/144381",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6a508b92-336f-42f7-b50d-a7e652502bff"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6a508b92-336f-42f7-b50d-a7e652502bff",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

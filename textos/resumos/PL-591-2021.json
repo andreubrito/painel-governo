@@ -1,0 +1,20 @@
+{
+ "chave": "PL-591-2021",
+ "rotulo": "PL 591/2021",
+ "dica": "Dispõe sobre o marco regulatório do Sistema Nacional de Serviços Postais, define o serviço postal universal, cria tarifa social para quem não pode pagar o serviço e muda leis, entre elas a Lei nº 9.472, de 16 de julho de 1997.",
+ "ficha": "O serviço postal universal abrange carta, impresso, telegrama e outros objetos postais, e a União deve garanti-lo por empresa estatal já existente na data da lei, por contrato de concessão comum, ou por ambas combinadas. O operador postal designado fica obrigado a assegurar a continuidade do serviço, cumprir metas e manter contabilidade separada para o custo do serviço universal. Muda leis sobre telecomunicações e serviços postais e sobre as carreiras de regulação e fiscalização, e revoga leis e decretos-leis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2270894",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/149593",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/00e030ed-b46a-4ca3-b741-c2b921624ca7"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/00e030ed-b46a-4ca3-b741-c2b921624ca7",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

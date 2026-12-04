@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5086-2023",
+ "rotulo": "PL 5086/2023",
+ "dica": "Altera a Lei nº 12.587, de 3 de janeiro de 2012, para fixar que o Plano de Mobilidade Urbana seja elaborado e aprovado até 12 de abril de 2024 pelos Municípios com mais de 250.000 habitantes e até 12 de abril de 2025 pelos com até 250.000.",
+ "ficha": "Altera o art. 24 da Lei nº 12.587, de 3 de janeiro de 2012 (Política Nacional de Mobilidade Urbana), com um § 4º sobre os prazos do Plano de Mobilidade Urbana. O plano deve ser elaborado e aprovado até 12 de abril de 2024 pelos Municípios com mais de 250.000 habitantes e até 12 de abril de 2025 pelos Municípios com até 250.000 habitantes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2397925",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161017",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2347745"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2347745",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

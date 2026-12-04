@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1296-2025",
+ "rotulo": "MPV 1296/2025",
+ "dica": "Institui o Programa de Gerenciamento de Benefícios no INSS e no Departamento de Perícia Médica Federal, para viabilizar reavaliações e revisões de benefícios previdenciários e assistenciais, com pagamento extraordinário a servidores participantes.",
+ "ficha": "O programa tem como objetivo prioritário viabilizar as reavaliações e revisões de benefícios previdenciários e assistenciais. Servidores da Carreira do Seguro Social e das carreiras de Perito Médico Federal, Supervisor Médico-Pericial e Perito Médico da Previdência Social poderão participar, com pagamento extraordinário de R$ 68,00 (INSS) ou R$ 75,00 (Perícia Médica Federal), conforme processos ou serviços concluídos, sem incorporação à remuneração. O programa dura doze meses a partir da publicação e pode ser prorrogado uma vez, até no máximo 31 de dezembro de 2026. A implementação e o pagamento dependem de autorização expressa na lei orçamentária anual e na lei de diretrizes orçamentárias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2498090",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168119",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887613"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887613",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -29,6 +29,7 @@
       <div class="cab__acoes" id="acoes">${p.inteiro_teor ? `<a class="bt" href="${esc(p.inteiro_teor)}" target="_blank" rel="noopener">Inteiro teor</a>` : ''}</div></div>
       <dl class="dados"><div><dt>Apresentação</dt><dd>${data(p.apresentacao)}</dd></div><div><dt>Fase atual</dt><dd>${esc(p.fase || '—')}</dd></div>
         <div><dt>Autoria</dt><dd>${(p.autores || []).map(a => a.pid ? lParl(a.pid, a.nome) + (a.partido ? ` <small>(${esc(a.partido)}${a.uf ? '-' + esc(a.uf) : ''})</small>` : '') : esc(a.nome)).join(', ') || '—'}${p.n_autores > (p.autores || []).length ? ` e mais ${num(p.n_autores - p.autores.length)}` : ''}</dd></div></dl>
+      <section class="bloco" id="emPoucas" hidden></section>
       ${mpv ? `<section class="bloco"><div class="bloco__top"><h2>${mpv.prazo_fim ? 'Prazo da medida provisória' : 'Medida provisória no Congresso'}</h2></div>
         <div class="cifras">${mpv.prazo_fim ? `<div class="cifra"><span class="cifra__n">${data(mpv.prazo_fim)}</span><span class="cifra__r">fim do prazo de deliberação${mpv.prorrogada ? ', já prorrogado' : ''}</span></div>` : ''}
         ${mpv.situacao ? `<div class="cifra"><span class="cifra__n cifra__n--txt">${esc(frase(mpv.situacao))}</span><span class="cifra__r">situação no Congresso${mpv.data_situacao ? ' em ' + data(mpv.data_situacao) : ''}</span></div>` : ''}</div>
@@ -38,6 +39,15 @@
       <section class="bloco"><div class="bloco__top"><h2>Votações nominais em Plenário</h2></div><div id="tVot"></div>${fonteDe(['camara', 'senado'], meta)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Tramitação na Câmara</h2>${(p.tramitacao || []).length > 12 ? '<button class="lnk" type="button" id="tramTudo">Mostrar todos os andamentos</button>' : ''}</div><div id="tram"></div>${fonteDe(['camara'], meta, 'tramitação oficial', !!p.executivo)}</section>`;
     document.getElementById('acoes').prepend(P.botaoAcompanhar('proposicao', k, rotProp(k)));
+    // "Em poucas palavras": resumo escrito antes por IA a partir do texto oficial e conferido (ver /sobre#resumos)
+    P.resumoCompleto(k).then(r => {
+      const el = document.getElementById('emPoucas');
+      if (!r || !el) return;
+      const texto = r.texto_lido ? `<a href="${esc(r.texto_lido)}" target="_blank" rel="noopener">texto oficial</a>` : 'texto oficial';
+      el.innerHTML = `<div class="bloco__top"><h2>Em poucas palavras</h2></div><p class="em-poucas">${esc(r.ficha)}</p>
+        <p class="fonte">Resumo feito por IA a partir do ${texto}${r.fonte_lida_em ? ', lido em ' + data(r.fonte_lida_em) : ''}. Conferido por teste automático e por uma segunda leitura${r.em_revisao ? '; ainda em revisão' : ''}. <a href="/sobre#resumos">Como é feito</a></p>`;
+      el.hidden = false;
+    });
     P.tabela('#tVot', {
       linhas: p.votacoes || [], nomeCsv: `votacoes_${k}`, ordenar: 'data', dir: 'desc', limite: 20,
       vazio: 'Nenhuma votação nominal em Plenário desta proposição desde 2023.',

@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-13-2026",
+ "rotulo": "PEC 13/2026",
+ "dica": "Permite que estados e municípios, com autorização do Comitê Gestor do IBS, criem programas que dão créditos do imposto a quem doa ou patrocina projetos culturais e esportivos.",
+ "ficha": "Muda a Constituição para que o Comitê Gestor do IBS possa autorizar estados e municípios a criarem programas de fomento indireto à cultura e ao esporte. Doadores e patrocinadores de projetos culturais e esportivos receberiam créditos do Imposto sobre Bens e Serviços, com critérios uniformes em todo o território nacional e limites para cada esfera. Cada estado ou município precisa criar o programa por lei própria, e o Comitê Gestor regula como o valor não arrecadado entra na distribuição da receita. Atinge empresas e pessoas que financiam esses projetos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2631190",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3144206"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3144206",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

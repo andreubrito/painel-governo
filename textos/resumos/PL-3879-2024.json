@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3879-2024",
+ "rotulo": "PL 3879/2024",
+ "dica": "Muda a Lei nº 13.316 para dar aos servidores do Ministério Público da União que atuam em funções de segurança a denominação de Inspetor e Agente de Polícia Institucional, para identificação funcional.",
+ "ficha": "Acrescenta ao art. 27 da Lei nº 13.316 que os servidores do Ministério Público da União com atribuições ligadas a funções de segurança receberão a denominação de Inspetor e Agente de Polícia Institucional, para fins de identificação funcional, nos termos do regulamento. Define a Polícia Institucional como a unidade administrativa responsável pelas atividades de segurança institucional, com estrutura definida em regulamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2462004",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172973",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484078"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484078",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

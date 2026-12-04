@@ -1,0 +1,19 @@
+{
+ "chave": "PRC-32-2024",
+ "rotulo": "PRC 32/2024",
+ "dica": "Altera o Regimento Interno da Câmara dos Deputados para dispor sobre a medida cautelar de suspensão do exercício do mandato parlamentar de deputado federal.",
+ "ficha": "Altera o Regimento Interno da Câmara dos Deputados para dispor sobre medida cautelar de suspensão do exercício do mandato parlamentar. O tema envolve a Mesa Diretora da Câmara dos Deputados, o Conselho de Ética e Decoro Parlamentar, prazo decadencial, recurso administrativo e o Plenário da Câmara dos Deputados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2439876",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435629"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435629",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-10-2023",
+ "rotulo": "OFS 10/2023",
+ "dica": "Submete ao Senado Federal a indicação de Antônio Edílio Magalhães Teixeira, Procurador Regional da República, para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público Federal.",
+ "ficha": "A indicação é feita com base no artigo 130-A, inciso II, da Constituição Federal, e foi encaminhada ao Senado Federal pelo Procurador-Geral da República. O indicado é Procurador Regional da República e a vaga é para a composição bienal do CNMP, destinada ao Ministério Público Federal.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157988",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4ef43fc8-caa9-41c0-a260-0781b5afee77"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4ef43fc8-caa9-41c0-a260-0781b5afee77",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

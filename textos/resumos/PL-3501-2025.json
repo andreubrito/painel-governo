@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3501-2025",
+ "rotulo": "PL 3501/2025",
+ "dica": "Obriga o governo federal a fazer pesquisas nacionais periódicas sobre as condições de vida de cuidadores familiares de pessoas com deficiência.",
+ "ficha": "Determina a realização de pesquisas nacionais, ao menos a cada 4 anos, sobre o perfil, a renda, a saúde, o acesso a serviços públicos e a rotina de cuidadores familiares de pessoas com deficiência. A execução cabe a órgãos federais de estatística e pesquisa, como o IBGE e o IPEA, com divulgação em formato aberto e acessível e sem identificar os participantes. Os resultados devem orientar políticas públicas de saúde, educação, assistência social e outras áreas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2537530",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959035"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959035",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

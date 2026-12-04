@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1264-2024",
+ "rotulo": "MPV 1264/2024",
+ "dica": "Acrescenta R$ 80.401.340,00 ao orçamento, como despesa urgente, para o Ministério da Defesa custear o emprego do Comando da Aeronáutica no transporte aéreo de pessoas, animais domésticos e materiais e no apoio humanitário na região de conflito no Oriente Médio.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento como despesa urgente, R$ 80.401.340,00 em favor do Ministério da Defesa, no Comando da Aeronáutica. O valor vai para o transporte aéreo logístico de pessoas, animais domésticos e materiais e o apoio humanitário na região de conflito no Oriente Médio, ligado à repatriação de brasileiros residentes em regiões de conflito no Líbano.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2462118",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165712",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2485037"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2485037",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

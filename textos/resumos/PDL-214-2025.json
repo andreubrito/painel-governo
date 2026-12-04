@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-214-2025",
+ "rotulo": "PDL 214/2025",
+ "dica": "Susta os efeitos do Decreto nº 12.466, de 22 de maio de 2025, que trata do aumento de alíquota do Imposto sobre Operações de Crédito, Câmbio e Seguro ou Relativas a Títulos ou Valores Mobiliários (IOF).",
+ "ficha": "Susta, com base no art. 49, inciso V, da Constituição Federal, os efeitos do Decreto nº 12.466, de 22 de maio de 2025, que trata do aumento de alíquota do Imposto sobre Operações de Crédito, Câmbio e Seguro ou Relativas a Títulos ou Valores Mobiliários (IOF). O decreto legislativo entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2515648",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169312",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916620"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916620",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-934-2026",
+ "rotulo": "PL 934/2026",
+ "dica": "Inclui estudantes com deficiência no regime escolar especial da lei de diretrizes da educação, com regras próprias de controle de frequência e avaliação do rendimento.",
+ "ficha": "Muda a Lei de Diretrizes e Bases da Educação para que o regime escolar especial alcance também estudantes impossibilitados de frequentar as aulas por deficiência, além de tratamento de saúde. Esse regime terá normas específicas para controlar a frequência e verificar o rendimento desses alunos. O texto também ajusta a regra de comunicação ao Conselho Tutelar sobre alunos com muitas faltas, observado esse regime.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2606862",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092448"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092448",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

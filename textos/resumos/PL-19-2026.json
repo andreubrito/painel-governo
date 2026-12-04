@@ -1,0 +1,19 @@
+{
+ "chave": "PL-19-2026",
+ "rotulo": "PL 19/2026",
+ "dica": "Define regras e proibições para óculos inteligentes com inteligência artificial, cria infração de trânsito para quem os usa dirigindo e novo crime de uso para facilitar ou ocultar crime.",
+ "ficha": "Fabricantes devem avisar com sinais visuais ou sonoros quando o óculos grava, bloquear por padrão o reconhecimento facial e fazer avaliação de impacto sobre dados pessoais. O uso é vedado em locais com expectativa de privacidade, como banheiros e salas de aula, e em concursos. Dirigir com o aparelho vira infração gravíssima, com multa, suspensão do direito de dirigir e retenção do veículo. O Código Penal passa a punir captar dados de terceiros sem consentimento para facilitar ou ocultar crime.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600015",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075824"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075824",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

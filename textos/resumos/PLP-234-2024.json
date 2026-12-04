@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-234-2024",
+ "rotulo": "PLP 234/2024",
+ "dica": "Permite deduzir do imposto de renda devido os valores de patrocínio ou doação a projetos desportivos e paradesportivos aprovados previamente, com limite de 2% do imposto devido para pessoa jurídica tributada pelo lucro real e de 7% para pessoa física.",
+ "ficha": "Permite deduzir do imposto de renda devido os valores de patrocínio ou doação a projetos desportivos e paradesportivos aprovados previamente. O limite é de 2% do imposto devido para a pessoa jurídica tributada com base no lucro real e de 7% para a pessoa física; para a pessoa jurídica, sobe a 4% em projetos de inclusão social por meio do esporte. Os recursos não podem pagar remuneração de atletas profissionais, e não são dedutíveis valores destinados a projetos que beneficiem pessoa vinculada ao doador ou patrocinador.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2480979",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169605",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844628"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844628",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

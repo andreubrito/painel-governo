@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1225-2024",
+ "rotulo": "MPV 1225/2024",
+ "dica": "Acrescenta R$ 6.698.923.000,00 ao orçamento, como despesa urgente, para os Ministérios da Agricultura e Pecuária e do Desenvolvimento Agrário e Agricultura Familiar, em subvenção a aquisições do Governo federal e formação de estoques públicos.",
+ "ficha": "Abre crédito extraordinário de R$ 6.698.923.000,00. Do total, R$ 1.920.514.000 vão ao Ministério da Agricultura e Pecuária para subvenção econômica nas aquisições do Governo Federal e na formação de estoques reguladores e estratégicos. À Conab, no Ministério do Desenvolvimento Agrário e Agricultura Familiar, cabem R$ 4.758.409.000 para formação de estoques públicos e R$ 20.000.000 para administração da unidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2436518",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163833",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2431867"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2431867",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

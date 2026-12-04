@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1349-2026",
+ "rotulo": "MPV 1349/2026",
+ "dica": "Institui o Regime Emergencial de Abastecimento Interno de Combustíveis e autoriza subvenção de R$ 1,20 por litro ao importador de óleo diesel de uso rodoviário, com custo dividido entre a União e os Estados e o Distrito Federal que aderirem.",
+ "ficha": "Institui o Regime Emergencial de Abastecimento Interno de Combustíveis. Autoriza a subvenção de R$ 1,20 por litro de óleo diesel de uso rodoviário ao importador, até 31 de maio de 2026 e com limite total de R$ 4 bilhões: a União contribui com R$ 0,60 e cada Estado ou o Distrito Federal que aderir, com R$ 0,60. A parcela do ente federativo é retida no Fundo de Participação dos Estados e do Distrito Federal; se não for paga, ele fica doze meses sem operações de crédito com garantia da União e sem transferências voluntárias. Altera ainda a Medida Provisória nº 1.340 e as Leis nº 9.847 e nº 12.462, e trata de subvenção à importação de GLP e de financiamento de capital de giro a empresas aéreas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2614364",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173530",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117423"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117423",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

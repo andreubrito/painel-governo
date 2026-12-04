@@ -1,0 +1,19 @@
+{
+ "chave": "PL-344-2026",
+ "rotulo": "PL 344/2026",
+ "dica": "Muda o Estatuto da Advocacia e da OAB para que o impedimento de advogar dos membros do Poder Legislativo, em qualquer esfera federativa, valha exclusivamente contra a Fazenda Pública que os remunere.",
+ "ficha": "Muda o inciso II do art. 30 do Estatuto da Advocacia e da OAB (Lei nº 8.906, de 4 de julho de 1994). Os membros do Poder Legislativo, em qualquer esfera federativa, ficam impedidos de advogar exclusivamente contra a Fazenda Pública que os remunere. Para esse fim, entram na Fazenda Pública as respectivas pessoas jurídicas de direito público, empresas públicas, sociedades de economia mista, fundações públicas, entidades paraestatais e as concessionárias ou permissionárias de serviço público por ela delegadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2601150",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3079136"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3079136",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

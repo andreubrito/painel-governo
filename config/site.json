@@ -8,5 +8,9 @@
   "legislatura_seguinte": 58,
   "posse_legislatura_seguinte": "2027-02-01",
   "recesso": [["2026-12-23", "2027-02-01"]],
-  "fuso": "America/Sao_Paulo"
+  "fuso": "America/Sao_Paulo",
+  "resumos": {
+    "em_revisao": true,
+    "nota": "Com true, os resumos aprovados no teste e na segunda leitura aparecem no site antes da leitura humana, com o selo 'em revisão' (decisão do André em 04/12/2026, para ler direto no site). Com false, só os que ele aprovou."
+  }
 }

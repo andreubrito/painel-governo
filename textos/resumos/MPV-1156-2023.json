@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1156-2023",
+ "rotulo": "MPV 1156/2023",
+ "dica": "Extingue a Fundação Nacional de Saúde (Funasa) e passa suas competências ao Ministério da Saúde, na vigilância em saúde e ambiente, e ao Ministério das Cidades, nas demais atividades.",
+ "ficha": "Extingue a Funasa. Suas competências de vigilância em saúde e ambiente vão para o Ministério da Saúde e as demais para o Ministério das Cidades, que sucede a Funasa nos direitos e obrigações. Ato do Ministro da Gestão e da Inovação em Serviços Públicos disporá sobre a transferência gradual de estrutura, patrimônio, acervo, pessoal e contratos. A extinção não altera os direitos e vantagens dos servidores e empregados, e a União poderá contratar instituição financeira oficial para gerir os contratos e convênios da Funasa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345495",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155653",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479817"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479817",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

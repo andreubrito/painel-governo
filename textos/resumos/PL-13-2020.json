@@ -1,0 +1,20 @@
+{
+ "chave": "PL-13-2020",
+ "rotulo": "PL 13/2020",
+ "dica": "Cria o Programa Brasil Semicondutores (Brasil Semicon), para incentivar o avanço tecnológico e o ecossistema de pesquisa, desenvolvimento, inovação, design, produção e aplicação de semicondutores, displays e painéis solares, e autoriza o BNDES e a Finep a apoiar empreendimentos do setor.",
+ "ficha": "Autoriza a criação do Conselho Gestor do programa, que monitora e avalia o programa, e prevê regulamento em até 6 meses do início da vigência. As linhas de crédito e garantias para empresas habilitadas ao Padis têm redução a 0 da alíquota do IOF. Na Lei nº 8.248, a partir de 2029 haverá avaliação quinquenal da política de tecnologias da informação e comunicação. Altera também o Decreto-Lei nº 288 e as Leis nºs 11.484 e 13.969.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2236291",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164353",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b57d3cc2-8613-471f-92fe-4e7c3cbea221"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b57d3cc2-8613-471f-92fe-4e7c3cbea221",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-22-2025",
+ "rotulo": "PEC 22/2025",
+ "dica": "Obriga a União a instituir a Política Nacional de Apoio à Atividade de Transporte Rodoviário Profissional, com locais de repouso para motoristas, e fixa descanso diário de ao menos 11 horas em viagens de longa distância.",
+ "ficha": "Acrescenta os arts. 139 e 140 ao ADCT. A União instituirá, com Estados, Distrito Federal, Municípios e setor privado, a política de apoio ao transporte rodoviário profissional, com infraestrutura mínima de locais de repouso e descanso em intervalos regulares, e o motorista não poderá ser penalizado por descumprir intervalos quando a falta de estrutura estiver reconhecida pelo poder público. Em viagens de longa distância, com duração superior a 24 horas, o descanso diário será de ao menos 11 horas, com mínimo de 8 horas ininterruptas entre duas jornadas. Permite acumular até 4 períodos consecutivos de descanso semanal remunerado, se previsto em acordo ou convenção coletiva.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2605334",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168484",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089600"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089600",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

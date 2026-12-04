@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3089-2026",
+ "rotulo": "PL 3089/2026",
+ "dica": "Cria o Programa de Cuidados na Família Extensa, para acompanhar crianças e adolescentes que ficam sob cuidado de parentes e preparar o retorno protegido à família de origem.",
+ "ficha": "Os Municípios e o Distrito Federal gerenciam o programa, cujas equipes técnicas acompanham a criança e a família extensa e articulam a rede de serviços. Os parentes que participam são avaliados pela equipe e devem prestar informações sobre a criança. O executor pode pagar ajuda de custo à família extensa por criança atendida, com valor ampliado em casos de deficiência ou demanda específica de saúde comprovada por laudo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2632294",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3146538"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3146538",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

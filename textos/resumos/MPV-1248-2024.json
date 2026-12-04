@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1248-2024",
+ "rotulo": "MPV 1248/2024",
+ "dica": "Acrescenta R$ 1.454.799.092,00 ao orçamento, como despesa urgente, para os Ministérios da Educação e da Cultura e Operações Oficiais de Crédito, em ações no Rio Grande do Sul, entre elas infraestrutura da educação básica e fomento à cultura.",
+ "ficha": "Abre crédito extraordinário de R$ 1.454.799.092,00. No Fundo Nacional de Desenvolvimento da Educação, R$ 234.456.945 vão para infraestrutura da educação básica e R$ 119.194.250 para implantar escolas de educação infantil. O Ministério da Cultura recebe R$ 52.330.000 para promoção e fomento à cultura brasileira. Universidades e institutos federais do Rio Grande do Sul também têm programações, como R$ 8.302.551 para o Instituto Federal do Rio Grande do Sul.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2450672",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164843",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2459735"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2459735",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

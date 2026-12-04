@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-12-2024",
+ "rotulo": "MSF 12/2024",
+ "dica": "Submete ao Senado Federal o nome de Antônio Fabrício de Matos Gonçalves para o cargo de Ministro do Tribunal Superior do Trabalho, na vaga destinada à advocacia, decorrente da aposentadoria do Ministro Emmanoel Pereira.",
+ "ficha": "Pede a apreciação do Senado, nos termos do art. 111-A, inciso I, da Constituição, do nome de Antônio Fabrício de Matos Gonçalves para Ministro do Tribunal Superior do Trabalho, na vaga destinada à advocacia, decorrente da aposentadoria do Ministro Emmanoel Pereira.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163854",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0127e4ef-2fef-481b-8f3a-e3e090c5947c"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0127e4ef-2fef-481b-8f3a-e3e090c5947c",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

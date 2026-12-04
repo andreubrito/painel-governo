@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1739-2026",
+ "rotulo": "PL 1739/2026",
+ "dica": "Afasta as escusas absolutórias do art. 181 do Código Penal nos crimes contra o patrimônio praticados em contexto de violência doméstica e familiar contra a mulher.",
+ "ficha": "Muda o Código Penal para vedar a incidência das escusas absolutórias do art. 181 nos crimes patrimoniais praticados em contexto de violência doméstica e familiar contra a mulher, nos termos da Lei Maria da Penha. O art. 183 passa a prever que não se aplicam as regras dos dois artigos anteriores quando o crime é praticado contra pessoa com 60 anos ou mais ou nesse contexto.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2615027",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111390"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111390",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

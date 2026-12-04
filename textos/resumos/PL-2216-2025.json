@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2216-2025",
+ "rotulo": "PL 2216/2025",
+ "dica": "Autoriza o Poder Executivo federal, por meio do Ministério da Defesa, a doar duas aeronaves Bell Jet Ranger III (IH-6B), da Marinha do Brasil, à Armada Nacional da República Oriental do Uruguai.",
+ "ficha": "As aeronaves serão doadas no estado atual de conservação, e as despesas decorrentes serão custeadas pela Armada Nacional da República Oriental do Uruguai.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2506989",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2902673"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2902673",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

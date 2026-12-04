@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2052-2024",
+ "rotulo": "PL 2052/2024",
+ "dica": "Define medidas para enfrentar emergência fitossanitária ou zoossanitária, como restringir o trânsito de produtos agropecuários, e autoriza o Ministério da Agricultura e Pecuária a pagar diárias, passagens e combustível a integrantes do Suasa em operações de defesa agropecuária.",
+ "ficha": "As autoridades do Sistema Unificado de Atenção à Sanidade Agropecuária (Suasa) poderão fazer estudo epidemiológico, restringir de forma excepcional e temporária o trânsito de produtos agropecuários, determinar desinfecção e destruição e impor ações compulsórias de controle. A União poderá doar materiais e insumos a órgãos federais, estaduais, distritais e municipais. O Ministério da Agricultura e Pecuária poderá pagar diárias, passagens e combustível sem declaração prévia de emergência. Contratação por risco iminente à saúde animal, vegetal ou humana dispensa processo seletivo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2436474",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165124",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/faeb5f54-dd0e-49aa-af86-b08ef30bd53f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/faeb5f54-dd0e-49aa-af86-b08ef30bd53f",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

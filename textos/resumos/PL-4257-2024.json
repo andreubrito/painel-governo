@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4257-2024",
+ "rotulo": "PL 4257/2024",
+ "dica": "Proíbe a atividade de formulação de gasolina e óleo diesel por pessoa jurídica ainda não autorizada pela ANP até a data de publicação da lei. Assegura a continuidade de quem já opera, sem aumento da capacidade autorizada.",
+ "ficha": "Proíbe a formulação de gasolina e óleo diesel por pessoa jurídica ainda não autorizada pela ANP até a data de publicação da lei e assegura a continuidade de quem já opera nessa data, sem aumentar a capacidade de produção autorizada. As formuladoras em operação na data de publicação da lei ficam proibidas de prestar o serviço de formulação a outro formulador, refinador de petróleo ou central petroquímica. Para manter a autorização, devem entregar, a cada 6 meses no máximo, certidões negativas de débitos das Fazendas Federal, Estadual e Municipal e certidão negativa de antecedentes criminais dos responsáveis; a falta de entrega acarreta a cassação da licença.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2467072",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816286"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816286",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

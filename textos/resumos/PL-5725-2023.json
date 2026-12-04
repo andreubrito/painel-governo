@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5725-2023",
+ "rotulo": "PL 5725/2023",
+ "dica": "Muda o Código Florestal para definir o que é área com identidade ecológica e permitir que ela sirva para compensar a Reserva Legal de propriedades rurais.",
+ "ficha": "Define como área com identidade ecológica a que tem tamanho equivalente e características ecológicas semelhantes, mesmo em bacias hidrográficas diferentes. Presume essa identidade entre áreas de igual tamanho no mesmo bioma. Na compensação da Reserva Legal, o proprietário poderá usar área equivalente com essa identidade, no próprio imóvel ou em imóvel de terceiro. Também trata da regularização de áreas de Reserva Legal convertidas com licença até 31 de dezembro de 2015.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2406887",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365009"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365009",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

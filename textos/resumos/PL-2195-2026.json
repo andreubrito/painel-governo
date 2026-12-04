@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2195-2026",
+ "rotulo": "PL 2195/2026",
+ "dica": "Cria o programa Mãe Coruja Brasil, que acompanha gestantes, mães e crianças pequenas com saúde, educação e assistência social, e muda o Marco Legal da Primeira Infância.",
+ "ficha": "Institui o Programa Mãe Coruja Brasil, para gestantes do SUS, mães recentes, crianças na primeira infância e famílias vulneráveis. Oferece pré-natal, apoio à amamentação, cursos, ajuda para tirar documentos e itens para o recém-nascido, em Espaços Mãe Coruja Brasil. Estados e municípios aderem por termo de adesão. A União coordena e apoia, e a lei da primeira infância também é alterada.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2621650",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123712"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123712",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3573-2025",
+ "rotulo": "PL 3573/2025",
+ "dica": "Institui o Roteiro Turístico Arqueológico do Estado de Roraima, que poderá reunir locais como a Gruta do Sol, em Normandia, e a Serra do Tepequém, em Amajari.",
+ "ficha": "Institui o Roteiro Turístico Arqueológico do Estado de Roraima, com os objetivos de valorizar o patrimônio histórico, arqueológico e cultural do estado, fomentar o turismo educativo, sustentável e de base comunitária, estimular a educação patrimonial e apoiar ações de preservação, pesquisa e divulgação do acervo arqueológico. O roteiro poderá integrar também territórios indígenas, mediante consulta e autorização prévia das comunidades locais. Será implementado em articulação com o IPHAN, o Ministério do Turismo, o Ministério da Cultura e o Ministério dos Povos Indígenas, o Governo do Estado de Roraima, as prefeituras municipais envolvidas e outras instituições.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2538280",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960895"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960895",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

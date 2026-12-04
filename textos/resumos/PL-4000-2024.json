@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4000-2024",
+ "rotulo": "PL 4000/2024",
+ "dica": "Muda penas de crimes contra o meio ambiente, como dano a unidades de conservação e a terras indígenas, cria aumentos de pena e manda a sentença fixar valor mínimo para reparar os danos, inclusive os climáticos.",
+ "ficha": "Muda a Lei dos Crimes Ambientais. A sentença penal condenatória passa a fixar, sempre que possível, o valor mínimo para reparar os danos ao ofendido e ao meio ambiente, incluídos os danos climáticos e os serviços ecossistêmicos. Define novas penas para vários crimes, como dano direto ou indireto a unidades de conservação e a terras indígenas, e prevê aumento de pena quando há perigo à vida coletiva ou uso de fogo. Ficam fora do crime a queima controlada e o uso tradicional do fogo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2463130",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2486713"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2486713",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

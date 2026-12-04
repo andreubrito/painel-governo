@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-8-2026",
+ "rotulo": "MSF 8/2026",
+ "dica": "Submete ao Senado o nome de MARGARETH RODRIGUES COSTA, Juíza do Tribunal Regional do Trabalho da 5ª Região, para exercer o cargo de Ministra do Tribunal Superior do Trabalho, na vaga decorrente da aposentadoria do Ministro Aloysio Silva Corrêa da Veiga.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de MARGARETH RODRIGUES COSTA, Juíza do Tribunal Regional do Trabalho da 5ª Região, para exercer o cargo de Ministra do Tribunal Superior do Trabalho. A vaga decorre da aposentadoria do Ministro Aloysio Silva Corrêa da Veiga. A indicação cita o art. 52, inciso III, alínea \"a\", e o art. 111-A, inciso II, da Constituição. A exposição de motivos informa que ela é o primeiro nome da lista tríplice enviada pelo Tribunal Superior do Trabalho.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173453",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/efba4ce7-963e-454b-a5ec-bdb2d03437b2"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/efba4ce7-963e-454b-a5ec-bdb2d03437b2",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

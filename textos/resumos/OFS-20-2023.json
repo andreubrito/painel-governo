@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-20-2023",
+ "rotulo": "OFS 20/2023",
+ "dica": "Submete ao Senado a indicação da juíza federal Cíntia Menezes Brunetta, do Tribunal Regional Federal da 5ª Região, para o Conselho Nacional do Ministério Público, no biênio 2023/2025.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Cíntia Menezes Brunetta para compor o Conselho Nacional do Ministério Público no biênio 2023/2025, nos termos do art. 130-A, inciso IV, da Constituição. O nome foi escolhido pelo Plenário do Superior Tribunal de Justiça em 13 de setembro de 2023.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160286",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a3ccce9c-7a53-4fb2-87db-018e77dcffa8"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a3ccce9c-7a53-4fb2-87db-018e77dcffa8",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

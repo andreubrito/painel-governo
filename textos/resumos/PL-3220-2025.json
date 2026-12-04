@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3220-2025",
+ "rotulo": "PL 3220/2025",
+ "dica": "Institui o Dia Nacional da Consolidação da Independência do Brasil, a ser comemorado todos os anos em 2 de julho.",
+ "ficha": "Cria uma data comemorativa nacional, celebrada todos os anos em 2 de julho. A exposição de motivos liga a data à vitória sobre as forças coloniais na guerra de independência travada em solo baiano, quando os portugueses foram expulsos de Salvador.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2531613",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176344",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2948514"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2948514",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

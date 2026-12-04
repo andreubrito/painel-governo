@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1325-2025",
+ "rotulo": "MPV 1325/2025",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 190.000.000,00 para o Ministério do Desenvolvimento Agrário e Agricultura Familiar: R$ 30.000.000 em ações para a agricultura familiar e R$ 160.000.000 para a Conab formar estoques públicos.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 190.000.000,00 em favor do Ministério do Desenvolvimento Agrário e Agricultura Familiar. Na administração direta, R$ 30.000.000 vão para promoção e fortalecimento da comercialização, do abastecimento e do acesso aos mercados da agricultura familiar e de povos e comunidades tradicionais. Na Companhia Nacional de Abastecimento (Conab), R$ 160.000.000 vão para a formação de estoques públicos pela Aquisição do Governo Federal (AGF), para recompor os estoques públicos de milho.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2587127",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171722",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055050"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055050",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2061-2026",
+ "rotulo": "PL 2061/2026",
+ "dica": "Declara o município da Lapa, no Paraná, Capital Nacional da Coxinha de Farofa, pela tradição gastronômica, cultural e turística ligada ao prato.",
+ "ficha": "O título reconhece a tradição da Coxinha de Farofa na Lapa. O texto também diz que o Poder Público federal poderá apoiar e fomentar ações para valorizar e divulgar a coxinha como patrimônio cultural e elemento de identidade da gastronomia local.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2619604",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120137"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120137",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1161-2023",
+ "rotulo": "MPV 1161/2023",
+ "dica": "Define que ato do Poder Executivo federal fixará a composição do Conselho do Programa de Parcerias de Investimentos (CPPI) e retira do Ministério da Integração e do Desenvolvimento Regional competências sobre recursos hídricos e segurança hídrica.",
+ "ficha": "Altera a Lei nº 13.334, de 13 de setembro de 2016, que cria o Programa de Parcerias de Investimentos: ato do Poder Executivo federal definirá a composição do CPPI, e ficam revogados os incisos I a XI do § 1º e o § 2º do art. 7º. Revoga também dispositivos da Medida Provisória nº 1.154, de 1º de janeiro de 2023, retirando do Ministério da Integração e do Desenvolvimento Regional competências sobre a Política Nacional de Recursos Hídricos e a segurança hídrica.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2348398",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155860",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479822"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479822",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

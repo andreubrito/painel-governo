@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1243-2024",
+ "rotulo": "MPV 1243/2024",
+ "dica": "Acrescenta R$ 27.163.242,00 ao orçamento, como despesa urgente, para a Justiça do Trabalho e o Ministério Público da União recuperarem unidades e infraestrutura no Rio Grande do Sul.",
+ "ficha": "Abre crédito extraordinário de R$ 27.163.242,00. Desse total, R$ 14.029.758 são para recuperar a unidade do Tribunal Regional do Trabalho da 4ª Região, no Rio Grande do Sul, R$ 12.388.536 para adequar a infraestrutura física do Ministério Público Federal e R$ 744.948 para o Ministério Público Militar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2449940",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164783",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458987"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458987",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

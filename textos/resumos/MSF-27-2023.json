@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-27-2023",
+ "rotulo": "MSF 27/2023",
+ "dica": "Submete ao Senado o nome de Gabriel Muricca Galípolo para exercer o cargo de Diretor do Banco Central do Brasil, na vaga decorrente do término do mandato de Bruno Serra Fernandes.",
+ "ficha": "Submete à apreciação do Senado o nome de Gabriel Muricca Galípolo para exercer o cargo de Diretor do Banco Central do Brasil, na vaga decorrente do término do mandato de Bruno Serra Fernandes. O pedido se baseia no art. 52, inciso III, alínea \"d\", da Constituição e no art. 4º, caput, da Lei Complementar nº 179, de 24 de fevereiro de 2021.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157522",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ff579a1f-bbcd-48bd-b0ff-e4af6b100c44"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ff579a1f-bbcd-48bd-b0ff-e4af6b100c44",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

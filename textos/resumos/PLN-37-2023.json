@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-37-2023",
+ "rotulo": "PLN 37/2023",
+ "dica": "Abre crédito suplementar de R$ 65.037.000,00 aos Orçamentos Fiscal e da Seguridade Social da União, em favor dos Ministérios da Saúde e do Meio Ambiente e Mudança do Clima, com recursos de dotações anuladas.",
+ "ficha": "Do total, R$ 60.000.000,00 vão ao Ministério da Saúde, no Fundo Nacional de Saúde, para financiar em caráter emergencial propostas de gestores estaduais e municipais referentes a serviços de saúde da Atenção Especializada. Esse valor sai de dotação cancelada do Ministério da Educação. O restante vai ao Ministério do Meio Ambiente e Mudança do Clima.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395838",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160487",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2355016"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2355016",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

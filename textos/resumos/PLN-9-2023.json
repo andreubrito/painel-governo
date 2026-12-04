@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-9-2023",
+ "rotulo": "PLN 9/2023",
+ "dica": "Abre crédito suplementar de R$ 40.355.174,00 no Orçamento Fiscal da União, em favor de Operações Oficiais de Crédito, para a Concessão de Crédito-Instalação às Famílias Assentadas, com recursos retirados do financiamento de operações do Pronaf.",
+ "ficha": "Abre crédito suplementar de R$ 40.355.174,00 no Orçamento Fiscal da União, em favor de Operações Oficiais de Crédito, para a ação Concessão de Crédito-Instalação às Famílias Assentadas, sob supervisão do Incra-MDA, no programa Governança Fundiária. Os recursos vêm da anulação de dotação da ação Financiamento de Operações no âmbito do Programa Nacional de Fortalecimento da Agricultura Familiar - PRONAF, sob supervisão da Secretaria do Tesouro Nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2365904",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157738",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2279965"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2279965",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

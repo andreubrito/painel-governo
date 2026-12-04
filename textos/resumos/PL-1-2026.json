@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1-2026",
+ "rotulo": "PL 1/2026",
+ "dica": "Cria o Instituto Federal do Sertão Paraibano, por desmembramento do Instituto Federal da Paraíba, com reitoria em Patos. A criação será regulamentada em ato do Poder Executivo federal.",
+ "ficha": "Inclui o Instituto Federal do Sertão Paraibano na Lei nº 11.892, de 29 de dezembro de 2008, por desmembramento do Instituto Federal da Paraíba, com sede da reitoria em Patos. O Reitor será nomeado em caráter pro tempore por ato do Ministro de Estado da Educação, entre docentes do Quadro de Pessoal Ativo Permanente da Rede Federal com no mínimo cinco anos de efetivo exercício que sejam doutores ou estejam na Classe C, nível 4, ou na Classe Titular. A consulta à comunidade escolar para indicar o Reitor deverá ocorrer em cinco anos, contados da publicação da lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599885",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3073106"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3073106",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

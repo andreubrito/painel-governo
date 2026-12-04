@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1270-2026",
+ "rotulo": "PL 1270/2026",
+ "dica": "Cria infração de trânsito gravíssima para quem usa veículo automotor como instrumento de violência doméstica e familiar contra a mulher, com multa dez vezes e suspensão do direito de dirigir, e cria medida protetiva de suspensão do direito de dirigir na Lei Maria da Penha.",
+ "ficha": "A infração inclui, como medida administrativa, o recolhimento do documento de habilitação e a retenção do veículo, e vale para condutas como atropelar ou colidir, perseguir ou rondar a mulher, bloquear sua passagem ou transportá-la contra sua vontade. Na Lei Maria da Penha, a medida protetiva suspende o direito de dirigir de 6 meses a 2 anos, com comunicação imediata ao órgão executivo de trânsito. Quem for condenado judicialmente por crime desse tipo praticado com veículo fica sujeito à cassação da Carteira Nacional de Habilitação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2610541",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100758"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100758",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-37-2022",
+ "rotulo": "PEC 37/2022",
+ "dica": "Inclui as guardas ou polícias municipais e os agentes de trânsito entre os órgãos de segurança pública do artigo 144 da Constituição e prevê que os Municípios poderão constituir guardas ou polícias municipais, com atribuições definidas.",
+ "ficha": "Inclui as guardas ou polícias municipais e os agentes de trânsito entre os órgãos de segurança pública do artigo 144 da Constituição. Diz que os Municípios poderão constituir guardas ou polícias municipais para proteger seus bens, serviços e instalações, fazer policiamento ostensivo local e comunitário, exercer ações de segurança em seus territórios e apoiar os demais órgãos de segurança pública, conforme dispuser a lei. Autoriza os Municípios a mudar, por lei, o nome de suas guardas para polícia municipal, guarda civil, guarda civil municipal, guarda metropolitana ou guarda civil metropolitana.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2519678",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155346",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923689"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923689",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

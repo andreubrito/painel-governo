@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-453-2025",
+ "rotulo": "PDL 453/2025",
+ "dica": "Aprova a renovação da concessão da Super Rádio Ltda. (antes Rádio Cacique de São Caetano do Sul) para explorar rádio em frequência modulada, antes em onda média, em São Caetano do Sul (SP).",
+ "ficha": "Aprova o ato que renova a concessão dada à Rádio Cacique de São Caetano do Sul, depois transferida à Rádio Difusora do Brasil, hoje chamada Super Rádio Ltda. O serviço de radiodifusão sonora era em onda média e foi adaptado para frequência modulada. Atua no Município de São Caetano do Sul, Estado de São Paulo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2535339",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174712",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955193"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955193",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

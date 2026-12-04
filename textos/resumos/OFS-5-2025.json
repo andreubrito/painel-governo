@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-5-2025",
+ "rotulo": "OFS 5/2025",
+ "dica": "Submete ao Senado a indicação de Fernando da Silva Comin para compor o Conselho Nacional do Ministério Público (CNMP), na vaga destinada ao Ministério Público dos Estados.",
+ "ficha": "A indicação é feita com base no art. 130-A, inciso III, da Constituição Federal, para a vaga destinada ao Ministério Público dos Estados no CNMP. Fernando da Silva Comin é Promotor de Justiça do Estado de Santa Catarina e foi eleito pelo Conselho Nacional de Procuradores-Gerais do Ministério Público dos Estados e da União (CNPG) para o biênio 2026/2028. O CNPG pede que a sabatina seja marcada na Comissão de Constituição, Justiça e Cidadania (CCJ), com deliberação posterior do Plenário do Senado.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169572",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c2a39fb8-e0f6-415e-96e6-aa2aa54b5df8"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c2a39fb8-e0f6-415e-96e6-aa2aa54b5df8",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

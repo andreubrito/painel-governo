@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1209-2024",
+ "rotulo": "MPV 1209/2024",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 1.062.231.956,00 para ministérios como Justiça e Segurança Pública, Defesa e Meio Ambiente e Mudança do Clima, em ações de atendimento às comunidades no território indígena Yanomami.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 1.062.231.956,00, em ações de atendimento às comunidades no território indígena Yanomami. Entre as programações, o Ministério da Defesa recebe R$ 309.836.202 para o emprego das Forças Armadas e do Centro Gestor e Operacional do Sistema de Proteção da Amazônia em apoio a ações emergenciais em Terras Indígenas, o IBAMA recebe R$ 69.452.328 para fiscalização ambiental em terras indígenas e o Fundo Nacional de Segurança Pública recebe R$ 29.917.906 para a Força Nacional de Segurança Pública.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2420665",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162532",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/14d40cd1-866e-4e55-8cf5-95a78b80cfec"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/14d40cd1-866e-4e55-8cf5-95a78b80cfec",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

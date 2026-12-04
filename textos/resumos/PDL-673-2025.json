@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-673-2025",
+ "rotulo": "PDL 673/2025",
+ "dica": "Aprova a portaria que autoriza a Associação Rádio Comunitária Terra Santa FM de Santa Terezinha a executar serviço de radiodifusão comunitária por dez anos, sem exclusividade, no Município de Santa Terezinha, Estado de Pernambuco.",
+ "ficha": "Aprova o ato constante da Portaria do Ministério das Comunicações nº 15.869, de 6 de janeiro de 2025. A portaria autoriza a Associação Rádio Comunitária Terra Santa FM de Santa Terezinha a executar, pelo prazo de dez anos e sem direito de exclusividade, serviço de radiodifusão comunitária no Município de Santa Terezinha, Estado de Pernambuco. O decreto legislativo entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2560569",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172890",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999014"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999014",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

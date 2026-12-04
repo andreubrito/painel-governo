@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4348-2025",
+ "rotulo": "PL 4348/2025",
+ "dica": "Obriga plataformas digitais que usam ou oferecem chatbots ou inteligência artificial a emitir alertas automáticos de prevenção quando identificarem conversa sobre saúde mental, automutilação ou suicídio.",
+ "ficha": "Obriga plataformas digitais que usam ou oferecem chatbots ou inteligência artificial a emitir alertas automáticos de prevenção quando identificarem conversa sobre saúde mental, automutilação ou suicídio. O alerta deve trazer mensagem de acolhimento e orientação, informações sobre apoio psicológico, com o telefone 188 do CVV, e sobre a rede de atenção psicossocial do SUS, em especial os CAPS. Deve resguardar a privacidade dos usuários. Sempre que possível, os sistemas devem ser programados para evitar respostas que possam ser lidas como incentivo à automutilação ou ao suicídio.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2555351",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989901"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989901",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

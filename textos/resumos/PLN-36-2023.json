@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-36-2023",
+ "rotulo": "PLN 36/2023",
+ "dica": "Abre crédito especial de R$ 70.917.827,00 ao Orçamento de Investimento da União, em favor da Autoridade Portuária de Santos S.A., da Companhia Docas do Rio de Janeiro e da Infraero, incluindo estudos de uma ligação seca entre Santos e Guarujá.",
+ "ficha": "Os recursos vêm de geração própria das empresas, de saldos de exercícios anteriores de recursos do Tesouro Nacional e de anulação parcial de dotações. R$ 50.000.000,00 vão à Autoridade Portuária de Santos, para estudos da ligação seca entre Santos e Guarujá por túnel imerso; R$ 2.929.901,00 à Companhia Docas do Rio de Janeiro, para obras no Porto de Itaguaí; e R$ 17.987.926,00 à Infraero, para pagamentos finais de obras em pistas de aeroportos, como o de Foz do Iguaçu.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395837",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160486",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2345096"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2345096",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

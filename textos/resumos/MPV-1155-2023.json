@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1155-2023",
+ "rotulo": "MPV 1155/2023",
+ "dica": "Cria um adicional temporário: R$ 200,00 por mês para famílias do Programa Auxílio Brasil e, a cada dois meses, valor ligado ao preço do botijão de gás para famílias do Programa Auxílio Gás dos Brasileiros.",
+ "ficha": "Cria o Adicional Complementar, de R$ 200,00 mensais às famílias do Auxílio Brasil e, a cada dois meses, de cinquenta por cento da média do preço nacional de referência do botijão de treze quilogramas de gás liquefeito de petróleo nos seis meses anteriores às famílias do Auxílio Gás dos Brasileiros. Vale um adicional por família em cada programa, e a família dos dois programas pode receber os dois. Tem caráter temporário, até que novo programa substitua os atuais, e é implementado pelo Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, com as dotações dos próprios programas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345494",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155652",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479816"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479816",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

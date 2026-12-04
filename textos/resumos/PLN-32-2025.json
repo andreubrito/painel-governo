@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-32-2025",
+ "rotulo": "PLN 32/2025",
+ "dica": "Abre crédito especial de R$ 500 milhões em favor do Ministério da Defesa, no Comando da Marinha, para a participação da União no capital da Empresa Gerencial de Projetos Navais, com superávit financeiro de 2024.",
+ "ficha": "Abre crédito especial de R$ 500 milhões ao Orçamento Fiscal da União em favor do Ministério da Defesa, na unidade Comando da Marinha, para a ação de participação da União no capital da Empresa Gerencial de Projetos Navais. Os recursos vêm da incorporação de superávit financeiro apurado no balanço patrimonial de 2024, relativo a Recursos Livres da União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2586875",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171716",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3050478"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3050478",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

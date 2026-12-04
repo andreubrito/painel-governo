@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2158-2023",
+ "rotulo": "PL 2158/2023",
+ "dica": "Permite instalar farmácia ou drogaria na área de venda de supermercados, em ambiente delimitado, segregado e exclusivo, com farmacêuticos durante todo o horário de funcionamento. Proíbe oferecer medicamentos fora desse espaço.",
+ "ficha": "Permite instalar farmácia ou drogaria na área de venda de supermercados, em ambiente delimitado, segregado e exclusivo, operada diretamente ou por contrato com farmácia ou drogaria licenciada. Obriga a presença de farmacêuticos durante todo o horário de funcionamento e proíbe oferecer medicamentos em bancadas, estandes ou gôndolas fora do espaço da farmácia. Medicamentos de controle especial só são dispensados após o pagamento ou levados do balcão ao local de pagamento em embalagem lacrada e inviolável. Permite contratar plataformas de comércio eletrônico para logística e entrega.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2567351",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157114",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013027"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013027",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3957-2025",
+ "rotulo": "PL 3957/2025",
+ "dica": "Cria o Programa Nacional de Aprendizagem para Povos Indígenas, ligado à lei da aprendizagem profissional, para indígenas de 14 a 24 anos, executado por parcerias entre entidades formadoras, empresas e órgãos públicos.",
+ "ficha": "Cria o Programa Nacional de Aprendizagem para Povos Indígenas (PNAPI), vinculado à Lei nº 10.097, de 19 de dezembro de 2000, para indígenas de 14 a 24 anos, prioritariamente residentes em terras indígenas homologadas, áreas de retomada reconhecidas ou comunidades urbanas indígenas. Empresas com sede ou unidades em municípios com terras ou comunidades indígenas reconhecidas deverão, quando possível, cumprir parte da cota legal de aprendizagem com jovens indígenas, conforme regulamentação. O Poder Executivo poderá criar incentivos adicionais para empresas que excederem voluntariamente a cota de aprendizes indígenas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2543139",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971623"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971623",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

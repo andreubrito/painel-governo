@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5874-2025",
+ "rotulo": "PL 5874/2025",
+ "dica": "Cria cargos efetivos no Ministério da Educação, para redistribuição às instituições federais de ensino, e 750 cargos de Analista Técnico de Desenvolvimento Socioeconômico e 750 de Analista Técnico de Justiça e Defesa no Ministério da Gestão e da Inovação em Serviços Públicos.",
+ "ficha": "Cria, no Ministério da Educação, 9.587 cargos de Professor do Ensino Básico, Técnico e Tecnológico, 4.286 de Técnico em Educação e 2.490 de Analista em Educação, para redistribuição às instituições federais de ensino. Cria ainda 750 cargos de Analista Técnico de Desenvolvimento Socioeconômico e 750 de Analista Técnico de Justiça e Defesa no quadro do Ministério da Gestão e da Inovação em Serviços Públicos. O provimento dos cargos da educação é gradativo, depende de instalações, de recursos e de prévia dotação orçamentária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2585316",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172946",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047681"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047681",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

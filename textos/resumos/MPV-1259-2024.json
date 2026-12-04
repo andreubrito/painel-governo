@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1259-2024",
+ "rotulo": "MPV 1259/2024",
+ "dica": "Autoriza, em calamidade pública ou emergência reconhecida pelo Poder Executivo federal, que União, Estados e Distrito Federal recebam empréstimos e doações para prevenir e combater queimadas irregulares e incêndios florestais, mesmo com documentação de regularidade pendente.",
+ "ficha": "Cria medidas excepcionais de colaboração financeira reembolsável e não reembolsável à União, aos Estados e ao Distrito Federal para ações contra queimadas irregulares e incêndios florestais. Valem enquanto durar a calamidade pública ou a emergência. Permitem receber empréstimos, financiamentos e doações com regularidade fiscal, trabalhista e previdenciária pendente, e importar bens, softwares ou serviços quando declarada a impossibilidade de fornecimento por empresa nacional. O ente devolve os valores se houver vício nos documentos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2458875",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165531",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479131"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479131",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

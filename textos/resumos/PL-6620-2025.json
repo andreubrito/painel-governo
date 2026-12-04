@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6620-2025",
+ "rotulo": "PL 6620/2025",
+ "dica": "Institui o Plano Nacional de Políticas Culturais para os Povos Indígenas, para implantar programas e ações culturais de proteção, promoção, fortalecimento e valorização das culturas indígenas, e altera a Lei do Livro, a lei da Agência Nacional do Cinema e a Lei Rouanet.",
+ "ficha": "Institui o Plano Nacional de Políticas Culturais para os Povos Indígenas, com o objetivo de implantar programas e ações culturais de proteção, promoção, fortalecimento e valorização das culturas dos povos indígenas no Brasil. Entre as diretrizes do plano estão o respeito ao direito à consulta prévia, livre e informada e à autonomia dos povos indígenas. O texto também altera, entre outras, a Lei do Livro, a lei da Agência Nacional do Cinema e a Lei Rouanet.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2598961",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071500"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071500",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

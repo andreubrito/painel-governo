@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-27-2023",
+ "rotulo": "PLN 27/2023",
+ "dica": "Abre crédito especial de R$ 185.200.000,00 ao Orçamento Fiscal da União, em favor do Ministério da Educação e de Encargos Financeiros da União.",
+ "ficha": "Abre ao Orçamento Fiscal da União um crédito especial de R$ 185.200.000,00, para os fins que especifica, em favor do Ministério da Educação e de Encargos Financeiros da União. O crédito está ligado ao FNDE, ao PIS e ao PASEP.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2384700",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159589",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2321774"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2321774",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

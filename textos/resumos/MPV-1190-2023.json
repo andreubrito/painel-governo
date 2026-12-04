@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1190-2023",
+ "rotulo": "MPV 1190/2023",
+ "dica": "Acrescenta R$ 400.000.000,00 ao orçamento, como despesa urgente, para fundos garantidores e subvenção econômica em operações do Pronampe e do Pronaf, para empreendedores atingidos pelo ciclone extratropical no Rio Grande do Sul.",
+ "ficha": "Acrescenta R$ 400.000.000,00 ao orçamento, como despesa urgente. Em Encargos Financeiros da União, R$ 100.000.000,00 integralizam cotas do Fundo Garantidor para Investimentos (FGI), no Programa Emergencial de Acesso a Crédito, e R$ 100.000.000,00 cotas do Fundo Garantidor de Operações (FGO), para o Pronampe. Em Operações Oficiais de Crédito, R$ 100.000.000,00 vão para subvenção econômica no Pronampe e R$ 100.000.000,00 no Pronaf, no Rio Grande do Sul.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2391644",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160228",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479851"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479851",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

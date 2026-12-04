@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1627-2026",
+ "rotulo": "PL 1627/2026",
+ "dica": "Cria o Programa Transporte Seguro para Elas: ao menos 10% da frota do transporte coletivo público passa a ser de veículos identificados como espaços seguros para proteger mulheres de violência e assédio.",
+ "ficha": "Os entes federativos que organizam o transporte coletivo público devem exigir, na regulamentação e nos contratos, que ao menos 10% da frota seja de veículos identificados e adaptados como espaços seguros, prioritariamente para mulheres. Esses veículos terão identificação visível, canais de denúncia afixados e profissionais treinados; o slogan pode ser \"Abuso Não\". Quem descumprir a reserva sofre sanções, entre elas multa igual ao valor de mercado de cada veículo que deveria ter sido adaptado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2613749",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3109151"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3109151",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

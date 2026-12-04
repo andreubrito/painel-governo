@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2337-2021",
+ "rotulo": "PL 2337/2021",
+ "dica": "Cria imposto de renda de 15% retido na fonte sobre lucros e dividendos pagos ou creditados a partir de 1º de janeiro de 2022, com exceções, e muda regras do imposto de renda de pessoas físicas e jurídicas e da CSLL.",
+ "ficha": "O imposto atinge também lucros e dividendos remetidos a beneficiários no exterior e é considerado devido exclusivamente na fonte. Ficam de fora, entre outros, lucros distribuídos à empresa controladora ou sob controle comum e à titular de 10% ou mais do capital votante. Pessoas físicas residentes no País ficam isentas dos lucros recebidos de empresa no lucro presumido com receita bruta do ano anterior abaixo do limite previsto no inciso II do art. 3º da Lei Complementar nº 123, de 14 de dezembro de 2006.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2288389",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/149730",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/fe36c9bb-87b5-4782-863c-b3c255b6bdf7"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/fe36c9bb-87b5-4782-863c-b3c255b6bdf7",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

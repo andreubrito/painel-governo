@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3340-2026",
+ "rotulo": "PL 3340/2026",
+ "dica": "Cria a Carteira Nacional do Cuidador Familiar Atípico, documento que dá atendimento prioritário a quem cuida de pessoa com deficiência, autismo, doença rara ou outra condição que exige cuidado contínuo.",
+ "ficha": "Institui carteira, física ou digital, com validade em todo o país, para quem exerce de forma contínua o cuidado de pessoa com deficiência, autismo, doença rara ou outra condição incapacitante. Pai, mãe, tutor, avós, irmãos e outros responsáveis podem pedir, comprovando o cuidado efetivo. O titular tem atendimento prioritário em órgãos públicos e no SUS quando acompanha a pessoa cuidada. A carteira vale ao menos cinco anos e não substitui requisitos para benefícios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2635559",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154111"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154111",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3520-2019",
+ "rotulo": "PL 3520/2019",
+ "dica": "Institui o Conselho de Gestão Fiscal, com plenário de 14 membros, para estabelecer diretrizes de acompanhamento e avaliação da gestão fiscal, nos termos da Lei de Responsabilidade Fiscal.",
+ "ficha": "O conselho harmoniza interpretações técnicas das regras de responsabilidade fiscal, edita normas de consolidação das contas públicas e de padronização dos relatórios fiscais e divulga estudos sobre a gestão fiscal. O plenário reúne representantes do Ministério da Fazenda, de órgãos da União, dos Estados e do Distrito Federal, dos Tribunais de Contas, dos Municípios e de outros órgãos. As funções não são remuneradas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/20145",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/137306",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/89e99913-1bcf-47fb-81b2-b86ba360913e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/89e99913-1bcf-47fb-81b2-b86ba360913e",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

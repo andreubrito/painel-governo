@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-10-2025",
+ "rotulo": "PLN 10/2025",
+ "dica": "Acrescenta R$ 14.224.686,00 ao orçamento, em crédito suplementar, para o Tribunal de Contas da União, as Justiças Federal, Eleitoral e do Trabalho, o Ministério Público da União e o Conselho Nacional do Ministério Público, com dotações anuladas.",
+ "ficha": "Abre crédito suplementar de R$ 14.224.686,00. O Tribunal de Contas da União recebe R$ 5.300.000 para despesas com publicidade. A Justiça Federal recebe R$ 350.000 para a reforma do edifício-sede do TRF da 5ª Região, a Justiça Eleitoral R$ 3.149.400 para reformas de unidades, a Justiça do Trabalho R$ 1.934.077 para despesas do TRT da 17ª Região, o Ministério Público Federal R$ 3.400.000 e o Conselho Nacional do Ministério Público R$ 91.209. Os recursos vêm da anulação de dotações.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2536654",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169544",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957478"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957478",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

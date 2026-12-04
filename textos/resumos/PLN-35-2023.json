@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-35-2023",
+ "rotulo": "PLN 35/2023",
+ "dica": "Abre crédito suplementar de R$ 398.100.272,00 ao Orçamento de Investimento da União, em favor do Banco da Amazônia S.A., da Petrobras e de outras empresas estatais, com geração própria de recursos e anulação parcial de dotações.",
+ "ficha": "Do total, R$ 317.333.200,00 são do Grupo Petrobras: R$ 207.058.500,00 para a Petrobras reforçar a implantação de unidades de processamento de gás natural do Pólo Pré-Sal da Bacia de Santos e R$ 110.198.200,00 para a Petrobras International Braspetro B.V. A Indústrias Nucleares do Brasil recebe R$ 22.057.550,00 e a Companhia de Entrepostos e Armazéns Gerais de São Paulo, R$ 4.000.000,00 para equipamentos das redes armazenadoras.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395836",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160485",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344744"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344744",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

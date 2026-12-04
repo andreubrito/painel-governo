@@ -1,0 +1,19 @@
+{
+ "chave": "REQ-4239-2023",
+ "rotulo": "REQ 4239/2023",
+ "dica": "Pede que o projeto de lei complementar sobre as despesas de programa de incentivo à permanência de estudantes no ensino médio tramite em regime de urgência.",
+ "ficha": "Requer, com base no art. 155 do Regimento Interno da Câmara dos Deputados, urgência para a apreciação do Projeto de Lei Complementar nº 243, de 2023, que dispõe sobre as despesas voltadas a programa de incentivo à permanência de estudantes no ensino médio. O requerimento é assinado pelo Líder do Governo na Câmara, deputado José Guimarães.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2411730",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2372879"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2372879",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-9-2023",
+ "rotulo": "MSF 9/2023",
+ "dica": "Submete ao Senado o nome da diplomata Maria Luiza Ribeiro Viotti, Ministra de Primeira Classe, para exercer o cargo de Embaixadora do Brasil nos Estados Unidos da América.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Maria Luiza Ribeiro Viotti, Ministra de Primeira Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para Embaixadora do Brasil nos Estados Unidos da América. A mensagem do Presidente da República cita o art. 52, inciso IV, da Constituição e os arts. 39 e 41 da Lei nº 11.440, de 2006, e anexa as informações de qualificação profissional.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157161",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/795f9ed2-9eeb-412d-8299-f54a4fc81145"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/795f9ed2-9eeb-412d-8299-f54a4fc81145",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

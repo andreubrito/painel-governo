@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1193-2023",
+ "rotulo": "MPV 1193/2023",
+ "dica": "Acrescenta R$ 195.000.000,00 ao orçamento do Ministério das Cidades, como despesa urgente, para construção de moradia para pessoas de baixa renda atingidas pelo ciclone extratropical no Rio Grande do Sul.",
+ "ficha": "Acrescenta R$ 195.000.000,00 ao orçamento do Ministério das Cidades, como despesa urgente. Desse valor, R$ 150.000.000,00 vão para a integralização de cotas do Fundo de Arrendamento Residencial (FAR) e R$ 45.000.000,00 para a subvenção econômica a projetos de interesse social em áreas rurais, prevista na Lei nº 14.118, de 2021.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2403383",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161012",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479854"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479854",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

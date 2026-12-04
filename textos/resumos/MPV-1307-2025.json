@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1307-2025",
+ "rotulo": "MPV 1307/2025",
+ "dica": "Muda a lei das Zonas de Processamento de Exportação (ZPE): exige que a energia das empresas instaladas em ZPE venha de usinas renováveis que não operavam até 18 de julho de 2025 e amplia o regime a prestadoras de serviços ligadas a elas.",
+ "ficha": "Exige que toda a energia elétrica usada por empresas instaladas em ZPE venha de usinas de fontes renováveis que não tenham entrado em operação até 18 de julho de 2025. A exigência não vale para consumidores cativos instalados em ZPE, para a energia gerada para consumo próprio em usinas da própria ZPE nem para projetos aprovados pela CZPE antes dessa data. Empresas prestadoras de serviços vinculados à industrialização ou ao mercado externo podem ser beneficiárias do regime se tiverem contrato com empresa autorizada a operar em ZPE, e as reduções do art. 6º-D passam a valer para as compras desses serviços.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2538339",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169682",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2961608"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2961608",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3050-2023",
+ "rotulo": "PL 3050/2023",
+ "dica": "Inclui o Transtorno Opositivo Desafiador (TOD) na Lei nº 14.254, de 30 de novembro de 2021, que trata do acompanhamento integral de educandos com dislexia, TDAH ou outro transtorno de aprendizagem.",
+ "ficha": "Altera a Lei nº 14.254, de 30 de novembro de 2021, para incluir o Transtorno Opositivo Desafiador (TOD) entre as condições atendidas pelo programa de acompanhamento integral que o poder público deve desenvolver e manter. As escolas de educação básica das redes pública e privada devem garantir cuidado e proteção a esses educandos e oferecer treinamentos e cursos aos profissionais. Os sistemas de ensino devem garantir aos professores formação continuada para identificar cedo os sinais do transtorno, e as instituições de ensino devem enviar aos pais ou responsáveis de educandos com TOD informações sobre o desenvolvimento escolar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2369016",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159691",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7e0a714f-b241-47c5-8c9d-6fd54a08b4b0"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7e0a714f-b241-47c5-8c9d-6fd54a08b4b0",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

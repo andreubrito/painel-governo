@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-2-2023",
+ "rotulo": "PLN 2/2023",
+ "dica": "Altera o Anexo V da lei orçamentária de 2023 para aumentar o limite autorizado de despesa financeira com pessoal e encargos sociais do Poder Executivo, o que permite reajuste aos servidores públicos federais.",
+ "ficha": "Altera o Anexo V da lei orçamentária de 2023, no item 5.1 da seção II. Aumenta em R$ 176.388.151,00 no exercício, e em R$ 280.660.203,00 em valor anualizado, o limite autorizado para a despesa financeira com pessoal e encargos sociais do Poder Executivo, o que viabiliza o reajuste aos servidores públicos federais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2354718",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156659",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2254543"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2254543",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

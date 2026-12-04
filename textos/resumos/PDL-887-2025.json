@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-887-2025",
+ "rotulo": "PDL 887/2025",
+ "dica": "Aprova a renovação da concessão da Rádio Comunicadora de Foz do Iguaçu Ltda. para explorar rádio em onda média no Município de Foz do Iguaçu, Estado do Paraná.",
+ "ficha": "Aprova o ato que renova a concessão da Rádio Comunicadora de Foz do Iguaçu Ltda. para explorar serviço de radiodifusão sonora em onda média, no Município de Foz do Iguaçu, Estado do Paraná.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2575489",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173992",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3028337"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3028337",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

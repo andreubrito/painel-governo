@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3633-2023",
+ "rotulo": "PL 3633/2023",
+ "dica": "Suspende por até seis meses a cobrança das parcelas do financiamento do Minha Casa, Minha Vida se o titular do contrato ficar desempregado, e cria um banco de dados dos beneficiários desempregados.",
+ "ficha": "Os beneficiários do Programa Minha Casa, Minha Vida terão a cobrança das parcelas do financiamento suspensa por até seis meses em caso de desemprego do titular do contrato. As parcelas suspensas são acrescidas ao final do contrato, que é prorrogado pelo tempo da suspensão. Cria também um banco de dados dos beneficiários desempregados, que terão preferência em contratações em empresas terceirizadas com contratos com a administração pública, na forma do regulamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374495",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2302852"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2302852",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

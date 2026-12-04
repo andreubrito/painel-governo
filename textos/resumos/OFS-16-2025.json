@@ -1,0 +1,18 @@
+{
+ "chave": "OFS-16-2025",
+ "rotulo": "OFS 16/2025",
+ "dica": "Submete ao Senado a indicação de MARCIO BARRA LIMA para compor o Conselho Nacional do Ministério Público, na vaga destinada ao Ministério Público Federal.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de MARCIO BARRA LIMA para compor o Conselho Nacional do Ministério Público, na vaga destinada ao Ministério Público Federal. A indicação cita o art. 130-A, inciso II, da Constituição Federal.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171944"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

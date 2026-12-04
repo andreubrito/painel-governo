@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-29-2023",
+ "rotulo": "PLN 29/2023",
+ "dica": "Estima a receita da União para 2024 em R$ 5.543.226.083.801,00 e fixa a despesa no mesmo valor, abrangendo os Orçamentos Fiscal e da Seguridade Social e o Orçamento de Investimento das empresas em que a União detém a maioria do capital social com direito a voto.",
+ "ficha": "Fixa a receita e a despesa totais dos Orçamentos Fiscal e da Seguridade Social em R$ 5.391.886.766.414,00, incluído o refinanciamento da dívida pública federal, de R$ 1.736.506.931.081,00. Autoriza a abertura de créditos suplementares, desde que compatíveis com a meta de resultado primário e com os limites de despesas primárias da lei complementar prevista na Emenda Constitucional nº 126, entre outras condições.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2384934",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159659",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322476"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322476",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-23-2023",
+ "rotulo": "OFS 23/2023",
+ "dica": "Submete ao Senado a indicação do desembargador José Edivaldo Rocha Rotondano, do Tribunal de Justiça do Estado da Bahia, para o Conselho Nacional de Justiça, no biênio 2023/2025.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de José Edivaldo Rocha Rotondano para compor o Conselho Nacional de Justiça no biênio 2023/2025, nos termos do art. 103-B, incisos IV e V, da Constituição. A indicação foi feita pelo Supremo Tribunal Federal em sessão administrativa realizada entre 19 e 21 de setembro de 2023.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160388",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/667cef4a-e183-439a-8f88-36c9dc86e485"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/667cef4a-e183-439a-8f88-36c9dc86e485",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

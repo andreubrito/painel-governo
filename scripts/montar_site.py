@@ -40,6 +40,48 @@ def cabecalho(topo, busca=True, menu=True):
     return re.sub(r"<!--/?(?:busca|menu)-->", "", topo)
 
 
+FATIAS_RESUMO = 64   # recortes/resumos/<número % 64>.json: a ficha baixa só a fatia da proposição
+
+
+def ler_resumos(cfg):
+    """Os resumos que vão ao site, de textos/resumos/<chave>.json. Entra só o que passou no teste automático e na
+    segunda leitura (ferramentas/resumos). O que ainda espera a leitura humana só entra com resumos.em_revisao
+    em config/site.json, e aparece com o selo "em revisão"; o que a leitura humana reprovou nunca entra."""
+    pasta = os.path.join(RAIZ, "textos", "resumos")
+    em_revisao = bool((cfg.get("resumos") or {}).get("em_revisao"))
+    itens = {}
+    if not os.path.isdir(pasta):
+        return itens
+    for a in sorted(os.listdir(pasta)):
+        if not a.endswith(".json"):
+            continue
+        r = json.loads(ler(os.path.join(pasta, a)))
+        c = r.get("conferencia") or {}
+        humana = c.get("leitura_humana")
+        if c.get("teste_automatico") != "aprovado" or c.get("segunda_leitura") != "aprovado" or humana == "reprovado":
+            continue
+        if humana != "aprovado" and not em_revisao:
+            continue
+        if not r.get("dica") or not re.fullmatch(r"[A-Z]+-\d+-\d{4}", r.get("chave") or ""):
+            continue
+        itens[r["chave"]] = {"dica": r["dica"], "ficha": r.get("ficha") or r["dica"], "texto_lido": r.get("texto_lido"),
+                             "fonte_lida_em": r.get("fonte_lida_em"), "em_revisao": humana != "aprovado"}
+    return itens
+
+
+def gravar_resumos(saida, itens):
+    pasta = os.path.join(saida, "recortes", "resumos")
+    os.makedirs(pasta, exist_ok=True)
+    # dicas.json: [dica, data em que o texto oficial foi lido, 1 se ainda em revisão], para o cursor e o botão Resumo
+    dicas = {k: [r["dica"], r["fonte_lida_em"], 1 if r["em_revisao"] else 0] for k, r in itens.items()}
+    gravar(os.path.join(pasta, "dicas.json"), json.dumps({"itens": dicas}, ensure_ascii=False, separators=(",", ":")))
+    fatias = {}
+    for k, r in itens.items():
+        fatias.setdefault(int(k.split("-")[1]) % FATIAS_RESUMO, {})[k] = r
+    for n, d in fatias.items():
+        gravar(os.path.join(pasta, f"{n}.json"), json.dumps(d, ensure_ascii=False, separators=(",", ":")))
+
+
 def montar(dados, saida, demo):
     cfg = json.loads(ler(os.path.join(RAIZ, "config", "site.json")))
     shutil.rmtree(saida, ignore_errors=True)
@@ -57,7 +99,9 @@ def montar(dados, saida, demo):
         fatias = N_FATIAS
     except Exception:
         pass
-    painel = {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"]}
+    resumos = ler_resumos(cfg)
+    painel = {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"],
+              "resumos": {"n": len(resumos), "fatias": FATIAS_RESUMO}}
     sub = lambda t: t.replace("{{NOME}}", cfg["nome"]).replace("{{SELO}}", cfg["selo"])
     paginas = 0
     for raiz, _, arqs in os.walk(os.path.join(SITE, "paginas")):
@@ -102,13 +146,15 @@ def montar(dados, saida, demo):
     rec = os.path.join(dados, "recortes")
     if os.path.isdir(rec):
         shutil.copytree(rec, os.path.join(saida, "recortes"))
+    if resumos:
+        gravar_resumos(saida, resumos)
     # Ferramentas (simuladores migrados): montadas pelo próprio pacote
     sim = os.path.join(RAIZ, "ferramentas", "montar.py")
     if os.path.exists(sim):
         r = subprocess.run([sys.executable, sim, "--saida", saida], cwd=RAIZ)
         if r.returncode:
             raise SystemExit("falha ao montar os simuladores")
-    print(f"site montado em {saida}: {paginas} páginas, modo {'demonstração' if demo else 'com login'}, recortes {'incluídos' if os.path.isdir(rec) else 'AUSENTES'}")
+    print(f"site montado em {saida}: {paginas} páginas, modo {'demonstração' if demo else 'com login'}, recortes {'incluídos' if os.path.isdir(rec) else 'AUSENTES'}, {len(resumos)} resumos")
 
 
 if __name__ == "__main__":

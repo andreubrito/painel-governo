@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4930-2025",
+ "rotulo": "PL 4930/2025",
+ "dica": "Permite instituir Cota de Reserva Ambiental sobre a vegetação nativa da Reserva Legal de imóveis em área de floresta ou cerrado na Amazônia Legal, desde que cumpridos os percentuais mínimos de reserva e mantida a função ecológica da área.",
+ "ficha": "Altera o art. 44 do Código Florestal para que possa ser instituída Cota de Reserva Ambiental relativa à vegetação nativa que integra a Reserva Legal de imóveis localizados em áreas de floresta ou cerrado na Amazônia Legal, além dos referidos no inciso V do art. 3º. A condição é atender os percentuais mínimos previstos no art. 12 e manter a função ecológica da Reserva Legal. O texto define essa autorização como medida compensatória à exigência de manter 80% ou 35% de vegetação nativa, em áreas de floresta ou cerrado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2566886",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3011932"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3011932",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

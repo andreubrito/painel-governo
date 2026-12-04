@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-27-2025",
+ "rotulo": "MSF 27/2025",
+ "dica": "Submete ao Senado Federal o nome de Orlando Leite Ribeiro, Ministro de Primeira Classe da Carreira de Diplomata, para exercer o cargo de Embaixador do Brasil na República Tcheca.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de Orlando Leite Ribeiro, Ministro de Primeira Classe da Carreira de Diplomata do Ministério das Relações Exteriores, para exercer o cargo de Embaixador do Brasil na República Tcheca, por período não superior a 5 anos consecutivos. A atual ocupante do cargo, Sônia Regina Guimarães Gomes, foi removida no contexto da renovação periódica das chefias das Missões Diplomáticas brasileiras.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169018",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4233762d-4958-4296-a819-66f58f43c239"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4233762d-4958-4296-a819-66f58f43c239",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

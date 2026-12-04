@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2750-2024",
+ "rotulo": "PL 2750/2024",
+ "dica": "Autoriza a União a aumentar em até R$ 500 milhões sua participação no Fundo Garantidor de Operações (FGO) para garantir operações do Programa Nacional de Fortalecimento da Agricultura Familiar (Pronaf).",
+ "ficha": "Autoriza a União a subscrever cotas adicionais, até R$ 500 milhões, em patrimônio segregado do FGO usado só para operações do Pronaf. Instituições financeiras que contratam crédito rural do Pronaf podem pedir garantia de até 100% do valor de cada operação, sem a comissão pecuniária. Valores não usados até 31 de dezembro de 2027 voltam à União por resgate de cotas. Autoriza ainda transferir ao FGO valores não usados da Lei nº 14.690, de 3 de outubro de 2023.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2446768",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165669",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c8555402-c814-4c9b-bcbb-0696da48bdb7"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c8555402-c814-4c9b-bcbb-0696da48bdb7",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

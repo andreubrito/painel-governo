@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1400-2026",
+ "rotulo": "MPV 1400/2026",
+ "dica": "Altera a Lei nº 14.237, de 19 de novembro de 2021, para que ela vigore até 19 de novembro de 2031, prorrogando o prazo de vigência do Auxílio Gás do Povo.",
+ "ficha": "Dá nova redação ao art. 8º da Lei nº 14.237, de 19 de novembro de 2021, para prorrogar o prazo de vigência do Auxílio Gás do Povo. Pela nova redação, a lei entra em vigor na data de sua publicação e vigora até 19 de novembro de 2031, produzindo efeitos desde a abertura dos créditos orçamentários necessários à sua execução.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2651386",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176244",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9faca3b1-756d-4ac3-9d32-cbffe0acc99e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9faca3b1-756d-4ac3-9d32-cbffe0acc99e",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

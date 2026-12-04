@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-24-2026",
+ "rotulo": "PLN 24/2026",
+ "dica": "Estima a receita e fixa a despesa da União para 2027 em R$ 7.449.118.549.923,00, nos orçamentos Fiscal, da Seguridade Social e de Investimento.",
+ "ficha": "É a lei que prevê quanto a União vai arrecadar e gastar em 2027: R$ 7.449.118.549.923,00 de receita e o mesmo valor de despesa. Nos Orçamentos Fiscal e da Seguridade Social, a receita e a despesa somam R$ 7.239.465.493.926,00, incluindo R$ 2.185.675.458.407,00 para refinanciar a dívida pública federal. O Orçamento de Investimento cobre as empresas em que a União tem a maioria do capital com direito a voto.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2645082",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175623",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176089"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176089",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

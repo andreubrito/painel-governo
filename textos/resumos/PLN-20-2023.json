@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-20-2023",
+ "rotulo": "PLN 20/2023",
+ "dica": "Abre crédito suplementar de R$ 19.519.660,00 ao Orçamento de Investimento da União, em favor da Autoridade Portuária de Santos S.A. e da Agência Brasileira Gestora de Fundos Garantidores e Garantias S.A., com geração própria de recursos.",
+ "ficha": "R$ 19.076.960,00 vão à Autoridade Portuária de Santos, para reforçar o projeto da Avenida Perimetral Portuária no Porto de Santos, no trecho da Alamoa, e permitir concluir as obras de pavimentação e drenagem. R$ 442.700,00 vão à Agência Brasileira Gestora de Fundos Garantidores e Garantias, para aquisição de bens, incluindo a atualização do parque tecnológico da empresa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2375391",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158905",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305097"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305097",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

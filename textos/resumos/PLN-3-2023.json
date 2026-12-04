@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-3-2023",
+ "rotulo": "PLN 3/2023",
+ "dica": "Abre crédito especial de R$ 71.440.080.510,00 ao Orçamento da Seguridade Social, em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, para o Programa Bolsa Família, com recursos da anulação de outras dotações.",
+ "ficha": "Abre crédito especial de R$ 71.440.080.510,00 no Orçamento da Seguridade Social, em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome. Os recursos vêm da anulação de outras dotações. O crédito transpõe para o Programa Bolsa Família o saldo do Programa Auxílio Brasil e financia a transferência de renda às famílias beneficiárias, a gestão e operacionalização do programa e o apoio a Estados, Municípios e Distrito Federal pelo Índice de Gestão Descentralizada e pelo Cadastro Único.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2355729",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156780",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2257515"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2257515",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

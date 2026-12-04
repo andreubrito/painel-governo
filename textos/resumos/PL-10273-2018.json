@@ -1,0 +1,19 @@
+{
+ "chave": "PL-10273-2018",
+ "rotulo": "PL 10273/2018",
+ "dica": "Muda a lei da Política Nacional do Meio Ambiente para que o Ibama possa cobrar a Taxa de Controle e Fiscalização Ambiental (TCFA) apenas de atividades sujeitas a licenciamento ou autorização ambiental de competência da União.",
+ "ficha": "É sujeito passivo da TCFA quem exerça as atividades do Anexo VIII que estejam sujeitas a licenciamento ou autorização ambiental de competência da União. Quem exercer mais de uma atividade sujeita à taxa paga relativamente a apenas uma delas, pelo valor mais elevado. Empresa de médio porte é a de receita bruta anual relacionada a essas atividades superior ao previsto para empresa de pequeno porte na Lei Complementar nº 123, de 14 de dezembro de 2006, e igual ou inferior a R$ 300.000.000,00; acima disso é de grande porte. Vale como crédito, até o limite de sessenta por cento, o valor pago a Estado, Município ou Distrito Federal como taxa de fiscalização ambiental.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2175977",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1661921"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1661921",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

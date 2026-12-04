@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1239-2024",
+ "rotulo": "MPV 1239/2024",
+ "dica": "Muda a lei da contratação temporária de brigadistas pelo Ibama e ICMBio contra incêndios florestais: o prazo de impedimento à recontratação, na hipótese do inciso I do art. 12, será de três meses.",
+ "ficha": "Acrescenta um parágrafo único ao art. 12 da Lei nº 7.957, de 20 de dezembro de 1989: o prazo de impedimento à recontratação, para a hipótese do inciso I, será de três meses. A lei trata da contratação de pessoal por tempo determinado para prevenção, controle e combate de incêndios florestais. A medida entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2447303",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164568",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458983"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458983",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

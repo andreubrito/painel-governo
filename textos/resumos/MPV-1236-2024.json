@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1236-2024",
+ "rotulo": "MPV 1236/2024",
+ "dica": "Permite ao Ministro da Fazenda alterar alíquotas da tributação simplificada de remessas postais internacionais, inclusive de medicamentos importados por pessoa física, e prevê que veículos possam ser importados por empresa importadora, por conta e ordem ou por encomenda.",
+ "ficha": "Altera o Decreto-Lei nº 1.804, de 1980: ato do Ministro da Fazenda poderá mudar as alíquotas de medicamentos importados por pessoa física para uso próprio e, respeitadas as mínimas de 20% e 60%, diferenciar produtos importados por via postal ou conforme a adesão a programa de conformidade da Receita Federal. A isenção da Portaria nº 156, de 1999, vale para remessas com declaração registrada até 31 de julho de 2024; os arts. 32 e 34 da Lei nº 14.902 se aplicam a partir de 1º de agosto de 2024. Altera também o Programa Mover, permitindo importar veículos por pessoa jurídica importadora.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2443935",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164357",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451172"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451172",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

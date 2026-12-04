@@ -1,0 +1,19 @@
+{
+ "chave": "PRC-131-2023",
+ "rotulo": "PRC 131/2023",
+ "dica": "Muda a estrutura dos cargos efetivos da Carreira Legislativa da Câmara dos Deputados: renomeia os cargos, extingue os de Analista Legislativo Assistente Técnico e de Analista Legislativo Psicólogo e exige nível superior nos concursos.",
+ "ficha": "Define atribuições comuns a todos os cargos efetivos e, no Anexo III, requisitos de ingresso, lotações e atribuições específicas. A exigência de nível superior não configura ascensão funcional nem altera a remuneração de quem ocupa o cargo de Técnico Legislativo. Também muda a Resolução nº 18, de 2003: o Departamento de Polícia Legislativa passa a se chamar Departamento de Polícia Legislativa Federal, com requisitos de ingresso e prerrogativas para o cargo de Técnico Legislativo especialidade Policial Legislativo Federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2415583",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2380124"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2380124",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

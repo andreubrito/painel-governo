@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-204-2021",
+ "rotulo": "PDL 204/2021",
+ "dica": "Aprova o texto do Tratado sobre Extradição entre a República Federativa do Brasil e os Emirados Árabes Unidos, assinado em Brasília, em 15 de março de 2019.",
+ "ficha": "Aprova o texto do Tratado sobre Extradição entre a República Federativa do Brasil e os Emirados Árabes Unidos, assinado em Brasília, em 15 de março de 2019. A alínea a do parágrafo 1 do Artigo 14 do Tratado deve ser promulgada com a redação: um delito pelo qual a extradição foi concedida. Ficam sujeitos à aprovação do Congresso Nacional os atos que possam resultar em revisão do Tratado e os ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2283136",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168171",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2012392"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2012392",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

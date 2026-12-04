@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3295-2025",
+ "rotulo": "PL 3295/2025",
+ "dica": "Obriga que semáforos instalados ou substituídos em unidades federativas com mais de 50.000 habitantes tenham dispositivos sonoros, com sons diferentes para travessia e espera, para informar pessoas com deficiência visual ou outras deficiências.",
+ "ficha": "Os dispositivos sonoros deverão indicar o momento de travessia e o de espera, em ambos os sentidos. Altera o art. 9º da Lei nº 10.098, de 2000: semáforos para pedestres deverão ter mecanismo de sinal sonoro suave, intermitente e sem estridência, ou mecanismo alternativo de orientação, com prazo de 18 meses para os entes federados que preencham o requisito. A implantação será precedida de campanha informativa e educativa. O CONTRAN regulamenta em 180 dias, e a lei entra em vigor 12 meses após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2533306",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2951340"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2951340",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

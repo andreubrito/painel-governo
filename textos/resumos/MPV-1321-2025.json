@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1321-2025",
+ "rotulo": "MPV 1321/2025",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 2.500.000,00 para o Ministério da Agricultura e Pecuária, na Embrapa, em pesquisa, desenvolvimento e transferência de tecnologias para a agropecuária, no combate à praga vassoura de bruxa ou morte descendente da mandioca.",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 2.500.000,00 em favor do Ministério da Agricultura e Pecuária. O dinheiro vai para a Empresa Brasileira de Pesquisa Agropecuária (Embrapa), na ação de Pesquisa, Desenvolvimento e Transferência de Tecnologias para a Agropecuária, voltada ao combate à praga conhecida como vassoura de bruxa ou morte descendente da mandioca.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2573486",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171113",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055045"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055045",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

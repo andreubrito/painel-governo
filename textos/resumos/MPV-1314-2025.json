@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1314-2025",
+ "rotulo": "MPV 1314/2025",
+ "dica": "Autoriza usar até R$ 12.000.000.000,00 do superavit financeiro de fontes supervisionadas pelo Ministério da Fazenda e recursos livres das instituições financeiras em linhas de crédito rural para liquidar ou amortizar dívidas de produtores rurais afetados por eventos adversos.",
+ "ficha": "Autoriza usar o superavit financeiro apurado em 31 de dezembro de 2024, até R$ 12.000.000.000,00, em linha de crédito rural para liquidar ou amortizar dívidas de produtores rurais; os recursos são repassados ao BNDES e o Conselho Monetário Nacional define as condições. Podem tomar essa linha produtores rurais e cooperativas de produção agropecuária com perda em duas ou mais safras de 1º de julho de 2020 a 30 de junho de 2025 por eventos climáticos adversos. Autoriza também as instituições financeiras a contratar, em 2025 e 2026, linha de crédito rural com recursos livres para o mesmo fim.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2557564",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170380",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055035"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055035",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

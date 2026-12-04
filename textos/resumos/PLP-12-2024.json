@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-12-2024",
+ "rotulo": "PLP 12/2024",
+ "dica": "Define que motoristas de aplicativo de veículos de quatro rodas são trabalhadores autônomos por plataforma, com liberdade para escolher dias e horários, e cria mecanismos de inclusão previdenciária.",
+ "ficha": "Regula a relação entre as empresas de aplicativo de transporte de passageiros e os motoristas de veículos de quatro rodas. O motorista é considerado trabalhador autônomo por plataforma, sem exclusividade e sem tempo mínimo à disposição, e pode usar mais de um aplicativo. O tempo máximo de conexão a uma mesma plataforma é de doze horas por dia. Sindicatos da categoria e das empresas negociam os demais direitos, e a proposta traz mecanismos de inclusão previdenciária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2419243",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391423"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391423",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

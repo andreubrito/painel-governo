@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-11-2023",
+ "rotulo": "PLN 11/2023",
+ "dica": "Abre crédito especial de R$ 3.136.572.032,00 ao Orçamento Fiscal da União, em favor dos Ministérios da Educação, da Justiça e Segurança Pública, dos Transportes e de Portos e Aeroportos e de transferências a Estados, DF e Municípios, com recursos da anulação de outras dotações.",
+ "ficha": "Abre crédito especial de R$ 3.136.572.032,00 no Orçamento Fiscal, com recursos da anulação de outras dotações. O crédito atende auxílio-moradia no Instituto Federal de Sergipe e, no exterior, na Agência Nacional de Aviação Civil; a construção da nova sede da Superintendência Regional da Polícia Federal em Belo Horizonte; obras do DNIT, como a segunda ponte internacional sobre o Rio Jaguarão e a duplicação da BR-080/DF; e a Política Nacional Aldir Blanc de Fomento à Cultura, por meio do Fundo Nacional de Cultura.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2365908",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157740",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2279971"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2279971",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

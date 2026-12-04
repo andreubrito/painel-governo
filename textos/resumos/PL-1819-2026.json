@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1819-2026",
+ "rotulo": "PL 1819/2026",
+ "dica": "Isenta do imposto de renda parte dos rendimentos de aposentadoria, pensão, reserva remunerada e reforma, com limites mensais que crescem por faixa de idade: de R$ 3.807,96 aos 70 anos a R$ 15.231,84 aos 100 anos.",
+ "ficha": "Acrescenta à Lei nº 7.713, de 22 de dezembro de 1988, isenções de imposto de renda sobre rendimentos de aposentadoria, pensão, reserva remunerada e reforma, a partir do mês em que o contribuinte completar certas idades, sem prejuízo da parcela isenta da tabela mensal. O limite mensal isento é de R$ 3.807,96 aos 70 anos, R$ 5.711,94 aos 75, R$ 7.615,92 aos 80, R$ 9.519,90 aos 85, R$ 11.423,88 aos 90, R$ 13.327,86 aos 95 e R$ 15.231,84 aos 100 anos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2616005",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3113093"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3113093",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

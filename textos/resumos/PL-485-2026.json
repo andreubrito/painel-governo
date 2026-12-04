@@ -1,0 +1,19 @@
+{
+ "chave": "PL-485-2026",
+ "rotulo": "PL 485/2026",
+ "dica": "Obriga o poder público a assegurar ao menos uma Delegacia Especializada de Atendimento à Mulher nos municípios que sejam sede de comarca ou tenham população superior a vinte mil habitantes, de forma gradual.",
+ "ficha": "Acrescenta o art. 2º-A à Lei nº 14.541, de 3 de abril de 2023: o poder público deve assegurar a instalação e o funcionamento de ao menos uma Delegacia Especializada de Atendimento à Mulher nos municípios que sejam sede de comarca ou tenham população superior a vinte mil habitantes, conforme o último censo demográfico. A implementação é gradual, observada a disponibilidade orçamentária, com prioridade às localidades com maiores índices de violência doméstica e familiar contra a mulher.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2602562",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081849"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081849",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

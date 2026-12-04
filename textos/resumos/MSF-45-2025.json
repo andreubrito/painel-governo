@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-45-2025",
+ "rotulo": "MSF 45/2025",
+ "dica": "Submete ao Senado a indicação de Octavio Penna Pieranti para o cargo de membro do Conselho Diretor da Agência Nacional de Telecomunicações (Anatel), na vaga decorrente do término do mandato de Moisés Queiroz Moreira.",
+ "ficha": "Submete à apreciação do Senado o nome de Octavio Penna Pieranti para o cargo de membro do Conselho Diretor da Agência Nacional de Telecomunicações (Anatel), na vaga decorrente do término do mandato de Moisés Queiroz Moreira. A indicação se apoia no art. 52, inciso III, alínea f, da Constituição, combinado com o art. 23 da Lei nº 9.472, de 16 de julho de 1997.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169669",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2c0bf0e5-1c57-4036-a188-769220b7505a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2c0bf0e5-1c57-4036-a188-769220b7505a",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

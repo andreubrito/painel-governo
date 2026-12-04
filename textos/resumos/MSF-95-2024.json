@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-95-2024",
+ "rotulo": "MSF 95/2024",
+ "dica": "Submete ao Senado o nome de Larissa Oliveira Rêgo para exercer o cargo de Diretora da Agência Nacional de Águas e Saneamento Básico (ANA), na vaga do mandato de Vitor Eduardo de Almeida Saback, que renunciou.",
+ "ficha": "O nome é submetido ao Senado com base no art. 52, inciso III, alínea \"f\", da Constituição, combinado com o art. 9º da Lei nº 9.984, de 17 de julho de 2000. O cargo é o de Diretora da Agência Nacional de Águas e Saneamento Básico (ANA). A vaga é a do mandato de Vitor Eduardo de Almeida Saback, que renunciou. A indicação prevê mandato até 17 de julho de 2029.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166760",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/58028030-64e4-4174-98f3-92a8080390ed"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/58028030-64e4-4174-98f3-92a8080390ed",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

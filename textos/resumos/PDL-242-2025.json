@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-242-2025",
+ "rotulo": "PDL 242/2025",
+ "dica": "Aprova o texto de adesão do Brasil ao Convênio Constitutivo e ao Convênio de Administração do Fundo Multilateral de Investimentos IV (FUMIN IV), assinada em Punta Cana, República Dominicana, em 10 de março de 2024.",
+ "ficha": "Aprova a adesão do Brasil ao Convênio Constitutivo e ao Convênio de Administração do FUMIN IV. A aprovação vale no entendimento de que o termo gênero, nos trechos indicados do Convênio Constitutivo, deve ser interpretado como sexo biológico, masculino e feminino. Ficam sujeitos à aprovação do Congresso Nacional os atos que possam resultar em denúncia ou revisão dos Convênios e os ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2517547",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171111",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2919995"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2919995",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

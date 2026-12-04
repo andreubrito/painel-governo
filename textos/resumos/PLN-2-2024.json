@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-2-2024",
+ "rotulo": "PLN 2/2024",
+ "dica": "Abre crédito especial de R$ 7.377.849,00 para a Fundação Universidade Federal do Vale do São Francisco, na ação de assistência ao estudante de ensino superior, com recursos tirados de apoio a escolas em tempo integral.",
+ "ficha": "Abre crédito especial de R$ 7.377.849,00 no Orçamento Fiscal da União, em favor do Ministério da Educação, para a Fundação Universidade Federal do Vale do São Francisco. O dinheiro vai para a ação Assistência ao Estudante de Ensino Superior, na Região Nordeste, e vem da anulação da dotação de Apoio à Implantação de Escolas em Tempo Integral.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2427125",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163056",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2408074"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2408074",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

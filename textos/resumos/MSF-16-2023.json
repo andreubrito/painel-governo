@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-16-2023",
+ "rotulo": "MSF 16/2023",
+ "dica": "Submete ao Senado a indicação do diplomata Arthur Henrique Villanova Nogueira, Ministro de Segunda Classe, para Embaixador do Brasil na República do Malawi, sem prejuízo das atribuições de Embaixador na República da Zâmbia.",
+ "ficha": "O Presidente da República submete ao Senado Federal o nome de Arthur Henrique Villanova Nogueira, Ministro de Segunda Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores. O cargo é o de Embaixador do Brasil na República do Malawi, mantidas as atribuições de Embaixador do Brasil na República da Zâmbia. A mensagem segue o art. 52, inciso IV, da Constituição e a Lei nº 11.440, de 2006, e traz anexas as informações de qualificação profissional.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157168",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2ffadea5-05e9-4005-bd6f-b576314893ec"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2ffadea5-05e9-4005-bd6f-b576314893ec",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

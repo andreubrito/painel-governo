@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2829-2025",
+ "rotulo": "PL 2829/2025",
+ "dica": "Torna de nível superior os cargos de Auditor Federal e Técnico Federal de Controle Externo do Tribunal de Contas da União, prevê funções de confiança de FC-1 a FC-8 e gratificação de desempenho de 40% a 100%, e exige pós-graduação para promoção entre classes.",
+ "ficha": "Altera a Lei nº 10.356, de 27 de dezembro de 2001. Define os cargos efetivos de Auditor Federal de Controle Externo e de Técnico Federal de Controle Externo como de nível superior e muda suas atribuições. Prevê funções de confiança de FC-1 a FC-8, cuja criação depende de autorização expressa na lei orçamentária anual. A Gratificação de Desempenho e Alinhamento Estratégico passa a ser de no mínimo 40% e no máximo 100%, conforme critérios em ato do Tribunal de Contas da União; a promoção entre classes passa a exigir também curso de pós-graduação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2524984",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171809",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934251"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934251",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

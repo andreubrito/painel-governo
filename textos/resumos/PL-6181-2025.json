@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6181-2025",
+ "rotulo": "PL 6181/2025",
+ "dica": "Cria a ocupação de extensionista rural, profissional que presta assistência técnica e extensão rural, e manda incluí-la na Classificação Brasileira de Ocupações.",
+ "ficha": "Reconhece o extensionista rural como categoria profissional multidisciplinar responsável pelos serviços de assistência técnica e extensão rural, em órgãos públicos federais, estaduais, distritais e municipais e em instituições privadas credenciadas. A ocupação será incluída na Classificação Brasileira de Ocupações. O Ministério do Trabalho e Emprego, ouvido o Ministério do Desenvolvimento Agrário e Agricultura Familiar, define o conteúdo da ocupação, os perfis profissionais e as atividades. Atinge profissionais da assistência técnica rural e as famílias atendidas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2592973",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060385"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060385",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

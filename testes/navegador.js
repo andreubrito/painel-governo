@@ -6,7 +6,8 @@
    nem evento cancelado nos alertas; a Pauta recolhe cancelados e adiados; o cabeçalho acompanha a rolagem e é o
    mesmo nos simuladores; a busca sugere ao digitar, tolera erro de digitação, acha MP pelo apelido, abre a ficha
    pelo número e só baixa o índice de proposições quando precisa; os atalhos das páginas longas levam ao lugar; e o
-   atalho "Pular para o conteúdo" aparece ao receber o foco do teclado.
+   atalho "Pular para o conteúdo" aparece ao receber o foco do teclado; e o resumo das proposições abre com o cursor e
+   com o Tab no computador, no botão Resumo no celular, e aparece na ficha.
    Em tela estreita (até 860 px), cada rota do painel é medida: nenhum texto abaixo de 13 px, todo controle com pelo
    menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px. E o acabamento: faixas de cadeiras
    com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
@@ -439,6 +440,76 @@ const ROTAS_PADRAO = [
         const g = await pg.evaluate(() => ({ dentro: !!(document.activeElement && document.activeElement.closest('main')), tag: document.activeElement && document.activeElement.tagName }));
         confere(g.dentro, '1280 depois do atalho, o Tab seguinte cai dentro do conteúdo', g);
       } catch (e) { confere(false, '1280 atalho de teclado', { erro: e.message.slice(0, 200) }); }
+      await ctx.close();
+    }
+    // resumo das proposições: no computador, a dica abre com o cursor parado e com o foco do teclado; no celular, o
+    // botão Resumo abre a folha na base da tela; na ficha, "Em poucas palavras" traz o texto e a fonte
+    for (const w of [1280, 390]) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
+      const pg = await ctx.newPage();
+      const L = String(w).padStart(4);
+      try {
+        await pg.goto(base + '/congresso/proposicoes', { waitUntil: 'networkidle', timeout: 60000 });
+        if (w <= 860) await pg.waitForSelector('.resumo-bt', { state: 'visible', timeout: 15000 });
+        await pg.waitForTimeout(400);
+        const alvo = await pg.evaluate(async celular => {
+          const d = (await (await fetch('/recortes/resumos/dicas.json')).json()).itens;
+          const idDe = a => new URL(a.href).searchParams.get('id');
+          const a = celular
+            ? [...document.querySelectorAll('.resumo-bt')].map(b => b.previousElementSibling).find(x => x && x.getBoundingClientRect().width > 0)
+            : [...document.querySelectorAll('#conteudo a[href^="/proposicao?id="]')].find(x => d[idDe(x)] && x.getBoundingClientRect().width > 0);
+          if (!a) return null;
+          a.setAttribute('data-teste-resumo', '1');
+          return { k: idDe(a), dica: (d[idDe(a)] || [])[0], n: Object.keys(d).length };
+        }, w <= 860);
+        if (!alvo || !alvo.dica) confere(false, `${L} resumo: a carteira tem proposição com resumo`, alvo);
+        else if (w > 860) {
+          const a = pg.locator('[data-teste-resumo]');
+          await a.scrollIntoViewIfNeeded();
+          const mede = () => pg.evaluate(() => {
+            const e = document.getElementById('dicaProp');
+            if (!e || e.hidden) return { aberta: false };
+            const r = e.getBoundingClientRect();
+            return { aberta: true, texto: e.querySelector('.dica__txt').textContent, selo: (e.querySelector('.dica__selo') || {}).textContent, dentro: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, descrito: document.querySelector('[data-teste-resumo]').getAttribute('aria-describedby') === 'dicaProp' };
+          });
+          await a.hover(); await pg.waitForTimeout(800);
+          const m1 = await mede();
+          confere(m1.aberta && m1.texto === alvo.dica && /Resumo feito por IA a partir do texto oficial/.test(m1.selo) && m1.dentro && m1.descrito, `${L} resumo: o cursor parado sobre ${alvo.k} abre a dica com o resumo e o selo, dentro da tela (${alvo.n} resumos publicados)`, m1);
+          await pg.mouse.move(2, 400); await pg.waitForTimeout(200);
+          const m2 = await mede();
+          confere(!m2.aberta, `${L} resumo: a dica fecha quando o cursor sai`, m2);
+          await a.focus(); await pg.waitForTimeout(800);
+          const m3 = await mede();
+          await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+          const m4 = await mede();
+          confere(m3.aberta && m3.texto === alvo.dica && !m4.aberta, `${L} resumo: o foco do teclado abre a dica e Esc fecha`, { m3, m4 });
+        } else {
+          const b = pg.locator('[data-teste-resumo] + .resumo-bt');
+          await b.scrollIntoViewIfNeeded();
+          const bt = await b.evaluate(e => { const r = e.getBoundingClientRect(); return { dentro: r.left >= 0 && r.right <= document.documentElement.clientWidth, letra: parseFloat(getComputedStyle(e).fontSize) }; });
+          await b.click(); await pg.waitForTimeout(300);
+          const f = await pg.evaluate(() => {
+            const e = document.querySelector('.folha');
+            if (!e || e.hidden) return { aberta: false };
+            const r = e.getBoundingClientRect(), ab = e.querySelector('a.bt');
+            return { aberta: true, texto: e.querySelector('.folha__txt').textContent, dentro: r.left >= 0 && r.right <= document.documentElement.clientWidth + 1 && r.bottom <= innerHeight + 1, ficha: ab && ab.getAttribute('href'), alturas: [...e.querySelectorAll('.bt')].map(x => Math.round(x.getBoundingClientRect().height)), letra: Math.min(...[...e.querySelectorAll('p')].map(x => parseFloat(getComputedStyle(x).fontSize))), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+          });
+          confere(bt.dentro && bt.letra >= 13 && f.aberta && f.texto === alvo.dica && f.dentro && f.ficha === '/proposicao?id=' + encodeURIComponent(alvo.k) && f.alturas.length === 2 && f.alturas.every(h => h >= 44) && f.letra >= 13 && f.sobra <= 0, `${L} resumo: o botão Resumo de ${alvo.k} abre a folha com o resumo, o selo e o caminho da ficha`, { bt, f });
+          await pg.click('.folha [data-fechar]'); await pg.waitForTimeout(150);
+          const g = await pg.evaluate(() => ({ fechada: document.querySelector('.folha').hidden, foco: !!document.activeElement && document.activeElement.classList.contains('resumo-bt') }));
+          confere(g.fechada && g.foco, `${L} resumo: Fechar recolhe a folha e devolve o foco ao botão`, g);
+        }
+        if (alvo && alvo.dica) {
+          await pg.goto(base + '/proposicao?id=' + encodeURIComponent(alvo.k), { waitUntil: 'networkidle', timeout: 60000 });
+          await pg.waitForTimeout(300);
+          const fi = await pg.evaluate(async k => {
+            const r = (await (await fetch(`/recortes/resumos/${parseInt(k.split('-')[1], 10) % P.CFG.resumos.fatias}.json`)).json())[k];
+            const e = document.getElementById('emPoucas'), t = e && e.querySelector('.em-poucas');
+            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent === r.ficha, fonte: !!e && /Resumo feito por IA a partir do/.test(e.textContent) && !!e.querySelector('.fonte a[href^="http"]') };
+          }, alvo.k);
+          confere(fi.visivel && fi.igual && fi.fonte, `${L} resumo: a ficha de ${alvo.k} mostra "Em poucas palavras" com o texto e o link do texto oficial`, fi);
+        }
+      } catch (e) { confere(false, `${L} resumo das proposições`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
   }

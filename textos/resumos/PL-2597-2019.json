@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2597-2019",
+ "rotulo": "PL 2597/2019",
+ "dica": "Muda a Lei Anticorrupção para que multas, perdimento de bens e outros valores de acordos feitos com base nela sejam aplicados em obras de infraestrutura ou na compra de veículos de transporte escolar nas escolas públicas.",
+ "ficha": "Altera o artigo 24 da Lei nº 12.846, de 2013. Multa, perdimento de bens e direitos ou outros valores provenientes de acordos feitos com base nessa lei serão aplicados em obras de infraestrutura ou na compra de veículos de transporte escolar nas escolas públicas de educação infantil, ensino fundamental e médio. A gestão dos recursos fica com o Conselho de Acompanhamento e Controle Social do FUNDEB, que seleciona os projetos apresentados em chamada pública.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2199740",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1739773"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1739773",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

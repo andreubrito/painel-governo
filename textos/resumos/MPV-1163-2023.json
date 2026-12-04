@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1163-2023",
+ "rotulo": "MPV 1163/2023",
+ "dica": "Reduz a zero, até 30 de junho de 2023, PIS/Pasep e Cofins sobre querosene de aviação e gás natural veicular, reduz esses tributos sobre gasolina e álcool e zera a Cide sobre gasolina.",
+ "ficha": "Reduz alíquotas de contribuições sobre operações com gasolina, álcool, gás natural veicular e querosene de aviação. Até 30 de junho de 2023, PIS/Pasep e Cofins ficam em zero para querosene de aviação e gás natural veicular, e em R$ 83,8380 e R$ 386,160 por metro cúbico para a gasolina. A Cide sobre a gasolina fica em zero. Suspende, até 31 de dezembro de 2023, PIS/Pasep e Cofins sobre petróleo comprado por refinarias para produzir combustíveis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2349631",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155963",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479824"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479824",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

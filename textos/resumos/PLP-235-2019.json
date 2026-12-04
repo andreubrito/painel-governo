@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-235-2019",
+ "rotulo": "PLP 235/2019",
+ "dica": "Institui o Sistema Nacional de Educação (SNE), que articula os sistemas de ensino da União, dos Estados, do Distrito Federal e dos Municípios, sob a coordenação da União, e fixa normas de cooperação entre eles em matéria educacional.",
+ "ficha": "O SNE articula os sistemas de ensino da União, dos Estados, do Distrito Federal e dos Municípios para integrar planejamento, formulação, implementação e avaliação de políticas de educação. Lei específica de cada ente federado instituirá os sistemas estaduais, distrital e municipais, ressalvados os Municípios que optem por se integrar ao sistema estadual. Entre os objetivos estão universalizar o acesso à educação básica de qualidade, erradicar o analfabetismo e assegurar o cumprimento do piso salarial profissional nacional dos profissionais do magistério público da educação básica.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2318217",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/139285",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2149911"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2149911",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

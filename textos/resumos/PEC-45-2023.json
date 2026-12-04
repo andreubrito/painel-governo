@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-45-2023",
+ "rotulo": "PEC 45/2023",
+ "dica": "Inclui no art. 5º da Constituição o inciso LXXX: a lei considerará crime a posse e o porte de entorpecentes e drogas afins, sem autorização ou em desacordo com determinação legal ou regulamentar, independentemente da quantidade.",
+ "ficha": "O novo inciso prevê distinguir traficante e usuário por todas as circunstâncias fáticas do caso concreto. Ao usuário se aplicam penas alternativas à prisão e tratamento contra dependência. A emenda entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2428236",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160011",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2410440"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2410440",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

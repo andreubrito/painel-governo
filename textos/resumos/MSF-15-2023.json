@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-15-2023",
+ "rotulo": "MSF 15/2023",
+ "dica": "Submete ao Senado o nome do diplomata Paulo Roberto Caminha de Castilhos França, Ministro de Primeira Classe, para exercer o cargo de Embaixador do Brasil na República Helênica.",
+ "ficha": "Encaminha ao Senado Federal, para apreciação, a indicação de Paulo Roberto Caminha de Castilhos França, Ministro de Primeira Classe do Quadro Especial da Carreira de Diplomata do Ministério das Relações Exteriores, para o cargo de Embaixador do Brasil na República Helênica. A mensagem do Presidente da República se baseia no art. 52, inciso IV, da Constituição e nos arts. 39 e 41 da Lei nº 11.440, de 2006. Anexa as informações de qualificação profissional.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157167",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1c0118c2-c427-456f-9551-137e964d68e4"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1c0118c2-c427-456f-9551-137e964d68e4",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

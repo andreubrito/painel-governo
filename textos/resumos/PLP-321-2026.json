@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-321-2026",
+ "rotulo": "PLP 321/2026",
+ "dica": "Eleva o crédito presumido de IBS e CBS na compra de resíduos sólidos de coletores incentivados e adia o recolhimento desses tributos quando eles fornecem resíduos e serviços a empresas do regime regular.",
+ "ficha": "O crédito presumido passa a ser calculado pela soma das alíquotas de referência do IBS estadual e municipal a partir de 2029 e pela alíquota de referência da CBS a partir de 2027. O recolhimento fica diferido no fornecimento de resíduos e nos serviços de coleta, triagem, transporte e logística reversa feitos por coletores incentivados. O adiamento vale só para essa operação, e não para as seguintes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2660024",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3205402"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3205402",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

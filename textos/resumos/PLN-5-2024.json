@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-5-2024",
+ "rotulo": "PLN 5/2024",
+ "dica": "Reforça com R$ 256.770.000,00 o Orçamento Fiscal da União: R$ 79.770.000 para obras do Exército por convênios em Goiás, Minas Gerais e Bagé (RS) e R$ 177.000.000 para o FUNGETUR, fundo do Ministério do Turismo.",
+ "ficha": "Reforça com R$ 256.770.000,00 o Orçamento Fiscal da União, em favor do Ministério da Defesa e de Operações Oficiais de Crédito. No Comando do Exército, R$ 79.770.000 mantêm obras feitas por convênios: duplicação da Rodovia GO-213, obras em Araguari e a barragem de Arvorezinha, em Bagé. No FUNGETUR, R$ 177.000.000 vêm do superávit financeiro de 2023; o restante vem da anulação de dotação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2429621",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163206",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2413248"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2413248",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-42-2023",
+ "rotulo": "MSF 42/2023",
+ "dica": "Submete ao Senado o nome de Carlos Antonio Rocha de Barros para exercer o cargo de Diretor-Executivo do Departamento Nacional de Infraestrutura de Transportes (DNIT).",
+ "ficha": "Submete à apreciação do Senado o nome de Carlos Antonio Rocha de Barros para exercer o cargo de Diretor-Executivo do Departamento Nacional de Infraestrutura de Transportes (DNIT). O pedido se baseia no art. 52, inciso III, alínea \"f\", da Constituição e no art. 88-A da Lei nº 10.233, de 5 de junho de 2001.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158393",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dab58ea3-5b8c-4309-bcee-a5ebe936f437"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dab58ea3-5b8c-4309-bcee-a5ebe936f437",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "OFS-2-2025",
+ "rotulo": "OFS 2/2025",
+ "dica": "Submete ao Senado a indicação de Carlos Vinícius Alves Ribeiro para compor o Conselho Nacional de Justiça (CNJ), na vaga destinada ao Ministério Público Estadual.",
+ "ficha": "A indicação é feita com base no art. 103-B, inciso XI, da Constituição Federal, para a vaga destinada ao Ministério Público Estadual no CNJ. O nome foi submetido ao Senado pelo Procurador-Geral da República, após consulta aos Procuradores-Gerais de Justiça. Carlos Vinícius Alves Ribeiro é Promotor de Justiça do Ministério Público do Estado de Goiás.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169568",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7bb2cdc9-7bc6-49a6-ba50-cfc12907a496"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7bb2cdc9-7bc6-49a6-ba50-cfc12907a496",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

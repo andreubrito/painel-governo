@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1189-2023",
+ "rotulo": "MPV 1189/2023",
+ "dica": "Autoriza o Poder Executivo federal a dar subvenção de até R$ 200.000.000,00, como desconto no crédito, a mutuários do Pronampe e do Pronaf com perdas nos eventos climáticos de setembro de 2023 em municípios do Rio Grande do Sul em calamidade pública.",
+ "ficha": "Autoriza subvenção econômica, limitada a R$ 200.000.000,00, em desconto em parcela única sobre o crédito contratado até 31 de dezembro de 2023 no Pronampe e no Pronaf. Altera a Lei nº 13.999, de 2020, para a União poder aumentar em até R$ 100.000.000,00 sua participação no FGO. Altera a Lei nº 14.042, de 2020, e cria o Peac-FGI Crédito Solidário RS, com garantia a empresas com receita bruta anual de até R$ 300.000.000,00.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2391643",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160227",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479850"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479850",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

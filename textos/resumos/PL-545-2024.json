@@ -1,0 +1,20 @@
+{
+ "chave": "PL-545-2024",
+ "rotulo": "PL 545/2024",
+ "dica": "Atualiza o regime da Embratur: acrescenta às suas atividades articular-se com agentes econômicos e apoiar grandes eventos internacionais, torna dispensável a licitação na sua contratação pela administração pública para essas atividades e muda regras do Fundo Nacional de Aviação Civil.",
+ "ficha": "O Ministério do Turismo, diretamente ou por intermédio da Embratur, poderá usar, mediante delegação ou convênio, os serviços das representações diplomáticas, econômicas e culturais do Brasil no exterior para captar turistas, eventos e investidores internacionais. Do total arrecadado pelo Fundo Nacional de Aviação Civil, 30% vão para o Ministério do Turismo, por 5 anos. Altera as Leis nºs 14.002, de 22 de maio de 2020, 11.771, de 17 de setembro de 2008, e 12.462, de 4 de agosto de 2011.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2419197",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163053",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d43e47fa-b158-4bdf-a30f-ae850bb38672"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d43e47fa-b158-4bdf-a30f-ae850bb38672",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

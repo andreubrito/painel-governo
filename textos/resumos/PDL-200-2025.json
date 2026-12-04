@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-200-2025",
+ "rotulo": "PDL 200/2025",
+ "dica": "Aprova a Portaria do Ministério das Comunicações nº 10.274, de 21 de agosto de 2023, que renova a concessão da Rádio Princesa do Sul Ltda., hoje Rádio Sempre Comunicações Ltda., em Goiatuba, Estado de Goiás.",
+ "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 10.274, de 21 de agosto de 2023. A portaria renova, a partir de 13 de março de 2015, a concessão da Rádio Princesa do Sul Ltda., atualmente denominada Rádio Sempre Comunicações Ltda., para explorar, pelo prazo de dez anos, sem direito de exclusividade, radiodifusão sonora em onda média, posteriormente adaptada para frequência modulada, no Município de Goiatuba, Estado de Goiás.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2507012",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2902699"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2902699",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

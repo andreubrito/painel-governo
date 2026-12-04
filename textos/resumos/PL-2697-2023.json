@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2697-2023",
+ "rotulo": "PL 2697/2023",
+ "dica": "Interpreta lei de 2004 para estender a redução a zero do PIS/Pasep e da Cofins às vendas internas às Áreas de Livre Comércio e estende a Área de Livre Comércio de Brasiléia, com Epitaciolândia, a Assis Brasil, Capixaba e Plácido de Castro.",
+ "ficha": "Interpreta o § 3º do art. 2º da Lei nº 10.996, de 15 de dezembro de 2004, para estender a redução a zero do PIS/Pasep e da Cofins às receitas de vendas de mercadorias destinadas ao consumo ou à industrialização, por pessoa jurídica estabelecida nas áreas de livre comércio. Altera também a Lei nº 8.857, de 8 de março de 1994, para estender a Área de Livre Comércio de Brasiléia, com extensão para Epitaciolândia, aos Municípios de Assis Brasil, Capixaba e Plácido de Castro, no Estado do Acre.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2612951",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157505",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107275"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107275",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

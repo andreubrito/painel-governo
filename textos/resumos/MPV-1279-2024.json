@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1279-2024",
+ "rotulo": "MPV 1279/2024",
+ "dica": "Acrescenta R$ 120.000.000,00 ao orçamento, como despesa urgente, para o Ministério da Integração e do Desenvolvimento Regional custear ações de proteção e defesa civil.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento como despesa urgente, R$ 120.000.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional. O valor vai para ações de proteção e defesa civil de abrangência nacional, que incluem resposta e recuperação em municípios afetados por seca, estiagem, incêndios florestais e chuvas. A programação indica população beneficiada de 560.000.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2480381",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166730",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848978"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848978",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

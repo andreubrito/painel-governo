@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5005-2025",
+ "rotulo": "PL 5005/2025",
+ "dica": "Proíbe divulgar, sem consentimento expresso, imitações digitais realistas do rosto, da voz ou da interpretação de uma pessoa feitas com inteligência artificial. Prevê retirada do conteúdo, indenização e multa.",
+ "ficha": "Proíbe divulgar ao público, sem consentimento expresso, imitações digitais realistas do rosto, da voz ou da interpretação de qualquer pessoa e de artistas, feitas com inteligência artificial. O consentimento pode ser retirado a qualquer momento. Há exceções para paródia, sátira, jornalismo e atividades científicas ou artísticas. Quem descumprir pode ter o conteúdo retirado, pagar indenização e multa de até R$ 50.000,00 por conteúdo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2568007",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3014749"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3014749",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

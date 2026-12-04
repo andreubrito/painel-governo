@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1206-2024",
+ "rotulo": "MPV 1206/2024",
+ "dica": "Altera os valores da tabela progressiva mensal do Imposto sobre a Renda da Pessoa Física a partir de fevereiro de 2024: alíquota zero até R$ 2.259,20 por mês e 7,5%, 15%, 22,5% e 27,5% nas faixas seguintes.",
+ "ficha": "Muda a tabela progressiva mensal do Imposto sobre a Renda da Pessoa Física a partir de fevereiro de 2024. Até R$ 2.259,20 a alíquota é zero; de R$ 2.259,21 até R$ 2.826,65, 7,5% (parcela a deduzir R$ 169,44); até R$ 3.751,05, 15% (R$ 381,44); até R$ 4.664,68, 22,5% (R$ 662,77); acima disso, 27,5% (R$ 896,00).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2417491",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161960",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2385908"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2385908",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

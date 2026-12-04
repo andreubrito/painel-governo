@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5541-2025",
+ "rotulo": "PL 5541/2025",
+ "dica": "Define as tarefas do profissional de enfermagem forense no atendimento a vítimas de violência sexual e de gênero, como acolher, coletar vestígios e registrar informações.",
+ "ficha": "Inclui na lei de atendimento a vítimas de violência sexual as tarefas do profissional de enfermagem forense: acolher e avaliar a vítima, coletar e preservar vestígios, ajudar a equipe pericial na cadeia de custódia, dar assistência com sigilo e registrar o atendimento. As instituições públicas e privadas que atendem essas vítimas devem ter esses profissionais em seus quadros. Os ministérios da Saúde e da Justiça regulamentam, com o Cofen.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2579169",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3035008"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3035008",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

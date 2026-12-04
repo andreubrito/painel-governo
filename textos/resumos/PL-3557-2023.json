@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3557-2023",
+ "rotulo": "PL 3557/2023",
+ "dica": "Cria o espaço do ciclista: empresas com mais de 100 empregados deverão manter, em suas dependências, infraestrutura de apoio ao trabalhador que vai de bicicleta ao trabalho, com banheiro, armários e bicicletários.",
+ "ficha": "Cria o Espaço dos Ciclistas nas dependências das empresas. As empresas com mais de 100 empregados deverão criar o espaço do ciclista, com infraestrutura física e operacional de apoio ao trabalhador que usa bicicleta como meio de transporte ao trabalho. Essa infraestrutura deverá contar com banheiro, armários e bicicletários.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374032",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2301064"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2301064",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

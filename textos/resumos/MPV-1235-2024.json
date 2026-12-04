@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1235-2024",
+ "rotulo": "MPV 1235/2024",
+ "dica": "Abre crédito extraordinário de R$ 689.689.688,00 em favor do Ministério da Integração e do Desenvolvimento Regional para apoio financeiro a famílias desalojadas ou desabrigadas pelos eventos climáticos no Rio Grande do Sul, com 135.000 famílias assistidas.",
+ "ficha": "Abre crédito extraordinário de R$ 689.689.688,00 em favor do Ministério da Integração e do Desenvolvimento Regional, no programa Gestão de Riscos e de Desastres. O valor vai para a ação de apoio financeiro às famílias desalojadas ou desabrigadas devido aos eventos climáticos ocorridos no Estado do Rio Grande do Sul, em calamidade pública. A meta é de 135.000 famílias assistidas. A medida provisória vale a partir da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2442326",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164247",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2440173"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2440173",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

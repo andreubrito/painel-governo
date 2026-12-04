@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1386-2026",
+ "rotulo": "MPV 1386/2026",
+ "dica": "Permite prorrogar por mais um ano, em caráter excepcional, os prazos de suspensão de tributos do drawback suspensão, para atos concessórios com compromissos de exportação comprovadamente afetados por tarifas adicionais sobre exportações aos Estados Unidos da América, se cumpridas as condições.",
+ "ficha": "Permite prorrogar, em caráter excepcional e por mais um ano, os prazos de suspensão de tributos do regime aduaneiro especial de drawback suspensão, para atos concessórios cujo cumprimento dos compromissos de exportação seja comprovadamente afetado por tarifas adicionais sobre exportações aos Estados Unidos da América. Exige que o prazo já tenha sido prorrogado antes, que o termo final esteja entre 22 de julho de 2026 e 31 de dezembro de 2026 e que a análise de encerramento do ato concessório não esteja concluída. Vale também para atos de fabricantes-intermediários. Depende de documento que ateste intenção comercial de venda aos Estados Unidos da América anterior à entrada em vigor da medida.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2644522",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175562",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/abc0538c-10ef-4b0b-8ef6-2c6d257bd443"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/abc0538c-10ef-4b0b-8ef6-2c6d257bd443",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

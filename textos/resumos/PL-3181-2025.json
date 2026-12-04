@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3181-2025",
+ "rotulo": "PL 3181/2025",
+ "dica": "Cria 330 funções comissionadas de nível FC-6 no quadro de pessoal do Superior Tribunal de Justiça, com despesas pagas pelas dotações do próprio Tribunal no Orçamento Geral da União.",
+ "ficha": "Cria 330 funções comissionadas de nível FC-6 no quadro de pessoal do Superior Tribunal de Justiça. As despesas correm pelas dotações orçamentárias do Tribunal no Orçamento Geral da União. A criação será implementada em 2025 e nos anos seguintes, conforme o anexo da lei orçamentária anual e condicionada à autorização expressa da lei de diretrizes orçamentárias. A implementação observa o art. 169 da Constituição Federal e a Lei Complementar nº 101, de 4 de maio de 2000, e a Lei Complementar nº 200, de 30 de agosto de 2023.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2530336",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170000",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2946817"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2946817",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

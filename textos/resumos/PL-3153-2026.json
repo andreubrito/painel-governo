@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3153-2026",
+ "rotulo": "PL 3153/2026",
+ "dica": "Cria o SISORF, sistema nacional de dados sobre crianças e adolescentes que perderam um ou ambos os pais, para orientar políticas públicas e garantir acesso prioritário a serviços.",
+ "ficha": "O sistema reúne dados de identificação, condição socioeconômica da família, situação de guarda ou acolhimento, benefícios e situação escolar, tratados conforme a lei de proteção de dados. Conselhos Tutelares, unidades do SUS, CRAS, CREAS, Varas da Infância e Juventude e INSS devem preencher o registro nos casos previstos. Com os dados, o poder público faz plano de ação anual, dá prioridade de vaga em creches e escolas e publica relatório estatístico anual sem identificar pessoas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2632897",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148031"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148031",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

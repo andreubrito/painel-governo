@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1157-2023",
+ "rotulo": "MPV 1157/2023",
+ "dica": "Reduz a zero o PIS/Pasep e a Cofins sobre óleo diesel, biodiesel e gás liquefeito de petróleo até 31 de dezembro de 2023, e sobre gasolina, álcool, querosene de aviação e gás natural veicular até 28 de fevereiro de 2023.",
+ "ficha": "Reduz a zero as alíquotas do PIS/Pasep e da Cofins sobre óleo diesel, biodiesel e gás liquefeito de petróleo até 31 de dezembro de 2023, e sobre gasolina, álcool, querosene de aviação e gás natural veicular até 28 de fevereiro de 2023. A redução alcança também o PIS/Pasep-Importação e a Cofins-Importação sobre a importação desses produtos. Zera ainda, até 28 de fevereiro de 2023, a Cide sobre a gasolina e suspende, até essa data, o PIS/Pasep e a Cofins sobre a compra de petróleo por refinarias para produzir combustíveis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345496",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155654",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479818"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479818",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

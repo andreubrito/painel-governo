@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1649-2026",
+ "rotulo": "PL 1649/2026",
+ "dica": "Cria o visto temporário para trabalho agrícola sazonal de estrangeiros, com entradas múltiplas, e obriga o empregador a informar direitos e garantir alojamento adequado.",
+ "ficha": "Cria, na Lei de Migração, a figura do imigrante sazonal: pessoa que entra no país para trabalho agrícola cíclico e temporário, sem intenção de fixar residência. Cria um visto temporário para esse trabalho, com múltiplas entradas e duração de 5 anos, que pode ser prorrogado. Os empregadores deverão informar os imigrantes sobre trabalho decente e garantir alojamento adequado, sob pena de multa por dia de atraso. Os serviços agrícolas permitidos serão definidos com o Sistema Nacional de Emprego.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2613879",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3109361"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3109361",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

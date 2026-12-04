@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1282-2024",
+ "rotulo": "MPV 1282/2024",
+ "dica": "Acrescenta R$ 6,5 bilhões ao orçamento, como despesa urgente, para o Ministério das Cidades integralizar cotas da União em fundo privado de apoio à recuperação de infraestrutura nas áreas afetadas por eventos climáticos extremos no Rio Grande do Sul.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento como despesa urgente, R$ 6.500.000.000,00 em favor do Ministério das Cidades. O dinheiro é para a União integralizar cotas em fundo privado que apoia a recuperação de infraestrutura nas áreas afetadas por eventos climáticos extremos, ação referente à MP 1278/2024, no Estado do Rio Grande do Sul. A programação indica população atendida de 4.855.768 pessoas por ano.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481841",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166952",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848981"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2848981",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4683-2024",
+ "rotulo": "PL 4683/2024",
+ "dica": "Permite que escolas públicas e privadas da educação básica instalem câmeras de vigilância em suas salas de aula.",
+ "ficha": "Permite que escolas públicas e privadas instalem câmeras de vigilância em salas de aula. A medida poderá ser feita em escolas em territórios frequentados por educandos mais vulneráveis ou em áreas com maiores índices de violência, conforme registros das autoridades de segurança locais, e em instituições privadas que assim desejarem. Nas privadas, o custo é do estabelecimento e poderá ser abatido do IRPJ do ano. Nas públicas, compra e instalação poderão ser subsidiadas, nos termos de regulamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2475679",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2833421"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2833421",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

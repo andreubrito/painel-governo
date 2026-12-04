@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-16-2021",
+ "rotulo": "PEC 16/2021",
+ "dica": "Muda o art. 12 da Constituição para que adquirir outra nacionalidade deixe de fazer o brasileiro perder a nacionalidade, e para permitir que a pessoa peça a perda da sua, salvo se ficaria apátrida.",
+ "ficha": "Retira da Constituição a perda da nacionalidade brasileira pela mera aquisição de outra nacionalidade. Perde a nacionalidade quem tiver a naturalização cancelada por sentença judicial, em virtude de fraude no processo de naturalização ou de atentado contra a ordem constitucional e o Estado Democrático, ou quem fizer pedido expresso de perda perante autoridade brasileira competente, ressalvadas as situações que levem à apatridia. Quem renunciar à nacionalidade pode readquirir a nacionalidade brasileira originária, nos termos da lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2288318",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2034041"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2034041",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

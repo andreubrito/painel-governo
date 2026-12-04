@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1829-2019",
+ "rotulo": "PL 1829/2019",
+ "dica": "Muda leis como o Código Brasileiro de Aeronáutica, a Lei Geral do Turismo e o Estatuto da Pessoa com Deficiência para promover a modernização do turismo, e dispõe sobre a transferência de empregados da Infraero.",
+ "ficha": "Muda as Leis nºs 7.064, 7.565 (Código Brasileiro de Aeronáutica), 11.771 (Lei Geral do Turismo), 12.462, 13.097 e 13.146 (Estatuto da Pessoa com Deficiência) para promover a modernização do turismo. Dispõe sobre a transferência de empregados da Infraero. Revoga o Decreto-Lei nº 1.439 e a Lei nº 6.513 e dispositivos das Leis nºs 12.833 e 12.974.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/1672576",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/136000",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2eeede32-6373-498c-9e26-b291e8609aca"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2eeede32-6373-498c-9e26-b291e8609aca",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

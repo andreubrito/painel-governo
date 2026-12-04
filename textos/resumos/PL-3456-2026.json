@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3456-2026",
+ "rotulo": "PL 3456/2026",
+ "dica": "Permite que os titulares dos cargos de Advogado da União, de Procurador da Fazenda Nacional, de Procurador Federal e de Procurador do Banco Central exerçam a advocacia fora das atribuições institucionais, sem poder atuar contra a União.",
+ "ficha": "É facultado a esses titulares, e aos dos quadros suplementares em extinção que a lei cita, exercer a advocacia privada, exceto quem ocupa cargo em comissão ou função de confiança. O exercício fica sujeito às normas da Corregedoria da Advocacia da União e da Comissão de Ética da Advocacia-Geral da União, aos impedimentos da Lei nº 8.906, de 4 de julho de 1994, e à comunicação prévia. A Advocacia-Geral da União divulga na internet a lista de quem advoga. A advocacia privada não pode ser exercida contra a União, autarquias, fundações públicas, empresas públicas ou sociedades de economia mista.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174945",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4eddb5e5-8715-41eb-a30b-90063d7015b4"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4eddb5e5-8715-41eb-a30b-90063d7015b4",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

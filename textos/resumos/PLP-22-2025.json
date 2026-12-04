@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-22-2025",
+ "rotulo": "PLP 22/2025",
+ "dica": "Revalida e permite liquidar até o final do exercício de 2026 os restos a pagar não processados inscritos de 2019 a 2024, vigentes em dezembro de 2024 e cancelados, de que trata o art. 172 da Lei de Diretrizes Orçamentárias de 2024.",
+ "ficha": "Revalida os restos a pagar não processados inscritos nos exercícios de 2019 a 2024, vigentes em dezembro de 2024 e cancelados, e permite liquidá-los até o final do exercício de 2026. A prorrogação vale só para despesas cujo procedimento licitatório tenha sido iniciado ou relativas a convênios ou instrumentos congêneres em fase de resolução de cláusula suspensiva. Esses restos a pagar devem observar a Lei de Responsabilidade Fiscal e a Lei Complementar nº 210, de 25 de novembro de 2024. Não podem ser pagos valores de obras e serviços sob investigação ou com indícios de irregularidade, salvo conclusão favorável das apurações ou irregularidades sanadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2485066",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167182",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2858595"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2858595",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

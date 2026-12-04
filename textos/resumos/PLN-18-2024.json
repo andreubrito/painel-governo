@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-18-2024",
+ "rotulo": "PLN 18/2024",
+ "dica": "Abre crédito especial de R$ 500.000,00 para a Justiça Federal na construção do edifício-sede em Joinville (SC). O valor vem da anulação de dotação de Julgamento de Causas na Justiça Federal.",
+ "ficha": "Abre crédito especial de R$ 500.000,00 no Orçamento Fiscal da União, em favor da Justiça Federal, na ação Construção do Edifício-Sede da Justiça Federal em Joinville (SC), na Justiça Federal de Primeiro Grau. Os recursos vêm da anulação de dotação da ação Julgamento de Causas na Justiça Federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2447149",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164469",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2450413"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2450413",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

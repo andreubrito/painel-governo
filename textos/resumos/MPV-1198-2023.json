@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1198-2023",
+ "rotulo": "MPV 1198/2023",
+ "dica": "Institui, no Ministério da Educação, poupança de incentivo à permanência e conclusão escolar para jovens de baixa renda do ensino médio público, de famílias inscritas no CadÚnico; o acesso depende de frequência escolar, aprovação e outras condicionantes.",
+ "ficha": "Os valores serão depositados em conta em nome do estudante, e seus montantes e formas de pagamento serão fixados em ato conjunto dos Ministros da Educação e da Fazenda. As condicionantes incluem frequência escolar, aprovação no fim do ano letivo, matrícula na série seguinte, participação no SAEB e, na última série, no Enem. A União fica autorizada a participar, até o limite de R$ 20.000.000.000,00, de fundo que custeia e gere a poupança e que a Caixa Econômica Federal poderá criar e administrar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2407288",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161324",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479859"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479859",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

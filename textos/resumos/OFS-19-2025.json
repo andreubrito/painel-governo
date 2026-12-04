@@ -1,0 +1,18 @@
+{
+ "chave": "OFS-19-2025",
+ "rotulo": "OFS 19/2025",
+ "dica": "Submete ao Senado a indicação de CARL OLAV SMITH para compor o Conselho Nacional do Ministério Público, na vaga destinada ao Superior Tribunal de Justiça.",
+ "ficha": "Submete à apreciação do Senado Federal a indicação de CARL OLAV SMITH para compor o Conselho Nacional do Ministério Público, na vaga destinada ao Superior Tribunal de Justiça. A indicação cita o art. 130-A, inciso IV, da Constituição Federal.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172312"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

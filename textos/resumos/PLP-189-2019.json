@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-189-2019",
+ "rotulo": "PLP 189/2019",
+ "dica": "Inclui o Município de Uruana de Minas, em Minas Gerais, na Região Integrada de Desenvolvimento do Distrito Federal e Entorno (RIDE), alterando a Lei Complementar nº 94, de 19 de fevereiro de 1998.",
+ "ficha": "Muda o § 1º do art. 1º da Lei Complementar nº 94, de 19 de fevereiro de 1998, para incluir Uruana de Minas entre os municípios que formam a Região Integrada de Desenvolvimento do Distrito Federal e Entorno. No Estado de Minas Gerais, a região passa a ser composta por Arinos, Buritis, Cabeceira Grande, Unaí e Uruana de Minas. A lei complementar entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2354423",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/138100",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2253091"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2253091",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

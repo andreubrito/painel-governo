@@ -1,0 +1,20 @@
+{
+ "chave": "PL-420-2025",
+ "rotulo": "PL 420/2025",
+ "dica": "Institui o Programa Nacional de Infraestruturas Sustentáveis e Resilientes e cria um selo para empreendimentos de infraestrutura certificados, que ficam elegíveis a recursos do Fundo Nacional sobre Mudança do Clima.",
+ "ficha": "Aplica-se a empreendimentos de infraestrutura de grande porte, efetiva ou potencialmente causadores de significativa degradação do meio ambiente. A certificação, com base em normas técnicas, é voluntária e de terceira parte. Os empreendimentos certificados recebem o Selo de Sustentabilidade e Resiliência, que indica a categoria da certificação, e ficam elegíveis a recursos do Fundo Nacional sobre Mudança do Clima, considerando essa categoria.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2483863",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171597",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854749"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854749",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

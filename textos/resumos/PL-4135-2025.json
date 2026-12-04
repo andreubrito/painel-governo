@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4135-2025",
+ "rotulo": "PL 4135/2025",
+ "dica": "Muda a LGPD para obrigar auditoria, com periodicidade mínima anual, das plataformas digitais com mais de 3 milhões de usuários cadastrados ou ativos no território nacional, mesmo sem indícios de risco ou de irregularidades.",
+ "ficha": "Acrescenta ao art. 55-J da LGPD regra segundo a qual as auditorias previstas no inciso XVI desse artigo serão obrigatoriamente anuais, no mínimo, nas plataformas digitais com mais de 3 milhões de usuários cadastrados ou ativos no território nacional. As auditorias devem abranger, especialmente, a comercialização de dados pessoais, a responsabilidade civil das plataformas e a transparência algorítmica, ainda que não haja indícios de risco sistêmico ou de irregularidades previamente identificadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2550745",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2981621"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2981621",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

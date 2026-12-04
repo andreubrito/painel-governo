@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-3-2021",
+ "rotulo": "PEC 3/2021",
+ "dica": "Altera a Constituição sobre prerrogativas parlamentares: veda o afastamento judicial cautelar de membro do Congresso, e as medidas cautelares que afetem o mandato só valem após confirmação do Plenário do Supremo Tribunal Federal.",
+ "ficha": "Deputados e Senadores são julgados pelo Supremo Tribunal Federal por crimes cometidos durante o exercício do cargo e relacionados às funções parlamentares. Preso em flagrante, o parlamentar vai à sua Casa, que resolve pelo voto da maioria; mantida a prisão, o juízo faz audiência em até vinte e quatro horas. Busca e apreensão em dependências das Casas ou residências de parlamentares é de competência exclusiva do Supremo Tribunal Federal. Aplica o art. 53 aos Deputados Estaduais, no que couber.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2270800",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170519",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1966562"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1966562",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

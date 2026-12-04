@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1226-2024",
+ "rotulo": "MPV 1226/2024",
+ "dica": "Autoriza usar até R$ 15.000.000.000,00 do superávit do Fundo Social em linhas de financiamento a pessoas físicas e jurídicas de ente em calamidade pública, e a União a pôr até R$ 600.000.000,00 no Fundo Garantidor de Operações para Pronaf e Pronamp.",
+ "ficha": "Altera a Lei nº 12.351 para autorizar o uso do superávit do Fundo Social apurado em 31 de dezembro de 2023, até R$ 15.000.000.000,00, em linhas de financiamento repassadas ao BNDES ou a instituições por ele habilitadas. Empresas que tomarem o crédito assumem manter ou ampliar os empregos, sob pena de perder a taxa de juros. Autoriza ainda aumento de até R$ 600.000.000,00 da participação da União no FGO para operações do Pronaf e do Pronamp contratadas até 31 de dezembro de 2024 e amplia as instituições que podem conceder a subvenção da MP nº 1.216.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2437277",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163906",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2431868"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2431868",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

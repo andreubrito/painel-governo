@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1188-2023",
+ "rotulo": "MPV 1188/2023",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 360.900.000,00 para os Ministérios da Defesa, da Integração e do Desenvolvimento Regional e do Desenvolvimento e Assistência Social, Família e Combate à Fome, no caso do ciclone no Rio Grande do Sul.",
+ "ficha": "Os valores do anexo são: R$ 26.400.000 para o emprego conjunto ou combinado das Forças Armadas na Região Sul; R$ 211.000.000 para ações de proteção e defesa civil; R$ 64.600.000 em segurança alimentar e nutricional, com inclusão produtiva rural e aquisição e distribuição de alimentos da agricultura familiar; e R$ 58.900.000 para proteção social no âmbito do Sistema Único de Assistência Social (SUAS).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2388837",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160090",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479849"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479849",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PRS-46-2023",
+ "rotulo": "PRS 46/2023",
+ "dica": "Autoriza o Município de Recife a contratar empréstimo externo de até US$ 260.000.000,00 com o Banco Interamericano de Desenvolvimento, com garantia da República Federativa do Brasil, para financiar parcialmente o ProMorar Recife.",
+ "ficha": "Autoriza o Município de Recife, em Pernambuco, a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento, de até US$ 260.000.000,00, com garantia da República Federativa do Brasil. O prazo total é de até 282 meses, com carência de até 84 meses e amortização anual. A garantia depende de o Ministério da Fazenda verificar a adimplência do Município com a União e de ele celebrar contrato de contragarantias com a União. A autorização vale por quinhentos e quarenta dias a partir da publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156944",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/94528fb8-b57d-4471-9f15-4ded82f4ca39"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/94528fb8-b57d-4471-9f15-4ded82f4ca39",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

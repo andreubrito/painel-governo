@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1169-2023",
+ "rotulo": "MPV 1169/2023",
+ "dica": "Acrescenta R$ 24.000.000,00 ao orçamento, como despesa urgente, em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, para a ação Inclusão Produtiva Rural, na mitigação dos efeitos da estiagem no Rio Grande do Sul.",
+ "ficha": "Abre crédito extraordinário de R$ 24.000.000,00 em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, para a ação Inclusão Produtiva Rural, no programa Segurança Alimentar e Nutricional. Os recursos vêm da anulação de dotações: R$ 12.000.000 de aquisição e distribuição de alimentos da agricultura familiar e R$ 12.000.000 de implantação de equipamentos e tecnologia social de acesso à água.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2355224",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156740",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479830"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479830",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

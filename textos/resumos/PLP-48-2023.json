@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-48-2023",
+ "rotulo": "PLP 48/2023",
+ "dica": "Muda a Lei de Responsabilidade Fiscal para permitir que saldos de transferências para programas de educação declarados inativos sejam redirecionados a outras ações do ente beneficiado na mesma área, após repactuação com o FNDE.",
+ "ficha": "Muda o artigo 25 da Lei de Responsabilidade Fiscal. Mantém a vedação de usar recursos transferidos em finalidade diversa da pactuada, mas ressalva os saldos de transferências para programas declarados inativos na área de educação. Esses saldos poderão ser redirecionados para outras ações do ente beneficiado na mesma área, desde que relacionadas à manutenção e ao desenvolvimento do ensino, nos termos do artigo 70 da Lei nº 9.394, de 20 de dezembro de 1996, após repactuação com o Fundo Nacional de Desenvolvimento da Educação (FNDE).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2503872",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156169",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2898064"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2898064",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

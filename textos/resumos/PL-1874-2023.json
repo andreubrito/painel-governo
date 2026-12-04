@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1874-2023",
+ "rotulo": "PL 1874/2023",
+ "dica": "Autoriza o Poder Executivo Federal a criar Delegacias Especializadas de Proteção e Atendimento à Criança e ao Adolescente e a mantê-las em funcionamento ininterrupto, inclusive em feriados e finais de semana.",
+ "ficha": "Autoriza o Poder Executivo Federal a criar Delegacias Especializadas de Proteção e Atendimento à Criança e ao Adolescente, que funcionarão ininterruptamente para atender vítimas de violações de direitos e de crimes contra a dignidade sexual, presencialmente ou de forma remota. O atendimento será em sala reservada e, preferencialmente, por policiais de sexo feminino com treinamento para o acolhimento e a escuta especializada. As delegacias disponibilizarão telefone ou outro mensageiro eletrônico para acionamento imediato da polícia. Recursos do Fundo Nacional de Segurança Pública destinados aos Estados poderão ser usados para criá-las.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2356228",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2258561"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2258561",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

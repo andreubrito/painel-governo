@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1241-2024",
+ "rotulo": "MPV 1241/2024",
+ "dica": "Acrescenta R$ 137.638.217,00 ao orçamento, como despesa urgente, para os Ministérios da Justiça e Segurança Pública, do Meio Ambiente e Mudança do Clima e da Defesa, em ações na Região Centro-Oeste.",
+ "ficha": "Acrescenta R$ 137.638.217,00 ao orçamento, como despesa urgente, em ações na Região Centro-Oeste. Entre os itens estão R$ 59.657.766 para o emprego conjunto ou combinado das Forças Armadas, R$ 38.147.240 para prevenção e controle de incêndios florestais em áreas federais prioritárias pelo Ibama, R$ 34.105.000 para o Instituto Chico Mendes, R$ 3.756.550 para a Polícia Federal e R$ 1.971.661 para a Força Nacional de Segurança Pública.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2449101",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164712",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458985"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458985",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

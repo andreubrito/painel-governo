@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1252-2024",
+ "rotulo": "MPV 1252/2024",
+ "dica": "Acrescenta R$ 1.625.802.558,00 ao orçamento, como despesa urgente, para a Justiça Eleitoral e os Ministérios da Integração e do Desenvolvimento Regional, das Cidades e de Portos e Aeroportos, em ações no Rio Grande do Sul em calamidade pública.",
+ "ficha": "Acrescenta R$ 1.625.802.558,00 ao orçamento, como despesa urgente. Entre os itens estão R$ 800.000.000 para integralizar cotas do Fundo de Arrendamento Residencial, R$ 300.000.000 para apoio financeiro às famílias desalojadas ou desabrigadas, R$ 300.000.000 para subvenção econômica ao financiamento habitacional, R$ 200.000.000 para produção habitacional de interesse social e R$ 18.547.558 para restabelecer a navegabilidade do Sistema de Hidrovias do Rio Grande do Sul.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2452039",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164979",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465634"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465634",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

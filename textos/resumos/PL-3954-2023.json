@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3954-2023",
+ "rotulo": "PL 3954/2023",
+ "dica": "Muda a Lei de Licitações: exige disputa fechada em licitações acima de R$ 1.500.000,00 de obras e serviços que especifica, permite adesão de Município a ata de preços de outro Município, aceita título de capitalização como garantia e cria regras para convênios.",
+ "ficha": "Altera a Lei nº 14.133, de 1º de abril de 2021. Veda o uso isolado do modo de disputa fechado nos critérios de menor preço ou maior desconto, exceto em licitações acima de R$ 1.500.000,00 de obras, serviços de engenharia e limpeza urbana que especifica, que serão sempre fechadas. Permite que órgãos municipais adiram a ata de registro de preços de órgão ou entidade municipal, se formalizada mediante licitação. Aceita título de capitalização como garantia e cria regime simplificado para convênios da União de até R$ 1.500.000,00.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2405709",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159204",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2362574"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2362574",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

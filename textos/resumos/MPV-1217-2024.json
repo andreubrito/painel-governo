@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1217-2024",
+ "rotulo": "MPV 1217/2024",
+ "dica": "Autoriza a Conab a importar, em 2024, até um milhão de toneladas de arroz beneficiado ou em casca, por leilões públicos a preço de mercado, para recompor os estoques públicos.",
+ "ficha": "A importação ocorre em caráter excepcional, no exercício de 2024, por leilões públicos a preço de mercado, nas compras do Governo federal. Os estoques vão preferencialmente a pequenos varejistas das regiões metropolitanas, sem leilão em bolsas de mercadorias nem licitação pública para a venda direta. Ato conjunto do Ministro de Estado do Desenvolvimento Agrário e Agricultura Familiar, do Ministro de Estado da Agricultura e Pecuária e do Ministro de Estado da Fazenda define a quantidade, os limites e as condições de venda, incluída a possibilidade de deságio. Fica dispensada a certificação da Lei nº 9.973.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2432795",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163438",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2421481"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2421481",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

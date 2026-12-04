@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1384-2026",
+ "rotulo": "MPV 1384/2026",
+ "dica": "Acrescenta R$ 924.985.960,00 ao orçamento, como despesa urgente, em favor dos Ministérios do Desenvolvimento Agrário e Agricultura Familiar e do Desenvolvimento e Assistência Social, Família e Combate à Fome, para formação de estoques públicos e distribuição de alimentos.",
+ "ficha": "Dos recursos, R$ 849.786.560 vão para a Companhia Nacional de Abastecimento (CONAB), na formação de estoques públicos. R$ 75.199.400 vão para o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome: R$ 61.969.400 para distribuir alimentos a famílias em situação de insegurança alimentar advinda de emergência ou calamidade pública e R$ 13.230.000 para comprar e distribuir alimentos da agricultura familiar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2643435",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175455",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/602d04d6-2cc2-4636-8081-cf13fd0b8c35"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/602d04d6-2cc2-4636-8081-cf13fd0b8c35",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

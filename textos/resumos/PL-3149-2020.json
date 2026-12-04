@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3149-2020",
+ "rotulo": "PL 3149/2020",
+ "dica": "Inclui o produtor independente de matéria-prima para biocombustível no RenovaBio e garante a ele participação nas receitas da negociação dos Créditos de Descarbonização, na proporção da matéria-prima entregue.",
+ "ficha": "Altera a Lei nº 13.576, de 26 de dezembro de 2017, para incluir o produtor independente de matéria-prima para biocombustível, que é a pessoa física ou jurídica que cultiva terras próprias ou de terceiros e destina sua produção a produtor de biocombustível. Ele tem direito à participação nas receitas da negociação dos Créditos de Descarbonização, na proporção da matéria-prima entregue, remunerada da mesma forma, prazo e condições que o emissor. O descumprimento impede o produtor de biocombustível de emitir novos Créditos de Descarbonização enquanto durar a situação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2254678",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166093",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1901367"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1901367",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

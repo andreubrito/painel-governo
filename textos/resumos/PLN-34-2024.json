@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-34-2024",
+ "rotulo": "PLN 34/2024",
+ "dica": "Abre crédito especial de R$ 273.689.008,00 para as Justiças Federal, Eleitoral e do Trabalho e o Conselho Nacional de Justiça, com recursos da anulação de outras dotações. R$ 224.400.000 são para adquirir o edifício-sede do Conselho em Brasília.",
+ "ficha": "Abre crédito especial de R$ 273.689.008,00 no Orçamento Fiscal da União. O Conselho Nacional de Justiça recebe R$ 224.400.000 para o edifício-sede, e a Justiça Federal, R$ 35.843.000 para adquirir edifícios-sede em Teresópolis (RJ), Itapeva (SP), Osasco (SP) e Mafra (SC) e um imóvel para estacionamento em São João da Boa Vista (SP). A Justiça do Trabalho recebe R$ 12.575.000 para o fórum de Passo Fundo (RS) e R$ 96.008 para o de Mirassol D’Oeste (MT); a Justiça Eleitoral, R$ 775.000 para ampliar o edifício-sede do Tribunal Regional Eleitoral de Mato Grosso do Sul.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2462171",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165722",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484468"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484468",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

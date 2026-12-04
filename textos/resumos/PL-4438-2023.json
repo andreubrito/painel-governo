@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4438-2023",
+ "rotulo": "PL 4438/2023",
+ "dica": "Muda o Código Eleitoral, a Lei dos Partidos Políticos e a Lei das Eleições: refaz a distribuição das sobras de vagas nas eleições proporcionais, o prazo das convenções e do registro de candidatos, a prestação de contas e a propaganda.",
+ "ficha": "Refaz a distribuição das cadeiras nas eleições proporcionais em quatro fases, exigindo do partido votação igual ou superior ao quociente eleitoral e do candidato votação igual ou superior a dez por cento desse quociente. Cria crime de assediar, constranger, humilhar, perseguir ou ameaçar mulher em razão de atividade política, partidária ou eleitoral, com medidas protetivas de urgência. No dia da eleição, os entes federados devem oferecer gratuitamente o transporte coletivo. Muda ainda o prazo das convenções e do registro de candidatos e simplifica a prestação de contas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2387066",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/160065",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327007"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327007",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

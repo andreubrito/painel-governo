@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-90-2024",
+ "rotulo": "MSF 90/2024",
+ "dica": "Submete ao Senado o nome de Daniela Marreco Cerqueira para exercer o cargo de Diretora da Agência Nacional de Vigilância Sanitária (Anvisa), na vaga aberta com o término do mandato de Meiruze Sousa Freitas.",
+ "ficha": "O nome é submetido ao Senado com base no art. 52, inciso III, alínea \"f\", da Constituição Federal, combinado com o art. 10 da Lei nº 9.782, de 26 de janeiro de 1999. O cargo é o de Diretora da Agência Nacional de Vigilância Sanitária (Anvisa). A vaga decorre do término do mandato de Meiruze Sousa Freitas. A indicação prevê mandato até 12 de dezembro de 2029.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166753",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1aed084f-f092-483a-ba95-138dd42c7d7e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1aed084f-f092-483a-ba95-138dd42c7d7e",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

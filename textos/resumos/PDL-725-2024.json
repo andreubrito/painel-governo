@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-725-2024",
+ "rotulo": "PDL 725/2024",
+ "dica": "Aprova o relatório da Comissão Mista de Controle da Atividade de Inteligência sobre os textos atualizados da Política Nacional de Defesa, da Estratégia Nacional de Defesa e do Livro Branco de Defesa Nacional.",
+ "ficha": "Aprova o relatório da Comissão Mista de Controle da Atividade de Inteligência como apreciação, pelo Congresso Nacional, dos textos atualizados da Política Nacional de Defesa, da Estratégia Nacional de Defesa e do Livro Branco de Defesa Nacional, encaminhados em cumprimento à Lei Complementar nº 97, de 9 de junho de 1999, alterada pela Lei Complementar nº 136, de 25 de agosto de 2010. O relatório, com as sugestões e as recomendações do Congresso Nacional, será enviado ao Presidente da República.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481257",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168796",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2845351"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2845351",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

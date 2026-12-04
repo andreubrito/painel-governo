@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3433-2025",
+ "rotulo": "PL 3433/2025",
+ "dica": "Obriga universidades públicas e institutos federais a informar, a cada dois anos, quantas pessoas com deficiência foram aprovadas em seus processos seletivos, por tipo de deficiência.",
+ "ficha": "Cria a coleta de dados sobre a aprovação de estudantes com deficiência em universidades públicas federais e estaduais e institutos federais. As instituições informam, a cada dois anos, o total de aprovados por tipo de deficiência. O INEP ou o IBGE consolida os dados e publica um relatório nacional, de forma agregada e anônima. Os dados servem para avaliar as políticas de inclusão no ensino superior público.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2536783",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957793"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957793",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

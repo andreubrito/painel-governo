@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3874-2023",
+ "rotulo": "PL 3874/2023",
+ "dica": "Proíbe a aquisição, a posse e o porte de armas de fogo e munições por quem responda em inquérito ou processo por crimes de violência doméstica, agressão física, sexual ou psicológica contra uma mulher.",
+ "ficha": "Os órgãos que concedem autorização para adquirir armas e munições devem consultar regularmente os registros de inquérito e processo por agressão a mulheres. O descumprimento sujeita o infrator a multas, apreensão das armas e munições e ações penais; falsificar ou ocultar registros também é punido. O governo deve promover campanhas de conscientização pública e disponibilizar um canal de denúncia anônima.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2377564",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309585"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309585",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

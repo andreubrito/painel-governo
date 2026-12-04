@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3694-2025",
+ "rotulo": "PL 3694/2025",
+ "dica": "Muda a lei do serviço militar de estudantes e profissionais de Medicina, Farmácia, Odontologia e Veterinária para permitir dispensar os excedentes e prever a incorporação no Serviço de Saúde da Polícia Militar, nos termos de lei estadual.",
+ "ficha": "Altera os arts. 22 e 23 e acrescenta o art. 23-A à Lei nº 5.292, de 8 de junho de 1967. Quando há mais formados do que necessidades ou possibilidades de incorporação, permite dispensar de seleção e de incorporação, entre outros, os excedentes às necessidades das Forças Auxiliares. Lei estadual específica regula a incorporação nas Forças Auxiliares. Até novembro, os Estados remetem suas necessidades de incorporação para o ano seguinte; até janeiro, a lista dos incorporáveis é enviada à Polícia Militar requerente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2539383",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2965525"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2965525",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

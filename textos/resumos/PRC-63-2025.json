@@ -1,0 +1,19 @@
+{
+ "chave": "PRC-63-2025",
+ "rotulo": "PRC 63/2025",
+ "dica": "Muda o Código de Ética e Decoro Parlamentar e o Regimento Interno da Câmara para prever como condutas puníveis a agressão física nas dependências da Câmara e o impedimento ou a obstaculização física das atividades legislativas.",
+ "ficha": "Inclui no art. 5º do Código de Ética as condutas de praticar agressão física nas dependências da Câmara dos Deputados e de impedir ou obstaculizar, por ação física ou por outro meio que extrapole os limites do exercício regular das prerrogativas regimentais, o funcionamento das atividades legislativas. Essas condutas serão processadas pelo rito do art. 15, XXX, do Regimento Interno, que o Presidente da Câmara poderá aplicar ad referendum da Mesa. O Deputado que incidir nelas é punido com suspensão do exercício do mandato e de todas as suas prerrogativas regimentais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2549126",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2979239"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2979239",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

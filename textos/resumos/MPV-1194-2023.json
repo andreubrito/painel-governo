@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1194-2023",
+ "rotulo": "MPV 1194/2023",
+ "dica": "Acrescenta R$ 100 milhões ao orçamento, como despesa urgente, para o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome comprar e distribuir alimentos da agricultura familiar, para promover a segurança alimentar e nutricional.",
+ "ficha": "Acrescenta R$ 100 milhões ao orçamento, como despesa urgente, em favor do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome. O valor vai para a aquisição e distribuição de alimentos da agricultura familiar para promoção da segurança alimentar e nutricional das populações atingidas pela seca na região Norte.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2403744",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161054",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479855"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479855",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

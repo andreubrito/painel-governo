@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-65-2023",
+ "rotulo": "PDL 65/2023",
+ "dica": "Faz perder o efeito trechos da Resolução Normativa nº 1.000, de 7 de dezembro de 2021, da ANEEL, incluídos pela Resolução Normativa nº 1.059 e relativos ao Sistema de Compensação de Energia Elétrica.",
+ "ficha": "Susta, com base no art. 49, inciso V, da Constituição, dispositivos da Resolução Normativa nº 1.000 da ANEEL incluídos pela Resolução Normativa nº 1.059, que regula a Lei nº 14.300/2022: o § 3º do art. 292, com seus incisos; todo o art. 671-A; o inciso II do caput do art. 655-I; e os §§ 3º e 4º do art. 655-I, com seus incisos. Esses dispositivos deixam de produzir efeitos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2350470",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2240571"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2240571",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

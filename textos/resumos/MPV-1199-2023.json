@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1199-2023",
+ "rotulo": "MPV 1199/2023",
+ "dica": "Prorroga até 31 de março de 2024 a duração do Desenrola Brasil - Faixa 1, programa de renegociação de dívidas de pessoas físicas inadimplentes, e fixa a mesma data como limite para contratar a nova operação de crédito.",
+ "ficha": "Altera a Lei nº 14.690, de 3 de outubro de 2023, para que o Desenrola Brasil dure até 31 de março de 2024, ressalvado o inciso II do § 2º do art. 16 da lei, e para que a nova operação de crédito seja contratada até 31 de março de 2024. Revoga o § 2º do art. 12 da mesma lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2412103",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161524",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479860"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479860",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

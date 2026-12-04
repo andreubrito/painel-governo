@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-24-2023",
+ "rotulo": "PLN 24/2023",
+ "dica": "Abre crédito especial de R$ 892.145.545,00 no Orçamento Fiscal da União, em favor dos Ministérios da Defesa e da Integração e do Desenvolvimento Regional, com recursos da anulação de dotações orçamentárias.",
+ "ficha": "Abre crédito especial de R$ 892.145.545,00 no Orçamento Fiscal da União. Ficam com a Codevasf R$ 632.145.545, com o DNOCS R$ 180.000.000 e com o Ministério da Defesa R$ 80.000.000, no Programa Calha Norte. Os recursos vêm da anulação de dotações da Administração Direta do Ministério da Integração e do Desenvolvimento Regional, R$ 246.000.000, do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, R$ 44.000.000, e do Ministério das Cidades, R$ 602.145.545.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2375400",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/158912",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2320691"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2320691",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

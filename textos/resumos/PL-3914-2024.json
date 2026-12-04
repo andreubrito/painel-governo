@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3914-2024",
+ "rotulo": "PL 3914/2024",
+ "dica": "Proíbe a criação de cotas ou a reserva de vagas específicas para pessoas transgênero em instituições de ensino superior públicas e privadas e em concursos públicos federais, estaduais e municipais.",
+ "ficha": "Proíbe cotas ou reserva de vagas específicas para pessoas transgênero em instituições de ensino superior públicas e privadas e em concursos públicos federais, estaduais e municipais. A seleção de estudantes e candidatos deverá basear-se exclusivamente em critérios objetivos, como desempenho acadêmico, mérito individual e qualificação profissional, sem distinção de identidade de gênero. Instituições e órgãos deverão adotar medidas contra discriminação, preconceito ou violência baseada em identidade de gênero, sem instituir cotas. São admitidas políticas de inclusão social universalistas, destinadas a todos os grupos vulneráveis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2462126",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484380"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484380",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

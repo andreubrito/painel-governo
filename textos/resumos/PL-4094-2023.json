@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4094-2023",
+ "rotulo": "PL 4094/2023",
+ "dica": "Cria a Bolsa de Especialização para Jovens de Baixa Renda e Trabalhadores Informais, de 50% do salário mínimo vigente, para pagar cursos de especialização oferecidos pelo Sistema S.",
+ "ficha": "Cria a bolsa para dar acesso a cursos de especialização oferecidos pelo Sistema S, com valor de 50% do salário mínimo vigente à época do pagamento da inscrição no curso. Podem receber jovens de baixa renda, entre 18 e 29 anos, fora do sistema educacional formal, e trabalhadores informais comprovadamente de baixa renda. As instituições do Sistema S deverão reservar vagas específicas para os beneficiários. Os recursos virão do orçamento destinado às instituições do Sistema S.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2382228",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2317254"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2317254",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

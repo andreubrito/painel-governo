@@ -1,0 +1,20 @@
+{
+ "chave": "PL-6579-2019",
+ "rotulo": "PL 6579/2019",
+ "dica": "Inclui o Município de Pacaraima, em Roraima, na Área de Livre Comércio de Boa Vista (ALCBV), área de importação e exportação sob regime fiscal especial.",
+ "ficha": "Muda a Lei nº 8.256, de 25 de novembro de 1991, para que as áreas de livre comércio de importação e exportação, sob regime fiscal especial, abranjam os Municípios de Boa Vista e Pacaraima e de Bonfim, em Roraima. A Área de Livre Comércio de Boa Vista (ALCBV) passa a abranger todas as superfícies territoriais de Boa Vista e de Pacaraima, observadas as disposições de tratados e convenções internacionais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2311901",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/140344",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2122786"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2122786",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

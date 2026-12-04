@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1247-2024",
+ "rotulo": "MPV 1247/2024",
+ "dica": "Autoriza o Poder Executivo federal a dar desconto, como subvenção econômica, para liquidar ou renegociar parcelas de crédito rural de quem teve perdas de 30% ou mais com os eventos climáticos de abril e maio de 2024 no Rio Grande do Sul.",
+ "ficha": "O desconto vale para parcelas de crédito rural de custeio, investimento e industrialização com recursos controlados, com vencimento de 1º de maio a 31 de dezembro de 2024, em Municípios do Rio Grande do Sul com calamidade ou emergência reconhecida. Ficam de fora operações no Proagro ou com seguro. Os percentuais e limites saem por decreto, e a liquidação ou renegociação deve ocorrer até 31 de dezembro de 2024. Muda a Lei nº 14.042 para autorizar a União a ampliar em até R$ 500.000.000,00 sua participação no Fundo Garantidor para Investimentos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2450550",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164830",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458991"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458991",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

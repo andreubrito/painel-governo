@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-405-2025",
+ "rotulo": "PDL 405/2025",
+ "dica": "Aprova a renovação da autorização de uma associação de moradores para operar uma rádio comunitária em Marques de Souza, no Rio Grande do Sul, por dez anos, sem exclusividade.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que renova a autorização da Associação de Moradores da Sede de Marques de Souza para executar serviço de radiodifusão comunitária no município (RS). A renovação vale por dez anos e não dá direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2532254",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174045",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949648"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949648",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

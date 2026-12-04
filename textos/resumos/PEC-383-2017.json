@@ -1,0 +1,19 @@
+{
+ "chave": "PEC-383-2017",
+ "rotulo": "PEC 383/2017",
+ "dica": "Inclui na Constituição o Sistema Único de Assistência Social (SUAS), organizado de forma descentralizada e participativa, e obriga a União a aplicar a cada ano pelo menos 1% da receita corrente líquida no seu financiamento.",
+ "ficha": "Acrescenta à Constituição o art. 203-A, que organiza a gestão da assistência social como sistema descentralizado e participativo, o SUAS. A União aplicará, a cada ano, nunca menos de 1% da receita corrente líquida do exercício no financiamento do SUAS. A diferença entre a receita usada no cálculo e a receita efetivamente realizada será ajustada no 1º quadrimestre do exercício seguinte, acrescida ou deduzida da aplicação desse quadrimestre. Vale a partir da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2162116",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1620954"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1620954",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1310-2025",
+ "rotulo": "MPV 1310/2025",
+ "dica": "Acrescenta R$ 30 bilhões ao orçamento, como despesa urgente, em favor de Encargos Financeiros da União, para financiamentos a exportadoras de bens e serviços e a seus fornecedores abrangidos pelo Plano Brasil Soberano.",
+ "ficha": "Abre crédito extraordinário de R$ 30 bilhões em favor de Encargos Financeiros da União, isto é, acrescenta esse valor ao orçamento como despesa urgente. O dinheiro vai para a ação de financiamentos a pessoas físicas e jurídicas de direito privado exportadoras de bens e serviços, bem como seus fornecedores, abrangidos pelo Plano Brasil Soberano. A programação está na unidade do Fundo de Garantia à Exportação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2555415",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170226",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055025"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055025",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

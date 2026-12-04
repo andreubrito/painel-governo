@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-317-2026",
+ "rotulo": "PLP 317/2026",
+ "dica": "Esclarece que data centers, colocation e computação em nuvem entram na lista de serviços do ISS e define que o imposto cabe ao município onde fica a infraestrutura usada na operação.",
+ "ficha": "Detalha, na lista de serviços do ISS, o processamento, armazenamento e hospedagem de dados em data centers, incluindo colocation. Para o ISS e o IBS, o local da operação passa a ser o município onde a infraestrutura é fisicamente operada, e não a sede do fornecedor. Se a infraestrutura estiver em mais de um município, o valor é dividido entre eles, sem dupla cobrança. A regra não alcança a simples locação de bens sem prestação de serviços.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2659011",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203586"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203586",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

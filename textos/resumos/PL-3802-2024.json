@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3802-2024",
+ "rotulo": "PL 3802/2024",
+ "dica": "Muda a regra de transição da Lei nº 14.467, de 16 de novembro de 2022: perdas com créditos inadimplidos em 31 de dezembro de 2024 e ainda não deduzidas só poderão ser excluídas do lucro real e da base da CSLL à razão de 1/84 por mês, a partir de janeiro de 2026.",
+ "ficha": "Dá nova redação ao art. 6º da Lei nº 14.467, de 16 de novembro de 2022. As instituições poderão optar, até 31 de dezembro de 2025, de forma irrevogável e irretratável, por deduzir à razão de 1/120 por mês, a partir de janeiro de 2026. Fica vedado deduzir as perdas incorridas relativas ao exercício de 2025 em montante superior ao lucro real do exercício, antes de computada essa dedução. As perdas não deduzidas por esse motivo são adicionadas ao saldo e excluídas à mesma razão e no mesmo prazo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2460010",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166898",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2481379"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2481379",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

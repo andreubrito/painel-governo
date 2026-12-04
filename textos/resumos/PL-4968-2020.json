@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4968-2020",
+ "rotulo": "PL 4968/2020",
+ "dica": "Altera a CLT para obrigar as empresas a disponibilizar aos empregados informações sobre campanhas oficiais de vacinação, sobre o HPV e sobre os cânceres de mama, de colo do útero e de próstata.",
+ "ficha": "Acrescenta à CLT o art. 169-A. As empresas devem disponibilizar essas informações aos empregados, conforme as orientações do Ministério da Saúde, promover ações de conscientização sobre as doenças e orientar os empregados sobre o acesso aos serviços de diagnóstico. Devem ainda informar que o empregado pode deixar de comparecer ao serviço para exames preventivos, sem prejuízo do salário, nos termos do inciso XII do art. 473 da CLT.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2305739",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/145185",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2100189"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2100189",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

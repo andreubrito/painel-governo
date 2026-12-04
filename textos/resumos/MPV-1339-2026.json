@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1339-2026",
+ "rotulo": "MPV 1339/2026",
+ "dica": "Acrescenta ao orçamento, como despesa urgente, R$ 266.512.000,00 para o Ministério da Integração e do Desenvolvimento Regional: R$ 230.000.000 em proteção e defesa civil em Minas Gerais e R$ 36.512.000 em apoio financeiro a famílias da Zona da Mata (MG).",
+ "ficha": "Acrescenta ao orçamento, como despesa urgente, R$ 266.512.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional. Vão R$ 230.000.000 para Ações de Proteção e Defesa Civil no Estado de Minas Gerais. Outros R$ 36.512.000 vão para o apoio financeiro às famílias residentes nos municípios da Zona da Mata (MG) em decorrência de eventos climáticos, previsto na Medida Provisória nº 1.338, de 6 de março de 2026.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2607474",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172954",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094410"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094410",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

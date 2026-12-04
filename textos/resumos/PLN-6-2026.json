@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-6-2026",
+ "rotulo": "PLN 6/2026",
+ "dica": "Reforça com R$ 543.681.108,00 o orçamento dos Ministérios da Justiça e Segurança Pública e de Minas e Energia e de Operações Oficiais de Crédito, com superávit de 2025 e dotação do Ministério da Educação.",
+ "ficha": "Do total, R$ 416.516.906,00 vêm do superávit financeiro de 2025 e R$ 127.164.202,00 da anulação de dotação do Ministério da Educação. O maior valor financia projetos do setor produtivo no âmbito do Fundo de Desenvolvimento do Nordeste. A Justiça e Segurança Pública recebe reforço para imageamento por satélite e apoio geoespacial à perícia e à investigação policial, e para apoio a projetos de defesa de direitos difusos. Minas e Energia recebe reforço para a Autoridade Nacional de Segurança Nuclear.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2618625",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173742",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118528"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118528",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

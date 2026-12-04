@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3118-2023",
+ "rotulo": "PL 3118/2023",
+ "dica": "Acrescenta parágrafo ao art. 1º da Lei nº 5.194, de 24 de dezembro de 1966, para considerar exclusivas de Estado as atividades próprias de engenheiro, arquiteto e engenheiro-agrônomo exercidas por ocupantes de cargo efetivo no serviço público.",
+ "ficha": "Acrescenta parágrafo único ao art. 1º da Lei nº 5.194, de 24 de dezembro de 1966 (Lei do CREA). As atividades próprias das profissões de Engenheiro, Arquiteto e Engenheiro-Agrônomo, quando realizadas por profissionais ocupantes de cargo efetivo no serviço público federal, distrital, estadual e municipal, passam a ser consideradas exclusivas de Estado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2369911",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2289775"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2289775",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

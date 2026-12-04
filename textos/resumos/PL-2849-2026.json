@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2849-2026",
+ "rotulo": "PL 2849/2026",
+ "dica": "Cria um canal nacional acessível para pessoas com deficiência denunciarem violação de direitos, discriminação e falta de acessibilidade, com atendimento telefônico gratuito, vinte e quatro horas por dia.",
+ "ficha": "Institui o Canal Nacional de Denúncias Acessível para receber, encaminhar e acompanhar denúncias de pessoas com deficiência. O atendimento será por telefone gratuito, aplicativo, chat e videochamada em Libras, com sigilo sobre a identidade de quem denuncia. As denúncias seguem para os órgãos competentes da União, dos Estados, do Distrito Federal e dos Municípios, e o denunciante pode acompanhar o andamento por protocolo acessível. O canal deve ter campanhas de divulgação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2629936",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141811"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141811",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

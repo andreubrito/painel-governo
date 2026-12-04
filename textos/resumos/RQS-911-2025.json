@@ -1,0 +1,19 @@
+{
+ "chave": "RQS-911-2025",
+ "rotulo": "RQS 911/2025",
+ "dica": "Requer calendário especial para a Proposta de Emenda à Constituição nº 48, de 2023, que altera o § 1º do art. 231 da Constituição Federal para definir marco temporal de demarcação das terras tradicionalmente ocupadas pelos povos indígenas.",
+ "ficha": "Requer calendário especial para a Proposta de Emenda à Constituição nº 48, de 2023. Essa proposta altera o § 1º do art. 231 da Constituição Federal para definir marco temporal de demarcação das terras tradicionalmente ocupadas pelos povos indígenas.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171945",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bed30634-d84a-4981-8b3b-ea53b84f8401"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bed30634-d84a-4981-8b3b-ea53b84f8401",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

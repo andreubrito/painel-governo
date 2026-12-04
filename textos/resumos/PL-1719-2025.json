@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1719-2025",
+ "rotulo": "PL 1719/2025",
+ "dica": "Cria um protocolo de proteção para quando criança ou adolescente vítima ou testemunha de violência volta atrás ou muda de forma significativa o que disse.",
+ "ficha": "Verificada a retratação ou alteração significativa, o protocolo deve ser aplicado de imediato, para resguardar a integridade física, emocional e psíquica da criança ou do adolescente, apurando eventual influência de revitimização ou violência institucional, pressão externa ou familiar, risco social, sentimento de culpa ou coação. Deve prever, no mínimo, reavaliação psicossocial por equipe multidisciplinar, com acompanhamento em rede por no mínimo 6 meses e relatório final, notificação compulsória ao juízo cível e ao Ministério Público e suspensão do processo cível ou criminal até o relatório final.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2498081",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887603"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887603",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

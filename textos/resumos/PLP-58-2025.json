@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-58-2025",
+ "rotulo": "PLP 58/2025",
+ "dica": "Fixa até o final do exercício financeiro de 2025 o prazo para Estados, Distrito Federal e Municípios executarem a transposição e a transferência de saldos financeiros previstas na Lei Complementar nº 172, de 15 de abril de 2020.",
+ "ficha": "Os saldos financeiros de repasses feitos até 31 de dezembro de 2023 para transferências regulares e automáticas do Fundo Nacional de Saúde aos fundos de saúde locais ficam dispensados do cumprimento do inciso I do caput do art. 2º da Lei Complementar nº 172. As transferências do Fundo Nacional de Saúde diretamente aos fundos de saúde estaduais, distritais e municipais para enfrentamento da pandemia da Covid-19 poderão ser executadas até 31 de dezembro de 2025.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2486199",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167714",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864390"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864390",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

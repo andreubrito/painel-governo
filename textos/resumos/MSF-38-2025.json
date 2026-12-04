@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-38-2025",
+ "rotulo": "MSF 38/2025",
+ "dica": "Submete ao Senado a indicação de Alex Antonio de Azevedo Cruz para o cargo de Diretor da Agência Nacional de Transportes Terrestres (ANTT), na vaga decorrente do término do mandato de Luciano Lourenço da Silva.",
+ "ficha": "Submete à apreciação do Senado o nome de Alex Antonio de Azevedo Cruz para o cargo de Diretor da Agência Nacional de Transportes Terrestres (ANTT), na vaga decorrente do término do mandato de Luciano Lourenço da Silva. A indicação se apoia no art. 52, inciso III, alínea f, da Constituição, combinado com o § 1º do art. 53 da Lei nº 10.233, de 5 de junho de 2001.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169594",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/cfac15c5-4845-4985-8934-97616b076635"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/cfac15c5-4845-4985-8934-97616b076635",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

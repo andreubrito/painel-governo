@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-23-2025",
+ "rotulo": "PLN 23/2025",
+ "dica": "Abre crédito especial de R$ 53.040.201,00 ao Orçamento de Investimento da União, em favor da Telebras, sobretudo para a infraestrutura da rede de comunicação de dados para inclusão digital, com geração própria e saldo de exercícios anteriores.",
+ "ficha": "Abre crédito especial de R$ 53.040.201,00 ao Orçamento de Investimento da União em favor da Telecomunicações Brasileiras S.A. – Telebras. Destina R$ 48.107.746 à implantação da infraestrutura da rede de comunicação de dados para inclusão digital, R$ 2.300.000 à operação do Satélite Geoestacionário de Defesa e Comunicação, R$ 2.420.377 à manutenção de ativos de informática e R$ 212.078 à de bens móveis. Os recursos vêm de geração própria e de saldo de exercícios anteriores.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2571324",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170917",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021157"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021157",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

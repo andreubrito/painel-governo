@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4958-2023",
+ "rotulo": "PL 4958/2023",
+ "dica": "Cria a Zona Franca da Bioeconomia na Região Metropolitana de Belém, no Estado do Pará, como área de livre comércio sob regime fiscal especial, com isenções de impostos e alíquota zero de PIS/PASEP e COFINS em operações que a lei especifica.",
+ "ficha": "Cria a Zona Franca da Bioeconomia, a ser instalada na sede urbana do Município de Belém, no Pará, sob regime fiscal especial. A entrada de insumos e mercadorias estrangeiras ocorre com suspensão de impostos e contribuições, convertida em isenção quando destinados às finalidades previstas. Produtos industrializados na zona ficam isentos do Imposto sobre Produtos Industrializados e as alíquotas de PIS/PASEP e COFINS caem a zero em receitas que o texto lista. Veículos de passageiros ficam fora de parte dos benefícios, que são mantidos por cinco anos, contados da implantação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2395638",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344084"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344084",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

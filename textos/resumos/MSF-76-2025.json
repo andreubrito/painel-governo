@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-76-2025",
+ "rotulo": "MSF 76/2025",
+ "dica": "Submete ao Senado Federal, nos termos do art. 123 da Constituição, o nome do General de Exército Anisio David de Oliveira Junior para ministro do Superior Tribunal Militar.",
+ "ficha": "A indicação é para a vaga decorrente da transferência para a inatividade do Ministro Marco Antônio de Farias, a partir de 26 de outubro de 2025. A vaga é destinada a oficial-general do Comando do Exército.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171353",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/66b02dcf-06ba-49e9-b26a-51e67ca621b3"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/66b02dcf-06ba-49e9-b26a-51e67ca621b3",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

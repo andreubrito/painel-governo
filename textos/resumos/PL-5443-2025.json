@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5443-2025",
+ "rotulo": "PL 5443/2025",
+ "dica": "Acrescenta à Lei Maria da Penha a adoção, quanto às provas digitais, de metodologia tecnológica que garanta a integridade dos elementos extraídos e o registro das etapas da cadeia de custódia.",
+ "ficha": "Acrescenta o inciso IV-A ao art. 12 da Lei Maria da Penha: adotar, quanto às provas digitais, metodologia tecnológica que garanta a integridade dos elementos extraídos e o registro das etapas da cadeia de custódia, assegurando-se a autenticidade e a integralidade dos dados. A regra trata das infrações penais praticadas com violência doméstica e familiar contra a mulher.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2577814",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3032032"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3032032",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

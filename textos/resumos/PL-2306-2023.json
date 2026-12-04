@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2306-2023",
+ "rotulo": "PL 2306/2023",
+ "dica": "Permite que presos e condenados por crimes não violentos prestem serviços em abrigos públicos de proteção a animais, alterando a Lei de Execução Penal e o Código de Processo Penal.",
+ "ficha": "Na Lei de Execução Penal, permite que o condenado em regime fechado ou semiaberto remir parte da pena por trabalho em abrigos públicos de proteção a animais. O preso precisa não ter praticado crime violento, ter comportamento adequado, pedir ao juiz da execução, ter aptidão comprovada por avaliação psicológica e não ter histórico de maus-tratos ou abandono de animais. A jornada diária no abrigo não pode passar de 8 horas. No Código de Processo Penal, inclui entre as condições que podem ser impostas prestar serviços à comunidade ou a entidades de abrigos públicos de proteção a animais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2359564",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267203"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267203",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

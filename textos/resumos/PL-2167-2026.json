@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2167-2026",
+ "rotulo": "PL 2167/2026",
+ "dica": "Cria o PRONAFESM, modalidade do Fies que financia a graduação de estudantes de áreas como Psicologia e Serviço Social, com contrapartida de serviço em saúde mental no SUS.",
+ "ficha": "Acrescenta à Lei nº 10.260 o Programa Nacional de Financiamento Estudantil em Saúde Mental, modalidade do Fies. Podem participar estudantes de graduação em Psicologia, Medicina (para especialização em Psiquiatria), Terapia Ocupacional, Serviço Social, Fonoaudiologia e Enfermagem, com renda familiar per capita mensal de até 3 salários mínimos. O estudante assina termo de compromisso com o FNDE e presta serviços no SUS por período correspondente ao dobro do tempo de financiamento, com carga mínima de 20 horas semanais. O cumprimento integral quita o saldo devedor; o descumprimento injustificado gera vencimento antecipado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2621088",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122830"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122830",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1011-2026",
+ "rotulo": "PL 1011/2026",
+ "dica": "Obriga aplicativos de transporte a ter detecção de situações de risco, botão de emergência e bloqueio de motoristas, para proteger passageiras, em especial mulheres.",
+ "ficha": "Pela Lei Trajeto Seguro, os aplicativos de transporte individual devem detectar situações suspeitas, como desvio de rota ou parada fora do previsto, e alertar a passageira. O botão de emergência pode avisar a central, compartilhar a localização em tempo real e registrar dados da corrida. A passageira pode pedir o bloqueio permanente de um motorista. Quem descumprir sofre as sanções do Código de Defesa do Consumidor, como multa e suspensão.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2607448",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094002"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094002",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1242-2024",
+ "rotulo": "MPV 1242/2024",
+ "dica": "Autoriza o Poder Executivo federal a transferir recursos para reformas em escolas públicas da educação básica com comprometimento estrutural por eventos climáticos, em municípios do Rio Grande do Sul com calamidade ou emergência reconhecida.",
+ "ficha": "O repasse vai ao Estado do Rio Grande do Sul e aos seus Municípios, para escolas em áreas efetivamente atingidas, conforme delimitação georreferenciada. Os valores são graduados por escola pelo número de alunos matriculados no Censo Escolar do ano anterior e podem variar com a gravidade do comprometimento estrutural. O repasse depende de termo de compromisso, e recursos não utilizados ou liberados indevidamente voltam à União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2449102",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164713",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458986"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458986",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

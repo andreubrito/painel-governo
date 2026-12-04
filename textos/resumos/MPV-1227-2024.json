@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1227-2024",
+ "rotulo": "MPV 1227/2024",
+ "dica": "Obriga empresas que usam benefício fiscal a declará-lo à Receita Federal, restringe a compensação de créditos de PIS/Pasep e Cofins, permite a Municípios julgar processos do ITR e revoga hipóteses de ressarcimento de créditos presumidos.",
+ "ficha": "Quem usufrui de benefício fiscal informa à Receita Federal, por declaração eletrônica, os incentivos e o valor do crédito tributário; a falta ou o atraso gera multa mensal sobre a receita bruta, limitada a 30% do valor dos benefícios. A concessão e o uso do benefício dependem de regularidade e de adesão ao Domicílio Tributário Eletrônico. A partir de 4 de junho de 2024, o crédito não cumulativo do PIS/Pasep e da Cofins só compensa débitos dessas contribuições. A Receita pode delegar ao Distrito Federal e aos Municípios o julgamento de processos do ITR.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2441440",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163954",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2438706"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2438706",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

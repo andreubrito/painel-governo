@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-3-2023",
+ "rotulo": "PDL 3/2023",
+ "dica": "Susta o Decreto nº 11.366, de 1º de janeiro de 2023, que suspende registros de armas e munições de uso restrito, restringe a quantidade de armas e munições de uso permitido que se pode adquirir e suspende novos registros de clubes e escolas de tiro.",
+ "ficha": "Susta, com base no art. 49, inciso V, da Constituição, o Decreto nº 11.366, de 1º de janeiro de 2023. O decreto suspende os registros para aquisição e transferência de armas e munições de uso restrito por caçadores, colecionadores, atiradores e particulares, restringe os quantitativos de aquisição de armas e munições de uso permitido, suspende novos registros de clubes e escolas de tiro, colecionadores, atiradores e caçadores e institui grupo de trabalho para apresentar nova regulamentação à Lei nº 10.826, de 22 de dezembro de 2003.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345680",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2230873"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2230873",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

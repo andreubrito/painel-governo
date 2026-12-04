@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1356-2026",
+ "rotulo": "MPV 1356/2026",
+ "dica": "Acrescenta R$ 305 milhões ao orçamento, como despesa urgente, para o Ministério da Integração e do Desenvolvimento Regional pagar ações de proteção e defesa civil.",
+ "ficha": "Acrescenta R$ 305 milhões ao orçamento, como despesa urgente, em favor do Ministério da Integração e do Desenvolvimento Regional. O valor se destina às Ações de Proteção e Defesa Civil, do programa Gestão de Riscos e de Desastres, na Administração Direta do ministério.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2620930",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173847",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3124367"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3124367",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

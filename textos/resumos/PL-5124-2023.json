@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5124-2023",
+ "rotulo": "PL 5124/2023",
+ "dica": "Proíbe o reuso de embalagens plásticas ou metálicas de tintas imobiliárias e produtos correlatos. Os rótulos devem trazer advertência sobre a proibição, e o descarte deve ocorrer em sistemas de logística reversa credenciados junto ao Ministério do Meio Ambiente.",
+ "ficha": "Proíbe o reuso das embalagens, plásticas ou metálicas, de tintas imobiliárias e produtos correlatos, como látex acrílica, epóxi, vernizes e massas niveladoras. Os rótulos devem trazer informações padronizadas sobre a proibição e o descarte, com o texto \"Proibido reuso desta embalagem para qualquer finalidade\", e as embalagens plásticas devem ter cor marrom específica. O descarte deve ser feito por sistemas de logística reversa credenciados junto ao Ministério do Meio Ambiente. O Poder Executivo estabelecerá as penalidades, que não afastam a reparação dos danos ao meio ambiente, independentemente de culpa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2398549",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349036"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349036",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

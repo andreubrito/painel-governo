@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1160-2023",
+ "rotulo": "MPV 1160/2023",
+ "dica": "Define como será proclamado o resultado do julgamento em caso de empate no Conselho Administrativo de Recursos Fiscais, permite programas de conformidade tributária na Receita Federal e trata do contencioso fiscal de baixa complexidade.",
+ "ficha": "Em caso de empate no Conselho Administrativo de Recursos Fiscais, o resultado é proclamado na forma do § 9º do art. 25 do Decreto nº 70.235, de 6 de março de 1972. A Receita Federal poderá oferecer métodos de autorregularização e programas de conformidade, e até 30 de abril de 2023, quem confessar e pagar o valor integral dos tributos após o início do procedimento fiscal e antes da constituição do crédito fica sem multa de mora e de ofício. O contencioso de baixa complexidade passa a ser o que não supere mil salários mínimos, e o art. 19-E da Lei nº 10.522 é revogado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2345557",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155690",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479821"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479821",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

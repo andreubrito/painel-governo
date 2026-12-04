@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1035-2026",
+ "rotulo": "PL 1035/2026",
+ "dica": "Determina que o planejamento, a execução e a gestão de áreas e equipamentos públicos urbanos observem a implantação de espaços de acomodação sensorial, ambientes planejados para reduzir estímulos sensoriais excessivos.",
+ "ficha": "Altera o Estatuto da Cidade (Lei nº 10.257, de 10 de julho de 2001) para incluir, no planejamento e na gestão dos espaços urbanos, a implantação de espaços de acomodação sensorial em áreas públicas e equipamentos urbanos. Na Lei nº 13.146, de 6 de julho de 2015, acrescenta o art. 55-A, que manda observar essa implantação. Esses espaços são ambientes planejados para mitigar estímulos sensoriais excessivos, incluindo, entre outros, controle de ruídos e estímulos visuais, mobiliário e sinalização acessíveis e áreas de descanso.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2607551",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094236"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094236",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

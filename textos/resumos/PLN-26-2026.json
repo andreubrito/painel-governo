@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-26-2026",
+ "rotulo": "PLN 26/2026",
+ "dica": "Abre crédito especial de R$ 4.856.104,00 aos Orçamentos Fiscal e da Seguridade Social, em favor das Justiças Federal e do Trabalho, da Presidência da República e dos Ministérios da Saúde e do Meio Ambiente e Mudança do Clima.",
+ "ficha": "Abre aos Orçamentos Fiscal e da Seguridade Social da União (Lei nº 15.346, de 14 de janeiro de 2026) crédito especial de R$ 4.856.104,00, em favor das Justiças Federal e do Trabalho, da Presidência da República e dos Ministérios da Saúde e do Meio Ambiente e Mudança do Clima. Os recursos decorrem de anulação de dotações orçamentárias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2651662",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175940",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a37dd15d-80fc-429a-8f1d-62dcaa952f42"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a37dd15d-80fc-429a-8f1d-62dcaa952f42",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

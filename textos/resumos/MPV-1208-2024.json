@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1208-2024",
+ "rotulo": "MPV 1208/2024",
+ "dica": "Revoga em parte a reoneração da folha de pagamentos de 17 setores da economia, ao revogar os artigos 1º a 3º, parte do artigo 6º e os Anexos I e II da Medida Provisória nº 1.202, de 28 de dezembro de 2023. Vale a partir de 1º de abril de 2024.",
+ "ficha": "Revoga em parte a reoneração da folha de pagamentos de 17 setores da economia. Ficam revogados da Medida Provisória nº 1.202, de 28 de dezembro de 2023, os artigos 1º a 3º, as alíneas b, c e d do inciso II do caput do artigo 6º e os Anexos I e II. A medida passa a valer em 1º de abril de 2024.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2418791",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162248",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390099"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390099",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PLP-210-2024",
+ "rotulo": "PLP 210/2024",
+ "dica": "Muda a Lei Complementar nº 200, de 30 de agosto de 2023: em caso de déficit primário do Governo Central, veda no ano seguinte benefício tributário novo ou ampliado e certo crescimento real da despesa de pessoal; autoriza bloquear dotações de emendas parlamentares, até 15% delas.",
+ "ficha": "Limita o crescimento anual da despesa decorrente de criação ou prorrogação de benefícios da seguridade social pela União às regras de correção dos arts. 4º e 5º. Em caso de déficit primário, de 2025 em diante, veda, no exercício seguinte e até haver superávit primário, a concessão, a ampliação ou a prorrogação de benefício tributário; o Poder Executivo federal pode não aplicar as vedações em calamidade pública reconhecida pelo Congresso Nacional. Entre 2025 e 2030, o superávit financeiro de fundos listados na proposição é de livre aplicação. Autoriza bloquear dotações de emendas parlamentares, limitados a 15% das dotações identificadas como emendas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2473389",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166865",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829571"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829571",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

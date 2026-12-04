@@ -1,0 +1,20 @@
+{
+ "chave": "PL-3278-2021",
+ "rotulo": "PL 3278/2021",
+ "dica": "Institui o marco legal do transporte público coletivo urbano, com princípios, diretrizes e objetivos para os serviços, e altera o Estatuto da Cidade, a Lei de Mobilidade Urbana e as leis da Cide-Combustíveis.",
+ "ficha": "Institui o marco legal do transporte público coletivo urbano e altera o Estatuto da Cidade, a Lei de Mobilidade Urbana e as leis da Cide-Combustíveis. Define o transporte público coletivo como direito social previsto no art. 6º da Constituição Federal, dever do Estado e serviço público. Cabe à União, aos Estados, ao Distrito Federal e aos Municípios, de forma compartilhada, adotar medidas para assegurar esse direito e organizar os serviços em rede única, intermodal, acessível, abrangente e integrada. Fixa princípios, como universalização do acesso e modicidade da tarifa, e diretrizes, como a ampliação das fontes não tarifárias de financiamento da operação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2481715",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/149920",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846546"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846546",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

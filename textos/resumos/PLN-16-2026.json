@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-16-2026",
+ "rotulo": "PLN 16/2026",
+ "dica": "Abre crédito especial de R$ 45.369,00 ao Orçamento da Seguridade Social, em favor do Ministério da Educação, para a ação Benefícios de Legislação Especial na Universidade Federal da Paraíba e nos Institutos Federais do Pará e de Goiás.",
+ "ficha": "Abre ao Orçamento da Seguridade Social da União (Lei nº 15.346, de 14 de janeiro de 2026) crédito especial de R$ 45.369,00, em favor do Ministério da Educação. O Anexo I destina o valor à ação Benefícios de Legislação Especial: R$ 12.968 na Universidade Federal da Paraíba, R$ 11.328 no Instituto Federal do Pará e R$ 21.073 no Instituto Federal de Goiás. Os recursos decorrem de anulação de dotação orçamentária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2632543",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174654",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147063"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147063",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

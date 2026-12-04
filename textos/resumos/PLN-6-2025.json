@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-6-2025",
+ "rotulo": "PLN 6/2025",
+ "dica": "Acrescenta R$ 8.305.621.600,00 ao orçamento, como reforço de dotação, em favor de Encargos Financeiros da União, para transferência ao Fundo de Compensação de Benefícios Fiscais ou Financeiro-Fiscais, com dinheiro da Reserva de Contingência.",
+ "ficha": "Abre crédito suplementar de R$ 8.305.621.600,00 em favor de Encargos Financeiros da União, reforçando a ação Transferência ao Fundo de Compensação de Benefícios Fiscais ou Financeiro-Fiscais, prevista na Emenda Constitucional nº 132, art. 12, § 1º. Os recursos vêm da anulação de dotação da Reserva de Contingência.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2528461",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169311",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942073"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942073",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

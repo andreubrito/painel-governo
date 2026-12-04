@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1637-2019",
+ "rotulo": "PL 1637/2019",
+ "dica": "Muda o Código Penal para fixar prazo mínimo de 3 a 20 anos à internação ou ao tratamento ambulatorial do inimputável, com perícia médica ao fim desse prazo e depois de três em três anos.",
+ "ficha": "Altera o art. 97 do Código Penal. A internação ou o tratamento ambulatorial tem prazo mínimo de 3 a 20 anos e dura por tempo indeterminado, enquanto perícia médica não averiguar a cessação de periculosidade. A perícia ocorre ao fim do prazo mínimo e é repetida de três em três anos, ou a qualquer tempo, se o juiz da execução determinar. A desinternação ou liberação é sempre condicional, e a situação anterior é restabelecida se o agente, antes de 5 anos, praticar fato indicativo de persistência de sua periculosidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2194861",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167006",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1721670"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1721670",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1171-2023",
+ "rotulo": "MPV 1171/2023",
+ "dica": "Define como o IRPF incide, a partir de 1º de janeiro de 2024, sobre rendimentos de aplicações financeiras, entidades controladas e trusts no exterior de residentes no País, e muda a tabela mensal do IRPF e os valores de dedução.",
+ "ficha": "Define como o IRPF incide sobre a renda de pessoas físicas residentes no País em aplicações financeiras, entidades controladas e trusts no exterior. A partir de 1º de janeiro de 2024, esses rendimentos são declarados em separado, sem deduções, com alíquota de 0% até R$ 6.000,00 por ano, 15% de R$ 6.000,00 até R$ 50.000,00 e 22,5% acima disso. Também muda os valores da tabela mensal do IRPF e das deduções da Lei nº 9.250, de 26 de dezembro de 1995.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2359133",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157178",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479832"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479832",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

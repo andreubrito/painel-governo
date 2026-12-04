@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2213-2025",
+ "rotulo": "PL 2213/2025",
+ "dica": "Autoriza usar recursos não comprometidos do Fundo Garantidor de Operações (FGO), limitados a R$ 500 milhões, exclusivamente para cobrir operações do Pronaf.",
+ "ficha": "Acrescenta o art. 6º-I à Lei nº 13.999. Ato conjunto do Ministro de Estado do Desenvolvimento Agrário e Agricultura Familiar e do Ministro de Estado da Fazenda disporá sobre a alocação dos recursos, os limites de garantia, os critérios de elegibilidade e as operações do Pronaf cobertas. As instituições financeiras autorizadas a contratar crédito rural no Pronaf poderão requerer a garantia do FGO. Nas garantias do Pronaf, não será cobrada a comissão pecuniária do § 3º do art. 9º da Lei nº 12.087.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2532468",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168481",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2950000"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2950000",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

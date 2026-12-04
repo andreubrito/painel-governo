@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-168-2025",
+ "rotulo": "PLP 168/2025",
+ "dica": "Em 2025 e 2026, exclui das metas de resultado primário e dos limites de despesa os créditos extraordinários e as renúncias fiscais para mitigar o efeito das tarifas adicionais sobre exportações brasileiras aos Estados Unidos da América.",
+ "ficha": "As renúncias ficam limitadas a R$ 5 bilhões no biênio de 2025 e 2026. Autoriza a União a aumentar em até R$ 1 bilhão sua participação no Fundo Garantidor de Operações (FGO), a integralizar até R$ 1,5 bilhão no fundo do art. 27 da Lei nº 12.712, de 30 de agosto de 2012, e a aumentar em até R$ 2 bilhões sua participação no FGI, para crédito a exportadores e seus fornecedores. Em 2025 e 2026, permite acrescer em até 3 pontos percentuais o percentual do art. 22, § 1º, da Lei nº 13.043, de 13 de novembro de 2014, para exportações afetadas.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169903",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/90a86475-6b41-4fbf-ba08-6e746b98a299"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/90a86475-6b41-4fbf-ba08-6e746b98a299",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

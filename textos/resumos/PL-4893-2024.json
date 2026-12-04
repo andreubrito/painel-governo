@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4893-2024",
+ "rotulo": "PL 4893/2024",
+ "dica": "Obriga as operadoras a dar prioridade à instalação de antenas móveis em áreas atingidas por desastres naturais ou emergências, para manter a comunicação.",
+ "ficha": "Determina que, em emergência ou desastre natural, as prestadoras de telecomunicações priorizem a instalação de antenas móveis nas áreas afetadas, para garantir a comunicação entre equipes de resgate, autoridades e população. A Anatel deve regulamentar a regra e definir os critérios para considerar uma área afetada, os procedimentos de instalação emergencial, as responsabilidades de empresas e órgãos públicos e os incentivos às empresas que cumprirem.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2480014",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2842178"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2842178",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1298-2025",
+ "rotulo": "MPV 1298/2025",
+ "dica": "Abre crédito extraordinário de R$ 14.002.342,00 em favor do Ministério da Defesa, para o Comando da Aeronáutica empregar em missão de apoio a brasileiros deportados.",
+ "ficha": "Acrescenta R$ 14.002.342,00 ao orçamento do Comando da Aeronáutica, como despesa urgente, na ação Emprego do Comando da Aeronáutica em missão de apoio a brasileiros deportados. O crédito é aberto em favor do Ministério da Defesa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2503016",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168340",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897178"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897178",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

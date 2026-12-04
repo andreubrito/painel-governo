@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5010-2013",
+ "rotulo": "PL 5010/2013",
+ "dica": "Cria regras de controle e fiscalização da produção, manipulação, importação, exportação e comercialização de material genético animal e de clones de animais domésticos de interesse zootécnico; só fornecedor registrado ou cadastrado pode atuar.",
+ "ficha": "Dispõe sobre o controle e a fiscalização do material genético animal e de clones de animais domésticos de interesse zootécnico. Só pode atuar o fornecedor registrado ou cadastrado no órgão competente do Poder Público federal, e ele deve indenizar e reparar integralmente os danos que causar a terceiros, à sanidade animal, à saúde pública ou ao meio ambiente. Os clones devem ser controlados e identificados durante todo o ciclo de vida, e haverá banco de dados de acesso público com informações genéticas. Revoga a Lei nº 6.446, de 1977.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/565397",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1059691"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1059691",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

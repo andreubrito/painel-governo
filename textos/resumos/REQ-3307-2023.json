@@ -1,0 +1,19 @@
+{
+ "chave": "REQ-3307-2023",
+ "rotulo": "REQ 3307/2023",
+ "dica": "Pede regime de urgência para o Projeto de Lei nº 4.416/2021, que altera a Medida Provisória nº 2.199-14, de 24 de agosto de 2001, sobre incentivos fiscais de redução e reinvestimento do imposto sobre a renda nas áreas da Sudene, da Sudam e da Sudeco.",
+ "ficha": "Pede regime de urgência, nos termos do art. 155 do Regimento Interno da Câmara dos Deputados, para o Projeto de Lei nº 4.416/2021. Esse projeto altera a Medida Provisória nº 2.199-14, de 24 de agosto de 2001, para fixar novo prazo para a aprovação de projetos com incentivos fiscais de redução e reinvestimento do imposto sobre a renda nas áreas da Sudene e da Sudam e para estender o incentivo de redução à área da Sudeco.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2390639",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2334229"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2334229",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

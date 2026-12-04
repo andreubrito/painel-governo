@@ -1,0 +1,19 @@
+{
+ "chave": "PL-266-2026",
+ "rotulo": "PL 266/2026",
+ "dica": "Autoriza o Poder Executivo a pagar parte do prêmio de um seguro que dá ao segurado vítima de catástrofe natural o atendimento de necessidades básicas imediatas, como alimentação, vestuário e moradia.",
+ "ficha": "Autoriza o Poder Executivo a conceder subvenção econômica, em percentual ou valor do prêmio, a seguro contra catástrofes naturais, nos termos de regulamento. O seguro cobre apenas necessidades básicas imediatas, como alimentação, vestuário e moradia, e é contratado com seguradoras autorizadas pela Superintendência de Seguros Privados. O segurado mantém a livre escolha de apólice, riscos cobertos e seguradora. As despesas saem do orçamento do Ministério da Integração e Desenvolvimento Regional ou de quem o substituir.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600784",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078407"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078407",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1027-2025",
+ "rotulo": "PL 1027/2025",
+ "dica": "Acrescenta às atividades privativas do médico, na Lei do Ato Médico, as cirurgias plásticas faciais.",
+ "ficha": "Acrescenta o inciso XV ao art. 4º da Lei nº 12.842, de 10 de julho de 2013 (Lei do Ato Médico), que lista as atividades privativas do médico, para incluir as cirurgias plásticas faciais. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2487217",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2867927"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2867927",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

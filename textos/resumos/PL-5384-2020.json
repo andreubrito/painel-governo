@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5384-2020",
+ "rotulo": "PL 5384/2020",
+ "dica": "Muda a Lei nº 12.711, de 29 de agosto de 2012, sobre vagas reservadas nas instituições federais de ensino superior e técnico de nível médio a estudantes pretos, pardos, indígenas, quilombolas e pessoas com deficiência, em proporção mínima igual à da população da unidade da Federação, segundo o IBGE.",
+ "ficha": "No preenchimento das vagas reservadas, 50% são destinados a estudantes de famílias com renda igual ou inferior a 1 salário mínimo per capita. As vagas remanescentes vão primeiro a esses grupos e depois a quem cursou integralmente em escola pública o ensino médio, no caso do superior, ou o ensino anterior ao médio, no caso do técnico. O Ministério da Educação divulga relatório anual sobre acesso, permanência e conclusão dos alunos. Optantes em vulnerabilidade social têm prioridade no auxílio estudantil.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2266069",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159365",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ae6beca2-a4ab-409d-9ade-0da2371776c1"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ae6beca2-a4ab-409d-9ade-0da2371776c1",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

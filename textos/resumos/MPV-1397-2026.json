@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1397-2026",
+ "rotulo": "MPV 1397/2026",
+ "dica": "Acrescenta R$ 6.494.296.446,00 ao orçamento, como despesa urgente, em favor de Encargos Financeiros da União, para financiamentos a pessoas físicas e a empresas privadas exportadoras de bens e serviços e a seus fornecedores, abrangidos pelo Plano Brasil Soberano.",
+ "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 6.494.296.446,00 em favor de Encargos Financeiros da União. O dinheiro atende à programação do anexo: financiamentos a pessoas físicas e jurídicas de direito privado exportadoras de bens e serviços, bem como a seus fornecedores, abrangidos pelo Plano Brasil Soberano. A programação consta da unidade Fundo de Garantia à Exportação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2648606",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176004",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4acb92a9-0de5-4d25-ae2d-8b044d996628"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4acb92a9-0de5-4d25-ae2d-8b044d996628",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

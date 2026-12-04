@@ -1,0 +1,19 @@
+{
+ "chave": "REC-22-2025",
+ "rotulo": "REC 22/2025",
+ "dica": "Recorre ao Plenário da Câmara dos Deputados contra a apreciação conclusiva, pela Comissão de Constituição, Justiça e Cidadania, do substitutivo ao Projeto de Lei nº 3.640, de 2023, para que o Plenário delibere sobre ele.",
+ "ficha": "Interpõe recurso, com base no Regimento Interno da Câmara dos Deputados, para que o Plenário delibere sobre o substitutivo ao Projeto de Lei nº 3.640, de 2023, aprovado pela Comissão de Constituição, Justiça e Cidadania em votação simbólica. O recurso pede o apoio de outros deputados para ser encaminhado ao Plenário.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2571484",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021611"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021611",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

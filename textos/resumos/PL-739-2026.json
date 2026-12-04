@@ -1,0 +1,19 @@
+{
+ "chave": "PL-739-2026",
+ "rotulo": "PL 739/2026",
+ "dica": "Permite ao agente de trânsito registrar um Termo Circunstanciado de Ocorrência, em vez de prender em flagrante, o motorista embriagado que não se envolveu em acidente com vítima.",
+ "ficha": "Acrescenta ao Código de Trânsito Brasileiro que, no flagrante de embriaguez ao volante sem sinistro de trânsito com vítima, o agente de trânsito poderá lavrar Termo Circunstanciado de Ocorrência, nos termos da Lei nº 9.099, de 26 de setembro de 1995. O condutor é encaminhado direto ao juizado especial criminal, sem prisão em flagrante. Atinge motoristas flagrados sob efeito de álcool e agentes de trânsito.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2604513",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087621"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087621",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

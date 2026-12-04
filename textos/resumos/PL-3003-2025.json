@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3003-2025",
+ "rotulo": "PL 3003/2025",
+ "dica": "Proíbe substituir professores da educação básica e do ensino superior por inteligência artificial, mas permite seu uso como apoio, sob supervisão do docente.",
+ "ficha": "Proíbe, em todo o país, a substituição de professores da educação básica e do ensino superior por sistemas de inteligência artificial nas atividades de docência, como dar aula, mediar debates, avaliar e acompanhar os alunos. A regra vale para escolas públicas e privadas. A lei permite a inteligência artificial como ferramenta de apoio, desde que complementar e supervisionada pelo professor, por exemplo no planejamento de aulas e no controle de frequência.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2527320",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2939361"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2939361",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

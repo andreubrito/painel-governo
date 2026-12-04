@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1309-2025",
+ "rotulo": "MPV 1309/2025",
+ "dica": "Institui o Plano Brasil Soberano e um comitê de acompanhamento das relações comerciais com os Estados Unidos da América, e traz apoio a exportadoras: financiamento, garantias de crédito, prorrogação de prazos do drawback e compra pública de alimentos.",
+ "ficha": "Institui, no Poder Executivo federal, o Plano Brasil Soberano e o Comitê de Acompanhamento das Relações Comerciais com os Estados Unidos da América. Prevê ações de apoio a empresas exportadoras, ligadas ao seguro de crédito à exportação e ao Fundo de Garantia à Exportação, que passa a ter entre suas finalidades linhas de financiamento a exportadoras e fornecedores. Prorroga excepcionalmente prazos de suspensão de tributos no drawback e permite à administração pública comprar alimentos que deixaram de ser exportados. Muda também a lei do Pronampe: a garantia do FGO pode chegar a 100% de cada operação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2545055",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169893",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055023"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055023",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

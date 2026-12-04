@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1969-2022",
+ "rotulo": "PL 1969/2022",
+ "dica": "Reconhece a responsabilidade do Estado pelo desaparecimento forçado das 11 vítimas da Chacina de Acari e concede pensão especial, mensal e vitalícia, em valor equivalente ao salário mínimo, aos parentes em primeiro grau das vítimas.",
+ "ficha": "Estabelece medidas de reparação e não repetição para os familiares das vítimas. O benefício vai prioritariamente à mãe; se ela não estiver viva, ao pai. A pensão não se transmite a outros parentes nem a herdeiros, e a despesa corre à conta do programa orçamentário Indenizações e Pensões Especiais de Responsabilidade da União. Manda inscrever o nome das mães das vítimas no Livro dos Heróis e Heroínas da Pátria e prevê que o Parlamento divulgue anualmente, em 26 de julho, o reconhecimento da violação de direitos humanos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2332174",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176667",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2197137"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2197137",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

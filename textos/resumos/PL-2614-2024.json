@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2614-2024",
+ "rotulo": "PL 2614/2024",
+ "dica": "Aprova o Plano Nacional de Educação, com diretrizes, objetivos, metas e estratégias para as políticas educacionais da União, dos Estados, do Distrito Federal e dos Municípios; estados e municípios adequam seus planos de educação em um ano.",
+ "ficha": "Aprova o Plano Nacional de Educação, na forma do Anexo. Estados, Distrito Federal e Municípios devem elaborar ou adequar seus planos de educação, de duração decenal, no prazo de um ano contado da publicação da lei. O Inep monitora as metas e publica, a cada dois anos, os índices de alcance. A União promoverá, no mínimo, duas Conferências Nacionais de Educação até o término da vigência do plano.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2443764",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172100",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2443432"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2443432",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

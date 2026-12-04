@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-947-2025",
+ "rotulo": "PDL 947/2025",
+ "dica": "Aprova a renovação da autorização de uma associação para operar uma rádio comunitária em Agrestina, em Pernambuco, por dez anos, sem exclusividade.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que renova a autorização da Associação e Movimento Comunitário Rádio Alternativa FM para executar serviço de radiodifusão comunitária em Agrestina (PE). A renovação vale por dez anos e não dá direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2583465",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174012",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043699"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043699",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

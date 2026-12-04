@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-13-2026",
+ "rotulo": "PLN 13/2026",
+ "dica": "Reforça com R$ 488.112.855,00 o orçamento de Encargos Financeiros da União para pagar as parcelas de 2026 das cotas do Fundo Financeiro para o Desenvolvimento da Bacia do Prata e do BID-Invest.",
+ "ficha": "O dinheiro permite ao Brasil pagar as parcelas de 2026 das cotas do Fundo Financeiro para o Desenvolvimento da Bacia do Prata e do BID-Invest. Os recursos vêm da anulação de dotações orçamentárias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2623370",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174079",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126717"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126717",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

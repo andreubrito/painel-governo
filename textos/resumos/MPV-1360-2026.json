@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1360-2026",
+ "rotulo": "MPV 1360/2026",
+ "dica": "Muda o Código de Trânsito Brasileiro e a Lei nº 12.009, de 2009: para as atividades dessa lei, o requisito passa a ser habilitação na categoria A ou Autorização para Conduzir Ciclomotores, e dois incisos de cada lei são revogados.",
+ "ficha": "Para o exercício das atividades previstas na Lei nº 12.009, de 29 de julho de 2009, o inciso II do art. 2º passa a exigir habilitação na categoria A ou Autorização para Conduzir Ciclomotores. Revoga os incisos I e IV do art. 139-A do Código de Trânsito Brasileiro, que trata das condições para motocicletas e motonetas do transporte remunerado de mercadorias (moto-frete) circularem nas vias. Revoga também os incisos I e III do art. 2º da Lei nº 12.009.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2625946",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174221",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136444"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136444",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4358-2024",
+ "rotulo": "PL 4358/2024",
+ "dica": "Cria o Cadastro Nacional de Preços de Combustíveis, sistema eletrônico em que os postos devem informar em tempo real os preços praticados, aberto ao público por aplicativo e portal geridos pela ANP.",
+ "ficha": "Cria o Cadastro Nacional de Preços de Combustíveis, sistema eletrônico obrigatório para os postos de combustíveis informarem, em tempo real, os preços praticados em todo o território nacional. Os preços devem ser atualizados sempre que houver alteração, e a omissão ou a falsificação das informações implica multas administrativas aplicadas pela ANP. O sistema será acessível ao público por aplicativo e portal eletrônico geridos pela ANP.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2468651",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2819890"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2819890",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

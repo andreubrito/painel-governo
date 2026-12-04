@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4338-2023",
+ "rotulo": "PL 4338/2023",
+ "dica": "Cria programa em que a União fica autorizada a subvencionar o preço do gás natural usado como matéria-prima na fabricação de amônia e ureia, até R$ 1,7 bilhão por ano, pela diferença entre o preço contratado e um valor de referência.",
+ "ficha": "Institui o Programa Emergencial para Fabricação de Amônia e Ureia, que viabiliza a destinação de recursos da União para subvenção de preços de gás natural. A União fica autorizada a conceder subvenção na comercialização de gás natural fornecido como matéria-prima para amônia e ureia, calculada pela diferença entre os preços contratados e o valor de referência de US$ 4,00 / MMBTU, limitada a R$ 1,7 bilhão por ano. A Pré-Sal Petróleo S.A. (PPSA) poderá comercializar o gás natural da União por leilão entre os beneficiários. São beneficiários os fabricantes de amônia e ureia em atividade e os investidores de novos projetos industriais com esses produtos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2386002",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324556"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324556",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2476-2024",
+ "rotulo": "PL 2476/2024",
+ "dica": "Autoriza o Ministério da Saúde a incluir a estimulação magnética transcraniana, um tratamento do cérebro com campos magnéticos, entre os procedimentos oferecidos pelo SUS.",
+ "ficha": "Autoriza o Ministério da Saúde a oferecer a estimulação magnética transcraniana no SUS. A inclusão deve vir com capacitação dos profissionais, compra e manutenção de equipamentos e acompanhamento dos resultados. O ministério deve definir quais pacientes podem receber o tratamento e quais são os protocolos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2441944",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2439552"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2439552",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

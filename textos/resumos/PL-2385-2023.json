@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2385-2023",
+ "rotulo": "PL 2385/2023",
+ "dica": "Define diretrizes para o salário mínimo a partir de 2024: reajuste em 1º de janeiro de cada ano pela variação do INPC nos doze meses encerrados em novembro, com aumento real igual ao crescimento do PIB do segundo ano anterior.",
+ "ficha": "Define que, a partir de 2024, o salário mínimo seja reajustado em 1º de janeiro de cada ano pela variação do INPC, apurada pelo IBGE nos doze meses encerrados em novembro do ano anterior. O aumento real equivale à taxa de crescimento real do PIB do segundo ano anterior; se ela for negativa, vale só o índice de inflação. Os valores serão fixados por decreto do Poder Executivo federal, que divulgará a cada ano os valores mensal, diário e horário.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2360504",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269057"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269057",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

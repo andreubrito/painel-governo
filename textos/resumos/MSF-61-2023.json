@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-61-2023",
+ "rotulo": "MSF 61/2023",
+ "dica": "Submete ao Senado Federal o nome de Teodoro Silva Santos, desembargador do Tribunal de Justiça do Estado do Ceará, para ministro do Superior Tribunal de Justiça, na vaga decorrente da aposentadoria do Ministro Jorge Mussi.",
+ "ficha": "Submete à apreciação do Senado Federal, nos termos do art. 104, parágrafo único, inciso I, da Constituição, o nome de Teodoro Silva Santos, desembargador do Tribunal de Justiça do Estado do Ceará, para exercer o cargo de ministro do Superior Tribunal de Justiça, na vaga decorrente da aposentadoria do Ministro Jorge Mussi.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159983",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5d07cc30-5a73-43a9-a7e6-94c255ef14d5"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5d07cc30-5a73-43a9-a7e6-94c255ef14d5",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

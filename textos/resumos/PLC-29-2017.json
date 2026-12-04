@@ -1,0 +1,19 @@
+{
+ "chave": "PLC-29-2017",
+ "rotulo": "PLC 29/2017",
+ "dica": "Cria normas para o seguro privado e para a atividade seguradora e revoga dispositivos do Código Civil. Define que, pelo contrato de seguro, a seguradora garante, mediante pagamento do prêmio, interesse legítimo do segurado ou do beneficiário contra riscos predeterminados.",
+ "ficha": "Exige que as seguradoras constituam patrimônio de afetação para garantia de suas operações, destinado ao pagamento das obrigações dos contratos de seguro. Determina que os riscos excluídos sejam descritos de forma clara e inequívoca e que, havendo divergência entre os riscos do contrato e os do modelo de contrato ou das notas técnicas e atuariais, prevaleça o texto mais favorável ao segurado. Obriga o segurado a comunicar à seguradora o agravamento do risco que conduza ao aumento significativo e continuado da probabilidade de sua realização ou da severidade de seus efeitos.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/128831",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/81bcfaa1-d92a-4788-a52d-72edcf3508be"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/81bcfaa1-d92a-4788-a52d-72edcf3508be",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "MSF-87-2023",
+ "rotulo": "MSF 87/2023",
+ "dica": "Submete ao Senado o nome do Defensor Público Federal Leonardo Cardoso de Magalhães para o cargo de Defensor Público-Geral Federal da Defensoria Pública da União, na vaga do fim do mandato de Daniel de Macedo Alves Pereira.",
+ "ficha": "Submete à apreciação do Senado Federal o nome de Leonardo Cardoso de Magalhães, Defensor Público Federal, para exercer o cargo de Defensor Público-Geral Federal da Defensoria Pública da União. A vaga decorre do término do mandato de Daniel de Macedo Alves Pereira. A indicação se apoia no art. 52, inciso III, alínea \"f\", da Constituição e no art. 6º da Lei Complementar nº 80, de 12 de janeiro de 1994.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/161289",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1bae2252-a799-495c-af4c-69dcf3ffe45b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1bae2252-a799-495c-af4c-69dcf3ffe45b",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

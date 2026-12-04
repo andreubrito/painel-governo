@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1223-2024",
+ "rotulo": "MPV 1223/2024",
+ "dica": "Acrescenta R$ 1.828.262.094,00 ao orçamento, como despesa urgente, para diversos órgãos do Poder Executivo federal, a Defensoria Pública da União e transferências a Estados, Distrito Federal e Municípios, em ações no Rio Grande do Sul.",
+ "ficha": "Abre crédito extraordinário de R$ 1.828.262.094,00. Entre as programações do Anexo estão o funcionamento e a modernização de universidades e institutos federais do Rio Grande do Sul, como R$ 8.500.000 para a Universidade Federal de Santa Maria e R$ 2.479.949 para o Instituto Federal do Rio Grande do Sul, e R$ 13.831.693 para a Defensoria Pública da União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2436364",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163825",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2431865"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2431865",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

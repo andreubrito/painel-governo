@@ -1,0 +1,20 @@
+{
+ "chave": "PLN-11-2024",
+ "rotulo": "PLN 11/2024",
+ "dica": "Reforça com R$ 426.220.771,00 o Orçamento Fiscal da União para o Tribunal de Contas da União, a Justiça do Trabalho e o Ministério Público da União, para despesas com pessoal e encargos sociais.",
+ "ficha": "Reforça com R$ 426.220.771,00 o Orçamento Fiscal da União, com recursos da anulação de dotações, para despesas com pessoal e encargos sociais, na ação Ativos Civis da União. Os valores são R$ 961.522 para o Tribunal de Contas da União, R$ 405.903.449 para a Justiça do Trabalho e R$ 19.355.800 para o Ministério Público da União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2431418",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163358",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2417385"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2417385",
+ "fonte_lida_em": "2026-12-03",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
