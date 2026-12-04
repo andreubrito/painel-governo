@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2525-2024",
+ "rotulo": "PL 2525/2024",
+ "dica": "Institui protocolo para a autoridade policial nos casos de estupro: registrar boletim de ocorrência, comunicar imediatamente o Ministério Público e levar a vítima ao exame de corpo de delito, em até 12 horas, prazo também previsto para os coquetéis profiláticos.",
+ "ficha": "A vítima também deve receber a pílula do dia seguinte, caso consinta, e ser encaminhada a acompanhamento psicológico e, se necessário, a assistência social, com sigilo das informações pessoais. Com a confirmação da autoria, o suspeito deverá ser apresentado em audiência de custódia no prazo máximo de 24 horas. Profissionais de saúde e segurança pública envolvidos no atendimento deverão receber treinamento específico. O agente público que descumprir o protocolo por omissão ou negligência que prejudique a investigação ou a proteção da vítima poderá responder administrativa ou criminalmente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2442773",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173036",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2441350"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2441350",
+ "fonte_lida_em": "2026-12-04",
+ "escrito_em": "2026-12-04",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
