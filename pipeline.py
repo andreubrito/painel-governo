@@ -158,7 +158,13 @@ def gerar_recortes(dados, cfg, hoje, log):
     shutil.rmtree(saida_nova, ignore_errors=True)
     t0 = time.time()
     m = Modelo(base, cfg, hoje).montar()
-    cont = Recortes(m, saida_nova, meta).gerar()
+    try:   # miniaturas das fotos oficiais, para a dica do nome; uma falha aqui só tira a foto da dica
+        from recortes.fotos import atualizar as fotos_atualizar
+        fotos, _ = fotos_atualizar(m.parl, dados, saida_nova, hoje, log)
+    except Exception as e:
+        log(f"  fotos: {type(e).__name__}: {e}; a dica sai sem foto")
+        fotos = set()
+    cont = Recortes(m, saida_nova, meta, fotos).gerar()
     regras = validar_recortes(saida_nova, cont)
     erros = [x for n, x in regras if n == "erro"]
     log(f"  recortes: {cont} em {round(time.time() - t0)} s")

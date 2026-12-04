@@ -657,6 +657,7 @@
   // dica flutuante (computador): abre com o cursor parado 0,3 s sobre o link ou com o foco do teclado
   let dicaEl = null, dicaAlvo = null, dicaT = 0, ultimoToque = 0;
   function mostrarDicaEm(a) {
+    if (a.matches(PARL)) { mostrarDicaParl(a); return; }
     const k = chaveDoLink(a);
     if (!k) return;
     resumos().then(async ds => {
@@ -687,6 +688,58 @@
       dicaEl.style.top = Math.round(y) + 'px';
     });
   }
+  // ---------- dica do parlamentar: foto, partido, situação, cargo e voto com o governo, ao parar o cursor sobre o nome ----------
+  // Tudo vem das Casas (cadastro, lideranças, comissões e votações nominais) e do TSE, montado pela rotina em
+  // parlamentares_dica.json (recortes/gerar.py). A foto é a miniatura que a rotina guarda (recortes/fotos.py), servida
+  // pelo próprio site: 2 a 3 KB por foto, em vez dos 20 a 280 KB do original das Casas. Nada aqui é escrito por IA.
+  // No celular e em tela de toque não há dica: o toque no nome abre a ficha, que mostra o mesmo e mais.
+  const PARL = 'a[href^="/parlamentar?id="]';
+  let dicasParl = null;
+  function dadosDicaParl() {
+    if (!dicasParl) dicasParl = json('parlamentares_dica.json').catch(() => { dicasParl = null; return null; });
+    return dicasParl;
+  }
+  // [nome, casa, sexo, partido, uf, em exercício (1/0), situação, taxa com o governo, votos com orientação,
+  //  taxa da bancada, cargo de destaque, composição de 2027, tem foto (1/0)]: a ordem está em "campos"
+  function textoDicaParl(id, x, d) {
+    const [nome, casa, sexo, partido, uf, ex, situacao, taxa, nv, taxaBancada, destaque, em2027, foto] = x;
+    const cargo = casa === 'camara' ? (sexo === 'F' ? 'Deputada federal' : 'Deputado federal') : (sexo === 'F' ? 'Senadora' : 'Senador');
+    const linhas = [];
+    linhas.push(esc(ex ? 'Em exercício' : (situacao || 'Fora de exercício')) + (destaque ? ' · ' + esc(destaque) : ''));
+    if (nv) linhas.push(`Votou com o governo em <b>${pct(taxa)}</b> dos ${num(nv)} votos com orientação`
+      + (taxaBancada != null ? `; média do ${esc(partido)} ${casa === 'camara' ? 'na Câmara' : 'no Senado'}: ${pct(taxaBancada)}` : ''));
+    if (em2027) linhas.push(esc(em2027));
+    const f = d.datas && d.datas[casa];
+    const fontes = [FONTES[casa]].concat(em2027 ? [FONTES.tse] : []).join(' e ');
+    return `<div class="dica-p">${foto ? `<img class="dica-p__foto" src="/recortes/fotos/${encodeURIComponent(id)}.webp" alt="" width="54" height="72" onerror="this.remove()">` : ''}`
+      + `<div class="dica-p__txt"><p class="dica__rot dica__rot--${casa === 'camara' ? 'camara' : 'senado'}">${esc(cargo)}${partido ? ' · ' + esc(partido) + (uf ? '-' + esc(uf) : '') : ''}</p>`
+      + `<p class="dica-p__nome">${esc(nome)}</p>${linhas.map(l => `<p class="dica-p__lin">${l}</p>`).join('')}</div></div>`
+      + `<p class="dica__selo">Fonte: ${esc(fontes)}${f ? ' · dados coletados em ' + esc(data(f)) : ''}</p>`;
+  }
+  function mostrarDicaParl(a) {
+    let id;
+    try { id = new URL(a.href, location.href).searchParams.get('id'); } catch (e) { return; }
+    if (!id) return;
+    dadosDicaParl().then(d => {
+      const x = d && d.itens && d.itens[id];
+      if (!x || dicaAlvo !== a || !a.isConnected) return;   // sem dado ou o cursor já saiu
+      if (!dicaEl) {
+        dicaEl = document.createElement('div');
+        dicaEl.id = 'dicaProp'; dicaEl.className = 'dica'; dicaEl.setAttribute('role', 'tooltip'); dicaEl.hidden = true;
+        document.body.appendChild(dicaEl);
+      }
+      dicaEl.innerHTML = textoDicaParl(id, x, d);
+      dicaEl.hidden = false;
+      a.setAttribute('aria-describedby', 'dicaProp');
+      const rl = a.getBoundingClientRect(), larg = document.documentElement.clientWidth;
+      dicaEl.style.left = '0px'; dicaEl.style.top = '0px';
+      const w = dicaEl.offsetWidth, h = dicaEl.offsetHeight;
+      let y = rl.bottom + 8;
+      if (y + h > window.innerHeight - 8 && rl.top - h - 8 >= 8) y = rl.top - h - 8;
+      dicaEl.style.left = Math.round(Math.max(12, Math.min(rl.left, larg - w - 12))) + 'px';
+      dicaEl.style.top = Math.round(y) + 'px';
+    });
+  }
   function esconderDica() {
     clearTimeout(dicaT);
     if (dicaAlvo) dicaAlvo.removeAttribute('aria-describedby');
@@ -699,7 +752,7 @@
     dicaAlvo = a;
     dicaT = setTimeout(() => mostrarDicaEm(a), 300);
   }
-  const linkDe = ev => (ev.target && ev.target.closest ? ev.target.closest(PROP) : null);
+  const linkDe = ev => (ev.target && ev.target.closest ? ev.target.closest(`${PROP}, ${PARL}`) : null);
   document.addEventListener('pointerover', ev => {
     if (ev.pointerType !== 'mouse') return;
     const a = linkDe(ev);

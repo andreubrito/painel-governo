@@ -534,6 +534,14 @@ div.blk__tit{margin-top:2px}
 .folha .dica__selo{font-size:13px}
 .folha__acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .em-poucas{margin:0;font-size:17px;line-height:1.5;max-width:75ch}
+/* dica do parlamentar (painel.js): miniatura da foto oficial ao lado do texto */
+.dica-p{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.dica-p__foto{display:block;width:54px;height:72px;object-fit:cover;background:var(--track)}
+.dica-p__txt{min-width:0;max-width:300px}
+.dica-p__nome{margin:0 0 3px;font-size:17px;font-weight:700;line-height:1.25;color:var(--ink)}
+.dica-p__lin{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--ink)}
+.dica-p__lin b{font-variant-numeric:tabular-nums}
+.dica__rot--camara{color:var(--camara)} .dica__rot--senado{color:var(--senado)}
 @media (max-width:860px),(hover:none){
   .resumo-bt{display:inline-flex}
   .dica__rot,.dica__selo{font-size:13px}

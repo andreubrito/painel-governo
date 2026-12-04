@@ -125,6 +125,11 @@ def validar_recortes(saida, cont):
         (ok if prop else erro)(f"{len(prop)} proposições do Executivo na carteira")
         busca = len(_ler(saida, "busca.json")["itens"]) + len(_ler(saida, "busca_proposicoes.json")["itens"])
         (ok if busca > 1000 else erro)(f"{busca} itens no índice de busca")
+        # dica sobre o nome do parlamentar (recortes/fotos.py e parlamentares_dica.json)
+        dica = _ler(saida, "parlamentares_dica.json")["itens"]
+        (ok if idx <= set(dica) else erro)(f"dica do nome para {len(idx & set(dica))} de {len(idx)} parlamentares")
+        com_foto = sum(1 for x in dica.values() if x[-1])
+        (ok if com_foto >= 0.9 * len(dica) else aviso)(f"foto em miniatura na dica de {com_foto} de {len(dica)} parlamentares")
         # leitura da tela Hoje (recortes/leitura.py): todo evento com estado, e nada cancelado ou adiado na pauta do dia
         from recortes.leitura import ESTADOS, fora_da_agenda
         eventos = _ler(saida, "pauta.json")["eventos"]
