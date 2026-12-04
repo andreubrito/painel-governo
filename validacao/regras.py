@@ -130,6 +130,19 @@ def validar_recortes(saida, cont):
         (ok if idx <= set(dica) else erro)(f"dica do nome para {len(idx & set(dica))} de {len(idx)} parlamentares")
         com_foto = sum(1 for x in dica.values() if x[-1])
         (ok if com_foto >= 0.9 * len(dica) else aviso)(f"foto em miniatura na dica de {com_foto} de {len(dica)} parlamentares")
+        # ficha do parlamentar: régua de cada Casa entre 0 e 100%, desfecho das autorias que soma o total e taxas possíveis
+        pidx = _ler(saida, "parlamentares.json")
+        for casa, ex in (("camara", 400), ("senado", 60)):
+            r = (pidx.get("reguas") or {}).get(casa) or {}
+            boas = all(r.get(k) is not None and 0 < r[k] <= 100 for k in ("gov", "fid", "par")) and min(r.get(f"n_{k}") or 0 for k in ("gov", "fid", "par")) >= ex
+            (ok if boas else erro)(f"{casa}: mediana da Casa na ficha (voto com o governo {r.get('gov')}%, fidelidade {r.get('fid')}%, participação {r.get('par')}%)")
+        ruins = []
+        for p in pidx["parlamentares"]:
+            f = _ler(saida, f"parlamentar/{p['id']}.json")
+            taxas = [(f.get(k) or {}).get("taxa") for k in ("fidelidade", "participacao")]
+            if sum((f.get("desfecho") or {}).values()) != f.get("n_autorias") or any(t is not None and not 0 <= t <= 100 for t in taxas):
+                ruins.append(p["id"])
+        (ok if not ruins else erro)(f"fichas com desfecho que não soma as autorias ou taxa fora de 0 a 100%: {len(ruins)}" + (f" (ex.: {ruins[0]})" if ruins else ""))
         # leitura da tela Hoje (recortes/leitura.py): todo evento com estado, e nada cancelado ou adiado na pauta do dia
         from recortes.leitura import ESTADOS, fora_da_agenda
         eventos = _ler(saida, "pauta.json")["eventos"]
