@@ -9,6 +9,7 @@ para passar a `preparar.py --chaves`; sem nada a fazer, não imprime nada. O pas
 """
 import argparse
 import datetime as dt
+from zoneinfo import ZoneInfo
 import json
 import os
 import re
@@ -17,6 +18,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from ferramentas.resumos.preparar import fila  # noqa: E402
 
+BRASILIA = ZoneInfo("America/Sao_Paulo")   # a data de leitura e a do lote são as de Brasília, não a do servidor
+
 TEXTOS = "textos/resumos"
 LOTES = "dados/resumos/lotes"
 
@@ -24,7 +27,7 @@ LOTES = "dados/resumos/lotes"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limite", type=int, default=25)
-    ap.add_argument("--nome", default="noite-" + dt.date.today().isoformat())
+    ap.add_argument("--nome", default="noite-" + dt.datetime.now(BRASILIA).date().isoformat())
     a = ap.parse_args()
     feitos = {f[:-5] for f in os.listdir(TEXTOS) if re.fullmatch(r"[A-Z]+-\d+-\d{4}\.json", f)}
     sem = os.path.join(TEXTOS, "sem-resumo.json")
