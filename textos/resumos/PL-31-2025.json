@@ -1,0 +1,19 @@
+{
+ "chave": "PL-31-2025",
+ "rotulo": "PL 31/2025",
+ "dica": "Obriga a elaboração e a manutenção de Plano de Emergência para Obras de Arte Especiais, como pontes, viadutos, túneis e passarelas, em todo o território nacional. O Ministério dos Transportes centraliza os planos.",
+ "ficha": "Obriga a elaboração e a manutenção de Plano de Emergência para Obras de Arte Especiais, como pontes, viadutos, túneis e passarelas, em todo o território nacional, independentemente de natureza, dimensão ou localização. O plano é feito pelo órgão público, pela concessionária ou pelo proprietário privado responsável pela obra e enviado ao Ministério dos Transportes em até 30 dias após concluído ou atualizado. O Ministério mantém plataforma digital pública com os planos e publica relatórios, no mínimo anuais. A lei prevê 12 meses para adequação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2482173",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849734"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849734",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

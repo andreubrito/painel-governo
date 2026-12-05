@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5878-2025",
+ "rotulo": "PL 5878/2025",
+ "dica": "Cria a Rota Turística Religiosa do Cariri, nos municípios cearenses de Juazeiro do Norte, Crato, Barbalha e Santana do Cariri, para promover e consolidar o turismo religioso.",
+ "ficha": "Cria a Rota Turística Religiosa do Cariri, que abrange Juazeiro do Norte, Crato, Barbalha e Santana do Cariri, no Ceará. Destaca as estátuas de Padre Cícero, Nossa Senhora de Fátima, Santo Antônio e Menina Benigna, respectivamente. O Poder Executivo federal poderá apoiar, com o Estado e os municípios, ações de infraestrutura turística, sinalização, acessibilidade, atendimento ao visitante e qualificação profissional, e instituir um comitê consultivo de acompanhamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2585361",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174388",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047874"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047874",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

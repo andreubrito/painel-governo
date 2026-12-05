@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1067-2026",
+ "rotulo": "PL 1067/2026",
+ "dica": "Cria no Código Penal agravante de pena para crime de violência contra a mulher praticado na presença de criança ou adolescente, ainda que o menor apenas perceba a violência, por qualquer meio, sem estar no mesmo ambiente.",
+ "ficha": "Acrescenta ao Código Penal agravante de pena para o crime de violência contra a mulher praticado na presença de criança ou adolescente. Considera presença a situação em que o menor testemunhe, presencie ou perceba a violência por qualquer meio, ainda que não esteja no mesmo ambiente físico. A agravante vale independentemente de relação familiar, afetiva ou doméstica entre agressor e vítima, de o menor ser ou não filho, enteado ou parente, e de o crime ocorrer em ambiente público ou privado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2607697",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094582"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094582",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

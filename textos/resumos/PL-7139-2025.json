@@ -1,0 +1,19 @@
+{
+ "chave": "PL-7139-2025",
+ "rotulo": "PL 7139/2025",
+ "dica": "Acrescenta à Lei de Licitações e Contratos Administrativos fator de desempate nas licitações de concessão e prestação de serviços de saneamento básico, ligado à resiliência climática e à sustentabilidade do projeto ou da empresa proponente.",
+ "ficha": "Acrescenta à Lei de Licitações e Contratos Administrativos um fator de desempate nas licitações de concessão e prestação de serviços de saneamento básico: a comprovação de que o projeto ou a empresa proponente prioriza soluções baseadas na natureza, como jardins de chuva e áreas de alagamento controlado; apresenta Plano de Contingência Climática, com indicadores de desempenho e de risco de colapso, conforme o plano de saneamento básico do ente federativo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599748",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072680"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072680",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

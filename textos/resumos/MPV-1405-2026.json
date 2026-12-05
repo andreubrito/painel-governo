@@ -1,0 +1,19 @@
+{
+ "chave": "MPV-1405-2026",
+ "rotulo": "MPV 1405/2026",
+ "dica": "Cria o Ministério da Segurança Pública e transforma o Ministério da Justiça e Segurança Pública em Ministério da Justiça. Integra a Agência Brasileira de Inteligência ao Ministério da Justiça.",
+ "ficha": "Cria o Ministério da Segurança Pública e transforma o Ministério da Justiça e Segurança Pública em Ministério da Justiça. Integra a Agência Brasileira de Inteligência ao Ministério da Justiça. Também muda as regras do Fundo Nacional Antidrogas, do Sistema Nacional de Políticas Públicas sobre Drogas, do Conselho Federal Gestor do Fundo de Defesa de Direitos Difusos, do Fundo Nacional de Segurança Pública, da cooperação federativa em segurança pública e do Fundo Penitenciário Nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2662264",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176732"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

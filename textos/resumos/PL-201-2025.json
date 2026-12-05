@@ -1,0 +1,19 @@
+{
+ "chave": "PL-201-2025",
+ "rotulo": "PL 201/2025",
+ "dica": "Permite ao titular que era adolescente, ao completar dezoito anos, pedir gratuitamente ao controlador o fim do tratamento e a eliminação de seus dados pessoais, ou a eliminação parcial, na LGPD.",
+ "ficha": "Altera a LGPD para que o adolescente, ao completar dezoito anos, possa solicitar gratuitamente ao controlador o término do tratamento e a eliminação de seus dados pessoais, ou a eliminação parcial deles. O controlador deverá oferecer procedimento facilitado para a eliminação parcial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2482660",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850526"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850526",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
