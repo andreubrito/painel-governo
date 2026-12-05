@@ -9,6 +9,7 @@ Esse arquivo é a única fonte que o redator do resumo pode usar. Fica em dados/
 """
 import argparse
 import datetime as dt
+from zoneinfo import ZoneInfo
 import json
 import os
 import re
@@ -19,6 +20,8 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from coleta.http import baixar, em_paralelo, json_de  # noqa: E402
+
+BRASILIA = ZoneInfo("America/Sao_Paulo")   # a data de leitura e a do lote são as de Brasília, não a do servidor
 
 SITE = "https://painel-governo.vercel.app/recortes/"
 CAMARA = "https://dadosabertos.camara.leg.br/api/v2"
@@ -47,7 +50,7 @@ def fila():
         # veto (VET-...) leva à página do Congresso, não à ficha: o resumo é do projeto vetado
         return k and not k.startswith("VET-")
 
-    hoje = dt.date.today().isoformat()
+    hoje = dt.datetime.now(BRASILIA).date().isoformat()
     # 1. página Hoje (prazos da semana e andamentos de peso) e carteira do Executivo ainda em tramitação
     for it in (dia.get("prazos_7") or []) + (dia.get("andamentos") or []):
         if de_ficha(it.get("chave")):
@@ -198,7 +201,7 @@ def preparar(item, saida):
         "ementa": ementa, "executivo": item.get("executivo", False),
         "fontes": [u for u in [(cam or {}).get("url_pagina"), (sen or {}).get("url_pagina"), url_teor] if u],
         "url_teor": url_teor, "tem_teor": bool(teor), "teor_descartado": descartados,
-        "lido_em": dt.date.today().isoformat(),
+        "lido_em": dt.datetime.now(BRASILIA).date().isoformat(),
     }
     partes = [f"PROPOSIÇÃO: {meta['rotulo']}", f"EMENTA OFICIAL: {ementa}"]
     if (cam or {}).get("ementa_detalhada"):

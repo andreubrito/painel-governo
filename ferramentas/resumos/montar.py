@@ -12,6 +12,7 @@ O que vai ao site depende de resumos.exige_leitura_humana em config/site.json (v
 """
 import argparse
 import datetime as dt
+from zoneinfo import ZoneInfo
 import glob
 import html
 import json
@@ -19,6 +20,8 @@ import os
 import re
 
 from ferramentas.resumos.conferir import FONTES, conferir_texto, numeros_da_fonte
+
+BRASILIA = ZoneInfo("America/Sao_Paulo")   # a data de leitura e a do lote são as de Brasília, não a do servidor
 
 SAIDA = "textos/resumos"
 SEM_RESUMO = os.path.join(SAIDA, "sem-resumo.json")   # chaves que ficam com a ementa oficial, e por quê
@@ -83,7 +86,7 @@ def sem_resumo(relatorio, hoje):
 def montar():
     indice, rasc, segunda = carregar()
     os.makedirs(SAIDA, exist_ok=True)
-    hoje = dt.date.today().isoformat()
+    hoje = dt.datetime.now(BRASILIA).date().isoformat()
     relatorio = []
     for chave, r in rasc.items():
         fp = os.path.join(FONTES, f"{chave}.txt")
