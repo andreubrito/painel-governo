@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4271-2024",
+ "rotulo": "PL 4271/2024",
+ "dica": "Obriga o funcionamento ininterrupto das unidades de Conselhos Tutelares em todo o território nacional, com a inclusão de um artigo no Estatuto da Criança e do Adolescente.",
+ "ficha": "Acrescenta ao Estatuto da Criança e do Adolescente um artigo que obriga o funcionamento ininterrupto das unidades de Conselhos Tutelares em todo o território nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2467208",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816627"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816627",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "MPV-1404-2026",
+ "rotulo": "MPV 1404/2026",
+ "dica": "Autoriza a União a conceder, em 2027, até R$ 3 bilhões em financiamentos de capital de giro a prestadores de serviços aéreos regulares, pelo Banco do Brasil. Reduz a 3% o IRRF sobre pagamentos ao exterior por arrendamento de aeronaves.",
+ "ficha": "Autoriza a União a conceder, em 2027, até R$ 3 bilhões em financiamentos de capital de giro a prestadores de serviços aéreos regulares, por meio do Banco do Brasil, sem exigência de garantias reais ou fidejussórias. Adia o vencimento de tarifas de navegação aérea das companhias aéreas nacionais da aviação regular. Reduz a 3% o IRRF sobre pagamentos ao exterior por arrendamento de aeronaves e motores, para fatos geradores até 31 de dezembro de 2027, se a fonte pagadora firmar termo de compromisso com a Secretaria Especial da Receita Federal do Brasil.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2662263",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176731",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ff2212ae-e3f9-44e0-99b0-28c4205ee70f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ff2212ae-e3f9-44e0-99b0-28c4205ee70f",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

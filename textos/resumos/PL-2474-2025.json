@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2474-2025",
+ "rotulo": "PL 2474/2025",
+ "dica": "Fixa em 45 dias o prazo para o devedor pagar as parcelas em atraso em financiamento imobiliário residencial com alienação fiduciária. Expirado o prazo, a propriedade é consolidada em nome do credor.",
+ "ficha": "Altera a lei do financiamento imobiliário para fixar em 45 dias o prazo para o devedor pagar a prestação vencida e as que vencerem até o pagamento, com os encargos, em financiamento imobiliário residencial garantido por alienação fiduciária. Pagando nesse prazo, o contrato continua. Expirado o prazo, a consolidação da propriedade fiduciária é averbada a pedido do credor, e o devedor perde o direito de manter o contrato, ficando só com o direito de preferência sobre o imóvel.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2515513",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916361"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916361",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

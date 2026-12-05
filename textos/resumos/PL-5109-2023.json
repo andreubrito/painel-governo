@@ -1,0 +1,20 @@
+{
+ "chave": "PL-5109-2023",
+ "rotulo": "PL 5109/2023",
+ "dica": "Altera o Estatuto da Advocacia para assegurar medidas protetivas de urgência a advogadas e advogados agredidos no exercício da profissão.",
+ "ficha": "Altera o Estatuto da Advocacia para assegurar medidas de proteção pessoal a advogadas e advogados agredidos no exercício da profissão. As medidas protetivas de urgência são concedidas em análise sumária, a partir do depoimento do ofendido perante a autoridade policial ou de suas alegações escritas, e podem ser indeferidas se a autoridade avaliar que não há risco à integridade física, psicológica ou moral. Valem independentemente da tipificação penal da violência, de ação penal ou cível, de inquérito policial ou de boletim de ocorrência.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2398301",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167018",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2348682"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2348682",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2626-2025",
+ "rotulo": "PL 2626/2025",
+ "dica": "Permite deduzir da base de cálculo do IRPF o que se paga de juros, amortizações e encargos do financiamento da casa própria no Minha Casa, Minha Vida, com limite anual por faixa de renda.",
+ "ficha": "Permite ao beneficiário do Programa Minha Casa, Minha Vida deduzir da base de cálculo do IRPF o que pagou de juros, amortizações e encargos do financiamento. O limite é de até R$ 10.000,00 por ano na Faixa 1 (renda familiar mensal de até R$ 2.640,00), R$ 8.000,00 na Faixa 2, R$ 6.000,00 na Faixa 3 e R$ 4.000,00 na Faixa 4. Vale para um único imóvel por contribuinte, usado como residência própria e permanente, e os limites são atualizados anualmente pelo INPC ou outro índice oficial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2518124",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2921017"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2921017",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
