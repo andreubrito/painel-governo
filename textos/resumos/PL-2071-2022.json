@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2071-2022",
+ "rotulo": "PL 2071/2022",
+ "dica": "Dá o nome de Rodovia Raul Anselmo Randon ao trecho da BR-116 entre o município de Caxias do Sul, no Rio Grande do Sul, e a divisa com o Estado de Santa Catarina.",
+ "ficha": "Denomina “Rodovia Raul Anselmo Randon” o trecho da rodovia BR-116 entre o município de Caxias do Sul, no Estado do Rio Grande do Sul, e a divisa com o Estado de Santa Catarina.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2332773",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174631",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2198822"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2198822",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

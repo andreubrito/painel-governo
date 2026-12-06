@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4774-2023",
+ "rotulo": "PL 4774/2023",
+ "dica": "Autoriza o CODEFAT, o Banco do Brasil e o Banco do Nordeste a renegociar dívidas inadimplidas do FUNPROGER, com prazos e descontos especiais, para operações contratadas há pelo menos 7 anos e inadimplentes até 31 de dezembro de 2022.",
+ "ficha": "Altera a Lei nº 9.872, de 23 de novembro de 1999, para autorizar acordos de renegociação extraordinária de operações de crédito inadimplidas no FUNPROGER. Os descontos não podem reduzir o valor original da operação e podem chegar a 100% dos encargos e da multa, conforme a renda familiar. A repactuação pode ser paga em até 120 meses, com juros equivalentes à TLP, reduzida em até 1,50%. Mutuários que comprovadamente tenham cometido inaplicação, desvio de finalidade ou fraude ficam de fora, salvo se a irregularidade for saneada ou, na inaplicação, se o objeto financiado tiver sido comprovadamente implantado ou adquirido.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2392226",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2338098"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2338098",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

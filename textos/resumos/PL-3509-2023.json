@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3509-2023",
+ "rotulo": "PL 3509/2023",
+ "dica": "Isenta agricultores familiares de autorização governamental prévia para fabricar, distribuir e vender alimentos coloniais ou artesanais, desde que atendidas as exigências da lei, e exige registro eletrônico de cada produto no município antes da primeira venda.",
+ "ficha": "Isenta agricultores familiares de autorização governamental prévia para fabricar, distribuir e vender alimentos coloniais ou artesanais, desde que atendidas as exigências da lei e as normas sobre escala de produção, controle higiênico-sanitário e boas práticas de fabricação. Cada produto deve ter registro eletrônico na Secretaria de Agricultura do município antes da primeira comercialização. O agricultor responde pela inocuidade, identidade, qualidade e segurança do produto, que se sujeita à fiscalização sanitária, de natureza prioritariamente orientadora. O descumprimento é infração sanitária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2373663",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2299402"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2299402",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
