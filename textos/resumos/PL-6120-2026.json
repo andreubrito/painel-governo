@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6120-2026",
+ "rotulo": "PL 6120/2026",
+ "dica": "Cria processo administrativo, conduzido pela Controladoria-Geral da União, para classificar pessoas e empresas vinculadas a organização criminosa ultraviolenta, grupo paramilitar ou milícia privada e afastá-las das relações com a administração pública. Altera a Lei nº 14.133, de 1º de abril de 2021.",
+ "ficha": "Cria o processo administrativo antifacção no serviço público (PAAF), instaurado pela Controladoria-Geral da União, de ofício ou por representação, para decidir sobre a vinculação e aplicar medidas administrativas. Uma empresa é classificada, por exemplo, quando é controlada ou usada pelo grupo, o financia ou obtém, sabendo da origem ilícita, benefício econômico de suas atividades. Empresas públicas e sociedades de economia mista não podem ser classificadas. Não é classificada a empresa que demonstrar, ao mesmo tempo, que seus dirigentes não tinham participação nem conhecimento da finalidade ilícita e que adotou a tempo medidas de interrupção da relação, remediação e comunicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2662268",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210462"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210462",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3444-2025",
+ "rotulo": "PL 3444/2025",
+ "dica": "Institui programa de saneamento básico, acesso à água potável e manejo ambiental para comunidades insulares amazônicas, coordenado por consórcio entre governo estadual, municípios, Ideflor-bio, universidades públicas e organizações da sociedade civil.",
+ "ficha": "Institui o Programa de Infraestrutura Sustentável para Comunidades Insulares Amazônicas, com foco em saneamento básico, acesso à água potável e manejo ambiental. As ações incluem sistemas de abastecimento de água com captação, tratamento e distribuição, fossas ecológicas, biodigestores ou tecnologias equivalentes, planos de manejo ambiental e capacitação de moradores para manutenção dos sistemas. São priorizadas as áreas com maior densidade populacional sem acesso a água potável e esgotamento sanitário, as afetadas por atividades turísticas em crescimento sem estrutura adequada e as Áreas de Proteção Ambiental com planos de manejo pendentes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2536830",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957941"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957941",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

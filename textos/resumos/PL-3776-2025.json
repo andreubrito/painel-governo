@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3776-2025",
+ "rotulo": "PL 3776/2025",
+ "dica": "Institui o programa 60digital, com oficinas de capacitação tecnológica para a população idosa sobre uso de smartphones, serviços bancários e públicos digitais, navegação segura na internet e redes sociais.",
+ "ficha": "Institui o Programa Nacional de Oficinas Digitais para a Terceira Idade (60digital), para promover a inclusão digital da população idosa por meio de oficinas de capacitação tecnológica. O programa será implementado em parceria com centros de convivência, escolas públicas, universidades e instituições da sociedade civil. As oficinas abordam smartphones e aplicativos de comunicação, serviços bancários e públicos digitais, navegação segura e prevenção a golpes digitais e uso seguro das redes sociais. Podem atuar como instrutores professores voluntários, estudantes e servidores públicos capacitados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2541071",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967908"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967908",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

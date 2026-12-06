@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2994-2026",
+ "rotulo": "PL 2994/2026",
+ "dica": "Institui o Estatuto Nacional de Proteção Financeira da Pessoa Idosa: instituições financeiras e de pagamento devem adotar protocolos de proteção para usuários idosos, e a pessoa idosa passa a ter direito ao bloqueio emergencial de transações suspeitas.",
+ "ficha": "Institui o Estatuto Nacional de Proteção Financeira da Pessoa Idosa. Instituições financeiras e de pagamento devem adotar protocolos específicos de proteção para usuários idosos, manter mecanismos para identificar operações incompatíveis com seus padrões habituais e disponibilizar canais de funcionamento ininterrupto para comunicar suspeitas de fraude. A pessoa idosa tem direito ao bloqueio emergencial de transações suspeitas e ao atendimento humano em situações como suspeita de fraude, bloqueio de contas e contratação de crédito. Também cria o Protocolo Nacional de Resposta Rápida a Fraudes contra Pessoas Idosas e o Programa Nacional de Educação Financeira da Pessoa Idosa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2631188",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3144198"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3144198",
+ "fonte_lida_em": "2026-12-05",
+ "escrito_em": "2026-12-05",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
