@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2629-2026",
+ "rotulo": "PL 2629/2026",
+ "dica": "Permite ao juiz, em decisão fundamentada e por prazo certo, restringir o acesso a estádios, arenas e eventos esportivos de condenado com trânsito em julgado por violência contra a mulher, crime sexual ou maus-tratos a animais, ou de executado por dívida alimentar com inadimplência contumaz.",
+ "ficha": "A restrição não é automática: depende de decisão judicial específica, motivada e proporcional. Na dívida alimentar, só pode ser determinada após intimação do devedor e não se aplica quando demonstrada impossibilidade involuntária, grave e atual de pagamento; nesse tipo de dívida, é cancelada após pagamento integral, acordo homologado ou decisão que reconheça suspensão, revisão ou extinção da obrigação. Pode ser cumulada com medidas socioeducativas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2627971",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3137531"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3137531",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-657-2025",
+ "rotulo": "PL 657/2025",
+ "dica": "Muda a Lei de Diretrizes e Bases da Educação Nacional (LDB) para que currículos, métodos, recursos educativos e organização específicos da educação especial valham independentemente de diagnóstico clínico ou laudo médico.",
+ "ficha": "Muda o art. 59 da LDB, no trecho sobre currículos, métodos, técnicas, recursos educativos e organização específicos para atender às necessidades dos alunos da educação especial. Esses itens passam a valer independentemente de diagnóstico clínico ou apresentação de laudo médico.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2485273",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2860488"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2860488",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

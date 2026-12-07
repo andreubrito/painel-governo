@@ -1,0 +1,19 @@
+{
+ "chave": "PL-247-2026",
+ "rotulo": "PL 247/2026",
+ "dica": "Exige que acionista e administrador de empresa brasileira que more ou tenha domicílio no exterior mantenham no país representante com poderes para receber citações em ações propostas contra eles com base na Lei das Sociedades Anônimas.",
+ "ficha": "Muda o artigo 119 da Lei nº 6.404, de 1976, a Lei das Sociedades Anônimas. O acionista e o administrador de empresa brasileira residente ou domiciliado no exterior devem manter no país representante com poderes para receber citações em ações propostas contra ele com base nessa lei. O projeto trata da possibilidade de o administrador residir no exterior, com procuradores para responder a processos administrativos e judiciais no Brasil.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600739",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078339"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078339",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

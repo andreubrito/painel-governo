@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5345-2025",
+ "rotulo": "PL 5345/2025",
+ "dica": "Qualifica como prática abusiva anunciar, ofertar ou promover \"frete grátis\" ou vantagem econômica equivalente com alegação de abrangência nacional quando houver exclusão ou restrição por macrorregião, unidade da Federação, faixa territorial ou conjunto amplo de Municípios.",
+ "ficha": "Acrescenta o inciso XV ao art. 39 da Lei nº 8.078 (Código de Defesa do Consumidor), com a conduta de anunciar \"frete grátis\" ou vantagem equivalente com alegação de abrangência nacional quando houver exclusão ou restrição por macrorregião, unidade da Federação, faixas territoriais ou conjunto amplo de Municípios. O fornecedor continua podendo direcionar ofertas a áreas específicas do território nacional, desde que a delimitação geográfica da validade da oferta seja clara, ostensiva e prévia, sem termos que induzam abrangência nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2574308",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3026472"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3026472",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

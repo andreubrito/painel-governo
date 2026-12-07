@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5818-2025",
+ "rotulo": "PL 5818/2025",
+ "dica": "Reconhece o Festival Folclórico Duelo na Fronteira, realizado em Guajará-Mirim (RO), como manifestação da cultura nacional.",
+ "ficha": "Reconhece como manifestação da cultura nacional o Festival Folclórico Duelo na Fronteira, realizado na cidade de Guajará-Mirim, no Estado de Rondônia.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2584504",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3045217"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3045217",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

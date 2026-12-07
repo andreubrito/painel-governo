@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5415-2025",
+ "rotulo": "PL 5415/2025",
+ "dica": "Determina que instituições financeiras e instituições de pagamento, inclusive fintechs, sigam as mesmas exigências quando ofertarem produtos e serviços substancialmente equivalentes, como tarifas, governança e prevenção a fraudes e à lavagem de dinheiro.",
+ "ficha": "Quando instituições financeiras e as instituições de que tratam as Leis nºs 12.865 e 14.478 ofertarem produtos e serviços substancialmente equivalentes, valem as mesmas exigências sobre cobrança de tarifas ao usuário final, governança, auditoria e compliance, prevenção a fraudes, lavagem de dinheiro e financiamento do terrorismo, transparência e segurança das operações. Regras diferenciadas só são admitidas quando demonstrada tecnicamente a necessidade de tratamento proporcional à complexidade, ao risco e ao impacto sistêmico. Veda às instituições de que trata a Lei nº 12.865 usar a palavra \"banco\" na denominação, inclusive de fantasia.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2576171",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029811"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029811",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

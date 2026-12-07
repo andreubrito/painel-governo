@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6930-2025",
+ "rotulo": "PL 6930/2025",
+ "dica": "Fixa padrões mínimos de cobertura e qualidade da telefonia móvel pessoal, cria o Plano Nacional de Eliminação de Zonas de Sombra e prevê compensação automática ao consumidor em caso de interrupção injustificada superior a 30 minutos no mesmo dia.",
+ "ficha": "Obriga as prestadoras do Serviço Móvel Pessoal a assegurar cobertura contínua e mínima em locais como áreas rurais, rodovias federais e estaduais com tráfego médio acima de 500 veículos/dia, túneis, aeroportos e estações. Institui o Plano Nacional de Eliminação de Zonas de Sombra na Telefonia Móvel, com metas anuais de expansão da rede. A compensação automática inclui abatimento na fatura e franquia adicional de dados. O descumprimento sujeita a prestadora a multa de até 2% do faturamento bruto nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599533",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072449"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072449",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

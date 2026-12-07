@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2452-2023",
+ "rotulo": "PL 2452/2023",
+ "dica": "Inscreve o nome de Ajuricaba no Livro dos Heróis e Heroínas da Pátria.",
+ "ficha": "Determina a inscrição do nome de Ajuricaba no Livro dos Heróis e Heroínas da Pátria, depositado no Panteão da Pátria e da Liberdade Tancredo Neves, em Brasília, Distrito Federal, nos termos da Lei nº 11.597, de 29 de novembro de 2007.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2361382",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2270558"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2270558",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

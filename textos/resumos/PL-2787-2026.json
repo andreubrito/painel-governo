@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2787-2026",
+ "rotulo": "PL 2787/2026",
+ "dica": "Confere ao Município de Ilhota, no Estado de Santa Catarina, o título de Capital Nacional da Lingerie.",
+ "ficha": "Concede ao Município de Ilhota, em Santa Catarina, o título de Capital Nacional da Lingerie. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2629589",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140723"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140723",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

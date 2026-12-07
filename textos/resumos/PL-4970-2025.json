@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4970-2025",
+ "rotulo": "PL 4970/2025",
+ "dica": "Proíbe a constituição de sociedades empresárias, simples ou cooperativas que tenham menor de 18 anos como sócio, acionista, cooperado ou quotista; a constituição em desacordo é nula.",
+ "ficha": "Acrescenta o artigo 974-A ao Código Civil. A proibição não vale para sucessão legítima ou testamentária: nesse caso, os direitos societários são exercidos pelo representante legal do menor até a maioridade. Sociedades já constituídas com menor de 18 anos têm prazo máximo de um ano para se regularizar, sob pena de nulidade de pleno direito.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2567594",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013554"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013554",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

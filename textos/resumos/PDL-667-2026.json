@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-667-2026",
+ "rotulo": "PDL 667/2026",
+ "dica": "Aprova a autorização dada à Associação Rota das Águas para operar rádio comunitária em Nobres (MT), por dez anos e sem exclusividade.",
+ "ficha": "Aprova a portaria do Ministério das Comunicações nº 15.895, de 7 de janeiro de 2025, que autoriza a Associação Rota das Águas a executar radiodifusão comunitária no município de Nobres, em Mato Grosso. O prazo é de dez anos, sem direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2634363",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3150442"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3150442",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

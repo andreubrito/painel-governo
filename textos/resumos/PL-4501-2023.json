@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4501-2023",
+ "rotulo": "PL 4501/2023",
+ "dica": "Reserva no mínimo 10% das vagas ofertadas para cargos de docência nas redes pública e privada de ensino a professores recém-formados, isto é, com diplomação de até 12 meses.",
+ "ficha": "Na rede pública, contam as vagas ofertadas por concursos públicos ou processos seletivos; na privada, as ofertadas por contrato de trabalho ou prestação de serviço. O percentual será distribuído de forma proporcional à quantidade total de professores da instituição. A condição é comprovada com cópia autenticada do diploma de licenciatura, e a seleção segue critérios de mérito e capacitação definidos em regulamentação. As instituições devem divulgar amplamente as vagas reservadas e os critérios de seleção.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2388105",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328956"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328956",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

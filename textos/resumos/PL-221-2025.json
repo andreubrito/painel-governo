@@ -1,0 +1,19 @@
+{
+ "chave": "PL-221-2025",
+ "rotulo": "PL 221/2025",
+ "dica": "Institui o Fundo Nacional de Energias Renováveis em Pequenas Propriedades Rurais (FNERP), para financiar sistemas de energia solar e eólica nessas propriedades, com juros reduzidos e prazo de até 15 anos.",
+ "ficha": "Os financiamentos têm carência de até 3 anos e possibilidade de subsídio parcial para agricultores familiares de baixa renda. O fundo recebe recursos do Orçamento Geral da União, do Fundo Nacional sobre Mudança do Clima, de linhas de crédito de bancos públicos, de acordos internacionais e fundos ambientais e de parcerias público-privadas. O produtor deve estar inscrito no Cadastro Ambiental Rural e apresentar projeto técnico.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2482690",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850652"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850652",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

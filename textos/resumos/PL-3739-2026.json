@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3739-2026",
+ "rotulo": "PL 3739/2026",
+ "dica": "Inscreve o nome de Herbert José de Souza, o Betinho, no Livro dos Heróis e Heroínas da Pátria, depositado no Panteão da Pátria e da Liberdade Tancredo Neves, em Brasília.",
+ "ficha": "Inscreve o nome de Herbert José de Souza, o Betinho, no Livro dos Heróis e Heroínas da Pátria, depositado no Panteão da Pátria e da Liberdade Tancredo Neves, em Brasília. É uma homenagem póstuma.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2639851",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163038"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163038",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

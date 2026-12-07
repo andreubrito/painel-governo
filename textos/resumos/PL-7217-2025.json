@@ -1,0 +1,19 @@
+{
+ "chave": "PL-7217-2025",
+ "rotulo": "PL 7217/2025",
+ "dica": "Obriga os entes executores do Programa Nacional de Alimentação Escolar a manter a oferta de alimentação escolar, durante recesso e férias, a estudantes da educação básica em situação de insegurança alimentar, mediante cadastro prévio.",
+ "ficha": "Conta como insegurança alimentar o estudante de família inscrita no CadÚnico ou que atenda a critérios definidos em regulamento. A oferta pode ser por refeições prontas, kits ou cestas de alimentos, ou cartões exclusivos para comprar alimentos. O cadastro é feito pela família, em caráter declaratório. A União dá apoio técnico a Estados, Distrito Federal e Municípios, e as despesas saem dos recursos já destinados ao Programa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599826",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072767"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072767",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-785-2025",
+ "rotulo": "PL 785/2025",
+ "dica": "Exige alvará judicial para que crianças e adolescentes com menos de 16 anos atuem como influenciadores digitais mirins e obriga provedores a verificar, antes de disponibilizar conteúdo de terceiros, se há participação de criança ou adolescente.",
+ "ficha": "Acrescenta o art. 149-A ao ECA: a atuação como influenciador digital mirim depende de alvará da autoridade judiciária, que considerará, entre outros fatores, a frequência escolar, o depósito de no mínimo 50% dos rendimentos em poupança e o limite de 4 horas diárias de produção. No Marco Civil da Internet, o novo art. 21-A manda o provedor verificar a participação de criança ou adolescente; se houver, o conteúdo só é disponibilizado após identificar o responsável legal e obter autorização dos responsáveis legais ou, nos casos do art. 149-A, do órgão judicial, entre outras etapas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2486034",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2863849"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2863849",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

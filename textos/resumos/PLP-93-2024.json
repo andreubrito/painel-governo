@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-93-2024",
+ "rotulo": "PLP 93/2024",
+ "dica": "Autoriza a solicitação motivada de informações pelo agente operador do Fies, instituição financeira pública federal, sobre estudantes beneficiados por financiamento estudantil, no âmbito do compartilhamento entre administrações tributárias.",
+ "ficha": "Altera o art. 2º da Lei Complementar nº 199, de 1º de agosto de 2023 (Estatuto Nacional de Simplificação de Obrigações Tributárias Acessórias), para que seu parágrafo único autorize a solicitação devidamente motivada. Ela pode partir de autoridade administrativa ou órgão público, para confirmar informação prestada por beneficiário de ação ou programa que acarrete despesa pública. Pode partir também da instituição financeira pública federal, contratada como agente operador, quanto aos estudantes beneficiados por financiamento com recursos do Fundo de Financiamento Estudantil (Fies).",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2434636",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2425647"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2425647",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "chave": "PL-1026-2024",
+ "rotulo": "PL 1026/2024",
+ "dica": "Reduz a 0% por 60 (sessenta) meses as alíquotas de tributos sobre o resultado de empresas do setor de eventos no Perse, como hotéis, bufês, produção teatral e musical, bares, restaurantes, agências de viagem e parques de diversão, e revoga dispositivo de medida provisória.",
+ "ficha": "Fixa em R$ 15.000.000.000,00 o custo fiscal máximo do benefício, de abril de 2024 a dezembro de 2026; o benefício se extingue no mês seguinte àquele em que for demonstrado que o limite foi atingido. Exige habilitação prévia pela Secretaria Especial da Receita Federal do Brasil e exclui empresas inativas nos anos-calendários de 2017 a 2021. Revoga dispositivo da Medida Provisória nº 1.202, de 28 de dezembro de 2023.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2424079",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163229",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d2be86f6-8225-4870-9cb3-4dc1b4b08877"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d2be86f6-8225-4870-9cb3-4dc1b4b08877",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
