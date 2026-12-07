@@ -159,7 +159,7 @@ def baixar_textos(itens):
     return textos, falhas
 
 
-def lotes(seq, pref, pasta):
+def lotes(seq, pref, pasta, inicio=1):
     out, cur, tam = [], [], 0
     for d in seq:
         if cur and (tam + len(d["texto"]) > ORCAMENTO or len(cur) >= MAXIMO):
@@ -170,7 +170,7 @@ def lotes(seq, pref, pasta):
     if cur:
         out.append(cur)
     os.makedirs(pasta, exist_ok=True)
-    for n, lote in enumerate(out, 1):
+    for n, lote in enumerate(out, inicio):
         nome = f"{pref}{n:02d}"
         with open(os.path.join(pasta, f"{nome}.json"), "w", encoding="utf-8") as f:
             json.dump([{"chave": d["k"], "data": d["d"], "tipo": d.get("t") or "", "texto": d["texto"]} for d in lote], f, ensure_ascii=False)
@@ -179,7 +179,7 @@ def lotes(seq, pref, pasta):
             for d in lote:
                 f.write(f"=== chave: {d['k']} | data: {d['d']} | tipo: {d.get('t') or ''} ===\n")
                 f.write("\n".join(textwrap.wrap(d["texto"], 150, break_long_words=False, break_on_hyphens=False)) + "\n\n")
-    return [f"{pref}{n:02d}" for n in range(1, len(out) + 1)]
+    return [f"{pref}{n:02d}" for n in range(inicio, inicio + len(out))]
 
 
 def principal():
