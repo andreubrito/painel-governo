@@ -40,10 +40,10 @@
     const el = document.getElementById(`gTom-${casa}`);
     if (!pts.length) { el.outerHTML = `<p class="vazio">Nenhum parlamentar com voto com o governo e ao menos ${num(f.minimo_tom || 5)} discursos que o avaliam.</p>`; return; }
     el.setAttribute('aria-label', `Voto com o governo e apoio nos discursos: ${pts.map(m => `${m.nome}, ${pct(m.gov)} e ${pct(m.tom)}`).join('; ')}`);
-    const eixo = rot => ({ type: 'value', min: 0, max: 100, interval: 25, name: rot, nameLocation: 'middle', nameGap: 28, nameTextStyle: { fontSize: 12, color: P.cor('sec') },
+    const eixo = rot => ({ type: 'value', min: 0, max: 100, interval: 25, name: rot, nameLocation: 'middle', nameGap: 40, nameTextStyle: { fontSize: 12, color: P.cor('sec') },
       axisLabel: { formatter: '{value}%', fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } });
     P.grafico(el, {
-      grid: { left: 52, right: 16, top: 12, bottom: 46 },
+      grid: { left: 64, right: 16, top: 12, bottom: 52 },
       tooltip: { trigger: 'item', confine: true, formatter: x => `<b>${esc(x.data[3])}</b> (${esc(x.data[4] || '')})<br>${pct(x.data[0])} de voto com o governo<br>${pct(x.data[1])} de apoio nos discursos que o avaliam` },
       xAxis: eixo('voto com o governo'), yAxis: eixo('apoio nos discursos'),
       series: [{ type: 'scatter', symbolSize: 11, data: pts.map(m => [m.gov, m.tom, m.id, m.nome, m.uf]), itemStyle: { color: P.cor(casa), borderColor: P.cor('branco'), borderWidth: 1.5 }, cursor: 'pointer',

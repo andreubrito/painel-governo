@@ -156,7 +156,7 @@ class Recortes:
         data da coleta completa, porque a rápida não os toca.
         """
         nomes = {"camara": "Câmara dos Deputados", "senado": "Senado Federal", "congresso": "Congresso Nacional", "tse": "TSE",
-                 "discursos": "discursos da Câmara e do Senado"}
+                 "discursos": "Câmara dos Deputados e Senado Federal (discursos)"}
         def data(f):
             m = self.fontes_meta.get(f, {})
             return max([d for d in (m.get("atualizado_em"), m.get("rapida_em") if rapida else None) if d] or [None])
@@ -392,7 +392,9 @@ class Recortes:
         self.disc_resumo = {}
         self.tom_metodo = getattr(m, "tom_metodo", None)
         casa_nome = {"camara": "Câmara dos Deputados", "senado": "Senado Federal"}
-        data_coleta = (self.fontes_meta.get("discursos") or {}).get("atualizado_em")
+        md = self.fontes_meta.get("discursos") or {}
+        # cada Casa tem a data da própria coleta: se uma não respondeu, vale o dado anterior dela, com a data dele
+        self.data_disc = {c: ((md.get("resumo") or {}).get(c) or {}).get("atualizado_em") or md.get("atualizado_em") for c in ("camara", "senado")}
         for pid, itens in m.discursos.items():
             p = m.parl.get(pid)
             if not p:
@@ -400,7 +402,7 @@ class Recortes:
             lista = [disc.item(it, m.tom) for it in itens]
             r = disc.resumo(lista)
             self.disc_resumo[pid] = r
-            fonte = {"fontes": [casa_nome[p["casa"]]], "atualizado_em": data_coleta, "ids": ["discursos"]}
+            fonte = {"fontes": [casa_nome[p["casa"]]], "atualizado_em": self.data_disc.get(p["casa"]), "ids": ["discursos"]}
             gravar(self.saida, f"discursos/{pid}.json", {"id": pid, "nome": p["nome"], "itens": list(reversed(lista)),
                                                          "resumo": r, "fonte": fonte, "metodo": self.tom_metodo})
             self.cont["discursos"] += len(lista)
@@ -418,7 +420,7 @@ class Recortes:
             return None
         return dict(r, partido=self.tom_partido.get((p["casa"], p["partido"])), minimo=disc.MINIMO_AVALIAM,
                     fonte={"fontes": ["Câmara dos Deputados" if p["casa"] == "camara" else "Senado Federal"],
-                           "atualizado_em": (self.fontes_meta.get("discursos") or {}).get("atualizado_em"), "ids": ["discursos"]})
+                           "atualizado_em": self.data_disc.get(p["casa"]), "ids": ["discursos"]})
 
     def _dica_parlamentares(self):
         """parlamentares_dica.json: o que a dica sobre o nome de um parlamentar mostra (site/js/painel.js). Só dado das

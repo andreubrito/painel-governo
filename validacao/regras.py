@@ -88,7 +88,9 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
                 dd = _ler(d, f"{casa}.json")
                 r = (resumo or {}).get(casa) or {}
                 n = len(dd)
-                (ok if n >= esperado * 0.95 else aviso if n else erro)(f"{casa}: {n} parlamentares com discursos guardados (em exercício: {r.get('parlamentares')})")
+                if r.get("falhou"):
+                    aviso(f"{casa}: o serviço não respondeu ({r['falhou'][:160]}); " + (f"vale o dado de {r.get('atualizado_em')}" if n else "sem discursos desta Casa"))
+                (ok if n >= esperado * 0.95 else aviso if n or r.get("falhou") else erro)(f"{casa}: {n} parlamentares com discursos guardados (em exercício: {r.get('parlamentares')})")
                 for v in dd.values():
                     for it in v.get("itens", []):
                         if it["k"] in chaves:

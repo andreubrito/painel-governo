@@ -7,6 +7,7 @@ quando a Casa não publicou o texto. O site só conta os rótulos: nenhum númer
 
 Grava discursos/<pid>.json e devolve, por parlamentar, o resumo que vai na ficha e na página do partido.
 """
+import html
 from collections import Counter, defaultdict
 
 ROTULOS = ("apoia", "critica", "misto", "cita", "nao_trata")
@@ -31,7 +32,8 @@ def item(it, tom):
     tipo, fase = _tipo(it.get("t")), it.get("f") or ""
     o = {"k": it["k"], "d": it.get("d"), "h": it.get("h"), "t": tipo,
          "f": fase if fase and fase.lower() != tipo.lower() and it["k"].startswith("C") else None,
-         "r": it.get("r"), "a": it.get("a"), "u": it.get("u"), "v": it.get("v")}
+         "r": html.unescape(it.get("r") or ""), "a": None if it.get("r") else html.unescape(it.get("a") or ""),   # começo da fala só sem resumo
+         "u": it.get("u"), "v": it.get("v")}
     if r:
         o.update(tom=r["rotulo"], tr=r.get("trecho"), al=r.get("alvo"), nl=r.get("leituras"))
     return {c: v for c, v in o.items() if v not in (None, "", [])}

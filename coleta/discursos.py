@@ -9,7 +9,7 @@ Cada item guarda só o registro oficial do discurso, sem o texto inteiro:
   d  data   h  hora (só Câmara)   t  tipo do uso da palavra   f  fase da sessão (Câmara) ou Casa (Senado)
   r  resumo oficial (sumário da Câmara, TextoResumo do Senado)   i  indexação oficial
   u  texto oficial (Câmara: página do Diário; Senado: página do pronunciamento)   v  vídeo (Câmara)
-  a  começo da fala, até 300 caracteres (só Câmara: a API traz a transcrição)
+  a  começo da fala, até 300 caracteres, quando não há sumário (só Câmara: a API traz a transcrição)
 
 A coleta é incremental: com a base anterior, cada parlamentar é consultado a partir de 10 dias antes
 do último dia guardado. A primeira coleta (desde o início da legislatura) é longa; ela se espalha por
@@ -17,6 +17,7 @@ várias rotinas: passado o orçamento de tempo, os parlamentares que faltam fica
 dado anterior deles continua valendo.
 """
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -28,6 +29,7 @@ from .camara import _paginado
 from .fontes import CAMARA_API, SENADO_API
 from .http import FalhaDeColeta, em_paralelo, gravar_json, json_de
 
+FUSO = dt.timezone(dt.timedelta(hours=-3))
 INICIO = "2023-02-01"   # início da 57ª legislatura
 RECUO_DIAS = 10         # a Câmara e o Senado publicam o discurso com alguns dias de atraso
 CABECALHO = re.compile(r"^(?:O SR\.|A SRA\.)[^()]{0,200}\([^()]{0,200}\)\s*[-–—]\s*")
@@ -50,7 +52,7 @@ def _comeco(texto, limite=300):
 
 
 def _limpo(s, limite=None):
-    s = re.sub(r"\s+", " ", s or "").strip()
+    s = re.sub(r"\s+", " ", html.unescape(s or "")).strip()   # o sumário da Câmara traz &nbsp; e outras entidades
     return (s[:limite].rstrip() + "…") if limite and len(s) > limite else s
 
 
@@ -60,7 +62,7 @@ def _item_camara(cod, x):
     it = {"k": f"C{cod}-{d.replace('-', '')}{h.replace(':', '')}", "d": d, "h": h,
           "t": _limpo(x.get("tipoDiscurso")), "f": _limpo((x.get("faseEvento") or {}).get("titulo")),
           "r": _limpo(x.get("sumario")), "i": _limpo(x.get("keywords"), 400), "u": x.get("urlTexto") or "",
-          "v": x.get("urlVideo") or "", "a": _comeco(x.get("transcricao"))}
+          "v": x.get("urlVideo") or "", "a": "" if x.get("sumario") else _comeco(x.get("transcricao"))}
     return {c: v for c, v in it.items() if v}
 
 
@@ -183,6 +185,27 @@ def _buscar_senado(cod, desde, hoje):
     return sorted((_item_senado(x) for x in itens), key=lambda it: (it.get("d", ""), it["k"]))
 
 
+def _testar(url):
+    """Uma consulta curta antes de cada Casa: serviço fora do ar ou bloqueado (a Câmara não responde às máquinas da
+    Vercel) falha em segundos, em vez de prender a rotina até o prazo."""
+    json_de(url, tentativas=2, tempo=25)
+
+
+def _casa(casa, ids, anterior, buscar, teste, hoje, inicio, orcamento, trabalhadores, log, resumo_anterior):
+    """Coleta uma Casa. Se o serviço não responde, vale o dado anterior dessa Casa (com a data dele) e a outra segue."""
+    try:
+        _testar(teste)
+        saida, r = _coletar_casa(casa, ids, anterior, buscar, hoje, inicio, orcamento, trabalhadores, log)
+        r["atualizado_em"] = dt.datetime.now(FUSO).isoformat(timespec="seconds")
+        return saida, r
+    except FalhaDeColeta as e:
+        ant = resumo_anterior or {}
+        log(f"  discursos {casa}: {e}; " + (f"vale o dado de {ant.get('atualizado_em')}" if anterior else "sem dado anterior"))
+        return anterior, {"parlamentares": len(ids), "com_dado": len(anterior), "discursos": sum(len(v.get("itens", [])) for v in anterior.values()),
+                          "consultados": 0, "falhas": [], "pendentes": sum(1 for pid, _ in ids if not (anterior.get(pid) or {}).get("completo")),
+                          "falhou": str(e)[:300], "atualizado_em": ant.get("atualizado_em") if anterior else None}
+
+
 def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_senado=None, base_anterior=None):
     hoje = hoje or dt.date.today()
     c = cfg.get("discursos") or {}
@@ -196,10 +219,17 @@ def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_senado=No
     ids_s = [(f"senado-{s['IdentificacaoParlamentar']['CodigoParlamentar']}", s["IdentificacaoParlamentar"]["CodigoParlamentar"]) for s in sens]
     ant_c = _ler(os.path.join(base_anterior, "camara.json")) if base_anterior else {}
     ant_s = _ler(os.path.join(base_anterior, "senado.json")) if base_anterior else {}
+    col_ant = (_ler(os.path.join(base_anterior, "_coleta.json")) if base_anterior else {}) or {}
+    res_ant = {c: dict({"atualizado_em": col_ant.get("atualizado_em")}, **{k: v for k, v in ((col_ant.get("resumo") or {}).get(c) or {}).items() if v})
+               for c in ("camara", "senado")}
     t0 = time.time()
-    # O Senado é curto (um ano por consulta só na primeira vez); a Câmara fica com o resto do orçamento.
-    sen, rs = _coletar_casa("senado", ids_s, ant_s, _buscar_senado, hoje, inicio, orcamento * 0.35, 4, log)
-    cam, rc = _coletar_casa("camara", ids_c, ant_c, _buscar_camara, hoje, inicio, max(60, orcamento - (time.time() - t0)), 4, log)
+    # O Senado é curto (um ano por consulta, só na primeira vez quatro anos); a Câmara fica com o resto do orçamento.
+    sen, rs = _casa("senado", ids_s, ant_s, _buscar_senado, f"{SENADO_API}/senador/lista/atual", hoje, inicio, orcamento * 0.35, 4, log,
+                    res_ant.get("senado"))
+    cam, rc = _casa("camara", ids_c, ant_c, _buscar_camara, f"{CAMARA_API}/deputados?itens=1", hoje, inicio,
+                    max(60, orcamento - (time.time() - t0)), 4, log, res_ant.get("camara"))
+    if rs.get("falhou") and rc.get("falhou"):
+        raise FalhaDeColeta(f"Câmara e Senado sem resposta ({rc['falhou'][:120]}; {rs['falhou'][:120]})")
     os.makedirs(destino, exist_ok=True)
     gravar_json(os.path.join(destino, "camara.json"), cam)
     gravar_json(os.path.join(destino, "senado.json"), sen)
