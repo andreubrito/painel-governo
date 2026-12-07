@@ -6,7 +6,8 @@ Rótulo final: cita ou nao_trata da primeira leitura valem sozinhos; apoia, crit
 leitura der o mesmo rótulo; se der outro, fica sem_consenso (não entra em nenhuma conta). Discurso sem texto
 oficial fica sem_texto. Discurso sem leitura que passou no teste (conferir.py) não ganha rótulo e volta à fila.
 Os rótulos vão para <destino>/<noite>.json (destino padrão: "tom.gravar_em" de config/site.json). A concordância
-da segunda leitura é somada em <destino>/_metodo.json, que o site mostra na nota do método.
+da segunda leitura de cada noite fica em <destino>/_metodo.json, com a soma de todas, que o site mostra na nota do
+método. Gravar de novo a mesma noite (por exemplo, depois de ler mais lotes) refaz os rótulos e a conta dela.
 """
 import argparse
 import glob
@@ -79,9 +80,13 @@ def principal():
     if os.path.exists(mp):
         with open(mp, encoding="utf-8") as f:
             metodo = json.load(f)
-    acc = Counter(metodo.get("segunda_leitura") or {})
-    acc.update(comp)
-    metodo["segunda_leitura"] = dict(acc, desde=(metodo.get("segunda_leitura") or {}).get("desde") or a.noite)
+    noites = metodo.get("segunda_leitura_noites") or {}
+    noites[a.noite] = dict(comp)            # gravar de novo a mesma noite troca a conta dela, sem somar duas vezes
+    acc = Counter()
+    for v in noites.values():
+        acc.update(v)
+    metodo["segunda_leitura_noites"] = noites
+    metodo["segunda_leitura"] = dict(acc, desde=min(noites))
     with open(mp, "w", encoding="utf-8") as f:
         json.dump(metodo, f, ensure_ascii=False, indent=1)
     cont = Counter(r["rotulo"] for r in rot)
