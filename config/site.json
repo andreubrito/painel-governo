@@ -17,10 +17,11 @@
   "tom": {
     "pastas": ["dados/tom"],
     "gravar_em": "dados/tom",
+    "base_em": "dados/tom/base",
     "parlamentares": "seguem_2027",
     "por_parlamentar": 50,
     "por_noite": 400,
-    "nota": "Rótulos do tom dos discursos (ferramentas/tom). pastas: de onde a rotina lê; dados/ fica fora do git. Onde os rótulos ficam guardados e quanto ler por noite ainda estão em decisão; até lá, nenhum rótulo vai para o repositório."
+    "nota": "Rótulos do tom dos discursos (ferramentas/tom). pastas: de onde a rotina lê; dados/ fica fora do git. base_em: onde a base de dados (SQLite e CSV) é gravada. Onde os rótulos ficam guardados (site aberto ou só com login) ainda está em decisão; até lá, nenhum rótulo vai para o repositório."
   },
   "resumos": {
     "exige_leitura_humana": false,

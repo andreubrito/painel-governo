@@ -25,7 +25,10 @@ Tudo a partir da raiz do repositório. `NOITE` é a data de Brasília (AAAA-MM-D
 5. `python3 -m ferramentas.tom.gravar --noite NOITE` junta as leituras e grava os rótulos (destino em
    `tom.gravar_em`) e a concordância acumulada em `_metodo.json`. Discurso cuja leitura não passou no teste fica sem
    rótulo e volta à fila na noite seguinte.
-6. Os rótulos chegam ao site pela rotina, que lê as pastas de `tom.pastas`.
+6. `python3 -m ferramentas.tom.base --saida PASTA` refaz a base de dados (SQLite e CSV) com os discursos, o texto
+   integral, cada leitura, os rótulos e o resumo por parlamentar e por partido. A pasta padrão é `tom.base_em`; a base
+   fica fora do git, numa pasta privada.
+7. Os rótulos chegam ao site pela rotina, que lê as pastas de `tom.pastas`.
 
 O texto dos discursos e as leituras ficam em `dados/tom/trabalho/`, fora do git.
 
