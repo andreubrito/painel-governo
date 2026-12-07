@@ -9,7 +9,8 @@
    atalho "Pular para o conteúdo" aparece ao receber o foco do teclado; o resumo das proposições abre com o cursor e
    com o Tab no computador, no botão Resumo no celular, e aparece na ficha; e a dica do nome do parlamentar abre com o
    cursor e com o Tab, com a miniatura da foto, cargo, situação e fonte com data; e a ficha do parlamentar mostra os
-   números com a mediana da Casa, os gráficos de posição e por trimestre, os filtros de voto e o desfecho das autorias.
+   números com a mediana da Casa, os gráficos de posição e por trimestre, os filtros de voto, o desfecho das autorias e
+   os discursos, com o tom quando lido (apoio igual ao da base, gráfico por trimestre, botões que somam e filtram).
    Em tela estreita (até 860 px), cada rota do painel é medida: nenhum texto abaixo de 13 px, todo controle com pelo
    menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px. E o acabamento: faixas de cadeiras
    com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
@@ -585,6 +586,59 @@ const ROTAS_PADRAO = [
           confere(e2, `${L} ficha do parlamentar: tocar de novo no desfecho tira o filtro`, e2);
         }
       } catch (e) { confere(false, `${L} ficha do parlamentar`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
+    // discursos na ficha: a contagem bate com a base, a lista abre; com o tom lido, a porcentagem de apoio é a da base,
+    // o gráfico por trimestre é desenhado, os botões do tom somam o total e cada um filtra a lista e fica na URL
+    for (const w of [1280, 390]) {
+      const L = String(w);
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
+      const pg = await ctx.newPage();
+      try {
+        await pg.goto(base + '/sobre', { waitUntil: 'networkidle', timeout: 60000 });
+        const id = await pg.evaluate(async () => {
+          const ps = (await (await fetch('/recortes/parlamentares.json')).json()).parlamentares.filter(x => x.ex);
+          return (ps.find(x => x.tav >= 5) || ps.find(x => x.casa === 'camara') || {}).id;
+        });
+        await pg.goto(base + '/parlamentar?id=' + id, { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForTimeout(600);
+        const a = await pg.evaluate(async id => {
+          const f = await fetch(`/recortes/parlamentar/${id}.json`).then(r => r.json());
+          const R = f.discursos;
+          if (!R) return { sem: true };
+          const fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+          const sec = document.getElementById('discursos');
+          const ehLista = !!sec.querySelector('#tDisc .blocos');
+          const linhas = ehLista ? sec.querySelectorAll('#tDisc .blk').length : sec.querySelectorAll('#tDisc tbody tr').length;
+          const svg = sec.querySelector('#gTom svg');
+          const bts = [...sec.querySelectorAll('.seg--tom [data-tom]')].map(b => ({ id: b.dataset.tom, n: +b.textContent.split('·').pop().replace(/\D/g, '') }));
+          const cif = [...sec.querySelectorAll('.cifras--tom .cifra')].map(c => c.getBoundingClientRect());
+          return { n: R.n, rot: R.rotulados, linhas, cab: (sec.querySelector('.contagem') || {}).textContent || '',
+            apoio: R.apoio == null || ((sec.querySelector('.cifras--tom .cifra__n') || {}).textContent === fmt(R.apoio)),
+            grafico: svg ? Math.round(svg.getBoundingClientRect().height) : 0, bts,
+            dentro: cif.every(b => b.left >= 0 && b.right <= innerWidth + 1) };
+        }, id);
+        if (a.sem) confere(true, `${L} discursos na ficha: ${id} sem discursos coletados`, a);
+        else {
+          confere(a.linhas > 0 && a.cab.startsWith(`${a.n.toLocaleString('pt-BR')} discurso`), `${L} discursos na ficha: ${a.n} discursos na base, a lista abre (${a.linhas} na tela)`, a);
+          if (a.rot) {
+            const total = (a.bts.find(b => b.id === '') || {}).n, soma = a.bts.filter(b => b.id).reduce((t, b) => t + b.n, 0);
+            confere(a.apoio && a.grafico >= 150 && a.dentro && total === a.n && soma === a.n,
+              `${L} discursos na ficha: apoio igual ao da base, gráfico por trimestre desenhado e botões do tom somando ${a.n}`, a);
+            const alvo = a.bts.find(b => b.id === 'critica') || a.bts.find(b => b.id === 'apoia');
+            if (alvo) {
+              await pg.click(`#discursos [data-tom="${alvo.id}"]`); await pg.waitForTimeout(250);
+              const e = await pg.evaluate(id => {
+                const ehLista = !!document.querySelector('#tDisc .blocos');
+                const linhas = ehLista ? [...document.querySelectorAll('#tDisc .blk')] : [...document.querySelectorAll('#tDisc tbody tr')];
+                const marcas = linhas.map(l => (l.querySelector('.tom__q') || {}).className || '');
+                return { url: new URL(location.href).searchParams.get('tom') === id, linhas: linhas.length, todas: marcas.every(m => m.includes('tom--' + id)) };
+              }, alvo.id);
+              confere(e.url && e.linhas > 0 && e.todas, `${L} discursos na ficha: o botão "${alvo.id}" mostra só esses discursos e fica na URL`, e);
+            }
+          }
+        }
+      } catch (e) { confere(false, `${L} discursos na ficha`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
     // dica do parlamentar: no computador, o cursor parado ou o foco do teclado sobre o nome abre foto, cargo, partido,

@@ -9,6 +9,19 @@
   "posse_legislatura_seguinte": "2027-02-01",
   "recesso": [["2026-12-23", "2027-02-01"]],
   "fuso": "America/Sao_Paulo",
+  "discursos": {
+    "desde": "2023-02-01",
+    "orcamento_segundos": 420,
+    "nota": "Coleta do registro oficial de cada discurso (coleta/discursos.py). A primeira coleta se espalha por várias rotinas: passado o orçamento, os parlamentares que faltam ficam para a seguinte."
+  },
+  "tom": {
+    "pastas": ["dados/tom"],
+    "gravar_em": "dados/tom",
+    "parlamentares": "seguem_2027",
+    "por_parlamentar": 50,
+    "por_noite": 400,
+    "nota": "Rótulos do tom dos discursos (ferramentas/tom). pastas: de onde a rotina lê; dados/ fica fora do git. Onde os rótulos ficam guardados e quanto ler por noite ainda estão em decisão; até lá, nenhum rótulo vai para o repositório."
+  },
   "resumos": {
     "exige_leitura_humana": false,
     "nota": "Com false, vai ao site todo resumo aprovado no teste automático e na segunda leitura, sem selo: o André aprovou em bloco os 1.669 primeiros em 04/12/2026 e pediu os seguintes pelo mesmo método. Com true, só os que ele marcar como aprovados. O que ele reprovar nunca vai."

@@ -86,7 +86,10 @@ class Modelo:
         self.props = {}         # chave -> dict
         self.votacoes = {}      # vid -> dict
         self.votos = defaultdict(list)   # vid -> [(pid, voto)]
-        self.fontes_ok = {f: os.path.isdir(os.path.join(base, f)) for f in ("camara", "senado", "congresso", "tse")}
+        self.fontes_ok = {f: os.path.isdir(os.path.join(base, f)) for f in ("camara", "senado", "congresso", "tse", "discursos")}
+        self.discursos = {}     # pid -> registro oficial de cada discurso, do mais antigo ao mais recente
+        self.tom = {}           # chave do discurso -> rótulo do tom (leitura feita fora do site; ver ferramentas/tom)
+        self.tom_metodo = None
         self.sem_ligacao = []   # casos sem ligação entre as Casas, para a página de saúde
 
     # ------------------------------------------------------------------ montagem
@@ -105,6 +108,9 @@ class Modelo:
         if self.fontes_ok["tse"]:
             self._tse()
         self._governismo()
+        if self.fontes_ok["discursos"]:
+            self._discursos()
+        self._tom()
         return self
 
     # ------------------------------------------------------------------ Câmara
@@ -562,6 +568,43 @@ class Modelo:
                 self.parl[pid]["governismo"] = {"alinhados": a, "votos": n, "taxa": round(100 * a / n, 1) if n else None,
                                                 "por_ano": {ano: {"alinhados": x[0], "votos": x[1], "taxa": round(100 * x[0] / x[1], 1) if x[1] else None}
                                                             for ano, x in sorted(por_parl_ano[pid].items())}}
+
+    # ------------------------------------------------------------------ discursos e tom
+    def _discursos(self):
+        for casa in ("camara", "senado"):
+            caminho = os.path.join(self.base, "discursos", f"{casa}.json")
+            if not os.path.exists(caminho):
+                continue
+            with open(caminho, encoding="utf-8") as f:
+                for pid, v in json.load(f).items():
+                    self.discursos[pid] = v.get("itens") or []
+
+    def pastas_tom(self):
+        """Onde estão os rótulos do tom (config/site.json, "tom.pastas"). "dados/..." fica fora do git."""
+        raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        dados = os.path.dirname(os.path.abspath(self.base))
+        out = []
+        for p in (self.cfg.get("tom") or {}).get("pastas") or ["dados/tom"]:
+            out.append(os.path.join(dados, p[len("dados/"):]) if p.startswith("dados/") else os.path.join(raiz, p))
+        return out
+
+    def _tom(self):
+        """Rótulos do tom: arquivos JSON com {"rotulos": [...]} (ou a lista), um por noite de leitura. O mais novo vale."""
+        arquivos = []
+        self.tom_metodo = None   # _metodo.json: como a leitura foi feita e a concordância medida (vai para o site)
+        for pasta in self.pastas_tom():
+            if not os.path.isdir(pasta):
+                continue
+            if os.path.exists(os.path.join(pasta, "_metodo.json")):
+                with open(os.path.join(pasta, "_metodo.json"), encoding="utf-8") as f:
+                    self.tom_metodo = json.load(f)
+            arquivos += sorted(os.path.join(pasta, n) for n in os.listdir(pasta) if n.endswith(".json") and not n.startswith("_"))
+        for a in arquivos:
+            with open(a, encoding="utf-8") as f:
+                d = json.load(f)
+            for r in d.get("rotulos", []) if isinstance(d, dict) else d:
+                if r.get("k") and r.get("rotulo"):
+                    self.tom[r["k"]] = r
 
     def em_exercicio_em(self, pid, data):
         p = self.parl.get(pid)

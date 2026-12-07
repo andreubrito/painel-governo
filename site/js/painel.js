@@ -262,7 +262,8 @@
       const mais = caixa.querySelector('[data-mais]');
       if (mais) mais.onclick = () => { st.lim += op.passo || 100; guardar(); desenhar(); };
       const csvb = caixa.querySelector('[data-csv]');
-      if (csvb) csvb.onclick = () => baixarCsv(op.nomeCsv || 'tabela', op.colunas.filter(c => !c.semCsv), ordenadas());
+      // csvColunas: o arquivo pode trazer colunas que a tela mostra juntas (resumo e trecho por extenso, por exemplo)
+      if (csvb) csvb.onclick = () => baixarCsv(op.nomeCsv || 'tabela', (op.csvColunas || op.colunas).filter(c => !c.semCsv), ordenadas());
     }
     const naoCabe = () => {
       const rol = caixa.querySelector('.tab-rol'), tab = rol && rol.querySelector('.tab');

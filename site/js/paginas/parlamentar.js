@@ -1,6 +1,7 @@
 /* Ficha de parlamentar: números do alto com a régua da Casa, posição entre os colegas, voto com o governo por
-   trimestre, votos em Plenário (com os filtros contra o Governo e contra o partido), comissões, lideranças,
-   proposições de autoria com o desfecho, relatorias e histórico partidário. Filtros na URL: votos=, aut=. */
+   trimestre, discursos com o tom em relação ao governo, votos em Plenário (com os filtros contra o Governo e contra
+   o partido), comissões, lideranças, proposições de autoria com o desfecho, relatorias e histórico partidário.
+   Filtros na URL: tom=, votos=, aut=. */
 (function () {
   'use strict';
   const { esc, json, num, pct, data, lPart, lProp, lVot, tagCasa, VOTOS, fonte } = P;
@@ -99,6 +100,11 @@
           : '<p class="vazio">Sem votos nominais com orientação do Governo registrados nesta legislatura.</p>'}
         ${fonte(p.fonte, 'votações nominais e orientação de bancada')}</section>
 
+      ${p.discursos ? `<section class="bloco" id="discursos"><div class="bloco__top"><h2>${p.discursos.rotulados ? 'Discursos e tom em relação ao governo' : 'Discursos'}</h2>
+        <span class="contagem">${num(p.discursos.n)} ${p.discursos.n === 1 ? 'discurso' : 'discursos'}${p.discursos.de ? ` de ${data(p.discursos.de)} a ${data(p.discursos.ate)}` : ''}</span></div>
+        <div id="discTom"></div><div id="tDisc"><p class="carregando">Carregando os discursos…</p></div>
+        ${fonte(p.discursos.fonte, 'registro oficial de cada discurso')}</section>` : ''}
+
       <section class="bloco" id="votos"><div class="bloco__top"><h2>Votos em Plenário</h2>
         <div class="seg" role="group" aria-label="Quais votos mostrar">${FILTROS_VOTO.map(f => `<button type="button" data-votos="${f.id}">${esc(f.rot)}${f.total ? ` · ${num(f.total(p))}` : ''}</button>`).join('')}</div></div>
         <div id="tVotos"></div>${fonte(p.fonte)}</section>
@@ -131,7 +137,169 @@
       posicao(p, idx, r, { colegas, daCasa, min });
       trimestres(p, naCasa);
     }
+    if (p.discursos) discursos(p, naCasa);
     P.irParaAncora();
+  }
+
+  // ---------- discursos e tom em relação ao governo ----------
+  // Rótulos lidos fora do site (ferramentas/tom); aqui só se contam. Ordem dos botões e das cores do gráfico.
+  const TONS = [
+    { id: 'apoia', rot: 'Apoiam', um: 'Apoia o governo' },
+    { id: 'critica', rot: 'Criticam', um: 'Critica o governo' },
+    { id: 'misto', rot: 'Mistos', um: 'Misto (apoia e critica)' },
+    { id: 'cita', rot: 'Citam sem avaliar', um: 'Cita o governo sem avaliar' },
+    { id: 'nao_trata', rot: 'Não tratam do governo', um: 'Não trata do governo' },
+    { id: 'sem_consenso', rot: 'Sem consenso', um: 'Sem consenso entre as leituras' },
+    { id: 'sem_texto', rot: 'Sem texto oficial', um: 'Sem texto oficial para ler' },
+    { id: 'nao_lido', rot: 'Ainda não lidos', um: 'Ainda não lido' },
+  ];
+  const tomDe = d => d.tom || 'nao_lido';
+  const rotTom = id => (TONS.find(t => t.id === id) || {}).um || '—';
+  const nq = (n, um, v) => `${num(n)} ${n === 1 ? um : v}`;
+  // trimestres corridos de a até b ('2023-1' … '2026-4')
+  function trimestresEntre(a, b) {
+    const out = [];
+    let [y, q] = a.split('-').map(Number);
+    const [yb, qb] = b.split('-').map(Number);
+    while (y < yb || (y === yb && q <= qb)) { out.push(`${y}-${q}`); q++; if (q > 4) { q = 1; y++; } }
+    return out;
+  }
+  const triDe = d => `${d.slice(0, 4)}-${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
+
+  async function discursos(p, naCasa) {
+    const R = p.discursos, c = R.cont || {};
+    const caixaTom = document.getElementById('discTom');
+    const g = p.governismo || {}, pm = R.partido || {};
+    if (R.rotulados) {
+      const avaliam = R.avaliam || 0;
+      const frase = `Dos ${nq(R.lidos, 'discurso lido', 'discursos lidos')}${R.lidos_de ? ` (de ${data(R.lidos_de)} a ${data(R.lidos_ate)})` : ''}, `
+        + `${num(c.apoia || 0)} ${c.apoia === 1 ? 'apoia' : 'apoiam'} o governo, ${num(c.critica || 0)} ${c.critica === 1 ? 'critica' : 'criticam'} e ${nq(c.misto || 0, 'é misto', 'são mistos')}; `
+        + `${num(c.cita || 0)} ${c.cita === 1 ? 'cita' : 'citam'} o governo sem avaliar e ${num(c.nao_trata || 0)} não ${c.nao_trata === 1 ? 'trata' : 'tratam'} dele.`
+        + (R.n > R.rotulados ? ` ${nq(R.n - R.rotulados, 'discurso ainda não foi lido', 'discursos ainda não foram lidos')}.` : '');
+      caixaTom.innerHTML = `<div class="cifras cifras--tom">
+          ${cifra(R.apoio != null ? pct(R.apoio) : '—', R.apoio != null ? `de apoio ao governo nos ${nq(avaliam, 'discurso que o avalia', 'discursos que o avaliam')}` : `apoio nos discursos: ${nq(avaliam, 'discurso avalia', 'discursos avaliam')} o governo, menos de ${num(R.minimo)} para a porcentagem`,
+            pm.media != null ? `média do ${esc(p.partido)} ${naCasa}: ${pct(pm.media)}, entre ${num(pm.n)} parlamentares com ao menos ${num(R.minimo)}` : '')}
+          ${cifra(pct(g.taxa), g.votos ? `voto com o governo, em ${num(g.votos)} votos com orientação` : 'voto com o governo: sem votos com orientação', '')}
+          ${cifra(num(c.apoia || 0), `${c.apoia === 1 ? 'discurso apoia' : 'discursos apoiam'} o governo`, '')}
+          ${cifra(num(c.critica || 0), `${c.critica === 1 ? 'discurso critica' : 'discursos criticam'} o governo${c.misto ? `; ${nq(c.misto, 'outro é misto', 'outros são mistos')}` : ''}`, '')}
+        </div>
+        <p class="bloco__sub">${frase}</p>
+        <h3>Trimestre a trimestre</h3><p class="bloco__sub">Acima da linha, os discursos que apoiam o governo; abaixo, os que criticam; o misto fica meio acima e meio abaixo. Os que citam sem avaliar ou não tratam do governo não aparecem; passe o cursor ou toque num trimestre para ver todos.</p>
+        <div class="grafico grafico--baixo" id="gTom" role="img"></div><div class="leg" id="tomLeg"></div>`;
+    } else {
+      caixaTom.innerHTML = `<p class="bloco__sub">O tom destes discursos em relação ao governo ainda não foi lido. A lista abaixo traz o registro oficial de cada um, com o resumo da Casa quando existe.</p>`;
+    }
+    let D;
+    try { D = await json(`discursos/${p.id}.json`); } catch (e) { P.falha(document.getElementById('tDisc'), e, 'os discursos deste parlamentar'); return; }
+    if (R.rotulados) graficoTom(p, D);
+    listaDiscursos(p, D);
+    nota(p, D);
+  }
+
+  function graficoTom(p, D) {
+    const lidos = D.itens.filter(d => d.tom && d.tom !== 'sem_texto');
+    const el = document.getElementById('gTom');
+    if (!lidos.length) { el.outerHTML = '<p class="vazio">Nenhum discurso lido para contar por trimestre.</p>'; return; }
+    const datas = lidos.map(d => d.d).sort();
+    const T = trimestresEntre(triDe(datas[0]), triDe(datas[datas.length - 1]));
+    const cont = Object.fromEntries(T.map(t => [t, {}]));
+    for (const d of lidos) { const q = cont[triDe(d.d)]; q[d.tom] = (q[d.tom] || 0) + 1; }
+    const v = (t, k) => cont[t][k] || 0;
+    el.setAttribute('aria-label', `Discursos de ${p.nome} por trimestre: ${T.map(t => `${rotTri(t)}, ${v(t, 'apoia')} apoiam e ${v(t, 'critica')} criticam`).join('; ')}`);
+    document.getElementById('tomLeg').innerHTML = `<span><i class="leg__q" style="background:var(--apoia)"></i>apoiam</span><span><i class="leg__q" style="background:var(--critica)"></i>criticam</span><span><i class="leg__q" style="background:var(--misto)"></i>mistos</span>`;
+    const max = Math.max(1, ...T.map(t => Math.max(v(t, 'apoia') + v(t, 'misto') / 2, v(t, 'critica') + v(t, 'misto') / 2)));
+    const teto = Math.max(2, Math.ceil(max / 2) * 2);
+    const barra = { type: 'bar', stack: 'tom', barMaxWidth: 26, barCategoryGap: '30%' };
+    P.grafico(el, {
+      grid: { left: 34, right: 12, top: 10, bottom: 26 },
+      tooltip: {
+        trigger: 'axis', confine: true, axisPointer: { type: 'shadow' },
+        formatter: ps => {
+          const t = T[ps[0].dataIndex], q = cont[t];
+          const tot = Object.values(q).reduce((a, b) => a + b, 0);
+          return `<b>${rotTri(t)}</b><br>${nq(tot, 'discurso lido', 'discursos lidos')}${tot ? `: ${num(v(t, 'apoia'))} apoiam, ${num(v(t, 'critica'))} criticam, ${num(v(t, 'misto'))} mistos, ${num(v(t, 'cita'))} citam sem avaliar, ${num(v(t, 'nao_trata'))} não tratam${v(t, 'sem_consenso') ? `, ${num(v(t, 'sem_consenso'))} sem consenso` : ''}` : ''}`;
+        },
+      },
+      xAxis: { type: 'category', data: T, axisTick: { show: false },
+        axisLabel: { interval: 0, formatter: (t, i) => (i === 0 || t.endsWith('-1') ? t.slice(0, 4) : ''), fontSize: 11, color: P.cor('sec') }, axisLine: { lineStyle: { color: P.cor('ink') } } },
+      yAxis: { type: 'value', min: -teto, max: teto, interval: teto / 2, axisLabel: { formatter: x => num(Math.abs(x)), fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
+      series: [
+        Object.assign({ name: 'apoiam', data: T.map(t => v(t, 'apoia')), itemStyle: { color: P.cor('apoia') } }, barra),
+        Object.assign({ name: 'mistos', data: T.map(t => v(t, 'misto') / 2), itemStyle: { color: P.cor('misto') } }, barra),
+        Object.assign({ name: 'mistos (metade abaixo)', data: T.map(t => -v(t, 'misto') / 2), itemStyle: { color: P.cor('misto') } }, barra),
+        Object.assign({ name: 'criticam', data: T.map(t => -v(t, 'critica')), itemStyle: { color: P.cor('critica') } }, barra),
+      ],
+    });
+  }
+
+  function listaDiscursos(p, D) {
+    const caixa = document.getElementById('tDisc');
+    const conta = {};
+    for (const d of D.itens) conta[tomDe(d)] = (conta[tomDe(d)] || 0) + 1;
+    const lidos = D.itens.some(d => d.tom);
+    const presentes = lidos ? TONS.filter(t => conta[t.id]) : [];
+    let ft = presentes.some(t => t.id === P.param('tom')) ? P.param('tom') : '';
+    const wrap = document.createElement('div');
+    caixa.innerHTML = '';
+    if (presentes.length > 1) {
+      wrap.className = 'seg seg--tom';
+      wrap.setAttribute('role', 'group');
+      wrap.setAttribute('aria-label', 'Quais discursos mostrar');
+      caixa.before(wrap);
+    }
+    const pinta = () => {
+      if (presentes.length < 2) return;
+      wrap.innerHTML = [{ id: '', rot: 'Todos' }].concat(presentes).map(t => `<button type="button" data-tom="${t.id}" aria-pressed="${ft === t.id}">${esc(t.rot)} · ${num(t.id ? conta[t.id] : D.itens.length)}</button>`).join('');
+    };
+    pinta();
+    const linhas = () => (ft ? D.itens.filter(d => tomDe(d) === ft) : D.itens);
+    const colunas = [
+      { id: 'd', rot: 'Data', cls: 'nw', v: d => d.d + (d.h ? ' ' + d.h : ''), html: d => data(d.d), ordem: 'desc' },
+      { id: 't', rot: 'Discurso', cls: 'larga', bloco: 'tit', v: d => [d.t, d.f].filter(Boolean).join(' · '),
+        html: d => `<b>${esc(d.t || 'Discurso')}</b>${d.f ? ` · ${esc(d.f)}` : ''}<br><small>${d.r ? esc(d.r) : d.a ? `Começo da fala: “${esc(d.a)}”` : 'Sem resumo oficial.'}</small>` },
+      { id: 'r', rot: 'Resumo oficial', semOrdem: true, v: d => d.r || null, html: () => '', semTabela: true },
+    ];
+    if (lidos) {
+      colunas.push({ id: 'tom', rot: 'Tom em relação ao governo', cls: 'larga', bloco: 'txt', v: d => rotTom(tomDe(d)),
+        html: d => `<span class="tom"><i class="tom__q tom--${tomDe(d)}" aria-hidden="true"></i>${esc(rotTom(tomDe(d)))}</span>${d.tr ? `<br><small>“${esc(d.tr)}”</small>` : ''}` });
+      colunas.push({ id: 'tr', rot: 'Trecho', semOrdem: true, v: d => d.tr || null, semTabela: true });
+    }
+    colunas.push({ id: 'u', rot: 'Texto oficial', semOrdem: true, v: d => d.u || null,
+      html: d => [d.u ? `<a href="${esc(d.u)}" target="_blank" rel="noopener">${p.casa === 'camara' ? 'Diário da Câmara' : 'Texto'}</a>` : '', d.v ? `<a href="${esc(d.v)}" target="_blank" rel="noopener">Vídeo</a>` : ''].filter(Boolean).join(' · ') || '—' });
+    // colunas só do arquivo CSV (resumo e trecho por extenso): fora da tela, que já os mostra junto
+    const naTela = colunas.filter(c => !c.semTabela);
+    const tab = P.tabela('#tDisc', {
+      linhas: linhas(), nomeCsv: `discursos_${p.id}`, ordenar: 'd', dir: 'desc', limite: 12, passo: 30,
+      contagem: n => (ft ? `${nq(n, 'discurso', 'discursos')}: ${esc(rotTom(ft).toLowerCase())}` : nq(n, 'discurso', 'discursos')),
+      vazio: 'Nenhum discurso com este filtro.',
+      colunas: naTela, csvColunas: colunas,
+    });
+    wrap.onclick = ev => {
+      const b = ev.target.closest('[data-tom]');
+      if (!b) return;
+      ft = ft === b.dataset.tom ? '' : b.dataset.tom;
+      P.params({ tom: ft });
+      pinta();
+      const novo = wrap.querySelector(`[data-tom="${b.dataset.tom}"]`);
+      if (novo) novo.focus({ preventScroll: true });
+      tab.redesenhar(linhas());
+    };
+  }
+
+  function nota(p, D) {
+    const M = D.metodo || {};
+    const sec = document.getElementById('discursos');
+    const el = document.createElement('p');
+    el.className = 'nota';
+    const lidos = D.itens.some(d => d.tom);
+    el.innerHTML = (lidos ? `Como o tom é lido: cada discurso é lido pelo Claude, modelo de inteligência artificial da Anthropic, a partir do texto oficial ${p.casa === 'camara' ? 'da Câmara' : 'do Senado'}, `
+        + `e recebe um rótulo: apoia, critica, misto, cita o governo sem avaliar ou não trata dele. ${M.leituras ? esc(M.leituras[0].toUpperCase() + M.leituras.slice(1)) + '. ' : ''}`
+        + `Quando as leituras discordam, o discurso fica "sem consenso" e não entra na conta. O trecho entre aspas é cópia literal do texto oficial, conferida por programa. `
+        + (M.concordancia ? `As duas leituras deram o mesmo rótulo em ${String(M.concordancia).replace('.', ',')}% de ${num(M.comparados)} discursos${M.kappa ? ` (kappa ${String(M.kappa).replace('.', ',')})` : ''}${M.medido_onde ? `, no ${esc(M.medido_onde)}` : ''}${M.sinal_trocado === 0 ? ', sem nenhum caso de apoio numa leitura e crítica na outra' : ''}. ` : '')
+        + `Apoio nos discursos: apoia vale 1, misto vale meio e critica vale 0, entre os que avaliam o governo; a porcentagem aparece com ao menos ${num(p.discursos.minimo)}. Média do partido: a média simples desses parlamentares em exercício, cada um com o mesmo peso, quando há ao menos 3 deles. `
+        + `O rótulo é uma leitura e pode errar: confira pelo trecho e pelo texto oficial. <a href="/sobre#tom">Método completo</a>.`
+      : `O resumo é o da própria Casa; quando não há, aparece o começo da fala, copiado da transcrição oficial.`);
+    sec.querySelector('.fonte').before(el);
   }
 
   // ---------- votos em Plenário, com os filtros ----------
