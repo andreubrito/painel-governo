@@ -20,9 +20,9 @@
     "base_em": "dados/tom/base",
     "prioridade": ["camara-204436"],
     "parlamentares": "seguem_2027",
-    "por_parlamentar": 50,
-    "por_noite": 400,
-    "nota": "Rótulos do tom dos discursos (ferramentas/tom). pastas: de onde a rotina lê; dados/ fica fora do git. prioridade: parlamentares lidos antes de todos (camara-204436, Isnaldo Bulhões Jr., pedido do André em 07/12/2026). base_em: onde a base de dados (SQLite e CSV) é gravada. Onde os rótulos ficam guardados (site aberto ou só com login) ainda está em decisão; até lá, nenhum rótulo vai para o repositório."
+    "por_parlamentar": 0,
+    "por_noite": 2500,
+    "nota": "Rótulos do tom dos discursos (ferramentas/tom). pastas: de onde a rotina lê; dados/ fica fora do git. prioridade: parlamentares lidos antes de todos (camara-204436, Isnaldo Bulhões Jr., pedido do André em 07/12/2026). base_em: onde a base de dados (SQLite e CSV) é gravada. Leitura de todos os discursos até 31/12/2026 (decisão do André em 07/12/2026): sem teto por parlamentar (por_parlamentar 0), 2.500 por noite, primeiro os que seguem em 2027. Onde os rótulos ficam guardados (site aberto ou só com login) ainda está em decisão; até lá, nenhum rótulo vai para o repositório."
   },
   "resumos": {
     "exige_leitura_humana": false,

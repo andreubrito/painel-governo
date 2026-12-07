@@ -32,6 +32,23 @@ Tudo a partir da raiz do repositório. `NOITE` é a data de Brasília (AAAA-MM-D
 
 O texto dos discursos e as leituras ficam em `dados/tom/trabalho/`, fora do git.
 
+## Rotina da noite (tarefa agendada)
+
+Desde 07/12/2026 o André quer todos os discursos lidos até 31/12/2026: primeiro os parlamentares que seguem em 2027,
+depois os demais. A rotina lê um bloco por noite (`tom.por_noite`) e guarda tudo numa pasta privada (`PRIVADA`, fora
+do repositório público), porque o disco da nuvem se perde entre uma noite e outra.
+
+0. Restaure o que já foi lido: copie `PRIVADA/rotulos/*.json` para `dados/tom/` e `PRIVADA/trabalho/*` para
+   `dados/tom/trabalho/`. Sem isso, a fila volta a escolher discursos já lidos.
+1. Passos 1 a 5 acima. Se o passo 1 não fizer nenhum lote, rode de novo com `--parlamentares todos`; se ainda assim
+   não houver lote, tudo foi lido: pare e avise.
+2. Agentes: lance até 6 por vez, todos na mesma mensagem e em primeiro plano, e espere o grupo terminar antes do
+   seguinte. Confira cada arquivo com `conferir` antes de seguir.
+3. Guarde na pasta privada: `dados/tom/NOITE.json` e `_metodo.json` em `PRIVADA/rotulos/`; `fila.json`,
+   `fontes.json`, `leituras/` e `lotes/*.json` em `PRIVADA/trabalho/NOITE/`. Confira com `cmp` que a cópia ficou igual.
+4. Base: o passo 6 precisa de `dados/base/discursos` e `dados/recortes`; sem eles, rode `python3 pipeline.py` antes.
+   Grave a base em `PRIVADA/base` (com `--piloto PRIVADA/dados`).
+
 ## Leitor (troque NOITE, LOTE e PASTA)
 
 > Você é um dos leitores do tom dos discursos. Trabalhe só na raiz do repositório. Não use git, não acesse a
