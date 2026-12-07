@@ -15,6 +15,8 @@
   --congresso:#0E5464;--congresso-lav:#DAEAEC;
   /* estado: em dia fica na cor do texto; atenção e ruim têm cor */
   --ok:#0D2027;--atencao:#8A5A00;--atencao-lav:#F6E9C8;--ruim:#B3261E;--ruim-lav:#F9E3E0;
+  /* tom dos discursos em relação ao governo (piloto aprovado em 07/12/2026): só em barra e marca, nunca em texto */
+  --apoia:#0E5464;--critica:#9A4A1F;--misto:#8DA3A7;--cita:#C2CED0;
   --m:clamp(16px,3.2vw,48px);--larg:1680px;
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%230E3A46' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   color-scheme:light;
@@ -418,6 +420,14 @@ div.blk__tit{margin-top:2px}
 .leg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0;font-size:12.5px;color:var(--sec)}
 .leg__p{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .leg__l{display:inline-block;width:0;height:12px;margin:0 7px 0 4px;border-left:1.5px dashed var(--ink);vertical-align:-2px}
+/* discursos e tom (parlamentar.js e partido.js): marca quadrada do rótulo, na legenda e na lista */
+.leg__q,.tom__q{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.tom{font-weight:700;white-space:nowrap}
+.tom--apoia{background:var(--apoia)}.tom--critica{background:var(--critica)}.tom--misto{background:var(--misto)}
+.tom--cita{background:var(--cita)}.tom--nao_trata,.tom--nao_lido,.tom--sem_texto{background:none;border:1.5px solid var(--marca-3);width:7px;height:7px}
+.tom--sem_consenso{background:repeating-linear-gradient(45deg,var(--marca-3) 0 2px,transparent 2px 4px)}
+.seg--tom{margin:4px 0 14px}
+.cifras--tom{gap:18px 44px;margin-bottom:10px}
 .desf-cx{--t1:var(--marca);--t2:var(--marca-2);--t3:var(--marca-3);--t4:var(--marca-4);margin:0 0 16px}
 .desf-cx--camara{--t1:var(--camara);--t2:var(--camara-2);--t3:var(--camara-3);--t4:var(--camara-4)}
 .desf-cx--senado{--t1:var(--senado);--t2:var(--senado-2);--t3:var(--senado-3);--t4:var(--senado-4)}

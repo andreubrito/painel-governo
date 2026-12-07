@@ -1,4 +1,4 @@
-/* Ficha de partido: bancadas, liderança, governismo, entradas e saídas, proposições */
+/* Ficha de partido: bancadas, liderança, governismo, tom dos discursos, entradas e saídas, proposições */
 (function () {
   'use strict';
   const { esc, json, num, pct, data, lParl, lPart, lProp, fonte } = P;
@@ -15,6 +15,42 @@
       <div id="m-${casa}" style="margin-top:16px"></div></div>`;
   }
 
+  const temTom = f => ['camara', 'senado'].some(c => (f.casas[c].membros || []).some(m => m.tl));
+  function tomCifras(f, casa) {
+    const c = f.casas[casa], t = c.tom || {};
+    const cont = t.cont || {};
+    return `<div class="cifras"><div class="cifra"><span class="cifra__n">${t.media != null ? pct(t.media) : '—'}</span><span class="cifra__r">${t.media != null ? `apoio ao governo nos discursos, média de ${num(t.n)} ${t.n === 1 ? 'parlamentar' : 'parlamentares'}` : `apoio nos discursos: a média pede ao menos ${num(f.minimo_partido_tom || 3)} parlamentares com ${num(f.minimo_tom || 5)} ou mais discursos que avaliam o governo; ${t.n === 1 ? 'há 1' : `há ${num(t.n || 0)}`}`}</span></div>
+      <div class="cifra"><span class="cifra__n">${pct(c.governismo.taxa)}</span><span class="cifra__r">voto com o governo desde 2023</span></div>
+      <div class="cifra"><span class="cifra__n">${num(t.lidos || 0)}</span><span class="cifra__r">discursos lidos: ${num(cont.apoia || 0)} apoiam, ${num(cont.critica || 0)} criticam, ${num(cont.misto || 0)} mistos</span></div></div>`;
+  }
+  function tomMembros(f, casa) {
+    const c = f.casas[casa];
+    const ms = (c.membros || []).filter(m => m.tl);
+    P.tabela(`#tTom-${casa}`, {
+      linhas: ms, nomeCsv: `tom_discursos_${f.sigla}_${casa}`, ordenar: 'tom', dir: 'asc', limite: 12, passo: 200,
+      vazio: 'Nenhum parlamentar com discursos lidos.',
+      colunas: [{ id: 'nome', rot: 'Nome', html: m => lParl(m.id, m.nome) }, { id: 'uf', rot: 'UF' },
+        { id: 'gov', rot: 'Com o governo', cls: 'n', ordem: 'desc', html: m => pct(m.gov) },
+        { id: 'tom', rot: 'Apoio nos discursos', cls: 'n', ordem: 'desc', html: m => (m.tom != null ? pct(m.tom) : `<small>${num(m.tav || 0)} de ${num(f.minimo_tom || 5)}</small>`) },
+        { id: 'ap', rot: 'Apoiam', cls: 'n', ordem: 'desc', v: m => (m.tc || {}).apoia || 0 },
+        { id: 'cr', rot: 'Criticam', cls: 'n', ordem: 'desc', v: m => (m.tc || {}).critica || 0 },
+        { id: 'tl', rot: 'Lidos', cls: 'n', ordem: 'desc' }],
+    });
+    const pts = ms.filter(m => m.tom != null && m.gov != null);
+    const el = document.getElementById(`gTom-${casa}`);
+    if (!pts.length) { el.outerHTML = `<p class="vazio">Nenhum parlamentar com voto com o governo e ao menos ${num(f.minimo_tom || 5)} discursos que o avaliam.</p>`; return; }
+    el.setAttribute('aria-label', `Voto com o governo e apoio nos discursos: ${pts.map(m => `${m.nome}, ${pct(m.gov)} e ${pct(m.tom)}`).join('; ')}`);
+    const eixo = rot => ({ type: 'value', min: 0, max: 100, interval: 25, name: rot, nameLocation: 'middle', nameGap: 40, nameTextStyle: { fontSize: 12, color: P.cor('sec') },
+      axisLabel: { formatter: '{value}%', fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } });
+    P.grafico(el, {
+      grid: { left: 64, right: 16, top: 12, bottom: 52 },
+      tooltip: { trigger: 'item', confine: true, formatter: x => `<b>${esc(x.data[3])}</b> (${esc(x.data[4] || '')})<br>${pct(x.data[0])} de voto com o governo<br>${pct(x.data[1])} de apoio nos discursos que o avaliam` },
+      xAxis: eixo('voto com o governo'), yAxis: eixo('apoio nos discursos'),
+      series: [{ type: 'scatter', symbolSize: 11, data: pts.map(m => [m.gov, m.tom, m.id, m.nome, m.uf]), itemStyle: { color: P.cor(casa), borderColor: P.cor('branco'), borderWidth: 1.5 }, cursor: 'pointer',
+        markLine: { silent: true, symbol: 'none', label: { show: false }, lineStyle: { color: P.cor('ink'), type: 'dashed', width: 1.2 }, data: [[{ coord: [0, 0] }, { coord: [100, 100] }]] } }],
+    }).then(ch => { if (ch) ch.on('click', e => { if (e.data && e.data[2]) location.href = '/parlamentar?id=' + encodeURIComponent(e.data[2]); }); });
+  }
+
   async function iniciar() {
     const s = P.param('sigla');
     const alvo = document.getElementById('ficha');
@@ -25,6 +61,11 @@
     alvo.innerHTML = `<div class="cab"><div><span class="sobretit">Partido</span><h1>${esc(f.sigla)}</h1><p class="cab__sub">${esc(f.nome)}</p></div><div class="cab__acoes" id="acoes"></div></div>
       <section class="bloco"><div class="casas">${casaBloco(f, 'camara', 'Câmara dos Deputados', 513)}${casaBloco(f, 'senado', 'Senado Federal', 81)}</div>${fonte(f.fonte)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Voto com o governo, por ano</h2></div><div class="grafico grafico--baixo" id="gGov" role="img" aria-label="Voto com o governo por ano e por Casa"></div><p class="nota">${esc(gov.definicao)} Conta o voto de quem estava no partido na data de cada votação.</p>${fonte(f.fonte)}</section>
+      ${temTom(f) ? `<section class="bloco" id="tom"><div class="bloco__top"><h2>Tom dos discursos em relação ao governo</h2><span class="contagem">parlamentares em exercício com discursos lidos</span></div>
+        ${['camara', 'senado'].filter(c => (f.casas[c].membros || []).some(m => m.tl)).map(c => `<div class="tom-casa"><h3>${c === 'camara' ? 'Câmara dos Deputados' : 'Senado Federal'}</h3>${tomCifras(f, c)}
+          <div class="colunas colunas--tab"><div><div id="tTom-${c}"></div></div><div><p class="bloco__sub">Cada ponto é um parlamentar: voto com o governo no eixo de baixo, apoio nos discursos no eixo do lado. Abaixo da linha tracejada, o discurso é menos favorável ao governo que o voto.</p><div class="grafico" id="gTom-${c}" role="img"></div></div></div></div>`).join('')}
+        <p class="nota">O tom de cada discurso é lido pelo Claude, modelo de inteligência artificial da Anthropic, a partir do texto oficial: apoia, critica, misto, cita o governo sem avaliar ou não trata dele. Apoio nos discursos: apoia vale 1, misto vale meio e critica vale 0, entre os que avaliam o governo; a porcentagem de cada parlamentar aparece com ao menos ${num(f.minimo_tom || 5)} desses discursos. Média do partido: a média simples desses parlamentares, cada um com o mesmo peso, quando há ao menos ${num(f.minimo_partido_tom || 3)} deles. O trecho de cada discurso está na ficha do parlamentar. <a href="/sobre#tom">Método completo</a>.</p>
+        ${fonte(f.fonte_tom, 'leitura do tom fora do site, conferida por trecho literal')}</section>` : ''}
       <section class="bloco"><div class="bloco__top"><h2>Entradas e saídas na legislatura</h2><span class="contagem">trocas de partido desde fevereiro de 2023</span></div><div id="tMov"></div>${fonte(f.fonte)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Proposições recentes de parlamentares do partido</h2><span class="contagem">primeiro autor do ${esc(f.sigla)}, apresentadas nos últimos 12 meses</span></div><div id="tProp"></div>${fonte(f.fonte)}</section>`;
     document.getElementById('acoes').append(P.botaoAcompanhar('partido', f.sigla, f.sigla));
@@ -35,6 +76,7 @@
         colunas: [{ id: 'nome', rot: 'Nome', html: m => lParl(m.id, m.nome) }, { id: 'uf', rot: 'UF' }, { id: 'gov', rot: 'Com o governo', cls: 'n', ordem: 'desc', html: m => pct(m.gov) }],
       });
     }
+    for (const casa of ['camara', 'senado']) if (document.getElementById(`tTom-${casa}`)) tomMembros(f, casa);
     P.tabela('#tMov', {
       linhas: f.movimentos, nomeCsv: `movimentos_${f.sigla}`, ordenar: 'data', dir: 'desc', limite: 12,
       vazio: 'Nenhuma troca de partido registrada nesta legislatura.',

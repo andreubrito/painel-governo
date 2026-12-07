@@ -67,6 +67,18 @@ FONTES = {
             ("Processos de autoria da Presidência", "/dadosabertos/processo?autor=Presidência da República&tramitando=S", TESTADO_EM),
         ],
     },
+    "discursos": {
+        "nome": "Discursos dos parlamentares — Câmara e Senado",
+        "pagina": "https://dadosabertos.camara.leg.br/",
+        "documentacao": "https://dadosabertos.camara.leg.br/swagger/api.html e https://legis.senado.leg.br/dadosabertos/v3/api-docs",
+        "servicos": [
+            ("Discursos do deputado (sumário, fase, tipo, transcrição, endereço do Diário)",
+             "/api/v2/deputados/{id}/discursos?dataInicio=&dataFim=&ordenarPor=dataHoraInicio&ordem=ASC", "2026-12-07"),
+            ("Pronunciamentos do senador (resumo, indexação, endereço do texto; no máximo um ano por consulta)",
+             "/dadosabertos/senador/{codigo}/discursos?dataInicio=AAAAMMDD&dataFim=AAAAMMDD", "2026-12-07"),
+        ],
+        "aviso": "Guarda o registro oficial de cada discurso desde 01/02/2023, sem o texto inteiro. A primeira coleta se espalha por várias rotinas.",
+    },
     "tse": {
         "nome": "Tribunal Superior Eleitoral — resultados oficiais de 2026",
         "pagina": "https://resultados.tse.jus.br/",

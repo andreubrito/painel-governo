@@ -10,6 +10,7 @@
   }
   // o que cada coletor contou, com o nome que se usa na tela (chave sem nome aqui aparece como veio, sem o sublinhado)
   const CONTAGENS = {
+    discursos: 'discursos guardados', pendentes: 'parlamentares ainda sem a legislatura inteira',
     deputados_em_exercicio: 'deputados em exercício', senadores_em_exercicio: 'senadores em exercício', partidos: 'partidos', comissoes: 'comissões',
     votacoes: 'votações', votos: 'votos individuais', proposicoes: 'proposições', executivo: 'proposições do Executivo', orgaos_citados: 'órgãos com nome por extenso',
     eventos: 'eventos da agenda', votacoes_recentes: 'votações recentes', tramitacoes_atualizadas: 'tramitações atualizadas', orientacoes: 'orientações de bancada',

@@ -24,7 +24,7 @@ git config user.email "andre.ubrito@gmail.com"
 ## Regras de produto
 
 - Só dado público. Posição do governo, prioridades e mapas de apoio não entram.
-- Todo número aparece com fonte e data. Nenhum número é criado por IA.
+- Todo número aparece com fonte e data. Nenhum número é criado por IA. O tom dos discursos (pedido do André em 07/12/2026) entra como contagem de rótulos lidos fora do site, com o método, o trecho literal de cada discurso e a concordância entre as leituras à vista (`ferramentas/tom/`).
 - Nada eleitoral: pesquisa, modelo preditivo e análise de campanha ficam no Panorama Eleitoral. Resultado oficial do TSE só como contexto de ficha.
 - Sem IA dentro do site nesta fase.
 - Protótipo é completo e pronto para uso real: nada de tela pela metade nem botão sem função.

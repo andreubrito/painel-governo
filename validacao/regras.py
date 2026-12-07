@@ -81,6 +81,32 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             for k in ("vetos", "processos_presidencia"):
                 m = _encolheu(resumo, resumo_anterior, k)
                 (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
+        elif fonte == "discursos":
+            chaves, futuras, sem_data = set(), 0, 0
+            repetidas = 0
+            for casa, esperado in (("camara", 513), ("senado", 81)):
+                dd = _ler(d, f"{casa}.json")
+                r = (resumo or {}).get(casa) or {}
+                n = len(dd)
+                if r.get("falhou"):
+                    aviso(f"{casa}: o serviço não respondeu ({r['falhou'][:160]}); " + (f"vale o dado de {r.get('atualizado_em')}" if n else "sem discursos desta Casa"))
+                (ok if n >= esperado * 0.95 else aviso if n or r.get("falhou") else erro)(f"{casa}: {n} parlamentares com discursos guardados (em exercício: {r.get('parlamentares')})")
+                for v in dd.values():
+                    for it in v.get("itens", []):
+                        if it["k"] in chaves:
+                            repetidas += 1
+                        chaves.add(it["k"])
+                        if not it.get("d"):
+                            sem_data += 1
+                        elif it["d"] > hoje.isoformat():
+                            futuras += 1
+                if r.get("pendentes"):
+                    aviso(f"{casa}: {r['pendentes']} parlamentares ainda sem a legislatura inteira (a coleta continua na próxima rotina)")
+            (ok if repetidas == 0 else erro)(f"discursos com chave repetida: {repetidas}")
+            (ok if futuras == 0 else erro)(f"discursos com data futura: {futuras}")
+            (ok if sem_data == 0 else erro)(f"discursos sem data: {sem_data}")
+            m = _encolheu(resumo, resumo_anterior, "discursos")
+            (erro if m else ok)(m or f"discursos: sem queda relevante ({(resumo or {}).get('discursos')})")
         elif fonte == "tse":
             import csv
             with open(os.path.join(d, "camara_2027.csv"), encoding="utf-8") as f:

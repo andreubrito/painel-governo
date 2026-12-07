@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 
 from recortes.leitura import (EM_ANDAMENTO, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fase_da_mp, fase_do_projeto,
                               fora_da_agenda, nome_orgao, prazo_resolvido, sem_repeticao, situacao_da_fase)
+from recortes import discursos as disc
 from tratamento.modelo import chave_busca, rotulo_prop
 
 FERIADOS_FIXOS = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"}
@@ -115,6 +116,7 @@ class Recortes:
         m = self.m
         self._indices()
         self._votacoes()
+        self._discursos()
         self._parlamentares()
         self._partidos()
         self._bancadas()
@@ -153,7 +155,8 @@ class Recortes:
         tramitação e prazos): vale a data mais nova entre a coleta completa e a rápida. Os demais blocos mostram a
         data da coleta completa, porque a rápida não os toca.
         """
-        nomes = {"camara": "Câmara dos Deputados", "senado": "Senado Federal", "congresso": "Congresso Nacional", "tse": "TSE"}
+        nomes = {"camara": "Câmara dos Deputados", "senado": "Senado Federal", "congresso": "Congresso Nacional", "tse": "TSE",
+                 "discursos": "Câmara dos Deputados e Senado Federal (discursos)"}
         def data(f):
             m = self.fontes_meta.get(f, {})
             return max([d for d in (m.get("atualizado_em"), m.get("rapida_em") if rapida else None) if d] or [None])
@@ -357,7 +360,8 @@ class Recortes:
             idx.append({"id": pid, "nome": p["nome"], "partido": p["partido"], "uf": p.get("uf"), "casa": p["casa"],
                         "ex": bool(p.get("em_exercicio")), "gov": g.get("taxa"), "nv": g.get("votos"), "foto": p.get("foto"),
                         "fid": meio, "nf": fid[1], "par": taxa(*presenca), "np": presenca[1], "na": len(todas),
-                        "nr": len(self.relatorias.get(pid, [])) if p["casa"] == "camara" else None, "nc": n_com})
+                        "nr": len(self.relatorias.get(pid, [])) if p["casa"] == "camara" else None, "nc": n_com,
+                        "tom": (self.disc_resumo.get(pid) or {}).get("apoio"), "tav": (self.disc_resumo.get(pid) or {}).get("avaliam")})
             trimestres = []
             bancada = (self.gov_partidos_tri.get(p["casa"]) or {}).get(p["partido"]) or {}
             for t in sorted(set(self.gov_tri.get(pid, {})) | (set(bancada) if self.gov_tri.get(pid) else set())):
@@ -372,13 +376,51 @@ class Recortes:
                           "participacao": {"votou": presenca[0], "votacoes": presenca[1], "taxa": taxa(*presenca)},
                           "governismo_trimestre": trimestres,
                           "fonte": self._fonte(p["casa"]) if p["casa"] else None,
-                          "governismo_partido": self._gov_partido(p["casa"], p["partido"])})
+                          "governismo_partido": self._gov_partido(p["casa"], p["partido"]),
+                          "discursos": self._disc_ficha(pid, p)})
             gravar(self.saida, f"parlamentar/{pid}.json", ficha)
         idx.sort(key=lambda x: chave_busca(x["nome"]))
         gravar(self.saida, "parlamentares.json", {"parlamentares": idx, "reguas": reguas(idx), "minimo_votos": MINIMO_VOTOS_REGUA,
                                                   "fonte": self._fonte("camara", "senado")})
         self.cont["parlamentares"] = len(idx)
         self._dica_parlamentares()
+
+    # ------------------------------------------------------------------ discursos e tom
+    def _discursos(self):
+        """discursos/<pid>.json com a lista de cada parlamentar; o resumo do tom vai para a ficha e o partido."""
+        m = self.m
+        self.disc_resumo = {}
+        self.tom_metodo = getattr(m, "tom_metodo", None)
+        casa_nome = {"camara": "Câmara dos Deputados", "senado": "Senado Federal"}
+        md = self.fontes_meta.get("discursos") or {}
+        # cada Casa tem a data da própria coleta: se uma não respondeu, vale o dado anterior dela, com a data dele
+        self.data_disc = {c: ((md.get("resumo") or {}).get(c) or {}).get("atualizado_em") or md.get("atualizado_em") for c in ("camara", "senado")}
+        for pid, itens in m.discursos.items():
+            p = m.parl.get(pid)
+            if not p:
+                continue
+            lista = [disc.item(it, m.tom) for it in itens]
+            r = disc.resumo(lista)
+            self.disc_resumo[pid] = r
+            fonte = {"fontes": [casa_nome[p["casa"]]], "atualizado_em": self.data_disc.get(p["casa"]), "ids": ["discursos"]}
+            gravar(self.saida, f"discursos/{pid}.json", {"id": pid, "nome": p["nome"], "itens": list(reversed(lista)),
+                                                         "resumo": r, "fonte": fonte, "metodo": self.tom_metodo})
+            self.cont["discursos"] += len(lista)
+            self.cont["discursos_com_tom"] += r["rotulados"]
+        # média do tom por partido e Casa, entre os parlamentares em exercício
+        grupos = defaultdict(list)
+        for pid, p in m.parl.items():
+            if p.get("em_exercicio") and pid in self.disc_resumo:
+                grupos[(p["casa"], p["partido"])].append(self.disc_resumo[pid])
+        self.tom_partido = {k: disc.media_partido(v) for k, v in grupos.items()}
+
+    def _disc_ficha(self, pid, p):
+        r = self.disc_resumo.get(pid)
+        if not r:
+            return None
+        return dict(r, partido=self.tom_partido.get((p["casa"], p["partido"])), minimo=disc.MINIMO_AVALIAM,
+                    fonte={"fontes": ["Câmara dos Deputados" if p["casa"] == "camara" else "Senado Federal"],
+                           "atualizado_em": self.data_disc.get(p["casa"]), "ids": ["discursos"]})
 
     def _dica_parlamentares(self):
         """parlamentares_dica.json: o que a dica sobre o nome de um parlamentar mostra (site/js/painel.js). Só dado das
@@ -421,7 +463,12 @@ class Recortes:
                     lider = next((l["pid"] for l in m.liderancas if l["casa"] == "SF" and l["partido"] == s and l.get("sigla_tipo") == "L"
                                   and (l.get("sigla_unidade") or "") in ("P", "PA", "PART")), None)
                 casas[casa] = {"bancada": len(membros), "membros": [{"id": p["id"], "nome": p["nome"], "uf": p.get("uf"),
-                                                                     "gov": (p.get("governismo") or {}).get("taxa")} for p in membros],
+                                                                     "gov": (p.get("governismo") or {}).get("taxa"), "nv": (p.get("governismo") or {}).get("votos"),
+                                                                     "tom": (self.disc_resumo.get(p["id"]) or {}).get("apoio"),
+                                                                     "tav": (self.disc_resumo.get(p["id"]) or {}).get("avaliam"),
+                                                                     "tl": (self.disc_resumo.get(p["id"]) or {}).get("lidos"),
+                                                                     "tc": (self.disc_resumo.get(p["id"]) or {}).get("cont")} for p in membros],
+                               "tom": self.tom_partido.get((casa, s)),
                                "lider": lider if lider in m.parl else None,
                                "lider_nome": ((m.parl.get(lider) or {}).get("nome") or (info.get("camara") or {}).get("lider_nome")) if lider and casa == "camara" else (m.parl.get(lider) or {}).get("nome") if lider else None,
                                "governismo": self._gov_partido(casa, s), "governismo_ano": (self.gov_partidos.get(casa) or {}).get(s) or {},
@@ -446,7 +493,9 @@ class Recortes:
             ficha = {"sigla": s, "nome": info.get("nome") or s, "casas": casas, "movimentos": mov[:80], "proposicoes": props[:60], "n_proposicoes": n_props,
                      "eleitos_2027": {"camara": sum(1 for e in getattr(m, "eleitos_camara", []) if _eleito(e) and _p(e["partido"]) == s),
                                       "senado": sum(1 for e in getattr(m, "eleitos_senado", []) if _p(e["partido"]) == s)},
-                     "logo": (info.get("camara") or {}).get("logo"), "fonte": self._fonte("camara", "senado", "tse")}
+                     "logo": (info.get("camara") or {}).get("logo"), "fonte": self._fonte("camara", "senado", "tse"),
+                     "fonte_tom": self._fonte("discursos"), "metodo_tom": self.tom_metodo, "minimo_tom": disc.MINIMO_AVALIAM,
+                     "minimo_partido_tom": disc.MINIMO_PARTIDO}
             if not casas["camara"]["bancada"] and not casas["senado"]["bancada"] and not ficha["eleitos_2027"]["camara"] and not ficha["eleitos_2027"]["senado"]:
                 continue
             self.fichas_partidos[s] = ficha

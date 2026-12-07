@@ -32,10 +32,10 @@ import traceback
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RAIZ)
 
-from coleta import camara, congresso, fontes, http, senado, tse  # noqa: E402
+from coleta import camara, congresso, discursos, fontes, http, senado, tse  # noqa: E402
 from validacao.regras import validar_fonte, validar_recortes  # noqa: E402
 
-FONTES = ["camara", "senado", "congresso", "tse"]
+FONTES = ["camara", "senado", "congresso", "tse", "discursos"]
 FUSO = dt.timezone(dt.timedelta(hours=-3))
 
 
@@ -105,6 +105,9 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
             resumo = senado.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"), base_anterior=base)
         elif fonte == "congresso":
             resumo = congresso.coletar(novo, cfg, hoje, log)
+        elif fonte == "discursos":
+            resumo = discursos.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"),
+                                       base_senado=os.path.join(dados, "base", "senado"), base_anterior=base)
         else:
             resumo = tse.coletar(novo, cfg, hoje, log)
         if http.prazo_esgotado():  # parte das requisições não saiu: o dado está incompleto
@@ -192,7 +195,7 @@ def principal():
         prazo_fonte = float(os.environ.get("PAINEL_PRAZO_FONTE", "600"))
         total = os.environ.get("PAINEL_PRAZO_TOTAL")
         prazo = lambda: prazo_fonte if not total else min(prazo_fonte, float(total) - (time.time() - t_ini))
-        for f in [x for x in FONTES if x in a.fontes.split(",") and not (a.rapida and x == "tse")]:
+        for f in [x for x in FONTES if x in a.fontes.split(",") and not (a.rapida and x in ("tse", "discursos"))]:
             log(f"— {f}")
             execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(), a.rapida)
         # Segunda tentativa, um minuto depois, para as fontes que falharam (os serviços às vezes cortam uma resposta)
