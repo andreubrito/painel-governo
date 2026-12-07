@@ -2,14 +2,15 @@
 
 Uso:
   python3 -m ferramentas.tom.calibrar montar [--noite 2026-12-07] [--avaliam 300] [--outros 300] [--nome calibra-gemini]
-  python3 -m ferramentas.tom.calibrar comparar [--nome calibra-gemini]
+  python3 -m ferramentas.tom.calibrar comparar [--nome calibra-gemini] [--leituras teste-G01/argon --so-lidos]
 
 montar: sorteia discursos já rotulados numa noite (sem "sem_consenso" nem "sem_texto"), metade que avalia o governo
 (apoia, critica, misto) e metade que não avalia (cita, nao_trata), e grava em dados/tom/trabalho/<nome>/ os lotes G01,
 G02... no mesmo formato dos lotes A (texto e chave, sem rótulo), mais o gabarito.json com o rótulo final de cada um.
 O gabarito fica só nesta pasta: não vai para o leitor que está sendo calibrado.
 
-comparar: lê dados/tom/trabalho/<nome>/leituras/a/G*.json e compara com o gabarito. Imprime a concordância por grupo
+comparar: lê dados/tom/trabalho/<nome>/leituras/a/G*.json (ou a pasta de --leituras) e compara com o gabarito. Com
+--so-lidos, só entram os discursos dos lotes lidos: serve para o teste de modelos num lote só (07/12/2026). Imprime a concordância por grupo
 e no todo (com o peso que cada grupo tem na noite de origem), o kappa, o sinal trocado (apoia contra critica), as
 avaliações que o leitor deixou passar e as que inventou, e se o trecho literal passou no teste. A meta do protocolo
 (ferramentas/tom/GEMINI.md): concordância de 90% ou mais e sinal trocado de 1% ou menos dos que avaliam.
@@ -22,7 +23,7 @@ import random
 from collections import Counter
 
 from ferramentas.tom.conferir import conferir
-from ferramentas.tom.preparar import RAIZ, lotes
+from ferramentas.tom.preparar import RAIZ, lotes, pastas_rotulos
 
 AVALIAM = ("apoia", "critica", "misto")
 OUTROS = ("cita", "nao_trata")
@@ -57,7 +58,8 @@ def sortear(grupo, n, rnd):
 
 def montar(a):
     trab_origem = os.path.join(RAIZ, "dados", "tom", "trabalho", a.noite)
-    rot = {r["k"]: r for r in _json(os.path.join(RAIZ, "dados", "tom", f"{a.noite}.json"))["rotulos"]}
+    arq = next(os.path.join(p, f"{a.noite}.json") for p in pastas_rotulos() if os.path.exists(os.path.join(p, f"{a.noite}.json")))
+    rot = {r["k"]: r for r in _json(arq)["rotulos"]}
     fontes = {d["k"]: d for d in _json(os.path.join(trab_origem, "fontes.json")) if d.get("texto")}
     validos = [dict(fontes[k], rotulo=r["rotulo"]) for k, r in rot.items() if k in fontes and r["rotulo"] in ROTULOS]
     rnd = random.Random(f"calibra-{a.noite}")
@@ -89,9 +91,14 @@ def kappa(pares):
 def comparar(a):
     trab = os.path.join(RAIZ, "dados", "tom", "trabalho", a.nome)
     gab = _json(os.path.join(trab, "gabarito.json"))
+    pasta = a.leituras if os.path.isabs(a.leituras) else os.path.join(trab, a.leituras)
+    arqs = sorted(glob.glob(os.path.join(pasta, "G*.json")))
     certo = gab["rotulos"]
+    if a.so_lidos:  # teste com parte dos lotes: só os discursos dos lotes lidos entram na conta
+        dos_lotes = {d["chave"] for arq in arqs for d in _json(os.path.join(trab, "lotes", os.path.basename(arq)))}
+        certo = {k: v for k, v in certo.items() if k in dos_lotes}
     lido, reprovados, modelos = {}, [], Counter()
-    for arq in sorted(glob.glob(os.path.join(trab, "leituras", "a", "G*.json"))):
+    for arq in arqs:
         lote = _json(os.path.join(trab, "lotes", os.path.basename(arq)))
         lei = _json(arq)
         ruins = {e.split(":")[0] for e in conferir(lei, lote)}
@@ -121,11 +128,12 @@ def comparar(a):
         "sinal_trocado": trocado, "sinal_trocado_pct_dos_que_avaliam": round(100 * trocado / n_av, 1) if n_av else None,
         "deixou_passar_avaliacao": deixou, "inventou_avaliacao": inventou,
         "matriz": {f"{x}->{y}": n for (x, y), n in sorted(Counter(pares).items())},
+        "leituras": os.path.relpath(pasta, trab),
     }
     meta_ok = (ponderada or 0) >= 90 and (res["sinal_trocado_pct_dos_que_avaliam"] or 0) <= 1 \
         and len(pares) >= 0.95 * len(certo)
     res["meta"] = "passou" if meta_ok else "não passou"
-    _grava(os.path.join(trab, "resultado.json"), res)
+    _grava(os.path.join(pasta, "_resultado.json") if a.so_lidos else os.path.join(trab, "resultado.json"), res)
     print(json.dumps(res, ensure_ascii=False, indent=1))
 
 
@@ -139,6 +147,8 @@ def principal():
     m.add_argument("--nome", default="calibra-gemini")
     c = sub.add_parser("comparar")
     c.add_argument("--nome", default="calibra-gemini")
+    c.add_argument("--leituras", default=os.path.join("leituras", "a"), help="pasta das leituras, dentro da pasta da calibração")
+    c.add_argument("--so-lidos", action="store_true", help="conta só os discursos dos lotes lidos (teste com parte dos lotes)")
     a = ap.parse_args()
     (montar if a.cmd == "montar" else comparar)(a)
 

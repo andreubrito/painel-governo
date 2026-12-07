@@ -23,7 +23,7 @@ git config user.email "andre.ubrito@gmail.com"
 
 ## Regras de produto
 
-- Só dado público. Posição do governo, prioridades e mapas de apoio não entram.
+- Só dado público. Posição do governo, prioridades e mapas de apoio feitos pelo governo não entram. Exceção decidida pelo André em 07/12/2026: o tom dos discursos públicos de cada parlamentar e a média do partido vão ao site aberto, com os rótulos no repositório (`textos/tom/`).
 - Todo número aparece com fonte e data. Nenhum número é criado por IA. O tom dos discursos (pedido do André em 07/12/2026) entra como contagem de rótulos lidos fora do site, com o método, o trecho literal de cada discurso e a concordância entre as leituras à vista (`ferramentas/tom/`).
 - Nada eleitoral: pesquisa, modelo preditivo e análise de campanha ficam no Panorama Eleitoral. Resultado oficial do TSE só como contexto de ficha.
 - Sem IA dentro do site nesta fase.
