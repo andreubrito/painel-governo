@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2648-2025",
+ "rotulo": "PL 2648/2025",
+ "dica": "Aplica a pena do art. 32 da Lei nº 9.605 a quem mantiver cão acorrentado de forma contínua ou com instrumento que impeça a locomoção natural, cause dor, ferimento ou sofrimento, e prevê multa administrativa de R$ 5.000,00 por animal.",
+ "ficha": "Muda o art. 32 da Lei nº 9.605, de 12 de fevereiro de 1998. Quem mantiver cão acorrentado de forma contínua, ou usar corrente, corda ou instrumento que impossibilite a locomoção natural do animal, cause dor, ferimento ou sofrimento, incorre na pena do artigo. A pena aumenta de um terço até a metade se resultar sofrimento prolongado ou lesão corporal no animal. Haverá multa administrativa de R$ 5.000,00 por animal, dobrada em caso de reincidência.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2518845",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2922585"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2922585",
+ "fonte_lida_em": "2026-12-06",
+ "escrito_em": "2026-12-06",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

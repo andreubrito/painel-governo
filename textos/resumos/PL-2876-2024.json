@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2876-2024",
+ "rotulo": "PL 2876/2024",
+ "dica": "Dobra a pena do crime previsto no art. 32 da Lei nº 9.605 quando a morte do animal é causada por envenenamento.",
+ "ficha": "Acrescenta o § 3º ao art. 32 da Lei nº 9.605, de fevereiro de 1998. Pelo novo parágrafo, a pena é dobrada se a morte do animal é causada por envenenamento. A lei entra em vigor na data de sua publicação oficial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2449114",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2454681"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2454681",
+ "fonte_lida_em": "2026-12-06",
+ "escrito_em": "2026-12-06",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
