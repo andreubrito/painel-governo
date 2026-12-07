@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5887-2023",
+ "rotulo": "PL 5887/2023",
+ "dica": "Fixa em 24 horas, a contar do exame prático de direção, o prazo máximo para conferir a Permissão para Dirigir, com validade de um ano, ao candidato aprovado.",
+ "ficha": "Muda o parágrafo 2º do artigo 148 do Código de Trânsito Brasileiro. O candidato aprovado recebe a Permissão para Dirigir, com validade de um ano, e ela deve ser conferida no prazo máximo de 24 horas a partir da realização do exame prático de direção veicular.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2410202",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2370973"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2370973",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

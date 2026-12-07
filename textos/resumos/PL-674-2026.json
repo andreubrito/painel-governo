@@ -1,0 +1,19 @@
+{
+ "chave": "PL-674-2026",
+ "rotulo": "PL 674/2026",
+ "dica": "Obriga a impressão da letra do Hino Nacional na capa dos livros didáticos distribuídos às escolas públicas da educação básica. Para as escolas privadas, a adoção é facultativa.",
+ "ficha": "A letra deve constar integralmente na capa externa do livro, frontal, contracapa ou ambas, conforme o texto oficial e sem modificação, supressão ou adaptação. A regra vale para livros adquiridos, distribuídos ou financiados com recursos públicos federais, estaduais, distritais ou municipais. A adequação pode ocorrer nas reedições e novas aquisições de livros.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2603971",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3086564"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3086564",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

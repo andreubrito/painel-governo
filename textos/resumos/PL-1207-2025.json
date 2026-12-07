@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1207-2025",
+ "rotulo": "PL 1207/2025",
+ "dica": "Confere à cantora Elis Regina o título de Patrona da Música Popular Brasileira.",
+ "ficha": "Concede à cantora Elis Regina o título honorífico de Patrona da Música Popular Brasileira, como homenagem póstuma.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2488957",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2871874"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2871874",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

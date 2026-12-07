@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1293-2025",
+ "rotulo": "PL 1293/2025",
+ "dica": "Permite que alimentos da agricultura familiar garantidamente isentos de glúten sejam identificados com um selo específico, conforme o regulamento.",
+ "ficha": "Acrescenta o art. 5º-A à Lei nº 11.326 (Lei da Agricultura Familiar). Os produtos alimentícios produzidos no âmbito da agricultura familiar e garantidamente isentos de glúten poderão ser identificados com a imagem de um selo específico que destaque essa característica ao consumidor final, conforme estabelecido em regulamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2490676",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2874419"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2874419",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

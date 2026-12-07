@@ -1,0 +1,19 @@
+{
+ "chave": "PL-15-2026",
+ "rotulo": "PL 15/2026",
+ "dica": "Institui, no Sistema Único de Assistência Social, o Prontuário Social Único, registro nacional padronizado dos atendimentos e acompanhamentos, e a portabilidade do acompanhamento: as informações do acompanhamento passam ao novo local quando a pessoa ou a família muda de domicílio.",
+ "ficha": "O CPF é o identificador primário, com identificador provisório se faltar, e é vedado negar atendimento por ausência de CPF, NIS ou identificador provisório. O acesso a serviços e benefícios não pode ser restringido por falta de registro prévio no Prontuário. É vedado exigir do usuário informação já disponível em bases públicas interoperáveis, salvo impossibilidade técnica justificada. O sistema deve ser interoperável com o CadÚnico e, quando necessário, com sistemas de saúde e educação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600002",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075807"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075807",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

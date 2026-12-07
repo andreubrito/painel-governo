@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4852-2025",
+ "rotulo": "PL 4852/2025",
+ "dica": "Acrescenta ao Código de Defesa do Consumidor que é responsabilidade do fornecedor de produtos com defeito auxiliar os consumidores na troca ou no encaminhamento para a assistência técnica.",
+ "ficha": "Acrescenta o § 7º ao art. 18 da Lei nº 8.078 (Código de Defesa do Consumidor): é responsabilidade do fornecedor de produtos com defeito auxiliar os consumidores na troca ou no encaminhamento para assistência técnica.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2565715",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009944"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009944",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

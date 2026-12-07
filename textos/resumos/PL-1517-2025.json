@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1517-2025",
+ "rotulo": "PL 1517/2025",
+ "dica": "Obriga o fornecedor de serviços contratados pela internet ou por aplicações de internet a assegurar o cancelamento imediato do contrato, pela mesma forma e com a mesma facilidade da contratação, sem exigir comparecimento pessoal ou contato telefônico.",
+ "ficha": "Acrescenta o § 6º ao art. 54 da Lei nº 8.078 (Código de Defesa do Consumidor). Nos contratos de prestação de serviços celebrados por meio da internet ou de aplicações de internet, o fornecedor deve assegurar ao consumidor a opção de cancelamento imediato pela mesma forma e com a mesma facilidade oferecida para a contratação. Fica vedada qualquer exigência adicional, como a necessidade de comparecimento pessoal ou de contato telefônico.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2494937",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2881351"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2881351",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

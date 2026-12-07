@@ -1,0 +1,19 @@
+{
+ "chave": "PL-922-2025",
+ "rotulo": "PL 922/2025",
+ "dica": "Cria o Selo da Lista Suja, de uso obrigatório nas peças publicitárias, materiais de comunicação e sites das empresas que constam na lista do trabalho análogo à escravidão.",
+ "ficha": "A empresa incluída na lista tem 30 dias para pedir a retificação ou correção de suas práticas; se não pedir, o selo é aplicado em todas as suas plataformas de comunicação. O Ministério do Trabalho e Emprego implementa e fiscaliza o uso, e oferece canal de denúncia sobre uso indevido. Quem sair da lista e comprovar a regularização pode pedir a remoção do selo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2486602",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865380"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865380",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

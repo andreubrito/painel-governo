@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2329-2023",
+ "rotulo": "PL 2329/2023",
+ "dica": "Torna gratuita a renovação da Carteira Nacional de Habilitação (CNH) de pessoa com deficiência, custeada com a receita das multas das infrações previstas no art. 181, XX, do Código de Trânsito.",
+ "ficha": "Acrescenta o parágrafo 13 ao artigo 159 do Código de Trânsito Brasileiro. A renovação da CNH da pessoa com deficiência passa a ser gratuita. O custo é coberto com a receita arrecadada das multas referentes às infrações previstas no art. 181, XX.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2359786",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267835"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267835",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

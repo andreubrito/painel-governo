@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2038-2026",
+ "rotulo": "PL 2038/2026",
+ "dica": "Fixa regras para cobranças por autorização, supervisão ou acompanhamento de eventos esportivos em vias públicas: valores divulgados antes, motivação, proporcionalidade aos custos e proibição de cobrança sem previsão em regulamento prévio.",
+ "ficha": "Acrescenta os §§ 1º a 7º ao art. 153 da Lei Geral do Esporte. A cobrança deve ter publicidade prévia dos valores e critérios, motivação, proporcionalidade aos custos e isonomia entre organizadores; é vedada se não prevista em regulamento publicado antes, se por atividade não prestada ou se manifestamente desproporcional. As organizações esportivas devem manter em seus sites a tabela de valores e relatórios anuais das receitas. Quem descumprir não poderá receber recursos públicos federais até sanar a irregularidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2619130",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3119482"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3119482",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

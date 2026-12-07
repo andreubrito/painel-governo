@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3686-2025",
+ "rotulo": "PL 3686/2025",
+ "dica": "Inclui o evento ExpoChurrasco, de Porto Alegre (RS), no Calendário Turístico Oficial do Brasil.",
+ "ficha": "Inclui o ExpoChurrasco, evento de Porto Alegre, no Rio Grande do Sul, no Calendário Turístico Oficial do Brasil.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2539286",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2965311"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2965311",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

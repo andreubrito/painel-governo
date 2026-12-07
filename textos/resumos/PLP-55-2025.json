@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-55-2025",
+ "rotulo": "PLP 55/2025",
+ "dica": "Eleva para R$ 400.000,00 o limite anual de receita do transportador autônomo de cargas para ser MEI e obriga portos e terminais de carga a oferecer banheiros, descanso, alimentação e estacionamento a motoristas e trabalhadores.",
+ "ficha": "Muda a Lei Complementar nº 123: o limite de receita bruta anual do transportador autônomo de cargas enquadrado como MEI passa a R$ 400.000,00, e o mensal, R$ 33.334,00 por mês de atividade no ano de início, com reajuste anual pelo IPCA a partir de 2026. Muda a lei dos portos: portos organizados e terminais de carga, públicos ou privados, devem ter instalações sanitárias, áreas de descanso, restaurantes ou lanchonetes e estacionamento seguro. Os já em funcionamento têm 24 meses para se adequar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2485958",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2863521"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2863521",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

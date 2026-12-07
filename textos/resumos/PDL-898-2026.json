@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-898-2026",
+ "rotulo": "PDL 898/2026",
+ "dica": "Aprova a autorização dada à Associação Rádio Comunidade para operar rádio comunitária em Panambi (RS), por dez anos e sem exclusividade.",
+ "ficha": "Aprova a portaria do Ministério das Comunicações nº 18.102, de 22 de maio de 2025, que autoriza a Associação Rádio Comunidade a executar radiodifusão comunitária em Panambi, no Rio Grande do Sul, por dez anos, sem direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2639994",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163196"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163196",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

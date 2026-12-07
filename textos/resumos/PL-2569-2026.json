@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2569-2026",
+ "rotulo": "PL 2569/2026",
+ "dica": "Altera a LDB para prever que os estabelecimentos de ensino promovam medidas de conscientização sobre os direitos da criança e do adolescente, os mecanismos de proteção infantil e os canais de denúncia e ajuda.",
+ "ficha": "Acrescenta o inciso XIII ao art. 12 da LDB, que prevê a promoção, pelos estabelecimentos de ensino, de medidas de conscientização sobre os direitos da criança e do adolescente, os mecanismos de proteção infantil e os canais de denúncia e ajuda.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2627347",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3135790"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3135790",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

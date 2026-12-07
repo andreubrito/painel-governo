@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4152-2024",
+ "rotulo": "PL 4152/2024",
+ "dica": "Regulamenta o transporte aéreo de cães e gatos: exige certificados de saúde e de vacinação antirrábica, fixa requisitos para o contêiner e condições de viagem e permite ao tutor optar por levar o animal na cabine. Altera a Lei dos Crimes Ambientais.",
+ "ficha": "Regulamenta o transporte aéreo de animais domésticos, definidos como cães e gatos. Exige Certificado de Saúde Veterinária e Certificado de Vacinação Antirrábica e define requisitos do contêiner, como ventilação, base absorvente e identificação. Em voos com duração superior a 6 horas, o animal deve receber alimentação e hidratação, e a companhia aérea deve manter cadastro de médicos veterinários. Os tutores poderão optar por viajar com o animal na cabine, desde que obedecidas as normas de segurança do voo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2465777",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2658220"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2658220",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

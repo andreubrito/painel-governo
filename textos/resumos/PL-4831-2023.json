@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4831-2023",
+ "rotulo": "PL 4831/2023",
+ "dica": "Permite prorrogar mais de uma vez as concessões de distribuição de energia elétrica, com autorização do Congresso Nacional, e fixa condições para as prorrogações, como prazo limitado a 15 anos e limite de 10% para geração distribuída na área da concessionária.",
+ "ficha": "Nas prorrogações, distribuidoras e empresas do mesmo controle não poderão atender novos consumidores no ambiente de contratação livre; fica assegurado à concessionária no mínimo 70% do mercado anual; perdas não-técnicas não entram em reajustes e revisões tarifárias, salvo exceção prevista; conselhos de administração reservam 20% das vagas a indicados das Unidades da Federação. Altera também a Lei nº 10.848/2004.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2393677",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2340090"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2340090",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

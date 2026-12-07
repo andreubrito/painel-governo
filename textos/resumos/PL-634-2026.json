@@ -1,0 +1,19 @@
+{
+ "chave": "PL-634-2026",
+ "rotulo": "PL 634/2026",
+ "dica": "Altera o Código Civil para permitir que o testador nomeie, por testamento, guardiões para animal de estimação de que seja tutor e destine bens ou parte do patrimônio ao custeio do cuidado do animal.",
+ "ficha": "Acrescenta o art. 1.897-A ao Código Civil. Sem indicação de guardião, ou se ele recusar ou não puder, o juiz da sucessão nomeia guardião idôneo, ouvido o Ministério Público, preferencialmente entre herdeiros ou pessoas com vínculo afetivo com o animal. O guardião presta contas em juízo da administração dos recursos, na forma e periodicidade definidas pelo juiz.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2603692",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3085791"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3085791",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
