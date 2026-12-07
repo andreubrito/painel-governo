@@ -15,14 +15,14 @@
     "nota": "Coleta do registro oficial de cada discurso (coleta/discursos.py). A primeira coleta se espalha por várias rotinas: passado o orçamento, os parlamentares que faltam ficam para a seguinte."
   },
   "tom": {
-    "pastas": ["dados/tom"],
-    "gravar_em": "dados/tom",
+    "pastas": ["textos/tom"],
+    "gravar_em": "textos/tom",
     "base_em": "dados/tom/base",
     "prioridade": ["camara-204436"],
     "parlamentares": "seguem_2027",
     "por_parlamentar": 0,
     "por_noite": 2000,
-    "nota": "Rótulos do tom dos discursos (ferramentas/tom). pastas: de onde a rotina lê; dados/ fica fora do git. prioridade: parlamentares lidos antes de todos (camara-204436, Isnaldo Bulhões Jr., pedido do André em 07/12/2026). base_em: onde a base de dados (SQLite e CSV) é gravada. Leitura de todos os discursos até 31/12/2026 (decisão do André em 07/12/2026): sem teto por parlamentar (por_parlamentar 0), mutirão de um bloco por janela de 5 horas, com o tamanho pedido pelo André em 07/12/2026: pouco nas duas janelas do dia, até 100% nas da noite e da madrugada (2.000 às 9h47 e às 14h47, 6.000 às 20h47 e 7.000 à 1h47 de Brasília; a tarefa agendada passa o tamanho a preparar.py com --limite; por_noite vale quando não há tamanho), primeiro os que seguem em 2027. Onde os rótulos ficam guardados (site aberto ou só com login) ainda está em decisão; até lá, nenhum rótulo vai para o repositório."
+    "nota": "Rótulos do tom dos discursos (ferramentas/tom). pastas: de onde a rotina lê; gravar_em: onde gravar.py grava. Desde 07/12/2026 os rótulos ficam no repositório, em textos/tom/, e vão ao site aberto (decisão do André no cartão de 07/12/2026: \"No site aberto, já\"); o texto dos discursos, as leituras e a base continuam fora do git, na pasta privada. prioridade: parlamentares lidos antes de todos (camara-204436, Isnaldo Bulhões Jr., pedido do André em 07/12/2026). base_em: onde a base de dados (SQLite e CSV) é gravada. Leitura de todos os discursos até 31/12/2026 (decisão do André em 07/12/2026): sem teto por parlamentar (por_parlamentar 0), mutirão de um bloco por janela de 5 horas, com o tamanho pedido pelo André em 07/12/2026: pouco nas duas janelas do dia, até 100% nas da noite e da madrugada (2.000 às 9h47 e às 14h47, 6.000 às 20h47 e 7.000 à 1h47 de Brasília; a tarefa agendada passa o tamanho a preparar.py com --limite; por_noite vale quando não há tamanho), primeiro os que seguem em 2027."
   },
   "resumos": {
     "exige_leitura_humana": false,

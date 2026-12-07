@@ -1,0 +1,23 @@
+{
+ "modelo": "Claude Sonnet",
+ "leituras": "duas leituras independentes; a segunda só onde a primeira vê apoio, crítica ou misto (desde 07/12/2026); no piloto, as duas em todos",
+ "concordancia": 95.4,
+ "kappa": 0.912,
+ "comparados": 1542,
+ "sinal_trocado": 0,
+ "medido_em": "2026-12-05",
+ "medido_onde": "piloto de 1.547 discursos de 10 parlamentares, 2023 a 2026",
+ "segunda_leitura_noites": {
+  "2026-12-07": {
+   "comparados": 645,
+   "iguais": 595,
+   "sinal_trocado": 0
+  }
+ },
+ "segunda_leitura": {
+  "comparados": 645,
+  "iguais": 595,
+  "sinal_trocado": 0,
+  "desde": "2026-12-07"
+ }
+}
