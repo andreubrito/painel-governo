@@ -1,6 +1,8 @@
 """Junta as leituras da noite e grava os rótulos.
 
-Uso: python3 -m ferramentas.tom.gravar --noite AAAA-MM-DD [--destino pasta]
+Uso: python3 -m ferramentas.tom.gravar --noite AAAA-MM-DD[-HHMM] [--destino pasta]
+
+Mais de um bloco no mesmo dia (mutirão): cada um com o seu nome, AAAA-MM-DD-HHMM; a data de leitura é só AAAA-MM-DD.
 
 Rótulo final: cita ou nao_trata da primeira leitura valem sozinhos; apoia, critica e misto valem só se a segunda
 leitura der o mesmo rótulo; se der outro, fica sem_consenso (não entra em nenhuma conta). Discurso sem texto
@@ -51,7 +53,7 @@ def principal():
     rot, comp = [], Counter()
     for d in fontes:
         k = d["k"]
-        base = {"k": k, "pid": d["pid"], "d": d["d"], "lido_em": a.noite}
+        base = {"k": k, "pid": d["pid"], "d": d["d"], "lido_em": a.noite[:10]}
         if not d.get("texto"):
             rot.append(dict(base, rotulo="sem_texto", leituras=0))
             continue
@@ -74,7 +76,7 @@ def principal():
     rot = [{c2: v for c2, v in r.items() if v not in ("", None)} for r in rot]
     os.makedirs(destino, exist_ok=True)
     with open(os.path.join(destino, f"{a.noite}.json"), "w", encoding="utf-8") as f:
-        json.dump({"lote": a.noite, "lido_em": a.noite, "rotulos": rot}, f, ensure_ascii=False)
+        json.dump({"lote": a.noite, "lido_em": a.noite[:10], "rotulos": rot}, f, ensure_ascii=False)
     mp = os.path.join(destino, "_metodo.json")
     metodo = {}
     if os.path.exists(mp):

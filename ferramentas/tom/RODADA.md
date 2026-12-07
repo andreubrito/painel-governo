@@ -38,6 +38,9 @@ Desde 07/12/2026 o André quer todos os discursos lidos até 31/12/2026: primeir
 depois os demais. A rotina lê um bloco por noite (`tom.por_noite`) e guarda tudo numa pasta privada (`PRIVADA`, fora
 do repositório público), porque o disco da nuvem se perde entre uma noite e outra.
 
+Mutirão: com mais de um bloco no mesmo dia, cada bloco usa `NOITE` = AAAA-MM-DD-HHMM (hora de Brasília do início), e
+um bloco só começa 4h30 ou mais depois do início do anterior, para caber um por janela de 5 horas.
+
 0. Restaure o que já foi lido: copie `PRIVADA/rotulos/*.json` para `dados/tom/` e `PRIVADA/trabalho/*` para
    `dados/tom/trabalho/`. Sem isso, a fila volta a escolher discursos já lidos.
 1. Passos 1 a 5 acima. Se o passo 1 não fizer nenhum lote, rode de novo com `--parlamentares todos`; se ainda assim
