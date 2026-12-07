@@ -43,7 +43,7 @@ um bloco só começa 4h30 ou mais depois do início do anterior, para caber um p
 
 0. Restaure o que já foi lido: copie `PRIVADA/rotulos/*.json` para `dados/tom/` e `PRIVADA/trabalho/*` para
    `dados/tom/trabalho/`. Sem isso, a fila volta a escolher discursos já lidos.
-1. Passos 1 a 5 acima. Se o passo 1 não fizer nenhum lote, rode de novo com `--parlamentares todos`; se ainda assim
+1. Passos 1 a 5 acima, com `--limite` no passo 1 quando a tarefa der o tamanho do bloco. Se o passo 1 não fizer nenhum lote, rode de novo com `--parlamentares todos`; se ainda assim
    não houver lote, tudo foi lido: pare e avise.
 2. Agentes: lance até 6 por vez, todos na mesma mensagem e em primeiro plano, e espere o grupo terminar antes do
    seguinte. Confira cada arquivo com `conferir` antes de seguir.
