@@ -1,0 +1,19 @@
+{
+ "chave": "PL-300-2025",
+ "rotulo": "PL 300/2025",
+ "dica": "Permite emitir, a pedido do interessado, uma única certidão unificada dos feitos civis ou criminais dos tribunais da União e dos Estados, com validade em todo o território nacional, em meio eletrônico ou impresso.",
+ "ficha": "A certidão unificada reúne o teor das certidões dos feitos distribuídos de natureza civil ou criminal dos diversos órgãos e tribunais do Judiciário da União ou dos Estados. Deve indicar se é civil ou criminal e se é negativa ou positiva, e informar os feitos em todo o País, o órgão ou tribunal onde tramitam, a data de emissão e a validade. A lei entra em vigor após dois anos da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2483085",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2851658"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2851658",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

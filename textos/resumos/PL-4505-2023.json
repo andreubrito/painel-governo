@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4505-2023",
+ "rotulo": "PL 4505/2023",
+ "dica": "Confere à cidade de Salvador, na Bahia, o título de Capital Nacional do Acarajé.",
+ "ficha": "Concede a Salvador, no Estado da Bahia, o título de Capital Nacional do Acarajé. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2388126",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2329014"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2329014",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

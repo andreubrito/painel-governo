@@ -1,0 +1,19 @@
+{
+ "chave": "PL-496-2026",
+ "rotulo": "PL 496/2026",
+ "dica": "Institui o Programa Nacional de Tutoria Intensiva e Recomposição de Aprendizagens na educação básica: sistemas de ensino participantes fazem diagnósticos periódicos e planos de recomposição, e a tutoria é individual ou em pequenos grupos.",
+ "ficha": "A tutoria tem até 5 estudantes por tutor, frequência mínima de 2 a 3 sessões semanais e duração mínima de 12 semanas, renovável conforme diagnóstico. Têm prioridade estudantes em alfabetização que não atingiram o nível esperado, com defasagem idade-ano ou em escolas de territórios de maior vulnerabilidade social. A União presta apoio técnico e financeiro a quem aderir, e o Ministério da Educação publica relatório anual de monitoramento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2602622",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3082062"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3082062",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

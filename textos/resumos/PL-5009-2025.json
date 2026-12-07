@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5009-2025",
+ "rotulo": "PL 5009/2025",
+ "dica": "Estabelece que os estoques de grãos que integram o ciclo produtivo não se sujeitam aos efeitos da recuperação judicial.",
+ "ficha": "Acrescenta o parágrafo 10 ao artigo 49 da Lei de Falências. Os estoques de grãos que integram o ciclo produtivo ficam fora dos efeitos da recuperação judicial e são qualificados como insumo para a manutenção da atividade produtiva, o cumprimento de contratos de comercialização, a viabilidade da safra subsequente e a continuidade da atividade empresarial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2568030",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3014806"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3014806",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

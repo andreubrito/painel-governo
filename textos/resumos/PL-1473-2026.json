@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1473-2026",
+ "rotulo": "PL 1473/2026",
+ "dica": "Acrescenta artigo à Lei de Diretrizes e Bases da Educação Nacional para exigir, nas turmas da educação infantil de crianças de até 3 anos, presença mínima de 3 professores no atendimento direto e proíbe turmas com mais de 15 crianças por sala.",
+ "ficha": "Acrescenta o art. 31-A à Lei de Diretrizes e Bases da Educação Nacional: a organização das turmas da educação infantil deve assegurar quantitativo adequado de profissionais no atendimento direto às crianças. Nas turmas de até 3 anos, incluídos berçário e maternal, a presença mínima é de 3 professores e o limite é de 15 crianças por sala. A composição das turmas deve observar, de forma cumulativa, critérios como a rotina das crianças, a estrutura da unidade e a presença de crianças da educação especial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2612683",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106601"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106601",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

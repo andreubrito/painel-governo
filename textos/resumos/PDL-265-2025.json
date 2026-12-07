@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-265-2025",
+ "rotulo": "PDL 265/2025",
+ "dica": "Aprova a renovação da permissão da Frequência Brasil de Comunicações Ltda., antes em nome da Frequência Brasileira de Comunicações Ltda., para rádio em frequência modulada em Contenda (PR).",
+ "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 5.419, de 27 de abril de 2022. A portaria renova, a partir de 28 de dezembro de 2019, a permissão para executar radiodifusão sonora em frequência modulada no município de Contenda, Paraná, por dez anos e sem direito de exclusividade. A permissão foi outorgada à Frequência Brasileira de Comunicações Ltda. e depois transferida para a Frequência Brasil de Comunicações Ltda.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2518484",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171319",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2921735"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2921735",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4775-2023",
+ "rotulo": "PL 4775/2023",
+ "dica": "Muda a forma de entrega do vale-cultura: passa a ser oferecido preferencialmente em cartão magnético com chip, que deve permitir compras online. O vale impresso só vale se o cartão for comprovadamente inviável.",
+ "ficha": "Muda o artigo 6º da lei do vale-cultura. As empresas beneficiárias fornecem o vale aos usuários preferencialmente em cartão magnético com chip, com o valor em moeda corrente, na forma do regulamento. O vale impresso só é admitido quando for comprovadamente inviável adotar o cartão. O cartão deve permitir o uso em compras online.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2392227",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2338099"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2338099",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

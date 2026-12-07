@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2179-2025",
+ "rotulo": "PL 2179/2025",
+ "dica": "Inclui a Exposoja, evento realizado todo ano no Distrito de Nova Santa Rosa, em Uruçuí (PI), no Calendário Nacional de Eventos do Ministério do Turismo.",
+ "ficha": "Inclui no Calendário Nacional de Eventos do Ministério do Turismo a Exposoja, promovida pela Associação de Produtores Rurais Nova Santa Rosa e realizada anualmente no Distrito Nova Santa Rosa, município de Uruçuí, Piauí. Prevê que o evento ocorra, preferencialmente, na semana que antecede o Dia das Mães.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2506570",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2901630"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2901630",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

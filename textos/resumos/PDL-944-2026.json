@@ -1,0 +1,19 @@
+{
+ "chave": "PDL-944-2026",
+ "rotulo": "PDL 944/2026",
+ "dica": "Aprova a permissão concedida à Rádio Araguaia Ltda. para explorar rádio de frequência modulada em Goiânia (GO), por dez anos e sem exclusividade.",
+ "ficha": "Aprova a portaria do Ministério das Comunicações nº 15.991, de 15 de janeiro de 2025, que outorga permissão à Rádio Araguaia Ltda. para explorar radiodifusão sonora em frequência modulada em Goiânia, em Goiás, por dez anos, sem direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2644152",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3173719"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3173719",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

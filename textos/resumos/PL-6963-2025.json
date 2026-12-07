@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6963-2025",
+ "rotulo": "PL 6963/2025",
+ "dica": "Estabelece regras de responsabilidade civil para pessoas físicas ou jurídicas que, por ação ou omissão, causem dano a criança ou adolescente, com reparação integral do dano.",
+ "ficha": "A responsabilidade é objetiva, sem necessidade de provar culpa, quando o dano vem da violação de dever de vigilância, guarda, educação, custódia, assistência ou proteção. Plataformas digitais, escolas, clubes e entidades religiosas, esportivas, culturais ou recreativas respondem por omissão ou falha de prevenção. Entes públicos respondem objetivamente por omissão no dever de proteção, com direito de regresso contra o agente. A reparação inclui reabilitação física, psicológica, social e educacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599567",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072486"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072486",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

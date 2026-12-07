@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3513-2023",
+ "rotulo": "PL 3513/2023",
+ "dica": "Regulamenta a distribuição e revenda de GLP e autoriza a recarga total ou parcial de botijões em pontos de reabastecimento varejistas autorizados pela ANP, independentemente da marca.",
+ "ficha": "A distribuição de GLP é considerada de utilidade pública e só pode ser exercida por pessoa jurídica brasileira autorizada pela ANP. O distribuidor pode envasilhar recipientes de sua marca ou de terceiros. Podem ser recarregados recipientes de até 20 kg que atendam aos requisitos de segurança, e o revendedor pode recusar vasilhames incompatíveis. A ANP regulamenta a lei em 60 dias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2373720",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2299533"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2299533",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

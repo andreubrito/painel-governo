@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4398-2025",
+ "rotulo": "PL 4398/2025",
+ "dica": "Dispensa de obrigações acessórias tributárias as pessoas físicas nanoempreendedoras sem incidência de IBS e CBS, identificadas só pelo CPF, e lhes dá acesso prioritário a capacitação, microcrédito, compras governamentais e assistência técnica.",
+ "ficha": "As pessoas na regra de não incidência de IBS e CBS do art. 26 da Lei Complementar nº 214 são identificadas exclusivamente pelo CPF, sem exigência de documentos fiscais nem de relatórios de operações. Têm acesso prioritário a capacitação, educação financeira, inclusão digital, linhas de microcrédito simplificadas, compras governamentais de pequenos provedores e assistência técnica. O projeto também muda leis sobre educação digital, pessoa idosa e microcrédito para incluí-las.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2556648",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992115"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992115",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-484-2026",
+ "rotulo": "PL 484/2026",
+ "dica": "Regula a relação entre marketplaces e vendedores parceiros: exige transparência nas taxas, aviso de 90 dias para mudanças que aumentem custos e proíbe taxa fixa por item acima de 10% do valor do produto.",
+ "ficha": "Os marketplaces devem informar os critérios das taxas, comissões e tarifas. Mudança unilateral que aumente custos exige comunicação individual com 90 dias de antecedência e motivos; nesse prazo o vendedor pode sair sem multa. Também é vedado condicionar a permanência a serviços acessórios, isenção seguida de aumento arbitrário e benefícios condicionados a aumento de taxas. MEI e microempresas podem ter taxas reduzidas, e infratores sujeitam-se às sanções da Lei nº 12.529.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2602554",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081816"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081816",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

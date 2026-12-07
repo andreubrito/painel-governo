@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6593-2025",
+ "rotulo": "PL 6593/2025",
+ "dica": "Obriga os órgãos gestores da assistência social da União, dos estados, do Distrito Federal e dos municípios a manter portais de transparência com orçamento e execução financeira, programas e benefícios, equipamentos públicos, entidades conveniadas e canais de atendimento.",
+ "ficha": "Institui o Sistema Nacional de Transparência da Assistência Social. Qualquer cidadão pode pedir informações, e a resposta segue a Lei nº 12.527/2011, em até 20 dias, prorrogáveis por mais 10. Cria o SINIAS, plataforma digital que reúne dados dos entes federativos, com integração ao CadÚnico. É vedado divulgar informações que identifiquem os usuários dos serviços.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2598635",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070871"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070871",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

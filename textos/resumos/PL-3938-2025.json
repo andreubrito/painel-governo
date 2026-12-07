@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3938-2025",
+ "rotulo": "PL 3938/2025",
+ "dica": "Obriga beneficiários de programas sociais do Governo Federal, e crianças e adolescentes em idade escolar como requisito de matrícula e rematrícula, a fazer consultas odontológicas preventivas, e cria a Caderneta Odontológica para registrar as consultas.",
+ "ficha": "A frequência mínima é de uma consulta a cada 12 (doze) meses, na rede pública pelo SUS, em entidades parceiras conveniadas ou na rede privada, com comprovante assinado por profissional habilitado. A Caderneta é emitida gratuitamente pelo SUS. Quem descumprir tem o benefício suspenso temporariamente, após notificação e prazo para regularização; o estudante precisa comprovar a consulta antes da matrícula ou rematrícula.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2543090",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971546"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971546",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

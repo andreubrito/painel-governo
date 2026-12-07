@@ -1,0 +1,20 @@
+{
+ "chave": "PL-824-2024",
+ "rotulo": "PL 824/2024",
+ "dica": "Dá prioridade de tramitação, no Superior Tribunal de Justiça, à homologação de sentença estrangeira que trate de violência contra a mulher, estupro, crime contra a pessoa idosa ou agressão a criança, adolescente ou vulnerável.",
+ "ficha": "Acrescenta o § 7º ao art. 960 do Código de Processo Civil (Lei nº 13.105, de 16 de março de 2015). Sentenças estrangeiras ainda não homologadas, em processo de homologação no Superior Tribunal de Justiça, passam a ter prioridade de tramitação quando a condenação tratar de violência contra a mulher, estupro, crime contra a pessoa idosa ou agressão a criança, adolescente ou vulnerável.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2421658",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171339",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2396526"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2396526",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1000-2025",
+ "rotulo": "PL 1000/2025",
+ "dica": "Institui a Lei de Incentivo à Economia Azul na Baía de Guanabara: cria Zonas de Desenvolvimento Azul, programa de fomento à biotecnologia marinha, incentivos fiscais à reciclagem e um sistema de monitoramento da qualidade da água.",
+ "ficha": "As zonas são delimitadas pelo Ministério do Meio Ambiente e Mudança do Clima com o governo estadual e os municípios. Os incentivos incluem isenção de IPI para equipamentos de limpeza e filtragem e redução de até 50% do Imposto de Renda sobre Lucro Real para empresas que destinem pelo menos 30% do faturamento a despoluição e reciclagem. Quem descumprir as normas nas zonas está sujeito a multas de até R$ 50 milhões, cassação de incentivos e interdição.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2487065",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2867135"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2867135",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3872-2023",
+ "rotulo": "PL 3872/2023",
+ "dica": "Muda leis do setor elétrico: as bandeiras tarifárias deixam de valer para consumidores de Estados da Região Norte em que a geração hidráulica anual supera a carga, e as cotas da CDE passam a ser proporcionais às de 2012.",
+ "ficha": "Acrescenta à Lei nº 13.203 a regra de que as bandeiras tarifárias não se aplicam às unidades consumidoras situadas nos Estados da Região Norte em que a geração anual de energia elétrica a partir da fonte hidráulica seja superior à respectiva carga. Restabelece o § 3º do art. 13 da Lei nº 10.438 e revoga os §§ 3º-A, 3º-B e 3º-C do mesmo artigo, de modo que as cotas anuais da Conta de Desenvolvimento Energético (CDE) pagas por quem comercializa energia com consumidor final sejam proporcionais às de 2012.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2377528",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309524"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309524",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

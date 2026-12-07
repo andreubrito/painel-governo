@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2383-2026",
+ "rotulo": "PL 2383/2026",
+ "dica": "Acrescenta à Lei Brasileira de Inclusão artigos que asseguram regime escolar especial, com atividades pedagógicas domiciliares, a estudantes com deficiência e outras condições, em situações excepcionais que comprometam acessibilidade, segurança, salubridade ou permanência na escola.",
+ "ficha": "Cria os arts. 28-A e 28-B na Lei nº 13.146/2015. Escolas públicas e privadas devem manter o vínculo escolar, abonar as faltas do período em que o estudante comprovadamente não puder frequentar e não reter por frequência. O pedido é feito pelos pais ou responsáveis, ou pelo estudante maior de idade, com relatório médico ou equivalente. A escola decide em até 5 dias úteis e, se deferir, elabora plano individual em até 15 dias úteis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2624579",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129024"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129024",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

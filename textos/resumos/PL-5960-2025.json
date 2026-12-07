@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5960-2025",
+ "rotulo": "PL 5960/2025",
+ "dica": "Institui o Marco de Fomento à Economia Digital, que trata do uso de conteúdos por plataformas digitais e sistemas de inteligência artificial em respostas automatizadas, de bases públicas de dados anonimizados, de financiamento e de certificação de sistemas de IA.",
+ "ficha": "Também prevê mecanismos de fomento ao ecossistema digital brasileiro, entidades de autorregulação e padronização em IA e autorização para criar o instituto de segurança e oportunidades em IA. Vale para plataformas e sistemas de IA que, por exemplo, dão respostas automatizadas a usuários finais ou usam algoritmos para publicidade ou recomendação. Ficam fora os sistemas de IA usados só em funções industriais, mecânicas, energéticas ou de automação de processos produtivos que não coletem dados de usuários finais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2587636",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3051792"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3051792",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

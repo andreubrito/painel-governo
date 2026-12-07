@@ -1,0 +1,19 @@
+{
+ "chave": "PL-570-2025",
+ "rotulo": "PL 570/2025",
+ "dica": "Exige que organizações da sociedade civil que prestem serviços ao SUS apresentem todo mês a lista dos médicos responsáveis e prevê a retenção do pagamento até comprovarem a quitação dos salários e honorários do mês anterior.",
+ "ficha": "Muda o Marco Regulatório das Organizações da Sociedade Civil. Em atividades contratadas no âmbito do SUS, a organização deve apresentar mensalmente, a partir do 2º mês, lista detalhada dos médicos responsáveis, com inscrição nos conselhos de classe, horas trabalhadas e comprovante de quitação das remunerações. A Administração Pública retém o pagamento mensal até a comprovação da quitação dos salários e honorários do mês anterior; sem ela, paga diretamente aos médicos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2484634",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2857731"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2857731",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

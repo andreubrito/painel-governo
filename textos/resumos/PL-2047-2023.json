@@ -1,0 +1,20 @@
+{
+ "chave": "PL-2047-2023",
+ "rotulo": "PL 2047/2023",
+ "dica": "Acrescenta parágrafo ao art. 106 da Lei nº 8.213: qualificar a mulher como “do lar”, “dona de casa” ou “doméstica” em documentos não impede o reconhecimento de sua qualidade de segurada especial.",
+ "ficha": "Acrescenta parágrafo único ao art. 106 da Lei nº 8.213, de 24 de julho de 1991. Qualificações como “do lar”, “dona de casa” ou “doméstica” nos documentos não impedem o reconhecimento da qualidade de segurada especial da mulher. Devem ser admitidos, de forma complementar à autodeclaração e ao cadastro do art. 38-B, documentos em que conste expressamente a qualificação da segurada e de seu cônjuge ou companheiro, ou de seu ascendente de quem seja dependente, como trabalhador rural, rurícola, lavrador ou agricultor.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2357620",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172229",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2261141"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2261141",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1972-2025",
+ "rotulo": "PL 1972/2025",
+ "dica": "Cria a Rede Nacional de Apoio a Filhos de Mulheres Vítimas de Feminicídio, chamada Programa \"Amparo à Vida\", para dar proteção, atendimento psicossocial, inclusão social e prioridade educacional a crianças e adolescentes órfãos em decorrência de feminicídio.",
+ "ficha": "O programa prevê atendimento psicológico e psiquiátrico gratuito, inclusão prioritária em programas sociais federais de transferência de renda, alimentação, saúde e habitação, matrícula imediata em escola pública próxima à residência do responsável legal, assistência jurídica gratuita para guarda, tutela, curatela ou adoção, e encaminhamento a acolhimento institucional ou familiar. Pode ser executado em cooperação com Estados, Distrito Federal e Municípios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2502883",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2895756"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2895756",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

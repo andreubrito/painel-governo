@@ -1,0 +1,19 @@
+{
+ "chave": "PL-71-2026",
+ "rotulo": "PL 71/2026",
+ "dica": "Veda às instituições financeiras usar a menção ao Fundo Garantidor de Créditos como principal elemento para captar recursos ou para sugerir que a cobertura elimina riscos, e fixa o que a informação sobre a cobertura deve indicar.",
+ "ficha": "Veda às instituições financeiras e demais autorizadas a funcionar pelo Banco Central do Brasil empregar a menção ao Fundo Garantidor de Créditos para caracterizar a garantia como principal elemento de indução à captação de recursos, sugerir que ela elimina ou mitiga riscos, associá-la a promessas de rentabilidade ou dar-lhe destaque desproporcional. Ao informar a cobertura, deve indicar limites, condições e hipóteses legais e esclarecer que a garantia não assegura retorno financeiro. O descumprimento é infração administrativa sujeita às sanções da Lei nº 13.506.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600135",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3076018"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3076018",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
