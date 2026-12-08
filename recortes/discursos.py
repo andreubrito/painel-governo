@@ -33,6 +33,7 @@ def item(it, tom):
     o = {"k": it["k"], "d": it.get("d"), "h": it.get("h"), "t": tipo,
          "f": fase if fase and fase.lower() != tipo.lower() and it["k"].startswith("C") else None,
          "r": html.unescape(it.get("r") or ""), "a": None if it.get("r") else html.unescape(it.get("a") or ""),   # começo da fala só sem resumo
+         "i": html.unescape(it.get("i") or ""),   # indexação oficial (palavras-chave da Câmara, Indexacao do Senado): a busca por tema da ficha
          "u": it.get("u"), "v": it.get("v")}
     if r:
         o.update(tom=r["rotulo"], tr=r.get("trecho"), al=r.get("alvo"), nl=r.get("leituras"))

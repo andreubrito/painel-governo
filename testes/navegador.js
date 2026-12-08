@@ -637,6 +637,43 @@ const ROTAS_PADRAO = [
               confere(e.url && e.linhas > 0 && e.todas, `${L} discursos na ficha: o botão "${alvo.id}" mostra só esses discursos e fica na URL`, e);
             }
           }
+          // busca por tema: uma palavra da indexação oficial de um discurso filtra a lista, marca a palavra em cada
+          // linha, fica na URL e soma com o tom; palavra que não existe dá a frase de nada encontrado; Limpar volta tudo
+          await pg.goto(base + '/parlamentar?id=' + id, { waitUntil: 'networkidle', timeout: 60000 });
+          await pg.waitForTimeout(400);
+          const palavra = await pg.evaluate(async id => {
+            const D = await fetch(`/recortes/discursos/${id}.json`).then(r => r.json());
+            const com = D.itens.find(d => d.i && d.i.split(',').some(w => w.trim().length >= 6)) || D.itens.find(d => d.r);
+            if (!com) return null;
+            const w = (com.i ? com.i.split(',') : com.r.split(' ')).map(x => x.trim()).find(x => x.length >= 6 && !x.includes(' ') && !/[()]/.test(x));
+            return w || null;
+          }, id);
+          if (!palavra) confere(true, `${L} discursos na ficha: sem resumo nem indexação para testar a busca por tema`, { id });
+          else {
+            const campo = pg.locator('#discursos input[name="tema"]');
+            const vis = await campo.boundingBox();
+            await campo.fill(palavra); await pg.waitForTimeout(500);
+            const t = await pg.evaluate(() => {
+              const sec = document.getElementById('discursos');
+              const ehLista = !!sec.querySelector('#tDisc .blocos');
+              const linhas = ehLista ? [...sec.querySelectorAll('#tDisc .blk')] : [...sec.querySelectorAll('#tDisc tbody tr')];
+              const cont = (sec.querySelector('#tDisc .contagem') || {}).textContent || '';
+              const bts = [...sec.querySelectorAll('.seg--tom [data-tom]')].map(b => ({ id: b.dataset.tom, n: +b.textContent.split('·').pop().replace(/\D/g, '') }));
+              return { url: new URL(location.href).searchParams.get('tema'), linhas: linhas.length, marcadas: linhas.filter(l => l.querySelector('mark')).length,
+                n: +cont.split(' ')[0].replace(/\D/g, ''), frase: (sec.querySelector('.tema-res') || {}).textContent || '', bts,
+                largura: document.documentElement.scrollWidth <= innerWidth };
+            });
+            const total = (t.bts.find(b => b.id === '') || {}).n, soma = t.bts.filter(b => b.id).reduce((x, b) => x + b.n, 0);
+            confere(vis && vis.width >= 140 && vis.height >= (w <= 860 ? 44 : 30) && t.url === palavra && t.linhas > 0 && t.marcadas === t.linhas && t.n > 0 && t.n <= a.n
+              && t.frase.startsWith(t.n.toLocaleString('pt-BR')) && (!t.bts.length || (total === t.n && soma === t.n)) && t.largura,
+              `${L} discursos na ficha: o tema "${palavra}" filtra ${t.n} de ${a.n}, marca a palavra em cada linha, fica na URL e os botões do tom somam o filtrado`, t);
+            await campo.fill('xqzwkyvb'); await pg.waitForTimeout(500);
+            const z = await pg.evaluate(() => ({ frase: (document.querySelector('#discursos .tema-res') || {}).textContent || '', vazio: !!document.querySelector('#tDisc .vazio') }));
+            confere(z.frase.startsWith('Nenhum') && z.vazio, `${L} discursos na ficha: tema sem resultado diz que nenhum discurso trata dele`, z);
+            await pg.click('#temaLimpa'); await pg.waitForTimeout(400);
+            const l = await pg.evaluate(() => ({ url: new URL(location.href).searchParams.get('tema'), cont: (document.querySelector('#tDisc .contagem') || {}).textContent || '', res: document.querySelector('#discursos .tema-res').hidden }));
+            confere(!l.url && l.res && l.cont.startsWith(a.n.toLocaleString('pt-BR')), `${L} discursos na ficha: Limpar tira o tema e volta aos ${a.n} discursos`, l);
+          }
         }
       } catch (e) { confere(false, `${L} discursos na ficha`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();

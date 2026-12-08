@@ -1,7 +1,7 @@
 /* Ficha de parlamentar: números do alto com a régua da Casa, posição entre os colegas, voto com o governo por
    trimestre, discursos com o tom em relação ao governo, votos em Plenário (com os filtros contra o Governo e contra
    o partido), comissões, lideranças, proposições de autoria com o desfecho, relatorias e histórico partidário.
-   Filtros na URL: tom=, votos=, aut=. */
+   Filtros na URL: tom=, tema= (busca por tema nos discursos), votos=, aut=. */
 (function () {
   'use strict';
   const { esc, json, num, pct, data, lPart, lProp, lVot, tagCasa, VOTOS, fonte } = P;
@@ -232,51 +232,115 @@
     });
   }
 
+  // ---------- busca por tema nos discursos ----------
+  // Procura no resumo oficial, na indexação oficial (palavras-chave da Câmara, indexação do Senado), no começo da fala
+  // (Câmara sem resumo) e no trecho do tom. Sem acento e sem caixa; todas as palavras precisam aparecer, em qualquer
+  // ordem; palavra começa a casar do início ("saud" acha "saúde", "tribut" acha "tributária"). Texto integral fora.
+  const VAZIAS = new Set('a o as os e de da do das dos em no na nos nas um uma uns umas ao aos à às por para pra com sem sobre que se ou'.split(' '));
+  const termosDe = q => [...new Set(P.semAcento(q).replace(/[^\p{L}\p{N} ]+/gu, ' ').split(' ').filter(t => t && !VAZIAS.has(t)))];
+  const textoBusca = d => d._b || (d._b = ' ' + P.semAcento([d.r, d.i, d.a, d.tr, d.t].filter(Boolean).join(' · ')).replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ');
+  const temTema = (d, termos) => termos.every(t => textoBusca(d).includes(' ' + t));
+  // marca no texto original as palavras que começam por algum termo (sem acento e sem caixa)
+  function marcar(texto, termos) {
+    const s = String(texto || '');
+    if (!termos.length) return esc(s);
+    const norm = Array.from(s, ch => P.semAcento(ch) || ' ');
+    if (norm.some(c => c.length !== 1)) return esc(s);   // letra que muda de tamanho sem acento: sem marca
+    const n = norm.join(''), marcas = new Array(s.length).fill(false);
+    for (const t of termos) {
+      let i = n.indexOf(t);
+      while (i >= 0) {
+        if (i === 0 || !/[\p{L}\p{N}]/u.test(n[i - 1])) {   // do começo da palavra até o fim dela
+          let k = i;
+          while (k < n.length && (k < i + t.length || /[\p{L}\p{N}]/u.test(n[k]))) marcas[k++] = true;
+        }
+        i = n.indexOf(t, i + 1);
+      }
+    }
+    let out = '', dentro = false;
+    Array.from(s).forEach((ch, k) => {
+      if (marcas[k] !== dentro) { out += dentro ? '</mark>' : '<mark>'; dentro = marcas[k]; }
+      out += esc(ch);
+    });
+    return out + (dentro ? '</mark>' : '');
+  }
+
   function listaDiscursos(p, D) {
     const caixa = document.getElementById('tDisc');
-    const conta = {};
-    for (const d of D.itens) conta[tomDe(d)] = (conta[tomDe(d)] || 0) + 1;
     const lidos = D.itens.some(d => d.tom);
-    const presentes = lidos ? TONS.filter(t => conta[t.id]) : [];
-    let ft = presentes.some(t => t.id === P.param('tom')) ? P.param('tom') : '';
-    const wrap = document.createElement('div');
+    const comIndex = D.itens.some(d => d.i);
+    let ft = P.param('tom') || '', tema = P.param('tema') || '', termos = termosDe(tema);
     caixa.innerHTML = '';
-    if (presentes.length > 1) {
-      wrap.className = 'seg seg--tom';
-      wrap.setAttribute('role', 'group');
-      wrap.setAttribute('aria-label', 'Quais discursos mostrar');
-      caixa.before(wrap);
-    }
+    // caixa do tema, acima dos botões do tom
+    const form = document.createElement('form');
+    form.className = 'filtros filtros--tema';
+    form.setAttribute('role', 'search');
+    form.innerHTML = `<label class="campo" style="flex:1 1 260px"><span>Tema</span><input class="inp" name="tema" type="search" autocomplete="off" placeholder="Ex.: segurança pública, reforma tributária, Amazônia" aria-describedby="temaAj"></label>
+      <button class="lnk" type="button" id="temaLimpa">Limpar</button>
+      <p class="filtros__aj" id="temaAj">Procura no resumo${comIndex ? ' e na indexação por assunto' : ''} que ${p.casa === 'camara' ? 'a Câmara' : 'o Senado'} publica de cada discurso${lidos ? ' e no trecho citado no tom' : ''}, não no texto integral. Todas as palavras precisam aparecer.</p>`;
+    caixa.before(form);
+    const campo = form.elements.tema;
+    campo.value = tema;
+    const resumoTema = document.createElement('p');
+    resumoTema.className = 'bloco__sub tema-res';
+    resumoTema.setAttribute('aria-live', 'polite');
+    form.after(resumoTema);
+    const wrap = document.createElement('div');
+    wrap.className = 'seg seg--tom';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Quais discursos mostrar');
+    resumoTema.after(wrap);
+
+    const doTema = () => (termos.length ? D.itens.filter(d => temTema(d, termos)) : D.itens);
+    const contar = ls => { const c = {}; for (const d of ls) c[tomDe(d)] = (c[tomDe(d)] || 0) + 1; return c; };
+    const presentesTodos = lidos ? TONS.filter(t => D.itens.some(d => tomDe(d) === t.id)) : [];
+    if (!presentesTodos.some(t => t.id === ft)) ft = '';
+    const linhas = () => doTema().filter(d => !ft || tomDe(d) === ft);
     const pinta = () => {
-      if (presentes.length < 2) return;
-      wrap.innerHTML = [{ id: '', rot: 'Todos' }].concat(presentes).map(t => `<button type="button" data-tom="${t.id}" aria-pressed="${ft === t.id}">${esc(t.rot)} · ${num(t.id ? conta[t.id] : D.itens.length)}</button>`).join('');
+      const base = doTema(), conta = contar(base);
+      if (presentesTodos.length < 2) { wrap.hidden = true; } else {
+        wrap.hidden = false;
+        wrap.innerHTML = [{ id: '', rot: 'Todos' }].concat(presentesTodos).map(t => {
+          const n = t.id ? (conta[t.id] || 0) : base.length;
+          return `<button type="button" data-tom="${t.id}" aria-pressed="${ft === t.id}"${n || ft === t.id ? '' : ' disabled'}>${esc(t.rot)} · ${num(n)}</button>`;
+        }).join('');
+      }
+      if (!termos.length) { resumoTema.hidden = true; resumoTema.textContent = ''; return; }
+      resumoTema.hidden = false;
+      const q = `“${esc(tema.trim())}”`;
+      if (!base.length) { resumoTema.innerHTML = `Nenhum dos ${nq(D.itens.length, 'discurso', 'discursos')} trata de ${q} no resumo${comIndex ? ' ou na indexação' : ''} oficial. Tente outra palavra ou o começo dela.`; return; }
+      const av = (conta.apoia || 0) + (conta.critica || 0) + (conta.misto || 0);
+      resumoTema.innerHTML = `<b>${num(base.length)}</b> de ${nq(D.itens.length, 'discurso', 'discursos')} ${base.length === 1 ? 'trata' : 'tratam'} de ${q}`
+        + (lidos && av ? `: ${num(conta.apoia || 0)} ${conta.apoia === 1 ? 'apoia' : 'apoiam'} o governo, ${num(conta.critica || 0)} ${conta.critica === 1 ? 'critica' : 'criticam'} e ${nq(conta.misto || 0, 'é misto', 'são mistos')}` : '')
+        + (lidos && conta.nao_lido ? `${av ? ';' : ','} ${nq(conta.nao_lido, 'ainda não foi lido', 'ainda não foram lidos')}` : '') + '.';
     };
     pinta();
-    const linhas = () => (ft ? D.itens.filter(d => tomDe(d) === ft) : D.itens);
     const colunas = [
       { id: 'd', rot: 'Data', cls: 'nw', v: d => d.d + (d.h ? ' ' + d.h : ''), html: d => data(d.d), ordem: 'desc' },
       { id: 't', rot: 'Discurso', cls: 'larga', bloco: 'tit', v: d => [d.t, d.f].filter(Boolean).join(' · '),
-        html: d => `<b>${esc(d.t || 'Discurso')}</b>${d.f ? ` · ${esc(d.f)}` : ''}<br><small>${d.r ? esc(d.r) : d.a ? `Começo da fala: “${esc(d.a)}”` : 'Sem resumo oficial.'}</small>` },
+        html: d => `<b>${esc(d.t || 'Discurso')}</b>${d.f ? ` · ${esc(d.f)}` : ''}<br><small>${d.r ? marcar(d.r, termos) : d.a ? `Começo da fala: “${marcar(d.a, termos)}”` : 'Sem resumo oficial.'}</small>`
+          + (termos.length && d.i ? `<br><small class="disc-idx"><span>Indexação:</span> ${marcar(d.i, termos)}</small>` : '') },
       { id: 'r', rot: 'Resumo oficial', semOrdem: true, v: d => d.r || null, html: () => '', semTabela: true },
+      { id: 'i', rot: 'Indexação oficial', semOrdem: true, v: d => d.i || null, html: () => '', semTabela: true },
     ];
     if (lidos) {
       colunas.push({ id: 'tom', rot: 'Tom em relação ao governo', cls: 'larga', bloco: 'txt', v: d => rotTom(tomDe(d)),
-        html: d => `<span class="tom"><i class="tom__q tom--${tomDe(d)}" aria-hidden="true"></i>${esc(rotTom(tomDe(d)))}</span>${d.tr ? `<br><small>“${esc(d.tr)}”</small>` : ''}` });
+        html: d => `<span class="tom"><i class="tom__q tom--${tomDe(d)}" aria-hidden="true"></i>${esc(rotTom(tomDe(d)))}</span>${d.tr ? `<br><small>“${marcar(d.tr, termos)}”</small>` : ''}` });
       colunas.push({ id: 'tr', rot: 'Trecho', semOrdem: true, v: d => d.tr || null, semTabela: true });
     }
     colunas.push({ id: 'u', rot: 'Texto oficial', semOrdem: true, v: d => d.u || null,
       html: d => [d.u ? `<a href="${esc(d.u)}" target="_blank" rel="noopener">${p.casa === 'camara' ? 'Diário da Câmara' : 'Texto'}</a>` : '', d.v ? `<a href="${esc(d.v)}" target="_blank" rel="noopener">Vídeo</a>` : ''].filter(Boolean).join(' · ') || '—' });
-    // colunas só do arquivo CSV (resumo e trecho por extenso): fora da tela, que já os mostra junto
+    // colunas só do arquivo CSV (resumo, indexação e trecho por extenso): fora da tela, que já os mostra junto
     const naTela = colunas.filter(c => !c.semTabela);
     const tab = P.tabela('#tDisc', {
       linhas: linhas(), nomeCsv: `discursos_${p.id}`, ordenar: 'd', dir: 'desc', limite: 12, passo: 30,
-      contagem: n => (ft ? `${nq(n, 'discurso', 'discursos')}: ${esc(rotTom(ft).toLowerCase())}` : nq(n, 'discurso', 'discursos')),
-      vazio: 'Nenhum discurso com este filtro.',
+      contagem: n => nq(n, 'discurso', 'discursos') + (termos.length ? ` sobre “${esc(tema.trim())}”` : '') + (ft ? `: ${esc(rotTom(ft).toLowerCase())}` : ''),
+      vazio: termos.length ? 'Nenhum discurso sobre este tema com o filtro de tom escolhido.' : 'Nenhum discurso com este filtro.',
       colunas: naTela, csvColunas: colunas,
     });
     wrap.onclick = ev => {
       const b = ev.target.closest('[data-tom]');
-      if (!b) return;
+      if (!b || b.disabled) return;
       ft = ft === b.dataset.tom ? '' : b.dataset.tom;
       P.params({ tom: ft });
       pinta();
@@ -284,6 +348,16 @@
       if (novo) novo.focus({ preventScroll: true });
       tab.redesenhar(linhas());
     };
+    let espera;
+    const aplicar = () => {
+      tema = campo.value; termos = termosDe(tema);
+      P.params({ tema: tema.trim() });
+      pinta();
+      tab.redesenhar(linhas());
+    };
+    campo.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(aplicar, 160); });
+    form.onsubmit = ev => { ev.preventDefault(); clearTimeout(espera); aplicar(); };
+    document.getElementById('temaLimpa').onclick = () => { campo.value = ''; clearTimeout(espera); aplicar(); campo.focus(); };
   }
 
   function nota(p, D) {
