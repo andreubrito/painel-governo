@@ -22,6 +22,15 @@ método. Este é o protocolo. Até a calibração passar, o Gemini não lê nenh
 1% ou menos dos que avaliam, e 95% ou mais dos discursos com leitura aprovada no teste. Para comparar: o Sonnet contra
 o Sonnet deu 95,4% no piloto de 05/12/2026 e 92,2% na segunda leitura do bloco de 07/12/2026.
 
+**Resultado (08/12/2026, Gemini 4 Neon High pelo Antigravity, 2 pedidos em paralelo): passou.** 586 dos 600 com
+leitura aprovada no teste (97,7%); concordância de 93,6% com o peso do bloco (99,0% nos que avaliam, 91,9% nos outros),
+kappa 0,934; 1 sinal trocado (0,3% dos que avaliam), 2 avaliações deixadas passar e 5 a mais. A diferença mais comum é
+o Gemini marcar `cita` onde o Sonnet marcou `nao_trata` (17 casos), o que não muda a porcentagem de apoio. Os 14
+reprovados tinham caracteres de controle do Windows (U+0097 no lugar do travessão) que o modelo não devolve; desde
+então o texto vai ao modelo já limpo (`c1`, de `conferir.py`). Tempo: 27 minutos. Uso: 1,26 milhão de tokens (cerca de
+2.100 por discurso), 16% deles nas repetições desses 14. A entrada do Gemini na leitura dos blocos depende da palavra
+do André, porque a cota é da assinatura dele.
+
 ## Divisão do trabalho, se passar
 
 - **Primeira leitura (A): Gemini,** em todos os discursos do bloco.
