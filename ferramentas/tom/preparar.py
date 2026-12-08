@@ -110,7 +110,8 @@ def fila(origem, quem, por_parl, limite, ja, prioridade=()):
 
 
 def _limpo(t):
-    return re.sub(r"\s+", " ", t or "").strip()
+    from ferramentas.tom.conferir import c1
+    return re.sub(r"\s+", " ", c1(t)).strip()
 
 
 def textos_camara(grupo):
