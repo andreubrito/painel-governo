@@ -234,31 +234,36 @@
 
   // ---------- busca por tema nos discursos ----------
   // Procura no resumo oficial, na indexação oficial (palavras-chave da Câmara, indexação do Senado), no começo da fala
-  // (Câmara sem resumo) e no trecho do tom. Sem acento e sem caixa; todas as palavras precisam aparecer, em qualquer
-  // ordem; palavra começa a casar do início ("saud" acha "saúde", "tribut" acha "tributária"). Texto integral fora.
-  const VAZIAS = new Set('a o as os e de da do das dos em no na nos nas um uma uns umas ao aos à às por para pra com sem sobre que se ou'.split(' '));
-  const termosDe = q => [...new Set(P.semAcento(q).replace(/[^\p{L}\p{N} ]+/gu, ' ').split(' ').filter(t => t && !VAZIAS.has(t)))];
-  const textoBusca = d => d._b || (d._b = ' ' + P.semAcento([d.r, d.i, d.a, d.tr, d.t].filter(Boolean).join(' · ')).replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ');
-  const temTema = (d, termos) => termos.every(t => textoBusca(d).includes(' ' + t));
-  // marca no texto original as palavras que começam por algum termo (sem acento e sem caixa)
+  // (Câmara sem resumo) e no trecho do tom. Sem acento e sem caixa. Palavras seguidas valem como expressão, na ordem
+  // ("segurança pública"); vírgula separa temas que precisam aparecer todos ("amazônia, desmatamento"). Cada palavra vale
+  // também como começo de palavra ("tribut" acha "tributária"). Texto integral fora: o site não o guarda.
+  const VAZIAS = new Set('a o as os e de da do das dos em no na nos nas um uma ao aos por para com sem sobre que se ou'.split(' '));
+  const L = '\\p{L}\\p{N}';
+  function termosDe(q) {
+    return [...new Set(String(q || '').split(/[,;]+/).map(t => P.semAcento(t).replace(/[^\p{L}\p{N} ]+/gu, ' ').trim().replace(/\s+/g, ' ')))]
+      .filter(t => t && !(VAZIAS.has(t)))
+      .map(t => new RegExp(`(?<![${L}])` + t.split(' ').map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(`[${L}]*[^${L}]+`) + `[${L}]*`, 'gu'));
+  }
+  const textoBusca = d => d._b || (d._b = P.semAcento([d.r, d.i, d.a, d.tr, d.t].filter(Boolean).join(' · ')));
+  const temTema = (d, termos) => termos.every(re => { re.lastIndex = 0; return re.test(textoBusca(d)); });
+  // marca no texto original os trechos que casam com algum termo (sem acento e sem caixa), até o fim da palavra
   function marcar(texto, termos) {
     const s = String(texto || '');
     if (!termos.length) return esc(s);
-    const norm = Array.from(s, ch => P.semAcento(ch) || ' ');
+    const chars = Array.from(s);
+    const norm = chars.map(ch => P.semAcento(ch) || ' ');
     if (norm.some(c => c.length !== 1)) return esc(s);   // letra que muda de tamanho sem acento: sem marca
-    const n = norm.join(''), marcas = new Array(s.length).fill(false);
-    for (const t of termos) {
-      let i = n.indexOf(t);
-      while (i >= 0) {
-        if (i === 0 || !/[\p{L}\p{N}]/u.test(n[i - 1])) {   // do começo da palavra até o fim dela
-          let k = i;
-          while (k < n.length && (k < i + t.length || /[\p{L}\p{N}]/u.test(n[k]))) marcas[k++] = true;
-        }
-        i = n.indexOf(t, i + 1);
+    const n = norm.join(''), marcas = new Array(chars.length).fill(false);
+    for (const re of termos) {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(n))) {
+        if (!m[0].length) { re.lastIndex++; continue; }
+        for (let k = m.index; k < m.index + m[0].length; k++) marcas[k] = true;
       }
     }
     let out = '', dentro = false;
-    Array.from(s).forEach((ch, k) => {
+    chars.forEach((ch, k) => {
       if (marcas[k] !== dentro) { out += dentro ? '</mark>' : '<mark>'; dentro = marcas[k]; }
       out += esc(ch);
     });
@@ -277,7 +282,7 @@
     form.setAttribute('role', 'search');
     form.innerHTML = `<label class="campo" style="flex:1 1 260px"><span>Tema</span><input class="inp" name="tema" type="search" autocomplete="off" placeholder="Ex.: segurança pública, reforma tributária, Amazônia" aria-describedby="temaAj"></label>
       <button class="lnk" type="button" id="temaLimpa">Limpar</button>
-      <p class="filtros__aj" id="temaAj">Procura no resumo${comIndex ? ' e na indexação por assunto' : ''} que ${p.casa === 'camara' ? 'a Câmara' : 'o Senado'} publica de cada discurso${lidos ? ' e no trecho citado no tom' : ''}, não no texto integral. Todas as palavras precisam aparecer.</p>`;
+      <p class="filtros__aj" id="temaAj">Procura no resumo${comIndex ? ' e na indexação por assunto' : ''} que ${p.casa === 'camara' ? 'a Câmara' : 'o Senado'} publica de cada discurso${lidos ? ' e no trecho citado no tom' : ''}, não no texto integral. Palavras seguidas valem como expressão; separe temas com vírgula para exigir todos.</p>`;
     caixa.before(form);
     const campo = form.elements.tema;
     campo.value = tema;
@@ -300,10 +305,9 @@
       const base = doTema(), conta = contar(base);
       if (presentesTodos.length < 2) { wrap.hidden = true; } else {
         wrap.hidden = false;
-        wrap.innerHTML = [{ id: '', rot: 'Todos' }].concat(presentesTodos).map(t => {
-          const n = t.id ? (conta[t.id] || 0) : base.length;
-          return `<button type="button" data-tom="${t.id}" aria-pressed="${ft === t.id}"${n || ft === t.id ? '' : ' disabled'}>${esc(t.rot)} · ${num(n)}</button>`;
-        }).join('');
+        // com tema, some o botão do tom que não tem discurso sobre ele (fica o escolhido, com zero)
+        wrap.innerHTML = [{ id: '', rot: 'Todos' }].concat(presentesTodos.filter(t => conta[t.id] || ft === t.id)).map(t =>
+          `<button type="button" data-tom="${t.id}" aria-pressed="${ft === t.id}">${esc(t.rot)} · ${num(t.id ? (conta[t.id] || 0) : base.length)}</button>`).join('');
       }
       if (!termos.length) { resumoTema.hidden = true; resumoTema.textContent = ''; return; }
       resumoTema.hidden = false;
@@ -340,7 +344,7 @@
     });
     wrap.onclick = ev => {
       const b = ev.target.closest('[data-tom]');
-      if (!b || b.disabled) return;
+      if (!b) return;
       ft = ft === b.dataset.tom ? '' : b.dataset.tom;
       P.params({ tom: ft });
       pinta();
