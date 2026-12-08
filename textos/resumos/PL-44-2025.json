@@ -1,0 +1,19 @@
+{
+ "chave": "PL-44-2025",
+ "rotulo": "PL 44/2025",
+ "dica": "Obriga o SUS a usar, além do IMC, critérios como percentual de gordura corporal, circunferência abdominal, exames laboratoriais e fatores genéticos, hormonais e comportamentais para diagnosticar a obesidade e dar acesso a políticas e serviços públicos de saúde.",
+ "ficha": "O diagnóstico de obesidade para acesso a políticas e serviços públicos de saúde deve considerar, além do IMC, critérios como percentual de gordura corporal, circunferência abdominal e relação cintura-quadril, perfil inflamatório e metabólico em exames e fatores genéticos, hormonais e comportamentais de cada pessoa. O SUS deve adotar protocolos com esses critérios e capacitar periodicamente os profissionais de saúde. O Poder Executivo, de todos os entes federativos, deve promover campanhas de esclarecimento sobre os critérios e os riscos da obesidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2482220",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849785"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849785",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

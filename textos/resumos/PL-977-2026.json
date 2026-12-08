@@ -1,0 +1,19 @@
+{
+ "chave": "PL-977-2026",
+ "rotulo": "PL 977/2026",
+ "dica": "Cria a Assistência de Transição de Cuidados no SUS, para dar continuidade à assistência ao paciente entre a alta do hospital de agudos e o retorno ao domicílio ou à unidade de longa permanência, em unidades de transição ou em domicílio monitorado.",
+ "ficha": "A assistência é prestada por equipes multidisciplinares em Unidades de Transição de Cuidados ou na Modalidade Domiciliar Monitorada, que intensifica o Programa \"Melhor em Casa\" nos primeiros 30 dias após a alta. O hospital de origem deve fornecer o sumário de transferência e a reconciliação medicamentosa. Cria o Fundo Especial de Transição em Saúde, com 10% da economia gerada pela redução de reinternações na rede própria e conveniada e dotação do Orçamento Geral da União. Altera a Lei nº 8.080, de 19 de setembro de 1990, para incluir a ação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2607228",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093399"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093399",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

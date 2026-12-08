@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3590-2023",
+ "rotulo": "PL 3590/2023",
+ "dica": "Passa a exigir relatório de estado veicular, com avaliação da documentação e de componentes e sistemas do veículo, antes do leilão de veículo automotor, mudando a Lei de Licitações e Contratos Administrativos e o Código de Trânsito Brasileiro.",
+ "ficha": "Na Lei nº 14.133, de 1º de abril de 2021, a descrição de veículo automotor apto a trafegar passa a incluir relatório de estado veicular, nos termos de regulamento. No Código de Trânsito Brasileiro, o órgão responsável pelo leilão de veículo conservado fica obrigado a divulgar o relatório, nos termos de regulamentação do Contran.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2374236",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2301689"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2301689",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

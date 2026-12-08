@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1250-2026",
+ "rotulo": "PL 1250/2026",
+ "dica": "Institui a Política Nacional de Desenvolvimento da Cadeia Produtiva dos Medicamentos Fitoterápicos e acrescenta parágrafos à Lei nº 8.080: os laboratórios farmacêuticos de natureza pública deverão incluir a fabricação de fitoterápicos em seus planos produtivos.",
+ "ficha": "Os fitoterápicos industrializados, registrados ou notificados na Anvisa, integrarão obrigatoriamente o elenco do Programa Farmácia Popular do Brasil ou de outro programa público federal que o substitua. O Ministério da Saúde centralizará a compra dos fitoterápicos estratégicos destinados ao SUS e os distribuirá aos estados, ao Distrito Federal e aos municípios. A seleção priorizará os medicamentos de interesse da atenção primária à saúde.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2610262",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100285"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100285",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

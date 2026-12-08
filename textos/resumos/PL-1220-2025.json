@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1220-2025",
+ "rotulo": "PL 1220/2025",
+ "dica": "Muda a Lei do FGTS para exigir que proposta legislativa que crie nova hipótese de movimentação da conta vinculada ou nova modalidade de aplicação dos recursos venha com análise de impacto regulatório ou de viabilidade econômico-financeira.",
+ "ficha": "Acrescenta o § 29 ao art. 20 da Lei nº 8.036, de 11 de maio de 1990: a análise, deliberada pelo Conselho Curador do FGTS, deve demonstrar a sustentabilidade e a manutenção do equilíbrio econômico-financeiro do Fundo. Acrescenta também o inciso XVIII ao art. 5º, que prevê que o Conselho Curador delibere sobre proposições legislativas de iniciativa do Poder Executivo que instituam nova hipótese de movimentação da conta vinculada ou nova modalidade de aplicação dos recursos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2489283",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2872336"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2872336",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
