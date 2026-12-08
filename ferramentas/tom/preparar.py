@@ -1,7 +1,7 @@
 """Escolhe os discursos da noite, baixa o texto oficial de cada um e monta os lotes da primeira leitura.
 
 Uso: python3 -m ferramentas.tom.preparar --noite AAAA-MM-DD [--limite 400] [--por-parlamentar 50]
-                                        [--parlamentares seguem_2027|todos] [--recortes URL ou pasta]
+                                        [--parlamentares seguem_2027|saem_2027|todos] [--recortes URL ou pasta]
                                         [--prioridade camara-204436,...]
 
 Lista de discursos: os recortes do painel (discursos/<pid>.json), que trazem o registro oficial de cada um. Ficam
@@ -71,7 +71,7 @@ def ler_recorte(origem, nome):
 
 
 def alvos(origem, quem):
-    """Parlamentares em exercício; com seguem_2027, só os que estão na composição de 2027 (TSE)."""
+    """Parlamentares em exercício; com seguem_2027, só os que estão na composição de 2027 (TSE); com saem_2027, só os outros."""
     d = ler_recorte(origem, "parlamentares_dica.json")
     i = {c: n for n, c in enumerate(d["campos"])}
     out = []
@@ -79,7 +79,8 @@ def alvos(origem, quem):
         if not v[i["em_exercicio"]]:
             continue
         comp = v[i["composicao_2027"]] or ""
-        if quem == "seguem_2027" and not (comp.startswith("Eleit") or comp.startswith("No Senado")):
+        segue = comp.startswith("Eleit") or comp.startswith("No Senado")
+        if (quem == "seguem_2027" and not segue) or (quem == "saem_2027" and segue):
             continue
         out.append((pid, v[i["nome"]]))
     return sorted(out)
@@ -190,7 +191,7 @@ def principal():
     ap.add_argument("--noite", required=True)
     ap.add_argument("--limite", type=int, default=t.get("por_noite") or 400)
     ap.add_argument("--por-parlamentar", type=int, default=t.get("por_parlamentar"))
-    ap.add_argument("--parlamentares", default=t.get("parlamentares") or "seguem_2027", choices=["seguem_2027", "todos"])
+    ap.add_argument("--parlamentares", default=t.get("parlamentares") or "seguem_2027", choices=["seguem_2027", "saem_2027", "todos"])
     ap.add_argument("--recortes", default=SITE)
     ap.add_argument("--prioridade", default=",".join(t.get("prioridade") or []))
     a = ap.parse_args()
