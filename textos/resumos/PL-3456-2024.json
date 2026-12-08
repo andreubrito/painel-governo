@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3456-2024",
+ "rotulo": "PL 3456/2024",
+ "dica": "Institui o Programa ILPIs - Acolher, Cuidar e Humanizar, para integrar e ampliar os serviços públicos de acolhimento de pessoas idosas em situação de vulnerabilidade, articulando saúde, justiça e rede socioassistencial.",
+ "ficha": "Entre as ações está implementar as Instituições de Longa Permanência de Pessoas Idosas, espaços residenciais para pessoas com 60 anos ou mais. Elas poderão ser construídas e mantidas pela União, pelos estados, pelo Distrito Federal e pelos municípios, e mantidas também por instituições parceiras, de preferência perto de unidades de saúde e de delegacias especializadas. Os recursos virão do Orçamento Geral da União, de parcerias público-privadas e de parcerias com estados, Distrito Federal e municípios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2456633",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472868"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472868",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

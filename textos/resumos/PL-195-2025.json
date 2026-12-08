@@ -1,0 +1,19 @@
+{
+ "chave": "PL-195-2025",
+ "rotulo": "PL 195/2025",
+ "dica": "Institui, no SUS, o Programa de Assistência Terapêutica com Animais (PATA) para pessoas com deficiência, com ações de apoio, custeio e investimento em terapia assistida por animais, por meio de centros de referência municipais.",
+ "ficha": "Municípios com 100.001 a 500.000 habitantes devem ter ao menos um centro de referência, os de 500.001 a 1.000.000 devem ter dois e os com mais de 1.000.000 devem ter três; os de até 100.000 poderão funcionar sem sede própria. Centros de educação inclusiva, de reabilitação, hospitais, clínicas e outras instituições que atendem pessoas com deficiência poderão pedir participação. O programa é financiado pelo SUS na atenção primária, com parcerias privadas, doações e parte da receita de loterias da Caixa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2482656",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850521"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850521",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

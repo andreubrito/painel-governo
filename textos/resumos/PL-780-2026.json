@@ -1,0 +1,19 @@
+{
+ "chave": "PL-780-2026",
+ "rotulo": "PL 780/2026",
+ "dica": "Define quem pode receber, de hospitais e outros estabelecimentos de saúde públicos e privados, informações básicas sobre o estado de saúde de paciente que não pode manifestar vontade: pessoa autorizada por ele, cônjuge ou companheiro, parentes diretos, irmãos e representante legal.",
+ "ficha": "Podem pedir as informações a pessoa previamente autorizada pelo paciente, o cônjuge ou companheiro, ascendentes, descendentes, irmãos e o representante legal; a autorização cadastrada tem prioridade. Só podem ser dados o estado geral de saúde, o risco ou a estabilidade do quadro, a confirmação de procedimentos emergenciais, a necessidade de comparecimento de familiar e a identificação do estabelecimento e da unidade de internação. É vedado fornecer prontuário completo ou resultados integrais de exames, salvo autorização do paciente ou decisão judicial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2604874",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3088354"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3088354",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

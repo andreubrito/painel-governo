@@ -1,0 +1,19 @@
+{
+ "chave": "PL-690-2024",
+ "rotulo": "PL 690/2024",
+ "dica": "Muda a Lei dos Planos de Saúde para prever a cobertura obrigatória de tratamentos para pessoas com diabetes mellitus tipo 1, incluindo insumos e tecnologias aprovados pela autoridade sanitária nacional.",
+ "ficha": "Muda os arts. 10 e 12 da Lei nº 9.656, de 3 de junho de 1998, para prever a cobertura de tratamentos para pessoas com diabetes mellitus tipo 1, incluindo insumos e tecnologias aprovados pela autoridade sanitária nacional. O fornecimento deve ocorrer em até 20 dias após a prescrição médica, pela rede própria, credenciada, contratada ou referenciada, e pode ser fracionado por ciclo. As coberturas seguem protocolos clínicos e diretrizes terapêuticas publicados pela ANS.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2420155",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2393239"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2393239",
+ "fonte_lida_em": "2026-12-07",
+ "escrito_em": "2026-12-07",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
