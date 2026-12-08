@@ -22,11 +22,16 @@
    "comparados": 2243,
    "iguais": 2143,
    "sinal_trocado": 0
+  },
+  "2026-12-08-0947": {
+   "comparados": 642,
+   "iguais": 616,
+   "sinal_trocado": 0
   }
  },
  "segunda_leitura": {
-  "comparados": 4501,
-  "iguais": 4250,
+  "comparados": 5143,
+  "iguais": 4866,
   "sinal_trocado": 0,
   "desde": "2026-12-07"
  }
