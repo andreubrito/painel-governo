@@ -17,7 +17,7 @@ import json
 import os
 from collections import Counter
 
-from ferramentas.tom.conferir import conferir
+from ferramentas.tom.conferir import c1, conferir
 from ferramentas.tom.preparar import RAIZ, cfg
 
 AVALIAM = {"apoia", "critica", "misto"}
@@ -61,7 +61,7 @@ def principal():
         if not x:
             continue
         if x["rotulo"] not in AVALIAM:
-            rot.append(dict(base, rotulo=x["rotulo"], trecho=(x.get("trechos") or [""])[0], alvo=x.get("alvo") or "", leituras=1))
+            rot.append(dict(base, rotulo=x["rotulo"], trecho=c1((x.get("trechos") or [""])[0]), alvo=x.get("alvo") or "", leituras=1))
             continue
         y = B.get(k)
         if not y:
@@ -70,7 +70,7 @@ def principal():
         comp["iguais"] += x["rotulo"] == y["rotulo"]
         comp["sinal_trocado"] += {x["rotulo"], y["rotulo"]} == {"apoia", "critica"}
         if x["rotulo"] == y["rotulo"]:
-            rot.append(dict(base, rotulo=x["rotulo"], trecho=(x.get("trechos") or [""])[0], alvo=x.get("alvo") or y.get("alvo") or "", leituras=2))
+            rot.append(dict(base, rotulo=x["rotulo"], trecho=c1((x.get("trechos") or [""])[0]), alvo=x.get("alvo") or y.get("alvo") or "", leituras=2))
         else:
             rot.append(dict(base, rotulo="sem_consenso", leituras=2))
     rot = [{c2: v for c2, v in r.items() if v not in ("", None)} for r in rot]

@@ -11,8 +11,19 @@ import unicodedata
 ROTULOS = {"apoia", "critica", "misto", "cita", "nao_trata"}
 
 
+def c1(s):
+    """Troca os caracteres de controle C1 (U+0080 a U+009F), sobra de texto do Windows lido como Latin-1, pelo
+    caractere que o Windows queria (U+0097 vira travessão, U+0093 e U+0094 viram aspas). Os sem equivalente saem."""
+    def um(m):
+        try:
+            return bytes([ord(m.group())]).decode("cp1252")
+        except UnicodeDecodeError:
+            return ""
+    return re.sub("[\x80-\x9f]", um, s or "")
+
+
 def norm(s):
-    s = unicodedata.normalize("NFC", s or "")
+    s = unicodedata.normalize("NFC", c1(s))
     s = s.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
     s = s.replace("–", "-").replace("—", "-").replace(" ", " ")
     return re.sub(r"\s+", " ", s).strip()
