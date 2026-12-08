@@ -26,10 +26,10 @@ import time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 try:
-    from ferramentas.tom.conferir import conferir
+    from ferramentas.tom.conferir import c1, conferir
 except ImportError:  # rodando solto, ao lado de conferir.py
     sys.path.insert(0, AQUI)
-    from conferir import conferir  # noqa: E402
+    from conferir import c1, conferir  # noqa: E402
 
 ABERTURA = (
     "Você vai rotular discursos de parlamentares. Não use ferramentas, não leia nem grave arquivos e não rode "
@@ -47,7 +47,9 @@ def instrucoes(caminho):
 def texto_lote(itens):
     partes = [f"Lote com {len(itens)} discursos. Rotule cada um.\n"]
     for d in itens:
-        partes.append(f"=== chave: {d['chave']} | data: {d['data']} | tipo: {d.get('tipo') or ''} ===\n{d['texto']}\n")
+        # c1: o modelo não devolve os caracteres de controle do texto do Windows (U+0097 etc.); vai o travessão
+        # e as aspas que o texto queria, e conferir.py compara os dois lados já limpos
+        partes.append(f"=== chave: {d['chave']} | data: {d['data']} | tipo: {d.get('tipo') or ''} ===\n{c1(d['texto'])}\n")
     return "\n".join(partes)
 
 
