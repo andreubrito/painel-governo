@@ -1,0 +1,19 @@
+{
+ "chave": "PLP-131-2026",
+ "rotulo": "PLP 131/2026",
+ "dica": "Estende o regime de transição do art. 486 da Lei Complementar nº 214 a quem aliena imóvel de parcelamento do solo com contrato de parceria averbado na matrícula até 31 de dezembro de 2028.",
+ "ficha": "Acrescenta à Lei Complementar nº 214 o art. 486-A, que estende o regime de transição do art. 486 a quem aliena imóvel de parcelamento do solo com contrato de parceria averbado na matrícula até 31 de dezembro de 2028. O titular formaliza a opção até essa data; ela é irretratável em relação ao imóvel e veda a apropriação de créditos de IBS e CBS. A opção depende do pedido de registro do parcelamento até 31 de dezembro de 2032; sem ele, o contribuinte recolhe os tributos pelo regime regular das operações com imóveis.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2623565",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127088"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127088",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3485-2024",
+ "rotulo": "PL 3485/2024",
+ "dica": "Cria a profissão de Brigadista Florestal, de exercício livre em todo o território nacional, para o profissional habilitado em curso de formação em combate a incêndio florestal.",
+ "ficha": "Cria e regulamenta a profissão de Brigadista Florestal, de exercício livre em todo o território nacional. É brigadista o profissional habilitado em curso de formação em combate a incêndio florestal. Cabe a ele prevenir e combater incêndio florestal, atuar em educação ambiental, reflorestamento, manutenção florestal e atividades congêneres de preservação ambiental, além de ações de combate à poluição.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2457270",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2474145"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2474145",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4734-2024",
+ "rotulo": "PL 4734/2024",
+ "dica": "Proíbe o fornecedor, em contratos com renovação automática, de deixar como única forma de cancelamento um meio mais complexo ou oneroso que o usado para contratar. O cancelamento tem efeito imediato e suspende cobranças futuras.",
+ "ficha": "Muda o Código de Defesa do Consumidor. Em contratos com renovação automática, o fornecedor não pode deixar como única opção de cancelamento um meio mais complexo ou oneroso do que o usado para contratar. O pedido de cancelamento tem efeito imediato e suspende cobranças futuras, e deve poder ser feito no mesmo formato e com a mesma facilidade da contratação. O fornecedor deve avisar o consumidor da renovação com antecedência mínima de sete dias do vencimento, oferecendo cancelar pelo mesmo canal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2476625",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2835637"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2835637",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

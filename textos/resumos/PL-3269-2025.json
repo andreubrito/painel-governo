@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3269-2025",
+ "rotulo": "PL 3269/2025",
+ "dica": "Muda o Código de Trânsito e a CLT sobre o descanso dos motoristas profissionais: mínimo de 8 horas ininterruptas dentro de 24 horas. O Contran regulamenta o controle do tempo de direção, que pode ser feito por plataforma digital, registrador no veículo ou diário de bordo.",
+ "ficha": "Muda o Código de Trânsito Brasileiro e a CLT sobre o descanso dos motoristas profissionais: dentro de 24 horas, o mínimo é de 8 horas ininterruptas. O controle do tempo de direção, regulamentado pelo Contran, pode ser feito por sistema ligado a plataforma digital criada por decreto federal, registrador instantâneo inalterável de velocidade e tempo, outros meios eletrônicos no veículo ou diário de bordo. No sistema digital, a geolocalização registra o Município onde o descanso começou e terminou. Em viagens de longa distância com mais de 7 dias, o repouso semanal é de 24 horas por semana ou fração trabalhada.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2532444",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949974"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949974",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

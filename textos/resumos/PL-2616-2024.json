@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2616-2024",
+ "rotulo": "PL 2616/2024",
+ "dica": "Dá nova redação ao art. 127 da Lei de Execução Penal: em caso de falta grave, o juiz poderá revogar parte ou todo o tempo de pena remido, e a contagem recomeça a partir da data da infração disciplinar.",
+ "ficha": "Dá nova redação ao art. 127 da Lei de Execução Penal. Em caso de falta grave, o juiz poderá revogar parte ou todo o tempo remido, até a integralidade do tempo de pena remido, observado o art. 57. A contagem recomeça a partir da data da infração disciplinar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2443767",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2443437"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2443437",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

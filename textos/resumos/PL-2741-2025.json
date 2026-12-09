@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2741-2025",
+ "rotulo": "PL 2741/2025",
+ "dica": "Muda a lei do Serviço de Assistência Religiosa nas Forças Armadas para assegurar que sacerdotes de religiões não cristãs possam integrá-lo, pois os capelães militares serão selecionados entre ministros de qualquer religião que não atente contra a disciplina, a moral, a ética e a Constituição.",
+ "ficha": "Muda a Lei 6.923/81 para que os capelães militares sejam selecionados entre sacerdotes e ministros religiosos de qualquer religião que não atente contra a disciplina, a moral, a ética e a Constituição, e lista os segmentos religiosos considerados. Nenhum militar será obrigado ou punido por participar de cerimônias religiosas. Para ingresso, exige, entre outros requisitos, ser brasileiro nato e voluntário, ter entre 30 e 40 anos e formação superior. As Forças Armadas devem fazer censo a cada dois anos sobre a vinculação religiosa de seus membros, e o Ministério da Defesa divulga os dados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2520942",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2928224"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2928224",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

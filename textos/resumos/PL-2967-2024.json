@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2967-2024",
+ "rotulo": "PL 2967/2024",
+ "dica": "Institui incentivos fiscais para startups e empresas de tecnologia, como isenção de IRPJ e CSLL por cinco anos e redução de 50% do PIS e da COFINS, e cria o programa de financiamento PFSET, coordenado pelo BNDES.",
+ "ficha": "Institui incentivos fiscais para startups e empresas de tecnologia: isenção de IRPJ e CSLL por cinco anos a partir da constituição da empresa, redução de 50% do PIS e da COFINS por cinco anos e isenção de IPI na compra de equipamentos e insumos para pesquisa e desenvolvimento. As beneficiadas devem comprovar, todo ano, a aplicação de pelo menos 10% da receita bruta em pesquisa, desenvolvimento e inovação. Cria o PFSET, coordenado pelo BNDES, com juros reduzidos, carência de até dois anos e amortização de até dez anos, e o Programa de Parcerias para Inovação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2450210",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2456645"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2456645",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

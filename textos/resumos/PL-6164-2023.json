@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6164-2023",
+ "rotulo": "PL 6164/2023",
+ "dica": "Promove a biotecnologia para substituir o uso de animais em pesquisas de medicamentos e vacinas, com incentivos fiscais, linhas de financiamento específicas e criação do Comitê Nacional de Acompanhamento de Métodos Substitutivos.",
+ "ficha": "Tem como objetivos estimular métodos alternativos baseados em biotecnologia para testes de medicamentos e vacinas, formar profissionais e criar cooperação entre instituições de pesquisa, empresas e órgãos governamentais. Prevê incentivos fiscais para empresas e instituições que desenvolvam e usem métodos substitutivos, linhas de financiamento específicas, eventos científicos e selos de reconhecimento. Estabelece o Comitê Nacional de Acompanhamento de Métodos Substitutivos (CNAMS), que monitora e avalia a implementação desses métodos. O Poder Executivo regulamenta a lei em 120 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2416256",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2381524"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2381524",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
