@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5325-2026",
+ "rotulo": "PL 5325/2026",
+ "dica": "Inclui o combate em conflito armado entre as finalidades do crime de tráfico de pessoas do Código Penal, tornando crime o aliciamento ou recrutamento de pessoa para esse fim.",
+ "ficha": "Acrescenta um inciso ao art. 149-A do Código Penal, o artigo do tráfico de pessoas, com a finalidade de combate em conflito armado. Com isso, o aliciamento ou recrutamento de pessoa com essa finalidade passa a ser crime.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2646260",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3179262"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3179262",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

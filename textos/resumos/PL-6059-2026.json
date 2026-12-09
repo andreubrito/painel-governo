@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6059-2026",
+ "rotulo": "PL 6059/2026",
+ "dica": "Obriga academias e estabelecimentos similares a exigir, na matrícula, o questionário PAR-Q, com atestado médico para quem responder sim a alguma questão. Quem tem mais de 1.000 clientes com matrícula ativa deve manter um desfibrilador externo automático.",
+ "ficha": "Obriga academias de ginástica e estabelecimentos congêneres a exigir, para a matrícula e o início da frequência, o preenchimento do questionário PAR-Q, atualizado anualmente. Quem responder sim a qualquer questão deve apresentar atestado médico de aptidão para praticar atividades físicas. Estabelecimentos com mais de 1.000 clientes com matrícula ativa devem manter pelo menos um desfibrilador externo automático (DEA) em local de fácil acesso, e os funcionários designados para emergências devem receber capacitação periódica. O prazo para se adequar é de 180 dias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2661182",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208346"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208346",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

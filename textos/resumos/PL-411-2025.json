@@ -1,0 +1,19 @@
+{
+ "chave": "PL-411-2025",
+ "rotulo": "PL 411/2025",
+ "dica": "Institui o Programa Nacional de Fomento à Pesquisa em Biotecnologia na Amazônia Legal, para incentivar pesquisas com base na biodiversidade da região e a criação de novos medicamentos e produtos sustentáveis, sob coordenação do governo federal.",
+ "ficha": "Institui o Programa Nacional de Fomento à Pesquisa em Biotecnologia na Amazônia Legal, com os objetivos de incentivar pesquisas com base na biodiversidade, fomentar novos medicamentos e produtos sustentáveis, capacitar recursos humanos locais e assegurar a repartição justa dos benefícios do uso da biodiversidade e dos conhecimentos tradicionais associados. É coordenado pelo governo federal e efetivado pelo Centro de Biotecnologia da Amazônia, em parceria com instituições de ensino e pesquisa, empresas de biotecnologia e farmacologia e comunidades locais e tradicionais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2483841",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854697"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854697",
+ "fonte_lida_em": "2026-12-08",
+ "escrito_em": "2026-12-08",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
