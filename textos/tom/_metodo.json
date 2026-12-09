@@ -34,14 +34,14 @@
    "sinal_trocado": 0
   },
   "2026-12-08-2345": {
-   "comparados": 1119,
-   "iguais": 1063,
+   "comparados": 1872,
+   "iguais": 1789,
    "sinal_trocado": 0
   }
  },
  "segunda_leitura": {
-  "comparados": 6932,
-  "iguais": 6572,
+  "comparados": 7685,
+  "iguais": 7298,
   "sinal_trocado": 0,
   "desde": "2026-12-07"
  }
