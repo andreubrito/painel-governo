@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6008-2026",
+ "rotulo": "PL 6008/2026",
+ "dica": "Obriga órgãos e entidades da Administração direta, autárquica e fundacional da União, de todos os Poderes, a divulgar todo mês, em seus sítios eletrônicos, relatório sobre a eficiência dos serviços, com os recursos consumidos por cada unidade administrativa.",
+ "ficha": "Obriga órgãos e entidades da Administração direta, autárquica e fundacional da União, de todos os Poderes, a divulgar todo mês relatório de informações gerenciais sobre a eficiência dos serviços. O relatório traz, no mínimo, os recursos consumidos por cada unidade administrativa, os serviços prestados, o nível de serviço comparado e comparações com períodos anteriores. Diferenças entre unidades não provam, isoladamente, desperdício ou ineficiência.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176629",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/17b98354-6b18-4b21-900d-30161527dc70"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/17b98354-6b18-4b21-900d-30161527dc70",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

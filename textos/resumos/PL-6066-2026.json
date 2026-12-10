@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6066-2026",
+ "rotulo": "PL 6066/2026",
+ "dica": "Institui a Política Nacional de Gestão do Patrimônio Imobiliário da União, com diretrizes de governança, planejamento, utilização, destinação e aproveitamento econômico dos imóveis da União, e altera a Lei nº 9.636, de 15 de maio de 1998, e a Lei nº 13.240, de 30 de dezembro de 2015.",
+ "ficha": "Institui a política e põe sua coordenação no órgão central de gestão patrimonial da União, que formula e avalia a política, fixa critérios técnicos e mantém o cadastro integrado dos imóveis. Os imóveis podem ser classificados como operacionais, não operacionais, ociosos ou subutilizados, antieconômicos e de difícil gestão, conforme critérios definidos em regulamento. Os imóveis dos Poderes Legislativo e Judiciário observam sua autonomia administrativa e normas próprias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176711",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2095fad8-62d0-4f86-8544-a0eb70bdba62"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2095fad8-62d0-4f86-8544-a0eb70bdba62",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

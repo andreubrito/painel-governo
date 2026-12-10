@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6353-2025",
+ "rotulo": "PL 6353/2025",
+ "dica": "Fixa regras para radares, lombadas eletrônicas e outros equipamentos de fiscalização de trânsito: exige estudo técnico, autorização da Senatran, audiência pública e sinalização para instalá-los e proíbe contratos com remuneração ligada ao número de multas ou valores arrecadados.",
+ "ficha": "Os órgãos de trânsito divulgam todo mês, em portal público, infrações, valores arrecadados e contratos, e instituem Conselhos de Controle Social do Trânsito com participação paritária. A multa de equipamento irregular ou não homologado é anulada por simples requerimento, sem pagamento prévio, e a multa já paga é devolvida em até 60 dias. Com recurso pendente, não se cobra a multa nem se lançam pontos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2595908",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066018"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066018",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-234-2023",
+ "rotulo": "PL 234/2023",
+ "dica": "Cria compensação social: concessionárias e autorizadas de geração termelétrica a partir de combustíveis fósseis destinam sete por cento da receita operacional líquida à ampliação dos descontos na tarifa de energia dos consumidores de baixa renda dos municípios onde as usinas estão instaladas.",
+ "ficha": "Os recursos ampliam os descontos da Tarifa Social de Energia Elétrica, da Lei nº 12.212, de 20 de janeiro de 2010, aos consumidores da Subclasse Residencial Baixa Renda que residam nos municípios com usinas termelétricas a combustíveis fósseis em atividade, na forma do regulamento. Se o valor arrecadado bastar para o desconto integral, o excedente vai para a Conta de Desenvolvimento Energético, para modicidade tarifária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2347031",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232596"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232596",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

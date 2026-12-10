@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1425-2023",
+ "rotulo": "PL 1425/2023",
+ "dica": "Veta transferências de recursos da União a órgãos e entidades de Municípios com barragens de médio e alto risco ou dano potencial, ou ocupações em área de alto risco de desastres ambientais, que não tenham Plano de Contingência de Proteção e Defesa Civil ou o tenham defasado.",
+ "ficha": "Acrescenta dispositivos ao art. 4º da Lei nº 12.340, de 1º de dezembro de 2010. O veto inclui os Municípios que decretarem por mais de três vezes consecutivas Estado de Emergência ou de Calamidade Pública e não apresentarem Plano de Contingência homologado por órgão competente. Não vale se o Município demonstrar que pediu o apoio previsto no § 3º do art. 3º-A e não o obteve.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2353566",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2250010"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2250010",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
