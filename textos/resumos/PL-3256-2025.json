@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3256-2025",
+ "rotulo": "PL 3256/2025",
+ "dica": "Define orfandade como ter um ou ambos os pais falecidos, para criança ou adolescente, e lista direitos de quem está nela: conhecer a ancestralidade, ter apoio e ações articuladas da rede assistencial, de saúde e de educação, inclusive no luto, e ser ouvido nas decisões que lhe digam respeito.",
+ "ficha": "Altera o Estatuto da Criança e do Adolescente, a Lei Orgânica da Assistência Social e a Lei dos Registros Públicos. No Estatuto, inclui esses direitos e prevê que o Poder Público elabore planos, estratégias, protocolos e fluxos integrados para a convivência familiar e a proteção integral. Na Lei dos Registros Públicos, se o falecido deixou filhos menores de dezoito anos ou incapazes e não há genitor ou cuidador primário sobrevivente, o Registrador comunica a orfandade ao Sistema de Garantia de Direitos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2532029",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949274"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949274",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
