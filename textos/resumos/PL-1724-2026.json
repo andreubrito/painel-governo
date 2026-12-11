@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1724-2026",
+ "rotulo": "PL 1724/2026",
+ "dica": "Institui a Política Nacional de Prevenção de Atropelamento de Fauna em Rodovias e obriga, nas rodovias federais e estaduais, conforme estudos técnicos de viabilidade, cercas condutoras, passagens de fauna, sinalização específica e outras medidas.",
+ "ficha": "Obriga também redutores de velocidade em trechos críticos e monitoramento dos pontos com mais atropelamentos. Projetos de construção, ampliação ou concessão de rodovias devem incluir medidas de mitigação. Os recursos podem vir, entre outras fontes, de percentual mínimo de 5% dos valores arrecadados com multas de trânsito aplicadas por órgãos federais e estaduais. Os órgãos gestores apresentam relatórios anuais, e o Poder Executivo regulamenta a lei em 90 dias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2614860",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111030"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111030",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-04-09",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

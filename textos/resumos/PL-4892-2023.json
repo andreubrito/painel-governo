@@ -1,21 +1,21 @@
 {
  "chave": "PL-4892-2023",
  "rotulo": "PL 4892/2023",
- "dica": "Estabelece que o diagnóstico de Transtorno do Espectro Autista (TEA), atestado em laudo médico, vale desde o nascimento da pessoa e tem validade permanente.",
- "ficha": "Reconhece o diagnóstico de Transtorno do Espectro Autista (TEA), atestado em laudo médico pericial, como válido desde o nascimento e de forma permanente, para o reconhecimento de direitos. O laudo pode ser emitido por profissional da rede pública ou privada e vale em escolas e repartições públicas ou privadas de todo o país. Deve trazer o código de classificação de doenças e dados da pessoa, como nome, filiação, CPF e endereço, além da evolução do diagnóstico.",
+ "dica": "Torna permanente a validade do laudo médico que confirma transtorno do espectro autista (TEA) ou deficiência permanente e irreversível, e dá à pessoa com suspeita de TEA direito a intervenção precoce por equipe multidisciplinar.",
+ "ficha": "Torna permanente a validade do laudo médico confirmatório de transtorno do espectro autista (TEA), na Lei nº 12.764, de 27 de dezembro de 2012, e do laudo confirmatório de deficiências permanentes e irreversíveis, na Lei nº 13.146, de 6 de julho de 2015. Dá à pessoa com suspeita de TEA direito a intervenção precoce, feita por equipe multidisciplinar conforme protocolo do Ministério da Saúde.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2394625",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2342102"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969793"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2342102",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969793",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-08-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

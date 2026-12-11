@@ -1,21 +1,21 @@
 {
  "chave": "PL-4559-2025",
  "rotulo": "PL 4559/2025",
- "dica": "Cria o crime de discurso terrorista, com pena de reclusão, de quatro a oito anos, e multa, para quem faz apologia ao terrorismo ou incentiva violência por motivo político-ideológico.",
- "ficha": "Torna crime fazer discurso ou produzir e distribuir material, impresso ou virtual, que louve ou incentive o terrorismo ou a violência física por rivalidade política-ideológica, além da apologia de ideologia extremista incompatível com o Estado de Direito. A pena, de reclusão de quatro a oito anos e multa, dobra se feito na internet. Debate acadêmico, midiático, parlamentar e sobre a história não é crime. O juiz pode mandar apreender o material e tirar páginas do ar.",
+ "dica": "Cria o crime de incitar publicamente a prática de ato de terrorismo, com pena de reclusão de 2 a 6 anos e multa. A mesma pena vale para quem faz apologia pública de ato de terrorismo ou de autor de terrorismo, ou divulga instruções ou técnicas para executar ato de terrorismo.",
+ "ficha": "Cria o crime de incitar publicamente a prática de ato de terrorismo, com pena de reclusão de 2 a 6 anos e multa. Incorre na mesma pena quem faz publicamente apologia de ato de terrorismo ou de autor de terrorismo, ou divulga instruções ou técnicas para executar ato de terrorismo. A pena aumenta de 1/3 se o crime for cometido pela rede mundial de computadores. Não é crime o exercício regular da liberdade de manifestação do pensamento e de expressão, quando inidôneo para incitar a prática de ato de terrorismo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2560884",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3000205"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141177"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3000205",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141177",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

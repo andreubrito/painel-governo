@@ -1,22 +1,22 @@
 {
  "chave": "PL-6056-2025",
  "rotulo": "PL 6056/2025",
- "dica": "Determina que provas de concursos públicos e vestibulares, de instituições públicas ou privadas, sejam feitas de domingo a sexta-feira, entre 8 h e 18 h, e obriga escolas públicas e privadas a abonar faltas de alunos impedidos por convicção religiosa de ir às aulas.",
- "ficha": "Quando a entidade organizadora precisar aplicar as provas no sábado, deve permitir ao candidato que alegar e comprovar convicção religiosa fazê-las após as 18 h do sábado, e ele fica incomunicável até lá. O abono vale para as faltas de alunos impedidos por convicção religiosa de frequentar aulas das 18 h da sexta-feira até as 18 h do sábado, mediante declaração da entidade religiosa, com firma reconhecida. A escola exigirá do aluno tarefa alternativa que supra a falta abonada. Quem usar indevidamente essas prerrogativas responde por falsidade ideológica.",
+ "dica": "Fixa as provas de concursos públicos e vestibulares de domingo a sexta-feira, das 8 h às 18 h, prevê horário alternativo após as 18 h do sábado para quem comprovar convicção religiosa e o abono de faltas de alunos.",
+ "ficha": "As provas de concursos públicos e vestibulares, de instituições públicas ou privadas, serão realizadas de domingo a sexta-feira, entre 8 h e 18 h. Se for preciso aplicá-las no sábado, o candidato que alegar e comprovar convicção religiosa poderá fazê-las após as 18 h, ficando incomunicável até lá. Escolas públicas e privadas abonarão as faltas de alunos impedidos por convicção religiosa de ir às aulas das 18 h de sexta às 18 h de sábado, com tarefa alternativa. O uso indevido responde por falsidade ideológica.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/146708",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171860",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f169e479-6682-4048-8071-dc94b0906148"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3053887"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f169e479-6682-4048-8071-dc94b0906148",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3053887",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

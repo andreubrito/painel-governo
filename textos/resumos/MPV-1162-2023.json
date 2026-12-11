@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1162-2023",
  "rotulo": "MPV 1162/2023",
- "dica": "Dispõe sobre o Programa Minha Casa, Minha Vida, programa habitacional, e altera o Decreto-Lei nº 3.365, de 1941, e diversas leis, entre elas as Leis nº 6.015, de 1973, nº 10.406, de 2002, e nº 14.133, de 2021.",
- "ficha": "Dispõe sobre o Programa Minha Casa, Minha Vida, programa habitacional. Altera o Decreto-Lei nº 3.365, de 21 de junho de 1941, e diversas leis, entre elas a Lei nº 4.591, de 16 de dezembro de 1964, a Lei nº 6.015, de 31 de dezembro de 1973, a Lei nº 8.036, de 11 de maio de 1990, a Lei nº 10.406, de 10 de janeiro de 2002, e a Lei nº 14.133, de 1º de abril de 2021.",
+ "dica": "Dispõe sobre o Programa Minha Casa, Minha Vida, com objetivos, diretrizes e linhas de atendimento como provisão subsidiada ou financiada de moradias, melhoria habitacional, locação social, lotes urbanizados e regularização fundiária.",
+ "ficha": "Dispõe sobre o Programa Minha Casa, Minha Vida, para promover o direito à cidade e à moradia de famílias de áreas urbanas e rurais, com prioridade para famílias de baixa renda. As unidades podem ser disponibilizadas às famílias ou aos entes federativos por cessão, doação, locação, comodato, arrendamento ou venda. Incentiva a requalificação de prédios degradados em áreas centrais, priorizando os de pequeno porte, com até 200 unidades. Prevê também apoio a programas habitacionais de Estados e Municípios.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2348811",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155886",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479823"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/06155a01-e07a-4c80-9739-d2af2c10220b"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479823",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/06155a01-e07a-4c80-9739-d2af2c10220b",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-06-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

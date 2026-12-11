@@ -1,15 +1,18 @@
 {
  "chave": "PL-966-2025",
  "rotulo": "PL 966/2025",
- "dica": "Cria o Desenrola Professores, programa para renegociar dívidas privadas de professores da rede pública da educação básica e técnica, em atividade ou aposentados, com renda bruta mensal de até R$ 10.000,00 e inadimplentes há mais de 90 dias.",
- "ficha": "O devedor escolhe as dívidas, o agente financeiro e o parcelamento, ou paga à vista com recursos próprios. O novo crédito tem juros de no máximo 1,2% ao mês e prazo de 2 a 60 meses. Agentes financeiros podem pedir garantia do Fundo de Garantia de Operações (FGO), limitada a R$ 30.000,00 por devedor. Credores têm de tirar a dívida renegociada do cadastro de inadimplentes em até 5 dias úteis.",
+ "dica": "Institui o programa Desenrola Professores, para renegociar dívidas de professores da educação básica pública, ativos ou aposentados, inadimplentes há mais de 90 dias ou inscritos em cadastros de inadimplentes, com renda bruta mensal de até R$ 10.000,00.",
+ "ficha": "Institui o programa Desenrola Professores, com duração até 31 de julho de 2026. O professor quita as dívidas com recursos próprios ou com nova operação de crédito com agente financeiro habilitado, com juros de no máximo 1,2% ao mês e prazo de 2 a 60 meses. Dívidas com garantia real, crédito rural e financiamento imobiliário ficam fora. Os agentes habilitados podem pedir garantia do Fundo de Garantia de Operações, limitada ao principal e a até R$ 30.000,00 por devedor.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2486767",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865916"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865916",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3192665"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865916",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

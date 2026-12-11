@@ -1,15 +1,17 @@
 {
  "chave": "PL-4956-2024",
  "rotulo": "PL 4956/2024",
- "dica": "Reconhece o Congo Capixaba como manifestação cultural e patrimônio imaterial do Brasil.",
- "ficha": "Reconhece o Congo Capixaba como manifestação cultural e patrimônio imaterial do Brasil. A lei entra em vigor na data de sua publicação.",
+ "dica": "Reconhece o Congo Capixaba como manifestação da cultura nacional e determina que o poder público adote políticas culturais para promovê-lo e divulgá-lo.",
+ "ficha": "Reconhece o Congo Capixaba como manifestação da cultura nacional, com o objetivo de preservar e promover a especificidade da festa do Congo, tal como se realiza no Estado do Espírito Santo. O poder público adotará políticas culturais para promovê-lo e divulgá-lo, e os meios de comunicação oficiais deverão incluir, em sua programação educativa, a divulgação dos componentes e momentos da festa.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2480976",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844622"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145373"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844622",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145373",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-10-28",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

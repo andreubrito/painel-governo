@@ -1,16 +1,18 @@
 {
  "chave": "PL-824-2024",
  "rotulo": "PL 824/2024",
- "dica": "Dá prioridade de tramitação, no Superior Tribunal de Justiça, à homologação de sentença estrangeira que trate de violência contra a mulher, estupro, crime contra a pessoa idosa ou agressão a criança, adolescente ou vulnerável.",
- "ficha": "Acrescenta o § 7º ao art. 960 do Código de Processo Civil (Lei nº 13.105, de 16 de março de 2015). Sentenças estrangeiras ainda não homologadas, em processo de homologação no Superior Tribunal de Justiça, passam a ter prioridade de tramitação quando a condenação tratar de violência contra a mulher, estupro, crime contra a pessoa idosa ou agressão a criança, adolescente ou vulnerável.",
+ "dica": "Dá prioridade de tramitação ao processo de homologação de sentença penal estrangeira quando a condenação envolver violência contra mulher, pessoa idosa, criança, adolescente ou vulnerável, ou crime equivalente a estupro.",
+ "ficha": "Acrescenta à Lei nº 13.445, de 24 de maio de 2017, o art. 101-A. Por ele, o processo de homologação de sentença penal estrangeira terá prioridade de tramitação se a condenação envolver violência contra mulher, pessoa idosa, criança, adolescente ou vulnerável, ou crime equivalente a estupro. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2421658",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171339",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2396526"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023990"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2396526",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023990",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-10-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

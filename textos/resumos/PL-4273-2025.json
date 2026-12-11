@@ -1,21 +1,21 @@
 {
  "chave": "PL-4273-2025",
  "rotulo": "PL 4273/2025",
- "dica": "Dá à pessoa o direito de autorizar ou proibir o uso de sua voz e imagem, exige rótulo em conteúdo sintético que altere voz ou imagem e cria crimes ligados à manipulação maliciosa de voz e imagem.",
- "ficha": "Dá à pessoa o direito de autorizar ou proibir o uso de sua voz e imagem para fins comerciais, políticos, eleitorais, publicitários ou artísticos. Exige rótulo claro em conteúdo sintético que altere voz ou imagem e proíbe deepfake para enganar o público em matéria político-eleitoral. Cria crimes, entre eles a manipulação maliciosa de voz ou imagem (reclusão de 1 a 5 anos e multa) e a fraude eleitoral por conteúdo sintético (reclusão de 2 a 8 anos e multa). Do 1º dia do 6º mês anterior ao 1º turno até 24 horas após o 2º turno, o provedor deve indisponibilizar em até 2 horas o conteúdo com violação notificada pela Justiça Eleitoral ou pelo Ministério Público Eleitoral.",
+ "dica": "Veda o uso fraudulento de voz ou imagem de pessoa para simular atos ou falas inexistentes e o uso de deepfake para enganar o eleitorado em matéria político-eleitoral. Exige aviso claro de que o conteúdo é sintético quando puder induzir a erro sobre a autenticidade.",
+ "ficha": "Veda o uso fraudulento de voz ou imagem de pessoa natural para simular atos ou falas inexistentes e o uso de deepfake para enganar o eleitorado em matéria político-eleitoral. Exige informação clara de que o conteúdo é sintético quando ele puder induzir terceiros em erro sobre a autenticidade, com exceções como manifestações artísticas, humorísticas ou satíricas de natureza fictícia perceptível. Provedores que permitam impulsionar conteúdo político-eleitoral devem manter mecanismos de notificação e denúncia. Quem faz uso ilícito de voz ou imagem responde por danos morais e materiais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2554068",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2987361"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212868"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2987361",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212868",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

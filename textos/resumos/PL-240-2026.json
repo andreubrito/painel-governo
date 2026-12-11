@@ -1,21 +1,22 @@
 {
  "chave": "PL-240-2026",
  "rotulo": "PL 240/2026",
- "dica": "Obriga a política da agricultura familiar a oferecer pela internet um sistema que organiza e protege dados do agricultor e usa inteligência artificial para ajudar nas decisões de gestão.",
- "ficha": "Acrescenta à lei da agricultura familiar a previsão de um sistema informatizado, acessível pela internet, para organizar, integrar, padronizar e proteger dados agroambientais e produtivos do agricultor familiar ou empreendedor familiar rural. O sistema terá um recurso de inteligência artificial para apoiar decisões de gestão. Atinge agricultores familiares e empreendedores familiares rurais.",
+ "dica": "Determina que a Política Nacional da Agricultura Familiar ofereça ao agricultor familiar um sistema pela internet para organizar, integrar, padronizar e proteger dados agroambientais e produtivos, com inteligência artificial para subsidiar decisões de gestão.",
+ "ficha": "Acrescenta o art. 5º-A à Lei nº 11.326, de 24 de julho de 2006: o sistema informatizado pela internet fica à disposição do agricultor familiar ou empreendedor familiar rural. O Poder Público promoverá assistência técnica e extensão rural para capacitar agricultores familiares e, prioritariamente, jovens do campo a usar o sistema e a inteligência artificial.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600713",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078303"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078303",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121335"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078303",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

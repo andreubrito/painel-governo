@@ -1,22 +1,22 @@
 {
  "chave": "PL-5711-2023",
  "rotulo": "PL 5711/2023",
- "dica": "Regula a atuação do Tribunal de Contas da União como membro do Conselho de Auditores da Organização das Nações Unidas.",
- "ficha": "Dispõe sobre a atuação do Tribunal de Contas da União como membro do Conselho de Auditores da Organização das Nações Unidas.",
+ "dica": "Autoriza o Presidente do TCU a atuar como membro do Conselho de Auditores da ONU durante o mandato para o qual o Brasil foi eleito e o TCU a criar temporariamente funções de confiança, de FC-3 a FC-5, a partir do bloqueio de cargos efetivos.",
+ "ficha": "A atuação não afeta as atribuições do Presidente do TCU e segue os regulamentos da ONU. As funções de confiança são exercidas só por servidores efetivos da Secretaria do TCU e extintas ao fim do mandato. O Presidente pode solicitar, por acordo de cooperação, servidores efetivos da Controladoria-Geral da União e dos Tribunais de Contas dos Estados, do Distrito Federal e dos Municípios para atuar nas auditorias da ONU, assegurados seus direitos e vantagens no órgão de origem.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2406760",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/161700",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364724"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2376788"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364724",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2376788",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-12-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

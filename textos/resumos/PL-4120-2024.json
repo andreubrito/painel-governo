@@ -1,22 +1,22 @@
 {
  "chave": "PL-4120-2024",
  "rotulo": "PL 4120/2024",
- "dica": "Estabelece regime de colaboração entre os Poderes da União, órgãos dos entes federados e o Ministério Público contra organizações criminosas transnacionais, e define os crimes de integrar e de liderar essas organizações.",
- "ficha": "Estabelece regime de colaboração, em rede, entre os Poderes da União, órgãos dos entes federados e o Ministério Público contra redes criminosas transnacionais. Define o crime de promover, constituir, financiar ou integrar organização criminosa transnacional, com reclusão de 8 a 20 anos e multa. Define o crime de exercer liderança em organização cuja atividade envolva crimes listados, como tráfico internacional de drogas e tráfico de pessoas, com reclusão de 15 a 40 anos. Altera a Lei nº 12.850, de 2013, e o Decreto-lei nº 2.848, de 1940.",
+ "dica": "Cria a associação interfederativa, regime de colaboração em rede entre os Poderes da União, órgãos dos entes federados e o Ministério Público contra redes criminosas transnacionais, e tipifica os crimes de organização criminosa transnacional e de sua liderança.",
+ "ficha": "Cria a associação interfederativa para coordenar esforços, compartilhar produtos de inteligência e promover ações integradas contra redes criminosas transnacionais. Promover, constituir, financiar ou integrar organização criminosa transnacional tem pena de reclusão de 8 a 20 anos e multa, mas não é integrante quem atua só como executor de ordens, em funções de menor importância e sem participar das deliberações estratégicas ou operacionais. Tipifica também o exercício de liderança em organização transnacional cuja atividade envolva crimes como tráfico internacional de drogas e tráfico de pessoas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2465140",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167008",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2498992"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846066"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2498992",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846066",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

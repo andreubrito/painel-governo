@@ -1,21 +1,21 @@
 {
  "chave": "PL-4476-2023",
  "rotulo": "PL 4476/2023",
- "dica": "Define moeda social como o instrumento de pagamento que circula dentro da área de atuação do banco comunitário emissor e determina que seja emitida e transacionada exclusivamente na forma digital, em livro de registros descentralizado, imutável e público.",
- "ficha": "Define moeda social como o instrumento de pagamento que circula dentro da área de atuação do banco comunitário emissor. Exige que seja integralmente lastreada e permanentemente indexada à moeda corrente nacional, com emissão autorizada e regulamentada por órgão ou entidade responsável pela política monetária nacional. Quem emitiu moeda social antes da lei terá prazo de dois anos para se adequar; depois disso, será vedada a circulação de moeda social que não atenda à lei. Autoriza entidades jurídicas que cumpram os requisitos da lei a operar como bancos comunitários.",
+ "dica": "Disciplina as moedas sociais, instrumento de pagamento de circulação restrita à área de atuação de quem as emite, sem curso forçado, com paridade de um para um com o real. Só Organização da Sociedade Civil sem fins lucrativos habilitada pelo Ministério do Trabalho e Emprego pode emiti-las.",
+ "ficha": "Disciplina as moedas sociais, de circulação restrita à área de atuação da instituição emissora, que não pode exceder o município da sede. A emissão, só em forma eletrônica, cabe a Organização da Sociedade Civil sem fins lucrativos habilitada pelo Ministério do Trabalho e Emprego, com paridade de um para um com o real e saldos mantidos em reais em bancos autorizados ou na Caixa Econômica Federal. A conversão mensal em moeda social é limitada a 2 salários-mínimos para pessoas naturais e 40 para pessoas jurídicas. Em fraude comprovada, o ressarcimento integral à vítima é de até 10 dias úteis.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2387875",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328450"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010794"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328450",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010794",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-10-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

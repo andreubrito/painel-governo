@@ -1,22 +1,22 @@
 {
  "chave": "PL-3224-2024",
  "rotulo": "PL 3224/2024",
- "dica": "Institui a Campanha Nacional de Utilização Consciente da Tecnologia Digital, todo mês de abril, e obriga sites e aplicativos de jogos e redes sociais a exibir advertência sobre os riscos potenciais do uso excessivo por crianças e adolescentes.",
- "ficha": "Institui a campanha anual, em abril, em todo o território nacional, com ações de conscientização em instituições de ensino, de saúde, de comunicação e de proteção à criança e ao adolescente. Sites e aplicativos de jogos eletrônicos e redes sociais, a propaganda e as embalagens de smartphones, videogames, computadores e tablets devem trazer advertência segundo frases estabelecidas pelo Ministério da Saúde. Quem descumprir fica sujeito a sanções que incluem advertência, suspensão do produto ou serviço por até trinta dias, apreensão dos equipamentos, multa de até 10% do faturamento do grupo econômico no Brasil no último exercício e proibição de exercício das atividades.",
+ "dica": "Institui a Campanha Nacional de Utilização Consciente da Tecnologia Digital, todo mês de abril, e exige que a publicidade de jogos eletrônicos, aplicações de internet e certos dispositivos traga classificação etária e advertências.",
+ "ficha": "Institui a campanha anual de abril, em que o órgão competente do Poder Executivo realiza ou incentiva ações de conscientização em instituições de ensino, de saúde, de comunicação e de proteção à criança e ao adolescente. Muda o Código de Defesa do Consumidor: a publicidade de jogos eletrônicos, aplicações de internet e dispositivos eletrônicos deve trazer classificação etária, advertência sobre riscos para crianças e adolescentes e, se houver, informação sobre controle parental. Vale após 90 dias da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2453934",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168906",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2466237"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2922167"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2466237",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2922167",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-05-30",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

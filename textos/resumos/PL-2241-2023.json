@@ -1,21 +1,22 @@
 {
  "chave": "PL-2241-2023",
  "rotulo": "PL 2241/2023",
- "dica": "Em aeródromo concedido, impede a cobrança de tarifa aeroportuária por permanência de até 20 minutos nas áreas de embarque e desembarque e limita essa tarifa a um terço da tarifa cobrada por uma hora de estacionamento.",
- "ficha": "Vale para os casos de exploração de aeródromo concedido. A tarifa pela permanência nas áreas de embarque e desembarque por período superior ao indicado não pode ser cobrada em permanência de até 20 minutos e não pode superar um terço da tarifa de uma hora de estacionamento. Fica vedada a cobrança quando o condutor ou passageiro do veículo for pessoa com deficiência, idoso ou pessoa com mobilidade reduzida portando as credenciais emitidas pelas autoridades de trânsito. A verificação é feita na entrada do veículo, sem exigência prévia de comprovação.",
+ "dica": "Nos aeródromos concedidos, impede a tarifa aeroportuária por permanência de até 20 minutos nas áreas de embarque e desembarque, limita-a a um terço da tarifa de uma hora de estacionamento e veda a cobrança de veículo com pessoa com deficiência, idoso ou pessoa com mobilidade reduzida credenciados.",
+ "ficha": "A tarifa não pode ser cobrada por permanência de até 20 minutos nas áreas de embarque e desembarque e não pode passar de um terço da tarifa cobrada por uma hora de estacionamento. Fica vedada a cobrança quando o condutor ou passageiro for pessoa com deficiência, idoso ou pessoa com mobilidade reduzida com a credencial emitida pelas autoridades de trânsito. A verificação pode ser feita por autoatendimento nos guichês de pagamento e validação do estacionamento, de forma acessível a partir do interior do veículo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2358909",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265589"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265589",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998089"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265589",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2025-09-17",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

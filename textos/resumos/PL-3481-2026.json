@@ -1,22 +1,22 @@
 {
  "chave": "PL-3481-2026",
  "rotulo": "PL 3481/2026",
- "dica": "Permite que os sistemas de ensino ajustem o calendário escolar de 2027 para que as férias do primeiro semestre cubram, tanto quanto possível, o período da Copa do Mundo Feminina da FIFA.",
- "ficha": "Muda o art. 67 da lei que trata da Copa do Mundo Feminina da FIFA 2027 no Brasil. O ajuste é facultativo: os sistemas de ensino poderão fazê-lo, e vale para escolas das redes pública e privada. As férias seriam as do fim das aulas do primeiro semestre de 2027.",
+ "dica": "Permite que os sistemas de ensino ajustem os calendários escolares para que as férias do primeiro semestre de 2027, nas redes pública e privada, abranjam, tanto quanto possível, o período da Copa do Mundo Feminina da FIFA 2027.",
+ "ficha": "Muda o art. 67 da Lei nº 15.421, de 1º de junho de 2026. Os sistemas de ensino poderão ajustar os calendários escolares para que as férias do encerramento das aulas do primeiro semestre de 2027, nas redes pública e privada, abranjam, tanto quanto possível, o período entre a abertura e o encerramento da Copa do Mundo Feminina da FIFA 2027, observadas as normas gerais da Lei de Diretrizes e Bases da Educação Nacional.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2637279",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175679",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157360"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d3d67f96-a335-429f-bb3e-d497be7c5387"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157360",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d3d67f96-a335-429f-bb3e-d497be7c5387",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

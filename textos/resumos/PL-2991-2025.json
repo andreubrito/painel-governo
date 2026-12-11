@@ -1,21 +1,22 @@
 {
  "chave": "PL-2991-2025",
  "rotulo": "PL 2991/2025",
- "dica": "Cria o programa federal de educação orçamentária e fiscal Orçamento é do Povo, com portal gratuito, cursos para professores, disciplina nas escolas e campanhas públicas.",
- "ficha": "Cria o Programa Nacional de Educação Orçamentária e Fiscal Orçamento é do Povo, coordenado pela Controladoria-Geral da União. Prevê um portal gratuito sobre orçamento e tributos, cursos para professores e gestores públicos, conteúdo obrigatório sobre orçamento nos currículos escolares, campanhas de comunicação e conselhos escolares do orçamento nas escolas públicas. Os recursos virão de dotações do Ministério da Educação, da Controladoria-Geral da União e de fundos de transparência e controle social.",
+ "dica": "Cria o Programa Nacional “Orçamento é do Povo”, coordenado pela Controladoria-Geral da União, com portal digital, formação de professores e agentes públicos, conteúdo sobre cidadania fiscal e orçamentária nas escolas, campanhas e conselhos escolares.",
+ "ficha": "Cria o Programa Nacional “Orçamento é do Povo”, para promover a educação orçamentária, fiscal e tributária da população. Prevê portal digital gratuito sobre o orçamento público, cursos gratuitos para professores e gestores públicos, conteúdo “Cidadania Fiscal e Orçamentária” nos currículos do ensino fundamental e médio, campanhas nacionais anuais e conselhos escolares do orçamento nas escolas públicas. O programa assegura a divulgação das parcerias, dos conteúdos e dos relatórios de execução.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2527144",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2938762"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2938762",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196463"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2938762",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

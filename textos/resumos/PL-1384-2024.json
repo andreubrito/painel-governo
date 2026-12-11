@@ -1,21 +1,21 @@
 {
  "chave": "PL-1384-2024",
  "rotulo": "PL 1384/2024",
- "dica": "Institui a Política Nacional para as Comissões de Apoio à Cinematografia (film commissions), colegiados destinados a fomentar a indústria cinematográfica, videográfica, audiovisual e de turismo a ela relacionada em determinada locação.",
- "ficha": "Institui a Política Nacional para as Comissões de Apoio à Cinematografia (film commissions), órgãos estruturados como colegiados, conforme regulamento do respectivo ente federativo. Na esfera federal, elas poderão ser instituídas conforme regulamentos da Agência Brasileira de Promoção Internacional do Turismo (EMBRATUR) e da Agência Nacional do Cinema (ANCINE). A política tem por objetivo integrar o Poder Público, as entidades privadas e a sociedade civil para apoiar e fomentar a indústria cinematográfica, videográfica, audiovisual e de turismo a ela relacionada, com rede de apoio, apoio técnico e logístico à produção e mapeamento de cenários públicos, urbanos e rurais.",
+ "dica": "Institui a Política Nacional de Film Commissions, para fomentar o setor audiovisual, promover o Brasil como destino de produções nacionais e internacionais, estimular o turismo e fortalecer a economia criativa.",
+ "ficha": "Define Film Commission como órgão, entidade ou estrutura pública que apoia a produção audiovisual, com mediação institucional e facilitação de trâmites administrativos. Entre os objetivos estão incentivar a criação de Film Commissions nos Estados, Municípios e Distrito Federal, mapear e divulgar locações, dar apoio técnico e logístico às produções e centralizar autorizações e procedimentos. Cada Film Commission atua como ponto focal entre o Poder Público e o setor audiovisual.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2428685",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2411959"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103276"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2411959",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103276",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-04-15",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

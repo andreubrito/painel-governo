@@ -1,22 +1,23 @@
 {
  "chave": "PL-2672-2025",
  "rotulo": "PL 2672/2025",
- "dica": "Muda o Código Penal para tipificar de forma mais gravosa os crimes de lesão corporal, contra a honra, ameaça e desacato quando cometidos contra médicos e demais profissionais da saúde no exercício de sua profissão.",
- "ficha": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal). Os crimes de lesão corporal, contra a honra, ameaça e desacato passam a ser tipificados de forma mais gravosa quando cometidos contra médicos e demais profissionais da saúde no exercício de sua profissão.",
+ "dica": "Prevê reclusão de 12 a 30 anos para homicídio de profissional da saúde no exercício das funções ou em decorrência delas. Aumenta de um terço a pena da ameaça e dobra a do desacato contra profissionais da saúde e da educação.",
+ "ficha": "Contra profissionais da saúde e da educação, no exercício das funções ou em decorrência delas, a ameaça tem a pena aumentada de um terço e o desacato tem a pena em dobro. Contra profissionais da saúde, a incitação ao crime tem a pena em dobro, e no constrangimento ilegal as penas se aplicam cumulativamente e em dobro. Altera também a Lei dos Crimes Hediondos, com alínea sobre profissionais da saúde no exercício das funções ou em decorrência delas, ou contra cônjuge, companheiro ou parente consanguíneo até o terceiro grau, em razão dessa condição.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2121642",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168904",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/71d59cb8-aff2-4926-a922-71da4938746a"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2920429",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6145a5e1-ed9d-4273-96aa-a0c3ae273138"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/71d59cb8-aff2-4926-a922-71da4938746a",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2920429",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara com as emendas do Senado",
+ "texto_lido_data": "2026-07-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

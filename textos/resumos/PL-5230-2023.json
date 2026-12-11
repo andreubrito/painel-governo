@@ -1,22 +1,22 @@
 {
  "chave": "PL-5230-2023",
  "rotulo": "PL 5230/2023",
- "dica": "Muda a Lei de Diretrizes e Bases da Educação Nacional para o ensino médio: revoga os itinerários formativos, introduz os Percursos de Aprofundamento e Integração de Estudos e proíbe a educação a distância na formação geral básica. Altera também as Leis nºs 14.818, 12.711, 11.096 e 14.640.",
- "ficha": "Prevê a oferta do ensino médio noturno e nas modalidades Educação de Jovens e Adultos, quilombola, do campo, das águas, das florestas e indígena. Regulamenta o uso de educação a distância nos Percursos de Aprofundamento e Integração de Estudos e vincula a oferta deles à educação profissional e tecnológica.",
+ "dica": "Muda a Lei de Diretrizes e Bases da Educação Nacional para o ensino médio: formação geral básica de no mínimo 2.400 horas, itinerários formativos de no mínimo 600 horas e carga anual mínima de 1.000 horas, a ser ampliada progressivamente para 1.400 horas.",
+ "ficha": "No ensino médio de formação técnica e profissional, a formação geral básica tem no mínimo 2.100 horas, e até 300 horas podem aprofundar conteúdos ligados à formação técnica. Todas as escolas de ensino médio, exceto as que oferecerem formação técnica e profissional, devem ofertar o aprofundamento de todas as áreas do conhecimento em, no mínimo, 2 itinerários formativos com ênfases distintas. O ensino médio é ofertado de forma presencial, admitido, excepcionalmente, ensino mediado por tecnologia.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2399598",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/162808",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6386fbd0-bde9-4aac-81e7-ad6b2512d49c"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2453607"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6386fbd0-bde9-4aac-81e7-ad6b2512d49c",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2453607",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-07-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

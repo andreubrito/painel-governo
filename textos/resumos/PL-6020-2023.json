@@ -1,22 +1,22 @@
 {
  "chave": "PL-6020-2023",
  "rotulo": "PL 6020/2023",
- "dica": "Acrescenta à Lei Maria da Penha que a aproximação voluntária do agressor às áreas delimitadas por decisão judicial configura crime de descumprimento de medida protetiva, mesmo com o consentimento expresso da vítima.",
- "ficha": "Acrescenta um parágrafo ao art. 24-A da Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha): a aproximação voluntária do agressor às áreas delimitadas por decisão judicial configura a hipótese descrita no artigo, de descumprimento de medida protetiva, mesmo que ocorra com o consentimento expresso da vítima. A lei entra em vigor na data de sua publicação.",
+ "dica": "Define que a aproximação voluntária do agressor à residência ou ao local de trabalho da vítima, ou a outros locais delimitados por decisão judicial, configura crime de descumprimento de medida protetiva, ainda que a vítima consinta expressamente.",
+ "ficha": "Acrescenta o § 4º ao art. 24-A da Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha). Com a mudança, o consentimento expresso da vítima não afasta a configuração do crime de descumprimento de medida protetiva de urgência quando o agressor se aproxima voluntariamente desses locais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2413257",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169511",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2376013"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2952072"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2376013",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2952072",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-07-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

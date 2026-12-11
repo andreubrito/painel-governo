@@ -1,21 +1,21 @@
 {
  "chave": "PL-2644-2024",
  "rotulo": "PL 2644/2024",
- "dica": "Cria um programa nacional que distribui, de graça, pulseiras com código de acesso a dados de saúde para idosos e pessoas com Alzheimer, Parkinson, epilepsia ou autismo.",
- "ficha": "Cria o Programa Nacional de Pulseiras de Identificação Emergencial. A pulseira traz um código, como um QR Code, que profissionais autorizados leem para ver nome, endereço, telefone de emergência, doenças, tipo sanguíneo e alergias. A distribuição é gratuita, em unidades públicas de saúde e centros de assistência social, e o Ministério da Saúde regulamenta o sistema e faz campanhas.",
+ "dica": "Prevê acesso às informações pessoais de saúde em urgência ou emergência no Sistema Único de Saúde por código inscrito em pulseira, cartão, papel ou adesivo, ou em sistema digital para celulares, com doenças preexistentes, medicamentos em uso, alergias e tipo sanguíneo.",
+ "ficha": "O acesso varia conforme o dispositivo: estabelecimentos de saúde veem todas as informações; forças de segurança pública, nome, CPF, endereço, telefones de contato e outras informações indicadas pelo titular; qualquer outro dispositivo, só prenome e apelidos, telefones de contato, alergias e outras informações indicadas pelo titular. O titular ou seu responsável legal pode restringir ou ampliar o que fica acessível.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2444357",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2444432"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208053"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2444432",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208053",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

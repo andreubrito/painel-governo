@@ -1,0 +1,22 @@
+{
+ "chave": "PL-544-2026",
+ "rotulo": "PL 544/2026",
+ "dica": "Obriga que o registro de imagem da infração integre a notificação de autuação e a notificação de penalidade, quando a infração for comprovada por equipamento audiovisual.",
+ "ficha": "Acrescenta o § 7º ao art. 280 do Código de Trânsito Brasileiro. Quando a infração for comprovada por equipamento audiovisual, a imagem do ato infracional deve constar da notificação de autuação e da notificação de penalidade. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2602943",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3083123",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162137"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3083123",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-07-15",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

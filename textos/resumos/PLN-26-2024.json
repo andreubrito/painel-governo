@@ -1,22 +1,22 @@
 {
  "chave": "PLN-26-2024",
  "rotulo": "PLN 26/2024",
- "dica": "Estima a receita da União para 2025 em R$ 5.866.467.075.494,00 e fixa a despesa no mesmo valor, nos orçamentos Fiscal, da Seguridade Social e de Investimento das empresas em que a União detém a maioria do capital votante.",
- "ficha": "Estima a receita e fixa a despesa da União para 2025 em R$ 5.866.467.075.494,00. Nos Orçamentos Fiscal e da Seguridade Social, a receita e a despesa totais são de R$ 5.699.890.564.506,00, incluído o refinanciamento da dívida pública federal, de R$ 1.655.840.500.148,00. A despesa é de R$ 2.252.246.166.573,00 no Orçamento Fiscal e de R$ 1.791.803.897.785,00 no da Seguridade Social, sem contar o refinanciamento da dívida.",
+ "dica": "Estima a receita da União para 2025 em R$ 5.888.958.698.709,00 e fixa a despesa em igual valor, nos Orçamentos Fiscal, da Seguridade Social e de Investimento das empresas em que a União detém a maioria do capital com direito a voto.",
+ "ficha": "Estima a receita da União para 2025 em R$ 5.888.958.698.709,00 e fixa a despesa em igual valor. Nos Orçamentos Fiscal e da Seguridade Social, a receita e a despesa somam R$ 5.722.394.887.721,00, incluídos R$ 1.655.840.500.148,00 do refinanciamento da dívida pública federal. Dotações de R$ 228.533.470.465,00 dependem de operações de crédito condicionadas à aprovação de projeto de lei de crédito suplementar por maioria absoluta do Congresso Nacional, e só poderão ser executadas após a substituição dessa fonte de recursos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2456295",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165205",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472095"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9a8ed143-717a-423b-8de8-786b8bc8fd8a"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472095",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9a8ed143-717a-423b-8de8-786b8bc8fd8a",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-03-26",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

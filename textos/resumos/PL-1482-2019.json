@@ -1,16 +1,18 @@
 {
  "chave": "PL-1482-2019",
  "rotulo": "PL 1482/2019",
- "dica": "Cria o crime de furto de combustíveis, petróleo e derivados e gás natural retirados de estabelecimentos de produção, instalações de armazenamento ou dutos, com reclusão de 3 a 15 anos e multa.",
- "ficha": "Acrescenta ao Código Penal o crime de subtrair combustíveis, petróleo e derivados e gás natural de estabelecimentos de produção, instalações de armazenamento e dutos, com reclusão de 3 a 15 anos e multa. A pena aumenta de 1/3 se houver rompimento de obstáculo, concurso de duas ou mais pessoas, abuso de confiança ou autoria de funcionário público, e de 2/3 se o crime gerar lesão corporal grave ou homicídio.",
+ "dica": "Fixa reclusão de 4 a 10 anos e multa para o furto de petróleo, derivados, gás natural e combustíveis retirados de estabelecimentos de produção ou de instalações de armazenamento e transporte; trata também do roubo desses produtos e de novos crimes contra a ordem econômica.",
+ "ficha": "No furto desses produtos, a pena aumenta de 1/3 se houver destruição ou rompimento de obstáculo, concurso de 2 ou mais pessoas, abuso de confiança ou autoria de ocupante de cargo, emprego ou função pública, e de 2/3 se resultar paralisação das atividades, desabastecimento, incêndio, poluição, lesão corporal grave ou morte. Na Lei nº 8.176, é crime, no exercício de atividade comercial ou industrial, adquirir, receber, transportar ou ocultar esses produtos sabendo que são de crime: reclusão de 3 a 8 anos e multa.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2193922",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170383",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1718769"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6f41e07e-b8a4-4a15-9829-242b8dee17cc"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1718769",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6f41e07e-b8a4-4a15-9829-242b8dee17cc",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

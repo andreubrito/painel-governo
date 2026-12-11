@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2065-2026",
+ "rotulo": "PL 2065/2026",
+ "dica": "Institui o Sistema Nacional de Mapeamento da Violência contra Mulheres com Deficiência (SINAMUD) e cria banco de dados nacional com ocorrências como violência doméstica e familiar, violência sexual, feminicídios e tentativas e medidas protetivas deferidas.",
+ "ficha": "O registro deve ser feito em até 72 horas após o atendimento, salvo risco à segurança da vítima. Dados pessoais são anonimizados para acesso público, e os identificados ficam restritos a órgãos de segurança, justiça, Ministério Público e Defensoria Pública. Dados agregados e anonimizados ficam em plataforma pública atualizada em intervalos não superiores a 30 dias. Um Comitê Gestor publica boletins trimestrais e relatório anual.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2619790",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120337"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120337",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-04-29",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

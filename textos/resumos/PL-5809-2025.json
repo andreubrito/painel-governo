@@ -1,8 +1,8 @@
 {
  "chave": "PL-5809-2025",
  "rotulo": "PL 5809/2025",
- "dica": "Muda a Lei dos Crimes Ambientais para criar o crime de tráfico de animais silvestres e aumentar penas. Quem vende, compra, exporta, importa, guarda ou transporta ovos, larvas ou animais da fauna silvestre ou exótica sem licença fica sujeito a reclusão de 2 a 5 anos, e multa.",
- "ficha": "Cria o crime de vender, comprar, exportar, importar, guardar ou transportar ovos, larvas ou animais da fauna silvestre ou exótica sem licença, com reclusão de 2 a 5 anos, e multa; vale o mesmo para substâncias e patrimônio genético tirados da fauna silvestre. A pena vai a reclusão de 3 a 8 anos se a espécie é rara ou ameaçada de extinção, se há lucro, morte do animal, violência ou arma de fogo, ou se o crime é entre Estados ou transnacional, entre outros casos. Também aumenta para reclusão de 2 a 5 anos outras penas da lei, inclusive em crimes contra animais silvestres nativos e equídeos. Não vale para o controle da fauna exótica invasora nem para práticas culturalmente referenciadas.",
+ "dica": "Cria o crime de tráfico de animais silvestres, com reclusão de 2 a 5 anos e multa para quem vender, adquirir, transportar ou guardar espécimes da fauna silvestre ou exótica sem autorização, e aumenta penas de outros crimes da Lei dos Crimes Ambientais.",
+ "ficha": "Altera a Lei dos Crimes Ambientais para tipificar o tráfico de animais silvestres: vender, adquirir, transportar, guardar ou ter em cativeiro espécimes da fauna exótica ou silvestre, ou seus produtos, sem permissão, licença ou autorização, com reclusão de 2 a 5 anos e multa. A pena sobe para 3 a 8 anos, entre outros casos, se o animal é de espécie ameaçada de extinção, se há lucro ou se o crime ocorre entre Estados. Ficam de fora o manejo da fauna exótica invasora nociva e as práticas culturalmente referenciadas. Revoga o art. 31.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/106701",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171599",
@@ -10,12 +10,13 @@
  ],
  "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/aee499a9-2813-4a5b-a8fc-f0a84c5d9d9d",
  "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-25",
  "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "segunda_leitura_nota": "correção do resumo de 04/12, que seguia a ementa detalhada do projeto original de 2003; reescrito e conferido frase a frase contra o texto enviado à sanção (Senado, 25/11/2026)",
   "leitura_humana": "pendente"
  }
 }

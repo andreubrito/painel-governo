@@ -1,15 +1,17 @@
 {
  "chave": "PL-694-2026",
  "rotulo": "PL 694/2026",
- "dica": "Cria o Fundo Federal de Pesquisa em Autismo e Neurodivergência (FPNAN), ligado ao Ministério da Ciência, Tecnologia e Inovação, para financiar pesquisas sobre TEA, com prioridade para diagnóstico feminino e envelhecimento autista.",
- "ficha": "Cria o FPNAN, ligado ao Ministério da Ciência, Tecnologia e Inovação, para financiar pesquisas sobre TEA, apoiar tecnologias assistivas, fomentar inovação científica e parcerias público-privadas e promover estudos sobre terapias baseadas em evidências. O fundo é composto por dotações orçamentárias da União, doações e legados, convênios e parcerias e outras fontes previstas em regulamento. O Poder Executivo regulamenta a lei em 120 dias.",
+ "dica": "Institui o Fundo Nacional de Pesquisa em Autismo e Neurodivergência, de natureza contábil e financeira, para financiar pesquisa científica, desenvolvimento tecnológico e inovação ligados ao transtorno do espectro autista e a outras condições de neurodivergência.",
+ "ficha": "O fundo será gerido no âmbito do Poder Executivo federal, nos termos do regulamento. Seus objetivos incluem apoiar tecnologias assistivas, fomentar parcerias entre os setores público e privado e promover estudos sobre terapias baseadas em evidências científicas, com prioridade para o diagnóstico em meninas e mulheres e para o processo de envelhecimento. Suas receitas são dotações orçamentárias, doações e legados, convênios e parcerias e rendimentos de aplicações.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2604113",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3086878"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203934"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3086878",
- "fonte_lida_em": "2026-12-09",
- "escrito_em": "2026-12-09",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203934",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,21 +1,22 @@
 {
  "chave": "PL-7687-2017",
  "rotulo": "PL 7687/2017",
- "dica": "Estabelece sanções para quem discriminar profissionais de limpeza pública, como constrangê-los, impedir sua entrada em estabelecimentos ou recusar atendimento. Prevê advertência, multa e, para entidades privadas, suspensão ou cassação do alvará.",
- "ficha": "Define como discriminação contra profissionais de limpeza pública, entre outros atos, o constrangimento, a proibição de entrar em estabelecimentos, o atendimento diferenciado e o preterimento em emprego ou aluguel. Entidade privada sofre advertência, multa de dez salários mínimos, suspensão do alvará por trinta dias e cassação. Pessoa física sofre advertência, multa de até dez salários mínimos ou serviços comunitários. Órgãos públicos e seus agentes respondem com sanções disciplinares.",
+ "dica": "Estabelece sanções para quem discriminar profissionais de limpeza pública: advertência e multa, dobrada na reincidência, para pessoa física e para entidade privada, que ainda pode ter o alvará de funcionamento suspenso por trinta dias ou cassado.",
+ "ficha": "São atos de discriminação, por exemplo, o constrangimento ou a exposição ao ridículo, a proibição de entrar ou permanecer em estabelecimentos e o preterimento em seleção para emprego. A autoridade pode elevar a multa em até cinco vezes quando ela for inócua pela capacidade econômica do estabelecimento. Para a entidade privada, multa, suspensão ou cassação do alvará implicam inabilitação por doze meses para contratos com a administração pública, créditos de bancos oficiais e benefícios tributários. Órgãos públicos e seus agentes sujeitam-se às sanções disciplinares previstas na legislação a que estejam submetidos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2138680",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1561405"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1561405",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1834161"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1561405",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2023-04-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,21 @@
 {
  "chave": "PL-1270-2026",
  "rotulo": "PL 1270/2026",
- "dica": "Cria infração de trânsito gravíssima para quem usa veículo automotor como instrumento de violência doméstica e familiar contra a mulher, com multa dez vezes e suspensão do direito de dirigir, e cria medida protetiva de suspensão do direito de dirigir na Lei Maria da Penha.",
- "ficha": "A infração inclui, como medida administrativa, o recolhimento do documento de habilitação e a retenção do veículo, e vale para condutas como atropelar ou colidir, perseguir ou rondar a mulher, bloquear sua passagem ou transportá-la contra sua vontade. Na Lei Maria da Penha, a medida protetiva suspende o direito de dirigir de 6 meses a 2 anos, com comunicação imediata ao órgão executivo de trânsito. Quem for condenado judicialmente por crime desse tipo praticado com veículo fica sujeito à cassação da Carteira Nacional de Habilitação.",
+ "dica": "Cria infração de trânsito gravíssima para quem usa veículo automotor como instrumento de violência doméstica e familiar contra a mulher, com multa (dez vezes) e suspensão do direito de dirigir por 12 meses, além de recolhimento do documento de habilitação e retenção do veículo.",
+ "ficha": "A infração vale para quem usa o veículo para atropelar, colidir ou ameaçar atropelar ou colidir com a vítima, perseguir, rondar ou vigiar a mulher de modo a causar-lhe temor ou constrangimento, bloquear sua passagem ou impedir sua livre locomoção, ou transportá-la contra sua vontade. A Carteira Nacional de Habilitação pode ser cassada em caso de condenação judicial por crime desse contexto com emprego de veículo. Na Lei nº 11.340, a suspensão do direito de dirigir do agressor passa a ser medida protetiva de urgência quando o veículo tiver sido utilizado, ou houver fundado receio de que venha a ser, como instrumento de violência, com comunicação ao órgão de trânsito.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2610541",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100758"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3186492"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100758",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3186492",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

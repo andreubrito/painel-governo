@@ -1,22 +1,22 @@
 {
  "chave": "PL-1085-2023",
  "rotulo": "PL 1085/2023",
- "dica": "Torna obrigatória a igualdade salarial entre mulheres e homens na mesma função, muda a CLT para prever multa na discriminação comprovada e manda empresas com vinte ou mais empregados publicar relatórios de transparência salarial.",
- "ficha": "Torna obrigatória a igualdade salarial e remuneratória entre mulheres e homens na mesma função. Na CLT, havendo discriminação comprovada por gênero, raça ou etnia, o juízo determina, além das diferenças salariais, multa equivalente ao décuplo do maior salário pago pelo empregador, elevada em cem por cento na reincidência. Pessoas jurídicas de direito privado com vinte ou mais empregados publicam relatórios de transparência salarial e, se houver desigualdade, apresentam plano de ação com metas e prazos.",
+ "dica": "Torna obrigatória a igualdade salarial e remuneratória entre mulheres e homens para trabalho de igual valor ou mesma função e obriga pessoas jurídicas de direito privado com cem ou mais empregados a publicar relatórios semestrais de transparência salarial.",
+ "ficha": "Altera a Consolidação das Leis do Trabalho: na discriminação por sexo, raça, etnia, origem ou idade, o pagamento das diferenças não afasta a ação por danos morais, e a multa passa a ser dez vezes o novo salário devido ao empregado, em dobro na reincidência. Se houver desigualdade, a empresa apresenta plano de ação com metas e prazos. Quem descumprir a publicação paga multa de até 3% da folha de salários, limitada a cem salários mínimos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2351179",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157368",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2242565"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268202"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2242565",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268202",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2023-05-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

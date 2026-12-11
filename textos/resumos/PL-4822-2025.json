@@ -1,16 +1,18 @@
 {
  "chave": "PL-4822-2025",
  "rotulo": "PL 4822/2025",
- "dica": "Estabelece que cada órgão partidário responde sozinho pelas sanções pecuniárias que causou, proíbe descontar do Fundo Partidário de um órgão dívidas de outro e disciplina o parcelamento.",
- "ficha": "Muda a Lei nº 9.096. A dívida é paga diretamente ao Tesouro Nacional ou ao beneficiário indicado na decisão, e a Justiça Eleitoral fiscaliza o cumprimento. O órgão sancionado pode pedir parcelamento, autorizado pela Justiça Eleitoral, com parcelas mensais de até 2% da cota do Fundo Partidário recebida no mês; a soma de parcelas de diferentes penalidades não passa de 20% da cota. O parcelamento pode ser revogado em caso de inadimplência por mais de 2 parcelas consecutivas ou 3 alternadas.",
+ "dica": "Muda a Lei dos Partidos Políticos: suplente de parlamentar eleito pelo sistema proporcional só toma posse se estiver filiado ao partido do titular ou a partido da mesma federação, e há novas regras para prestação de contas e para fusão e incorporação de partidos.",
+ "ficha": "A Mesa da Casa Legislativa verifica a filiação do suplente antes de convocá-lo e, se ele não estiver filiado ao partido que detém a vaga, convoca o próximo da ordem de sucessão que atenda à exigência. O partido resultante de fusão ou incorporação responde pelas obrigações financeiras dos originários, mas não sofre suspensão ou bloqueio de repasses do Fundo Partidário por contas de exercícios anteriores à fusão. Órgãos partidários que não movimentaram recursos enviam ao juízo eleitoral declaração de ausência de movimentação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2565441",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174764",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009561"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147396"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009561",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147396",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-06-17",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,21 +1,21 @@
 {
  "chave": "PL-1019-2023",
  "rotulo": "PL 1019/2023",
- "dica": "Muda a Lei Geral de Telecomunicações para determinar que o usuário exerça o direito de petição ao órgão regulador de forma direta e em qualquer tempo, sem depender de procedimentos prévios perante a prestadora ou outros órgãos.",
- "ficha": "Muda a Lei Geral de Telecomunicações: renumera o parágrafo único do art. 3º como § 1º e acrescenta o § 2º. O direito de petição perante o órgão regulador, previsto no inciso XI desse artigo, passa a ser exercido pelo usuário de forma direta e em qualquer tempo, sem poder ficar condicionado a procedimentos prévios perante a prestadora de serviço ou outros órgãos.",
+ "dica": "Permite ao usuário de telecomunicações peticionar ao órgão regulador quando a prestadora não atender de forma satisfatória sua solicitação depois de 7 dias corridos do recebimento. Altera a Lei Geral das Telecomunicações; vale 90 dias após a publicação.",
+ "ficha": "Acrescenta § 2º ao art. 3º da Lei Geral das Telecomunicações: o usuário poderá exercer o direito de petição perante o órgão regulador se sua solicitação à prestadora não for atendida de forma satisfatória após 7 dias corridos do recebimento pela prestadora. A lei entra em vigor 90 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2350602",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2240910"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151587"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2240910",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151587",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

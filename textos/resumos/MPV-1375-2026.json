@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1375-2026",
  "rotulo": "MPV 1375/2026",
- "dica": "Amplia a lista de carreiras e planos de cargos que recebem a indenização da Lei nº 12.855, de 2013, de R$ 91,00 por dia de efetivo trabalho em localidades estratégicas, e transforma 254 cargos efetivos vagos em 50.",
- "ficha": "Inclui na indenização da Lei nº 12.855 o Plano de Carreiras e Cargos da Agência Brasileira de Inteligência, a Carreira de Auditoria Federal de Finanças e Controle e a Carreira de Analista Técnico do Poder Executivo Federal em exercício na Polícia Federal, na Polícia Rodoviária Federal e na Secretaria Especial da Receita Federal do Brasil. O valor é de R$ 91,00 por dia de efetivo trabalho em unidades situadas em localidades estratégicas. Convalida os pagamentos feitos aos analistas técnicos de 31 de março de 2026 até a entrada em vigor da medida. Transforma 254 cargos vagos de Agente Administrativo em 50 cargos de Inspetor Federal do Mercado de Capitais.",
+ "dica": "Amplia as carreiras e os planos de cargos com direito à indenização de R$ 191,00 por dia de efetivo trabalho em localidades estratégicas de combate a delitos transfronteiriços, e inclui entre os critérios os Municípios da Amazônia Legal.",
+ "ficha": "As localidades estratégicas são definidas por Município, em relação única, por ato do Ministério da Gestão e da Inovação em Serviços Públicos. O servidor deslocado a outra localidade por necessidade do serviço continua com a indenização enquanto durar o deslocamento. Os servidores em efetivo exercício em unidades do Sistema Penitenciário Federal em Municípios na faixa de fronteira ou na Amazônia Legal têm a indenização assegurada. O valor é corrigido periodicamente por ato do Poder Executivo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2637101",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174944",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157732"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fe60a061-91f1-430d-ab25-7e009025cb76"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157732",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fe60a061-91f1-430d-ab25-7e009025cb76",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-10-28",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

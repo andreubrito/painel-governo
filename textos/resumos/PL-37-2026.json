@@ -1,21 +1,21 @@
 {
  "chave": "PL-37-2026",
  "rotulo": "PL 37/2026",
- "dica": "Institui o Protocolo de Transição Segura para a Vida Adulta, para adolescentes com transtorno mental grave ou deficiência sob acolhimento, prestes a completar a maioridade: as instituições devem elaborar um plano individual de transição a partir dos 16 anos.",
- "ficha": "As instituições de acolhimento, com a rede de saúde e assistência social, devem elaborar o plano individual de transição, que indica encaminhamento prioritário para residência terapêutica ou residência inclusiva. Constatada a incapacidade do adolescente para os atos da vida civil e a ausência de suporte familiar, a direção do acolhimento deve comunicar o Ministério Público com antecedência mínima de 120 dias dos 18 anos. É vedado desligar o jovem só pela maioridade antes da transferência ao serviço de destino.",
+ "dica": "Prevê que adolescentes em acolhimento institucional ou familiar sejam preparados para a transição à vida adulta, em processo planejado, gradual e individualizado, com início obrigatório a partir dos 14 anos, dentro do Plano Individual de Atendimento.",
+ "ficha": "O plano inclui ações de autonomia, educação financeira, projeto de vida, escolarização, qualificação profissional, documentação civil e acesso à saúde, inclusive mental. As regras valem, no que couber, a jovens de 18 a 21 anos que ficaram no acolhimento até a maioridade. Os órgãos de políticas públicas articulam o acesso a Cadastro Único, qualificação, primeiro emprego e habitação. Vale 180 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600083",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075931"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176845"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075931",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176845",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

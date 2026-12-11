@@ -1,15 +1,17 @@
 {
  "chave": "PLS-105-2008",
  "rotulo": "PLS 105/2008",
- "dica": "Prevê incentivo ao empreendedorismo entre as medidas de apoio às pessoas com deficiência, alterando o art. 2º da Lei nº 7.853.",
- "ficha": "Altera o art. 2º da Lei nº 7.853, que dispõe sobre o apoio às pessoas com deficiência, para prever incentivo ao empreendedorismo.",
+ "dica": "Inclui, entre as medidas de apoio às pessoas com deficiência, o incentivo do Poder Público a ações de empreendedorismo e a linhas de crédito voltadas especificamente a elas. Também troca \"portadoras de\" por \"com\" na lei.",
+ "ficha": "Altera a Lei nº 7.853, de 24 de outubro de 1989, para incluir entre as medidas de apoio às pessoas com deficiência o incentivo, pelo Poder Público, a ações de empreendedorismo e a linhas de crédito orientadas especificamente a elas. Atualiza ainda a terminologia da lei, substituindo \"portadoras de\" e \"portadores de\" por \"com\" e trocando outras expressões, como \"deficiente grave não internado\" por \"pessoa com deficiência em estado grave não internada\".",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/84392",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/39415600-5005-4013-9c7d-b4dd4593b1ca"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0bd8ca0e-0a6d-4260-8b38-bd7dd9628d54"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/39415600-5005-4013-9c7d-b4dd4593b1ca",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0bd8ca0e-0a6d-4260-8b38-bd7dd9628d54",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2024-05-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

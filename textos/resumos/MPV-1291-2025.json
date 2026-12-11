@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1291-2025",
  "rotulo": "MPV 1291/2025",
- "dica": "Altera a lei do pré-sal para incluir entre os destinos do Fundo Social ações de mitigação e adaptação às mudanças climáticas, infraestrutura social e habitação de interesse social, e muda a administração do fundo.",
- "ficha": "Altera a Lei nº 12.351, de 22 de dezembro de 2010. Inclui entre as destinações do Fundo Social a mitigação e adaptação às mudanças climáticas e o enfrentamento das consequências sociais e econômicas de calamidades públicas, a infraestrutura social e a habitação de interesse social. O Conselho Deliberativo do Fundo Social propõe a alocação dos recursos no projeto de lei orçamentária anual e publica o plano anual de aplicação e o relatório anual. Revoga os arts. 48, 50 a 57, 59 e 60 da lei.",
+ "dica": "Amplia as destinações do Fundo Social, como clima, calamidades, habitação de interesse social e segurança alimentar, e autoriza a União a vender em leilão seus direitos em acordos de individualização da produção em áreas não concedidas do pré-sal.",
+ "ficha": "Inclui entre as destinações do Fundo Social a infraestrutura social e hídrica, a habitação de interesse social, a segurança alimentar e nutricional e a defesa dos povos indígenas. Para infraestrutura social e segurança alimentar, no mínimo 30% vão ao Nordeste, 15% ao Norte e 10% ao Centro-Oeste. Atos e operações decorrentes de transferências do Fundo para operações reembolsáveis ficam isentos de IRPJ e CSLL de 1º de janeiro de 2026 a 31 de dezembro de 2030. A venda dos direitos da União será por leilão, com valor mínimo e pagamento em parcela única.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2485960",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167447",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868074"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/305c1556-e6e3-4465-8f96-4da1e6d529ee"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868074",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/305c1556-e6e3-4465-8f96-4da1e6d529ee",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-07-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

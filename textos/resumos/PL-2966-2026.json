@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2966-2026",
+ "rotulo": "PL 2966/2026",
+ "dica": "Isenta do Imposto de Renda da Pessoa Física os rendimentos de policiais militares e bombeiros militares dos Estados e do Distrito Federal e de guardas municipais de regime militar, na ativa, na reserva ou reformados, ligados ao vínculo com a corporação.",
+ "ficha": "A isenção cobre vencimentos, gratificações funcionais, adicionais remuneratórios, proventos de aposentadoria, reserva remunerada e reforma. Ficam de fora atividade civil, ganhos de capital, aplicações, aluguéis, pensões alimentícias e rendimentos de cônjuge, companheiro ou dependente. A declaração de ajuste anual continua obrigatória, com os valores isentos em campo próprio. Vale a partir do primeiro dia do exercício financeiro seguinte à publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2630724",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143592"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143592",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-06-09",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

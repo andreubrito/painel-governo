@@ -1,15 +1,18 @@
 {
  "chave": "PL-3397-2024",
  "rotulo": "PL 3397/2024",
- "dica": "Institui o Setembro Neon, campanha nacional anual, em setembro, de combate à violência política de gênero e raça contra a mulher.",
- "ficha": "Institui a campanha nacional Setembro Neon, a ser realizada todo ano em setembro, de conscientização e combate à violência política de gênero e raça contra a mulher. Entre as ações previstas estão a iluminação de prédios públicos com luzes neon, palestras, campanhas de mídia, eventos, prêmios a iniciativas e editais de cultura para artistas.",
+ "dica": "Institui o Setembro Neon, campanha nacional anual, em setembro, de combate à violência política contra a mulher e por motivação racial, com ações de conscientização, divulgação de canais de denúncia e redes de apoio às vítimas.",
+ "ficha": "A campanha promove, entre outras ações, iluminação de prédios públicos com luzes neon, palestras e atividades educativas, campanhas de mídia, eventos, projetos de premiação de iniciativas e editais de cultura voltados a artistas. Também orienta sobre medidas judiciais e administrativas possíveis e apoia atividades de organizações da sociedade civil e organismos internacionais. Vale a partir da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2456237",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471935"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471935",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2951983"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471935",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2025-07-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

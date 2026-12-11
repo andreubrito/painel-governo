@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2525-2026",
+ "rotulo": "PL 2525/2026",
+ "dica": "Prevê que o juiz, verificado risco elevado à vida ou à integridade da mulher, classificado por instrumento padronizado de avaliação de risco, determine de forma fundamentada a designação de um Gestor de Caso para acompanhar individualmente a vítima.",
+ "ficha": "O Gestor de Caso, sem caráter decisório, monitora a situação de risco, mantém contato periódico com a vítima, comunica indícios de descumprimento de medidas protetivas ao juiz, ao Ministério Público e à autoridade policial em até vinte e quatro horas e articula a rede de atendimento. O risco é reavaliado em intervalo máximo de noventa dias. Os entes federativos implementam de forma progressiva, com cobertura mínima em três anos após a regulamentação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2626483",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3133556"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3133556",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-05-20",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

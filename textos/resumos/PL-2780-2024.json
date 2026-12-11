@@ -1,22 +1,22 @@
 {
  "chave": "PL-2780-2024",
  "rotulo": "PL 2780/2024",
- "dica": "Institui a Política Nacional de Minerais Críticos e Estratégicos, para fomentar a pesquisa, a lavra e a transformação desses minerais de forma sustentável, e cria o Comitê de Minerais Críticos e Estratégicos.",
- "ficha": "Institui a Política Nacional de Minerais Críticos e Estratégicos e o Comitê de Minerais Críticos e Estratégicos, vinculado ao Conselho Nacional de Política Mineral e presidido pelo Ministro de Estado de Minas e Energia. O Comitê define, por resolução, os minerais críticos e estratégicos do País, que devem ser reavaliados a cada 2 (dois) anos, e estabelece as prioridades da política.",
+ "dica": "Institui a política nacional de minerais críticos e estratégicos, com a finalidade de fomentar a pesquisa, a lavra, o beneficiamento e a transformação mineral, e cria o conselho de industrialização desses minerais, vinculado à Presidência da República.",
+ "ficha": "Institui a Política Nacional de Minerais Críticos e Estratégicos e o Conselho Nacional para Industrialização de Minerais Críticos e Estratégicos, vinculado à Presidência da República. Prevê que o poder público, por meio do conselho e da ANM, homologue mudança de controle societário de empresa titular de direitos minerários desses minerais, parcerias internacionais de fornecimento que possam afetar a segurança econômica ou geopolítica do País e a alienação de títulos minerários outorgados pela União.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2447259",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174060",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2450892"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/97ba430a-61f8-4362-81c1-b792d692bfe0"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2450892",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/97ba430a-61f8-4362-81c1-b792d692bfe0",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

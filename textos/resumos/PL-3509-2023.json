@@ -1,15 +1,17 @@
 {
  "chave": "PL-3509-2023",
  "rotulo": "PL 3509/2023",
- "dica": "Isenta agricultores familiares de autorização governamental prévia para fabricar, distribuir e vender alimentos coloniais ou artesanais, desde que atendidas as exigências da lei, e exige registro eletrônico de cada produto no município antes da primeira venda.",
- "ficha": "Isenta agricultores familiares de autorização governamental prévia para fabricar, distribuir e vender alimentos coloniais ou artesanais, desde que atendidas as exigências da lei e as normas sobre escala de produção, controle higiênico-sanitário e boas práticas de fabricação. Cada produto deve ter registro eletrônico na Secretaria de Agricultura do município antes da primeira comercialização. O agricultor responde pela inocuidade, identidade, qualidade e segurança do produto, que se sujeita à fiscalização sanitária, de natureza prioritariamente orientadora. O descumprimento é infração sanitária.",
+ "dica": "Isenta agricultores familiares de autorização governamental prévia para fabricar e vender alimentos coloniais ou artesanais, desde que sigam a lei e as normas de higiene, e exige registro eletrônico de cada produto antes da primeira venda.",
+ "ficha": "Cada produto precisa de registro eletrônico antes da primeira comercialização e de rótulo com informações sobre o agricultor familiar responsável, as formas de conservação e o prazo de validade. O registro inclui informações sobre o responsável pela produção e sobre a área geográfica de comercialização do produto. Os produtos ficam sujeitos a fiscalização sanitária, de natureza prioritariamente orientadora. O agricultor responde pela inocuidade, identidade, qualidade e segurança dos produtos, e o descumprimento da lei é infração sanitária.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2373663",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2299402"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207453"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2299402",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207453",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2026-11-30",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

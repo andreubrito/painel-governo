@@ -1,21 +1,21 @@
 {
  "chave": "PL-3228-2025",
  "rotulo": "PL 3228/2025",
- "dica": "Garante a pessoas com autismo e outras neurodivergências com hipersensibilidade sensorial o direito de escolher tecido adaptado no uniforme, ou de ficar dispensadas dele, na escola e no trabalho.",
- "ficha": "Garante a pessoas com autismo e outras neurodivergências que causem hipersensibilidade sensorial o direito de escolher tecido adaptado para a vestimenta em escolas e no trabalho, mediante laudo médico. Se não for possível adaptar, a pessoa fica dispensada do uso obrigatório do modelo. Os custos da adaptação ficam com a instituição ou o empregador. Eles terão 90 dias para se adequar e não podem discriminar nem constranger o beneficiário.",
+ "dica": "Prevê adaptação de uniformes e vestimentas para pessoas com hipersensibilidade sensorial: escolas adotam, quando necessário, medidas como flexibilizar tecido, costuras e etiquetas ou autorizar roupa própria; no trabalho, quem tem diagnóstico e laudo escolhe o tipo de tecido adaptado.",
+ "ficha": "Nas escolas, as medidas valem para estudantes com hipersensibilidade sensorial comprovada, com avaliação individualizada e sem discriminação ou constrangimento; a União presta assistência técnica. No trabalho, o direito de escolher o tecido adaptado vale para pessoas diagnosticadas com Transtorno do Espectro Autista ou outras condições neurodivergentes que provoquem hipersensibilidade sensorial, com laudo médico ou documento de profissional habilitado; sem tecido adequado, usa-se roupa própria dentro de critérios mínimos do empregador. As despesas ficam com o empregador, salvo manifestação expressa, voluntária e por escrito do beneficiário. Vale 90 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2531682",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2948682"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196352"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2948682",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196352",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

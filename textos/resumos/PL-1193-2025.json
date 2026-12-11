@@ -1,15 +1,17 @@
 {
  "chave": "PL-1193-2025",
  "rotulo": "PL 1193/2025",
- "dica": "Permite que recursos dos Fundos dos Direitos da Criança e do Adolescente sejam usados em projetos com crianças e adolescentes do espectro autista e com doenças raras.",
- "ficha": "Acrescenta o inciso VIII ao § 2º-B do art. 260 da Lei nº 8.069, de 13 de julho de 1990 (ECA): os recursos dos Fundos dos Direitos da Criança e do Adolescente poderão ser utilizados em projetos com crianças e adolescentes do espectro autista e com doenças raras. O § 2º-B trata de projetos que os conselhos podem chancelar.",
+ "dica": "Prevê que os recursos do fundo da Criança e do Adolescente poderão ser usados em projetos com crianças e adolescentes do espectro autista e com doenças raras.",
+ "ficha": "Acrescenta ao art. 260 da Lei nº 8.069, de 13 de julho de 1990, a previsão de que os recursos poderão ser utilizados para projetos com crianças e adolescentes do espectro autista e com doenças raras.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2488609",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2871174"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165852"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2871174",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165852",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

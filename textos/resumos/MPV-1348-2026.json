@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1348-2026",
  "rotulo": "MPV 1348/2026",
- "dica": "Destina ao fundo de aparelhamento da Polícia Federal (FUNAPOL) parte da arrecadação das apostas de quota fixa, 1% em 2026 e 2% em 2027, permite usá-lo na saúde de servidores e autoriza até R$ 200 milhões do Tesouro para ele em 2026.",
- "ficha": "Inclui entre as receitas do Fundo para Aparelhamento e Operacionalização das Atividades-fim da Polícia Federal (FUNAPOL) valores da loteria de apostas de quota fixa: 1% da arrecadação em 2026 e 2% em 2027. Os recursos do fundo poderão custear a saúde dos servidores da Polícia Federal, inclusive com ressarcimento de gastos comprovados, e a retribuição por atividade extraordinária, desde que instituída em lei. Por ato do Ministério da Justiça e Segurança Pública, o custeio da saúde pode abranger servidores da Polícia Rodoviária Federal e da Polícia Penal Federal. Autoriza o Poder Executivo a ampliar em 2026 as dotações do fundo com recursos livres do Tesouro Nacional, até R$ 200 milhões.",
+ "dica": "Destina ao Funapol, fundo da Polícia Federal, 3% do produto da arrecadação das apostas de quota fixa, após deduções, com 1% em 2026 e 2% em 2027, e permite usar recursos do fundo na saúde dos servidores.",
+ "ficha": "Permite custear com recursos do Funapol a saúde dos servidores da Polícia Federal, inclusive por ressarcimento de gastos comprovados, e a retribuição por atividade extraordinária, desde que instituída em lei. Ato do Ministério da Justiça e Segurança Pública pode estender o custeio da saúde a servidores da Polícia Rodoviária Federal e da Polícia Penal Federal. Autoriza o Executivo, em 2026, a ampliar as dotações do Funapol com recursos livres do Tesouro Nacional, até R$ 200.000.000,00.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2613550",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173493",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117421"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3a697701-2772-4449-89f7-74535ffd0ea3"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117421",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3a697701-2772-4449-89f7-74535ffd0ea3",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-07-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

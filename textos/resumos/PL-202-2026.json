@@ -1,21 +1,21 @@
 {
  "chave": "PL-202-2026",
  "rotulo": "PL 202/2026",
- "dica": "Inclui no Estatuto da Pessoa Idosa medidas protetivas de urgência que o juiz poderá aplicar de imediato quando houver violência contra a pessoa idosa, e define como crime o descumprimento delas.",
- "ficha": "Acrescenta ao Estatuto da Pessoa Idosa um capítulo de medidas protetivas de urgência, que o juiz poderá aplicar de imediato diante de violência contra a pessoa idosa, de ofício ou a pedido, entre outros, do Ministério Público, da Defensoria Pública, de familiar ou da própria pessoa idosa. O prazo máximo para concedê-las é de 48 horas após o conhecimento do fato. Ao agressor podem ser impostos, por exemplo, afastamento do lar, proibição de aproximação e contato e suspensão ou restrição do porte de armas. Descumprir a medida é crime, com detenção de 3 meses a 2 anos.",
+ "dica": "Cria no Estatuto da Pessoa Idosa medidas protetivas de urgência para a pessoa idosa em situação de violência, como o afastamento do agressor do lar e a proibição de aproximação e contato. Descumprir a decisão judicial passa a ter pena de reclusão de 2 a 5 anos e multa.",
+ "ficha": "O juiz deve decidir sobre as medidas protetivas em 48 horas após receber a comunicação de violência ou de sua iminência. Em risco atual ou iminente, o agressor é afastado de imediato do lar, por autoridade judicial ou, onde o Município não for sede de comarca, por delegado ou policial, com comunicação ao juiz em até 24 horas. As medidas incluem suspensão da posse ou restrição do porte de armas, monitoração eletrônica e, em violência patrimonial ou financeira, bloqueio de contas e suspensão de procurações.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600561",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078039"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203161"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078039",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203161",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,15 +1,18 @@
 {
  "chave": "PL-1905-2025",
  "rotulo": "PL 1905/2025",
- "dica": "Muda a Lei nº 15.069, de 23 de dezembro de 2024 (Política Nacional de Cuidados) para incluir, entre os objetivos da política, a ampla divulgação dos direitos aos beneficiários, e prever campanhas de conscientização.",
- "ficha": "Altera os arts. 4º e 9º da Lei nº 15.069, de 23 de dezembro de 2024, que institui a Política Nacional de Cuidados. Acrescenta o objetivo de promover a ampla divulgação dos direitos previstos aos beneficiários e inclui, no art. 9º, a promoção de ampla divulgação dos direitos ao cuidado por meio de campanhas de conscientização e ações de disseminação.",
+ "dica": "Acrescenta à Lei nº 15.069, que institui a Política Nacional de Cuidados, a promoção da ampla divulgação dos direitos previstos aos beneficiários e, no art. 9º, divulgação dos direitos ao cuidado por campanhas de conscientização e ações de disseminação.",
+ "ficha": "Inclui no art. 4º da Lei nº 15.069, de 23 de dezembro de 2024, o item de promover a ampla divulgação dos direitos previstos aos beneficiários. Inclui no § 2º do art. 9º a promoção de ampla divulgação dos direitos ao cuidado por meio de campanhas de conscientização e ações de disseminação. A lei entra em vigor na data da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2501023",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893116"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893116",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2954448"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893116",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2025-10-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4501-2020",
+ "rotulo": "PL 4501/2020",
+ "dica": "Veda a distribuição e a comercialização, nas escolas de educação básica públicas e privadas, de alimentos ultraprocessados e de preparações e bebidas com altos teores de calorias, gordura saturada, gordura trans, açúcar livre ou sal, ou com adição de edulcorantes.",
+ "ficha": "Cantinas e demais estabelecimentos comerciais nas escolas de educação básica ficam proibidos de vender ultraprocessados e preparações e bebidas com altos teores de calorias, gordura saturada, gordura trans, açúcar livre ou sal. Devem oferecer diariamente ao menos uma opção de lanche que contribua para a saúde dos escolares e opções de alimento e de bebida para estudantes com necessidades alimentares especiais. Nas escolas de educação infantil com crianças menores de dois anos, fica vedada a oferta de preparações com açúcar, incluindo sucos naturais. É vedada a propaganda desses produtos na escola.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/144610",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ecb00d73-6ecc-406f-9c85-45061592d0ae"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ecb00d73-6ecc-406f-9c85-45061592d0ae",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,15 +1,17 @@
 {
  "chave": "PL-4017-2025",
  "rotulo": "PL 4017/2025",
- "dica": "Institui a Política Nacional de Desenvolvimento e Capacitação da Juventude, com ações de educação, qualificação profissional, fortalecimento dos vínculos familiares e segurança da população jovem.",
- "ficha": "O poder público deve fomentar programas de educação técnica e profissionalizante para jovens entre 15 e 29 anos, e o Governo Federal fará parcerias com o setor privado para cursos de capacitação gratuitos. Cria o Programa Nacional de Incentivo ao Empreendedorismo Juvenil, com suporte técnico, microcrédito e mentorias, e o Conselho Nacional de Desenvolvimento da Juventude, órgão consultivo vinculado ao Ministério da Educação.",
+ "dica": "Institui a Política Nacional de Desenvolvimento e Capacitação da Juventude, com incentivo a programas de apoio da família à formação dos jovens, campanhas sobre os riscos do uso de drogas e da violência e programas esportivos e culturais gratuitos.",
+ "ficha": "Acrescenta ao art. 15 da Lei nº 12.852, de 5 de agosto de 2013, a ampliação da oferta de cursos e programas de educação profissional e tecnológica. O Poder Executivo deverá apresentar relatórios anuais sobre a execução e manter em plataforma digital de livre acesso informações sobre conselhos e órgãos gestores de juventude, entidades cadastradas junto à Secretaria Nacional da Juventude e acordos de cooperação do Sinajuve.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2545963",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2975385"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058649"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2975385",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058649",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-04-15",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

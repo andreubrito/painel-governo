@@ -1,21 +1,21 @@
 {
  "chave": "PL-702-2023",
  "rotulo": "PL 702/2023",
- "dica": "Acrescenta ao Código de Processo Penal a regra de que os processos que apuram crimes de redução a condição análoga à de escravo têm prioridade de tramitação em todas as instâncias.",
- "ficha": "Acrescenta um artigo ao Código de Processo Penal: os processos que apurem a prática de crimes de redução a condição análoga à de escravo terão prioridade de tramitação em todas as instâncias. A lei entra em vigor na data de sua publicação.",
+ "dica": "Inclui o crime de redução a condição análoga à de escravo entre os casos com prioridade de tramitação em todas as instâncias no Código de Processo Penal, ao lado do crime hediondo.",
+ "ficha": "Muda o art. 394-A do Código de Processo Penal: terão prioridade de tramitação em todas as instâncias os processos que apurem a prática de crime hediondo e de crime de redução a condição análoga à de escravo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2349447",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2237941"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327495"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2237941",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327495",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2023-11-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

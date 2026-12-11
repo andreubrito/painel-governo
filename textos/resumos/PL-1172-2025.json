@@ -1,15 +1,17 @@
 {
  "chave": "PL-1172-2025",
  "rotulo": "PL 1172/2025",
- "dica": "Institui a Carteira Nacional de Pacientes com Doenças Crônicas, Raras e Transplantados, preferencialmente digital, com informações médicas do paciente acessíveis a profissionais de saúde de serviços públicos e privados.",
- "ficha": "A carteira terá nome, CPF, cartão do SUS, descrição da doença ou condição de transplantado, contato de emergência, medicamentos de uso contínuo, alergias, médico responsável e, se houver, tipo e data do transplante. É emitida gratuitamente por convênios entre o Ministério da Saúde e estados e municípios, mediante laudo médico, com validade nacional de 12 meses. Profissionais acessam os dados com autorização do paciente ou, em emergência, automaticamente pelas equipes de atendimento.",
+ "dica": "Institui a Carteira Nacional de Pacientes com Doenças Crônicas e Raras e Transplantados, que reúne e disponibiliza informações essenciais de saúde desses pacientes para facilitar o atendimento em serviços de saúde públicos e privados.",
+ "ficha": "A carteira terá formato preferencialmente digital e será integrada aos demais meios de identificação do SUS. O Poder Executivo definirá os critérios para emissão, as informações disponibilizadas, a atualização dos dados, o acesso por profissionais de saúde, com autorização do paciente ou em caso de urgência, e a proteção de dados conforme a LGPD. Emissão e uso são gratuitos, com cooperação entre União, Estados, Distrito Federal e Municípios.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2488444",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2870717"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3024467"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2870717",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3024467",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-12-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

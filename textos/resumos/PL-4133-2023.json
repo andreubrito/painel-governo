@@ -1,22 +1,22 @@
 {
  "chave": "PL-4133-2023",
  "rotulo": "PL 4133/2023",
- "dica": "Define diretrizes para a política industrial, tecnológica e de comércio exterior: o Executivo apresenta ao Legislativo, a cada mandato presidencial, uma política com objetivos, metas e instrumentos, e presta contas todo ano.",
- "ficha": "No fim do primeiro ano de cada mandato presidencial, o Poder Executivo Federal apresenta ao Poder Legislativo a política industrial, tecnológica e de comércio exterior, com objetivos e metas medidos por indicadores como produção, empregos criados, conteúdo nacional, competitividade e redução de gases de efeito estufa. A política deve apontar os instrumentos usados para cada objetivo, como compras públicas, financiamentos de bancos públicos e subvenções e desonerações fiscais. O Executivo presta contas ao Congresso Nacional todo ano, com relatório sobre o cumprimento das metas.",
+ "dica": "Fixa as bases da política industrial, tecnológica, de inovação e de comércio exterior, apresentada no primeiro ano de cada governo e reunindo os programas oficiais de fomento da administração direta e indireta da União, com objetivos e metas por setores estratégicos, missões ou desafios.",
+ "ficha": "Fixa as bases da política industrial, tecnológica, de inovação e de comércio exterior, apresentada no primeiro ano de cada governo. Os órgãos da administração federal, direta e indireta, deverão priorizar as diretrizes dessa política e atuar de forma coordenada. Os objetivos e metas serão formulados por indicadores como níveis de produção, conteúdo nacional, empregos criados e redução das emissões de gases de efeito estufa. Altera as Leis nºs 15.122, 14.133, 8.987 e 11.079 e revoga dispositivo da Lei nº 14.195.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2382675",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175231",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318092"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3161285"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318092",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3161285",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-07-15",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

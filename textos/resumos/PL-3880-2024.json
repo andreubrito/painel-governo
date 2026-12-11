@@ -1,22 +1,22 @@
 {
  "chave": "PL-3880-2024",
  "rotulo": "PL 3880/2024",
- "dica": "Inclui a violência vicária entre as formas de violência doméstica e familiar contra a mulher da Lei Maria da Penha: violência praticada contra filho, dependente, outro parente ou pessoa da rede de apoio da mulher visando atingi-la.",
- "ficha": "Acrescenta o inciso VI ao art. 7º da Lei nº 11.340 (Lei Maria da Penha), que define a violência vicária como qualquer forma de violência praticada contra filho, dependente ou outro parente ou pessoa da rede de apoio da mulher visando atingi-la. Com isso, ela passa a constar da lista de formas de violência doméstica e familiar contra a mulher desse artigo.",
+ "dica": "Inclui a violência vicária entre as formas de violência doméstica e familiar da Lei Maria da Penha, cria o crime de vicaricídio, com reclusão de 20 a 40 anos, e o põe entre os crimes hediondos.",
+ "ficha": "Violência vicária é a praticada contra descendente, ascendente, dependente, enteado, parente, pessoa sob guarda ou responsabilidade direta da mulher ou pessoa de sua rede de apoio, com vistas a atingi-la. Vicaricídio é matar descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade direta da mulher, para lhe causar sofrimento, punição ou controle, em violência doméstica e familiar. A pena aumenta de 1/3 até a metade se o crime for praticado na presença da mulher, contra criança, adolescente, pessoa idosa ou com deficiência, ou em descumprimento de medida protetiva de urgência.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2462009",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173288",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484097"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cc670b30-9743-4931-a49d-aaaf2dc9064c"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484097",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cc670b30-9743-4931-a49d-aaaf2dc9064c",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-03-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

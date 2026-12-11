@@ -1,15 +1,17 @@
 {
  "chave": "PL-5478-2025",
  "rotulo": "PL 5478/2025",
- "dica": "Institui a Política Nacional de Diagnóstico Laboratorial, para organizar e integrar ao SUS os laboratórios de análises clínicas e postos de coleta, sob coordenação do Ministério da Saúde, e fixa regras para o funcionamento desses serviços.",
- "ficha": "Institui a Política Nacional de Diagnóstico Laboratorial, coordenada pelo Ministério da Saúde e atualizada ao menos a cada triênio, para organizar e integrar ao SUS os laboratórios de análises clínicas e postos de coleta. A ANVISA regulamenta os requisitos técnico-sanitários de funcionamento, e laboratórios e postos devem manter estrutura compatível e controle de qualidade interno e externo. Os serviços privados abrangidos devem operar de forma interoperável com o SUS, notificando resultados de interesse epidemiológico. As tabelas de remuneração dos exames no SUS devem ser atualizadas anualmente com base em índice pactuado.",
+ "dica": "Institui a Política Nacional de Diagnóstico e Vigilância Laboratorial (PNDVL) no SUS, para organizar e integrar a rede de laboratórios públicos e privados que fazem exames de análises clínicas ou ações de vigilância laboratorial.",
+ "ficha": "Os serviços de diagnóstico laboratorial devem observar as normas da ANVISA. São requisitos de funcionamento da rede: responsável técnico habilitado, programas de controle de qualidade e rastreabilidade das amostras da coleta ao descarte. Os serviços da rede do SUS devem ser interoperáveis com a Rede Nacional de Dados em Saúde. A lei não restringe testes de triagem em unidades básicas, farmácias, consultórios e serviços itinerantes, observada a regulamentação sanitária.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2578689",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3033767"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211864"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3033767",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211864",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

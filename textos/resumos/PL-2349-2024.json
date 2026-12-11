@@ -1,0 +1,22 @@
+{
+ "chave": "PL-2349-2024",
+ "rotulo": "PL 2349/2024",
+ "dica": "Autoriza o CFMV a criar uma Caixa de Assistência dos Profissionais de Medicina Veterinária e de Zootecnia inscritos nos CRMVs, com personalidade jurídica e patrimônio próprios, vinculada ao CFMV e sob sua fiscalização.",
+ "ficha": "A Caixa tem sede em Brasília e diretoria executiva de 5 membros, 3 indicados pelo CFMV e 2 pelos CRMVs. Entre suas rendas estão 50% da taxa de Anotação de Responsabilidade Técnica (ART) e a contribuição dos associados. Conforme o regimento e suas disponibilidades, assegura auxílios pecuniários reembolsáveis, pecúlio, bolsas de estudo reembolsáveis, assistência médica e auxílio-funeral, pagos só 1 ano após a primeira contribuição.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2625610",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/164112",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ecda290d-eb4b-4dc8-bc60-d0a6eba12e5e"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ecda290d-eb4b-4dc8-bc60-d0a6eba12e5e",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-05-14",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

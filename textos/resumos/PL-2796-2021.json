@@ -1,16 +1,18 @@
 {
  "chave": "PL-2796-2021",
  "rotulo": "PL 2796/2021",
- "dica": "Cria o marco legal da indústria de jogos eletrônicos, que abrange fabricação, importação, comercialização e desenvolvimento, e altera as Leis nºs 8.313, de 1991, 8.685, de 1993, e 9.279, de 1996.",
- "ficha": "Trata também do uso de jogos eletrônicos em ambiente escolar, em terapia ocupacional e em treinamento de condução de veículo e de máquina, além de tributação, formação de recursos humanos, patentes de produto e registro de jogos eletrônicos.",
+ "dica": "Cria o marco legal da indústria de jogos eletrônicos: regula fabricação, importação, comercialização, desenvolvimento e uso comercial, que são livres, sem autorização estatal prévia para desenvolver e explorar, com classificação etária indicativa feita pelo Estado.",
+ "ficha": "Cria o marco legal para a indústria de jogos eletrônicos. A fabricação, a importação, a comercialização, o desenvolvimento e o uso comercial são livres, e o Estado realiza a classificação etária indicativa, considerando os riscos das microtransações. Jogos com aposta e prêmios, promoções comerciais e modalidades lotéricas não são considerados jogos eletrônicos. Empresas com receita bruta de até R$ 16.000.000,00 no ano anterior são elegíveis ao tratamento especial de fomento, se atenderem a critérios de inovação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2293861",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/154931",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/50f5d490-feba-479e-9a7d-74c52ae841e8"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2405986"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/50f5d490-feba-479e-9a7d-74c52ae841e8",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2405986",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-04-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

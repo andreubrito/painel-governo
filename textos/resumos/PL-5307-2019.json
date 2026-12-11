@@ -1,16 +1,18 @@
 {
  "chave": "PL-5307-2019",
  "rotulo": "PL 5307/2019",
- "dica": "Institui a Política Nacional de Conscientização e Orientação sobre as Doenças Inflamatórias Intestinais (Doença de Crohn e Retocolite Ulcerativa), com campanhas de divulgação, mutirões de colonoscopias e exames priorizados nos casos suspeitos.",
- "ficha": "A política é executada de forma integrada por União, Estados, Distrito Federal e Municípios, por meio do SUS, e havendo suspeita clínica, os exames laboratoriais e de imagem devem ser feitos em no máximo trinta dias da consulta. Hospitais públicos designam data e local para encontros mensais entre associações e pacientes recém diagnosticados. Portadores presos ficam em celas separadas em períodos de crise. As campanhas se intensificam a cada mês de maio.",
+ "dica": "Institui a Política Nacional de Assistência, Conscientização e Orientação sobre as Doenças Inflamatórias Intestinais (doença de Crohn e retocolite ulcerativa), desenvolvida por União, Estados, Distrito Federal e Municípios por meio do SUS.",
+ "ficha": "Prevê campanhas de divulgação, mutirões de colonoscopias em hospitais públicos, com prioridade para casos suspeitos, e programa permanente de educação em saúde para pacientes recém-diagnosticados. Havendo suspeita clínica após a primeira consulta, exames laboratoriais e de imagem têm prioridade e devem sair em no máximo 30 dias. Destina celas separadas a presos com a doença nos períodos de crise. Cria a campanha Maio Roxo, todo mês de maio.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2222726",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/159476",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1814294"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/80041cbb-1c5a-4743-91be-5b6155193994"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1814294",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/80041cbb-1c5a-4743-91be-5b6155193994",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-05-05",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

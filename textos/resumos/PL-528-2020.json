@@ -1,22 +1,22 @@
 {
  "chave": "PL-528-2020",
  "rotulo": "PL 528/2020",
- "dica": "Institui os programas nacionais de combustível sustentável de aviação (ProBioQAV), de diesel verde (PNDV) e de descarbonização do produtor e importador de gás natural e de incentivo ao biometano, e altera os limites de mistura de etanol anidro à gasolina C e de biodiesel ao diesel.",
- "ficha": "Integra o RenovaBio, o Programa Mover e o PBEV pela análise de ciclo de vida: ciclo do poço à roda até 31 de dezembro de 2031 e ciclo do berço ao túmulo a partir de 1º de janeiro de 2032. Dispõe sobre a regulamentação e a fiscalização da captura e da estocagem geológica de dióxido de carbono e da produção e comercialização dos combustíveis sintéticos. O PBEV divulga ao consumidor as emissões de GEE de cada veículo. Revoga dispositivo da Lei nº 10.438.",
+ "dica": "Institui o Programa Nacional de Combustível Sustentável de Aviação (ProBioQAV), o Programa Nacional de Diesel Verde (PNDV) e programa de incentivo ao biometano; muda os limites de mistura de etanol na gasolina e de biodiesel no diesel; regula a captura e a estocagem de dióxido de carbono.",
+ "ficha": "Altera os limites máximo e mínimo do teor de mistura de etanol anidro à gasolina C e de biodiesel ao diesel vendidos ao consumidor final. Regulamenta e fiscaliza a captura e a estocagem geológica de dióxido de carbono e a produção e a comercialização de combustíveis sintéticos. Determina que as iniciativas do RenovaBio, do Programa Mover, do PBEV e do Proconve ocorram de forma integrada.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2238434",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/162696",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/34574abc-6735-456a-99ae-397bd4a939bb"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2477504"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/34574abc-6735-456a-99ae-397bd4a939bb",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2477504",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-09-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

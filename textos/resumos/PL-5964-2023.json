@@ -1,15 +1,18 @@
 {
  "chave": "PL-5964-2023",
  "rotulo": "PL 5964/2023",
- "dica": "Muda o Código de Trânsito Brasileiro: define equipamento automotor de uso restrito como aparelho autopropelido de circulação vedada nas vias, dispensado de registro e licenciamento, e só o deixa circular com licença especial da autoridade de trânsito, em itinerário e horário fixados.",
- "ficha": "Circular sem licença especial, com veículo de competição ou equipamento automotor de uso restrito em via pública, é infração gravíssima, com multa (três vezes) e remoção; a liberação depende do pagamento ou depósito da multa. As regras dos arts. 120 e 130 não se aplicam a veículos de uso bélico e equipamentos de uso restrito. A lei vale um ano após a publicação.",
+ "dica": "Muda o Código de Trânsito para definir equipamento automotor de uso restrito: aparelho autopropelido que não pode circular em vias públicas e fica dispensado de registro, emplacamento e licenciamento. Circular em via pública sem licença especial vira infração gravíssima.",
+ "ficha": "Muda o Código de Trânsito Brasileiro: equipamento automotor de uso restrito e veículo alterado para competição só circulam em via pública com licença especial da autoridade de trânsito, em itinerário e horário fixados. Sem ela, a infração é gravíssima, com multa (três vezes) e remoção. A liberação depende apenas do pagamento ou depósito da multa e das despesas de remoção e estada, se houver; o órgão pode decidir entre remover e conceder licença especial, com anuência do proprietário.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2412160",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2374011"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2374011",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211261"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2374011",
- "fonte_lida_em": "2026-12-09",
- "escrito_em": "2026-12-09",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

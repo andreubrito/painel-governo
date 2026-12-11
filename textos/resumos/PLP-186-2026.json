@@ -1,22 +1,22 @@
 {
  "chave": "PLP-186-2026",
  "rotulo": "PLP 186/2026",
- "dica": "Muda a Lei Complementar nº 123: o limite de receita bruta anual do Microempreendedor Individual (MEI) será de R$ 140.000,00, com efeitos a partir de 1º de janeiro de 2028, e de R$ 110.000,00 em 2027; no âmbito rural, o MEI poderá ter até dois empregados.",
- "ficha": "No início de atividades, o limite é de R$ 11.666,67 multiplicados pelo número de meses até o fim do ano-calendário; em 2027, R$ 9.166,67 por mês. No âmbito rural, quem tenha até dois empregados, que recebam exclusivamente um salário mínimo ou o piso da categoria, poderá ser MEI. Em caso de afastamento legal de empregado, será permitido contratar número equivalente, inclusive por prazo determinado. A ampliação do limite fica condicionada à consideração da renúncia de receita na lei orçamentária anual de 2027 a 2029.",
+ "dica": "Atualiza o limite de receita bruta anual do MEI para R$ 140.000,00, com R$ 110.000,00 no ano-calendário de 2027, e concede remissão integral dos créditos da União de MEIs até 13 de outubro de 2026, com condições.",
+ "ficha": "O MEI rural pode ter até 2 empregados que recebam exclusivamente 1 salário mínimo ou o piso da categoria. A remissão alcança créditos inscritos ou não em dívida ativa, mas o beneficiário deve manter em dia os recolhimentos dos 6 meses seguintes, sob pena de cancelamento, e a baixa dos créditos depende de requerimento com comprovação de desistência das ações judiciais sobre eles. Não há restituição do que foi pago.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2635476",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175969",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153934"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/49506c16-0172-46b6-b5df-158520caa439"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153934",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/49506c16-0172-46b6-b5df-158520caa439",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-10-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

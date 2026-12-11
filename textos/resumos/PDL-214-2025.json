@@ -1,22 +1,22 @@
 {
  "chave": "PDL-214-2025",
  "rotulo": "PDL 214/2025",
- "dica": "Susta os efeitos do Decreto nº 12.466, de 22 de maio de 2025, que trata do aumento de alíquota do Imposto sobre Operações de Crédito, Câmbio e Seguro ou Relativas a Títulos ou Valores Mobiliários (IOF).",
- "ficha": "Susta, com base no art. 49, inciso V, da Constituição Federal, os efeitos do Decreto nº 12.466, de 22 de maio de 2025, que trata do aumento de alíquota do Imposto sobre Operações de Crédito, Câmbio e Seguro ou Relativas a Títulos ou Valores Mobiliários (IOF). O decreto legislativo entra em vigor na data de sua publicação.",
+ "dica": "Susta os Decretos nºs 12.466, de 22 de maio de 2025, 12.467, de 23 de maio de 2025, e 12.499, de 11 de junho de 2025, e restabelece a redação do Decreto nº 6.306, de 14 de dezembro de 2007, vigente antes das alterações.",
+ "ficha": "Susta os Decretos nºs 12.466, de 22 de maio de 2025, 12.467, de 23 de maio de 2025, e 12.499, de 11 de junho de 2025. Com isso, volta a valer a redação do Decreto nº 6.306, de 14 de dezembro de 2007, que estava em vigor antes das alterações feitas por esses decretos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2515648",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169312",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916620"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/31057408-3d99-4690-8d35-6bff66307cd9"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916620",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/31057408-3d99-4690-8d35-6bff66307cd9",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2025-06-26",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,16 +1,18 @@
 {
  "chave": "PL-914-2024",
  "rotulo": "PL 914/2024",
- "dica": "Institui o Programa Mobilidade Verde e Inovação (Programa Mover), com requisitos obrigatórios para a comercialização de veículos novos, regime de incentivos à pesquisa e desenvolvimento, regime de autopeças não produzidas e fundo industrial.",
- "ficha": "Institui o Programa Mobilidade Verde e Inovação (Programa Mover), com requisitos obrigatórios para a comercialização de veículos novos, entre eles rotulagem veicular, eficiência energética, sistema de reciclagem e tecnologia assistiva. Cria o Fundo Nacional de Desenvolvimento Industrial e Tecnológico (FNDIT). Altera o Decreto-Lei nº 1.804, de 3 de setembro de 1980, e revoga dispositivos da Lei nº 13.755, de 10 de dezembro de 2018.",
+ "dica": "Institui o Programa Mover, com requisitos obrigatórios para comercializar veículos novos produzidos no País e importar veículos novos, regime de incentivos a pesquisa e desenvolvimento, regime de autopeças não produzidas e um fundo de desenvolvimento industrial e tecnológico.",
+ "ficha": "Institui o Programa Mover. O Poder Executivo federal estabelecerá requisitos obrigatórios para veículos novos relativos a eficiência energética e emissão de dióxido de carbono, reciclabilidade, rotulagem veicular integrada e desempenho estrutural e tecnologias assistivas à direção, comprovados perante o Ministério do Desenvolvimento, Indústria, Comércio e Serviços. A partir de 2027 serão estabelecidos requisitos de pegada de carbono do produto. O programa traz ainda regime de incentivos à pesquisa e ao desenvolvimento, regime de autopeças não produzidas e o Fundo Nacional de Desenvolvimento Industrial e Tecnológico.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2422697",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/163889",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/386c628f-a199-4388-bf7f-002faab0d890"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2438890"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/386c628f-a199-4388-bf7f-002faab0d890",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2438890",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-06-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

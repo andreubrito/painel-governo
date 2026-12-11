@@ -1,16 +1,18 @@
 {
  "chave": "PL-5760-2023",
  "rotulo": "PL 5760/2023",
- "dica": "Manda inscrever imediatamente, para receber de forma automática o Benefício de Prestação Continuada, todas as mulheres resgatadas do trabalho escravo ou análogo à escravidão por órgãos governamentais, até alcançarem o direito à aposentadoria.",
- "ficha": "A concessão do benefício ocorre sem prejuízo das investigações e dos processos judiciais. A lei entra em vigor 60 dias após a publicação.",
+ "dica": "Estabelece proteção e acolhimento de trabalhadores resgatados de condição análoga à de escravo e impõe ao poder público e aos empregadores o dever de assegurar aos trabalhadores domésticos proteção contra abuso, assédio, discriminação e violência.",
+ "ficha": "Atendidos os critérios de elegibilidade, quem for resgatado tem prioridade no Programa Bolsa Família. O trabalhador identificado em ação de fiscalização do Ministério do Trabalho e Emprego terá direito a seis parcelas de seguro-desemprego de um salário mínimo cada. Havendo indícios de trabalho análogo ao de escravo contra trabalhadora doméstica, a autoridade policial comunica, em até 48 horas, o Ministério do Trabalho e Emprego e o Ministério Público do Trabalho.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2407561",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166703",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365997"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e58fb5e0-64de-4113-a652-96aad42a7d47"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365997",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e58fb5e0-64de-4113-a652-96aad42a7d47",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-06-10",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

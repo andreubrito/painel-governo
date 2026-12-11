@@ -1,16 +1,18 @@
 {
  "chave": "PL-3446-2019",
  "rotulo": "PL 3446/2019",
- "dica": "Autoriza incluir a equoterapia entre as práticas previstas na Política Nacional de Práticas Integrativas e Complementares (PNPIC), no âmbito do Sistema Único de Saúde (SUS). Altera a Lei nº 13.830, de 13 de maio de 2019.",
- "ficha": "Altera a Lei nº 13.830, de 13 de maio de 2019, para autorizar a inclusão da equoterapia entre as práticas previstas na Política Nacional de Práticas Integrativas e Complementares (PNPIC), no âmbito do Sistema Único de Saúde (SUS).",
+ "dica": "Autoriza o Ministério da Saúde a expedir instruções para incluir a equoterapia entre as práticas da Política Nacional de Práticas Integrativas e Complementares (PNPIC) no SUS e permite que entes federativos contratem entidades para o serviço.",
+ "ficha": "Acrescenta o art. 1º-A à Lei nº 13.830, de 13 de maio de 2019. O Ministério da Saúde fica autorizado a expedir instruções para incluir a equoterapia na PNPIC. Os entes federativos podem firmar ajustes com entidades públicas ou privadas para prestar serviços de equoterapia no tratamento da pessoa com deficiência, por contrato, convênio, termo de fomento, termo de cooperação ou instrumento semelhante.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2207520",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/163448",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1763216"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0e968628-a2d1-42df-b205-9bdad36dbf8d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1763216",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0e968628-a2d1-42df-b205-9bdad36dbf8d",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

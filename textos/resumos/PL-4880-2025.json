@@ -1,21 +1,21 @@
 {
  "chave": "PL-4880-2025",
  "rotulo": "PL 4880/2025",
- "dica": "Muda a Lei nº 15.211, de 17 de setembro de 2025, para obrigar fornecedores de tecnologia da informação com upload, compartilhamento ou transmissão de conteúdo audiovisual a ter sistemas automatizados de detecção de material de abuso sexual infantil.",
- "ficha": "Obriga fornecedores de produtos ou serviços de tecnologia da informação com upload, compartilhamento ou transmissão de conteúdo audiovisual a implementar sistemas automatizados de detecção que incluam, no mínimo, comparação por hash criptográfico, detecção de nudez com estimativa de idade, análise contextual e aprendizado de máquina. Os sistemas devem ser auditáveis por terceiros credenciados, com prazo de 90, 180 ou 360 dias, conforme o número de usuários cadastrados. Amplia os itens dos relatórios, como o tempo médio entre detecção e remoção, e determina painel público online da autoridade administrativa.",
+ "dica": "Obriga os fornecedores do art. 27 da Lei nº 15.211 a adotar medidas tecnológicas de prevenção e identificação automática dos conteúdos de que ele trata e isenta de responsabilidade civil e penal, em certos casos, fornecedores direcionados a crianças e adolescentes ou de acesso provável por eles.",
+ "ficha": "Os fornecedores do art. 27 da Lei nº 15.211 passam a adotar medidas tecnológicas adequadas de prevenção e identificação automática dos conteúdos de que ele trata, um ano após a publicação. Fornecedores de tecnologia da informação direcionados a crianças e adolescentes ou de acesso provável por eles não respondem civil ou penalmente por indisponibilizar conteúdo em atendimento aos arts. 27 e 29 nem por comunicar às autoridades competentes em atendimento aos arts. 27 e 28. A autoridade administrativa autônoma promoverá transparência dos relatórios do art. 31, nos termos da regulamentação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2566319",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010839"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211479"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010839",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211479",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,15 +1,17 @@
 {
  "chave": "PL-977-2026",
  "rotulo": "PL 977/2026",
- "dica": "Cria a Assistência de Transição de Cuidados no SUS, para dar continuidade à assistência ao paciente entre a alta do hospital de agudos e o retorno ao domicílio ou à unidade de longa permanência, em unidades de transição ou em domicílio monitorado.",
- "ficha": "A assistência é prestada por equipes multidisciplinares em Unidades de Transição de Cuidados ou na Modalidade Domiciliar Monitorada, que intensifica o Programa \"Melhor em Casa\" nos primeiros 30 dias após a alta. O hospital de origem deve fornecer o sumário de transferência e a reconciliação medicamentosa. Cria o Fundo Especial de Transição em Saúde, com 10% da economia gerada pela redução de reinternações na rede própria e conveniada e dotação do Orçamento Geral da União. Altera a Lei nº 8.080, de 19 de setembro de 1990, para incluir a ação.",
+ "dica": "Altera a Lei nº 8.080, de 19 de setembro de 1990, para incluir a promoção de ações de assistência de transição de cuidados no SUS, voltadas à continuidade assistencial, à desospitalização segura e à integração entre pontos de atenção da rede de saúde.",
+ "ficha": "Altera a Lei nº 8.080, de 19 de setembro de 1990, para incluir a assistência de transição de cuidados, que assegura a continuidade do cuidado após a alta hospitalar. Compreende ações como suporte multiprofissional, reabilitação funcional, monitoramento clínico, orientação de cuidadores, reconciliação medicamentosa, planejamento de alta e cuidados paliativos, e pode ser prestada em ambiente domiciliar, ambulatorial ou hospitalar. O Poder Executivo poderá instituir mecanismos específicos de financiamento. A lei entra em vigor 90 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2607228",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093399"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212517"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093399",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212517",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

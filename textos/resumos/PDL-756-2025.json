@@ -1,16 +1,18 @@
 {
  "chave": "PDL-756-2025",
  "rotulo": "PDL 756/2025",
- "dica": "Aprova o texto do tratado de assistência jurídica mútua em matéria penal entre o Brasil e o Japão, assinado em Tóquio em 25 de janeiro de 2024.",
- "ficha": "Aprova o texto do Tratado de Assistência Jurídica Mútua em Matéria Penal entre a República Federativa do Brasil e o Japão, assinado em Tóquio, em 25 de janeiro de 2024. Ficam sujeitos à aprovação do Congresso Nacional os atos que possam resultar em denúncia ou revisão do tratado e os ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
+ "dica": "Aprova o texto do Tratado entre o Brasil e o Japão sobre Assistência Jurídica Mútua em Matéria Penal, assinado em Tóquio, em 25 de janeiro de 2024, e fixa que a expressão gênero, no tratado, se refere às relações entre homens e mulheres.",
+ "ficha": "Aprova o texto do tratado de assistência jurídica mútua em matéria penal com o Japão. Ficam sujeitos à aprovação do Congresso Nacional quaisquer atos que possam resultar em denúncia ou revisão do tratado e quaisquer ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional. A expressão gênero, no Artigo 3º do tratado, deve ser interpretada como alusiva às relações entre homens e mulheres.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2565161",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176614",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008880"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199065"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008880",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199065",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

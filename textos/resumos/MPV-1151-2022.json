@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1151-2022",
  "rotulo": "MPV 1151/2022",
- "dica": "Muda as leis de gestão de florestas públicas, do Instituto Chico Mendes e do Fundo Nacional sobre Mudança do Clima: permite incluir créditos de carbono e serviços ambientais no objeto das concessões florestais.",
- "ficha": "Nas concessões florestais, permite incluir no objeto o direito de comercializar créditos de carbono e serviços ambientais e a exploração de produtos e serviços florestais não madeireiros, como restauração florestal, turismo e visitação. Veda a declaração de inexigibilidade de licitação nas licitações para concessão florestal. A critério do Poder Executivo, o Plano Anual de Outorga Florestal pode passar a vigorar por quatro anos. As concessões em unidades de conservação poderão incluir o direito de desenvolver e comercializar créditos de carbono e serviços ambientais.",
+ "dica": "Muda as regras de concessão de florestas públicas: as unidades de manejo elegíveis são as previstas no Plano Plurianual de Outorga Florestal, o contrato pode transferir ao concessionário os créditos de carbono e a inexigibilidade de licitação fica vedada.",
+ "ficha": "Muda as regras de concessão de florestas públicas. O Plano Plurianual de Outorga Florestal, com vigência de 4 anos, reúne as florestas públicas a serem concedidas. Ressalvadas as áreas de comunidades locais, o contrato poderá transferir ao concessionário a titularidade dos créditos de carbono durante a concessão, e o edital poderá fixar a participação do poder concedente nesses recursos. Nas licitações de concessão florestal, fica vedada a declaração de inexigibilidade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2345378",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155634",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479812"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b8cb8866-ad92-4578-8213-ef7eb80d9d71"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479812",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b8cb8866-ad92-4578-8213-ef7eb80d9d71",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-04-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

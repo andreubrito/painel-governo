@@ -1,0 +1,22 @@
+{
+ "chave": "PDL-557-2026",
+ "rotulo": "PDL 557/2026",
+ "dica": "Aprova o texto da Convenção Internacional de Hong Kong para a Reciclagem Segura e Ambientalmente Adequada de Navios de 2009 (HKC), para fins de adesão brasileira. Atos que possam resultar em denúncia ou revisão da convenção ficam sujeitos à aprovação do Congresso Nacional.",
+ "ficha": "Aprova o texto da Convenção Internacional de Hong Kong para a Reciclagem Segura e Ambientalmente Adequada de Navios de 2009 (HKC), para fins de adesão brasileira. Ficam sujeitos à aprovação do Congresso Nacional quaisquer atos que possam resultar em denúncia ou em revisão da convenção, bem como ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2629310",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176367",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194450"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194450",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-11-12",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

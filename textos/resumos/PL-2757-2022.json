@@ -1,22 +1,22 @@
 {
  "chave": "PL-2757-2022",
  "rotulo": "PL 2757/2022",
- "dica": "Altera as Leis nºs 11.952, de 25 de junho de 2009, e 8.629, de 25 de fevereiro de 1993, e a Lei nº 13.465, de 11 de julho de 2017, para dispor sobre a extinção de cláusulas resolutivas constantes de títulos fundiários.",
- "ficha": "Muda as Leis nºs 11.952, de 25 de junho de 2009, e 8.629, de 25 de fevereiro de 1993, para dispor sobre a extinção de cláusulas resolutivas constantes de títulos fundiários. Também altera a Lei nº 13.465, de 11 de julho de 2017.",
+ "dica": "Extingue as cláusulas resolutivas de títulos fundiários emitidos até 25 de junho de 2009 quando há quitação das condições financeiras, área total de até 2.500 ha e inscrição do imóvel rural no Cadastro Ambiental Rural.",
+ "ficha": "Extingue as cláusulas resolutivas de títulos emitidos até 25 de junho de 2009 que cumpram essas condições, e veda o benefício quando houver mão de obra em condição análoga à de escravo. Permite quitar o saldo devedor de contratos anteriores a essa data e renegociar contratos posteriores que estejam inadimplentes. Muda regras de assentamento da reforma agrária e define em até R$ 280.000,00 por beneficiário o limite de crédito.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2344909",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155086",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0af0f597-2ea2-410f-a96a-c9a82b4d4c7b"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2357415"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0af0f597-2ea2-410f-a96a-c9a82b4d4c7b",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2357415",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-11-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

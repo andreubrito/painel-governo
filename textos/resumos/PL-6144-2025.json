@@ -1,15 +1,17 @@
 {
  "chave": "PL-6144-2025",
  "rotulo": "PL 6144/2025",
- "dica": "Assegura aos aeroclubes instalados há mais de dez anos em aeródromos públicos a permanência e o uso gratuito das áreas essenciais à sua atividade, e prevê reconhecimento e incentivos para essas entidades.",
- "ficha": "Muda a Lei nº 7.565: o uso gratuito será formalizado em contrato com prazo mínimo de 30 anos, renovável, e a realocação só será permitida com necessidade operacional comprovada e anuência da autoridade de aviação civil, com custo para o administrador do aeródromo ou o poder concedente. Aeroclubes com atividade contínua há pelo menos 10 anos poderão ser reconhecidos como Patrimônio Aeronáutico Nacional de Interesse Público. Institui o Dia Nacional dos Aeroclubes, em 14 de outubro.",
+ "dica": "Assegura a aeroclubes em funcionamento há mais de dez anos em aeródromos públicos a permanência e o uso gratuito das áreas essenciais à atividade, sem aluguel nem outro encargo de ocupação, e prevê reconhecimento como Patrimônio Aeronáutico Nacional de Interesse Público.",
+ "ficha": "Muda a Lei nº 7.565, de 19 de dezembro de 1986, para assegurar aos aeroclubes instalados há mais de dez anos em aeródromos públicos o uso gratuito das áreas essenciais, por contrato com prazo mínimo de 10 anos, renovável; pagam só os insumos e serviços que consumirem. Realocação só com necessidade operacional comprovada e anuência da autoridade de aviação civil, e é custeada pelo administrador do aeródromo ou pelo poder concedente. A ANAC regulamenta, fiscaliza e compõe conflitos. Aeroclubes com atividade contínua há no mínimo 10 anos poderão ser reconhecidos como Patrimônio Aeronáutico Nacional de Interesse Público.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171929",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/063c6d7d-b744-45ed-8787-be8c6b651875"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/21dfb899-a3d6-4915-8db9-49569198197c"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/063c6d7d-b744-45ed-8787-be8c6b651875",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/21dfb899-a3d6-4915-8db9-49569198197c",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em turno no Senado",
+ "texto_lido_data": "2026-11-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

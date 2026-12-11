@@ -1,21 +1,21 @@
 {
  "chave": "PL-969-2026",
  "rotulo": "PL 969/2026",
- "dica": "Muda a lei sobre câncer de colo do útero, de mama e colorretal para ampliar a prevenção: teste molecular de HPV nos exames, vacina no calendário e busca ativa de mulheres com difícil acesso.",
- "ficha": "Acrescenta à lei dessas ações de saúde regras para o câncer de colo do útero. O teste molecular de HPV passa a ser, aos poucos, o exame principal, e o exame citopatológico fica como complemento. A vacina contra o HPV entra no calendário nacional de imunização obrigatória. Há busca ativa de mulheres e adolescentes com difícil acesso e unidades móveis em áreas rurais, ribeirinhas e indígenas.",
+ "dica": "Altera a Lei nº 11.664, de 29 de abril de 2008, para prever busca ativa de mulheres e adolescentes com dificuldade de acesso às ações sobre câncer do colo do útero e para orientar rastreamento, diagnóstico precoce, vacinação contra o HPV e monitoramento nacional.",
+ "ficha": "Altera a Lei nº 11.664, de 29 de abril de 2008. Prevê estratégias de busca ativa para mulheres e adolescentes com dificuldade de acesso por barreiras sociais, geográficas, culturais ou de outra natureza, com atuação das redes de atenção à saúde, de proteção social e das escolas. As ações de rastreamento seguirão os protocolos do Ministério da Saúde, com reforço da vacinação contra o HPV, prioridade a áreas rurais, ribeirinhas, indígenas e remotas e monitoramento por sistema informatizado integrado. União, Estados, Distrito Federal e Municípios priorizarão as regiões com incidência e mortalidade acima da média nacional.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2607171",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093283"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211394"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093283",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211394",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

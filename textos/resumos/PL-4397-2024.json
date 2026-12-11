@@ -1,22 +1,22 @@
 {
  "chave": "PL-4397-2024",
  "rotulo": "PL 4397/2024",
- "dica": "Proíbe cláusula de convenção condominial que restrinja, de qualquer forma, a locação de imóveis comerciais para agremiações partidárias.",
- "ficha": "Veda que a convenção de condomínio contenha cláusula que restrinja, de qualquer forma, a locação de imóveis comerciais para agremiações partidárias. A regra entra no Código Civil (Lei nº 10.406, de 2002), como § 3º do art. 1.336, e na Lei do Condomínio (Lei nº 4.591, de 1964), como art. 11-A. Vale a partir da publicação.",
+ "dica": "Veda cláusula de convenção condominial ou regulamento interno que restrinja a locação ou o uso de unidade para fins comerciais por sede nacional, estadual ou municipal de partidos políticos regularmente constituídos, observadas normas de segurança, acessibilidade, salubridade e sossego.",
+ "ficha": "Na Lei nº 8.245, veda ao locador, ao condomínio, à administradora de imóveis ou a terceiro impor cláusula, regulamento ou deliberação que proíba ou restrinja o funcionamento de sede de partido político, desde que atendidas as normas de segurança, acessibilidade e vizinhança. Acrescenta o dever de comunicar previamente ao locador o uso do imóvel como sede administrativa ou núcleo de apoio de partido. Na Lei dos Partidos Políticos, torna nula de pleno direito qualquer cláusula, ato ou deliberação que restrinja direta ou indiretamente o funcionamento de sede, núcleo ou representação partidária, cabendo a quem sofrer danos pleitear reparação civil.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2469569",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173731",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2821681"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117445"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2821681",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117445",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-04-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

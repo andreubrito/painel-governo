@@ -1,22 +1,22 @@
 {
  "chave": "PL-4887-2023",
  "rotulo": "PL 4887/2023",
- "dica": "Cria o Protocolo de Acolhimento e Atendimento às vítimas de discriminação racial nos estabelecimentos de ensino públicos e privados, com relatório imediato do caso, acionamento da autoridade policial e encaminhamento ao Ministério Público.",
- "ficha": "Cria o Protocolo de Acolhimento e Atendimento às vítimas de discriminação racial e condutas análogas nos estabelecimentos de ensino. Obriga as escolas públicas e privadas a fazer relatório imediato do caso, acionar a autoridade policial, encaminhar o caso ao Ministério Público e promover apoio psicológico. Quando o autor for criança ou adolescente, os responsáveis são informados de que ele será incluído em programa de reeducação sobre história e cultura afrobrasileira e indígena. Também altera a Lei nº 13.431, de 4 de abril de 2017, e a Lei nº 8.069, de 13 de julho de 1990.",
+ "dica": "Institui protocolo para estabelecimentos de ensino públicos e privados, de educação básica e superior, acolherem vítimas de racismo, discriminação racial e injúria racial, com providências em até 24 horas e em até 5 dias úteis.",
+ "ficha": "Em até 24 horas, o profissional da educação ou o funcionário que tomar conhecimento do fato o comunica ao Responsável pelo Protocolo, que acolhe a vítima, comunica a direção e os responsáveis legais da vítima e do autor, se forem crianças ou adolescentes, registra a ocorrência e aciona a autoridade policial quando a conduta configurar, em tese, crime. Em até 5 dias úteis, o diretor envia relatório ao Ministério Público e o estabelecimento providencia o início do atendimento psicológico à vítima. O profissional da educação que não comunicar o fato no prazo responde a processo administrativo disciplinar.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2394518",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176670",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2341913"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206831"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2341913",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206831",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

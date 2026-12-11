@@ -1,21 +1,21 @@
 {
  "chave": "PL-2893-2026",
  "rotulo": "PL 2893/2026",
- "dica": "Obriga concessionárias de aeroportos e companhias aéreas a oferecer equipamento elevatório ou rampa a idosos e pessoas com mobilidade reduzida quando o embarque for em posição remota com escada.",
- "ficha": "Garante atendimento prioritário a passageiros com 60 anos ou mais, com deficiência, com mobilidade reduzida, gestantes e lactantes. Quando o embarque ou desembarque for em posição remota, com escada móvel, deve haver alternativa como ambulift, plataforma elevatória ou rampa. Se isso for tecnicamente impossível, um funcionário treinado acompanha todo o percurso. Os aeroportos devem manter equipamentos suficientes, e quem descumprir sofre as sanções legais.",
+ "dica": "Torna obrigatória a assistência especial no embarque e no desembarque do transporte aéreo para pessoas com deficiência, pessoas com mobilidade reduzida e pessoas idosas (Lei Maria da Glória).",
+ "ficha": "Acrescenta à Lei nº 13.146, de 6 de julho de 2015, e à Lei nº 10.741, de 1º de outubro de 2003, a obrigatoriedade de assistência especial no embarque e no desembarque do transporte aéreo, com meios de acesso ou de apoio compatíveis com as necessidades de cada grupo. O órgão regulador define os procedimentos operacionais e os padrões de atendimento aplicáveis.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2630106",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142379"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193663"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142379",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193663",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

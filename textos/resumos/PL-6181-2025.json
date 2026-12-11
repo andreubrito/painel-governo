@@ -1,21 +1,21 @@
 {
  "chave": "PL-6181-2025",
  "rotulo": "PL 6181/2025",
- "dica": "Cria a ocupação de extensionista rural, profissional que presta assistência técnica e extensão rural, e manda incluí-la na Classificação Brasileira de Ocupações.",
- "ficha": "Reconhece o extensionista rural como categoria profissional multidisciplinar responsável pelos serviços de assistência técnica e extensão rural, em órgãos públicos federais, estaduais, distritais e municipais e em instituições privadas credenciadas. A ocupação será incluída na Classificação Brasileira de Ocupações. O Ministério do Trabalho e Emprego, ouvido o Ministério do Desenvolvimento Agrário e Agricultura Familiar, define o conteúdo da ocupação, os perfis profissionais e as atividades. Atinge profissionais da assistência técnica rural e as famílias atendidas.",
+ "dica": "Estabelece o estatuto do extensionista rural: define o profissional que presta educação não formal no meio rural, os requisitos para atuar, suas atribuições, direitos e deveres, e o que cabe ao poder público para fortalecer a assistência técnica e extensão rural.",
+ "ficha": "Poderá atuar como extensionista rural quem tiver formação técnica ou superior em áreas compatíveis e formação complementar ou capacitação em ATER; atividades privativas de profissões regulamentadas exigem também a habilitação legal. Entre as atribuições estão facilitar o acesso às políticas públicas de crédito, produção, comercialização e sustentabilidade ambiental e apoiar as pequenas agroindústrias. Ao poder público, em cooperação entre os entes federativos, cabe apoiar a formação continuada e incentivar a inclusão da carreira ou função de extensionista rural nos órgãos estaduais e municipais de ATER.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2592973",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060385"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143086"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060385",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143086",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

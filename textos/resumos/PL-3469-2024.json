@@ -1,22 +1,22 @@
 {
  "chave": "PL-3469-2024",
  "rotulo": "PL 3469/2024",
- "dica": "Dispensa acordo bilateral prévio ou tratamento recíproco para usar tripulação estrangeira em serviços aéreos no País em situação de emergência, calamidade pública ou emergência ambiental, e fixa em três meses um prazo de impedimento à recontratação.",
- "ficha": "Muda o Código Brasileiro de Aeronáutica para dispensar a celebração de prévio acordo bilateral ou o tratamento recíproco na utilização de tripulação estrangeira nos serviços aéreos prestados no País por operadores brasileiros ou estrangeiros. Vale para situação de emergência ou estado de calamidade pública reconhecidos pelo Poder Executivo federal, e para emergência ambiental declarada. Na Lei nº 7.957, de 20 de dezembro de 1989, fixa em três meses o prazo de impedimento à recontratação para a hipótese do inciso I do caput do artigo 12.",
+ "dica": "Autoriza medidas excepcionais de colaboração financeira, reembolsável e não reembolsável, à União, aos Estados e ao Distrito Federal para prevenir e combater queimadas irregulares e incêndios florestais, e a participação da União em fundo para infraestrutura.",
+ "ficha": "As medidas dependem de declaração ou reconhecimento de calamidade pública ou situação de emergência pelo Executivo federal e vigoram enquanto ela durar. Nesse caso, a administração pública pode receber empréstimos, financiamentos e doações mesmo com pendência de regularidade fiscal, trabalhista e previdenciária. Autoriza a União a participar de fundo privado, que pode ser administrado pela Caixa Econômica Federal. Dispensa convênio nos repasses do Fundo Nacional de Meio Ambiente a entes subnacionais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2456731",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168425",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2473030"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b3ec42b5-c40f-4eb9-a31c-b810504a20bc"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2473030",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b3ec42b5-c40f-4eb9-a31c-b810504a20bc",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-05-21",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

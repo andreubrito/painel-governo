@@ -1,21 +1,21 @@
 {
  "chave": "PL-3731-2026",
  "rotulo": "PL 3731/2026",
- "dica": "Cria o programa Passaporte Esportivo Jovem, que apoia crianças, adolescentes e jovens com despesas como inscrição, transporte e hospedagem para participar de competições esportivas.",
- "ficha": "Institui programa para ampliar o acesso de crianças, adolescentes e jovens de até vinte e nove anos a competições esportivas, paradesportivas e surdodesportivas. O apoio pode cobrir inscrição, transporte, hospedagem, alimentação, seguro, uniforme e acessibilidade. Têm prioridade atletas de famílias de baixa renda e da rede pública de ensino. O apoio depende da disponibilidade orçamentária e não pode pagar premiação, dívida ou multa.",
+ "dica": "Cria o Programa Passaporte Esportivo Jovem, que dá apoio financeiro, material, logístico ou operacional, total ou parcial, para custear a participação de atletas em competições esportivas, paradesportivas e surdodesportivas no país e no exterior.",
+ "ficha": "O apoio cobre despesas ligadas à competição, como inscrição, transporte, hospedagem, alimentação, seguro, uniforme e equipamentos, além de acessibilidade e documentos de viagem internacional. Atleta beneficiário é a criança, o adolescente ou o jovem de até vinte e nove anos. O apoio pode ser individual, incluído o acompanhante indispensável quando cabível, ou coletivo, para equipes e delegações.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2639823",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162936"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3198979"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162936",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3198979",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

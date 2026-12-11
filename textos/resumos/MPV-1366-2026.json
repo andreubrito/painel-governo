@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1366-2026",
  "rotulo": "MPV 1366/2026",
- "dica": "Autoriza o Fundo de Investimento em Infraestrutura Social a financiar a renovação de frota e a infraestrutura do transporte urbano individual de passageiros ou de cargas, e o Fundo Garantidor de Operações a garantir essas operações.",
- "ficha": "Inclui entre as atividades do Fundo de Investimento em Infraestrutura Social a renovação de frota e a infraestrutura ligada à produtividade e à descarbonização do transporte urbano individual de passageiros ou de cargas, por linhas de financiamento reembolsável. Autoriza usar recursos não comprometidos do Fundo Garantidor de Operações na cobertura dessas operações, com garantia de até 100% de cada operação, limitada a 50% da carteira garantida de cada instituição financeira. O BNDES, o Banco do Brasil e a Caixa Econômica Federal são os agentes financeiros e podem habilitar outros agentes ou fintechs. O Ministério do Desenvolvimento, Indústria, Comércio e Serviços habilita fabricantes.",
+ "dica": "Destina recursos para linhas de financiamento reembolsável a profissionais de transporte escolar, de transporte privado individual de passageiros e taxistas, para comprar veículos novos que atendam a critérios de sustentabilidade ambiental, social ou econômica.",
+ "ficha": "Destina recursos a linhas de financiamento reembolsável para a compra de veículos novos por profissionais de transporte escolar, de transporte privado individual de passageiros e taxistas. Os agentes financeiros do FIIS são o BNDES, o Banco do Brasil e a Caixa Econômica Federal, que podem habilitar outros. O FGO pode garantir até 100% de cada operação, limitado a 50% da carteira garantida de cada instituição financeira. O Ministério do Desenvolvimento, Indústria, Comércio e Serviços habilita os fabricantes e publica a lista de veículos elegíveis.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2632300",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174622",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157741"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7a596e17-5903-4ae7-bdee-96b58e1ec768"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157741",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7a596e17-5903-4ae7-bdee-96b58e1ec768",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

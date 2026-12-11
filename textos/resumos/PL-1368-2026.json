@@ -1,21 +1,21 @@
 {
  "chave": "PL-1368-2026",
  "rotulo": "PL 1368/2026",
- "dica": "Determina que o desembarque de passageiros de aeronaves siga procedimento organizado, preferencialmente por fileiras, conforme a tripulação, com prioridade para pessoas com deficiência ou mobilidade reduzida, idosos, gestantes e pessoas com crianças de colo.",
- "ficha": "A prioridade deve ser assegurada de forma efetiva, precedendo o desembarque dos demais passageiros. O descumprimento sujeita a companhia aérea a advertência e a multa administrativa, sanções que serão regulamentadas pela Agência Nacional de Aviação Civil. A lei entra em vigor na data de sua publicação.",
+ "dica": "Garante prioridade no embarque e desembarque no transporte aéreo a pessoas com deficiência ou mobilidade reduzida, idosos, gestantes e pessoas com crianças de colo, cabendo à ANAC regulamentar os procedimentos.",
+ "ficha": "A prioridade precede o embarque e o desembarque dos demais passageiros, nos termos do regulamento. Em posições remotas, devem ser assegurados meios adequados de acessibilidade e assistência. Companhias aéreas e operadores aeroportuários deverão adotar as medidas necessárias, observadas as condições de segurança operacional. Na Lei nº 10.048, de 8 de novembro de 2000, o atendimento prioritário no transporte aéreo passa a compreender assistência adequada e prioritária no embarque e desembarque.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2611545",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103529"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188179"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103529",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188179",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

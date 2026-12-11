@@ -1,22 +1,22 @@
 {
  "chave": "PLP-6-2024",
  "rotulo": "PLP 6/2024",
- "dica": "Disciplina o desmembramento simplificado de municípios, que separa parte de um município para anexá-la a outro, com o fim exclusivo de resolver conflitos territoriais e sem criar novo município.",
- "ficha": "Exige estudo simplificado de viabilidade e consulta prévia às populações interessadas, por plebiscito. O processo começa na Assembleia Legislativa; se o decreto legislativo que convoca o plebiscito for rejeitado, nova consulta com o mesmo objeto fica vedada por quatro anos. Novos valores do Fundo de Participação dos Municípios e de outras transferências só são distribuídos depois do exercício financeiro em que a lei estadual foi aprovada e do exercício seguinte. É nulo o desmembramento feito em desconformidade com a lei complementar.",
+ "dica": "Define normas gerais para desmembrar parte de um Município e incorporá-la a outro, limítrofe, sem criar novo Município. A Assembleia Legislativa inicia o processo, que passa por estudo de viabilidade e plebiscito nos dois Municípios.",
+ "ficha": "Define normas gerais para desmembrar parte de um Município e incorporá-la a outro, limítrofe, sem nunca resultar em novo Município. Após o estudo de viabilidade, a Assembleia Legislativa delibera sobre o plebiscito único nos dois Municípios; se o resultado for favorável, uma lei estadual fixa os novos limites. O período para desmembramentos é de 15 anos, contados da publicação. Novos valores do Fundo de Participação dos Municípios só são distribuídos após o fim do exercício financeiro seguinte ao da lei estadual.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2418774",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173235",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390076"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3e9e7838-21ca-44e7-a7c6-d05a1ae51593"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390076",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3e9e7838-21ca-44e7-a7c6-d05a1ae51593",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-03-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

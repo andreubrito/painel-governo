@@ -1,21 +1,21 @@
 {
  "chave": "PL-3366-2025",
  "rotulo": "PL 3366/2025",
- "dica": "Muda a lei do Fundo Nacional de Segurança Pública para repartir 5% de parte dos recursos entre os fundos estaduais e o distrital, de forma proporcional a um índice de combate à violência contra a mulher.",
- "ficha": "Cria o Índice Estadual de Combate à Violência Contra a Mulher (IECVM) e destina 5% de parte dos recursos do Fundo Nacional de Segurança Pública aos fundos estaduais ou distrital, na proporção do índice de cada um. O índice é apurado periodicamente com indicadores como a redução comprovada de crimes (homicídio doloso, feminicídio, estupro, entre outros), a existência de delegacia especializada ou núcleo de atendimento, a oferta de atendimento psicológico e assistencial a vítimas e o investimento per capita. Ato previsto na lei definirá a pontuação e a fórmula de cálculo.",
+ "dica": "Institui a Lei Marussa Boldrin: reserva um percentual mínimo do Fundo Nacional de Segurança Pública para enfrentar infrações penais, com prioridade para organizações criminosas, e condiciona a distribuição a Estados e ao Distrito Federal ao desempenho num índice de efetividade.",
+ "ficha": "O índice (IECIP) é calculado anualmente com base, no mínimo, na variação das infrações penais, com peso maior para crimes hediondos e equiparados e corrupção ativa e passiva; na taxa de elucidação dos inquéritos desses crimes; no investimento próprio per capita do ente; e na transparência e qualidade dos dados. Nos três primeiros anos a distribuição é progressiva, com repasse mínimo a todos os entes.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2535460",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955495"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013464"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955495",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013464",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-10-07",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

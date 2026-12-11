@@ -1,21 +1,21 @@
 {
  "chave": "PL-4388-2025",
  "rotulo": "PL 4388/2025",
- "dica": "Cria um programa para mulheres trabalhadoras informais atingidas por eventos climáticos extremos, com auxílio em dinheiro, microcrédito sem juros, kit para retomar o trabalho e isenção de tributos federais.",
- "ficha": "O auxílio equivale a um quarto do salário mínimo, por até seis meses, e pode ser prorrogado uma vez. O microcrédito vai até R$ 10.000,00, sem juros, com carência de doze meses. Também há isenção de taxas de licenciamento e tributos federais por 12 meses e prioridade em cursos de capacitação. O acesso é por cadastro simplificado, com autodeclaração, e os benefícios dependem de disponibilidade orçamentária.",
+ "dica": "Cria programa federal que dá a mulheres trabalhadoras informais afetadas por desastres naturais auxílio de R$ 450 por mês, por até seis meses, microcrédito sem juros de até R$ 10.000,00, kit de retomada produtiva e isenção de taxas e tributos federais da atividade por 12 meses.",
+ "ficha": "Cria programa federal para mulheres trabalhadoras informais afetadas por desastres naturais, com auxílio mensal de R$ 450 por até seis meses, microcrédito orientado sem juros de até R$ 10.000,00 (carência de 12 meses e pagamento em até 36 meses), kit de retomada produtiva e isenção de taxas de licenciamento e tributos federais da atividade por 12 meses. Exige residência em localidade com calamidade pública ou emergência reconhecida pelo Poder Executivo federal e renda familiar per capita mensal de até um salário mínimo. Os benefícios dependem de disponibilidade orçamentária e financeira.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2555987",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991038"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125074"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991038",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125074",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-05-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

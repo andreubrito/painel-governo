@@ -1,15 +1,18 @@
 {
  "chave": "PL-5979-2019",
  "rotulo": "PL 5979/2019",
- "dica": "Inclui os eventos esportivos entre as áreas culturais financiadas pelo vale-cultura, mudando a lei que institui o Programa de Cultura do Trabalhador.",
- "ficha": "Acrescenta o inciso VII, eventos esportivos, ao § 2º do art. 2º da Lei nº 12.761, que institui o Programa de Cultura do Trabalhador. Com isso, os eventos esportivos passam a constar entre as áreas culturais financiadas pelo vale-cultura. A lei entra em vigor na data de sua publicação.",
+ "dica": "Inclui os eventos esportivos entre as áreas culturais financiadas pelo vale-cultura, na lei que institui o Programa de Cultura do Trabalhador.",
+ "ficha": "Altera a Lei nº 12.761, que institui o Programa de Cultura do Trabalhador, para acrescentar os eventos esportivos às áreas culturais financiadas pelo vale-cultura.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/604590",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/139798",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/aeb56cd3-347b-4edd-bae2-6958f633f194"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1821431"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/aeb56cd3-347b-4edd-bae2-6958f633f194",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1821431",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2019-10-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

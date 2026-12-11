@@ -62,7 +62,7 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 > (APROVADAS EM COMISSÃO, DO SENADO ou DA CÂMARA) na fonte, resuma o texto com as emendas aplicadas. Se a ementa e
 > o texto lido divergirem, vale o texto lido. Prazos, valores e regras com condição, exceção ou possibilidade de
 > prorrogação levam a condição junto (ex.: "saibam ou devam saber", "podendo ser prorrogado", "ampliável por
-> decreto"). Se precisar de um script auxiliar, ponha o nome do lote no nome do arquivo (outros lotes rodam ao
+> decreto"). Não afirme efeito que só as palavras-chave sugerem e o texto não mostra. Se precisar de um script auxiliar, ponha o nome do lote no nome do arquivo (outros lotes rodam ao
 > mesmo tempo).
 
 ## Segunda leitura
@@ -78,7 +78,8 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 >    corresponde a ela), o resumo só pode afirmar o que a ementa, as palavras-chave e o apelido oficial dizem.
 >    Quando a página do Diário Oficial traz outros atos misturados, só vale o texto da própria medida.
 > 3. Compare cada frase da dica e da ficha com a fonte. Reprove quando houver: afirmação sem apoio na fonte
->    (inclusive nome de lugar, órgão, lei ou evento que a fonte não traz); efeito distorcido (cria × altera,
+>    (inclusive nome de lugar, órgão, lei ou evento que a fonte não traz, e efeito que só as palavras-chave sugerem
+>    e o texto não mostra); efeito distorcido (cria × altera,
 >    autoriza × obriga, todos × alguns, proíbe × restringe, sujeito trocado); fato, finalidade, valor, origem do
 >    pedido ou público tirado da justificação ou da exposição de motivos apresentado como efeito da lei; valor
 >    arredondado; quantidade contada pelo redator que a fonte não diz; generalização (regra que vale só em certos
@@ -112,7 +113,7 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 >    aí. Não comente a fonte nem o próprio texto. Quando houver "NOVA EMENTA" e o inteiro teor não corresponder a
 >    ela, diga só o que a nova ementa, as palavras-chave e o apelido oficial dizem; idem se o inteiro teor estiver
 >    ilegível ou for de outro ato; se nem isso bastar, use sem_base. Nada tirado só da justificação ou da exposição
->    de motivos entra. Não arredonde valores; não generalize; respeite cria × altera, autoriza × obriga, todos ×
+>    de motivos entra, nem efeito que só as palavras-chave sugerem e o texto não mostra. Não arredonde valores; não generalize; respeite cria × altera, autoriza × obriga, todos ×
 >    alguns; não diga que algo "passa a" valer se a fonte não mostra que é novidade.
 > 4. Grave `dados/resumos/rascunhos/LOTE.json`: lista de {"chave", "dica", "ficha"} na mesma ordem; quando não houver
 >    base, "dica": null, "ficha": null e "sem_base" com o motivo.

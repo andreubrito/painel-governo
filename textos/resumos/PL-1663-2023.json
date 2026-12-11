@@ -1,22 +1,22 @@
 {
  "chave": "PL-1663-2023",
  "rotulo": "PL 1663/2023",
- "dica": "Revoga vários artigos e trechos da CLT, entre eles os artigos 352 a 371, 503, 517 a 520 e 755 a 762.",
- "ficha": "Revoga artigos, parágrafos e alíneas da Consolidação das Leis do Trabalho, entre eles os artigos 352 a 371, 399, 454, 503, 517 a 520, 528, 531, 532, 537 e 542. Os dispositivos tratam, entre outros temas, de proporção de empregados brasileiros e estrangeiros nas empresas, redução de salário, base territorial e registro de sindicatos, eleição sindical e intervenção do Ministério do Trabalho e Emprego em sindicatos. A lei entra em vigor na data de sua publicação.",
+ "dica": "Muda a Consolidação das Leis do Trabalho para que o trabalhador possa pedir por meio digital o cancelamento da contribuição sindical e para obrigar o sindicato a processar e confirmar o cancelamento em até 10 dias úteis.",
+ "ficha": "Sem resposta do sindicato nesse prazo, o cancelamento da autorização para o desconto é automático. Os sindicatos devem oferecer o cancelamento digital em suas plataformas e guardar o registro dos pedidos por no mínimo 5 anos. Não será concedido registro a mais de um sindicato da mesma categoria na mesma base territorial, e a empresa que tentar impedir o empregado de se associar a sindicato fica sujeita a multa.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2355104",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169089",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2256013"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2933178"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2256013",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2933178",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-06-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

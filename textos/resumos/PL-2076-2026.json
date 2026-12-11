@@ -1,15 +1,17 @@
 {
  "chave": "PL-2076-2026",
  "rotulo": "PL 2076/2026",
- "dica": "Obriga organizações esportivas a adotar medidas contra abuso, assédio e exploração sexual no esporte, como código de conduta, canal de denúncias e afastamento preventivo do denunciado do contato direto com crianças e adolescentes.",
- "ficha": "Acrescenta à Lei Geral do Esporte o Capítulo III-A. Federações, confederações, clubes e assemelhados devem adotar, no mínimo, código de conduta, canal seguro e sigiloso de denúncias (admitido o anonimato), procedimento interno de apuração, capacitação periódica e exigência de certidões de antecedentes criminais de quem atua diretamente com crianças e adolescentes. Denunciado formalmente deve ser afastado preventivamente desse contato. O prazo de adequação é de 180 dias.",
+ "dica": "Na Lei Geral do Esporte, acrescenta compromissos contra abuso, assédio e exploração sexual: código de conduta com instância de ética, ouvidoria, qualificação de profissionais e afastamento preventivo de denunciado em atividades com crianças. Valem com ou sem recursos públicos.",
+ "ficha": "Estabelecimentos educacionais, esportivos e similares, públicos ou privados, que desenvolvem atividades com crianças e adolescentes, com ou sem recursos públicos, deverão manter fichas cadastrais e certidões de antecedentes criminais atualizadas de todos os colaboradores. O texto também prevê protocolos do poder público local contra a violência nesses estabelecimentos, com capacitação continuada. Vale cento e oitenta dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2620008",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120675"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183345"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120675",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183345",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

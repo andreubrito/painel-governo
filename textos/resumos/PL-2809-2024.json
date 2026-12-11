@@ -1,22 +1,22 @@
 {
  "chave": "PL-2809-2024",
  "rotulo": "PL 2809/2024",
- "dica": "Inclui a educação para reação a desastres climáticos em leis: o Fundo Nacional do Meio Ambiente poderá financiar programas sobre o tema, e as leis de educação ambiental e de mudança do clima passam a prevê-la.",
- "ficha": "Permite que o Fundo Nacional do Meio Ambiente aplique recursos em programas e projetos de educação e capacitação da população para a reação a desastres climáticos, em parceria com órgãos de defesa civil, entidades educacionais e sociedade civil. Na Lei da Política Nacional de Educação Ambiental, acrescenta a reação a desastres ambientais e climáticos ao art. 4º. Na Lei da Política Nacional sobre Mudança do Clima, acrescenta a promoção da educação para reação a desastres ambientais e climáticos.",
+ "dica": "Altera as Leis nºs 7.797, 9.795 e 12.187 para incluir ações de educação e capacitação da população na prevenção, na preparação, na resposta e na recuperação de desastres.",
+ "ficha": "Inclui entre os itens do art. 5º da Lei nº 7.797 ações de prevenção, preparação, resposta e recuperação a desastres para educar e capacitar a população; esses projetos devem observar a justiça climática e os Planos de Contingência de Proteção e Defesa Civil e ser executados por entidades educacionais, em parceria com a defesa civil e a sociedade civil. Na Lei nº 9.795, o poder público deve estimular o engajamento da sociedade nas ações de prevenção a desastres. Na Lei nº 12.187, integra a política climática com a educação ambiental e a defesa civil.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2448069",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171601",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854629"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041460"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854629",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041460",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,15 +1,18 @@
 {
  "chave": "PL-2166-2025",
  "rotulo": "PL 2166/2025",
- "dica": "Inclui no Código de Defesa do Consumidor a conduta de cobrar valor superior ao anunciado em prateleiras, gôndolas, etiquetas ou outro meio ao público, e dá ao consumidor o direito de pagar o menor valor ou receber em dobro a diferença paga.",
- "ficha": "Acrescenta ao art. 39 da Lei nº 8.078 o item de cobrar do consumidor valor superior ao anunciado e cria o art. 56-A. Se a divergência for constatada antes de finalizar a compra, o consumidor paga o menor valor; se a cobrança superior já tiver sido feita, tem direito à devolução em dobro da diferença paga, sem prejuízo de outras sanções. Os estabelecimentos devem manter sistemas integrados de precificação. Ficam excetuados os casos de erro manifesto, em que o valor anunciado for evidentemente incompatível com o preço médio de mercado.",
+ "dica": "Inclui no art. 39 do Código de Defesa do Consumidor o ato de cobrar valor superior ao anunciado em prateleiras, gôndolas, etiquetas ou outro meio, e garante ao consumidor, em caso de divergência de preço, a compra do produto ou serviço pelo menor valor anunciado.",
+ "ficha": "Em caso de divergência entre o preço anunciado e o cobrado, o consumidor tem direito de adquirir o produto ou serviço pelo menor valor anunciado, sem prejuízo do parágrafo único do art. 42. Considera-se anunciado o preço exposto de forma ostensiva em prateleiras, gôndolas, etiquetas, anúncios, vitrines ou meios eletrônicos visíveis no local de venda. Ficam de fora os casos de erro manifesto, em que o valor anunciado é evidentemente incompatível com o preço médio de mercado. A regra vale também para ofertas por meio eletrônico.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2506316",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2901235"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2901235",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3190520"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2901235",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

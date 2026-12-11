@@ -1,16 +1,18 @@
 {
  "chave": "PL-4767-2020",
  "rotulo": "PL 4767/2020",
- "dica": "Muda o Estatuto da Pessoa com Deficiência para que pessoas com síndrome de Tourette sejam consideradas pessoas com deficiência para todos os fins legais, até que sejam criados os instrumentos referidos no § 2º do art. 2º.",
- "ficha": "Acrescenta o § 4º ao art. 2º da Lei nº 13.146. Até que sejam criados os instrumentos referidos no § 2º desse artigo, as pessoas com síndrome de Tourette serão consideradas pessoas com deficiência para todos os fins legais. Entra em vigor na data da publicação.",
+ "dica": "Determina que pessoas com síndrome de Tourette sejam consideradas pessoas com deficiência para todos os fins legais, até que sejam criados os instrumentos referidos no § 2º do art. 2º do Estatuto da Pessoa com Deficiência.",
+ "ficha": "Acrescenta o § 4º ao art. 2º do Estatuto da Pessoa com Deficiência (Lei nº 13.146, de 6 de julho de 2015). Até que sejam criados os instrumentos referidos no § 2º desse artigo, as pessoas com síndrome de Tourette são consideradas pessoas com deficiência para todos os fins legais. A lei vale a partir da data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2439722",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/144996",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435328"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0b07b713-4d34-439a-8f43-406610065683"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435328",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0b07b713-4d34-439a-8f43-406610065683",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

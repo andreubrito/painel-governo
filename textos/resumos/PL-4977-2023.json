@@ -1,21 +1,22 @@
 {
  "chave": "PL-4977-2023",
  "rotulo": "PL 4977/2023",
- "dica": "Inclui projetos de pesquisa mineral entre os que dão direito à tributação reduzida do imposto de renda na fonte sobre rendimentos de debêntures e outros papéis de financiamento.",
- "ficha": "Altera a lei que dá tributação própria, exclusivamente na fonte, aos rendimentos de debêntures, certificados de recebíveis e cotas de fundos ligados a projetos prioritários de infraestrutura e de pesquisa e inovação. O texto passa a incluir também a pesquisa mineral entre esses projetos, inclusive para debêntures de concessionárias e permissionárias. Beneficia pessoas físicas e jurídicas residentes no país que investem nesses papéis.",
+ "dica": "Inclui a pesquisa mineral entre os projetos de investimento elegíveis aos benefícios do imposto de renda na fonte previstos na Lei nº 12.431, de 24 de junho de 2011, para rendimentos de debêntures, certificados de recebíveis imobiliários e cotas de fundos de direitos creditórios.",
+ "ficha": "Inclui a pesquisa mineral entre os projetos de investimento elegíveis aos benefícios previstos no art. 2º da Lei nº 12.431, de 24 de junho de 2011. Estende esses benefícios às debêntures de distribuição pública emitidas por concessionária, permissionária, autorizatária ou arrendatária constituída como sociedade por ações, para captar recursos para projetos prioritários de infraestrutura ou de produção econômica intensiva em pesquisa, desenvolvimento, inovação e pesquisa mineral.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2395780",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344443"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344443",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206917"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344443",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

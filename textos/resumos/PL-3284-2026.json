@@ -1,15 +1,17 @@
 {
  "chave": "PL-3284-2026",
  "rotulo": "PL 3284/2026",
- "dica": "Reconhece o Capital Moto Week, realizado anualmente no mês de julho em Brasília, como Evento de Relevante Interesse Turístico Nacional e o inclui no Calendário Turístico Oficial do Brasil.",
- "ficha": "Reconhece o Capital Moto Week, realizado anualmente no mês de julho em Brasília, Distrito Federal, como Evento de Relevante Interesse Turístico Nacional. O evento fica incluído no Calendário Turístico Oficial do Brasil. A lei entra em vigor na data de sua publicação.",
+ "dica": "Reconhece o Capital Moto Week, realizado anualmente em julho em Brasília, Distrito Federal, como Evento de Relevante Interesse Turístico Nacional e o inclui no Calendário Turístico Oficial do Brasil.",
+ "ficha": "Reconhece o Capital Moto Week, realizado anualmente no mês de julho em Brasília, Distrito Federal, como Evento de Relevante Interesse Turístico Nacional e o inclui no Calendário Turístico Oficial do Brasil. A lei vale a partir da publicação.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174873",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/07711216-4f63-45e4-8177-ce647efb7cc8"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a505d98a-c934-497b-b64f-fdfd18338483"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/07711216-4f63-45e4-8177-ce647efb7cc8",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a505d98a-c934-497b-b64f-fdfd18338483",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,15 +1,17 @@
 {
  "chave": "PL-3812-2024",
  "rotulo": "PL 3812/2024",
- "dica": "Torna obrigatória a existência de laboratórios de prática das especialidades em todos os cursos de ensino superior, públicos ou privados, funcionando como uma espécie de consultoria ou empresa júnior.",
- "ficha": "Acrescenta o art. 22-A à Lei nº 5.540. As instituições devem garantir que os laboratórios estejam adequadamente equipados e supervisionados por profissionais qualificados, e eles serão integrados ao currículo como parte obrigatória da formação dos alunos. A regulamentação cabe ao Ministério da Educação, em articulação com os Conselhos Nacionais de Educação e de Desenvolvimento Científico e Tecnológico.",
+ "dica": "Muda a lei da avaliação da educação superior para que a infraestrutura física avaliada nas instituições inclua laboratórios, ambientes de prática e demais espaços formativos necessários às atividades práticas previstas nos projetos pedagógicos dos cursos.",
+ "ficha": "Altera o inciso VII do art. 3º da Lei nº 10.861, de 14 de abril de 2004, que trata da infraestrutura física, especialmente a de ensino e de pesquisa, biblioteca e recursos de informação e comunicação. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2461135",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482603"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3177456"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482603",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3177456",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,15 +1,17 @@
 {
  "chave": "PL-5742-2026",
  "rotulo": "PL 5742/2026",
- "dica": "Dispõe sobre medidas tributárias e aduaneiras para a Copa do Mundo Feminina da FIFA 2027 no Brasil, com isenção de impostos federais na importação e regime aduaneiro especial de admissão temporária.",
- "ficha": "Define os termos da lei: FIFA e suas subsidiárias, entidade de entrega, a Confederação Brasileira de Futebol como associação anfitriã, eventos oficiais, delegações, voluntários e representantes de mídia. Trata de isenção de impostos federais, entre eles Imposto de Importação e IPI, e do regime aduaneiro especial de admissão temporária para a realização da competição em 2027.",
+ "dica": "Dispõe sobre medidas tributárias e aduaneiras para a realização da Copa do Mundo Feminina da FIFA 2027 no Brasil e define termos como FIFA e suas subsidiárias, entidade de entrega, prestadores de serviços da FIFA e eventos oficiais.",
+ "ficha": "São subsidiárias da FIFA as entidades em que ela detém no mínimo 50,1% do capital ou dos direitos de voto, pode nomear ou destituir a maioria do conselho de administração ou exerce o controle da gestão. A lei também define fundo legado, associação anfitriã (a CBF), confederações reconhecidas, emissora fonte, contratadas da FIFA e eventos oficiais, entre eles a competição, os sorteios, os FIFA Fan Festivals e as sessões de treino.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2650051",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188506"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213849"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188506",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213849",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

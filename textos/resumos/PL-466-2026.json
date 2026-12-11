@@ -1,0 +1,21 @@
+{
+ "chave": "PL-466-2026",
+ "rotulo": "PL 466/2026",
+ "dica": "Obriga o Fundo Nacional Antidrogas a repassar automaticamente 50% do que arrecadar com a venda de bens apreendidos às unidades de segurança pública responsáveis pela apreensão, em até 48 horas, e manda destinar, em regra, os bens apreendidos diretamente a elas.",
+ "ficha": "Os valores vão para conta vinculada, sob supervisão do Ministério da Justiça e Segurança Pública, para aparelhamento, capacitação, tecnologia, inteligência, infraestrutura e custeio operacional; a unidade deve comprovar a aplicação, sob pena de suspensão dos repasses seguintes. O juiz determina o registro eletrônico do bem no Sistema Nacional de Bens Apreendidos. A União divulga anualmente relatório público, enviado ao Congresso até 31 de março.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2602373",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081519"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081519",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-02-11",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

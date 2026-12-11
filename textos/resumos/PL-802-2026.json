@@ -1,15 +1,17 @@
 {
  "chave": "PL-802-2026",
  "rotulo": "PL 802/2026",
- "dica": "Reserva os termos TV, Televisão, Rádio e Emissora às emissoras de radiodifusão licenciadas pela União e obriga plataformas digitais da internet a usar nomes que reflitam sua natureza digital, como WebTV e WebRádio.",
- "ficha": "Torna de uso exclusivo das emissoras de radiodifusão licenciadas pela União termos como Televisão, TV, Rádio, Emissora, Canal de TV e Estação de Rádio. Plataformas digitais da internet que não usam espectro de radiofrequência concedido pela União devem adotar nomes como WebTV, WebRádio, Canal Digital ou Plataforma de Streaming, e não podem induzir o público a crer que são emissoras licenciadas. O descumprimento sujeita o infrator a advertência, multa ou suspensão do uso da denominação irregular, e há prazo de 120 dias para adequação.",
+ "dica": "Proíbe veículos de comunicação de usar, no nome e na apresentação ao público, termo que sugira atividade ou serviço que exija outorga que não tenham, e reserva termos como televisão, TV, rádio e emissora às emissoras de radiodifusão outorgadas pela União.",
+ "ficha": "Veículo de comunicação é toda pessoa física ou jurídica que, de forma organizada, habitual e com finalidade econômica, produza, edite, agregue ou difunda conteúdo ao público. Instituição de grupo econômico pode usar nome que aluda a atividade de outra instituição do grupo. O descumprimento é considerado concorrência desleal, com as penas do art. 195 da Lei nº 9.279, de 14 de maio de 1996.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2605134",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089179"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3201964"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089179",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3201964",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

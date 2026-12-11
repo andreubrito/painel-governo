@@ -1,22 +1,22 @@
 {
  "chave": "PL-4497-2024",
  "rotulo": "PL 4497/2024",
- "dica": "Dispõe sobre a ratificação dos registros imobiliários de imóveis rurais com origem em títulos de terras devolutas expedidos pelos Estados em faixa de fronteira, e altera a Lei nº 13.178, de 22 de outubro de 2015.",
- "ficha": "Vale para registros inscritos no Registro de Imóveis até 23 de outubro de 2015. Fica de fora imóvel cujo domínio seja questionado por órgão federal até 23 de junho de 2021 ou que seja alvo de ação de desapropriação por interesse social para reforma agrária ajuizada até 23 de outubro de 2015. Quem pede a ratificação deve comprovar isso com certidão negativa cível da Justiça Federal e certidões negativas de processo administrativo do Incra e da Secretaria de Coordenação e Governança do Patrimônio da União. Registros de até quinze módulos fiscais são ratificados pelo Serviço Registral, desde que cumpridos os requisitos do texto.",
+ "dica": "Altera a Lei nº 13.178 para ratificar registros imobiliários de imóveis rurais originados de títulos de terras devolutas expedidos pelos Estados em faixa de fronteira e registrados até 23 de outubro de 2015, a pedido do interessado ao registrador de imóveis.",
+ "ficha": "O registrador limita-se a verificar se foi apresentado o Certificado de Cadastro de Imóvel Rural e se a cadeia dominial tem um dos atos estaduais de transmissão, e averba a ratificação. A União pode declarar a ineficácia da averbação, sem indenização da terra nua, se publicar decreto de interesse social em 5 anos da comunicação do registrador e comprovar o descumprimento da função social. A averbação deve ser requerida em até 15 anos da entrada em vigor do parágrafo, com hipóteses de suspensão. Imóveis com área superior a 2.500 ha dependem de aprovação do Congresso Nacional.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2471177",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169087",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825379"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066199"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825379",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066199",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

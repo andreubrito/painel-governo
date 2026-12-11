@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2297-2026",
+ "rotulo": "PL 2297/2026",
+ "dica": "Obriga quem é monitorado eletronicamente (preso, condenado em prisão domiciliar, egresso em regime aberto, saída temporária) a ressarcir ao ente federativo os custos do equipamento. Vale também para investigado ou réu com a cautelar do inciso IX do art. 319.",
+ "ficha": "O Juízo da Execução Penal fixa o valor, proporcional ao custo do equipamento e ao tempo de uso, independentemente da condição econômica. Quem se disser hipossuficiente apresenta declaração de imposto de renda, extratos e relação de bens, inclusive do cônjuge ou companheiro. Sem pagamento em dinheiro no prazo legal, a obrigação vira prestação de serviços de utilidade pública não remunerados. Descumprir sem justificativa é falta grave e enseja regressão de regime.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2623375",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126722"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126722",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-05-11",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

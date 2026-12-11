@@ -1,21 +1,21 @@
 {
  "chave": "PL-113-2026",
  "rotulo": "PL 113/2026",
- "dica": "Obriga todas as unidades de atenção primária à saúde a oferecer, no SUS, procedimentos de habilitação e reabilitação a pessoas com transtornos do neurodesenvolvimento, com atividades de, no mínimo, terapia ocupacional, fonoaudiologia, psicologia, educação física e fisioterapia.",
- "ficha": "Todas as unidades de atenção primária à saúde deverão oferecer procedimentos de habilitação e reabilitação a pessoas com transtornos do neurodesenvolvimento, com atividades de, no mínimo, terapia ocupacional, fonoaudiologia, psicologia, educação física e fisioterapia. Os pacientes poderão ser encaminhados a serviços de referência quando a demanda não justificar economicamente a oferta no local ou quando a complexidade exceder a capacidade técnica da unidade. Poderão ser usados recursos de telessaúde, e as sessões poderão ser individuais ou em grupo. A lei entraria em vigor cento e oitenta dias após a publicação oficial.",
+ "dica": "Estabelece diretrizes para a oferta de habilitação e reabilitação em saúde a pessoas com transtornos do neurodesenvolvimento no SUS, com acesso no território de residência, a partir da Atenção Primária à Saúde.",
+ "ficha": "A Atenção Primária à Saúde faz a identificação precoce, o acompanhamento contínuo e a coordenação do cuidado, com plano terapêutico individualizado que contemple aspectos físicos e psicossociais. Casos de maior complexidade vão a serviços especializados de referência, e a pessoa segue acompanhada pela Atenção Primária até o atendimento especializado. Poderão ser usados recursos de telessaúde.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600256",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077451"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180625"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077451",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180625",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

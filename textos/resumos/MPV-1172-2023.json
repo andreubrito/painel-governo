@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1172-2023",
  "rotulo": "MPV 1172/2023",
- "dica": "Define o valor do salário mínimo a partir de 1º de maio de 2023, estabelece a política de valorização permanente do salário mínimo a partir de 1º de janeiro de 2024 e altera a tabela mensal do Imposto sobre a Renda da Pessoa Física.",
- "ficha": "Define o valor do salário mínimo a partir de 1º de maio de 2023 e estabelece a política de valorização permanente do salário mínimo, a vigorar a partir de 1º de janeiro de 2024. Altera os valores da tabela mensal do Imposto sobre a Renda da Pessoa Física de que trata o art. 1º da Lei nº 11.482, de 31 de maio de 2007, e os valores de dedução previstos no art. 4º da Lei nº 9.250, de 26 de dezembro de 1995.",
+ "dica": "Define o salário mínimo em R$ 1.320,00 a partir de 1º de maio de 2023, cria regra de valorização permanente a partir de 2024 e muda a tabela mensal do imposto de renda de pessoa física, com faixa de alíquota zero até R$ 2.112,00.",
+ "ficha": "Fixa o salário mínimo em R$ 1.320,00, com valor diário de R$ 44,00 e horário de R$ 6,00, a partir de 1º de maio de 2023. A partir de 2024, o reajuste em 1º de janeiro soma a variação do INPC acumulada nos 12 meses encerrados em novembro com o crescimento real do PIB do segundo ano anterior; se o PIB cair, vale só o INPC. Na tabela mensal do imposto de renda, a alíquota é zero até R$ 2.112,00. Permite desconto simplificado mensal de 25% do valor máximo da faixa de alíquota zero, como alternativa às deduções previstas em lei.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2359135",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157179",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479833"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2317585"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479833",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2317585",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-08-24",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

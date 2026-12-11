@@ -1,15 +1,17 @@
 {
  "chave": "PL-6593-2025",
  "rotulo": "PL 6593/2025",
- "dica": "Obriga os órgãos gestores da assistência social da União, dos estados, do Distrito Federal e dos municípios a manter portais de transparência com orçamento e execução financeira, programas e benefícios, equipamentos públicos, entidades conveniadas e canais de atendimento.",
- "ficha": "Institui o Sistema Nacional de Transparência da Assistência Social. Qualquer cidadão pode pedir informações, e a resposta segue a Lei nº 12.527/2011, em até 20 dias, prorrogáveis por mais 10. Cria o SINIAS, plataforma digital que reúne dados dos entes federativos, com integração ao CadÚnico. É vedado divulgar informações que identifiquem os usuários dos serviços.",
+ "dica": "Define que a instância coordenadora da Política Nacional de Assistência Social divulga as informações da gestão dos recursos, e exige portal de transparência próprio com os recursos do Suas repassados por União, Estados, Distrito Federal e Municípios.",
+ "ficha": "Acrescenta os §§ 6º e 7º ao art. 6º da Lei nº 8.742, de 7 de dezembro de 1993. O regulamento definirá a forma da divulgação, observando no mínimo: portal de transparência específico da assistência social, com execução orçamentária e financeira por programa e ação, descrição de programas, benefícios e serviços, e valores recebidos por entidades conveniadas do Suas; informações mediante solicitação do cidadão; linguagem clara e acessível; e proteção de dados pessoais dos usuários.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2598635",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070871"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3134301"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070871",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3134301",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

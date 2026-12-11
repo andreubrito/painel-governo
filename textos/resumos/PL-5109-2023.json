@@ -1,16 +1,18 @@
 {
  "chave": "PL-5109-2023",
  "rotulo": "PL 5109/2023",
- "dica": "Altera o Estatuto da Advocacia para assegurar medidas protetivas de urgência a advogadas e advogados agredidos no exercício da profissão.",
- "ficha": "Altera o Estatuto da Advocacia para assegurar medidas de proteção pessoal a advogadas e advogados agredidos no exercício da profissão. As medidas protetivas de urgência são concedidas em análise sumária, a partir do depoimento do ofendido perante a autoridade policial ou de suas alegações escritas, e podem ser indeferidas se a autoridade avaliar que não há risco à integridade física, psicológica ou moral. Valem independentemente da tipificação penal da violência, de ação penal ou cível, de inquérito policial ou de boletim de ocorrência.",
+ "dica": "Cria medidas protetivas para advogado que sofra ameaça, coação ou violência em razão da profissão, como proibição de contato do agressor e restrição de acesso ao escritório e à residência, e torna crime descumprir a decisão, com detenção de 3 meses a 2 anos.",
+ "ficha": "Acrescenta os arts. 7º-C e 7º-D ao Estatuto da Advocacia. O advogado pode requerer as medidas ao juiz ou à autoridade policial. As medidas são concedidas em caráter de urgência, com validade de 30 dias, prorrogáveis por igual período ou conforme a necessidade, independentemente de ação penal ou cível, de inquérito policial ou de boletim de ocorrência. Em prisão em flagrante pelo descumprimento, apenas a autoridade judicial pode conceder fiança.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2398301",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167018",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2348682"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836639"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2348682",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836639",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-24",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

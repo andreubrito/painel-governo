@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6028-2025",
+ "rotulo": "PL 6028/2025",
+ "dica": "Inclui jornais e periódicos digitais ou eletrônicos nas regras de registro e matrícula da Lei de Registros Públicos, que passam a valer para eles como valem para os impressos.",
+ "ficha": "Considera jornal ou periódico digital a publicação disponibilizada pela internet, com conteúdo preponderantemente noticioso ou informativo, produzida ou atualizada on-line, com qualquer periodicidade, por empresas jornalísticas de determinadas classes da CNAE 2.0. Na matrícula, o periódico digital informa o registro de seu domínio. É irregular o jornal ou periódico, inclusive digital, não matriculado.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2589327",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199103"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199103",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

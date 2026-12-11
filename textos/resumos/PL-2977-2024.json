@@ -1,21 +1,22 @@
 {
  "chave": "PL-2977-2024",
  "rotulo": "PL 2977/2024",
- "dica": "Muda o art. 84 do Estatuto da Criança e do Adolescente: em viagem ao exterior, a autorização é dispensável se a criança ou adolescente estiver com ambos os pais ou responsável, ou com um dos pais autorizado expressamente pelo outro por documento com firma reconhecida.",
- "ficha": "Muda o art. 84 do Estatuto da Criança e do Adolescente. Em viagem ao exterior, a autorização é dispensável se a criança ou adolescente estiver acompanhado de ambos os pais ou responsável, ou viajar com um dos pais autorizado expressamente pelo outro por documento com firma reconhecida, que deve ter validade inferior a 1 (um) ano frente à data de retorno prevista ao país. A lei entra em vigor na data de sua publicação, com efeitos em relação aos fatos geradores ocorridos a partir de primeiro de janeiro do exercício subsequente.",
+ "dica": "Muda o Estatuto da Criança e do Adolescente: em viagem ao exterior com um dos pais, a autorização do outro deve ser expressa, por documento físico ou eletrônico com firma reconhecida presencialmente ou Autorização Eletrônica de Viagem.",
+ "ficha": "Muda o art. 84 do Estatuto da Criança e do Adolescente. Em viagem ao exterior, a autorização é dispensável se a criança ou o adolescente estiver acompanhado de ambos os pais ou responsável, ou de um dos pais autorizado expressamente pelo outro. A autorização é feita por documento físico ou eletrônico, com firma reconhecida presencialmente ou Autorização Eletrônica de Viagem, nos termos da regulamentação do Conselho Nacional de Justiça, e deve ter validade inferior a 1 (um) ano frente à data de retorno prevista ao país.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2450270",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2456884"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2456884",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203706"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2456884",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-11-24",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

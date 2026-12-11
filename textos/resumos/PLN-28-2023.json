@@ -1,22 +1,22 @@
 {
  "chave": "PLN-28-2023",
  "rotulo": "PLN 28/2023",
- "dica": "Institui o Plano Plurianual da União para 2024 a 2027, que define diretrizes, programas, objetivos e metas para orientar a atuação governamental no quadriênio.",
- "ficha": "Lista como prioridades da administração pública federal: combate à fome e redução das desigualdades; educação básica; saúde, na atenção primária e na especializada; Novo PAC; neoindustrialização, trabalho, emprego e renda; e combate ao desmatamento e enfrentamento da emergência climática. As agendas transversais são crianças e adolescentes, mulheres, igualdade racial, povos indígenas e meio ambiente. As leis de diretrizes orçamentárias e os orçamentos anuais devem ser compatíveis com o plano.",
+ "dica": "Institui o Plano Plurianual da União para 2024 a 2027, que define diretrizes, programas, objetivos e metas para orientar a atuação governamental no quadriênio e fixa prioridades da administração pública federal, como a educação básica e o Novo PAC.",
+ "ficha": "Institui o Plano Plurianual da União para 2024 a 2027, que define diretrizes, programas, objetivos e metas para orientar a atuação governamental no quadriênio. São prioridades da administração pública federal o combate à fome e a redução das desigualdades, a educação básica, a saúde, o Novo PAC, a neoindustrialização, trabalho, emprego e renda, e o combate ao desmatamento e o enfrentamento da emergência climática. São agendas transversais crianças e adolescentes, mulheres, igualdade racial, povos indígenas e meio ambiente. As leis de diretrizes orçamentárias poderão incluir novas prioridades para 2025, 2026 e 2027.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2384710",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/159634",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2321875"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7f7fcf7c-840b-462e-95d3-e66d90198dd6"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2321875",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7f7fcf7c-840b-462e-95d3-e66d90198dd6",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2023-12-05",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,21 @@
 {
  "chave": "PL-3838-2024",
  "rotulo": "PL 3838/2024",
- "dica": "Exige que produtos e serviços da União Europeia vendidos no Brasil tenham comprovação de compensação da pegada de carbono, com créditos lastreados pela CPR Verde, em percentuais mínimos que sobem de 15% a 50%.",
- "ficha": "Exige comprovação da compensação da pegada de carbono para produtos e serviços da União Europeia comercializados no Brasil, com percentuais mínimos de 15% no primeiro ano, 25% no segundo, 35% no terceiro e 50% a partir do quarto, ajustáveis pelo Poder Executivo. Os importadores devem obter créditos certificados lastreados pela CPR Verde e apresentar, a cada ano, relatório de conformidade auditado. Quem descumprir fica sujeito a restrições comerciais e/ou penalidades e a multa de 10% do valor FOB da transação. O Ministério do Meio Ambiente regulamenta e fiscaliza.",
+ "dica": "Prevê que o mecanismo de ajuste de carbono nas fronteiras poderá ser usado em resposta a medidas unilaterais de país ou bloco econômico que prejudiquem a competitividade internacional dos setores brasileiros regulados pelo SBCE.",
+ "ficha": "O uso deve observar a Lei nº 15.122, de 11 de abril de 2025, e os compromissos internacionais assumidos pelo Brasil. A aplicação fica condicionada à implementação plena do Sistema Brasileiro de Comércio de Emissões de Gases de Efeito Estufa (SBCE). A mudança é feita no art. 8º da Lei nº 15.042, de 11 de dezembro de 2024.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2461363",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482958"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153862"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482958",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153862",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-07-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

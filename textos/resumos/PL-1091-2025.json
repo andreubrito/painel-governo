@@ -1,21 +1,21 @@
 {
  "chave": "PL-1091-2025",
  "rotulo": "PL 1091/2025",
- "dica": "Cria o programa Mar Inclusivo, que prevê rampas, esteiras, sanitários, cadeiras anfíbias e atividades esportivas adaptadas gratuitas para pessoas com deficiência em praias públicas.",
- "ficha": "Institui o Programa Mar Inclusivo para tornar as praias públicas acessíveis a pessoas com deficiência ou mobilidade reduzida. Prevê rampas, esteiras removíveis na areia, pisos táteis, vagas reservadas, sanitários acessíveis e cadeiras anfíbias. Oferece atividades gratuitas, como vôlei sentado e surfe adaptado, com profissionais capacitados. A implantação é gradual, começando por cidades turísticas, e prevê multas a prefeituras que não adaptarem as praias.",
+ "dica": "Institui o Programa Mar Inclusivo, para garantir acessibilidade e inclusão de pessoas com deficiência ou mobilidade reduzida em praias públicas, com infraestrutura acessível e atividades de esporte e lazer adaptado.",
+ "ficha": "Institui o Programa Mar Inclusivo para praias públicas, com infraestrutura acessível e esporte e lazer adaptado. O Poder Executivo municipal poderá regulamentar requisitos, equipamentos e atividades nas praias sob sua gestão, observada a disponibilidade orçamentária e financeira. Também muda a Lei nº 10.098, de 19 de dezembro de 2000, para que o planejamento, a adaptação dos espaços de uso público e os banheiros públicos acessíveis alcancem as praias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2487485",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868884"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123986"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868884",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123986",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-05-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

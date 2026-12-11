@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1154-2023",
  "rotulo": "MPV 1154/2023",
- "dica": "Estabelece a organização básica dos órgãos da Presidência da República e dos Ministérios, com a divisão de antigos ministérios em novos e a criação dos ministérios dos Povos Indígenas e da Igualdade Racial.",
- "ficha": "Estabelece a organização básica dos órgãos da Presidência da República e dos Ministérios. Desmembra ministérios anteriores, como o da Economia e o da Cidadania, e cria os ministérios dos Povos Indígenas e da Igualdade Racial e a Secretaria de Comunicação Social da Presidência. Muda o nome da Funai para Fundação Nacional dos Povos Indígenas e o do Departamento Penitenciário Nacional para Secretaria Nacional de Políticas Penais. Altera leis, entre elas as que tratam da ANA e do saneamento básico.",
+ "dica": "Estabelece a organização básica dos órgãos da Presidência da República e dos Ministérios; o detalhamento da organização fica para decretos de estrutura regimental.",
+ "ficha": "Integram a Presidência da República a Casa Civil, a Secretaria-Geral, a Secretaria de Relações Institucionais, a Secretaria de Comunicação Social, o Gabinete Pessoal do Presidente da República e o Gabinete de Segurança Institucional. A lei define as competências da Casa Civil, da Secretaria-Geral, da Secretaria de Relações Institucionais e da Secretaria de Comunicação Social. Os decretos de estrutura regimental detalham a organização. Também altera outras leis.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2345493",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155651",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479815"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/28e2f6b2-7749-4ba2-ab2c-d9d22a8dccf7"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479815",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/28e2f6b2-7749-4ba2-ab2c-d9d22a8dccf7",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-06-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

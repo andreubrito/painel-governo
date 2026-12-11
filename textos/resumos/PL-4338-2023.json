@@ -1,21 +1,21 @@
 {
  "chave": "PL-4338-2023",
  "rotulo": "PL 4338/2023",
- "dica": "Cria programa em que a União fica autorizada a subvencionar o preço do gás natural usado como matéria-prima na fabricação de amônia e ureia, até R$ 1,7 bilhão por ano, pela diferença entre o preço contratado e um valor de referência.",
- "ficha": "Institui o Programa Emergencial para Fabricação de Amônia e Ureia, que viabiliza a destinação de recursos da União para subvenção de preços de gás natural. A União fica autorizada a conceder subvenção na comercialização de gás natural fornecido como matéria-prima para amônia e ureia, calculada pela diferença entre os preços contratados e o valor de referência de US$ 4,00 / MMBTU, limitada a R$ 1,7 bilhão por ano. A Pré-Sal Petróleo S.A. (PPSA) poderá comercializar o gás natural da União por leilão entre os beneficiários. São beneficiários os fabricantes de amônia e ureia em atividade e os investidores de novos projetos industriais com esses produtos.",
+ "dica": "Institui por 10 anos um programa para a fabricação de amônia e ureia no país e autoriza a União a pagar subvenção na comercialização de matéria-prima, limitada a R$ 1.700.000.000,00 por ano, cobrindo no máximo a diferença entre o preço contratado e um valor de referência.",
+ "ficha": "Institui, por 10 anos, programa emergencial para a fabricação de amônia e ureia, cujos beneficiários são os fabricantes dessas substâncias destinadas ao uso agropecuário. Autoriza a União a conceder subvenção na comercialização de matéria-prima, mediante prévia dotação orçamentária, limitada a R$ 1.700.000.000,00 por ano; para gás natural e biometano, o valor de referência é US$ 4,00 por milhão de BTU. Esgotado o limite, o Poder Público não é obrigado a subvencionar operações posteriores. A PPSA poderá vender o gás natural da União em leilão entre os beneficiários.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2386002",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324556"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207693"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324556",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207693",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

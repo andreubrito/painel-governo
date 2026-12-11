@@ -1,22 +1,22 @@
 {
  "chave": "PL-2829-2025",
  "rotulo": "PL 2829/2025",
- "dica": "Torna de nível superior os cargos de Auditor Federal e Técnico Federal de Controle Externo do Tribunal de Contas da União, prevê funções de confiança de FC-1 a FC-8 e gratificação de desempenho de 40% a 100%, e exige pós-graduação para promoção entre classes.",
- "ficha": "Altera a Lei nº 10.356, de 27 de dezembro de 2001. Define os cargos efetivos de Auditor Federal de Controle Externo e de Técnico Federal de Controle Externo como de nível superior e muda suas atribuições. Prevê funções de confiança de FC-1 a FC-8, cuja criação depende de autorização expressa na lei orçamentária anual. A Gratificação de Desempenho e Alinhamento Estratégico passa a ser de no mínimo 40% e no máximo 100%, conforme critérios em ato do Tribunal de Contas da União; a promoção entre classes passa a exigir também curso de pós-graduação.",
+ "dica": "Altera o plano de carreira do Tribunal de Contas da União: exige curso superior para os cargos de Auditor Federal e de Técnico Federal de Controle Externo, fixa vencimentos e funções de confiança por tabelas de 2026 a 2029 e regula a gratificação de desempenho.",
+ "ficha": "Exige diploma de curso superior para os cargos de Auditor Federal de Controle Externo e de Técnico Federal de Controle Externo e considera típicos de Estado os cargos da Carreira de Especialista do Tribunal de Contas da União. Para a promoção entre classes, exige pós-graduação reconhecida pelo Ministério da Educação. A Gratificação de Desempenho e Alinhamento Estratégico fica entre 40% e 100%, sendo paga em 40% até a edição do ato que a regule.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2524984",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171809",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934251"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/234d5947-2728-4974-9d3d-420ae268245e"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934251",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/234d5947-2728-4974-9d3d-420ae268245e",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-02-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

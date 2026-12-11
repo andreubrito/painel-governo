@@ -1,21 +1,21 @@
 {
  "chave": "PL-5157-2025",
  "rotulo": "PL 5157/2025",
- "dica": "Cria no SUS o pré-natal odontológico, com atendimento de dentista para gestantes, mães que amamentam e bebês nos primeiros mil dias de vida.",
- "ficha": "Institui o Programa Nacional de Atenção Odontológica Materno-Infantil. Prevê atendimento odontológico obrigatório de toda gestante atendida pelo SUS desde o primeiro trimestre, exame para detectar doença na gengiva e acompanhamento do bebê até os dois anos. O Ministério da Saúde, com o Conselho Federal de Odontologia, define protocolos e credenciamento de dentistas.",
+ "dica": "Inclui entre as diretrizes da Política Nacional de Saúde Bucal a atenção integral à saúde bucal durante a gestação e até a criança completar dois anos, com avaliação e acompanhamento odontológico da gestante no pré-natal.",
+ "ficha": "Inclui na Lei nº 14.572, de 8 de maio de 2023, a atenção integral à saúde bucal durante a gestação e até a criança completar dois anos. Prevê ações de promoção, prevenção, diagnóstico e tratamento à gestante e à criança, integração com o pré-natal e o puerpério, orientação de gestantes e familiares e registro das ações nos sistemas de informação do Sistema Único de Saúde. A implementação observará as competências dos entes federativos e as disponibilidades orçamentárias e financeiras.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2571597",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021752"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187952"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021752",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187952",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

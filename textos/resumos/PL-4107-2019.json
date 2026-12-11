@@ -1,16 +1,18 @@
 {
  "chave": "PL-4107-2019",
  "rotulo": "PL 4107/2019",
- "dica": "Muda a lei da Política Nacional de Incentivo à Produção de Cacau de Qualidade para ampliar o mercado do cacau e fomentar a produtividade e a produção sustentável do cacaueiro.",
- "ficha": "Entre as diretrizes entra a constituição de um fundo nacional de apoio à pesquisa, extensão agrícola e promoção do cacau. A CEPLAC fica responsável pelo Planejamento Estratégico Quinquenal do Cacau e deve receber recursos humanos e financeiros. Agricultores familiares, pequenos e médios produtores têm prioridade de acesso a crédito, com assistência técnica e extensão rural. Prevê também estimular o chocolate na merenda escolar.",
+ "dica": "Muda a Política Nacional de Incentivo à Produção de Cacau de Qualidade para incluir a ampliação do mercado do cacau e o fomento da produtividade e da produção sustentável do cacaueiro, e atribui à Ceplac o planejamento estratégico quinquenal do cacau.",
+ "ficha": "A Ceplac, órgão autônomo ligado ao Ministério de Agricultura, Pecuária e Abastecimento, elabora e implementa o planejamento estratégico quinquenal do cacau e deve ser dotada de recursos humanos e financeiros. Ela e os órgãos competentes devem ainda estimular a adoção do chocolate na merenda escolar e oferecer assistência técnica e extensão rural, diretamente ou por organizações credenciadas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2244088",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/137797",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/faef9855-9715-45a2-a916-3606f6c19c06"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3068057"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/faef9855-9715-45a2-a916-3606f6c19c06",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3068057",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

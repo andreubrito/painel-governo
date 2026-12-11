@@ -1,22 +1,22 @@
 {
  "chave": "PL-364-2019",
  "rotulo": "PL 364/2019",
- "dica": "Dispõe sobre a utilização e a proteção da vegetação nativa dos Campos de Altitude associados ou abrangidos pelo bioma Mata Atlântica, com regras próprias para o corte, a supressão e a exploração dessa vegetação.",
- "ficha": "Estabelece um regime jurídico para os Campos de Altitude associados ou abrangidos pelo bioma Mata Atlântica, que trata o corte, a supressão e a exploração da vegetação de forma diferenciada conforme seja primária ou secundária. Determina que novos empreendimentos que cortem ou suprimam essa vegetação sejam implantados preferencialmente em áreas já substancialmente alteradas ou degradadas. Prevê normas simplificadas e céleres para reutilizar áreas agrícolas em pousio e torna livre a coleta de frutos, folhas ou sementes, desde que não coloque em risco espécies da fauna e da flora.",
+ "dica": "Em imóveis rurais com vegetação nativa predominantemente não florestal, como campos gerais, de altitude e nativos, considera área rural consolidada a atividade agrossilvipastoril anterior a 22 de julho de 2008, mesmo sem conversão da vegetação nativa.",
+ "ficha": "Estabelece também que as regras de regularização ambiental de imóveis rurais valem em todo o território nacional, podem alcançar fatos anteriores à lei e afastam disposições conflitantes de leis esparsas. Cumpridas as obrigações, inclusive no âmbito do PRA, o imóvel é considerado regularizado, e a área rural consolidada pode ser usada para quaisquer atividades, com substituição das atuais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2190986",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176388",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707353"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193698"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707353",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193698",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-11-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

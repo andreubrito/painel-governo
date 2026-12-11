@@ -1,21 +1,21 @@
 {
  "chave": "PL-1063-2026",
  "rotulo": "PL 1063/2026",
- "dica": "Isenta da cobrança pelo uso da água os pequenos produtores rurais com até seis módulos fiscais e estende a isenção a outros produtores que usem a água só na produção rural.",
- "ficha": "Acrescenta à lei de recursos hídricos a isenção da cobrança pelo uso da água para pequenos produtores rurais com até seis módulos fiscais. O benefício vale também para os demais produtores rurais, desde que a água seja usada exclusivamente na produção rural. A mudança não afeta normas estaduais já em vigor.",
+ "dica": "Determina que, ao fixar os valores da cobrança pelo uso de recursos hídricos, sejam considerados mecanismos de redução ou isenção para agricultores familiares e empreendedores familiares rurais enquadrados na Lei nº 11.326, de 24 de julho de 2006.",
+ "ficha": "Acrescenta um parágrafo único ao art. 21 da Lei nº 9.433, de 8 de janeiro de 1997. A regra vale na fixação dos valores de que trata o caput desse artigo e se refere aos agricultores familiares e empreendedores familiares rurais enquadrados na Lei nº 11.326, de 24 de julho de 2006.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2607683",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094550"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204621"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094550",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204621",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PL-226-2024",
  "rotulo": "PL 226/2024",
- "dica": "Lista circunstâncias que recomendam converter prisão em flagrante em preventiva, manda requerer coleta de material biológico para perfil genético em certos flagrantes e define critérios para aferir a periculosidade na prisão preventiva.",
- "ficha": "Entre as circunstâncias para converter o flagrante em preventiva estão a prática reiterada de infrações, a violência ou grave ameaça contra a pessoa e o perigo de fuga. Em flagrante por crime com violência ou grave ameaça, contra a liberdade sexual ou sexual contra vulnerável, o Ministério Público ou o delegado deverá requerer ao juiz a coleta de material biológico, preferencialmente na audiência de custódia ou em 10 dias. É incabível a preventiva com base em gravidade abstrata do delito.",
+ "dica": "Muda o Código de Processo Penal: lista circunstâncias que recomendam converter a prisão em flagrante em preventiva, define critérios de periculosidade para a preventiva e exige pedido de coleta de material biológico para o perfil genético em certos flagrantes.",
+ "ficha": "Entre as circunstâncias estão prática reiterada de infrações, violência ou grave ameaça, fuga ou perigo de fuga. A periculosidade considera, por exemplo, o modus operandi, a participação em organização criminosa e o receio de reiteração. É incabível a preventiva com base em gravidade abstrata do delito. Em flagrante por crime com violência ou grave ameaça, contra a dignidade sexual ou previsto na Lei dos Crimes Hediondos, o Ministério Público ou a autoridade policial deve pedir ao juiz a coleta do material biológico.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2456284",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/161996",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472055"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/89e3b683-57ee-47be-ae20-2dae4b939d97"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472055",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/89e3b683-57ee-47be-ae20-2dae4b939d97",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-10-29",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PL-2922-2022",
  "rotulo": "PL 2922/2022",
- "dica": "Obriga que os aparelhos de telefonia móvel sejam fabricados com tecnologia de localização em tempo real e de acionamento de autoridades competentes e familiares em caso de iminente ameaça de agressão (\"botão de pânico\").",
- "ficha": "Altera a Lei nº 9.472, de 1997, para exigir que os aparelhos de telefonia móvel homologados pela Anatel sejam fabricados com tecnologia que permita sua localização em tempo real e o acionamento das autoridades competentes e familiares em caso de iminente ameaça de agressão, na forma do regulamento. Prevê comunicação gratuita entre o usuário e essas pessoas para esse fim. A lei entra em vigor noventa dias após a publicação.",
+ "dica": "Obriga as empresas de transporte individual privado por plataformas digitais a oferecer botão de emergência (Proteja) que, ao ser acionado, compartilha com as autoridades de segurança pública a localização do veículo em tempo real e as informações do motorista e do usuário.",
+ "ficha": "Institui o Protocolo de Emergência Justa e Ágil (Proteja). As plataformas devem manter botão virtual visível e de fácil acesso a usuários e motoristas, registrar cada acionamento, firmar convênios gratuitos com os órgãos estaduais de segurança pública e fazer campanhas educativas periódicas. O descumprimento sujeita a advertência e a multa de R$ 50.000,00 a R$ 300.000,00, destinada a fundos de políticas para as mulheres ou a programas de enfrentamento à violência contra a mulher.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2341047",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168910",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2221003"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923631"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2221003",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923631",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-05-30",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,22 @@
 {
  "chave": "PL-5576-2023",
  "rotulo": "PL 5576/2023",
- "dica": "Proíbe qualquer sanção em condomínios por perturbação do sossego envolvendo pessoas diagnosticadas com transtorno do espectro autista.",
- "ficha": "Acrescenta à lei de proteção dos direitos da pessoa com transtorno do espectro autista a proibição de qualquer sanção em condomínios, inclusive as previstas em outra lei, por perturbação do sossego envolvendo pessoas diagnosticadas com esse transtorno. Atinge condomínios e moradores, e as pessoas com autismo e suas famílias.",
+ "dica": "Proíbe multas e outras sanções condominiais por comportamentos diretamente relacionados à deficiência da pessoa e veda sanção por perturbação do sossego à pessoa com transtorno do espectro autista, ou a seu responsável ou cuidador, quando decorrente do transtorno.",
+ "ficha": "No Estatuto da Pessoa com Deficiência, veda penalidades, multas ou qualquer outra sanção condominial por comportamentos diretamente relacionados à deficiência, garantidas a adaptação razoável e a mediação, sempre que necessárias. Na lei do transtorno do espectro autista, a vedação alcança também a sanção por comportamento antissocial decorrente do transtorno. A multa do Código Civil por comportamento antissocial reiterado passa a observar essas regras.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2404661",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2361092"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176829",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209996"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2361092",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209996",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

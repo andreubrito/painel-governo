@@ -1,22 +1,22 @@
 {
  "chave": "PL-6415-2025",
  "rotulo": "PL 6415/2025",
- "dica": "Institui a Política Nacional de Assistência Jurídica Obrigatória às Vítimas de Violência (PNAJOV), que organiza a assistência jurídica integral e gratuita a vítimas em situação de vulnerabilidade, prestada por Defensorias, Ministérios Públicos, advogados dativos da OAB e outras entidades.",
- "ficha": "Nos atos processuais em que a vítima deva ser ouvida, participar diretamente ou tenha seus direitos discutidos, o juiz deverá assegurar a assistência jurídica efetiva; se não for possível de imediato, o ato será diferido por prazo não inferior a quarenta e oito horas, salvo urgência fundamentada pelo juiz. A OAB instituirá o Cadastro de Advogados para Atendimento às Vítimas de Violência, e seus Conselhos Seccionais publicarão anualmente a Tabela Social de Honorários.",
+ "dica": "Institui a Política Nacional de Assistência Jurídica Obrigatória às Vítimas em Situação de Vulnerabilidade (PNAJOV), que organiza e assegura assistência jurídica integral, gratuita e efetiva, em especial a mulheres vítimas de violência, crianças, adolescentes, idosos e pessoas com deficiência.",
+ "ficha": "Defensorias Públicas, Ministérios Públicos, OAB (por advogados dativos cadastrados), núcleos de prática jurídica de cursos de Direito e entidades conveniadas prestam a assistência de forma solidária, cooperativa e suplementar. Se não for possível assegurá-la de imediato, o ato processual deve ser adiado por prazo não inferior a 48 horas, salvo urgência fundamentada pelo juiz. A OAB institui o Cadastro de Advogados para Atendimento às Vítimas de Violência.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2596663",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173310",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067753"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103827"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067753",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103827",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-03-24",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

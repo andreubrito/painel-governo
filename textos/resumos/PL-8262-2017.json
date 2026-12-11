@@ -1,21 +1,21 @@
 {
  "chave": "PL-8262-2017",
  "rotulo": "PL 8262/2017",
- "dica": "Permite que o proprietário esbulhado peça auxílio de força policial para retirar invasores do imóvel, independentemente de ordem judicial, desde que apresente escritura pública que comprove a propriedade.",
- "ficha": "Acrescenta um parágrafo ao art. 1.210 do Código Civil: o proprietário esbulhado poderá requerer o auxílio de força policial para retirar os invasores, desde que apresente escritura pública que comprove a propriedade do imóvel. A lei diz que isso vale independentemente de ordem judicial. Entra em vigor na data de sua publicação.",
+ "dica": "Muda o Código de Processo Civil, o Código Civil e o Código Penal sobre turbação e esbulho de posse: decisões de manutenção ou reintegração de posse devem ser cumpridas no prazo fixado pelo juiz, de no máximo 48 horas, e o esbulho tem pena de um a quatro anos e multa.",
+ "ficha": "O juiz determina as medidas de cumprimento imediato, como a suspensão de serviços públicos na área e a remoção de todos os participantes, mesmo sem identificação no mandado. O possuidor pode pedir força policial sem ordem judicial, apresentando escritura pública e certidão do cartório com validade de 90 dias, ou documento da legítima posse. A autoridade que não cumprir a decisão em 15 dias incorre no crime do art. 319 do Código Penal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2147513",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1585692"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2203818"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1585692",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2203818",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2022-08-30",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

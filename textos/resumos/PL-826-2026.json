@@ -1,15 +1,17 @@
 {
  "chave": "PL-826-2026",
  "rotulo": "PL 826/2026",
- "dica": "Institui o Selo \"Meliponicultura Sustentável do Brasil\", oficial e de adoção voluntária, para identificar mel e subprodutos de abelhas nativas sem ferrão, com requisitos como cadastro do meliponário e origem legal das matrizes.",
- "ficha": "Podem requerer o selo meliponicultores, associações e cooperativas que tenham cadastro regular do meliponário no órgão ambiental, comprovem a origem legal das matrizes, processem o mel em estabelecimento registrado no serviço de inspeção sanitária e criem apenas espécies de ocorrência natural no bioma e na região. O selo deve ter código QR ou similar com informações do produtor, localização do meliponário, espécie e registros. A gestão cabe ao Ministério da Agricultura e Pecuária, em parceria com o Ministério do Meio Ambiente e Mudança do Clima. Uso indevido ou falsificação sujeita a sanções, de advertência ao cancelamento do direito de uso.",
+ "dica": "Institui o Selo \"Meliponicultura Sustentável do Brasil\", oficial e de adesão voluntária, para identificar, certificar e valorizar produtos da criação sustentável de abelhas nativas sem ferrão.",
+ "ficha": "Podem pedir o selo meliponicultores com meliponário cadastrado, origem legal das matrizes, boas práticas de manejo, observância das normas sanitárias e rastreabilidade do produto; agricultores familiares, microempreendedores individuais, empresas de pequeno porte e comunidades tradicionais terão procedimento simplificado. Uso indevido ou falsificação sujeita a advertência, multa, apreensão, suspensão por até 2 anos ou cancelamento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2605443",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089873"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188165"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089873",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188165",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

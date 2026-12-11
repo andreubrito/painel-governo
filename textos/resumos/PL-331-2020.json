@@ -1,22 +1,22 @@
 {
  "chave": "PL-331-2020",
  "rotulo": "PL 331/2020",
- "dica": "Autoriza o Poder Executivo federal, por meio do Ministério da Justiça e Segurança Pública, a doar à República do Paraguai duas aeronaves de asas rotativas modelo 412 Classic, da Bell Aircraft Corporation.",
- "ficha": "As aeronaves, registradas na Agência Nacional de Aviação Civil sob as matrículas PT-HRG e PT-HRH, pertencem à frota do Comando de Aviação Operacional da Polícia Federal. Serão doadas no estado atual de conservação. As despesas de traslado até a zona fronteiriça correm por conta de dotações orçamentárias da União. O Paraguai fica responsável pelos procedimentos de ingresso e de regularização das aeronaves em seu território.",
+ "dica": "Autoriza o Poder Executivo federal a doar aeronaves da Polícia Federal à República do Paraguai e da Marinha do Brasil à República Oriental do Uruguai.",
+ "ficha": "Autoriza a doação de duas aeronaves de asas rotativas da Polícia Federal ao Paraguai e de duas aeronaves Bell Jet Ranger III da Marinha do Brasil à Armada Nacional do Uruguai. Todas são doadas no estado atual de conservação. A União paga o traslado das aeronaves ao Paraguai até a fronteira; as despesas da doação ao Uruguai ficam com a Armada Nacional uruguaia. A doação ao Paraguai é feita por instrumento do Diretor-Geral da Polícia Federal, ratificado pelo Ministro da Justiça e Segurança Pública.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2237596",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171856",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1858696"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5386a2e9-2e51-483d-b2f3-7f9884d86add"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1858696",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5386a2e9-2e51-483d-b2f3-7f9884d86add",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-17",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PL-1248-2024",
  "rotulo": "PL 1248/2024",
- "dica": "Muda a Lei da Alimentação Escolar para que o cálculo dos recursos financeiros considere também o custo amazônico em relação às matrículas da região amazônica.",
- "ficha": "Muda o § 4º do art. 5º da Lei nº 11.947, de 16 de junho de 2009. Na nova redação, o montante dos recursos financeiros de que trata o § 1º é calculado com base no número de alunos matriculados na educação básica pública de cada ente, conforme o censo escolar do Ministério da Educação, sendo considerados as etapas, modalidades, tipos de estabelecimento e jornada e, em relação às matrículas da região amazônica, o custo amazônico. Vale a partir da publicação.",
+ "dica": "Permite incluir o fator amazônico entre os critérios de cálculo do valor per capita do Programa Nacional de Alimentação Escolar (PNAE), ao lado de etapas, modalidades, tipos de estabelecimento e jornada.",
+ "ficha": "O fator amazônico é o conjunto de custos adicionais decorrentes das características da região amazônica, como baixa densidade demográfica, logística limitada e dificuldade de acesso a produtos e serviços, incluídas despesas extraordinárias com transporte, energia, comunicação, armazenamento e manuseio de alimentos. A metodologia é elaborada pelo órgão gestor do PNAE e revista em prazo não superior a 4 anos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2426763",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173894",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2407095"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121977"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2407095",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121977",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-05-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

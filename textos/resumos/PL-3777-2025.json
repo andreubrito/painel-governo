@@ -1,21 +1,22 @@
 {
  "chave": "PL-3777-2025",
  "rotulo": "PL 3777/2025",
- "dica": "Cria a Semana Nacional da Cidadania Digital nas Escolas, na terceira semana de agosto de cada ano, para ensinar estudantes, professores e famílias a usar a tecnologia digital com segurança.",
- "ficha": "Cria a Semana Nacional da Cidadania Digital nas Escolas, todo ano na terceira semana de agosto. Haverá palestras, oficinas e debates sobre segurança na internet, cyberbullying e bem-estar digital, além de materiais educativos e parcerias com meios de comunicação. Escolas públicas e privadas podem entrar na programação conforme sua realidade local. Atinge estudantes, professores e famílias.",
+ "dica": "Institui a Semana Nacional da Cidadania Digital nas Escolas, realizada todo ano na terceira semana de agosto, com palestras, oficinas e debates sobre segurança na internet, prevenção de desafios virais, cyberbullying e bem-estar digital.",
+ "ficha": "Prevê também produção de materiais educativos, participação de especialistas e parcerias com meios de comunicação públicos e privados, mediante aprovação prévia da equipe pedagógica da escola, com conteúdo adequado à faixa etária dos estudantes e sem publicidade comercial. Escolas públicas e privadas poderão integrar a programação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2541073",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967909"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967909",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196435"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967909",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

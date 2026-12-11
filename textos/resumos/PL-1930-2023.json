@@ -1,15 +1,17 @@
 {
  "chave": "PL-1930-2023",
  "rotulo": "PL 1930/2023",
- "dica": "Garante a quem tem sessenta anos ou mais a opção de receber, sem custo, demonstrativos e faturas de cartão de crédito impressos, com pelo menos dez dias de antecedência do vencimento.",
- "ficha": "Acrescenta parágrafo ao artigo 52 do Código de Defesa do Consumidor. Pessoas com idade igual ou superior a sessenta anos passam a poder optar por receber gratuitamente os demonstrativos e faturas do cartão de crédito em papel, com antecedência mínima de dez dias do vencimento. A entrega impressa não impede que os documentos também sejam disponibilizados por outros canais, conforme o contrato.",
+ "dica": "Garante à pessoa idosa a opção de receber de graça faturas de cartão de crédito por correspondência física, e-mail ou outro formato que permita imprimir, com cinco dias de antecedência. Considera discriminatória a exigência, não extensiva a outros públicos, de comparecimento físico em agências.",
+ "ficha": "Garante à pessoa idosa a opção de receber, gratuitamente, demonstrativos e faturas de cartão de crédito por correspondência física, e-mail ou outro formato que permita imprimir, com antecedência mínima de cinco dias do vencimento. Quem tem 80 anos ou mais tem prioridade nesse atendimento. Considera discriminatória a exigência não extensiva a outros públicos, como o comparecimento físico obrigatório em agências para operações financeiras, de crédito e securitárias, salvo em casos necessários para políticas públicas específicas ou programas governamentais federais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2356577",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2259281"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3001742"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2259281",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3001742",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-10-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

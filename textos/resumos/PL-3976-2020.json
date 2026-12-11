@@ -1,22 +1,22 @@
 {
  "chave": "PL-3976-2020",
  "rotulo": "PL 3976/2020",
- "dica": "Cria cadastro na internet, organizado pelo Conselho Nacional de Justiça, com os dados de qualificação e a fotografia de quem tiver condenação definitiva por crimes previstos no Estatuto da Criança e do Adolescente e no Código Penal.",
- "ficha": "Acrescenta o art. 227-B ao Estatuto da Criança e do Adolescente (Lei nº 8.069, de 13 de julho de 1990). Com o trânsito em julgado da condenação por crime dos arts. 240, 241, 241-A, 241-B, 241-C ou 241-D do Estatuto, ou dos arts. 154-A, 217-A, 218, 218-A ou 218-B do Código Penal, os dados de qualificação do condenado, inclusive fotografia, são disponibilizados em cadastro na rede mundial de computadores. O cadastro é organizado pelo Conselho Nacional de Justiça.",
+ "dica": "Cria cadastro de pedófilos: após condenação definitiva por crimes previstos no Estatuto da Criança e do Adolescente ou no Código Penal, os dados do condenado, com fotografia, ficam disponíveis na rede mundial de computadores. Prevê também castração química.",
+ "ficha": "O cadastro é organizado pelo Conselho Nacional de Justiça e ocorre após o trânsito em julgado da condenação por crimes listados, como os dos arts. 217-A e 218 do Código Penal. A castração química será aplicada cumulativamente às penas, por medicamentos inibidores da libido, nos termos regulamentados pelo Ministério da Saúde e observadas as contraindicações médicas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2258828",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167004",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1917229"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841795"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1917229",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841795",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

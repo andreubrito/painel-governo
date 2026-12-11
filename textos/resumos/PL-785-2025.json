@@ -1,15 +1,17 @@
 {
  "chave": "PL-785-2025",
  "rotulo": "PL 785/2025",
- "dica": "Exige alvará judicial para que crianças e adolescentes com menos de 16 anos atuem como influenciadores digitais mirins e obriga provedores a verificar, antes de disponibilizar conteúdo de terceiros, se há participação de criança ou adolescente.",
- "ficha": "Acrescenta o art. 149-A ao ECA: a atuação como influenciador digital mirim depende de alvará da autoridade judiciária, que considerará, entre outros fatores, a frequência escolar, o depósito de no mínimo 50% dos rendimentos em poupança e o limite de 4 horas diárias de produção. No Marco Civil da Internet, o novo art. 21-A manda o provedor verificar a participação de criança ou adolescente; se houver, o conteúdo só é disponibilizado após identificar o responsável legal e obter autorização dos responsáveis legais ou, nos casos do art. 149-A, do órgão judicial, entre outras etapas.",
+ "dica": "Exige alvará judicial para que crianças e adolescentes com menos de 16 anos atuem como influenciadores digitais mirins. Ao analisar o pedido, o juiz considerará, entre outros fatores, o limite de 4 horas diárias e o depósito de ao menos 50% das receitas mensais em poupança.",
+ "ficha": "Pais ou responsáveis respondem pela falta de alvará, devem avisar os usuários de que ele existe e apresentá-lo às plataformas, e sujeitam-se às sanções do Estatuto da Criança e do Adolescente se descumprirem a regra. Os provedores devem oferecer mecanismo para usuários informarem se o conteúdo foi produzido ou protagonizado por influenciador mirim. Se o Ministério Público identificar atuação sem autorização, notificará os pais e o provedor para indisponibilizar o conteúdo até que as formalidades sejam cumpridas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2486034",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2863849"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949278"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2863849",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949278",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-07-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,22 +1,22 @@
 {
  "chave": "PDL-242-2025",
  "rotulo": "PDL 242/2025",
- "dica": "Aprova o texto de adesão do Brasil ao Convênio Constitutivo e ao Convênio de Administração do Fundo Multilateral de Investimentos IV (FUMIN IV), assinada em Punta Cana, República Dominicana, em 10 de março de 2024.",
- "ficha": "Aprova a adesão do Brasil ao Convênio Constitutivo e ao Convênio de Administração do FUMIN IV. A aprovação vale no entendimento de que o termo gênero, nos trechos indicados do Convênio Constitutivo, deve ser interpretado como sexo biológico, masculino e feminino. Ficam sujeitos à aprovação do Congresso Nacional os atos que possam resultar em denúncia ou revisão dos Convênios e os ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
+ "dica": "Aprova a adesão do Brasil ao Convênio Constitutivo e ao Convênio de Administração do Fundo Multilateral de Investimentos IV (Fumin IV), assinados em Punta Cana, República Dominicana, em 10 de março de 2024.",
+ "ficha": "Aprova a adesão do Brasil aos convênios do Fumin IV, assinados em Punta Cana em 10 de março de 2024. Ficam sujeitos à aprovação do Congresso os atos que possam resultar em denúncia ou revisão dos convênios e os ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional. A aprovação vale com o entendimento de que “igualdade de gênero” e “equidade de gênero” significam “igualdade entre homens e mulheres” e “equidade entre homens e mulheres”.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2517547",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171111",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2919995"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b27d3645-af32-49da-a255-e21bd0f9429c"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2919995",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b27d3645-af32-49da-a255-e21bd0f9429c",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2025-12-17",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

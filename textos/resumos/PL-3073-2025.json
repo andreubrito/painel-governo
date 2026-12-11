@@ -1,22 +1,22 @@
 {
  "chave": "PL-3073-2025",
  "rotulo": "PL 3073/2025",
- "dica": "Torna qualificado, com pena maior, o furto em benefício de terceiro, mediante pagamento ou na atividade empresarial, e aumenta a pena da receptação de celulares, cabos de energia e telecomunicações e outros bens.",
- "ficha": "Altera o Código Penal para criar uma nova modalidade qualificada de furto: o feito em benefício de terceiro, mediante pagamento ou no exercício de atividade empresarial lícita ou ilícita. Na receptação, a pena aumenta de um terço até a metade quando o produto é celular ou outro aparelho informático com dados pessoais, cabos e equipamentos de energia elétrica ou telecomunicações, carga comercial ou de transporte, ou itens como fármacos, combustíveis, minérios, cigarros, armas ou veículos.",
+ "dica": "Cria hipóteses de furto qualificado, como contra bens que comprometam o funcionamento de órgãos públicos e em benefício de terceiro mediante pagamento, e aumenta a pena da receptação qualificada de celulares, cargas e outros bens.",
+ "ficha": "Prevê reclusão de 3 a 8 anos se a subtração for de veículo automotor transportado para outro Estado, para o Distrito Federal, para Território ou para o exterior, e inclui essa hipótese também no art. 157. Aumenta de 1/3 até a metade a pena da receptação qualificada quando o produto for aparelho celular ou outro dispositivo com dados pessoais, carga em depósito ou transporte, ou fármacos, combustíveis, fertilizantes, defensivos agrícolas, minérios, cigarros, armas ou veículos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2528486",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170381",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942161"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991391"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942161",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991391",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-09-05",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

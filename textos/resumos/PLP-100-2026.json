@@ -1,21 +1,21 @@
 {
  "chave": "PLP-100-2026",
  "rotulo": "PLP 100/2026",
- "dica": "Estabelece normas gerais para criar, cobrar e destinar encargos e subsídios do setor elétrico, com itens que a lei instituidora deve definir, limites globais anuais e prazos de prescrição.",
- "ficha": "Define encargo setorial e subsídio setorial na energia elétrica. A lei que criar, ampliar, adiar ou revisar um encargo deverá definir, entre outros pontos, a base de cálculo, o responsável pelo pagamento, o destinatário dos recursos e as condições de revisão ou extinção. Os encargos e subsídios diretos ficam limitados às despesas previstas no orçamento da Conta de Desenvolvimento Energético do exercício de 2025, atualizadas pelo IPCA. Prescrevem em 10 anos a cobrança de encargos inadimplidos e em 3 anos a ação para discutir a cobrança ou pedir restituição.",
+ "dica": "Estabelece normas gerais para a criação, a cobrança e a destinação de encargos e subsídios sobre geração, transmissão, distribuição, comercialização ou consumo de energia elétrica, e fixa limites globais anuais para eles.",
+ "ficha": "A lei que instituir, ampliar, postergar ou revisar um encargo setorial deverá definir o veículo de cobrança, a base de cálculo, o responsável pelo pagamento, quem arrecada, o destinatário dos recursos e o prazo de vigência, com condições para revisão ou extinção. O limite global para encargos e subsídios diretos corresponde às despesas previstas no orçamento da Conta de Desenvolvimento Energético de 2025, atualizado anualmente pelo IPCA. Prescreve em 10 anos a cobrança de encargos inadimplidos e em 3 anos a ação para discutir a cobrança ou pedir restituição, contados do faturamento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2615068",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111431"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3171115"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111431",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3171115",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

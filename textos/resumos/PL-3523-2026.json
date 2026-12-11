@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3523-2026",
+ "rotulo": "PL 3523/2026",
+ "dica": "Torna gratuita a disponibilização eletrônica do Certificado de Registro e Licenciamento de Veículo ao proprietário e proíbe taxa cuja hipótese de incidência seja apenas a emissão ou o envio eletrônico do documento.",
+ "ficha": "Acrescenta ao Código de Trânsito Brasileiro a regra de que o certificado é disponibilizado gratuitamente em meio eletrônico, pelos sistemas oficiais. Impressão física ou remessa postal, quando o proprietário pedir, podem ser cobradas até o custo efetivo do serviço. Estados e Distrito Federal têm 180 dias para adequar a legislação tributária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2637610",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157940"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157940",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-07-07",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

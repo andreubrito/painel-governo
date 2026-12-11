@@ -1,22 +1,22 @@
 {
  "chave": "PL-1312-2025",
  "rotulo": "PL 1312/2025",
- "dica": "Autoriza a Caixa Econômica Federal a criar a Fundação CAIXA, entidade sem fins lucrativos para apoiar ações e políticas públicas contra desigualdades, em áreas como educação, cultura e esporte.",
- "ficha": "Autoriza a Caixa Econômica Federal a constituir a Fundação CAIXA, pessoa jurídica de direito privado, sem fins lucrativos, com sede e foro no Distrito Federal. Ela terá o objetivo de reduzir desigualdades sociais, econômicas e regionais e apoiar projetos e políticas públicas de acesso a cidades, educação, assistência social, cultura, esporte, ciência, tecnologia e inovação. O patrimônio inicial é doado pela Caixa, que e suas subsidiárias podem fazer contribuições periódicas, não reembolsáveis. O pessoal seguirá o regime da Consolidação das Leis do Trabalho.",
+ "dica": "Autoriza a Caixa Econômica Federal a constituir a Fundação Caixa, de direito privado e sem fins lucrativos, com sede no Distrito Federal, para apoiar ações, projetos e políticas públicas em áreas como educação, assistência social, cultura, esporte e ciência.",
+ "ficha": "A Fundação Caixa é constituída com patrimônio doado pela Caixa, e esta e suas subsidiárias poderão fazer contribuições pecuniárias periódicas, não reembolsáveis. Terá Conselho Curador, Diretoria Executiva e Conselho Fiscal, e não remunerará os membros desses órgãos. Fica sujeita à fiscalização do Tribunal de Contas da União quanto aos valores recebidos da Caixa e de suas empresas controladas e deve divulgar contratos e relatórios em seu sítio eletrônico.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2490985",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170589",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2875106"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999095"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2875106",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999095",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-09-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,20 +1,21 @@
 {
  "chave": "PL-2597-2024",
  "rotulo": "PL 2597/2024",
- "dica": "Estabelece normas gerais para contratos de seguro privado e revoga dispositivos do Código Civil, do Código Comercial Brasileiro e do Decreto-Lei nº 73 de 1966.",
- "ficha": "Estabelece normas gerais para contratos de seguro privado. Revoga dispositivos do Código Civil, do Código Comercial Brasileiro e do Decreto-Lei nº 73 de 1966.",
+ "dica": "Estabelece normas para o contrato de seguro privado, como a cessão de carteira entre seguradoras e o agravamento do risco, e revoga dispositivos do Código Civil e do Decreto-Lei nº 73.",
+ "ficha": "Regula o contrato de seguro, pelo qual a seguradora, mediante o prêmio, garante interesse legítimo do segurado ou do beneficiário contra riscos predeterminados. A cessão de carteira por iniciativa da seguradora sempre deverá ser autorizada pela autoridade fiscalizadora. Ciente do agravamento do risco comunicado pelo segurado, a seguradora pode, em 20 dias, cobrar a diferença de prêmio ou, se não for tecnicamente possível garantir o novo risco, resolver o contrato. Se o aumento do prêmio passar de 10%, o segurado pode recusar a modificação.",
  "fontes": [
-  "https://www.camara.leg.br/propostas-legislativas/253500"
+  "https://www.camara.leg.br/propostas-legislativas/253500",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2823773"
  ],
- "texto_lido": null,
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2823773",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-11-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
