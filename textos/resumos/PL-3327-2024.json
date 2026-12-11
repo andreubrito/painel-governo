@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3327-2024",
+ "rotulo": "PL 3327/2024",
+ "dica": "Dá nova redação ao inciso II do art. 20 do Código Brasileiro de Aeronáutica para incluir, entre os equipamentos obrigatórios, os de prevenção e proteção contra condições anormais incontroláveis do tipo \"parafuso chato\" ou giro plano descendente e similares.",
+ "ficha": "O inciso II do art. 20 da Lei nº 7.565, de 19 de dezembro de 1986, passa a tratar de equipamentos de navegação, de comunicações e de salvamento, de prevenção e proteção contra condições anormais incontroláveis do tipo \"parafuso chato\" ou giro plano descendente e similares, instrumentos, cartas e manuais necessários à segurança do voo, pouso e decolagem. A lei vale 180 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2455457",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470271"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470271",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

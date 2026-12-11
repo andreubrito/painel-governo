@@ -1,0 +1,19 @@
+{
+ "chave": "PL-694-2026",
+ "rotulo": "PL 694/2026",
+ "dica": "Cria o Fundo Federal de Pesquisa em Autismo e Neurodivergência (FPNAN), ligado ao Ministério da Ciência, Tecnologia e Inovação, para financiar pesquisas sobre TEA, com prioridade para diagnóstico feminino e envelhecimento autista.",
+ "ficha": "Cria o FPNAN, ligado ao Ministério da Ciência, Tecnologia e Inovação, para financiar pesquisas sobre TEA, apoiar tecnologias assistivas, fomentar inovação científica e parcerias público-privadas e promover estudos sobre terapias baseadas em evidências. O fundo é composto por dotações orçamentárias da União, doações e legados, convênios e parcerias e outras fontes previstas em regulamento. O Poder Executivo regulamenta a lei em 120 dias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2604113",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3086878"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3086878",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

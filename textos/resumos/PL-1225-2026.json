@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1225-2026",
+ "rotulo": "PL 1225/2026",
+ "dica": "Proíbe o reconhecimento facial como único ou principal mecanismo de registro de frequência em escolas de educação básica, públicas e privadas, e a vinculação automática desses registros a benefícios socioassistenciais, como o Programa Bolsa Família.",
+ "ficha": "Em escolas de educação básica, públicas e privadas, proíbe o reconhecimento facial como único ou principal mecanismo de registro de frequência. O registro feito exclusivamente por algoritmo, sem possibilidade de revisão e correção imediata pelo docente, é nulo. Proíbe coletar imagens faciais de crianças e adolescentes estudantes sem consentimento livre, informado, específico e destacado dos pais ou responsáveis legais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2609587",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3099156"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3099156",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

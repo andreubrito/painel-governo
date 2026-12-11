@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5420-2025",
+ "rotulo": "PL 5420/2025",
+ "dica": "Muda a Lei nº 14.598, de 14 de junho de 2023, para que a rede pública de saúde inclua no protocolo das gestantes, observada a disponibilidade orçamentária, pelo menos dois exames de ultrassonografia: um da 11ª à 14ª semana e outro da 20ª à 24ª semana de gestação.",
+ "ficha": "Dá nova redação ao art. 1º dessa lei. O primeiro exame é abdominal, com Doppler, e verifica idade gestacional, localização da gestação, número de fetos e malformação fetal. O segundo é abdominal, transvaginal e com Doppler, e verifica desenvolvimento fetal, localização da placenta e morfologia fetal; a avaliação transvaginal mede o colo do útero para prever risco de parto prematuro, e o Doppler prevê pré-eclâmpsia.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2576185",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029832"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029832",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

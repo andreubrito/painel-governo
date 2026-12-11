@@ -1,0 +1,19 @@
+{
+ "chave": "PL-687-2025",
+ "rotulo": "PL 687/2025",
+ "dica": "Veda o sistema de livre passagem FREE-FLOW, cobrança de pedágio sem parada em praça, em rodovias privatizadas quando não houver mecanismo claro de contestação de cobranças indevidas, informação transparente sobre as tarifas ou garantia de privacidade dos dados dos usuários.",
+ "ficha": "As concessionárias devem implementar sistemas alternativos de cobrança, oferecer canais de reclamação e contestação e manter à disposição informações detalhadas sobre as tarifas. As infrações sujeitam a concessionária a advertência por escrito na primeira vez, multa na reincidência e suspensão da licença de operação em infrações graves ou reiteradas. A fiscalização cabe à ANTT e a outros órgãos competentes.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2485458",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2861111"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2861111",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

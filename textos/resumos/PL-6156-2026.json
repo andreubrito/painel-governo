@@ -1,0 +1,19 @@
+{
+ "chave": "PL-6156-2026",
+ "rotulo": "PL 6156/2026",
+ "dica": "Cria procedimento simplificado para reconhecer diplomas de mestrado e doutorado de programas ou instituições estrangeiras de uma lista oficial do Poder Executivo federal. As universidades só verificam a autenticidade e a regularidade da documentação e o nível do título.",
+ "ficha": "Acrescenta parágrafos ao art. 48 da Lei nº 9.394, de 20 de dezembro de 1996. A lista oficial segue critérios de desempenho em classificações acadêmicas internacionais; o regulamento fixa como corte a posição entre as 200 primeiras em pelo menos 2 classificações. O procedimento não pode exigir o que não era obrigatório para obter o grau na instituição de origem. Vale para pedidos feitos a partir da publicação da primeira lista.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176769",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a20dd6d6-92ad-4164-bb38-3480e5d07abc"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a20dd6d6-92ad-4164-bb38-3480e5d07abc",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

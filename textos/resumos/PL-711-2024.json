@@ -1,0 +1,19 @@
+{
+ "chave": "PL-711-2024",
+ "rotulo": "PL 711/2024",
+ "dica": "Obriga bancos, cooperativas e outras instituições que operem com crédito, em especial o consignado para idosos, a criar canal exclusivo de atendimento por telefone para idosos, operado por pessoas, com uso de inteligência artificial proibido.",
+ "ficha": "Institui canal de atendimento por telefone preferencial para idosos. As instituições bancárias, cooperativas e outras que operem com crédito, em especial o consignado para idosos, devem criar canal exclusivo. O atendimento aos idosos deve ser feito por pessoas, e é vedada a utilização de inteligência artificial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2420452",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2393745"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2393745",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

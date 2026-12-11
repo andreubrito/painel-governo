@@ -1,0 +1,19 @@
+{
+ "chave": "PL-4632-2023",
+ "rotulo": "PL 4632/2023",
+ "dica": "Muda a Lei nº 10.893, de 13 de julho de 2004: define estaleiro brasileiro como pessoa jurídica com sede no País cujo objeto é a indústria de construção, reparo e reciclagem navais, e prevê financiamento de até 90% do valor do projeto aprovado a estaleiros de reciclagem de embarcações.",
+ "ficha": "Dá nova redação a artigos dessa lei. O Fundo da Marinha Mercante (FMM), de natureza contábil, é destinado a prover recursos para o desenvolvimento da Marinha Mercante e da indústria de construção, reparação e reciclagem naval brasileiras, incluindo os estaleiros brasileiros. Estaleiros de reciclagem de embarcações brasileiros autorizados podem obter financiamento de até 90% do valor do projeto aprovado para desmantelamento e reciclagem de embarcações e plataformas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2389979",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2332616"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2332616",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

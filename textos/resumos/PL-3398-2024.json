@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3398-2024",
+ "rotulo": "PL 3398/2024",
+ "dica": "Altera os arts. 230 e 269 do Código de Trânsito Brasileiro para proibir a retenção e a remoção de veículo sem registro e licenciamento quando a falta decorrer de débitos tributários, administrativos ou de multas.",
+ "ficha": "O inciso V do art. 230 passa a ressalvar os casos em que a falta de registro e licenciamento decorrer de débitos tributários, administrativos ou de multas. O novo § 6º do art. 269 impede que as medidas administrativas dos incisos I e II do caput sejam adotadas nesses casos. A lei vale desde a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2456240",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471943"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471943",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

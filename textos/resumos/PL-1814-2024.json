@@ -1,0 +1,19 @@
+{
+ "chave": "PL-1814-2024",
+ "rotulo": "PL 1814/2024",
+ "dica": "Suspende a cobrança de pedágios nas rodovias federais para carros de passeio, motocicletas, caminhões, transporte de passageiros e empresas de turismo sempre que for reconhecido estado de calamidade pública em estados ou no Distrito Federal.",
+ "ficha": "A suspensão dura enquanto o decreto legislativo de calamidade pública estiver em vigor. Durante a suspensão, fica autorizada a repactuação entre o poder concedente e as concessionárias para restabelecer o equilíbrio econômico-financeiro dos contratos de concessão. A lei vale desde a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2433418",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2428976"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2428976",
+ "fonte_lida_em": "2026-12-09",
+ "escrito_em": "2026-12-09",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
