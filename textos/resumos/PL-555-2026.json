@@ -1,0 +1,19 @@
+{
+ "chave": "PL-555-2026",
+ "rotulo": "PL 555/2026",
+ "dica": "Agrava a pena dos crimes de homicídio e de lesão corporal praticados contra criança ou adolescente, com mudanças nos arts. 121 e 129 do Código Penal.",
+ "ficha": "Altera os arts. 121 e 129 do Código Penal. No art. 121, o § 2º traz o inciso IX, homicídio contra criança ou adolescente, e o § 2º-B prevê aumento da pena nesse caso; no art. 129, o § 12 traz a alínea d, lesão corporal contra criança ou adolescente. O projeto é chamado de Lei Rodrigo Castanheira.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172675",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5c927cef-fa0e-4224-a2e1-b4966bb4a56a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5c927cef-fa0e-4224-a2e1-b4966bb4a56a",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

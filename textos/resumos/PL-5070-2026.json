@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5070-2026",
+ "rotulo": "PL 5070/2026",
+ "dica": "Reconhece como manifestação da cultura nacional a Romaria e Festa do Bom Jesus dos Navegantes, realizada todo ano em Propriá, no Estado de Sergipe.",
+ "ficha": "Reconhece como manifestação da cultura nacional a Romaria e Festa do Bom Jesus dos Navegantes, realizada anualmente no Município de Propriá, no Estado de Sergipe, com ápice no último domingo do mês de janeiro. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175508",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4ff7e946-e836-4af1-b63a-e2d8f5acd3e2"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4ff7e946-e836-4af1-b63a-e2d8f5acd3e2",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

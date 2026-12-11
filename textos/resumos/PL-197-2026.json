@@ -1,0 +1,19 @@
+{
+ "chave": "PL-197-2026",
+ "rotulo": "PL 197/2026",
+ "dica": "Institui lei nacional para as Instituições de Longa Permanência para Pessoas Idosas (ILPIs), com padrões mínimos de funcionamento, cadastro nacional, cofinanciamento da União, fiscalização e sanções.",
+ "ficha": "Define ILPI como entidade governamental ou não governamental, de caráter residencial, para moradia coletiva de pessoas com 60 anos ou mais, e as classifica por grau de dependência. Para funcionar, a ILPI precisa de cadastro ativo, licença sanitária e autorização do órgão gestor local, e deve ter responsável técnico, enfermagem, cuidadores e serviço social, direta ou por convênio. A União instituirá cofinanciamento regular e permanente. Constatado risco, podem ser aplicadas advertência, multa, suspensão, intervenção ou interdição; as ILPIs em funcionamento têm 180 dias para se adequar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600531",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077974"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077974",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "chave": "PL-956-2015",
+ "rotulo": "PL 956/2015",
+ "dica": "Cria 7 Varas do Trabalho na jurisdição do TRT da 4ª Região: uma em cada uma de Capão da Canoa, Marau, Nova Prata, São Sebastião do Caí e Tramandaí, e duas, especializadas em acidente do trabalho, em Porto Alegre.",
+ "ficha": "Cria 7 Varas do Trabalho na jurisdição do Tribunal Regional do Trabalho da 4ª Região, com sede em Porto Alegre. Acrescenta ao quadro do tribunal 7 cargos de Juiz do Trabalho, 16 de Juiz do Trabalho Substituto, 250 cargos de provimento efetivo, 7 cargos em comissão e 165 funções comissionadas. O tribunal implantará as varas conforme as necessidades do serviço e a disponibilidade de recursos orçamentários.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/1194323",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1315063"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1315063",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

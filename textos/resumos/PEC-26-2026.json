@@ -1,0 +1,20 @@
+{
+ "chave": "PEC-26-2026",
+ "rotulo": "PEC 26/2026",
+ "dica": "Muda a Constituição: valores que agentes públicos recebem em razão do cargo, emprego ou função deverão ser divulgados de forma individualizada; precatórios de elevado valor irão a câmara de conciliação antes do orçamento da União.",
+ "ficha": "Todo valor que agente público de qualquer Poder receba, relacionado ao exercício de cargo, emprego ou função pública, deverá ser divulgado de forma individualizada e discriminada em portal da transparência do ente e em portal nacional de remunerações gerido pela União. Precatórios de elevado valor, conforme ato do Poder Executivo, serão submetidos, antes de entrar no orçamento da União, a câmara de conciliação no Poder Executivo, para pagamento por acordo direto com os credores. A União instituirá contribuição de intervenção no domínio econômico relativa a agentes econômicos de grande porte que prestem serviços digitais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2664325",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176820",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

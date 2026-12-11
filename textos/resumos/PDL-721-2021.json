@@ -1,0 +1,20 @@
+{
+ "chave": "PDL-721-2021",
+ "rotulo": "PDL 721/2021",
+ "dica": "Aprova a renovação, por dez anos e sem direito de exclusividade, da autorização à Associação Cultural e Educativa de Radiodifusão Comunitária para executar radiodifusão comunitária em Santa Branca, no Estado de São Paulo.",
+ "ficha": "Aprova o ato constante da Portaria do Ministério da Ciência, Tecnologia, Inovações e Comunicações nº 1.085, de 07 de junho de 2017, que renova, a partir de 16 de junho de 2015, a autorização à Associação Cultural e Educativa de Radiodifusão Comunitária para executar serviço de radiodifusão comunitária no Município de Santa Branca, no Estado de São Paulo. A renovação é pelo prazo de dez anos, sem direito de exclusividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2299850",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162010",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2077745"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2077745",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

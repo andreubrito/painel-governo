@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3761-2026",
+ "rotulo": "PL 3761/2026",
+ "dica": "Institui, no âmbito do Ministério da Educação, a Rede Nacional de Cursinhos Populares (Rede CPOP), com apoio da União a cursinhos gratuitos e passe livre estudantil para estudantes dos cursos preparatórios da Rede.",
+ "ficha": "Altera a Lei nº 10.558, de 13 de novembro de 2002, para instituir a Rede Nacional de Cursinhos Populares (Rede CPOP), que atenderá prioritariamente pessoas oriundas de escola pública com renda familiar per capita de até um salário-mínimo, pessoas com deficiência, indígenas, negros e quilombolas. Estudantes da Rede têm direito à carteira de identificação estudantil gratuita e ao passe livre estudantil. A União pode transferir recursos a instituições federais de educação, a entidades sem fins lucrativos e a organizações da sociedade civil para apoiar cursos gratuitos de preparação para o ensino superior.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175203",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4c3d7235-37a6-46a8-a222-6fb8e22d8f1a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4c3d7235-37a6-46a8-a222-6fb8e22d8f1a",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

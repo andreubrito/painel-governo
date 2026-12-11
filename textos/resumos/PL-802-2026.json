@@ -1,0 +1,19 @@
+{
+ "chave": "PL-802-2026",
+ "rotulo": "PL 802/2026",
+ "dica": "Reserva os termos TV, Televisão, Rádio e Emissora às emissoras de radiodifusão licenciadas pela União e obriga plataformas digitais da internet a usar nomes que reflitam sua natureza digital, como WebTV e WebRádio.",
+ "ficha": "Torna de uso exclusivo das emissoras de radiodifusão licenciadas pela União termos como Televisão, TV, Rádio, Emissora, Canal de TV e Estação de Rádio. Plataformas digitais da internet que não usam espectro de radiofrequência concedido pela União devem adotar nomes como WebTV, WebRádio, Canal Digital ou Plataforma de Streaming, e não podem induzir o público a crer que são emissoras licenciadas. O descumprimento sujeita o infrator a advertência, multa ou suspensão do uso da denominação irregular, e há prazo de 120 dias para adequação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2605134",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089179"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089179",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

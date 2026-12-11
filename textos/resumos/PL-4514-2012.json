@@ -1,0 +1,16 @@
+{
+ "chave": "PL-4514-2012",
+ "rotulo": "PL 4514/2012",
+ "dica": "Muda o Código de Processo Penal para permitir a sustentação oral no julgamento de habeas corpus.",
+ "ficha": "Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para permitir a realização de sustentação oral no julgamento de habeas corpus.",
+ "fontes": [],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
