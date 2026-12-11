@@ -57,7 +57,10 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 > inteiro teor for a versão original, resuma pela nova ementa, sem descrever o texto superado. Se o inteiro teor
 > estiver ilegível ou for de outro ato, diga só o que a ementa, as palavras-chave e o apelido oficial dizem, sem
 > anunciar isso; se nem isso bastar, use sem_base. Se a fonte só cobre parte do texto, resuma essa parte sem
-> anunciar o corte.
+> anunciar o corte. A linha TEXTO LIDO diz qual versão está na fonte (texto inicial, aprovado pela Câmara, enviado
+> à sanção, substitutivo aprovado em comissão...): resuma essa versão como ela está, sem dizer qual é. Com EMENDAS
+> APROVADAS EM COMISSÃO na fonte, resuma o texto com as emendas aplicadas. Se a ementa e o texto lido divergirem,
+> vale o texto lido.
 
 ## Segunda leitura
 
@@ -79,8 +82,10 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 >    casos ou para certos sujeitos apresentada sem a condição); juízo de valor, previsão ou posição política;
 >    comentário sobre a própria fonte ou o próprio texto ("o texto não estava legível", "segundo a ementa", "as
 >    palavras-chave indicam", "o trecho disponível", "o texto se limita a"); texto corrompido ou frase que ficou sem
->    sentido depois de uma palavra ser tirada. Reprove também se a dica não disser o que a proposição faz. Na dúvida,
->    reprove. Não reprove por estilo ou por omitir detalhe secundário.
+>    sentido depois de uma palavra ser tirada. Reprove também se a dica não disser o que a proposição faz, ou se o
+>    resumo descrever outra versão que não a da linha TEXTO LIDO (por exemplo, seguir a ementa quando o texto lido
+>    diz outra coisa, ou ignorar as EMENDAS APROVADAS EM COMISSÃO que a fonte traz). Na dúvida, reprove. Não reprove
+>    por estilo ou por omitir detalhe secundário.
 > 4. Grave `dados/resumos/segunda_leitura/LOTE.json`: uma lista com um objeto por chave, {"chave": ..., "veredito":
 >    "aprovado" ou "reprovado", "motivo": "..."} — o motivo é obrigatório quando reprovado (cite a frase e diga o que
 >    a fonte diz) e pode ficar vazio quando aprovado. Para resumos com dica null, use veredito "aprovado" e motivo
@@ -93,7 +98,8 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 > público de dados. Trabalhe só na raiz do repositório. Não use git, não acesse a internet, não edite nenhum arquivo
 > além do indicado.
 >
-> 1. Leia `ferramentas/resumos/INSTRUCOES.md` inteiro. As regras valem sem exceção.
+> 1. Leia `ferramentas/resumos/INSTRUCOES.md` inteiro. As regras valem sem exceção. Resuma a versão da linha TEXTO
+>    LIDO da fonte, com as EMENDAS APROVADAS EM COMISSÃO aplicadas quando a fonte as trouxer.
 > 2. Abra `dados/resumos/refazer/LOTE.json`: lista de {chave, dica_anterior, ficha_anterior, motivo}. O motivo diz
 >    por que o texto anterior foi reprovado.
 > 3. Para cada chave, leia a fonte `dados/resumos/fontes/<chave>.txt` — é a única fonte permitida. Escreva dica e

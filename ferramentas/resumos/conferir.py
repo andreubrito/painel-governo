@@ -123,6 +123,21 @@ def conferir_texto(campo, texto, fonte, digitos, valores):
     return erros
 
 
+CABECALHO = re.compile(r"^(EMENTA OFICIAL|EMENTA DETALHADA \(Câmara\)|PALAVRAS-CHAVE \(Câmara\)|APELIDO OFICIAL[^:]*): (.*)$", re.M)
+
+
+def so_na_ementa(texto, fonte):
+    """Palavras do resumo (6 letras ou mais) que a fonte só traz na ementa, na ementa detalhada ou nas palavras-chave,
+    e não no texto lido. Foi assim que o PL 5809/2025 virou "peixe ornamental": a ementa detalhada era a do projeto
+    de 2003. Três ou mais viram aviso para conferir à mão; não reprovam, porque o texto lido vem cortado."""
+    cab = " ".join(m.group(2) for m in CABECALHO.finditer(fonte))
+    corpo = sem_acento(CABECALHO.sub(" ", fonte))
+    if len(corpo) < 1500:   # sem texto lido (resumo da ementa): não há com o que comparar
+        return []
+    palavras = {sem_acento(w) for w in re.findall(r"[A-Za-zÀ-ÿ]{6,}", texto or "")}
+    return sorted(w for w in palavras if w in sem_acento(cab) and not re.search(r"(?<![a-z])" + w[:-1], corpo))
+
+
 def conferir_lote(caminho):
     lote = json.load(open(caminho, encoding="utf-8"))
     resultado = {}
@@ -141,7 +156,13 @@ def conferir_lote(caminho):
         for campo in ("dica", "ficha"):
             erros += conferir_texto(campo, r.get(campo), fonte, digitos, valores)
         resultado[chave] = erros
+        so = so_na_ementa(f"{r.get('dica') or ''} {r.get('ficha') or ''}", fonte)
+        if len(so) >= 3:
+            AVISOS[chave] = f"palavras só na ementa, não no texto lido: {', '.join(so)}"
     return resultado
+
+
+AVISOS = {}
 
 
 def main(args):
@@ -154,6 +175,8 @@ def main(args):
                 for e in erros:
                     print(f"  - {e}")
         print(f"{caminho}: conferido")
+    for chave, aviso in AVISOS.items():
+        print(f"AVISO {chave}: {aviso} (não reprova; quem monta confere à mão)")
     print("tudo aprovado" if not ruim else f"{ruim} resumo(s) reprovado(s)")
     return 1 if ruim else 0
 
