@@ -64,7 +64,9 @@ def ler_resumos(cfg):
             continue
         if not r.get("dica") or not re.fullmatch(r"[A-Z]+-\d+-\d{4}", r.get("chave") or ""):
             continue
-        itens[r["chave"]] = {"dica": r["dica"], "ficha": r.get("ficha") or r["dica"], "texto_lido": r.get("texto_lido"),
+        # sem inteiro teor (resumo feito da ementa), a fonte aponta para a página oficial da proposição
+        itens[r["chave"]] = {"dica": r["dica"], "ficha": r.get("ficha") or r["dica"],
+                             "texto_lido": r.get("texto_lido") or next(iter(r.get("fontes") or []), None),
                              "fonte_lida_em": r.get("fonte_lida_em")}
     return itens
 
