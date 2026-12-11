@@ -317,7 +317,9 @@ def recortar(txt, recorte):
 
 
 def e_texto_de_lei(txt):
-    """Ofício de envio, mensagem de envio à sanção e parecer que só registra a votação não trazem o texto."""
+    """Ofício de envio, mensagem de envio à sanção e parecer que só registra a votação não trazem o texto; o
+    autógrafo que começa por 300 mil caracteres de anexos também não serve. Olha só o trecho que vai para a fonte."""
+    txt = txt[:LIMITE_TEOR]
     return bool(re.search(r"\bArt(?:igo)?\.?\s*(?:1(?!\d)|[úu]nico)", txt, re.I) or re.search(r"\bEMENDA\b", txt))
 
 
