@@ -2,14 +2,15 @@
 
 Uso: python3 -m ferramentas.tom.preparar --noite AAAA-MM-DD [--limite 400] [--por-parlamentar 50]
                                         [--parlamentares seguem_2027|saem_2027|todos] [--recortes URL ou pasta]
-                                        [--prioridade camara-204436,...]
+                                        [--prioridade camara-204436,...] [--desde AAAA-MM-DD]
 
 Lista de discursos: os recortes do painel (discursos/<pid>.json), que trazem o registro oficial de cada um. Ficam
 de fora os já lidos (qualquer rótulo nas pastas de config/site.json, "tom.pastas"). Com --por-parlamentar N, só
 os N discursos mais recentes de cada parlamentar entram na fila. A ordem é um rodízio: o mais recente ainda não
 lido de cada parlamentar, depois o segundo, e assim por diante, para a leitura cobrir todos por igual. Os
 parlamentares de --prioridade (padrão: "tom.prioridade" de config/site.json) vêm antes de todos, com todos os
-discursos ainda não lidos, sem o limite por parlamentar.
+discursos ainda não lidos, sem o limite por parlamentar. Com --desde (padrão: "tom.desde" de config/site.json), só
+entram os discursos dessa data em diante.
 
 Texto oficial: Câmara, transcrição da API de discursos do deputado (consulta do dia, discurso pela hora);
 Senado, página do pronunciamento (UrlTexto), do bloco "texto-integral" até o aviso "Este texto não substitui".
@@ -86,7 +87,7 @@ def alvos(origem, quem):
     return sorted(out)
 
 
-def fila(origem, quem, por_parl, limite, ja, prioridade=()):
+def fila(origem, quem, por_parl, limite, ja, prioridade=(), desde=""):
     por = {}
 
     def um(pn):
@@ -99,7 +100,8 @@ def fila(origem, quem, por_parl, limite, ja, prioridade=()):
         if isinstance(itens, Exception):
             itens = []
         itens = itens[:por_parl] if por_parl and pid not in prioridade else itens
-        por[pid] = [dict(it, pid=pid, nome=nome) for it in itens if it["k"] not in ja and not it.get("tom")]
+        por[pid] = [dict(it, pid=pid, nome=nome) for it in itens
+                    if it["k"] not in ja and not it.get("tom") and (not desde or (it.get("d") or "") >= desde)]
     escolhidos, rodada = [], 0
     for pid in prioridade:
         escolhidos += por.pop(pid, [])[:limite - len(escolhidos)]
@@ -194,12 +196,13 @@ def principal():
     ap.add_argument("--parlamentares", default=t.get("parlamentares") or "seguem_2027", choices=["seguem_2027", "saem_2027", "todos"])
     ap.add_argument("--recortes", default=SITE)
     ap.add_argument("--prioridade", default=",".join(t.get("prioridade") or []))
+    ap.add_argument("--desde", default=t.get("desde") or "")
     a = ap.parse_args()
     origem = a.recortes if a.recortes.startswith("http") else os.path.abspath(a.recortes) + os.sep
     trab = os.path.join(RAIZ, "dados", "tom", "trabalho", a.noite)
     ja = lidos(c)
     prioridade = [p.strip() for p in a.prioridade.split(",") if p.strip()]
-    itens, na_fila = fila(origem, a.parlamentares, a.por_parlamentar, a.limite, ja, prioridade)
+    itens, na_fila = fila(origem, a.parlamentares, a.por_parlamentar, a.limite, ja, prioridade, a.desde)
     textos, falhas = baixar_textos(itens)
     for it in itens:
         it["texto"] = textos.get(it["k"], "")
