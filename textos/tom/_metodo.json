@@ -47,12 +47,17 @@
    "comparados": 906,
    "iguais": 891,
    "sinal_trocado": 0
+  },
+  "2026-12-08-gemini": {
+   "comparados": 7223,
+   "iguais": 6782,
+   "sinal_trocado": 4
   }
  },
  "segunda_leitura": {
-  "comparados": 11913,
-  "iguais": 11365,
-  "sinal_trocado": 0,
+  "comparados": 19136,
+  "iguais": 18147,
+  "sinal_trocado": 4,
   "desde": "2026-12-07"
  }
 }
