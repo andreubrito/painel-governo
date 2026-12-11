@@ -1,22 +1,21 @@
 {
  "chave": "PL-5809-2025",
  "rotulo": "PL 5809/2025",
- "dica": "Muda a Lei dos Crimes Ambientais para tipificar como crime a comercialização de peixe ornamental e a venda, exportação, aquisição e guarda de espécimes da fauna silvestre quando praticado de forma permanente, em grande escala, em caráter nacional ou internacional.",
- "ficha": "Altera a Lei nº 9.605, de 12 de fevereiro de 1998 (Lei dos Crimes Ambientais). Tipifica como crime a comercialização de peixe ornamental e a venda, exportação, aquisição e guarda de espécimes da fauna silvestre quando praticado de forma permanente, em grande escala, em caráter nacional ou internacional, e aumenta a pena quando houver tentativa de evitar o flagrante, entre outros pontos.",
+ "dica": "Muda a Lei dos Crimes Ambientais para criar o crime de tráfico de animais silvestres e aumentar penas. Quem vende, compra, exporta, importa, guarda ou transporta ovos, larvas ou animais da fauna silvestre ou exótica sem licença fica sujeito a reclusão de 2 a 5 anos, e multa.",
+ "ficha": "Cria o crime de vender, comprar, exportar, importar, guardar ou transportar ovos, larvas ou animais da fauna silvestre ou exótica sem licença, com reclusão de 2 a 5 anos, e multa; vale o mesmo para substâncias e patrimônio genético tirados da fauna silvestre. A pena vai a reclusão de 3 a 8 anos se a espécie é rara ou ameaçada de extinção, se há lucro, morte do animal, violência ou arma de fogo, ou se o crime é entre Estados ou transnacional, entre outros casos. Também aumenta para reclusão de 2 a 5 anos outras penas da lei, inclusive em crimes contra animais silvestres nativos e equídeos. Não vale para o controle da fauna exótica invasora nem para práticas culturalmente referenciadas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/106701",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171599",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4cf2adbc-338d-453f-88de-1fd8f1c1c5a5"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/aee499a9-2813-4a5b-a8fc-f0a84c5d9d9d"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4cf2adbc-338d-453f-88de-1fd8f1c1c5a5",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/aee499a9-2813-4a5b-a8fc-f0a84c5d9d9d",
+ "fonte_lida_em": "2026-12-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "segunda_leitura_nota": "correção do resumo de 04/12, que seguia a ementa detalhada do projeto original de 2003; reescrito e conferido frase a frase contra o texto enviado à sanção (Senado, 25/11/2026)",
+  "leitura_humana": "pendente"
  }
 }
