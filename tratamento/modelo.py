@@ -412,11 +412,13 @@ class Modelo:
         for v in ler(self.base, "senado", "votacoes.json"):
             vid = f"senado-{v['codigoSessaoVotacao']}"
             o = orient.get(str(v.get("sequencialVotacao")))
+            if v.get("votacaoSecreta") != "S" and not v.get("votos") and not o:
+                continue   # votação aberta que o Senado publicou ainda sem votos nem placar: entra quando a lista sair (a Saúde dos dados avisa)
             k = chave_prop(v["sigla"], v["numero"], v["ano"]) if v.get("sigla") and v.get("numero") else None
-            cont = Counter(_voto(x.get("siglaVotoParlamentar")) for x in v.get("votos", []))
+            cont = Counter(_voto(x.get("siglaVotoParlamentar")) for x in v.get("votos") or [])
             og = None
             if o:
-                og = next((x.get("voto") for x in o.get("orientacoesLideranca", []) if x.get("partido") == "Governo"), None)
+                og = next((x.get("voto") for x in o.get("orientacoesLideranca") or [] if x.get("partido") == "Governo"), None)
                 placar = {"sim": int(o.get("qtdVotosSim") or 0), "nao": int(o.get("qtdVotosNao") or 0), "outros": int(o.get("qtdVotosAbstencao") or 0) + int(o.get("qtdObstrucoes") or 0)}
             else:
                 placar = {"sim": cont.get("S", 0), "nao": cont.get("N", 0), "outros": cont.get("A", 0) + cont.get("O", 0)}
@@ -427,12 +429,12 @@ class Modelo:
                 "resultado": {"A": "Aprovado", "R": "Rejeitado"}.get(v.get("resultadoVotacao")), "placar": placar,
                 "registrados": sum(cont.get(x, 0) for x in ("S", "N", "A", "O")), "orient_gov": _orient(og), "prop": k,
                 "prop_ementa": v.get("ementa"), "secreta": secreta,
-                "orientacoes": [[x.get("partido"), x.get("voto")] for x in (o or {}).get("orientacoesLideranca", [])],
+                "orientacoes": [[x.get("partido"), x.get("voto")] for x in (o or {}).get("orientacoesLideranca") or []],
                 "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{v['codigoMateria']}" if v.get("codigoMateria") else None,
                 "id_processo": v.get("idProcesso"),
             }
             if not secreta:
-                for x in v.get("votos", []):
+                for x in v.get("votos") or []:
                     self.votos[vid].append((f"senado-{x['codigoParlamentar']}", _voto(x.get("siglaVotoParlamentar")), partido(x.get("siglaPartidoParlamentar")), x.get("siglaUFParlamentar")))
                     pid = f"senado-{x['codigoParlamentar']}"
                     if pid not in self.parl:   # senador que votou e não está mais em exercício
