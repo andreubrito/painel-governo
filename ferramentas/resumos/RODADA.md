@@ -59,8 +59,11 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 > anunciar isso; se nem isso bastar, use sem_base. Se a fonte só cobre parte do texto, resuma essa parte sem
 > anunciar o corte. A linha TEXTO LIDO diz qual versão está na fonte (texto inicial, aprovado pela Câmara, enviado
 > à sanção, substitutivo aprovado em comissão...): resuma essa versão como ela está, sem dizer qual é. Com EMENDAS
-> APROVADAS EM COMISSÃO na fonte, resuma o texto com as emendas aplicadas. Se a ementa e o texto lido divergirem,
-> vale o texto lido.
+> (APROVADAS EM COMISSÃO, DO SENADO ou DA CÂMARA) na fonte, resuma o texto com as emendas aplicadas. Se a ementa e
+> o texto lido divergirem, vale o texto lido. Prazos, valores e regras com condição, exceção ou possibilidade de
+> prorrogação levam a condição junto (ex.: "saibam ou devam saber", "podendo ser prorrogado", "ampliável por
+> decreto"). Se precisar de um script auxiliar, ponha o nome do lote no nome do arquivo (outros lotes rodam ao
+> mesmo tempo).
 
 ## Segunda leitura
 
@@ -84,7 +87,7 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 >    palavras-chave indicam", "o trecho disponível", "o texto se limita a"); texto corrompido ou frase que ficou sem
 >    sentido depois de uma palavra ser tirada. Reprove também se a dica não disser o que a proposição faz, ou se o
 >    resumo descrever outra versão que não a da linha TEXTO LIDO (por exemplo, seguir a ementa quando o texto lido
->    diz outra coisa, ou ignorar as EMENDAS APROVADAS EM COMISSÃO que a fonte traz). Na dúvida, reprove. Não reprove
+>    diz outra coisa, ou ignorar as EMENDAS (de comissão, do Senado ou da Câmara) que a fonte traz). Na dúvida, reprove. Não reprove
 >    por estilo ou por omitir detalhe secundário.
 > 4. Grave `dados/resumos/segunda_leitura/LOTE.json`: uma lista com um objeto por chave, {"chave": ..., "veredito":
 >    "aprovado" ou "reprovado", "motivo": "..."} — o motivo é obrigatório quando reprovado (cite a frase e diga o que
@@ -99,7 +102,7 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 > além do indicado.
 >
 > 1. Leia `ferramentas/resumos/INSTRUCOES.md` inteiro. As regras valem sem exceção. Resuma a versão da linha TEXTO
->    LIDO da fonte, com as EMENDAS APROVADAS EM COMISSÃO aplicadas quando a fonte as trouxer.
+>    LIDO da fonte, com as EMENDAS (de comissão, do Senado ou da Câmara) aplicadas quando a fonte as trouxer.
 > 2. Abra `dados/resumos/refazer/LOTE.json`: lista de {chave, dica_anterior, ficha_anterior, motivo}. O motivo diz
 >    por que o texto anterior foi reprovado.
 > 3. Para cada chave, leia a fonte `dados/resumos/fontes/<chave>.txt` — é a única fonte permitida. Escreva dica e

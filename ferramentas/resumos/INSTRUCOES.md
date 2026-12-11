@@ -6,7 +6,7 @@ Valem para quem escreve (redator) e para quem confere (segunda leitura). São a 
 
 Cada proposição tem um arquivo em `dados/resumos/fontes/<chave>.txt` com a ementa oficial, o apelido oficial do Senado (quando houver), a linha `TEXTO LIDO` e o começo do texto mais novo da proposição: o enviado à sanção ou à promulgação; senão, o último aprovado por uma Casa ou por uma comissão; senão, o texto inicial (só com o texto inicial entram também a ementa detalhada e as palavras-chave da Câmara). **Esse arquivo é a única fonte permitida.** Não use o que você sabe de fora, nem notícia, nem memória: se a fonte não diz, o resumo não diz.
 
-Resuma o que o texto lido faz, como ele está: quando for um substitutivo ou um texto aprovado, descreva esse texto, não a versão original, e não diga que é substitutivo nem qual Casa aprovou (a tela já mostra qual texto foi lido). Quando a fonte trouxer `EMENDAS APROVADAS EM COMISSÃO`, resuma o texto inicial com as emendas aplicadas: o que uma emenda tira não entra, o que ela muda vale como mudado. Se a ementa e o texto lido divergirem, vale o texto lido.
+Resuma o que o texto lido faz, como ele está: quando for um substitutivo ou um texto aprovado, descreva esse texto, não a versão original, e não diga que é substitutivo nem qual Casa aprovou (a tela já mostra qual texto foi lido). Quando a fonte trouxer `EMENDAS APROVADAS EM COMISSÃO`, `EMENDAS DO SENADO` ou `EMENDAS DA CÂMARA`, resuma o texto de cima com as emendas aplicadas: o que uma emenda tira não entra, o que ela muda vale como mudado. Se a ementa e o texto lido divergirem, vale o texto lido.
 
 ## O que escrever
 

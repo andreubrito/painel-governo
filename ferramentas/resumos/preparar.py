@@ -116,6 +116,15 @@ def texto_pdf(url):
     elif dados[:5] == b"{\\rtf":   # o Senado ainda serve texto antigo em RTF
         r = subprocess.run(["pandoc", "-f", "rtf", "-t", "plain", "--wrap=none"], input=dados, capture_output=True, timeout=120)
         txt = r.stdout.decode("utf-8", "replace")
+    elif dados[:4] == b"\xd0\xcf\x11\xe0" or dados[:2] == b"PK":   # e .doc ou .docx (textos de 2010 a 2012)
+        with tempfile.TemporaryDirectory() as d:
+            arq = os.path.join(d, "texto.docx" if dados[:2] == b"PK" else "texto.doc")
+            with open(arq, "wb") as f:
+                f.write(dados)
+            subprocess.run(["soffice", f"-env:UserInstallation=file://{d}/perfil", "--headless", "--convert-to",
+                            "txt:Text (encoded):UTF8", "--outdir", d, arq], capture_output=True, timeout=180)
+            saida = os.path.join(d, "texto.txt")
+            txt = open(saida, encoding="utf-8", errors="replace").read() if os.path.exists(saida) else ""
     else:
         txt = re.sub(r"<[^>]+>", " ", dados.decode("utf-8", "replace"))
     txt = re.sub(r"[ \t]+", " ", txt)
@@ -307,6 +316,18 @@ def recortar(txt, recorte):
     return txt
 
 
+def e_texto_de_lei(txt):
+    """Ofício de envio, mensagem de envio à sanção e parecer que só registra a votação não trazem o texto."""
+    return bool(re.search(r"\bArt(?:igo)?\.?\s*(?:1(?!\d)|[úu]nico)", txt, re.I) or re.search(r"\bEMENDA\b", txt))
+
+
+def so_emendas(txt):
+    """Texto de uma Casa que traz só as emendas dela ao projeto da outra ("Emendas do Senado ao Projeto de Lei
+    nº 2.672, de 2025 ... EMENDA Nº 1"), sem o projeto: falta a base a que as emendas se aplicam."""
+    m = re.search(r"\bEMENDA\s+(?:ÚNICA|N[º°o.]\s*1(?!\d))", txt[:4000])
+    return bool(m) and not re.search(r"decreta\s*:|\bArt\.\s*1(?!\d)", txt[:m.start()], re.I)
+
+
 def renumerado(tipo, ano, cam):
     """Projeto antigo que ganhou número novo ao chegar ao Senado (PL 347/2003 -> PL 5809/2025): a Câmara guarda
     a ementa, a ementa detalhada e as palavras-chave do original."""
@@ -333,14 +354,37 @@ def preparar(item, saida):
         raise RuntimeError(f"coleta incompleta: {(cam or {}).get('erro') or (sen or {}).get('erro')}")
     teor, url_teor, nota, descartados, escolhido = "", None, 0, [], None
     # 1. o texto final ou o mais novo aprovado (Casa ou comissão)
-    for cand in candidatos(tipo, cam, sen, num, ano)[:5]:
+    cands = candidatos(tipo, cam, sen, num, ano)
+    for cand in cands[:5]:
         txt = texto_pdf(cand["url"])
         parte = recortar(txt, cand["recorte"]) if txt else ""
-        if parte and legivel(parte, 8 if cand["recorte"] == "emendas" else 40):
+        if parte and (legivel(parte, 8) if cand["recorte"] == "emendas" else legivel(parte) and e_texto_de_lei(parte)):
             escolhido, url_teor, nota = cand, cand["url"], 2
             teor = parte
             break
         descartados.append(cand["url"])
+    # 1b. só as emendas de uma Casa ao texto da outra: a base é o texto que a outra Casa aprovou (o mais novo dela;
+    # para projeto da Câmara no Senado, o texto inicial do Senado é o que a Câmara aprovou)
+    emendas_casa = None
+    if escolhido and escolhido["recorte"] != "emendas" and so_emendas(teor):
+        outra = "Câmara" if escolhido["casa"] == "Senado" else "Senado"
+        bases = [c for c in cands if c["casa"] == outra and c["nivel"] >= 4 and c["recorte"] != "emendas"
+                 and c["data"] <= escolhido["data"]]
+        ini = sen if outra == "Câmara" else cam   # o texto inicial na Casa das emendas
+        if ini and ini.get("url_teor"):
+            bases.append({"url": ini["url_teor"], "recorte": None, "nivel": 4, "casa": outra,
+                          "desc": "texto aprovado pela Câmara" if outra == "Câmara" else "texto aprovado pelo Senado",
+                          "data": ini.get("apresentacao") or ""})
+        for b in bases[:3]:
+            txt = texto_pdf(b["url"])
+            parte = recortar(txt, b["recorte"]) if txt and b["recorte"] else txt
+            if parte and legivel(parte) and e_texto_de_lei(parte) and not so_emendas(parte):
+                emendas_casa = (escolhido["casa"], teor, escolhido["url"], escolhido["data"])
+                escolhido = dict(b, desc=f"{b['desc']} com as emendas d{'o Senado' if outra == 'Câmara' else 'a Câmara'}",
+                                 casa=emendas_casa[0], data=emendas_casa[3])
+                teor, url_teor = parte, b["url"]
+                break
+            descartados.append(b["url"])
     # 2. senão, o texto inicial, como antes: Câmara primeiro; o Senado só se o da Câmara não tiver nota máxima. Com
     # "NOVA EMENTA", o inteiro teor da Câmara é a versão original, e o do Senado é o texto que a Câmara aprovou.
     # Também com as emendas de comissão (recorte "emendas"), a base é o texto inicial.
@@ -402,6 +446,12 @@ def preparar(item, saida):
     partes.append(corpo if teor else
                   "(inteiro teor ilegível ou de outro ato: resuma só a partir da ementa)" if descartados else
                   "(inteiro teor não obtido: resuma só a partir da ementa)")
+    if emendas_casa:
+        casa_em, txt_em, url_em, data_em = emendas_casa
+        partes.append(f"EMENDAS D{'O SENADO' if casa_em == 'Senado' else 'A CÂMARA'} ({data_br(data_em)}), que mudam "
+                      f"o texto acima; resuma o texto com elas aplicadas, de {url_em}:")
+        partes.append(txt_em[:LIMITE_TEOR - 3000])
+        meta["fontes"].append(url_em)
     if emendas and teor:
         partes.append(f"EMENDAS APROVADAS EM COMISSÃO DA CÂMARA ({data_br(escolhido['data'])}), que mudam o texto "
                       f"acima; resuma o texto com elas aplicadas, de {escolhido['url']}:")
