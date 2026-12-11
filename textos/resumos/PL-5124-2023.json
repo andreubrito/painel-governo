@@ -1,21 +1,21 @@
 {
  "chave": "PL-5124-2023",
  "rotulo": "PL 5124/2023",
- "dica": "Proíbe o reuso de embalagens plásticas ou metálicas de tintas imobiliárias e produtos correlatos. Os rótulos devem trazer advertência sobre a proibição, e o descarte deve ocorrer em sistemas de logística reversa credenciados junto ao Ministério do Meio Ambiente.",
- "ficha": "Proíbe o reuso das embalagens, plásticas ou metálicas, de tintas imobiliárias e produtos correlatos, como látex acrílica, epóxi, vernizes e massas niveladoras. Os rótulos devem trazer informações padronizadas sobre a proibição e o descarte, com o texto \"Proibido reuso desta embalagem para qualquer finalidade\", e as embalagens plásticas devem ter cor marrom específica. O descarte deve ser feito por sistemas de logística reversa credenciados junto ao Ministério do Meio Ambiente. O Poder Executivo estabelecerá as penalidades, que não afastam a reparação dos danos ao meio ambiente, independentemente de culpa.",
+ "dica": "Proíbe o reuso de embalagens de tintas imobiliárias e produtos correlatos, manda descartá-las por logística reversa e exige nos rótulos a advertência \"Proibido o reuso desta embalagem para qualquer finalidade\".",
+ "ficha": "Proíbe o reuso de embalagens de plástico ou metal de tintas imobiliárias, como látex acrílica, epóxi, vinil, a óleo, esmaltes sintéticos, vernizes, texturas e massas niveladoras, e exige descarte por logística reversa, nos termos da Lei nº 12.305, de 2 de agosto de 2010. O fornecedor que descumprir a regra do rótulo fica sujeito às penalidades do Código de Defesa do Consumidor, sem prejuízo de outras sanções. A lei entra em vigor 90 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2398549",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349036"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3096963"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349036",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3096963",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-04-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

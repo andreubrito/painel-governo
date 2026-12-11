@@ -1,21 +1,21 @@
 {
  "chave": "PL-5020-2025",
  "rotulo": "PL 5020/2025",
- "dica": "Cria procedimento administrativo simplificado, a pedido ao INCRA, para regularizar imóveis rurais de até quatro módulos fiscais fora da Amazônia Legal, com emissão do Título de Domínio Rural Simplificado a quem cumprir os requisitos da lei.",
- "ficha": "Institui a regularização fundiária de imóveis rurais de até quatro módulos fiscais fora da Amazônia Legal, por procedimento administrativo simplificado, a pedido do interessado ao INCRA, que terá 180 dias para decidir. São beneficiários os possuidores que preencham todos os requisitos do art. 2º, entre eles posse direta, mansa e pacífica há pelo menos cinco anos e não ser proprietário de outro imóvel rural. Aprovado o pedido, o INCRA expede o Título de Domínio Rural Simplificado, com inalienabilidade por 10 anos, ressalvada a herança. Os beneficiários têm direito a assistência técnica gratuita para elaborar a documentação e a prioridade no acesso a programas de crédito rural.",
+ "dica": "Estabelece medidas de incentivo à regularização fundiária de imóveis rurais de até quatro módulos fiscais de agricultores familiares ou empreendedores familiares rurais, com prioridade na análise dos processos e simplificação de procedimentos.",
+ "ficha": "Dá prioridade à análise e à conclusão, pela administração pública federal, dos processos de regularização fundiária de imóveis rurais de até quatro módulos fiscais, tanto de ocupações em terras públicas federais quanto da titulação de beneficiários de reforma agrária. Os órgãos federais devem integrar o Cadastro Ambiental Rural, o Cadastro Nacional de Imóveis Rurais e os sistemas de gestão fundiária da União. Os imóveis regularizados terão prioridade em políticas como crédito rural e assistência técnica e extensão rural.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2568082",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3015217"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140581"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3015217",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140581",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

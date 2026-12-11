@@ -1,15 +1,17 @@
 {
  "chave": "PL-1447-2026",
  "rotulo": "PL 1447/2026",
- "dica": "Obriga estabelecimentos de saúde que fazem partos a coletar a impressão digital da parturiente e a impressão plantar do recém-nascido e vinculá-las à Declaração de Nascido Vivo.",
- "ficha": "Os estabelecimentos de saúde, públicos e privados, que realizam partos coletam as impressões no momento do nascimento, por sistema biométrico digital quando tecnicamente possível, ou por tinta ou carimbo. Os dados são usados só para confirmar identidades, prevenir falsificação documental e substituição de recém-nascidos e apoiar a identificação civil, com acesso restrito aos órgãos autorizados e observância da LGPD. O Poder Executivo regulamenta. Vale 180 dias após a publicação.",
+ "dica": "Inclui a impressão digital da mãe e a impressão plantar do recém-nascido na identificação feita no parto, vinculadas entre si e registradas em campo próprio da Declaração de Nascido Vivo. Altera também o Estatuto da Criança e do Adolescente.",
+ "ficha": "A coleta é feita por sistema biométrico digital, sempre que tecnicamente possível, ou por tinta ou carimbo na falta de meios tecnológicos. Os dados só podem servir para confirmar a identidade da mãe e do recém-nascido, prevenir falsificação documental e substituição de recém-nascidos e apoiar a identificação civil. Empresas contratadas não podem usá-los para fins próprios nem comercializá-los. A lei entra em vigor 180 dias após a publicação.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173357",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e21bad82-5613-4470-a937-329011950801"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/13b55628-9d9f-490a-b532-e06c97e563e9"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e21bad82-5613-4470-a937-329011950801",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/13b55628-9d9f-490a-b532-e06c97e563e9",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

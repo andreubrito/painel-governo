@@ -1,16 +1,18 @@
 {
  "chave": "PL-2238-2021",
  "rotulo": "PL 2238/2021",
- "dica": "Cria a Semana Nacional de Conscientização sobre Resíduos Eletroeletrônicos, a ser realizada todo ano em junho, logo após a Semana do Meio Ambiente.",
- "ficha": "Cria a Semana Nacional de Conscientização sobre Resíduos Eletroeletrônicos, realizada anualmente em junho, logo após a Semana do Meio Ambiente. Nos debates e nas atividades educacionais e culturais, devem ser abordados, entre outros temas, a redução no uso de produtos eletroeletrônicos, o descarte adequado, a coleta seletiva e as formas de reaproveitamento, reutilização e reciclagem. Cabe à União, em conjunto com Estados e Municípios, divulgar a Semana, promover debates e realizar atividades educacionais e culturais em todo o País.",
+ "dica": "Cria a Semana Nacional de Conscientização sobre Resíduos Eletroeletrônicos, a ser realizada todo ano em junho, logo depois da Semana do Meio Ambiente.",
+ "ficha": "Cabe ao poder público divulgar amplamente a semana, promover debates e realizar atividades educacionais e culturais em todo o País. Nos debates e nas atividades devem ser abordados, entre outros temas, a redução do uso de produtos eletroeletrônicos, o descarte adequado, a coleta seletiva e as formas de reaproveitamento, de reutilização e de reciclagem.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2287572",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165809",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2030562"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3d69a12b-d488-495b-8572-817e8a688804"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2030562",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3d69a12b-d488-495b-8572-817e8a688804",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,21 +1,22 @@
 {
  "chave": "PL-5443-2025",
  "rotulo": "PL 5443/2025",
- "dica": "Acrescenta à Lei Maria da Penha a adoção, quanto às provas digitais, de metodologia tecnológica que garanta a integridade dos elementos extraídos e o registro das etapas da cadeia de custódia.",
- "ficha": "Acrescenta o inciso IV-A ao art. 12 da Lei Maria da Penha: adotar, quanto às provas digitais, metodologia tecnológica que garanta a integridade dos elementos extraídos e o registro das etapas da cadeia de custódia, assegurando-se a autenticidade e a integralidade dos dados. A regra trata das infrações penais praticadas com violência doméstica e familiar contra a mulher.",
+ "dica": "Acrescenta à Lei Maria da Penha o dever de adotar, nas provas digitais, metodologia que garanta a integridade dos elementos extraídos e o registro da cadeia de custódia; nas provas audiovisuais, a autoridade policial deve buscar, sempre que possível, o arquivo original.",
+ "ficha": "Na Lei nº 11.340, de 7 de agosto de 2006, exige metodologia tecnológica que garanta a integridade dos elementos extraídos de provas digitais, a autenticidade e a integralidade dos dados e o registro das etapas da cadeia de custódia. Nas provas audiovisuais, a autoridade policial deverá, sempre que possível, obter o arquivo original em formato nativo na fonte primária ou, não sendo possível, a cópia de geração mais próxima, com extração dos metadados.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2577814",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3032032"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3032032",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207245"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3032032",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

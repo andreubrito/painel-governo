@@ -1,22 +1,22 @@
 {
  "chave": "PL-1958-2021",
  "rotulo": "PL 1958/2021",
- "dica": "Reserva 30% das vagas de concursos públicos da administração pública federal e de processos seletivos simplificados para contratação temporária a pessoas pretas e pardas, indígenas e quilombolas.",
- "ficha": "Reserva 30% das vagas a pessoas pretas e pardas, indígenas e quilombolas nos concursos públicos federais para cargos efetivos e empregos públicos e nos processos seletivos simplificados para contratação por tempo determinado. A reserva vale quando o certame oferece 2 ou mais vagas e incide sobre as vagas do edital e as que surgirem na validade. Os editais devem prever confirmação complementar da autodeclaração das pessoas pretas e pardas. Fraude ou má-fé comprovada leva à eliminação do candidato ou à anulação da admissão.",
+ "dica": "Reserva 30% das vagas de concursos públicos federais e de processos seletivos simplificados de contratação temporária a pessoas pretas e pardas, indígenas e quilombolas, e revoga a Lei nº 12.990, de 9 de junho de 2014.",
+ "ficha": "A reserva é aplicada sempre que o número de vagas for igual ou superior a 2; em certames com menos de 2 vagas ou só cadastro de reserva, essas pessoas podem se inscrever pela reserva. Os editais estabelecem confirmação complementar da autodeclaração das pessoas pretas e pardas. Fraude ou má-fé leva à eliminação do certame ou à anulação da admissão.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2439779",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/148596",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435466"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7a8d64dd-5ae7-4c7d-9328-0a2f60dd7f86"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435466",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7a8d64dd-5ae7-4c7d-9328-0a2f60dd7f86",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-05-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

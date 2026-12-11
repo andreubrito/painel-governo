@@ -1,22 +1,22 @@
 {
  "chave": "PL-3879-2024",
  "rotulo": "PL 3879/2024",
- "dica": "Muda a Lei nº 13.316 para dar aos servidores do Ministério Público da União que atuam em funções de segurança a denominação de Inspetor e Agente de Polícia Institucional, para identificação funcional.",
- "ficha": "Acrescenta ao art. 27 da Lei nº 13.316 que os servidores do Ministério Público da União com atribuições ligadas a funções de segurança receberão a denominação de Inspetor e Agente de Polícia Institucional, para fins de identificação funcional, nos termos do regulamento. Define a Polícia Institucional como a unidade administrativa responsável pelas atividades de segurança institucional, com estrutura definida em regulamento.",
+ "dica": "Reajusta em 8% os vencimentos básicos dos cargos efetivos, em comissão e das funções comissionadas dos servidores do Ministério Público da União e do Conselho Nacional do Ministério Público, a partir de 1º de julho de 2026, de 2027 e de 2028.",
+ "ficha": "Os reajustes de 8% são em parcelas sucessivas e cumulativas, a partir de 1º de julho de cada ano, e os valores constam de tabelas anexas. Define a Polícia Institucional do Ministério Público da União como a unidade administrativa responsável pela segurança institucional, e servidores com atribuições de segurança passam a ter a denominação de Inspetor e Agente de Polícia Institucional, para identificação funcional.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2462004",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172973",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484078"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e3bec99f-21e0-4a34-89cb-9e83d99f5015"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484078",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e3bec99f-21e0-4a34-89cb-9e83d99f5015",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-03-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

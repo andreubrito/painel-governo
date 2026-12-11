@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6049-2025",
+ "rotulo": "PL 6049/2025",
+ "dica": "Assegura porte de arma de fogo de uso permitido, para defesa pessoal, a profissionais de segurança digital, segurança da informação, cibersegurança e atividades correlatas, concedido pela Polícia Federal, com validade nacional e prazo de 5 anos, renovável.",
+ "ficha": "Quem requerer deve comprovar exercício profissional por contrato de trabalho, de prestação de serviços ou registro equivalente, certidões criminais negativas, aptidão psicológica por laudo de psicólogo credenciado pela Polícia Federal, curso de capacidade técnica e residência fixa. O porte é pessoal e intransferível e perde a eficácia se o portador for detido ou abordado embriagado ou sob efeito de substâncias químicas ou alucinógenas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2589639",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055345"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055345",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-12-01",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1147-2022",
  "rotulo": "MPV 1147/2022",
- "dica": "Reduz a 0% o PIS/Pasep e a Cofins sobre as receitas do transporte aéreo regular de passageiros e reduz essas alíquotas nas operações com diesel, gasolina, álcool e outros combustíveis. Altera a lei do Perse.",
- "ficha": "Reduz a 0% as alíquotas de PIS/Pasep e Cofins sobre as receitas do transporte aéreo regular de passageiros e reduz essas alíquotas nas operações com óleo diesel, biodiesel, gás liquefeito de petróleo, álcool, querosene de aviação, gás natural veicular e gasolina. Exclui o ICMS da base de cálculo dos créditos de PIS/Pasep e Cofins. Altera a lei do Programa Emergencial de Retomada do Setor de Eventos (Perse) e revoga dispositivos das Medidas Provisórias nºs 1.157, 1.159 e 1.163, de 2023.",
+ "dica": "Zera as alíquotas de PIS/Pasep e Cofins sobre as receitas do transporte aéreo regular de passageiros, para fatos geradores até 31 de dezembro de 2026, e sobre óleo diesel, biodiesel e gás liquefeito de petróleo até 31 de dezembro de 2023. Muda o Perse.",
+ "ficha": "Zera as alíquotas de PIS/Pasep e Cofins sobre as receitas do transporte aéreo regular de passageiros desde 1º de janeiro de 2023, para fatos geradores até 31 de dezembro de 2026. Até 31 de dezembro de 2023, zera as mesmas alíquotas nas operações com óleo diesel, biodiesel e gás liquefeito de petróleo, inclusive na importação. No Perse, as alíquotas de tributos do setor de eventos ficam em 0% por 60 meses, só para quem já exercia as atividades listadas em 18 de março de 2022.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2344938",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155580",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479808"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8d9d52e1-16eb-4b54-bcda-341efe7c6d25"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479808",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8d9d52e1-16eb-4b54-bcda-341efe7c6d25",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-05-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

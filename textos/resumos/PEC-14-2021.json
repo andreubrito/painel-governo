@@ -1,22 +1,22 @@
 {
  "chave": "PEC-14-2021",
  "rotulo": "PEC 14/2021",
- "dica": "Muda o art. 198 da Constituição: gestores locais do SUS deverão admitir agentes comunitários de saúde e agentes de combate às endemias por concurso público, com provimento efetivo, e fica prevista aposentadoria especial.",
- "ficha": "Muda o art. 198 da Constituição. Os gestores locais do SUS deverão admitir agentes comunitários de saúde e agentes de combate às endemias por concurso público, na forma de processo seletivo público, com provimento efetivo. Lei federal deverá dispor sobre o piso salarial profissional nacional como vencimento inicial da carreira, e compete à União prestar assistência financeira complementar para cumpri-lo. Quem comprovar 25 anos de atuação exclusiva nas funções terá direito a aposentadoria especial e a pensão integrais e paritárias.",
+ "dica": "Fixa aposentadoria com idade de 57 anos (mulher) e 60 (homem) para agentes comunitários de saúde e de combate às endemias com 25 anos de contribuição e de exercício na atividade. Veda a contratação temporária ou terceirizada desses agentes, salvo emergências em saúde pública.",
+ "ficha": "Os agentes comunitários de saúde e de combate às endemias passam ao regime jurídico dos servidores de cargo efetivo e têm direito a adicional de insalubridade. A idade de aposentadoria de 57 anos (mulher) e 60 (homem) vale com 25 anos de contribuição e de efetivo exercício. A regra de transição parte de 50 anos (mulher) e 52 (homem) até 31 de dezembro de 2030 e chega a 57 e 60 anos a partir de 1º de janeiro de 2041.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2284555",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170850",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2017826"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3017866"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2017826",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3017866",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-10-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

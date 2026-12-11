@@ -1,22 +1,22 @@
 {
  "chave": "PL-5900-2025",
  "rotulo": "PL 5900/2025",
- "dica": "Exige manifestação técnica prévia do órgão federal responsável pela agricultura, vinculante em aspectos econômicos, produtivos, zootécnicos e de abastecimento, para atos federais que afetem espécies usadas em atividades produtivas; sem ela, o ato é nulo.",
- "ficha": "Acrescenta o inciso XIX ao art. 19 da Lei nº 14.600, de 19 de junho de 2023. Nenhum órgão ou entidade da administração pública federal poderá, sem prévia manifestação técnica e econômica do órgão federal competente pela agricultura, editar ato que imponha restrições ou enquadramentos de risco ambiental ou biológico, altere o status de espécie produtiva ou produza efeitos sobre licenciamento, regularização ambiental ou biossegurança. A manifestação é vinculante quanto aos aspectos econômicos, produtivos e zootécnicos, e a ausência dela torna o ato nulo de pleno direito. Não são afastadas as competências do órgão federal responsável pelo meio ambiente.",
+ "dica": "Exige manifestação técnica prévia do órgão federal da agricultura, pecuária, pesca, aquicultura ou florestas plantadas para editar ato normativo que possa alterar o regime de produção, criação, cultivo, manejo, transporte, processamento ou comercialização de espécie usada em atividade produtiva.",
+ "ficha": "Acrescenta o art. 7º-A à Lei nº 8.171, de 17 de janeiro de 1991. A manifestação é obrigatória, conforme regulamento, e deve vir do órgão federal responsável pela área em questão. A regra vale 90 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2586587",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174364",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049494"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136249"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049494",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136249",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-05-26",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

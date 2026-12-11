@@ -1,15 +1,17 @@
 {
  "chave": "PL-15-2026",
  "rotulo": "PL 15/2026",
- "dica": "Institui, no Sistema Único de Assistência Social, o Prontuário Social Único, registro nacional padronizado dos atendimentos e acompanhamentos, e a portabilidade do acompanhamento: as informações do acompanhamento passam ao novo local quando a pessoa ou a família muda de domicílio.",
- "ficha": "O CPF é o identificador primário, com identificador provisório se faltar, e é vedado negar atendimento por ausência de CPF, NIS ou identificador provisório. O acesso a serviços e benefícios não pode ser restringido por falta de registro prévio no Prontuário. É vedado exigir do usuário informação já disponível em bases públicas interoperáveis, salvo impossibilidade técnica justificada. O sistema deve ser interoperável com o CadÚnico e, quando necessário, com sistemas de saúde e educação.",
+ "dica": "Passa a prever, no inciso VI do art. 6º da Lei nº 8.742, gestão integrada de serviços e benefícios com acompanhamento socioassistencial continuado e histórico de registros disponível em prontuário eletrônico do Suas.",
+ "ficha": "Muda a redação do inciso VI do art. 6º da Lei nº 8.742, de 1993: a gestão integrada de serviços e benefícios passa a ter acompanhamento socioassistencial continuado e histórico de registros disponível em prontuário eletrônico do Suas, na forma de ato do Poder Executivo federal. A lei entra em vigor na data da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600002",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075807"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193606"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075807",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193606",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

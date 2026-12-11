@@ -1,15 +1,17 @@
 {
  "chave": "PL-3483-2015",
  "rotulo": "PL 3483/2015",
- "dica": "Exige autorização prévia do órgão sanitário federal para produzir, importar e vender implantes cirúrgicos, define requisitos dos materiais e obriga profissionais e serviços de saúde a notificar falhas.",
- "ficha": "Os materiais dos implantes cirúrgicos devem ser biocompatíveis, biofuncionais, bioinertes, atóxicos e mecanicamente adequados; fica vedado usar materiais de elevada toxicidade ou alergênicos. Produção, importação e comercialização dependem de autorização prévia do órgão sanitário federal. Profissionais e serviços de saúde, públicos ou privados, devem notificar as autoridades sanitárias sobre todas as falhas detectadas. Descumprir a lei é infração sanitária.",
+ "dica": "Proíbe materiais de elevada toxicidade, alergênicos ou sem biocompatibilidade comprovada na fabricação de implantes cirúrgicos, condiciona a produção e a venda à autorização do órgão sanitário federal e torna obrigatória a notificação de falhas.",
+ "ficha": "Produção, importação e comercialização de implantes cirúrgicos dependem de autorização prévia do órgão sanitário federal, que verifica o cumprimento das normas técnicas e das boas práticas de fabricação. Profissionais e serviços de saúde, públicos ou privados, devem notificar as autoridades sanitárias sobre todas as falhas detectadas em implantes. Descumprir a lei é infração sanitária, nos termos da Lei nº 6.437, de 20 de agosto de 1977.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2026111",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1406836"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060184"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1406836",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060184",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

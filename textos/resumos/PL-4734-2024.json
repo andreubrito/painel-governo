@@ -1,15 +1,17 @@
 {
  "chave": "PL-4734-2024",
  "rotulo": "PL 4734/2024",
- "dica": "Proíbe o fornecedor, em contratos com renovação automática, de deixar como única forma de cancelamento um meio mais complexo ou oneroso que o usado para contratar. O cancelamento tem efeito imediato e suspende cobranças futuras.",
- "ficha": "Muda o Código de Defesa do Consumidor. Em contratos com renovação automática, o fornecedor não pode deixar como única opção de cancelamento um meio mais complexo ou oneroso do que o usado para contratar. O pedido de cancelamento tem efeito imediato e suspende cobranças futuras, e deve poder ser feito no mesmo formato e com a mesma facilidade da contratação. O fornecedor deve avisar o consumidor da renovação com antecedência mínima de sete dias do vencimento, oferecendo cancelar pelo mesmo canal.",
+ "dica": "Obriga o fornecedor, nos contratos com renovação automática, a assegurar cancelamento imediato e simplificado, e a avisar o consumidor com ao menos 3 dias de antecedência antes de começar a cobrar após período gratuito de teste.",
+ "ficha": "Acrescenta o art. 39-A ao Código de Defesa do Consumidor. O cancelamento tem efeito imediato e suspende cobranças futuras, salvo em contrato com prazo determinado cancelado antes do fim, em que incidem os encargos previstos no contrato. Em renovação automática por 12 meses ou mais, o fornecedor avisa o consumidor com ao menos 30 dias de antecedência. Após teste gratuito, o aviso informa a data do fim da gratuidade e a data e o valor da primeira cobrança.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2476625",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2835637"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212371"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2835637",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212371",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

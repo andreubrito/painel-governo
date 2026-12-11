@@ -1,21 +1,21 @@
 {
  "chave": "PL-6899-2025",
  "rotulo": "PL 6899/2025",
- "dica": "Obriga companhias aéreas a transportar de graça as ajudas técnicas de pessoas com deficiência, como cadeira de rodas e próteses, na cabine junto ao passageiro sempre que possível.",
- "ficha": "Companhias aéreas devem transportar gratuitamente cadeiras de rodas, próteses, aparelhos auditivos e outros equipamentos de pessoas com deficiência, sem cobrança extra, limite de bagagem ou taxa de despacho. Se não couber na cabine, o item vai ao compartimento de carga de forma prioritária e identificada. Operador aeroportuário e companhia respondem juntos por danos ou extravio, com indenização imediata. Descumprir gera advertência, multa de até R$ 50.000,00 por infração e outras sanções.",
+ "dica": "Define que, no transporte aéreo, ajudas técnicas de locomoção, como cadeiras de rodas e andadores, sejam transportadas gratuitamente, com prioridade, na cabine, desde que atendidos os requisitos de segurança operacional e as limitações técnicas da aeronave.",
+ "ficha": "Se não couberem na cabine, a companhia deve justificar com razões objetivas de segurança ou limitações técnicas, sem invocar riscos genéricos, e o equipamento segue no compartimento de carga, com restituição imediata no desembarque. A companhia responde objetivamente por avaria ou extravio e deve providenciar equipamento equivalente logo após o desembarque, sem prejuízo de indenização por danos materiais e morais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2599502",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072418"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141921"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072418",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141921",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

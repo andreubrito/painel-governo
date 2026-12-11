@@ -1,22 +1,22 @@
 {
  "chave": "PL-5807-2025",
  "rotulo": "PL 5807/2025",
- "dica": "Inclui na Lei dos Crimes Hediondos a adulteração de alimentos pela adição de ingredientes que possam causar risco à vida ou grave ameaça à saúde. A adulteração passa a ser classificada como crime hediondo.",
- "ficha": "Acrescenta o inciso VIII ao art. 1º da Lei dos Crimes Hediondos, para classificar como hediondo o crime de adulteração de alimentos pela adição de ingredientes quaisquer ao produto que possam causar risco à vida ou grave ameaça à saúde dos cidadãos. A lei entra em vigor na data de sua publicação.",
+ "dica": "Inclui bebidas e suplementos alimentares no crime de falsificação de alimentos, cria o crime de posse de artefatos e embalagens para falsificá-los e inclui na Lei dos Crimes Hediondos a forma qualificada pelo resultado morte ou lesão corporal grave ou gravíssima.",
+ "ficha": "Altera o Código Penal: o crime de falsificar ou adulterar alimentos passa a abranger bebidas e suplementos alimentares, com reclusão de 4 a 8 anos e multa; se resultar morte, reclusão de 5 a 15 anos e multa. Cria o crime de manter rótulos, embalagens, selos ou maquinário destinados à falsificação, com reclusão de 4 a 8 anos e multa. Exige do revendedor varejista de combustíveis informação clara sobre a origem do combustível vendido.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/374450",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171596",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d4a9965a-d5f5-4167-86d2-343618061f0a"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3039267"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d4a9965a-d5f5-4167-86d2-343618061f0a",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3039267",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

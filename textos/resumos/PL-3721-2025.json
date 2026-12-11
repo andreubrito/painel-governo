@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3721-2025",
+ "rotulo": "PL 3721/2025",
+ "dica": "Muda a lei do Programa Bicicleta Brasil para permitir o transporte de bicicletas nos vagões dos trens de passageiros interestaduais, nos termos do regulamento.",
+ "ficha": "Acrescenta o inciso VIII ao art. 5º da Lei nº 13.724, de 2018, prevendo a adaptação de vagões ferroviários para o transporte seguro de bicicletas dos usuários, e o art. 7º-A, que permite o transporte de bicicletas nos vagões do transporte ferroviário de passageiros interestadual, nos termos do regulamento. Vale após cento e oitenta dias da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2539835",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3098493"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3098493",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-05-13",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

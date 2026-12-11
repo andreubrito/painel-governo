@@ -1,21 +1,21 @@
 {
  "chave": "PL-452-2023",
  "rotulo": "PL 452/2023",
- "dica": "Obriga o poder público a divulgar informações sobre o transtorno do espectro autista no cartão de vacinação e nas páginas e redes sociais dos gestores do SUS.",
- "ficha": "Muda a lei de proteção dos direitos da pessoa com transtorno do espectro autista. O poder público deverá oferecer conteúdo informativo à população, impresso no cartão de vacinação ou em material separado, entregue a quem pedir. O conteúdo também deverá estar nas páginas de internet e nas redes sociais dos gestores do Sistema Único de Saúde em todas as esferas de governo.",
+ "dica": "Determina que políticas e informações sobre o transtorno do espectro autista se baseiem nas melhores evidências científicas disponíveis e garante acesso a conteúdos informativos em linguagem simples nos instrumentos de acompanhamento da saúde do SUS e nos canais oficiais dos gestores do SUS.",
+ "ficha": "Determina que as políticas e informações da política de proteção da pessoa com transtorno do espectro autista se baseiem nas melhores evidências científicas disponíveis e não violem os direitos dessas pessoas. O direito à informação passa a incluir acesso a conteúdos informativos nos instrumentos de acompanhamento da saúde distribuídos pelo SUS, impressos ou digitais, e nos sítios, perfis institucionais em redes sociais e aplicativos oficiais dos gestores do SUS, em todas as esferas de governo. Esses conteúdos devem ter base científica e linguagem simples.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2348374",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2234727"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196910"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2234727",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196910",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

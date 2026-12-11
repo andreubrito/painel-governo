@@ -1,21 +1,21 @@
 {
  "chave": "PL-7183-2025",
  "rotulo": "PL 7183/2025",
- "dica": "Institui diretrizes para a prevenção e o enfrentamento da violência simbólica e institucional contra mulheres nos serviços públicos, como o atendimento humanizado e a escuta qualificada.",
- "ficha": "Institui diretrizes para a prevenção, identificação e enfrentamento da violência simbólica e institucional contra mulheres nos serviços públicos. Define como tal toda prática, conduta, linguagem, procedimento ou omissão, nesse contexto, que resulte em desqualificação, constrangimento, discriminação, desrespeito ou negação de direitos em razão do gênero. Os órgãos e entidades da administração pública deverão adotar medidas educativas e preventivas, e poderão ser promovidas ações de capacitação continuada dos servidores. O Poder Executivo poderá regulamentar a lei.",
+ "dica": "Institui o Programa de Prevenção e Enfrentamento da Violência Institucional contra a Mulher na prestação de serviços públicos, para órgãos e entidades da administração pública e instituições privadas que prestem serviços públicos por delegação.",
+ "ficha": "Define violência institucional contra a mulher como ação, omissão ou forma de atendimento que, em razão do sexo feminino, desqualifique, discrimine, imponha obstáculo indevido ou provoque revitimização da usuária. Os órgãos devem, no mínimo, elaborar orientações internas, divulgar os direitos da usuária e os canais de manifestação, receber manifestações com sigilo e capacitar agentes públicos. É vedada retaliação contra quem apresentar manifestação ou fizer a comunicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2599792",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072731"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3138899"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072731",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3138899",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

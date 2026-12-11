@@ -1,22 +1,22 @@
 {
  "chave": "PLP-210-2024",
  "rotulo": "PLP 210/2024",
- "dica": "Muda a Lei Complementar nº 200, de 30 de agosto de 2023: em caso de déficit primário do Governo Central, veda no ano seguinte benefício tributário novo ou ampliado e certo crescimento real da despesa de pessoal; autoriza bloquear dotações de emendas parlamentares, até 15% delas.",
- "ficha": "Limita o crescimento anual da despesa decorrente de criação ou prorrogação de benefícios da seguridade social pela União às regras de correção dos arts. 4º e 5º. Em caso de déficit primário, de 2025 em diante, veda, no exercício seguinte e até haver superávit primário, a concessão, a ampliação ou a prorrogação de benefício tributário; o Poder Executivo federal pode não aplicar as vedações em calamidade pública reconhecida pelo Congresso Nacional. Entre 2025 e 2030, o superávit financeiro de fundos listados na proposição é de livre aplicação. Autoriza bloquear dotações de emendas parlamentares, limitados a 15% das dotações identificadas como emendas.",
+ "dica": "Muda o regime fiscal da Lei Complementar nº 200: com déficit primário, veda no ano seguinte novos incentivos tributários; autoriza bloquear até 15% das emendas não impositivas; permite usar o superávit de fundos listados para amortizar a dívida pública.",
+ "ficha": "O bloqueio de emendas não impositivas observa a mesma proporção aplicada às demais despesas discricionárias e as prioridades do Poder Legislativo. O superávit financeiro do FDD, do FUNSET e dos fundos do Exército, Aeronáutico e Naval pode ir à amortização da dívida entre 2025 e 2030. Fica revogada a Lei Complementar nº 207.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2473389",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166865",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829571"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846074"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829571",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846074",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-12-18",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

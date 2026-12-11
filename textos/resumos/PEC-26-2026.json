@@ -1,16 +1,18 @@
 {
  "chave": "PEC-26-2026",
  "rotulo": "PEC 26/2026",
- "dica": "Muda a Constituição: valores que agentes públicos recebem em razão do cargo, emprego ou função deverão ser divulgados de forma individualizada; precatórios de elevado valor irão a câmara de conciliação antes do orçamento da União.",
- "ficha": "Todo valor que agente público de qualquer Poder receba, relacionado ao exercício de cargo, emprego ou função pública, deverá ser divulgado de forma individualizada e discriminada em portal da transparência do ente e em portal nacional de remunerações gerido pela União. Precatórios de elevado valor, conforme ato do Poder Executivo, serão submetidos, antes de entrar no orçamento da União, a câmara de conciliação no Poder Executivo, para pagamento por acordo direto com os credores. A União instituirá contribuição de intervenção no domínio econômico relativa a agentes econômicos de grande porte que prestem serviços digitais.",
+ "dica": "Altera a Constituição para exigir a divulgação individualizada de todo valor recebido por agente público, criar câmara de conciliação para precatórios de elevado valor e prever contribuição da União sobre serviços digitais de agentes econômicos de grande porte.",
+ "ficha": "Antes da inclusão no orçamento da União, os precatórios de elevado valor vão a câmara de conciliação no Poder Executivo, para pagamento por acordo direto, com percentuais mínimos de deságio por faixa de valor. A União institui contribuição de intervenção no domínio econômico sobre agentes econômicos de grande porte que prestem serviços digitais. Permite, nos termos da lei, o financiamento de campanhas eleitorais por doações de pessoas físicas e jurídicas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2664325",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176820",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215137"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215137",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

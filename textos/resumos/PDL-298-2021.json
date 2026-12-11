@@ -1,16 +1,18 @@
 {
  "chave": "PDL-298-2021",
  "rotulo": "PDL 298/2021",
- "dica": "Aprova o ato que autoriza a Associação Comunitária Educativa de Aguaí a executar, por dez anos e sem exclusividade, serviço de radiodifusão comunitária em Aguaí (SP).",
- "ficha": "Aprova a portaria do Ministério da Ciência, Tecnologia, Inovações e Comunicações nº 3.711, de 02 de agosto de 2018, que autoriza a Associação Comunitária Educativa de Aguaí a executar serviço de radiodifusão comunitária no Município de Aguaí, Estado de São Paulo. O prazo é de dez anos, sem direito de exclusividade.",
+ "dica": "Aprova o ato do Ministério da Ciência, Tecnologia, Inovações e Comunicações que autoriza a Associação Comunitária Educativa de Aguaí a executar serviço de radiodifusão comunitária no Município de Aguaí, Estado de São Paulo, por 10 anos, sem direito de exclusividade.",
+ "ficha": "Aprova o ato previsto na Portaria nº 3.711, de 2 de agosto de 2018, que outorga autorização à Associação Comunitária Educativa de Aguaí. A associação poderá executar serviço de radiodifusão comunitária no Município de Aguaí, Estado de São Paulo, por 10 anos, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2290087",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/150323",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2041212"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/55eea1b3-524b-4bb6-b1d2-8cfdfbdb7ac1"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2041212",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/55eea1b3-524b-4bb6-b1d2-8cfdfbdb7ac1",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

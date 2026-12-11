@@ -1,21 +1,21 @@
 {
  "chave": "PL-2849-2026",
  "rotulo": "PL 2849/2026",
- "dica": "Cria um canal nacional acessível para pessoas com deficiência denunciarem violação de direitos, discriminação e falta de acessibilidade, com atendimento telefônico gratuito, vinte e quatro horas por dia.",
- "ficha": "Institui o Canal Nacional de Denúncias Acessível para receber, encaminhar e acompanhar denúncias de pessoas com deficiência. O atendimento será por telefone gratuito, aplicativo, chat e videochamada em Libras, com sigilo sobre a identidade de quem denuncia. As denúncias seguem para os órgãos competentes da União, dos Estados, do Distrito Federal e dos Municípios, e o denunciante pode acompanhar o andamento por protocolo acessível. O canal deve ter campanhas de divulgação.",
+ "dica": "Institui o Canal Nacional de Denúncias Acessível, mantido pela União, para receber, encaminhar e acompanhar denúncias de violação aos direitos das pessoas com deficiência, com atendimento humano gratuito por voz, texto e vídeo e atendimento em Libras.",
+ "ficha": "Institui o Canal Nacional de Denúncias Acessível, mantido pela União, diretamente ou por meio de terceiros, e operado de forma integrada aos demais serviços federais de denúncia de violação de direitos humanos. Deve oferecer, no mínimo, atendimento humano gratuito por voz, texto e vídeo, atendimento em Libras e legendagem ou transcrição em tempo real. É assegurado o sigilo da identidade do denunciante, e a lei entra em vigor após 180 dias da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2629936",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141811"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194529"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141811",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194529",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

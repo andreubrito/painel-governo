@@ -1,22 +1,23 @@
 {
  "chave": "PL-2005-2023",
  "rotulo": "PL 2005/2023",
- "dica": "Garante às entidades de representação legal dos trabalhadores rurais o direito de contestar a dispensa do percentual mínimo de compra da agricultura familiar com recursos do Pnae.",
- "ficha": "Altera o art. 14 da Lei nº 11.947, de 16 de junho de 2009. Os órgãos locais executores do Pnae comunicarão às entidades de representação legal dos trabalhadores rurais nos Municípios a dispensa do percentual de aquisição de alimentos junto aos agricultores familiares. Em prazo definido pelo FNDE, as entidades poderão, nos termos de regulamento, contestar a decisão, provocando eventual reconsideração pelos órgãos gestores do Pnae.",
+ "dica": "Obriga os órgãos locais executores do Pnae a comunicar às entidades de representação dos trabalhadores rurais nos Municípios a dispensa do percentual mínimo de compra de alimentos da agricultura familiar e permite que essas entidades contestem a decisão.",
+ "ficha": "Os órgãos locais executores do Pnae comunicarão às entidades de representação legal dos trabalhadores rurais nos Municípios a dispensa da observância do percentual de compra de alimentos de agricultores familiares pelas razões previstas no § 2º do art. 14. Em prazo a ser definido pelo FNDE, que não prejudique os fluxos regulares de aquisição e distribuição, essas entidades poderão, nos termos de regulamento, contestar a decisão, provocando eventual reconsideração pelos órgãos gestores do Pnae.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2488007",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/156984",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869815"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869815",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103287"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869815",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,21 @@
 {
  "chave": "PL-913-2026",
  "rotulo": "PL 913/2026",
- "dica": "Manda o Ministério da Agricultura consultar, com antecedência mínima de 30 dias, o Centro de Inteligência do Leite da EMBRAPA, a Confederação da Agricultura e Pecuária do Brasil e entidades do setor leiteiro antes de definir o preço mínimo do leite, que iniciará em R$ 2,50.",
- "ficha": "Acrescenta o § 3º ao art. 5º do Decreto-Lei nº 79, de 19 de dezembro de 1966. Para definir o preço mínimo do leite, o Ministério da Agricultura deverá consultar previamente, com antecedência mínima de 30 dias, o Centro de Inteligência do Leite da EMBRAPA, a Confederação da Agricultura e Pecuária do Brasil e entidades representativas do setor leiteiro, a fim de apurar o custo médio nacional de produção por litro. O texto diz que o preço mínimo iniciará em R$ 2,50. O custo médio estimado deverá ser um dos parâmetros de referência mínima para a política de garantia de preços.",
+ "dica": "Obriga o Ministério da Agricultura e Pecuária a consultar, com no mínimo 30 dias de antecedência, o Centro de Inteligência do Leite da Embrapa, a CNA, a Conab e entidades do setor leiteiro antes de fixar ou revisar o preço mínimo do leite.",
+ "ficha": "Esses órgãos atuam em caráter consultivo e técnico, sem prejuízo das competências decisórias do Ministério e do Conselho Monetário Nacional. O custo médio nacional de produção por litro de leite passa a ser parâmetro de referência mínima obrigatório para a política de garantia de preços. O Poder Executivo poderá fixar, por regulamento, faixas regionais ou estaduais, vedadas faixas abaixo do mínimo nacional.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2606506",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091768"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143007"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091768",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143007",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

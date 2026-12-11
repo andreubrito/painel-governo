@@ -1,21 +1,21 @@
 {
  "chave": "PL-4636-2024",
  "rotulo": "PL 4636/2024",
- "dica": "Altera a Lei Orgânica da Saúde para prever ações de vigilância, fiscalização, estudo e proteção contra a contaminação por agrotóxicos nocivos à saúde, com atenção especial à saúde indígena.",
- "ficha": "Muda a Lei nº 8.080, de 19 de setembro de 1990, para que a fiscalização e a inspeção de alimentos, água e bebidas para consumo humano tenham atenção à presença nociva de agrotóxicos. Para a saúde dos povos indígenas, prevê medidas específicas de monitoramento, controle e mitigação dos impactos dos agrotóxicos nos territórios indígenas, na forma do regulamento. O regulamento estabelecerá, entre outros pontos, monitoramento contínuo da qualidade da água e do solo nas terras indígenas, distância mínima para pulverização aérea e terrestre e proibição, nesses territórios, de agrotóxicos não autorizados pela União Europeia.",
+ "dica": "Muda a Lei Orgânica da Saúde para prever, na saúde indígena, monitoramento contínuo da qualidade da água e do solo em terras indígenas, distância mínima de segurança para pulverização de agrotóxicos, atenção integral aos expostos e territórios indígenas definidos como zonas livres de agrotóxicos.",
+ "ficha": "Muda a Lei Orgânica da Saúde para prever, na saúde indígena, medidas de monitoramento, controle e mitigação dos impactos de atividades econômicas: sistema nacional de monitoramento contínuo da água e do solo em terras indígenas, distância mínima de segurança para pulverização aérea e terrestre de agrotóxicos, atenção integral aos indígenas expostos e definição de territórios indígenas como zonas livres de agrotóxicos. A implementação exige participação dos povos indígenas e avaliação prévia dos impactos orçamentários e financeiros. Também prevê fiscalização de alimentos, água e bebidas com atenção a contaminantes nocivos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2474173",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830759"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203707"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830759",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203707",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-24",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

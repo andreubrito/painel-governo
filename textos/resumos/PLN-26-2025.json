@@ -1,22 +1,22 @@
 {
  "chave": "PLN-26-2025",
  "rotulo": "PLN 26/2025",
- "dica": "Acrescenta R$ 14.428.665.740,00 ao orçamento, em crédito suplementar, em favor de diversos órgãos do Poder Executivo federal e de Operações Oficiais de Crédito, com superávit financeiro de 2024, excesso de arrecadação e dotações anuladas.",
- "ficha": "Abre crédito suplementar de R$ 14.428.665.740,00 aos Orçamentos Fiscal e da Seguridade Social, em favor de diversos órgãos do Poder Executivo federal e de Operações Oficiais de Crédito. Os recursos vêm de superávit financeiro apurado no balanço patrimonial de 2024, no valor de R$ 14.188.179.477,00, de excesso de arrecadação de R$ 17.711.960,00 e de anulação de dotações de R$ 222.774.303,00. Entre as programações reforçadas estão ações do Ministério da Ciência, Tecnologia e Inovação, da Polícia Rodoviária Federal e da Polícia Federal.",
+ "dica": "Abre crédito suplementar de R$ 14.428.665.740,00 aos Orçamentos Fiscal e da Seguridade Social, em favor de diversos órgãos do Poder Executivo federal e de Operações Oficiais de Crédito, para reforço de dotações da lei orçamentária vigente.",
+ "ficha": "Abre crédito suplementar de R$ 14.428.665.740,00 aos Orçamentos Fiscal e da Seguridade Social da União, em favor de diversos órgãos do Poder Executivo federal e de Operações Oficiais de Crédito, entre eles o Ministério da Ciência, Tecnologia e Inovação, o Departamento de Polícia Rodoviária Federal e o Departamento de Polícia Federal. Os recursos decorrem de superávit financeiro apurado no balanço patrimonial de 2024, no valor de R$ 14.188.179.477,00, de excesso de arrecadação de R$ 17.711.960,00 e de anulação de dotações orçamentárias de R$ 222.774.303,00.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2571328",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170920",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021161"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3049f43a-46fa-4149-9904-6de614a5613d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021161",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3049f43a-46fa-4149-9904-6de614a5613d",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

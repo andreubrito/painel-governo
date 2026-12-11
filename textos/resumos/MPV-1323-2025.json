@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1323-2025",
  "rotulo": "MPV 1323/2025",
- "dica": "Muda as regras do seguro-desemprego do pescador artesanal no período de defeso: pede registro biométrico e inscrição no CadÚnico, exige domicílio em município da área do defeso ou vizinho a ela e limita a despesa a cada exercício.",
- "ficha": "Muda a lei do seguro-desemprego do pescador artesanal. Ao requerente serão solicitados registro biométrico e inscrição no CadÚnico, e só tem direito quem comprovar domicílio em município abrangido ou limítrofe à área do defeso. A concessão e a manutenção ficam condicionadas a relatório periódico sobre a venda do pescado. Quem usar meios fraudulentos fica impedido de requerer o benefício por três anos.",
+ "dica": "Muda a Lei nº 10.779, de 25 de novembro de 2003, sobre o seguro-desemprego do pescador artesanal no defeso: a despesa de cada exercício fica limitada à dotação do exercício anterior corrigida, e em 2026 não excede R$ 7.909.535.000,00.",
+ "ficha": "Ao requerente será solicitado registro biométrico e inscrição no CadÚnico, sem efeitos em limite de renda para o acesso ao benefício; a inscrição no CadÚnico pode ser atendida em até 180 dias da publicação do artigo. Exceto nos casos justificados de impossibilidade da atividade pesqueira, a concessão e a manutenção dependem de comprovar a atividade entre defesos, por relatório anual com informações sobre a venda do pescado.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2581700",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171467",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055048"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fa5cbcc4-94d7-4f7e-ba7a-f8c50f059bbe"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055048",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fa5cbcc4-94d7-4f7e-ba7a-f8c50f059bbe",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-04-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

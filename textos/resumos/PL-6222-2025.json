@@ -1,22 +1,22 @@
 {
  "chave": "PL-6222-2025",
  "rotulo": "PL 6222/2025",
- "dica": "Institui a Mobilização Nacional dos 21 Dias de Ativismo pelo Fim da Violência contra as Mulheres, todo ano de 20 de novembro a 10 de dezembro, para intensificar ações de prevenção e enfrentamento.",
- "ficha": "Cada ano terá um tema, definido pelo órgão federal responsável pela política para as mulheres, que também coordena a mobilização. Estados, Distrito Federal e Municípios podem aderir, e a sociedade civil e organismos internacionais podem participar. Entre as finalidades estão difundir informações, incentivar o uso de canais de denúncia e ampliar o acesso a serviços públicos. Um regulamento definirá os procedimentos de atuação conjunta.",
+ "dica": "Institui, todo ano, de 20 de novembro a 10 de dezembro, a Mobilização Nacional dos 21 Dias de Ativismo pelo Fim da Violência e do Racismo contra as Mulheres, com tema anual definido em ato de regulamentação federal.",
+ "ficha": "A coordenação nacional fica no âmbito da política federal para as mulheres. Estados, Distrito Federal e Municípios poderão aderir, e entidades, organizações e coletivos da sociedade civil poderão participar. Regulamento federal disporá sobre a organização e o funcionamento. Inclui no calendário nacional de datas comemorativas o Dia Internacional para a Eliminação da Violência contra as Mulheres, em 25 de novembro, e o Dia Internacional dos Direitos Humanos, em 10 de dezembro.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2593723",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173216",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3062687"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c3cd10c1-c9ac-49b3-bc38-6902795125e7"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3062687",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c3cd10c1-c9ac-49b3-bc38-6902795125e7",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

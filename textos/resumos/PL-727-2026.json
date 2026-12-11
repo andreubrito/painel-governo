@@ -1,22 +1,22 @@
 {
  "chave": "PL-727-2026",
  "rotulo": "PL 727/2026",
- "dica": "Autoriza mulheres maiores de 16 anos a comprar, ter e portar spray de pimenta ou de extratos vegetais legalizado pela ANVISA, só para defesa pessoal; as menores de 18 anos precisam de autorização expressa do responsável legal.",
- "ficha": "A compra exige documento oficial com foto, comprovante de residência fixa e autodeclaração de inexistência de condenação por crime doloso violento, e o estabelecimento mantém registro da venda por 5 anos. O uso só é lícito para repelir agressão injusta, atual ou iminente, de forma proporcional e moderada. Fora dessas hipóteses, a usuária fica sujeita a advertência, multa de 1 a 10 salários-mínimos e apreensão do dispositivo. Acrescenta o art. 19-A ao Estatuto do Desarmamento, que afasta a aplicação dessa lei a esses dispositivos.",
+ "dica": "Autoriza, em todo o território nacional, a comercialização, a aquisição e a posse de aerossol de extratos vegetais (spray de pimenta) para defesa pessoal da mulher, desde que autorizados pelo órgão competente. A posse legal implica também o porte irrestrito.",
+ "ficha": "A autorização é automática para a mulher maior de 18 anos; para a maior de 16 e menor de 18, exige autorização expressa do responsável legal. O uso fora das hipóteses da lei sujeita a usuária a advertência, multa de 1 a 10 salários mínimos, apreensão do dispositivo e proibição de nova aquisição por até 5 anos, sem prejuízo das sanções penais e civis. Recipientes acima de 50 ml são de uso restrito.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2604314",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173217",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087302"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e899daf0-fe24-48aa-96f8-3831f19600c8"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087302",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e899daf0-fe24-48aa-96f8-3831f19600c8",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-07-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

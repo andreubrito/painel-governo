@@ -1,21 +1,21 @@
 {
  "chave": "PL-4930-2025",
  "rotulo": "PL 4930/2025",
- "dica": "Permite instituir Cota de Reserva Ambiental sobre a vegetação nativa da Reserva Legal de imóveis em área de floresta ou cerrado na Amazônia Legal, desde que cumpridos os percentuais mínimos de reserva e mantida a função ecológica da área.",
- "ficha": "Altera o art. 44 do Código Florestal para que possa ser instituída Cota de Reserva Ambiental relativa à vegetação nativa que integra a Reserva Legal de imóveis localizados em áreas de floresta ou cerrado na Amazônia Legal, além dos referidos no inciso V do art. 3º. A condição é atender os percentuais mínimos previstos no art. 12 e manter a função ecológica da Reserva Legal. O texto define essa autorização como medida compensatória à exigência de manter 80% ou 35% de vegetação nativa, em áreas de floresta ou cerrado.",
+ "dica": "Autoriza emitir Cota de Reserva Ambiental (CRA) sobre a vegetação nativa da Reserva Legal de imóveis rurais em floresta ou cerrado da Amazônia Legal, desde que atendidos os percentuais mínimos de Reserva Legal.",
+ "ficha": "Autoriza emitir Cota de Reserva Ambiental (CRA) sobre a vegetação nativa da Reserva Legal de imóveis rurais em floresta ou cerrado da Amazônia Legal, mantida a função ecológica da Reserva Legal. A emissão exige inscrição ativa no Cadastro Ambiental Rural, e fica vedada a dupla contagem da área usada como lastro para créditos de carbono ou outras compensações ambientais. Cancelamento ou indeferimento definitivo da inscrição suspende a emissão sobre a área até a regularização.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2566886",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3011932"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107163"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3011932",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107163",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

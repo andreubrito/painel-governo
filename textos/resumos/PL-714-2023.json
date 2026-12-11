@@ -1,16 +1,18 @@
 {
  "chave": "PL-714-2023",
  "rotulo": "PL 714/2023",
- "dica": "Altera o art. 310 do Código de Processo Penal para tornar obrigatória a decretação de prisão preventiva na audiência de custódia em casos de crimes hediondos, roubo, associação criminosa qualificada e reincidência criminal.",
- "ficha": "Altera o art. 310 do Código de Processo Penal para tornar obrigatória a decretação de prisão preventiva na audiência de custódia em casos de crimes hediondos, roubo, associação criminosa qualificada e quando for configurada reincidência criminal. Os responsáveis pela prisão em flagrante permanecem à disposição do juiz durante a audiência, para serem ouvidos quando houver evidências de excesso ou ilegalidade no ato da prisão. Para aplicar o § 2º, reincidência são os crimes praticados antes pelo preso, sem necessidade de condenação definitiva ou trânsito em julgado.",
+ "dica": "Muda o Código de Processo Penal: na audiência de custódia, havendo fundados indícios de materialidade e autoria, o juiz deve negar a liberdade provisória, com ou sem medidas cautelares, se o agente for reincidente ou integrar organização criminosa armada ou milícia, entre outras hipóteses.",
+ "ficha": "As outras hipóteses são ter sido preso em flagrante mais de uma vez e solto após audiência de custódia, portar ilegalmente arma de fogo de uso proibido ou restrito, crime com violência ou grave ameaça com arma de fogo e as do art. 40 da Lei nº 11.343, de 23 de agosto de 2006. A audiência ocorre em até 24 horas após a prisão, preferencialmente presencial, e pode ser por videoconferência, por decisão judicial, em Municípios sem efetivo militar suficiente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2349506",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166699",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238206"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841383"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238206",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841383",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

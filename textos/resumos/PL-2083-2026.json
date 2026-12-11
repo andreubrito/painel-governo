@@ -1,15 +1,17 @@
 {
  "chave": "PL-2083-2026",
  "rotulo": "PL 2083/2026",
- "dica": "Institui o Agosto Violeta, mês de conscientização sobre altas habilidades ou superdotação, cria o Dia Nacional das Pessoas com Altas Habilidades ou Superdotação, em 10 de agosto, e a Semana Nacional que inclui essa data.",
- "ficha": "As celebrações têm como objetivos conscientizar a sociedade, estimular políticas públicas de identificação precoce e de atendimento educacional especializado, disseminar evidências científicas e capacitar profissionais da educação. Poderão ser promovidas campanhas, palestras, seminários, formação continuada de educadores, parcerias entre órgãos públicos, instituições e iniciativa privada, e iluminação de prédios públicos e monumentos em violeta durante agosto.",
+ "dica": "Institui o Agosto Violeta, mês de conscientização sobre altas habilidades ou superdotação, o Dia Nacional das Pessoas com Altas Habilidades ou Superdotação, em 10 de agosto, e a Semana Nacional de Conscientização, a semana que compreender esse dia.",
+ "ficha": "Entre os objetivos estão estimular políticas de identificação precoce e de atendimento educacional especializado e apoiar a capacitação de profissionais da educação. Podem ser promovidas, em âmbito público e privado, campanhas, palestras, seminários, formação continuada de educadores e profissionais da saúde, iluminação de prédios públicos e monumentos na cor violeta durante agosto e parcerias entre órgãos públicos, instituições acadêmicas, sociedade civil e iniciativa privada.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173810",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b362ea3b-9db5-4947-a916-dae757c99533"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d9596d9d-a6bf-498e-82e7-8ecddebf0351"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b362ea3b-9db5-4947-a916-dae757c99533",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d9596d9d-a6bf-498e-82e7-8ecddebf0351",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

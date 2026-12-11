@@ -1,16 +1,18 @@
 {
  "chave": "PL-429-2024",
  "rotulo": "PL 429/2024",
- "dica": "Estabelece as custas na Justiça Federal de primeiro e segundo graus, cria o Fundo Especial da Justiça Federal (Fejufe) e revoga a Lei nº 9.289, de 4 de julho de 1996.",
- "ficha": "As custas são pagas por Guia de Recolhimento da União, calculadas por percentuais e valores de anexos e corrigidas a cada 2 anos pelo IPCA. São isentos, entre outros, a União, os Estados, os Municípios, o Ministério Público, a Defensoria Pública e quem provar insuficiência de recursos. O Fejufe, subordinado ao Conselho da Justiça Federal, financia a modernização e o aparelhamento da Justiça Federal de 1º e 2º graus.",
+ "dica": "Atualiza as custas judiciais da Justiça Federal e do Superior Tribunal de Justiça, com correção anual pelo IPCA na Justiça Federal, e cria o Fundo Especial da Justiça Federal (Fejufe) e o Fundo Especial do Superior Tribunal de Justiça (FESTJ).",
+ "ficha": "Altera as leis das custas da Justiça Federal e do Superior Tribunal de Justiça. As custas da Justiça Federal são corrigidas anualmente pelo IPCA, e seus recursos não podem pagar despesas com pessoal. Cria o Fejufe, subordinado ao Conselho da Justiça Federal, com receitas como custas e multas por ato atentatório ao exercício da jurisdição, para modernizar e aparelhar a Justiça Federal. Presume sem recursos, para a gratuidade de justiça, quem tem rendimentos tributáveis na faixa de redução máxima do imposto de renda.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/582036",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/162188",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/70cde4cf-b361-4879-8ecc-080feaf7e965"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172655"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/70cde4cf-b361-4879-8ecc-080feaf7e965",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172655",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-08-17",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

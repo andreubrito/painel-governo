@@ -1,0 +1,22 @@
+{
+ "chave": "PLP-158-2024",
+ "rotulo": "PLP 158/2024",
+ "dica": "Garante estabilidade no emprego, por seis meses a contar do registro do Boletim de Ocorrência, à empregada que denunciar assédio sexual no ambiente de trabalho.",
+ "ficha": "A estabilidade não exclui outras medidas de proteção da vítima. Se a vítima escolher não permanecer na empresa, devido à quebra de fidúcia entre as partes, a estabilidade é convertida em indenização por rescisão indireta do contrato, paga em dobro pelo empregador. Em caso de denúncia comprovadamente falsa, o empregador pode rescindir o contrato por justa causa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2462768",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2485810",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3032564"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2485810",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2025-11-26",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

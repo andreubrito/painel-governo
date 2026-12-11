@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1207-2026",
+ "rotulo": "PL 1207/2026",
+ "dica": "Institui instrumento nacional de avaliação de risco de feminicídio para serviços de saúde, modelo nacional de registro clínico e fluxo integrado de atendimento a mulheres vítimas de violência, com o Ministério da Saúde e o da Justiça e Segurança Pública.",
+ "ficha": "O Ministério da Saúde, com o da Justiça e Segurança Pública, divulga anualmente conjunto de boas práticas de atendimento em saúde a mulheres vítimas de violência. O fluxo integrado envolve serviços de saúde, segurança pública, assistência social e justiça, e os entes federados devem adotá-lo, sob pena de responsabilização administrativa. Os sistemas devem assegurar sigilo das informações clínicas e proteção dos dados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2609444",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3098873"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3098873",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-03-17",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

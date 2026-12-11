@@ -1,16 +1,18 @@
 {
  "chave": "PL-2564-2025",
  "rotulo": "PL 2564/2025",
- "dica": "Acrescenta artigo à Lei dos Crimes Ambientais: constatado dano ambiental, o agente de fiscalização pode adotar medidas cautelares; fica vedado embargo baseado exclusivamente em detecção remota de infração decorrente de supressão de vegetação.",
- "ficha": "Acrescenta o art. 72-A à Lei nº 9.605, de 12 de fevereiro de 1998. Constatado o dano, o agente de fiscalização pode adotar medidas cautelares para afastar risco iminente de agravamento, interromper o dano e resguardar a recuperação ambiental. Elas não podem antecipar as sanções do art. 72, sob pena de nulidade do processo. Fica vedado o embargo baseado exclusivamente em detecção remota de infração decorrente de supressão de vegetação, e o autuado é notificado antes para prestar esclarecimentos em prazo razoável.",
+ "dica": "Permite ao agente de fiscalização, diante de dano ambiental, adotar medidas administrativas cautelares para afastar risco iminente de agravamento, interromper o dano e resguardar a recuperação ambiental.",
+ "ficha": "Acrescenta o art. 72-A à Lei nº 9.605, de 12 de fevereiro de 1998. As medidas cautelares não podem ser usadas para antecipar as sanções punitivas do art. 72, sob pena de nulidade do processo. O embargo ou outra medida pode se basear em detecção remota de alteração de cobertura vegetal ou em indícios de infração ambiental, caso em que o administrado deve ser notificado antes, para apresentar esclarecimentos e documentos em prazo razoável.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2516808",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174479",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918863"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142448"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918863",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142448",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-06-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

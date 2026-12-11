@@ -1,21 +1,22 @@
 {
  "chave": "PL-2705-2024",
  "rotulo": "PL 2705/2024",
- "dica": "Muda o ECA, a Lei de Diretrizes e Bases da Educação Nacional e as leis do transtorno do espectro autista e da inclusão para atualizar a nomenclatura sobre pessoas com deficiência e padronizar as competências do profissional responsável pelo atendimento educacional especializado.",
- "ficha": "Altera leis para atualizar a nomenclatura sobre pessoas com deficiência e padronizar as competências do profissional responsável pelo atendimento educacional especializado. Define profissional de apoio escolar como a pessoa que exerce atividades de alimentação, higiene e locomoção do estudante com deficiência, como parte desse atendimento. Prevê que, em casos de comprovada necessidade, a pessoa com transtorno do espectro autista incluída nas classes comuns de ensino regular terá direito a acompanhante especializado. Regulamento definirá os objetivos e a forma de prestação dos serviços de atendimento educacional especializado.",
+ "dica": "Muda o Estatuto da Criança e do Adolescente, a lei de diretrizes e bases da educação, a lei do autismo e a Lei Brasileira de Inclusão da Pessoa com Deficiência para tratar o acompanhante especializado e o profissional de apoio escolar como parte do atendimento educacional especializado.",
+ "ficha": "Muda leis sobre educação e deficiência. O atendimento educacional especializado é previsto para pessoas com deficiência, preferencialmente na rede regular de ensino, e o regulamento define seus objetivos e a forma de prestação. O acompanhante especializado do aluno com autismo, em casos de comprovada necessidade, e a oferta de profissionais de apoio escolar passam a ser parte desse atendimento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2445476",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2446079"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2446079",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3174522"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2446079",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-11-24",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

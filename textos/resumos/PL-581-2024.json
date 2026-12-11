@@ -1,21 +1,21 @@
 {
  "chave": "PL-581-2024",
  "rotulo": "PL 581/2024",
- "dica": "Reserva vagas para pessoas com deficiência dentro das vagas de ampla concorrência das instituições federais de ensino superior e de ensino técnico de nível médio, em proporção no mínimo igual à da população da unidade da Federação onde fica a instituição.",
- "ficha": "Altera a Lei nº 12.711, de 29 de agosto de 2012, para reservar vagas a pessoas com deficiência no total de vagas de ampla concorrência das instituições federais de ensino superior e de ensino técnico de nível médio. A proporção deve ser no mínimo igual à de pessoas com deficiência na população da unidade da Federação onde fica a instituição, segundo o último censo do IBGE. As vagas reservadas não preenchidas são destinadas aos demais candidatos classificados.",
+ "dica": "Reserva, dentro das vagas de ampla concorrência nas instituições federais de ensino superior e de ensino técnico de nível médio, vagas para pessoas com deficiência, em proporção no mínimo igual à delas na população da unidade da Federação, segundo o último censo do IBGE.",
+ "ficha": "Muda a Lei nº 12.711, de 29 de agosto de 2012, para reservar vagas a pessoas com deficiência no total de vagas de ampla concorrência das instituições federais de ensino superior e técnico de nível médio, em proporção no mínimo igual à da população da unidade da Federação onde fica a instituição, segundo o último censo do IBGE. As vagas reservadas não preenchidas vão aos demais candidatos classificados. Muda também o Estatuto da Pessoa com Deficiência, para assegurar acesso à educação superior e à educação profissional e tecnológica em igualdade de oportunidades, sem distinção quanto à origem escolar precedente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2419441",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391791"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3181822"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391791",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3181822",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

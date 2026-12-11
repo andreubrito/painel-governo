@@ -1,22 +1,22 @@
 {
  "chave": "PLP-175-2024",
  "rotulo": "PLP 175/2024",
- "dica": "Fixa regras para propor e executar emendas parlamentares na lei orçamentária anual: emendas de bancada estadual só para projetos e ações estruturantes, emendas de comissão só por comissões permanentes e regras para transferências especiais.",
- "ficha": "Fixa regras para propor e executar emendas parlamentares na lei orçamentária anual. Emendas de bancada estadual só podem destinar recursos a projetos e ações estruturantes da unidade da federação representada, com até 8, 6 ou 4 emendas por bancada conforme a população do estado. Só comissões permanentes podem apresentar emendas de comissão, com no mínimo 50% para ações e serviços públicos de saúde. O Executivo do ente que receber transferência especial deve comunicar ao Legislativo local e ao TCU, em trinta dias, o valor, o plano de trabalho e o cronograma.",
+ "dica": "Fixa regras para propor e executar emendas parlamentares ao orçamento da União. Cada bancada estadual terá até 8 emendas, para projetos e ações estruturantes ou ações e equipamentos prioritários do seu estado; as de comissão destinam no mínimo 50% à saúde.",
+ "ficha": "Nas emendas de bancada estadual, fica vedado individualizar ações ou projetos para atender a indicação de cada membro; não contam no limite de 8, até o máximo de 3, as emendas para continuidade de obras já iniciadas, com objeto certo e determinado. Só comissões permanentes podem apresentar emendas de comissão, que devem identificar com precisão o objeto, e a destinação delas a ações e serviços públicos de saúde será de, no mínimo, 50%.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2466104",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166053",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2800812"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2824515"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2800812",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2824515",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-11-21",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

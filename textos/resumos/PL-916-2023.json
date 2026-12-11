@@ -1,0 +1,21 @@
+{
+ "chave": "PL-916-2023",
+ "rotulo": "PL 916/2023",
+ "dica": "Isenta da taxa de pedágio os veículos registrados em municípios próximos de uma praça de pedágio, em um raio de até 25 quilômetros, acrescentando o art. 4-A à Lei nº 14.157, de 2021.",
+ "ficha": "Acrescenta o art. 4-A à Lei nº 14.157, de 2021, que trata da cobrança pelo uso de rodovias por sistemas de livre passagem: os veículos registrados nos municípios próximos de praça de pedágio, em um raio de até 25 quilômetros, ficam isentos da taxa dessa praça. Entra em vigor na data da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2350284",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2240134"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2240134",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-03-07",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

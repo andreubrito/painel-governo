@@ -1,21 +1,21 @@
 {
  "chave": "PL-4360-2024",
  "rotulo": "PL 4360/2024",
- "dica": "Fixa pena de reclusão de dois a cinco anos e multa para crimes previstos na lei do racismo cometidos contra criança ou adolescente e cria medidas de prevenção ao racismo, como formação de profissionais, protocolos antidiscriminatórios e campanhas educativas.",
- "ficha": "Fixa pena de reclusão de dois a cinco anos e multa quando qualquer dos crimes do art. 20 da Lei nº 7.716, de 5 de janeiro de 1989, for cometido contra criança ou adolescente. Dá à criança e ao adolescente o direito de ser educados e cuidados livres do racismo e determina aos poderes públicos formação de profissionais, protocolos antidiscriminatórios e campanhas educativas. Prevê estratégias de enfrentamento ao racismo na assistência social, com prioridade absoluta às crianças e adolescentes.",
+ "dica": "Prevê pena de reclusão de dois a cinco anos e multa quando os crimes do art. 20 da Lei nº 7.716 forem cometidos contra criança ou adolescente. Determina ao poder público medidas como formação de profissionais, protocolos antidiscriminatórios e campanhas educativas contra o racismo.",
+ "ficha": "Prevê pena de reclusão de dois a cinco anos e multa quando qualquer dos crimes do art. 20 da Lei nº 7.716 for cometido contra criança ou adolescente. Na Lei nº 8.069, reconhece o direito de ser educado e cuidado livre do racismo e manda o poder público adotar formação de profissionais, protocolos antidiscriminatórios, campanhas educativas e outras medidas contra o racismo institucional. Determina que a assistência social inclua estratégias de enfrentamento ao racismo, com prioridade absoluta às crianças e aos adolescentes.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2468655",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2819894"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206906"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2819894",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206906",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

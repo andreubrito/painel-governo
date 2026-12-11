@@ -1,22 +1,22 @@
 {
  "chave": "PL-4162-2024",
  "rotulo": "PL 4162/2024",
- "dica": "Muda a Lei da Aquicultura e Pesca para distinguir a atividade em bem público da realizada em bem privado e dispensar da inscrição no Registro Geral da Atividade Pesqueira quem pratica aquicultura em propriedade privada.",
- "ficha": "Altera a Lei nº 11.959, de 29 de junho de 2009, para distinguir a atividade pesqueira em bem público (rios, lagos, mares territoriais, reservatórios e outras massas de água do Estado) da realizada dentro de propriedade privada. Define aquicultura como cultivo de organismos de ciclo de vida total ou parcialmente aquático, em bem público ou privado, equiparada à atividade agropecuária. Dispensa da inscrição no RGP quem exerce a atividade aquícola em propriedade privada.",
+ "dica": "Altera a Lei nº 11.959 sobre a atividade pesqueira e a aquicultura: o estoque sob cultivo é propriedade do aquicultor, e empreendimentos aquícolas de baixo potencial de impacto ou de pequeno e médio portes são dispensados de licenciamento ambiental ou têm licenciamento simplificado e autodeclarado.",
+ "ficha": "Altera a Lei nº 11.959 sobre a atividade pesqueira e a aquicultura. Define que o estoque sob cultivo é propriedade do aquicultor e não é considerado recurso natural. Empreendimentos aquícolas classificados pela legislação ambiental como de baixo potencial de impacto ou de pequeno e médio portes ficam dispensados de licenciamento ambiental ou têm licenciamento simplificado e autodeclarado, sujeito a fiscalização. Permite cultivar, para reposição ambiental e fins comerciais, organismos aquáticos ornamentais de listas de espécies ameaçadas ou protegidas, com matrizes de geração F2 ou posterior de programas de pesquisa aprovados pelo órgão ambiental.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2465965",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173856",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2680292"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118190"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2680292",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118190",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-05-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

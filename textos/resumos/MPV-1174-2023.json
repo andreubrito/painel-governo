@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1174-2023",
  "rotulo": "MPV 1174/2023",
- "dica": "Institui o Pacto Nacional pela Retomada de Obras e de Serviços de Engenharia Destinados à Educação Básica, que contempla obras e serviços de infraestrutura educacional paralisados ou inacabados, com valores repassados pelo FNDE no Plano de Ações Articuladas.",
- "ficha": "Institui o Pacto Nacional pela Retomada de Obras e de Serviços de Engenharia Destinados à Educação Básica. Estados, Distrito Federal e Municípios com obras ou serviços paralisados ou inacabados poderão manifestar ao FNDE interesse na retomada. Ela será precedida de novo termo de compromisso (obra inacabada) ou de termo aditivo (obra paralisada), com prazos repactuados por até vinte e quatro meses, prorrogáveis uma vez pelo FNDE por igual período. Obras em tomada de contas especial não entram no Pacto.",
+ "dica": "Institui um pacto para retomar obras e serviços de engenharia de escolas de educação básica paralisados ou inacabados, com repasses do FNDE no Plano de Ações Articuladas. Estados, Distrito Federal e Municípios podem manifestar ao FNDE interesse na retomada.",
+ "ficha": "Obra inacabada exige novo termo de compromisso com valores e prazos repactuados; obra paralisada exige termo aditivo ao termo vigente. A repactuação de valores segue limites percentuais do anexo, sobre a parte não executada. O prazo repactuado vale por no máximo vinte e quatro meses, e o FNDE pode prorrogá-lo uma vez por igual período. Obra em tomada de contas especial fica de fora.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2362161",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157391",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479835"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479835",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-05-15",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

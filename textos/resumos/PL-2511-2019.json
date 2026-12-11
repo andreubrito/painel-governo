@@ -1,15 +1,17 @@
 {
  "chave": "PL-2511-2019",
  "rotulo": "PL 2511/2019",
- "dica": "Muda os limites da Reserva Biológica de Santa Isabel, nos municípios de Pirambu e Pacatuba, no litoral de Sergipe, que passa a ter área aproximada de 5.199 ha.",
- "ficha": "Estabelece, por memorial descritivo com coordenadas planas UTM, os novos limites da Reserva Biológica de Santa Isabel, criada pelo Decreto nº 96.999, de 20 de outubro de 1988, com área aproximada de 5.199 ha. O subsolo não integra esses limites. A zona de amortecimento mínima de 3 km da reserva e suas normas serão definidas por ato do órgão ou entidade competente do Poder Executivo.",
+ "dica": "Transforma a Reserva Biológica de Santa Isabel, criada pelo Decreto nº 96.999, de 20 de outubro de 1988, em Parque Nacional de Santa Isabel, com novos limites e área aproximada de 5.302 hectares.",
+ "ficha": "O subsolo não integra os limites. A zona de amortecimento e suas normas serão definidas por ato do órgão ou entidade competente do Poder Executivo. O parque tem como objetivos proteger áreas de desova de tartarugas-marinhas e ambientes que desempenham serviços ecossistêmicos, e desenvolver educação e interpretação ambiental, recreação em contato com a natureza e turismo ecológico.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/136493",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/db89c1df-1861-4069-b843-1e8eea5c667c"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/558dd8b2-a785-462e-b701-a97e4c70579f"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/db89c1df-1861-4069-b843-1e8eea5c667c",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/558dd8b2-a785-462e-b701-a97e4c70579f",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,21 +1,22 @@
 {
  "chave": "PEC-34-2024",
  "rotulo": "PEC 34/2024",
- "dica": "Inclui a primeira infância em trechos da Constituição sobre direitos da criança e obriga União, Estados, Distrito Federal e Municípios a divulgar, todo ano, dotações e gastos de ações para cada segmento populacional do capítulo, inclusive primeira infância e mulher.",
- "ficha": "Muda o artigo da Constituição sobre direitos da criança para citar a primeira infância ao tratar de saúde, guarda, prevenção e atendimento a dependentes de drogas, punição do abuso, da violência e da exploração sexual e atendimento dos direitos da criança. Cria também um artigo que obriga União, Estados, Distrito Federal e Municípios a divulgar, todo ano, as dotações propostas e os gastos com ações e programas para cada segmento do capítulo, incluindo a primeira infância e a mulher, com valores detalhados por público, em linguagem clara.",
+ "dica": "Inclui a primeira infância nos direitos e garantias da criança no art. 227 da Constituição e fixa o dever do Estado de estabelecer políticas, planos, programas e serviços para a primeira infância, incluídas a creche e a visitação domiciliar.",
+ "ficha": "O pleno atendimento dos direitos da criança na primeira infância passa a ser objetivo comum da União, dos Estados, do Distrito Federal e dos Municípios, em regime de colaboração, e as políticas devem observar a intersetorialidade. Um novo art. 230-A obriga os entes a dar publicidade, de forma discriminada e com os valores por público-alvo, às dotações propostas e aos gastos anuais com ações e programas para família, criança, adolescente, jovem, mulher e idoso.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2458742",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2478291"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176836",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211338"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2478291",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211338",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

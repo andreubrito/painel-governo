@@ -1,22 +1,22 @@
 {
  "chave": "PL-3117-2024",
  "rotulo": "PL 3117/2024",
- "dica": "Em estado de calamidade pública, autoriza a administração pública a dispensar licitação, reduzir pela metade prazos mínimos de propostas e lances, prorrogar contratos por no máximo 12 meses e firmar contrato verbal de até R$ 100.000,00, quando a urgência não permitir contrato formal.",
- "ficha": "As medidas dependem da declaração ou reconhecimento do estado de calamidade pública e de ato específico, que indica o prazo da autorização. Contratos verbais devem ser formalizados em até 15 dias, sob pena de nulidade. Autoriza o Poder Executivo federal a conceder subvenção econômica a mutuários afetados com perdas materiais pelos eventos climáticos extremos de abril e maio de 2024 e para constituição de escritórios de projetos. Altera as Leis nºs 13.999 e 14.042 e revoga as Medidas Provisórias nºs 1.216 e 1.221.",
+ "dica": "Permite à administração pública dispensar licitação e simplificar compras e contratações de obras e serviços para enfrentar calamidade pública, e autoriza subvenção econômica a mutuários com perdas materiais nas áreas atingidas por eventos climáticos extremos de abril e maio de 2024.",
+ "ficha": "Com calamidade pública declarada ou reconhecida e urgência, a administração pública pode dispensar licitação, prorrogar contratos por, no máximo, 12 meses e, nas licitações ou contratações diretas com disputa eletrônica, reduzir pela metade os prazos mínimos para propostas e lances. Contrato verbal de até R$ 100.000,00 só cabe quando a urgência não permitir formalizar o contrato, em situações excepcionais, e deve ser formalizado em até 15 dias. Autoriza o Executivo federal a conceder subvenção econômica a mutuários atingidos e para a constituição de escritórios de projetos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2452037",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165314",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/49fd48df-211a-470c-b92e-2b491a03e17b"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2478791"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/49fd48df-211a-470c-b92e-2b491a03e17b",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2478791",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-09-18",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

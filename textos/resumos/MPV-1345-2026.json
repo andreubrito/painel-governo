@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1345-2026",
  "rotulo": "MPV 1345/2026",
- "dica": "Autoriza linhas de financiamento do Plano Brasil Soberano, com até R$ 15 bilhões, para exportadoras de bens industriais e seus fornecedores e para empresas de setores industriais ligados ao comércio exterior, e altera as regras do seguro de crédito à exportação.",
- "ficha": "Autoriza linhas de financiamento, no âmbito do Plano Brasil Soberano, para pessoas jurídicas exportadoras de bens industriais e seus fornecedores e para as que atuam em setores industriais ligados ao comércio exterior, com uso de até R$ 15 bilhões. Podem financiar capital de giro, bens de capital e investimentos em capacidade produtiva ou em inovação, e o BNDES ou instituições habilitadas por ele assumem os riscos das operações. Altera a Lei nº 9.818 e a Lei nº 12.712 para incluir no seguro de crédito à exportação o crédito direto a microempresas, pequenas e médias empresas exportadoras, conforme diretrizes da Câmara de Comércio Exterior.",
+ "dica": "Autoriza linhas de financiamento do Plano Brasil Soberano, de até R$ 15.000.000.000,00, para exportadores atingidos por razões geopolíticas e tarifas majoradas, e inclui no seguro de crédito à exportação o crédito direto a micro, pequenas e médias exportadoras.",
+ "ficha": "Autoriza linhas de financiamento do Plano Brasil Soberano, de até R$ 15.000.000.000,00, para exportadores de bens industriais, de produtos agropecuários e de recursos minerais e seus fornecedores. As linhas são fornecidas ao BNDES ou a instituições por ele habilitadas, que assumem os riscos, e o Conselho Monetário Nacional fixa condições, encargos e prazos. Os recursos podem vir de superávit do FGE e de fontes supervisionadas pelo Ministério da Fazenda, apurados em 31 de dezembro de 2025, e de outras fontes orçamentárias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2611652",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173301",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106422"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c8390440-f3d2-4c46-ae5e-4090120fe8f3"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106422",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c8390440-f3d2-4c46-ae5e-4090120fe8f3",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-07-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

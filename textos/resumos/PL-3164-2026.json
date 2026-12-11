@@ -1,21 +1,21 @@
 {
  "chave": "PL-3164-2026",
  "rotulo": "PL 3164/2026",
- "dica": "Garante a vítimas de queimaduras tratamento completo no SUS e nos planos de saúde, inclusive cirurgia plástica reparadora, e avaliação de deficiência para quem fica com sequelas.",
- "ficha": "Assegura às vítimas de queimaduras os meios para recuperação e reabilitação física, psíquica, educacional e profissional. Garante assistência integral no SUS e na saúde suplementar, incluindo tratamento de sequelas e cirurgia plástica reparadora quando há perda de função. Quem tem sequelas passa a ter garantida a avaliação de deficiência prevista no Estatuto da Pessoa com Deficiência.",
+ "dica": "Garante às vítimas de queimaduras os meios disponíveis necessários para recuperação e reabilitação e assistência integral à saúde no Sistema Único de Saúde e nos planos e seguros privados, inclusive cirurgia plástica reparadora em caso de sequelas.",
+ "ficha": "As vítimas de queimaduras têm direito a todos os meios disponíveis necessários para recuperação e reabilitação física, funcional, estética, psíquica, educacional e profissional. A assistência integral à saúde vale no Sistema Único de Saúde e nos planos e seguros privados e alcança o tratamento das sequelas, com cirurgia plástica reparadora quando houver alterações funcionais ou sequelas estéticas. As vítimas poderão fazer avaliação biopsicossocial para determinação de deficiência.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2633129",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148439"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211015"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148439",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211015",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

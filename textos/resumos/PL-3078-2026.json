@@ -1,21 +1,22 @@
 {
  "chave": "PL-3078-2026",
  "rotulo": "PL 3078/2026",
- "dica": "Obriga União, Estados, Distrito Federal e Municípios a mostrar em quadro separado, no orçamento e no relatório de execução, quanto gastam com crianças e adolescentes.",
- "ficha": "Cada governo deve incluir na proposta de orçamento anual o quadro Orçamento Criança, e publicar o quadro de execução na mesma data do relatório de execução orçamentária. Os quadros reúnem despesas de educação, saúde e assistência social e ações voltadas a crianças e adolescentes de até 18 anos incompletos e suas famílias. O Poder Executivo federal consolida os dados nacionais todo ano, com relatório analítico.",
+ "dica": "Obriga União, Estados, Distrito Federal e Municípios a apresentar, em quadro anexo à proposta orçamentária anual, os valores destinados a ações e programas de atendimento à criança e ao adolescente, e a publicar também o quadro da execução.",
+ "ficha": "Os quadros “Orçamento Criança – Proposta” e “Orçamento Criança e Adolescente – Execução” devem trazer as despesas de educação, saúde e assistência social e as ações intersetoriais que tenham crianças e adolescentes e suas famílias como beneficiários diretos. O quadro de execução é publicado na mesma data do relatório de que trata o § 3º do art. 165 da Constituição Federal. Ato do Poder Executivo Federal dispõe sobre a consolidação anual dos dados nacionais, com relatório analítico.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2632236",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3146365"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3146365",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196727"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3146365",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

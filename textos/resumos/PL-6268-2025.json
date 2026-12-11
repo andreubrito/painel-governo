@@ -1,21 +1,21 @@
 {
  "chave": "PL-6268-2025",
  "rotulo": "PL 6268/2025",
- "dica": "Cria o Programa Nacional de Resiliência Climática e Soluções Baseadas na Natureza, com diretrizes para reduzir o risco de desastres naturais e adaptar cidades às mudanças climáticas.",
- "ficha": "A União coordena o programa, e Estados, Distrito Federal e Municípios executam as ações localmente. Entre as diretrizes estão parques, áreas verdes, drenagem natural e restauração ecológica em áreas urbanas, além de capacitar gestores públicos e monitorar os resultados. O texto cria também um Comitê Gestor Nacional de Resiliência Climática, permanente, com representantes dos governos, da sociedade civil e do setor privado.",
+ "dica": "Institui diretrizes para ações de resiliência climática e soluções baseadas na natureza e cria o Conselho Nacional de Adaptação e Resiliência Climática, de caráter permanente e consultivo, presidido pelo Ministério do Meio Ambiente e Mudança do Clima.",
+ "ficha": "Muda a Lei nº 12.187, de 29 de dezembro de 2009, a Lei nº 12.608, de 10 de abril de 2012, e a Lei nº 14.904, de 27 de junho de 2024. O CNARC facilita a cooperação entre os entes federativos, acompanha a efetividade das estratégias de resiliência climática e encaminha avaliações e recomendações ao CIM. Sua composição mínima inclui representantes da União, de Estados e do Distrito Federal, de Municípios, da comunidade técnico-científica, da sociedade civil, de povos e comunidades tradicionais, do setor privado e dos povos indígenas. A vulnerabilidade social e territorial passa a ser critério de prioridade nos planos de adaptação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2594535",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3063955"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208064"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3063955",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208064",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

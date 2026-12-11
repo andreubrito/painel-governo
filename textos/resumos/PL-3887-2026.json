@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3887-2026",
+ "rotulo": "PL 3887/2026",
+ "dica": "Estabelece diretrizes nacionais de preparação, prevenção e resposta a eventos de calor extremo em escolas, serviços públicos essenciais e transporte coletivo, com um Protocolo de Proteção contra Calor Extremo, cujos parâmetros o Poder Executivo federal poderá estipular.",
+ "ficha": "Acrescenta à Lei nº 12.608 diretrizes para calor extremo, com prioridade para escolas, unidades de saúde, unidades de assistência social, serviços públicos essenciais e transporte coletivo. Nessa situação, os órgãos responsáveis por serviços essenciais poderão adotar medidas proporcionais ao risco, como reorganizar horários, ampliar pontos de hidratação e distribuir água potável. Edificações públicas de educação, saúde e assistência social observarão progressivamente diretrizes de adaptação ao calor, conforme disponibilidade orçamentária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2640562",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3164316"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3164316",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-07-17",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,15 +1,17 @@
 {
  "chave": "PL-5109-2025",
  "rotulo": "PL 5109/2025",
- "dica": "Obriga quem tiver conhecimento ou fundada suspeita de violência contra criança ou adolescente a comunicar: de imediato à polícia, se houver risco iminente, ou em até 24 horas ao Conselho Tutelar, ao Disque 100 ou à autoridade policial. Impõe deveres também a condomínios.",
- "ficha": "Síndicos, porteiros, zeladores, diaristas e demais profissionais de condomínios e residências devem comunicar às autoridades qualquer suspeita ou conhecimento; a omissão tem a mesma pena do art. 26 da Lei nº 14.344/2022. Condomínios devem afixar avisos com canais de denúncia, encaminhar relatos e manter registro escrito por 5 (cinco) anos. O denunciante de boa-fé não responde por danos da denúncia. Institui o Dia de Conscientização em 18 de abril.",
+ "dica": "Obriga o Poder Executivo a instituir, todo ano, a Campanha de Protocolo Vizinho Guardião, para orientar a sociedade sobre prevenção, identificação e comunicação de violência doméstica e familiar contra crianças e adolescentes.",
+ "ficha": "Obriga o Poder Executivo a instituir, todo ano, a Campanha de Protocolo Vizinho Guardião, que poderá orientar sobre sinais de violência, canais oficiais de denúncia e a forma segura de comunicar às autoridades. Também estabelece, na Lei nº 14.344, de 24 de maio de 2022, que quem tem conhecimento ou presencia violência doméstica e familiar contra criança ou adolescente deve comunicá-la imediatamente ao Disque 100, ao Conselho Tutelar ou à autoridade policial.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2570829",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3020044"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165915"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3020044",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165915",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

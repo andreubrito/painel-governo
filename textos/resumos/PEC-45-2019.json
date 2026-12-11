@@ -1,22 +1,22 @@
 {
  "chave": "PEC-45-2019",
  "rotulo": "PEC 45/2019",
- "dica": "Muda o Sistema Tributário Nacional em emenda à Constituição conhecida como reforma tributária: prevê um Conselho Federativo do Imposto sobre Bens e Serviços (IBS) e prevê imposto sobre bens e serviços nocivos à saúde ou ao meio ambiente.",
- "ficha": "O Sistema Tributário Nacional passa a observar os princípios da simplicidade, da transparência, da justiça tributária e do equilíbrio e da defesa do meio ambiente. O imposto sobre produção, comercialização ou importação de bens e serviços nocivos à saúde ou ao meio ambiente não incide sobre as exportações. Os Municípios e o Distrito Federal poderão instituir contribuição para o custeio do serviço de iluminação pública.",
+ "dica": "Altera o Sistema Tributário Nacional: fixa que ele deve observar simplicidade, transparência, justiça tributária, cooperação e defesa do meio ambiente, e prevê imposto sobre produção, extração, comercialização ou importação de bens e serviços nocivos à saúde ou ao meio ambiente.",
+ "ficha": "O imposto sobre bens e serviços nocivos à saúde ou ao meio ambiente não incide sobre exportações nem sobre operações com energia elétrica e telecomunicações, e na extração a alíquota máxima é 1% do valor de mercado do produto. O produto da arrecadação sobre compras da administração pública vai ao ente contratante. Municípios e Distrito Federal poderão instituir contribuição para iluminação pública e sistemas de monitoramento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2196833",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/158930",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9ef50764-55a6-4561-a03e-79a7ebfe577d"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f446e0a5-9da2-4dd8-8498-b57b67c69c49"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9ef50764-55a6-4561-a03e-79a7ebfe577d",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f446e0a5-9da2-4dd8-8498-b57b67c69c49",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2023-12-20",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

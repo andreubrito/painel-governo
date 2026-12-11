@@ -1,20 +1,21 @@
 {
  "chave": "PL-2742-2025",
  "rotulo": "PL 2742/2025",
- "dica": "Muda o Código Penal e a Lei nº 7.716, de 5 de janeiro de 1989, para assegurar a liberdade de manifestação artística humorística e satírica e estabelecer dever de aviso prévio ao público sobre conteúdo potencialmente sensível.",
- "ficha": "Acrescenta os arts. 142-A e 142-B e altera o art. 140 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), e inclui o § 6º no art. 20 da Lei nº 7.716, de 5 de janeiro de 1989. Assegura a liberdade de manifestação artística humorística e satírica e estabelece dever de aviso prévio ao público sobre conteúdo potencialmente sensível. Preserva a responsabilização cível e penal em caso de dolo discriminatório, incitação à violência ou ofensa intencional à honra.",
+ "dica": "Acrescenta à Lei nº 7.716, de 5 de janeiro de 1989, a regra de que não há crime quando o fato é praticado em manifestação artística, humorística ou satírica, desde que ausente o dolo específico de incitar a discriminação ou o preconceito.",
+ "ficha": "Acrescenta o § 5º ao art. 20 da Lei nº 7.716, de 5 de janeiro de 1989, para tratar da liberdade de expressão artística e da configuração do dolo nos crimes de preconceito. Pela regra, não há crime quando o agente pratica o fato em manifestação artística, humorística ou satírica, desde que ausente o dolo específico de incitar a discriminação ou o preconceito.",
  "fontes": [
-  "https://www.camara.leg.br/propostas-legislativas/2520971"
+  "https://www.camara.leg.br/propostas-legislativas/2520971",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3191399"
  ],
- "texto_lido": null,
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3191399",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PDL-609-2021",
  "rotulo": "PDL 609/2021",
- "dica": "Aprova o texto do Acordo de Cooperação e Facilitação de Investimentos entre a República Federativa do Brasil e a República da Índia, assinado em Nova Delhi, em 25 de janeiro de 2020.",
- "ficha": "Aprova o texto do Acordo de Cooperação e Facilitação de Investimentos entre a República Federativa do Brasil e a República da Índia, assinado em Nova Delhi, em 25 de janeiro de 2020. Ficam sujeitos à aprovação do Congresso Nacional os atos que possam resultar em revisão do Acordo e os ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional. O decreto legislativo entra em vigor na data de sua publicação.",
+ "dica": "Aprova o texto do Acordo de Cooperação e Facilitação de Investimentos entre o Brasil e a Índia, assinado em Nova Delhi, em 25 de janeiro de 2020, e fixa o entendimento sobre a transferência livre dos recursos de investidores prevista no dispositivo 9.1.",
+ "ficha": "Aprova o acordo de investimentos com a Índia. Pelo entendimento fixado para o dispositivo 9.1, cada Parte permitirá que todos os recursos de um investidor da outra Parte, ligados a um investimento em seu território, sejam transferidos livremente e em bases não discriminatórias, conforme os procedimentos internos aplicáveis. Ficam sujeitos à aprovação do Congresso Nacional quaisquer atos que possam resultar em revisão do acordo e ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2297512",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168912",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2068644"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ec9d36bb-efd9-405a-85ea-e2c474e3e0fd"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2068644",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ec9d36bb-efd9-405a-85ea-e2c474e3e0fd",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2025-09-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

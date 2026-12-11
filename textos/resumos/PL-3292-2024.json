@@ -1,15 +1,17 @@
 {
  "chave": "PL-3292-2024",
  "rotulo": "PL 3292/2024",
- "dica": "Reconhece como manifestação da cultura nacional o evento Impacto Humanitário no Marajó, realizado todo ano na região marajoara pela Assembleia de Deus em Belém do Pará.",
- "ficha": "Reconhece como manifestação da cultura nacional, nos termos do art. 215, § 1º da Constituição Federal, o evento denominado Impacto Humanitário no Marajó. O evento é realizado anualmente na região marajoara pela Assembleia de Deus em Belém do Pará. A lei entra em vigor na data de sua publicação.",
+ "dica": "Reconhece como manifestação da cultura nacional o evento “Impacto Humanitário no Marajó”, realizado anualmente na região marajoara, no Estado do Pará.",
+ "ficha": "Reconhece como manifestação da cultura nacional o evento denominado “Impacto Humanitário no Marajó”, realizado anualmente na região marajoara, no Estado do Pará. A lei vale a partir da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2454872",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2468871"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2917633"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2468871",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2917633",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-07-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

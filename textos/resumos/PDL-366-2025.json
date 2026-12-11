@@ -1,22 +1,22 @@
 {
  "chave": "PDL-366-2025",
  "rotulo": "PDL 366/2025",
- "dica": "Aprova o texto do tratado entre o Brasil e a Guiana sobre auxílio jurídico mútuo em matéria penal, assinado em Georgetown.",
- "ficha": "Dá a aprovação do Congresso Nacional ao tratado entre o Brasil e a Guiana sobre auxílio jurídico mútuo em matéria penal, assinado em Georgetown, em 6 de maio de 2022. Também sujeita à aprovação do Congresso atos que possam levar à denúncia ou à revisão do tratado, e ajustes complementares que tragam encargos gravosos ao patrimônio nacional.",
+ "dica": "Aprova o texto do Tratado entre o Brasil e a República Cooperativa da Guiana sobre Auxílio Jurídico Mútuo em Matéria Penal, assinado em Georgetown, em 6 de maio de 2022, e fixa que a expressão gênero, no tratado, se refere às relações entre homens e mulheres.",
+ "ficha": "Aprova o texto do tratado de auxílio jurídico mútuo em matéria penal com a República Cooperativa da Guiana. Ficam sujeitos à aprovação do Congresso Nacional quaisquer atos que possam resultar em denúncia ou revisão do tratado e quaisquer ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional. A palavra gênero, no art. 3º do tratado, deve ser interpretada como alusiva às relações entre homens e mulheres.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2532113",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176675",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949443"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206259"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949443",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206259",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

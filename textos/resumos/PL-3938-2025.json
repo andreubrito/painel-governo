@@ -1,15 +1,17 @@
 {
  "chave": "PL-3938-2025",
  "rotulo": "PL 3938/2025",
- "dica": "Obriga beneficiários de programas sociais do Governo Federal, e crianças e adolescentes em idade escolar como requisito de matrícula e rematrícula, a fazer consultas odontológicas preventivas, e cria a Caderneta Odontológica para registrar as consultas.",
- "ficha": "A frequência mínima é de uma consulta a cada 12 (doze) meses, na rede pública pelo SUS, em entidades parceiras conveniadas ou na rede privada, com comprovante assinado por profissional habilitado. A Caderneta é emitida gratuitamente pelo SUS. Quem descumprir tem o benefício suspenso temporariamente, após notificação e prazo para regularização; o estudante precisa comprovar a consulta antes da matrícula ou rematrícula.",
+ "dica": "Determina que o poder público, no SUS, amplie progressivamente o acesso a consultas odontológicas preventivas e ao acompanhamento em saúde bucal para integrantes de famílias inscritas no CadÚnico e para crianças e adolescentes em idade escolar.",
+ "ficha": "A consulta ou sua comprovação não pode ser condição para benefício ou programa social, nem para matrícula, rematrícula ou frequência escolar. As ações partem da atenção primária, com busca ativa, e podem ocorrer no ambiente escolar, preferencialmente por ações coletivas e unidades odontológicas móveis. A ampliação observa a capacidade instalada da rede e a disponibilidade orçamentária e financeira dos entes federativos. A lei entra em vigor após 180 dias da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2543090",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971546"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211000"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971546",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211000",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

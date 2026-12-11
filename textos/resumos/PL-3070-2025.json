@@ -1,21 +1,21 @@
 {
  "chave": "PL-3070-2025",
  "rotulo": "PL 3070/2025",
- "dica": "Altera a Lei Berenice Piana para criar o Disque TEA, serviço público nacional de atendimento gratuito que recebe denúncias de violação de direitos de pessoas com Transtorno do Espectro Autista e orienta sobre seus direitos.",
- "ficha": "Altera a Lei nº 12.764, de 27 de dezembro de 2012, para criar o Disque TEA, serviço público nacional gratuito que recebe denúncias, orienta sobre direitos e serviços e oferece escuta qualificada e acolhimento. Deve funcionar de forma ininterrupta, inclusive nos fins de semana e feriados. Estabelecimentos públicos e privados que atendem diretamente o público ficam obrigados a divulgar o número e a finalidade do canal, sob pena de advertência, multa ou, em certos casos, penalidades contratuais.",
+ "dica": "Institui o Disque TEA, serviço público nacional gratuito, com número telefônico de fácil memorização, para receber denúncias de violação ou ameaça a direitos de pessoas com Transtorno do Espectro Autista e orientar sobre direitos e serviços.",
+ "ficha": "Acrescenta o art. 7º-A à Lei nº 12.764, de 27 de dezembro de 2012, instituindo o Disque TEA, que também oferece escuta qualificada, acolhimento e encaminhamento. Estabelecimentos públicos e privados com atendimento direto ao público, ou com concessão ou autorização do poder público, ficam obrigados a divulgar material com o número e a finalidade do Disque TEA. É assegurado o sigilo dos dados pessoais, nos termos da Lei Geral de Proteção de Dados Pessoais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2528472",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942113"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3028528"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942113",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3028528",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-10-28",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

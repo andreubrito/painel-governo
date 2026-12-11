@@ -1,21 +1,21 @@
 {
  "chave": "PL-3232-2024",
  "rotulo": "PL 3232/2024",
- "dica": "Acrescenta ao art. 29 do Código de Trânsito Brasileiro um parágrafo que enquadra como de utilidade pública os veículos de ajuda humanitária e os de resgate de animais.",
- "ficha": "Acrescenta o § 5º ao art. 29 do Código de Trânsito Brasileiro (Lei nº 9.503, de 1997). O novo parágrafo determina que os veículos de ajuda humanitária e os de resgate de animais se enquadram na hipótese prevista no inciso VIII do mesmo artigo, ou seja, passam a ser enquadrados como de utilidade pública.",
+ "dica": "Muda o Código de Trânsito para que veículos de ajuda humanitária ou de resgate de animais possam, em emergência, calamidade pública ou outra situação excepcional definida em regulamento, usar a prerrogativa do inciso VIII do art. 29, nas condições do Contran.",
+ "ficha": "Acrescenta parágrafo ao art. 29 do Código de Trânsito. Em emergência, calamidade pública ou outras circunstâncias excepcionais definidas em regulamento, os veículos empregados em ajuda humanitária ou resgate de animais poderão usar a prerrogativa do inciso VIII do caput, observados os requisitos e as condições do Contran. A regra trata de hipóteses excepcionais de parada e estacionamento. Vale a partir da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2454108",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467092"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189463"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467092",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189463",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,15 +1,17 @@
 {
  "chave": "PL-5294-2025",
  "rotulo": "PL 5294/2025",
- "dica": "Institui a Política Nacional de Tecnologia e Inovação Social, cria o Comitê Técnico de Avaliação de Conformidade e destina pelo menos 5% dos recursos anuais totais do FNDCT ao fomento de pesquisa e inovação em tecnologias sociais.",
- "ficha": "Institui a Política Nacional de Tecnologia e Inovação Social, instrumento de planejamento e gestão de políticas públicas para o desenvolvimento e a difusão dessas tecnologias. O FNDCT destinará pelo menos 5% de seus recursos anuais totais a esse fomento, por meio de editais do CNPq e da Finep, subvenção a cooperativas, encomendas tecnológicas e linhas de crédito, entre outros. O Comitê Técnico de Avaliação de Conformidade credencia as instituições que certificam as tecnologias, e o Ministério da Ciência, Tecnologia e Inovação gere uma plataforma digital única de cadastro, certificação e divulgação.",
+ "dica": "Institui a Política Nacional de Tecnologia Social, para promover o desenvolvimento, a difusão e a reaplicação em escala de tecnologias sociais, e muda regras de contratações públicas, encomendas tecnológicas e pedidos de patente.",
+ "ficha": "Institui a Política Nacional de Tecnologia Social, com princípios e objetivos como identificar, certificar e divulgar tecnologias sociais e fomentar sua pesquisa e reaplicação. Quem as desenvolve integra o Sistema Nacional de Ciência, Tecnologia e Inovação, e o Poder Público federal instituirá sistema nacional de informações, de acesso público, com cadastro das tecnologias certificadas. Altera as Leis nºs 14.133 e 10.973, para tratar da tecnologia social em contratações públicas e encomendas tecnológicas, e a Lei nº 9.279, para dar tramitação prioritária a pedidos de patente ou registro de tecnologia social certificada.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2573623",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3025402"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151683"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3025402",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151683",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-07-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

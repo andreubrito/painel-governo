@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1341-2026",
  "rotulo": "MPV 1341/2026",
- "dica": "Limita a, no máximo, seis meses os prazos de isenção, redução ou suspensão de tributos no regime de drawback na importação de cacau inteiro ou partido, em bruto ou torrado. O Ministério do Desenvolvimento, Indústria, Comércio e Serviços pode alterar o prazo.",
- "ficha": "Para a importação de cacau inteiro ou partido, em bruto ou torrado, classificado no código NCM 1801.00.00, fixa em, no máximo, seis meses os prazos de isenção, redução ou suspensão de tributos dos regimes aduaneiros especiais de drawback previstos nos atos concessórios. Deixa de se aplicar a esses casos o art. 4º do Decreto-Lei nº 1.722. O prazo poderá ser alterado por ato do Ministério do Desenvolvimento, Indústria, Comércio e Serviços, desde que justificado.",
+ "dica": "Limita a, no máximo, 6 meses o prazo de isenção, redução ou suspensão de tributos no regime de drawback para a importação de cacau inteiro ou partido, em bruto ou torrado, com uma única prorrogação por igual período.",
+ "ficha": "Limita a 6 meses, a partir da publicação da lei, o prazo de tributos suspensos, reduzidos ou isentos no drawback de cacau. A única prorrogação depende de requerimento e de ato do Ministério do Desenvolvimento, Indústria, Comércio e Serviços, que considera o volume importado e processado, a formação de estoque industrial e a redução dos preços pagos aos produtores. O Poder Executivo divulga a cada 3 meses volume e valor dos produtos exportados. O descumprimento sujeita a suspensão do regime, pagamento dos tributos e multa.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2608770",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173052",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3097147"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3155902"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3097147",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3155902",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-07-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

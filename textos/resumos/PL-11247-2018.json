@@ -1,21 +1,21 @@
 {
  "chave": "PL-11247-2018",
  "rotulo": "PL 11247/2018",
- "dica": "Disciplina o aproveitamento de potencial energético offshore e altera as Leis nºs 9.478, 10.438, 9.427, 14.182, 10.848 e 14.300.",
- "ficha": "Disciplina o aproveitamento de potencial energético offshore. Altera as Leis nº 9.478, de 6 de agosto de 1997, nº 10.438, de 26 de abril de 2002, nº 9.427, de 26 de dezembro de 1996, nº 14.182, de 12 de julho de 2021, nº 10.848, de 15 de março de 2004, e nº 14.300, de 6 de janeiro de 2022.",
+ "dica": "Disciplina o aproveitamento de bens da União para gerar energia elétrica em empreendimentos offshore, em águas interiores de domínio da União, no mar territorial, na zona econômica exclusiva e na plataforma continental, por autorização ou concessão. Não vale para hidrelétricas nem recursos minerais.",
+ "ficha": "O direito de uso é outorgado pelo Poder Executivo, por autorização ou concessão. Conforme o regulamento, a cessão de uso pode ser ofertada por oferta permanente, na modalidade de autorização, a partir da solicitação de interessados, ou por oferta planejada, na modalidade de concessão, mediante licitação. É vedado constituir prismas, áreas delimitadas por coordenadas geográficas, em áreas coincidentes com, entre outras, rotas de navegação marítima, fluvial, lacustre ou aérea e áreas reservadas a exercícios das Forças Armadas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2190084",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1702597"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2373555"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1702597",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2373555",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2023-11-29",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

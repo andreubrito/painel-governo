@@ -1,22 +1,22 @@
 {
  "chave": "PL-3025-2023",
  "rotulo": "PL 3025/2023",
- "dica": "Cria regras de controle da origem, compra, venda e transporte de ouro: a primeira venda do ouro de garimpo é só para instituições financeiras autorizadas, com nota fiscal eletrônica e guia de transporte.",
- "ficha": "Define que, no regime de permissão de lavra garimpeira, o ouro é ativo financeiro ou instrumento cambial até a primeira venda, feita só a instituição do Sistema Financeiro Nacional autorizada pelo Banco Central do Brasil. Torna obrigatória a nota fiscal eletrônica nas operações com ouro e exige guia de transporte e custódia, emitida pelo vendedor a cada transação. O ouro transportado sem a guia, em desacordo com ela ou para fora da região produtora antes da primeira compra pode ser apreendido. Altera também a Lei nº 7.766.",
+ "dica": "Estabelece controle de origem, venda, transporte e rastreabilidade obrigatória de ouro no território nacional: a primeira venda do ouro de lavra garimpeira vai só a instituições autorizadas pelo Banco Central do Brasil, e o transporte exige guia específica.",
+ "ficha": "Na permissão de lavra garimpeira, o ouro é ativo financeiro ou instrumento cambial até a primeira venda, feita exclusivamente a instituições do Sistema Financeiro Nacional autorizadas pelo Banco Central do Brasil, com pagamento em moeda corrente nacional. Torna obrigatória a nota fiscal emitida eletronicamente nas operações com ouro. O transporte e a custódia exigem a Guia de Transporte e Custódia de Ouro, e o ouro sem a devida documentação fica sujeito a apreensão e perdimento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2368697",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173840",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2286678"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120819"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2286678",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120819",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-04-30",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

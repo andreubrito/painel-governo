@@ -1,0 +1,22 @@
+{
+ "chave": "MPV-1406-2026",
+ "rotulo": "MPV 1406/2026",
+ "dica": "Abre crédito extraordinário de R$ 15,4 bilhões em favor do Ministério de Minas e Energia, acrescentando esse valor ao orçamento como despesa urgente, para a subvenção econômica aos produtores e importadores de óleo diesel e suas correntes, na unidade da ANP.",
+ "ficha": "Abre crédito extraordinário de R$ 15.400.000.000,00 em favor do Ministério de Minas e Energia, ou seja, acrescenta esse valor ao orçamento como despesa urgente. O valor consta do programa de trabalho da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis, na ação de subvenção econômica aos produtores e importadores de óleo diesel e suas correntes, referida à Medida Provisória nº 1.391, de 21 de setembro de 2026. A medida entra em vigor na data da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2664149",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176917",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213988"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213988",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

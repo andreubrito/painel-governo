@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3643-2026",
+ "rotulo": "PL 3643/2026",
+ "dica": "Aumenta penas de crimes praticados com aeronave remotamente pilotada, veículo aéreo não tripulado ou sistema remoto equivalente: cria agravante no Código Penal, pena em dobro no art. 349-A e aumento de 2/3 nas penas da Lei nº 11.343.",
+ "ficha": "Na Lei nº 12.850, aumenta em 2/3 a pena se a organização criminosa empregar esses equipamentos para vigilância, comunicação, transporte, entrega, ocultação, lançamento, disparo, monitoramento de agentes públicos, facilitação de fuga ou embaraço à investigação ou à ação policial. No Código Penal, a agravante vale para quem comete o crime com emprego, operação, controle ou utilização desses equipamentos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2638938",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3161287"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3161287",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-07-10",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

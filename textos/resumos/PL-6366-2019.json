@@ -1,22 +1,22 @@
 {
  "chave": "PL-6366-2019",
  "rotulo": "PL 6366/2019",
- "dica": "Institui o Dia Nacional das Defensoras e Defensores de Direitos Humanos, a ser comemorado todo ano em 14 de março, em todo o território nacional.",
- "ficha": "Institui o Dia Nacional das Defensoras e Defensores de Direitos Humanos. A data será comemorada anualmente, no dia 14 de março, em todo o território nacional. A lei entra em vigor na data de sua publicação.",
+ "dica": "Institui o Dia Marielle Franco (Dia Nacional das Defensoras e Defensores de Direitos Humanos), comemorado todo ano em 14 de março, em todo o território nacional.",
+ "ficha": "No dia e na semana em que a data recair, entidades públicas e privadas poderão promover ações como o debate público sobre a atuação das defensoras e defensores de direitos humanos, o incentivo à participação de mulheres, pessoas negras, povos indígenas e outros grupos historicamente marginalizados nos espaços de decisão e a divulgação de mecanismos de proteção.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2233324",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168909",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1844466"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918979"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1844466",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918979",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-05-30",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

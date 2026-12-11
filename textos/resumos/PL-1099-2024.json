@@ -1,16 +1,18 @@
 {
  "chave": "PL-1099-2024",
  "rotulo": "PL 1099/2024",
- "dica": "Cria o Cadastro Nacional de Pessoas Condenadas por Violência contra a Mulher, um banco de dados gerido pela União com nomes de condenados por sentença penal transitada em julgado.",
- "ficha": "O banco de dados reúne nomes de condenados por crimes como feminicídio, estupro, importunação sexual, assédio sexual, perseguição e violência psicológica contra a mulher, com nome completo, documentos, filiação, fotografia, impressões digitais, endereço e relação com a vítima. Incorpora informações dos bancos dos órgãos de segurança pública federais e estaduais e é atualizado periodicamente para consulta dos interessados. Vale 60 dias após a publicação.",
+ "dica": "Cria o Cadastro Nacional de Pessoas Condenadas por Violência contra a Mulher (CNVM), banco de dados gerido pelo Poder Executivo da União com condenados por sentença penal transitada em julgado por feminicídio, estupro e outros crimes listados, resguardado o sigilo do nome da ofendida.",
+ "ficha": "Constam nome completo, número do registro geral da identidade, CPF, filiação, fotografia, impressões digitais, endereço residencial e o crime cometido. O cadastro incorpora as informações dos bancos de dados dos órgãos de segurança pública federais e estaduais. Os dados permanecem disponíveis até o término do cumprimento da pena ou por 3 anos, se a pena for inferior a esse período. A lei vale 60 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2424751",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/164280",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2404234"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c3e532fd-f181-46b0-ae18-158f8a891fae"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2404234",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c3e532fd-f181-46b0-ae18-158f8a891fae",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-04-28",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

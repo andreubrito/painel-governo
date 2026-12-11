@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1822-2025",
+ "rotulo": "PL 1822/2025",
+ "dica": "Fixa regras de segurança para aplicar por aeronaves remotamente pilotadas agrotóxicos, fertilizantes, corretivos, bioinsumos e sementes: distância mínima de 20 metros de povoações, moradias, mananciais e áreas sensíveis, proteção da equipe e registro de cada aplicação.",
+ "ficha": "A distância de 20 metros vale se a legislação específica ou a bula não exigirem mais; ficam dispensados produtos autorizados na agricultura orgânica sem restrição de impacto à saúde humana e ao meio ambiente. A aeronave abastecida não pode sobrevoar áreas povoadas, salvo controle de vetores. Exige placa de sinalização visível, equipamentos de proteção para a equipe e registro de dados de cada aplicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2499900",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2890751"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2890751",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-04-23",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

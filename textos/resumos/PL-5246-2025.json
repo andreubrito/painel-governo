@@ -1,15 +1,17 @@
 {
  "chave": "PL-5246-2025",
  "rotulo": "PL 5246/2025",
- "dica": "Muda a lei das organizações sociais para reservar, no mínimo, 10% das vagas de trabalho nos contratos de gestão das organizações sociais de saúde ao primeiro emprego de auxiliares de enfermagem, técnicos de enfermagem e enfermeiros.",
- "ficha": "Acrescenta um inciso ao art. 7º da Lei nº 9.637, de 15 de maio de 1998, que prevê a reserva de, no mínimo, 10% das vagas de trabalho nos contratos de gestão celebrados pelas organizações sociais de saúde (OSS). As vagas reservadas são para o primeiro emprego de auxiliares de enfermagem, técnicos de enfermagem e enfermeiros.",
+ "dica": "Obriga contratos, convênios e outros instrumentos do poder público com entidades públicas ou privadas para executar serviços de saúde a reservar, no mínimo, dez por cento das vagas de enfermagem ao primeiro emprego desses profissionais.",
+ "ficha": "Acrescenta ao art. 7º da Lei nº 9.637, de 15 de maio de 1998, regra pela qual contratos de gestão, contratos de prestação de serviços, convênios, termos de parceria, termos de colaboração e demais instrumentos do poder público com entidades públicas ou privadas para executar serviços de saúde devem reservar, no mínimo, dez por cento das vagas de profissionais de enfermagem ao primeiro emprego, na forma do regulamento. A lei entra em vigor cento e oitenta dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2572890",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023940"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212020"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023940",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212020",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

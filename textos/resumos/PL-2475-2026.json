@@ -1,15 +1,17 @@
 {
  "chave": "PL-2475-2026",
  "rotulo": "PL 2475/2026",
- "dica": "Institui a Política Nacional Janaína Barcelos de Acessibilidade Pedagógica para Estudantes com Deficiência Visual e manda os sistemas de ensino entregar materiais didáticos acessíveis ao mesmo tempo que os materiais dos demais estudantes.",
- "ficha": "São materiais acessíveis livros em braille, arquivos digitais compatíveis com tecnologias assistivas, materiais com fonte ampliada e recursos táteis. A União poderá dar apoio técnico e financeiro aos sistemas de ensino para produzir materiais, adotar tecnologias assistivas e capacitar profissionais. O Poder Executivo federal incentivará programas de formação continuada em Sistema Braille e tecnologias assistivas.",
+ "dica": "Institui a Política Nacional Janaína Barcelos de Acessibilidade Pedagógica para Estudantes com Deficiência Visual, em colaboração entre os entes federativos e coordenada pela União, para assegurar acesso, permanência, participação e aprendizagem em igualdade de oportunidades.",
+ "ficha": "A política, incluída no art. 28 da Lei nº 13.146, de 6 de julho de 2015, engloba, entre outros elementos, a disponibilização de materiais didáticos acessíveis em prazo compatível com o dos demais estudantes, a acessibilidade pedagógica em todos os níveis, etapas e modalidades da educação e um sistema nacional de monitoramento das políticas de acessibilidade pedagógica.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2625885",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132526"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197745"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132526",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197745",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

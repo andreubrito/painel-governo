@@ -1,16 +1,18 @@
 {
  "chave": "PL-699-2023",
  "rotulo": "PL 699/2023",
- "dica": "Institui o Profert, programa que suspende tributos na compra, importação e locação de máquinas, equipamentos e serviços por empresas com projeto aprovado para produzir fertilizantes e seus insumos.",
- "ficha": "São beneficiárias as pessoas jurídicas com projeto aprovado para implantar, ampliar ou modernizar infraestrutura de produção de fertilizantes e insumos. A suspensão de PIS/Pasep, Cofins, IPI e Imposto de Importação vira alíquota zero ou isenção depois que o bem é usado no projeto; quem não o usar paga os tributos, com juros e multa. Optantes do Simples Nacional não podem aderir, e a fruição exige regularidade fiscal. O Ministério de Minas e Energia e o da Agricultura e Pecuária aprovam os projetos.",
+ "dica": "Institui o Profert, programa de fomento à produção nacional de fertilizantes e suas matérias-primas, e fixa mistura obrigatória de fertilizantes nacionais, sintéticos e minerais aos comercializados no território nacional: 2% a partir de 1º de julho de 2027 e 10% até 1º de janeiro de 2037.",
+ "ficha": "O Confert, conselho do setor, fixa entre 10% e 30% o percentual a partir de 1º de janeiro de 2038 e pode alterar os percentuais por interesse público justificado ou por insuficiência da produção nacional. Descumprir a mistura passa a ser infração sujeita às penalidades do Decreto-Lei nº 227, de 28 de fevereiro de 1967. Optantes do Simples Nacional não podem aderir. A União fica autorizada, conforme a disponibilidade orçamentária e financeira, a destinar recursos a financiamentos pelo BNDES.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2422907",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155940",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398481"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e9a5397b-bbf8-41bc-81ee-42f3e0657fbb"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398481",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e9a5397b-bbf8-41bc-81ee-42f3e0657fbb",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-08-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

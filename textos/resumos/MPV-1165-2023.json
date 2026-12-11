@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1165-2023",
  "rotulo": "MPV 1165/2023",
- "dica": "Institui a Estratégia Nacional de Formação de Especialistas para a Saúde, no âmbito do Programa Mais Médicos, e altera as Leis nºs 12.871, 13.959 e 13.958 para criar novos incentivos e regras no Projeto Mais Médicos para o Brasil e no Revalida.",
- "ficha": "Institui a Estratégia Nacional de Formação de Especialistas para a Saúde, no âmbito do Programa Mais Médicos. Altera as Leis nºs 12.871, de 22 de outubro de 2013, 13.959, de 18 de dezembro de 2019, e 13.958, de 18 de dezembro de 2019, para criar novos incentivos e regras no Projeto Mais Médicos para o Brasil e no Exame Nacional de Revalidação de Diplomas Médicos Expedidos por Instituição de Educação Superior Estrangeira (Revalida). Transforma a Agência para o Desenvolvimento da Atenção Primária à Saúde (Adaps) em Agência Brasileira de Apoio à Gestão do SUS (AGSUS).",
+ "dica": "Institui a Estratégia Nacional de Formação de Especialistas para a Saúde no Programa Mais Médicos e muda a lei do programa: o médico intercambista fica dispensado de revalidar o diploma nos primeiros 4 anos, e quem atuar em área de difícil fixação recebe indenização.",
+ "ficha": "Institui a Estratégia Nacional de Formação de Especialistas para a Saúde no Programa Mais Médicos. O médico intercambista exerce a Medicina no âmbito do Projeto Mais Médicos para o Brasil com dispensa de revalidação do diploma só nos primeiros 4 anos; a prorrogação exige diploma revalidado. O médico que atuar de forma ininterrupta em área de difícil fixação recebe indenização de 20% do total das bolsas de 48 meses em área de vulnerabilidade, ou de 10% nas demais. Transforma a Adaps na Agência Brasileira de Apoio à Gestão do SUS.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2351990",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/156368",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479826"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/14c10a6a-c8d9-41e4-a0ef-d2c99e4456b5"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479826",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/14c10a6a-c8d9-41e4-a0ef-d2c99e4456b5",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-06-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

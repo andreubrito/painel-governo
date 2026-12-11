@@ -1,22 +1,22 @@
 {
  "chave": "PL-458-2021",
  "rotulo": "PL 458/2021",
- "dica": "Institui o Rearp: pessoa física pode atualizar o valor de bens móveis e imóveis de origem lícita, e pessoa física ou jurídica pode regularizar bens ou direitos de origem lícita não declarados ou declarados com omissão ou incorreção.",
- "ficha": "Na atualização, a diferença entre o valor atualizado e o custo de aquisição é acréscimo patrimonial, com Imposto sobre a Renda à alíquota de 3% sobre o ganho de capital, sem fatores de redução. Vale para bens adquiridos até 31 de dezembro de 2020 por pessoas físicas residentes no País. A regularização vale para bens e direitos de origem lícita mantidos no Brasil, por declaração única com pagamento do imposto e da multa.",
+ "dica": "Institui o Regime Especial de Atualização e Regularização Patrimonial (Rearp), que permite atualizar o valor de bens e regularizar bens ou direitos não declarados ou declarados com omissão ou incorreção, e trata da tributação de empréstimo de títulos e de operações de hedge.",
+ "ficha": "Pessoas físicas residentes podem atualizar o valor de imóveis e de bens móveis automotores sujeitos a registro, adquiridos com recursos de origem lícita até 31 de dezembro de 2024, pagando imposto sobre a renda à alíquota definitiva de 4% sobre a diferença em relação ao custo de aquisição. Pessoas jurídicas podem atualizar bens do ativo permanente para o valor de mercado, tributando a diferença pelo IRPJ à alíquota de 4,8% e pela CSLL à de 3,2%. Alienar o bem em 5 anos, se imóvel, ou em 2 anos, se móvel, desconsidera os efeitos do regime, salvo transmissão causa mortis ou partilha em dissolução de sociedade conjugal ou união estável.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2279186",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/146541",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1997864"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3fe96b12-91a5-4ebd-a0e9-2e1cd333744b"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1997864",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3fe96b12-91a5-4ebd-a0e9-2e1cd333744b",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-11-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

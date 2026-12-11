@@ -1,15 +1,17 @@
 {
  "chave": "PL-1221-2024",
  "rotulo": "PL 1221/2024",
- "dica": "Inclui a região da Chapada Diamantina, na Bahia, na Rota Nacional do Turismo Enológico e autoriza o Poder Público a firmar parcerias para apoiar a Rota Turística do Vinho.",
- "ficha": "Inclui a Região da Chapada Diamantina, no Estado da Bahia, na Rota Nacional do Turismo Enológico, voltada para ecoturismo, história, cultura, gastronomia, arqueologia, esporte e aventura. Autoriza o Poder Público a firmar parcerias com entidades do terceiro setor, a iniciativa privada e universidades para apoiar as atividades da Rota Turística do Vinho.",
+ "dica": "Cria a Rota Turística da Chapada Diamantina, na Bahia, para estimular o turismo em municípios baianos listados, com foco em ecoturismo, história, cultura, gastronomia, arqueologia, esporte e aventura.",
+ "ficha": "A rota abrange municípios da Bahia listados na lei, como Lençóis, Mucugê e Rio de Contas. Entre os objetivos estão promover o turismo local, implantar mecanismos de educação ambiental e patrimonial, incentivar o empreendedorismo e a capacitação de mão-de-obra e melhorar a infraestrutura de acesso aos pontos turísticos. Recebe apoio dos programas oficiais de regionalização do turismo, e o Poder Público fica autorizado a firmar parcerias com o terceiro setor, a iniciativa privada e universidades.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2425950",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2405743"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2426191"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2405743",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2426191",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2024-07-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

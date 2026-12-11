@@ -1,15 +1,17 @@
 {
  "chave": "PL-2929-2024",
  "rotulo": "PL 2929/2024",
- "dica": "Assegura a irmãos na mesma etapa escolar o direito de serem matriculados na mesma instituição de ensino, pública ou privada, respeitada a capacidade de atendimento e as normas educacionais vigentes.",
- "ficha": "Assegura a irmãos na mesma etapa escolar o direito de serem matriculados na mesma instituição de ensino. Os responsáveis informam no ato da matrícula a existência de irmãos, e a escola deve, dentro de suas possibilidades, assegurar a matrícula na mesma turma ou turno, conforme solicitado. Se não for possível, a escola informa os responsáveis, com as justificativas, e oferece alternativas, como matrícula em instituições próximas ou listas de espera prioritárias. As instituições que descumprirem ficam sujeitas a penalidades, conforme regulamentação específica.",
+ "dica": "Muda o Estatuto da Criança e do Adolescente para que a escola, dentro de suas possibilidades, assegure a matrícula de irmãos que estejam na mesma etapa escolar na mesma turma ou turno, conforme solicitado pelos responsáveis.",
+ "ficha": "Acrescenta o § 2º ao art. 53 do Estatuto da Criança e do Adolescente. Os responsáveis informam, na matrícula, a existência de irmãos na mesma etapa escolar. Se a matrícula conjunta não for possível, por capacidade de atendimento ou outras razões justificadas, a escola informa os responsáveis, apresenta as justificativas e oferece alternativas, como matrícula em instituições próximas ou listas de espera prioritárias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2449727",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2455821"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187558"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2455821",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187558",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

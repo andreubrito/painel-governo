@@ -1,22 +1,22 @@
 {
  "chave": "PLP-18-2021",
  "rotulo": "PLP 18/2021",
- "dica": "Permite que o serviço de resgate pré-hospitalar dos corpos de bombeiros militares dos estados e do Distrito Federal receba emendas individuais destinadas às Ações e Serviços Públicos de Saúde (ASPS).",
- "ficha": "Inclui o inciso XIII no art. 3º da Lei Complementar nº 141, de 13 de janeiro de 2012, com as ações de resgate pré-hospitalares realizadas pelos corpos de bombeiros militares. Muda o inciso VIII do art. 4º, sobre ações de assistência social, para excluir essa hipótese. Permite que o serviço de resgate pré-hospitalar dos corpos de bombeiros militares dos estados e do Distrito Federal receba emendas individuais destinadas às ASPS.",
+ "dica": "Permite que o serviço de atendimento pré-hospitalar dos corpos de bombeiros militares dos Estados e do Distrito Federal receba emendas parlamentares destinadas a ações e serviços públicos de saúde, para custeio e investimento.",
+ "ficha": "Inclui entre as ações e serviços de saúde, para fins da destinação das emendas parlamentares, o custeio e o investimento ligados aos atendimentos pré-hospitalares dos corpos de bombeiros militares dos Estados e do Distrito Federal, desde que cumpridos requisitos a serem definidos pelo Poder Executivo e que as despesas sejam aprovadas pelo Ministério da Saúde.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2270325",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171683",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1963997"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0b757b9b-9088-4059-ae78-cae22a01457d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1963997",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0b757b9b-9088-4059-ae78-cae22a01457d",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-07-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

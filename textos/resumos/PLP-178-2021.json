@@ -1,22 +1,22 @@
 {
  "chave": "PLP-178-2021",
  "rotulo": "PLP 178/2021",
- "dica": "Institui o Estatuto Nacional de Simplificação de Obrigações Tributárias Acessórias, com Nota Fiscal Brasil Eletrônica, Declaração Fiscal Digital e Registro Cadastral Unificado, e um comitê de 12 membros que define padrões nacionais.",
- "ficha": "Institui o Estatuto Nacional de Simplificação de Obrigações Tributárias Acessórias, com a Nota Fiscal Brasil Eletrônica (NFB-e), a Declaração Fiscal Digital (DFD) e o Registro Cadastral Unificado (RCU). Cria um comitê ligado ao Ministério da Economia, com 12 membros: 4 da Receita Federal, 4 dos Estados e do Distrito Federal e 4 dos Municípios. Ele define padrões nacionais e regulamenta por resolução as obrigações acessórias de todos os entes, ressalvadas as competências do Comitê Gestor do Simples Nacional. União, Estados, Distrito Federal e Municípios passam a ter acesso às bases de dados.",
+ "dica": "Institui o Estatuto Nacional de Simplificação de Obrigações Tributárias Acessórias, com a Nota Fiscal Brasil Eletrônica, a Declaração Fiscal Digital e o Registro Cadastral Unificado, para União, Estados, Distrito Federal e Municípios.",
+ "ficha": "Prevê declarações pré-preenchidas com dados dos documentos fiscais, unificação dos documentos de arrecadação e compartilhamento de dados fiscais e cadastrais entre as administrações tributárias da União, dos Estados, do Distrito Federal e dos Municípios. O CNPJ passa a ser a identidade cadastral única da pessoa jurídica após instituído o registro unificado. Um comitê nacional com 24 membros, de União, Estados, Distrito Federal, Municípios e sociedade civil, define padrões nacionais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2304353",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155500",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2095275"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2224194"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2095275",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2224194",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2022-12-14",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

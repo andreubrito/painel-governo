@@ -1,21 +1,21 @@
 {
  "chave": "PL-623-2026",
  "rotulo": "PL 623/2026",
- "dica": "Estabelece diretrizes de segurança alimentar e nutricional climática para os povos e comunidades tradicionais da Amazônia Legal, por meio de um novo artigo na Lei nº 11.346, de 15 de setembro de 2006.",
- "ficha": "Acrescenta o art. 4º-A à Lei nº 11.346, de 15 de setembro de 2006, pelo qual o SISAN observará diretrizes específicas para a resiliência climática dos sistemas alimentares de povos e comunidades tradicionais da Amazônia Legal. Entre elas estão fortalecer os sistemas produtivos tradicionais frente a eventos climáticos extremos, proteger e recuperar fontes hídricas, monitorar continuamente os impactos climáticos na disponibilidade e no preço dos alimentos e conceder auxílios financeiros para mitigar a insegurança alimentar decorrente desses eventos. A implementação deverá adotar metodologias participativas e considerar as especificidades culturais e territoriais da região.",
+ "dica": "Muda a Lei nº 11.346, de 15 de setembro de 2006, para fixar diretrizes que o SISAN deve observar na resiliência climática dos sistemas alimentares de povos e comunidades tradicionais da Amazônia Legal, como proteção de fontes de água e auxílios financeiros diante de eventos climáticos extremos.",
+ "ficha": "Inclui entre as diretrizes proteger fontes hídricas e sistemas de abastecimento de água, monitorar os impactos climáticos sobre alimentos e água, fixar indicadores de avaliação e dar apoio técnico e, conforme a disponibilidade orçamentária, financeiro a ações de água em aldeias e comunidades tradicionais. Prevê o uso, sempre que possível, de recursos de fundos climáticos, ambientais e de segurança alimentar existentes. Medidas que afetem diretamente povos indígenas e comunidades tradicionais observarão o direito à consulta livre, prévia e informada.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2603669",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3085767"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194089"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3085767",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194089",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-24",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

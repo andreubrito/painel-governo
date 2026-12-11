@@ -1,16 +1,18 @@
 {
  "chave": "PL-2199-2022",
  "rotulo": "PL 2199/2022",
- "dica": "Institui o uso de um novo símbolo internacional de acessibilidade e muda a Lei nº 7.405, de 1985: o símbolo deve ser colocado de forma visível nos locais e serviços acessíveis a pessoas com deficiência e não pode ser usado para outro fim.",
- "ficha": "O Contran regulará a substituição das atuais placas de sinalização e atualizará o material de ensino sobre sinalização de estacionamentos, em até três anos após a publicação. O Poder Executivo deverá promover campanhas sobre a existência e o significado do símbolo. A lei também passa a prever piso regular e antiderrapante, pisos podotáteis de guia e alerta e mapa ou maquete tátil.",
+ "dica": "Torna obrigatória a colocação visível do Símbolo Internacional de Acessibilidade em todos os locais e serviços que permitam o uso por pessoas com deficiência, e proíbe usá-lo para outra finalidade.",
+ "ficha": "Estabelece a utilização do Símbolo Internacional de Acessibilidade e altera a Lei nº 7.405. A colocação, de forma visível, passa a ser obrigatória em todos os locais de acesso, circulação e uso por pessoas com deficiência e nos serviços postos à sua disposição. O símbolo só pode identificar serviços comprovadamente adequados a elas. Cabe ao Poder Executivo regular a substituição das atuais placas e promover campanhas de divulgação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2139808",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/154345",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1564962"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3149602"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1564962",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3149602",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-06-18",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

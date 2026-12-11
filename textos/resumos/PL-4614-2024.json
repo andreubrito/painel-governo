@@ -1,22 +1,22 @@
 {
  "chave": "PL-4614-2024",
  "rotulo": "PL 4614/2024",
- "dica": "Exige documento com cadastro biométrico para conceder, manter e renovar benefícios da seguridade social, fixa em vinte e quatro meses o prazo máximo de atualização do CadÚnico e muda regras do benefício de prestação continuada.",
- "ficha": "Para programas e benefícios federais de transferência de renda que usam o CadÚnico, fixa prazo máximo de vinte e quatro meses de atualização cadastral; o descumprimento suspende o benefício, desde que comprovada a ciência da notificação, feita com antecedência mínima de noventa dias. Obriga concessionárias de serviços públicos a fornecer informações de suas bases de dados para verificar requisitos dos benefícios da seguridade social. No benefício de prestação continuada, torna obrigatório o registro do código da Classificação Internacional de Doenças (CID) e veda deduções não previstas em lei no cálculo da renda familiar.",
+ "dica": "Exige documento com cadastro biométrico para conceder, manter e renovar benefícios da seguridade social e fixa em 24 meses o prazo máximo de atualização do CadÚnico nos programas de transferência de renda que o utilizem. Altera regras do benefício de prestação continuada.",
+ "ficha": "Em localidades de difícil acesso ou por dificuldades de deslocamento do requerente, o documento biométrico não é exigido enquanto o poder público não fornecer condições. Nos programas de transferência de renda que usam o CadÚnico, as famílias são notificadas com antecedência mínima de 90 dias, prorrogáveis uma vez, e o descumprimento do prazo de atualização suspende o benefício, desde que comprovada a ciência da notificação. Concessionárias de serviços públicos devem fornecer informações de suas bases de dados para verificar requisitos dos benefícios. A concessão do benefício de prestação continuada a pessoa com deficiência exige avaliação que ateste deficiência de grau moderado ou grave.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2473375",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166895",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829575"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2368033b-9d43-4958-996d-6f3f32a0825d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829575",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2368033b-9d43-4958-996d-6f3f32a0825d",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2024-12-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

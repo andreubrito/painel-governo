@@ -1,21 +1,21 @@
 {
  "chave": "PL-6598-2025",
  "rotulo": "PL 6598/2025",
- "dica": "Manda a União dar tramitação prioritária à titulação de territórios quilombolas afetados por invasões, disputas violentas ou atividades ilegais, e exige um plano de proteção quando houver ameaça às comunidades.",
- "ficha": "Acrescenta ao Estatuto da Igualdade Racial a regra de que os órgãos de titulação de terras darão tramitação prioritária e rápida aos territórios quilombolas comprovadamente afetados por invasões, disputas territoriais violentas ou atividades ilegais, como desmatamento e garimpo. A comprovação vem de relatórios de órgãos de fiscalização ou de denúncias aceitas pelo Ministério Público. Havendo ameaça à integridade física das comunidades, o órgão federal de segurança pública deve elaborar, em caráter de urgência, um plano específico de proteção territorial. Atinge comunidades quilombolas.",
+ "dica": "Garante tramitação prioritária e célere aos processos de identificação, reconhecimento, delimitação, demarcação e titulação de territórios quilombolas quando houver elementos que indiquem risco atual ou iminente à integridade territorial, ambiental, cultural ou física da comunidade.",
+ "ficha": "Acrescenta o art. 34-A ao Estatuto da Igualdade Racial (Lei nº 12.288, de 20 de julho de 2010). A prioridade poderá ser reconhecida, entre outras hipóteses, diante de invasões, grilagem, ameaças, conflitos fundiários ou violência, e de atividades ilícitas como desmatamento, garimpo ou mineração ilegais, comprovados por relatórios, autos de fiscalização, decisões judiciais e outros documentos de órgãos competentes. Havendo ameaça à integridade física da comunidade, órgãos da União, em articulação com o SUSP, adotarão medidas para elaborar e implementar plano específico de proteção territorial.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2598640",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070876"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151915"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070876",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151915",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

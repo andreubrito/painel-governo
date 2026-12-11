@@ -1,22 +1,22 @@
 {
  "chave": "PL-3904-2023",
  "rotulo": "PL 3904/2023",
- "dica": "Institui a Política Nacional de Agroecologia e Produção Orgânica, com o objetivo de promover a transição agroecológica e a oferta e o consumo de alimentos de produção orgânica, de base agroecológica ou de extrativismo sustentável.",
- "ficha": "Institui a Política Nacional de Agroecologia e Produção Orgânica (PNAPO) para promover a transição agroecológica, a oferta, o beneficiamento, a comercialização e o consumo de alimentos isentos de contaminantes e resíduos químicos potencialmente danosos à saúde e o desenvolvimento de sistemas agrícolas sustentáveis e resilientes. Entre os princípios e diretrizes estão o desenvolvimento rural sustentável e mecanismos de estímulo econômico e fiscal à produção de base orgânica e agroecológica.",
+ "dica": "Institui a Política Nacional de Agroecologia e Produção Orgânica (PNAPO), para promover a produção agroecológica, a oferta e o consumo de alimentos saudáveis, a conservação ambiental e a formação de profissionais de assistência técnica e extensão rural.",
+ "ficha": "Entre os objetivos da PNAPO estão o fortalecimento de mercados locais e circuitos curtos de comercialização, o uso de medidas fiscais e financeiras para a produção agroecológica, o fortalecimento do uso de bioinsumos, o monitoramento de contaminantes em alimentos e na água para consumo humano e o uso, a troca e a comercialização de sementes crioulas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2379032",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175968",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2311850"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180662"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2311850",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180662",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-10-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

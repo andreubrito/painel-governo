@@ -1,15 +1,18 @@
 {
  "chave": "PL-2038-2026",
  "rotulo": "PL 2038/2026",
- "dica": "Fixa regras para cobranças por autorização, supervisão ou acompanhamento de eventos esportivos em vias públicas: valores divulgados antes, motivação, proporcionalidade aos custos e proibição de cobrança sem previsão em regulamento prévio.",
- "ficha": "Acrescenta os §§ 1º a 7º ao art. 153 da Lei Geral do Esporte. A cobrança deve ter publicidade prévia dos valores e critérios, motivação, proporcionalidade aos custos e isonomia entre organizadores; é vedada se não prevista em regulamento publicado antes, se por atividade não prestada ou se manifestamente desproporcional. As organizações esportivas devem manter em seus sites a tabela de valores e relatórios anuais das receitas. Quem descumprir não poderá receber recursos públicos federais até sanar a irregularidade.",
+ "dica": "Fixa regras para as cobranças feitas por organizações esportivas para autorizar e supervisionar eventos esportivos em vias públicas: valores e critérios divulgados antes, motivação expressa e razoabilidade. Proíbe cobrança sem previsão em regulamento publicado antes ou por atividade não prestada.",
+ "ficha": "As organizações esportivas devem manter em seus sites a tabela de valores, os critérios de fixação, relatórios anuais da arrecadação e o demonstrativo da destinação dos recursos. Indeferimento ou exigência adicional deve ser motivado, com possibilidade de recurso administrativo. Quem descumprir fica impedida de receber recursos públicos federais enquanto não sanar a irregularidade. Vale após 90 dias da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2619130",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3119482"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3119482",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210599"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3119482",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

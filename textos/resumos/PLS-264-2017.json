@@ -1,15 +1,17 @@
 {
  "chave": "PLS-264-2017",
  "rotulo": "PLS 264/2017",
- "dica": "Cria ajuda de custo do SUS para o paciente que precisa ir a outro município para tratamento de saúde, cobrindo transporte, alimentação e pernoite, e também de um acompanhante, se solicitado.",
- "ficha": "A ajuda cobre transporte aéreo, terrestre e fluvial e diárias de alimentação e pernoite. Exige indicação de médico do SUS, autorização do gestor municipal ou estadual e garantia de atendimento no município de referência, e só vale depois de esgotados os meios de tratamento no município de residência. Não é paga em deslocamento menor que 50 Km nem entre municípios de uma mesma região metropolitana. A União padroniza os valores, reajustados anualmente pela inflação.",
+ "dica": "Cria ajuda de custo do SUS para o paciente que precisar ir a outro município para tratamento de saúde, cobrindo transporte aéreo, terrestre e fluvial e diárias de alimentação e pernoite, na forma de regulamento. Só vale quando esgotados os meios de tratamento no município de residência.",
+ "ficha": "Cria, na Lei nº 8.080, de 19 de setembro de 1990, ajuda de custo para o paciente atendido na rede própria ou conveniada do SUS que precisar se deslocar a outro município para tratamento, com indicação de médico do SUS e autorização do gestor municipal ou estadual. Cobre também 1 acompanhante, se solicitado. Não é paga em deslocamento menor que 50 km nem entre dois municípios de uma mesma região metropolitana. É custeada por União, Estados, Distrito Federal e Municípios.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/130305",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b5edda3b-227b-465d-ad7a-db64f69d2b64"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/33185aae-d3e0-4edc-8d28-4394c261c42c"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b5edda3b-227b-465d-ad7a-db64f69d2b64",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/33185aae-d3e0-4edc-8d28-4394c261c42c",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2017-10-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

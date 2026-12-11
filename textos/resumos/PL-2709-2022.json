@@ -1,16 +1,18 @@
 {
  "chave": "PL-2709-2022",
  "rotulo": "PL 2709/2022",
- "dica": "Inclui entre as funções de magistério, para efeito de aposentadoria especial, a coordenação e o assessoramento pedagógico exercidos nas Secretarias de Educação dos entes federados.",
- "ficha": "Altera o § 2º do art. 67 da Lei nº 9.394, de 20 de dezembro de 1996. Para os efeitos do § 5º do art. 40 e do § 8º do art. 201 da Constituição Federal, são funções de magistério as exercidas por professores e especialistas em educação em estabelecimento de educação básica, incluídas, além da docência, a direção de unidade escolar e a coordenação e o assessoramento pedagógico nas Escolas e nas Secretarias de Educação dos Entes Federados. Supervisores que atuam nas Secretarias de Educação entram no rol de profissionais da educação com direito à aposentadoria especial.",
+ "dica": "Inclui entre as funções de magistério as de caráter predominantemente pedagógico exercidas por professores de carreira no órgão gestor da rede de ensino, e prevê que o afastamento para treinamento ou pós-graduação não interrompe o exercício da função.",
+ "ficha": "Inclui entre as funções de magistério, para os efeitos do § 5º do art. 40 e do § 8º do art. 201 da Constituição Federal, as de caráter predominantemente pedagógico exercidas por professores de carreira no órgão gestor da respectiva rede de ensino. O afastamento do professor para participar de programa de treinamento instituído regularmente ou de pós-graduação stricto sensu ligados à função exercida não caracteriza interrupção do exercício.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2336501",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172273",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2212487"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060075"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2212487",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060075",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

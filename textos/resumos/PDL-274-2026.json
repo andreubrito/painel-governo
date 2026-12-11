@@ -1,22 +1,22 @@
 {
  "chave": "PDL-274-2026",
  "rotulo": "PDL 274/2026",
- "dica": "Aprova o acordo entre os países do MERCOSUL e Estados associados para reconhecer mutuamente medidas de proteção às mulheres em situações de violência de gênero.",
- "ficha": "O acordo foi assinado em Assunção, Paraguai, em 20 de julho de 2022. Trata de cooperação jurídica entre os países para que medidas de proteção a mulheres vítimas de violência de gênero sejam reconhecidas entre eles. O texto também submete ao Congresso Nacional atos que possam levar à denúncia ou à revisão do acordo.",
+ "dica": "Aprova o Acordo sobre o Reconhecimento Mútuo de Medidas de Proteção às Mulheres em Situações de Violência de Gênero entre Estados Partes do Mercosul e Estados Associados, assinado em Assunção, em 20 de julho de 2022.",
+ "ficha": "Aprova o Acordo sobre o Reconhecimento Mútuo de Medidas de Proteção às Mulheres em Situações de Violência de Gênero, assinado em Assunção em 20 de julho de 2022. Ficam sujeitos à aprovação do Congresso os atos que possam resultar em denúncia ou revisão do Acordo e os ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional. A expressão “violência de gênero” será interpretada conforme a Constituição Federal e a legislação brasileira de proteção à mulher.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2620905",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176152",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122361"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187453"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122361",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187453",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-10-29",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3552-2026",
+ "rotulo": "PL 3552/2026",
+ "dica": "Institui a Política Nacional do Passe Livre Estudantil, para financiar o deslocamento gratuito ou subsidiado de estudantes no transporte público coletivo, cria a CIDE-Mobilidade Estudantil e o Fundo Nacional do Passe Livre Estudantil e altera a legislação de trânsito e ambiental.",
+ "ficha": "A política é executada em cooperação entre União, Estados, Distrito Federal, Municípios e consórcios públicos. São beneficiários prioritários os estudantes da rede pública, entre outros. A CIDE, de competência da União, é cobrada de pessoas jurídicas que explorem plataformas digitais de transporte individual remunerado privado de passageiros, estacionamentos privados de uso coletivo com capacidade igual ou superior a 100 vagas, em Municípios com população superior a 100.000 habitantes ou integrantes de regiões metropolitanas, aglomerações urbanas ou regiões integradas de desenvolvimento, e locação empresarial de veículos leves para transporte individual de passageiros.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2638108",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158986"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158986",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-07-08",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,22 +1,22 @@
 {
  "chave": "PL-2-2024",
  "rotulo": "PL 2/2024",
- "dica": "Autoriza o Poder Executivo federal a conceder, por decreto, quotas diferenciadas de depreciação acelerada para máquinas, equipamentos, aparelhos e instrumentos novos, adquiridos entre 1º de janeiro e 31 de dezembro de 2024, usados em determinadas atividades econômicas.",
- "ficha": "Para a empresa tributada pelo lucro real, admite depreciar, no cálculo do IRPJ e da CSLL, até 50% do valor do bem no ano em que ele é instalado ou posto em serviço e até 50% no ano seguinte. Ficam de fora, entre outros, edifícios, terrenos e bens importados que usem o Ex-tarifário. A renúncia fiscal tem um valor máximo para 2024, que o Poder Executivo pode ampliar por decreto, e as empresas precisam ser habilitadas antes pelo Ministério do Desenvolvimento, Indústria, Comércio e Serviços.",
+ "dica": "Autoriza o Poder Executivo federal a permitir, por decreto, quotas diferenciadas de depreciação acelerada para máquinas, equipamentos, aparelhos e instrumentos novos adquiridos até 31 de dezembro de 2025, em atividades econômicas definidas em ato do Poder Executivo federal.",
+ "ficha": "Para pessoa jurídica tributada pelo lucro real, admite depreciar até 50% do valor do bem no ano em que entra em serviço e até 50% no ano seguinte, no cálculo do IRPJ e da CSLL. A renúncia fiscal fica limitada a R$ 1.700.000.000,00 em 2024, valor que o Poder Executivo federal pode ampliar por decreto. As empresas precisam ser habilitadas antes pelo Ministério do Desenvolvimento, Indústria, Comércio e Serviços.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2416804",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/162823",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382927"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2397656"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382927",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2397656",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-03-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PL-3520-2019",
  "rotulo": "PL 3520/2019",
- "dica": "Institui o Conselho de Gestão Fiscal, com plenário de 14 membros, para estabelecer diretrizes de acompanhamento e avaliação da gestão fiscal, nos termos da Lei de Responsabilidade Fiscal.",
- "ficha": "O conselho harmoniza interpretações técnicas das regras de responsabilidade fiscal, edita normas de consolidação das contas públicas e de padronização dos relatórios fiscais e divulga estudos sobre a gestão fiscal. O plenário reúne representantes do Ministério da Fazenda, de órgãos da União, dos Estados e do Distrito Federal, dos Tribunais de Contas, dos Municípios e de outros órgãos. As funções não são remuneradas.",
+ "dica": "Define a composição e o funcionamento do Conselho de Gestão Fiscal, previsto na Lei de Responsabilidade Fiscal, com Plenário de 14 membros e sede na Capital Federal.",
+ "ficha": "Define a composição e o funcionamento do Conselho de Gestão Fiscal (CGF). O Plenário tem 14 membros, presidido por representante do Ministério da Fazenda, com voto de desempate, e o mandato é de 2 anos, com 1 recondução. Compete ao CGF, entre outras funções, harmonizar interpretações técnicas das normas de gestão fiscal, editar normas gerais de consolidação das contas públicas e padronizar relatórios fiscais. Os membros não são remunerados, e o Conselho deve ser instalado em até 90 dias da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/20145",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/137306",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/89e99913-1bcf-47fb-81b2-b86ba360913e"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1745777"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/89e99913-1bcf-47fb-81b2-b86ba360913e",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1745777",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2019-05-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

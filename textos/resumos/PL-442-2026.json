@@ -1,21 +1,21 @@
 {
  "chave": "PL-442-2026",
  "rotulo": "PL 442/2026",
- "dica": "Fixa prazo máximo de 24 horas para o juiz analisar o pedido de medida protetiva de urgência quando houver indício de risco elevado à vida ou à integridade física da mulher.",
- "ficha": "Muda a Lei Maria da Penha. O risco elevado deve estar registrado em protocolo de avaliação de risco ou no expediente policial. O texto cita como exemplos ameaça de morte, violência física anterior ou descumprimento de medidas protetivas, tentativa de estrangulamento, sufocação ou uso de arma, e perseguição reiterada. A classificação pode ser feita pela autoridade policial, equipe técnica, Ministério Público ou outro órgão competente.",
+ "dica": "Fixa em 24 horas, contadas do recebimento do expediente, o prazo para a análise judicial de medidas protetivas de urgência quando constar registro de tentativa de feminicídio. Na avaliação do risco, deve-se considerar, sempre que possível, o Formulário Nacional de Avaliação de Risco.",
+ "ficha": "Na Lei Maria da Penha, fixa em 24 horas, contadas do recebimento do expediente, o prazo para a análise judicial das medidas protetivas de urgência quando do expediente constar registro de tentativa de feminicídio. Na avaliação do risco para conceder, rever e manter essas medidas, deve ser considerado, sempre que possível, o Formulário Nacional de Avaliação de Risco, instituído pela Lei nº 14.149, de 5 de maio de 2021, e os demais instrumentos técnicos aplicáveis.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2602176",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081117"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197021"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081117",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197021",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

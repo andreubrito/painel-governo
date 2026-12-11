@@ -1,20 +1,21 @@
 {
  "chave": "PL-7082-2017",
  "rotulo": "PL 7082/2017",
- "dica": "Dispõe sobre a pesquisa com seres humanos no Brasil, com diretrizes e a criação do Sistema Nacional de Ética em Pesquisa com Seres Humanos.",
- "ficha": "Dispõe sobre a pesquisa com seres humanos no Brasil. Trata de diretrizes para essa pesquisa e da criação do Sistema Nacional de Ética em Pesquisa com Seres Humanos.",
+ "dica": "Estabelece princípios, diretrizes e regras para pesquisas com seres humanos conduzidas por instituições públicas ou privadas no Brasil, e define termos como consentimento livre e esclarecido, assentimento, biobanco e Comitê de Ética em Pesquisa.",
+ "ficha": "Define o assentimento como a anuência da criança, do adolescente ou do indivíduo legalmente incapaz em participar voluntariamente da pesquisa, sem prejuízo do consentimento dos responsáveis legais. Define o Comitê de Ética em Pesquisa como colegiado independente que analisa, revisa e aprova eticamente os protocolos de pesquisa e os métodos de obtenção do consentimento dos participantes.",
  "fontes": [
-  "https://www.camara.leg.br/propostas-legislativas/2125189"
+  "https://www.camara.leg.br/propostas-legislativas/2125189",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2373067"
  ],
- "texto_lido": null,
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2373067",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-12-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

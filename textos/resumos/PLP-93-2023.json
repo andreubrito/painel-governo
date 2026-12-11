@@ -1,22 +1,22 @@
 {
  "chave": "PLP-93-2023",
  "rotulo": "PLP 93/2023",
- "dica": "Institui o regime fiscal sustentável, o novo arcabouço fiscal: a partir de 2024, fixa limites individualizados para as despesas primárias do Poder Executivo federal, de órgãos do Judiciário e do Legislativo, do Ministério Público da União e da Defensoria Pública da União.",
- "ficha": "Institui o regime fiscal sustentável, conhecido como novo arcabouço fiscal. A partir de 2024, fixa limites individualizados para as despesas primárias do Poder Executivo federal, de órgãos do Judiciário e do Legislativo, do Ministério Público da União e da Defensoria Pública da União. A lei de diretrizes orçamentárias define metas anuais de resultado primário do Governo Central para o exercício e para os 3 seguintes. Altera a Lei de Responsabilidade Fiscal.",
+ "dica": "Institui regime fiscal sustentável para a União: a lei de diretrizes orçamentárias fixa metas anuais de resultado primário do Governo Central e, a partir de 2024, cada Poder e órgão listado passa a ter limite próprio para despesas primárias. Altera a Lei de Responsabilidade Fiscal.",
+ "ficha": "Institui regime fiscal sustentável, aplicado às receitas e despesas primárias dos orçamentos fiscal e da seguridade social da União. A lei de diretrizes orçamentárias fixa as metas anuais de resultado primário do Governo Central para o exercício e para os 3 seguintes. A partir de 2024, o Poder Executivo, o Judiciário, o Legislativo, o Ministério Público da União e a Defensoria Pública da União têm limites individuais para despesas primárias; os créditos extraordinários ficam fora deles.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2357053",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157826",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6e18e715-76ec-48e1-9fe0-690611e52716"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2316501"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6e18e715-76ec-48e1-9fe0-690611e52716",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2316501",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-08-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

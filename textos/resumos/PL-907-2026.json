@@ -1,0 +1,21 @@
+{
+ "chave": "PL-907-2026",
+ "rotulo": "PL 907/2026",
+ "dica": "Torna o envio regular e confiável de dados ao Sinesp critério para receber mais recursos do Fundo Nacional de Segurança Pública e obriga os órgãos de segurança pública de Estados, Distrito Federal e Municípios a enviar dados todo mês, até o décimo dia útil do mês seguinte.",
+ "ficha": "Dá prioridade na distribuição do Fundo aos entes que enviam dados de forma regular e tempestiva. Diante de irregularidade, preveem-se primeiro orientação, apoio técnico e plano de adequação; restrição de repasses só de forma excepcional, fundamentada, com contraditório e ampla defesa. Os dados do Sinesp são classificados em públicos, restritos e sigilosos. Os entes têm 12 meses para adequar seus sistemas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2606333",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091470"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091470",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-03-03",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

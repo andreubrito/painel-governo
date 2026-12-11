@@ -1,21 +1,21 @@
 {
  "chave": "PL-7452-2010",
  "rotulo": "PL 7452/2010",
- "dica": "Proíbe cobrar taxa de adesão, mensalidade ou similar pelo pagamento automático de pedágio por dispositivo eletrônico, quando o serviço for instituído, e exige que o dispositivo seja transferível entre veículos sem custo adicional ao usuário.",
- "ficha": "Acrescenta parágrafos ao artigo 11 da Lei nº 8.987, de 13 de fevereiro de 1995, que trata do regime de concessão e permissão de serviços públicos. Quando for instituído o pagamento automático de tarifas de pedágio por dispositivos eletrônicos, fica vedada a cobrança de taxas de adesão, mensalidades ou similares. Os dispositivos devem ser transferíveis entre veículos sem custos adicionais para o usuário. A lei entra em vigor na data de sua publicação.",
+ "dica": "Veda a cobrança de taxas de adesão, mensalidades ou similares pelo serviço de pagamento automático de tarifas de pedágios por dispositivos eletrônicos, quando o serviço for instituído, e exige que os dispositivos sejam transferíveis entre veículos sem custos adicionais ao usuário.",
+ "ficha": "Acrescenta ao art. 11 da Lei nº 8.987, de 13 de fevereiro de 1995, regras para o caso de ser instituído o pagamento automático de tarifas de pedágios por dispositivos eletrônicos: a cobrança de taxas de adesão, mensalidades ou similares fica vedada, e os dispositivos devem poder ser transferidos entre veículos sem custos adicionais para o usuário.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/480184",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=777508"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=777508",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2010-06-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

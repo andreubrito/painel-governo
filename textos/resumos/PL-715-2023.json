@@ -1,16 +1,18 @@
 {
  "chave": "PL-715-2023",
  "rotulo": "PL 715/2023",
- "dica": "Permite ao trabalhador rural com contrato de safra continuar recebendo os benefícios sociais de que já goza, desde que o contrato não supere 3 meses.",
- "ficha": "Muda a lei do trabalho rural para definir contrato de safra como o que tem duração dependente de variações estacionais da atividade agrária e para determinar que o trabalhador rural nesse contrato mantém o direito aos benefícios sociais em gozo, se o contrato não superar 3 meses. A lei entra em vigor na data de sua publicação.",
+ "dica": "Exclui a remuneração do contrato de safra do cálculo da renda familiar per capita para o trabalhador manter os benefícios sociais que já recebe, e manda registrar os contratos de safra em campo específico do eSocial, acessível à gestão do Programa Bolsa Família.",
+ "ficha": "A regra não abrange outros contratos de trabalho temporário, como os firmados com base na Lei nº 6.019, de 3 de janeiro de 1974. Enquanto não houver regulamentação do campo específico, o empregador fica dispensado de prestar no eSocial as informações do contrato de safra, unicamente quanto à manutenção dos benefícios sociais. Altera as Leis nº 5.889 e nº 14.601.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2349508",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/164303",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238211"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3133073"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238211",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3133073",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-05-20",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

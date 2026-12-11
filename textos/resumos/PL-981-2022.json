@@ -1,15 +1,17 @@
 {
  "chave": "PL-981-2022",
  "rotulo": "PL 981/2022",
- "dica": "Obriga sítios e aplicações de internet de empresas com sede ou representação comercial no País e de órgãos de governo a serem acessíveis a pessoas com deficiência, com advertência, multa e bloqueio para quem descumprir.",
- "ficha": "Muda o Estatuto da Pessoa com Deficiência. Os sítios e aplicações, inclusive para dispositivos móveis, devem seguir as melhores práticas e diretrizes de acessibilidade adotadas internacionalmente e exibir símbolo de acessibilidade em destaque. O poder público manterá canal simplificado e acessível para denúncias. O descumprimento sujeita a advertência com prazo para adequação, multa e bloqueio do acesso, considerados a capacidade econômica do infrator, o grau de inadequação e a quantidade de acessos ou usuários.",
+ "dica": "Altera o Estatuto da Pessoa com Deficiência para que a obrigação de acessibilidade valha para sítios e aplicações de internet, inclusive de dispositivos móveis, de empresas com sede ou representação comercial no País ou de órgãos de governo, e prevê sanções, como multa de até 10% do faturamento.",
+ "ficha": "Altera a Lei nº 13.146, de 6 de julho de 2015. Os sítios e aplicações de internet devem ter acessibilidade para pessoas com deficiência e símbolo de acessibilidade em destaque, e o poder público disponibilizará canal simplificado para denúncias; a regra observará o porte do provedor, sua quantidade de usuários e seu grau de interferência sobre os conteúdos. O descumprimento sujeita a advertência, multa de até 10% do faturamento do grupo econômico no Brasil no último exercício, suspensão temporária ou proibição de funcionamento no Brasil. Vale 180 dias após a publicação.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/152780",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/40ff74d7-bbc1-44cd-954f-c067fb61de3e"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fb194a6d-1db9-46e2-ac0d-2dc1d469b41a"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/40ff74d7-bbc1-44cd-954f-c067fb61de3e",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fb194a6d-1db9-46e2-ac0d-2dc1d469b41a",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

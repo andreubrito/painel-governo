@@ -1,0 +1,22 @@
+{
+ "chave": "PL-5877-2025",
+ "rotulo": "PL 5877/2025",
+ "dica": "Inclui as guardas ou polícias municipais entre as instituições que podem compor a Força Nacional de Segurança Pública: permite à União firmar convênios com Municípios e estende às guardas municipais a indenização de R$ 100.000,00 por invalidez incapacitante ou morte.",
+ "ficha": "Servidores civis e militares dos Municípios que participarem das atividades de convênio passam a ter direito a diária. A cessão das Guardas Municipais fica condicionada a requisitos do Município, como política, conselho, fundo, observatório e plano municipais de segurança pública e guarda estruturada em carreira. No art. 5º, inclui guardas ou polícias dos Municípios entre os que passaram para a inatividade há menos de cinco anos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2585360",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047868",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3146749"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047868",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-06-17",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

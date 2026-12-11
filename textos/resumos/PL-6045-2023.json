@@ -1,16 +1,18 @@
 {
  "chave": "PL-6045-2023",
  "rotulo": "PL 6045/2023",
- "dica": "Institui campanha anual de conscientização sobre crianças com alergias alimentares, em todo o território nacional, durante todo o mês de maio, com palestras, seminários, debates e outras ações.",
- "ficha": "Institui a campanha anual, em todo o território nacional, durante o mês de maio, para sensibilizar a sociedade sobre os riscos, inclusive fatais, do fornecimento irresponsável de alimentos a crianças com alergias alimentares. Prevê palestras, seminários, projeto educativo para colaboradores escolares e pulseira de fita verde para identificar as crianças, na forma do regulamento. O órgão gestor federal do SUS promove campanhas com entidades da sociedade civil.",
+ "dica": "Institui a Campanha de Conscientização sobre Alergias Alimentares, realizada todo ano em maio em todo o território nacional, com ações sobre os riscos, inclusive fatais, do fornecimento irresponsável de alimentos a pessoas com alergias alimentares.",
+ "ficha": "As ações incluem palestras, seminários e debates, projeto educativo para colaboradores escolares e pulseira de fita verde para identificar crianças com alergias alimentares, na forma do regulamento. A campanha entra no calendário oficial de eventos nacional, com laço verde como símbolo. O órgão gestor federal do Sistema Único de Saúde (SUS), com entidades da sociedade civil, poderá promover campanhas sobre crianças com alergias alimentares.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2413618",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171011",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2376568"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998112"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2376568",
- "fonte_lida_em": "2026-12-09",
- "escrito_em": "2026-12-09",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998112",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-10-14",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

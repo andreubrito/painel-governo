@@ -1,22 +1,22 @@
 {
  "chave": "PL-5582-2025",
  "rotulo": "PL 5582/2025",
- "dica": "Altera a lei das organizações criminosas e outras leis penais: fixa reclusão de 8 a 15 anos para facção criminosa que vise controlar territórios ou atividades econômicas por violência, coação, ameaça ou outro meio intimidatório.",
- "ficha": "Altera a Lei nº 12.850, de 2 de agosto de 2013, o Código Penal, o Código de Processo Penal e outras leis. Fixa reclusão de 5 a 10 anos e multa para o crime do art. 2º e eleva a pena de 2/3 ao dobro em casos como participação de criança ou adolescente e emprego de arma de fogo de uso restrito ou proibido. Havendo indícios suficientes de que agente público integra facção criminosa, o juiz deverá determinar seu afastamento cautelar do cargo, sem prejuízo da remuneração, quando necessário à investigação. Se uma pessoa jurídica for usada por facção para praticar crimes, o juiz poderá determinar intervenção judicial em sua administração, com gestor externo.",
+ "dica": "Institui o Marco Legal do Combate ao Crime Organizado no Brasil e define como crime de domínio social estruturado condutas de integrantes de organização criminosa ultraviolenta, grupo paramilitar ou milícia privada, com reclusão de 20 a 40 anos.",
+ "ficha": "Entre as condutas estão usar violência ou grave ameaça para impor controle sobre territórios, colocar barricadas ou bloqueios para dificultar a ação das forças de segurança, atacar instituições prisionais e apoderar-se do funcionamento de portos, aeroportos ou hospitais. A pena aumenta de dois terços ao dobro em casos como o do agente que comanda a organização ou financia as condutas. Altera também o Código Penal, o Código de Processo Penal e outras leis.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2579832",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171725",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036273"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091571"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036273",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091571",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-03-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

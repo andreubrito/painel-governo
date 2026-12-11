@@ -1,21 +1,21 @@
 {
  "chave": "PL-6168-2025",
  "rotulo": "PL 6168/2025",
- "dica": "Cria um programa para pagar, total ou parcialmente, o georreferenciamento de pequenos imóveis rurais, o levantamento de medidas exigido para certificar o imóvel.",
- "ficha": "Cria o Programa Nacional de Apoio ao Georreferenciamento de Pequenos Imóveis Rurais, que subsidia o custo dos levantamentos topográficos necessários à certificação do imóvel. Podem receber o apoio proprietários, posseiros ou detentores de imóveis com menos de 25 hectares. O pagamento pode ser feito direto ao profissional ou à empresa credenciada escolhida pelo beneficiário, ou por convênios com órgãos públicos estaduais e municipais, cooperativas e associações. O objetivo é reduzir custos de agricultores familiares e pequenos proprietários e facilitar a regularização das terras e o acesso ao crédito rural.",
+ "dica": "Institui política de apoio ao georreferenciamento de imóveis rurais com área total inferior a 25 hectares e autoriza o Poder Executivo a conceder subvenção econômica, parcial ou total, para custear os levantamentos necessários à certificação desses imóveis.",
+ "ficha": "Autoriza o Poder Executivo a conceder subvenção econômica, parcial ou total, para custear os levantamentos topográficos e georreferenciados necessários à certificação de imóveis rurais de pequeno porte. O regulamento define as modalidades de apoio, os critérios de seleção e priorização dos beneficiários, os valores máximos da subvenção e o credenciamento de profissionais e empresas. As despesas correm à conta das dotações orçamentárias do órgão competente, observados os limites das leis orçamentárias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2592263",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3059211"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142377"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3059211",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142377",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

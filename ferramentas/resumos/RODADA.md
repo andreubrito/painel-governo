@@ -57,7 +57,13 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 > inteiro teor for a versão original, resuma pela nova ementa, sem descrever o texto superado. Se o inteiro teor
 > estiver ilegível ou for de outro ato, diga só o que a ementa, as palavras-chave e o apelido oficial dizem, sem
 > anunciar isso; se nem isso bastar, use sem_base. Se a fonte só cobre parte do texto, resuma essa parte sem
-> anunciar o corte.
+> anunciar o corte. A linha TEXTO LIDO diz qual versão está na fonte (texto inicial, aprovado pela Câmara, enviado
+> à sanção, substitutivo aprovado em comissão...): resuma essa versão como ela está, sem dizer qual é. Com EMENDAS
+> (APROVADAS EM COMISSÃO, DO SENADO ou DA CÂMARA) na fonte, resuma o texto com as emendas aplicadas. Se a ementa e
+> o texto lido divergirem, vale o texto lido. Prazos, valores e regras com condição, exceção ou possibilidade de
+> prorrogação levam a condição junto (ex.: "saibam ou devam saber", "podendo ser prorrogado", "ampliável por
+> decreto"). Não afirme efeito que só as palavras-chave sugerem e o texto não mostra. Se precisar de um script auxiliar, ponha o nome do lote no nome do arquivo (outros lotes rodam ao
+> mesmo tempo).
 
 ## Segunda leitura
 
@@ -72,15 +78,18 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 >    corresponde a ela), o resumo só pode afirmar o que a ementa, as palavras-chave e o apelido oficial dizem.
 >    Quando a página do Diário Oficial traz outros atos misturados, só vale o texto da própria medida.
 > 3. Compare cada frase da dica e da ficha com a fonte. Reprove quando houver: afirmação sem apoio na fonte
->    (inclusive nome de lugar, órgão, lei ou evento que a fonte não traz); efeito distorcido (cria × altera,
+>    (inclusive nome de lugar, órgão, lei ou evento que a fonte não traz, e efeito que só as palavras-chave sugerem
+>    e o texto não mostra); efeito distorcido (cria × altera,
 >    autoriza × obriga, todos × alguns, proíbe × restringe, sujeito trocado); fato, finalidade, valor, origem do
 >    pedido ou público tirado da justificação ou da exposição de motivos apresentado como efeito da lei; valor
 >    arredondado; quantidade contada pelo redator que a fonte não diz; generalização (regra que vale só em certos
 >    casos ou para certos sujeitos apresentada sem a condição); juízo de valor, previsão ou posição política;
 >    comentário sobre a própria fonte ou o próprio texto ("o texto não estava legível", "segundo a ementa", "as
 >    palavras-chave indicam", "o trecho disponível", "o texto se limita a"); texto corrompido ou frase que ficou sem
->    sentido depois de uma palavra ser tirada. Reprove também se a dica não disser o que a proposição faz. Na dúvida,
->    reprove. Não reprove por estilo ou por omitir detalhe secundário.
+>    sentido depois de uma palavra ser tirada. Reprove também se a dica não disser o que a proposição faz, ou se o
+>    resumo descrever outra versão que não a da linha TEXTO LIDO (por exemplo, seguir a ementa quando o texto lido
+>    diz outra coisa, ou ignorar as EMENDAS (de comissão, do Senado ou da Câmara) que a fonte traz). Na dúvida, reprove. Não reprove
+>    por estilo ou por omitir detalhe secundário.
 > 4. Grave `dados/resumos/segunda_leitura/LOTE.json`: uma lista com um objeto por chave, {"chave": ..., "veredito":
 >    "aprovado" ou "reprovado", "motivo": "..."} — o motivo é obrigatório quando reprovado (cite a frase e diga o que
 >    a fonte diz) e pode ficar vazio quando aprovado. Para resumos com dica null, use veredito "aprovado" e motivo
@@ -93,7 +102,8 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 > público de dados. Trabalhe só na raiz do repositório. Não use git, não acesse a internet, não edite nenhum arquivo
 > além do indicado.
 >
-> 1. Leia `ferramentas/resumos/INSTRUCOES.md` inteiro. As regras valem sem exceção.
+> 1. Leia `ferramentas/resumos/INSTRUCOES.md` inteiro. As regras valem sem exceção. Resuma a versão da linha TEXTO
+>    LIDO da fonte, com as EMENDAS (de comissão, do Senado ou da Câmara) aplicadas quando a fonte as trouxer.
 > 2. Abra `dados/resumos/refazer/LOTE.json`: lista de {chave, dica_anterior, ficha_anterior, motivo}. O motivo diz
 >    por que o texto anterior foi reprovado.
 > 3. Para cada chave, leia a fonte `dados/resumos/fontes/<chave>.txt` — é a única fonte permitida. Escreva dica e
@@ -103,7 +113,7 @@ Os rascunhos, as fontes e os relatórios ficam em `dados/resumos/`, fora do git.
 >    aí. Não comente a fonte nem o próprio texto. Quando houver "NOVA EMENTA" e o inteiro teor não corresponder a
 >    ela, diga só o que a nova ementa, as palavras-chave e o apelido oficial dizem; idem se o inteiro teor estiver
 >    ilegível ou for de outro ato; se nem isso bastar, use sem_base. Nada tirado só da justificação ou da exposição
->    de motivos entra. Não arredonde valores; não generalize; respeite cria × altera, autoriza × obriga, todos ×
+>    de motivos entra, nem efeito que só as palavras-chave sugerem e o texto não mostra. Não arredonde valores; não generalize; respeite cria × altera, autoriza × obriga, todos ×
 >    alguns; não diga que algo "passa a" valer se a fonte não mostra que é novidade.
 > 4. Grave `dados/resumos/rascunhos/LOTE.json`: lista de {"chave", "dica", "ficha"} na mesma ordem; quando não houver
 >    base, "dica": null, "ficha": null e "sem_base" com o motivo.

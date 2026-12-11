@@ -1,15 +1,18 @@
 {
  "chave": "PL-2668-2023",
  "rotulo": "PL 2668/2023",
- "dica": "Autoriza o Poder Executivo Federal a criar o Programa Cartão Habitar Melhor, que concede subvenção econômica para comprar materiais de construção para reforma, ampliação ou conclusão de moradias de famílias com renda mensal de até três salários mínimos.",
- "ficha": "A subvenção é paga por cartão, só para materiais de construção, e deve ser aplicada no imóvel indicado na inscrição; inclui assistência técnica. Pode ser concedida mais de uma vez por grupo familiar e por imóvel, até o valor máximo fixado pelo Poder Executivo federal. O Ministério das Cidades gere o programa e a Caixa Econômica Federal é o agente operador. Para participar, é preciso ser maior de dezoito anos ou emancipado, ter imóvel residencial e se enquadrar em uma hipótese, como ser mulher responsável pela família, pessoa com deficiência ou pessoa idosa.",
+ "dica": "Autoriza o Poder Executivo federal a criar o Programa Cartão Habitar Melhor, que concede subvenção econômica para comprar materiais de construção destinados a reforma, ampliação ou conclusão de moradias dos grupos familiares contemplados, com assistência técnica.",
+ "ficha": "O Ministério das Cidades gere o programa e a Caixa Econômica Federal é o Agente Operador. A subvenção poderá ser concedida mais de uma vez por grupo familiar e por imóvel, até o valor máximo estipulado pelo Poder Executivo federal, e não se acumula com outros subsídios de programas habitacionais da União, salvo exceções. Para participar, o candidato deve ser maior de dezoito anos ou emancipado, proprietário, possuidor ou detentor de imóvel residencial em área regularizada ou passível de regularização, excluído o ocupante de imóvel cedido ou alugado, e membro ou responsável por grupo familiar com renda mensal de até três salários mínimos que se enquadre em uma das hipóteses previstas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2363317",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2274873"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2274873",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998694"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2274873",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2025-10-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

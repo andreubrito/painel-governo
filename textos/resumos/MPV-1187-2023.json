@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1187-2023",
  "rotulo": "MPV 1187/2023",
- "dica": "Cria o Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte, por desmembramento do Ministério do Desenvolvimento, Indústria, Comércio e Serviços, e o inclui entre os ministérios da Lei nº 14.600.",
- "ficha": "O novo ministério cuida de políticas e ações de apoio ao empreendedorismo, à microempresa e à empresa de pequeno porte, ao artesanato e ao microempreendedor, e do registro público de empresas mercantis e atividades afins. Cria, por transformação, o cargo de Ministro de Estado e um Cargo Comissionado Executivo de nível 18. A Secretaria de Gestão Corporativa passa a se chamar Secretaria de Serviços Compartilhados e é transferida para o Ministério da Gestão e da Inovação em Serviços Públicos.",
+ "dica": "Cria o Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte, por desmembramento do Ministério do Desenvolvimento, Indústria, Comércio e Serviços, com competência sobre políticas de apoio a micro e pequenas empresas e ao artesanato.",
+ "ficha": "Cria o Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte, com competência sobre empreendedorismo, microcrédito, formalização de empresas, artesanato e registro público de empresas mercantis. Cria por transformação o cargo de Ministro de Estado e um cargo comissionado de nível 18. A requisição de servidores, militares e empregados vale até 30 de junho de 2024. Em até 120 dias, colegiados com representação do governo federal sobre o tema passam a incluir representantes do novo Ministério.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2387579",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/159947",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479848"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2377921"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479848",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2377921",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-12-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

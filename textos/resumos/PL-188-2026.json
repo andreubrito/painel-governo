@@ -1,15 +1,17 @@
 {
  "chave": "PL-188-2026",
  "rotulo": "PL 188/2026",
- "dica": "Institui diretrizes nacionais para prevenir a sexualização precoce de crianças e adolescentes em ambientes educacionais, culturais, publicitários e institucionais, com ações preventivas e educativas.",
- "ficha": "As diretrizes incluem ambientes adequados à faixa etária, estímulo a parâmetros etários em conteúdos para o público infantojuvenil, participação da família e campanhas educativas. Os entes federativos poderão adotar medidas administrativas e educativas, e a União poderá fomentar a capacitação de profissionais. A lei não implica censura de conteúdos, não cria tipo penal e não interfere diretamente em currículos escolares.",
+ "dica": "Acrescenta ao art. 17 do Estatuto da Criança e do Adolescente que o direito ao respeito da criança e do adolescente abrange a proteção contra a sexualização precoce.",
+ "ficha": "O novo parágrafo único do art. 17 define sexualização precoce como a exposição, indução ou submissão a conteúdos, práticas, linguagens, estímulos ou representações de natureza sexual incompatíveis com a condição peculiar de pessoa em desenvolvimento. A lei entra em vigor na data da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600462",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077853"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193610"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077853",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193610",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

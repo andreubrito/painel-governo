@@ -1,15 +1,17 @@
 {
  "chave": "PL-2876-2024",
  "rotulo": "PL 2876/2024",
- "dica": "Dobra a pena do crime previsto no art. 32 da Lei nº 9.605 quando a morte do animal é causada por envenenamento.",
- "ficha": "Acrescenta o § 3º ao art. 32 da Lei nº 9.605, de fevereiro de 1998. Pelo novo parágrafo, a pena é dobrada se a morte do animal é causada por envenenamento. A lei entra em vigor na data de sua publicação oficial.",
+ "dica": "Aumenta a pena do crime de maus-tratos a animais quando a morte é provocada por envenenamento: a pena é aumentada de metade. Se ocorre a morte do animal, o aumento é de um sexto a um terço.",
+ "ficha": "Muda o § 2º do art. 32 da Lei nº 9.605, de 12 de fevereiro de 1998. A pena do crime de maus-tratos a animais é aumentada de um sexto a um terço, se ocorre a morte do animal, e de metade, se a morte é provocada por envenenamento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2449114",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2454681"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172530"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2454681",
- "fonte_lida_em": "2026-12-06",
- "escrito_em": "2026-12-06",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172530",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

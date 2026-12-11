@@ -1,22 +1,22 @@
 {
  "chave": "PL-1637-2019",
  "rotulo": "PL 1637/2019",
- "dica": "Muda o Código Penal para fixar prazo mínimo de 3 a 20 anos à internação ou ao tratamento ambulatorial do inimputável, com perícia médica ao fim desse prazo e depois de três em três anos.",
- "ficha": "Altera o art. 97 do Código Penal. A internação ou o tratamento ambulatorial tem prazo mínimo de 3 a 20 anos e dura por tempo indeterminado, enquanto perícia médica não averiguar a cessação de periculosidade. A perícia ocorre ao fim do prazo mínimo e é repetida de três em três anos, ou a qualquer tempo, se o juiz da execução determinar. A desinternação ou liberação é sempre condicional, e a situação anterior é restabelecida se o agente, antes de 5 anos, praticar fato indicativo de persistência de sua periculosidade.",
+ "dica": "Muda a medida de segurança para quem é inimputável: cria a liberdade vigiada, com acompanhamento psicossocial e fiscalização judicial, e fixa prazos mínimos de internação de 7 anos nos crimes com violência ou grave ameaça e de 15 anos nos crimes com resultado morte.",
+ "ficha": "A liberdade vigiada depende de laudo técnico multidisciplinar que demonstre ausência de risco imediato à sociedade. A internação só é suspensa ao fim do tempo mínimo, após perícia médica que constate a cessação de periculosidade, e há avaliação técnica obrigatória a cada 3 anos. Na Lei nº 10.216, a internação compulsória decorrente de medida de segurança ocorre em unidades especializadas de custódia e tratamento psiquiátrico ou em estabelecimentos de saúde com setores separados.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2194861",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167006",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1721670"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841813"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1721670",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841813",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

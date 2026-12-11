@@ -1,15 +1,17 @@
 {
  "chave": "PL-1535-2025",
  "rotulo": "PL 1535/2025",
- "dica": "Aumenta as penas de crimes do Estatuto da Criança e do Adolescente previstos nos arts. 240 a 241-D, 244-A e 244-B, inclui parte deles entre os crimes hediondos e endurece a progressão de regime.",
- "ficha": "Eleva as penas de reclusão, mais multa, previstas nos arts. 240 a 241-D, 244-A e 244-B do Estatuto da Criança e do Adolescente; no art. 244-A, a pena passa a ser de 6 a 14 anos. Inclui os arts. 240, 241, 241-A, 241-B e 244-A na lista de crimes hediondos, com regime inicialmente fechado. Para esses crimes, a progressão de regime exige o cumprimento de 70% da pena.",
+ "dica": "Aumenta as penas dos crimes dos arts. 240 a 241-D, 244-A e 244-B do Estatuto da Criança e do Adolescente: a reclusão passa a ser, por exemplo, de 6 a 12 anos e multa no art. 240 e de 6 a 14 anos e multa no art. 244-A.",
+ "ficha": "Fixa a reclusão, com multa, em 6 a 12 anos nos arts. 240 e 241, 5 a 10 no art. 241-A, 4 a 8 nos arts. 241-B e 244-B, 3 a 6 nos arts. 241-C e 241-D e 6 a 14 no art. 244-A. Nos arts. 241 e 244-A, a pena inclui a perda de bens e valores em favor do Fundo dos Direitos da Criança e do Adolescente do estado ou do Distrito Federal onde ocorreu o crime, ressalvado o direito de terceiro de boa-fé.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2495166",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2882212"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172399"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2882212",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172399",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

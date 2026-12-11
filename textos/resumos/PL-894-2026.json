@@ -1,21 +1,21 @@
 {
  "chave": "PL-894-2026",
  "rotulo": "PL 894/2026",
- "dica": "Cria uma linha de crédito especial do Pronaf para agricultores familiares que produzem cacau, com prioridade e condições diferenciadas para quem tem o Selo Verde Cacau.",
- "ficha": "Cria a linha Pronaf Cacau, para financiar a produção, o beneficiamento e a comercialização de cacau por agricultores familiares. Tem uma modalidade de custeio, com limite de R$ 80 mil por beneficiário por safra, e outra de investimento, com limite de R$ 400 mil. Quem tem o Selo Verde Cacau tem prioridade, há bônus de adimplência de 15% para quem paga em dia, e fica proibida a exigência de garantia real em custeio abaixo de R$ 30 mil. Atinge cacauicultores familiares, que terão assistência técnica gratuita.",
+ "dica": "Cria, no Pronaf, o Pronaf Cacau, linha de crédito para agricultores familiares financiarem produção, beneficiamento e comercialização de cacau, com operações de custeio, investimento e comercialização.",
+ "ficha": "Limites por beneficiário: R$ 80.000,00 no custeio, R$ 400.000,00 por ano no investimento e R$ 150.000,00 por ano na comercialização. Juros de 1,0% ao ano para detentores do Selo Verde Cacau Cabruca ou do Selo Verde Cacau Amazônia e de 2,5% ao ano para os demais. O investimento tem carência mínima de 3 anos e prazo de até 15 anos, e há bônus de adimplência de 15% sobre as parcelas quitadas até o vencimento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2606279",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091385"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169228"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091385",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169228",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

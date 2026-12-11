@@ -1,22 +1,22 @@
 {
  "chave": "PLP-128-2025",
  "rotulo": "PLP 128/2025",
- "dica": "Reduz em, no mínimo, 10% os benefícios federais de natureza tributária, financeira e creditícia no período de 2025 a 2026 e veda novos benefícios, ou sua prorrogação, sem redução simultânea de outros de mesma natureza e valor equivalente.",
- "ficha": "Acrescenta o art. 6º-C à Lei Complementar nº 200, de 30 de agosto de 2023, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 5% em 2025 e 5% em 2026. Os percentuais podem ser diferenciados por setor econômico, desde que o total alcance o mínimo. Ficam excluídos da redução os benefícios mencionados no § 2º do art. 4º da Emenda Constitucional nº 109, de 15 de março de 2021. Fica vedado conceder novos benefícios ou prorrogar os existentes, salvo com redução simultânea de outros de mesma natureza e valor equivalente.",
+ "dica": "Reduz incentivos e benefícios tributários federais e fixa critérios para concedê-los: proposta de benefício tributário a empresa deve trazer estimativa de beneficiários, vigência de até 5 anos e metas. Prevê responsabilidade solidária de terceiros pelos tributos das apostas de quota fixa.",
+ "ficha": "Proposta que conceda, amplie ou prorrogue benefício tributário a pessoa jurídica deve trazer estimativa de beneficiários, vigência de até 5 anos, metas de desempenho e mecanismos de monitoramento. O prazo pode ser maior para benefícios ligados a investimentos de longo prazo, nos termos de regulamento. Fica vedada a prorrogação se as metas não forem atingidas ou a avaliação não tiver sido feita.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2520670",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172144",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2926623"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c9820dcd-6309-4009-86d7-5efeb6658e05"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2926623",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c9820dcd-6309-4009-86d7-5efeb6658e05",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

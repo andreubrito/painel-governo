@@ -1,16 +1,18 @@
 {
  "chave": "MPV-1089-2021",
  "rotulo": "MPV 1089/2021",
- "dica": "Muda leis sobre o transporte aéreo, entre elas o Código Brasileiro de Aeronáutica, a lei da Anac e o Código de Defesa do Consumidor, e revoga dispositivos de outras leis. Integra o programa Voo Simples.",
- "ficha": "Altera as leis que tratam de infraestrutura aeroportuária, Código Brasileiro de Aeronáutica, Agência Nacional de Aviação Civil, Código de Defesa do Consumidor e outras, e revoga dispositivos de outras leis. Os temas incluem competência da Anac, tarifa aeroportuária, certificado de aeronavegabilidade especial, Registro Aeronáutico Brasileiro e a Taxa de Fiscalização da Aviação Civil.",
+ "dica": "Muda leis do transporte aéreo: a autoridade de aviação civil passa a estabelecer o regime das tarifas aeroportuárias, a tarifa não paga recebe correção e juros de 1% ao mês, e o Código Brasileiro de Aeronáutica ganha novas regras sobre aeroportos.",
+ "ficha": "Muda leis do transporte aéreo. Tarifa aeroportuária não paga recebe correção monetária após 15 dias da cobrança e juros de mora de 1% ao mês após 30 dias. Com inadimplemento, o aeroporto pode exigir pagamento antecipado ou suspender serviços, com aviso prévio e se a cobrança não for contestada com fundamento. Aeronave com origem ou destino no exterior fará o primeiro pouso e a última decolagem em aeroporto internacional.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2313734",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/151449",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479750"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/79276863-f200-46d8-8a75-f25107096690"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479750",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/79276863-f200-46d8-8a75-f25107096690",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2022-05-30",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

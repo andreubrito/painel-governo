@@ -1,16 +1,18 @@
 {
  "chave": "PL-5688-2023",
  "rotulo": "PL 5688/2023",
- "dica": "Institui a Política Nacional de Diagnóstico e Combate do Papilomavírus Humano (HPV) e garante que o SUS ofereça o teste genético molecular de identificação do HPV, a partir da idade definida em regulamento.",
- "ficha": "A política tem como diretrizes ações e articulação entre órgãos públicos, sociedade civil e instituições de pesquisa, divulgação do caráter prevenível do câncer de colo do útero e estratégias de prevenção, diagnóstico e combate ao HPV. Quando o vírus for identificado em mulheres, serão realizados os procedimentos definidos em regulamento, incluindo encaminhamento para tratamento e acompanhamento.",
+ "dica": "Institui a Política Nacional de Enfrentamento da Infecção por Papilomavírus Humano, com vacinação, ações de diagnóstico e de tratamento e acompanhamento clínico aos parceiros de pessoas com a infecção.",
+ "ficha": "Conforme as normas regulamentadoras, o diagnóstico inclui exame físico, testes locais, colposcopia, citologia, biópsia e testes sorológicos e moleculares; o tratamento, o tratamento local domiciliar e o ambulatorial. Entre as diretrizes estão divulgar a possibilidade de prevenção da infecção por HPV e do câncer de colo de útero e pênis, ampliar o acesso à prevenção, ao diagnóstico e ao tratamento e estimular a notificação e as pesquisas. A lei vale 90 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2406422",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167213",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363991"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/66bdd191-3c34-4f3a-b802-0c8adb6cc677"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363991",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/66bdd191-3c34-4f3a-b802-0c8adb6cc677",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-06-26",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

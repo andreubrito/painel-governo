@@ -1,0 +1,22 @@
+{
+ "chave": "PL-321-2023",
+ "rotulo": "PL 321/2023",
+ "dica": "Permite que a audiência de custódia seja feita por videoconferência, com cautelas como sala privativa para o preso, câmeras para ver o ambiente e exame de corpo de delito antes do ato.",
+ "ficha": "Permite a audiência de custódia por videoconferência. O juiz deve analisar as peculiaridades do crime e do local, a periculosidade do preso e os custos de transporte e segurança para decidir se a faz de forma presencial. Exige intimação prévia do Ministério Público e entrevista reservada entre o preso e o advogado ou defensor. Todos os estabelecimentos prisionais deverão ter salas próprias, com videoconferência estável.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2347150",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166511",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2815025"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2815025",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-10",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

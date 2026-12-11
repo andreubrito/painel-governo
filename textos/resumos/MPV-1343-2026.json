@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1343-2026",
  "rotulo": "MPV 1343/2026",
- "dica": "Obriga o registro de toda operação de transporte rodoviário de cargas no CIOT e prevê multas e suspensão do registro no RNTRC para quem contratar frete abaixo do piso mínimo, em caso de reiteração ou reincidência.",
- "ficha": "Altera a Lei nº 13.703, de 8 de agosto de 2018. Toda operação de transporte rodoviário de cargas deve ser registrada no CIOT, e a ANTT deve impedir a geração do CIOT de contratações abaixo do piso mínimo de frete; quem descumprir o registro paga multa de R$ 10.500,00. O transportador que contratar abaixo do piso pode ter o registro no RNTRC suspenso se reiterar (mais de três autuações em seis meses) ou reincidir, e cancelado se reincidir na suspensão; isso não vale para o transportador autônomo de cargas. O contratante que reiterar a infração fica sujeito a multa de R$ 1.000.000,00 a R$ 10.000.000,00.",
+ "dica": "Altera a lei dos pisos mínimos de frete: a ANTT passa a publicar a atualização até 20 de janeiro e 20 de julho de cada ano, e quem pagar abaixo do piso indeniza o transportador em até 2 vezes o valor do piso.",
+ "ficha": "Obriga o cadastramento da operação de transporte e a geração do Código Identificador da Operação de Transporte (CIOT). Se o preço dos combustíveis ao consumidor oscilar 5% ou mais, a ANTT deve publicar o reajuste dos pisos em até 3 dias úteis. A ANTT pode suspender por 5 a 30 dias o registro do transportador que contratar abaixo do piso de forma reiterada, o que se configura com mais de 4 autuações em datas distintas em 6 meses.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2610975",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173212",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102087"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d4986b73-2806-4568-939e-3e99d4aeaccf"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102087",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d4986b73-2806-4568-939e-3e99d4aeaccf",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-07-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

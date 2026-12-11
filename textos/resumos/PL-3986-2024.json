@@ -1,15 +1,17 @@
 {
  "chave": "PL-3986-2024",
  "rotulo": "PL 3986/2024",
- "dica": "Muda a Lei Maria da Penha para que as casas-abrigos acolham mulheres e seus dependentes, incluindo crianças e adolescentes do sexo feminino e masculino até 18 anos incompletos, em situação de violência doméstica e familiar.",
- "ficha": "Altera a Lei Maria da Penha para que as casas-abrigos acolham mulheres e respectivos dependentes, incluindo crianças e adolescentes do sexo feminino e masculino até 18 anos incompletos, respeitadas as condições de segurança e a capacidade dos estabelecimentos. O Estado promoverá a adequação dos abrigos existentes e a criação de novos espaços para o acolhimento conjunto de mulheres e filhos adolescentes de ambos os sexos. Os serviços de acolhimento deverão contar com profissionais capacitados para as necessidades específicas desses adolescentes.",
+ "dica": "Muda a Lei Maria da Penha para que as casas-abrigos de mulheres em situação de violência doméstica acolham também os dependentes, incluindo crianças e adolescentes de ambos os sexos até 18 anos incompletos, respeitadas a segurança e a capacidade dos estabelecimentos.",
+ "ficha": "O Estado deve promover a adequação dos abrigos existentes e a criação de novos espaços para o acolhimento conjunto de mulheres e seus filhos adolescentes de ambos os sexos. Os serviços de acolhimento devem contar com profissionais capacitados para atender as necessidades específicas de adolescentes do sexo masculino e feminino.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2462987",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2486466"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127059"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2486466",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127059",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

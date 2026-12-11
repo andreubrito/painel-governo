@@ -1,21 +1,21 @@
 {
  "chave": "PL-1883-2024",
  "rotulo": "PL 1883/2024",
- "dica": "Cria uma política nacional para cuidar da saúde mental de quem é atingido por desastres ambientais, com ações de prevenção e de apoio depois do desastre, ligadas ao SUS e à Defesa Civil.",
- "ficha": "Cria a Política Nacional de Resiliência Psicossocial. Ela estimula planos de ação preventivos nos serviços de saúde mental, qualificação de equipes locais, uso de residências terapêuticas como moradia temporária e atendimento psicossocial nos abrigos. Também muda a lei da Política Nacional de Proteção e Defesa Civil e a CLT.",
+ "dica": "Institui a Política Nacional de Resiliência Psicossocial em resposta a desastres, com incentivo a planos de ação preventivos, diagnóstico de saúde mental pelos municípios afetados, linha única de comando nos abrigos e monitoramento dos casos pelo Ministério da Saúde.",
+ "ficha": "Entre os objetivos estão fortalecer o SUS e a Rede de Atenção Psicossocial para contextos de desastres e reduzir os danos dos desastres à saúde mental da população. Nos abrigos, poderão ser organizadas Centrais de Acolhimento e Reencontro, com profissionais de saúde mental do SUS, e a presença de animais será permitida. A política deve ser revista a cada 5 anos, com base em indicadores. Também institui um protocolo para atendimento e cuidado à saúde mental de pessoas atingidas por desastres.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2434380",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424922"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942266"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424922",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942266",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-09-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

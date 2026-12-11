@@ -1,16 +1,18 @@
 {
  "chave": "PL-2951-2024",
  "rotulo": "PL 2951/2024",
- "dica": "Institui o seguro rural para cobrir prejuízos com bens usados na atividade rural e com fenômenos naturais, pragas e doenças. Os contratos fixam prazo de até 15 dias para regular sinistros que não dependam de colheita, corte ou liberação da área para vistoria.",
- "ficha": "Os contratos deverão conter a lista de documentos obrigatórios do segurado e o prazo máximo de 30 dias para liquidar os sinistros, contado da entrega dos documentos ou, quando necessária, da vistoria presencial, o que ocorrer por último. As despesas com a subvenção econômica terão caráter obrigatório, à conta das dotações do Ministério da Agricultura e Pecuária. O produtor rural deverá fornecer dados da atividade agropecuária para acessar a subvenção.",
+ "dica": "Altera as regras do seguro rural: fixa prazo máximo de 30 dias para liquidar sinistros, permite usar o seguro como garantia de crédito rural e torna obrigatórias as despesas com a subvenção ao prêmio, nos limites previstos no orçamento.",
+ "ficha": "Prevê o seguro rural para cobrir prejuízos com sinistros em bens usados na atividade rural e com fenômenos naturais, pragas e doenças. Os contratos devem prever prazo de até 15 dias para regular sinistros que não dependam de vistoria na colheita e de até 30 dias para liquidar. O seguro integra as garantias das operações de crédito rural. A seguradora deve participar do fundo, quando em operação, para acessar o Programa de Subvenção ao Prêmio do Seguro Rural.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2596615",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/164777",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067644"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5f5b98a3-38b1-4072-8906-1655345b9666"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067644",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5f5b98a3-38b1-4072-8906-1655345b9666",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

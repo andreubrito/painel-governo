@@ -1,15 +1,17 @@
 {
  "chave": "PL-3761-2026",
  "rotulo": "PL 3761/2026",
- "dica": "Institui, no âmbito do Ministério da Educação, a Rede Nacional de Cursinhos Populares (Rede CPOP), com apoio da União a cursinhos gratuitos e passe livre estudantil para estudantes dos cursos preparatórios da Rede.",
- "ficha": "Altera a Lei nº 10.558, de 13 de novembro de 2002, para instituir a Rede Nacional de Cursinhos Populares (Rede CPOP), que atenderá prioritariamente pessoas oriundas de escola pública com renda familiar per capita de até um salário-mínimo, pessoas com deficiência, indígenas, negros e quilombolas. Estudantes da Rede têm direito à carteira de identificação estudantil gratuita e ao passe livre estudantil. A União pode transferir recursos a instituições federais de educação, a entidades sem fins lucrativos e a organizações da sociedade civil para apoiar cursos gratuitos de preparação para o ensino superior.",
+ "dica": "Institui, no Ministério da Educação, a Rede Nacional de Cursinhos Populares (Rede CPOP), com apoio da União a cursinhos populares gratuitos de preparação para o ensino superior, e estende a meia-entrada aos estudantes matriculados nesses cursinhos.",
+ "ficha": "A Rede atende prioritariamente pessoas de escola pública com renda familiar per capita de até um salário mínimo, pessoas com deficiência e pessoas negras, indígenas e quilombolas. Fica autorizada a concessão de bolsas de manutenção e de prêmios em dinheiro aos estudantes dos cursinhos apoiados e de incentivo financeiro aos educadores populares, sem vínculo empregatício. A meia-entrada exige a Carteira de Identificação Estudantil.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175203",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4c3d7235-37a6-46a8-a222-6fb8e22d8f1a"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6887f97e-a4a1-4952-918f-1988de73229d"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4c3d7235-37a6-46a8-a222-6fb8e22d8f1a",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6887f97e-a4a1-4952-918f-1988de73229d",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em turno no Senado",
+ "texto_lido_data": "2026-12-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

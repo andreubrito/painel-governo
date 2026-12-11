@@ -1,22 +1,22 @@
 {
  "chave": "PL-5542-2026",
  "rotulo": "PL 5542/2026",
- "dica": "Acrescenta à Lei Maria da Penha garantias mínimas para a monitoração eletrônica: alerta sonoro e luminoso à pessoa monitorada ao se aproximar da vítima, alerta à vítima e contenção física remota só em caráter excepcional, por decisão judicial.",
- "ficha": "Acrescenta os arts. 22-A a 22-E à Lei Maria da Penha. O sistema deve emitir alerta sonoro e luminoso no dispositivo da pessoa monitorada ao ingressar na área de exclusão ou se aproximar da vítima, e alerta automático à vítima e aos órgãos responsáveis ao entrar na área fixada judicialmente. O perímetro é individualizado na decisão judicial, com referência mínima de 100m (cem metros), e o uso do dispositivo pela vítima é voluntário. Permite, excepcionalmente, por decisão judicial fundamentada, mecanismo de contenção física remota de caráter temporário, que não pode ser acionado por comando da vítima.",
+ "dica": "Estabelece garantias mínimas para a monitoração eletrônica do agressor como medida protetiva na Lei Maria da Penha, entre elas alerta sonoro e luminoso no aparelho dele e alerta automático à vítima e à segurança pública quando ele entrar em perímetro de exclusão.",
+ "ficha": "O perímetro de exclusão é fixado de forma individualizada na decisão judicial, com distância de referência mínima de 100 metros, podendo ser maior ou, excepcionalmente, diversa, em decisão fundamentada. O dispositivo da vítima é de uso voluntário, sem ônus financeiro para ela, e a recusa não afeta a concessão das demais medidas protetivas. O alerta eletrônico, isoladamente, não prova descumprimento intencional da medida. Indicadores de alertas e tempos de resposta são divulgados ao menos semestralmente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2647427",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176668",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183470"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206253"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183470",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206253",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

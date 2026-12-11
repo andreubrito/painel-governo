@@ -1,21 +1,21 @@
 {
  "chave": "PL-1248-2026",
  "rotulo": "PL 1248/2026",
- "dica": "Reconhece como atividade de risco o trabalho dos auditores fiscais federais agropecuários e autoriza esses servidores a portar arma de fogo, em serviço e fora dele, nos termos da regulamentação.",
- "ficha": "Reconhece como atividade de risco o trabalho dos integrantes da carreira de auditor fiscal federal agropecuário e inclui esses servidores entre os autorizados a portar arma de fogo, em serviço e fora dele, nos termos da regulamentação. O porte exige o cumprimento dos requisitos técnicos e psicológicos previstos em lei. O Poder Executivo deverá estabelecer protocolos de segurança para as atividades de fiscalização consideradas de risco.",
+ "dica": "Reconhece como atividade de risco o trabalho de Auditor-Fiscal da Receita Federal do Brasil, Auditor-Fiscal do Trabalho, Auditor Fiscal Federal Agropecuário e Técnico de Fiscalização Federal Agropecuária, e amplia o rol de pessoas com porte de arma de fogo.",
+ "ficha": "Nas Leis nº 10.593, de 6 de dezembro de 2002, e nº 10.883, de 16 de junho de 2004, considera atividades de risco, para todos os efeitos legais, as atribuições dessas carreiras, e o Poder Executivo deverá estabelecer protocolos de segurança. Na Lei nº 10.826, de 22 de dezembro de 2003, inclui entre as pessoas com porte de arma de fogo os integrantes da carreira de Auditor Fiscal Federal Agropecuário, os Técnicos de Fiscalização Federal Agropecuária e os membros das carreiras dos arts. 131 e 132 da Constituição Federal de 1988.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2610158",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100138"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162195"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100138",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162195",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-07-14",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

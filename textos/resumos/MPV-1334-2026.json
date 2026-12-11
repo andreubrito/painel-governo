@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1334-2026",
  "rotulo": "MPV 1334/2026",
- "dica": "Muda a Lei do Piso: o piso salarial nacional do magistério público da educação básica é atualizado todo ano por ato do Ministro da Educação, com o INPC do ano anterior mais 50% da média da variação da receita real da contribuição de Estados, DF e Municípios ao Fundeb.",
- "ficha": "Altera a Lei nº 11.738 para que o piso salarial nacional do magistério público da educação básica seja atualizado por ato do Ministro da Educação até o último dia útil de janeiro de cada ano. O percentual soma o INPC do ano anterior e 50% da média, nos cinco anos anteriores, da variação da receita real da contribuição de Estados, Distrito Federal e Municípios ao Fundeb, sem poder ficar abaixo do INPC nem acima da variação da receita nominal do Fundeb. Revoga os §§ 1º e 2º do art. 4º e o parágrafo único do art. 5º da lei e define as fontes de financiamento do piso.",
+ "dica": "Fixa o piso salarial nacional do magistério público da educação básica em R$ 5.130,63 mensais para formação em nível médio, na modalidade normal, e muda o cálculo da atualização anual, feita por ato do Ministro da Educação.",
+ "ficha": "O piso é atualizado por ato do Ministro da Educação até o último dia útil de janeiro: variação do INPC do ano anterior somada a 50% da média, nos 5 anos anteriores, da variação da receita real das contribuições de Estados, Distrito Federal e Municípios ao Fundeb, sem ficar abaixo do INPC nem acima da variação da receita nominal do Fundeb. O Ministério da Educação publica a memória de cálculo. Autoriza a Secretaria do Patrimônio da União a concluir, até 31 de dezembro de 2028, a identificação de terrenos marginais de rios federais navegáveis e de terrenos de marinha e seus acrescidos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2599928",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172373",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075288"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/89e60f71-44cc-4096-839a-26ea5d058187"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075288",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/89e60f71-44cc-4096-839a-26ea5d058187",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-05-29",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

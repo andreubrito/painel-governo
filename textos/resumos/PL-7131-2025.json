@@ -1,21 +1,21 @@
 {
  "chave": "PL-7131-2025",
  "rotulo": "PL 7131/2025",
- "dica": "Cria o Fundo de Conectividade Escolar dentro do Fundo de Universalização dos Serviços de Telecomunicações, para promover a conectividade digital e a inclusão tecnológica das escolas públicas da educação básica.",
- "ficha": "Cria o Fundo de Conectividade Escolar como eixo específico do Fundo de Universalização dos Serviços de Telecomunicações. Os recursos serão aplicados para garantir conectividade de alta velocidade em escolas públicas urbanas e rurais e financiar equipamentos tecnológicos de uso pedagógico. Podem pagar banda larga fixa ou móvel, redes internas de dados e soluções de conectividade para escolas em áreas remotas. A gestão cabe ao Poder Executivo federal.",
+ "dica": "Muda a lei do Fundo de Universalização dos Serviços de Telecomunicações (Fust) para permitir que os recursos do § 2º do art. 5º sejam usados em despesas operacionais de conectividade, manutenção ou contratação de sistemas de informática de atividades pedagógicas.",
+ "ficha": "Acrescenta o § 5º ao art. 5º da Lei nº 9.998, de 17 de agosto de 2000. Os recursos mencionados no § 2º poderão custear despesas operacionais de conectividade, manutenção ou contratação de sistemas de informática utilizados em atividades pedagógicas em estabelecimentos públicos de ensino.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2599740",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072671"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145079"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072671",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145079",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,21 @@
 {
  "chave": "PL-6620-2025",
  "rotulo": "PL 6620/2025",
- "dica": "Institui o Plano Nacional de Políticas Culturais para os Povos Indígenas, para implantar programas e ações culturais de proteção, promoção, fortalecimento e valorização das culturas indígenas, e altera a Lei do Livro, a lei da Agência Nacional do Cinema e a Lei Rouanet.",
- "ficha": "Institui o Plano Nacional de Políticas Culturais para os Povos Indígenas, com o objetivo de implantar programas e ações culturais de proteção, promoção, fortalecimento e valorização das culturas dos povos indígenas no Brasil. Entre as diretrizes do plano estão o respeito ao direito à consulta prévia, livre e informada e à autonomia dos povos indígenas. O texto também altera, entre outras, a Lei do Livro, a lei da Agência Nacional do Cinema e a Lei Rouanet.",
+ "dica": "Institui o Plano Nacional de Políticas Culturais para os Povos Indígenas, com programas e ações culturais voltados à proteção, promoção, fortalecimento e valorização das culturas dos povos indígenas no Brasil.",
+ "ficha": "Considera a cultura em suas dimensões simbólica, cidadã, econômica, do reconhecimento da contribuição dos povos indígenas e do Bem Viver, cabendo aos próprios povos indígenas a primazia na definição e condução de suas práticas culturais. Define termos como tradição oral, medicina tradicional indígena, etnodesenvolvimento, artefatos indígenas e mídias indígenas. Entre os princípios estão a autodeterminação e a autonomia dos povos indígenas, o diálogo intercultural e o protagonismo indígena; entre as diretrizes, o respeito ao direito à consulta prévia, livre e informada, conforme a Convenção nº 169 da OIT.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2598961",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071500"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194047"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071500",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194047",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

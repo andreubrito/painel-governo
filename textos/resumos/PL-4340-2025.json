@@ -1,15 +1,17 @@
 {
  "chave": "PL-4340-2025",
  "rotulo": "PL 4340/2025",
- "dica": "Obriga escolas públicas e privadas de educação infantil e ensino fundamental a fixar às paredes ou aos pisos, com suportes certificados, os móveis de médio e grande porte, e a fazer vistoria semestral dos ambientes das crianças.",
- "ficha": "As instituições devem manter registro atualizado das vistorias para fiscalização e adotar protocolo de prevenção de acidentes, com treinamento anual de funcionários. O descumprimento gera penalidades progressivas: advertência, multa, interdição temporária do ambiente de risco e, em reincidência grave, cassação do alvará de funcionamento. O Poder Executivo definirá os padrões técnicos de fixação e certificação.",
+ "dica": "Inclui a prevenção de acidentes, além dos primeiros socorros, na capacitação de professores e funcionários de escolas públicas e privadas de educação básica e de estabelecimentos privados de recreação infantil.",
+ "ficha": "Inclui a prevenção de acidentes, além das noções de primeiros socorros, na capacitação de professores e funcionários de escolas de educação básica da rede pública e de estabelecimentos de ensino e de recreação infantil da rede privada. Os cursos devem ser oferecidos anualmente, para capacitar ou reciclar parte dos professores e funcionários, sem prejuízo de suas atividades ordinárias. Os cursos de prevenção de acidentes seguem regulamento e as normas de segurança das autoridades competentes, considerados infraestrutura, mobiliário e organização dos espaços escolares.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2555254",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989723"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3124378"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989723",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3124378",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-05-20",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

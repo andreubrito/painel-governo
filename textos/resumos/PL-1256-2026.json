@@ -1,21 +1,21 @@
 {
  "chave": "PL-1256-2026",
  "rotulo": "PL 1256/2026",
- "dica": "Reconhece a situação de insegurança hídrica da Metade Sul do Rio Grande do Sul e cria um programa federal de obras e ações para garantir acesso permanente à água à população da região.",
- "ficha": "Reconhece a situação de insegurança hídrica da Metade Sul do Rio Grande do Sul e cria um programa para garantir à população da região acesso permanente à água. Prevê investimentos federais, em cooperação com municípios e Estado, em reservatórios, açudes, tratamento e distribuição de água, cisternas e tecnologias de irrigação. Tem como público prioritário agricultores familiares, pequenos produtores, populações tradicionais e núcleos urbanos em situação de insegurança hídrica. Também prevê capacitação, pesquisa e incentivo às chamadas fazendas de água.",
+ "dica": "Reconhece a situação de insegurança hídrica na Metade Sul do Rio Grande do Sul e institui o PERSIH-SulRS, programa de ações para ampliar a segurança hídrica e o acesso à água para consumo humano, produção agropecuária e conservação ambiental.",
+ "ficha": "O programa será implementado nas áreas da Metade Sul classificadas como prioritárias em estudos, planos e instrumentos oficiais de gestão de recursos hídricos. Prioriza agricultores familiares, pequenos e médios produtores rurais, povos e comunidades tradicionais e populações em vulnerabilidade hídrica. Entre os instrumentos estão apoio a reservatórios, açudes, cisternas e sistemas de tratamento e distribuição de água, irrigação eficiente e assistência técnica. As ações correm à conta das dotações orçamentárias dos órgãos responsáveis.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2610310",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100365"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140079"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100365",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140079",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

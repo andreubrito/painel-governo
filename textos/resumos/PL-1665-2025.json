@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1665-2025",
+ "rotulo": "PL 1665/2025",
+ "dica": "Obriga os órgãos de trânsito dos Estados e do Distrito Federal a destinar às Polícias Militares de 10% a 50% do valor arrecadado com multas aplicadas por seus integrantes, para equipamentos, viaturas, treinamentos e estruturas voltadas à atuação viária.",
+ "ficha": "Acrescenta os §§ 6º, 7º e 8º ao art. 320 do Código de Trânsito Brasileiro. Os recursos podem comprar equipamentos, armamentos, munições, viaturas, uniformes e sistemas de tecnologia e custear treinamentos e manutenção de estruturas viárias. A aplicação segue plano aprovado pela autoridade estadual, com prestação de contas anual publicada. Vale após 180 dias da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2497357",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3006849"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3006849",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-10-21",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,21 +1,21 @@
 {
  "chave": "PL-4893-2024",
  "rotulo": "PL 4893/2024",
- "dica": "Obriga as operadoras a dar prioridade à instalação de antenas móveis em áreas atingidas por desastres naturais ou emergências, para manter a comunicação.",
- "ficha": "Determina que, em emergência ou desastre natural, as prestadoras de telecomunicações priorizem a instalação de antenas móveis nas áreas afetadas, para garantir a comunicação entre equipes de resgate, autoridades e população. A Anatel deve regulamentar a regra e definir os critérios para considerar uma área afetada, os procedimentos de instalação emergencial, as responsabilidades de empresas e órgãos públicos e os incentivos às empresas que cumprirem.",
+ "dica": "Dispensa licenciamento para instalar infraestrutura e redes de telecomunicações necessárias em situação de emergência ou calamidade pública, só nas áreas atingidas e enquanto durar a situação. O que continuar em operação depois deverá ser licenciado.",
+ "ficha": "Dispensa licenciamento para instalar infraestrutura e redes de telecomunicações necessárias em emergência ou estado de calamidade pública, só nas áreas atingidas e durante a situação. A instalação deve ser comunicada ao ente federado competente e ao órgão municipal de proteção e defesa civil. A dispensa não afasta as normas de segurança, saúde e meio ambiente, e o que continuar em operação depois deverá ser licenciado.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2480014",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2842178"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140926"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2842178",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140926",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

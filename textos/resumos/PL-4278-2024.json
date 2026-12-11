@@ -1,15 +1,17 @@
 {
  "chave": "PL-4278-2024",
  "rotulo": "PL 4278/2024",
- "dica": "Institui o Programa Nacional de Saúde Preventiva no SUS, com ações de prevenção de doenças, redução de riscos e promoção da saúde, executado em todos os níveis do SUS.",
- "ficha": "Entre os objetivos estão reduzir doenças crônicas não transmissíveis, como diabetes, hipertensão e doenças cardiovasculares, fazer campanhas de hábitos saudáveis, fortalecer a atenção primária na detecção precoce e estimular a vacinação de idosos, crianças e grupos vulneráveis. O Ministério da Saúde formula as diretrizes e os protocolos, coordena, avalia e publica relatórios anuais sobre o impacto. As Secretarias Estaduais e Municipais de Saúde devem adaptar as ações às demandas locais.",
+ "dica": "Institui a Política Nacional de Saúde Preventiva no SUS, em todo o território nacional, para promover a saúde e prevenir doenças e agravos em todas as fases da vida, de forma contínua e integrada na Rede de Atenção à Saúde.",
+ "ficha": "Institui a Política Nacional de Saúde Preventiva no SUS, em todo o território nacional. Tem como diretrizes o protagonismo da Atenção Primária à Saúde, a integralidade do cuidado, a equidade, o planejamento ascendente e a participação da comunidade. O Ministério da Saúde faz a coordenação nacional e dá apoio técnico e financeiro; as secretarias estaduais, distrital e municipais executam as ações. As metas e os indicadores devem constar no Plano de Saúde e no Relatório de Gestão de cada ente federado.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2467256",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816694"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3020499"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816694",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3020499",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-11-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

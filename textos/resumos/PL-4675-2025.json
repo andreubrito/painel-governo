@@ -1,21 +1,22 @@
 {
  "chave": "PL-4675-2025",
  "rotulo": "PL 4675/2025",
- "dica": "Cria, no Cade, a Superintendência de Mercados Digitais, que abre processos para designar empresas de relevância sistêmica em mercados digitais e fiscaliza as obrigações especiais impostas a elas.",
- "ficha": "Cria a Superintendência de Mercados Digitais no Cade, com um superintendente nomeado pelo Presidente da República, depois de aprovado pelo Senado Federal, para mandato de dois anos. Ela acompanha as práticas dessas empresas e abre os processos de designação e de sanção, que o Tribunal decide. A empresa designada que não mantiver escritório no País no prazo do Cade paga multa diária de R$ 20.000,00. A análise de atos de concentração continua com a Superintendência-Geral.",
+ "dica": "Cria, no Cade, a Superintendência Especial de Relevância Sistêmica, Livre Concorrência e Defesa do Consumidor em Mercados Digitais e dispõe sobre processos para designar agentes econômicos de relevância sistêmica em mercados digitais e impor-lhes obrigações especiais.",
+ "ficha": "O Tribunal Administrativo de Defesa Econômica aprova a designação desses agentes, decide sobre as obrigações especiais e julga as sanções por descumprimento. A Superintendência Especial instaura e instrui os processos, acompanha as práticas comerciais dos agentes em mercados digitais e fiscaliza o cumprimento das obrigações. O Superintendente Especial é nomeado pelo Presidente da República, depois de aprovado pelo Senado Federal, com mandato de 2 anos, permitida 1 recondução, entre cidadãos com mais de 30 anos, de notório saber jurídico ou econômico e reputação ilibada.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2562481",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176925",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212802"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212802",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

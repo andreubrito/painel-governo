@@ -1,15 +1,17 @@
 {
  "chave": "PL-2114-2024",
  "rotulo": "PL 2114/2024",
- "dica": "Prevê reclusão de dois a quatro anos e multa para quem faz ou promove publicidade capaz de induzir o consumidor a se comportar de forma perigosa à sua saúde ou segurança.",
- "ficha": "Muda o artigo 68 do Código de Defesa do Consumidor. A pena vale para quem faz ou promove publicidade que sabe ou deveria saber ser capaz de induzir esse comportamento. São consideradas nocivas as publicidades que desafiam o consumidor a praticar excesso alimentar, privam a realização de necessidades fisiológicas ou colocam em risco a integridade física.",
+ "dica": "Prevê pena de reclusão de um a dois anos e multa para quem faz ou promove publicidade que sabe ser capaz de induzir o consumidor a se comportar de forma danosa ou perigosa para a sua saúde ou segurança.",
+ "ficha": "Prevê pena de reclusão de um a dois anos e multa para quem faz ou promove publicidade que sabe ser capaz de induzir o consumidor a comportamento danoso ou perigoso para a saúde ou a segurança. Para esse fim, considera nociva a publicidade que desafia o consumidor a praticar excesso alimentar, que priva a realização de necessidades fisiológicas ou que coloca em risco a integridade física.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2437040",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2430534"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121543"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2430534",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121543",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,21 +1,21 @@
 {
  "chave": "PL-1625-2026",
  "rotulo": "PL 1625/2026",
- "dica": "Torna crime elevar, sem justa causa, o preço de bens de utilidade pública, como combustíveis, para obter aumento arbitrário dos lucros, com detenção de 2 a 5 anos e multa.",
- "ficha": "Acrescenta à Lei nº 8.137, de 27 de dezembro de 1990, o crime de elevar, sem justa causa, o preço de bens de utilidade pública, com multa de 100 a 500 dias-multa. Não tem justa causa o aumento sem base em fatores econômicos legítimos, como a variação dos custos de produção. A pena aumenta de 1/3 até a metade se isso ocorrer em calamidade pública, crise de abastecimento ou instabilidade do mercado fornecedor, ou se o autor tiver posição dominante no mercado.",
+ "dica": "Cria crime para quem elevar, de forma artificial e sem justa causa, o preço de bens ofertados por atividades de utilidade pública, com o fim específico de obter vantagem econômica indevida: detenção de 2 a 4 anos e multa.",
+ "ficha": "Considera sem justa causa a elevação de preços que decorra de conduta anticoncorrencial prevista no art. 36 da Lei nº 12.529, de 30 de novembro de 2011, e resulte em aumento dissociado de fundamentos econômicos verificáveis. O Ministério Público deverá firmar acordos de cooperação com o Cade. A pena aumenta de 1/3 até a metade em calamidade pública, crise de abastecimento ou se o autor tiver posição dominante no mercado.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2613731",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3109125"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142442"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3109125",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142442",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-06-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

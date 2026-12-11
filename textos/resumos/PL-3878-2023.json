@@ -1,21 +1,21 @@
 {
  "chave": "PL-3878-2023",
  "rotulo": "PL 3878/2023",
- "dica": "Obriga condutores de transporte urbano e taxistas a assistir passageiros em situação de vulnerabilidade ou perigo, levando-os a atendimento médico-hospitalar ou a local seguro e acionando a autoridade pública.",
- "ficha": "Muda a lei de mobilidade urbana e a lei dos taxistas. O condutor deve assistir o usuário em vulnerabilidade, desamparo, risco pessoal ou perigo iminente, encaminhando-o a atendimento médico-hospitalar ou a local seguro e acionando a autoridade pública. A lei de mobilidade passa a prever campanhas educativas e de conscientização para motoristas e usuários sobre o respeito à integridade física dos passageiros e a obrigação de pedir socorro.",
+ "dica": "Obriga operadores e concessionários do transporte coletivo, de táxis e de aplicativos a seguir protocolo de atendimento a usuários em situação de vulnerabilidade, com assistência imediata e, se preciso, encaminhamento a atendimento médico-hospitalar ou de assistência social.",
+ "ficha": "Considera-se em situação de vulnerabilidade o usuário com sinais evidentes de risco à integridade física ou mental, como desorientação, crises de saúde mental, desmaios ou ferimentos visíveis. O protocolo, conforme regulamentação do Poder Executivo, deve prever critérios objetivos, fluxos de comunicação com serviços públicos de saúde, segurança e assistência social e medidas de proteção a quem agir de boa-fé. O Poder Executivo deve garantir a capacitação continuada dos operadores do transporte público, e as empresas privadas, a de seus motoristas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2377595",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309682"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2924766"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309682",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2924766",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-08-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

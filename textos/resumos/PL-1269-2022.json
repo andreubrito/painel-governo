@@ -1,22 +1,22 @@
 {
  "chave": "PL-1269-2022",
  "rotulo": "PL 1269/2022",
- "dica": "Altera a Lei nº 13.097, de 19 de janeiro de 2015, para garantir a eficácia dos negócios jurídicos relativos a imóveis em cuja matrícula inexista averbação, mediante decisão judicial, de qualquer tipo de constrição judicial.",
- "ficha": "Muda a Lei nº 13.097, de 19 de janeiro de 2015. Os negócios jurídicos relativos a imóveis, como a transferência e a troca de direitos reais, têm a eficácia garantida quando a matrícula do imóvel não traz averbação, feita por decisão judicial, de nenhum tipo de constrição judicial.",
+ "dica": "Garante a eficácia dos negócios jurídicos sobre imóveis cuja matrícula não tenha averbação, por decisão judicial, de qualquer constrição judicial, inclusive a de ação de improbidade administrativa ou a de hipoteca judiciária.",
+ "ficha": "Acrescenta o inciso V ao art. 54 da Lei nº 13.097, de 19 de janeiro de 2015. O inciso trata da averbação, mediante decisão judicial, de qualquer tipo de constrição judicial sobre o imóvel ou sobre o patrimônio do titular do imóvel, inclusive a de ação de improbidade administrativa ou a de hipoteca judiciária.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2323391",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157079",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ef0f4503-1c47-4b72-a919-706673b41e4c"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390778"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ef0f4503-1c47-4b72-a919-706673b41e4c",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390778",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-02-29",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

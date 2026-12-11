@@ -1,21 +1,21 @@
 {
  "chave": "PL-150-2023",
  "rotulo": "PL 150/2023",
- "dica": "Acrescenta ao art. 54 do Código de Trânsito Brasileiro parágrafo que dá aos órgãos e entidades com circunscrição sobre a via a possibilidade de implementar áreas específicas para motocicletas, motonetas e ciclomotores entre veículos de faixas adjacentes.",
- "ficha": "O parágrafo único acrescentado ao art. 54 do Código de Trânsito Brasileiro diz que os órgãos e entidades com circunscrição sobre a via poderão implementar áreas específicas destinadas ao tráfego de motocicletas, motonetas e ciclomotores entre veículos de faixas adjacentes, na forma definida pelo Contran. A lei entra em vigor na data de sua publicação.",
+ "dica": "Permite que os órgãos com circunscrição sobre a via destinem áreas específicas para motocicletas, motonetas e ciclomotores trafegarem entre veículos de faixas adjacentes, na forma definida pelo Contran. Prevê ainda corredor exclusivo para veículos de duas rodas.",
+ "ficha": "Acrescenta um parágrafo único ao art. 54 do Código de Trânsito Brasileiro com a possibilidade de destinar áreas ao tráfego de motocicletas, motonetas e ciclomotores entre veículos de faixas adjacentes, conforme o Contran. A Lei nº 12.587 ganha o inciso X no art. 23, com a criação de corredor exclusivo nas vias públicas para veículos automotores de duas rodas. A lei entra em vigor na data da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2346859",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232286"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2982595"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232286",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2982595",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-10-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

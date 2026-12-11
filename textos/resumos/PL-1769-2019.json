@@ -1,22 +1,22 @@
 {
  "chave": "PL-1769-2019",
  "rotulo": "PL 1769/2019",
- "dica": "Define os produtos derivados de cacau e o mínimo de sólidos de cacau em cada tipo de chocolate, como 35% no amargo ou meio amargo e 25% no ao leite, e permite informar no rótulo o percentual de cacau.",
- "ficha": "Define nibs, massa, manteiga e pó de cacau, tipos de chocolate e bombons. Chocolate amargo ou meio amargo deve ter no mínimo 35% de sólidos totais de cacau, chocolate ao leite no mínimo 25% e chocolate em pó no mínimo 32%. Os rótulos de certos produtos podem informar \"Contém X% de cacau\". Quem descumprir fica sujeito às sanções do Código de Defesa do Consumidor e à legislação sanitária.",
+ "dica": "Define os derivados de cacau e fixa o mínimo de cacau: chocolate precisa ter no mínimo 35% de sólidos totais de cacau, sendo ao menos 18% de manteiga de cacau. Os rótulos devem informar o percentual de cacau.",
+ "ficha": "O rótulo de cacau em pó, chocolate em pó, chocolates, achocolatados e bombons deve trazer a declaração \"Contém X% de cacau\" no painel principal, em área não inferior a 15% da área frontal. Chocolate ao leite exige no mínimo 25% de sólidos totais de cacau e 14% de sólidos totais de leite; chocolate branco, no mínimo 20% de manteiga de cacau. A lei vale para produtos nacionais e importados e prevê as sanções do Código de Defesa do Consumidor.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2503833",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/135966",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897992"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7041af97-6911-4df6-8f79-e05740398a1d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897992",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7041af97-6911-4df6-8f79-e05740398a1d",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-04-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

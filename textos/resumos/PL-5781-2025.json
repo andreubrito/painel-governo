@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5781-2025",
+ "rotulo": "PL 5781/2025",
+ "dica": "Dá o nome de Viaduto Irene Maria de Castro ao viaduto localizado na altura do km 71 da BR-116, sobre a Rua Padre Gebardo, no Município de Aparecida (SP).",
+ "ficha": "Fica denominado \"Viaduto Irene Maria de Castro\" o viaduto localizado na altura do km 71 da BR-116, sobre a Rua Padre Gebardo, no Município de Aparecida, Estado de São Paulo. A lei entra em vigor na data da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2583567",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043823"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043823",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-11",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,21 +1,21 @@
 {
  "chave": "PL-490-2023",
  "rotulo": "PL 490/2023",
- "dica": "Obriga os aeroportos a fornecer carros e cadeiras de rodas, motorizados ou não, para pessoas com deficiência ou mobilidade reduzida, com ao menos uma cadeira nas áreas internas e externas.",
- "ficha": "Acrescenta artigo à lei de acessibilidade para obrigar os aeroportos a fornecer carros e cadeiras de rodas, motorizados ou não, a pessoas com deficiência ou mobilidade reduzida. Nas áreas externas e internas, incluindo embarques e desembarques, deve haver ao menos uma cadeira. Atinge os aeroportos e quem precisa de ajuda para se deslocar neles.",
+ "dica": "Estende às administrações aeroportuárias a obrigação de fornecer carros e cadeiras de rodas, motorizados ou não, para atender pessoas com deficiência ou mobilidade reduzida.",
+ "ficha": "Passa a obrigar as administrações aeroportuárias e os responsáveis por centros comerciais ou estabelecimentos congêneres a fornecer carros e cadeiras de rodas, motorizados ou não, a pessoas com deficiência ou com mobilidade reduzida. O atendimento deve ser prestado em todas as áreas, internas e externas, sob a gestão desses responsáveis. A lei entra em vigor cento e vinte dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2348640",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235004"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2968818"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235004",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2968818",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-05-20",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

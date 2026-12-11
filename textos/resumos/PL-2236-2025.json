@@ -1,15 +1,17 @@
 {
  "chave": "PL-2236-2025",
  "rotulo": "PL 2236/2025",
- "dica": "Reconhece a atuação das parteiras tradicionais junto a comunidades indígenas, quilombolas, ribeirinhas e rurais na Amazônia Legal e prevê que o órgão federal gestor do SUS adote diretrizes para incluí-las nas políticas de saúde.",
- "ficha": "Reconhece a atuação das parteiras tradicionais junto a comunidades indígenas, quilombolas, ribeirinhas e rurais na Amazônia Legal, no âmbito do SUS. O órgão federal gestor do SUS deve adotar diretrizes para incentivar o reconhecimento institucional das parteiras e sua inclusão nas redes de atenção, promover programas de formação continuada, estimular o acesso a insumos básicos, equipamentos, transporte e apoio logístico e fomentar a articulação com as equipes da Estratégia Saúde da Família. A União poderá firmar convênios e instrumentos de cooperação técnica e financeira com estados, municípios e organizações da sociedade civil.",
+ "dica": "Reconhece a atuação das parteiras tradicionais junto a comunidades indígenas, quilombolas, ribeirinhas e rurais e integra suas práticas às políticas de saúde do SUS, de forma complementar, sem substituir a assistência de profissionais habilitados nem criar vínculo com a administração pública.",
+ "ficha": "O órgão federal gestor do SUS adotará diretrizes orientadoras e indutoras para incentivar a articulação das parteiras com a rede de saúde, promover formação continuada sem certificação profissional, estimular o acesso a insumos, equipamentos e transporte e articular encaminhamento de gestantes e recém-nascidos em risco. A União poderá firmar convênios com Estados, Distrito Federal, Municípios e organizações da sociedade civil. A implementação depende de regulamentação e correrá à conta das dotações de cada ente, sem despesa obrigatória de caráter continuado.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2507270",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2903242"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210949"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2903242",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210949",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

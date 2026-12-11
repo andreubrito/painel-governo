@@ -1,21 +1,22 @@
 {
  "chave": "PL-31-2026",
  "rotulo": "PL 31/2026",
- "dica": "Acrescenta parágrafo à Lei nº 15.202, de 11 de setembro de 2025: os demais profissionais da educação escolar básica a que se refere o art. 61 da Lei nº 9.394, de 20 de dezembro de 1996, também farão jus ao documento de identificação nacional, na forma do regulamento.",
- "ficha": "Altera a Lei nº 15.202, de 11 de setembro de 2025, para incluir os profissionais da educação escolar básica entre os destinatários do documento de identificação nacional. Acrescenta ao art. 1º o § 2º, pelo qual também farão jus ao documento os demais profissionais da educação escolar básica a que se refere o art. 61 da Lei nº 9.394, de 20 de dezembro de 1996, na forma do regulamento.",
+ "dica": "Amplia o direito ao documento de identificação nacional da Lei nº 15.202, de 11 de setembro de 2025, para os profissionais da educação escolar básica do art. 61 da Lei nº 9.394 e para trabalhadores das unidades escolares em funções pedagógicas, administrativas, técnicas, operacionais e de apoio.",
+ "ficha": "Acrescenta o § 2º ao art. 1º da Lei nº 15.202, de 11 de setembro de 2025. Também fazem jus ao documento de identificação nacional os profissionais da educação escolar básica a que se refere o art. 61 da Lei nº 9.394, de 20 de dezembro de 1996, e os trabalhadores que atuem nas unidades escolares em funções pedagógicas, administrativas, técnicas, operacionais e de apoio.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600073",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075916"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075916",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196422"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075916",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

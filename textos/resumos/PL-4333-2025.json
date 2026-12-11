@@ -1,22 +1,22 @@
 {
  "chave": "PL-4333-2025",
  "rotulo": "PL 4333/2025",
- "dica": "Acrescenta o art. 310-A ao Código de Processo Penal: em prisão em flagrante por crime com pena máxima superior a 4 anos, ou com violência ou grave ameaça, presume-se, de forma relativa, a necessidade da prisão cautelar.",
- "ficha": "Nesses casos o juiz mantém a prisão por prazo não superior a 60 dias, salvo se, em decisão fundamentada, reconhecer a ausência de risco e a suficiência de outras medidas cautelares. Concluídas as providências ou passados 60 dias desde a prisão, o juiz reavalia a situação e pode converter a prisão em preventiva, substituí-la por medidas cautelares do art. 319 ou conceder liberdade provisória, com ou sem fiança.",
+ "dica": "Amplia a prisão temporária para 15 dias, prorrogáveis por igual período em caso de comprovada necessidade, e fixa o prazo do inquérito em 15 dias para o indiciado preso em flagrante ou preventivamente e em 30 dias para o solto.",
+ "ficha": "Amplia a prisão temporária para 15 dias, prorrogáveis por igual período em caso de comprovada necessidade. Cria hipótese de prisão em flagrante para quem é localizado logo após ser identificado como autor de crime doloso praticado com violência ou grave ameaça a pessoa, havendo elementos probatórios objetivos e contemporâneos que indiquem de forma inequívoca a autoria e risco concreto e atual de fuga do distrito da culpa. Quem der causa à violação de dispositivo de monitoração eletrônica para descumprir as medidas é levado ao juiz, que decide em 24 horas sobre a regressão de regime.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2555110",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171855",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989339"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3053999"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989339",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3053999",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,16 +1,18 @@
 {
  "chave": "PL-385-2024",
  "rotulo": "PL 385/2024",
- "dica": "Prevê que lei federal, estadual, distrital ou municipal discipline a perda da função de membro de conselho dos direitos da criança e do adolescente e obriga esses conselhos a publicar relatório semestral.",
- "ficha": "Muda o art. 89 do Estatuto da Criança e do Adolescente. A lei disporá sobre a perda da função de membro do conselho nas hipóteses de irregular ou mau funcionamento deste, ou de desídia do membro. Todos os Conselhos dos Direitos da Criança e do Adolescente ficam obrigados a publicar relatório semestral de suas atividades, das políticas públicas trabalhadas e da utilização dos recursos dos Fundos que administram.",
+ "dica": "Define deveres dos membros dos Conselhos dos Direitos da Criança e do Adolescente e prevê a perda da função, por processo administrativo ou decisão judicial, em caso de descumprimento.",
+ "ficha": "Entre os deveres estão defender os direitos das crianças e dos adolescentes, participar das sessões e prestar contas à sociedade. A função não é remunerada, e lei de cada ente da Federação dispõe sobre a perda dela. Parte das informações que os conselhos divulgam deve compor relatório detalhado de atividades, apresentado e divulgado no mínimo semestralmente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2418454",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170130",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2388732"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e0491545-c768-4dbe-973f-ee38b9e07af9"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2388732",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e0491545-c768-4dbe-973f-ee38b9e07af9",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-05-14",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

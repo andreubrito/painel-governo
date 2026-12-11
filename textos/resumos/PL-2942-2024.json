@@ -1,22 +1,22 @@
 {
  "chave": "PL-2942-2024",
  "rotulo": "PL 2942/2024",
- "dica": "Determina o monitoramento eletrônico de agressores em casos de violência doméstica: o juiz poderá ordenar o uso de dispositivo, como tornozeleira, como medida protetiva de urgência, em caso de risco iminente à vítima, de descumprimento de medida anterior ou quando julgar necessário.",
- "ficha": "Determina que o dispositivo seja instalado e monitorado pelas autoridades competentes conforme determinação judicial, e que o agressor seja informado das áreas de exclusão. A vítima poderá receber dispositivo de alerta acionado se o agressor entrar nessas áreas. O descumprimento resulta em prisão preventiva, conforme decisão judicial, e em aumento das sanções penais conforme a gravidade da violação. As vítimas monitoradas terão acesso a serviços de assistência social, psicológica e jurídica.",
+ "dica": "Determina que, havendo risco atual ou iminente à vida ou à integridade da mulher em situação de violência doméstica ou de seus dependentes, o agressor seja imediatamente submetido à monitoração eletrônica, e que a vítima receba aplicação ou dispositivo que alerte sobre a aproximação dele.",
+ "ficha": "A monitoração eletrônica é aplicada pela autoridade judicial ou, em Município que não seja sede de comarca, pelo delegado de polícia, que comunica o juiz em até 24 horas. Aumenta de 1/3 até a metade a pena do descumprimento de medida protetiva se houver violação das áreas de exclusão ou do dispositivo. Exige que no mínimo 6% dos recursos empenhados do FNSP vão a ações de enfrentamento da violência contra a mulher, incluída a compra de equipamentos de monitoração.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2449741",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173035",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2455837"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5d89f91f-e627-43a5-9e20-ecf92cdecf39"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2455837",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5d89f91f-e627-43a5-9e20-ecf92cdecf39",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-03-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
