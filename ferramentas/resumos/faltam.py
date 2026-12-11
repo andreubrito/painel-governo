@@ -60,7 +60,7 @@ def velhos(dias):
     def confere(k):
         tipo, num, ano = k.split("-")
         r = suspeitos[k]
-        c = candidatos(tipo, camara(tipo, num, ano), senado(tipo, num, ano))
+        c = candidatos(tipo, camara(tipo, num, ano), senado(tipo, num, ano), num, ano)
         if not c or c[0]["url"] == r.get("texto_lido"):
             return False
         atual = (r.get("texto_lido_data") or r.get("fonte_lida_em") or "")

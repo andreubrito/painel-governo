@@ -113,6 +113,9 @@ def texto_pdf(url):
             f.flush()
             r = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", f.name, "-"], capture_output=True, timeout=120)
             txt = r.stdout.decode("utf-8", "replace")
+    elif dados[:5] == b"{\\rtf":   # o Senado ainda serve texto antigo em RTF
+        r = subprocess.run(["pandoc", "-f", "rtf", "-t", "plain", "--wrap=none"], input=dados, capture_output=True, timeout=120)
+        txt = r.stdout.decode("utf-8", "replace")
     else:
         txt = re.sub(r"<[^>]+>", " ", dados.decode("utf-8", "replace"))
     txt = re.sub(r"[ \t]+", " ", txt)
@@ -210,7 +213,7 @@ PAPEIS = [
 ]
 
 
-def candidatos(tipo, cam, sen):
+def candidatos(tipo, cam, sen, num="", ano=""):
     """Textos oficiais da proposição, do que deve ser lido primeiro para o último."""
     c = []
 
@@ -231,22 +234,34 @@ def candidatos(tipo, cam, sen):
                 junta(4, dia, url, "texto aprovado pela Câmara", "Câmara")
             elif tipo == "MPV" and desc == "Recebimento" and re.search(r"\bPLV\b|Projeto de Lei de Convers", desp):
                 junta(3, dia, url, "texto aprovado na comissão mista", "Congresso")
-            elif desc == "Parecer do(a) Relator(a)" and org != "PLEN" and PARECER_MUDA.search(desp):
-                depois = tram[i + 1:]
-                apr = next((u for u in depois if u.get("siglaOrgao") == org
-                            and u.get("descricaoTramitacao") == "Aprovação do Parecer"), None)
-                if not apr:
+            elif desc == "Aprovação do Parecer" and org != "PLEN":
+                # os pareceres do relator nesta comissão desde a aprovação anterior; vale o último (um segundo parecer
+                # ou a complementação de voto refaz o primeiro), com o último que diz "com substitutivo" de reserva
+                ini = max((j for j, u in enumerate(tram[:i]) if u.get("siglaOrgao") == org
+                           and u.get("descricaoTramitacao") == "Aprovação do Parecer"), default=-1)
+                pareceres = [u for u in tram[ini + 1:i] if u.get("siglaOrgao") == org and u.get("url")
+                             and u.get("descricaoTramitacao") == "Parecer do(a) Relator(a)"]
+                mudam = [u for u in pareceres if PARECER_MUDA.search(u.get("despacho") or "")]
+                if not mudam:
                     continue
-                # vale o último parecer do relator antes da aprovação
-                if any(u.get("siglaOrgao") == org and u.get("descricaoTramitacao") == "Parecer do(a) Relator(a)"
-                       and (u.get("dataHora") or "") <= (apr.get("dataHora") or "") for u in depois):
-                    continue
-                if SUBSTITUTIVO.search(desp):
-                    junta(3, apr.get("dataHora"), url, "texto do substitutivo aprovado em comissão da Câmara", "Câmara",
-                          recorte="substitutivo")
+                if any(SUBSTITUTIVO.search(u.get("despacho") or "") for u in mudam):
+                    d_, r_ = "texto do substitutivo aprovado em comissão da Câmara", "substitutivo"
                 else:
-                    junta(3, apr.get("dataHora"), url, "texto inicial com as emendas aprovadas em comissão da Câmara",
-                          "Câmara", recorte="emendas")
+                    d_, r_ = "texto inicial com as emendas aprovadas em comissão da Câmara", "emendas"
+                for pref, u in ((2, pareceres[-1]), (1, mudam[-1])):
+                    junta(3, t.get("dataHora"), u["url"], d_, "Câmara", recorte=r_, pref=pref)
+            elif (desc == "Aprovação de Proposição (Plenário)" and tipo != "MPV"
+                  and re.match(r"Aprovad[oa] (?:em (?:primeiro|segundo) turno,? )?(?:o Substitutivo|a Subemenda Substitutiva)", desp)):
+                # substitutivo aprovado pelo Plenário: vale até sair a redação final (nível 4, mesma data ou depois);
+                # se o despacho cita outro projeto, a aprovação é do principal (este é apensado) e não conta aqui
+                citados = re.findall(r"nº ([\d.]+),? de (\d{4})", desp)
+                if citados and not any(n.replace(".", "") == num and a == ano for n, a in citados):
+                    continue
+                par = [u for u in tram[:i] if u.get("siglaOrgao") == "PLEN" and u.get("url")
+                       and u.get("descricaoTramitacao") == "Parecer do(a) Relator(a)"]
+                if par:
+                    junta(3, dia, par[-1]["url"], "texto do substitutivo aprovado pelo Plenário da Câmara", "Câmara",
+                          recorte="substitutivo")
     if sen:
         for d in sen.get("documentos") or []:
             for padrao, nivel, desc in PAPEIS:
@@ -263,21 +278,31 @@ def candidatos(tipo, cam, sen):
     return saida
 
 
-def legivel(txt):
+def legivel(txt, minimo=40):
     toks = re.findall(r"[A-Za-zÀ-ÿ]+", txt[:4000].lower())
-    return len(toks) >= 40 and sum(t in COMUNS for t in toks) / len(toks) >= 0.12
+    return len(toks) >= minimo and sum(t in COMUNS for t in toks) / len(toks) >= 0.12
 
 
 def recortar(txt, recorte):
     """Do parecer do relator, só o texto que a comissão aprovou: o substitutivo (do título em maiúsculas até o fim)
     ou as emendas (depois do voto). Sem o título, nada: o parecer inteiro não serve de fonte."""
     if recorte == "substitutivo":
-        achou = list(re.finditer(r"\n\s*(SUBSTITUTIVO (?:AO|ADOTADO|DA COMISS)|SUBEMENDA SUBSTITUTIVA)", txt))
-        return txt[achou[-1].start():].strip() if achou else ""
+        achou = list(re.finditer(r"\n\s*(SUBSTITUTIVO\s+(?:AO|ADOTADO|DA COMISS|À|PROJETO|N[º°o.]|\(|GLOBAL)|SUBEMENDA SUBSTITUTIVA)", txt))
+        if achou:
+            return txt[achou[-1].start():].strip()
+        # sem o título (complementação de voto, por exemplo): o último "decreta" depois do voto e o cabeçalho dele
+        voto = list(re.finditer(r"\n\s*(II+\s*[-–.]\s*)?VOTO D[OA] RELATOR", txt, re.I))
+        dec = [m for m in re.finditer(r"(?i)o congresso nacional decreta|a c[âa]mara dos deputados resolve|promulgam a seguinte emenda", txt)
+               if not voto or m.start() > voto[-1].end()]
+        if not dec:
+            return ""
+        cab = [m for m in re.finditer(r"\n\s*(PROJETO DE (?:LEI|DECRETO|RESOLU)|PROPOSTA DE EMENDA)", txt[:dec[-1].start()])]
+        ini = cab[-1].start() if cab and dec[-1].start() - cab[-1].start() < 2500 else max(0, dec[-1].start() - 1200)
+        return txt[ini:].strip()
     if recorte == "emendas":
         voto = list(re.finditer(r"\n\s*(II+\s*[-–.]\s*)?VOTO D[OA] RELATOR", txt, re.I))
         ini = voto[-1].end() if voto else 0
-        m = re.search(r"\n\s*EMENDA(?: DE REDA[ÇC][ÃA]O| MODIFICATIVA| ADITIVA| SUPRESSIVA| SUBSTITUTIVA)?\s*(?:N[º°o.]|\d|\n)", txt[ini:])
+        m = re.search(r"\n\s*EMENDA(?: DE REDA[ÇC][ÃA]O| MODIFICATIVA| ADITIVA| SUPRESSIVA| SUBSTITUTIVA| D[OA] RELATORA?)?\s*(?:N[º°o.]|\d|\n)", txt[ini:])
         return txt[ini + m.start():ini + m.start() + LIMITE_JUSTIF].strip() if m else ""
     return txt
 
@@ -308,10 +333,10 @@ def preparar(item, saida):
         raise RuntimeError(f"coleta incompleta: {(cam or {}).get('erro') or (sen or {}).get('erro')}")
     teor, url_teor, nota, descartados, escolhido = "", None, 0, [], None
     # 1. o texto final ou o mais novo aprovado (Casa ou comissão)
-    for cand in candidatos(tipo, cam, sen)[:4]:
+    for cand in candidatos(tipo, cam, sen, num, ano)[:5]:
         txt = texto_pdf(cand["url"])
         parte = recortar(txt, cand["recorte"]) if txt else ""
-        if parte and legivel(parte):
+        if parte and legivel(parte, 8 if cand["recorte"] == "emendas" else 40):
             escolhido, url_teor, nota = cand, cand["url"], 2
             teor = parte
             break
