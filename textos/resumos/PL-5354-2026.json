@@ -1,0 +1,19 @@
+{
+ "chave": "PL-5354-2026",
+ "rotulo": "PL 5354/2026",
+ "dica": "Institui o Dia Nacional da Limpeza, celebrado todo ano em 20 de setembro. A data pode ter mutirões de limpeza, campanhas educativas e ações de reconhecimento dos profissionais da limpeza urbana.",
+ "ficha": "Institui o Dia Nacional da Limpeza, celebrado todo ano em 20 de setembro. A data tem como objetivos, entre outros, estimular ações coletivas e voluntárias de limpeza de espaços de uso comum e fomentar a educação ambiental e sanitária. As ações podem ser promovidas pelo poder público em cooperação com instituições de ensino e pesquisa, cooperativas de catadores, empresas e outros, observadas as disponibilidades orçamentárias, sendo vedada a criação de despesa obrigatória.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175783",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/84ac3832-d1ba-4ddc-a4ec-a520105a499e"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/84ac3832-d1ba-4ddc-a4ec-a520105a499e",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

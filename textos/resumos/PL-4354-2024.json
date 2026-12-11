@@ -1,0 +1,20 @@
+{
+ "chave": "PL-4354-2024",
+ "rotulo": "PL 4354/2024",
+ "dica": "Reconhece o rock nacional como manifestação da cultura nacional.",
+ "ficha": "Reconhece o rock nacional como manifestação da cultura nacional. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2468640",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176419",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2819880"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2819880",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

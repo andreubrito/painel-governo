@@ -1,0 +1,19 @@
+{
+ "chave": "PL-3040-2025",
+ "rotulo": "PL 3040/2025",
+ "dica": "Permite que empresas tributadas pelo lucro real deduzam do Imposto sobre a Renda, de 2025 a 2030, gastos com programas de capacitação em TIC de empregados de 18 a 29 anos, até 5% do imposto devido.",
+ "ficha": "Permite às empresas tributadas pelo lucro real deduzir do Imposto sobre a Renda, entre os anos-calendário de 2025 e 2030, os gastos com programas de capacitação em TIC de empregados de 18 a 29 anos, limitada a dedução a 5% do imposto devido. Os programas devem ser feitos em parceria com instituições públicas de ensino superior, Institutos Federais, escolas técnicas públicas ou o SENAI. O impacto orçamentário fica limitado a R$ 100 milhões ao ano. Acrescenta à Lei nº 10.973, de 2 de dezembro de 2004, artigo sobre o estímulo de União, Estados, Distrito Federal e Municípios a programas de capacitação de jovens em habilidades tecnológicas.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169285",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b1870f68-4a27-4114-8303-6bd0e41c5fc6"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b1870f68-4a27-4114-8303-6bd0e41c5fc6",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

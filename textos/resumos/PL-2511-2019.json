@@ -1,0 +1,19 @@
+{
+ "chave": "PL-2511-2019",
+ "rotulo": "PL 2511/2019",
+ "dica": "Muda os limites da Reserva Biológica de Santa Isabel, nos municípios de Pirambu e Pacatuba, no litoral de Sergipe, que passa a ter área aproximada de 5.199 ha.",
+ "ficha": "Estabelece, por memorial descritivo com coordenadas planas UTM, os novos limites da Reserva Biológica de Santa Isabel, criada pelo Decreto nº 96.999, de 20 de outubro de 1988, com área aproximada de 5.199 ha. O subsolo não integra esses limites. A zona de amortecimento mínima de 3 km da reserva e suas normas serão definidas por ato do órgão ou entidade competente do Poder Executivo.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/136493",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/db89c1df-1861-4069-b843-1e8eea5c667c"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/db89c1df-1861-4069-b843-1e8eea5c667c",
+ "fonte_lida_em": "2026-12-10",
+ "escrito_em": "2026-12-10",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
