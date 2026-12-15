@@ -52,6 +52,8 @@ FONTES = {
             ("Agenda das comissões", "/dadosabertos/comissao/agenda/{inicio}/{fim}", TESTADO_EM),
             ("Processos legislativos", "/dadosabertos/processo?sigla=&numero=&ano=", TESTADO_EM),
             ("Autoria de senadores", "/dadosabertos/processo?codigoParlamentarAutor={codigo}&tramitouLegislaturaAtual=S", TESTADO_EM),
+            ("Resultado do Plenário e das sessões conjuntas, mês a mês (texto oficial do que se decidiu, com e sem votação nominal)",
+             "/dadosabertos/plenario/resultado/mes/{AAAAMMDD}", "2026-12-15"),
         ],
         "aviso": "Serviços marcados como DEPRECATED na documentação (materia/*, plenario/lista/votacao, senador/*/votacoes) não são usados.",
     },

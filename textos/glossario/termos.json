@@ -1,0 +1,1384 @@
+{
+ "sobre": "Glossário do Painel de Governo. Textos escritos em linguagem simples a partir das fontes oficiais citadas em cada termo; nenhum número vem de IA. Conferido em 15/12/2026.",
+ "conferido_em": "2026-12-15",
+ "grupos": [
+  {
+   "id": "tipos",
+   "nome": "Tipos de proposição"
+  },
+  {
+   "id": "caminho",
+   "nome": "Caminho de uma proposição"
+  },
+  {
+   "id": "plenario",
+   "nome": "Plenário e votação"
+  },
+  {
+   "id": "partidos",
+   "nome": "Partidos e lideranças"
+  },
+  {
+   "id": "calendario",
+   "nome": "Calendário e mandato"
+  },
+  {
+   "id": "emendas",
+   "nome": "Orçamento e emendas"
+  }
+ ],
+ "fontes": {
+  "cn": {
+   "nome": "Glossário Legislativo do Congresso Nacional",
+   "url": "https://www.congressonacional.leg.br/legislacao-e-publicacoes/glossario-legislativo/-/legislativo/termo/{id}"
+  },
+  "sen": {
+   "nome": "Glossário legislativo da Agência Senado",
+   "url": "https://www12.senado.leg.br/noticias/glossario-legislativo"
+  },
+  "cf": {
+   "nome": "Constituição Federal",
+   "url": "https://legis.senado.leg.br/norma/579494/publicacao/16434817"
+  },
+  "l14208": {
+   "nome": "Lei nº 14.208/2021",
+   "url": "https://legis.senado.leg.br/norma/34969522/publicacao/34969687"
+  },
+  "l4320": {
+   "nome": "Lei nº 4.320/1964",
+   "url": "https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-4320-17-marco-1964-376590-normaatualizada-pl.html"
+  },
+  "rescn1": {
+   "nome": "Resolução nº 1/2006-CN",
+   "url": "https://www2.camara.leg.br/legin/fed/rescon/2006/resolucao-1-22-dezembro-2006-548706-normaatualizada-pl.html"
+  }
+ },
+ "termos": [
+  {
+   "id": "proposicao",
+   "termo": "Proposição",
+   "grupo": "tipos",
+   "def": "Nome geral de tudo o que se apresenta para decisão da Câmara, do Senado ou do Congresso: projetos, propostas de emenda à Constituição, medidas provisórias, emendas e requerimentos.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "proposicao",
+     "ref": "RICD, art. 100; RISF, art. 211"
+    }
+   ]
+  },
+  {
+   "id": "pl",
+   "termo": "PL",
+   "nome": "Projeto de lei",
+   "grupo": "tipos",
+   "def": "Projeto de lei ordinária, a forma mais comum de lei. Aprovado pelas duas Casas por maioria simples, vai à sanção ou ao veto do Presidente da República. Em registros antigos do Senado aparece como PLS (projeto de senador) ou PLC (projeto vindo da Câmara).",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "projeto_de_lei_pl",
+     "ref": "CF, art. 61; RICD, art. 109, I; RISF, art. 213, I"
+    },
+    {
+     "de": "cf",
+     "ref": "arts. 47 e 66"
+    }
+   ]
+  },
+  {
+   "id": "plp",
+   "termo": "PLP",
+   "nome": "Projeto de lei complementar",
+   "grupo": "tipos",
+   "def": "Projeto de lei complementar: trata de assuntos que a Constituição reserva a esse tipo de lei, como regras de finanças públicas e de tributos. Precisa de maioria absoluta: 257 deputados e 41 senadores.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "projeto_de_lei_complementar_plp",
+     "ref": "RICD, art. 109, I; RISF, art. 213, I"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 69"
+    }
+   ]
+  },
+  {
+   "id": "pec",
+   "termo": "PEC",
+   "nome": "Proposta de emenda à Constituição",
+   "grupo": "tipos",
+   "def": "Proposta de emenda à Constituição. É votada em dois turnos em cada Casa e precisa de três quintos dos votos em cada turno: 308 deputados e 49 senadores. Não vai à sanção: é promulgada pelas Mesas da Câmara e do Senado.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "proposta_de_emenda_a_constituicao_pec",
+     "ref": "RICD, arts. 201 a 203; RISF, art. 354"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 60, §§ 2º e 3º"
+    }
+   ],
+   "achar": "^Especial \\(Art\\. 202"
+  },
+  {
+   "id": "mpv",
+   "termo": "MPV",
+   "nome": "Medida provisória",
+   "grupo": "tipos",
+   "def": "Medida provisória: norma que o Presidente da República edita em caso de relevância e urgência, com força de lei desde a publicação. Vale por 60 dias, prorrogáveis uma vez por mais 60, sem contar o recesso; se não for convertida em lei nesse prazo, perde a eficácia. Depois de 45 dias sem votação, tranca a pauta da Casa em que estiver.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "medida_provisoria_mpv"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 62, §§ 3º, 4º e 6º"
+    }
+   ],
+   "achar": "^Urg[êe]ncia \\(Art\\. 62"
+  },
+  {
+   "id": "plv",
+   "termo": "PLV",
+   "nome": "Projeto de lei de conversão",
+   "grupo": "tipos",
+   "def": "Projeto de lei de conversão: o texto de uma medida provisória com as mudanças feitas pelo relator e aprovadas pelo Congresso. Quando o PLV é aprovado, vai à sanção; até lá, a MP continua valendo como foi editada.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "projeto_de_lei_de_conversao_plv",
+     "ref": "Resolução nº 1/2002-CN, art. 5º, § 4º"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 62, § 12"
+    }
+   ]
+  },
+  {
+   "id": "pln",
+   "termo": "PLN",
+   "nome": "Projeto de lei do Congresso Nacional",
+   "grupo": "tipos",
+   "def": "Projeto de lei do Congresso Nacional: trata do orçamento (plano plurianual, diretrizes orçamentárias, orçamento anual e créditos adicionais). Só o Presidente da República apresenta. Recebe parecer da Comissão Mista de Orçamento e é votado pelo Congresso Nacional, com deputados e senadores.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "projeto_de_lei_do_congresso_nacional_pln",
+     "ref": "Resolução nº 1/2006-CN, art. 2º"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 166"
+    }
+   ]
+  },
+  {
+   "id": "pdl",
+   "termo": "PDL",
+   "nome": "Projeto de decreto legislativo",
+   "grupo": "tipos",
+   "def": "Projeto de decreto legislativo: trata de assuntos que só o Congresso decide, sem sanção do Presidente, como aprovar tratados internacionais, sustar atos do Executivo que passem do poder de regulamentar e regular os efeitos de uma medida provisória que perdeu a validade. Em registros antigos aparece como PDC (Câmara) ou PDS (Senado).",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "projeto_de_decreto_legislativo_pdl",
+     "ref": "RICD, art. 109, II; RISF, art. 213, II"
+    },
+    {
+     "de": "cf",
+     "ref": "arts. 49, I e V, e 62, § 3º"
+    }
+   ]
+  },
+  {
+   "id": "prs",
+   "termo": "PRS e PRC",
+   "nome": "Projeto de resolução",
+   "grupo": "tipos",
+   "def": "Projeto de resolução: trata de assuntos internos de uma Casa, como o regimento, ou de decisões que a Constituição dá só ao Senado, como autorizar operações de crédito externo de estados e municípios. Não vai à sanção. PRS é do Senado; PRC, da Câmara.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "projeto_de_resolucao_do_senado_federal_prs",
+     "ref": "RISF, art. 213, III"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 52, V a IX"
+    }
+   ]
+  },
+  {
+   "id": "emenda",
+   "termo": "Emenda",
+   "grupo": "tipos",
+   "def": "Proposta de mudança no texto de outra proposição: acrescenta, retira ou altera trechos. Pode ser apresentada nas comissões ou no Plenário.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "emenda",
+     "ref": "RICD, art. 118; RISF, arts. 211, VI, e 230 a 234"
+    }
+   ]
+  },
+  {
+   "id": "substitutivo",
+   "termo": "Substitutivo",
+   "grupo": "tipos",
+   "def": "Emenda que troca o texto inteiro da proposição por outro, em geral o texto do relator. No Senado, o substitutivo aprovado passa por mais uma votação, o turno suplementar.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "substitutivo",
+     "ref": "RICD, art. 118, § 4º; RISF, art. 282"
+    }
+   ]
+  },
+  {
+   "id": "emenda-aglutinativa",
+   "termo": "Emenda aglutinativa",
+   "grupo": "tipos",
+   "def": "Emenda que junta num texto só o de outras emendas, ou o de uma emenda com o do projeto. Existe só na Câmara.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "emenda_aglutinativa",
+     "ref": "RICD, art. 118, § 3º"
+    }
+   ]
+  },
+  {
+   "id": "requerimento",
+   "termo": "Requerimento",
+   "grupo": "tipos",
+   "def": "Pedido formal de um parlamentar ou de um líder: votar com urgência, adiar, retirar de pauta, votar um trecho em separado, convocar um ministro. Quem decide é o presidente, a comissão ou o Plenário, conforme o caso.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "requerimento",
+     "ref": "RICD, arts. 114 a 117; RISF, arts. 214 e seguintes"
+    }
+   ]
+  },
+  {
+   "id": "veto",
+   "termo": "Veto",
+   "grupo": "tipos",
+   "def": "Recusa do Presidente da República a um projeto aprovado, no todo ou em parte, por julgá-lo inconstitucional ou contrário ao interesse público. O Congresso decide em sessão conjunta se mantém ou derruba; para derrubar são precisos 257 deputados e 41 senadores. Depois de 30 dias sem decisão, o veto tranca a pauta da sessão conjunta.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "veto_presidencial"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 66, §§ 1º, 4º e 6º"
+    }
+   ]
+  },
+  {
+   "id": "norma-juridica",
+   "termo": "Norma jurídica",
+   "grupo": "tipos",
+   "def": "Lei, emenda constitucional, decreto legislativo ou resolução que já existe oficialmente. “Transformado em norma jurídica” quer dizer que a proposição virou norma e foi publicada.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "norma_juridica"
+    }
+   ]
+  },
+  {
+   "id": "orcamento",
+   "termo": "PPA, LDO e LOA",
+   "nome": "Leis do orçamento",
+   "grupo": "tipos",
+   "def": "As três leis do orçamento, todas propostas pelo Presidente da República. O plano plurianual (PPA) fixa metas para quatro anos; a lei de diretrizes orçamentárias (LDO), as metas e regras do ano seguinte; a lei orçamentária anual (LOA), as receitas e despesas do ano. Tramitam como PLN.",
+   "fonte": [
+    {
+     "de": "sen"
+    },
+    {
+     "de": "cf",
+     "ref": "arts. 165 e 166"
+    }
+   ]
+  },
+  {
+   "id": "credito",
+   "termo": "Crédito adicional",
+   "nome": "Crédito suplementar, especial ou extraordinário",
+   "grupo": "tipos",
+   "def": "Autorização para gastar além do que está no orçamento. Suplementar: reforça uma despesa já prevista. Especial: cria uma despesa que não estava prevista. Extraordinário: para despesas imprevisíveis e urgentes, como calamidade pública, e é aberto por medida provisória.",
+   "fonte": [
+    {
+     "de": "sen"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 167, § 3º"
+    }
+   ]
+  },
+  {
+   "id": "tramitacao",
+   "termo": "Tramitação",
+   "grupo": "caminho",
+   "def": "O caminho que a proposição percorre no Congresso: apresentação, envio às comissões, pareceres, votações e envio à outra Casa, à sanção ou à promulgação.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "tramitacao",
+     "ref": "RICD, arts. 131 a 136; RISF, arts. 251 a 255"
+    }
+   ]
+  },
+  {
+   "id": "despacho",
+   "termo": "Despacho",
+   "grupo": "caminho",
+   "def": "Decisão do presidente da Casa ou de uma comissão sobre o andamento da proposição. O primeiro despacho define por quais comissões ela vai passar e, na Câmara, se a decisão final será das comissões ou do Plenário.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "despacho"
+    },
+    {
+     "de": "cn",
+     "id": "distribuicao",
+     "ref": "RICD, art. 139; RISF, arts. 48, X, e 49"
+    }
+   ]
+  },
+  {
+   "id": "relator",
+   "termo": "Relator",
+   "grupo": "caminho",
+   "def": "Parlamentar escolhido para estudar a proposição numa comissão ou no Plenário e apresentar o parecer, recomendando aprovar, aprovar com mudanças ou rejeitar.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "relator",
+     "ref": "RICD, art. 41, VI; RISF, arts. 126 e seguintes"
+    }
+   ]
+  },
+  {
+   "id": "parecer",
+   "termo": "Parecer",
+   "grupo": "caminho",
+   "def": "Opinião oficial de uma comissão, ou do relator que fala por ela no Plenário, a favor ou contra a proposição. Pode trazer emendas ou um substitutivo.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "parecer"
+    },
+    {
+     "de": "cn",
+     "id": "parecer_de_plenario",
+     "ref": "RICD, art. 157, § 2º; RISF, arts. 140 e 346"
+    }
+   ]
+  },
+  {
+   "id": "comissao",
+   "termo": "Comissão permanente",
+   "grupo": "caminho",
+   "def": "Grupo fixo de parlamentares que examina as proposições de um tema, como saúde, educação ou finanças, e fiscaliza o governo nessa área. Muitas podem aprovar projetos sem passar pelo Plenário.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "comissao_permanente",
+     "ref": "RICD, arts. 22, I, e 32; RISF, arts. 97 a 105"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 58"
+    }
+   ]
+  },
+  {
+   "id": "comissao-especial",
+   "termo": "Comissão especial",
+   "grupo": "caminho",
+   "def": "Comissão temporária da Câmara criada para dar parecer sobre uma PEC, um projeto de código ou uma proposta que envolva mais de três comissões de mérito.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "comissao_especial",
+     "ref": "RICD, art. 34"
+    }
+   ]
+  },
+  {
+   "id": "comissao-mista",
+   "termo": "Comissão mista",
+   "grupo": "caminho",
+   "def": "Comissão com deputados e senadores. Cada medida provisória tem uma, que dá o parecer antes das votações na Câmara e no Senado; a Comissão Mista de Orçamento (CMO) examina os projetos do orçamento.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "comissao_mista"
+    },
+    {
+     "de": "cn",
+     "id": "comissao_mista_de_medida_provisoria_cmmpv"
+    },
+    {
+     "de": "cf",
+     "ref": "arts. 62, § 9º, e 166, § 1º"
+    }
+   ]
+  },
+  {
+   "id": "terminativo",
+   "termo": "Terminativo ou conclusivo",
+   "grupo": "caminho",
+   "def": "Quando a comissão decide no lugar do Plenário. Na Câmara chama-se apreciação conclusiva; no Senado, decisão terminativa. Se um décimo da Casa recorrer (52 deputados ou 9 senadores), o Plenário passa a decidir.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "apreciacao_conclusiva",
+     "ref": "RICD, arts. 24, II, 58 e 132, § 2º"
+    },
+    {
+     "de": "cn",
+     "id": "decisao_terminativa",
+     "ref": "RISF, arts. 91 e 92"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 58, § 2º, I"
+    }
+   ],
+   "achar": "^Conclusiva|Terminativ"
+  },
+  {
+   "id": "parecer-terminativo",
+   "termo": "Parecer terminativo",
+   "grupo": "caminho",
+   "def": "Na Câmara, o parecer da Comissão de Constituição e Justiça sobre constitucionalidade, ou da Comissão de Finanças e Tributação sobre o impacto no orçamento. Se for contrário, a proposição é arquivada, salvo recurso ao Plenário.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "parecer_terminativo"
+    },
+    {
+     "de": "cn",
+     "id": "recurso_contra_parecer_terminativo_de_comissao",
+     "ref": "RICD, arts. 54 e 144"
+    }
+   ]
+  },
+  {
+   "id": "recurso",
+   "termo": "Recurso",
+   "grupo": "caminho",
+   "def": "Pedido para que o Plenário decida o que uma comissão decidiu sozinha (assinado por um décimo da Casa), ou para rever uma decisão do presidente, como a resposta a uma questão de ordem.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "recurso_contra_apreciacao_conclusiva",
+     "ref": "RICD, arts. 24, II, 58 e 132, § 2º"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 58, § 2º, I"
+    }
+   ]
+  },
+  {
+   "id": "apensacao",
+   "termo": "Tramitação em conjunto",
+   "nome": "Apensação",
+   "grupo": "caminho",
+   "def": "Quando uma proposição é juntada a outra sobre o mesmo assunto e as duas passam a andar e a ser decididas juntas. Também se diz apensação. A proposição juntada aparece como “tramitando em conjunto”.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "tramitacao_em_conjunto",
+     "ref": "RICD, arts. 139, I, 142 e 143; RISF, arts. 48 e 258 a 260"
+    }
+   ]
+  },
+  {
+   "id": "regime",
+   "termo": "Regime de tramitação",
+   "grupo": "caminho",
+   "def": "O ritmo da proposição. Ordinário: com todos os prazos e formalidades. Prioridade: entra na pauta logo depois das urgentes; vale, por exemplo, para projetos do Executivo, do Judiciário e do Senado. Urgência: dispensa prazos e formalidades.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "regime_de_tramitacao_ordinaria",
+     "ref": "RICD, arts. 52, III, e 151, III"
+    },
+    {
+     "de": "cn",
+     "id": "regime_de_prioridade",
+     "ref": "RICD, arts. 52, II, 151, II, e 158"
+    }
+   ],
+   "achar": "^(Ordin[áa]ri|Prioridade)"
+  },
+  {
+   "id": "casa-iniciadora",
+   "termo": "Casa iniciadora",
+   "grupo": "caminho",
+   "def": "A Casa onde a proposição começou. Projetos do Presidente da República, do Supremo Tribunal Federal e dos tribunais superiores começam na Câmara.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "casa_iniciadora"
+    },
+    {
+     "de": "cf",
+     "ref": "arts. 64 e 65"
+    }
+   ]
+  },
+  {
+   "id": "casa-revisora",
+   "termo": "Casa revisora",
+   "grupo": "caminho",
+   "def": "A Casa que examina o que a outra aprovou. Se aprovar sem mudanças, o projeto vai à sanção; se rejeitar, é arquivado; se mudar o texto, ele volta à Casa iniciadora, que decide só sobre as mudanças.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "casa_revisora"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 65"
+    }
+   ]
+  },
+  {
+   "id": "redacao-final",
+   "termo": "Redação final",
+   "grupo": "caminho",
+   "def": "Versão definitiva do texto aprovado, com as emendas incorporadas. É votada no Plenário antes de o texto seguir para a outra Casa ou para a sanção.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "redacao_final",
+     "ref": "RICD, arts. 195, § 1º, e 196; RISF, arts. 317 e seguintes"
+    }
+   ]
+  },
+  {
+   "id": "autografo",
+   "termo": "Autógrafo",
+   "grupo": "caminho",
+   "def": "O documento oficial com o texto aprovado que uma Casa envia à outra, à sanção ou à promulgação.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "autografo",
+     "ref": "RICD, art. 200, § 1º; RISF, arts. 328 e 329"
+    }
+   ]
+  },
+  {
+   "id": "sancao",
+   "termo": "Sanção",
+   "grupo": "caminho",
+   "def": "Concordância do Presidente da República com o projeto aprovado, que assim vira lei. O prazo é de 15 dias úteis; sem manifestação nesse prazo, a sanção é tácita.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "sancao"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 66, §§ 1º e 3º"
+    }
+   ]
+  },
+  {
+   "id": "promulgacao",
+   "termo": "Promulgação",
+   "grupo": "caminho",
+   "def": "Ato que declara que a norma passa a existir. As emendas constitucionais são promulgadas pelas Mesas da Câmara e do Senado. Quando o veto é derrubado ou a sanção é tácita, o Presidente da República promulga; se não o fizer em 48 horas, o presidente do Senado promulga.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "promulgacao"
+    },
+    {
+     "de": "cf",
+     "ref": "arts. 60, § 3º, e 66, § 7º"
+    }
+   ]
+  },
+  {
+   "id": "arquivamento",
+   "termo": "Arquivamento",
+   "grupo": "caminho",
+   "def": "Fim da tramitação sem virar norma: por rejeição, por prejudicialidade, por parecer terminativo contrário ou pelo fim da legislatura. Em certos casos, a proposição pode ser desarquivada e voltar de onde parou.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "arquivamento_de_proposicao"
+    },
+    {
+     "de": "cn",
+     "id": "desarquivamento_de_proposicao",
+     "ref": "RICD, art. 105, parágrafo único; RISF, art. 332, §§ 1º e 2º"
+    }
+   ]
+  },
+  {
+   "id": "prejudicada",
+   "termo": "Prejudicada",
+   "grupo": "caminho",
+   "def": "Proposição que perde o sentido e é arquivada sem votação, por exemplo porque outra sobre o mesmo assunto já foi decidida ou porque o prazo passou.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "prejudicialidade",
+     "ref": "RICD, arts. 163 e 164; RISF, art. 334"
+    }
+   ]
+  },
+  {
+   "id": "retirada",
+   "termo": "Retirada pelo autor",
+   "grupo": "caminho",
+   "def": "O autor pode pedir, em qualquer fase, para encerrar a proposição. O pedido é decidido pelo presidente da Casa ou pelo Plenário.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "retirada_de_proposicao",
+     "ref": "RICD, art. 104; RISF, arts. 256 e 257"
+    }
+   ]
+  },
+  {
+   "id": "devolucao",
+   "termo": "Devolução ao autor",
+   "grupo": "caminho",
+   "def": "O presidente da Casa devolve ao autor a proposição claramente inconstitucional, contrária ao regimento, mal formalizada ou sobre assunto que não é da Casa.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "devolucao_de_proposicao",
+     "ref": "RICD, art. 137, § 1º; RISF, art. 48, XI"
+    }
+   ]
+  },
+  {
+   "id": "plenario",
+   "termo": "Plenário",
+   "grupo": "plenario",
+   "def": "A reunião de todos os membros da Casa, que dá a palavra final sobre a maioria das proposições. Também é o nome do salão onde ela acontece.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "plenario"
+    }
+   ],
+   "achar": "^Sujeita .* Plen[áa]rio"
+  },
+  {
+   "id": "pauta",
+   "termo": "Pauta e Ordem do Dia",
+   "grupo": "plenario",
+   "def": "A pauta é a lista do que será discutido e votado numa sessão ou reunião. A Ordem do Dia é a parte da sessão em que as votações acontecem.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "pauta"
+    },
+    {
+     "de": "cn",
+     "id": "ordem_do_dia"
+    }
+   ]
+  },
+  {
+   "id": "sobrestamento",
+   "termo": "Pauta trancada",
+   "nome": "Sobrestamento",
+   "grupo": "plenario",
+   "def": "Quando uma matéria com prazo vencido impede a votação das outras até ser decidida: medida provisória depois de 45 dias, projeto do Presidente com urgência depois de 45 dias em cada Casa, veto depois de 30 dias. Também se diz sobrestamento.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "sobrestamento_de_pauta"
+    },
+    {
+     "de": "cf",
+     "ref": "arts. 62, § 6º, 64, § 2º, e 66, § 6º"
+    }
+   ]
+  },
+  {
+   "id": "quorum",
+   "termo": "Quórum",
+   "grupo": "plenario",
+   "def": "Número mínimo de parlamentares para que uma decisão valha. Para votar qualquer matéria é preciso a presença da maioria absoluta: 257 deputados ou 41 senadores.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "quorum"
+    },
+    {
+     "de": "cn",
+     "id": "quorum_de_deliberacao"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 47"
+    }
+   ]
+  },
+  {
+   "id": "maioria-simples",
+   "termo": "Maioria simples",
+   "grupo": "plenario",
+   "def": "Mais da metade dos votos dos presentes, desde que haja quórum. É a regra para projeto de lei ordinária e para a maioria das votações.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "maioria_simples",
+     "ref": "RICD, art. 183; RISF, art. 288"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 47"
+    }
+   ]
+  },
+  {
+   "id": "maioria-absoluta",
+   "termo": "Maioria absoluta",
+   "grupo": "plenario",
+   "def": "Mais da metade de todos os membros, estejam presentes ou não: 257 dos 513 deputados e 41 dos 81 senadores. É exigida, por exemplo, para lei complementar e para derrubar veto.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "maioria_absoluta",
+     "ref": "RICD, art. 183, § 1º; RISF, art. 288, III"
+    },
+    {
+     "de": "cf",
+     "ref": "arts. 66, § 4º, e 69"
+    }
+   ]
+  },
+  {
+   "id": "tres-quintos",
+   "termo": "Três quintos",
+   "grupo": "plenario",
+   "def": "Quórum das PECs: 308 dos 513 deputados e 49 dos 81 senadores, em cada um dos dois turnos.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "quorum_qualificado"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 60, § 2º"
+    }
+   ]
+  },
+  {
+   "id": "votacao-simbolica",
+   "termo": "Votação simbólica",
+   "grupo": "plenario",
+   "def": "Votação sem registro de cada voto: o presidente pede que quem é a favor permaneça como está e proclama o resultado. É a forma mais comum. Dela não há placar nem lista de votos.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "votacao_simbolica",
+     "ref": "RICD, art. 185; RISF, art. 293"
+    }
+   ]
+  },
+  {
+   "id": "votacao-nominal",
+   "termo": "Votação nominal",
+   "grupo": "plenario",
+   "def": "Votação em que o voto de cada parlamentar fica registrado, em geral no painel eletrônico. É dela que vêm o placar e os votos mostrados neste painel.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "votacao_nominal",
+     "ref": "RICD, arts. 186 e 187; RISF, art. 294"
+    }
+   ]
+  },
+  {
+   "id": "verificacao",
+   "termo": "Verificação de votação",
+   "grupo": "plenario",
+   "def": "Pedido para repetir pelo painel eletrônico uma votação simbólica, registrando o voto de cada um. Na Câmara exige seis centésimos dos deputados (31) ou líderes que os representem; no Senado, o apoio de três senadores.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "verificacao_de_votacao",
+     "ref": "RICD, arts. 185, § 3º, e 186, III; RISF, art. 293"
+    }
+   ]
+  },
+  {
+   "id": "votacao-secreta",
+   "termo": "Votação secreta",
+   "grupo": "plenario",
+   "def": "Votação em que o voto de cada parlamentar não é revelado. A Constituição a exige, por exemplo, na aprovação pelo Senado de ministros de tribunais, diretores do Banco Central e embaixadores.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "votacao_secreta",
+     "ref": "RICD, art. 188; RISF, arts. 291 e 295 a 297"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 52, III, IV e XI"
+    }
+   ]
+  },
+  {
+   "id": "texto-base",
+   "termo": "Texto-base",
+   "grupo": "plenario",
+   "def": "Votação do texto principal “ressalvados os destaques”: aprova-se o conjunto e deixam-se para depois os trechos destacados. A votação só termina quando os destaques são decididos.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "destaque",
+     "ref": "RICD, arts. 161 e 162; RISF, arts. 312 a 314"
+    }
+   ]
+  },
+  {
+   "id": "destaque",
+   "termo": "Destaque",
+   "grupo": "plenario",
+   "def": "Pedido para votar à parte um trecho do texto ou uma emenda. Depois do texto-base, cada destaque é votado: “mantido o texto” quer dizer que o trecho destacado continua; “suprimido”, que sai.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "destaque",
+     "ref": "RICD, arts. 161 e 162; RISF, arts. 312 a 314"
+    },
+    {
+     "de": "cn",
+     "id": "destaque_para_votacao_em_separado_dvs"
+    }
+   ]
+  },
+  {
+   "id": "turno",
+   "termo": "Turno",
+   "grupo": "plenario",
+   "def": "Cada rodada de discussão e votação. Quase tudo tem turno único; a PEC tem dois turnos em cada Casa, com intervalo entre eles. No Senado, o substitutivo aprovado passa por um turno suplementar.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "turno_de_discussao_e_votacao",
+     "ref": "RICD, art. 148; RISF, arts. 270 e 271"
+    },
+    {
+     "de": "cn",
+     "id": "turno_suplementar"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 60, § 2º"
+    }
+   ]
+  },
+  {
+   "id": "intersticio",
+   "termo": "Interstício",
+   "grupo": "plenario",
+   "def": "Intervalo mínimo, contado em sessões, dias ou horas, entre duas etapas, como entre os dois turnos de uma PEC. O Plenário pode aprovar a dispensa do interstício para votar antes.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "intersticio",
+     "ref": "RICD, art. 150; RISF, art. 280"
+    }
+   ]
+  },
+  {
+   "id": "preferencia",
+   "termo": "Preferência",
+   "grupo": "plenario",
+   "def": "Ordem em que as matérias ou os textos são votados. O requerimento de preferência pede para votar primeiro uma proposição, ou um texto (por exemplo, um substitutivo) antes de outro.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "preferencia",
+     "ref": "RICD, arts. 159 e 160; RISF, art. 311"
+    }
+   ]
+  },
+  {
+   "id": "regime-urgencia",
+   "termo": "Regime de urgência",
+   "grupo": "plenario",
+   "def": "Tramitação mais rápida: dispensa prazos e formalidades, mas não o quórum, os pareceres e as publicações. Na Câmara, a urgência pedida por líderes é votada num requerimento próprio, antes do mérito.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "regime_de_urgencia",
+     "ref": "RICD, arts. 52, I, 151, I, e 152; RISF, arts. 336 e seguintes"
+    },
+    {
+     "de": "cn",
+     "id": "urgencia_regimental"
+    }
+   ],
+   "achar": "^Urg[êe]ncia \\(Art\\. 15[0-9]"
+  },
+  {
+   "id": "urgencia-constitucional",
+   "termo": "Urgência constitucional",
+   "grupo": "plenario",
+   "def": "Urgência pedida pelo Presidente da República para um projeto seu. Cada Casa tem 45 dias para decidir; depois disso, a pauta fica trancada até a votação. O prazo não corre no recesso.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "urgencia_constitucional"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 64, §§ 1º, 2º e 4º"
+    }
+   ],
+   "achar": "^Urg[êe]ncia \\(Art\\. 64"
+  },
+  {
+   "id": "pressupostos-mp",
+   "termo": "Relevância e urgência da MP",
+   "grupo": "plenario",
+   "def": "Antes do mérito de uma medida provisória, cada Casa vota se ela atende aos pressupostos da Constituição: relevância e urgência. Se a resposta for não, a MP é arquivada.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "pressupostos_constitucionais_de_medida_provisoria"
+    },
+    {
+     "de": "cn",
+     "id": "admissibilidade_de_medida_provisoria",
+     "ref": "Resolução nº 1/2002-CN"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 62, § 5º"
+    }
+   ]
+  },
+  {
+   "id": "obstrucao",
+   "termo": "Obstrução",
+   "grupo": "plenario",
+   "def": "Recursos para atrasar ou impedir uma votação: discursos, pedidos de adiamento, saída do Plenário para tirar o quórum. Quando o líder anuncia obstrução, a presença dos seus liderados não conta para o quórum.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "obstrucao",
+     "ref": "RICD, art. 82, § 6º; RISF, art. 13, § 2º"
+    }
+   ]
+  },
+  {
+   "id": "orientacao",
+   "termo": "Orientação de bancada",
+   "grupo": "plenario",
+   "def": "Indicação do líder sobre como a bancada deve votar: Sim, Não, Liberado (cada um decide), Obstrução ou Abstenção. O líder do Governo também orienta.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "orientacao_de_bancada",
+     "ref": "RICD, arts. 10, IV, e 192, § 2º; RISF, art. 308"
+    }
+   ]
+  },
+  {
+   "id": "encaminhamento",
+   "termo": "Encaminhamento de votação",
+   "grupo": "plenario",
+   "def": "Fala de um líder, ou de quem ele indicar, a favor ou contra a matéria logo antes da votação, para orientar a bancada.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "encaminhamento_de_votacao",
+     "ref": "RICD, art. 192; RISF, arts. 308 a 310"
+    }
+   ]
+  },
+  {
+   "id": "adiamento",
+   "termo": "Adiamento",
+   "grupo": "plenario",
+   "def": "Pedido para deixar a discussão ou a votação para outra sessão.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "adiamento_de_votacao",
+     "ref": "RICD, art. 193; RISF, art. 315"
+    }
+   ]
+  },
+  {
+   "id": "retirada-pauta",
+   "termo": "Retirada de pauta",
+   "grupo": "plenario",
+   "def": "Saída de uma matéria da Ordem do Dia da sessão. Ela pode voltar à pauta em outra data.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "retirada_de_pauta",
+     "ref": "RICD, art. 117, VI"
+    }
+   ]
+  },
+  {
+   "id": "pedido-vista",
+   "termo": "Pedido de vista",
+   "grupo": "plenario",
+   "def": "Pedido de um membro de comissão para examinar melhor a proposição, o que adia a votação na comissão por um prazo curto.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "pedido_de_vista",
+     "ref": "RICD, art. 57, XVI; RISF, art. 132"
+    }
+   ]
+  },
+  {
+   "id": "votacao-em-globo",
+   "termo": "Votação em globo",
+   "grupo": "plenario",
+   "def": "Votação de várias partes de uma só vez (o texto inteiro, ou um grupo de emendas), em vez de item por item.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "votacao_em_globo",
+     "ref": "RICD, art. 189; RISF, art. 300, II"
+    }
+   ]
+  },
+  {
+   "id": "sessao-deliberativa",
+   "termo": "Sessão deliberativa",
+   "grupo": "plenario",
+   "def": "Sessão com pauta de votações. A extraordinária acontece fora do dia ou do horário fixos e serve só para votar.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "sessao_deliberativa",
+     "ref": "RICD, art. 65, II; RISF, art. 154"
+    },
+    {
+     "de": "cn",
+     "id": "sessao_extraordinaria"
+    }
+   ]
+  },
+  {
+   "id": "sessao-conjunta",
+   "termo": "Sessão conjunta",
+   "grupo": "plenario",
+   "def": "Deputados e senadores reunidos como Congresso Nacional, sob a presidência do presidente do Senado, para votar vetos, o orçamento e os créditos (PLN), entre outros casos. Câmara e Senado contam os votos em separado.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "sessao_conjunta"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 57, §§ 3º e 5º"
+    }
+   ]
+  },
+  {
+   "id": "questao-ordem",
+   "termo": "Questão de ordem",
+   "grupo": "plenario",
+   "def": "Pergunta de um parlamentar ao presidente sobre como aplicar o regimento ou a Constituição a um caso. Da resposta cabe recurso.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "questao_de_ordem",
+     "ref": "RICD, arts. 57, XXI, e 95; RISF, art. 403"
+    }
+   ]
+  },
+  {
+   "id": "acordo-liderancas",
+   "termo": "Acordo de lideranças",
+   "grupo": "plenario",
+   "def": "Entendimento entre os líderes para resolver uma questão pendente, como a ordem das votações.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "acordo_de_liderancas",
+     "ref": "RICD, art. 150, parágrafo único; RISF, art. 412, III"
+    }
+   ]
+  },
+  {
+   "id": "lider",
+   "termo": "Líder",
+   "grupo": "partidos",
+   "def": "Parlamentar escolhido para representar o partido ou bloco: orienta os votos e faz pedidos em nome da bancada. O Presidente da República indica o líder do Governo.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "lider",
+     "ref": "RICD, arts. 9º a 11-A; RISF, arts. 62 e 66"
+    },
+    {
+     "de": "cn",
+     "id": "lideranca"
+    }
+   ]
+  },
+  {
+   "id": "colegio-lideres",
+   "termo": "Colégio de Líderes",
+   "grupo": "partidos",
+   "def": "Os líderes da Maioria, da Minoria, dos partidos, dos blocos e do Governo na Câmara. É ouvido pelo presidente da Casa, por exemplo, na organização da pauta.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "colegio_de_lideres",
+     "ref": "RICD, art. 20"
+    }
+   ]
+  },
+  {
+   "id": "bloco",
+   "termo": "Bloco parlamentar",
+   "grupo": "partidos",
+   "def": "Aliança de dois ou mais partidos que passam a atuar na Casa como uma só bancada, com um líder comum.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "bloco_parlamentar",
+     "ref": "RICD, art. 12; RISF, art. 61"
+    }
+   ]
+  },
+  {
+   "id": "federacao",
+   "termo": "Federação",
+   "grupo": "partidos",
+   "def": "Dois ou mais partidos que se unem e atuam como se fossem um só, inclusive no Congresso, por pelo menos quatro anos. A federação é registrada no Tribunal Superior Eleitoral.",
+   "fonte": [
+    {
+     "de": "l14208",
+     "ref": "Lei nº 9.096/1995, art. 11-A, incluído pela Lei nº 14.208/2021"
+    }
+   ]
+  },
+  {
+   "id": "maioria-minoria",
+   "termo": "Maioria, Minoria e Oposição",
+   "grupo": "partidos",
+   "def": "A Maioria é o partido ou bloco com mais da metade da Casa ou, se nenhum tiver, o maior. A Minoria é o maior partido ou bloco que se opõe à Maioria. A Oposição reúne os que se opõem ao Governo. Cada uma tem líder, que também orienta os votos.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "maioria_parlamentar",
+     "ref": "RICD, art. 13; RISF, art. 65"
+    },
+    {
+     "de": "cn",
+     "id": "minoria_parlamentar"
+    },
+    {
+     "de": "cn",
+     "id": "oposicao"
+    }
+   ]
+  },
+  {
+   "id": "mesa",
+   "termo": "Mesa",
+   "grupo": "partidos",
+   "def": "Presidente, vice-presidentes e secretários que dirigem a Casa. A Mesa do Congresso é presidida pelo presidente do Senado, e os demais cargos se alternam entre deputados e senadores.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "mesa_do_congresso_nacional"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 57, § 5º"
+    }
+   ]
+  },
+  {
+   "id": "legislatura",
+   "termo": "Legislatura",
+   "grupo": "calendario",
+   "def": "Período de quatro anos entre a posse dos eleitos e a posse dos seguintes. A 57ª vai até 31/01/2027; a 58ª começa em 01/02/2027.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "legislatura"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 44, parágrafo único"
+    }
+   ]
+  },
+  {
+   "id": "sessao-legislativa",
+   "termo": "Sessão legislativa",
+   "grupo": "calendario",
+   "def": "O ano de trabalho do Congresso: de 2 de fevereiro a 17 de julho e de 1º de agosto a 22 de dezembro. Cada legislatura tem quatro.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "sessao_legislativa"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 57"
+    }
+   ]
+  },
+  {
+   "id": "recesso",
+   "termo": "Recesso",
+   "grupo": "calendario",
+   "def": "Os períodos sem sessões ordinárias: de 18 a 31 de julho e de 23 de dezembro a 1º de fevereiro. O recesso de julho só acontece depois de aprovada a LDO. No recesso param os prazos das medidas provisórias e da urgência constitucional.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "recesso_parlamentar"
+    },
+    {
+     "de": "cf",
+     "ref": "arts. 57, 62, § 4º, e 64, § 4º"
+    }
+   ]
+  },
+  {
+   "id": "convocacao-extraordinaria",
+   "termo": "Convocação extraordinária",
+   "grupo": "calendario",
+   "def": "Chamada do Congresso para trabalhar no recesso, feita, por exemplo, pelo Presidente da República ou pelos presidentes da Câmara e do Senado, com a aprovação da maioria absoluta de cada Casa. Só se vota o que estiver na convocação, além das medidas provisórias em vigor, que entram automaticamente.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "convocacao_extraordinaria"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 57, §§ 6º a 8º"
+    }
+   ]
+  },
+  {
+   "id": "em-exercicio",
+   "termo": "Em exercício",
+   "grupo": "calendario",
+   "def": "Parlamentar que ocupa a cadeira na data, seja o titular ou um suplente.",
+   "fonte": []
+  },
+  {
+   "id": "suplente",
+   "termo": "Suplente",
+   "grupo": "calendario",
+   "def": "Quem assume a cadeira quando o titular se afasta, por exemplo para ser ministro. Cada senador é eleito com dois suplentes; na Câmara, assume o próximo da lista do partido ou da federação.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "suplente_de_parlamentar"
+    },
+    {
+     "de": "cf",
+     "ref": "arts. 46, § 3º, e 56, § 1º"
+    }
+   ]
+  },
+  {
+   "id": "empenho",
+   "termo": "Empenho",
+   "grupo": "emendas",
+   "def": "Ato da autoridade que compromete o dinheiro do orçamento com uma despesa e cria para o governo a obrigação de pagá-la. Não pode passar do crédito aprovado. É o primeiro passo da execução de uma emenda; depois vêm a liquidação e o pagamento.",
+   "fonte": [
+    {
+     "de": "l4320",
+     "ref": "arts. 58 e 59"
+    }
+   ]
+  },
+  {
+   "id": "liquidacao",
+   "termo": "Liquidação",
+   "grupo": "emendas",
+   "def": "Conferência, com os documentos, de que o credor tem direito ao pagamento: o que se deve pagar, quanto e a quem. Na obra, na compra ou no serviço, é a verificação do que foi entregue. Vem depois do empenho e antes do pagamento.",
+   "fonte": [
+    {
+     "de": "l4320",
+     "ref": "art. 63"
+    }
+   ]
+  },
+  {
+   "id": "restos-a-pagar",
+   "termo": "Restos a pagar",
+   "grupo": "emendas",
+   "def": "Despesa empenhada e não paga até 31 de dezembro, que passa para os anos seguintes. A lei separa os processados dos não processados.",
+   "fonte": [
+    {
+     "de": "l4320",
+     "ref": "art. 36"
+    }
+   ]
+  },
+  {
+   "id": "emenda-individual",
+   "termo": "Emenda individual",
+   "grupo": "emendas",
+   "def": "Emenda de um deputado ou senador ao projeto de orçamento. A Constituição limita o total a 2% da receita corrente líquida do ano anterior, metade para a saúde, e obriga o governo a executá-las. Para estados e municípios, o dinheiro vai por transferência especial, direto ao caixa do ente e sem convênio, ou por transferência com finalidade definida.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 166, §§ 9º e 11, e art. 166-A"
+    }
+   ]
+  },
+  {
+   "id": "emenda-bancada",
+   "termo": "Emenda de bancada",
+   "grupo": "emendas",
+   "def": "Emenda da bancada de um estado ou do Distrito Federal ao projeto de orçamento, decidida em reunião com o apoio de pelo menos três quartos dos deputados e dois terços dos senadores do estado. A Constituição também obriga a execução, até 1% da receita corrente líquida.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 166, § 12"
+    },
+    {
+     "de": "rescn1",
+     "ref": "art. 47"
+    }
+   ]
+  },
+  {
+   "id": "emenda-comissao",
+   "termo": "Emenda de comissão",
+   "grupo": "emendas",
+   "def": "Emenda ao projeto de orçamento apresentada por uma comissão permanente da Câmara, do Senado ou do Congresso, sobre assunto da sua área e com a ata da reunião que a decidiu. Deve ter caráter institucional e interesse nacional ou regional.",
+   "fonte": [
+    {
+     "de": "rescn1",
+     "ref": "arts. 43 e 44"
+    }
+   ]
+  }
+ ]
+}

@@ -251,3 +251,179 @@ def situacao_da_fase(tipo, fase, camara, senado, congresso):
     else:
         ordem = (c, s, cn)
     return next((x for x in ordem if x), None)
+
+
+# ------------------------------------------------------------------ o que se votou (Plenário da Câmara, do Senado e do Congresso)
+# A Câmara registra cada decisão do Plenário com uma descrição curta ("Aprovado o Requerimento de Urgência (Art. 155
+# do RICD).", "Mantido o texto.", "Aprovada a Redação Final..."), com ou sem votação nominal. A regra diz que tipo de
+# decisão é, para a tela explicar em poucas palavras; o texto oficial vai junto. Amostra: 7.180 decisões do Plenário
+# de 01/02/2023 a 14/12/2026. O que a regra não reconhece fica como "outra decisão", com o texto oficial.
+# tipo → (rótulo, termo do glossário)
+DELIBERACOES = {
+    "texto": ("Texto principal", None),
+    "texto_base": ("Texto-base, com destaques a votar", "texto-base"),
+    "turno1": ("Primeiro turno", "turno"),
+    "turno2": ("Segundo turno", "turno"),
+    "destaque": ("Destaque", "destaque"),
+    "emenda": ("Emenda", "emenda"),
+    "emendas_senado": ("Mudanças feitas pela outra Casa", "casa-revisora"),
+    "redacao": ("Redação final", "redacao-final"),
+    "urgencia": ("Urgência", "regime-urgencia"),
+    "pressupostos": ("Relevância e urgência da medida provisória", "pressupostos-mp"),
+    "intersticio": ("Dispensa do prazo entre os turnos", "intersticio"),
+    "preferencia": ("Preferência", "preferencia"),
+    "recurso": ("Recurso", "recurso"),
+    "requerimento": ("Requerimento de procedimento", "requerimento"),
+    "outro": ("Outra decisão", None),
+}
+_D_REGIME = re.compile(r"^Altera[çc][ãa]o do Regime de Tramita[çc][ãa]o", re.I)
+_D_REGRAS = (
+    ("destaque", re.compile(r"^(Mantid|Suprimid)[oa]s? (o|os) (texto|dispositivo)", re.I)),
+    ("pressupostos", re.compile(r"pressupostos constitucionais", re.I)),
+    ("urgencia", re.compile(r"urg[êe]ncia", re.I)),
+    ("intersticio", re.compile(r"interst[íi]cio", re.I)),
+    ("preferencia", re.compile(r"prefer[êe]ncia", re.I)),
+    ("recurso", re.compile(r"^(Aprovad|Rejeitad)[oa]s? o Recurso", re.I)),
+    ("redacao", re.compile(r"Reda[çc][ãa]o Final", re.I)),
+    ("emendas_senado", re.compile(r"(Emendas?|Substitutivo|dispositivos|artigos?|art\.).{0,40}\bdo Senado\b|Emendas? do Senado", re.I)),
+    ("turno2", re.compile(r"\bem segundo turno\b", re.I)),
+    ("turno1", re.compile(r"\bem primeiro turno\b", re.I)),
+    ("texto", re.compile(r"^(Aprovad|Rejeitad)[oa]s?,? (?:por unanimidade, )?(o|a) (Projeto|Proposta|Medida Provis|Substitutivo|Subemenda Substitutiva|"
+                         r"Submenda Substitutiva|Emenda Aglutinativa Substitutiva|Mensagem)", re.I)),
+    ("emenda", re.compile(r"Emenda|Subemenda|Submenda", re.I)),
+    ("requerimento", re.compile(r"Requerimento", re.I)),
+)
+_D_PLACAR = re.compile(r"\s*(?:Votos:\s*)?(?:Sr\.[^:]*:\s*)?Sim:\s*\d+.*$", re.I | re.S)
+_D_RESSALVA = re.compile(r"ressalvad[oa]s? (?:o|os) destaques?", re.I)
+
+
+def sem_placar(descricao):
+    """A descrição sem o placar que a Câmara às vezes põe no fim ("Sim: 295; Não: 114; Total: 410."): o placar vai à parte."""
+    return re.sub(r"\s+", " ", _D_PLACAR.sub("", descricao or "")).strip()
+
+
+def deliberacao_camara(descricao, aprovacao=None):
+    """Tipo e resultado de uma decisão do Plenário da Câmara, pela descrição oficial.
+
+    Devolve (tipo, resultado) ou None quando o registro não é uma decisão do Plenário: a mudança de regime das
+    proposições que tramitam em conjunto é efeito de outra decisão e sai. resultado: aprovado, rejeitado, mantido
+    ou retirado (destaque) ou None.
+    """
+    d = sem_placar(descricao)
+    if not d or _D_REGIME.match(d):
+        return None
+    tipo = next((t for t, exp in _D_REGRAS if exp.search(d)), "outro")
+    if tipo == "texto" and _D_RESSALVA.search(d):
+        tipo = "texto_base"
+    if tipo == "destaque":
+        res = "mantido" if re.match(r"Mantid", d, re.I) else "retirado"
+    elif re.match(r"(Requerimento )?Aprovad", d, re.I):
+        res = "aprovado"
+    elif re.match(r"(Requerimento )?Rejeitad", d, re.I):
+        res = "rejeitado"
+    else:
+        res = {1: "aprovado", 0: "rejeitado", "1": "aprovado", "0": "rejeitado"}.get(aprovacao)
+    return tipo, res
+
+
+# Nome por extenso na descrição → sigla da Câmara. Decreto legislativo e resolução de antes de 2019 têm outra sigla (PDC, PRC).
+_D_NOMES = (("Projeto de Lei Complementar", "PLP"), ("Projeto de Lei de Conversão", "PLV"), ("Projeto de Lei do Congresso Nacional", "PLN"),
+            ("Projeto de Lei", "PL"), ("Proposta de Emenda à Constituição", "PEC"), ("Projeto de Decreto Legislativo", "PDL"),
+            ("Medida Provisória", "MPV"), ("Projeto de Resolução", "PRC"))
+_D_CITA = re.compile(r"(" + "|".join(re.escape(n) for n, _ in _D_NOMES) + r")\s+n[º°o.]*\s*([\d.]+),?\s+de\s+(\d{4})"
+                     r"|\b(PLP|PLN|PL|PEC|PDL|MPV)\s+(?:n[º°o.]*\s*)?([\d.]+)(?:/|,? de )(\d{4})", re.I)
+
+
+def proposicao_citada(descricao):
+    """A primeira proposição que a descrição cita pelo nome ("ao Projeto de Lei nº 5.072, de 2026", "para o PL 562/2026",
+    "da PEC 26, de 2026"), como (tipo, número, ano), ou None."""
+    m = _D_CITA.search(descricao or "")
+    if not m:
+        return None
+    if m.group(1):
+        nome = m.group(1).lower()
+        tipo = next(s for n, s in _D_NOMES if n.lower() == nome)
+        num, ano = m.group(2), int(m.group(3))
+    else:
+        tipo, num, ano = m.group(4).upper(), m.group(5), int(m.group(6))
+    if ano < 2019 and tipo in ("PDL", "PRC"):
+        tipo = "PDC" if tipo == "PDL" else tipo
+    try:
+        return tipo, int(num.replace(".", "")), ano
+    except ValueError:
+        return None
+
+
+# Senado e Congresso: o serviço de resultado do Plenário manda o texto oficial do que se decidiu, em linhas como
+# "Resultado da matéria: Aprovado o projeto.", "Objeto da deliberação: ...", "Votação nominal: Sim: 72 ..." e o destino
+# ("A matéria vai à sanção."). A regra tira desse texto a frase do desfecho e o destino; o texto inteiro vai junto.
+_S_DESFECHO = re.compile(r"^Resultado da mat[ée]ria:\s*(.+)$", re.I)
+_S_RESULTADO = re.compile(r"^Resultado:\s*(.+)$", re.I)
+_S_DESTINO = re.compile(r"^(A mat[ée]ria (?:vai|retorna|volta|segue)\b.*|As? (?:mat[ée]rias?|propostas?|projetos?) (?:vão|vai|retornam?)\b.*|"
+                        r"O Projeto .* vai à .*|A Proposta .* vai à .*|"
+                        r"(?:O veto|Os vetos|O dispositivo|Os dispositivos|As partes?) (?:\w+ )?(?:rejeitad\w+ |derrubad\w+ )?(?:vai|vão) à .*)$", re.I)
+# resultado de passo que não é a decisão sobre o texto: requerimento, redação final, destaque mantido
+_S_PASSO = re.compile(r"requerimento|reda[çc][ãa]o final|^fica(m)? mantid|^mantid", re.I)
+
+
+def linhas_resultado(texto):
+    """O texto oficial do resultado em linhas, sem linhas vazias e com o placar junto da linha "Votação nominal"."""
+    linhas = [re.sub(r"\s+", " ", x).strip() for x in (texto or "").replace("\r", "").split("\n")]
+    linhas = [x for x in linhas if x]
+    saida = []
+    for x in linhas:
+        if saida and saida[-1].startswith("Votação nominal") and re.match(r"^(Sim|Não|Abstenção|Presidente|Total|Obstrução):", x):
+            saida[-1] = (saida[-1].rstrip(":") + (": " if saida[-1].endswith(":") or saida[-1] == "Votação nominal" else "; ") + x).replace(":: ", ": ")
+        else:
+            saida.append(x)
+    return saida
+
+
+def desfecho_senado(texto, indicador=None, sessao_conjunta=False):
+    """(frase do desfecho, resultado, destino) a partir do texto oficial do resultado no Senado ou no Congresso.
+
+    A frase é a última linha "Resultado da matéria" (a votação em dois turnos e a que se repete depois de um pedido de
+    verificação deixam o desfecho por último); na sessão conjunta, que decide Câmara e Senado em separado, são todas
+    elas. Sem essa linha, vale a última linha "Resultado". resultado: aprovado, rejeitado, retirado, nao_concluida ou
+    None. O destino é a linha que diz para onde a matéria vai, quando há.
+    """
+    linhas = []
+    for x in linhas_resultado(texto):   # "Resultado da matéria:" sozinho na linha: o texto vem na linha seguinte
+        if linhas and re.match(r"^Resultado(?: da mat[ée]ria)?:$", linhas[-1]):
+            linhas[-1] += " " + x
+        else:
+            linhas.append(x)
+    frases = [m.group(1).strip() for m in (_S_DESFECHO.match(x) for x in linhas) if m]
+    if frases and not sessao_conjunta:   # a redação final ou o requerimento que vêm depois não são o desfecho
+        frases = [x for x in frases if not _S_PASSO.search(x)] or frases
+    if frases:
+        frase = " ".join(frases) if sessao_conjunta else frases[-1]
+    else:
+        # sem "Resultado da matéria": a última decisão sobre o texto (aprovado ou rejeitado), e não o requerimento, a
+        # redação final ou o destaque que vêm depois dela; sem nenhuma, a última linha "Resultado"
+        res_l = [m.group(1).strip() for m in (_S_RESULTADO.match(x) for x in linhas) if m]
+        texto_l = [x for x in res_l if re.match(r"(aprovad|rejeitad)", x, re.I) and not _S_PASSO.search(x)]
+        frase = (texto_l or res_l or [None])[-1]
+    destino = next((x for x in linhas if _S_DESTINO.match(x)), None)
+    f = (frase or "").lower()
+    # sessão conjunta que vota na Câmara e depois no Senado: "Em votação na Câmara dos Deputados. Aprovado. ..."
+    etapas = re.findall(r"em votação (?:na|no) [^.]+\.\s*(aprovad|rejeitad|mantid)", f)
+    if indicador == "R" or f.startswith("retirad"):
+        res = "retirado"
+    elif indicador == "C":
+        res = "nao_concluida"
+    elif etapas:
+        res = "rejeitado" if any(e == "rejeitad" for e in etapas) else "aprovado"
+    elif f.startswith(("aprovad", "mantid")) or "definitivamente adotado" in f:
+        res = "aprovado"
+    elif f.startswith(("rejeitad", "derrubad")):
+        res = "rejeitado"
+    elif "adiad" in f or "deixa de ser apreciada" in f:
+        res = "adiado"
+    elif "sessão de discussão" in f:
+        res = "discussao"
+    elif "prejudicad" in f:
+        res = "prejudicado"
+    else:
+        res = None
+    return frase, res, destino

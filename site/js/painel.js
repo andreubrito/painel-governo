@@ -668,9 +668,10 @@
   const foraDaDica = a => !!a.closest('.cs, .cs-nav, .folha');
 
   // dica flutuante (computador): abre com o cursor parado 0,3 s sobre o link ou com o foco do teclado
-  let dicaEl = null, dicaAlvo = null, dicaT = 0, ultimoToque = 0;
+  let dicaEl = null, dicaAlvo = null, dicaT = 0, ultimoToque = 0, ultimoTipo = '';
   function mostrarDicaEm(a) {
     if (a.matches(PARL)) { mostrarDicaParl(a); return; }
+    if (a.matches(TERMO)) { glossario().then(() => { const h = textoTermoDe(a); if (h && dicaAlvo === a && a.isConnected) abrirDica(a, h); }); return; }
     const k = chaveDoLink(a);
     if (!k) return;
     resumos().then(async ds => {
@@ -683,23 +684,26 @@
         corpo = `<p class="dica__selo dica__selo--alto">Ementa oficial</p><p class="dica__txt">${esc(p.ementa)}</p>`;
       }
       if (dicaAlvo !== a || !a.isConnected) return;   // o cursor ou o foco já saiu
-      if (!dicaEl) {
-        dicaEl = document.createElement('div');
-        dicaEl.id = 'dicaProp'; dicaEl.className = 'dica'; dicaEl.setAttribute('role', 'tooltip'); dicaEl.hidden = true;
-        document.body.appendChild(dicaEl);
-      }
-      dicaEl.innerHTML = `<p class="dica__rot">${esc(rotProp(k))}</p>${corpo}`;
-      dicaEl.hidden = false;
-      a.setAttribute('aria-describedby', 'dicaProp');
-      // abaixo do link; sem espaço embaixo, acima; nunca fora da tela
-      const rl = a.getBoundingClientRect(), larg = document.documentElement.clientWidth;
-      dicaEl.style.left = '0px'; dicaEl.style.top = '0px';
-      const w = dicaEl.offsetWidth, h = dicaEl.offsetHeight;
-      let y = rl.bottom + 8;
-      if (y + h > window.innerHeight - 8 && rl.top - h - 8 >= 8) y = rl.top - h - 8;
-      dicaEl.style.left = Math.round(Math.max(12, Math.min(rl.left, larg - w - 12))) + 'px';
-      dicaEl.style.top = Math.round(y) + 'px';
+      abrirDica(a, `<p class="dica__rot">${esc(rotProp(k))}</p>${corpo}`);
     });
+  }
+  // abre a dica junto do link: abaixo; sem espaço embaixo, acima; nunca fora da tela
+  function abrirDica(a, html) {
+    if (!dicaEl) {
+      dicaEl = document.createElement('div');
+      dicaEl.id = 'dicaProp'; dicaEl.className = 'dica'; dicaEl.setAttribute('role', 'tooltip'); dicaEl.hidden = true;
+      document.body.appendChild(dicaEl);
+    }
+    dicaEl.innerHTML = html;
+    dicaEl.hidden = false;
+    a.setAttribute('aria-describedby', 'dicaProp');
+    const rl = a.getBoundingClientRect(), larg = document.documentElement.clientWidth;
+    dicaEl.style.left = '0px'; dicaEl.style.top = '0px';
+    const w = dicaEl.offsetWidth, h = dicaEl.offsetHeight;
+    let y = rl.bottom + 8;
+    if (y + h > window.innerHeight - 8 && rl.top - h - 8 >= 8) y = rl.top - h - 8;
+    dicaEl.style.left = Math.round(Math.max(12, Math.min(rl.left, larg - w - 12))) + 'px';
+    dicaEl.style.top = Math.round(y) + 'px';
   }
   // ---------- dica do parlamentar: foto, partido, situação, cargo e voto com o governo, ao parar o cursor sobre o nome ----------
   // Tudo vem das Casas (cadastro, lideranças, comissões e votações nominais) e do TSE, montado pela rotina em
@@ -736,21 +740,7 @@
     dadosDicaParl().then(d => {
       const x = d && d.itens && d.itens[id];
       if (!x || dicaAlvo !== a || !a.isConnected) return;   // sem dado ou o cursor já saiu
-      if (!dicaEl) {
-        dicaEl = document.createElement('div');
-        dicaEl.id = 'dicaProp'; dicaEl.className = 'dica'; dicaEl.setAttribute('role', 'tooltip'); dicaEl.hidden = true;
-        document.body.appendChild(dicaEl);
-      }
-      dicaEl.innerHTML = textoDicaParl(id, x, d);
-      dicaEl.hidden = false;
-      a.setAttribute('aria-describedby', 'dicaProp');
-      const rl = a.getBoundingClientRect(), larg = document.documentElement.clientWidth;
-      dicaEl.style.left = '0px'; dicaEl.style.top = '0px';
-      const w = dicaEl.offsetWidth, h = dicaEl.offsetHeight;
-      let y = rl.bottom + 8;
-      if (y + h > window.innerHeight - 8 && rl.top - h - 8 >= 8) y = rl.top - h - 8;
-      dicaEl.style.left = Math.round(Math.max(12, Math.min(rl.left, larg - w - 12))) + 'px';
-      dicaEl.style.top = Math.round(y) + 'px';
+      abrirDica(a, textoDicaParl(id, x, d));
     });
   }
   function esconderDica() {
@@ -765,7 +755,7 @@
     dicaAlvo = a;
     dicaT = setTimeout(() => mostrarDicaEm(a), 300);
   }
-  const linkDe = ev => (ev.target && ev.target.closest ? ev.target.closest(`${PROP}, ${PARL}`) : null);
+  const linkDe = ev => (ev.target && ev.target.closest ? ev.target.closest(`${PROP}, ${PARL}, ${TERMO}`) : null);
   document.addEventListener('pointerover', ev => {
     if (ev.pointerType !== 'mouse') return;
     const a = linkDe(ev);
@@ -775,7 +765,7 @@
     const a = linkDe(ev);
     if (a && a === dicaAlvo && !(ev.relatedTarget && a.contains(ev.relatedTarget)) && document.activeElement !== a) esconderDica();
   });
-  document.addEventListener('pointerdown', () => { ultimoToque = Date.now(); esconderDica(); }, true);
+  document.addEventListener('pointerdown', ev => { ultimoToque = Date.now(); ultimoTipo = ev.pointerType || ''; esconderDica(); }, true);
   document.addEventListener('focusin', ev => {
     const a = linkDe(ev);
     if (a && !foraDaDica(a) && Date.now() - ultimoToque > 600) agendarDica(a);   // foco vindo de toque ou clique não abre a dica
@@ -819,20 +809,23 @@
     resumos().then(ds => {
       const r = ds[k];
       if (!r) return;
-      if (!folhaEl) {
-        folhaEl = document.createElement('div');
-        folhaEl.className = 'folha'; folhaEl.setAttribute('role', 'dialog'); folhaEl.setAttribute('aria-labelledby', 'folhaRot'); folhaEl.hidden = true;
-        document.body.appendChild(folhaEl);
-      }
-      folhaEl.innerHTML = `<div class="folha__corpo" tabindex="-1"><p class="folha__rot" id="folhaRot">${esc(rotProp(k))}</p><p class="folha__txt">${esc(r[0])}</p>`
+      mostrarFolha(b, `<p class="folha__rot" id="folhaRot">${esc(rotProp(k))}</p><p class="folha__txt">${esc(r[0])}</p>`
         + `<p class="dica__selo">${esc(seloResumo(r[1], r[2], r[3]))}</p><div class="folha__acoes"><a class="bt bt--pri" href="/proposicao?id=${encodeURIComponent(k)}">Abrir a ficha</a>`
-        + '<button class="bt" type="button" data-fechar>Fechar</button></div></div>';
-      folhaEl.hidden = false;
-      folhaDe = b;
-      b.setAttribute('aria-expanded', 'true');
-      folhaEl.querySelector('[data-fechar]').onclick = () => fecharFolha(true);
-      folhaEl.querySelector('.folha__corpo').focus({ preventScroll: true });
+        + '<button class="bt" type="button" data-fechar>Fechar</button></div>');
     });
+  }
+  function mostrarFolha(b, html) {
+    if (!folhaEl) {
+      folhaEl = document.createElement('div');
+      folhaEl.className = 'folha'; folhaEl.setAttribute('role', 'dialog'); folhaEl.setAttribute('aria-labelledby', 'folhaRot'); folhaEl.hidden = true;
+      document.body.appendChild(folhaEl);
+    }
+    folhaEl.innerHTML = `<div class="folha__corpo" tabindex="-1">${html}</div>`;
+    folhaEl.hidden = false;
+    folhaDe = b;
+    b.setAttribute('aria-expanded', 'true');
+    folhaEl.querySelector('[data-fechar]').onclick = () => fecharFolha(true);
+    folhaEl.querySelector('.folha__corpo').focus({ preventScroll: true });
   }
   function fecharFolha(devolverFoco) {
     if (!folhaEl || folhaEl.hidden) return;
@@ -846,6 +839,17 @@
   document.addEventListener('click', ev => {
     const b = ev.target && ev.target.closest ? ev.target.closest('.resumo-bt') : null;
     if (b) { ev.preventDefault(); if (folhaDe === b && !folhaEl.hidden) fecharFolha(true); else abrirFolha(b); return; }
+    // toque num termo do glossário: a definição abre na folha; o clique do mouse e o Enter seguem o link para o glossário
+    const tm = ev.target && ev.target.closest ? ev.target.closest(TERMO) : null;
+    if (tm && !foraDaDica(tm) && ultimoTipo && ultimoTipo !== 'mouse' && Date.now() - ultimoToque < 1500) {
+      ev.preventDefault();
+      if (folhaDe === tm && !folhaEl.hidden) { fecharFolha(true); return; }
+      glossario().then(() => {
+        const h = textoTermoDe(tm, true);
+        if (h) mostrarFolha(tm, h + `<div class="folha__acoes"><a class="bt bt--pri" href="${esc(tm.getAttribute('href'))}">Ver no glossário</a><button class="bt" type="button" data-fechar>Fechar</button></div>`);
+      });
+      return;
+    }
     if (folhaEl && !folhaEl.hidden && !folhaEl.contains(ev.target)) fecharFolha(false);   // toque fora fecha
   });
   document.addEventListener('keydown', ev => {
@@ -854,9 +858,77 @@
     if (dicaAlvo) esconderDica();
   });
 
+  // ---------- glossário: termo com sublinhado pontilhado que abre a definição ----------
+  // Textos escritos à mão a partir das fontes oficiais citadas em cada termo (textos/glossario), publicados por
+  // scripts/montar_site.py em recortes/glossario.json. Nada é escrito por IA no site. Computador: dica ao parar o
+  // cursor 0,3 s ou com o foco do teclado, e o clique leva ao glossário; toque: a definição abre na folha da base.
+  // A página que usa P.termo, P.termoDoRotulo ou P.situacaoHtml espera P.glossario() antes de desenhar.
+  const TERMO = 'a.termo';
+  let glos = null, G = null;
+  function glossario() {
+    if (!glos) glos = json('glossario.json').then(g => {
+      g.porId = {};
+      g.termos.forEach(t => { g.porId[t.id] = t; });
+      g.achar = g.termos.filter(t => t.achar).map(t => [new RegExp(t.achar, 'i'), t.id]);
+      G = g;
+      return g;
+    }).catch(() => { glos = null; return null; });
+    return glos;
+  }
+  function termo(id, texto) {
+    const t = G && G.porId[id];
+    const rot = texto == null ? (t ? t.termo : id) : texto;
+    return t ? `<a class="termo" href="/sobre#g-${esc(id)}" data-termo="${esc(id)}">${esc(rot)}</a>` : esc(rot);
+  }
+  // rótulo que a fonte manda (regime, apreciação) com o termo que o explica, quando há
+  function termoDoRotulo(texto) {
+    if (!G || !texto) return esc(texto || '');
+    const a = G.achar.find(([re]) => re.test(texto));
+    return a ? termo(a[1], texto) : esc(texto);
+  }
+  const chaveSit = (casa, s) => casa + '|' + semAcento(s);
+  function explicaSituacao(casa, s) {
+    if (!G || !s) return null;
+    const i = G.indice[chaveSit(casa, s)];
+    return i == null ? null : Object.assign({ n: i }, G.situacoes[i]);
+  }
+  // a situação como a fonte manda, com a explicação na dica (e na folha, no toque)
+  function situacaoHtml(casa, s) {
+    const e = explicaSituacao(casa, s);
+    return e ? `<a class="termo" href="/sobre#s-${e.n}" data-sit="${esc(chaveSit(casa, s))}">${esc(frase(s))}</a>` : esc(frase(s));
+  }
+  const NOME_CASA = { camara: 'na Câmara', senado: 'no Senado', congresso: 'no Congresso' };
+  function fonteTermo(t) {
+    const nomes = [];
+    t.fontes.forEach(f => { const n = f.nome + (/^Constitui/.test(f.nome) && f.ref ? ', ' + f.ref : ''); if (!nomes.includes(n)) nomes.push(n); });
+    return nomes.length ? 'Fonte: ' + nomes.join('; ') : 'Definição do painel';
+  }
+  function textoTermo(t, folha) {
+    const rot = esc(t.termo) + (t.nome && t.nome !== t.termo ? ' · ' + esc(t.nome) : '');
+    return folha ? `<p class="folha__rot" id="folhaRot">${rot}</p><p class="folha__txt">${esc(t.def)}</p><p class="dica__selo">${esc(fonteTermo(t))}</p>`
+      : `<p class="dica__rot">${rot}</p><p class="dica__txt">${esc(t.def)}</p><p class="dica__selo">${esc(fonteTermo(t))}</p>`;
+  }
+  function textoSituacao(e, s, casa, folha) {
+    const cls = folha ? 'folha__txt' : 'dica__txt';
+    return `<p class="${folha ? 'folha__rot" id="folhaRot' : 'dica__rot'}">Situação ${NOME_CASA[casa] || ''}: ${esc(frase(s))}</p>`
+      + `<p class="${cls}">${esc(e.quer_dizer)}</p>${e.depois ? `<p class="${cls} dica__depois"><b>Depois:</b> ${esc(e.depois)}</p>` : ''}`
+      + '<p class="dica__selo">Explicação do painel, com base nas regras citadas no glossário</p>';
+  }
+  function textoTermoDe(a, folha) {
+    if (!G) return '';
+    if (a.dataset.sit) {
+      const [casa] = a.dataset.sit.split('|');
+      const i = G.indice[a.dataset.sit];
+      return i == null ? '' : textoSituacao(G.situacoes[i], a.textContent, casa, folha);
+    }
+    const t = G.porId[a.dataset.termo];
+    return t ? textoTermo(t, folha) : '';
+  }
+
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     lParl, lPart, lProp, lVot, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml,
   };
 })();

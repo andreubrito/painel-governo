@@ -5,10 +5,13 @@
 
   function situacao(nome, cls, x, extra, nomes) {
     if (!x) return `<div class="casa casa--${cls}"><p class="casa__nome">${nome}</p><p class="vazio">Sem registro nesta Casa.</p></div>`;
+    // o que a situação quer dizer e o que vem depois (textos/glossario/situacoes.json), logo abaixo dos dados da Casa
+    const e = P.explicaSituacao(cls, x.situacao);
+    const exp = e ? `<p class="sit-exp"><b>O que quer dizer:</b> ${esc(e.quer_dizer)}${e.depois ? ` <b>Depois:</b> ${esc(e.depois)}` : ''} <a href="/sobre#s-${e.n}">Todas as situações</a></p>` : '';
     return `<div class="casa casa--${cls}"><p class="casa__nome">${nome}</p>
       <dl class="dados" style="margin-top:4px">${x.situacao ? `<div><dt>Situação</dt><dd>${esc(frase(x.situacao))}</dd></div>` : ''}${x.orgao ? `<div><dt>Órgão</dt><dd>${P.orgao(x.orgao, nomes)}</dd></div>` : ''}
-      ${x.data || x.data_situacao ? `<div><dt>Desde</dt><dd>${dataHora(x.data || x.data_situacao)}</dd></div>` : ''}${x.regime ? `<div><dt>Regime</dt><dd>${esc(x.regime)}</dd></div>` : ''}
-      ${x.apreciacao ? `<div><dt>Apreciação</dt><dd>${esc(x.apreciacao)}</dd></div>` : ''}${extra || ''}${x.norma ? `<div><dt>Norma gerada</dt><dd>${esc(typeof x.norma === 'string' ? x.norma : (x.norma.descricao || x.norma.NomeNorma || JSON.stringify(x.norma)))}</dd></div>` : ''}</dl>
+      ${x.data || x.data_situacao ? `<div><dt>Desde</dt><dd>${dataHora(x.data || x.data_situacao)}</dd></div>` : ''}${x.regime ? `<div><dt>Regime</dt><dd>${P.termoDoRotulo(x.regime)}</dd></div>` : ''}
+      ${x.apreciacao ? `<div><dt>Apreciação</dt><dd>${P.termoDoRotulo(x.apreciacao)}</dd></div>` : ''}${extra || ''}${x.norma ? `<div><dt>Norma gerada</dt><dd>${esc(typeof x.norma === 'string' ? x.norma : (x.norma.descricao || x.norma.NomeNorma || JSON.stringify(x.norma)))}</dd></div>` : ''}</dl>${exp}
       ${x.tramitacao ? `<p class="item__txt" style="margin-top:10px"><b>Último andamento:</b> ${esc(x.tramitacao)}${x.despacho ? ' · ' + esc(x.despacho) : ''}</p>` : ''}
       ${x.url ? `<p class="nota"><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver na página oficial</a></p>` : ''}</div>`;
   }
@@ -18,7 +21,7 @@
     const alvo = document.getElementById('ficha');
     if (!k) { alvo.innerHTML = '<p class="vazio">Procure uma proposição pela <a href="/busca">busca</a>, por exemplo “PL 1087/2025”.</p>'; return; }
     let p, meta;
-    try { const [d, m] = await Promise.all([json(`prop/${P.fatia(k)}.json`), json('meta.json')]); p = d[k]; meta = m; } catch (e) { P.falha(alvo, e, 'esta proposição'); return; }
+    try { const [d, m] = await Promise.all([json(`prop/${P.fatia(k)}.json`), json('meta.json'), P.glossario()]); p = d[k]; meta = m; } catch (e) { P.falha(alvo, e, 'esta proposição'); return; }
     if (!p) { alvo.innerHTML = `<div class="cab"><div><span class="sobretit">Proposição</span><h1>${esc(rotProp(k))}</h1></div></div><p class="vazio">Esta proposição não está na base do painel (PL, PLP, PEC, MPV, PLN, PDL e PLV apresentados desde 2023 na Câmara, votados em Plenário ou de autoria da Presidência em tramitação). <a href="/busca?q=${encodeURIComponent(rotProp(k))}">Buscar</a></p>`; return; }
     document.title = `${rotProp(k)} · ${P.CFG.nome}`;
     const fontes = [p.camara && 'camara', (p.senado || p.congresso) && 'senado', p.congresso && 'congresso'].filter(Boolean);
@@ -32,7 +35,7 @@
       <section class="bloco" id="emPoucas" hidden></section>
       ${mpv ? `<section class="bloco"><div class="bloco__top"><h2>${mpv.prazo_fim ? 'Prazo da medida provisória' : 'Medida provisória no Congresso'}</h2></div>
         <div class="cifras">${mpv.prazo_fim ? `<div class="cifra"><span class="cifra__n">${data(mpv.prazo_fim)}</span><span class="cifra__r">fim do prazo de deliberação${mpv.prorrogada ? ', já prorrogado' : ''}</span></div>` : ''}
-        ${mpv.situacao ? `<div class="cifra"><span class="cifra__n cifra__n--txt">${esc(frase(mpv.situacao))}</span><span class="cifra__r">situação no Congresso${mpv.data_situacao ? ' em ' + data(mpv.data_situacao) : ''}</span></div>` : ''}</div>
+        ${mpv.situacao ? `<div class="cifra"><span class="cifra__n cifra__n--txt">${P.situacaoHtml('congresso', mpv.situacao)}</span><span class="cifra__r">situação no Congresso${mpv.data_situacao ? ' em ' + data(mpv.data_situacao) : ''}</span></div>` : ''}</div>
         ${(mpv.prazos || []).length ? `<ul class="itens" style="margin-top:16px">${mpv.prazos.map(z => `<li class="item"><span class="item__quando">${data(z.fim)}</span><div class="item__o"><div class="item__tit">${esc(z.tipo)}</div><p class="item__txt">de ${data(z.inicio)} a ${data(z.fim)} · ${esc(z.fase || '')}</p></div><span></span></li>`).join('')}</ul>` : ''}
         ${mpv.url ? `<p class="nota"><a href="${esc(mpv.url)}" target="_blank" rel="noopener">Página da MP no Congresso Nacional</a></p>` : ''}${fonteDe(['congresso'], meta, 'prazos calculados pelo Congresso, já com o recesso')}</section>` : ''}
       <section class="bloco"><div class="bloco__top"><h2>Onde está</h2></div><div class="casas${p.congresso ? ' casas--3' : ''}">${situacao('Câmara dos Deputados', 'camara', camara, relCam, p.orgaos)}${situacao('Senado Federal', 'senado', p.senado)}${p.congresso ? situacao('Congresso Nacional', 'congresso', p.congresso) : ''}</div>${fonteDe(fontes, meta, '', !!p.executivo)}</section>

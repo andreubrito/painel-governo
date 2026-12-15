@@ -1,0 +1,711 @@
+{
+ "sobre": "O que quer dizer cada situação de proposição informada pela Câmara, pelo Senado e pelo Congresso, em linguagem simples. As regras citadas estão nos termos do glossário indicados em cada situação. Conferido em 15/12/2026.",
+ "conferido_em": "2026-12-15",
+ "fonte": [
+  {
+   "nome": "Lista oficial de situações da Câmara (Dados Abertos)",
+   "url": "https://dadosabertos.camara.leg.br/api/v2/referencias/proposicoes/codSituacao"
+  },
+  {
+   "nome": "Situação atual das matérias do Senado e do Congresso (Dados Abertos do Senado)",
+   "url": "https://legis.senado.leg.br/dadosabertos/v3/api-docs"
+  }
+ ],
+ "situacoes": [
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Designação de Relator(a)"
+   ],
+   "quer_dizer": "A proposição está numa comissão que ainda não escolheu o relator.",
+   "depois": "Escolhido o relator, a comissão passa a esperar o parecer dele.",
+   "termos": [
+    "relator",
+    "comissao"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Designação - Aguardando Devolução de Relator(a) que deixou de ser Membro"
+   ],
+   "quer_dizer": "O relator saiu da comissão e a proposição precisa voltar dele para que outro seja escolhido.",
+   "depois": "Com o novo relator, o exame na comissão recomeça.",
+   "termos": [
+    "relator",
+    "comissao"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Parecer",
+    "Aguardando Elaboração do Parecer pelo(a) Relator(a)"
+   ],
+   "quer_dizer": "O relator já foi escolhido e a comissão espera o parecer dele.",
+   "depois": "Apresentado o parecer, a proposição pode entrar na pauta da comissão.",
+   "termos": [
+    "parecer",
+    "relator"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Análise de Parecer",
+    "Aguardando Reformulação de Parecer"
+   ],
+   "quer_dizer": "O parecer foi apresentado e espera ser discutido e votado na comissão, ou refeito pelo relator.",
+   "depois": "Votado o parecer, a proposição segue para a próxima comissão ou para o Plenário.",
+   "termos": [
+    "parecer"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Pronta para Pauta"
+   ],
+   "quer_dizer": "Já tem os pareceres necessários e pode entrar na pauta da comissão ou do Plenário, conforme onde está.",
+   "depois": "A data depende do presidente da comissão ou da Casa.",
+   "termos": [
+    "pauta",
+    "parecer"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Deliberação"
+   ],
+   "quer_dizer": "Espera ser votada pelo órgão em que está, comissão ou Plenário.",
+   "depois": "Depende de entrar na pauta.",
+   "termos": [
+    "pauta"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Tramitando em Conjunto"
+   ],
+   "quer_dizer": "Foi juntada a outra proposição sobre o mesmo assunto e anda junto com ela. O andamento que conta é o da proposição principal.",
+   "depois": "É decidida com a principal: pode ser aproveitada no texto aprovado, rejeitada ou declarada prejudicada.",
+   "termos": [
+    "apensacao",
+    "prejudicada"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Apensação"
+   ],
+   "quer_dizer": "Vai ser juntada a outra proposição sobre o mesmo assunto.",
+   "depois": "Juntada, passa a andar com a principal.",
+   "termos": [
+    "apensacao"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Despacho do Presidente da Câmara dos Deputados",
+    "Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)",
+    "Aguardando Despacho do Presidente da Câmara dos Deputados (Autorização)",
+    "Aguardando Despacho do Presidente da Câmara dos Deputados (Análise)",
+    "Aguardando Despacho do Presidente",
+    "Aguardando Autorização do Despacho",
+    "Aguardando Chancela e Publicação do Despacho",
+    "Aguardando Distribuição",
+    "Aguardando despacho de Emenda",
+    "Aguardando despacho de Substitutivo",
+    "Aguardando análise do Presidente da Câmara - (Decisão)"
+   ],
+   "quer_dizer": "Espera uma decisão do presidente da Câmara sobre o andamento, como o envio às comissões que vão examiná-la.",
+   "depois": "Com o despacho publicado, segue para as comissões, para o Plenário ou para o arquivo, conforme a decisão.",
+   "termos": [
+    "despacho"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Criação de Comissão Temporária",
+    "Aguardando Constituição de Comissão Temporária",
+    "Aguardando Instalação de Comissão Temporária",
+    "Aguardando Eleição do(a) Presidente da Comissão Especial e do(a) Relator(a)"
+   ],
+   "quer_dizer": "O despacho mandou examinar a proposição numa comissão especial, que ainda não foi criada, não tem membros ou não começou a funcionar.",
+   "depois": "Formada a comissão, ela elege o presidente e o relator e passa a examinar a proposição.",
+   "termos": [
+    "comissao-especial"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Parecer da Comissão Especial",
+    "Aguardando Leitura do Parecer da Comissão Especial"
+   ],
+   "quer_dizer": "A comissão especial examina a proposição e ainda não votou o parecer.",
+   "depois": "Votado o parecer, a proposição segue para o Plenário.",
+   "termos": [
+    "comissao-especial",
+    "parecer"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Recurso",
+    "Aguardando Abertura de Prazo para Recurso",
+    "Aguardando análise de prazo recursal"
+   ],
+   "quer_dizer": "Uma comissão já decidiu sem precisar do Plenário (ou deu parecer terminativo contrário) e corre o prazo para recurso.",
+   "depois": "Sem recurso, vale a decisão da comissão: se aprovada, a proposição segue para o Senado ou para a sanção; se rejeitada, é arquivada. Com recurso, o Plenário decide.",
+   "termos": [
+    "terminativo",
+    "recurso",
+    "parecer-terminativo"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Deliberação de Recurso"
+   ],
+   "quer_dizer": "Houve recurso contra a decisão de uma comissão ou do presidente, e o Plenário ainda não o votou.",
+   "depois": "Se o recurso for aprovado, o Plenário examina a proposição; se for rejeitado, vale a decisão contestada.",
+   "termos": [
+    "recurso"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Envio à Redação Final",
+    "Aguardando Redação Final"
+   ],
+   "quer_dizer": "O conteúdo já foi aprovado e falta votar a versão final do texto.",
+   "depois": "Aprovada a redação final, o texto segue para o Senado, para a sanção ou para a promulgação.",
+   "termos": [
+    "redacao-final"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Interstício Regimental"
+   ],
+   "quer_dizer": "Espera passar o intervalo mínimo exigido entre duas etapas, como entre os dois turnos de uma PEC.",
+   "depois": "Passado o prazo, ou aprovada a dispensa, a etapa seguinte pode ser votada.",
+   "termos": [
+    "intersticio",
+    "turno"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Vistas"
+   ],
+   "quer_dizer": "Um membro da comissão pediu vista para examinar melhor a proposição, e a votação ficou adiada.",
+   "depois": "Terminado o prazo da vista, a proposição volta à pauta da comissão.",
+   "termos": [
+    "pedido-vista"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Autógrafos na Mesa"
+   ],
+   "quer_dizer": "Foi aprovada e espera a assinatura do documento oficial com o texto, que será enviado ao Senado, à sanção ou à promulgação.",
+   "depois": "Assinado o autógrafo, o texto é enviado.",
+   "termos": [
+    "autografo"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Envio ao Senado Federal",
+    "Enviada ao Senado Federal"
+   ],
+   "quer_dizer": "Aprovada na Câmara, foi ou será enviada ao Senado.",
+   "depois": "No Senado, é examinada como Casa revisora.",
+   "termos": [
+    "casa-revisora",
+    "autografo"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Apreciação pelo Senado Federal"
+   ],
+   "quer_dizer": "A Câmara já aprovou e o Senado agora examina.",
+   "depois": "Se o Senado aprovar sem mudanças, segue para a sanção ou a promulgação; se mudar o texto, volta à Câmara; se rejeitar, é arquivada. Veja a situação no Senado.",
+   "termos": [
+    "casa-revisora",
+    "sancao"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Enviada ao Congresso Nacional"
+   ],
+   "quer_dizer": "Passou a tramitar no Congresso Nacional, com deputados e senadores, como acontece com os vetos e os projetos do orçamento.",
+   "depois": "É decidida em sessão conjunta.",
+   "termos": [
+    "sessao-conjunta"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Sanção",
+    "Aguardando Remessa à Sanção",
+    "Aguardando Envio ao Executivo"
+   ],
+   "quer_dizer": "Aprovada pelo Congresso, foi ou será enviada ao Presidente da República, que tem 15 dias úteis para sancionar ou vetar.",
+   "depois": "Sem manifestação no prazo, a sanção é tácita. Se houver veto, o Congresso decide se mantém.",
+   "termos": [
+    "sancao",
+    "veto"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Promulgação"
+   ],
+   "quer_dizer": "Aprovada, espera o ato que a declara em vigor, como acontece com as emendas constitucionais e com o veto derrubado.",
+   "depois": "Promulgada, é publicada e passa a valer.",
+   "termos": [
+    "promulgacao"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Apreciação do Veto"
+   ],
+   "quer_dizer": "O Presidente da República vetou o projeto, no todo ou em parte, e o Congresso ainda não decidiu se mantém ou derruba o veto.",
+   "depois": "Para derrubar são precisos 257 deputados e 41 senadores. Depois de 30 dias, o veto tranca a pauta das sessões conjuntas.",
+   "termos": [
+    "veto",
+    "sessao-conjunta"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Vetado totalmente"
+   ],
+   "quer_dizer": "O Presidente da República vetou o projeto inteiro.",
+   "depois": "O Congresso decide em sessão conjunta se mantém o veto ou o derruba; derrubado, o projeto vira lei.",
+   "termos": [
+    "veto"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Transformado em Norma Jurídica"
+   ],
+   "quer_dizer": "Virou lei ou outra norma e foi publicada. A tramitação terminou.",
+   "depois": "Se houve veto parcial, as partes vetadas ainda podem ser examinadas pelo Congresso.",
+   "termos": [
+    "norma-juridica",
+    "sancao",
+    "veto"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Transformado em nova proposição"
+   ],
+   "quer_dizer": "O andamento continua em outra proposição criada a partir desta, como a medida provisória cujo texto alterado virou projeto de lei de conversão.",
+   "depois": "Acompanhe a nova proposição.",
+   "termos": [
+    "plv"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Perdeu a Eficácia"
+   ],
+   "quer_dizer": "Medida provisória que não foi convertida em lei no prazo (até 120 dias, sem contar o recesso) e deixou de valer.",
+   "depois": "O Congresso pode aprovar um decreto legislativo sobre o que aconteceu enquanto ela valeu; sem ele em 60 dias, esses atos continuam regidos pela MP.",
+   "termos": [
+    "mpv",
+    "pdl"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Arquivada"
+   ],
+   "quer_dizer": "Saiu de tramitação sem virar norma: por rejeição, por parecer contrário, por prejudicialidade ou pelo fim da legislatura.",
+   "depois": "Em alguns casos pode ser desarquivada e voltar de onde parou.",
+   "termos": [
+    "arquivamento"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Despacho de Arquivamento",
+    "Aguardando Remessa ao Arquivo",
+    "Enviada ao Arquivo"
+   ],
+   "quer_dizer": "Vai para o arquivo ou já foi arquivada.",
+   "depois": "Não tramita mais, salvo desarquivamento.",
+   "termos": [
+    "arquivamento"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Prejudicialidade"
+   ],
+   "quer_dizer": "Foi declarada prejudicada: perdeu o sentido, por exemplo porque outra sobre o mesmo assunto já foi decidida, e vai para o arquivo sem votação.",
+   "termos": [
+    "prejudicada"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Deliberação sobre Prejudicialidade"
+   ],
+   "quer_dizer": "O presidente vai decidir se a proposição perdeu o sentido.",
+   "depois": "Se for declarada prejudicada, vai para o arquivo sem votação.",
+   "termos": [
+    "prejudicada"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Retirado pelo(a) Autor(a)"
+   ],
+   "quer_dizer": "O autor pediu para encerrar a proposição e o pedido foi aceito.",
+   "depois": "Não tramita mais.",
+   "termos": [
+    "retirada"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Devolvida ao(à) Autor(a)"
+   ],
+   "quer_dizer": "O presidente da Câmara devolveu a proposição ao autor por não cumprir os requisitos, por exemplo por ser claramente inconstitucional ou tratar de assunto que não é da Câmara.",
+   "depois": "Não tramita, salvo se o Plenário aceitar recurso do autor.",
+   "termos": [
+    "devolucao"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Aguardando Encaminhamento",
+    "Aguardando Definição Encaminhamento",
+    "Aguardando Providências Internas"
+   ],
+   "quer_dizer": "Espera um ato interno da Câmara para seguir ao próximo passo.",
+   "depois": "Veja a última movimentação na tramitação.",
+   "termos": [
+    "tramitacao"
+   ]
+  },
+  {
+   "casa": "camara",
+   "nomes": [
+    "Tramitação Finalizada"
+   ],
+   "quer_dizer": "A tramitação na Câmara terminou.",
+   "depois": "Veja a tramitação para saber o desfecho.",
+   "termos": [
+    "tramitacao"
+   ]
+  },
+  {
+   "casa": "senado",
+   "nomes": [
+    "AGUARDANDO DESPACHO"
+   ],
+   "quer_dizer": "Espera a decisão do presidente do Senado sobre o andamento, como o envio às comissões.",
+   "depois": "Com o despacho, segue para as comissões ou para o Plenário.",
+   "termos": [
+    "despacho"
+   ]
+  },
+  {
+   "casa": "senado",
+   "nomes": [
+    "AGUARDANDO DESIGNAÇÃO DO RELATOR"
+   ],
+   "quer_dizer": "Está numa comissão que ainda não escolheu o relator.",
+   "depois": "Escolhido o relator, ele prepara o relatório.",
+   "termos": [
+    "relator",
+    "comissao"
+   ]
+  },
+  {
+   "casa": "senado",
+   "nomes": [
+    "MATÉRIA COM A RELATORIA"
+   ],
+   "quer_dizer": "O relator já foi escolhido e prepara o relatório.",
+   "depois": "Apresentado o relatório, a matéria pode entrar na pauta da comissão.",
+   "termos": [
+    "relator",
+    "parecer"
+   ]
+  },
+  {
+   "casa": "senado",
+   "nomes": [
+    "AGUARDANDO AUDIÊNCIA PÚBLICA"
+   ],
+   "quer_dizer": "A comissão decidiu ouvir especialistas, autoridades ou a sociedade antes de votar, e a audiência ainda não aconteceu.",
+   "depois": "Depois da audiência, a matéria segue para o relatório e a votação.",
+   "termos": [
+    "comissao"
+   ]
+  },
+  {
+   "casa": "senado",
+   "nomes": [
+    "INCLUÍDA NA PAUTA DA REUNIÃO"
+   ],
+   "quer_dizer": "Está na pauta de uma reunião de comissão já marcada.",
+   "depois": "Na reunião, pode ser votada, adiada ou ter pedido de vista.",
+   "termos": [
+    "pauta",
+    "comissao",
+    "pedido-vista"
+   ]
+  },
+  {
+   "casa": "senado",
+   "nomes": [
+    "PRONTO PARA DELIBERAÇÃO DO PLENÁRIO"
+   ],
+   "quer_dizer": "Já passou pelas comissões e pode entrar na pauta do Plenário.",
+   "depois": "A data depende do presidente do Senado.",
+   "termos": [
+    "plenario",
+    "pauta"
+   ]
+  },
+  {
+   "casa": "senado",
+   "nomes": [
+    "INCLUÍDA EM ORDEM DO DIA"
+   ],
+   "quer_dizer": "Está na pauta de votações de uma sessão do Plenário já marcada.",
+   "depois": "Pode ser votada, adiada ou retirada de pauta. Veja a Pauta.",
+   "termos": [
+    "pauta",
+    "adiamento",
+    "retirada-pauta"
+   ]
+  },
+  {
+   "casa": "senado",
+   "nomes": [
+    "TRANSFORMADA EM NORMA JURÍDICA"
+   ],
+   "quer_dizer": "Virou lei ou outra norma e foi publicada. A tramitação terminou.",
+   "termos": [
+    "norma-juridica",
+    "sancao"
+   ]
+  },
+  {
+   "casa": "senado",
+   "nomes": [
+    "TRANSFORMADA EM NORMA JURÍDICA COM VETO PARCIAL"
+   ],
+   "quer_dizer": "Virou lei, mas o Presidente da República vetou parte do texto.",
+   "depois": "As partes vetadas vão ao Congresso, que decide em sessão conjunta se mantém ou derruba o veto.",
+   "termos": [
+    "veto",
+    "norma-juridica"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "AGUARDANDO LEITURA"
+   ],
+   "quer_dizer": "Espera ser comunicada oficialmente em sessão do Congresso, passo que abre a tramitação.",
+   "depois": "Lida, recebe emendas e vai à comissão mista.",
+   "termos": [
+    "tramitacao",
+    "sessao-conjunta"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "AGUARDANDO RECEBIMENTO DE EMENDAS"
+   ],
+   "quer_dizer": "Está aberto o prazo para deputados e senadores apresentarem emendas.",
+   "depois": "Encerrado o prazo, a comissão mista examina o texto e as emendas.",
+   "termos": [
+    "emenda",
+    "comissao-mista"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "MATÉRIA DESPACHADA"
+   ],
+   "quer_dizer": "Já recebeu o despacho com o caminho a seguir, como o envio à comissão mista.",
+   "termos": [
+    "despacho",
+    "comissao-mista"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "AGUARDANDO DESIGNAÇÃO MEMBROS COMISSÃO"
+   ],
+   "quer_dizer": "A comissão mista foi criada, mas os líderes ainda não indicaram todos os membros.",
+   "depois": "Com os membros indicados, a comissão é instalada.",
+   "termos": [
+    "comissao-mista",
+    "lider"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "AGUARDANDO INSTALAÇÃO DA COMISSÃO"
+   ],
+   "quer_dizer": "A comissão mista que vai dar o parecer ainda não começou a funcionar.",
+   "depois": "Instalada, elege o presidente e escolhe o relator. O prazo da medida provisória corre mesmo sem comissão.",
+   "termos": [
+    "comissao-mista",
+    "mpv"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "AGUARDANDO DESIGNAÇÃO DO RELATOR"
+   ],
+   "quer_dizer": "A comissão mista ainda não escolheu o relator.",
+   "depois": "Escolhido o relator, ele prepara o relatório.",
+   "termos": [
+    "relator",
+    "comissao-mista"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "MATÉRIA COM A RELATORIA"
+   ],
+   "quer_dizer": "O relator da comissão mista já foi escolhido e prepara o relatório.",
+   "depois": "Votado o relatório na comissão, a matéria segue para a Câmara (medida provisória) ou para a sessão conjunta (orçamento).",
+   "termos": [
+    "relator",
+    "comissao-mista"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "PRONTA PARA A PAUTA NA COMISSÃO"
+   ],
+   "quer_dizer": "Já tem relatório e pode entrar na pauta da comissão mista.",
+   "termos": [
+    "pauta",
+    "comissao-mista"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "INCLUÍDA EM ORDEM DO DIA"
+   ],
+   "quer_dizer": "Está na pauta de uma sessão conjunta do Congresso já marcada.",
+   "depois": "Pode ser votada, adiada ou retirada de pauta.",
+   "termos": [
+    "pauta",
+    "sessao-conjunta"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "TRANSFORMADA EM PROJETO DE LEI DE CONVERSÃO"
+   ],
+   "quer_dizer": "O texto da medida provisória foi alterado e passou a tramitar como projeto de lei de conversão (PLV).",
+   "depois": "O PLV é votado na Câmara e depois no Senado; aprovado, vai à sanção.",
+   "termos": [
+    "plv",
+    "mpv"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "TRANSFORMADA EM NORMA JURÍDICA"
+   ],
+   "quer_dizer": "Virou lei ou outra norma e foi publicada. A tramitação terminou.",
+   "termos": [
+    "norma-juridica"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "TRANSFORMADA EM NORMA JURÍDICA COM VETO PARCIAL"
+   ],
+   "quer_dizer": "Virou lei, mas o Presidente da República vetou parte do texto.",
+   "depois": "As partes vetadas são decididas pelo Congresso em sessão conjunta.",
+   "termos": [
+    "veto",
+    "norma-juridica"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "SEM EFICÁCIA"
+   ],
+   "quer_dizer": "Medida provisória que deixou de valer porque não foi convertida em lei no prazo.",
+   "depois": "O Congresso pode aprovar um decreto legislativo sobre o que aconteceu enquanto ela valeu; sem ele em 60 dias, esses atos continuam regidos pela MP.",
+   "termos": [
+    "mpv",
+    "pdl"
+   ]
+  },
+  {
+   "casa": "congresso",
+   "nomes": [
+    "REVOGADA"
+   ],
+   "quer_dizer": "Medida provisória que deixou de valer porque outra norma a revogou.",
+   "termos": [
+    "mpv"
+   ]
+  }
+ ]
+}
