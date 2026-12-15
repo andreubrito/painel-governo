@@ -30,7 +30,7 @@ const LARGURAS = [390, 768, 1280, 1920];
 const SELO_RESUMO = /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;   // "texto oficial" ou qual texto foi lido e a data dele
 const ROTAS_PADRAO = [
   '/', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
-  '/congresso/votacoes', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
+  '/congresso/votacoes', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
   '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/partido?sigla=PT', '/proposicao?id=MPV-1381-2026',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
@@ -260,7 +260,7 @@ const ROTAS_PADRAO = [
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 10 && m.visiveis === 10 && fechou, `${L} no meio da página, o Menu abre os 10 links logo abaixo da linha fixa e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 11 && m.visiveis === 11 && fechou, `${L} no meio da página, o Menu abre os 11 links logo abaixo da linha fixa e fecha com Esc`, { ...m, fechou });
         }
 
         // 2. busca: sugestões ao digitar, tolerância a erro, apelido de MP, número de proposição, índice pesado só quando preciso
@@ -686,6 +686,176 @@ const ROTAS_PADRAO = [
           confere(m3.aberta && m3.nome === alvo.nome && !m4.aberta, `1280 dica do parlamentar: o foco do teclado abre a dica de ${alvo.nome} e Esc fecha`, { m3, m4 });
         }
       } catch (e) { confere(false, '1280 dica do parlamentar', { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
+
+    // O que se votou: as contas do alto batem com a base; cada decidida traz o resumo (com fonte e data) ou a ementa oficial
+    // com o rótulo; o filtro de Casa fica na URL; os botões de semana trocam a semana; semana sem decisão (recesso ou
+    // semana que ainda não teve sessão) diz isso e mostra a última com decisões. Glossário: o termo abre a dica (cursor
+    // e teclado) no computador e a folha no toque; a Sobre tem os termos e as situações com fonte, filtro na URL e âncora;
+    // a ficha explica a situação
+    for (const w of [1280, 390]) {
+      const L = String(w).padStart(4);
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, hasTouch: w <= 860, extraHTTPHeaders: extra });
+      const pg = await ctx.newPage();
+      try {
+        await pg.goto(base + '/sobre', { waitUntil: 'networkidle', timeout: 60000 });
+        const sem = await pg.evaluate(async () => {
+          const idx = await (await fetch('/recortes/semanas.json')).json();
+          const x = idx.semanas.slice().reverse().find(y => y.d >= 5 && y.sf > 0 && y.c > 0);   // semana cheia, com as duas Casas
+          return x ? x.s : null;
+        });
+        if (!sem) throw new Error('nenhuma semana com cinco ou mais proposições decididas e decisões nas duas Casas');
+        await pg.goto(base + '/congresso/semana?semana=' + sem, { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForSelector('#sv .cifras', { timeout: 15000 });
+        const s1 = await pg.evaluate(async sem => {
+          const d = await (await fetch(`/recortes/semana/${sem}.json`)).json();
+          const dicas = (await (await fetch('/recortes/resumos/dicas.json')).json()).itens;
+          const n = e => +e.textContent.replace(/\D/g, '');
+          const seloRe = /^Resumo · Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;
+          const cif = [...document.querySelectorAll('#sv .cifra__n')].map(n);
+          const sec = [...document.querySelectorAll('#sv section.bloco')].find(x => (x.querySelector('h2') || {}).textContent === 'Decididas no Plenário');
+          const itens = sec ? [...sec.querySelectorAll(':scope > .itens > li.sv')] : [];
+          const porK = Object.fromEntries(d.materias.map(m => [m.k, m]));
+          const sem_explica = [], resumoDiferente = [];
+          let resumos = 0, ementas = 0;
+          for (const li of itens) {
+            const k = li.id.slice(2), m = porK[k], selo = li.querySelector('.sv__selo'), rot = li.querySelector('.sv__rot');
+            if (selo && seloRe.test(selo.textContent.trim())) { resumos++; if (!dicas[k] || li.querySelector('.sv__txt').textContent !== dicas[k][0]) resumoDiferente.push(k); }
+            else if (rot && rot.textContent === 'Ementa oficial') ementas++;
+            else if (m && m.ementa) sem_explica.push(k);
+          }
+          const nominais = d.materias.reduce((a, m) => a + m.casas.reduce((b, c) => b + c.ev.reduce((x, e) => x + (e.v ? e.v.length : 0), 0), 0), 0);
+          return { decididas: d.materias.filter(m => m.grupo === 'decidida').length, passo: d.materias.filter(m => m.grupo === 'passo').length, nominais, cif, itens: itens.length, resumos, ementas, sem_explica, resumoDiferente,
+            csv: !!document.getElementById('csv') && !document.getElementById('csv').hidden, anterior: d.anterior, url: location.search };
+        }, sem).catch(e => ({ erro: String(e) }));
+        confere(!s1.erro && s1.cif[0] === s1.decididas && s1.cif[1] === s1.passo && s1.cif[2] === s1.nominais && s1.itens === s1.decididas && s1.resumos + s1.ementas >= s1.itens - s1.sem_explica.length && !s1.sem_explica.length && !s1.resumoDiferente.length && s1.csv,
+          `${L} O que se votou (${sem}): ${s1.decididas} decididas, ${s1.passo} com passo de tramitação e ${s1.nominais} votações nominais como na base; ${s1.resumos} com resumo e fonte, ${s1.ementas} com a ementa oficial`, s1);
+        // filtro de Casa na URL e só aquela Casa nas passagens
+        await pg.selectOption('#f [name=casa]', 'senado'); await pg.waitForTimeout(400);
+        const s2 = await pg.evaluate(() => ({ url: new URLSearchParams(location.search).get('casa'), tags: [...document.querySelectorAll('#sv .sv__casa > .tag')].map(t => t.className), vazio: !!document.querySelector('#sv .vazio') }));
+        confere(s2.url === 'senado' && (s2.tags.length ? s2.tags.every(c => c.includes('tag--senado')) : s2.vazio), `${L} O que se votou: o filtro de Casa fica na URL e deixa só o Senado (${s2.tags.length} passagens)`, s2);
+        await pg.selectOption('#f [name=casa]', ''); await pg.waitForTimeout(300);
+        if (s1.anterior) {
+          await pg.click('#sv [data-sem]'); await pg.waitForTimeout(500);
+          const s3 = await pg.evaluate(() => ({ sel: document.querySelector('#f [name=semana]').value, url: new URLSearchParams(location.search).get('semana'), cif: !!document.querySelector('#sv .cifras') }));
+          confere(s3.sel === s1.anterior && s3.url === s1.anterior && s3.cif, `${L} O que se votou: "Semana anterior" troca para ${s1.anterior} e guarda na URL`, s3);
+        }
+        // semana sem decisão: recesso (hoje dentro do recesso) e semana que ainda não teve sessão
+        for (const [caso, hoje, frase] of [['recesso', null, /recesso de \d\d\/\d\d\/\d{4} a \d\d\/\d\d\/\d{4}/], ['semana sem sessão', '2027-03-03', /ainda não decidiram nada/]]) {
+          await pg.route('**/recortes/semanas.json', async r => {
+            const resp = await r.fetch(); const j = await resp.json();
+            const ult = j.semanas[j.semanas.length - 1].s, seg = new Date(ult + 'T12:00:00Z'); seg.setUTCDate(seg.getUTCDate() + 7);
+            j.atual = seg.toISOString().slice(0, 10);
+            j.hoje = hoje || (j.recesso && j.recesso.length ? j.recesso[j.recesso.length - 1][0] : j.atual);
+            if (!hoje && !(j.recesso || []).length) j.recesso = [[j.hoje, j.hoje]];
+            await r.fulfill({ response: resp, json: j });
+          });
+          await pg.goto(base + '/congresso/semana', { waitUntil: 'networkidle', timeout: 60000 });
+          await pg.waitForSelector('#sv .cifras', { timeout: 15000 }).catch(() => {});
+          const v = await pg.evaluate(() => {
+            const a = document.querySelector('.aviso-sv'), r = a && a.getBoundingClientRect();
+            const ult = [...document.querySelectorAll('#f [name=semana] option')][0];
+            return { aviso: a ? a.textContent : '', visivel: !!r && r.height > 10 && r.right <= document.documentElement.clientWidth + 1, termo: !!(a && a.querySelector('a.termo[data-termo="recesso"]')),
+              sel: document.querySelector('#f [name=semana]').value, ultima: ult && ult.value, cif: !!document.querySelector('#sv .cifras') };
+          });
+          await pg.unroute('**/recortes/semanas.json');
+          confere(v.visivel && frase.test(v.aviso) && /última semana com decisões/.test(v.aviso) && (caso !== 'recesso' || v.termo) && v.sel === v.ultima && v.cif,
+            `${L} O que se votou: ${caso} avisa e mostra a última semana com decisões (${v.sel})`, v);
+        }
+        // glossário na página: dica no computador, folha no toque
+        await pg.goto(base + '/congresso/semana?semana=' + sem, { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForSelector('#sv a.termo', { timeout: 15000 });
+        const t = await pg.evaluate(async () => {
+          const g = await (await fetch('/recortes/glossario.json')).json();
+          const a = [...document.querySelectorAll('#sv a.termo[data-termo]')].find(x => x.getBoundingClientRect().width > 0);
+          a.setAttribute('data-teste-termo', '1');
+          const def = (g.termos.find(x => x.id === a.dataset.termo) || {}).def;
+          return { id: a.dataset.termo, def, href: a.getAttribute('href'), n: document.querySelectorAll('a.termo').length };
+        });
+        const a = pg.locator('[data-teste-termo]');
+        await a.scrollIntoViewIfNeeded();
+        if (w > 860) {
+          const mede = () => pg.evaluate(() => {
+            const e = document.getElementById('dicaProp');
+            if (!e || e.hidden) return { aberta: false };
+            const r = e.getBoundingClientRect();
+            return { aberta: true, texto: (e.querySelector('.dica__txt') || {}).textContent, fonte: (e.querySelector('.dica__selo') || {}).textContent, dentro: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight };
+          });
+          await a.hover(); await pg.waitForTimeout(800);
+          const m1 = await mede();
+          confere(m1.aberta && m1.texto === t.def && /^Fonte: /.test(m1.fonte || '') && m1.dentro, `${L} glossário: o cursor parado sobre “${t.id}” abre a definição com a fonte, dentro da tela (${t.n} termos marcados na página)`, { t, m1 });
+          await pg.mouse.move(2, 400); await pg.waitForTimeout(200);
+          await a.focus(); await pg.waitForTimeout(800);
+          const m2 = await mede();
+          await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+          const m3 = await mede();
+          confere(m2.aberta && m2.texto === t.def && !m3.aberta, `${L} glossário: o foco do teclado abre a definição e Esc fecha`, { m2, m3 });
+        } else {
+          const u0 = await pg.evaluate(() => location.href);
+          await a.tap(); await pg.waitForTimeout(400);
+          const f = await pg.evaluate(() => {
+            const e = document.querySelector('.folha');
+            if (!e || e.hidden) return { aberta: false, url: location.href };
+            const r = e.getBoundingClientRect(), ab = e.querySelector('a.bt');
+            return { aberta: true, url: location.href, texto: (e.querySelector('.folha__txt') || {}).textContent, ver: ab && ab.textContent.trim(), href: ab && ab.getAttribute('href'),
+              alturas: [...e.querySelectorAll('.bt')].map(x => Math.round(x.getBoundingClientRect().height)), dentro: r.left >= 0 && r.right <= document.documentElement.clientWidth + 1 && r.bottom <= innerHeight + 1 };
+          });
+          confere(f.aberta && f.url === u0 && f.texto === t.def && f.ver === 'Ver no glossário' && f.href === t.href && f.alturas.length === 2 && f.alturas.every(h => h >= 44) && f.dentro,
+            `${L} glossário: tocar em “${t.id}” abre a folha com a definição e o caminho do glossário, sem sair da página`, { t, f });
+          await pg.click('.folha [data-fechar]'); await pg.waitForTimeout(150);
+        }
+        // a página Sobre: termos e situações com fonte, filtro na URL e âncora
+        await pg.goto(base + '/sobre#glossario', { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForSelector('#glos [id^="g-"]', { timeout: 15000 });
+        const so = await pg.evaluate(async () => {
+          const g = await (await fetch('/recortes/glossario.json')).json();
+          const termos = [...document.querySelectorAll('#glos [id^="g-"]')];
+          return { termos: termos.length, base: g.termos.length, comFonte: termos.filter(e => e.querySelector('a[href^="http"]')).length, semFonte: g.termos.filter(x => !x.fontes.length).length,
+            situacoes: document.querySelectorAll('#sits [id^="s-"]').length, baseSit: g.situacoes.length };
+        });
+        confere(so.termos >= 60 && so.termos === so.base && so.comFonte === so.termos - so.semFonte && so.situacoes === so.baseSit && so.situacoes >= 40,
+          `${L} Sobre: ${so.termos} termos no glossário, ${so.comFonte} com link da fonte, e ${so.situacoes} situações explicadas`, so);
+        await pg.fill('#glosFiltro [name=q]', 'destaque'); await pg.waitForTimeout(400);
+        const fq = await pg.evaluate(() => {
+          const vis = [...document.querySelectorAll('#glos [id^="g-"]')].filter(e => e.offsetParent !== null && e.getBoundingClientRect().height > 0).map(e => e.id);
+          return { url: new URLSearchParams(location.search).get('q'), vis: vis.length, tem: vis.includes('g-destaque') };
+        });
+        confere(fq.url === 'destaque' && fq.tem && fq.vis >= 1 && fq.vis < so.termos, `${L} Sobre: o filtro do glossário fica na URL e deixa ${fq.vis} termo(s), entre eles “destaque”`, fq);
+        await pg.goto(base + '/sobre#g-destaque', { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForTimeout(600);
+        const an = await pg.evaluate(() => { const e = document.getElementById('g-destaque'); return { t: e ? Math.round(e.getBoundingClientRect().top) : -1, fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')) || 0, alt: innerHeight }; });
+        confere(an.t >= an.fixo - 2 && an.t < an.alt / 2, `${L} Sobre: o link do glossário leva ao termo, logo abaixo do que fica fixo`, an);
+        // a ficha explica a situação na Câmara
+        const k = await pg.evaluate(async () => { await P.glossario(); const d = await (await fetch('/recortes/proposicoes.json')).json(); const x = d.proposicoes.find(p => /^(PL|PLP|MPV)$/.test(p.tipo) && p.sit && P.explicaSituacao('camara', p.sit)); return x && x.chave; });
+        if (k) {
+          await pg.goto(base + '/proposicao?id=' + k, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForTimeout(400);
+          const fi = await pg.evaluate(() => { const e = document.querySelector('.sit-exp'); return { tem: !!e && e.getBoundingClientRect().height > 10, texto: e ? e.textContent.slice(0, 80) : '', link: !!(e && e.querySelector('a[href^="/sobre#s-"]')) }; });
+          confere(fi.tem && /^O que quer dizer:/.test(fi.texto) && fi.link, `${L} ficha de ${k}: a situação vem explicada, com o caminho de todas as situações`, fi);
+        } else confere(false, `${L} ficha com situação explicada`, { erro: 'nenhuma proposição da carteira com situação no dicionário' });
+      } catch (e) { confere(false, `${L} O que se votou e glossário`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
+    // menu do computador numa linha só, de 861 a 1.920 pixels, no alto da página e depois de rolar (com o botão Buscar)
+    {
+      const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: extra });
+      const pg = await ctx.newPage();
+      const ruins = [];
+      try {
+        await pg.goto(base + '/congresso/votacoes', { waitUntil: 'networkidle', timeout: 60000 });
+        for (const w of [861, 900, 980, 1024, 1100, 1180, 1280, 1366, 1440, 1536, 1680, 1920]) {
+          await pg.setViewportSize({ width: w, height: 900 });
+          for (const y of [0, 2400]) {
+            await pg.evaluate(y => window.scrollTo(0, y), y); await pg.waitForTimeout(250);
+            const m = await pg.evaluate(() => {
+              const links = [...document.querySelectorAll('#nav a')].filter(a => a.offsetParent !== null).map(a => a.getBoundingClientRect());
+              const tops = links.map(r => Math.round(r.top));
+              return { n: links.length, linhas: new Set(tops.map(t => Math.round(t / 8))).size, dif: Math.max(...tops) - Math.min(...tops), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+            });
+            if (m.n !== 11 || m.dif > 4 || m.sobra > 0) ruins.push({ w, y, ...m });
+          }
+        }
+      } catch (e) { ruins.push({ erro: e.message.slice(0, 200) }); }
+      confere(!ruins.length, 'menu do computador com os 11 links numa linha só, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
       await ctx.close();
     }
   }
