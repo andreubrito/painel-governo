@@ -261,7 +261,7 @@ const ROTAS_PADRAO = [
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 10 && m.visiveis === 10 && fechou, `${L} no meio da página, o Menu abre os 10 links logo abaixo da linha fixa e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 11 && m.visiveis === 11 && fechou, `${L} no meio da página, o Menu abre os 11 links logo abaixo da linha fixa e fecha com Esc`, { ...m, fechou });
         }
 
         // 2. busca: sugestões ao digitar, tolerância a erro, apelido de MP, número de proposição, índice pesado só quando preciso
