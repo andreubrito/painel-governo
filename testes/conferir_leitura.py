@@ -4,7 +4,8 @@ Uso: python testes/conferir_leitura.py [--recortes dados/recortes]
 Sai com código 1 se alguma regra der leitura diferente da esperada.
 
 Duas conferências:
-1. As regras, com textos reais das fontes (agenda e tramitação da Câmara, situação de matérias e prazos do Senado e do
+1. As regras (também as de "O que se votou": o tipo de cada decisão da Câmara, a proposição citada na descrição e o
+   desfecho que o Senado e o Congresso escrevem; textos reais de 2023 a 2026, lidos em 15/12/2026), com textos reais das fontes (agenda e tramitação da Câmara, situação de matérias e prazos do Senado e do
    Congresso; amostra de 01/12/2026).
    Também a fase de cada proposição (projeto e medida provisória), a situação que acompanha a fase e o nome dos órgãos.
 2. Se a pasta de recortes existir, o resultado no recorte de Hoje: nada cancelado ou adiado na pauta do dia e da semana,
@@ -18,9 +19,9 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
-from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento,  # noqa: E402
-                              fase_da_mp, fase_do_projeto, fora_da_agenda, nome_orgao, prazo_resolvido, sem_repeticao,
-                              situacao_da_fase)
+from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
+                              desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, nome_orgao,
+                              prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase)
 
 # situação do evento como a Casa manda → estado
 EVENTOS = [
@@ -159,6 +160,57 @@ ORGAOS = [
      "Mesa Diretora"),
     ({"sigla": "XYZ", "nome": None, "apelido": None}, None),
 ]
+
+# O que se votou: descrição da votação do Plenário da Câmara (arquivo anual de votações) → (tipo, resultado) ou None
+DELIB_CAMARA = [
+    ("Aprovado o requerimento nº 1459/2024,do Sr. Fred Linhares, que solicita urgência (art. 155) para o PL 1550/2024.", 1, ("urgencia", "aprovado")),
+    ("Alteração do Regime de Tramitação desta proposição em virtude da alteração do regime do PL 5875/2013, por ter sido aprovado o REQ 3538/2025 que está apensado ao primeiro.", 1, None),
+    ("Mantido o texto.", None, ("destaque", "mantido")),
+    ("Mantido o texto. Sim: 258; Não: 119; Abstenção: 1; Total: 378.", None, ("destaque", "mantido")),
+    ("Suprimido o texto.", None, ("destaque", "retirado")),
+    ("Rejeitada a Emenda n° 71.", 0, ("emenda", "rejeitado")),
+    ("Aprovada a Emenda de Redação nº 1.", 1, ("emenda", "aprovado")),
+    ("Aprovada a Redação Final assinada pela relatora, Dep. Flávia Morais (MDB-GO).", 1, ("redacao", "aprovado")),
+    ("Aprovado, em apreciação preliminar, o Parecer da Comissão Mista, na parte em que manifesta opinião favorável quanto ao atendimento dos pressupostos constitucionais de relevância e urgência e de sua adequação financeira e orçamentária.", 1, ("pressupostos", "aprovado")),
+    ("Rejeitado o Requerimento.", 0, ("requerimento", "rejeitado")),
+    ("Aprovado o Substitutivo ao Projeto de Lei nº 2.879, de 2011, da Comissão de Viação e Transportes.", 1, ("texto", "aprovado")),
+    ("Aprovado o Projeto de Lei nº 6.139, de 2023, ressalvado o destaque. Sim: 340; Não: 108; Abstenção: 1; Total: 449.", 1, ("texto_base", "aprovado")),
+    ("Rejeitado o requerimento nº 3223/2026,do Sr. Paulo Pimenta que requer dispensa de interstício para a inclusão da Proposta de Emenda à Constituição nº 221, de 2019, na Ordem do Dia de sessão plenária.", 0, ("intersticio", "rejeitado")),
+    ("Aprovada a Preferência. Sim: 339; Não: 102; Total: 441.", 1, ("preferencia", "aprovado")),
+    ("Aprovadas as Emendas do Senado Federal ao Projeto de Lei nº 9.038, de 2017.", 1, ("emendas_senado", "aprovado")),
+    ("Aprovada a parte do Substitutivo do Senado Federal ao Projeto de Lei nº 5.582, de 2025, com parecer pela aprovação.", 1, ("emendas_senado", "aprovado")),
+    ("Aprovada, em segundo turno, a Proposta de Emenda à Constituição n° 221, de 2019. . Sim: 461; Não: 19; Total: 480.", 1, ("turno2", "aprovado")),
+    ("Aprovada, em primeiro turno, a Proposta de Emenda à Constituição nº 26, de 2026, ressalvados os destaques. Sim: 356; Não: 116; Abstenção: 3; Total: 475.", 1, ("turno1", "aprovado")),
+    ("Rejeitado o Recurso nº 68/2019 (art. 58, § 1º c/c art. 132, § 2º, RICD).", 0, ("recurso", "rejeitado")),
+]
+# a proposição que a descrição cita: tipo, número e ano (PDL e PRC de antes de 2019 viram PDC, a sigla da época)
+CITADAS = [
+    ("Aprovado o requerimento nº 3990/2026, Dos Srs. Thiago de Joaldo e Doutor Luizinho, que solicita urgência (art. 155) para o PL 479/2015.", ("PL", 479, 2015)),
+    ("Aprovada, em primeiro turno, a Proposta de Emenda à Constituição nº 26, de 2026, ressalvados os destaques.", ("PEC", 26, 2026)),
+    ("Aprovado o Substitutivo ao Projeto de Lei nº 2.879, de 2011, da Comissão de Viação e Transportes.", ("PL", 2879, 2011)),
+    ("Aprovado o Projeto de Resolução nº 33, de 2026.", ("PRC", 33, 2026)),
+    ("Rejeitado o Recurso nº 68/2019 (art. 58, § 1º c/c art. 132, § 2º, RICD).", None),
+    ("Mantido o texto.", None),
+]
+# texto oficial do resultado no Senado e no Congresso (serviço de resultado do Plenário) → (frase, resultado, destino)
+DESFECHO_SENADO = [
+    ("Resultado da matéria: Aprovado o requerimento.\n\nSerá cumprida a deliberação do Plenário.\n\n", "S", False,
+     ("Aprovado o requerimento.", "aprovado", None)),
+    ("Resultado da matéria: Encerrada a terceira sessão de discussão, em primeiro turno.\n\nA matéria será incluída em pauta para a continuidade da discussão.\n\n", "S", False,
+     ("Encerrada a terceira sessão de discussão, em primeiro turno.", "discussao", None)),
+    ("Resultado da matéria: Retirado de Pauta.\n\n", "R", False, ("Retirado de Pauta.", "retirado", None)),
+    ("Resultado da matéria: Apreciação adiada.\n\n", "A", False, ("Apreciação adiada.", "adiado", None)),
+    ("Resultado da matéria: Em votação na Câmara dos Deputados. Aprovado.\n\nPassa-se à votação no Senado Federal.\n\nResultado da matéria: Em votação no Senado Federal. Aprovado.\n\nA matéria vai à promulgação.\n\n", "S", True,
+     ("Em votação na Câmara dos Deputados. Aprovado. Em votação no Senado Federal. Aprovado.", "aprovado", "A matéria vai à promulgação.")),
+    ("Resultado da matéria: Rejeitados os dispositivos 46.23.04 a 46.23.05, 46.23.07 e 46.23.13 do Veto nº 46, de 2023.\nVotação por cédula eletrônica.\n\nOs dispositivos rejeitados vão à promulgação.\n\n", "S", True,
+     ("Rejeitados os dispositivos 46.23.04 a 46.23.05, 46.23.07 e 46.23.13 do Veto nº 46, de 2023.", "rejeitado", "Os dispositivos rejeitados vão à promulgação.")),
+    ("Resultado da matéria: \nRejeitado o Veto nº 34, de 2022.\nVotação por cédula eletrônica.\n\nO Veto rejeitado vai à promulgação.\n\n", "S", True,
+     ("Rejeitado o Veto nº 34, de 2022.", "rejeitado", "O Veto rejeitado vai à promulgação.")),
+    ("Objeto da deliberação:  Projeto de Lei de Conversão nº 2, de 2025.\nResultado: Aprovado o projeto de lei de conversão, ficam prejudicadas a medida provisória e as demais emendas apresentadas, ressalvado o destaque. \n\nObjeto da deliberação: Art. 2º do projeto de lei de conversão, destacado.\nResultado: Fica mantido o art. 2º do projeto de lei de conversão.\n\nVotação nominal: \nSim: 37\nNão: 17\nAbstenção: 0\nPresidente: 1\nTotal: 55\n\nA matéria vai à sanção. \n\n", "S", False,
+     ("Aprovado o projeto de lei de conversão, ficam prejudicadas a medida provisória e as demais emendas apresentadas, ressalvado o destaque.", "aprovado", "A matéria vai à sanção.")),
+    ("Resultado da matéria: Aprovado o projeto, com a Emenda nº 1, de redação.\n\nResultado da matéria: Parecer nº 77 , de 2024-PLEN/SF, da Comissão Diretora, com a redação final.\n\nA matéria vai à sanção.\n\n", "S", False,
+     ("Aprovado o projeto, com a Emenda nº 1, de redação.", "aprovado", "A matéria vai à sanção.")),
+]
 FASES = EM_ANDAMENTO + ("Norma jurídica", "Convertida em lei", "Perdeu a eficácia", "Rejeitada", "Arquivada", "Retirada", "Encerrada", "—")
 
 
@@ -206,6 +258,16 @@ def main():
     for reg, esperado in ORGAOS:
         if nome_orgao(reg) != esperado:
             falhas.append(f"órgão {reg['sigla']}: esperado {esperado!r}, veio {nome_orgao(reg)!r}")
+    for descricao, aprovacao, esperado in DELIB_CAMARA:
+        if deliberacao_camara(descricao, aprovacao) != esperado:
+            falhas.append(f"decisão da Câmara {descricao[:60]!r}: esperado {esperado}, veio {deliberacao_camara(descricao, aprovacao)}")
+    for descricao, esperado in CITADAS:
+        if proposicao_citada(descricao) != esperado:
+            falhas.append(f"proposição citada em {descricao[:60]!r}: esperado {esperado}, veio {proposicao_citada(descricao)}")
+    for texto, indicador, conjunta, esperado in DESFECHO_SENADO:
+        if desfecho_senado(texto, indicador, conjunta) != esperado:
+            falhas.append(f"desfecho no Senado {texto[:60]!r}: esperado {esperado}, veio {desfecho_senado(texto, indicador, conjunta)}")
+    print(f"o que se votou: {len(DELIB_CAMARA)} decisões da Câmara, {len(CITADAS)} proposições citadas e {len(DESFECHO_SENADO)} desfechos do Senado e do Congresso")
     print(f"regras: {len(EVENTOS)} situações de evento, {len(CAMARA)} tramitações, {len(SENADO)} situações do Senado, {len(PRAZOS) + 1} casos de prazo, "
           f"{len(PROJETOS) + len(MPS)} fases de proposição e {len(ORGAOS)} nomes de órgão")
 

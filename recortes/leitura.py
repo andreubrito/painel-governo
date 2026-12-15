@@ -360,7 +360,10 @@ def proposicao_citada(descricao):
 _S_DESFECHO = re.compile(r"^Resultado da mat[ée]ria:\s*(.+)$", re.I)
 _S_RESULTADO = re.compile(r"^Resultado:\s*(.+)$", re.I)
 _S_DESTINO = re.compile(r"^(A mat[ée]ria (?:vai|retorna|volta|segue)\b.*|As? (?:mat[ée]rias?|propostas?|projetos?) (?:vão|vai|retornam?)\b.*|"
-                        r"O Projeto .* vai à .*|A Proposta .* vai à .*)$", re.I)
+                        r"O Projeto .* vai à .*|A Proposta .* vai à .*|"
+                        r"(?:O veto|Os vetos|O dispositivo|Os dispositivos|As partes?) (?:\w+ )?(?:rejeitad\w+ |derrubad\w+ )?(?:vai|vão) à .*)$", re.I)
+# resultado de passo que não é a decisão sobre o texto: requerimento, redação final, destaque mantido
+_S_PASSO = re.compile(r"requerimento|reda[çc][ãa]o final|^fica(m)? mantid|^mantid", re.I)
 
 
 def linhas_resultado(texto):
@@ -384,23 +387,38 @@ def desfecho_senado(texto, indicador=None, sessao_conjunta=False):
     elas. Sem essa linha, vale a última linha "Resultado". resultado: aprovado, rejeitado, retirado, nao_concluida ou
     None. O destino é a linha que diz para onde a matéria vai, quando há.
     """
-    linhas = linhas_resultado(texto)
+    linhas = []
+    for x in linhas_resultado(texto):   # "Resultado da matéria:" sozinho na linha: o texto vem na linha seguinte
+        if linhas and re.match(r"^Resultado(?: da mat[ée]ria)?:$", linhas[-1]):
+            linhas[-1] += " " + x
+        else:
+            linhas.append(x)
     frases = [m.group(1).strip() for m in (_S_DESFECHO.match(x) for x in linhas) if m]
+    if frases and not sessao_conjunta:   # a redação final ou o requerimento que vêm depois não são o desfecho
+        frases = [x for x in frases if not _S_PASSO.search(x)] or frases
     if frases:
         frase = " ".join(frases) if sessao_conjunta else frases[-1]
     else:
-        frase = next((m.group(1).strip() for m in (_S_RESULTADO.match(x) for x in reversed(linhas)) if m), None)
+        # sem "Resultado da matéria": a última decisão sobre o texto (aprovado ou rejeitado), e não o requerimento, a
+        # redação final ou o destaque que vêm depois dela; sem nenhuma, a última linha "Resultado"
+        res_l = [m.group(1).strip() for m in (_S_RESULTADO.match(x) for x in linhas) if m]
+        texto_l = [x for x in res_l if re.match(r"(aprovad|rejeitad)", x, re.I) and not _S_PASSO.search(x)]
+        frase = (texto_l or res_l or [None])[-1]
     destino = next((x for x in linhas if _S_DESTINO.match(x)), None)
     f = (frase or "").lower()
+    # sessão conjunta que vota na Câmara e depois no Senado: "Em votação na Câmara dos Deputados. Aprovado. ..."
+    etapas = re.findall(r"em votação (?:na|no) [^.]+\.\s*(aprovad|rejeitad|mantid)", f)
     if indicador == "R" or f.startswith("retirad"):
         res = "retirado"
     elif indicador == "C":
         res = "nao_concluida"
+    elif etapas:
+        res = "rejeitado" if any(e == "rejeitad" for e in etapas) else "aprovado"
     elif f.startswith(("aprovad", "mantid")) or "definitivamente adotado" in f:
         res = "aprovado"
     elif f.startswith(("rejeitad", "derrubad")):
         res = "rejeitado"
-    elif "adiad" in f:
+    elif "adiad" in f or "deixa de ser apreciada" in f:
         res = "adiado"
     elif "sessão de discussão" in f:
         res = "discussao"
