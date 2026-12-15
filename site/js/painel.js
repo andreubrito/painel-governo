@@ -4,7 +4,7 @@
   const CFG = window.PAINEL || {};
   const cache = {};
   const CASAS = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' };
-  const FONTES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional', tse: 'TSE' };
+  const FONTES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional', tse: 'TSE', discursos: 'Discursos', emendas: 'Portal da Transparência' };
   const VOTOS = { S: 'Sim', N: 'Não', A: 'Abstenção', O: 'Obstrução', P: 'Presidente', X: 'Não votou', L: 'Liberado' };
   const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
@@ -31,6 +31,18 @@
   const nf = new Intl.NumberFormat('pt-BR');
   function num(n) { return n == null || n === '' ? '—' : nf.format(n); }
   function pct(n, casas) { return n == null ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: casas == null ? 1 : casas, maximumFractionDigits: casas == null ? 1 : casas }) + '%'; }
+  // dinheiro: R$ 1.234.567,89 por extenso; curto (cifras e gráficos) em mil, mi e bi, sempre com a unidade escrita
+  function reais(v, curto) {
+    if (v == null || v === '' || isNaN(v)) return '—';
+    if (!curto) return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const a = Math.abs(v), f = (x, c) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+    if (a >= 1e9) return `R$ ${f(v / 1e9, a >= 1e11 ? 1 : 2)} bi`;
+    if (a >= 1e6) return `R$ ${f(v / 1e6, a >= 1e8 ? 0 : 1)} mi`;
+    if (a >= 1e3) return `R$ ${f(v / 1e3, 0)} mil`;
+    return 'R$ ' + f(v, 0);
+  }
+  // valor para o CSV: vírgula decimal, que a planilha em português lê como número
+  function reaisCsv(v) { return v == null || isNaN(v) ? '' : Number(v).toFixed(2).replace('.', ','); }
   function data(s) {
     if (!s) return '—';
     const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -843,7 +855,7 @@
   });
 
   window.P = {
-    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
+    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     lParl, lPart, lProp, lVot, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
   };

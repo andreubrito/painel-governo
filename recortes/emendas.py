@@ -4,9 +4,7 @@ Grava em recortes/emendas/:
   painel.json        dicionários (tipos, áreas, autores, municípios), série anual de 2014 em diante por tipo,
                      resumo dos pagamentos novos e autores sem ligação
   ano-<ano>.json     uma linha por emenda, ação e localidade do orçamento, de 2023 em diante (filtros e cortes da página)
-  mun-<ano>.json     pago a favorecidos de cada município, por emenda (corte por município)
   novos.json         o que mudou de um arquivo do Portal para o seguinte nos últimos 30 dias
-  autor/<código>.json  ficha de cada emenda do autor: ação, valores, convênios, parcerias, favorecidos, plano de trabalho
 
 Devolve os resumos que entram na ficha do parlamentar, na do partido e na Hoje.
 Nada aqui cruza emenda com voto (decisão do plano de 03/12/2026).
@@ -23,8 +21,6 @@ from tratamento.emendas import ESTADOS, TIPOS, UF_IBGE, UF_NOME, Autores, norm, 
 DESDE = 2023                      # detalhe (linhas, fichas, cortes) a partir deste ano; antes, só a série anual
 BANCOS = ("00000000", "00360305")  # Banco do Brasil e Caixa: recebem para repassar (convênios e contratos de repasse)
 DIAS_NOVOS = 30
-LIMITE_LISTA = 5                  # convênios, parcerias, favorecidos e planos por emenda na ficha: os maiores; o resto é contado e somado
-TEXTO = 160                       # objeto do convênio, da parceria e do plano de trabalho, em letras
 MINUSCULAS = {"de", "da", "do", "das", "dos", "e", "d'"}
 
 
@@ -191,74 +187,8 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
                 mun_i[k] = len(municipios)
                 municipios.append([nome_proprio(mun), uf])
             pares[ano].append([codigo, mun_i[k], _r(valor)])
-        for ano, ls in pares.items():
-            gravar(saida, f"emendas/mun-{ano}.json", {"ano": ano, "pares": ls})
 
-    # ---------------------------------------------------------------- fichas das emendas, por código de autor
-    detalhe = defaultdict(list)
-    for r in con.execute(f"""select codigo, ano, numero, tipo, cod_autor, autor, apoiador, localidade, municipio, ibge_mun, ibge_uf,
-                                    funcao, subfuncao, cod_programa, programa, cod_acao, acao, po,
-                                    empenhado, liquidado, pago, rap_inscrito, rap_cancelado, rap_pago
-                             from e where ano >= {DESDE} and codigo is not null order by codigo""").fetchall():
-        (codigo, ano, numero, tipo, cod, nome, apoiador, localidade, municipio, ibge_mun, ibge_uf, funcao, subfuncao, cprog, prog,
-         cacao, acao, po, em, li, pa, ri, rc, rp) = r
-        ai = chave_autor[(cod, nome, ano, tipo)]
-        loc, uf = _loc(ibge_mun, ibge_uf, localidade)
-        detalhe[codigo[4:8]].append({
-            "codigo": codigo, "ano": ano, "numero": numero, "tipo": tipo_i.get(tipo, -1), "autor": ai, "apoiador": apoiador,
-            "localidade": nome_proprio(municipio) if ibge_mun else localidade, "loc": loc, "uf": uf,
-            "funcao": funcao, "subfuncao": subfuncao, "programa": f"{cprog} · {titulo(prog)}" if cprog else None,
-            "acao": f"{cacao} · {acao}" if cacao else None, "po": po,
-            "valores": [_r(em), _r(li), _r(pa), _r(ri), _r(rc), _r(rp)]})
-    extras = {}
-    def por_codigo(sql, ordem, textos=()):
-        """{código: {"i": [linhas como listas, as LIMITE_LISTA de maior valor], "n": quantas, "t": soma}}"""
-        out = defaultdict(list)
-        cont = Counter()
-        soma = defaultdict(float)
-        for row in con.execute(sql).fetchall():
-            c = row[0]
-            cont[c] += 1
-            soma[c] += float(row[ordem] or 0)
-            if len(out[c]) < LIMITE_LISTA:
-                lin = list(row[1:])
-                for i in textos:
-                    if lin[i - 1] and len(lin[i - 1]) > TEXTO:
-                        lin[i - 1] = lin[i - 1][:TEXTO - 1].rstrip() + "…"
-                lin[ordem - 1] = _r(lin[ordem - 1])
-                out[c].append(lin)
-        return {c: {"i": v, "n": cont[c], "t": _r(soma[c])} for c, v in out.items()}
-    filtro = f"try_cast(substr(codigo, 1, 4) as integer) >= {DESDE}"
-    if os.path.exists(os.path.join(base, "convenios.parquet")):
-        # [número, convenente, objeto, localidade, data de publicação, valor]
-        extras["convenios"] = por_codigo(f"""select codigo, numero, convenente, objeto, localidade, data_publicacao, valor
-            from read_parquet('{base}/convenios.parquet') where {filtro} order by codigo, valor desc""", 6, (3,))
-    if os.path.exists(os.path.join(base, "parcerias.parquet")):
-        # [parceria, beneficiário, UF, município, objeto, situação, valor]
-        extras["parcerias"] = por_codigo(f"""select codigo, parceria, beneficiario, uf, municipio, objeto, situacao, valor
-            from read_parquet('{base}/parcerias.parquet') where {filtro} order by codigo, valor desc""", 7, (5,))
-    if os.path.exists(os.path.join(base, "plano_te.parquet")):
-        # [beneficiário, UF, objeto, situação do plano de ação, plano de ação, valor]
-        extras["plano"] = por_codigo(f"""select codigo, beneficiario, uf, objeto, situacao, plano_acao, valor
-            from read_parquet('{base}/plano_te.parquet') where {filtro} order by codigo, valor desc""", 6, (3,))
-    if tem_fav:
-        # [favorecido, natureza jurídica, UF, município, primeiro mês, último mês, valor]
-        extras["favorecidos"] = por_codigo(f"""select codigo, favorecido, natureza, uf, municipio, min(ano_mes), max(ano_mes), sum(valor) v
-            from f where {filtro} group by codigo, favorecido, natureza, uf, municipio order by codigo, v desc""", 7)
-    movs = defaultdict(list)
     tem_mov = os.path.exists(os.path.join(base, "movimentos.parquet"))
-    if tem_mov:
-        for data, codigo, de, dp in q(f"""select data_arquivo, codigo, d_empenhado, d_pago from read_parquet('{base}/movimentos.parquet')
-                                          where codigo is not null order by data_arquivo desc"""):
-            movs[codigo].append([data, _r(de), _r(dp)])
-    for cod, ls in detalhe.items():
-        cods = {x["codigo"] for x in ls}
-        ficha = {"cod_autor": cod, "emendas": ls,
-                 "autores": {str(x["autor"]): autores[x["autor"]] for x in ls},
-                 "movimentos": {c: movs[c] for c in cods if c in movs}}
-        for k, d in extras.items():
-            ficha[k] = {c: d[c] for c in cods if c in d}
-        gravar(saida, f"emendas/autor/{cod}.json", ficha)
 
     # ---------------------------------------------------------------- pagamentos novos (comparação entre arquivos)
     novos, arquivos, resumo_novos = [], [], None
@@ -299,8 +229,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
         "fonte": fonte, "anos": anos, "anos_detalhe": anos_det, "desde": DESDE,
         "tipos": [[TIPOS[t][0], TIPOS[t][1], t] for t in tipos], "funcoes": funcoes,
         "autores": [{k: v for k, v in a.items() if k != "k"} | {"id": a["k"]} for a in autores],
-        "mun_ibge": mun_ibge, "municipios": municipios,
-        "fora_municipio": [[a, k, _r(v)] for (a, k), v in sorted(fora_mun.items())],
+        "mun_ibge": mun_ibge,
         "serie": serie, "novos": resumo_novos, "sem_ligacao": sem_ligacao,
         "arquivo_modificado_em": coleta.get("arquivo_modificado_em")})
 
@@ -359,4 +288,4 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
         ep["autores"] = ep["autores"][:20]
     return {"parl": em_parl, "partido": em_part, "hoje": (resumo_novos and {**resumo_novos, "fonte": fonte}) or {"fonte": fonte, "sem_comparacao": True},
             "sem_ligacao": sem_ligacao, "n_linhas": sum(len(x) for x in por_ano.values()), "n_autores": len(autores),
-            "n_fichas": len(detalhe), "municipios": municipios}
+            "municipios": municipios}

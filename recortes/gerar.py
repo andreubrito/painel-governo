@@ -180,7 +180,6 @@ class Recortes:
             if os.environ.get("PAINEL_DEBUG"):
                 raise
         self.cont["emendas_linhas"] = self.em.get("n_linhas", 0)
-        self.cont["emendas_fichas"] = self.em.get("n_fichas", 0)
 
     def _rot_vot(self, v):
         if v.get("prop"):

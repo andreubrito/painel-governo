@@ -32,6 +32,7 @@ const ROTAS_PADRAO = [
   '/', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
   '/congresso/votacoes', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
   '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/partido?sigla=PT', '/proposicao?id=MPV-1381-2026',
+  '/emendas', '/emendas?aba=partidos&ano=todos', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
 
