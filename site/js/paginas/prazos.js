@@ -39,7 +39,7 @@
           { id: 'prazo_fim', rot: 'Prazo final', cls: 'nw', html: m => data(m.prazo_fim) },
           { id: 'dias', rot: 'Faltam', cls: 'n', html: m => dias(m.dias) },
           { id: 'prorrogada', rot: 'Prorrogada', v: m => m.prorrogada ? 'Sim' : 'Não' },
-          { id: 'situacao', rot: 'Situação', html: m => `${esc(P.frase(m.situacao || ''))}<br><small>desde ${data(m.data_situacao)} · ${ofic(m.url)}</small>`, v: m => P.frase(m.situacao || '') || null }],
+          { id: 'situacao', rot: 'Situação', html: m => `${P.situacaoHtml('congresso', m.situacao || '')}<br><small>desde ${data(m.data_situacao)} · ${ofic(m.url)}</small>`, v: m => P.frase(m.situacao || '') || null }],
       });
     } else if (aba === 'sancao') {
       const resolvidos = d.sancao.filter(x => x.resolvido).length;
@@ -55,7 +55,7 @@
     } else if (aba === 'vetos') {
       const sob = d.vetos.filter(v => v.sobrestando).length;
       el.innerHTML = `<section class="bloco"><div class="cifras"><div class="cifra"><span class="cifra__n">${num(d.vetos.length)}</span><span class="cifra__r">vetos aguardando deliberação do Congresso</span></div>
-        <div class="cifra"><span class="cifra__n">${num(sob)}</span><span class="cifra__r">sobrestando a pauta (prazo de 30 dias vencido)</span></div>
+        <div class="cifra"><span class="cifra__n">${num(sob)}</span><span class="cifra__r">${P.termo('sobrestamento', 'sobrestando a pauta')} (prazo de 30 dias vencido)</span></div>
         <div class="cifra"><span class="cifra__n">${num(d.vetos.filter(v => v.total).length)}</span><span class="cifra__r">vetos totais</span></div></div></section>
         <section class="bloco"><div id="t"></div>${rodape}</section>`;
       P.tabela('#t', {
@@ -86,7 +86,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
-    try { d = await json('prazos.json'); } catch (e) { P.falha('#prazos', e, 'os prazos'); return; }
+    try { [d] = await Promise.all([json('prazos.json'), P.glossario()]); } catch (e) { P.falha('#prazos', e, 'os prazos'); return; }
     document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => { P.params({ aba: b.dataset.aba === 'mpv' ? '' : b.dataset.aba, tipo: '' }); desenha(b.dataset.aba); });
     desenha(P.param('aba', 'mpv'));
   });

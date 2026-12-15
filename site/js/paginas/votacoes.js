@@ -77,7 +77,7 @@
   async function detalhe(id) {
     const el = document.getElementById('vista');
     let v, idx;
-    try { [v, idx] = await Promise.all([json(`votacao/${id}.json`), json('parlamentares.json')]); } catch (e) { P.falha(el, e, 'esta votação'); return; }
+    try { [v, idx] = await Promise.all([json(`votacao/${id}.json`), json('parlamentares.json'), P.glossario()]); } catch (e) { P.falha(el, e, 'esta votação'); return; }
     const pessoas = {};
     idx.parlamentares.forEach(p => { pessoas[p.id] = p; });
     const votos = v.votos.map(([cod, voto, partido, uf]) => { const pid = `${v.casa}-${cod}`; return { pid, nome: (pessoas[pid] || {}).nome || pid, partido, uf, voto }; });
@@ -95,7 +95,7 @@
         <div class="cifra"><span class="cifra__n">${v.sec ? 'Secreta' : og ? VOTOS[v.og] : 'Sem orientação'}</span><span class="cifra__r">orientação do Governo</span></div>
         ${og && v.base ? `<div class="cifra"><span class="cifra__n">${pct(100 * v.al / v.base)}</span><span class="cifra__r">dos votos registrados seguiram o Governo (${num(v.al)} de ${num(v.base)})</span></div>` : ''}</div>
         ${fonte(v.fonte)}</section>
-      ${v.orientacoes.length ? `<section class="bloco"><div class="bloco__top"><h2>Orientação das bancadas</h2></div><p class="faixa-rot">${v.orientacoes.map(([b, o]) => `<span><b>${esc(b)}</b> ${esc(o)}</span>`).join('')}</p>${fonte(v.fonte)}</section>` : ''}
+      ${v.orientacoes.length ? `<section class="bloco"><div class="bloco__top"><h2>${P.termo('orientacao', 'Orientação das bancadas')}</h2></div><p class="faixa-rot">${v.orientacoes.map(([b, o]) => `<span><b>${esc(b)}</b> ${esc(o)}</span>`).join('')}</p>${fonte(v.fonte)}</section>` : ''}
       ${v.sec ? '<section class="bloco"><p class="vazio">Votação secreta: a fonte não publica o voto de cada parlamentar.</p></section>' : `
       <section class="bloco"><div class="bloco__top"><h2>Votos por partido</h2></div><div class="colunas colunas--tab"><div id="tPart"></div><div><div class="grafico" id="gPart" role="img" aria-label="Votos por partido"></div></div></div>${fonte(v.fonte)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Voto de cada parlamentar</h2></div>

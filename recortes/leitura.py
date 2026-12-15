@@ -260,7 +260,7 @@ def situacao_da_fase(tipo, fase, camara, senado, congresso):
 # de 01/02/2023 a 14/12/2026. O que a regra não reconhece fica como "outra decisão", com o texto oficial.
 # tipo → (rótulo, termo do glossário)
 DELIBERACOES = {
-    "texto": ("Texto principal", "texto-principal"),
+    "texto": ("Texto principal", None),
     "texto_base": ("Texto-base, com destaques a votar", "texto-base"),
     "turno1": ("Primeiro turno", "turno"),
     "turno2": ("Segundo turno", "turno"),

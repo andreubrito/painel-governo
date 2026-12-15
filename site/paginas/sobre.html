@@ -1,6 +1,6 @@
 <!--{"titulo": "Fontes, método e glossário", "js": ["paginas/sobre.js"]}-->
 <div class="cab"><div><span class="sobretit">Sobre</span><h1>Fontes, método e glossário</h1><p class="cab__sub">De onde vem cada número, como ele é calculado e o que fica de fora.</p></div>
-  <div class="seg"><a href="#fontes">Fontes</a><a href="#metodo">Método</a><a href="#glossario">Glossário</a><a href="#acesso">Acesso</a></div></div>
+  <div class="seg"><a href="#fontes">Fontes</a><a href="#metodo">Método</a><a href="#glossario">Glossário</a><a href="#situacoes">Situações</a><a href="#acesso">Acesso</a></div></div>
 
 <section class="bloco" id="fontes"><div class="bloco__top"><h2>Fontes</h2></div>
 <p class="bloco__sub">Só dados públicos e oficiais. Cada serviço foi lido na documentação oficial e testado antes de entrar; a data do teste aparece ao lado.</p>
@@ -38,27 +38,14 @@
 <p class="nota" style="color:var(--ink)">Posição do governo, prioridades, mapas de apoio feitos pelo governo e qualquer dado não público. O tom dos discursos é outra coisa: a leitura do que cada parlamentar disse em público, na tribuna, com o trecho de cada discurso à vista. Nenhum número é criado por inteligência artificial, e não há inteligência artificial dentro do site: os resumos e os rótulos de tom chegam prontos e conferidos, e as contagens do tom somam rótulos, cada um com o trecho que o justifica.</p>
 </div></div></section>
 
-<section class="bloco" id="glossario"><div class="bloco__top"><h2>Glossário</h2></div>
-<dl class="dados" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
-<div><dt>PL</dt><dd>Projeto de lei ordinária.</dd></div>
-<div><dt>PLP</dt><dd>Projeto de lei complementar. Exige maioria absoluta (257 deputados, 41 senadores).</dd></div>
-<div><dt>PEC</dt><dd>Proposta de emenda à Constituição. Exige três quintos em dois turnos em cada Casa (308 deputados, 49 senadores).</dd></div>
-<div><dt>MPV</dt><dd>Medida provisória. Tem força de lei desde a edição e perde a eficácia se não for votada em 60 dias, prorrogáveis por mais 60, sem contar o recesso.</dd></div>
-<div><dt>PLV</dt><dd>Projeto de lei de conversão: o texto de uma MP alterado pelo Congresso.</dd></div>
-<div><dt>PLN</dt><dd>Projeto de lei do Congresso Nacional, como o orçamento e os créditos adicionais.</dd></div>
-<div><dt>PDL</dt><dd>Projeto de decreto legislativo, de competência exclusiva do Congresso.</dd></div>
-<div><dt>Veto</dt><dd>Recusa do Presidente a um projeto aprovado, total ou parcial. O Congresso tem 30 dias para deliberar; depois disso o veto tranca a pauta da sessão conjunta (sobrestamento).</dd></div>
-<div><dt>Sanção</dt><dd>Concordância do Presidente com o projeto aprovado. O prazo é de 15 dias úteis; sem manifestação, a sanção é tácita.</dd></div>
-<div><dt>Orientação de bancada</dt><dd>Indicação do líder sobre como a bancada deve votar: Sim, Não, Liberado, Obstrução ou Abstenção.</dd></div>
-<div><dt>Votação nominal</dt><dd>Votação em que o voto de cada parlamentar fica registrado no painel eletrônico.</dd></div>
-<div><dt>Bloco parlamentar</dt><dd>Aliança de partidos para fins regimentais, como a distribuição de cargos nas comissões.</dd></div>
-<div><dt>Federação</dt><dd>União de partidos que atuam como um só por pelo menos quatro anos.</dd></div>
-<div><dt>Terminativo</dt><dd>Decisão da comissão que dispensa o Plenário, salvo recurso.</dd></div>
-<div><dt>Regime de urgência</dt><dd>Tramitação com prazos reduzidos e prioridade na pauta.</dd></div>
-<div><dt>Legislatura</dt><dd>Período de quatro anos. A 57ª vai até 31/01/2027; a 58ª começa em 01/02/2027.</dd></div>
-<div><dt>Recesso</dt><dd>Período sem sessões ordinárias: de 18/07 a 31/07 e de 23/12 a 01/02.</dd></div>
-<div><dt>Em exercício</dt><dd>Parlamentar ocupando a cadeira na data, seja titular ou suplente.</dd></div>
-</dl></section>
+<section class="bloco" id="glossario"><div class="bloco__top"><h2>Glossário</h2><span class="contagem" id="glosConta"></span></div>
+<p class="bloco__sub">Os termos do Congresso que aparecem no painel, em linguagem simples. Cada definição foi escrita a partir das fontes oficiais indicadas ao lado dela. No painel, o termo com sublinhado pontilhado abre a definição ao parar o cursor sobre ele ou ao tocá-lo.</p>
+<form class="filtros" id="glosFiltro" role="search" onsubmit="return false"><label class="campo" style="flex:1 1 260px;max-width:420px"><span>Procurar</span><input class="inp" name="q" type="search" placeholder="Termo ou situação, como destaque ou parecer"></label></form>
+<div id="glos"><p class="carregando">Carregando…</p></div></section>
+
+<section class="bloco" id="situacoes"><div class="bloco__top"><h2>O que quer dizer cada situação</h2><span class="contagem" id="sitConta"></span></div>
+<p class="bloco__sub">A situação é o texto que a Câmara, o Senado e o Congresso informam sobre cada proposição. Aqui está o que ela quer dizer e o que costuma vir depois. Na ficha da proposição, a explicação aparece junto da situação.</p>
+<div id="sits"><p class="carregando">Carregando…</p></div></section>
 
 <section class="bloco" id="acesso"><div class="bloco__top"><h2>Acesso</h2></div>
 <p class="nota" style="color:var(--ink)">O painel é restrito às pessoas da lista de acesso, com login por link enviado ao e-mail. Enquanto o login não estiver ligado, o site roda em <b>modo de demonstração</b>: uma faixa no topo avisa, o endereço principal fica aberto (só com dado público e fora dos buscadores) e as prévias de teste pedem a conta da Vercel do projeto.</p>

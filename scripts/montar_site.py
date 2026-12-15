@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(RAIZ, "site")
@@ -88,6 +89,44 @@ def gravar_resumos(saida, itens):
         gravar(os.path.join(pasta, f"{n}.json"), json.dumps(d, ensure_ascii=False, separators=(",", ":")))
 
 
+def chave_situacao(casa, nome):
+    """A mesma chave de P.semAcento no navegador: sem acento, minúsculas, espaços juntos."""
+    t = unicodedata.normalize("NFD", str(nome or ""))
+    t = "".join(c for c in t if not "\u0300" <= c <= "\u036f").lower()
+    return casa + "|" + " ".join(t.split())
+
+
+def gravar_glossario(saida):
+    """recortes/glossario.json: os termos do glossário (textos/glossario/termos.json), com a fonte de cada um por
+    extenso, e o dicionário das situações (textos/glossario/situacoes.json), com o índice pela chave da situação."""
+    pasta = os.path.join(RAIZ, "textos", "glossario")
+    if not os.path.isdir(pasta):
+        return 0
+    g = json.loads(ler(os.path.join(pasta, "termos.json")))
+    s = json.loads(ler(os.path.join(pasta, "situacoes.json")))
+    fontes = g["fontes"]
+    termos = []
+    for t in g["termos"]:
+        fs = []
+        for f in t.get("fonte", []):
+            base = fontes[f["de"]]
+            fs.append({"nome": base["nome"], "url": base["url"].replace("{id}", f.get("id", "")), **({"ref": f["ref"]} if f.get("ref") else {})})
+        termos.append({k: v for k, v in t.items() if k != "fonte"} | {"fontes": fs})
+    ids = {t["id"] for t in termos}
+    indice = {}
+    for i, x in enumerate(s["situacoes"]):
+        faltam = [t for t in x["termos"] if t not in ids]
+        if faltam:
+            raise SystemExit(f"situação {x['nomes'][0]} cita termo que não existe: {faltam}")
+        for n in x["nomes"]:
+            indice[chave_situacao(x["casa"], n)] = i
+    doc = {"conferido_em": g["conferido_em"], "grupos": g["grupos"], "termos": termos,
+           "situacoes": s["situacoes"], "indice": indice,
+           "fonte_situacoes": s["fonte"], "situacoes_conferidas_em": s["conferido_em"]}
+    gravar(os.path.join(saida, "recortes", "glossario.json"), json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+    return len(termos)
+
+
 def montar(dados, saida, demo):
     cfg = json.loads(ler(os.path.join(RAIZ, "config", "site.json")))
     shutil.rmtree(saida, ignore_errors=True)
@@ -154,13 +193,14 @@ def montar(dados, saida, demo):
         shutil.copytree(rec, os.path.join(saida, "recortes"))
     if resumos:
         gravar_resumos(saida, resumos)
+    termos = gravar_glossario(saida)
     # Ferramentas (simuladores migrados): montadas pelo próprio pacote
     sim = os.path.join(RAIZ, "ferramentas", "montar.py")
     if os.path.exists(sim):
         r = subprocess.run([sys.executable, sim, "--saida", saida], cwd=RAIZ)
         if r.returncode:
             raise SystemExit("falha ao montar os simuladores")
-    print(f"site montado em {saida}: {paginas} páginas, modo {'demonstração' if demo else 'com login'}, recortes {'incluídos' if os.path.isdir(rec) else 'AUSENTES'}, {len(resumos)} resumos")
+    print(f"site montado em {saida}: {paginas} páginas, modo {'demonstração' if demo else 'com login'}, recortes {'incluídos' if os.path.isdir(rec) else 'AUSENTES'}, {len(resumos)} resumos, {termos} termos no glossário")
 
 
 if __name__ == "__main__":

@@ -665,16 +665,16 @@ class Recortes:
             if k not in situacoes:
                 p = m.props.get(k)
                 if p is None:
-                    situacoes[k] = (None, None, None)
+                    situacoes[k] = (None, None, None, None)
                 else:
                     fase = self._fase(p)
                     sit = situacao_da_fase(p["tipo"], fase, p.get("camara"), p.get("senado"), p.get("congresso"))
                     # a data é a da Casa que informa a situação: a página só mostra a situação se ela for posterior às
                     # decisões da semana (a Câmara leva dias para registrar o que o Senado decidiu, por exemplo)
                     c, sn, cn = p.get("camara") or {}, p.get("senado") or {}, p.get("congresso") or {}
-                    data = next((d for x, d in ((c.get("situacao"), c.get("data")), (sn.get("situacao"), sn.get("data")),
-                                                (cn.get("situacao"), cn.get("data_situacao"))) if x and x == sit), None)
-                    situacoes[k] = (fase, sit, (data or "")[:10] or None)
+                    casa, data = next(((ca, d) for ca, x, d in (("camara", c.get("situacao"), c.get("data")), ("senado", sn.get("situacao"), sn.get("data")),
+                                                                ("congresso", cn.get("situacao"), cn.get("data_situacao"))) if x and x == sit), (None, None))
+                    situacoes[k] = (fase, sit, (data or "")[:10] or None, casa)
             return situacoes[k]
         def placar(vids):
             out = []
@@ -711,12 +711,12 @@ class Recortes:
                 cid = (conhecidas.get(k) or {}).get("camara_id")
                 url_sen = next((e.get("url") for e in lst if e.get("url")), None)
                 p = m.props.get(k) or {}
-                fase, sit, sit_data = situacao(k)
+                fase, sit, sit_data, sit_casa = situacao(k)
                 reg = next((e["reg"] for e in lst if e.get("reg")), None)
                 materias.append({
                     "k": k, "rot": rotulo_prop(k), "tipo": tipo, "na_base": k in m.props, "exec": bool(p.get("executivo")) or None,
                     "ementa": curto((conhecidas.get(k) or {}).get("ementa") or p.get("ementa"), 400) or None,
-                    "fase": fase, "sit": sit, "sit_data": sit_data,
+                    "fase": fase, "sit": sit, "sit_data": sit_data, "sit_casa": sit_casa,
                     "url_camara": f"https://www.camara.leg.br/propostas-legislativas/{cid}" if cid else None,
                     "url_senado": url_sen or ((p.get("senado") or {}).get("url")),
                     "reg": reg, "decide": any(c["decide"] for c in casas), "casas": casas,

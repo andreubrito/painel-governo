@@ -102,17 +102,25 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 12px)}
 .cs-nav__busca{display:none;flex:none;align-self:center;align-items:center;margin-left:auto;height:30px;padding:0 10px;border:1.5px solid var(--marca);background:var(--branco);color:var(--marca);font-weight:700;font-size:13.5px}
 .cs-rolou .cs-nav__busca{display:inline-flex}
 .cs-rolou .cs--busca .cs__busca{position:fixed;z-index:60;top:calc(var(--topo-fixo) + 8px);right:max(var(--m),calc((100vw - var(--larg))/2 + var(--m)));width:min(460px,calc(100vw - 2*var(--m)));box-shadow:0 0 0 8px var(--fundo)}
-/* o menu cabe sempre em uma linha: primeiro aperta o espaço, depois troca o nome do grupo por um traço */
-@media (max-width:1345px){
+/* o menu cabe sempre em uma linha, também com o botão Buscar do cabeçalho compacto: primeiro aperta o espaço,
+   depois troca o nome do grupo por um traço, diminui a letra e, por fim, tira o traço e encolhe a margem.
+   Larguras medidas em 15/12/2026, com "O que se votou" no menu (testes/navegador.js confere em várias larguras) */
+@media (max-width:1470px){
   .cs-nav__dentro,.cs-nav ul{gap:0 16px}
 }
-@media (max-width:1265px){
+@media (max-width:1385px){
   .cs-nav li.cs-nav__grupo{align-self:center;height:16px;padding:0}
   .cs-nav__grupo span{display:none}
 }
-@media (max-width:1000px){
+@media (max-width:1095px){
   .cs-nav__dentro,.cs-nav ul{gap:0 10px}
   .cs-nav a{font-size:13.5px}
+}
+@media (min-width:861px) and (max-width:980px){
+  .cs-nav__dentro{padding:0 16px}
+  .cs-nav__dentro,.cs-nav ul{gap:0 8px}
+  .cs-nav a{font-size:13px}
+  .cs-nav li.cs-nav__grupo{display:none}
 }
 @media (max-width:860px){
   :root{--topo-fixo:55px}
@@ -577,4 +585,49 @@ div.blk__tit{margin-top:2px}
   .resumo-bt{display:inline-flex}
   .dica__rot,.dica__selo{font-size:13px}
 }
+/* termo do glossário e situação explicada: sublinhado pontilhado; a definição abre na dica (cursor ou foco) ou na
+   folha (toque). A área de toque cresce 6 px para cima e para baixo, sem mexer na linha */
+a.termo{position:relative;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--marca-2);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}
+a.termo:hover{text-decoration-style:solid;text-decoration-color:var(--marca)}
+a.termo::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+.dica__depois{margin-top:6px}
 @media print{.resumo-bt,.dica,.folha{display:none!important}}
+
+/* >>> glossário e situações (/sobre) */
+.glos-grupo{margin:22px 0 0}
+.glos-grupo > h3{margin:0;font-size:13px;font-weight:800;font-stretch:112%;letter-spacing:.07em;text-transform:uppercase;color:var(--marca)}
+.glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px 40px;margin:10px 0 0;padding:0}
+.glos > div{min-width:0;padding:10px 0 0;border-top:1px solid var(--line)}
+.glos > div:target{border-top:3px solid var(--marca);padding-top:8px}
+.glos dt{font-size:16px;font-weight:800;line-height:1.3}
+.glos dt small{font-size:14px;font-weight:600;color:var(--sec)}
+.glos dd{margin:4px 0 0;font-size:14.5px;line-height:1.45}
+.glos__depois{margin:6px 0 0}
+.glos__fonte{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--sec)}
+@media (max-width:860px){
+  .glos{grid-template-columns:minmax(0,1fr)}
+  .glos dd{font-size:15px}
+  .glos__fonte{font-size:13px}
+}
+.sit-exp{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+@media (max-width:860px){.sit-exp{font-size:15px}}
+
+/* >>> o que se votou (/congresso/semana) */
+.aviso-sv{margin:0 0 14px;padding:10px 0 10px 14px;border-left:4px solid var(--marca);font-size:15px;line-height:1.45;color:var(--ink)}
+.sv-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sv__txt{margin-top:4px;color:var(--ink)}
+.sv__rot{font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.07em;text-transform:uppercase;color:var(--sec);margin-right:4px}
+.sv__selo{margin:3px 0 0;font-size:12.5px;line-height:1.4;color:var(--sec)}
+.sv__casas{list-style:none;margin:8px 0 0;padding:0}
+.sv__casa{margin:5px 0 0;font-size:14.5px;line-height:1.5}
+.sv__casa .tag{margin-right:4px}
+.sv__nota{color:var(--sec)}
+.sv__todas{list-style:none;margin:6px 0 0;padding:0}
+.sv__todas > li{margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.sv__quando{font-variant-numeric:tabular-nums;font-weight:700}
+.sv__of{margin:3px 0 0;color:var(--ink)}
+.sv__linhas{margin:4px 0 0;padding-left:18px;color:var(--sec);font-size:13px}
+@media (max-width:860px){
+  .sv__casa,.sv__todas > li{font-size:15px}
+  .sv__rot,.sv__selo,.sv__linhas{font-size:13px}
+}

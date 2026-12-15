@@ -15,9 +15,9 @@
   const regimeItem = i => [i.regime, i.apreciacao].find(t => t && t.trim() !== '-') || '';
 
   function itemHtml(i) {
-    return `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${i.existe ? lProp(i.chave) : (i.url_senado ? `<a href="${esc(i.url_senado)}" target="_blank" rel="noopener">${esc(P.rotProp(i.chave))}</a>` : esc(P.rotProp(i.chave)))}${i.executivo ? ' <span class="tag tag--exec">Executivo</span>' : ''}${i.terminativo ? ' <span class="tag tag--congresso">Terminativo</span>' : ''}</div>
+    return `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${i.existe ? lProp(i.chave) : (i.url_senado ? `<a href="${esc(i.url_senado)}" target="_blank" rel="noopener">${esc(P.rotProp(i.chave))}</a>` : esc(P.rotProp(i.chave)))}${i.executivo ? ' <span class="tag tag--exec">Executivo</span>' : ''}${i.terminativo ? ' ' + P.termo('terminativo', 'Terminativo').replace('class="termo"', 'class="termo tag tag--congresso"') : ''}</div>
       <p class="item__txt">${esc(i.ementa || '')}</p>${i.relator ? `<p class="item__txt">Relator: ${i.relator_id ? lParl(i.relator_id, i.relator) : esc(i.relator)}${i.relatorio ? ' · ' + esc(i.relatorio) : ''}</p>` : (i.relatorio ? `<p class="item__txt">${esc(i.relatorio)}</p>` : '')}
-      ${regimeItem(i) ? `<p class="item__txt">${esc(regimeItem(i))}</p>` : ''}</div><span class="item__lado"><small>${esc(situacaoItem(i))}</small></span></li>`;
+      ${regimeItem(i) ? `<p class="item__txt">${P.termoDoRotulo(regimeItem(i))}</p>` : ''}</div><span class="item__lado"><small>${esc(situacaoItem(i))}</small></span></li>`;
   }
   function eventoHtml(e) {
     const exec = e.itens.filter(i => i.executivo).length;
@@ -42,7 +42,7 @@
   async function iniciar() {
     const el = document.getElementById('pauta');
     let d;
-    try { d = await json('pauta.json'); } catch (e) { P.falha(el, e, 'a agenda'); return; }
+    try { [d] = await Promise.all([json('pauta.json'), P.glossario()]); } catch (e) { P.falha(el, e, 'a agenda'); return; }
     const dia = P.param('dia');
     const sem = P.param('semana', dia ? semanaDe(dia) : d.semana_atual);
     el.innerHTML = `<form class="filtros" id="f">
