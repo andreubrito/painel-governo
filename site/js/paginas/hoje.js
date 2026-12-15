@@ -79,6 +79,10 @@
       const com = vots.filter(v => v.og === 'S' || v.og === 'N'), igual = com.filter(v => v.gv === true).length, comRes = com.filter(v => v.gv != null).length;
       poe(65, 5, 'Novo', 'novo', `<b>${pl(vots.length, 'votação nominal', 'votações nominais')} em Plenário</b> desde ${ddmm(h.desde)}${comRes ? `; em ${num(igual)} de ${num(comRes)} com orientação do Governo, o resultado foi igual à orientação` : ''}.`);
     }
+    const em = h.emendas;
+    if (em && !em.sem_comparacao && (em.d_empenhado || em.d_pago)) {
+      poe(60, 5.5, 'Novo', 'novo', `<b>Emendas</b>: ${[em.d_empenhado > 0 ? `${P.reais(em.d_empenhado, true)} em empenhos novos` : '', em.d_pago > 0 ? `${P.reais(em.d_pago, true)} em pagamentos` : ''].filter(Boolean).join(' e ')} no arquivo do Portal da Transparência de ${ddmm(em.data_arquivo)}, em ${pl(em.n, 'emenda', 'emendas')}. <a href="/emendas?aba=novos">Ver quais</a>.`);
+    }
     const mud = h.mudancas || [];
     if (mud.length) {
       const trocas = mud.filter(m => m.de).length, outras = mud.length - trocas;

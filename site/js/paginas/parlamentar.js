@@ -38,6 +38,28 @@
   }
   const rotTri = t => `${t.slice(5)}º trimestre de ${t.slice(0, 4)}`;
 
+  // emendas individuais de que é autor (Portal da Transparência), por ano; nada aqui é comparado com votos
+  function secaoEmendas(p) {
+    const e = p.emendas;
+    if (!e || !e.anos.length) return '';
+    const t = e.anos.reduce((s, x) => [s[0] + x[1], s[1] + x[2], s[2] + x[4] + x[5]], [0, 0, 0]);
+    const anos = `${e.anos[0][0]} a ${e.anos[e.anos.length - 1][0]}`;
+    return `<section class="bloco" id="emendas"><div class="bloco__top"><h2>Emendas ao orçamento</h2><span class="contagem">emendas individuais de ${anos}</span></div>
+      <div class="cifras"><div class="cifra"><span class="cifra__n">${P.reais(t[1], true)}</span><span class="cifra__r">empenhado</span></div>
+        <div class="cifra"><span class="cifra__n">${P.reais(t[2], true)}</span><span class="cifra__r">pago, no ano e em restos a pagar</span></div>
+        <div class="cifra"><span class="cifra__n">${num(t[0])}</span><span class="cifra__r">emendas</span></div></div>
+      <div class="colunas colunas--tab"><div><div id="tEmAno"></div></div><div>${e.destinos.length ? `<h3>Municípios que mais receberam pagamentos</h3><div id="tEmDest"></div><p class="nota">Pago a quem fica no município (prefeitura, entidade, empresa). Repasses por Banco do Brasil e Caixa e fundos estaduais ficam fora.</p>` : ''}</div></div>
+      <p class="nota"><a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=todos&aba=emendas">Ver cada emenda no painel de emendas</a>. Empenho é a reserva do dinheiro; pagamento é a saída. Nada aqui é comparado com votos.</p>${fonte(e.fonte)}</section>`;
+  }
+  function tabelaEmendas(p) {
+    const e = p.emendas, R = v => P.reais(v), C = P.reaisCsv;
+    const val = (rot, id) => ({ id, rot, cls: 'n', ordem: 'desc', html: x => R(x[id]), csv: x => C(x[id]) });
+    P.tabela('#tEmAno', { linhas: e.anos.map(x => ({ ano: x[0], n: x[1], emp: x[2], liq: x[3], pago: x[4], rap: x[5] })), nomeCsv: `emendas_${p.id}`, ordenar: 'ano', dir: 'desc', limite: 10,
+      colunas: [{ id: 'ano', rot: 'Ano', html: x => `<a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=${x.ano}&aba=emendas">${x.ano}</a>` }, { id: 'n', rot: 'Emendas', cls: 'n' }, val('Empenhado', 'emp'), val('Liquidado', 'liq'), val('Pago no ano', 'pago'), val('Restos a pagar pagos', 'rap')] });
+    if (e.destinos.length) P.tabela('#tEmDest', { linhas: e.destinos.map(x => ({ mun: x[0], uf: x[1], v: x[2] })), nomeCsv: `emendas_municipios_${p.id}`, ordenar: 'v', dir: 'desc', limite: 5,
+      colunas: [{ id: 'mun', rot: 'Município' }, { id: 'uf', rot: 'UF' }, val('Pago', 'v')] });
+  }
+
   async function iniciar() {
     const id = P.param('id');
     const alvo = document.getElementById('ficha');
@@ -114,6 +136,7 @@
         <section class="bloco"><div class="bloco__top"><h2>Lideranças e cargos</h2></div>${(p.liderancas || []).length ? `<ul class="itens">${p.liderancas.map(l => `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${esc(l.cargo)}</div><p class="item__txt">${esc(l.bancada)}</p></div><span class="item__lado">desde ${data(l.desde)}</span></li>`).join('')}</ul>` : '<p class="vazio">Sem liderança registrada.</p>'}${fonte(p.fonte)}</section>
       </div>
 
+      ${secaoEmendas(p)}
       <section class="bloco" id="autorias"><div class="bloco__top"><h2>Proposições de autoria</h2><span class="contagem">${camara ? 'PL, PLP, PEC, MPV, PLN, PDL e PLV desde 2023' : 'PL, PLP, PEC e PDL com tramitação nesta legislatura'}, inclusive em coautoria</span></div>
         <div id="desf"></div><div id="tAut"></div>
         <p class="nota">Desfecho: onde cada proposição está hoje, pela situação que ${camara ? 'a Câmara e o Senado informam' : 'o Senado informa'}. As aprovadas na Casa de origem seguem na outra Casa, no Congresso ou na sanção. Os números somam todas as proposições de autoria e filtram a lista.</p>
@@ -138,6 +161,7 @@
       trimestres(p, naCasa);
     }
     if (p.discursos) discursos(p, naCasa);
+    if (p.emendas) tabelaEmendas(p);
     P.irParaAncora();
   }
 
