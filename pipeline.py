@@ -32,10 +32,10 @@ import traceback
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RAIZ)
 
-from coleta import camara, congresso, discursos, fontes, http, senado, tse  # noqa: E402
+from coleta import camara, congresso, discursos, emendas, fontes, http, senado, tse  # noqa: E402
 from validacao.regras import validar_fonte, validar_recortes  # noqa: E402
 
-FONTES = ["camara", "senado", "congresso", "tse", "discursos"]
+FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas"]
 FUSO = dt.timezone(dt.timedelta(hours=-3))
 
 
@@ -105,6 +105,8 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
             resumo = senado.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"), base_anterior=base)
         elif fonte == "congresso":
             resumo = congresso.coletar(novo, cfg, hoje, log)
+        elif fonte == "emendas":   # nas rotinas rápidas também: o coletor só baixa se o arquivo do Portal mudou
+            resumo = emendas.coletar(novo, cfg, hoje, log, base_anterior=base)
         elif fonte == "discursos":
             resumo = discursos.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"),
                                        base_senado=os.path.join(dados, "base", "senado"), base_anterior=base)
