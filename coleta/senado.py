@@ -5,6 +5,7 @@ Grava em dados/base/senado/:
   blocos.json, liderancas.json, comissoes.json
   votacoes.json (votos nominais por ano), orientacoes.json
   agenda_plenario.json, agenda_comissoes.json, processos_pl.json
+  resultados_plenario.json (o que o Plenário do Senado e as sessões conjuntas decidiram, mês a mês, com o texto oficial)
 
 coletar() é a coleta completa (madrugada); coletar_rapida() refaz só o que muda durante o dia.
 """
@@ -94,6 +95,8 @@ def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_anterior=
     # 4 e 5. Agenda; situação no Senado das proposições da Câmara
     _agenda(p, hoje, log)
     _processos_camara(p, resumo, log, base_camara, base_anterior)
+    # 6. Resultado do Plenário (inclui o que se decidiu sem votação nominal)
+    _resultados(p, hoje, log, resumo, base_anterior, cfg["ano_inicial"])
     return resumo
 
 
@@ -112,6 +115,59 @@ def _agenda(p, hoje, log):
     com = json_de(f"{API}/comissao/agenda/{ini:%Y%m%d}/{fim_com:%Y%m%d}", tempo=180)
     gravar_json(p("agenda_comissoes.json"), com)
     log(f"  senado: agenda com {len(sessoes)} sessões de Plenário")
+
+
+CAMPOS_ITEM = ("codigoMateria", "siglaMateria", "numeroMateria", "anoMateria", "identificacao", "ementaPapeleta", "autorMateria",
+               "DescricaoObjetivoProcesso", "indicadorDeliberacao", "descricaoDeliberacao", "descricaoTipoApreciacao",
+               "descricaoTipoPauta", "sequencialItem", "textoResultado")
+
+
+def _resultados(p, hoje, log, resumo, base_anterior, ano_inicial):
+    """Resultado do Plenário do Senado e das sessões conjuntas do Congresso, mês a mês (serviço
+    /plenario/resultado/mes/{AAAAMMDD}, testado em 15/12/2026). Traz o que cada sessão decidiu, com o texto oficial do
+    resultado, inclusive o que se aprovou sem votação nominal.
+
+    Grava {"AAAA-MM": [sessões]} só com os itens que a sessão apreciou (aprovados, rejeitados, retirados ou com
+    apreciação não concluída); o que ficou só na pauta sai. Mês passado não muda: refaz o mês atual e o anterior e
+    busca os meses que faltam; os demais vêm da coleta anterior. Se o serviço falha, vale o que já se tinha e o
+    aviso vai à página de saúde, sem derrubar o resto do Senado.
+    """
+    nome = "resultados_plenario.json"
+    guardado = {}
+    for origem in (p(nome), os.path.join(base_anterior or "", nome)):
+        if os.path.exists(origem):
+            with open(origem, encoding="utf-8") as f:
+                guardado = json.load(f)
+            break
+    meses, m = [], dt.date(ano_inicial, 1, 1)
+    while m <= hoje:
+        meses.append(m)
+        m = (m + dt.timedelta(days=32)).replace(day=1)
+    recentes = {f"{x:%Y-%m}" for x in meses[-2:]}
+    buscar = [x for x in meses if f"{x:%Y-%m}" in recentes or f"{x:%Y-%m}" not in guardado]
+
+    def mes(ref):
+        d = json_de(f"{API}/plenario/resultado/mes/{ref:%Y%m%d}", tempo=120)
+        sessoes = []
+        for s in _lista(((d.get("ResultadoPlenario") or {}).get("Sessoes") or {}).get("Sessao")):
+            itens = [{k: i.get(k) for k in CAMPOS_ITEM} for i in _lista((s.get("Itens") or {}).get("Item"))
+                     if i.get("indicadorDeliberacao") not in (None, "", "N")]
+            if itens:
+                sessoes.append({k: s.get(k) for k in ("codigoSessao", "dataSessao", "horaSessao", "descricaoTipoSessao", "siglaCasa")}
+                               | {"itens": itens})
+        return sessoes
+    falhas = []
+    for ref, r in em_paralelo(mes, buscar, 4):
+        if isinstance(r, Exception):
+            falhas.append(f"{ref:%m/%Y}")
+        else:
+            guardado[f"{ref:%Y-%m}"] = r
+    gravar_json(p(nome), {k: guardado[k] for k in sorted(guardado)})
+    n = sum(len(i["itens"]) for v in guardado.values() for i in v)
+    resumo["resultados_plenario"] = n
+    if falhas:
+        resumo["avisos"].append(f"resultado do Plenário do Senado indisponível para {len(falhas)} mês(es) ({', '.join(falhas[:4])}); vale o da coleta anterior")
+    log(f"  senado: resultado do Plenário com {n} itens apreciados ({len(buscar)} mês(es) consultados)")
 
 
 def _processos_camara(p, resumo, log, base_camara, base_anterior):
@@ -148,8 +204,8 @@ def _processos_camara(p, resumo, log, base_camara, base_anterior):
 def coletar_rapida(destino, cfg, base_anterior, resumo_anterior, hoje=None, log=print, base_camara=None):
     """Coleta rápida, para os horários do dia: parte do último dado completo e refaz só o que muda durante o dia.
 
-    Refaz as votações nominais e as orientações dos últimos sete dias, a agenda do Plenário e das comissões e a
-    situação no Senado das proposições do Executivo vindas da Câmara. Senadores, blocos, lideranças e comissões
+    Refaz as votações nominais e as orientações dos últimos sete dias, a agenda do Plenário e das comissões, a
+    situação no Senado das proposições do Executivo vindas da Câmara e o resultado do Plenário do mês. Senadores, blocos, lideranças e comissões
     ficam como na coleta completa da madrugada.
     """
     hoje = hoje or dt.date.today()
@@ -170,4 +226,5 @@ def coletar_rapida(destino, cfg, base_anterior, resumo_anterior, hoje=None, log=
     log(f"  senado (rápida): {len(novas)} votações nominais desde {ini}")
     _agenda(p, hoje, log)
     _processos_camara(p, resumo, log, base_camara, base_anterior)
+    _resultados(p, hoje, log, resumo, None, cfg["ano_inicial"])
     return resumo

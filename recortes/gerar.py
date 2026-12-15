@@ -3,7 +3,8 @@
 Lê o Modelo (tratamento/modelo.py) e grava em <saida>/:
   meta.json, busca.json, hoje.json, bancadas.json, comissoes.json, governismo.json,
   votacoes.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
-  partido/<sigla>.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json
+  partido/<sigla>.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json,
+  semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana)
 A saúde dos dados (saude.json) e as fontes (fontes.json) são gravadas pelo pipeline.
 """
 import datetime as dt
@@ -13,8 +14,8 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from recortes.leitura import (EM_ANDAMENTO, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fase_da_mp, fase_do_projeto,
-                              fora_da_agenda, nome_orgao, prazo_resolvido, sem_repeticao, situacao_da_fase)
+from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fase_da_mp,
+                              fase_do_projeto, fora_da_agenda, nome_orgao, prazo_resolvido, sem_repeticao, situacao_da_fase)
 from recortes import discursos as disc
 from tratamento.modelo import chave_busca, rotulo_prop
 
@@ -124,6 +125,7 @@ class Recortes:
         self._proposicoes()
         self._pauta()
         self._prazos()
+        self._semanas()
         self._hoje()
         self._busca()
         gravar(self.saida, "meta.json", {"gerado_em": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
@@ -633,6 +635,118 @@ class Recortes:
         self.carteira = carteira
         self.cont["proposicoes"] = len(m.props)
         self.cont["carteira_executivo"] = len(carteira)
+
+    # ------------------------------------------------------------------ o que se votou na semana
+    # Peso de cada tipo de decisão da Câmara para escolher a que resume o dia (a mais importante primeiro).
+    PESO_DELIB = {"turno2": 0, "emendas_senado": 1, "texto": 2, "texto_base": 3, "turno1": 4, "pressupostos": 5, "recurso": 6,
+                  "urgencia": 7, "emenda": 8, "destaque": 9, "preferencia": 10, "intersticio": 11, "requerimento": 12, "redacao": 13, "outro": 14}
+    PESO_TIPO = {"PEC": 0, "MPV": 1, "PLP": 2, "PLN": 3, "VET": 4, "PL": 5, "PLC": 5, "PLS": 5, "PDL": 6, "PDC": 6, "PDS": 6}
+    DECIDE_TEXTO = {"turno2", "emendas_senado", "texto", "texto_base", "turno1", "redacao"}
+
+    def _semanas(self):
+        """O que o Plenário da Câmara, o do Senado e as sessões conjuntas decidiram, semana a semana (segunda a domingo).
+
+        Cada proposição aparece uma vez por semana, com as decisões de cada Casa na ordem em que aconteceram, o texto
+        oficial de cada uma e, quando houve votação nominal, o placar e o caminho para a votação. Nada é escrito por IA:
+        o tipo da decisão sai de regra fixa sobre a descrição oficial (recortes/leitura.py) e o resumo da proposição, que
+        a página mostra quando existe, foi escrito e conferido antes (ferramentas/resumos). semanas.json lista as semanas
+        com decisão; uma semana sem sessão deliberativa (o recesso) não tem arquivo, e a página diz isso."""
+        m = self.m
+        evs = getattr(m, "deliberacoes", None)
+        if evs is None:
+            return
+        por_semana = defaultdict(lambda: defaultdict(list))
+        for e in evs:
+            d = dt.date.fromisoformat(e["data"])
+            por_semana[segunda(d).isoformat()][e["k"]].append(e)
+        conhecidas = getattr(m, "conhecidas", {})
+        situacoes = {}
+        def situacao(k):
+            if k not in situacoes:
+                p = m.props.get(k)
+                if p is None:
+                    situacoes[k] = (None, None, None)
+                else:
+                    fase = self._fase(p)
+                    sit = situacao_da_fase(p["tipo"], fase, p.get("camara"), p.get("senado"), p.get("congresso"))
+                    # a data é a da Casa que informa a situação: a página só mostra a situação se ela for posterior às
+                    # decisões da semana (a Câmara leva dias para registrar o que o Senado decidiu, por exemplo)
+                    c, sn, cn = p.get("camara") or {}, p.get("senado") or {}, p.get("congresso") or {}
+                    data = next((d for x, d in ((c.get("situacao"), c.get("data")), (sn.get("situacao"), sn.get("data")),
+                                                (cn.get("situacao"), cn.get("data_situacao"))) if x and x == sit), None)
+                    situacoes[k] = (fase, sit, (data or "")[:10] or None)
+            return situacoes[k]
+        def placar(vids):
+            out = []
+            for vid in vids:
+                v = m.votacoes.get(vid)
+                if v:
+                    out.append({"id": vid, "s": v["placar"]["sim"], "n": v["placar"]["nao"], "o": v["placar"]["outros"], "og": v.get("orient_gov"),
+                                "secreta": bool(v.get("secreta")) or None})
+            return out
+        indice = []
+        semanas = sorted(por_semana)
+        for i, sem in enumerate(semanas):
+            materias = []
+            for k, lst in por_semana[sem].items():
+                lst.sort(key=lambda e: (e["data"], e.get("hora") or "", e["id"]))
+                casas, atual = [], None
+                for e in lst:   # passagens seguidas pela mesma Casa ficam juntas (Câmara, depois Senado, depois Câmara de novo)
+                    if atual is None or atual["casa"] != e["casa"]:
+                        atual = {"casa": e["casa"], "ev": []}
+                        casas.append(atual)
+                    x = {"d": e["data"], "h": e.get("hora"), "t": e.get("tipo"), "r": e.get("res"), "x": e.get("texto"), "v": placar(e.get("vid") or [])}
+                    for a, b in (("reg", "reg"), ("cita", "cita"), ("linhas", "l"), ("destino", "dest"), ("sessao", "s"), ("papel", "p")):
+                        if e.get(a):
+                            x[b] = e[a]
+                    atual["ev"].append({kk: vv for kk, vv in x.items() if vv not in (None, [], "")})
+                for c in casas:
+                    if c["casa"] == "camara":
+                        princ = min(c["ev"], key=lambda x: (self.PESO_DELIB.get(x.get("t"), 20), x["d"], x.get("h") or ""))
+                        c["principal"] = c["ev"].index(princ)
+                        c["decide"] = any(x.get("t") in self.DECIDE_TEXTO for x in c["ev"])
+                    else:
+                        c["decide"] = any(x.get("r") in ("aprovado", "rejeitado") for x in c["ev"])
+                tipo = k.split("-")[0]
+                cid = (conhecidas.get(k) or {}).get("camara_id")
+                url_sen = next((e.get("url") for e in lst if e.get("url")), None)
+                p = m.props.get(k) or {}
+                fase, sit, sit_data = situacao(k)
+                reg = next((e["reg"] for e in lst if e.get("reg")), None)
+                materias.append({
+                    "k": k, "rot": rotulo_prop(k), "tipo": tipo, "na_base": k in m.props, "exec": bool(p.get("executivo")) or None,
+                    "ementa": curto((conhecidas.get(k) or {}).get("ementa") or p.get("ementa"), 400) or None,
+                    "fase": fase, "sit": sit, "sit_data": sit_data,
+                    "url_camara": f"https://www.camara.leg.br/propostas-legislativas/{cid}" if cid else None,
+                    "url_senado": url_sen or ((p.get("senado") or {}).get("url")),
+                    "reg": reg, "decide": any(c["decide"] for c in casas), "casas": casas,
+                    # grupo: decidida (o Plenário aprovou ou rejeitou o texto), passo (urgência, requerimento, matéria retirada
+                    # ou adiada) e outra (resolução do Senado, mensagem, ofício: matérias internas de uma Casa)
+                    "grupo": "outra" if tipo not in self.PESO_TIPO else "decidida" if any(c["decide"] for c in casas) else "passo",
+                    "ordem": [0 if any(c["decide"] for c in casas) else 1, self.PESO_TIPO.get(tipo, 9), lst[0]["data"], lst[0].get("hora") or ""]})
+            materias.sort(key=lambda x: (("decidida", "passo", "outra").index(x["grupo"]), x.pop("ordem")))
+            materias = [{kk: vv for kk, vv in x.items() if vv not in (None, [], "")} for x in materias]
+            fim = (dt.date.fromisoformat(sem) + dt.timedelta(days=6)).isoformat()
+            cont = Counter()
+            for x in materias:
+                cont["materias"] += 1
+                cont["decididas"] += 1 if x.get("decide") else 0
+                for c in x["casas"]:
+                    cont[c["casa"]] += len(c["ev"])
+                    cont["nominais"] += sum(len(e.get("v") or []) for e in c["ev"])
+            dias = sorted({e["data"] for lst in por_semana[sem].values() for e in lst})
+            gravar(self.saida, f"semana/{sem}.json", {
+                "semana": sem, "fim": fim, "dias": dias, "anterior": semanas[i - 1] if i else None,
+                "seguinte": semanas[i + 1] if i + 1 < len(semanas) else None, "contagem": dict(cont), "materias": materias,
+                "tipos": {t: v[0] for t, v in DELIBERACOES.items()}, "termos": {t: v[1] for t, v in DELIBERACOES.items() if v[1]},
+                "fonte": self._fonte(*[f for f in ("camara", "senado") if m.fontes_ok.get(f)], rapida=True)})
+            indice.append({"s": sem, "m": cont["materias"], "d": cont["decididas"], "c": cont["camara"], "sf": cont["senado"], "cn": cont["congresso"]})
+        hoje = self.hoje
+        gravar(self.saida, "semanas.json", {"semanas": indice, "atual": segunda(hoje).isoformat(), "hoje": hoje.isoformat(),
+                                            "recesso": m.cfg.get("recesso") or [],
+                                            "fonte": self._fonte(*[f for f in ("camara", "senado") if m.fontes_ok.get(f)], rapida=True)})
+        self.cont["semanas"] = len(indice)
+        self.cont["deliberacoes"] = len(evs)
 
     # ------------------------------------------------------------------ pauta
     def _item_prop(self, sigla, numero, ano, ementa=None, relator=None, regime=None, extra=None):

@@ -111,6 +111,7 @@ class Modelo:
         if self.fontes_ok["discursos"]:
             self._discursos()
         self._tom()
+        self._deliberacoes()
         return self
 
     # ------------------------------------------------------------------ Câmara
@@ -607,6 +608,126 @@ class Modelo:
             for r in d.get("rotulos", []) if isinstance(d, dict) else d:
                 if r.get("k") and r.get("rotulo"):
                     self.tom[r["k"]] = r
+
+    # ------------------------------------------------------------------ o que se votou
+    def _deliberacoes(self):
+        """Tudo o que o Plenário da Câmara, o do Senado e as sessões conjuntas do Congresso decidiram desde o início da
+        legislatura, com e sem votação nominal. Base da página O que se votou (recortes/gerar.py, _semanas).
+
+        self.conhecidas guarda a ementa oficial e o código na Câmara de toda proposição citada, inclusive as de antes de
+        2023 que só aparecem nas votações (a base de proposições começa em 2023)."""
+        self.deliberacoes = []
+        self.conhecidas = {k: {"ementa": p.get("ementa"), "camara_id": str((p.get("camara") or {}).get("id") or "") or None}
+                           for k, p in self.props.items()}
+        if self.fontes_ok["camara"] and existe(self.base, "camara", "votacoes_proposicoes.parquet"):
+            self._camara_deliberacoes()
+        if self.fontes_ok["senado"] and existe(self.base, "senado", "resultados_plenario.json"):
+            self._senado_deliberacoes()
+        self.deliberacoes.sort(key=lambda e: (e["data"], e.get("hora") or "", e["casa"], e["id"]))
+
+    def _camara_deliberacoes(self):
+        from recortes.leitura import deliberacao_camara, proposicao_citada, sem_placar
+        b = f"{self.base}/camara"
+        principais = ("PL", "PLP", "PEC", "MPV", "PDL", "PDC", "PLN", "PRC")
+        vp = defaultdict(list)
+        for vid, pid, t, n, a, em in self.con.execute(
+                f"""select idVotacao, proposicao_id, proposicao_siglaTipo, proposicao_numero, proposicao_ano, proposicao_ementa
+                    from read_parquet('{b}/votacoes_proposicoes.parquet')""").fetchall():
+            if not (t and n and a):
+                continue
+            k = chave_prop(t, n, a)
+            vp[vid].append(k)
+            c = self.conhecidas.setdefault(k, {"ementa": None, "camara_id": None})
+            c["ementa"] = c["ementa"] or em
+            c["camara_id"] = c["camara_id"] or (str(pid) if pid else None)
+        por_id = {c["camara_id"]: k for k, c in self.conhecidas.items() if c.get("camara_id")}
+        inicio = f"{self.cfg['ano_inicial']}-02-01"
+        linhas = self.con.execute(f"""select id, data, dataHoraRegistro, descricao, aprovacao from read_parquet('{b}/votacoes.parquet')
+                                      where siglaOrgao = 'PLEN' and data >= '{inicio}'""").fetchall()
+        vistas = {r[0] for r in linhas}
+        if existe(self.base, "camara", "votacoes_recentes.json"):   # as do dia, pela API (os arquivos anuais saem de madrugada)
+            linhas += [(v["id"], v.get("data"), v.get("dataHoraRegistro"), v.get("descricao"), v.get("aprovacao"))
+                       for v in ler(self.base, "camara", "votacoes_recentes.json")
+                       if v.get("id") not in vistas and v.get("siglaOrgao") in (None, "PLEN") and v.get("data")]
+        evs = []
+        for vid, data, dh, desc, aprov in linhas:
+            lido = deliberacao_camara(desc, aprov)
+            if not lido:
+                continue
+            tipo, res = lido
+            ligadas = vp.get(vid) or []
+            pref = por_id.get(vid.split("-")[0])
+            reg = next((x for x in ([pref] if pref else []) + ligadas if x.split("-")[0] in principais), None) or pref or (ligadas[0] if ligadas else None)
+            cit = proposicao_citada(desc)
+            kc = chave_prop(*cit) if cit else None
+            k = reg
+            # a descrição cita outra proposição: a urgência registrada em cada proposição apensada, a mensagem que virou
+            # decreto legislativo, a PEC votada no registro de outra PEC. Vale a citada, se a base a conhece e se é do
+            # mesmo tipo do registro (ou se o registro não é uma proposição principal).
+            if (kc and kc != reg and cit[0] != "PLV" and kc in self.conhecidas
+                    and (reg is None or reg.split("-")[0] not in principais or reg.split("-")[0] == cit[0])):
+                k = kc
+            if not k:
+                continue
+            vid2 = f"camara-{vid}"
+            evs.append({"casa": "camara", "id": vid, "data": data[:10], "hora": (dh or "")[11:16] or None, "k": k, "tipo": tipo, "res": res,
+                        "texto": sem_placar(desc), "vid": [vid2] if vid2 in self.votacoes else [],
+                        "reg": reg if reg and reg != k else None, "cita": kc if kc and kc != k and cit[0] != "PLV" else None})
+        # O texto votado no registro de outra proposição leva junto as demais decisões daquele registro na mesma semana
+        # (a redação final, os destaques), que não citam proposição nenhuma.
+        semana = lambda d: (dt.date.fromisoformat(d) - dt.timedelta(days=dt.date.fromisoformat(d).weekday())).isoformat()
+        mudou = {(e["reg"], semana(e["data"])): e["k"] for e in evs
+                 if e["reg"] and e["tipo"] in ("texto", "texto_base", "turno1", "turno2", "emendas_senado")}
+        for e in evs:
+            novo = mudou.get((e["k"], semana(e["data"])))
+            if novo and not e["reg"]:
+                e["reg"], e["k"] = e["k"], novo
+                if e.get("cita") == novo:
+                    e["cita"] = None
+        # A mesma decisão registrada várias vezes (a urgência pedida para a principal aparece em cada apensada; o mesmo
+        # requerimento de interstício, duas ou três vezes): fica uma, a nominal se houver.
+        num_req = re.compile(r"Requerimento n[º°o.]*\s*([\d.]+)", re.I)
+        guardadas = {}
+        for e in evs:
+            m = num_req.search(e["texto"])
+            if e["tipo"] == "urgencia":
+                chave = (e["k"], e["data"], "urgencia", e["res"])
+            elif m and e["tipo"] in ("requerimento", "intersticio", "preferencia"):
+                chave = (e["k"], e["data"], "req", m.group(1).replace(".", ""), e["res"])
+            else:
+                chave = (e["k"], e["data"], e["id"])
+            atual = guardadas.get(chave)
+            if atual is None or (e["vid"] and not atual["vid"]):
+                guardadas[chave] = e
+        self.deliberacoes += list(guardadas.values())
+
+    def _senado_deliberacoes(self):
+        from recortes.leitura import desfecho_senado, linhas_resultado
+        nominais = defaultdict(list)
+        for vid, v in self.votacoes.items():
+            if v["casa"] == "senado" and v.get("prop"):
+                nominais[(v["prop"], (v.get("data") or "")[:10])].append(vid)
+        for _, sessoes in sorted(ler(self.base, "senado", "resultados_plenario.json").items()):
+            for s in sessoes:
+                casa = "congresso" if s.get("siglaCasa") == "CN" else "senado"
+                d = s.get("dataSessao") or ""
+                if not re.fullmatch(r"\d{2}/\d{2}/\d{4}", d):
+                    continue
+                data = f"{d[6:10]}-{d[3:5]}-{d[:2]}"
+                for i in s.get("itens") or []:
+                    sig = (i.get("siglaMateria") or "").strip().upper()
+                    if not sig or sig in ("RQS", "REQ") or not i.get("numeroMateria") or not i.get("anoMateria"):
+                        continue   # requerimento avulso (sessão especial, voto de aplauso): não é proposição
+                    k = chave_prop(sig, i["numeroMateria"], i["anoMateria"])
+                    frase, res, destino = desfecho_senado(i.get("textoResultado"), i.get("indicadorDeliberacao"), casa == "congresso")
+                    c = self.conhecidas.setdefault(k, {"ementa": None, "camara_id": None})
+                    c["ementa"] = c["ementa"] or (i.get("ementaPapeleta") or "").strip() or None
+                    self.deliberacoes.append({
+                        "casa": casa, "id": f"{s.get('codigoSessao')}-{i.get('sequencialItem')}", "data": data, "hora": s.get("horaSessao"),
+                        "k": k, "tipo": None, "res": res, "texto": frase, "linhas": linhas_resultado(i.get("textoResultado")),
+                        "destino": destino, "vid": sorted(nominais.get((k, data), [])), "sessao": s.get("descricaoTipoSessao"),
+                        "papel": i.get("DescricaoObjetivoProcesso"),
+                        "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{i['codigoMateria']}" if i.get("codigoMateria") else None})
 
     def em_exercicio_em(self, pid, data):
         p = self.parl.get(pid)
