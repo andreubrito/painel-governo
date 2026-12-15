@@ -1,15 +1,17 @@
 {
  "chave": "PL-1095-2023",
  "rotulo": "PL 1095/2023",
- "dica": "Cria o Conselho Nacional do Artesanato Brasileiro (CNAB), vinculado ao Ministério do Desenvolvimento, Indústria, Comércio e Serviços, e institui o Programa Nacional de Fomento às Atividades Artesanais.",
- "ficha": "O CNAB atualiza a lista de atividades artesanais, mantém o registro do artesanato, estabelece políticas de fomento e emite normas para certificar produtos artesanais. É composto por representantes do Poder Executivo e, em igual número, de entidades não governamentais nacionais do artesanato, com um assento para a Confederação Nacional dos Artesãos. O Programa planeja feiras nacionais de artesanato em todas as regiões do país e promove a produção e a comercialização.",
+ "dica": "Cria o Conselho Nacional do Artesanato Brasileiro, vinculado ao Ministério do Desenvolvimento, Indústria, Comércio e Serviços, e institui o Programa Nacional de Fomento às Atividades Artesanais.",
+ "ficha": "Cria o Conselho Nacional do Artesanato Brasileiro (CNAB), que atualiza a lista de atividades artesanais, mantém o registro do artesanato, estabelece políticas de fomento e normas de certificação e certifica produtos artesanais. Reúne representantes do Poder Executivo e de entidades não governamentais, em igual número, sem remuneração. O Programa Nacional de Fomento às Atividades Artesanais planeja feiras nacionais, oferece apoio técnico e capacitação e fomenta microcrédito orientado.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2351211",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2242795"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2941297"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2242795",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2941297",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

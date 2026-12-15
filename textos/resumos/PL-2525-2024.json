@@ -1,16 +1,18 @@
 {
  "chave": "PL-2525-2024",
  "rotulo": "PL 2525/2024",
- "dica": "Institui protocolo para a autoridade policial nos casos de estupro: registrar boletim de ocorrência, comunicar imediatamente o Ministério Público e levar a vítima ao exame de corpo de delito, em até 12 horas, prazo também previsto para os coquetéis profiláticos.",
- "ficha": "A vítima também deve receber a pílula do dia seguinte, caso consinta, e ser encaminhada a acompanhamento psicológico e, se necessário, a assistência social, com sigilo das informações pessoais. Com a confirmação da autoria, o suspeito deverá ser apresentado em audiência de custódia no prazo máximo de 24 horas. Profissionais de saúde e segurança pública envolvidos no atendimento deverão receber treinamento específico. O agente público que descumprir o protocolo por omissão ou negligência que prejudique a investigação ou a proteção da vítima poderá responder administrativa ou criminalmente.",
+ "dica": "Institui o Protocolo Intersetorial de Atendimento e Resposta Integrada em Situações de Violência, para orientar as autoridades nos casos de estupro e de outras formas de violência física contra mulher, criança, adolescente e pessoas em situação de vulnerabilidade.",
+ "ficha": "Se o primeiro atendimento for de segurança pública, a vítima é encaminhada de imediato à unidade pública de saúde e a ocorrência é registrada. O protocolo prevê atendimento médico imediato, exame de corpo de delito com prioridade máxima e laudo pericial à autoridade policial em no máximo 10 dias corridos, podendo ser prorrogado nos termos do Código de Processo Penal. A Lei nº 12.845 passa a exigir comunicação à autoridade policial em 24 horas de indícios ou confirmação de violência sexual.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2442773",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173036",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2441350"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0d861892-c357-4a8e-a9fa-ff866a85c1f4"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2441350",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0d861892-c357-4a8e-a9fa-ff866a85c1f4",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

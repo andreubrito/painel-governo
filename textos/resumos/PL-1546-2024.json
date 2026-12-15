@@ -1,22 +1,22 @@
 {
  "chave": "PL-1546-2024",
  "rotulo": "PL 1546/2024",
- "dica": "Exige que o desconto de mensalidades de associações e entidades de aposentados em benefícios do INSS seja autorizado pelo filiado por escritura pública, instrumento particular com firma reconhecida, assinatura eletrônica qualificada ou biometria.",
- "ficha": "Altera o art. 115 da Lei nº 8.213, de 24 de julho de 1991. O INSS deverá conferir as autorizações individualmente e periodicamente, inclusive por meio eletrônico, na forma do Regulamento, sendo vedada a conferência por amostragem. A lei entra em vigor 1 (um) ano após a data de sua publicação.",
+ "dica": "Veda descontos de mensalidades, contribuições e outros valores de associações e sindicatos nos benefícios do INSS, mesmo com autorização expressa do beneficiário, e determina a devolução integral dos valores descontados indevidamente.",
+ "ficha": "A entidade associativa ou a instituição financeira que fizer desconto indevido deve restituir o valor integral atualizado em até 30 dias; se não o fizer, o INSS ressarce diretamente o beneficiário. O INSS deve fazer busca ativa de beneficiários lesados, priorizando grupos de populações vulneráveis e localidades de difícil acesso. Passam a ficar sujeitos a sequestro os bens de investigado ou acusado por infração que envolva descontos indevidos em benefícios do INSS.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2430953",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170387",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2416595"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3177e7f6-bcda-4aec-a8c7-5d74e2ee5a29"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2416595",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3177e7f6-bcda-4aec-a8c7-5d74e2ee5a29",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-11-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

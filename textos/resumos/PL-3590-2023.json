@@ -1,15 +1,17 @@
 {
  "chave": "PL-3590-2023",
  "rotulo": "PL 3590/2023",
- "dica": "Passa a exigir relatório de estado veicular, com avaliação da documentação e de componentes e sistemas do veículo, antes do leilão de veículo automotor, mudando a Lei de Licitações e Contratos Administrativos e o Código de Trânsito Brasileiro.",
- "ficha": "Na Lei nº 14.133, de 1º de abril de 2021, a descrição de veículo automotor apto a trafegar passa a incluir relatório de estado veicular, nos termos de regulamento. No Código de Trânsito Brasileiro, o órgão responsável pelo leilão de veículo conservado fica obrigado a divulgar o relatório, nos termos de regulamentação do Contran.",
+ "dica": "Prevê que a descrição de veículo em leilão traga, sempre que possível, informações sobre conservação, documentação e funcionamento, sem valer como garantia, e assegura a venda extrajudicial de bens expropriados, apreendidos ou depositados judicialmente.",
+ "ficha": "No leilão de veículo conservado, o órgão responsável deve divulgar essas informações, nos termos de regulamentação do Contran, ou afixar cartaz com os dizeres ‘No estado em que se encontra’. A venda extrajudicial vale mesmo com restrições judiciais ou administrativas em discussão, com autorização judicial, caso aplicável. Os Departamentos Estaduais de Trânsito transferem a propriedade e o valor apurado é depositado em conta aberta para esse fim ou nos autos. Vale cento e oitenta dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2374236",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2301689"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211241"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2301689",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211241",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,21 +1,22 @@
 {
  "chave": "PL-5621-2023",
  "rotulo": "PL 5621/2023",
- "dica": "Inclui entre as prioridades de acesso ao Programa Minha Casa, Minha Vida as famílias que incluam crianças ou adolescentes com câncer.",
- "ficha": "Acrescenta o inciso II-A ao art. 8º da Lei nº 14.620, de 13 de julho de 2023, que trata do Programa Minha Casa, Minha Vida: passam a ter prioridade no acesso ao programa as famílias que incluam crianças ou adolescentes com câncer. A lei entra em vigor 180 dias após a publicação.",
+ "dica": "Entre as famílias que já têm prioridade no Programa Minha Casa, Minha Vida em situações previstas na lei, passam a ter precedência aquelas em que a pessoa acometida por câncer é criança ou adolescente.",
+ "ficha": "Acrescenta parágrafo ao art. 8º da Lei nº 14.620, de 13 de julho de 2023. Entre as famílias priorizadas na alínea c do inciso II, passam à frente aquelas em que a criança ou o adolescente é a pessoa acometida por câncer; entre as priorizadas na alínea d, aquelas em que a pessoa acometida por câncer é criança ou adolescente. A regra vale 180 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2405324",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2362038"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176752",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210345"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2362038",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210345",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

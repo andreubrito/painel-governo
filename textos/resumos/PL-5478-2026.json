@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5478-2026",
+ "rotulo": "PL 5478/2026",
+ "dica": "Dá o nome de Viaduto Nivaldo Nilton Thedim ao viaduto do Km 80 da BR-116, no entroncamento com a RJ-130, no bairro Prata, em Teresópolis, Rio de Janeiro.",
+ "ficha": "Denomina Viaduto Nivaldo Nilton Thedim o viaduto localizado no Km 80 da BR-116, no entroncamento com a RJ-130, no bairro Prata, Município de Teresópolis, Estado do Rio de Janeiro. A lei entra em vigor na data de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2647162",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182122"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182122",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-09-28",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

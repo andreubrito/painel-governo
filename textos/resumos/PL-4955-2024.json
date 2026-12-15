@@ -1,15 +1,17 @@
 {
  "chave": "PL-4955-2024",
  "rotulo": "PL 4955/2024",
- "dica": "Reconhece o Ticumbi como manifestação cultural e patrimônio imaterial do Brasil.",
- "ficha": "Reconhece o Ticumbi como manifestação cultural e patrimônio imaterial do Brasil. A lei entra em vigor na data de sua publicação.",
+ "dica": "Reconhece o Ticumbi, festividade afro-brasileira celebrada no Estado do Espírito Santo, como manifestação da cultura nacional.",
+ "ficha": "Reconhece o Ticumbi, festividade afro-brasileira celebrada no Estado do Espírito Santo, como manifestação da cultura nacional. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2480975",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844621"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145375"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844621",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145375",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-10-28",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,22 +1,22 @@
 {
  "chave": "PL-186-2025",
  "rotulo": "PL 186/2025",
- "dica": "Inclui na Lei nº 14.826 mais uma ação para promover a parentalidade positiva: a conscientização, por meio de cursos, campanhas e palestras embasados em evidências científicas sobre a relevância e os benefícios da parentalidade positiva.",
- "ficha": "Acrescenta o inciso VII ao art. 6º da Lei nº 14.826, de 20 de março de 2024: conscientização, definida como a promoção de cursos, campanhas e palestras, embasados em evidências científicas, a respeito da relevância e dos benefícios da parentalidade positiva. Passa a constar, assim, entre as ações para a promoção da parentalidade positiva.",
+ "dica": "Inclui entre as ações de promoção da parentalidade positiva a conscientização, por meio de cursos, campanhas e palestras embasados em evidências científicas sobre a relevância e os benefícios da parentalidade positiva.",
+ "ficha": "Acrescenta o inciso VII ao art. 6º da Lei nº 14.826, de 20 de março de 2024, com a ação de conscientização: promoção de cursos, de campanhas e de palestras embasados em evidências científicas acerca da relevância e dos benefícios da parentalidade positiva.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2482636",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173226",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850434"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6cf65c34-dd4a-4bfc-ade6-cbc395eec1ce"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850434",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6cf65c34-dd4a-4bfc-ade6-cbc395eec1ce",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

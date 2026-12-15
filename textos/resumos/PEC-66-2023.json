@@ -1,22 +1,22 @@
 {
  "chave": "PEC-66-2023",
  "rotulo": "PEC 66/2023",
- "dica": "Limita o pagamento de precatórios pelos Municípios a percentuais da receita corrente líquida, de 1% a 5% conforme o estoque em mora, e abre novo parcelamento, em até 300 prestações mensais, de débitos dos Municípios com seus regimes próprios de previdência e com o Regime Geral de Previdência Social.",
- "ficha": "O limite é de 1% da receita corrente líquida se o estoque de precatórios em mora não superar 2% dela, e sobe até 5% quando o estoque fica entre 25% e 30%. Se os recursos não forem liberados, o Presidente do Tribunal de Justiça determina o sequestro das contas do Município, e ele fica impedido de receber transferências voluntárias. Para o parcelamento, o Município deve comprovar, em até 15 meses, a adesão ao Programa de Regularidade Previdenciária. Desvincula 50% das receitas dos Municípios até 31 de dezembro de 2025 e 30% de 1º de janeiro de 2026 a 31 de dezembro de 2032.",
+ "dica": "Limita os pagamentos de precatórios de Estados, Distrito Federal e Municípios a um percentual da receita corrente líquida do ano anterior, de 1% a 5% conforme o estoque em mora, e autoriza a União a criar linha de crédito especial para quitar precatórios.",
+ "ficha": "Se os recursos não forem liberados no prazo, os limites ficam suspensos, o Presidente do Tribunal de Justiça local determina o sequestro das contas do ente, o governador ou prefeito responde na forma da legislação de responsabilidade fiscal e de improbidade, e o ente fica impedido de receber transferências voluntárias. Os entes podem pagar além dos limites com dotação específica, e o credor pode optar por acordo direto em parcela única, com renúncia de parcela do crédito.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2454495",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/161307",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2468192"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2958300"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2468192",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2958300",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-07-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

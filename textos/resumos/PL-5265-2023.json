@@ -1,16 +1,18 @@
 {
  "chave": "PL-5265-2023",
  "rotulo": "PL 5265/2023",
- "dica": "Estabelece regras para planos de defesa, de caráter sigiloso, contra roubos a bases de processamento e custódia de numerários e a empresas com ativos críticos e contra resgate de presos, e inclui o compromisso de elaborá-los entre as condições de adesão ao Pronasci.",
- "ficha": "Os planos, de caráter sigiloso, definem a integração, a coordenação e o funcionamento das ações das forças públicas federais, estaduais e municipais e as formas de colaboração pública e privada. Devem conter, entre outros requisitos, detalhamento das ameaças e dos riscos, limites geográficos e cronograma de treinamentos e simulações. A Lei nº 11.530, de 24 de outubro de 2007, passa a incluir, entre as condições de adesão ao PRONASCI, o compromisso dos Estados e do Distrito Federal de elaborar os planos nas áreas municipais com estabelecimentos prisionais ou bases operacionais.",
+ "dica": "Define regras para planos sigilosos de defesa contra roubos a bases de processamento e custódia de numerários, a instituições financeiras ou a empresas com ativos críticos, e contra resgate de presos em estabelecimentos prisionais; muda condição de adesão ao Pronasci.",
+ "ficha": "Os planos, de caráter sigiloso, definem como atuam de forma integrada as forças públicas federais, estaduais e municipais e como colaboram o setor público e o privado, com foco em ações criminosas na modalidade domínio de cidades. Devem trazer, no mínimo, ameaças e riscos, limites geográficos, respostas estatais, prazos de revisão e cronograma de treinamentos e simulações. Para aderir ao Pronasci, Estados e Distrito Federal passam a ter de se comprometer a fazer os planos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2400080",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166915",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2352773"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2843168"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2352773",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2843168",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-18",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

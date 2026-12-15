@@ -1,21 +1,21 @@
 {
  "chave": "PL-228-2026",
  "rotulo": "PL 228/2026",
- "dica": "Acrescenta artigo ao Código de Defesa do Consumidor para obrigar instituições financeiras ou de pagamento que intermediam pagamentos no comércio eletrônico a adotar mecanismos que permitam ao consumidor verificar antes a autenticidade da transação.",
- "ficha": "Acrescenta o art. 35-A à Lei nº 8.078, de 11 de setembro de 1990. As instituições financeiras ou de pagamento que intermediam pagamentos no comércio eletrônico devem adotar mecanismos de validação que mostrem ao consumidor, antes da confirmação do pagamento, dados do fornecedor: nome fantasia e razão social ou nome completo, CNPJ ou CPF, telefone, endereço físico e endereço eletrônico, se houver. Devem também manter, por no mínimo cinco anos, registros que permitam rastrear a transação.",
+ "dica": "Obriga estabelecimentos e plataformas de comércio eletrônico a oferecer mecanismos de validação para o consumidor, após a compra, verificar a autenticidade da transação, com acesso a nome, CNPJ ou CPF, contato e endereço do fornecedor que recebe o pagamento.",
+ "ficha": "As informações do fornecedor são disponibilizadas apenas ao consumidor que efetivou a compra, após a confirmação do pagamento, por meio do comprovante ou de canal seguro. Estabelecimentos e plataformas devem impedir o acesso de terceiros não autorizados a esses dados, conforme a Lei Geral de Proteção de Dados. Instituições financeiras e de pagamento manterão registros que assegurem a rastreabilidade das transações, conforme a regulamentação do Banco Central do Brasil. Vale após 180 dias da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600648",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078173"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204305"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078173",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204305",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

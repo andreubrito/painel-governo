@@ -1,21 +1,21 @@
 {
  "chave": "PL-4754-2024",
  "rotulo": "PL 4754/2024",
- "dica": "Torna automática a perda de cargo, função pública ou mandato eletivo de quem for condenado por estupro de vulnerável, sem precisar constar da sentença.",
- "ficha": "Acrescenta um parágrafo ao artigo do Código Penal sobre efeitos da condenação. Hoje a perda de cargo, função ou mandato é um efeito que precisa ser declarado na sentença. Com a mudança, ela ocorre sempre que houver condenação por esse crime. Afeta agentes públicos e detentores de mandato condenados.",
+ "dica": "Prevê a perda automática de cargo, função pública ou mandato eletivo, e de outros efeitos fora da área penal, para quem for condenado por feminicídio, estupro, estupro de vulnerável ou por crimes do Estatuto da Criança e do Adolescente listados na lei.",
+ "ficha": "Muda o § 2º do art. 92 do Código Penal. Quem for condenado por feminicídio, estupro, estupro de vulnerável ou por crimes listados do Estatuto da Criança e do Adolescente perde automaticamente o cargo, a função pública ou o mandato eletivo, além de sofrer outros efeitos fora da área penal. A lei vale a partir da data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2476909",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836245"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194079"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836245",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194079",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

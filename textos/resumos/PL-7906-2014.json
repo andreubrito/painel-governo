@@ -1,21 +1,21 @@
 {
  "chave": "PL-7906-2014",
  "rotulo": "PL 7906/2014",
- "dica": "Cria 21 cargos de Juiz do Trabalho Substituto no Tribunal Regional do Trabalho da 3ª Região, com sede em Belo Horizonte (MG).",
- "ficha": "Cria 21 cargos de Juiz do Trabalho Substituto no Tribunal Regional do Trabalho da 3ª Região, com sede em Belo Horizonte (MG). As despesas correm à conta das dotações do Tribunal no Orçamento Geral da União, e a implementação deve observar o art. 169 da Constituição Federal e as normas da Lei Complementar nº 101, de 4 de maio de 2002. A lei entra em vigor na data de sua publicação.",
+ "dica": "Cria 21 cargos de Juiz do Trabalho Substituto no Tribunal Regional do Trabalho da 3ª Região, com sede em Belo Horizonte. A criação depende de autorização expressa e de dotação suficiente na lei orçamentária anual.",
+ "ficha": "Cria 21 cargos de Juiz do Trabalho Substituto no Tribunal Regional do Trabalho da 3ª Região, com sede em Belo Horizonte, Minas Gerais. As despesas correm à conta das dotações do próprio tribunal no orçamento geral da União. A criação fica condicionada à autorização expressa em anexo da lei orçamentária anual, com dotação suficiente para o primeiro provimento; se só couber provimento parcial, o saldo deve constar do anexo da lei orçamentária do exercício em que os cargos forem considerados criados e providos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/622019",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1275249"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934850"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1275249",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934850",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-06-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

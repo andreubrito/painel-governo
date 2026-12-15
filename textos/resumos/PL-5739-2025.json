@@ -1,15 +1,17 @@
 {
  "chave": "PL-5739-2025",
  "rotulo": "PL 5739/2025",
- "dica": "Cria qualificadora para o homicídio de criança ou adolescente com deficiência praticado por pai, mãe ou responsável legal, por razão torpe, fútil ou discriminatória em virtude da deficiência: reclusão de 30 a 40 anos.",
- "ficha": "Acrescenta ao Código Penal pena de reclusão de 30 a 40 anos, vedada a progressão de regime antes de 2/3 da pena, para o homicídio de criança ou adolescente com deficiência praticado por pai, mãe ou responsável legal, por razão torpe, fútil ou discriminatória em virtude da deficiência. O Estatuto da Pessoa com Deficiência passa a tratar o homicídio doloso de pessoa com deficiência em razão de sua condição como qualificadora, nos termos do Código Penal. O Poder Público promoverá campanhas permanentes de prevenção da violência contra crianças e adolescentes com deficiência.",
+ "dica": "Inclui o homicídio contra criança ou adolescente entre os casos de homicídio qualificado do Código Penal e prevê que o poder público promova campanhas permanentes contra a violência dirigida a crianças e adolescentes com deficiência.",
+ "ficha": "Acrescenta ao Código Penal um caso de homicídio qualificado: o cometido contra criança ou adolescente. No Estatuto da Criança e do Adolescente, prevê que o poder público promova campanhas permanentes de prevenção e enfrentamento da violência contra crianças e adolescentes com deficiência. As campanhas incluem capacitação de profissionais da rede de proteção e das escolas para identificar cedo situações de risco, canais acessíveis de denúncia e apoio, e apoio psicossocial às famílias em situação de vulnerabilidade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2582548",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041436"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3150638"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041436",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3150638",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

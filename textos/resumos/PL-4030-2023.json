@@ -1,21 +1,21 @@
 {
  "chave": "PL-4030-2023",
  "rotulo": "PL 4030/2023",
- "dica": "Cria o Programa Moeda Verde, que permite à população trocar resíduos recicláveis por alimentos, em parceria entre o poder público, cooperativas de catadores e a iniciativa privada.",
- "ficha": "O programa é permanente e busca estimular a coleta seletiva entre pessoas em vulnerabilidade social, melhorar a coleta em áreas de difícil acesso e gerar trabalho e renda nas cooperativas de catadores. As parcerias dão prioridade a produtores de frutas, legumes e hortaliças de áreas urbanas e periurbanas. Os órgãos responsáveis mantêm cadastro dos beneficiários e divulgam na internet, todo mês, o volume de resíduos coletados e de alimentos doados.",
+ "dica": "Inclui, entre os instrumentos da Política Nacional de Resíduos Sólidos, inventários nacionais de boas práticas e de parâmetros de excelência de gestão em resíduos sólidos.",
+ "ficha": "Acrescenta o inciso XX ao art. 8º da Lei nº 12.305, de 2 de agosto de 2010, que reúne os instrumentos da Política Nacional de Resíduos Sólidos. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2381017",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2315433"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3050675"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2315433",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3050675",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-12-17",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

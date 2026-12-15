@@ -1,21 +1,21 @@
 {
  "chave": "PL-1011-2026",
  "rotulo": "PL 1011/2026",
- "dica": "Obriga aplicativos de transporte a ter detecção de situações de risco, botão de emergência e bloqueio de motoristas, para proteger passageiras, em especial mulheres.",
- "ficha": "Pela Lei Trajeto Seguro, os aplicativos de transporte individual devem detectar situações suspeitas, como desvio de rota ou parada fora do previsto, e alertar a passageira. O botão de emergência pode avisar a central, compartilhar a localização em tempo real e registrar dados da corrida. A passageira pode pedir o bloqueio permanente de um motorista. Quem descumprir sofre as sanções do Código de Defesa do Consumidor, como multa e suspensão.",
+ "dica": "Obriga plataformas digitais de transporte remunerado privado individual a identificar situações de risco para mulheres na corrida, como desvio injustificado de rota ou paradas prolongadas, e a oferecer à usuária alerta, botão de emergência com ligação ao 190 e compartilhamento de localização.",
+ "ficha": "Acrescenta à Lei nº 12.587, de 3 de janeiro de 2012, o dever de as plataformas implementarem mecanismos de segurança para mulheres. A usuária poderá ativar gravação de áudio e bloquear de forma permanente o pareamento com motorista específico, quando houver relato de conduta inadequada ou assédio. As plataformas ofertarão verificação mútua de identidade, preferencialmente por PIN ou biometria. Vale 180 dias após a publicação; para microempresa, empresa de pequeno porte ou startup, 540 dias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2607448",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094002"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207954"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094002",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207954",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

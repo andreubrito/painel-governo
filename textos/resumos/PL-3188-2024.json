@@ -1,21 +1,21 @@
 {
  "chave": "PL-3188-2024",
  "rotulo": "PL 3188/2024",
- "dica": "Cria a Política Nacional de Monitoramento e Remediação de Solos Pós-Enchentes, com análises de solo, água e alimentos em áreas atingidas por enchentes e apoio técnico e financeiro a agricultores.",
- "ficha": "Cria uma política nacional para analisar, monitorar e recuperar solos e alimentos em áreas afetadas por enchentes. Prevê análises periódicas de solo, água e alimentos, pontos de coleta em áreas de cultivo e relatórios públicos regulares sobre a qualidade do solo e da água. A União, com Estados e Municípios, dará apoio técnico e financeiro aos agricultores para recuperar solos contaminados. Também prevê campanhas educativas e fiscalização mais intensa do uso de produtos químicos na agricultura, com penalidades.",
+ "dica": "Cria a Política Nacional de Monitoramento e Remediação de Solos Pós-Enchentes, com análise e monitoramento de solos, águas, sedimentos e alimentos em áreas afetadas por enchentes e outros eventos climáticos extremos, e diretrizes para remediar áreas contaminadas.",
+ "ficha": "Institui a Política Nacional de Monitoramento e Remediação de Solos Pós-Enchentes, aplicável a áreas afetadas por enchentes, alagamentos, inundações, enxurradas e outros eventos climáticos extremos com repercussão hidrológica. Entre os instrumentos estão o Cadastro Nacional de Áreas Afetadas e Contaminadas por Eventos Climáticos Extremos com Repercussão Hidrológica, as avaliações da qualidade do solo e das águas, o plano de intervenção e o projeto de remediação, e o monitoramento pós-remediação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2453445",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465315"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148157"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465315",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148157",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

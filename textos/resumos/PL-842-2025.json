@@ -1,15 +1,18 @@
 {
  "chave": "PL-842-2025",
  "rotulo": "PL 842/2025",
- "dica": "Institui o Dia Nacional do Padroeiro do Budismo no Brasil – Mestre Ibaragui Nissui Shounin, a ser comemorado todos os anos em 18 de junho.",
- "ficha": "Institui a data comemorativa Dia Nacional do Padroeiro do Budismo no Brasil – Mestre Ibaragui Nissui Shounin, a ser comemorada anualmente em 18 de junho.",
+ "dica": "Institui o Dia Nacional do Padroeiro do Budismo no Brasil – Mestre Ibaragui Nissui Shounin, a ser comemorado anualmente em 18 de junho.",
+ "ficha": "Cria data comemorativa nacional dedicada ao Mestre Ibaragui Nissui Shounin, padroeiro do Budismo no Brasil, celebrada todo ano em 18 de junho. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2486264",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864621"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864621",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203774"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864621",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

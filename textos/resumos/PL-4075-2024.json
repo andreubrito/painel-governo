@@ -1,21 +1,21 @@
 {
  "chave": "PL-4075-2024",
  "rotulo": "PL 4075/2024",
- "dica": "Cria o Programa \"Horta nas Mãos\", que incentiva hortas em escolas públicas de educação básica e em centros comunitários que atendam crianças e adolescentes, com adesão facultativa de escolas e comunidades.",
- "ficha": "Cria o Programa \"Horta nas Mãos\", para incentivar hortas em escolas públicas e comunidades. O programa será implementado em colaboração com Estados e Municípios, e a adesão de escolas e comunidades é facultativa. O Poder Executivo poderá disponibilizar recursos para kits de cultivo, capacitação, infraestrutura e materiais pedagógicos. Escolas e comunidades participantes podem vender os produtos das hortas em feiras locais e usar o valor obtido na melhoria das instalações e na manutenção do projeto.",
+ "dica": "Altera a Lei nº 9.795, de 27 de abril de 1999, para incluir o fomento à articulação entre educação ambiental e educação alimentar e nutricional, com apoio à criação de hortas escolares e à disseminação de hortas coletivas.",
+ "ficha": "Acrescenta aos arts. 5º, 8º e 13-A da Lei nº 9.795, de 27 de abril de 1999, o fomento a práticas sustentáveis e hábitos alimentares saudáveis, o apoio a iniciativas locais e regionais, incluindo a produção de material educativo e a criação de hortas escolares, e a disseminação de hortas coletivas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2464171",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2489528"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2883432"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2489528",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2883432",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-09-10",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

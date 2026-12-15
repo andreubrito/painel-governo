@@ -1,21 +1,22 @@
 {
  "chave": "PL-74-2025",
  "rotulo": "PL 74/2025",
- "dica": "Institui o Dia Nacional do Livro de Futebol, comemorado todo ano em 11 de dezembro, e a Semana Nacional do Livro de Futebol, na segunda semana completa de dezembro.",
- "ficha": "Institui o Dia Nacional do Livro de Futebol, comemorado anualmente em 11 de dezembro, e a Semana Nacional do Livro de Futebol, realizada anualmente na segunda semana completa de dezembro. Nessas datas, o poder público poderá promover e apoiar eventos literários, ações educativas nas escolas para incentivar a leitura de obras sobre futebol e parcerias com editoras, escritores e entidades culturais.",
+ "dica": "Institui o Dia Nacional do Futebol na Literatura Brasileira, celebrado todo ano em 11 de dezembro, com comemorações que se estendem por toda a semana em que a data recair.",
+ "ficha": "O poder público poderá promover e apoiar eventos literários, como feiras de livros, lançamentos, palestras, debates e exposições, ações educativas de incentivo à leitura de obras sobre futebol e parcerias com editoras, escritores e entidades culturais. Entre os objetivos das comemorações está incentivar a criação e a publicação de novos livros relacionados ao futebol.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2482281",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849863"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176838",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207754"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849863",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207754",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

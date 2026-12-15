@@ -1,16 +1,18 @@
 {
  "chave": "PL-3099-2019",
  "rotulo": "PL 3099/2019",
- "dica": "Institui o Dia Nacional do Autocuidado, comemorado todo ano em 24 de julho, com campanhas de conscientização e programas públicos e privados.",
- "ficha": "Cria o Dia Nacional do Autocuidado, fixado anualmente em 24 de julho. A lei prevê como ações campanhas de conscientização, programas institucionais públicos e privados na Semana Nacional do Autocuidado e procedimentos e investimentos voltados a cada indivíduo. Entra em vigor na data da publicação.",
+ "dica": "Institui o Dia Nacional do Autocuidado, em 24 de julho, e inclui o estímulo ao autocuidado responsável entre as ações de assistência da Lei Orgânica da Saúde, no SUS.",
+ "ficha": "Institui o Dia Nacional do Autocuidado, celebrado todo ano em 24 de julho, com palestras, campanhas de conscientização e treinamentos para profissionais de saúde e o público em geral. Define autocuidado como a capacidade de indivíduos, famílias e comunidades de promover a própria saúde e prevenir doenças, com ou sem apoio de profissional de saúde. Acrescenta o estímulo ao autocuidado responsável ao art. 5º da Lei Orgânica da Saúde. O regulamento instituirá diretrizes nacionais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2204495",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170101",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1751589"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193573"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1751589",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193573",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-11-18",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

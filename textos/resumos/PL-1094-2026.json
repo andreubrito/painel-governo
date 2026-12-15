@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1094-2026",
+ "rotulo": "PL 1094/2026",
+ "dica": "Proíbe distribuir ou fornecer alimentos ultraprocessados a passageiros no transporte aéreo, rodoviário interestadual e internacional, ferroviário e hidroviário, com advertência, multa ou suspensão da autorização de fornecimento a bordo para quem descumprir.",
+ "ficha": "Ultraprocessados são os definidos conforme o Guia Alimentar para a População Brasileira, do Ministério da Saúde. Fiscalizam as agências reguladoras e autoridades de transporte, especialmente ANAC, ANTT, ANTAQ e órgãos sanitários federais, estaduais e municipais. As empresas têm 180 dias, contados da publicação, para se adequar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2607967",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3095258"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3095258",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-03-10",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

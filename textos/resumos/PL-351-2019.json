@@ -1,16 +1,18 @@
 {
  "chave": "PL-351-2019",
  "rotulo": "PL 351/2019",
- "dica": "Institui a Força Nacional do Sistema Único de Saúde (FN-SUS), programa de cooperação para prevenção, assistência e repressão a situações epidemiológicas, de desastres ou de desassistência, com adesão voluntária dos entes federados.",
- "ficha": "O órgão gestor convoca a FN-SUS em emergência em saúde pública de importância nacional e em outras situações de emergência em saúde pública. Podem compor a força servidores e empregados públicos de hospitais federais e do Ministério da Saúde, pessoal contratado temporariamente, servidores dos entes que aderirem, profissionais de hospitais do PROADI-SUS e voluntários com formação em saúde. Os servidores públicos federais convocados que se afastarem da sede têm diárias e passagens pagas com dotações do Ministério da Saúde.",
+ "dica": "Cria a Força Nacional do SUS (FN-SUS), programa de cooperação para prevenção, assistência e resposta a situações epidemiológicas e de desastres. Os entes federados interessados podem aderir voluntariamente.",
+ "ficha": "Cria a FN-SUS, formada por equipes de profissionais da União que atuam com as demais esferas de governo. O órgão gestor, coordenado pelo Ministério da Saúde, a convoca nas emergências em saúde pública de importância nacional, e o ato de convocação traz os limites e o prazo de atuação. Podem compô-la servidores, contratados temporários e voluntários com formação adequada.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2190908",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169659",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707269"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1e0298f1-5d7a-4505-a639-c128eada6c1d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707269",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1e0298f1-5d7a-4505-a639-c128eada6c1d",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-26",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

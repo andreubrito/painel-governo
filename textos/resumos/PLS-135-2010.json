@@ -1,14 +1,17 @@
 {
  "chave": "PLS-135-2010",
  "rotulo": "PLS 135/2010",
- "dica": "Fixa o piso nacional de salário dos vigilantes, alterando a Lei nº 7.102.",
- "ficha": "Altera a Lei nº 7.102 para fixar o piso nacional de salário dos vigilantes. Tem como apelido oficial Estatuto da segurança privada.",
+ "dica": "Fixa piso nacional de salário para empregados de empresas particulares de vigilância e transporte de valores, por grau de responsabilidade e risco: R$ 1.100,00 no máximo, R$ 950,00 no médio e R$ 800,00 no mínimo, reajustados anualmente pela variação integral do INPC.",
+ "ficha": "Altera a Lei nº 7.102, de 20 de junho de 1983, para fixar o piso nacional de salário dos empregados de empresas particulares de vigilância e transporte de valores, conforme o grau de responsabilidade e de risco: R$ 1.100,00 (máximo), R$ 950,00 (médio) e R$ 800,00 (mínimo). Quais atividades e profissionais se enquadram em cada grau será definido em negociações coletivas de trabalho. Os valores são reajustados anualmente pela variação integral do INPC.",
  "fontes": [
-  "https://www25.senado.leg.br/web/atividade/materias/-/materia/96852"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/96852",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/39537734-b890-474b-b5f7-c439e54eea71"
  ],
- "texto_lido": null,
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/39537734-b890-474b-b5f7-c439e54eea71",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2012-07-20",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

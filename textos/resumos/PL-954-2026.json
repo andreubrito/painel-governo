@@ -1,21 +1,21 @@
 {
  "chave": "PL-954-2026",
  "rotulo": "PL 954/2026",
- "dica": "Cria um preço mínimo de garantia para o cacau, um fundo para estabilizar o setor e a intervenção da Conab quando os preços caírem de forma abrupta.",
- "ficha": "Institui o Preço Mínimo de Garantia para as amêndoas de cacau, fixado a cada ano pelo Poder Executivo com base em parecer da Conab e nunca inferior ao custo total de produção, com acréscimo de 10% para quem tem o Selo Verde Cacau. Cria o Fundo de Estabilização da Cacauicultura, com dotações do orçamento, contribuição de 0,5% sobre importações de cacau e outros recursos. Prevê hedge cambial subsidiado, com custo máximo de 1% ao ano, para quem exporta direto, e relatório anual da Conab sobre custos. Atinge cacauicultores e cooperativas.",
+ "dica": "Institui o Preço Mínimo de Garantia para as amêndoas de cacau e cria o Fundo de Estabilização da Cacauicultura. Com o preço de mercado abaixo do mínimo por mais de 30 dias consecutivos, a Conab deve comprar o excedente dos produtores familiares ou conceder empréstimo, se houver recursos.",
+ "ficha": "O Preço Mínimo de Garantia é fixado anualmente e não pode ser inferior ao custo total de produção apurado pela Conab. Com o preço de mercado abaixo do mínimo por mais de 30 dias consecutivos, a Conab deve adotar, isolada ou cumulativamente, a compra do excedente ofertado pelos produtores familiares pelo valor do mínimo ou empréstimo a 1% ao ano, por até 12 meses, com as amêndoas como penhor. Essas medidas dependem de recursos suficientes no fundo ou de fonte de custeio. O fundo também subsidia proteção cambial a produtores e cooperativas de cacau que exportem diretamente sua produção.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2607032",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092908"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169910"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092908",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169910",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

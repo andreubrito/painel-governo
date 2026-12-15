@@ -1,21 +1,21 @@
 {
  "chave": "PL-4348-2025",
  "rotulo": "PL 4348/2025",
- "dica": "Obriga plataformas digitais que usam ou oferecem chatbots ou inteligência artificial a emitir alertas automáticos de prevenção quando identificarem conversa sobre saúde mental, automutilação ou suicídio.",
- "ficha": "Obriga plataformas digitais que usam ou oferecem chatbots ou inteligência artificial a emitir alertas automáticos de prevenção quando identificarem conversa sobre saúde mental, automutilação ou suicídio. O alerta deve trazer mensagem de acolhimento e orientação, informações sobre apoio psicológico, com o telefone 188 do CVV, e sobre a rede de atenção psicossocial do SUS, em especial os CAPS. Deve resguardar a privacidade dos usuários. Sempre que possível, os sistemas devem ser programados para evitar respostas que possam ser lidas como incentivo à automutilação ou ao suicídio.",
+ "dica": "Obriga desenvolvedores, distribuidores e demais participantes da cadeia de sistemas de inteligência artificial generativa conversacional que dão aconselhamento psicológico, tratam de saúde mental ou simulam vínculos afetivos a prevenir e mitigar riscos à saúde mental dos usuários.",
+ "ficha": "Obriga desenvolvedores, distribuidores e demais participantes da cadeia de sistemas de inteligência artificial generativa conversacional a tomar medidas de prevenção e mitigação de riscos e danos à saúde mental dos usuários. Vale para sistemas que permitam aconselhamento psicológico, perguntas sobre saúde mental ou simulação de vínculos sociais ou afetivos. Regulamento definirá autoridades setoriais, órgãos do Poder Executivo federal, que poderão fixar requisitos e condições objetivas de segurança como condição para a distribuição ou comercialização desses sistemas, modulados conforme o contexto de uso.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2555351",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989901"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148312"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989901",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148312",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

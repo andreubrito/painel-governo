@@ -1,15 +1,17 @@
 {
  "chave": "PL-2244-2025",
  "rotulo": "PL 2244/2025",
- "dica": "Cria o crime de submeter criança ou adolescente à condição de integrante de organização criminosa, associação criminosa ou milícia privada, com reclusão de 8 a 15 anos, e o inclui entre os crimes hediondos.",
- "ficha": "Acrescenta ao Estatuto da Criança e do Adolescente o crime de submeter criança ou adolescente à condição de integrante ou partícipe de organização criminosa, associação criminosa ou milícia privada, com reclusão de 8 a 15 anos, e o inclui entre os crimes hediondos. Em concurso de agentes, a pena é aplicada integralmente, ainda que o adolescente seja inimputável. No Código Penal, havendo participação de criança ou adolescente em associação criminosa, aplica-se essa pena. O Conselho Tutelar e os órgãos de assistência social devem priorizar o atendimento das vítimas.",
+ "dica": "Dobra as penas previstas no art. 244-B do Estatuto da Criança e do Adolescente quando a infração cometida ou induzida estiver no rol do art. 1º da Lei nº 8.072, de 25 de julho de 1990, ou envolver associação criminosa, milícia privada, organização criminosa ou grupo paramilitar.",
+ "ficha": "Aplicam-se em dobro as penas previstas no caput do art. 244-B quando a infração cometida ou induzida estiver incluída no rol do art. 1º da Lei nº 8.072, de 25 de julho de 1990, ou se tratar de associação criminosa ou constituição de milícia privada, organização criminosa ou organização criminosa ultraviolenta, grupo paramilitar ou milícia privada, nos termos da Lei nº 15.358, de 24 de março de 2026.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2507776",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2903960"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3171763"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2903960",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3171763",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

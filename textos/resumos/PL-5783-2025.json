@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5783-2025",
+ "rotulo": "PL 5783/2025",
+ "dica": "Assegura porte de arma de fogo de uso permitido a médicos e médicas em exercício profissional, para defesa pessoal, concedido pela Polícia Federal, com validade nacional e prazo de 5 anos, renovável mediante nova comprovação dos requisitos.",
+ "ficha": "Quem requerer deve comprovar inscrição ativa no CRM, exercício em unidade de saúde, certidões criminais negativas, aptidão psicológica por laudo de psicólogo credenciado pela Polícia Federal, curso de capacidade técnica e residência fixa. O porte é pessoal e intransferível e perde a eficácia se o portador for detido ou abordado embriagado ou sob efeito de substâncias químicas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2583713",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044031"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044031",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-11",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

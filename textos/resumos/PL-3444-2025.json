@@ -1,15 +1,17 @@
 {
  "chave": "PL-3444-2025",
  "rotulo": "PL 3444/2025",
- "dica": "Institui programa de saneamento básico, acesso à água potável e manejo ambiental para comunidades insulares amazônicas, coordenado por consórcio entre governo estadual, municípios, Ideflor-bio, universidades públicas e organizações da sociedade civil.",
- "ficha": "Institui o Programa de Infraestrutura Sustentável para Comunidades Insulares Amazônicas, com foco em saneamento básico, acesso à água potável e manejo ambiental. As ações incluem sistemas de abastecimento de água com captação, tratamento e distribuição, fossas ecológicas, biodigestores ou tecnologias equivalentes, planos de manejo ambiental e capacitação de moradores para manutenção dos sistemas. São priorizadas as áreas com maior densidade populacional sem acesso a água potável e esgotamento sanitário, as afetadas por atividades turísticas em crescimento sem estrutura adequada e as Áreas de Proteção Ambiental com planos de manejo pendentes.",
+ "dica": "Prevê que as obras de infraestrutura hídrica para comunidades vulneráveis, rurais, indígenas, insulares e tradicionais priorizem soluções descentralizadas e exige, nos Planos de Recursos Hídricos de bacias da Amazônia Legal, anexo ou programa contra a vulnerabilidade hídrica e sanitária.",
+ "ficha": "O anexo ou programa garante o acesso à água potável nessas comunidades, com consulta prévia, livre e informada aos povos indígenas e comunidades tradicionais afetados, e traz metas, prazos, responsáveis e fontes de financiamento. O Sistema Nacional de Informações sobre Recursos Hídricos mantém painel público com diagnóstico de escassez ou contaminação e indicadores de qualidade da água. Vale 180 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2536830",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957941"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211596"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957941",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211596",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

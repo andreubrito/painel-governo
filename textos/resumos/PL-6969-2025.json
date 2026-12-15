@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6969-2025",
+ "rotulo": "PL 6969/2025",
+ "dica": "Cria a suspensão cautelar do direito de dirigir quando o condutor é identificado em crime de trânsito com lesão corporal ou morte, decretada pela autoridade policial, pelo Ministério Público ou pelo juiz, por até 6 meses, prorrogável por igual período.",
+ "ficha": "O bloqueio da CNH não depende de exame toxicológico, bafômetro, perícia ou laudo prévio, bastando indícios razoáveis. Vale para crimes dos arts. 302, 303, 306 e 308 do Código de Trânsito, podendo valer para os dos arts. 305 e 307 se houver vítima identificada ou presumida. Durante a suspensão não se pode conceder permissão para dirigir ou documento substitutivo; descumprir é crime autônomo, com pena em dobro.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599573",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072492"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072492",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1170-2023",
  "rotulo": "MPV 1170/2023",
- "dica": "Altera a remuneração de servidores e de empregados públicos do Poder Executivo federal, com novas tabelas para diversos planos de cargos e carreiras, e traz outras regras.",
- "ficha": "Altera a remuneração de servidores e de empregados públicos do Poder Executivo federal e traz outras regras. Substitui tabelas de remuneração de diversos planos de cargos e carreiras, entre eles os do Inmetro, do INPI, da Fiocruz, das agências reguladoras, da Advocacia-Geral da União, da Polícia Rodoviária Federal e da Funai.",
+ "dica": "Muda as tabelas de remuneração de planos de cargos e carreiras do Poder Executivo federal, como os da Polícia Rodoviária Federal, das agências reguladoras, da Advocacia-Geral da União e da Fiocruz, e fixa o valor da GESST e da GEP a partir de 1º de maio de 2023.",
+ "ficha": "Substitui os anexos de remuneração de várias leis de carreiras, entre elas as do Inmetro, do INPI, da Funai, da Embratur, do Instituto Nacional de Meteorologia e dos agentes de combate às endemias. A GESST passa a ter o valor de R$ 224,54 e a GEP o de R$ 259,42, a partir de 1º de maio de 2023.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2359126",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157175",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479831"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2316504"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479831",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2316504",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-08-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

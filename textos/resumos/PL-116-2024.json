@@ -1,21 +1,22 @@
 {
  "chave": "PL-116-2024",
  "rotulo": "PL 116/2024",
- "dica": "Regulamenta a profissão de psicopedagogo: define quem pode exercer, quais são suas atividades, exige sigilo profissional e inscrição do profissional em órgão competente.",
- "ficha": "Define quem pode atuar como psicopedagogo, entre eles quem tem graduação em Psicopedagogia ou especialização na área, e garante a continuidade de quem já exerce a atividade. Lista as atribuições da profissão, como diagnosticar dificuldades de aprendizagem, intervir para resolvê-las e apoiar a inclusão do aluno com deficiência. Obriga o sigilo sobre o que o profissional souber no trabalho e exige inscrição em órgão competente. Atinge psicopedagogos e quem usa seus serviços em escolas, clínicas e hospitais.",
+ "dica": "Regula o exercício da psicopedagogia: a atividade é livre em todo o território nacional e a lei lista quem pode exercê-la, como graduados em Psicopedagogia e graduados em outras áreas com especialização na matéria. Define atribuições em instituições educacionais e em estabelecimentos de saúde.",
+ "ficha": "Autoriza a exercer a psicopedagogia quem tem graduação em Psicopedagogia e quem tem diploma de Pedagogia, Psicologia, Fonoaudiologia ou licenciaturas com especialização em Psicopedagogia de no mínimo 600 horas, ou cursando-a com ao menos 80% da carga horária cumprida, até 60 meses após a publicação da lei. Há outras vias, como graduados em qualquer área com especialização de no mínimo 360 horas. Os atuais ocupantes de cargos ou funções de psicopedagogo continuam no exercício. O psicopedagogo deve manter sigilo; violá-lo sujeita às sanções civis e penais cabíveis.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2417141",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384653"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176828",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210000"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384653",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210000",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

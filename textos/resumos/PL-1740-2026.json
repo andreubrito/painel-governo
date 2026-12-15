@@ -1,21 +1,21 @@
 {
  "chave": "PL-1740-2026",
  "rotulo": "PL 1740/2026",
- "dica": "Cria uma campanha nacional de conscientização sobre a inclusão de pessoas com deficiência nas escolas de educação básica, públicas e privadas.",
- "ficha": "Institui campanha para combater preconceito, discriminação e capacitismo contra pessoas com deficiência nas escolas de educação básica e para divulgar seus direitos. Pode incluir palestras, oficinas e materiais em formatos acessíveis, além de orientação a professores, gestores e famílias. A União pode dar apoio técnico a Estados, Distrito Federal e Municípios. A campanha pode entrar no calendário escolar e deve seguir normas de acessibilidade.",
+ "dica": "Institui a Campanha Nacional de Conscientização para a Inclusão das Pessoas com Deficiência, promovida pelo poder público e dirigida à sociedade, com participação da comunidade escolar, das famílias e das organizações representativas das pessoas com deficiência.",
+ "ficha": "Nas instituições de educação básica públicas e privadas, as ações serão feitas ao longo do ano letivo e podem ser intensificadas em 21 de setembro ou na semana que o contiver. A União poderá prestar apoio técnico, em colaboração com Estados, Distrito Federal e Municípios. As atividades e os materiais devem ser acessíveis, e a campanha não substitui as obrigações de educação inclusiva e de acessibilidade previstas em lei.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2615043",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111406"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196744"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111406",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196744",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

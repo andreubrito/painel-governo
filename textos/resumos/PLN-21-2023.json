@@ -1,22 +1,22 @@
 {
  "chave": "PLN-21-2023",
  "rotulo": "PLN 21/2023",
- "dica": "Abre crédito especial de R$ 393.000.000,00 ao Orçamento da Seguridade Social da União, em favor do Ministério da Saúde, para aumentar a participação da União no capital da Hemobrás e concluir a construção de sua unidade fabril de hemoderivados.",
- "ficha": "Cria nova programação no Fundo Nacional de Saúde para elevar a participação da União no capital da Empresa Brasileira de Hemoderivados e Biotecnologia - Hemobrás, com o objetivo de concluir a construção da unidade fabril de hemoderivados. Os recursos vêm da incorporação de superávit financeiro apurado no balanço patrimonial de 2022, referente a Recursos Livres da União.",
+ "dica": "Abre crédito especial de R$ 393.000.000,00 ao Orçamento da Seguridade Social, em favor do Ministério da Saúde, com recursos do superávit financeiro apurado no balanço patrimonial de 2022, referente a Recursos Livres da União.",
+ "ficha": "Abre crédito especial de R$ 393.000.000,00 ao Orçamento da Seguridade Social da União, em favor do Ministério da Saúde, para atender à programação do Fundo Nacional de Saúde constante do anexo. Os recursos decorrem da incorporação de superávit financeiro apurado no balanço patrimonial de 2022, referente a Recursos Livres da União. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2375394",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/158906",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305104"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305104",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-08-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

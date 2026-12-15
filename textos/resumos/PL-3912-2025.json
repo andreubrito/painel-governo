@@ -1,21 +1,21 @@
 {
  "chave": "PL-3912-2025",
  "rotulo": "PL 3912/2025",
- "dica": "Exige que os locais com fiscalização eletrônica de velocidade sejam precedidos de luz intermitente e de sinalização com a velocidade máxima; sem algum desses itens, fica vedado autuar por excesso de velocidade. Vale após 360 dias da publicação.",
- "ficha": "Acrescenta parágrafos ao art. 280 do Código de Trânsito Brasileiro. Os locais com fiscalização de excesso de velocidade por aparelhos eletrônicos devem ser precedidos de dispositivo luminoso com luz intermitente, indicando o aparelho, e de sinalização vertical com a velocidade máxima permitida. Fica vedado lavrar auto de infração por excesso de velocidade na ausência de algum desses dispositivos, a serem regulamentados pelo Contran. A lei entra em vigor após decorridos 360 dias de sua publicação oficial.",
+ "dica": "Condiciona a lavratura de auto de infração por excesso de velocidade constatado por medidor à existência de sinalização ostensiva, visível e legível, na forma regulamentada pelo Contran.",
+ "ficha": "Acrescenta o § 7º ao art. 280 do Código de Trânsito Brasileiro. A lei entra em vigor após decorridos 360 dias de sua publicação oficial.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2542817",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971127"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195495"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971127",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195495",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

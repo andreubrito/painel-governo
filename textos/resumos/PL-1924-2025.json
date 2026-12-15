@@ -1,22 +1,22 @@
 {
  "chave": "PL-1924-2025",
  "rotulo": "PL 1924/2025",
- "dica": "Institui a Estratégia de Desenvolvimento Infantil (EDI 0-5), por 10 anos, para garantir o desenvolvimento infantil até 60 meses por meio do pleno atendimento em creche e pré-escola, com esforço conjunto de União, Estados, Distrito Federal e Municípios.",
- "ficha": "A União coordena as atividades da estratégia e, com a concorrência dos Estados, as ações de apoio aos Municípios na busca ativa de crianças sem atendimento em creches e pré-escolas. União e Estados têm o dever de prestar apoio técnico e financeiro aos Municípios. A União destinará recursos do orçamento de áreas como saúde, educação, assistência social, cultura e esporte para o apoio, por meio de assistência técnica e financeira. Redes estaduais, distrital e municipais de educação poderão aderir.",
+ "dica": "Muda a lei da primeira infância para definir diretrizes, objetivos e eixos da Política Nacional Integrada da Primeira Infância, coordenada pela União com Estados, Distrito Federal e Municípios, com plano de ação estratégico de vigência quadrienal.",
+ "ficha": "Altera a Lei nº 13.257, de 8 de março de 2016. Define primeira infância como o período da gestação até os 6 anos completos ou 72 meses de vida. Os eixos da política incluem viver com direitos, com educação, com saúde e com dignidade, além da integração de informações e comunicação com as famílias. A União coordena uma estratégia nacional de integração de dados sobre gestantes, crianças de 0 a 6 anos e seus responsáveis legais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2501358",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171114",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893649"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023537"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893649",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023537",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-10-20",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

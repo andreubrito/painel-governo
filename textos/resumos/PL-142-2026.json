@@ -1,21 +1,22 @@
 {
  "chave": "PL-142-2026",
  "rotulo": "PL 142/2026",
- "dica": "Acrescenta um parágrafo ao art. 244-B do Estatuto da Criança e do Adolescente: a configuração do crime de corrupção de menor independe da comprovação da efetiva corrupção da criança ou adolescente.",
- "ficha": "Acrescenta o § 3º ao art. 244-B do Estatuto da Criança e do Adolescente. Pelo novo parágrafo, a configuração do crime previsto nesse artigo independe da comprovação da efetiva corrupção da criança ou adolescente.",
+ "dica": "Prevê que o crime de corrupção de menor, previsto no Estatuto da Criança e do Adolescente, se configura independentemente da comprovação da efetiva corrupção da criança ou adolescente.",
+ "ficha": "Acrescenta o § 3º ao art. 244-B da Lei nº 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente), com a regra de que a configuração do crime previsto nesse artigo independe da comprovação da efetiva corrupção da criança ou adolescente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600322",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077557"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077557",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203645"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077557",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-11-24",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

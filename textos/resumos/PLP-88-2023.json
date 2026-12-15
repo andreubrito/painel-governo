@@ -1,21 +1,21 @@
 {
  "chave": "PLP-88-2023",
  "rotulo": "PLP 88/2023",
- "dica": "Autoriza os Estados e o Distrito Federal a criar, por lei própria, condições gerais para o exercício das atribuições e requisitos para o credenciamento de despachantes de trânsito que atuam perante seus órgãos ou entidades executivos de trânsito.",
- "ficha": "Autoriza os Estados e o Distrito Federal a exercer a competência prevista no inciso XVI do artigo 22 da Constituição Federal, exclusivamente para o credenciamento de despachantes de trânsito. Cada um fará isso por lei estadual ou distrital, que fixará as condições gerais e os requisitos. A autorização abrange, entre outras, as atribuições delegadas aos órgãos executivos de trânsito dos Estados e do Distrito Federal pela Lei 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro).",
+ "dica": "Permite que pessoa física ou jurídica seja representada por despachante documentalista credenciado em procedimentos administrativos nos órgãos e entidades de trânsito em que o comparecimento ou a atuação pessoal seja dispensável, nos termos de regulamento do Contran.",
+ "ficha": "Altera o Código de Trânsito Brasileiro, com a inclusão do art. 25-B. A pessoa física ou jurídica interessada em procedimento administrativo junto aos órgãos e entidades de trânsito, quando o comparecimento ou a atuação pessoal for dispensável, poderá ser representada por despachante documentalista credenciado, nos termos de regulamento do Contran. A lei entra em vigor na data da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2355790",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2257675"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188187"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2257675",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188187",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

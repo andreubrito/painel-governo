@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1301-2025",
  "rotulo": "MPV 1301/2025",
- "dica": "Institui o Programa Agora Tem Especialistas, de adesão por hospitais privados, com ou sem fins lucrativos, que farão atendimentos médico-hospitalares pelas regras do SUS, e muda o nome do Hospital Nossa Senhora da Conceição S.A. para Grupo Hospitalar Conceição S.A.",
- "ficha": "Hospitais privados aderentes poderão usar créditos financeiros, relativos ao valor dos atendimentos, na compensação de tributos federais, até o limite anual de R$ 2 bilhões. Quem tiver débito com a seguridade social precisa se regularizar antes de aderir. O programa vigora até 31 de dezembro de 2030, e a atuação em desacordo sujeita o titular a multa de, no máximo, 20% do valor do crédito financeiro. O Grupo Hospitalar Conceição S.A. atua exclusivamente no âmbito do SUS.",
+ "dica": "Institui o Programa Agora Tem Especialistas, em que hospitais privados aderentes fazem atendimentos especializados e recebem créditos financeiros para compensar tributos federais, até R$ 2.000.000.000,00 por ano. Renomeia o hospital para Grupo Hospitalar Conceição S.A.",
+ "ficha": "Institui o Programa Agora Tem Especialistas, por adesão de estabelecimentos hospitalares privados, com ou sem fins lucrativos, até 31 de dezembro de 2030. Os atendimentos especializados geram créditos financeiros, usados na compensação de tributos federais e limitados a R$ 2.000.000.000,00 por ano; a entidade em desacordo com a lei sujeita-se a multa de até 20% do crédito. O Hospital Nossa Senhora da Conceição S.A. passa a denominar-se Grupo Hospitalar Conceição S.A., com pessoal regido pela Consolidação das Leis do Trabalho.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2519886",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168901",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2931755"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f5b1e213-72e3-4527-8ab7-fb228037a0db"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2931755",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f5b1e213-72e3-4527-8ab7-fb228037a0db",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-09-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

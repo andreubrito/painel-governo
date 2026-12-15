@@ -1,21 +1,21 @@
 {
  "chave": "PL-2679-2023",
  "rotulo": "PL 2679/2023",
- "dica": "Institui o Maio Amarelo como mês dedicado à conscientização e mobilização da sociedade para a segurança no trânsito, com palestras, seminários, blitz educativas e distribuição de materiais informativos durante o mês de maio.",
- "ficha": "Institui o Maio Amarelo como mês dedicado à conscientização e mobilização da sociedade para a segurança no trânsito. Durante maio, serão realizadas ações e campanhas como palestras, seminários, blitz educativas e distribuição de materiais informativos. Os órgãos de trânsito, com entidades da sociedade civil e instituições de ensino públicas e privadas, ficam responsáveis por organizar e executar as ações. O Poder Executivo regulamentará a lei.",
+ "dica": "Institui o Maio Amarelo como mês dedicado à conscientização e mobilização da sociedade para a segurança no trânsito, com projetos e ações dos órgãos e entidades do Sistema Nacional de Trânsito para reduzir sinistros de trânsito e seus agravos.",
+ "ficha": "Os órgãos do Sistema Nacional de Trânsito definirão diretrizes, metas e indicadores de desempenho, identificarão pontos críticos e público vulnerável e divulgarão estimativa de custo e cronograma. A fonte de recursos são as receitas das multas de trânsito, previstas no art. 320 da Lei nº 9.503, de 23 de setembro de 1997. As campanhas dedicam parte especial a pedestres, motociclistas e aos impactos do álcool.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2363369",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2275058"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2413187"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2275058",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2413187",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2024-05-22",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

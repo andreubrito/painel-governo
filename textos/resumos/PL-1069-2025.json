@@ -1,22 +1,22 @@
 {
  "chave": "PL-1069-2025",
  "rotulo": "PL 1069/2025",
- "dica": "Cria o Cadastro Nacional de Equipes de Futebol e Entidades de Administração do Esporte punidas por racismo em partidas, a Lista Suja do Racismo no Futebol; quem entra fica dois anos sem poder contratar com o poder público.",
- "ficha": "A inclusão no cadastro depende de decisão condenatória em processo administrativo ou judicial, ou de decisão da justiça desportiva que reconheça os atos racistas. Por dois anos, o nome fica divulgado e a equipe ou entidade não pode contratar com o poder público nem receber patrocínios, subvenções ou benefícios fiscais; a exclusão pode vir antes se comprovar ações específicas de combate à discriminação. O cadastro é mantido por órgão do Poder Executivo integrante do Sistema Nacional do Desporto.",
+ "dica": "Cria o Cadastro Nacional de Entidades de Prática Esportiva Condenadas por Racismo. A organização condenada por atos racistas em eventos esportivos fica inscrita por 2 anos e, nesse período, não pode contratar com o poder público nem receber dele patrocínios, subvenções ou benefícios fiscais.",
+ "ficha": "A inclusão só ocorre após decisão condenatória transitada em julgado em processo judicial ou decisão da Justiça Desportiva. A organização sai do cadastro em prazo menor se comprovar ações específicas de combate ao racismo, e nova condenação irrecorrível no período a mantém inscrita por mais 2 anos. O cadastro é mantido pela autoridade federal responsável pela área do esporte.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2487399",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173606",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868721"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3112121"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868721",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3112121",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-04-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

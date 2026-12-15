@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5289-2025",
+ "rotulo": "PL 5289/2025",
+ "dica": "Obriga concessionárias e permissionárias de rodovias federais e estaduais a instalar, manter e operar Pontos de Descanso e Conforto, no máximo a 100 quilômetros um do outro, sob pena de advertência, multa e até intervenção parcial no trecho.",
+ "ficha": "Cada ponto deve ter vagas segregadas para veículos leves e pesados, banheiros acessíveis, área de alimentação, água potável gratuita e iluminação. A agência reguladora pode reduzir o intervalo em rodovias de alto fluxo de caminhões, após estudo de demanda. Penalidades: advertência com 60 dias para regularizar e multa de R$ 50.000,00 por ponto, com aumento de 50% na reincidência. Prazo de 2 anos para adequar os trechos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2573579",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3025360"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3025360",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-10-21",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

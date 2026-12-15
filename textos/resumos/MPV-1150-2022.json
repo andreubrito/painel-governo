@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1150-2022",
  "rotulo": "MPV 1150/2022",
- "dica": "Altera o Código Florestal para regulamentar prazos e condições de adesão ao Programa de Regularização Ambiental (PRA), e altera a Lei nº 11.428, de 22 de dezembro de 2006.",
- "ficha": "Altera a Lei nº 12.651, de 25 de maio de 2012, o Código Florestal, para regulamentar prazos e condições da adesão ao Programa de Regularização Ambiental (PRA). O tema envolve o prazo e a inscrição de imóvel rural no Cadastro Ambiental Rural (CAR). Altera ainda a Lei nº 11.428, de 22 de dezembro de 2006.",
+ "dica": "Fixa prazos para adesão ao Programa de Regularização Ambiental: inscrição no CAR até 31 de dezembro de 2023 para imóveis rurais com mais de 4 módulos fiscais e até 31 de dezembro de 2025 para os de até 4 módulos fiscais ou enquadrados no art. 3º da Lei nº 11.326. Muda regras da Mata Atlântica.",
+ "ficha": "Garante a adesão ao Programa de Regularização Ambiental a quem inscrever o imóvel rural no CAR até 31 de dezembro de 2023, se tiver mais de 4 módulos fiscais, ou até 31 de dezembro de 2025, se tiver até 4 módulos fiscais ou atender ao art. 3º da Lei nº 11.326. A adesão é requerida em 1 ano, contado da notificação do órgão competente. Enquanto cumpre o termo de compromisso, o proprietário não pode ser autuado por infrações anteriores a 22 de julho de 2008 de supressão irregular de vegetação. Em áreas urbanas, o uso e a ocupação do solo seguem só os planos diretores e as leis municipais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2345368",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155632",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479811"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9954076c-c913-4f2e-bcf7-97b4cd0a10fc"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479811",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9954076c-c913-4f2e-bcf7-97b4cd0a10fc",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2023-05-31",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

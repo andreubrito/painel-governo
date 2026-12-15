@@ -1,22 +1,22 @@
 {
  "chave": "PL-1024-2020",
  "rotulo": "PL 1024/2020",
- "dica": "Muda a lei das profissões de engenheiro, arquiteto e engenheiro-agrônomo para permitir registro provisório a estrangeiros contratados e fixar prazos para o CREA expedir registros.",
- "ficha": "Estrangeiros contratados com visto temporário de trabalho, habilitados no país de origem, poderão obter registro provisório. O CREA terá noventa dias para expedir o registro; sem resposta nesse prazo, o profissional poderá exercer a profissão até a manifestação do CREA. Decisões do CONFEA sobre atribuições profissionais exigirão dois terços de seus membros. O conselho passa a incluir os grupos da Geologia, da Geografia e da Meteorologia.",
+ "dica": "Altera a lei que regula as profissões de engenheiro e de engenheiro-agrônomo e revoga a Lei nº 8.195, de 26 de junho de 1991. As áreas de atuação passam a seguir as diretrizes curriculares nacionais, e conflitos com outros conselhos se resolvem por resolução conjunta.",
+ "ficha": "O Confea especificará as áreas privativas e as compartilhadas com outras profissões. São privativas de profissional especializado as áreas que exponham o usuário a risco ou possam causar danos à segurança, à saúde ou ao meio ambiente. Enquanto não houver resolução conjunta, vale a norma do conselho que garanta ao profissional a maior margem de atuação. A fiscalização do exercício profissional abrange os tecnólogos das áreas de engenharia e de agronomia.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2242049",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174059",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1870516"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121288"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1870516",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121288",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-05-06",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

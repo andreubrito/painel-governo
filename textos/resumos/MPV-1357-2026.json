@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1357-2026",
  "rotulo": "MPV 1357/2026",
- "dica": "Permite que ato do Ministro da Fazenda altere as alíquotas da tributação simplificada das remessas postais internacionais, inclusive reduzindo-as a zero até US$ 50,00 e a 30% até US$ 3.000,00.",
- "ficha": "Muda o Decreto-Lei nº 1.804, de 3 de setembro de 1980. Ato do Ministro da Fazenda poderá alterar as alíquotas da tributação simplificada das remessas postais internacionais, inclusive reduzindo-as a zero na faixa de até US$ 50,00 e a 30% na faixa de até US$ 3.000,00, para diferenciar produtos importados por via postal ou conforme a adesão a programa de conformidade da Secretaria Especial da Receita Federal do Brasil. A tributação simplificada, com alíquotas constantes ou progressivas conforme o valor da remessa, fica limitada a US$ 3.000,00 por bem contido em remessas postais.",
+ "dica": "Permite ao Ministro da Fazenda reduzir a zero a alíquota sobre remessas de até US$ 50 e fixá-la em 30% na faixa de até US$ 3.000, e limita a tributação simplificada a US$ 3.000 por bem contido em remessa postal.",
+ "ficha": "Zera o Imposto sobre a Importação de medicamentos sem similar nacional importados por pessoa física, para uso próprio, no tratamento de doenças raras ou negligenciadas, a partir de data fixada pelo Poder Executivo em até 180 dias. O Ministério da Fazenda deve avaliar os efeitos da tributação simplificada: a primeira avaliação em 3 meses e as seguintes em até 6 meses. Plataformas habilitadas no programa de conformidade devem adotar mecanismos para identificar subfaturamento e fracionamento artificial de remessas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2624161",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174123",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131650"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4e656319-e4ac-4797-8133-b5548c4e468e"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131650",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4e656319-e4ac-4797-8133-b5548c4e468e",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

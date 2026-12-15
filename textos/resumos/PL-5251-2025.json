@@ -1,15 +1,17 @@
 {
  "chave": "PL-5251-2025",
  "rotulo": "PL 5251/2025",
- "dica": "Institui a Lei Nacional de Justiça Climática e Racial: políticas federais com componentes ambientais ou climáticos devem seguir diretrizes de equidade, e é criado o Observatório Nacional de Justiça Climática, vinculado ao Ministério do Meio Ambiente e Mudança do Clima.",
- "ficha": "Institui a Lei Nacional de Justiça Climática e Racial. As políticas públicas federais com componentes ambientais ou climáticos devem realizar avaliações públicas de impacto com recorte racial, de gênero e territorial, garantir consulta livre, prévia e informada às comunidades afetadas, prever reparação e compensação e priorizar ações de mitigação e adaptação climática em territórios vulneráveis. Cria o Observatório Nacional de Justiça Climática, que monitora e publica relatórios sobre desigualdades socioambientais e climáticas. As políticas ambientais e climáticas devem incluir metas e indicadores específicos de justiça climática e racial.",
+ "dica": "Institui a Política Nacional de Combate ao Racismo Ambiental, para enfrentar desigualdades socioambientais e socioclimáticas e os danos desproporcionais de eventos climáticos extremos e crimes ambientais sobre grupos racializados, povos indígenas, comunidades tradicionais e outros grupos.",
+ "ficha": "Institui a Política Nacional de Combate ao Racismo Ambiental, que observará as diretrizes da Agenda 2030 da Organização das Nações Unidas (ONU) e demais tratados e normas aplicáveis. Define termos como racismo ambiental, justiça climática, grupos racializados, territórios tradicionais, populações atingidas por catástrofes ambientais e danos espirituais. Altera também a Lei nº 6.938, de 31 de agosto de 1981.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2572931",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023997"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199025"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023997",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199025",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,22 +1,22 @@
 {
  "chave": "PLP-230-2025",
  "rotulo": "PLP 230/2025",
- "dica": "Impede limitar despesas de programas aprovados pelo Conselho Gestor do Fundo de Universalização dos Serviços de Telecomunicações (Fust) e proíbe limites à execução financeira das fontes do Fust, exceto se a arrecadação for frustrada.",
- "ficha": "Muda a Lei de Responsabilidade Fiscal para que não sejam limitadas as despesas de programas, projetos e ações aprovados pelo Conselho Gestor do Fust. Muda a Lei nº 9.998: veda alocar valores de fontes do Fust em reservas de contingência e fixa uso mínimo de 50% das receitas do exercício na modalidade do inciso I do § 3º do art. 1º. Prestadoras que executarem programas aprovados com recursos próprios terão redução da contribuição do inciso IV do art. 6º, limitada a 50% do valor a recolher, por 5 anos.",
+ "dica": "Veda a limitação das despesas destinadas a programas e ações aprovados pelo Conselho Gestor do Fust e, exceto quando houver frustração na arrecadação das receitas correspondentes, a imposição de limites à execução financeira das fontes vinculadas ao fundo.",
+ "ficha": "Veda a limitação das despesas aprovadas pelo Conselho Gestor do Fust e, salvo frustração na arrecadação, a imposição de limites à execução financeira das fontes vinculadas ao fundo. Veda alocar valores dessas fontes em reservas de contingência. Assegura, mediante disponibilidade orçamentária, internet de qualidade a todas as escolas públicas de educação básica, especialmente as fora da zona urbana. Os benefícios tributários decorrentes do art. 6º-A da Lei nº 9.998 têm vigência até 31 de dezembro de 2031.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2580259",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175647",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3037247"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5f4fdef0-7fe7-459f-91ea-509566ad4fd7"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3037247",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5f4fdef0-7fe7-459f-91ea-509566ad4fd7",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

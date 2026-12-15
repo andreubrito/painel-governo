@@ -1,21 +1,21 @@
 {
  "chave": "PL-19-2026",
  "rotulo": "PL 19/2026",
- "dica": "Define regras e proibições para óculos inteligentes com inteligência artificial, cria infração de trânsito para quem os usa dirigindo e novo crime de uso para facilitar ou ocultar crime.",
- "ficha": "Fabricantes devem avisar com sinais visuais ou sonoros quando o óculos grava, bloquear por padrão o reconhecimento facial e fazer avaliação de impacto sobre dados pessoais. O uso é vedado em locais com expectativa de privacidade, como banheiros e salas de aula, e em concursos. Dirigir com o aparelho vira infração gravíssima, com multa, suspensão do direito de dirigir e retenção do veículo. O Código Penal passa a punir captar dados de terceiros sem consentimento para facilitar ou ocultar crime.",
+ "dica": "Estabelece regras para óculos inteligentes com inteligência artificial: exige sinalização de captação de áudio ou vídeo, condiciona a venda a declaração de conformidade perante a ANPD e veda o uso em banheiros e vestiários e para vigilância em massa, sem restringir o uso assistivo.",
+ "ficha": "Fabricantes, importadores e fornecedores devem adotar medidas de segurança e privacidade desde a concepção, com sinalização permanente de captação perceptível por, no mínimo, dois sentidos distintos. A venda depende de declaração de conformidade perante a ANPD, com procedimento simplificado para dispositivos de uso assistivo. Sem autorização do responsável, é vedada a captação em instalações de saúde, salas de aula e locais de culto. O uso assistivo por pessoa com deficiência não configura a conduta vedada.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600015",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075824"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207542"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075824",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207542",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

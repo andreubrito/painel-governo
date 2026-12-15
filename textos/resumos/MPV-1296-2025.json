@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1296-2025",
  "rotulo": "MPV 1296/2025",
- "dica": "Institui o Programa de Gerenciamento de Benefícios no INSS e no Departamento de Perícia Médica Federal, para viabilizar reavaliações e revisões de benefícios previdenciários e assistenciais, com pagamento extraordinário a servidores participantes.",
- "ficha": "O programa tem como objetivo prioritário viabilizar as reavaliações e revisões de benefícios previdenciários e assistenciais. Servidores da Carreira do Seguro Social e das carreiras de Perito Médico Federal, Supervisor Médico-Pericial e Perito Médico da Previdência Social poderão participar, com pagamento extraordinário de R$ 68,00 (INSS) ou R$ 75,00 (Perícia Médica Federal), conforme processos ou serviços concluídos, sem incorporação à remuneração. O programa dura doze meses a partir da publicação e pode ser prorrogado uma vez, até no máximo 31 de dezembro de 2026. A implementação e o pagamento dependem de autorização expressa na lei orçamentária anual e na lei de diretrizes orçamentárias.",
+ "dica": "Institui o Programa de Gerenciamento de Benefícios no INSS e no Departamento de Perícia Médica Federal para viabilizar reavaliações e revisões de benefícios, com pagamento extraordinário de R$ 68,00 (INSS) e R$ 75,00 (perícia médica).",
+ "ficha": "Servidores da Carreira do Seguro Social e das carreiras de perícia médica podem participar, desde que alcancem meta específica de desempenho. Os pagamentos extraordinários não são incorporados aos vencimentos nem entram na base de contribuição previdenciária, e dependem de autorização na lei orçamentária anual e na lei de diretrizes orçamentárias. O programa dura 12 meses, contados de 15 de abril de 2025, e pode ser prorrogado uma vez, até 31 de dezembro de 2026. Cria um Comitê de Acompanhamento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2498090",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168119",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887613"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1d322cc7-2c46-40a0-aeee-10ef41355548"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887613",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1d322cc7-2c46-40a0-aeee-10ef41355548",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-08-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

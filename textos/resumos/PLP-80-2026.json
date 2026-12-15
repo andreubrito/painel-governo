@@ -1,22 +1,22 @@
 {
  "chave": "PLP-80-2026",
  "rotulo": "PLP 80/2026",
- "dica": "Prorroga até 8 de janeiro de 2032 a não cobrança do adicional ao frete para renovação da marinha mercante em navegações de cabotagem, fluvial e lacustre com origem ou destino em porto do Norte ou do Nordeste.",
- "ficha": "Muda a lei que fixa o fim da não incidência do adicional ao frete para renovação da marinha mercante. A isenção passa a valer até 8 de janeiro de 2032 para a cabotagem e a navegação interior fluvial e lacustre quando a origem ou o destino for porto da Região Norte ou Nordeste. Beneficia o transporte de cargas nessas regiões.",
+ "dica": "Prorroga até 8 de janeiro de 2032 a não incidência do Adicional ao Frete para a Renovação da Marinha Mercante (AFRMM) nas navegações de cabotagem, interior fluvial e lacustre, desde que a origem ou o destino seja porto na Região Norte ou Nordeste.",
+ "ficha": "Altera a Lei nº 14.301, de 7 de janeiro de 2022, para prorrogar até 8 de janeiro de 2032 a não incidência do Adicional ao Frete para a Renovação da Marinha Mercante (AFRMM), prevista no art. 17 da Lei nº 9.432, de 8 de janeiro de 1997. Vale para as navegações de cabotagem, interior fluvial e lacustre, desde que a origem ou o destino seja porto na Região Norte ou Nordeste do País.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2611992",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175516",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104722"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172238"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104722",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172238",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-08-14",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

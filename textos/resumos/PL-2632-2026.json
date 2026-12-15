@@ -1,21 +1,22 @@
 {
  "chave": "PL-2632-2026",
  "rotulo": "PL 2632/2026",
- "dica": "Institui a política Mulheres em Movimento, com apoio financeiro, qualificação, crédito e acesso a mercados para mulheres que empreendem ou buscam inserção produtiva.",
- "ficha": "Cria uma política nacional de autonomia econômica de mulheres, coordenada pela União e executada de forma descentralizada. Atende, entre outras, agricultoras familiares, microempreendedoras individuais, cooperativas de mulheres e profissionais liberais, com prioridade para mulheres chefes de família, de baixa renda ou em situação de violência doméstica. Prevê um Incentivo de Transição Autônoma de até R$ 3.242 por beneficiária, custeado pelo Sebrae, além de capacitação, microcrédito e garantias.",
+ "dica": "Institui a política Mulheres em Movimento, para promover independência financeira, qualificação, acesso a crédito e fortalecimento de empreendimentos liderados por mulheres, e cria benefício financeiro de até R$ 3.242,00 por beneficiária.",
+ "ficha": "Institui a política Mulheres em Movimento, que usa instrumentos como apoio financeiro transitório, capacitação, microcrédito, mecanismos de garantia e ações de acesso a mercados. O Incentivo de Transição Autônoma é um benefício de até R$ 3.242,00 por beneficiária que, na data do requerimento, não tenha CNPJ ativo ou, tendo, não tenha obtido nos últimos 12 meses receita bruta superior a 10% do limite do microempreendedor individual. A beneficiária poderá assumir contrapartida, na forma do regulamento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2628054",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3137744"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176749",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210353"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3137744",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210353",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

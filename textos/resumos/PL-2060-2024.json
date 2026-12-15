@@ -1,15 +1,17 @@
 {
  "chave": "PL-2060-2024",
  "rotulo": "PL 2060/2024",
- "dica": "Prevê que a Caixa Econômica Federal promova concursos especiais de loteria numérica, a Loteria Humanitária, para atender municípios em calamidade pública por desastres naturais, desde que cumpridos critérios de gravidade definidos pela SEDEC.",
- "ficha": "A realização do concurso depende de critérios de gravidade da calamidade, a serem definidos pela SEDEC. Da arrecadação, 30% vão para o prêmio bruto e 2% para a remuneração dos lotéricos; uma parte é rateada apenas entre os municípios em calamidade, proporcionalmente à população afetada. A Caixa repassa os recursos em até 3 dias úteis; os municípios devem aplicá-los só no atendimento emergencial à população atingida e prestar contas em cento e vinte dias.",
+ "dica": "Destina ao Fundo Nacional para Calamidades Públicas, Proteção e Defesa Civil (Funcap) a renda líquida de um concurso especial por ano da loteria de prognósticos esportivos, dentro da divisão alternada de quatro concursos anuais com Fenapaes, Cruz Vermelha e Fenapestalozzi.",
+ "ficha": "A data do concurso especial é definida pelo gestor do Funcap ou, se não for indicada, pela Caixa Econômica Federal. A Caixa repassa os recursos ao Funcap em até 3 dias úteis da realização do concurso e divulga em seu site a data, o montante arrecadado, a renda líquida e o valor destinado ao Fundo. Os recursos devem ser aplicados nas finalidades do Fundo, especialmente no atendimento a entes federativos atingidos por desastres.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2436538",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2429415"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3130738"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2429415",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3130738",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-06-10",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

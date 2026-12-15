@@ -1,21 +1,21 @@
 {
  "chave": "PL-3408-2025",
  "rotulo": "PL 3408/2025",
- "dica": "Obriga o Sistema Único de Saúde a disponibilizar testes automatizados de rastreamento ocular para detecção do transtorno do espectro autista, para auxiliar o diagnóstico precoce.",
- "ficha": "Acrescenta o § 3º ao art. 3º da Lei nº 12.764, de 27 de dezembro de 2012 (Lei Berenice Piana). Para auxiliar o diagnóstico precoce de que trata o inciso III do artigo, o Sistema Único de Saúde deverá disponibilizar testes automatizados de rastreamento ocular para detecção do transtorno do espectro autista. A lei entraria em vigor sessenta dias após a publicação oficial.",
+ "dica": "Determina que o Sistema Único de Saúde disponibilize tecnologias destinadas ao diagnóstico precoce do transtorno do espectro autista, com acréscimo à lei que trata dos direitos da pessoa com esse transtorno.",
+ "ficha": "O Sistema Único de Saúde deverá disponibilizar tecnologias destinadas ao diagnóstico precoce do transtorno do espectro autista, para auxiliar esse diagnóstico. A regra é acrescentada ao art. 3º da lei sobre o tema. Vale sessenta dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2536567",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957233"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169643"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957233",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169643",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

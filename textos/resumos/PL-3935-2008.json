@@ -1,21 +1,21 @@
 {
  "chave": "PL-3935-2008",
  "rotulo": "PL 3935/2008",
- "dica": "Fixa a licença-paternidade em 15 dias consecutivos, sem prejuízo do emprego e do salário, contados da data do nascimento, e veda a dispensa imotivada do empregado por 30 dias após o término da licença.",
- "ficha": "Acrescenta os arts. 473-A a 473-C à CLT. A licença-paternidade é de 15 dias consecutivos, começa na data do nascimento e independe de autorização do empregador, bastando notificar o fato com cópia da certidão de nascimento. É vedada a dispensa imotivada por 30 dias após a licença. O pai adotante também tem o direito, mediante comunicação com a certidão de nascimento ou documento oficial de adoção, independentemente da idade do adotado.",
+ "dica": "Regula a licença-paternidade, com remuneração integral, em caso de nascimento, adoção ou guarda judicial para adoção, institui o salário-paternidade na Previdência Social e muda a CLT e outras leis.",
+ "ficha": "O empregado deve comunicar o período da licença com antecedência mínima de 30 dias. Ela pode ser fracionada em 2 períodos, o primeiro com no mínimo 50% do prazo total, logo após o nascimento ou a adoção. É vedada a dispensa arbitrária ou sem justa causa desde o início da licença até 1 mês após o término. A licença pode ser suspensa ou indeferida, nos termos do regulamento, se houver elementos concretos de violência doméstica ou familiar ou de abandono material.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/408349",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=594922"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040460"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=594922",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040460",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

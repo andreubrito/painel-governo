@@ -1,22 +1,22 @@
 {
  "chave": "PL-4188-2021",
  "rotulo": "PL 4188/2021",
- "dica": "Muda regras de garantias de crédito: trata da execução extrajudicial de créditos garantidos por hipoteca, da busca e apreensão extrajudicial de bens móveis na alienação fiduciária, do resgate antecipado de Letra Financeira e do procedimento de emissão de debêntures.",
- "ficha": "Trata do aprimoramento das regras de garantia e da execução extrajudicial de créditos garantidos por hipoteca e de garantia imobiliária em concurso de credores. Define o procedimento de busca e apreensão extrajudicial de bens móveis quando há inadimplemento de contrato de alienação fiduciária. Trata do resgate antecipado de Letra Financeira, da emissão de debêntures e da alíquota de imposto de renda sobre rendimentos de fundos de investimento em participações qualificados com cotistas residentes ou domiciliados no exterior.",
+ "dica": "Muda as regras de garantia da Lei nº 9.514: permite registrar a alienação fiduciária da propriedade superveniente e, em caso de inadimplemento, o credor pode declarar vencidas as demais obrigações garantidas pelo mesmo imóvel. Trata também da execução extrajudicial de créditos.",
+ "ficha": "Aprimora as regras de garantia e a execução extrajudicial de créditos, alterando a Lei nº 9.514 e outras leis. Na alienação fiduciária de imóvel, permite registrar a alienação fiduciária da propriedade superveniente adquirida pelo fiduciante e, em caso de inadimplemento, o credor pode declarar vencidas as demais obrigações de que for titular garantidas pelo mesmo imóvel. O fiduciário que não fornecer o termo de quitação em 30 dias após a liquidação da dívida paga multa de 0,5% ao mês, ou fração, sobre o valor do contrato. O devedor é intimado pelo oficial do registro de imóveis a pagar a dívida vencida em 15 dias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2309053",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/154430",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/79b7aeba-e24f-410b-9e19-f3dff694950a"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2341679"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/79b7aeba-e24f-410b-9e19-f3dff694950a",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2341679",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-10-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,22 @@
 {
  "chave": "PL-2195-2026",
  "rotulo": "PL 2195/2026",
- "dica": "Cria o programa Mãe Coruja Brasil, que acompanha gestantes, mães e crianças pequenas com saúde, educação e assistência social, e muda o Marco Legal da Primeira Infância.",
- "ficha": "Institui o Programa Mãe Coruja Brasil, para gestantes do SUS, mães recentes, crianças na primeira infância e famílias vulneráveis. Oferece pré-natal, apoio à amamentação, cursos, ajuda para tirar documentos e itens para o recém-nascido, em Espaços Mãe Coruja Brasil. Estados e municípios aderem por termo de adesão. A União coordena e apoia, e a lei da primeira infância também é alterada.",
+ "dica": "Institui o Programa Mãe Coruja Brasil, de atenção integral à primeira infância e à saúde materno-infantil, para gestantes usuárias do SUS, puérperas, crianças na primeira infância e famílias em situação de vulnerabilidade social vinculadas a elas, executado em cooperação entre os entes federativos.",
+ "ficha": "Estados, Distrito Federal e Municípios aderem por termo de adesão, com metas e responsabilidades; a União coordena o programa. As ações incluem pré-natal qualificado, parto humanizado, acompanhamento do puerpério e da saúde da criança, apoio à amamentação e distribuição de itens essenciais ao recém-nascido, condicionada ao acompanhamento pré-natal. Estabelecimentos já existentes das redes de saúde, assistência social e educação poderão aderir e ser designados Espaços Mãe Coruja Brasil. As ações de saúde são articuladas às redes do SUS, especialmente à Rede Alyne, para evitar sobreposição.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2621650",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123712"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123712",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209444"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123712",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

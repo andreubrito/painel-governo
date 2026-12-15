@@ -1,16 +1,18 @@
 {
  "chave": "PDL-996-2025",
  "rotulo": "PDL 996/2025",
- "dica": "Aprova a renovação, por dez anos e sem exclusividade, da autorização da Associação Comunitária de Ananás para o serviço de rádio comunitária em Ananás (TO).",
- "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 6.080, de 4 de novembro de 2019. A portaria renova, a partir de 10 de novembro de 2014, a autorização da Associação Comunitária de Ananás para executar radiodifusão comunitária no Município de Ananás, Tocantins, por dez anos e sem direito de exclusividade.",
+ "dica": "Aprova o ato que renova, por 10 anos, a partir de 10 de novembro de 2014, a autorização da Associação Comunitária de Ananás para executar serviço de radiodifusão comunitária no Município de Ananás, Estado do Tocantins, sem direito de exclusividade.",
+ "ficha": "Aprova o ato previsto na Portaria nº 6.080, de 11 de novembro de 2019, do Ministério da Ciência, Tecnologia, Inovações e Comunicações. A portaria renova, por 10 anos, a partir de 10 de novembro de 2014, a autorização da Associação Comunitária de Ananás para executar serviço de radiodifusão comunitária no Município de Ananás, Estado do Tocantins, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2583521",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174814",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043756"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5bbfd74f-f4f1-4a18-b24a-a3505bbd4b6f"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043756",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5bbfd74f-f4f1-4a18-b24a-a3505bbd4b6f",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1317-2025",
  "rotulo": "MPV 1317/2025",
- "dica": "Cria a Agência Nacional de Proteção de Dados (ANPD), autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, e a Carreira de Regulação e Fiscalização de Proteção de Dados.",
- "ficha": "Altera a Lei nº 13.709, de 14 de agosto de 2018, para criar a ANPD como autarquia de natureza especial, com autonomia funcional, técnica, decisória, administrativa e financeira e sede no Distrito Federal. Cria a carreira de nível superior de Especialista em Regulação de Proteção de Dados, para regulação, inspeção, fiscalização e controle da proteção dos dados pessoais. Transforma cargos efetivos vagos em duzentos cargos de Especialista em Regulação de Proteção de Dados e em dezoito cargos em comissão e funções de confiança, sem aumento de despesa. Cria também cargos e funções comissionadas executivas para a ANPD.",
+ "dica": "Cria a Agência Nacional de Proteção de Dados como autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública e cria a carreira de Regulação e Fiscalização de Proteção de Dados, de nível superior.",
+ "ficha": "Cria a Agência Nacional de Proteção de Dados como autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, com autonomia funcional, técnica, decisória, administrativa e financeira e sede e foro no Distrito Federal. Cria a carreira de Regulação e Fiscalização de Proteção de Dados, de cargos de nível superior de Especialista em Regulação de Proteção de Dados. Transforma 797 cargos efetivos vagos do Poder Executivo federal em 200 cargos efetivos vagos de Especialista e 18 cargos em comissão e funções de confiança, sem aumento de despesa.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2562173",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170520",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055040"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9b5ec8d1-521f-4ba3-aa0f-5a653fe4d22e"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055040",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9b5ec8d1-521f-4ba3-aa0f-5a653fe4d22e",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-02-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,21 @@
 {
  "chave": "PL-488-2019",
  "rotulo": "PL 488/2019",
- "dica": "Torna obrigatória a imposição de penas restritivas de direitos a condenados por crimes que o projeto trata como pedofilia, sobre aproximação de escolas e frequência a parques e praças com parques infantis.",
- "ficha": "Acrescenta parágrafo único ao art. 146-B da Lei de Execução Penal (Lei nº 7.210, de 1984). Torna obrigatória, para condenados pelos arts. 217-A, 218 e 218-A do Código Penal e pelos arts. 240, 241, 241-A, 241-B, 241-C e 241-D da Lei nº 8.069, de 1990, a imposição de penas restritivas de direitos sobre aproximação de até duzentos metros de escolas públicas ou privadas de diferentes níveis de ensino, do infantil ao médio, e sobre frequentar parques e praças, públicos ou privados, que contenham parques infantis.",
+ "dica": "Obriga o juiz da execução a impor, a condenado por crimes sexuais listados contra crianças e adolescentes, perímetro de exclusão em torno da vítima, de sua família, de escolas e de parques com espaços infantis, além de outras restrições de direitos.",
+ "ficha": "Acrescenta o art. 146-E à Lei de Execução Penal. O perímetro vale sempre que o condenado deixar o estabelecimento prisional ou cumprir pena em regime aberto, e só deixa de ser imposto quando faltarem condições fáticas, em decisão judicial fundamentada; o juiz pode adaptá-lo para não inviabilizar residência, trabalho, estudo ou tratamento de saúde. O condenado também fica proibido de exercer atividade voltada a menores de 14 anos e de requerer adoção, tutela, curatela ou guarda de menor de 18 anos pelo prazo de cumprimento da pena.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2191208",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707910"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127723"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707910",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127723",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2026-05-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

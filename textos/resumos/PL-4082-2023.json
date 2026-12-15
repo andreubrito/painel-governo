@@ -1,15 +1,17 @@
 {
  "chave": "PL-4082-2023",
  "rotulo": "PL 4082/2023",
- "dica": "Muda a lei da ação civil pública e a de improbidade administrativa para prever a condenação em custas processuais e honorários sucumbenciais dos autores das ações, com exceção das associações civis, mesmo sem má-fé.",
- "ficha": "Altera a Lei nº 7.347, de 24 de julho de 1985, e a Lei nº 8.429, de 2 de junho de 1992, para prever a condenação em custas processuais e honorários sucumbenciais dos autores das ações civis públicas e de improbidade administrativa, com exceção das associações civis. Em caso de improcedência, integral ou parcial, a condenação ocorre independentemente de má-fé. Se o autor for o Ministério Público, a improcedência implica sua condenação nas despesas processuais e honorários sucumbenciais.",
+ "dica": "Prevê que o Ministério Público, autor de ação civil pública, pague custas, despesas e honorários se a ação for improcedente, total ou parcialmente, independentemente de má-fé, salvo quando provocado (art. 6º) ou em litisconsórcio. Vale também para honorários na ação de improbidade.",
+ "ficha": "Na ação civil pública não há adiantamento de custas, emolumentos, honorários periciais e outras despesas, salvo quando o autor for o Ministério Público. A condenação do Ministério Público não vale quando ele for provocado, nos termos do art. 6º da lei, ou houver litisconsórcio, nos termos do art. 5º, § 2º. Em caso de arquivamento dos autos, o Ministério Público poderá ser condenado a pagar custas, despesas processuais, honorários e outras despesas, independentemente de má-fé. Na ação de improbidade administrativa em que o Ministério Público for o autor, haverá condenação em honorários sucumbenciais se a ação for improcedente, integral ou parcialmente, independentemente de comprovada má-fé.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2382143",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2317092"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2815320"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2317092",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2815320",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2024-12-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

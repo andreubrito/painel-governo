@@ -1,21 +1,21 @@
 {
  "chave": "PL-4176-2024",
  "rotulo": "PL 4176/2024",
- "dica": "Determina que as redes públicas de ensino médio e da etapa anterior a ele, em articulação com as Polícias Militares dos Estados e do Distrito Federal, integrem o PROERD às atividades pedagógicas das escolas.",
- "ficha": "As redes públicas de ensino médio e da etapa anterior a ele, em articulação com as Polícias Militares de seus Estados e do Distrito Federal, integrarão às atividades pedagógicas das escolas as ações do Programa Educacional de Resistência às Drogas e Violência. Essas ações contemplarão estudantes, pais ou responsáveis e profissionais da educação escolar.",
+ "dica": "Reconhece como política pública oficial o Programa Educacional de Resistência às Drogas e à Violência (PROERD), a ser desenvolvido nas escolas públicas de ensino fundamental e médio em cooperação com as Polícias Militares, e institui o Dia Nacional do PROERD.",
+ "ficha": "A União prestará apoio técnico e financeiro, com formação de instrutores, material didático e ampliação da oferta nas redes públicas. O Dia Nacional do PROERD será celebrado todo ano em 19 de novembro, quando poderão ser realizados palestras, eventos e homenagens aos policiais militares instrutores. União, Estados, Distrito Federal e Municípios poderão firmar convênios com entidades públicas ou privadas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2466086",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2705731"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2984126"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2705731",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2984126",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-09-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

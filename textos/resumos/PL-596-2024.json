@@ -1,22 +1,22 @@
 {
  "chave": "PL-596-2024",
  "rotulo": "PL 596/2024",
- "dica": "Institui a Política Nacional de Racionalização no Uso e de Combate ao Desperdício de Água, que compreende campanhas educativas de conscientização, ações de caráter fiscal e tributário e ações de uso de fontes alternativas, como a água das chuvas.",
- "ficha": "Institui a Política Nacional de Racionalização no Uso e de Combate ao Desperdício de Água. Seus instrumentos são o Programa Nacional de Combate ao Desperdício de Água (PNCDA), o Plano Nacional de Recursos Hídricos, o Procel Sanear, o Plansab, a cobrança pelo uso dos recursos hídricos e os comitês de bacia hidrográfica. Os entes federativos que aderirem ao PNCDA e ao Plano Nacional de Recursos Hídricos terão preferência nos convênios e contratos de repasses federais no âmbito da lei.",
+ "dica": "Institui a Política Nacional de Racionalização no Uso da Água e de Combate ao seu Desperdício, com ações governamentais de conscientização por campanhas educativas e programas nacionais de combate ao desperdício de água.",
+ "ficha": "As campanhas educativas tratam do uso abusivo, de métodos de conservação e do uso racional da água. As ações de fontes alternativas, como a captação, o armazenamento e o uso de água de chuva e de água servida, serão expressas em regulamento. Os instrumentos são programas nacionais de combate ao desperdício de água e de eficiência energética em saneamento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2419545",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174594",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391967"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3133418"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391967",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3133418",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-06-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PL-892-2025",
  "rotulo": "PL 892/2025",
- "dica": "Institui, a partir de 1º de janeiro de 2027, o Programa Especial de Sustentabilidade da Indústria Química, que dá créditos financeiros a pessoas jurídicas habilitadas na compra de produtos químicos listados (modalidade industrial) ou em projetos de investimento (modalidade investimento).",
- "ficha": "Na modalidade industrial, os créditos financeiros chegam a até 5% do valor de aquisição dos produtos químicos listados, limitados a R$ 4 bilhões em cada ano de 2027, 2028 e 2029. A pessoa jurídica destina ao menos 10% dos créditos usufruídos a pesquisa e desenvolvimento ou, alternativamente, ao menos 8% a pesquisa e desenvolvimento e 2% a programas socioeducativos. Na modalidade investimento, os créditos chegam a até 3% sobre a receita bruta, até o limite do valor do investimento. A pessoa jurídica precisa ser tributada pelo lucro real e estar em situação regular quanto aos tributos federais.",
+ "dica": "Institui o PRESIQ, com incentivos à indústria química de 1º de janeiro de 2027 a 31 de dezembro de 2031. Na modalidade industrial, a empresa habilitada poderá usar créditos financeiros de até 6% do valor de aquisição de certos produtos químicos.",
+ "ficha": "Institui o PRESIQ, com incentivos à indústria química de 1º de janeiro de 2027 a 31 de dezembro de 2031. A habilitação tem as modalidades industrial, para a compra de insumos químicos, e investimento, para quem se comprometer a ampliar ou modernizar capacidade instalada. Na industrial, os créditos financeiros chegam a 6% do valor de aquisição, com limite global de R$ 2.500.000.000,00 por ano-calendário, e ao menos 8% dos créditos usados devem ir para pesquisa e desenvolvimento. Entre os requisitos estão ser tributada pelo lucro real e estar em situação regular quanto aos tributos federais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2486461",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171482",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865057"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d1bc1ea1-e5e0-4ad0-b4e5-b7f184387589"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865057",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d1bc1ea1-e5e0-4ad0-b4e5-b7f184387589",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-11-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

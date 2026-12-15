@@ -1,21 +1,22 @@
 {
  "chave": "PL-3888-2024",
  "rotulo": "PL 3888/2024",
- "dica": "Assegura a um responsável por criança matriculada na rede pública, da educação infantil à etapa seguinte, a isenção de tarifa nos ônibus convencionais, para levar e buscar a criança na escola.",
- "ficha": "Assegura a isenção de tarifa em serviços convencionais de transporte terrestre de passageiros por ônibus a um responsável por aluno da rede pública, de casa até a escola e na volta, dentro do horário escolar, conforme declaração do colégio. A isenção deve ser concedida em até 60 dias corridos da apresentação da declaração. A recusa por concessionária ou permissionária sujeita a multa de um salário mínimo. A isenção concedida pelas instituições públicas de ensino será custeada, prioritariamente, pelo Fundo de Combate à Pobreza e às Desigualdades Sociais.",
+ "dica": "Assegura a um responsável por aluno da educação infantil ao ensino fundamental da rede pública a isenção de tarifa nos serviços convencionais de transporte terrestre de passageiros por ônibus, para levar e buscar a criança na escola.",
+ "ficha": "A isenção vale no trajeto de casa à escola e da escola para casa, dentro do horário escolar, conforme declaração do colégio, e só se não houver transporte escolar público do endereço do estudante até a escola. Deve ser concedida em até 60 dias corridos da apresentação da declaração. A recusa pela concessionária ou permissionária sujeita a multa de um salário mínimo. A isenção será custeada, prioritariamente, pelo Fundo de Combate à Pobreza e às Desigualdades Sociais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2462044",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484159"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484159",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145783"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484159",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

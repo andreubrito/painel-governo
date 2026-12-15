@@ -1,0 +1,21 @@
+{
+ "chave": "PL-735-2026",
+ "rotulo": "PL 735/2026",
+ "dica": "Acrescenta ao art. 39 da Lei nº 13.675 que a matriz curricular deve contemplar a capacitação em suporte básico de vida como conteúdo mínimo comum para as atividades formativas.",
+ "ficha": "A mudança é um § 3º no art. 39 da Lei nº 13.675, que diz que a matriz curricular deve incluir a capacitação em suporte básico de vida como conteúdo mínimo comum. A lei entra em vigor após cento e oitenta dias de sua publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2604448",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087554"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087554",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-02-25",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

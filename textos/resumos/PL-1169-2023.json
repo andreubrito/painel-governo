@@ -1,21 +1,21 @@
 {
  "chave": "PL-1169-2023",
  "rotulo": "PL 1169/2023",
- "dica": "Cria um protocolo para funcionários de empresas de transporte aéreo, marítimo e terrestre agirem em casos de violência contra a mulher a bordo, como chamar a segurança pública e dar voz de prisão ao agressor.",
- "ficha": "Ao presenciar crimes contra a mulher, como importunação sexual e estupro, os funcionários devem acionar de imediato os agentes de segurança pública; o condutor, quem ele designar ou qualquer pessoa pode dar voz de prisão ao agressor. Se crianças ou adolescentes forem vítimas ou testemunhas, devem chamar o conselho tutelar. As empresas devem divulgar dados dos casos, capacitar os funcionários todo ano, afixar avisos de que esses atos são crimes e manter reuniões com órgãos de segurança e entidades de apoio às vítimas.",
+ "dica": "Determina que o Poder Público divulgue, em veículos e terminais de transporte coletivo, o que é importunação sexual e os canais de denúncia, e que as normas do setor incluam protocolo de prevenção e resposta à violência contra a mulher.",
+ "ficha": "Acrescenta ao crime de importunação sexual do Código Penal o dever de o Poder Público divulgar, em veículos e terminais de transporte coletivo, a caracterização do crime e os canais para denúncias. Nas Leis nº 10.233, de 5 de junho de 2001, e nº 11.182, de 27 de setembro de 2005, a normatização incluirá protocolo de ações de prevenção e resposta à violência contra a mulher, com procedimentos dos funcionários, procedimentos especiais quando houver menores e treinamentos obrigatórios.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2351470",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2244028"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195500"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2244028",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195500",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

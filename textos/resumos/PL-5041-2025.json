@@ -1,22 +1,22 @@
 {
  "chave": "PL-5041-2025",
  "rotulo": "PL 5041/2025",
- "dica": "Assegura ao passageiro aéreo transportar, sem cobrança adicional, uma bagagem de mão e um item pessoal em voos domésticos ou internacionais com parte da viagem em território brasileiro, dentro dos limites da ANAC.",
- "ficha": "Proíbe as companhias aéreas de oferecer tarifas que excluam ou limitem esse direito, ressalvado o excesso de peso ou de dimensões, caso em que pode ser exigido o despacho mediante cobrança proporcional ao excesso. A ANAC deve manter atualizadas as regras e fiscalizar o cumprimento. A companhia infratora fica sujeita às penalidades da legislação de aviação civil, sem prejuízo da reparação ao consumidor por cobranças indevidas.",
+ "dica": "Garante bagagem de mão gratuita em voos domésticos e o despacho, sem custo, de 1 bagagem de até 23 kg, veda cobrar pela marcação de assento padrão e proíbe cancelar o trecho de volta se o passageiro não comparecer à ida, salvo autorização dele.",
+ "ficha": "Altera o Código Brasileiro de Aeronáutica. Além da bagagem registrada, o passageiro pode levar no bagageiro da cabine bagagem de mão de até 12 kg e, sob o assento, volume de pequeno porte, ressalvada restrição de segurança ou de capacidade. Quando for cabível assistência especial, devem ser disponibilizados sem custo até 2 assentos adicionais indispensáveis à acomodação do passageiro ou de seus equipamentos. O prestador de serviços aéreos pode deixar de transportar, por até 12 meses, passageiro que tenha praticado ato de indisciplina gravíssimo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2570007",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171474",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3017762"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036726"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3017762",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036726",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

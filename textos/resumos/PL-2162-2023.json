@@ -1,22 +1,22 @@
 {
  "chave": "PL-2162-2023",
  "rotulo": "PL 2162/2023",
- "dica": "Concede anistia a quem participou de manifestações de motivação política ou eleitoral, ou as apoiou, de 30 de outubro de 2022 até a entrada em vigor da lei. A anistia alcança crimes ligados a elas e multas aplicadas.",
- "ficha": "Concede anistia a todos que participaram de manifestações de motivação política ou eleitoral, ou as apoiaram, por quaisquer meios, entre 30 de outubro de 2022 e a entrada em vigor da lei. Compreende crimes de motivação política ou eleitoral, ou conexos, e os definidos no Código Penal, além de restrições de direitos impostas por liminares, medidas cautelares ou sentenças e das multas aplicadas pela Justiça Eleitoral ou Comum. Não alcança, entre outros casos, tortura, tráfico ilícito de entorpecentes, terrorismo, crimes hediondos, crimes contra a vida e doações em dinheiro acima de R$ 40.000,00.",
+ "dica": "Muda a Lei de Execução Penal para fixar frações mínimas da pena a cumprir para a progressão de regime, conforme o crime e a reincidência, e acrescenta ao Código Penal regras de pena para crimes do mesmo contexto ou praticados em multidão.",
+ "ficha": "Altera o art. 112 da Lei de Execução Penal: a progressão exige ao menos 1/6 da pena, com exceções, como 40% para primário em crime hediondo ou equiparado, 55% para primário em feminicídio e 70% para reincidente em crime hediondo ou equiparado com resultado morte. A pena em regime domiciliar não impede a remição. Para crimes do Capítulo II do Título XII do Código Penal no mesmo contexto, aplica-se o concurso formal próprio. Em contexto de multidão, a pena cai de 1/3 a 2/3 se o agente não financiou nem liderou.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2358548",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172003",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2264284"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f7b06666-b6ca-4362-8991-7c9c7a87c2e5"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2264284",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f7b06666-b6ca-4362-8991-7c9c7a87c2e5",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

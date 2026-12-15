@@ -1,22 +1,22 @@
 {
  "chave": "PL-2947-2025",
  "rotulo": "PL 2947/2025",
- "dica": "Inclui entre as atribuições da Cipa a promoção, no ambiente de trabalho, da educação climática voltada à prevenção de desastres e à atuação em situações de emergência.",
- "ficha": "Acrescenta o § 2º ao art. 163 da CLT, que inclui entre as atribuições da Cipa a promoção, no ambiente de trabalho, da educação climática voltada à prevenção de desastres e à atuação em situações de emergência. Isso inclui campanhas educativas sobre eventos climáticos extremos e seus efeitos sobre o ambiente de trabalho, informações sobre a suscetibilidade do ambiente de trabalho a eventos extremos e treinamentos e simulações sobre procedimentos de emergência e rotas de fuga.",
+ "dica": "Altera a Consolidação das Leis do Trabalho para incluir entre as atribuições do SESMT e da Cipa a educação ambiental voltada à prevenção de desastres e à atuação em situações de emergência no ambiente de trabalho.",
+ "ficha": "Inclui entre as atribuições dos serviços especializados em segurança e em medicina do trabalho promover, no ambiente de trabalho, educação ambiental direcionada à prevenção de desastres e à atuação em emergências, com campanhas sobre mudanças climáticas, informações sobre a suscetibilidade do local a eventos extremos e treinamentos e simulações sobre procedimentos de emergência e rotas de fuga. A Cipa deve incluir esses temas em suas atividades e práticas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2526776",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171602",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2937956"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040452"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2937956",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040452",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

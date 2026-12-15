@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2511-2023",
+ "rotulo": "PL 2511/2023",
+ "dica": "Institui o piso salarial nacional dos condutores de ambulância em R$ 4.000,00 mensais, para jornada de 36 horas semanais, reajustado anualmente em dezembro pelo IPCA, e prevê regras de segurança e de trânsito para a categoria.",
+ "ficha": "O piso vale para condutores vinculados à administração pública direta e indireta e para os de entidades privadas contratadas ou conveniadas com o SUS. A implementação é gradual: no primeiro exercício financeiro seguinte ao da publicação, pagamento mínimo de 70% do piso; no segundo, integral. A União presta assistência financeira complementar aos entes que comprovarem insuficiência financeira. A condução de ambulâncias, quando em atendimento, passa a ser privativa de profissional habilitado como condutor de ambulância.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2361876",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151204"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151204",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

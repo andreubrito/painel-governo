@@ -1,14 +1,17 @@
 {
  "chave": "PLS-250-2012",
  "rotulo": "PLS 250/2012",
- "dica": "Obriga o SUS a distribuir protetor solar para pessoas com albinismo.",
- "ficha": "Determina a obrigatoriedade de distribuição de protetor solar pelo SUS para pessoas com albinismo.",
+ "dica": "Institui a Política Nacional de Proteção dos Direitos da Pessoa com Albinismo e assegura a ela atendimento dermatológico, com protetor solar e medicamentos essenciais, e atendimento oftalmológico especializado, com lentes especiais.",
+ "ficha": "Institui a Política Nacional de Proteção dos Direitos da Pessoa com Albinismo, com ações como cadastro nacional, linha de cuidados, definição do perfil epidemiológico e capacitação de trabalhadores do SUS. Estabelece como direitos o atendimento dermatológico, inclusive protetor solar, medicamentos essenciais, crioterapia e terapia fotodinâmica, e o atendimento oftalmológico especializado, com lentes especiais e outros recursos de tecnologia assistiva.",
  "fontes": [
-  "https://www25.senado.leg.br/web/atividade/materias/-/materia/106499"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/106499",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4972a892-5ed4-4a62-b869-f1d62f3af3ea"
  ],
- "texto_lido": null,
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4972a892-5ed4-4a62-b869-f1d62f3af3ea",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2014-06-24",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

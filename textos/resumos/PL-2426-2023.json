@@ -1,21 +1,21 @@
 {
  "chave": "PL-2426-2023",
  "rotulo": "PL 2426/2023",
- "dica": "Obriga a autoridade policial a informar ao Ministério Público, em 24 horas, indícios de violência doméstica ou familiar contra criança, adolescente ou pessoa incapaz; o Ministério Público tem 24 horas para levar ao juiz, que tem 24 horas para decidir sobre medidas cautelares.",
- "ficha": "Muda o Código de Processo Penal e o Estatuto da Criança e do Adolescente. A autoridade policial deve informar ao Ministério Público, em 24 horas, indícios de violência doméstica ou familiar contra criança, adolescente ou pessoa incapaz; este leva ao juiz em 24 horas, e o juiz tem 24 horas para decidir sobre medidas cautelares. No Estatuto, o encaminhamento do inciso IV pelo Conselho Tutelar deve ocorrer em até 24 horas, havendo indícios de violência doméstica e familiar. A inobservância dos prazos acarreta sanções administrativas e penais previstas em regulamento.",
+ "dica": "Obriga a autoridade policial a informar ao Ministério Público, em 24 horas, indícios de violência doméstica ou familiar contra criança, adolescente ou pessoa incapaz. O Ministério Público deve enviar ao juiz em 24 horas, e o juiz decide em igual prazo sobre medidas cautelares.",
+ "ficha": "Muda o Código de Processo Penal e o Estatuto da Criança e do Adolescente. O Conselho Tutelar deve fazer o encaminhamento previsto no inciso IV do art. 136 em até 24 horas do conhecimento do fato, se houver indícios de violência doméstica e familiar, e comunicar incontinenti ao Ministério Público se entender necessário o afastamento do convívio familiar. Descumprir os prazos implica as sanções administrativas e penais da legislação pertinente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2361020",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269918"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2378013"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269918",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2378013",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

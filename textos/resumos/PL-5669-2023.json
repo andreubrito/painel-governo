@@ -1,22 +1,22 @@
 {
  "chave": "PL-5669-2023",
  "rotulo": "PL 5669/2023",
- "dica": "Institui a Política de Prevenção e Combate à Violência em Âmbito Escolar (Prever), implementada pela União com Estados, Municípios e Distrito Federal, voltada às instituições de ensino, com prioridade às escolas públicas da educação básica.",
- "ficha": "Entre os objetivos estão apoiar vítimas de incidentes com múltiplas vítimas e suas famílias, capacitar profissionais da educação, da segurança pública, da saúde e da assistência social e produzir relatórios sobre ocorrências de violência escolar. Prevê um protocolo nacional de avaliação de fatores de risco. No Estatuto da Criança e do Adolescente, os dirigentes de escolas de educação básica passam a comunicar ao Conselho Tutelar a exposição de crianças e adolescentes a fatores de risco que geram violência.",
+ "dica": "Institui a Política de Prevenção e Enfrentamento da Violência Escolar (Prever), para orientar a atuação coordenada de União, Estados, Distrito Federal e Municípios no âmbito educacional, e altera o Estatuto da Criança e do Adolescente e outras leis.",
+ "ficha": "Estados, Distrito Federal e Municípios poderão instituir Planos Territoriais de Enfrentamento da Violência Escolar, com metas, indicadores e cronograma definidos por ato do Poder Executivo. A União presta apoio técnico para diagnósticos, protocolos e planos, com prioridade para territórios com maior vulnerabilidade. No Estatuto da Criança e do Adolescente, dirigentes de escolas passam a comunicar ao Conselho Tutelar ou ao órgão socioassistencial a exposição de crianças e adolescentes a fatores de risco que geram violência.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2406231",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171232",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363563"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3028835"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363563",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3028835",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-10-24",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PLN-3-2024",
  "rotulo": "PLN 3/2024",
- "dica": "Define as diretrizes para elaborar e executar o orçamento federal de 2025: meta de resultado primário de R$ 0,00 para os orçamentos Fiscal e da Seguridade Social, com tolerância de R$ 30.970.024.726,00 para mais ou para menos.",
- "ficha": "Define as diretrizes para elaborar e executar a Lei Orçamentária de 2025. Para os orçamentos Fiscal e da Seguridade Social, a meta de resultado primário é R$ 0,00, com tolerância de R$ 30.970.024.726,00 para mais ou para menos; para o Programa de Dispêndios Globais, a meta é deficit primário de R$ 6.214.735.967,00. O texto trata ainda de estrutura dos orçamentos, transferências, dívida pública federal, despesas com pessoal, agências financeiras oficiais de fomento, fiscalização pelo Poder Legislativo e transparência.",
+ "dica": "Fixa as diretrizes para elaborar e executar a Lei Orçamentária de 2025, com meta de resultado primário de R$ 0,00 para o Governo Central e intervalo de tolerância de R$ 30.970.024.726,00 para mais ou para menos na execução.",
+ "ficha": "Dispõe sobre as diretrizes para elaborar e executar a Lei Orçamentária de 2025. A meta de resultado primário do Governo Central é de R$ 0,00, com tolerância na execução de superávit ou déficit primário de R$ 30.970.024.726,00; resultado acima do limite superior não descumpre a meta. Para o Programa de Dispêndios Globais, a meta é de déficit primário de R$ 6.214.735.967,00, sem considerar o Grupo Petrobras, o Grupo ENBPar e despesas do Novo PAC no Orçamento de Investimento, limitadas a R$ 5.000.000.000,00.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2427128",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/163089",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2408083"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7b08d74a-e711-48df-9262-d997a4916479"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2408083",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7b08d74a-e711-48df-9262-d997a4916479",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2024-12-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

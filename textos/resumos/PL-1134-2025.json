@@ -1,22 +1,22 @@
 {
  "chave": "PL-1134-2025",
  "rotulo": "PL 1134/2025",
- "dica": "Acrescenta artigo ao Código de Trânsito Brasileiro: os padrões de segurança e saúde dos motoristas profissionais, quanto aos veículos que conduzem, observarão exclusivamente as especificações dos fabricantes, conforme o homologado pela autoridade competente.",
- "ficha": "Acrescenta um artigo ao Código de Trânsito Brasileiro. Para os motoristas profissionais, os padrões de segurança e saúde ligados aos veículos que conduzem passam a observar exclusivamente as especificações dos fabricantes, de acordo com o homologado pela autoridade competente.",
+ "dica": "Acrescenta ao Código de Trânsito Brasileiro um artigo segundo o qual os padrões de segurança e de saúde dos motoristas profissionais, em relação aos veículos que conduzem, observarão exclusivamente as especificações dos fabricantes, conforme o homologado pela autoridade competente.",
+ "ficha": "A regra vale para os padrões de segurança e de saúde dos motoristas profissionais em relação aos veículos por eles conduzidos: observarão apenas as especificações dos fabricantes, de acordo com o homologado pela autoridade competente. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2487944",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173897",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869689"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107893"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869689",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107893",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-05-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

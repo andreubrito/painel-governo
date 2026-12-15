@@ -1,22 +1,22 @@
 {
  "chave": "PL-1383-2024",
  "rotulo": "PL 1383/2024",
- "dica": "Inclui os motéis no Cadastro de Prestadores de Serviços Turísticos (Cadastur), do Ministério do Turismo, ao considerá-los meios de hospedagem para fins do cadastramento, em novo parágrafo do art. 23 da Lei nº 11.771, de 2008.",
- "ficha": "Acrescenta o § 5º ao art. 23 da Lei nº 11.771, de 2008, com o texto: os motéis são considerados meios de hospedagem para fins do cadastramento de que trata o art. 22. A lei entra em vigor na data de sua publicação.",
+ "dica": "Inclui os motéis no Cadastro de Prestadores de Serviços Turísticos (Cadastur), do Ministério do Turismo: eles passam a ser considerados meios de hospedagem para o cadastramento previsto na Lei nº 11.771, de 17 de setembro de 2008.",
+ "ficha": "Acrescenta o § 9º ao art. 23 da Lei nº 11.771, de 17 de setembro de 2008, segundo o qual os motéis são considerados meios de hospedagem para fins do cadastramento de que tratam esse artigo e os arts. 21, 22, 24 e 25 da mesma lei.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2428634",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173510",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2411579"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107381"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2411579",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107381",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-04-06",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,16 +1,18 @@
 {
  "chave": "PL-3346-2025",
  "rotulo": "PL 3346/2025",
- "dica": "Institui o Dia Nacional da Previdência Complementar, a ser celebrado todo ano em 16 de abril, e o inclui no Calendário Oficial de Datas e Eventos Nacionais.",
- "ficha": "Institui o Dia Nacional da Previdência Complementar, celebrado todo ano em 16 de abril e integrado ao Calendário Oficial de Datas e Eventos Nacionais. Os objetivos são promover a conscientização da sociedade sobre a previdência complementar, reconhecer o papel das Entidades Fechadas de Previdência Complementar e incentivar práticas de governança, transparência e sustentabilidade no sistema. A lei vale desde a publicação.",
+ "dica": "Institui o Dia Nacional da Previdência Complementar, celebrado todo ano em 16 de abril.",
+ "ficha": "Institui o Dia Nacional da Previdência Complementar, celebrado todo ano em 16 de abril. Os objetivos são promover a conscientização da sociedade sobre a previdência complementar, reconhecer o papel das entidades fechadas e abertas de previdência complementar e incentivar práticas de governança, de transparência e de sustentabilidade no sistema.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2534618",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174798",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2953784"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145275"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2953784",
- "fonte_lida_em": "2026-12-09",
- "escrito_em": "2026-12-09",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145275",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-06-17",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

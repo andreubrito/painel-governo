@@ -1,21 +1,21 @@
 {
  "chave": "PL-1035-2025",
  "rotulo": "PL 1035/2025",
- "dica": "Cria uma política nacional de prevenção e tratamento da depressão e outros transtornos mentais, o Vale Saúde Mental para trabalhadores e um programa de apoio à mulher com depressão pós-parto.",
- "ficha": "Institui a Política Nacional de Prevenção e Tratamento da Depressão e Outros Transtornos Mentais, com acesso a tratamento no Sistema Único de Saúde e em instituições privadas. Prevê incentivos fiscais a empresas que promovam saúde mental, o Vale Saúde Mental para trabalhadores e ações no ambiente de trabalho. Cria o Programa de Apoio à Saúde Mental da Mulher Pós-Parto, com tratamento prioritário e acompanhamento por equipe multidisciplinar.",
+ "dica": "Institui a Política Nacional de Prevenção e Tratamento da Depressão e Outros Transtornos Mentais, executada pela Rede de Atenção Psicossocial, e o Programa de Apoio à Saúde Mental da Mulher Pós-Parto. Prevê medidas para a saúde mental no trabalho.",
+ "ficha": "Institui a Política Nacional de Prevenção e Tratamento da Depressão e Outros Transtornos Mentais, para garantir acesso a tratamento no SUS e em instituições de saúde públicas e privadas, observada a disponibilidade orçamentária. Prevê incentivos fiscais a empresas com programas de prevenção de riscos psicossociais no trabalho, vedados a empresas com afastamentos por transtornos mentais relacionados ao trabalho. Entre as medidas para o trabalho estão programa de gerenciamento de riscos e pausas obrigatórias em atividades de ritmo intenso.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2487261",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868193"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196423"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868193",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196423",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

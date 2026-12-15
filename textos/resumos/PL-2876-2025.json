@@ -1,22 +1,22 @@
 {
  "chave": "PL-2876-2025",
  "rotulo": "PL 2876/2025",
- "dica": "Muda o art. 15 da Lei nº 10.826, de 22 de dezembro de 2003, para aumentar a pena de reclusão do crime de disparo de arma de fogo quando a arma for de uso restrito ou proibido.",
- "ficha": "Dá nova redação ao art. 15 da Lei nº 10.826, de 22 de dezembro de 2003, que dispõe sobre registro, posse e comercialização de armas de fogo e munição, sobre o Sistema Nacional de Armas e define crimes. Aumenta a pena de reclusão para o crime de disparo de arma de fogo quando for de uso restrito ou proibido.",
+ "dica": "Cria qualificadora para o disparo de arma de fogo de uso proibido, com reclusão de 3 a 6 anos e multa, e eleva para reclusão de 6 a 12 anos a pena de posse ou porte ilegal de arma de uso proibido.",
+ "ficha": "Altera o Estatuto do Desarmamento. Disparo com arma de fogo de uso proibido passa a ter reclusão de 3 a 6 anos e multa, e posse ou porte ilegal envolvendo arma de uso proibido, reclusão de 6 a 12 anos. São de uso proibido as armas e munições assim classificadas em tratados internacionais assinados pelo Brasil, as armas dissimuladas e as munições incendiárias ou químicas. Nos crimes dos arts. 17 e 18, a pena é aplicada em dobro se arma, acessório ou munição forem de uso proibido.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/264726",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169091",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=241394"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934725"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=241394",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934725",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-06-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

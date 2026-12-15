@@ -1,22 +1,22 @@
 {
  "chave": "PL-1822-2024",
  "rotulo": "PL 1822/2024",
- "dica": "Garante aos pais ou responsáveis a internação imediata de jovens e adolescentes viciados em substâncias psicoativas, em vulnerabilidade social ou ameaçados de morte por traficantes e facções criminosas, em entidades legitimadas pelo poder público.",
- "ficha": "Garante aos pais ou responsáveis a internação imediata de jovens e adolescentes viciados em substâncias psicoativas, em vulnerabilidade social ou ameaçados de morte por traficantes e facções criminosas, para tratamento em entidades legitimadas pelos poderes públicos municipais, estaduais e federais, com profissionais do sistema único de assistência social. Adolescentes com comprometimentos biológicos e psicológicos graves que exijam atenção médico-hospitalar contínua ou de emergência não são elegíveis para o acolhimento. O acolhimento do adolescente exige adesão e permanência voluntárias formalizadas por escrito, e o isolamento físico de menores é vedado, salvo decisões judiciais.",
+ "dica": "Permite a internação de adolescentes usuários ou dependentes de drogas de forma assistida ou voluntária e o acolhimento voluntário de crianças e adolescentes em tratamento, em conjunto com os pais ou responsáveis, em instituições credenciadas.",
+ "ficha": "A internação assistida exige consentimento dos pais ou responsáveis, com a anuência do adolescente; a voluntária é precedida de laudo médico fundamentado. É vedada qualquer modalidade de internação nas comunidades terapêuticas acolhedoras. A internação e a alta do adolescente devem ser comunicadas imediatamente ao Conselho Tutelar e ao Ministério Público da comarca de sua residência. O acolhimento conjunto não dispensa a frequência à educação básica obrigatória, salvo ameaça comprovada à vida ou à integridade física por envolvimento anterior com organizações criminosas ou com tráfico de drogas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2433663",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174758",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2423598"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148461"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2423598",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148461",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-06-17",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

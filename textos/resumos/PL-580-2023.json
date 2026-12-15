@@ -1,22 +1,22 @@
 {
  "chave": "PL-580-2023",
  "rotulo": "PL 580/2023",
- "dica": "Submete à ação rescisória a desconstituição da coisa julgada em matéria tributária contrária a decisão do Supremo Tribunal Federal que declara a constitucionalidade de lei tributária, em controle concentrado ou repercussão geral.",
- "ficha": "Altera o Código de Processo Civil e a Lei nº 9.868, de 1999. Acrescenta ao art. 966 do Código a hipótese de contrariar decisão do Supremo Tribunal Federal que declara a constitucionalidade de lei tributária, proferida em controle concentrado de constitucionalidade ou em sede de repercussão geral. Determina que a eficácia dessa decisão em relação a quem tem decisão de mérito transitada em julgado em sentido contrário observe esse novo inciso.",
+ "dica": "Quando o Supremo Tribunal Federal declarar a constitucionalidade de lei tributária, em controle concentrado ou repercussão geral, quem tiver decisão em sentido diverso já transitada em julgado só será atingido se a ação rescisória for acolhida.",
+ "ficha": "Inclui no Código de Processo Civil, como hipótese de ação rescisória, a decisão que contrarie acórdão do Supremo Tribunal Federal que declare a constitucionalidade de lei tributária em controle concentrado ou em recurso extraordinário com repercussão geral reconhecida. O prazo começa na data da publicação do acórdão pelo Supremo. Regras equivalentes entram nas Leis nºs 9.868 e 9.882.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2348972",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174635",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235963"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145262"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235963",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145262",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-06-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

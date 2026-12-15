@@ -1,15 +1,17 @@
 {
  "chave": "PL-1228-2026",
  "rotulo": "PL 1228/2026",
- "dica": "Obriga hotéis, motéis, pensões e congêneres a exigir documento oficial de identificação com foto para verificar a identidade e a idade dos usuários. Se houver criança ou adolescente em situação irregular, devem impedir a hospedagem e comunicar a autoridade policial ou o Conselho Tutelar.",
- "ficha": "Obriga hotéis, motéis, pensões e congêneres a exigir documento oficial de identificação com foto, para fins exclusivos de verificação da identidade e da idade dos usuários. A verificação não autoriza a retenção, cópia, digitalização, registro ou armazenamento do documento, salvo quando exigido por legislação específica ou em flagrante delito. Prevê multa de R$ 10.000,00 a R$ 50.000,00 e, para quem deixar de exigir o documento quando isso facilitar ou permitir a presença irregular de criança ou adolescente, detenção de 1 a 3 anos e multa.",
+ "dica": "Obriga hotéis, motéis, pensões e congêneres a exigir documento oficial com foto no registro de entrada para verificar identidade e idade, e prevê pena e multa por hospedar criança ou adolescente desacompanhado ou sem autorização.",
+ "ficha": "Se houver criança ou adolescente desacompanhado dos pais ou do responsável legal, sem autorização válida, o estabelecimento deve impedir a hospedagem ou permanência irregular e comunicar a autoridade policial, o Ministério Público e o Conselho Tutelar. Prevê detenção de um a três anos e multa por hospedar nessas condições e multa de R$ 10.000,00 a R$ 50.000,00, em dobro na reincidência, com possível fechamento por até 30 dias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2609682",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3099343"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140688"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3099343",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140688",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

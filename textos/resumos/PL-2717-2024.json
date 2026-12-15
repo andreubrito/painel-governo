@@ -1,15 +1,18 @@
 {
  "chave": "PL-2717-2024",
  "rotulo": "PL 2717/2024",
- "dica": "Inclui a adrenoleucodistrofia ligada ao cromossomo X (ALD-X) e outras doenças peroxissomais no Programa Nacional de Triagem Neonatal, com mudança no Estatuto da Criança e do Adolescente.",
- "ficha": "Altera o Estatuto da Criança e do Adolescente para incluir a adrenoleucodistrofia ligada ao cromossomo X (ALD-X) e outras doenças peroxissomais no Programa Nacional de Triagem Neonatal, por meio de nova alínea no art. 10.",
+ "dica": "Inclui a adrenoleucodistrofia ligada ao cromossomo X (ALD-X) e outras doenças peroxissomais no Programa Nacional de Triagem Neonatal, por meio de mudança no Estatuto da Criança e do Adolescente.",
+ "ficha": "Inclui a adrenoleucodistrofia ligada ao cromossomo X (ALD-X) e outras doenças peroxissomais no Programa Nacional de Triagem Neonatal. Para isso, acrescenta uma alínea com o nome dessas doenças ao § 1º, inciso II, do art. 10 do Estatuto da Criança e do Adolescente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2445769",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2446439"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2446439",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211077"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2446439",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

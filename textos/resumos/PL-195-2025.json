@@ -1,15 +1,17 @@
 {
  "chave": "PL-195-2025",
  "rotulo": "PL 195/2025",
- "dica": "Institui, no SUS, o Programa de Assistência Terapêutica com Animais (PATA) para pessoas com deficiência, com ações de apoio, custeio e investimento em terapia assistida por animais, por meio de centros de referência municipais.",
- "ficha": "Municípios com 100.001 a 500.000 habitantes devem ter ao menos um centro de referência, os de 500.001 a 1.000.000 devem ter dois e os com mais de 1.000.000 devem ter três; os de até 100.000 poderão funcionar sem sede própria. Centros de educação inclusiva, de reabilitação, hospitais, clínicas e outras instituições que atendem pessoas com deficiência poderão pedir participação. O programa é financiado pelo SUS na atenção primária, com parcerias privadas, doações e parte da receita de loterias da Caixa.",
+ "dica": "Institui diretrizes para a assistência de pessoas com deficiência com o apoio de animais, a fim de reduzir barreiras às suas atividades e à sua participação na sociedade. Prevê incentivo à adoção responsável e ao treinamento de animais e parcerias entre entidades públicas e privadas.",
+ "ficha": "Institui diretrizes para a assistência de pessoas com deficiência por meio da interação e do apoio de animais. Entre as iniciativas que poderão ser promovidas estão o incentivo à adoção e à preparação de animais, programas de treinamento de animais e de seus condutores, parcerias para atividades de assistência, campanhas educativas e intercâmbio de conhecimentos. As iniciativas devem observar as normas de proteção e bem-estar animal e as regras de saúde, acessibilidade e direitos das pessoas com deficiência.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2482656",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850521"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211892"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850521",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211892",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

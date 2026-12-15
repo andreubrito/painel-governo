@@ -1,0 +1,21 @@
+{
+ "chave": "PL-935-2026",
+ "rotulo": "PL 935/2026",
+ "dica": "Proíbe, em todo o território nacional, o uso do polimetilmetacrilato (PMMA) para preenchimento e aumento de volume corporal ou facial com fins estéticos, salvo indicações terapêuticas aprovadas pela Anvisa, e prevê pena de reclusão de 4 a 8 anos e multa a quem descumprir.",
+ "ficha": "Proíbe o uso do PMMA para fins estéticos de preenchimento e aumento de volume corporal ou facial; as indicações terapêuticas aprovadas pela ANVISA ficam de fora e exigem profissional habilitado. Utilizar, aplicar, comercializar, prescrever ou facilitar o uso em desacordo com a lei é crime, com reclusão de 4 a 8 anos e multa, e a pena aumenta em um terço se a conduta resultar em morte. O infrator também deve reparar os danos e fica sujeito a multa, interdição do estabelecimento, apreensão do produto e cancelamento de alvarás.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172902",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a316af49-b7aa-433a-b668-2a87afc7ff2a"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a316af49-b7aa-433a-b668-2a87afc7ff2a",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

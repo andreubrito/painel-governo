@@ -1,22 +1,22 @@
 {
  "chave": "PLN-2-2025",
  "rotulo": "PLN 2/2025",
- "dica": "Define as diretrizes para elaborar e executar o orçamento federal de 2026: meta de superavit primário de R$ 34.264.603.518,00 para o Governo Central e de deficit primário de R$ 6.751.953.524,00 para o Programa de Dispêndios Globais.",
- "ficha": "Define as diretrizes para elaborar e executar a Lei Orçamentária de 2026. Para os orçamentos Fiscal e da Seguridade Social, a meta é superavit primário de R$ 34.264.603.518,00 para o Governo Central, com tolerância na execução entre resultado primário de R$ 0,00 e superavit de R$ 68.529.207.037,00; para o Programa de Dispêndios Globais, a meta é deficit primário de R$ 6.751.953.524,00. O texto trata ainda de estrutura dos orçamentos, transferências, dívida pública federal, despesas com pessoal, fiscalização pelo Poder Legislativo e transparência.",
+ "dica": "Fixa as diretrizes para elaborar e executar a Lei Orçamentária de 2026, com meta de superávit primário de R$ 34.264.603.518,00 para o Governo Central, e define as prioridades e metas da administração pública federal, entre elas o Novo PAC.",
+ "ficha": "Dispõe sobre as diretrizes para elaborar e executar a Lei Orçamentária de 2026. Fixa meta de superávit primário de R$ 34.264.603.518,00 para o Governo Central, com intervalo de tolerância na execução, de resultado primário de R$ 0,00 a superávit de R$ 68.529.207.037,00. Para o Orçamento de Investimento, fixa meta de déficit primário de R$ 6.751.953.524,00, sem considerar o Grupo Petrobras e o Grupo ENBPar, entre outras exclusões. As prioridades são o Novo PAC e objetivos e metas do Plano Plurianual 2024-2027, em caráter indicativo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2498258",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168120",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887907"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5412fcd2-b792-4fc9-b184-f4760939e047"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887907",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5412fcd2-b792-4fc9-b184-f4760939e047",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

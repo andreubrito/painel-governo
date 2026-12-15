@@ -1,0 +1,21 @@
+{
+ "chave": "PL-106-2026",
+ "rotulo": "PL 106/2026",
+ "dica": "Define a litigância abusiva reversa, conduta da parte demandada ou executada, como litigância de má-fé no Código de Processo Civil, permite ao juiz ou tribunal impor medidas para evitar a reiteração e estende a regra ao processo do trabalho.",
+ "ficha": "Configura a conduta de manter reiteradamente prática contrária a precedente obrigatório, de opor defesas ou recursos em série sem fundamento novo em relação à orientação dos tribunais, com manifesto propósito de protelar, e de descumprir reiteradamente decisões condenatórias ou mandamentais. Reconhecida a prática, o juiz ou tribunal pode considerar o conjunto de processos com o mesmo padrão para graduar multa e indenização, e comunica o Ministério Público e, se for o caso, a entidade reguladora.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600222",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077397"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077397",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-02-02",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

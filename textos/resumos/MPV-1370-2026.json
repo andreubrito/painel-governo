@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1370-2026",
  "rotulo": "MPV 1370/2026",
- "dica": "Institui o Exame Nacional de Avaliação da Formação Médica (Enamed), aplicado ao fim do quarto e do sexto ano de Medicina. Nível proficiente na segunda etapa passa a ser requisito para exercer a Medicina, para quem ingressar no curso a partir de 19 de junho de 2026.",
- "ficha": "O Enamed é aplicado semestralmente pelo Ministério da Educação, em duas etapas: ao fim do quarto ano de graduação e ao fim do sexto. A nota individual é informada ao participante e, em caráter restrito, à sua instituição; a primeira nota da segunda etapa consta do histórico escolar. Médicos graduados com diploma reconhecido nacionalmente e obtido antes de 19 de junho de 2026 não fazem o exame. Curso de Medicina com avaliação não satisfatória na segunda etapa passa por processo de supervisão, e a nota da segunda etapa pode ser usada no processo seletivo para acesso direto à Residência Médica.",
+ "dica": "Institui o Enamed, exame aplicado em etapas ao longo da graduação em Medicina; nível proficiente no resultado final vira requisito para exercer a profissão, exceto para quem já estava matriculado antes de 19 de junho de 2026.",
+ "ficha": "Institui o Exame Nacional de Avaliação da Formação Médica, com etapas ao fim do quarto, do oitavo e do décimo segundo semestre da graduação. A Comissão Nacional de Avaliação da Formação Médica, com 2 representantes do Ministério da Educação, 2 do Ministério da Saúde e 4 do Conselho Federal de Medicina, estabelece as diretrizes gerais do exame. A nota individual é informada só ao participante e à sua instituição. Quem não obtiver nível proficiente pode refazer a terceira etapa.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2634542",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174819",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157736"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bc1fc353-ea15-406f-9c9d-433a95e88904"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157736",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bc1fc353-ea15-406f-9c9d-433a95e88904",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-10-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

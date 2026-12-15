@@ -1,15 +1,17 @@
 {
  "chave": "PL-1752-2025",
  "rotulo": "PL 1752/2025",
- "dica": "Garante a crianças e adolescentes com Transtorno do Espectro Autista, alergias ou intolerâncias alimentares o direito de entrar e permanecer em qualquer local público ou privado levando alimentos de consumo próprio e utensílios pessoais, mesmo onde o local ofereça alimentação ao público.",
- "ficha": "A condição pode ser comprovada por laudo médico, carteira de identificação de pessoa com TEA ou outro documento que ateste a alergia ou intolerância. A recusa de adaptação razoável configura prática discriminatória. O estabelecimento infrator paga multa de 1 (um) a 10 (dez) salários mínimos; na reincidência, a multa é de 20 (vinte) salários mínimos, e pode haver cassação da licença de funcionamento em caso de nova infração.",
+ "dica": "Assegura à pessoa com deficiência o direito de ingressar e permanecer em estabelecimentos públicos e privados de uso coletivo portando alimentos para o próprio consumo, quando necessários à saúde, à segurança alimentar ou à integridade física, mediante laudo médico ou documento.",
+ "ficha": "Vedar a entrada ou a permanência com esses alimentos passa a ser prática discriminatória, e o estabelecimento pode exigir o laudo ou documento sem que isso seja discriminação. Os alimentos devem ser exclusivamente para consumo individual. O art. 6º da Lei nº 8.078, de 1990, ganha o inciso XIV, com o acesso a esses locais portando alimentos em razão de condição de saúde, deficiência, alergia ou intolerância alimentar.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2498401",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2888390"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2984137"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2888390",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2984137",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-09-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

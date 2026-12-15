@@ -67,15 +67,19 @@ def ler_resumos(cfg):
         # sem inteiro teor (resumo feito da ementa), a fonte aponta para a página oficial da proposição
         itens[r["chave"]] = {"dica": r["dica"], "ficha": r.get("ficha") or r["dica"],
                              "texto_lido": r.get("texto_lido") or next(iter(r.get("fontes") or []), None),
-                             "fonte_lida_em": r.get("fonte_lida_em")}
+                             "fonte_lida_em": r.get("fonte_lida_em"),
+                             # qual texto foi resumido (texto inicial, aprovado pela Câmara, enviado à sanção...) e a data
+                             # dele; os resumos de antes de 11/12/2026 não guardam isso e ficam com "texto oficial"
+                             "texto_desc": r.get("texto_lido_desc"), "texto_data": r.get("texto_lido_data")}
     return itens
 
 
 def gravar_resumos(saida, itens):
     pasta = os.path.join(saida, "recortes", "resumos")
     os.makedirs(pasta, exist_ok=True)
-    # dicas.json: [dica, data em que o texto oficial foi lido], para o cursor e o botão Resumo
-    dicas = {k: [r["dica"], r["fonte_lida_em"]] for k, r in itens.items()}
+    # dicas.json: [dica, data em que o texto oficial foi lido, qual texto, data do texto], para o cursor e o botão Resumo
+    dicas = {k: [r["dica"], r["fonte_lida_em"]] + ([r["texto_desc"], r["texto_data"]] if r.get("texto_desc") else [])
+             for k, r in itens.items()}
     gravar(os.path.join(pasta, "dicas.json"), json.dumps({"itens": dicas}, ensure_ascii=False, separators=(",", ":")))
     fatias = {}
     for k, r in itens.items():

@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1379-2026",
  "rotulo": "MPV 1379/2026",
- "dica": "Amplia em até R$ 13,5 bilhões o limite de recursos da União para as linhas de financiamento do Plano Brasil Soberano, que apoiam empresas exportadoras atingidas por tarifas comerciais.",
- "ficha": "O valor adicional vem de devoluções à União e se soma ao que já foi transferido. Pode ser combinado com recursos do BNDES. O plano de aplicação será proposto pelo BNDES e aprovado por conselho interministerial. Afeta empresas exportadoras e seus fornecedores.",
+ "dica": "Amplia em até R$ 13.500.000.000,00 o limite de recursos das linhas de financiamento da Lei nº 15.473, em adição ao montante já previsto, e permite combiná-los com recursos do BNDES.",
+ "ficha": "Amplia em até R$ 13.500.000.000,00 o limite de recursos das linhas de financiamento da Lei nº 15.473, em adição ao montante já previsto e já transferido. Esses recursos podem ser combinados com recursos do BNDES. O plano de aplicação é proposto pelo BNDES e apreciado e aprovado por conselho interministerial instituído por ato do Poder Executivo federal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2641546",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175261",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3166455"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6b6c4fd4-02cd-4d67-abe0-2267c8a2879e"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3166455",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6b6c4fd4-02cd-4d67-abe0-2267c8a2879e",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-18",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

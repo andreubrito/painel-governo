@@ -1,21 +1,21 @@
 {
  "chave": "PRC-31-2023",
  "rotulo": "PRC 31/2023",
- "dica": "Altera o Regimento Interno da Câmara dos Deputados para assegurar direitos às Deputadas gestantes, aumentar o número de Vice-Líderes do Governo e compatibilizar o inciso V do art. 139 ao inciso II do art. 34.",
- "ficha": "Altera o Regimento Interno da Câmara dos Deputados, aprovado pela Resolução nº 17, de 21 de setembro de 1989. Assegura direitos às Deputadas gestantes, aumenta o número de Vice-Líderes do Governo e compatibiliza o inciso V do art. 139 ao disposto no inciso II do art. 34.",
+ "dica": "Muda o Regimento Interno da Câmara dos Deputados para assegurar direitos às Deputadas gestantes, aumentar o número de Vice-Líderes do Governo e compatibilizar o inciso V do art. 139 com o inciso II do art. 34.",
+ "ficha": "Altera o Regimento Interno da Câmara dos Deputados, aprovado pela Resolução nº 17, de 21 de setembro de 1989, para assegurar direitos às Deputadas gestantes, aumentar o número de Vice-Líderes do Governo e compatibilizar o inciso V do art. 139 com o disposto no inciso II do art. 34.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2349730",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238712"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238712",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-03-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

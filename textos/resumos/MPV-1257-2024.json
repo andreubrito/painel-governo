@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1257-2024",
  "rotulo": "MPV 1257/2024",
- "dica": "Acrescenta R$ 5.131.822.721,00 ao orçamento, como despesa urgente, para os Ministérios da Previdência Social, da Saúde e do Desenvolvimento e Assistência Social, Família e Combate à Fome, Encargos Financeiros da União e Transferências a Estados, DF e Municípios.",
- "ficha": "Acrescenta R$ 5.131.822.721,00 ao orçamento, como despesa urgente, para as programações do anexo. Elas tratam do pagamento antecipado de precatórios no Estado do Rio Grande do Sul e de uma transferência temporária de R$ 674.480.000 aos Estados e ao Distrito Federal, como compensação financeira pela perda de arrecadação do ICMS.",
+ "dica": "Acrescenta R$ 5.131.822.721,00 ao orçamento, como despesa urgente, para pagar precatórios no Estado do Rio Grande do Sul, em calamidade pública, e para transferência temporária a Estados e ao Distrito Federal, como compensação pelos efeitos da Lei Complementar nº 194, de 2022.",
+ "ficha": "Abre crédito extraordinário de R$ 5.131.822.721,00 em favor dos Ministérios da Previdência Social, da Saúde e do Desenvolvimento e Assistência Social, Família e Combate à Fome, de Encargos Financeiros da União e de Transferências a Estados, Distrito Federal e Municípios. R$ 2.834.326.815 vão ao Fundo do Regime Geral de Previdência Social para sentenças judiciais no Rio Grande do Sul. R$ 674.480.000 são a transferência temporária a Estados e ao Distrito Federal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2458405",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165411",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479128"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6b2b580f-882f-44f7-957e-ae7866f2ae76"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479128",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6b2b580f-882f-44f7-957e-ae7866f2ae76",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-02-06",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

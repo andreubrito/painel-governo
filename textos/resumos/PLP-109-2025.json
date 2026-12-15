@@ -1,22 +1,22 @@
 {
  "chave": "PLP-109-2025",
  "rotulo": "PLP 109/2025",
- "dica": "Autoriza a ANP a obter, perante os órgãos fazendários, acesso às informações de documentos fiscais eletrônicos emitidos pelos agentes regulados, para a outorga de concessão e de autorização de operação nas atividades que ela regula.",
- "ficha": "Autoriza a ANP a obter, perante os órgãos fazendários, acesso às informações de documentos fiscais eletrônicos emitidos pelos agentes regulados. Elas tratam de produção, comercialização, movimentação, estoques e preços de derivados de petróleo e gás natural, combustíveis fósseis, biocombustíveis e combustíveis sintéticos. A ANP deverá preservar o sigilo fiscal dessas informações.",
+ "dica": "Condiciona a outorga de concessão e de autorização da ANP à permissão permanente, pelos agentes regulados, de acesso da agência aos dados das notas fiscais eletrônicas de suas operações comerciais, e autoriza a ANP a obter esses dados das autoridades fiscais.",
+ "ficha": "Condiciona a outorga de concessão e de autorização da ANP a agentes regulados à autorização permanente de acesso aos dados das notas fiscais eletrônicas de suas operações comerciais, necessários ao cumprimento das atribuições legais da agência; quem já tem outorga deverá providenciar a autorização para manter o ato válido, na forma e no prazo definidos em regulamento. Autoriza a ANP a obter os dados das autoridades fiscais federais, estaduais e do Distrito Federal, arcando com os custos do acesso. Os dados compartilhados mantêm o caráter sigiloso. Regulamentos, acordos e convênios serão expedidos em até 180 dias da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2503998",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173581",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2898282"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e5ce05de-9377-43cd-92fa-267deafbf3d8"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2898282",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e5ce05de-9377-43cd-92fa-267deafbf3d8",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

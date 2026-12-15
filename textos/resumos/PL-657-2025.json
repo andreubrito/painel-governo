@@ -1,15 +1,17 @@
 {
  "chave": "PL-657-2025",
  "rotulo": "PL 657/2025",
- "dica": "Muda a Lei de Diretrizes e Bases da Educação Nacional (LDB) para que currículos, métodos, recursos educativos e organização específicos da educação especial valham independentemente de diagnóstico clínico ou laudo médico.",
- "ficha": "Muda o art. 59 da LDB, no trecho sobre currículos, métodos, técnicas, recursos educativos e organização específicos para atender às necessidades dos alunos da educação especial. Esses itens passam a valer independentemente de diagnóstico clínico ou apresentação de laudo médico.",
+ "dica": "Muda a LDB para impedir que se negue as adaptações pedagógicas previstas na educação especial ao estudante que apresentar diagnóstico clínico ou laudo médico de deficiência, transtorno do espectro autista ou altas habilidades/superdotação.",
+ "ficha": "Muda o art. 59 da Lei nº 9.394, de 20 de dezembro de 1996. O acesso às adaptações pedagógicas não poderá ser negado ao educando que apresentar diagnóstico clínico ou laudo médico que identifique deficiência, transtorno do espectro autista (TEA) ou altas habilidades/superdotação. A instituição de ensino continua obrigada a realizar avaliações pedagógicas para identificar, por iniciativa própria, necessidades educacionais específicas dos estudantes, promovendo as adaptações que julgar pertinentes.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2485273",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2860488"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2950397"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2860488",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2950397",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-07-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

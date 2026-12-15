@@ -1,15 +1,17 @@
 {
  "chave": "PL-457-2026",
  "rotulo": "PL 457/2026",
- "dica": "Inclui no art. 149 do Estatuto da Criança e do Adolescente, entre as atividades sujeitas a autorização judicial, a criação de conteúdo digital com finalidade econômica por crianças e adolescentes.",
- "ficha": "A regra vale também para atividades em redes sociais, plataformas digitais, aplicativos ou meios similares, desde que haja uso habitual da imagem, da voz ou da participação da criança ou do adolescente com finalidade de obter vantagem econômica, direta ou indireta.",
+ "dica": "Submete ao regime de autorização judicial a criação habitual de conteúdo digital por criança ou adolescente, quando destinada a obter vantagem econômica direta ou indireta.",
+ "ficha": "Submete ao regime de autorização judicial as atividades de criação de conteúdo digital realizadas de forma habitual por criança ou adolescente para obter vantagem econômica direta ou indireta. Valem como tais as atividades em redes sociais, plataformas digitais, aplicativos ou meios similares, com uso habitual da imagem, da voz ou da participação da criança ou do adolescente para fins econômicos, publicitários ou comerciais. Não se aplica à participação ocasional em conteúdos de natureza estritamente familiar, doméstica, educacional ou recreativa, sem finalidade econômica predominante. Vale 60 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2602306",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081348"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211017"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081348",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211017",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

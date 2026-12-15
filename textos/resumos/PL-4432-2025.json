@@ -1,21 +1,21 @@
 {
  "chave": "PL-4432-2025",
  "rotulo": "PL 4432/2025",
- "dica": "Cria o Programa Nacional de Turismo Regional Sustentável e um selo voluntário que certifica práticas sustentáveis de empreendimentos, serviços, roteiros ou destinos turísticos.",
- "ficha": "O programa promove o turismo sustentável em territórios regionais, com articulação de políticas públicas e prioridade para comunidades locais, povos tradicionais e pequenos empreendimentos. Municípios poderão aderir conforme critérios definidos em regulamento. O selo será critério de prioridade no acesso a apoio, assistência técnica e financiamento do setor. O texto também muda a regra de funcionamento do Novo Fungetur, que passa a ser definida em ato do Ministro de Estado do Turismo, com prioridade ao turismo regional sustentável.",
+ "dica": "Institui o Programa Nacional de Turismo Regional Sustentável e o Selo Turismo Regional Sustentável, de caráter voluntário, que certifica práticas sustentáveis de empreendimentos, prestadores de serviços, roteiros ou destinos turísticos e é critério de priorização em políticas de apoio ao setor.",
+ "ficha": "Institui o Programa Nacional de Turismo Regional Sustentável e o Selo Turismo Regional Sustentável, de caráter voluntário. A adesão de municípios segue critérios definidos em regulamento do Poder Executivo, que deve considerar, entre outros pontos, a inserção no Mapa do Turismo Brasileiro e um plano municipal ou regional de turismo aprovado pelo Conselho de Turismo. Muda a Lei nº 11.771 para que o Novo Fungetur dê prioridade a projetos de turismo regional sustentável, com condições diferenciadas de taxa, prazo de amortização e garantias para projetos em regiões de menor desenvolvimento turístico relativo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2557067",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992837"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208219"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992837",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208219",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PL-335-2019",
  "rotulo": "PL 335/2019",
- "dica": "Acrescenta inciso ao § 1º do artigo 5º da Lei de Diretrizes e Bases da Educação Nacional para obrigar o poder público a divulgar a lista de espera por vagas, por ordem de colocação, nos estabelecimentos de educação básica de suas redes de ensino.",
- "ficha": "Altera o artigo 5º da Lei nº 9.394, de 20 de dezembro de 1996, com um novo inciso IV no § 1º. O poder público passa a ter a obrigação de divulgar a lista de espera por vagas, por ordem de colocação, em cada estabelecimento de educação básica de suas respectivas redes de ensino.",
+ "dica": "Obriga o poder público a divulgar a lista de espera por vagas nos estabelecimentos de educação básica de sua rede, inclusive creches, por ordem de colocação e, sempre que possível, por unidade escolar, além dos critérios usados para montar a lista.",
+ "ficha": "Acrescenta essa obrigação como inciso IV do § 1º do art. 5º da Lei de Diretrizes e Bases da Educação Nacional. A lista deve seguir a ordem de colocação e, sempre que possível, ser separada por unidade escolar, e os critérios de elaboração também devem ser divulgados.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2190895",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/154442",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707256"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322182"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707256",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322182",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-08-31",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,21 @@
 {
  "chave": "PLP-114-2024",
  "rotulo": "PLP 114/2024",
- "dica": "Estende as regras de redação das leis a decretos e outros atos administrativos dos Poderes Executivo, Legislativo e Judiciário e obriga o Poder Executivo a publicar todo ano um relatório sobre a simplificação desses atos.",
- "ficha": "Muda a lei que fixa como as leis são elaboradas e redigidas, para que as mesmas regras valham, no que couber, para medidas provisórias, decretos e outros atos administrativos e de regulamentação de órgãos do Executivo, do Legislativo e do Judiciário. Obriga o Poder Executivo a publicar todo ano um relatório sobre a consolidação, a modernização e a simplificação desses atos, em especial para identificar e revogar os obsoletos e ineficazes. A obrigação do relatório vale também para o Legislativo e o Judiciário em suas funções administrativas.",
+ "dica": "Altera a Lei Complementar nº 95, de 26 de fevereiro de 1998, para que suas regras valham também, no que couber, para decretos, portarias, resoluções, instruções normativas e outros atos administrativos e de regulamentação de órgãos do Poder Executivo, Legislativo e Judiciário.",
+ "ficha": "Altera a Lei Complementar nº 95, de 26 de fevereiro de 1998. Suas disposições passam a valer, no que couber, para decretos, portarias, resoluções, instruções normativas e demais atos administrativos e de regulamentação. Os atos normativos deverão ser mantidos em repositório oficial eletrônico, centralizado, público e permanentemente atualizado. O poder público publicará anualmente relatório sobre medidas de modernização e simplificação, em especial para identificar e revogar normas obsoletas e ineficazes, e terá cento e oitenta dias da publicação para cumprir a lei.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2441947",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2439555"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2996946"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2439555",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2996946",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

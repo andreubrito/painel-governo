@@ -1,22 +1,22 @@
 {
  "chave": "PL-127-2024",
  "rotulo": "PL 127/2024",
- "dica": "Muda o Estatuto da Pessoa Idosa para prever que a Política Nacional de Saúde Mental incluirá um programa de saúde mental especialmente voltado à atenção à população idosa de baixa renda.",
- "ficha": "Acrescenta o parágrafo 8º ao artigo 15 do Estatuto da Pessoa Idosa (Lei nº 10.741, de 1º de outubro de 2003). O parágrafo prevê que a Política Nacional de Saúde Mental incluirá um programa de saúde mental especialmente voltado à atenção à população idosa de baixa renda. A lei entra em vigor na data de sua publicação.",
+ "dica": "Determina que o SUS implante programa de saúde mental voltado à população idosa, com prioridade para idosos em situação de vulnerabilidade e ações de promoção da saúde mental extensivas aos cuidadores.",
+ "ficha": "Acrescenta ao Estatuto da Pessoa Idosa um programa de saúde mental no SUS, estabelecido conforme a Lei nº 10.216, de 6 de abril de 2001, e o art. 7º da Lei nº 8.080, de 19 de setembro de 1990. Prevê campanhas de conscientização e de capacitação para profissionais de saúde e de assistência social e para familiares, e relatório anual das atividades pela gestão do SUS, nas 3 esferas de governo, com ampla divulgação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2417172",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168185",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384717"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2884806"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384717",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2884806",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-04-22",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

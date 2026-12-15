@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1327-2025",
  "rotulo": "MPV 1327/2025",
- "dica": "Muda o Código de Trânsito: a CNH e a Autorização para Conduzir Ciclomotor valem dez anos para quem tem menos de cinquenta, cinco anos de cinquenta a menos de setenta e três anos a partir dos setenta. Há renovação automática para quem está no RNPC.",
- "ficha": "Muda o Código de Trânsito Brasileiro. A CNH e a Autorização para Conduzir Ciclomotor passam a valer dez, cinco ou três anos, conforme a idade do condutor. O condutor cadastrado no Registro Nacional Positivo de Condutores terá a habilitação renovada automaticamente, dispensado dos procedimentos do art. 147; isso não vale a partir dos setenta anos e, a partir dos cinquenta, vale para uma única renovação. A CNH poderá ser emitida em meio físico ou digital, a critério do condutor.",
+ "dica": "Permite que a CNH seja emitida em meio físico ou digital, a critério do condutor, e a renova automaticamente para quem estiver cadastrado no RNPC, mantidos os exames de aptidão física e mental.",
+ "ficha": "Permite a CNH em meio físico ou digital, com fé pública e valendo como documento de identidade no território nacional. O condutor cadastrado no RNPC tem a habilitação renovada automaticamente ao fim da validade e fica dispensado dos procedimentos do art. 147 do Código de Trânsito Brasileiro, exceto os exames de aptidão física e mental. Esses exames e a avaliação psicológica são feitos por médicos e psicólogos peritos especialistas, com preço público atualizado anualmente pelo IPCA.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2595101",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172005",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075203"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6d8604e6-7285-4358-9a1c-61dd2dc9a1ed"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075203",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6d8604e6-7285-4358-9a1c-61dd2dc9a1ed",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-05-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PL-1969-2022",
  "rotulo": "PL 1969/2022",
- "dica": "Reconhece a responsabilidade do Estado pelo desaparecimento forçado das 11 vítimas da Chacina de Acari e concede pensão especial, mensal e vitalícia, em valor equivalente ao salário mínimo, aos parentes em primeiro grau das vítimas.",
- "ficha": "Estabelece medidas de reparação e não repetição para os familiares das vítimas. O benefício vai prioritariamente à mãe; se ela não estiver viva, ao pai. A pensão não se transmite a outros parentes nem a herdeiros, e a despesa corre à conta do programa orçamentário Indenizações e Pensões Especiais de Responsabilidade da União. Manda inscrever o nome das mães das vítimas no Livro dos Heróis e Heroínas da Pátria e prevê que o Parlamento divulgue anualmente, em 26 de julho, o reconhecimento da violação de direitos humanos.",
+ "dica": "Reconhece a responsabilidade do Estado brasileiro pelo desaparecimento forçado das vítimas da Chacina de Acari, concede pensão especial aos familiares, inscreve as Mães de Acari no Livro dos Heróis e Heroínas da Pátria e institui o Dia Nacional das Vítimas de Desaparecimentos Forçados.",
+ "ficha": "Reconhece como vítimas pessoas desaparecidas em 26 de julho de 1990, em Suruí, Município de Magé, Estado do Rio de Janeiro. Concede aos familiares pensão especial, mensal e vitalícia, equivalente a 1 salário mínimo, paga primeiro aos ascendentes, com prioridade para a mãe, depois aos descendentes e aos irmãos. A pensão não gera abono nem pensão por morte. O Dia Nacional das Vítimas de Desaparecimentos Forçados será lembrado em 26 de julho.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2332174",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176667",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2197137"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204801"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2197137",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204801",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PL-2583-2020",
  "rotulo": "PL 2583/2020",
- "dica": "Institui a Estratégia Nacional de Saúde e cria as Empresas Estratégicas de Saúde, credenciadas pelo Ministério da Saúde, que terão acesso a regimes tributários especiais e preferência em compras públicas.",
- "ficha": "Institui a Estratégia Nacional de Saúde, com diretrizes como o incentivo à pesquisa e ao desenvolvimento de um parque industrial na área da saúde. As Empresas Estratégicas de Saúde, credenciadas pelo Ministério da Saúde, devem, entre outras condições, ter 51% das cotas ou ações com direito a voto controladas por capital nacional. Elas terão acesso a regimes especiais tributários e a financiamentos, e vencem a licitação quando o preço for até 10% superior ao menor valor apresentado por empresas que não sejam desse tipo. Os benefícios do regime tributário podem ser usados por até 20 anos.",
+ "dica": "Institui a Estratégia Nacional de Saúde do Complexo Econômico-Industrial da Saúde (Ensceis), para fortalecer a produção e a inovação em saúde e reduzir a dependência produtiva e tecnológica do exterior.",
+ "ficha": "Define conceitos como Produto Estratégico de Saúde e Parceria para o Desenvolvimento Produtivo, cooperação entre Empresa Estratégica de Saúde e instituições públicas, ICTs ou entidades privadas para transferência de tecnologia e produção local. Entre as diretrizes está usar o poder de compra do Estado para promover a produção local. A Empresa Estratégica de Saúde é credenciada pelo Poder Executivo. Altera as Leis nºs 6.360, 14.133 e 8.080.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2252295",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169609",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1892820"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/22ea3993-bdae-49d8-a8e5-f50281c46906"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1892820",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/22ea3993-bdae-49d8-a8e5-f50281c46906",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-07-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

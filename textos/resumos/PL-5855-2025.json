@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5855-2025",
+ "rotulo": "PL 5855/2025",
+ "dica": "Inclui Estados e Distrito Federal como destinatários de bens e valores perdidos em crimes da Justiça Estadual: a perda vai à União, aos Estados ou ao Distrito Federal, conforme a Justiça competente, e valores do tráfico revertem ao Funad ou a fundo estadual com idêntica função.",
+ "ficha": "O valor apurado é recolhido ao Fundo Penitenciário Nacional ou a fundo estadual com idêntica função, conforme a Justiça competente. O produto da alienação dos bens apreendidos ou confiscados reverte integralmente ao Funad ou ao fundo estadual, vedada a sub-rogação sobre o valor da arrematação para saldar multas, encargos ou tributos. Bens e valores não reclamados após 360 dias do trânsito em julgado também revertem a esses fundos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2584902",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3046390"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3046390",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-13",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,21 +1,21 @@
 {
  "chave": "PL-814-2024",
  "rotulo": "PL 814/2024",
- "dica": "Permite reconhecer em cartório de notas a propriedade de veículo com mais de trinta anos que não consta no Renavam (usucapião extrajudicial) e facilita a importação e o registro de veículos de coleção.",
- "ficha": "Cria o pedido de usucapião de veículo com mais de trinta anos de fabricação e fora do Renavam, feito perante o tabelião de notas, com advogado, documentos da posse, laudo de identificação veicular e prova de que não há investigação ou condenação por crime contra o patrimônio. Há edital eletrônico e aviso ao Estado para se manifestar; depois a ata notarial serve para registrar e licenciar o veículo. Veículo de coleção com circulação vedada em via pública fica dispensado de certos requisitos de emissões e de equipamentos.",
+ "dica": "Permite o reconhecimento extrajudicial de usucapião, perante o tabelião de notas, de veículo com mais de trinta anos de fabricação que não conste no Renavam, e muda regras de importação, registro, licenciamento e placas dos veículos de coleção.",
+ "ficha": "O pedido é feito por advogado, com documentos da posse, laudo de identificação veicular e comprovação de que não há investigação, processo ou condenação por crime contra o patrimônio; terceiros e o Estado ou o Distrito Federal têm 60 dias para se manifestar. O veículo de coleção importado fica dispensado dos requisitos do art. 4º da Lei nº 8.723, de 28 de outubro de 1993, se vedada a circulação em via pública. Admite motor a diesel, pintura camuflada e volante à direita quando originais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2421539",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2396282"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120953"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2396282",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120953",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-05-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

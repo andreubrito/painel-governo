@@ -1,22 +1,22 @@
 {
  "chave": "PLP-124-2022",
  "rotulo": "PLP 124/2022",
- "dica": "Muda o Código Tributário Nacional: limita as multas por descumprimento de obrigações tributárias a 75%, 100% ou 150% do tributo, conforme o caso, e cria atenuantes que reduzem a penalidade.",
- "ficha": "Muda o Código Tributário Nacional. A multa por descumprir obrigações principais e acessórias não pode passar de 75% do tributo, de 100% em caso de prática dolosa de fraude, sonegação ou conluio e de 150% em caso de reincidência; multas isoladas desvinculadas de valor de crédito ou tributo ficam fora desse teto. A penalidade passa a ser graduada por atenuantes, como bons antecedentes fiscais; para a Fazenda Pública da União, a redução vai de 10% a 50%, conforme o número de atenuantes. Não há redução para o devedor contumaz.",
+ "dica": "Altera o Código Tributário Nacional: limita as multas a 75% do tributo lançado (100% em fraude, sonegação ou conluio doloso; 150% em reincidência) e prevê que a penalidade possa ser paga com redução de 20% a 50%.",
+ "ficha": "Altera o Código Tributário Nacional (Lei nº 5.172, de 25 de outubro de 1966). As multas, exceto as isoladas desvinculadas de valor de crédito ou tributo, não poderão passar de 75% do tributo lançado, 100% em caso de fraude, sonegação ou conluio doloso e 150% em caso de reincidência. As penalidades de lançamento de ofício poderão ser pagas com redução de 50% a 20%, conforme pagamento integral ou parcelamento e o prazo, na forma das legislações locais, sem redução para o devedor contumaz. A solução de consulta vincula só o órgão que a emitiu e vale para o consulente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2481858",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/154736",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847152"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a0b533c0-8e07-42b2-9633-6248de5c233e"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847152",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a0b533c0-8e07-42b2-9633-6248de5c233e",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-08-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,15 +1,17 @@
 {
  "chave": "PL-2383-2026",
  "rotulo": "PL 2383/2026",
- "dica": "Acrescenta à Lei Brasileira de Inclusão artigos que asseguram regime escolar especial, com atividades pedagógicas domiciliares, a estudantes com deficiência e outras condições, em situações excepcionais que comprometam acessibilidade, segurança, salubridade ou permanência na escola.",
- "ficha": "Cria os arts. 28-A e 28-B na Lei nº 13.146/2015. Escolas públicas e privadas devem manter o vínculo escolar, abonar as faltas do período em que o estudante comprovadamente não puder frequentar e não reter por frequência. O pedido é feito pelos pais ou responsáveis, ou pelo estudante maior de idade, com relatório médico ou equivalente. A escola decide em até 5 dias úteis e, se deferir, elabora plano individual em até 15 dias úteis.",
+ "dica": "Prevê que, em situações que comprometam de forma excepcional e temporária as condições de acessibilidade da instituição de ensino, o regime escolar especial pode ser usado para cumprir o inciso XVI do art. 28 da Lei nº 13.146, de 6 de julho de 2015.",
+ "ficha": "Acrescenta o § 3º ao art. 28 da Lei nº 13.146, de 6 de julho de 2015. Quando a acessibilidade da instituição de ensino estiver comprometida de forma excepcional e temporária, o cumprimento do inciso XVI poderá ser efetivado mediante o regime escolar especial do art. 81-A da Lei nº 9.394, de 20 de dezembro de 1996. A lei vale a partir da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2624579",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129024"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185210"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129024",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185210",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

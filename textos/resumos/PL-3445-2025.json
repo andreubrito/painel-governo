@@ -1,21 +1,22 @@
 {
  "chave": "PL-3445-2025",
  "rotulo": "PL 3445/2025",
- "dica": "Acrescenta um parágrafo ao art. 8º do Estatuto da Pessoa com Deficiência: o Poder Público federal assegurará prioridade aos cuidadores familiares em atividades de capacitação, formação e qualificação de seus programas.",
- "ficha": "Acrescenta o § 1º ao art. 8º do Estatuto da Pessoa com Deficiência. Nos programas promovidos ou financiados pelo Poder Público federal que visem à efetivação dos direitos e liberdades fundamentais da pessoa com deficiência, notadamente os referentes à profissionalização, ao trabalho e à educação, ele assegurará prioridade em atividades de capacitação, formação e qualificação aos cuidadores familiares da pessoa com deficiência.",
+ "dica": "Assegura prioridade aos cuidadores em atividades de capacitação, formação e qualificação nos programas do poder público, ou por ele financiados, voltados aos direitos da pessoa com deficiência.",
+ "ficha": "Acrescenta parágrafo único ao art. 8º do Estatuto da Pessoa com Deficiência. Nos programas promovidos ou financiados pelo poder público que visem à efetivação dos direitos e das liberdades fundamentais da pessoa com deficiência, especialmente em profissionalização, saúde e educação, os cuidadores têm prioridade em capacitação, formação e qualificação, observada a Lei nº 15.069, de 23 de dezembro de 2024.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2536832",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957943"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176839",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207755"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957943",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207755",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

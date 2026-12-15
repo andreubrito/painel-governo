@@ -1,22 +1,22 @@
 {
  "chave": "PL-5874-2025",
  "rotulo": "PL 5874/2025",
- "dica": "Cria cargos efetivos no Ministério da Educação, para redistribuição às instituições federais de ensino, e 750 cargos de Analista Técnico de Desenvolvimento Socioeconômico e 750 de Analista Técnico de Justiça e Defesa no Ministério da Gestão e da Inovação em Serviços Públicos.",
- "ficha": "Cria, no Ministério da Educação, 9.587 cargos de Professor do Ensino Básico, Técnico e Tecnológico, 4.286 de Técnico em Educação e 2.490 de Analista em Educação, para redistribuição às instituições federais de ensino. Cria ainda 750 cargos de Analista Técnico de Desenvolvimento Socioeconômico e 750 de Analista Técnico de Justiça e Defesa no quadro do Ministério da Gestão e da Inovação em Serviços Públicos. O provimento dos cargos da educação é gradativo, depende de instalações, de recursos e de prévia dotação orçamentária.",
+ "dica": "Reajusta remunerações de carreiras federais, como a Tributária e Aduaneira da Receita Federal, e cria o Reconhecimento de Saberes e Competências para técnico-administrativos em educação, a Carreira de Analista Técnico do Poder Executivo Federal e o Instituto Federal do Sertão Paraibano.",
+ "ficha": "O Reconhecimento de Saberes e Competências vale a partir de 1º de abril de 2026, tem seis níveis e pode ser concedido a no máximo 75% dos servidores do plano, observada a disponibilidade orçamentária. Dá direito ao Incentivo à Qualificação, de 10% a 75% do vencimento básico conforme o nível. A lei também cria cargos efetivos na Anvisa e institui o Programa de Desligamento Incentivado para os empregados públicos da Lei nº 8.878.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2585316",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172946",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047681"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9a265907-5c82-42b2-a346-4cf9749a7021"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047681",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9a265907-5c82-42b2-a346-4cf9749a7021",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-03-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

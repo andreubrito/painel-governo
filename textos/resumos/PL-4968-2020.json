@@ -1,22 +1,22 @@
 {
  "chave": "PL-4968-2020",
  "rotulo": "PL 4968/2020",
- "dica": "Altera a CLT para obrigar as empresas a disponibilizar aos empregados informações sobre campanhas oficiais de vacinação, sobre o HPV e sobre os cânceres de mama, de colo do útero e de próstata.",
- "ficha": "Acrescenta à CLT o art. 169-A. As empresas devem disponibilizar essas informações aos empregados, conforme as orientações do Ministério da Saúde, promover ações de conscientização sobre as doenças e orientar os empregados sobre o acesso aos serviços de diagnóstico. Devem ainda informar que o empregado pode deixar de comparecer ao serviço para exames preventivos, sem prejuízo do salário, nos termos do inciso XII do art. 473 da CLT.",
+ "dica": "Obriga as empresas a disponibilizar a seus empregados informações sobre campanhas oficiais de vacinação, HPV e cânceres de mama, de colo do útero e de próstata, e a informá-los de que podem faltar sem prejuízo do salário para fazer exames preventivos.",
+ "ficha": "Acrescenta o art. 169-A à CLT: as empresas devem, conforme as orientações do Ministério da Saúde, promover ações afirmativas de conscientização sobre essas doenças e orientar os empregados sobre o acesso aos serviços de diagnóstico. Também devem informá-los da possibilidade de deixar de comparecer ao serviço, sem prejuízo do salário, para exames preventivos de HPV e dos cânceres citados. Acrescenta ao art. 473 da CLT um § 3º com o dever de o empregador prestar essa informação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2305739",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/145185",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2100189"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5cc56655-7732-4889-9154-499565272d4e"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2100189",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5cc56655-7732-4889-9154-499565272d4e",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-03-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

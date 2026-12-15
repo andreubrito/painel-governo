@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5797-2025",
+ "rotulo": "PL 5797/2025",
+ "dica": "Institui a Lei Nacional de Micro-Mobilidade Eletrônica: regula veículos elétricos ou híbridos de até 50 km/h e cria um sistema nacional integrado ao Sistema Nacional de Trânsito, com cadastro unificado de operadores, veículos e usuários.",
+ "ficha": "Entram bicicletas elétricas e híbridas, patinetes elétricos, monociclos, scooters e veículos leves autônomos de transporte pessoal e de carga. A União, por meio do Ministério das Cidades, do Ministério dos Transportes e do Ministério da Ciência, Tecnologia e Inovação, define diretrizes, regulamenta padrões de segurança e apoia financeiramente ciclovias, estações inteligentes e pontos de recarga. Regulamentação em 180 dias; a lei vale 180 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2583841",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044281"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044281",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-11",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

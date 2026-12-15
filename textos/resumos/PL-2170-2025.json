@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2170-2025",
+ "rotulo": "PL 2170/2025",
+ "dica": "Proíbe a concessão e a fruição de incentivo ou benefício tributário federal a pessoas físicas ou jurídicas condenadas por decisão administrativa irrecorrível por trabalho em condição análoga à de escravo ou por trabalho infantil em desacordo com a lei.",
+ "ficha": "A vedação dura 5 anos, contados da decisão administrativa irrecorrível, e vale também para pessoas jurídicas com sócio, diretor, gerente ou administrador condenado, ou seu parente até o terceiro grau, e para as sucessoras. Termo de Ajustamento de Conduta ou a saída do cadastro de empregadores não a afastam. Não se aplica a incentivos concedidos por prazo certo e sob condições, na forma do art. 178 do Código Tributário Nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2506519",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2901510"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2901510",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-05-07",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,15 +1,17 @@
 {
  "chave": "PL-3040-2025",
  "rotulo": "PL 3040/2025",
- "dica": "Permite que empresas tributadas pelo lucro real deduzam do Imposto sobre a Renda, de 2025 a 2030, gastos com programas de capacitação em TIC de empregados de 18 a 29 anos, até 5% do imposto devido.",
- "ficha": "Permite às empresas tributadas pelo lucro real deduzir do Imposto sobre a Renda, entre os anos-calendário de 2025 e 2030, os gastos com programas de capacitação em TIC de empregados de 18 a 29 anos, limitada a dedução a 5% do imposto devido. Os programas devem ser feitos em parceria com instituições públicas de ensino superior, Institutos Federais, escolas técnicas públicas ou o SENAI. O impacto orçamentário fica limitado a R$ 100 milhões ao ano. Acrescenta à Lei nº 10.973, de 2 de dezembro de 2004, artigo sobre o estímulo de União, Estados, Distrito Federal e Municípios a programas de capacitação de jovens em habilidades tecnológicas.",
+ "dica": "Permite que empresas tributadas pelo lucro real deduzam do Imposto sobre a Renda devido os gastos com programas de capacitação em tecnologia da informação e comunicação para empregados de 18 a 29 anos, até 5% do imposto devido.",
+ "ficha": "A dedução vale para programas feitos em parceria com ao menos uma entre instituições públicas de ensino superior, Institutos Federais, escolas técnicas públicas estaduais ou municipais, SENAI e SENAT. Não pode ser usada para calcular a base da Contribuição Social sobre o Lucro Líquido (CSLL), e o impacto orçamentário fica limitado a R$ 100.000.000,00 ao ano. A lei também prevê que União, Estados, Distrito Federal e Municípios estimulem programas de capacitação de jovens em habilidades tecnológicas, em parceria com instituições públicas de ensino.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169285",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b1870f68-4a27-4114-8303-6bd0e41c5fc6"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cf0add70-f72e-43e6-bc7b-1644be7f89a8"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b1870f68-4a27-4114-8303-6bd0e41c5fc6",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cf0add70-f72e-43e6-bc7b-1644be7f89a8",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

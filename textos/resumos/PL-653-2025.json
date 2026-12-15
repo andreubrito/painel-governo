@@ -1,0 +1,21 @@
+{
+ "chave": "PL-653-2025",
+ "rotulo": "PL 653/2025",
+ "dica": "Garante à mulher com medida protetiva de urgência da Lei Maria da Penha o fornecimento de equipamento eletrônico de acionamento policial de emergência, conectado à Delegacia de Polícia mais próxima de sua residência.",
+ "ficha": "O equipamento pode ser um dispositivo portátil fornecido pela Administração Pública ou um aplicativo de celular com alerta e geolocalização. Mulheres em condição de pobreza ou em regiões sem cobertura de telefonia ou internet têm prioridade na instalação dos dispositivos. As Delegacias acompanham as vítimas até o fim da medida protetiva, e o Poder Executivo Federal publica relatório anual sobre o programa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2485259",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2928578"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2928578",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-08-13",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,22 +1,22 @@
 {
  "chave": "PL-4015-2023",
  "rotulo": "PL 4015/2023",
- "dica": "Reconhece como atividade de risco permanente as atribuições do Poder Judiciário e do Ministério Público, prevê programa de proteção a seus membros e agrava as penas de homicídio e de lesão corporal dolosa contra eles, no exercício da função ou em decorrência dela.",
- "ficha": "Homicídio contra membro da magistratura ou do Ministério Público, ou contra cônjuge, companheiro ou parente até o terceiro grau, em razão dessa condição, passa a ser qualificado; na lesão corporal dolosa, a pena aumenta de um a dois terços. A proteção pessoal pode incluir escolta, colete balístico, veículo blindado, remoção provisória e trabalho remoto. A multa por infração à Lei Geral de Proteção de Dados contra dados pessoais desses membros é aplicada em dobro. Regras penais semelhantes valem para agentes descritos nos arts. 142 e 144 da Constituição, do sistema prisional e da Força Nacional de Segurança Pública.",
+ "dica": "Reconhece como atividade de risco permanente as atribuições do Poder Judiciário, do Ministério Público e da Defensoria Pública, prevê programa de proteção a seus membros e a oficiais de justiça e agrava penas de crimes contra eles.",
+ "ficha": "Reconhece como atividade de risco permanente as atribuições do Poder Judiciário, do Ministério Público e da Defensoria Pública. Prevê programa de proteção a seus membros e aos oficiais de justiça, com medidas como escolta, colete balístico, veículo blindado, remoção provisória e trabalho remoto. Agrava as penas de homicídio e lesão corporal dolosa contra membros desses órgãos, da Advocacia Pública e oficiais de justiça, no exercício da função ou em decorrência dela, e inclui a lesão gravíssima e a seguida de morte na Lei dos Crimes Hediondos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/1197773",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/159291",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/aa6a3515-3bc1-485a-be68-2cac8d1eb3cd"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887441"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/aa6a3515-3bc1-485a-be68-2cac8d1eb3cd",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887441",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2025-04-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,21 @@
 {
  "chave": "PL-936-2025",
  "rotulo": "PL 936/2025",
- "dica": "Obriga instituições de ensino, públicas e privadas, e locais de convivência infantil a adotar câmeras em áreas comuns, protocolos de notificação e canal de denúncia contra violência a crianças com autismo, com sanções a quem descumprir.",
- "ficha": "Para crianças com transtorno do espectro autista, obriga essas instituições a instalar câmeras em áreas comuns, seguir protocolos de notificação de violência e manter canal de denúncia que assegure o anonimato. Confirmada a violência, o agressor é afastado do convívio com a criança e a família recebe apoio psicossocial. O Ministério Público fará auditorias. Descumprir pode gerar multa, advertência e, em caso de reincidência, suspensão de autorizações de funcionamento.",
+ "dica": "Obriga a realização de ações permanentes de conscientização e formação da comunidade escolar para prevenir violência, discriminação e negligência contra estudantes com deficiência, promover sua inclusão e fortalecer um ambiente escolar seguro.",
+ "ficha": "Acrescenta essa previsão ao art. 12 da Lei nº 9.394, de 20 de dezembro de 1996, e ao art. 28 da Lei nº 13.146, de 6 de julho de 2015.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2486642",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865487"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158352"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865487",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158352",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-07-15",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

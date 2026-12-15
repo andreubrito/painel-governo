@@ -1,15 +1,18 @@
 {
  "chave": "PL-1972-2025",
  "rotulo": "PL 1972/2025",
- "dica": "Cria a Rede Nacional de Apoio a Filhos de Mulheres Vítimas de Feminicídio, chamada Programa \"Amparo à Vida\", para dar proteção, atendimento psicossocial, inclusão social e prioridade educacional a crianças e adolescentes órfãos em decorrência de feminicídio.",
- "ficha": "O programa prevê atendimento psicológico e psiquiátrico gratuito, inclusão prioritária em programas sociais federais de transferência de renda, alimentação, saúde e habitação, matrícula imediata em escola pública próxima à residência do responsável legal, assistência jurídica gratuita para guarda, tutela, curatela ou adoção, e encaminhamento a acolhimento institucional ou familiar. Pode ser executado em cooperação com Estados, Distrito Federal e Municípios.",
+ "dica": "Institui, no âmbito da União, o Programa Amparo à Vida, rede de apoio a filhos de mulheres vítimas de feminicídio, com atendimento psicológico e psiquiátrico gratuito, matrícula imediata em escola pública, assistência jurídica gratuita e inclusão prioritária em programas sociais federais.",
+ "ficha": "Institui o Programa Amparo à Vida, com atendimento psicológico e psiquiátrico gratuito, inclusão automática e prioritária em programas sociais federais, matrícula imediata em instituições públicas de ensino, assistência jurídica gratuita e encaminhamento a acolhimento institucional ou familiar. O Poder Executivo regulamenta o programa em até 180 dias. A execução pode ser feita em cooperação com Estados, Distrito Federal e Municípios, com despesas por dotações orçamentárias próprias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2502883",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2895756"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2895756",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3130723"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2895756",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

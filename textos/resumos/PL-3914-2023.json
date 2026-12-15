@@ -1,22 +1,22 @@
 {
  "chave": "PL-3914-2023",
  "rotulo": "PL 3914/2023",
- "dica": "Cria, no Estatuto da Criança e do Adolescente, o crime de praticar ato que vise obter vantagem econômica em prejuízo de criança ou adolescente, aproveitando-se de sua deficiência de julgamento e experiência, com dano a seus bens, valores, direitos ou recursos econômicos.",
- "ficha": "Acrescenta o art. 244-C à Lei nº 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente). O crime é praticar ato que vise obter vantagem econômica em prejuízo de criança ou adolescente, aproveitando-se de sua deficiência de julgamento e experiência, e que configure dano a seus bens, valores, direitos ou recursos econômicos, incluindo os destinados a satisfazer suas necessidades enquanto pessoa em desenvolvimento. A pena é detenção de seis meses a dois anos e multa, além do bloqueio de bens e valores fruto da prática criminosa, em favor da vítima, ressalvado o direito de terceiro de boa-fé.",
+ "dica": "Dá a crianças e adolescentes proteção contra condutas abusivas de pais, responsáveis e outros que geram os recursos de suas atividades artísticas, esportivas, intelectuais ou científicas, e permite ao juiz restringir o acesso a esses recursos.",
+ "ficha": "É abusiva a utilização indiscriminada, a apropriação indébita ou a vedação, sem justo motivo, do acesso ao proveito econômico. A gestão deve ter prestação de contas, no mínimo, bienalmente, ou conforme decisão judicial. O juiz pode ainda determinar reserva especial de parte dos recursos e auditoria periódica. No Código Civil, os pais não podem alienar bens imóveis dos filhos, salvo por necessidade ou evidente interesse da prole, com prévia autorização do juiz.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2379209",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167998",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2312084"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2873504"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2312084",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2873504",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-04-07",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

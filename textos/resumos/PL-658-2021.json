@@ -1,22 +1,22 @@
 {
  "chave": "PL-658-2021",
  "rotulo": "PL 658/2021",
- "dica": "Define regras para a classificação e a produção de bioinsumos, inclusive pelos produtores rurais em seus estabelecimentos rurais, para uso exclusivamente próprio, e ratifica o Programa Nacional de Bioinsumos.",
- "ficha": "Define regras para a classificação e a produção de bioinsumos, inclusive a produção por produtores rurais em estabelecimentos rurais, para uso exclusivamente próprio. As normas gerais devem ser observadas pela União, pelos Estados, pelo Distrito Federal e pelos Municípios e valem para todos os sistemas de cultivo, incluindo o convencional e o orgânico. O texto define termos como manejo biológico on farm, bioinsumo e biofábrica e ratifica o Programa Nacional de Bioinsumos.",
+ "dica": "Cria regras para produção, importação, registro, comercialização, uso e fiscalização de bioinsumos para uso agrícola, pecuário, aquícola e florestal, inclusive a produção para uso próprio, e torna obrigatório o registro de biofábricas, importadores, exportadores e comerciantes.",
+ "ficha": "É obrigatório também o registro dos bioinsumos produzidos ou importados com fins comerciais, no órgão federal de defesa agropecuária, que pode exigir relatório técnico-científico que ateste a viabilidade e a eficiência do uso. As regras valem para os sistemas de cultivo convencional, orgânico e de base agroecológica. Altera as Leis nºs 14.785, 10.603 e 6.894.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2271161",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166300",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1968716"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829347"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1968716",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829347",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

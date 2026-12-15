@@ -1,21 +1,21 @@
 {
  "chave": "PL-4309-2021",
  "rotulo": "PL 4309/2021",
- "dica": "Institui a Política Nacional de Arborização Urbana, com princípios, objetivos, instrumentos e diretrizes para a gestão da arborização urbana, e cria o Sistema Nacional de Informações sobre Arborização Urbana.",
- "ficha": "Institui a Política Nacional de Arborização Urbana e cria o Sistema Nacional de Informações sobre Arborização Urbana. Ficam sujeitas à lei pessoas físicas ou jurídicas, de direito público ou privado, responsáveis, direta ou indiretamente, por ações de implementação, gestão e gerenciamento da arborização urbana. Entre os princípios estão o desenvolvimento sustentável, a adaptação às mudanças climáticas, a não regressividade e a participação comunitária. Os cidadãos têm o direito e o poder público, o dever de cooperar, cumprir e fazer cumprir a política.",
+ "dica": "Institui a Política Nacional de Arborização Urbana, com princípios, objetivos, instrumentos e diretrizes para a gestão integrada e o gerenciamento da arborização urbana, e altera as Leis nºs 9.605 e 6.766.",
+ "ficha": "Institui a Política Nacional de Arborização Urbana. Sujeitam-se a ela as pessoas físicas ou jurídicas, de direito público ou privado, responsáveis, direta ou indiretamente, por ações de implementação, gestão integrada e gerenciamento da arborização urbana. Não afasta as demais normas de meio ambiente, em especial as Leis nºs 11.428 e 12.651, que seguem aplicáveis à vegetação por elas alcançada, ainda que integrante da arborização urbana. Define termos como arborização urbana, manejo, poda e imunidade de corte.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2310535",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2118405"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204728"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2118405",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204728",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6014-2025",
+ "rotulo": "PL 6014/2025",
+ "dica": "Institui o programa Estádio Seguro e cria o Cadastro Nacional de Torcedores, cuja inscrição, com identidade, CPF e biometria facial, será requisito para comprar ingressos e entrar em estádios em competições oficiais, de forma progressiva conforme regulamentação.",
+ "ficha": "Cria o Score do Torcedor: violência, vandalismo ou infrações do Estatuto do Torcedor reduzem pontos e podem levar a advertência com curso online, suspensão temporária ou banimento do acesso a estádios, após processo administrativo. Cria o Selo Clube Parceiro da Paz, que dá a clubes prioridade em patrocínio de estatais e em crédito de bancos públicos, se vincularem 100% dos ingressos ao cadastro e instalarem reconhecimento facial.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2589231",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054268"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054268",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-27",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

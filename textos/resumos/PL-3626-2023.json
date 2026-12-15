@@ -1,22 +1,22 @@
 {
  "chave": "PL-3626-2023",
  "rotulo": "PL 3626/2023",
- "dica": "Regula a loteria de apostas de quota fixa, conhecida como Lei das Bets: a exploração depende de autorização prévia do Ministério da Fazenda a pessoas jurídicas constituídas no Brasil, que devem adotar políticas de jogo responsável e de prevenção à manipulação de resultados.",
- "ficha": "As apostas podem ter por objeto eventos reais de temática esportiva ou eventos virtuais de jogos on-line. A autorização é pessoal, intransferível e pode ser dada por até 3 anos. O prêmio não creditado na conta do apostador nem reclamado em 90 dias é perdido, e os valores não reclamados vão 50% ao Fies e 50% ao Funcap. Altera as Leis nºs 5.768, de 20 de dezembro de 1971, e 13.756, de 12 de dezembro de 2018, e a Medida Provisória nº 2.158-35, de 24 de agosto de 2001.",
+ "dica": "Regula as apostas de quota fixa, que só podem ser exploradas por empresas com autorização prévia do Ministério da Fazenda, e muda leis sobre prêmios e loterias.",
+ "ficha": "As apostas podem ter por objeto eventos reais de temática esportiva ou eventos virtuais de jogos on-line; ficam fora eventos de categorias de base ou só com menores. A autorização, a critério do Ministério da Fazenda, pode ser dada por 5 anos, sem número mínimo ou máximo de operadores. A empresa deve ter sede e administração no país e brasileiro como sócio com ao menos 20% do capital social.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2374400",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/160197",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f9ccdc9b-9780-4342-ae99-17b7db1726d3"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382539"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f9ccdc9b-9780-4342-ae99-17b7db1726d3",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382539",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-12-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

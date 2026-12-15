@@ -1,21 +1,21 @@
 {
  "chave": "PL-4078-2024",
  "rotulo": "PL 4078/2024",
- "dica": "Obriga as operadoras de telefonia celular a emitir alerta, por SMS, a todos os seus usuários quando houver registro de criança ou adolescente desaparecido, com dados repassados pela delegacia especializada em busca de desaparecidos.",
- "ficha": "Obriga as operadoras de telefonia celular a emitir alerta a todos os seus usuários quando houver registro de criança ou adolescente desaparecido. A unidade policial que registrar a ocorrência comunica a delegacia especializada, que repassa de imediato os dados às operadoras. Elas enviam as informações por SMS, com link direto para o site da delegacia e o título Alerta menor desaparecido, e podem usar também outros serviços mensageiros e aplicativos. As operadoras estão autorizadas a celebrar convênios com o Poder Público.",
+ "dica": "Muda a lei sobre crianças desaparecidas: o poder público transmitirá alertas urgentes, por convênio com emissoras de rádio e televisão, empresas de transporte e organizações não governamentais, e por ajustes com operadoras de telefonia celular e provedores de redes sociais e mensageria.",
+ "ficha": "O Poder Executivo coordena as secretarias de segurança pública dos estados e do Distrito Federal e implementa e gere o Sistema Integrado de Descoberta de Paradeiros (SIDP), sistema unificado para enviar os alertas. As operadoras poderão estabelecer um único provedor para se conectar ao SIDP, e o prazo de implementação será definido entre o Poder Executivo e elas. O agente público acessa com usuário e senha individuais e precisa de certificação em treinamento específico.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2464231",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2489715"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3048072"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2489715",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3048072",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

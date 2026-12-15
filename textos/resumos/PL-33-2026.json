@@ -1,0 +1,21 @@
+{
+ "chave": "PL-33-2026",
+ "rotulo": "PL 33/2026",
+ "dica": "Muda o Código de Trânsito Brasileiro para permitir que pessoa não alfabetizada obtenha a CNH: revoga o inciso II do art. 140, prevê prova de legislação de trânsito na forma oral e assegura tecnologias assistivas ou ajudas técnicas em todas as etapas.",
+ "ficha": "No art. 140, o inciso IV exige aprovação nas provas e exames, e o inciso II é revogado. A prova de legislação de trânsito é escrita para pessoas alfabetizadas e oral para pessoas não alfabetizadas. Ao candidato não alfabetizado é assegurada acessibilidade de comunicação, com tecnologias assistivas ou ajudas técnicas, em todas as etapas da habilitação. Os materiais didáticos das aulas teóricas devem ser acessíveis na modalidade audiovisual.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600076",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075922"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075922",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-02-02",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

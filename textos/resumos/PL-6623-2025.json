@@ -1,21 +1,21 @@
 {
  "chave": "PL-6623-2025",
  "rotulo": "PL 6623/2025",
- "dica": "Institui o Selo de Inclusão Maurício Silveira, que reconhece e incentiva artistas e produtores culturais cujas performances e produções não gozam de visibilidade nacional e de acesso a grandes públicos.",
- "ficha": "Institui o Selo de Inclusão Maurício Silveira nas políticas públicas federais de fomento à cultura. O selo será concedido a atores e diretores individuais, coletivos de artistas, agências produtoras, organizações sem fins lucrativos e empresas, e a produtoras que atendam a condições do texto. Poderá ser critério de pontuação adicional, desempate ou prioridade em editais federais de fomento cultural. O Ministério da Cultura poderá dar apoio financeiro às pessoas físicas agraciadas, para bolsas de estudos ou residências profissionais.",
+ "dica": "Institui o Selo de Inclusão Maurício Silveira, concedido anualmente a artistas e produtores culturais cujas performances e produções não gozam de visibilidade nacional e de acesso a grandes públicos, nas áreas cênica e audiovisual.",
+ "ficha": "Podem receber o selo atores e diretores individuais de obras cênicas (teatro, circo e dança) ou audiovisuais que se destaquem no estado de origem ou no circuito alternativo, coletivos, agências produtoras, organizações sem fins lucrativos e empresas que apoiem financeiramente espetáculos e filmes, e produtoras de ampla difusão nacional que incluam no elenco no mínimo 20% de artistas com registro profissional sem atuação profissional nos 3 anos anteriores à contratação. O regulamento define o número de selos por ano, os critérios e os eventuais benefícios aos contemplados.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2598998",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071633"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125554"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071633",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125554",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-06-10",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

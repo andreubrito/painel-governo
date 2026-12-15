@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1304-2025",
  "rotulo": "MPV 1304/2025",
- "dica": "Limita a arrecadação da CDE ao valor das despesas do orçamento de 2026, cria um encargo pago pelos beneficiários da CDE para cobrir a diferença e muda regras de contratação de hidrelétricas e de acesso ao gás natural da União.",
- "ficha": "Se os recursos da CDE não bastarem, o complemento vem do Encargo de Complemento de Recursos, pago em quotas pelos agentes beneficiários da CDE, com exceções, a 50% do total em 2027 e 100% a partir de 2028. Prevê a contratação de até 3.000 MW de hidrelétricas de até 50 MW, em leilão de reserva de capacidade, até o primeiro trimestre de 2026. O CNPE passa a determinar as condições de acesso aos sistemas de escoamento, processamento e transporte do gás natural da União.",
+ "dica": "Altera leis do setor elétrico: permite que usinas a carvão antecipem o descomissionamento sem ônus, disciplina o suprimento de última instância e fixa prazos para ampliar a opção pelo mercado livre a consumidores atendidos em tensão inferior a 2,3 kV.",
+ "ficha": "Altera leis do setor elétrico e trata do armazenamento de energia e da comercialização do gás natural da União. Usinas termelétricas a carvão podem antecipar o descomissionamento sem ônus, pedindo à Aneel com antecedência mínima de 6 meses. Geradores que pedirem acesso às redes de transmissão e distribuição custeiam a reserva de capacidade, na proporção da energia gerada. Para consumidores em tensão inferior a 2,3 kV, a opção pelo mercado livre segue cronograma: até 24 meses para industriais e comerciais e até 36 meses para os demais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2535328",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169547",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959261"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1fd7d0f9-3d3d-49d4-8d2a-6c33beee4a7f"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959261",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1fd7d0f9-3d3d-49d4-8d2a-6c33beee4a7f",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-10-31",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PL-750-2026",
  "rotulo": "PL 750/2026",
- "dica": "Cria um programa nacional para monitorar agressores com tornozeleira e sistema de inteligência artificial, por decisão judicial, e dar à vítima um aplicativo que a avisa se ele se aproximar.",
- "ficha": "O sistema acompanha a localização do agressor, detecta quando ele passa da distância mínima fixada por decisão judicial e avisa as autoridades. A vítima, com seu consentimento e se houver autorização judicial, pode receber aplicativo ou aparelho vestível com botão de emergência e alertas de aproximação proibida. O texto exige supervisão humana, auditoria e redução de vieses nos algoritmos.",
+ "dica": "Institui, no Programa Antes Que Aconteça, o Programa Nacional de Monitoramento de Agressores com Uso de Tecnologia por Inteligência Artificial: por determinação judicial, o agressor usa tornozeleira eletrônica ou dispositivo equivalente ligado a sistema público com inteligência artificial.",
+ "ficha": "O sistema deve rastrear em tempo real a localização do agressor monitorado, identificar automaticamente violações da distância mínima fixada judicialmente e gerar alertas imediatos às autoridades competentes. Sempre que tecnicamente possível, autorizado judicialmente e com o consentimento da vítima, o poder público disponibilizará aplicativo ou outra tecnologia de proteção à mulher; o uso pela vítima é facultativo e gratuito. Os alertas não podem, isoladamente, fundamentar restrição de liberdade ou agravamento de medida cautelar ou protetiva.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2609003",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172783",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3097819"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207756"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3097819",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207756",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

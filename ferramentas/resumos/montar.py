@@ -64,8 +64,11 @@ def meta_da_fonte(fonte):
     rot = re.search(r"^PROPOSIÇÃO: (.+)$", fonte, re.M)
     em = re.search(r"^EMENTA OFICIAL: (.+)$", fonte, re.M)
     teor = re.search(r"^INTEIRO TEOR .*?, de (https?://\S+):$", fonte, re.M)
+    lido = re.search(r"^TEXTO LIDO: (.+) \(([^,]+), (\d\d)/(\d\d)/(\d{4})\)$", fonte, re.M)
     return {"rotulo": rot.group(1) if rot else None, "ementa": em.group(1) if em else None,
-            "url_teor": teor.group(1) if teor else None, "fontes": [teor.group(1)] if teor else []}
+            "url_teor": teor.group(1) if teor else None, "fontes": [teor.group(1)] if teor else [],
+            "texto_lido_desc": lido.group(1) if lido else None,
+            "texto_lido_data": f"{lido.group(5)}-{lido.group(4)}-{lido.group(3)}" if lido else None}
 
 
 def sem_resumo(relatorio, hoje):
@@ -107,6 +110,7 @@ def montar():
             "prioridade": meta.get("prioridade"), "ementa_oficial": meta.get("ementa"),
             "dica": r.get("dica"), "ficha": r.get("ficha"), "sem_base": r.get("sem_base"),
             "fontes": meta.get("fontes", []), "texto_lido": meta.get("url_teor"), "fonte_lida_em": meta.get("lido_em"),
+            "texto_lido_desc": meta.get("texto_lido_desc"), "texto_lido_data": meta.get("texto_lido_data"),
             "erros": erros, "segunda_leitura": veredito, "motivo": s.get("motivo"), "situacao": situacao, "lote": r["lote"],
         }
         relatorio.append(item)
@@ -118,6 +122,8 @@ def montar():
             json.dump({
                 "chave": chave, "rotulo": item["rotulo"], "dica": item["dica"], "ficha": item["ficha"],
                 "fontes": item["fontes"], "texto_lido": item["texto_lido"], "fonte_lida_em": item["fonte_lida_em"],
+                **({"texto_lido_desc": item["texto_lido_desc"], "texto_lido_data": item["texto_lido_data"]}
+                   if item["texto_lido_desc"] else {}),
                 "escrito_em": antes.get("escrito_em") if igual and antes.get("escrito_em") else hoje,
                 "feito_por": "IA, a partir do texto oficial",
                 "conferencia": {"teste_automatico": "aprovado", "segunda_leitura": veredito,

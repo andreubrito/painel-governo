@@ -1,0 +1,22 @@
+{
+ "chave": "MPV-1407-2026",
+ "rotulo": "MPV 1407/2026",
+ "dica": "Altera a Lei nº 13.756, de 12 de dezembro de 2018, e muda a divisão da arrecadação da loteria de prognósticos numéricos: fixa 4,83% para o desporto, 2,24% para o COB, 1,26% para o CPB e 0,83% para a Embratur.",
+ "ficha": "Altera a Lei nº 13.756, de 12 de dezembro de 2018. Dos 4,83% para o desporto, 0,62% vão ao CBC, 0,34% à CBDE, 0,23% à CBDU e 0,11% ao CBCP. Fixa ainda 19,13% para custeio e manutenção do agente operador da loteria e 41,68% para o pagamento de prêmios e o imposto de renda sobre a premiação. Destina 0,83% à Agência Brasileira de Promoção Internacional do Turismo, a Embratur.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2664602",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176942",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214814"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214814",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

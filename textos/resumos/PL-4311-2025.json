@@ -1,15 +1,17 @@
 {
  "chave": "PL-4311-2025",
  "rotulo": "PL 4311/2025",
- "dica": "Muda a Lei nº 13.536, de 2017, para dar ao estudante bolsista que se tornar pai, por nascimento, adoção ou guarda judicial para adoção, afastamento de 60 (sessenta) dias das atividades acadêmicas, com a bolsa e o prazo do curso prorrogados.",
- "ficha": "O afastamento sobe para 180 (cento e oitenta) dias se a mãe falecer, estiver impedida por incapacidade física ou psicológica comprovada por médico, não constar do registro civil da criança, ou se a adoção ou a guarda for só do pai. Vale também para pesquisador com bolsa de agência de fomento e para estudante de educação superior sem bolsa. As instituições devem ajustar prazos de disciplinas, trabalhos finais e defesas.",
+ "dica": "Permite prorrogar por até 180 dias bolsas de estudo e pesquisa com duração mínima de 12 meses, concedidas por agências de fomento, quando o bolsista se afastar por parto, nascimento de filho, adoção ou guarda judicial para adoção, seja qual for o sexo do bolsista.",
+ "ficha": "Permite prorrogar por até 180 dias o prazo de bolsas de estudo com duração mínima de 12 meses, concedidas por agências de fomento para a formação de recursos humanos e para pesquisa. A prorrogação depende de comprovação do afastamento temporário do bolsista, durante a vigência da bolsa, por parto, nascimento de filho, adoção ou guarda judicial para fins de adoção, independentemente do sexo do beneficiário. Revoga os §§ 1º e 2º do art. 2º da Lei nº 13.536, de 15 de dezembro de 2017.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2554642",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2988331"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187261"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2988331",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187261",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

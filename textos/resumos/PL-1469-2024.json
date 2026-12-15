@@ -1,21 +1,21 @@
 {
  "chave": "PL-1469-2024",
  "rotulo": "PL 1469/2024",
- "dica": "Obriga o Poder Público a incluir, no edital de licitação do transporte público coletivo urbano, a exigência de ar-condicionado em novos ônibus e a sua instalação gradual nos que já circulam.",
- "ficha": "Acrescenta parágrafos ao art. 10 da Lei nº 12.587, de 2012: ao fixar metas de qualidade, o Poder Público deverá exigir, no edital de licitação, ar-condicionado em novos veículos e sua gradual instalação nos já em circulação. O órgão responsável pela Política Nacional de Mobilidade Urbana regulamenta em 90 dias, com implementação gradual conforme o número de habitantes do município, prazo máximo de 5 anos para 100% da frota equipada e padrões técnicos mínimos. Também exige que qualquer subsídio tarifário seja definido em contrato.",
+ "dica": "Inclui, entre as diretrizes da Política Nacional de Mobilidade Urbana, o incentivo à adoção de tecnologias que proporcionem conforto aos usuários.",
+ "ficha": "Acrescenta o inciso IX ao art. 6º da Lei nº 12.587, que institui as diretrizes da Política Nacional de Mobilidade Urbana, com o incentivo à adoção de tecnologias que proporcionem conforto aos usuários. A lei entra em vigor após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2430343",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2414934"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2950364"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2414934",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2950364",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-08-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

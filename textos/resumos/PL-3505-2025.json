@@ -1,21 +1,22 @@
 {
  "chave": "PL-3505-2025",
  "rotulo": "PL 3505/2025",
- "dica": "Inclui os cuidadores familiares de pessoas com deficiência, quando estiverem acompanhando a pessoa cuidada, entre os que têm atendimento prioritário pela Lei nº 10.048, e define quem é cuidador familiar.",
- "ficha": "Altera o art. 1º da Lei nº 10.048 para incluir os cuidadores familiares de pessoas com deficiência, quando estiverem acompanhando a pessoa cuidada, entre os que terão atendimento prioritário. Define cuidador familiar como a pessoa que, sem remuneração, presta cuidado direto e contínuo à pessoa com deficiência, por vínculo familiar ou afetivo, e que reside ou mantém convivência regular com ela. Mantém os direitos e garantias já conferidos às pessoas com deficiência pelas Leis nº 10.048 e nº 13.146.",
+ "dica": "Determina que informativos e sinalizações de atendimento prioritário indiquem de forma clara e explícita que acompanhantes ou atendentes pessoais são atendidos conjunta e acessoriamente aos titulares da prioridade.",
+ "ficha": "Muda o art. 1º da Lei nº 10.048, de 8 de novembro de 2000. Os acompanhantes ou atendentes pessoais das pessoas com direito ao atendimento prioritário serão atendidos conjunta e acessoriamente aos titulares da prioridade, e essa informação deve constar de forma clara e explícita dos informativos e das sinalizações de atendimento prioritário.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2537548",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959059"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176928",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207767"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959059",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207767",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

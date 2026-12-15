@@ -1,0 +1,21 @@
+{
+ "chave": "PL-579-2025",
+ "rotulo": "PL 579/2025",
+ "dica": "Muda o art. 40 do Estatuto da Pessoa Idosa: no transporte coletivo interestadual, reserva 2 vagas gratuitas por veículo a idosos com renda de até 2 salários mínimos, em qualquer categoria de veículo ou serviço; preenchidas as vagas, desconto mínimo de 50% na passagem.",
+ "ficha": "No transporte coletivo interestadual, cada veículo terá 2 vagas gratuitas para pessoas idosas com renda igual ou inferior a 2 salários mínimos, independentemente da categoria do veículo ou do serviço. Com as vagas preenchidas, o desconto é de 50%, no mínimo, em qualquer modalidade. Quem descumprir sujeita a empresa a sanções administrativas, incluindo multas e possibilidade de suspensão da licença de operação, conforme a regulamentação do órgão competente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2484668",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2857789"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2857789",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-02-19",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,21 +1,21 @@
 {
  "chave": "PL-3633-2023",
  "rotulo": "PL 3633/2023",
- "dica": "Suspende por até seis meses a cobrança das parcelas do financiamento do Minha Casa, Minha Vida se o titular do contrato ficar desempregado, e cria um banco de dados dos beneficiários desempregados.",
- "ficha": "Os beneficiários do Programa Minha Casa, Minha Vida terão a cobrança das parcelas do financiamento suspensa por até seis meses em caso de desemprego do titular do contrato. As parcelas suspensas são acrescidas ao final do contrato, que é prorrogado pelo tempo da suspensão. Cria também um banco de dados dos beneficiários desempregados, que terão preferência em contratações em empresas terceirizadas com contratos com a administração pública, na forma do regulamento.",
+ "dica": "Permite que beneficiários do Minha Casa, Minha Vida no âmbito do Orçamento Geral da União peçam suspensão das parcelas por até seis meses em caso de desemprego do titular, e cria banco de dados de desempregados do programa, com preferência em contratações de terceirizadas do poder público.",
+ "ficha": "A suspensão vale para as modalidades do Fundo de Arrendamento Residencial, do Fundo de Desenvolvimento Social e do Programa Nacional de Habitação Rural. Os beneficiários desempregados incluídos no banco de dados terão preferência em contratações em empresas terceirizadas com contratos firmados com a administração pública, na forma do regulamento. Vale a partir da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2374495",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2302852"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195788"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2302852",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195788",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

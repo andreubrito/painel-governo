@@ -1,21 +1,21 @@
 {
  "chave": "PL-5756-2023",
  "rotulo": "PL 5756/2023",
- "dica": "Obriga empresas com mais de 50 funcionários a criar vestiário ou espaço para as mulheres se arrumarem, com privacidade.",
- "ficha": "Acrescenta um artigo à CLT. Empregadores com mais de 50 funcionários passam a ter de criar vestiário ou espaço destinado às mulheres para que possam se arrumar, com o objetivo de resguardar a privacidade e o bem-estar delas no trabalho. Atinge as empresas desse porte e as trabalhadoras.",
+ "dica": "Acrescenta à CLT a regra de que os estabelecimentos devem ter vestiários quando a atividade exigir roupa de trabalho ou uniforme trocado no local, ou chuveiros; os vestiários femininos devem ter privacidade, segurança e bem-estar, com instalações separadas.",
+ "ficha": "Cria o art. 373-B da CLT: todos os estabelecimentos deverão ter vestiários sempre que a atividade exigir vestimentas de trabalho, ou for imposto uniforme cuja troca deva ocorrer no local de trabalho, ou a atividade exigir a disponibilização de chuveiros pelo estabelecimento. Os vestiários destinados às mulheres deverão assegurar condições adequadas de privacidade, segurança e bem-estar, com instalações separadas e compatíveis às suas necessidades específicas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2407484",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365821"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2979116"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365821",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2979116",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

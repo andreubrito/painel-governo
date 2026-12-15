@@ -1,16 +1,18 @@
 {
  "chave": "PL-2621-2023",
  "rotulo": "PL 2621/2023",
- "dica": "Obriga o SUS a distribuir o cordão de fita com desenhos de girassóis para identificar pessoas com deficiências ocultas.",
- "ficha": "Acrescenta ao art. 18 da Lei nº 13.146, de 2015, um inciso entre as ações e serviços de saúde pública destinados à pessoa com deficiência, que devem assegurar a distribuição do cordão de fita com desenhos de girassóis para a identificação de pessoas com deficiências ocultas.",
+ "dica": "Torna obrigatória a distribuição, pelo SUS, do cordão de fita com desenhos de girassóis para a identificação de pessoas com deficiências ocultas.",
+ "ficha": "Torna obrigatória a distribuição, pelo SUS, do cordão de fita com desenhos de girassóis para a identificação de pessoas com deficiências ocultas. O cordão passa a constar, no Estatuto da Pessoa com Deficiência, entre os itens ofertados junto com órteses, próteses, meios auxiliares de locomoção, medicamentos, insumos e fórmulas nutricionais, conforme as normas vigentes do Ministério da Saúde.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2362753",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165848",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2273840"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1e967636-3dac-40c9-a1e3-c97a3e610ff6"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2273840",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1e967636-3dac-40c9-a1e3-c97a3e610ff6",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-11-05",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,21 +1,22 @@
 {
  "chave": "PL-6033-2025",
  "rotulo": "PL 6033/2025",
- "dica": "Muda a lei da Taxa de Fiscalização dos Produtos Controlados para que o valor das taxas e multas seja creditado ao Fundo do Exército, quando arrecadado pelo Exército, ou ao FUNAPOL, quando arrecadado pela Polícia Federal.",
- "ficha": "Altera a Lei nº 10.834, de 2003: os recursos das taxas e multas vão ao Fundo do Exército, quando arrecadados pelo Exército, ou ao FUNAPOL, quando arrecadados pela Polícia Federal, e só podem ser usados em custeio e investimento na fiscalização de produtos controlados e atividades correlatas. O texto traz tabela de taxas e multas e muda artigos da Lei nº 10.826, de 2003, sobre as competências da Polícia Federal e do Comando do Exército, inclusive quanto a colecionadores, atiradores e caçadores.",
+ "dica": "Manda creditar as taxas e multas de fiscalização de produtos controlados direto ao Fundo do Exército ou ao FUNAPOL, conforme quem arrecade, para uso só em custeio e investimento da fiscalização. Traz nova tabela de valores, que os órgãos poderão atualizar pelo IPCA.",
+ "ficha": "Muda a Lei nº 10.834, de 2003: as taxas de fiscalização dos produtos controlados e as multas passam a valer conforme a tabela anexa, devidas por pessoas físicas e jurídicas com atividades envolvendo produtos controlados pelo Exército ou pela Polícia Federal. Os recursos vão direto ao Fundo do Exército ou ao FUNAPOL, só para custeio e investimento na fiscalização. Os órgãos poderão atualizar os valores pelo IPCA, em periodicidade não inferior a um ano. Redefine ainda competências do Comando do Exército e da Polícia Federal sobre armas de fogo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2589424",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054774"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054774",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203797"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054774",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

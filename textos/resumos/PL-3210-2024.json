@@ -1,21 +1,21 @@
 {
  "chave": "PL-3210-2024",
  "rotulo": "PL 3210/2024",
- "dica": "Incorpora ao SUS o exame de sangue PrecivityAD, para detecção precoce da doença de Alzheimer, com prioridade para quem tem casos familiares de Alzheimer ou de outras doenças neurodegenerativas, sinais iniciais de comprometimento cognitivo ou acompanhamento neurológico.",
- "ficha": "Incorpora ao SUS o exame de sangue PrecivityAD, destinado à detecção precoce da doença de Alzheimer. Ele é disponibilizado prioritariamente a pacientes com casos familiares de Alzheimer ou de outras doenças neurodegenerativas, a indivíduos com sinais iniciais de comprometimento cognitivo, conforme avaliação médica, e a pacientes em acompanhamento neurológico. O Ministério da Saúde estabelece diretrizes e protocolos clínicos, garante a capacitação de profissionais e promove a aquisição e a distribuição do exame. Os resultados são integrados aos prontuários eletrônicos.",
+ "dica": "Inclui na política nacional de cuidado às pessoas com Alzheimer e outras demências diretrizes para o diagnóstico precoce da doença no SUS: identificar sinais e sintomas, dar acesso a avaliação clínica e exames e qualificar a rede de saúde.",
+ "ficha": "Inclui na política nacional de cuidado às pessoas com Alzheimer e outras demências diretrizes para o diagnóstico precoce da doença no SUS. O acesso à avaliação clínica e aos exames segue protocolos clínicos, diretrizes terapêuticas e tecnologias incorporadas ao SUS. A definição dos exames e procedimentos observa critérios técnico-científicos dos órgãos competentes do Poder Executivo federal. Vale a partir da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2453800",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465866"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162550"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465866",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162550",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

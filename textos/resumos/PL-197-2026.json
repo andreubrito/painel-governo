@@ -1,15 +1,17 @@
 {
  "chave": "PL-197-2026",
  "rotulo": "PL 197/2026",
- "dica": "Institui lei nacional para as Instituições de Longa Permanência para Pessoas Idosas (ILPIs), com padrões mínimos de funcionamento, cadastro nacional, cofinanciamento da União, fiscalização e sanções.",
- "ficha": "Define ILPI como entidade governamental ou não governamental, de caráter residencial, para moradia coletiva de pessoas com 60 anos ou mais, e as classifica por grau de dependência. Para funcionar, a ILPI precisa de cadastro ativo, licença sanitária e autorização do órgão gestor local, e deve ter responsável técnico, enfermagem, cuidadores e serviço social, direta ou por convênio. A União instituirá cofinanciamento regular e permanente. Constatado risco, podem ser aplicadas advertência, multa, suspensão, intervenção ou interdição; as ILPIs em funcionamento têm 180 dias para se adequar.",
+ "dica": "Cria normas nacionais para as instituições de longa permanência para pessoas idosas (ILPIs): classificação e certificação por níveis de complexidade e um cadastro nacional, aberto à consulta pública, com os resultados das avaliações.",
+ "ficha": "Cria o Sistema Nacional de Classificação e Certificação de ILPIs, que unifica em nível nacional os dados de inscrição das entidades e os integra com os dados de fiscalização e avaliação. As ILPIs serão classificadas no Nível I (acolhimento e atenção psicossocial) ou no Nível II (acolhimento, atenção biopsicossocial e apoio multiprofissional para cuidados com a saúde). Resultados, recomendações e advertências ficam em cadastro nacional aberto à consulta pública, observada a Lei Geral de Proteção de Dados.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2600531",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077974"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203150"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077974",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203150",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,22 +1,22 @@
 {
  "chave": "PLP-143-2020",
  "rotulo": "PLP 143/2020",
- "dica": "Acrescenta parágrafo ao art. 8º da Lei Complementar nº 173, de 2020, para que as restrições dos incisos I, II, III, IV, V, VI e IX não se apliquem aos trabalhadores da educação pública da União, dos Estados, do Distrito Federal e dos Municípios.",
- "ficha": "Altera a Lei Complementar nº 173, de 2020, que estabelece o Programa Federativo de Enfrentamento ao Coronavírus SARS-CoV-2 (Covid-19), para ressalvar os servidores da educação pública das restrições contidas na lei. O disposto nos incisos I, II, III, IV, V, VI e IX do art. 8º não se aplica aos trabalhadores da educação pública da União, dos Estados, do Distrito Federal e dos Municípios.",
+ "dica": "Permite que lei de cada ente federativo autorize pagamentos retroativos de anuênio, triênio, quinquênio, sexta-parte, licença-prêmio e mecanismos equivalentes, referentes ao período de 28 de maio de 2020 a 31 de dezembro de 2021.",
+ "ficha": "Acrescenta à Lei Complementar nº 173 a possibilidade de lei do ente federativo, na hipótese de calamidade pública prevista na Lei de Responsabilidade Fiscal, autorizar esses pagamentos, desde que respeitada a disponibilidade orçamentária própria e sem transferência de encargo financeiro a outro ente. Trata de entes que decretaram estado de calamidade pública decorrente da pandemia da covid-19.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2253943",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170139",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1898591"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/61462e91-54a2-4e8f-8734-382071fc4399"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1898591",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/61462e91-54a2-4e8f-8734-382071fc4399",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-17",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

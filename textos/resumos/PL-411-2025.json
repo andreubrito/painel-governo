@@ -1,15 +1,17 @@
 {
  "chave": "PL-411-2025",
  "rotulo": "PL 411/2025",
- "dica": "Institui o Programa Nacional de Fomento à Pesquisa em Biotecnologia na Amazônia Legal, para incentivar pesquisas com base na biodiversidade da região e a criação de novos medicamentos e produtos sustentáveis, sob coordenação do governo federal.",
- "ficha": "Institui o Programa Nacional de Fomento à Pesquisa em Biotecnologia na Amazônia Legal, com os objetivos de incentivar pesquisas com base na biodiversidade, fomentar novos medicamentos e produtos sustentáveis, capacitar recursos humanos locais e assegurar a repartição justa dos benefícios do uso da biodiversidade e dos conhecimentos tradicionais associados. É coordenado pelo governo federal e efetivado pelo Centro de Biotecnologia da Amazônia, em parceria com instituições de ensino e pesquisa, empresas de biotecnologia e farmacologia e comunidades locais e tradicionais.",
+ "dica": "Institui o Programa Nacional de Fomento à Pesquisa em Biotecnologia na Amazônia Legal, com participação de povos indígenas e comunidades tradicionais e proteção dos conhecimentos tradicionais associados ao patrimônio genético.",
+ "ficha": "O Programa será implementado por parcerias com instituições de ensino superior e de pesquisa, empresas de biotecnologia e farmacologia, povos indígenas, comunidades tradicionais, agricultores familiares e organismos internacionais. A participação de povos indígenas e comunidades tradicionais é assegurada em todas as etapas, observado o direito à consulta livre, prévia e informada. Pesquisas com acesso a patrimônio genético ou conhecimento tradicional seguem a Lei nº 13.123, de 20 de maio de 2015. A lei entra em vigor após 180 dias da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2483841",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854697"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121965"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854697",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121965",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-05-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

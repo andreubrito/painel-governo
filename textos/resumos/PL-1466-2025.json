@@ -1,22 +1,22 @@
 {
  "chave": "PL-1466-2025",
  "rotulo": "PL 1466/2025",
- "dica": "Cria a Carreira de Desenvolvimento Socioeconômico, a Carreira de Desenvolvimento das Políticas de Justiça e Defesa e a Carreira de Fiscalização da Comissão de Valores Mobiliários, e altera a remuneração de servidores e empregados públicos do Poder Executivo federal.",
- "ficha": "Cria as carreiras de Desenvolvimento Socioeconômico, Desenvolvimento das Políticas de Justiça e Defesa e Fiscalização da Comissão de Valores Mobiliários. Altera a remuneração de servidores e empregados públicos, de cargos em comissão, de funções de confiança e de gratificações do Poder Executivo federal, e reestrutura cargos efetivos, planos de cargos e carreiras. Unifica as regras de incorporação de gratificações de desempenho e muda as do Sistema de Desenvolvimento na Carreira e a designação dos membros dos conselhos deliberativos e fiscais das entidades fechadas de previdência complementar.",
+ "dica": "Cria a Carreira de Desenvolvimento Socioeconômico, a Carreira de Desenvolvimento das Políticas de Justiça e Defesa e a Carreira de Fiscalização da Comissão de Valores Mobiliários e altera a remuneração de servidores e empregados públicos do Poder Executivo federal.",
+ "ficha": "Altera também a remuneração de cargos em comissão, de funções de confiança e de gratificações, reestrutura cargos e carreiras e padroniza as regras de incorporação de gratificações de desempenho. Muda a regra de designação dos membros dos conselhos deliberativos e fiscais das entidades fechadas de previdência complementar. No Banco Central do Brasil, a partir de 1º de janeiro de 2025, o cargo de Analista passa a se chamar Auditor do Banco Central do Brasil.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2494408",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168821",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880102"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/21e7b403-ce27-4596-a0ad-b95e36b9cd31"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880102",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/21e7b403-ce27-4596-a0ad-b95e36b9cd31",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-05-29",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

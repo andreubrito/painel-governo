@@ -1,22 +1,22 @@
 {
  "chave": "PLN-2-2026",
  "rotulo": "PLN 2/2026",
- "dica": "Fixa as regras para elaborar e executar o orçamento da União de 2027, com meta de superávit primário (sobra de receitas sobre despesas, antes dos juros) de R$ 73.216.092.959,00 para o Governo Central.",
- "ficha": "Estabelece as diretrizes do orçamento da União de 2027: metas e prioridades, estrutura dos orçamentos, transferências, dívida pública federal, despesas com pessoal, fiscalização e transparência. Fixa meta de superávit primário de R$ 73.216.092.959,00 para o Governo Central, com tolerância entre R$ 36.608.046.480,00 e R$ 109.824.139.439,00 na execução. Para o Orçamento de Investimento, a meta é de déficit primário de R$ 7.555.171.729,00. As prioridades são o Novo PAC e metas do Plano Plurianual 2024-2027.",
+ "dica": "Fixa as diretrizes para elaborar e executar o orçamento da União de 2027, com meta de superávit primário de R$ 73.216.092.959,00 para o Governo Central e meta de déficit primário de R$ 7.555.171.729,00 para o Orçamento de Investimento.",
+ "ficha": "Estabelece as diretrizes orçamentárias da União para 2027. Na execução, admite intervalo de tolerância da meta de superávit primário, com limite superior de R$ 109.824.139.439,00 e limite inferior de R$ 36.608.046.480,00. Resultado acima do limite superior não implica descumprimento da meta. Será computado na meta de resultado primário o equivalente a 39,4% das despesas da União com precatórios e requisições de pequeno valor previstas originalmente na Lei Orçamentária de 2027.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2617137",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173677",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115187"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/71583a62-fc93-4c8b-81a5-1f5cb9679415"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115187",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/71583a62-fc93-4c8b-81a5-1f5cb9679415",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

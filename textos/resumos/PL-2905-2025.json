@@ -1,15 +1,18 @@
 {
  "chave": "PL-2905-2025",
  "rotulo": "PL 2905/2025",
- "dica": "Institui o Programa Atleta sem Fronteiras, com bolsas de estudo e treinamento no exterior e apoio financeiro a jovens brasileiros que cursam o ensino superior e se destacam no esporte.",
- "ficha": "Institui o Programa Atleta sem Fronteiras. Podem participar jovens matriculados em instituição de ensino superior, pública ou privada, com desempenho esportivo de destaque em competições regionais, nacionais ou internacionais, que cumpram os requisitos do edital. O programa concede bolsas, firma parcerias com instituições no exterior e apoia despesas como passagens e hospedagem. A gestão é do Ministério do Esporte, com os ministérios da Educação e da Ciência, Tecnologia e Inovações.",
+ "dica": "Institui o Programa Atleta sem Fronteiras, que concede bolsas de estudo e treinamento no exterior a jovens e atletas brasileiros matriculados em instituição de ensino superior e com desempenho esportivo de destaque, com apoio financeiro ao intercâmbio.",
+ "ficha": "Institui o Programa Atleta sem Fronteiras, com bolsas de estudo e treinamento no exterior para jovens e atletas brasileiros matriculados em instituição de ensino superior pública ou privada e com desempenho esportivo de destaque. Prevê apoio financeiro para passagens, hospedagem, alimentação, permanência e materiais esportivos, além de cursos de língua estrangeira. A seleção é anual, por edital público, e a execução depende da disponibilidade orçamentária e financeira da União.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2525732",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2936246"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2936246",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115272"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2936246",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-04-29",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

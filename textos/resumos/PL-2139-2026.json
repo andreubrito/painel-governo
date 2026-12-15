@@ -1,15 +1,17 @@
 {
  "chave": "PL-2139-2026",
  "rotulo": "PL 2139/2026",
- "dica": "Obriga organizadores de rodeios, festas do peão e outros eventos competitivos com inscrição a divulgar antes, de forma clara, a premiação em todos os materiais publicitários; prevê advertência e multa.",
- "ficha": "A divulgação deve trazer, no mínimo, o valor total da premiação por categoria, a forma de pagamento, os critérios de distribuição e as condições para receber os prêmios. A falta ou insuficiência de divulgação caracteriza publicidade enganosa por omissão. As sanções são advertência e multa de 10 a 100 salários mínimos, em dobro na reincidência; em caso de descumprimento reiterado, há suspensão temporária da autorização para eventos similares. Alvará, licença ou autorização dependem da comprovação do cumprimento.",
+ "dica": "Obriga a entidade promotora de prova de rodeio que ofereça premiação ligada ao resultado ou à classificação a divulgar, antes da inscrição ou da confirmação da participação, a natureza e o valor da premiação por categoria e os critérios, prazo e condições para recebê-la.",
+ "ficha": "Quando a premiação for variável, devem ser divulgados os critérios objetivos para determinar seu valor. As informações devem constar do regulamento da prova ou dos meios oficiais de inscrição, e a publicidade da premiação deve ser compatível com elas. A entidade promotora fica vinculada ao que divulgou, sem prejuízo das normas de defesa do consumidor, quando cabível, e a regra vale independentemente da condição profissional do participante. Entra em vigor após 90 dias da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2620836",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122156"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183346"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122156",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183346",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

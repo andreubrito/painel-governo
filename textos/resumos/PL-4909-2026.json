@@ -1,21 +1,22 @@
 {
  "chave": "PL-4909-2026",
  "rotulo": "PL 4909/2026",
- "dica": "Permite extinguir o vínculo de filiação e o direito a alimentos quando pai ou mãe pratica abandono afetivo grave, violência, abuso sexual ou tratamento cruel contra o filho.",
- "ficha": "Muda o Código Civil e a Lei de Registros Públicos. O filho maior de idade, ou o Ministério Público quando o filho é menor ou incapaz, pode pedir ao juiz a extinção do vínculo de filiação. A sentença é anotada no registro de nascimento e pode retirar o sobrenome do pai ou da mãe, e cessa o direito a alimentos entre eles. Essas condutas passam a motivar a perda do poder familiar, e a extinção não afasta responsabilidade civil ou criminal.",
+ "dica": "Permite extinguir o vínculo de filiação, a pedido do descendente maior de idade ou do Ministério Público, se menor ou incapaz, quando o ascendente praticou contra ele abandono afetivo grave, violência doméstica ou familiar, abuso ou exploração sexual ou tratamento cruel ou degradante.",
+ "ficha": "A extinção vale só em relação ao ascendente responsável, preserva os direitos do descendente, inclusive os sucessórios, e não afasta responsabilidade civil ou criminal. A sentença é averbada no registro civil de nascimento e pode suprimir o sobrenome do ascendente, se o descendente pedir. O direito a alimentos cessa reciprocamente. Essas condutas também passam a ser hipótese do art. 1.638 do Código Civil e a caracterizar procedimento indigno do ascendente credor de alimentos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2642095",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3168933"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176929",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212874"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3168933",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212874",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

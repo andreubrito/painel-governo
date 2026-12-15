@@ -1,22 +1,22 @@
 {
  "chave": "PL-5063-2023",
  "rotulo": "PL 5063/2023",
- "dica": "Cria o Programa de Apoio à Maternidade sem Estafa Mental e Burnout, com consultas gratuitas de saúde mental no SUS, grupos de apoio e campanhas de prevenção.",
- "ficha": "Institui programa para apoiar e prevenir o esgotamento mental, ou burnout, ligado à maternidade. Prevê consultas gratuitas de saúde mental no SUS para gestantes e mães, grupos de apoio nas Unidades Básicas de Saúde, campanhas e incentivo à divisão das tarefas de cuidado. Estimula jornada flexível e espaços de cuidado infantil. O Ministério das Mulheres fica responsável por implementar e regulamentar o programa.",
+ "dica": "Institui a Política Nacional de Apoio e de Prevenção à Estafa Mental ou Burnout relacionados à Maternidade, com diretrizes como promoção da saúde mental de gestantes e mães no SUS, grupos de apoio na atenção primária e estímulo a jornadas de trabalho flexíveis.",
+ "ficha": "A política deve ser instituída por ações integradas entre os órgãos de saúde, de assistência social e de educação. Entre as diretrizes estão campanhas de conscientização, prioridade de apoio especializado a mães com depressão pós-parto, estafa mental ou burnout, e estímulo à educação infantil em período integral. O SUS promove a capacitação de profissionais de saúde para o atendimento. O Poder Executivo regulamenta e implementa a política, e a lei entra em vigor 60 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2397805",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170385",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2347365"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992842"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2347365",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992842",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-09-05",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

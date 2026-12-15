@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1152-2022",
  "rotulo": "MPV 1152/2022",
- "dica": "Estabelece novo marco legal de preços de transferência para o IRPJ e a CSLL: nas transações com partes relacionadas no exterior, os termos e condições devem ser os que seriam estabelecidos entre partes não relacionadas em transações comparáveis.",
- "ficha": "Vale para a base de cálculo do IRPJ e da CSLL das pessoas jurídicas domiciliadas no Brasil que realizam transações controladas com partes relacionadas no exterior. Transação controlada é qualquer relação comercial ou financeira entre partes relacionadas, como controlador e controladas, matriz e filiais e coligadas. A transação pode ser desconsiderada ou substituída por outra quando partes não relacionadas, agindo de forma comercialmente racional, não a teriam realizado como foi delineada. Altera as Leis nºs 9.430, 12.973 e 12.249 e revoga dispositivos de outras leis.",
+ "dica": "Estabelece regras de preços de transferência para o cálculo do IRPJ e da CSLL de empresas no Brasil que fazem transações com partes relacionadas no exterior: os termos devem ser os que existiriam entre partes não relacionadas em transações comparáveis.",
+ "ficha": "Vale para pessoas jurídicas domiciliadas no Brasil que realizem transações controladas com partes relacionadas no exterior, na base de cálculo do IRPJ e da CSLL. São partes relacionadas, por exemplo, o controlador e suas controladas, as coligadas e as entidades em que o mesmo sócio detém 20% ou mais do capital de cada uma. A transação pode ser desconsiderada ou substituída por outra quando partes não relacionadas, agindo de forma comercialmente racional, não a teriam realizado como foi delineada.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2345468",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155647",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479813"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d007a7ca-06cf-4a66-926e-3a74f409fd3c"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479813",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d007a7ca-06cf-4a66-926e-3a74f409fd3c",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-04-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

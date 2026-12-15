@@ -1,21 +1,21 @@
 {
  "chave": "PL-15-2024",
  "rotulo": "PL 15/2024",
- "dica": "Cria programas de conformidade tributária e aduaneira na Receita Federal e define o devedor contumaz e as condições para usar benefícios fiscais.",
- "ficha": "Institui os programas Confia, Sintonia e Operador Econômico Autorizado, na Secretaria Especial da Receita Federal do Brasil, para incentivar o cumprimento das obrigações tributárias e aduaneiras. O Confia é de adesão voluntária e busca uma relação de cooperação entre a Receita e as empresas participantes. Cria selos de conformidade para quem participa dos programas. Define quem é devedor contumaz, com cadastro próprio, e fixa condições para usar benefícios fiscais.",
+ "dica": "Institui programas de conformidade tributária e aduaneira na Receita Federal (Confia, Sintonia, OEA e QuitaFazenda) e trata de remissão de créditos tributários, débitos de pequeno valor e caracterização do devedor contumaz.",
+ "ficha": "O Confia é de adesão voluntária de pessoas jurídicas com governança tributária estruturada, que cumprem também outros critérios. A Receita Federal oferece aos participantes serviços diferenciados, como canal de comunicação personalizado e renovação colaborativa da certidão negativa de débitos, além de conversa prévia sobre pedidos de compensação, ressarcimento, restituição e reembolso. O participante cumpre um plano de trabalho pactuado com a Receita.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2416861",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384062"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2838527"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384062",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2838527",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-03-18",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

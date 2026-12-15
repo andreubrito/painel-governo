@@ -1,21 +1,21 @@
 {
  "chave": "PL-4250-2024",
  "rotulo": "PL 4250/2024",
- "dica": "Torna crime hediondo o furto de fios de cobre, com pena de reclusão de 3 a 8 anos e multa, aumenta a pena de quem recebe fio de cobre roubado e só permite o comércio de fios por estabelecimentos registrados.",
- "ficha": "Muda o Código Penal para tornar crime hediondo o furto de fios de cobre e aumenta a pena da receptação quando envolve fios de cobre. Só estabelecimentos registrados e licenciados poderão comprar e vender fios de cobre. Comerciantes de metais recicláveis devem exigir identificação e comprovante de origem e guardar registro das transações. Quem comprar ou vender sem documentação sofre multa e pode ter as atividades suspensas.",
+ "dica": "Inclui entre os crimes hediondos o furto e o roubo de componentes usados na geração, transmissão e distribuição de energia elétrica ou de telecomunicação. Também suspende por no máximo 10 dias corridos obrigações regulatórias afetadas por esses crimes.",
+ "ficha": "Inclui entre os crimes hediondos o furto e o roubo de componentes usados na geração, transmissão e distribuição de energia elétrica ou de telecomunicação. Obrigações regulatórias diretamente afetadas por roubo ou furto comprovado de equipamentos dessas redes devem ser suspensas pelo período máximo de 10 dias corridos, nos termos do regulamento, sem abertura de procedimento administrativo por seu descumprimento nesse prazo. As interrupções de serviço causadas por esses crimes saem do cálculo dos indicadores de qualidade. As autoridades competentes devem promover campanhas educativas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2466904",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816039"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3192697"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816039",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3192697",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

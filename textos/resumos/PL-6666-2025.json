@@ -1,21 +1,21 @@
 {
  "chave": "PL-6666-2025",
  "rotulo": "PL 6666/2025",
- "dica": "Cria a Política Nacional de Promoção da Arte Inclusiva, para apoiar artistas com deficiência e projetos culturais acessíveis, com recursos como audiodescrição e Libras.",
- "ficha": "Institui política nacional para incentivar artistas com deficiência e projetos culturais acessíveis. Prevê a inclusão desses artistas em editais e programas culturais e estimula recursos como audiodescrição, Libras, legendagem e sinalização tátil. O Poder Executivo poderá criar linhas de apoio financeiro. Espaços culturais públicos que receberem recursos federais devem adotar, aos poucos, medidas de acessibilidade.",
+ "dica": "Institui a Política Nacional de Promoção da Arte Inclusiva, com ações afirmativas para artistas e agentes culturais com deficiência nos mecanismos federais de fomento à cultura, como editais específicos, linhas exclusivas, cotas e bônus de pontuação, e medidas de acessibilidade.",
+ "ficha": "Prevê que o Poder Executivo implementará as ações afirmativas e que o regulamento fixará os percentuais das cotas. Espaços culturais que receberem recursos públicos federais adotarão, de forma progressiva, medidas para eliminar barreiras. Os órgãos responsáveis pelos mecanismos federais de fomento coletarão e divulgarão dados sobre a participação de pessoas com deficiência, desagregados no mínimo por natureza do impedimento, sexo, raça ou cor, faixa etária e unidade da Federação, vedada a identificação individual dos declarantes.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2599043",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071692"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193681"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071692",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193681",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

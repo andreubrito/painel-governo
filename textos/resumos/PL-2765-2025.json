@@ -1,15 +1,17 @@
 {
  "chave": "PL-2765-2025",
  "rotulo": "PL 2765/2025",
- "dica": "Altera o art. 26-A da Lei nº 9.394, de 20 de dezembro de 1996, para tornar obrigatório o estudo da história e cultura afro-brasileira e indígena no ensino fundamental, no ensino médio e nos cursos de licenciatura do ensino superior, públicos e privados.",
- "ficha": "Muda o caput do art. 26-A da Lei nº 9.394, de 20 de dezembro de 1996. A nova redação torna obrigatório o estudo da história e cultura afro-brasileira e indígena nos estabelecimentos de ensino fundamental, de ensino médio e de ensino superior de cursos de licenciatura, públicos e privados.",
+ "dica": "Obriga os cursos de licenciatura, de segunda licenciatura e de formação pedagógica para graduados não licenciados, públicos e privados, a incluir no currículo o estudo da história e cultura afro-brasileira e indígena.",
+ "ficha": "Acrescenta o § 9º ao art. 62 da Lei nº 9.394, de 20 de dezembro de 1996. Os currículos dos cursos de licenciatura, de segunda licenciatura e de formação pedagógica para graduados não licenciados, de instituições públicas e privadas, incluirão obrigatoriamente o estudo da história e cultura afro-brasileira e indígena e a formação para a educação das relações étnico-raciais, observadas as diretrizes curriculares nacionais e a autonomia das instituições na organização de seus projetos pedagógicos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2521259",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2929207"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196761"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2929207",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196761",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,21 +1,21 @@
 {
  "chave": "PL-4000-2024",
  "rotulo": "PL 4000/2024",
- "dica": "Muda penas de crimes contra o meio ambiente, como dano a unidades de conservação e a terras indígenas, cria aumentos de pena e manda a sentença fixar valor mínimo para reparar os danos, inclusive os climáticos.",
- "ficha": "Muda a Lei dos Crimes Ambientais. A sentença penal condenatória passa a fixar, sempre que possível, o valor mínimo para reparar os danos ao ofendido e ao meio ambiente, incluídos os danos climáticos e os serviços ecossistêmicos. Define novas penas para vários crimes, como dano direto ou indireto a unidades de conservação e a terras indígenas, e prevê aumento de pena quando há perigo à vida coletiva ou uso de fogo. Ficam fora do crime a queima controlada e o uso tradicional do fogo.",
+ "dica": "Muda a Lei nº 9.605, de 12 de fevereiro de 1998: a sentença penal condenatória fixará, sempre que possível, valor mínimo de reparação dos danos, inclusive climáticos. Dano a unidades de conservação ou a terras indígenas fica com reclusão de três a seis anos, e multa.",
+ "ficha": "No art. 41, a pena é de reclusão de três a seis anos, e multa, e aumenta de 1/3 à metade se o crime expõe a perigo a vida coletiva ou a saúde pública, inclusive pela fumaça. Esse artigo não inclui ações de queima controlada e prescrita do fogo nem seu uso tradicional e adaptativo, nos termos da Lei nº 14.944, de 31 de julho de 2024, e com prévia comunicação, quando cabível, aos órgãos de vigilância em saúde ambiental.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2463130",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2486713"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169988"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2486713",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169988",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

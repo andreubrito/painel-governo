@@ -1,22 +1,22 @@
 {
  "chave": "PL-3890-2020",
  "rotulo": "PL 3890/2020",
- "dica": "Institui o Estatuto da Vítima, aplicável a vítimas de crimes, desastres naturais e epidemias, e assegura a elas direitos como comunicação, defesa, proteção, informação, apoio e assistência.",
- "ficha": "Define como vítima a pessoa natural que sofreu danos ou ferimentos em si ou em seus bens causados diretamente por um crime ou calamidade pública. Entre as medidas de proteção, prevê oitiva em local físico ou digital separado do autor e o direito de não repetir depoimento registrado em mídia, salvo pedido expresso e fundamentado. Garante atendimento médico, psicológico e social e acesso a qualquer tempo a documento público e ao prontuário médico.",
+ "dica": "Institui o Estatuto da Vítima, para vítimas de infrações penais, atos infracionais, calamidades públicas, desastres e epidemias, com direitos à informação, ao apoio, à assistência e ao acompanhamento do caso.",
+ "ficha": "Desde o primeiro contato com as autoridades, a vítima tem direito a informações sobre serviços de apoio, boletim de ocorrência, assistência jurídica e indenização, além de acesso a documentos públicos e ao seu prontuário de saúde. O Poder Judiciário deve comunicá-la da prisão, soltura ou fuga do suposto autor, de audiências e da condenação ou absolvição. Vítimas de calamidade pública e de desastre equiparam-se às de especial vulnerabilidade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2258347",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166908",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1915623"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841969"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1915623",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841969",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-18",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

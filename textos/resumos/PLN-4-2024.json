@@ -1,22 +1,22 @@
 {
  "chave": "PLN-4-2024",
  "rotulo": "PLN 4/2024",
- "dica": "Altera a lei de diretrizes do orçamento de 2024: prevê apoio do Executivo a ações de saúde mental para pessoas com transtorno do espectro autista, muda o bloqueio de dotações discricionárias e os relatórios de 30 de abril sobre agendas transversais.",
- "ficha": "Altera a lei que traz as diretrizes para a execução da Lei Orçamentária de 2024. Prevê que o Poder Executivo federal apoie, em 2024, ações de saúde mental para pessoas com transtorno do espectro autista, inclusive a estruturação e o custeio de equipamentos de saúde pública. Obriga os Poderes, o Ministério Público da União e a Defensoria Pública da União a bloquear dotações discricionárias no montante necessário aos limites da Lei Complementar nº 200, de 2023. Exige, até 30 de abril, relatórios sobre as agendas da mulher, da igualdade racial e de crianças e adolescentes.",
+ "dica": "Altera a Lei nº 14.791, de 29 de dezembro de 2023, sobre as diretrizes da Lei Orçamentária de 2024. Entre as mudanças, o Executivo federal apoiará em 2024 ações de saúde mental para pessoas com transtorno do espectro autista.",
+ "ficha": "Altera a Lei nº 14.791, de 29 de dezembro de 2023, sobre as diretrizes da Lei Orçamentária de 2024. Em 2024, o Poder Executivo federal apoiará ações de saúde mental para pessoas com transtorno do espectro autista, nos termos pactuados na Comissão Intergestores Tripartite. Emendas individuais impositivas destinadas a municípios em situação de calamidade ou de emergência em saúde pública reconhecida pelo Poder Executivo federal terão prioridade na execução. Os Poderes, o Ministério Público da União e a Defensoria Pública da União ficam autorizados a bloquear dotações discricionárias para cumprir os limites individualizados da Lei Complementar nº 200, de 2023.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2429301",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/163205",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2415924"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b55ec94c-ef70-4e94-9e9f-f55db2090516"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2415924",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b55ec94c-ef70-4e94-9e9f-f55db2090516",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2024-05-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

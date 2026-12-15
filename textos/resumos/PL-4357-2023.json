@@ -1,22 +1,22 @@
 {
  "chave": "PL-4357-2023",
  "rotulo": "PL 4357/2023",
- "dica": "Acrescenta um parágrafo ao art. 2º da Lei nº 8.629 para dizer que não será possível a desapropriação por interesse social, para fim de reforma agrária, de propriedade produtiva que não cumprir sua função social de terras produtivas.",
- "ficha": "Acrescenta parágrafo único ao art. 2º da Lei nº 8.629, de 25 de fevereiro de 1993, a Lei da Reforma Agrária. O parágrafo, que cita o art. 185, inciso II, da Constituição Federal, diz que não será possível a desapropriação por interesse social, para fim de reforma agrária, de propriedade produtiva que não cumprir sua função social de terras produtivas. A lei entra em vigor na data de sua promulgação.",
+ "dica": "Altera a Lei nº 8.629: nos requisitos ligados ao meio ambiente e às relações de trabalho, a função social da propriedade rural só é descumprida com decisão judicial transitada em julgado por crime ambiental com desapropriação-sanção ou por crime contra as relações de trabalho.",
+ "ficha": "Estabelece que a propriedade rural improdutiva que não cumprir a função social é passível de desapropriação, cabendo à União desapropriar, por interesse social para reforma agrária, o imóvel rural improdutivo que não a cumpra. A preservação do meio ambiente é verificada a partir do cumprimento da Lei nº 12.651, em especial quanto às áreas de reserva legal e de preservação permanente. Para a propriedade produtiva, o descumprimento da função social só ocorre quando houver descumprimento simultâneo de todos os requisitos dos incisos I, II, III e IV do caput do art. 9º.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2386051",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171605",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324747"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041115"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324747",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041115",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

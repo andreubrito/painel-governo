@@ -1,21 +1,22 @@
 {
  "chave": "PL-3456-2026",
  "rotulo": "PL 3456/2026",
- "dica": "Permite que os titulares dos cargos de Advogado da União, de Procurador da Fazenda Nacional, de Procurador Federal e de Procurador do Banco Central exerçam a advocacia fora das atribuições institucionais, sem poder atuar contra a União.",
- "ficha": "É facultado a esses titulares, e aos dos quadros suplementares em extinção que a lei cita, exercer a advocacia privada, exceto quem ocupa cargo em comissão ou função de confiança. O exercício fica sujeito às normas da Corregedoria da Advocacia da União e da Comissão de Ética da Advocacia-Geral da União, aos impedimentos da Lei nº 8.906, de 4 de julho de 1994, e à comunicação prévia. A Advocacia-Geral da União divulga na internet a lista de quem advoga. A advocacia privada não pode ser exercida contra a União, autarquias, fundações públicas, empresas públicas ou sociedades de economia mista.",
+ "dica": "Faculta aos titulares dos cargos de Advogado da União e de Procurador da Fazenda Nacional, Federal e do Banco Central o exercício da advocacia fora das atribuições institucionais, mas não contra a União, autarquias, fundações e empresas públicas ou sociedades de economia mista.",
+ "ficha": "Faculta o exercício da advocacia fora das atribuições institucionais aos titulares dos cargos de Advogado da União, Procurador da Fazenda Nacional, Procurador Federal, Procurador do Banco Central e de quadros suplementares em extinção; não vale para ocupantes de cargo em comissão ou função de confiança. Exige comunicação prévia à Advocacia-Geral da União, que divulga a lista em seu sítio. Veda a advocacia privada contra a União, autarquias, fundações públicas, empresas públicas e sociedades de economia mista.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2087475",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174945",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4eddb5e5-8715-41eb-a30b-90063d7015b4"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154031"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4eddb5e5-8715-41eb-a30b-90063d7015b4",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154031",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-07-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

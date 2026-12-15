@@ -1,22 +1,22 @@
 {
  "chave": "PL-4932-2023",
  "rotulo": "PL 4932/2023",
- "dica": "Cria regras para autorizar empresas de criptoativos, obriga o uso de conta bancária em nome do cliente nas transferências e separa o patrimônio do cliente do da empresa.",
- "ficha": "Altera a lei dos serviços de ativos virtuais para exigir que a autorização só saia para empresa constituída no Brasil e que cumpra requisitos, como origem lícita do capital e capacidade técnica dos administradores. Toda transferência de dinheiro entre cliente e empresa deve passar por conta em nome do cliente em instituição autorizada pelo Banco Central. Os bens do cliente ficam separados do patrimônio da empresa e não respondem por dívidas dela. Proíbe oferecer derivativos sem autorização da CVM.",
+ "dica": "Obriga as prestadoras de serviços de ativos virtuais a movimentar dinheiro com os usuários por conta em instituição autorizada pelo Banco Central do Brasil e determina que recursos e ativos virtuais dos clientes formem patrimônio separado, que não responde por obrigações da prestadora.",
+ "ficha": "Acrescenta artigos à Lei nº 14.478, de 21 de dezembro de 2022. Os recursos e ativos virtuais dos clientes em depósito ou custódia não podem ser dados em garantia, não compõem o ativo da prestadora na falência ou na liquidação e devem ser restituídos aos titulares. Até a regulamentação, a prestadora deve se constituir no País, identificar clientes e comunicar ao Coaf, em 24 horas, transações acima de R$ 10.000,00 e operações com sérios indícios dos crimes da Lei nº 9.613, de 3 de março de 1998.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2395230",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166179",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2343259"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2822509"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2343259",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2822509",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-11-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

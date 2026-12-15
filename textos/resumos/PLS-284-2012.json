@@ -1,14 +1,17 @@
 {
  "chave": "PLS-284-2012",
  "rotulo": "PLS 284/2012",
- "dica": "Institui a residência pedagógica para os professores da educação básica, alterando a lei de diretrizes e bases da educação nacional.",
- "ficha": "Altera a Lei nº 9.394, que estabelece as diretrizes e bases da educação nacional, para instituir a residência pedagógica para os professores da educação básica.",
+ "dica": "Prevê que os professores habilitados para a docência na educação básica terão residência pedagógica, etapa posterior de formação inicial, com no mínimo 1.600 horas, e bolsa de estudo, na forma da lei.",
+ "ficha": "Acrescenta parágrafo único ao art. 65 da Lei de Diretrizes e Bases da Educação Nacional: aos professores habilitados para a docência na educação básica serão oferecidas residência pedagógica, etapa posterior de formação inicial, com duração mínima de 1.600 horas, e bolsa de estudo, na forma da lei.",
  "fontes": [
-  "https://www25.senado.leg.br/web/atividade/materias/-/materia/106800"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/106800",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9dff7372-354d-42ec-867b-51f3e0cdce17"
  ],
- "texto_lido": null,
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9dff7372-354d-42ec-867b-51f3e0cdce17",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2014-05-06",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

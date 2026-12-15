@@ -1,22 +1,22 @@
 {
  "chave": "PL-3640-2025",
  "rotulo": "PL 3640/2025",
- "dica": "Estabelece que o mapeamento, a organização e a divulgação de dados sobre os impactos da crise climática na vida de meninas e mulheres considerem marcadores como raça ou etnia, faixa etária, região ou bioma e classe social.",
- "ficha": "Lista os dados a levantar, como registros de violência, mortalidade materna, participação no mercado de trabalho, moradia e escolaridade, e elementos de avaliação, como mulheres expostas a riscos de catástrofes climáticas e perdas e danos por eventos extremos. Estados e Municípios deverão articular suas políticas públicas em torno dos resultados anuais do levantamento, respeitada a autonomia financeira e orçamentária. Os resultados serão disseminados pelas escolas públicas e privadas.",
+ "dica": "Estabelece regras para mapear, organizar e divulgar dados sobre os impactos da crise climática na vida de meninas e mulheres, considerando raça ou etnia, faixa etária, região ou bioma, classe social e deficiência, entre outros critérios.",
+ "ficha": "Os dados devem abranger, entre outros pontos, violência, mortalidade e saúde, trabalho e rendimento, moradia, educação e o acesso de meninas e mulheres a resgate, abrigo e auxílios emergenciais em desastres climáticos. Também deve ser quantificado o número de meninas e mulheres expostas aos riscos das catástrofes climáticas e as perdas e danos que enfrentam. Altera ainda a Lei nº 12.187, de 29 de dezembro de 2009.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2539000",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173281",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2963629"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102760"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2963629",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102760",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-03-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

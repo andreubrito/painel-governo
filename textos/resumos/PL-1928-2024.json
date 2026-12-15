@@ -1,21 +1,21 @@
 {
  "chave": "PL-1928-2024",
  "rotulo": "PL 1928/2024",
- "dica": "Declara livre a profissão de artista visual, institui o registro profissional e a Carteira Nacional de Artista Visual, lista direitos e deveres e fixa diretrizes para políticas públicas da atividade.",
- "ficha": "Declara livre o exercício da profissão de artista visual e institui o registro profissional, junto ao órgão competente do Ministério da Cultura ou entidade designada. O registro só é concedido a quem comprovar ao menos 2 anos de exercício profissional e participação com projetos autorais em espaços públicos, e independe de formação acadêmica. A lei lista direitos e deveres dos artistas visuais e inclui, entre as diretrizes das políticas públicas para a atividade, a destinação de linha de crédito especial. A fiscalização cabe ao órgão competente, com penalidades que podem incluir advertência, multa e suspensão do registro.",
+ "dica": "Regula a profissão de artista visual: o exercício, livre desde que observada a lei, requer registro na autoridade competente e independe de formação específica em instituição de ensino.",
+ "ficha": "Os requisitos para se habilitar incluem exercício profissional em artes visuais de no mínimo dois anos e participação com obras próprias em projetos expositivos em espaços públicos. O artista registrado pode ser segurado da Previdência Social. Entre as atribuições do artista visual estão promover a diversidade e a inclusão em suas obras, zelar para que não representem risco à integridade do público e garantir o uso de materiais sustentáveis.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2434783",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2425928"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2885198"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2425928",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2885198",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-04-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

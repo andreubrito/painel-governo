@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1305-2025",
  "rotulo": "MPV 1305/2025",
- "dica": "Isenta por cinco anos, a contar da publicação, as taxas de verificação inicial e subsequente de taxímetro, e muda a Lei do Taxista: em municípios com mais de cinquenta mil habitantes, o taxímetro é obrigatório e verificado a cada dois anos.",
- "ficha": "Isenta os contribuintes das taxas de serviços metrológicos da verificação inicial e subsequente de taxímetro (código 222 do Anexo II da Lei nº 12.249, de 11 de junho de 2010). A isenção vale por cinco anos, contados da publicação. O Instituto Nacional de Metrologia, Qualidade e Tecnologia acompanha os efeitos do benefício. Dá nova redação ao art. 8º da Lei nº 12.468, de 26 de agosto de 2011: nos municípios com mais de cinquenta mil habitantes, é obrigatório o uso de taxímetro, verificado a cada dois anos pelo órgão metrológico competente.",
+ "dica": "Isenta os taxistas das taxas de verificação do taxímetro por 5 anos, permite a cessão dos direitos da outorga do serviço de táxi e institui o Dia Nacional do Taxista, em 26 de agosto.",
+ "ficha": "Isenta os taxistas das taxas de verificação inicial e subsequente do taxímetro por 5 anos, contados da publicação da lei, com acompanhamento pelo Inmetro. Admite a cessão dos direitos da outorga do serviço de táxi, desde que o cessionário comprove os requisitos legais, e prevê multa, perda da outorga e impedimento de nova outorga por 3 anos quando a ociosidade for por culpa do detentor. Inclui taxistas e cooperativas de táxi no Cadastro de Prestadores de Serviços Turísticos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2536009",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169576",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959263"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e1eb9077-5887-4e3e-b6b4-68a9c9678d72"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959263",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e1eb9077-5887-4e3e-b6b4-68a9c9678d72",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-10-29",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

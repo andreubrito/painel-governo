@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1308-2025",
  "rotulo": "MPV 1308/2025",
- "dica": "Cria a Licença Ambiental Especial (LAE) para atividades e empreendimentos estratégicos definidos em decreto, com análise prioritária e prazo máximo de doze meses para análise e conclusão do processo.",
- "ficha": "A LAE é ato da autoridade licenciadora que fixa condicionantes a serem cumpridas pelo empreendedor para localização, instalação e operação. Os empreendimentos estratégicos são definidos em decreto, mediante proposta bianual do Conselho de Governo. O processo tem termo de referência, requerimento, análise com audiência pública, parecer técnico conclusivo e concessão ou indeferimento. O EIA e o Rima são requisitos para a licença, e o prazo máximo de doze meses conta da entrega do estudo ambiental.",
+ "dica": "Cria a Licença Ambiental Especial, com prazo máximo de 12 meses de análise, para atividades e empreendimentos estratégicos definidos em decreto, e altera outras leis.",
+ "ficha": "Cria a Licença Ambiental Especial (LAE) para atividades e empreendimentos estratégicos, definidos em decreto por proposta bianual do Conselho de Governo, que têm prioridade de análise. O processo exige estudo prévio de impacto ambiental e audiência pública obrigatória, que não substitui a consulta a povos e comunidades tradicionais, e tem prazo máximo de 12 meses. Obras de reconstrução e repavimentação de rodovias preexistentes com conexões estratégicas são consideradas estratégicas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2541991",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169777",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969817"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e93d3954-8207-4696-bfc7-504779f0950e"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969817",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e93d3954-8207-4696-bfc7-504779f0950e",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

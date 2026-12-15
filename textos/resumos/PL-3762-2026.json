@@ -1,15 +1,17 @@
 {
  "chave": "PL-3762-2026",
  "rotulo": "PL 3762/2026",
- "dica": "Institui a Política Nacional Escola das Adolescências: a União apoia, técnica e financeiramente, Estados, Distrito Federal e Municípios que aderirem, em ações para os anos finais do ensino fundamental.",
- "ficha": "A adesão é voluntária e exige programa específico na rede de ensino e compartilhamento de dados com o órgão federal competente. O apoio da União é supletivo e redistributivo e prioriza resultados de aprendizagem, características dos estudantes e necessidades de infraestrutura das escolas. As ações incluem formação de profissionais da educação, materiais didáticos e melhorias na infraestrutura escolar.",
+ "dica": "Institui a Política Nacional Escola das Adolescências, pela qual a União, com assistência técnica e financeira, apoia Estados, Distrito Federal e Municípios na melhoria dos anos finais do ensino fundamental. A adesão dos entes é voluntária.",
+ "ficha": "As ações incluem formação de profissionais da educação, materiais didáticos, melhorias na infraestrutura escolar e articulação entre os sistemas de avaliação. A adesão depende de política ou programa específico na rede de ensino e do compartilhamento de dados com o órgão federal competente. O apoio da União tem caráter supletivo e redistributivo.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175204",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5d96a7f8-5026-4cd0-b892-660251566e58"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6650b2fe-fb16-4512-baac-a47653e9e2a6"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5d96a7f8-5026-4cd0-b892-660251566e58",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6650b2fe-fb16-4512-baac-a47653e9e2a6",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

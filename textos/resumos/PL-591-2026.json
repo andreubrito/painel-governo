@@ -1,16 +1,18 @@
 {
  "chave": "PL-591-2026",
  "rotulo": "PL 591/2026",
- "dica": "Cria, no Conselho Nacional de Justiça, o Departamento de Monitoramento e Fiscalização das Decisões dos Sistemas Internacionais de Direitos Humanos, para monitorar o cumprimento de decisões e recomendações internacionais dirigidas ao Brasil.",
- "ficha": "O departamento acompanha parâmetros de direitos fundamentais, promove o controle de convencionalidade no Judiciário, coordena a rede de unidades de monitoramento do Judiciário e pode solicitar informações a órgãos e entidades. É supervisionado pelo Presidente do CNJ e coordenado por 1 juiz auxiliar nomeado por ele. A lei cria no quadro do CNJ 1 cargo em comissão CJ-3, 2 CJ-2, 3 funções FC-6 e 3 FC-5.",
+ "dica": "Cria, no Conselho Nacional de Justiça, o Departamento de Monitoramento e Fiscalização das Decisões dos Sistemas Internacionais de Direitos Humanos (DDH), que monitora o cumprimento das decisões e recomendações desses sistemas proferidas em relação ao Brasil.",
+ "ficha": "O DDH também acompanha a implementação de parâmetros de direitos fundamentais, coordena a rede de unidades de monitoramento do Poder Judiciário e pode solicitar informações de órgãos e entidades e emitir orientações e notas técnicas. É supervisionado pelo Presidente do Conselho Nacional de Justiça e coordenado por um juiz auxiliar por ele nomeado. As despesas correm à conta dos créditos da unidade orçamentária do Conselho.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2603272",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172981",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3084630"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7dc1353b-eff5-4505-8da5-9fda16da7dff"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3084630",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7dc1353b-eff5-4505-8da5-9fda16da7dff",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-05-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

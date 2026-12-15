@@ -1,22 +1,22 @@
 {
  "chave": "PL-1315-2026",
  "rotulo": "PL 1315/2026",
- "dica": "Estabelece princípios para a Copa do Mundo Feminina da FIFA 2027 no Brasil, como igualdade de oportunidades entre homens e mulheres no esporte, define termos dos eventos oficiais e prevê prêmio às jogadoras da seleção brasileira do 1988 FIFA Women's Invitation Tournament.",
- "ficha": "A realização da Copa do Mundo Feminina da FIFA 2027 no Brasil, respeitadas as competências dos entes federativos e a autonomia das entidades de administração do desporto, deve observar princípios como a igualdade de oportunidades entre homens e mulheres no esporte e o enfrentamento da violência contra as mulheres e do feminicídio. Define termos como associação anfitriã (a CBF), eventos oficiais e FIFA Fan Festival. Prevê a concessão de prêmio às jogadoras da seleção brasileira do 1988 FIFA Women's Invitation Tournament.",
+ "dica": "Estabelece princípios e definições para a realização da Copa do Mundo Feminina da FIFA 2027 no Brasil e prevê a concessão de prêmio às jogadoras da Seleção Brasileira do 1988 FIFA Women's Invitation Tournament e da Copa do Mundo Feminina FIFA 1991.",
+ "ficha": "Entre os princípios da Copa do Mundo Feminina da FIFA 2027 estão a igualdade de oportunidades entre homens e mulheres no esporte, a prevenção e o enfrentamento da violência contra as mulheres e o estímulo à participação de meninas e mulheres no futebol. Define termos como eventos oficiais, direitos de marketing, direitos de mídia e FIFA Fan Festival, e indica a Confederação Brasileira de Futebol (CBF) como associação anfitriã.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2611078",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174109",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102262"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2df0f2b3-ee53-44c5-ab97-2146ba85b926"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102262",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2df0f2b3-ee53-44c5-ab97-2146ba85b926",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-05-28",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

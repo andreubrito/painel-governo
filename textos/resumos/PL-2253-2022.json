@@ -1,22 +1,22 @@
 {
  "chave": "PL-2253-2022",
  "rotulo": "PL 2253/2022",
- "dica": "Muda a Lei de Execução Penal: dispõe sobre a monitoração eletrônica do preso, exige exame criminológico e boa conduta carcerária para a progressão de regime e extingue o benefício da saída temporária.",
- "ficha": "Altera a Lei nº 7.210, de 11 de julho de 1984. O preso só tem direito à progressão de regime se tiver boa conduta carcerária, comprovada pelo diretor do estabelecimento, e pelos resultados do exame criminológico. Para o regime aberto, o juiz pode estabelecer, entre as condições especiais, a fiscalização por monitoramento eletrônico. O benefício da saída temporária é extinto.",
+ "dica": "Restringe a saída temporária de presos, passa a exigir boa conduta carcerária e exame criminológico para a progressão de regime e trata da monitoração eletrônica do preso.",
+ "ficha": "Muda a Lei de Execução Penal. A progressão de regime só vale para quem tiver boa conduta carcerária e resultados do exame criminológico. Quem cumpre pena por crime hediondo ou com violência ou grave ameaça contra pessoa não tem direito à saída temporária nem a trabalho externo sem vigilância direta. Trata da monitoração eletrônica do preso, que o juiz pode fixar como condição especial do regime aberto.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/493361",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/154451",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/adb483c5-35f0-42dc-b4eb-de9a1f91a436"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398266"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/adb483c5-35f0-42dc-b4eb-de9a1f91a436",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398266",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-03-20",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

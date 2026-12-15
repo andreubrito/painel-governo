@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5718-2025",
+ "rotulo": "PL 5718/2025",
+ "dica": "Institui, no Ministério da Justiça e Segurança Pública, o Sistema Nacional de Elucidação e Transparência de Homicídios (SINETH), que reúne dados padronizados sobre investigação, denúncia e julgamento de homicídios e calcula indicadores de elucidação.",
+ "ficha": "O Ministério publica, anualmente, até 31 de março, relatório nacional com índices nacionais e estaduais. A adesão dos Estados e do Distrito Federal é condição para receber recursos federais do Fundo Nacional de Segurança Pública, com prazo de até vinte e quatro meses para a adesão plena. Prevê apoio técnico e financeiro a Estados com baixos índices de elucidação e um Comitê Gestor Nacional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2582410",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040938"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040938",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-06",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

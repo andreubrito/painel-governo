@@ -1,22 +1,22 @@
 {
  "chave": "PL-4416-2021",
  "rotulo": "PL 4416/2021",
- "dica": "Fixa novo prazo, até 31 de dezembro de 2028, para aprovação de projetos com incentivos fiscais de redução e reinvestimento do imposto sobre a renda nas áreas de atuação da Sudene e da Sudam.",
- "ficha": "Altera os arts. 1º e 3º da Medida Provisória nº 2.199-14, de 24 de agosto de 2001. Pessoas jurídicas com projeto protocolizado e aprovado até 31 de dezembro de 2028, em setores considerados prioritários em ato do Poder Executivo, nas áreas da Sudene e da Sudam, terão direito à redução de 75% do imposto sobre a renda e adicionais calculados com base no lucro da exploração. Fica mantido, até 31 de dezembro de 2028, o percentual de 30% previsto no art. 2º, inciso I, da Lei nº 9.532, de 10 de dezembro de 1997.",
+ "dica": "Fixa em 31 de dezembro de 2028 o prazo para protocolar e aprovar projetos que dão direito à redução de 75% do imposto sobre a renda e adicionais sobre o lucro da exploração, nas áreas de atuação da Sudene e da Sudam, e mantém até essa data o percentual de 30% previsto na Lei nº 9.532.",
+ "ficha": "Têm direito à redução de 75% do imposto sobre a renda e adicionais, calculados com base no lucro da exploração, as pessoas jurídicas com projeto protocolizado e aprovado até 31 de dezembro de 2028 para instalação, ampliação, modernização ou diversificação, em setores considerados prioritários em ato do Poder Executivo, nas áreas da Sudene e da Sudam. Mantém até essa data o percentual de 30% previsto no inciso I do caput do art. 2º da Lei nº 9.532. O Poder Executivo estimará a renúncia de receita e a incluirá no demonstrativo que acompanha o projeto de lei orçamentária anual.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2312373",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/159128",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2124526"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363364"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2124526",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363364",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-11-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

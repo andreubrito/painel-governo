@@ -1,21 +1,21 @@
 {
  "chave": "PL-436-2026",
  "rotulo": "PL 436/2026",
- "dica": "Permite a pesca artesanal em unidades de conservação de uso sustentável, exceto reservas particulares do patrimônio natural, conforme o plano de manejo, a quem tenha registro de pescador artesanal, residência de ao menos 5 anos na região e autorização individual.",
- "ficha": "Acrescenta o art. 21-A à Lei nº 9.985, de 18 de julho de 2000, para permitir a pesca artesanal nas unidades de conservação de uso sustentável, exceto nas Reservas Particulares do Patrimônio Natural, conforme o plano de manejo. Exige registro ativo como pescador artesanal no Ministério da Pesca e Aquicultura, residência ininterrupta por no mínimo 5 anos em município limítrofe ou na área da unidade e autorização individual e intransferível do órgão gestor. O plano de manejo estabelecerá o número máximo de pescadores e o quantitativo anual de captura. As autorizações poderão ser suspensas ou canceladas em caso de descumprimento das normas ambientais ou das condições.",
+ "dica": "Permite a pesca artesanal em unidades de conservação de uso sustentável, exceto Reservas Particulares do Patrimônio Natural, conforme o plano de manejo, para pescadores registrados, residentes na região e autorizados. Prevê gestão compartilhada onde há sobreposição com terra indígena.",
+ "ficha": "Permite a pesca artesanal em unidades de conservação de uso sustentável, exceto Reservas Particulares do Patrimônio Natural, conforme o plano de manejo. Exige registro ativo como pescador artesanal no Ministério da Pesca e Aquicultura, residência em município limítrofe ou na área da unidade e autorização individual e intransferível do órgão gestor. As autorizações podem ser suspensas ou canceladas e não geram direito adquirido. Onde a unidade se sobrepõe a terra indígena, a gestão é compartilhada entre a comunidade indígena e o órgão ambiental gestor.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2602080",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081015"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3116206"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081015",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3116206",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

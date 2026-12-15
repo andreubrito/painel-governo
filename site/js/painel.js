@@ -648,9 +648,9 @@
     if (isNaN(n)) return null;
     try { return (await json(`resumos/${n % RC.fatias}.json`))[k] || null; } catch (e) { return null; }
   }
-  // fonte e data do resumo, como em todo bloco do painel
-  function seloResumo(lidaEm) {
-    return `Fonte: texto oficial${lidaEm ? ', lido em ' + data(lidaEm) : ''}`;
+  // fonte e data do resumo, como em todo bloco do painel: qual texto foi resumido (desde 11/12/2026) e de quando
+  function seloResumo(lidaEm, desc, dataTexto) {
+    return `Fonte: ${desc || 'texto oficial'}${desc && dataTexto ? ' (' + data(dataTexto) + ')' : ''}${lidaEm ? ', lido em ' + data(lidaEm) : ''}`;
   }
   function chaveDoLink(a) { try { return new URL(a.href, location.href).searchParams.get('id'); } catch (e) { return null; } }
   const foraDaDica = a => !!a.closest('.cs, .cs-nav, .folha');
@@ -664,7 +664,7 @@
     resumos().then(async ds => {
       const r = ds[k];
       let corpo;
-      if (r) corpo = `<p class="dica__txt">${esc(r[0])}</p><p class="dica__selo">${esc(seloResumo(r[1]))}</p>`;
+      if (r) corpo = `<p class="dica__txt">${esc(r[0])}</p><p class="dica__selo">${esc(seloResumo(r[1], r[2], r[3]))}</p>`;
       else {
         const p = await proposicaoDaBase(k);
         if (!p || !p.ementa) return;
@@ -813,7 +813,7 @@
         document.body.appendChild(folhaEl);
       }
       folhaEl.innerHTML = `<div class="folha__corpo" tabindex="-1"><p class="folha__rot" id="folhaRot">${esc(rotProp(k))}</p><p class="folha__txt">${esc(r[0])}</p>`
-        + `<p class="dica__selo">${esc(seloResumo(r[1]))}</p><div class="folha__acoes"><a class="bt bt--pri" href="/proposicao?id=${encodeURIComponent(k)}">Abrir a ficha</a>`
+        + `<p class="dica__selo">${esc(seloResumo(r[1], r[2], r[3]))}</p><div class="folha__acoes"><a class="bt bt--pri" href="/proposicao?id=${encodeURIComponent(k)}">Abrir a ficha</a>`
         + '<button class="bt" type="button" data-fechar>Fechar</button></div></div>';
       folhaEl.hidden = false;
       folhaDe = b;

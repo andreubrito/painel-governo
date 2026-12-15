@@ -1,22 +1,22 @@
 {
  "chave": "PLP-223-2023",
  "rotulo": "PLP 223/2023",
- "dica": "Prorroga por 6 meses o vencimento dos tributos devidos por sujeitos passivos com matriz em municípios abrangidos por decreto de calamidade pública estadual ou distrital reconhecido pelo Ministério da Integração e do Desenvolvimento Regional.",
- "ficha": "Acrescenta o art. 21-C à Lei Complementar nº 123, de 14 de dezembro de 2006. A data de vencimento dos tributos devidos pelos sujeitos passivos com matriz nos municípios abrangidos por decreto de calamidade pública estadual ou distrital, reconhecido pelo Ministério da Integração e do Desenvolvimento Regional, será prorrogada por 6 meses subsequentes à data do vencimento original. O recolhimento desses tributos será regulamentado por resolução do Comitê Gestor do Simples Nacional.",
+ "dica": "Prorroga por 6 meses, a contar do vencimento original, os tributos de contribuintes com matriz em Municípios abrangidos por decreto de calamidade pública estadual ou distrital reconhecido pelo Ministério da Integração e do Desenvolvimento Regional.",
+ "ficha": "Acrescenta o art. 21-C à Lei Complementar nº 123, voltado a microempresas e empresas de pequeno porte. O recolhimento dos tributos prorrogados será regulamentado por resolução do CGSN.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2397890",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167367",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2347654"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2857361"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2347654",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2857361",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2025-02-18",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

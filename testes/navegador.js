@@ -27,7 +27,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
-const SELO_RESUMO = /^Fonte: texto oficial, lido em \d\d\/\d\d\/\d{4}$/;
+const SELO_RESUMO = /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;   // "texto oficial" ou qual texto foi lido e a data dele
 const ROTAS_PADRAO = [
   '/', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
   '/congresso/votacoes', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
@@ -510,7 +510,7 @@ const ROTAS_PADRAO = [
           const fi = await pg.evaluate(async k => {
             const r = (await (await fetch(`/recortes/resumos/${parseInt(k.split('-')[1], 10) % P.CFG.resumos.fatias}.json`)).json())[k];
             const e = document.getElementById('emPoucas'), t = e && e.querySelector('.em-poucas');
-            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent === r.ficha, fonte: !!e && /^Fonte: texto oficial, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
+            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent === r.ficha, fonte: !!e && /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
           }, alvo.k);
           confere(fi.visivel && fi.igual && fi.fonte, `${L} resumo: a ficha de ${alvo.k} mostra "Em poucas palavras" com o texto e o link do texto oficial`, fi);
         }

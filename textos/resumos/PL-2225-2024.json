@@ -1,22 +1,22 @@
 {
  "chave": "PL-2225-2024",
  "rotulo": "PL 2225/2024",
- "dica": "Define princípios e diretrizes para políticas públicas que garantam, com absoluta prioridade, o direito de crianças e adolescentes à Natureza, e altera o Estatuto da Criança e do Adolescente, o Estatuto da Cidade e outras leis.",
- "ficha": "Estabelece que crianças e adolescentes têm direito à Natureza, o que inclui o acesso a áreas naturais saudáveis e ecologicamente equilibradas, o brincar livre com e na Natureza e a educação baseada na Natureza. Os princípios fixados valem para o setor público e para entes privados. União, Estados, Distrito Federal e Municípios devem atuar em colaboração, e a União oferecerá assistência técnica. Altera a lei da Política Nacional do Meio Ambiente, o Estatuto da Criança e do Adolescente, o Estatuto da Cidade e a Lei nº 12.187, de 29 de dezembro de 2009.",
+ "dica": "Define princípios e diretrizes de políticas públicas para efetivar, com absoluta prioridade, o direito da criança e do adolescente à natureza, incluindo acesso a áreas naturais, brincar livre em contato com a natureza e educação baseada na natureza.",
+ "ficha": "Garante a crianças e adolescentes o direito de acessar áreas naturais saudáveis e ecologicamente equilibradas, incluídas áreas verdes e azuis urbanas próximas de casa, escola e comunidade, com prioridade de acesso para a primeira infância e para quem tem deficiência ou está em situação de risco. O planejamento urbano deve considerar rotas seguras, espaços de brincar naturalizados e o entorno das escolas públicas municipais. Altera também a Lei nº 6.938, de 31 de agosto de 1981.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2438687",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171229",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433587"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/27aa102a-8653-4df2-bd78-20a44e31cc94"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433587",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/27aa102a-8653-4df2-bd78-20a44e31cc94",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PLN-2-2023",
  "rotulo": "PLN 2/2023",
- "dica": "Altera o Anexo V da lei orçamentária de 2023 para aumentar o limite autorizado de despesa financeira com pessoal e encargos sociais do Poder Executivo, o que permite reajuste aos servidores públicos federais.",
- "ficha": "Altera o Anexo V da lei orçamentária de 2023, no item 5.1 da seção II. Aumenta em R$ 176.388.151,00 no exercício, e em R$ 280.660.203,00 em valor anualizado, o limite autorizado para a despesa financeira com pessoal e encargos sociais do Poder Executivo, o que viabiliza o reajuste aos servidores públicos federais.",
+ "dica": "Altera o Anexo V da Lei nº 14.535, de 17 de janeiro de 2023, que trata da criação e do provimento de cargos e do aumento de remuneração. Traz novos cargos e funções da Secretaria da Mulher na Câmara dos Deputados e limites para o Poder Executivo.",
+ "ficha": "Altera o Anexo V da Lei nº 14.535, de 17 de janeiro de 2023, que estima a receita e fixa a despesa da União para 2023. O anexo trata da criação e do provimento de cargos, funções e gratificações e da concessão de vantagem, alteração de estrutura de carreiras e aumento de remuneração. Traz novos cargos e funções da Secretaria da Mulher na Câmara dos Deputados e limites para o Poder Executivo, como o do aumento linear, limitado a 9%, da remuneração dos militares e bombeiros militares dos ex-Territórios Federais e do Antigo Estado da Guanabara.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2354718",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/156659",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2254543"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2263059"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2254543",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2263059",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2023-04-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

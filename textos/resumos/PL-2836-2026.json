@@ -1,21 +1,22 @@
 {
  "chave": "PL-2836-2026",
  "rotulo": "PL 2836/2026",
- "dica": "Obriga instituições de ensino superior, de educação profissional e tecnológica e do Sistema S a criar ações que levem pessoas idosas a cursos e as mantenham neles.",
- "ficha": "Acrescenta ao Estatuto da Pessoa Idosa um artigo para que essas instituições criem ações de ingresso e permanência de pessoas idosas em cursos de graduação, pós-graduação, extensão, formação técnica e profissional, inclusão digital e educação continuada, presenciais ou a distância. As ações podem incluir bolsas, descontos, acesso facilitado e cursos específicos. Instituições privadas de ensino podem aderir, com incentivos e parcerias com o Poder Público. As despesas dependem de previsão nas leis orçamentárias anuais.",
+ "dica": "Determina que as instituições de educação superior e de educação profissional e tecnológica promovam ações para ampliar as oportunidades de ingresso e permanência de pessoas idosas nos cursos, respeitadas a autonomia institucional e as condições legais de acesso.",
+ "ficha": "Acrescenta o art. 25-A ao Estatuto da Pessoa Idosa. As instituições de educação superior e de educação profissional e tecnológica promoverão, no âmbito de suas políticas institucionais, ações para ampliar o ingresso e a permanência de pessoas idosas, observadas a autonomia institucional e as condições legais de acesso. As ações poderão incluir mecanismos específicos de ingresso, acolhimento e apoio aos estudantes, inclusão digital e orientação para acesso a programas de assistência estudantil.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2629878",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141568"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141568",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197125"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141568",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

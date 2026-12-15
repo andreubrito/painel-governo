@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2426-2025",
+ "rotulo": "PL 2426/2025",
+ "dica": "Obriga a administração pública federal a guardar por no mínimo cinco anos, contados da baixa, as informações do RENAVAM de veículos com registro baixado em definitivo; o prazo pode ser ampliado conforme regulamento.",
+ "ficha": "As informações mantidas incluem, no mínimo, número do chassi, dados do proprietário à época da baixa, número anterior da placa, histórico de registro, licenciamento, sinistros, vistorias e data da baixa, motivo da baixa e órgão responsável. Os dados do proprietário seguem a Lei Geral de Proteção de Dados Pessoais. A SENATRAN regulamenta em noventa dias.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2514461",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2914808"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2914808",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-05-21",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

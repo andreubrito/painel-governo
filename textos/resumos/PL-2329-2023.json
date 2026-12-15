@@ -1,15 +1,17 @@
 {
  "chave": "PL-2329-2023",
  "rotulo": "PL 2329/2023",
- "dica": "Torna gratuita a renovação da Carteira Nacional de Habilitação (CNH) de pessoa com deficiência, custeada com a receita das multas das infrações previstas no art. 181, XX, do Código de Trânsito.",
- "ficha": "Acrescenta o parágrafo 13 ao artigo 159 do Código de Trânsito Brasileiro. A renovação da CNH da pessoa com deficiência passa a ser gratuita. O custo é coberto com a receita arrecadada das multas referentes às infrações previstas no art. 181, XX.",
+ "dica": "Inclui a habilitação de pessoas com deficiência entre os usos permitidos da receita das multas de trânsito, limitada às taxas cobradas pelos órgãos ou entidades executivos de trânsito dos Estados e do Distrito Federal.",
+ "ficha": "Muda o art. 320 do Código de Trânsito Brasileiro: a receita das multas de trânsito, que só pode ser aplicada nas finalidades listadas, passa a poder ser usada também na habilitação de pessoas com deficiência. Essa aplicação se limita às taxas cobradas pelos órgãos ou entidades executivos de trânsito dos Estados e do Distrito Federal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2359786",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267835"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2337572"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267835",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2337572",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2023-12-06",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

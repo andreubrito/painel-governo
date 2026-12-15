@@ -1,21 +1,21 @@
 {
  "chave": "PL-3674-2023",
  "rotulo": "PL 3674/2023",
- "dica": "Permite que guardas municipais façam abordagens e revistas de suspeitos de infrações penais e torna válidas as provas obtidas em abordagem motivada por fundada suspeita.",
- "ficha": "Muda o Estatuto Geral das Guardas Municipais para incluir entre as atribuições da guarda fazer abordagens e revistar suspeitos de prática de infrações penais. Muda também o Código de Processo Penal para declarar válidas as provas obtidas em abordagem feita por guardas municipais motivada por fundada suspeita de infração penal.",
+ "dica": "Permite que a guarda municipal faça abordagens e revistas de pessoas suspeitas de infrações penais sempre que houver fundada suspeita, e obtenha provas por meio de abordagem e busca pessoal justificadas por fundada suspeita, válidas para todos os efeitos.",
+ "ficha": "Acrescenta ao art. 5º do Estatuto Geral das Guardas Municipais um parágrafo sobre o que a guarda municipal poderá fazer no exercício de suas competências: abordar e revistar pessoas suspeitas de infrações penais, sempre que houver fundada suspeita, e obter provas por abordagem e busca pessoal devidamente justificada por fundada suspeita. O parágrafo único atual passa a § 1º. Vale a partir da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2374956",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2303761"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2491301"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2303761",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2491301",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

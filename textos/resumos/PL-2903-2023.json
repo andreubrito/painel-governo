@@ -1,21 +1,22 @@
 {
  "chave": "PL-2903-2023",
  "rotulo": "PL 2903/2023",
- "dica": "Regulamenta o art. 231 da Constituição Federal: define as terras indígenas, fixa regras para o reconhecimento e a demarcação e trata do uso e da gestão dessas terras.",
- "ficha": "Define como terras indígenas as tradicionalmente ocupadas, as reservadas e as adquiridas. São tradicionalmente ocupadas as que, na data da promulgação da Constituição, eram ao mesmo tempo habitadas em caráter permanente, usadas em atividades produtivas, imprescindíveis à preservação de recursos ambientais e necessárias à reprodução física e cultural; a ausência da comunidade em 5 de outubro de 1988 afasta o enquadramento, salvo renitente esbulho comprovado. A demarcação conta obrigatoriamente com Estados e Municípios, com contraditório e ampla defesa aos interessados, e fica vedada a ampliação de terras já demarcadas.",
+ "dica": "Regulamenta o art. 231 da Constituição sobre reconhecimento, demarcação, uso e gestão de terras indígenas, define as terras tradicionalmente ocupadas e veda a ampliação de terras indígenas já demarcadas.",
+ "ficha": "Regulamenta o art. 231 da Constituição sobre terras indígenas. São tradicionalmente ocupadas as áreas que, na data da promulgação da Constituição, eram ao mesmo tempo habitadas em caráter permanente, usadas em atividades produtivas, necessárias à preservação ambiental e à reprodução física e cultural; a ausência da comunidade em 5 de outubro de 1988 afasta esse enquadramento, salvo renitente esbulho comprovado. Assegura contraditório e ampla defesa aos interessados. Veda ampliar terras já demarcadas.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/345311",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157888",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/556323b2-eb89-488d-8340-7ad59dc929c8"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2285554"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/556323b2-eb89-488d-8340-7ad59dc929c8",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2285554",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2023-05-30",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

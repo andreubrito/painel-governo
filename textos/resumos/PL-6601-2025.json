@@ -1,22 +1,22 @@
 {
  "chave": "PL-6601-2025",
  "rotulo": "PL 6601/2025",
- "dica": "Regulamenta a profissão de Trabalhador em Refeições Coletivas, de quem atua em cozinhas de produção e fornecimento de refeições em larga escala, com regras sobre piso salarial, jornada, intervalo e adicionais.",
- "ficha": "Regulamenta a profissão de Trabalhador em Refeições Coletivas, de quem atua em cozinhas de unidades de produção e fornecimento de refeições em larga escala. No âmbito privado, o piso salarial é definido por negociação coletiva; na Administração Pública, a fixação do piso observa o regime jurídico do vínculo e a legislação aplicável. Trata de jornada e de intervalo para refeição e descanso, e prevê adicional de insalubridade, observada a legislação trabalhista, para condições como pisos molhados, câmaras frias e fontes de calor intenso.",
+ "dica": "Define normas para trabalhadores de unidades de fornecimento de refeições coletivas: no âmbito privado, piso salarial por convenção ou acordo coletivo; adicionais de insalubridade e periculosidade, quando caracterizadas as condições; possível aposentadoria especial.",
+ "ficha": "No âmbito privado, o salário-base não pode ser inferior ao piso do instrumento coletivo da categoria; havendo mais de um, prevalece o mais favorável ao trabalhador. Na administração pública e nas empresas públicas e sociedades de economia mista, o piso observa o regime jurídico aplicável e as limitações orçamentárias. A redução da jornada, observado o mínimo de 6 horas diárias, não reduz por si só salário nem benefícios convencionais, salvo previsão expressa em instrumento coletivo. A Consolidação das Leis do Trabalho passa a exigir adequação do número de trabalhadores às condições operacionais e capacitação periódica.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2598651",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174165",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070886"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3128513"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070886",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3128513",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-05-14",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

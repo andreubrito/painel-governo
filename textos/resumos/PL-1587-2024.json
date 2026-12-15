@@ -1,21 +1,21 @@
 {
  "chave": "PL-1587-2024",
  "rotulo": "PL 1587/2024",
- "dica": "Obriga empresas prestadoras de serviços e concessionárias de água, luz, telefone e internet a inserir, nas faturas de consumo, fotos de foragidos da Justiça condenados definitivamente por crimes de violência contra a mulher.",
- "ficha": "Obriga empresas prestadoras de serviços e concessionárias de água, luz, telefone e internet a inserir, nas faturas de consumo, as fotos de foragidos da Justiça condenados definitivamente por crimes de violência contra a mulher, na forma da legislação vigente. A publicação das fotos deve vir acompanhada das informações necessárias para fazer a denúncia aos órgãos competentes, garantido o sigilo do denunciante.",
+ "dica": "Obriga as empresas prestadoras de serviços e concessionárias de água, luz, telefone e internet a inserir nas faturas de consumo fotografias de foragidos da Justiça condenados definitivamente por crimes de violência contra a mulher.",
+ "ficha": "Acrescenta o art. 35-A à Lei Maria da Penha. As fotografias serão fornecidas pelo Conselho Nacional de Justiça e devem vir acompanhadas dos dados necessários para informar os órgãos competentes sobre os foragidos, com sigilo garantido ao informante. A lei entra em vigor na data da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2431159",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2417016"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2441363"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2417016",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2441363",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2024-08-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

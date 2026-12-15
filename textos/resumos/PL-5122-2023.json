@@ -1,22 +1,23 @@
 {
  "chave": "PL-5122-2023",
  "rotulo": "PL 5122/2023",
- "dica": "Autoriza liquidação, anistia, renegociação e rebate de dívidas de crédito rural contratadas até 31 de dezembro de 2020 por agricultores, pecuaristas, piscicultores, pescadores e carcinicultores, com recursos do Pronaf, do FNE e de outros mecanismos de financiamento.",
- "ficha": "Na renegociação, prevê carência de 6 a 24 meses, prazo da operação de 12 a 72 meses e juros de TLP mais até 0,50% ao ano, com custos dos agentes financeiros de até 1% ao ano. Autoriza renegociar até 100% dos valores devidos e rebate de até 50% dos juros e demais encargos, conforme critérios de renda e patrimônio definidos em regulamento. Vale preferencialmente para débitos em áreas atingidas pela seca no semiárido nordestino. Também muda a Lei nº 14.554, de 20 de abril de 2023, e a Lei nº 7.827, de 27 de setembro de 1989.",
+ "dica": "Autoriza usar o Fundo Social, o superávit de outros fundos supervisionados pelo Ministério da Fazenda, fontes do Sistema Nacional de Crédito Rural e outras fontes como recursos de uma linha especial de financiamento para quitar dívidas rurais, e trata do alongamento de dívidas de crédito rural.",
+ "ficha": "A linha atende débitos da atividade rural afetada por eventos climáticos adversos ou por impactos econômicos negativos dos conflitos geopolíticos internacionais. Alcança operações de custeio, comercialização e industrialização renegociadas ou prorrogadas até 30 de abril de 2026 e em adimplência, as inadimplentes desde 1º de janeiro de 2024, parcelas de investimento e Cédulas de Produto Rural. Os débitos são apurados desde a contratação original, sem multa nem encargos por inadimplemento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2398530",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169796",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349007"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959879",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6bf44605-d440-4f2c-90d7-3d8c0aa2fb23"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349007",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959879",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara com as emendas do Senado",
+ "texto_lido_data": "2026-06-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

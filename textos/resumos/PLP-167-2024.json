@@ -1,22 +1,22 @@
 {
  "chave": "PLP-167-2024",
  "rotulo": "PLP 167/2024",
- "dica": "Permite, para 2025 e 2026, que microempresas e empresas de pequeno porte optantes pelo Simples Nacional apurem crédito na devolução total ou parcial de resíduo tributário remanescente na cadeia de produção de bens exportados.",
- "ficha": "Acrescenta um § 7º ao art. 23 da Lei Complementar nº 123, de 14 de dezembro de 2006: para os exercícios de 2025 e 2026, o disposto no caput do artigo não se aplica quando a apuração de crédito for feita a título de devolução total ou parcial de resíduo tributário remanescente na cadeia de produção de bens exportados, na forma prevista nos arts. 21 a 29 da Lei nº 13.043, de 13 de novembro de 2014. A lei complementar entra em vigor na data de sua publicação.",
+ "dica": "Institui o Programa Acredita Exportação: devolução de resíduo tributário da cadeia de produção de bens exportados a microempresas e empresas de pequeno porte do Simples Nacional e alíquota do Reintegra diferenciada por porte de empresa.",
+ "ficha": "O percentual do Reintegra poderá variar entre 0,1% e 3%, com diferenciação por bem e por porte de empresa. Fica suspenso o pagamento de PIS/Pasep e Cofins, inclusive na importação, sobre serviços ligados à exportação, como transporte, seguro de cargas e armazenagem, para empresa habilitada nos regimes de drawback ou Recof; quem não exportar o produto deve recolher as contribuições com juros e multa.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2463712",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167557",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2488442"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/48cd59a2-ed74-4da8-8686-133d52195cc1"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2488442",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/48cd59a2-ed74-4da8-8686-133d52195cc1",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-07-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,15 +1,17 @@
 {
  "chave": "PL-1799-2025",
  "rotulo": "PL 1799/2025",
- "dica": "Institui o Dia Nacional de Valorização e Reconhecimento do Sesc e do Senac, comemorado todo ano em 16 de maio, com atividades, eventos e campanhas educativas em parceria com o Sesc e o Senac.",
- "ficha": "Institui o Dia Nacional de Valorização e Reconhecimento do Serviço Social do Comércio (Sesc) e do Serviço Nacional de Aprendizagem Comercial (Senac), comemorado todo ano em 16 de maio. Nessa data serão realizadas atividades, eventos e campanhas educativas em parceria com o Sesc e o Senac, para ampliar o conhecimento sobre a atuação dessas instituições. A sociedade civil, em parceria com o poder público, poderá organizar atividades alusivas à data.",
+ "dica": "Institui o Dia Nacional de Valorização e Reconhecimento do Sesc e do Senac, a ser comemorado anualmente em 16 de maio.",
+ "ficha": "A data destaca as atividades do Sesc e do Senac em prol do desenvolvimento social, cultural e educacional dos trabalhadores do comércio e seus dependentes e de toda a sociedade civil, com ênfase em serviços e programas nas áreas de cultura, saúde, educação, esporte, lazer e qualificação profissional. A lei entra em vigor na data da publicação.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168193",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0d8fc3c4-ef23-4478-861d-abd13e5b5779"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2179de0f-5363-4c35-a6e8-156bfbedaabf"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0d8fc3c4-ef23-4478-861d-abd13e5b5779",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2179de0f-5363-4c35-a6e8-156bfbedaabf",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

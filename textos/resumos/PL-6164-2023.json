@@ -1,15 +1,18 @@
 {
  "chave": "PL-6164-2023",
  "rotulo": "PL 6164/2023",
- "dica": "Promove a biotecnologia para substituir o uso de animais em pesquisas de medicamentos e vacinas, com incentivos fiscais, linhas de financiamento específicas e criação do Comitê Nacional de Acompanhamento de Métodos Substitutivos.",
- "ficha": "Tem como objetivos estimular métodos alternativos baseados em biotecnologia para testes de medicamentos e vacinas, formar profissionais e criar cooperação entre instituições de pesquisa, empresas e órgãos governamentais. Prevê incentivos fiscais para empresas e instituições que desenvolvam e usem métodos substitutivos, linhas de financiamento específicas, eventos científicos e selos de reconhecimento. Estabelece o Comitê Nacional de Acompanhamento de Métodos Substitutivos (CNAMS), que monitora e avalia a implementação desses métodos. O Poder Executivo regulamenta a lei em 120 dias após a publicação.",
+ "dica": "Promove o desenvolvimento de métodos de biotecnologia para substituir o uso de animais em pesquisas, especialmente em testes de medicamentos e vacinas. Prevê incentivos fiscais, linhas de financiamento e selos de reconhecimento; o monitoramento fica com o Ministério da Saúde.",
+ "ficha": "Estimula pesquisa e capacitação em métodos alternativos ao uso de animais em testes de medicamentos e vacinas. Poderão ser adotados incentivos fiscais para empresas e instituições de pesquisa que usem esses métodos, linhas de financiamento específicas, parcerias, eventos científicos e selos de reconhecimento. O Ministério da Saúde, por meio da secretaria competente em ciência, tecnologia e inovação, monitora e avalia, com participação consultiva da FIOCRUZ. O Poder Executivo regulamenta em 120 dias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2416256",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2381524"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2381524",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3020066"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2381524",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2025-10-15",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

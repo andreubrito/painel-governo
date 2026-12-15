@@ -1,21 +1,21 @@
 {
  "chave": "PL-3874-2023",
  "rotulo": "PL 3874/2023",
- "dica": "Proíbe a aquisição, a posse e o porte de armas de fogo e munições por quem responda em inquérito ou processo por crimes de violência doméstica, agressão física, sexual ou psicológica contra uma mulher.",
- "ficha": "Os órgãos que concedem autorização para adquirir armas e munições devem consultar regularmente os registros de inquérito e processo por agressão a mulheres. O descumprimento sujeita o infrator a multas, apreensão das armas e munições e ações penais; falsificar ou ocultar registros também é punido. O governo deve promover campanhas de conscientização pública e disponibilizar um canal de denúncia anônima.",
+ "dica": "Suspende a aquisição, a posse e o porte de arma de fogo de quem tenha qualquer medida protetiva deferida contra si, até a revogação da medida, o arquivamento do inquérito ou o trânsito em julgado do processo criminal, o que ocorrer por último.",
+ "ficha": "A suspensão é medida obrigatória em todos os casos de concessão de medida protetiva e deve ser comunicada ao órgão responsável pela posse ou porte, ao requerido e, conforme o caso, ao órgão ou empresa em que ele atua, ao Exército Brasileiro ou à Polícia Federal. Para obter arma, passa a ser exigida certidão sobre medida protetiva da Lei nº 11.340, de 7 de agosto de 2006, deferida contra a pessoa.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2377564",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309585"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816754"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309585",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816754",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-02-10",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

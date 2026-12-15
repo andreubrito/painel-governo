@@ -1,21 +1,21 @@
 {
  "chave": "PL-1466-2026",
  "rotulo": "PL 1466/2026",
- "dica": "Torna a Filosofia e a Sociologia componentes curriculares obrigatórios em todas as séries do ensino médio, com no mínimo duas aulas em cada série.",
- "ficha": "Altera o art. 36 da Lei nº 9.394, de 20 de dezembro de 1996, para incluir a Filosofia e a Sociologia como componentes curriculares obrigatórios em todas as séries do ensino médio. Cada uma das séries deverá ter no mínimo duas aulas desses componentes.",
+ "dica": "Torna obrigatórias a Filosofia e a Sociologia em todas as séries do ensino médio, com no mínimo duas horas semanais para cada uma, ministradas por professores com licenciatura plena na área.",
+ "ficha": "Os sistemas de ensino públicos devem ofertar esses componentes regularmente, sem poder substituí-los por outras disciplinas. O Ministério da Educação, com os Conselhos Estaduais de Educação, deve atuar para promover concursos públicos e políticas de formação de docentes em Filosofia e Sociologia. A regra vale para os currículos a partir do ano letivo seguinte à publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2612635",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106433"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180141"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106433",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180141",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,22 @@
 {
  "chave": "PL-5725-2023",
  "rotulo": "PL 5725/2023",
- "dica": "Muda o Código Florestal para definir o que é área com identidade ecológica e permitir que ela sirva para compensar a Reserva Legal de propriedades rurais.",
- "ficha": "Define como área com identidade ecológica a que tem tamanho equivalente e características ecológicas semelhantes, mesmo em bacias hidrográficas diferentes. Presume essa identidade entre áreas de igual tamanho no mesmo bioma. Na compensação da Reserva Legal, o proprietário poderá usar área equivalente com essa identidade, no próprio imóvel ou em imóvel de terceiro. Também trata da regularização de áreas de Reserva Legal convertidas com licença até 31 de dezembro de 2015.",
+ "dica": "Permite, excepcionalmente, que áreas de Reserva Legal convertidas por licença ambiental expedida até 31 de dezembro de 2015, com averbação na matrícula do imóvel, façam a regularização ambiental prevista no art. 66 da Lei nº 12.651, de 25 de maio de 2012.",
+ "ficha": "Muda o art. 17 da Lei nº 12.651, de 25 de maio de 2012. Permite, excepcionalmente, a regularização ambiental prevista no art. 66 para áreas de Reserva Legal convertidas mediante licença de órgão ambiental estadual ou federal competente expedida até 31 de dezembro de 2015, com averbação na matrícula do imóvel. Nesse caso, a área usada na compensação deverá ser 30% maior do que a área convertida entre 22 de julho de 2008 e 31 de dezembro de 2015.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2406887",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365009"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365009",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816737"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365009",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2025-05-07",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

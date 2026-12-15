@@ -1,16 +1,18 @@
 {
  "chave": "PL-2628-2022",
  "rotulo": "PL 2628/2022",
- "dica": "Estabelece regras de proteção para crianças e adolescentes em produtos e serviços de tecnologia da informação direcionados a eles ou que possam ser usados por eles, como aplicações de internet e jogos eletrônicos conectados.",
- "ficha": "Os fornecedores devem tomar medidas razoáveis para prevenir o acesso a conteúdos de exploração e abuso sexual, violência, intimidação virtual, jogos de azar e publicidade enganosa, e configurar por padrão o modelo mais protetivo de privacidade. Provedores com conteúdo pornográfico devem impedir contas de crianças e adolescentes, com mecanismos confiáveis de verificação de idade. Os dados dessa verificação só podem servir a essa finalidade.",
+ "dica": "Estabelece regras de proteção de crianças e adolescentes em produtos e serviços de tecnologia da informação direcionados a eles ou de acesso provável por eles, como aplicações de internet, lojas de aplicações e jogos eletrônicos conectados à internet.",
+ "ficha": "Determina que produtos e serviços de tecnologia da informação direcionados a crianças e adolescentes, ou de acesso provável por eles, garantam proteção prioritária, tenham como parâmetro o melhor interesse desses usuários e adotem medidas para um nível elevado de privacidade, proteção de dados e segurança. A regra vale independentemente de onde o produto seja desenvolvido ou operado. Os fornecedores devem adotar medidas técnicas que permitam à família e aos responsáveis legais prevenir o acesso e o uso inadequado.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2477340",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/154901",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2837130"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/81e79fc7-7171-494d-90be-58fef51ce15d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2837130",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/81e79fc7-7171-494d-90be-58fef51ce15d",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-08-28",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

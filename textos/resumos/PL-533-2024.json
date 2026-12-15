@@ -1,22 +1,22 @@
 {
  "chave": "PL-533-2024",
  "rotulo": "PL 533/2024",
- "dica": "Institui a Política Nacional \"Mais Cultura nas Escolas\", em parceria da União, dos estados, do Distrito Federal e dos municípios com a sociedade civil. A transferência de recursos depende de adesão e de um Plano de Atividade Cultural.",
- "ficha": "Institui a Política Nacional \"Mais Cultura nas Escolas\". A transferência de recursos fica condicionada à adesão e ao cumprimento de um Plano de Atividade Cultural, que deve considerar ao menos um dos eixos temáticos previstos, como residência de artistas nas escolas, educação patrimonial, cultura digital e educação museal. Os projetos são selecionados por chamamento público feito pela escola, com acompanhamento do Conselho Escolar. O regulamento deve ser editado em 120 dias.",
+ "dica": "Institui a Política Nacional Mais Cultura nas Escolas: a União dá apoio operacional a Estados, Distrito Federal e Municípios que aderirem, para planos de atividade cultural em escolas públicas de educação básica.",
+ "ficha": "O apoio compreende orientação, articulação, acompanhamento, instrumentos e recursos para elaborar, selecionar, executar e monitorar os planos. A seleção dos projetos segue procedimento público e critérios definidos em regulamento. Cada plano deve considerar pelo menos um eixo temático, como residência de artistas nas escolas, atividades em ambientes culturais fora da escola, educação patrimonial, cultura digital, cultura afro-brasileira, culturas indígenas e educação museal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2419128",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173839",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391116"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3119593"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391116",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3119593",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-04-30",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

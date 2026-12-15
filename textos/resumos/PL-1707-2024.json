@@ -1,22 +1,22 @@
 {
  "chave": "PL-1707-2024",
  "rotulo": "PL 1707/2024",
- "dica": "Inclui cooperativas solares entre as entidades elegíveis à garantia direta de risco às operações de crédito do Fundo de Garantia de Operações (FGO) e determina que o fundo reserve um mínimo de recursos para essas operações.",
- "ficha": "Acrescenta as cooperativas solares, que atuam em projetos de micro e minigeração distribuída de energia por fontes renováveis, até o limite de 3 MW, entre as entidades elegíveis à garantia de risco do FGO. O fundo reservará um mínimo de recursos para a garantia direta de operações dessas cooperativas. A garantia será dada a projetos que usem bens e serviços com percentual mínimo de conteúdo nacional, conforme regulamento do Poder Executivo, e será articulada com programas federais de política industrial, transição energética e descarbonização.",
+ "dica": "Autoriza cooperativas de geração compartilhada formadas por produtores rurais do Pronaf a usar crédito rural para construir usinas de fontes renováveis, se toda a energia for para atividades agropecuárias dos associados. Institui também o PROSAFs e o Programa Nacional de Florestas Produtivas.",
+ "ficha": "Inclui cooperativas, exceto as de crédito, de micro, pequeno e médio porte entre as entidades elegíveis à garantia do Fundo Garantidor de Operações (FGO). Do montante do art. 4º da Lei nº 14.042, de 19 de agosto de 2020, R$ 400 milhões devem ficar disponíveis, por até 18 meses, para garantias a operações de crédito de cooperativas de geração compartilhada em usinas de microgeração e minigeração de energia fotovoltaica.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2432423",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170231",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2420850"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2988843"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2420850",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2988843",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-09-01",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

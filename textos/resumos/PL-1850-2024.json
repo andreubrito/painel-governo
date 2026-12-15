@@ -1,21 +1,21 @@
 {
  "chave": "PL-1850-2024",
  "rotulo": "PL 1850/2024",
- "dica": "Obriga as emissoras de televisão a exibir, todos os dias, campanha sobre plataformas que dão a pessoas surdas acesso a conteúdo em Libras.",
- "ficha": "Obriga as emissoras de televisão a fazer ao menos duas inserções informativas por dia, de no mínimo 30 segundos cada, com campanha nacional permanente sobre plataformas que permitam a pessoas surdas acessar conteúdo multimídia em Libras. A campanha inclui a acessibilidade de computadores, aparelhos móveis e páginas na internet, e a regra entra no Código Brasileiro de Telecomunicações.",
+ "dica": "Obriga as concessionárias de radiodifusão de sons e imagens a inserir em suas programações recursos de acessibilidade para pessoas com deficiência, inclusive o acionamento opcional da janela com Libras, quando compatível com o padrão tecnológico, conforme regulamento.",
+ "ficha": "Acrescenta a alínea m ao art. 38 da Lei nº 4.117, de 1962, com essa obrigação, nos termos da regulamentação do Poder Executivo. O Poder Público remunera as concessionárias pelos custos adicionais decorrentes do cumprimento dessas obrigações, conforme critérios, valores e condições fixados em regulamento do Poder Executivo. A lei entra em vigor na data da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2434115",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424280"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3205859"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424280",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3205859",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

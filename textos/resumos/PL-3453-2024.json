@@ -1,22 +1,22 @@
 {
  "chave": "PL-3453-2024",
  "rotulo": "PL 3453/2024",
- "dica": "Acrescenta à Lei nº 8.935, de 18 de novembro de 1994, que a ação para aplicar as sanções previstas nela prescreve em 3 anos, contados do fato ou, nas infrações permanentes, do dia em que cessou a permanência.",
- "ficha": "Acrescenta um parágrafo único ao artigo 34 da Lei nº 8.935, de 18 de novembro de 1994, que regulamenta os serviços notariais e de registro. A ação para aplicar as sanções previstas nessa lei prescreve em 3 anos, contados da ocorrência do fato ou, no caso de infrações permanentes, do dia em que cessou a permanência. A lei entra em vigor na data de sua publicação.",
+ "dica": "Fixa em cinco anos, contados do fato ou do dia em que cessar a infração permanente, o prazo para aplicar sanções administrativas a notários e registradores.",
+ "ficha": "Acrescenta parágrafo único ao art. 34 da Lei nº 8.935, de 18 de novembro de 1994. A ação para aplicar as sanções previstas nessa lei a notários e registradores prescreve em cinco anos, contados da ocorrência do fato ou, nas infrações permanentes, do dia em que a permanência cessar.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2456613",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173835",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472842"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f0ed02f2-43ab-474f-bbd7-529d0f2aeff8"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472842",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f0ed02f2-43ab-474f-bbd7-529d0f2aeff8",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

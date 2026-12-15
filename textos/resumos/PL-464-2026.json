@@ -1,21 +1,21 @@
 {
  "chave": "PL-464-2026",
  "rotulo": "PL 464/2026",
- "dica": "Inclui a interdição abusiva entre as hipóteses de exclusão da sucessão, no Código Civil, e aumenta a pena do crime do art. 102 do Estatuto da Pessoa Idosa para reclusão de 2 a 5 anos e multa.",
- "ficha": "Acrescenta ao art. 1.814 do Código Civil o inciso IV, que alcança quem houver promovido ou tentado promover interdição abusiva contra a pessoa de cuja sucessão se tratar. Interdição abusiva é a proposta ou conduzida de modo temerário, fraudulento ou com desvio de finalidade, reconhecida por decisão judicial transitada em julgado. Também fixa a pena do art. 102 do Estatuto da Pessoa Idosa em reclusão, de 2 a 5 anos, e multa.",
+ "dica": "Exclui da sucessão quem promover ou tentar promover, de má-fé, de modo temerário, fraudulento ou com desvio de finalidade, curatela contra o autor da herança, e aumenta a pena do crime de apropriação ou desvio de bens da pessoa idosa praticado por curatela abusiva.",
+ "ficha": "Acrescenta ao Código Civil a exclusão da sucessão de quem promover ou tentar promover, de má-fé, de modo temerário, fraudulento ou com desvio de finalidade, curatela contra o autor da herança. A abusividade deve ser reconhecida por decisão judicial transitada em julgado, nos autos da curatela ou em ação própria. No Estatuto da Pessoa Idosa, a pena do art. 102 é aumentada de 1/3 até a metade se o crime é praticado mediante instauração, tentativa ou condução de processo de curatela abusiva, fraudulenta ou fundada em motivos sabidamente falsos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2602370",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081501"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199042"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081501",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199042",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2026-11-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

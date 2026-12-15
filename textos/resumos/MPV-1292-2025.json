@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1292-2025",
  "rotulo": "MPV 1292/2025",
- "dica": "Altera a lei do crédito consignado para que a operacionalização do crédito de empregados da CLT, trabalhadores rurais e domésticos e diretores não empregados com direito ao FGTS ocorra em plataformas digitais mantidas por agentes operadores públicos, sem prejuízo dos canais próprios.",
- "ficha": "Empregadores devem fazer os procedimentos para descontar as prestações, inclusive nas verbas rescisórias, e fornecer informações da folha de pagamento. O empregado autoriza o desconto e consente em compartilhar dados pessoais com agentes operadores públicos e instituições habilitadas. Autorizações de desconto feitas fora das plataformas devem ser averbadas nelas, sob pena de nulidade. Fica autorizada a portabilidade das operações averbadas, com taxa de juros inferior à da operação originária.",
+ "dica": "Muda a Lei do Crédito Consignado: a operacionalização do consignado de empregados e de outros trabalhadores regidos por lei específica passa a ocorrer em sistemas ou plataformas digitais mantidos por agentes operadores públicos, sem excluir os canais próprios das instituições.",
+ "ficha": "Empregadores devem efetuar os descontos das prestações, inclusive nas verbas rescisórias, e fornecer informações da folha de pagamento. Em caso de rescisão ou suspensão do contrato de trabalho, a consignação é redirecionada automaticamente a outros vínculos ativos, sem novo consentimento do devedor. É vedado o compartilhamento de informações pessoais dos empregados entre instituições consignatárias. Entes públicos deverão manter solução própria de gestão de crédito consignado para seus empregados regidos pela Consolidação das Leis do Trabalho.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2486800",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167531",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868075"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ab01cef7-1582-4388-b215-9842145ff3df"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868075",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ab01cef7-1582-4388-b215-9842145ff3df",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-07-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

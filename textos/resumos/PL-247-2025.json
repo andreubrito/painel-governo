@@ -1,15 +1,18 @@
 {
  "chave": "PL-247-2025",
  "rotulo": "PL 247/2025",
- "dica": "Institui o Dia Nacional de Combate à Meningite, em 5 de outubro; se a data cair em fim de semana ou feriado, passa para o primeiro dia útil seguinte.",
- "ficha": "Institui o Dia Nacional de Combate à Meningite, celebrado anualmente em 5 de outubro, ou no primeiro dia útil seguinte se a data cair em fim de semana ou feriado. A data tem o objetivo de conscientizar a população sobre prevenção, diagnóstico precoce e tratamento da meningite, com campanhas educativas, palestras e eventos. Recomenda que instituições públicas e privadas, incluindo escolas e organizações de saúde, observem a data.",
+ "dica": "Institui o Dia Nacional de Combate à Meningite, celebrado todo ano em 5 de outubro. Se a data coincidir com fim de semana ou feriado, a celebração passa para o primeiro dia útil seguinte.",
+ "ficha": "A data terá como objetivo a conscientização da população sobre prevenção, diagnóstico precoce e tratamento da meningite, com campanhas educativas, palestras e eventos informativos. A lei recomenda que instituições públicas e privadas, incluindo escolas e organizações de saúde, observem a data e estimulem a divulgação de informações e a ampliação da cobertura vacinal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2482857",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850962"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850962",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209015"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850962",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,21 +1,21 @@
 {
  "chave": "PL-2500-2025",
  "rotulo": "PL 2500/2025",
- "dica": "Endurece a progressão de regime e o livramento condicional de reincidentes em crimes contra o patrimônio cometidos com violência ou grave ameaça à pessoa. Exige reparar o dano e cumprir parte maior da pena.",
- "ficha": "A progressão de regime fica condicionada à reparação do dano ou à devolução do produto do crime, com os acréscimos legais, e ao cumprimento de metade da pena em regime fechado. O livramento condicional só vale após cumprir 2/3 da pena. Na Lei de Execução Penal, fixa o mínimo de 50% da pena. Afeta condenados reincidentes nesses crimes.",
+ "dica": "Endurece a progressão de regime e o livramento condicional do reincidente em crime contra o patrimônio cometido com violência ou grave ameaça à pessoa: exige reparar o dano ou devolver o produto do crime, cumprir ao menos metade da pena e, no livramento, 2/3.",
+ "ficha": "Para o condenado reincidente em crime contra o patrimônio cometido com violência ou grave ameaça à pessoa, a progressão de regime fica condicionada à reparação do dano ou à devolução do produto do crime, com os encargos legais, e ao cumprimento de no mínimo metade da pena em regime fechado. O livramento condicional só ocorre após cumprir 2/3 da pena. Muda o Código Penal e a Lei de Execução Penal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2515664",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916635"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3114019"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916635",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3114019",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

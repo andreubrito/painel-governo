@@ -1,22 +1,22 @@
 {
  "chave": "PLP-74-2026",
  "rotulo": "PLP 74/2026",
- "dica": "Ressalva, em 2026, regras fiscais da Lei nº 15.321 e da Lei Complementar nº 101 para proposições com renúncia de receita já considerada na Lei Orçamentária de 2026 ou compensada, e para as que criem certas despesas obrigatórias, entre elas as de licença-paternidade.",
- "ficha": "Ressalva do art. 29, inciso I, da Lei nº 15.321 as proposições com renúncias de receita consideradas na estimativa da Lei Orçamentária Anual de 2026 ou com medida de compensação. Ressalva do art. 14-A da Lei Complementar nº 101 as que concedam benefício tributário em 2026, atendam a esses critérios e se enquadrem nos regimes de áreas de livre comércio e bens de capital da Lei Complementar nº 214. Ressalva do art. 29, inciso II, da Lei nº 15.321 as que criem despesas obrigatórias de ressarcimento de tributos por desoneração contratualmente assumida pela República Federativa do Brasil ou disponham sobre licença-paternidade e salário-paternidade, atendido o art. 195, § 5º, da Constituição.",
+ "dica": "Inclui datacenter, apoio federal a pessoas com câncer e com deficiência e desoneração de IRPJ e CSLL das resseguradoras locais entre as exceções às regras de benefício tributário em 2026. Dispensa Municípios com até 65.000 habitantes de exigências em transferências voluntárias.",
+ "ficha": "Inclui o regime especial de tributação para serviços de datacenter, os programas federais de apoio a pessoas com câncer e com deficiência e a desoneração de IRPJ e CSLL das resseguradoras locais entre as exceções às regras para conceder benefício tributário em 2026, se compatíveis com a meta de resultado primário e previstos na lei orçamentária anual. Na Lei de Responsabilidade Fiscal, desobriga Municípios com até 65.000 habitantes de comprovar, para transferências voluntárias, o pagamento de tributos, empréstimos e financiamentos devidos ao ente transferidor e a prestação de contas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2611313",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175732",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102864"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/beab207c-f6a4-45db-ab96-6405d3b5537a"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102864",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/beab207c-f6a4-45db-ab96-6405d3b5537a",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

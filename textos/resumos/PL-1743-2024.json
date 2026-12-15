@@ -1,22 +1,22 @@
 {
  "chave": "PL-1743-2024",
  "rotulo": "PL 1743/2024",
- "dica": "Muda a diretoria do Conselho Federal da OAB: a Secretaria-Geral Adjunta passa a ser Corregedoria-Geral e são acrescentados os cargos de Diretor Administrativo e Diretor Executivo.",
- "ficha": "Altera o art. 55 da Lei nº 8.906, de 4 de julho de 1994 (Estatuto da Advocacia e da OAB). A Diretoria do Conselho Federal passa a ter Presidente, Vice-Presidente, Secretário-Geral, Corregedor-Geral, Diretor Tesoureiro, Diretor Administrativo e Diretor Executivo. Acrescenta parágrafo único ao art. 57, que faculta aos Conselhos Seccionais criar diretorias regimentais temporárias, de caráter temático.",
+ "dica": "Muda a composição da diretoria do Conselho Federal da OAB, que passa a ter Presidente, Vice-Presidente, Secretário-Geral, Corregedor-Geral, Diretor Tesoureiro, Diretor Administrativo e Diretor Executivo, e faculta aos Conselhos Seccionais criar diretorias regimentais temporárias.",
+ "ficha": "Altera o Estatuto da Advocacia. A diretoria do Conselho Federal é composta de 1 Presidente, 1 Vice-Presidente, 1 Secretário-Geral, 1 Corregedor-Geral, 1 Diretor Tesoureiro, 1 Diretor Administrativo e 1 Diretor Executivo. Os Conselhos Seccionais poderão criar, na forma do Regulamento Geral, diretorias regimentais temporárias de caráter temático.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2432865",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172692",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2421784"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4a3498e4-1ca6-496f-8905-773ca2cce43b"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2421784",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4a3498e4-1ca6-496f-8905-773ca2cce43b",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

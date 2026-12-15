@@ -1,21 +1,21 @@
 {
  "chave": "PL-4724-2024",
  "rotulo": "PL 4724/2024",
- "dica": "Acrescenta um parágrafo ao art. 299 do Código Eleitoral: se os crimes previstos no artigo forem cometidos no âmbito de associação ou organização criminosa, aplica-se a pena em dobro.",
- "ficha": "Acrescenta o § 1º ao art. 299 do Código Eleitoral. Pelo novo parágrafo, se os crimes previstos nesse artigo forem cometidos no âmbito de associação ou organização criminosa, aplica-se a pena em dobro.",
+ "dica": "Aumenta a pena do crime de corrupção eleitoral, que passa a ser reclusão de até 5 anos e pagamento de 5 a 15 dias-multa, e aplica a pena em dobro quando o crime for praticado por meio de associação ou organização criminosa.",
+ "ficha": "Muda o art. 299 do Código Eleitoral: a pena do crime passa a ser reclusão de até 5 anos e pagamento de 5 a 15 dias-multa. Se o crime for praticado por meio de associação ou organização criminosa, a pena é aplicada em dobro. A lei vale a partir da data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2476576",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2835327"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199076"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2835327",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199076",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2026-11-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

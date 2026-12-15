@@ -1,22 +1,22 @@
 {
  "chave": "PL-769-2024",
  "rotulo": "PL 769/2024",
- "dica": "Cria 160 funções comissionadas de nível FC-6 no quadro de pessoal do Supremo Tribunal Federal. As despesas correm por conta das dotações orçamentárias do próprio Tribunal no Orçamento Geral da União.",
- "ficha": "Cria 160 funções comissionadas de nível FC-6 no quadro de pessoal do Supremo Tribunal Federal, pagas com as dotações do próprio Tribunal no Orçamento Geral da União. A criação será implementada no exercício financeiro de 2024 e seguintes, conforme o anexo da lei orçamentária anual e condicionada à expressa autorização na lei de diretrizes orçamentárias. A aplicação observa o art. 169 da Constituição Federal e a Lei Complementar nº 101, de 4 de maio de 2000.",
+ "dica": "Cria no quadro de pessoal do Supremo Tribunal Federal 160 funções comissionadas de nível FC-6 e 40 cargos de Técnico Judiciário - Área Administrativa - Agente da Polícia Judicial, da carreira dos servidores do Poder Judiciário da União.",
+ "ficha": "As despesas correm à conta das dotações do Supremo Tribunal Federal no orçamento geral da União. A criação das funções será implementada no exercício financeiro de 2025 e seguintes, conforme anexo próprio da lei orçamentária anual e condicionada à sua expressa autorização, nos termos da lei de diretrizes orçamentárias. A implementação observa o art. 169 da Constituição Federal e a Lei de Responsabilidade Fiscal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2421211",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169541",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2395488"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4ab67eef-5930-49c8-9ee4-8237c9b764da"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2395488",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4ab67eef-5930-49c8-9ee4-8237c9b764da",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-10-21",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

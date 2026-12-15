@@ -1,0 +1,22 @@
+{
+ "chave": "PL-2811-2021",
+ "rotulo": "PL 2811/2021",
+ "dica": "Altera o Estatuto da Criança e do Adolescente: prevê exames, como ultrassonografia, para diagnóstico pré-natal de malformações craniofaciais, e manda os médicos que atendem recém-nascidos avaliar lábios e palato no primeiro exame clínico, para rastrear fissuras labiopalatinas.",
+ "ficha": "Altera a Lei nº 8.069, de 13 de julho de 1990. Os médicos que atendem recém-nascidos deverão avaliar lábios e palato no primeiro exame clínico. O paciente com fissura labiopalatina terá, nos serviços do Sistema Único de Saúde, agendamento da primeira consulta antes da alta hospitalar, encaminhamento a centro de referência, tratamento clínico e cirúrgico e prioridade no atendimento cirúrgico; as anomalias e fissuras diagnosticadas serão anotadas na Declaração de Nascido Vivo. Vale 180 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2294026",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168507",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2875443"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2875443",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-05-08",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

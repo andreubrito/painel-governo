@@ -1,21 +1,21 @@
 {
  "chave": "PL-7074-2025",
  "rotulo": "PL 7074/2025",
- "dica": "Institui programa nacional de formação em empreendedorismo para jovens com deficiência de 16 a 29 anos. Instituições federais de ensino, Sistema S e órgãos públicos federais deverão ofertar cursos e currículos adaptados.",
- "ficha": "Institui o Programa Nacional de Formação Profissional Especializada e Acessível em Empreendedorismo para Jovens com Deficiência, para jovens de 16 a 29 anos, prioritariamente em situação de vulnerabilidade econômica. Instituições federais de ensino, Sistema S, órgãos públicos federais e instituições parceiras deverão ofertar cursos adaptados, com materiais em formatos acessíveis, como Libras e audiodescrição. As instituições executoras deverão assegurar, sempre que necessário, intérpretes de Libras e outros profissionais de apoio. O Poder Executivo regulamentará a lei em 180 dias.",
+ "dica": "Muda leis para estimular o empreendedorismo de jovens com deficiência: assegura condições de acessibilidade no Projovem, nos Institutos Federais e na política de estímulo ao empreendedorismo do jovem do campo, e estimula a participação de pessoas com deficiência nas ações do Pronatec.",
+ "ficha": "Inclui competências empreendedoras na qualificação profissional do Projovem. Assegura a jovens com deficiência a inclusão no ensino regular, com atendimento educacional especializado, e prevê a criação de linha de crédito especial destinada aos jovens empreendedores, inclusive os que atuam no ambiente digital. Na política do jovem do campo, inclui a acessibilidade e a inclusão plena do jovem empreendedor do campo com deficiência.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2599683",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072610"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141612"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072610",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141612",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

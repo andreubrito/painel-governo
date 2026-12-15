@@ -1,22 +1,22 @@
 {
  "chave": "PL-2056-2025",
  "rotulo": "PL 2056/2025",
- "dica": "Define que imóveis de origem ilícita, localizados em áreas de favelas e periferias e incorporados ao patrimônio público, tenham como destinação prioritária o reaproveitamento social, e institui o Programa Justiça Restaurativa Territorial.",
- "ficha": "A destinação deve observar, preferencialmente, espaços de uso coletivo, serviços públicos essenciais indicados pela população local ou o fortalecimento da presença institucional do Estado. Será precedida de avaliação técnica, estudo de impacto territorial e social e consulta comunitária. Proíbe instalar unidades permanentes de forças de segurança pública antes de atendidas as demais necessidades da comunidade local, salvo hipóteses excepcionais fundamentadas e precedidas de consulta comunitária.",
+ "dica": "Define a destinação de imóveis de origem ilícita, localizados em áreas de favelas e periferias, recuperados pelo Poder Público, para fins sociais, culturais, esportivos e de fortalecimento institucional do Estado, e institui o Programa Justiça Restaurativa Territorial.",
+ "ficha": "Os imóveis de origem ilícita incorporados ao patrimônio público terão como destinação prioritária o reaproveitamento social, como espaços de uso coletivo e serviços públicos indicados pela população local. A destinação é precedida de avaliação técnica, estudo de impacto territorial e social e consulta comunitária com moradores. É vedado usar os imóveis para promoção ideológica, político-partidária, eleitoral ou pessoal. Há controle estatal, inclusive com gestão compartilhada com organizações da sociedade civil.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2503426",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171473",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897199"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036778"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897199",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036778",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-04",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

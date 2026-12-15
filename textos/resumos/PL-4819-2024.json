@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4819-2024",
+ "rotulo": "PL 4819/2024",
+ "dica": "Cria incentivos à mobilidade urbana sustentável: subsídios para ciclovias e ciclofaixas, crédito com juros reduzidos para frotas de transporte público elétrico, financiamento de plataformas de caronas compartilhadas e incentivos fiscais.",
+ "ficha": "Os incentivos fiscais são isenção de impostos sobre importação e produção de bicicletas, patinetes elétricos e componentes de sistemas de transporte elétrico, e redução de alíquotas para empresas que implementarem iniciativas de mobilidade sustentável. Os recursos virão do Orçamento Geral da União, de fundos e de parcerias público-privadas e contribuições internacionais. O Poder Executivo regulamenta o acesso aos subsídios e financiamentos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2478421",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2838874"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2838874",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2024-12-11",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

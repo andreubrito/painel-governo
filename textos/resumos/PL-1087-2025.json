@@ -1,22 +1,22 @@
 {
  "chave": "PL-1087-2025",
  "rotulo": "PL 1087/2025",
- "dica": "A partir de 2026, zera o imposto sobre a renda devido por quem tem rendimentos tributáveis mensais de até R$ 5.000,00, com redução decrescente até R$ 7.000,00, e cria o imposto sobre a renda das pessoas físicas mínimo (IRPFM) para altas rendas.",
- "ficha": "Lucros e dividendos pagos por uma mesma pessoa jurídica a uma mesma pessoa física residente no Brasil acima de R$ 50.000,00 em um mês sofrem retenção de 10% do IRPFM sobre o total. No ajuste anual, a redução do imposto zera o devido até R$ 60.000,00 de rendimentos e decresce até R$ 84.000,00. Quem recebe mais de R$ 600.000,00 no ano fica sujeito ao IRPFM, com alíquota de 10% a partir de R$ 1.200.000,00 e crescente de zero a 10% entre esses valores.",
+ "dica": "Reduz o imposto de renda mensal de quem recebe até R$ 7.350,00, zerando-o até R$ 5.000,00, a partir de janeiro de 2026. Cria retenção de 10% sobre lucros e dividendos acima de R$ 50.000,00 por mês e tributação mínima para quem recebe mais de R$ 600.000,00 por ano.",
+ "ficha": "No ajuste anual, a partir do exercício de 2027, a redução zera o imposto até R$ 60.000,00 e diminui até R$ 88.200,00. A retenção de 10% incide sobre o total pago por uma pessoa jurídica a uma pessoa física no mês, sem deduções, e não alcança lucros de resultados apurados até 2025 com distribuição aprovada até 31 de dezembro de 2025. A tributação mínima considera todos os rendimentos do ano, com deduções listadas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2487436",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170775",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868788"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/71b0152f-89e1-4d59-a5dd-66bdc3075b2b"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868788",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/71b0152f-89e1-4d59-a5dd-66bdc3075b2b",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-11-05",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

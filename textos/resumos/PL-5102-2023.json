@@ -1,16 +1,18 @@
 {
  "chave": "PL-5102-2023",
  "rotulo": "PL 5102/2023",
- "dica": "Transforma os Centros Federais de Educação Tecnológica de Minas Gerais e Celso Suckow da Fonseca em Universidade Tecnológica Federal de Minas Gerais, com sede em Belo Horizonte, e Universidade Tecnológica Federal do Rio de Janeiro, com sede no município do Rio de Janeiro.",
- "ficha": "As novas universidades são autarquias vinculadas ao Ministério da Educação, com autonomia administrativa, patrimonial, financeira, didática e disciplinar. Bens, recursos, cargos e funções dos centros são transferidos a elas. Os reitores serão nomeados pelo Presidente da República, para mandato de 4 anos, permitida uma recondução, após consulta à comunidade escolar com peso de 1/3 para docentes, 1/3 para técnico-administrativos e 1/3 para discentes.",
+ "dica": "Transforma o Centro Federal de Educação Tecnológica de Minas Gerais e o Celso Suckow da Fonseca, no Rio de Janeiro, na Universidade Tecnológica Federal de Minas Gerais e na do Rio de Janeiro, autarquias vinculadas ao Ministério da Educação.",
+ "ficha": "As unidades e os cursos dos centros passam às universidades, e os alunos matriculados integram o corpo discente sem outra exigência formal. Os cargos e funções, ocupados e vagos, são redistribuídos. Os reitores são nomeados pelo Presidente da República, com mandato de 4 anos e 1 recondução permitida, após consulta à comunidade com peso de 1/3 para docentes, 1/3 para técnico-administrativos e 1/3 para discentes. O Ministério da Educação elabora, em 90 dias da publicação, as normas necessárias à implantação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2398176",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172476",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2348465"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4adfc669-15e8-4df3-a933-f39a01833b98"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2348465",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4adfc669-15e8-4df3-a933-f39a01833b98",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-07-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

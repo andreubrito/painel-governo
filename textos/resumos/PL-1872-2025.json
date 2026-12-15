@@ -1,22 +1,22 @@
 {
  "chave": "PL-1872-2025",
  "rotulo": "PL 1872/2025",
- "dica": "Cria o Fundo de Fortalecimento da Cidadania e Aperfeiçoamento do Ministério Público da União (FMPU), com conselhos e diretoria executiva, e define de onde vêm e em que podem ser usados seus recursos.",
- "ficha": "Cria o FMPU, com Conselho Curador, Conselho Gestor, Conselho Fiscal e Diretoria Executiva. Entre as receitas possíveis estão 15% das custas recolhidas na Justiça da União. Os recursos não estão sujeitos a contingenciamento e não podem pagar despesas com pessoal, salvo em programas e projetos e em ações de capacitação. O Procurador-Geral da República regulamenta a lei, que entra em vigor 30 dias após a publicação.",
+ "dica": "Cria o Fundo de Fortalecimento da Cidadania e Aperfeiçoamento do Ministério Público da União (FMPU), com Conselho Curador, Conselho Gestor, Conselho Fiscal e Diretoria Executiva, para fortalecer a atuação institucional do Ministério Público da União.",
+ "ficha": "Entre as receitas do fundo estão 10% das custas recolhidas no âmbito da Justiça da União de 1º e 2º graus e 10% das multas por ato atentatório ao exercício da jurisdição em processos cíveis, além de dotações, doações e emendas parlamentares. Os recursos vão para programas e projetos, obras em prédios, veículos, equipamentos e capacitação. É vedada a aplicação em despesas com pessoal e verbas indenizatórias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2500330",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169677",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891843"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/46edcf5b-2288-46cc-8a62-16b0a4706eda"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891843",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/46edcf5b-2288-46cc-8a62-16b0a4706eda",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-08-12",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

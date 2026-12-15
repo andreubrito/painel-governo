@@ -1,22 +1,22 @@
 {
  "chave": "PL-2721-2023",
  "rotulo": "PL 2721/2023",
- "dica": "Estabelece que órgãos públicos federais da administração direta e entidades da administração indireta federal devem, preferencialmente, contratar diretamente com a Empresa Brasileira de Correios e Telégrafos os serviços postais não exclusivos.",
- "ficha": "Estabelece que os órgãos da administração direta e as entidades da administração indireta federal devem, preferencialmente, contratar diretamente com a Empresa Brasileira de Correios e Telégrafos os serviços postais não exclusivos, nos termos do inciso IX do caput do art. 75 da Lei nº 14.133, de 1º de abril de 2021. Esses serviços são os definidos no Decreto-Lei nº 509, de 20 de março de 1969, e na Lei nº 6.538, de 22 de junho de 1978. O Poder Executivo regulamentará a prestação.",
+ "dica": "Prevê que órgãos e entidades federais devem, preferencialmente, contratar diretamente a Empresa Brasileira de Correios e Telégrafos para serviços postais e a Telecomunicações Brasileiras S.A. para comunicação multimídia.",
+ "ficha": "Prevê que os órgãos da administração direta e as entidades da administração indireta federal devem, preferencialmente, contratar diretamente, nos termos da Lei de Licitações e Contratos Administrativos, a Empresa Brasileira de Correios e Telégrafos, para serviços postais não exclusivos, e a Telecomunicações Brasileiras S.A., para serviços de comunicação multimídia, que incluem a conexão à internet. O Poder Executivo regulamenta as regras e condições.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2115253",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157538",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/731e4d55-209c-4110-8ea2-24ed3a8cc89c"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2358713"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/731e4d55-209c-4110-8ea2-24ed3a8cc89c",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2358713",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-11-13",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

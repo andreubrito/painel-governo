@@ -1,16 +1,18 @@
 {
  "chave": "PL-5391-2020",
  "rotulo": "PL 5391/2020",
- "dica": "Prevê que o preso, provisório ou condenado, por homicídio qualificado do inciso VII do § 2º do art. 121 do Código Penal seja preferencialmente recolhido a presídio federal, e muda regras do regime disciplinar diferenciado.",
- "ficha": "Nesses casos, as audiências ocorrem, sempre que possível, por videoconferência. O regime disciplinar diferenciado passa a alcançar quem cometeu esse crime e quem reiterou crimes violentos ou hediondos, com reiteração reconhecida a partir da segunda condenação, sem exigir trânsito em julgado. Nesse regime, o preso não progride de regime nem obtém livramento condicional. O juiz decide liminarmente sobre a inclusão e dá decisão final em até 15 dias.",
+ "dica": "Prevê que o preso, provisório ou condenado, por homicídio qualificado do inciso VII do § 2º do art. 121 do Código Penal seja preferencialmente recolhido em estabelecimento penal federal, e muda as regras de inclusão e de permanência no regime disciplinar diferenciado.",
+ "ficha": "Audiências com presos em estabelecimentos federais serão, sempre que possível, por videoconferência. Entram no regime disciplinar diferenciado quem cometeu esse homicídio e quem reiterou crimes com violência à pessoa ou grave ameaça, hediondos ou equiparados, sem exigir reincidência. Quem cumpre pena nesse regime não poderá progredir de regime nem obter livramento condicional. O juiz decide liminarmente e dá a decisão final em no máximo 15 dias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2266116",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/154366",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bca3a805-83e9-49eb-b65c-dc7bfb88d7af"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3116136"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bca3a805-83e9-49eb-b65c-dc7bfb88d7af",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3116136",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2026-04-16",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,22 +1,22 @@
 {
  "chave": "PL-1829-2019",
  "rotulo": "PL 1829/2019",
- "dica": "Muda leis como o Código Brasileiro de Aeronáutica, a Lei Geral do Turismo e o Estatuto da Pessoa com Deficiência para promover a modernização do turismo, e dispõe sobre a transferência de empregados da Infraero.",
- "ficha": "Muda as Leis nºs 7.064, 7.565 (Código Brasileiro de Aeronáutica), 11.771 (Lei Geral do Turismo), 12.462, 13.097 e 13.146 (Estatuto da Pessoa com Deficiência) para promover a modernização do turismo. Dispõe sobre a transferência de empregados da Infraero. Revoga o Decreto-Lei nº 1.439 e a Lei nº 6.513 e dispositivos das Leis nºs 12.833 e 12.974.",
+ "dica": "Altera leis para promover a modernização do turismo: muda pontos da Lei Geral do Turismo, inclui o terminal de carga no sistema aeroportuário e dispõe sobre a transferência de empregados da Infraero.",
+ "ficha": "Altera leis para promover a modernização do turismo e dispõe sobre a transferência de empregados da Infraero. Exclui do regime da Lei nº 7.064 o empregado designado para serviço transitório de até 90 dias no exterior, com diárias sem natureza salarial, e os tripulantes de cruzeiros aquaviários. Inclui o terminal de carga no sistema aeroportuário. Reescreve pontos da Lei Geral do Turismo, como o conceito de turismo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/1672576",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/136000",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2eeede32-6373-498c-9e26-b291e8609aca"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472155"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2eeede32-6373-498c-9e26-b291e8609aca",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472155",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-09-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

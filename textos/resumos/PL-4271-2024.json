@@ -1,15 +1,17 @@
 {
  "chave": "PL-4271-2024",
  "rotulo": "PL 4271/2024",
- "dica": "Obriga o funcionamento ininterrupto das unidades de Conselhos Tutelares em todo o território nacional, com a inclusão de um artigo no Estatuto da Criança e do Adolescente.",
- "ficha": "Acrescenta ao Estatuto da Criança e do Adolescente um artigo que obriga o funcionamento ininterrupto das unidades de Conselhos Tutelares em todo o território nacional.",
+ "dica": "Obriga o Conselho Tutelar a funcionar sem interrupção, com regime de escalas definido por lei municipal ou distrital. Os orçamentos dos municípios e do Distrito Federal devem prever os recursos para esse funcionamento e para a remuneração e a formação continuada dos conselheiros.",
+ "ficha": "Obriga o Conselho Tutelar a funcionar ininterruptamente, cabendo à lei municipal ou distrital dispor sobre o regime de escalas. A lei orçamentária municipal e a do Distrito Federal devem prever os recursos necessários a esse funcionamento e à remuneração e formação continuada dos conselheiros tutelares. A lei municipal ou distrital também dispõe sobre o local de funcionamento do Conselho. A regra passa a valer dois anos após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2467208",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816627"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154771"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816627",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154771",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

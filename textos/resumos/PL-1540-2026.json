@@ -1,21 +1,21 @@
 {
  "chave": "PL-1540-2026",
  "rotulo": "PL 1540/2026",
- "dica": "Cria uma política de estímulo à venda em feiras livres por agricultores familiares e pequenos produtores rurais, com apoio da União e convênios com Estados e Municípios.",
- "ficha": "Cria uma política para estimular a venda em feiras livres por agricultores familiares e pequenos produtores rurais. A União poderá oferecer capacitação e assistência técnica, apoiar a estruturação das feiras e fazer campanhas de divulgação. Poderá também firmar convênios com Estados e Municípios que reduzam taxas, simplifiquem alvarás e licenças sanitárias e ofereçam energia, água potável e instalações sanitárias nas feiras. As despesas sairão de dotações orçamentárias próprias.",
+ "dica": "Institui a Política Nacional de Estímulo à Comercialização em Feiras Livres por Agricultores Familiares e Pequenos Produtores Rurais, com capacitação, apoio técnico e financeiro a feiras e articulação com programas de compras públicas de alimentos.",
+ "ficha": "A União poderá apoiar Estados, Distrito Federal e Municípios que adotarem medidas como simplificar a inscrição e o licenciamento em feiras, reduzir ou dispensar taxas quando a legislação do ente permitir e melhorar a infraestrutura. A adesão do ente é voluntária e a execução depende de disponibilidade orçamentária e financeira. A lei entra em vigor sessenta dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2612893",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107130"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169653"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107130",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169653",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

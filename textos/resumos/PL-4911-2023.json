@@ -1,22 +1,22 @@
 {
  "chave": "PL-4911-2023",
  "rotulo": "PL 4911/2023",
- "dica": "Regulamenta a profissão de alpinismo industrial, de acesso a locais em altura. Exige formação, certificação e seguro de quem exerce, e registro, profissionais certificados e auditorias de segurança das empresas do serviço.",
- "ficha": "Regulamenta a profissão de alpinismo industrial, definida como atividade profissional de acesso a locais em altura para inspeções, manutenção, instalação, reparos e atividades correlatas em estruturas e superfícies verticais ou inclinadas. Quem exerce deve comprovar formação e treinamento, obter certificação e ter seguro de acidentes pessoais e responsabilidade civil. As empresas devem se registrar, contratar só profissionais certificados e treinados, usar equipamentos de proteção individual e se submeter a auditorias de segurança regulares. A atividade é considerada nos setores de petróleo, xisto, petroquímica e dutos.",
+ "dica": "Regulamenta a profissão de Técnico de Acesso por Cordas (TAC): exige formação e treinamento segundo a ABNT NBR 15475 e certificação por entidade acreditada pelo Inmetro, e fixa obrigações para as empresas que oferecem o serviço.",
+ "ficha": "O técnico precisa comprovar formação e treinamento em acesso por cordas e obter certificação de entidade acreditada pelo Inmetro. As empresas devem obter certificação como empresa de operação por acesso por cordas, ter inspetor de equipamentos, manter registros de rastreabilidade e ficha de inspeção de cada equipamento, com vencimento em 6 meses para equipamento têxtil e em 12 meses para metálico, e possuir seguro com cobertura mínima de 20 salários mínimos. É vedado exigir do técnico determinada entidade de certificação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2394688",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167236",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2342448"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854639"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2342448",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854639",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2025-02-11",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

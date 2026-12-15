@@ -1,15 +1,17 @@
 {
  "chave": "PL-781-2022",
  "rotulo": "PL 781/2022",
- "dica": "Inclui o atendimento individualizado periódico entre os serviços de apoio especializado da educação especial, inclusive na educação de jovens e adultos e no ensino remoto.",
- "ficha": "Acrescenta um parágrafo ao art. 58 da lei de diretrizes e bases da educação nacional (Lei nº 9.394). Os serviços de apoio especializado previstos nesse artigo passam a incluir atendimento individualizado periódico, inclusive na educação de jovens e adultos e em situações de ensino remoto. A lei entra em vigor na data de sua publicação.",
+ "dica": "Inclui o atendimento individualizado periódico entre os serviços de apoio especializado da educação especial, inclusive na educação de jovens e adultos e no ensino remoto, sem exigir diagnóstico, laudo ou documento de profissional de saúde.",
+ "ficha": "Os educandos serão avaliados por estudo de caso. O atendimento será orientado, registrado e acompanhado pelo Plano de Atendimento Educacional Especializado (PAEE), elaborado a partir de estudo de caso e atualizado conforme as necessidades do educando. A União colaborará com Estados, Distrito Federal e Municípios, com apoio técnico e financeiro, conforme regulamento.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/152539",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7c3b0400-cf95-4dcb-8de5-a9cb231c4119"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c1d26fde-f928-43e7-8d1e-1332ef6d56b1"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7c3b0400-cf95-4dcb-8de5-a9cb231c4119",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c1d26fde-f928-43e7-8d1e-1332ef6d56b1",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,21 +1,21 @@
 {
  "chave": "PL-637-2024",
  "rotulo": "PL 637/2024",
- "dica": "Garante a mulheres exames para detectar trombofilia e tratamento, em unidades de saúde públicas ou privadas credenciadas, por exemplo antes do primeiro anticoncepcional, no pré-natal e antes de reposição hormonal.",
- "ficha": "Garante a realização de exames de trombofilia em mulheres, e das terapias necessárias, em unidades de saúde públicas ou privadas credenciadas. Os exames devem ser feitos ao menos antes do primeiro anticoncepcional, no pré-natal e antes de reposição hormonal. Os estabelecimentos devem divulgar esse direito em local visível, e o Ministério da Saúde deve fazer campanhas de conscientização. O Executivo fica autorizado a firmar convênios e abrir crédito para executar a lei.",
+ "dica": "Assegura no SUS o acesso à investigação diagnóstica de trombofilias em mulheres, quando clinicamente indicada e sem rastreamento laboratorial universal, e prevê ações de informação e educação em saúde para a população e os profissionais de saúde.",
+ "ficha": "Estabelece que a avaliação clínica considerará antecedentes de eventos tromboembólicos, história familiar e condições clínicas sugestivas, especialmente na avaliação para prescrever contraceptivos hormonais, no pré-natal e no início da terapia hormonal da menopausa. Os exames dependem de indicação clínica específica. A falta de investigação laboratorial, quando não houver indicação clínica, não impede por si só o acesso a métodos contraceptivos, observadas as contraindicações e os riscos individuais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2419839",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2392530"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193871"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2392530",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193871",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

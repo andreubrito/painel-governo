@@ -1,22 +1,22 @@
 {
  "chave": "PL-4381-2023",
  "rotulo": "PL 4381/2023",
- "dica": "Define procedimentos para delegacias de polícia e outros órgãos atenderem mulheres indígenas vítimas de violências, nas medidas protetivas de urgência da Lei nº 11.340/2006 e do Decreto 11.431/2023, com acompanhamento especializado e intérpretes.",
- "ficha": "Prevê acompanhamento especializado desde a chegada da vítima à delegacia até a orientação na fase processual, com uma Rede de Apoio Multidisciplinar. O atendimento deve contar, em caráter obrigatório, com mais de um intérprete, e as autoridades devem reconhecer a identidade indígena pela autodeclaração. Prevê estudo social e perícia antropológica na comunidade da vítima. Faculta a cada Estado elaborar uma cartilha sobre violências, traduzida para as comunidades indígenas locais.",
+ "dica": "Estabelece medidas para o atendimento de mulheres indígenas vítimas de violência doméstica e familiar, com ênfase nas medidas protetivas de urgência, e institui a Semana da Mulher Indígena, na semana do dia 19 de abril.",
+ "ficha": "O atendimento será feito por rede de apoio multidisciplinar, de forma presencial e individualizada, com intérprete sempre que necessário, em local seguro e com sigilo das informações. As delegacias de polícia deverão capacitar seus servidores, garantir sempre que possível mais de um intérprete e disponibilizar, sempre que possível, a lei traduzida para línguas indígenas. Considera-se mulher indígena a que assim se identificar em qualquer fase da queixa, do procedimento ou do processo, e a Funai, o Ministério Público Federal e a comunidade indígena serão intimados para manifestar interesse em intervir. A lei entra em vigor 120 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2386490",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167384",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2325670"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2859168"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2325670",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2859168",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2025-02-19",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

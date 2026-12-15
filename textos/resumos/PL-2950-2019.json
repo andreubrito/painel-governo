@@ -1,22 +1,22 @@
 {
  "chave": "PL-2950-2019",
  "rotulo": "PL 2950/2019",
- "dica": "Obriga o empreendedor de atividade que possa causar significativa degradação ambiental a adotar, a critério do órgão licenciador, medidas para proteger animais em desastre, e cria crime de maus-tratos ligado a desastre.",
- "ficha": "Estabelece normas gerais de proteção aos animais em situação de desastre. O empreendedor cuja atividade possa causar significativa degradação ambiental deve adotar, a critério do órgão ambiental licenciador, medidas preventivas, como plano de ação de emergência e treinamento, e reparadoras, como busca e salvamento, água, alimentos, atendimento veterinário e abrigos. O descumprimento configura o crime do art. 32 da Lei nº 9.605, de 12 de fevereiro de 1998. Altera também a Lei nº 12.334, de 20 de setembro de 2010, para incluir material informativo sobre cuidados com animais em desastre.",
+ "dica": "Institui a Política de Acolhimento e Manejo de Animais Resgatados (Amar), voltada à proteção, ao resgate, ao acolhimento e ao manejo de animais afetados por emergências, acidentes e desastres, e define as responsabilidades do poder público e do empreendedor.",
+ "ficha": "Institui a Amar, com o objetivo de reduzir a mortalidade de animais domésticos e silvestres em emergências, acidentes e desastres. União, Estados, Distrito Federal e Municípios devem adotar as medidas necessárias para isso, e as vidas humanas têm prioridade sobre as de animais. O empreendedor sujeito a licenciamento ambiental deverá, a critério do órgão licenciador, elaborar Plano de Ação de Emergência e adotar medidas preventivas e reparadoras, sob pena de sanções penais e administrativas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2244008",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/136839",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/619dddd4-7a4d-469b-ae04-c56f676d73f0"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3c655144-d36d-45c8-a595-88084e8b454a"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/619dddd4-7a4d-469b-ae04-c56f676d73f0",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3c655144-d36d-45c8-a595-88084e8b454a",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-02-26",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

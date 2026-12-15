@@ -1,22 +1,23 @@
 {
  "chave": "PL-6461-2019",
  "rotulo": "PL 6461/2019",
- "dica": "Cria o Estatuto do Aprendiz, com regras para o contrato de aprendizagem profissional de jovens entre 14 e 24 anos incompletos, seus direitos e os deveres de empresas e entidades formadoras.",
- "ficha": "Define aprendizagem profissional como formação técnico-profissional metódica, com atividades teóricas e práticas, feita por contrato de emprego especial, por escrito e por tempo determinado. O contrato não pode passar de três anos, com exceções, como a pessoa com deficiência. Ao aprendiz menor de 18 anos é vedado trabalho noturno, perigoso ou insalubre e em horários que impeçam a ida à escola. O contrato exige anotação na carteira de trabalho e matrícula e frequência escolar, se o ensino médio não foi concluído.",
+ "dica": "Institui o Estatuto do Aprendiz e muda a CLT: aprendizagem profissional é a formação técnico-profissional de pessoas de 14 a 24 anos incompletos e de pessoas com deficiência sem limite de idade. Também exclui certas funções da base de cálculo da cota de aprendizagem.",
+ "ficha": "Órgãos da administração direta, autarquias e fundações públicas podem contratar aprendiz conforme previsão orçamentária, e União, Estados, Distrito Federal e Municípios ficam autorizados a instituir programas de incentivo. Ficam fora da base da cota, por exemplo, aprendizes com contratos vigentes e funções sob contrato de safra. No auto de infração, o cálculo usa R$ 1.500,00 por aprendiz não contratado, vezes os meses de cota descumprida, limitados a cinco meses.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2234260",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174061",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1847157"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125623",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d701d6a3-5393-479f-9d3c-46838c69305d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1847157",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125623",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara com as emendas do Senado",
+ "texto_lido_data": "2026-12-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

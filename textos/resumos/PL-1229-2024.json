@@ -1,15 +1,17 @@
 {
  "chave": "PL-1229-2024",
  "rotulo": "PL 1229/2024",
- "dica": "Muda o Código de Trânsito: o condutor envolvido em sinistro de trânsito ou alvo de fiscalização será submetido a teste, exame clínico, perícia ou outro procedimento que certifique influência de álcool ou outra substância que determine dependência.",
- "ficha": "O crime previsto no art. 302, § 3º será inafiançável e insuscetível de graça, indulto e anistia. A prisão em flagrante será imposta nos casos desse parágrafo. A verificação de embriaguez poderá ser feita por teste de alcoolemia ou toxicológico, exame clínico, perícia, vídeo, prova testemunhal ou outros meios de prova, observado o direito à contraprova.",
+ "dica": "Torna obrigatório o teste de alcoolemia ou toxicológico, exame clínico, perícia ou outro procedimento sobre a influência de álcool ou outra substância que determine dependência para o condutor envolvido em acidente de trânsito ou alvo de fiscalização.",
+ "ficha": "Muda o Código de Trânsito Brasileiro: o condutor envolvido em acidente de trânsito ou alvo de fiscalização será submetido ao teste ou exame, na forma disciplinada pelo Contran. A prisão em flagrante será imposta nos casos do art. 302, § 3º, crime que passa a ser inafiançável e insuscetível de graça, indulto e anistia. A verificação poderá ser feita também por vídeo, prova testemunhal ou outros meios de prova, observado o direito à contraprova.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/163060",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9a0af1a3-42c4-4b09-bd0c-bfd17ccec6fa"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5a6d3d3c-f4d0-4497-8a8a-70b29d777d9d"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9a0af1a3-42c4-4b09-bd0c-bfd17ccec6fa",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5a6d3d3c-f4d0-4497-8a8a-70b29d777d9d",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

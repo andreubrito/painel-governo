@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5623-2025",
+ "rotulo": "PL 5623/2025",
+ "dica": "Define como continuidade delitiva a manutenção do condenado em atividades de organização criminosa, mesmo durante o cumprimento de pena, quando comprovada por decisão judicial ou procedimento disciplinar da Lei de Execução Penal.",
+ "ficha": "Por decisão judicial específica, a continuidade delitiva pode levar a aumento da pena, limitado a 1/6 da pena remanescente por período de 12 meses de participação continuada comprovada, à suspensão ou revogação de benefícios como progressão de regime, livramento condicional ou indulto, e a sanções disciplinares, incluindo regressão de regime. Exige decisão fundamentada, com contraditório e ampla defesa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2581122",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3038852"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3038852",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-04",
+ "escrito_em": "2026-12-11",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

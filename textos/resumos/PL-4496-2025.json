@@ -1,15 +1,17 @@
 {
  "chave": "PL-4496-2025",
  "rotulo": "PL 4496/2025",
- "dica": "Declara o ritmo musical Bugio como Manifestação Cultural do Brasil, com base no § 1º do art. 215 da Constituição Federal.",
- "ficha": "Declara o ritmo musical Bugio como Manifestação Cultural do Brasil. Para os efeitos da lei, considera o Bugio expressão artística e identitária própria da cultura brasileira, a técnica do “sincopado” no acordeon como elemento caracterizador do gênero e os festivais Ronco do Bugio (São Francisco de Paula) e Querência do Bugio (São Francisco de Assis) como instrumentos de preservação e difusão.",
+ "dica": "Reconhece o Ritmo Musical Bugio como manifestação da cultura nacional.",
+ "ficha": "Reconhece o Ritmo Musical Bugio como manifestação da cultura nacional. Integram a manifestação reconhecida a técnica do “sincopado” no acordeão, as danças tradicionais vinculadas, os festivais dedicados ao ritmo musical e as práticas comunitárias de transmissão oral, musical e festiva.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2558657",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2995655"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066748"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2995655",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066748",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-02-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

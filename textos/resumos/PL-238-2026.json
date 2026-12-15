@@ -1,15 +1,17 @@
 {
  "chave": "PL-238-2026",
  "rotulo": "PL 238/2026",
- "dica": "Obriga os hospitais do País a instituir e manter um Programa de Prevenção de Erros de Medicação, elaborado pelo Núcleo de Segurança do Paciente do hospital.",
- "ficha": "O programa é o conjunto de ações de desenvolvimento, implantação e monitoramento de políticas, estratégias, tecnologias, procedimentos e medidas de prevenção de erros de medicação. Erro de medicação é qualquer evento evitável que possa causar ou induzir o uso inapropriado de medicamento. O programa integra as Boas Práticas de Funcionamento dos serviços de saúde, com princípios como melhoria contínua, cultura de segurança do paciente e participação da farmácia clínica na avaliação das prescrições.",
+ "dica": "Obriga os hospitais a manter um Programa de Prevenção de Erros de Medicação e a constituir uma Comissão de Prevenção de Erros de Medicação, na lei que já exige programa de controle de infecções hospitalares.",
+ "ficha": "Acrescenta à Lei nº 9.431, de 6 de janeiro de 1997, a obrigação de os hospitais manterem o Programa de Prevenção de Erros de Medicação, conjunto de ações de desenvolvimento, implantação e monitoramento de políticas, estratégias, tecnologias, procedimentos e medidas de prevenção. Regulamento definirá os aspectos técnicos e as normas de funcionamento. Vale 180 dias após a publicação.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172528",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d06facbd-f254-494c-b492-e44158962a84"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c65be050-6a41-41e3-9861-52baaf009e72"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d06facbd-f254-494c-b492-e44158962a84",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c65be050-6a41-41e3-9861-52baaf009e72",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

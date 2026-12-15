@@ -1,15 +1,17 @@
 {
  "chave": "PL-2525-2023",
  "rotulo": "PL 2525/2023",
- "dica": "Institui a Política de Convivência com a Seca Nordestina, com monitoramento e alerta de seca, zoneamento ecológico-econômico do Semiárido, planos de contingência de Estados e Municípios e programas de segurança hídrica, energia e Caatinga.",
- "ficha": "Institui a Política de Convivência com a Seca Nordestina, que inclui monitoramento hidrometeorológico com sistema de previsão e alerta de seca e o Zoneamento Ecológico-Econômico do Semiárido Nordestino, revisto a cada dez anos. Estados e Municípios do Semiárido elaborarão Plano de Contingência para Mitigação dos Efeitos da Seca. Institui os programas de Segurança Hídrica do Semiárido, Semiárido Produtor de Energia e Preservação, Regeneração e Uso Sustentável da Caatinga. O de segurança hídrica visa garantir água a todas as famílias do Semiárido, em zona rural e urbana.",
+ "dica": "Institui a Política de Adaptação Climática e Desenvolvimento Sustentável do Semiárido (PACDSS), com objetivos, diretrizes e instrumentos como monitoramento hidrometeorológico, alerta de seca e Zoneamento Ecológico-Econômico do Semiárido.",
+ "ficha": "Semiárido é a região de baixa pluviosidade delimitada pelo Conselho Deliberativo da Sudene. Os Estados com território no Semiárido devem elaborar planos de ação de combate à desertificação e mitigação dos efeitos da seca, com apoio técnico da União. O zoneamento indica, no mínimo, zonas de infraestrutura econômica, de atividades econômicas, de conservação da biodiversidade, de restauração ecológica e de potencial para energia solar e eólica.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2361928",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2271571"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213720"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2271571",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213720",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

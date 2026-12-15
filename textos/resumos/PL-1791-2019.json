@@ -1,16 +1,18 @@
 {
  "chave": "PL-1791-2019",
  "rotulo": "PL 1791/2019",
- "dica": "Assegura os direitos dos empregados das distribuidoras de energia subsidiárias da Eletrobras que forem desestatizadas, que poderão ser lotados em outras empresas públicas ou sociedades de economia mista se não puderem ficar na empresa compradora.",
- "ficha": "Acrescenta os arts. 8º-A e 8º-B à Lei nº 12.783, de 2013. Os empregados mantêm os direitos e conquistas adquiridos ao serem lotados em outras empresas públicas ou sociedades de economia mista, quando não houver a opção de permanecer na empresa adquirente. Os contratos entre a União e as empresas adquirentes deverão ter cláusulas de manutenção de postos de trabalho e de preservação dos direitos, inclusive os de natureza econômica, com opção de permanência nos quadros da empresa.",
+ "dica": "Determina que empregados de empresas públicas do setor elétrico federal desestatizadas pelo Programa Nacional de Desestatização sejam aproveitados em outras empresas públicas ou sociedades de economia mista, em empregos compatíveis, se não puderem permanecer na empresa adquirente.",
+ "ficha": "Acrescenta o art. 8º-E à Lei nº 12.783, de 11 de janeiro de 2013. Vale para empregados das empresas responsáveis pela produção, transmissão, distribuição e comercialização de energia elétrica e se aplica também aos empregados de empresas que já tiverem sido desestatizadas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2195634",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/162327",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1724504"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8f17eb8e-f68e-48c7-9aa2-faa43218f52d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1724504",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8f17eb8e-f68e-48c7-9aa2-faa43218f52d",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-03",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

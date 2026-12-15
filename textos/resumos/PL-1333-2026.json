@@ -1,21 +1,21 @@
 {
  "chave": "PL-1333-2026",
  "rotulo": "PL 1333/2026",
- "dica": "Obriga que, no transporte coletivo interestadual, a emissão das vagas gratuitas e dos bilhetes com desconto do art. 40 da Lei nº 10.741 aloque a pessoa idosa em assento acessível e compatível com sua mobilidade, quando houver solicitação na emissão.",
- "ficha": "Assento acessível é o que observa as normas de acessibilidade e segurança, minimiza o deslocamento interno da pessoa idosa, fica preferencialmente no pavimento inferior nos veículos com mais de um pavimento e dispensa transpor escadas. Fica vedado alocar a pessoa idosa beneficiária em assento de acesso por escadas, salvo concordância expressa. As transportadoras devem informar nos canais de venda e no veículo onde ficam esses assentos. O Poder Executivo regulamenta, com as sanções, e a lei entra em vigor 180 dias após a publicação.",
+ "dica": "Assegura à pessoa idosa assento acessível no transporte coletivo interestadual, na emissão das vagas gratuitas e dos bilhetes com desconto, conforme critérios definidos em regulamento.",
+ "ficha": "Em veículos com mais de um pavimento, a pessoa idosa terá uso de elevador até o pavimento do seu assento; só nos veículos sem elevador, quando o serviço for ofertado no pavimento inferior, terá preferência por assento nele, salvo manifestação expressa em sentido diverso. Poderá ser alocada em assento reservado a pessoa com deficiência que não esteja ocupado. As transportadoras deverão informar, nos canais de venda e no veículo, a existência e a localização dos assentos aptos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2611295",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102820"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207764"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102820",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207764",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

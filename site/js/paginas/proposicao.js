@@ -43,9 +43,10 @@
     P.resumoCompleto(k).then(r => {
       const el = document.getElementById('emPoucas');
       if (!r || !el) return;
-      const texto = r.texto_lido ? `<a href="${esc(r.texto_lido)}" target="_blank" rel="noopener">texto oficial</a>` : 'texto oficial';
+      const qual = r.texto_desc || 'texto oficial';
+      const texto = r.texto_lido ? `<a href="${esc(r.texto_lido)}" target="_blank" rel="noopener">${esc(qual)}</a>` : esc(qual);
       el.innerHTML = `<div class="bloco__top"><h2>Em poucas palavras</h2></div><p class="em-poucas">${esc(r.ficha)}</p>
-        <p class="fonte">Fonte: ${texto}${r.fonte_lida_em ? ', lido em ' + data(r.fonte_lida_em) : ''}.</p>`;
+        <p class="fonte">Fonte: ${texto}${r.texto_desc && r.texto_data ? ' (' + data(r.texto_data) + ')' : ''}${r.fonte_lida_em ? ', lido em ' + data(r.fonte_lida_em) : ''}.</p>`;
       el.hidden = false;
     });
     P.tabela('#tVot', {

@@ -1,21 +1,21 @@
 {
  "chave": "PL-5974-2023",
  "rotulo": "PL 5974/2023",
- "dica": "Permite reproduzir obras literárias, artísticas ou científicas em linguagem simples, sem fins comerciais, para uso exclusivo de pessoas com deficiência intelectual, sem que isso seja violação de direito autoral.",
- "ficha": "Acrescenta uma exceção à lei de direitos autorais: pode-se reproduzir obras literárias, artísticas ou científicas em linguagem simples, desde que sem fins comerciais e para uso exclusivo de pessoas com deficiência intelectual. Quem adapta o texto deixa de violar o direito do autor nesse caso. Beneficia pessoas com deficiência intelectual, que ganham acesso a obras em texto mais fácil de entender.",
+ "dica": "Permite reproduzir obras literárias, artísticas ou científicas, sem fins comerciais, adaptadas em linguagem simples ou procedimento congênere, em qualquer suporte, para uso exclusivo de pessoas com deficiência, em especial com deficiência intelectual.",
+ "ficha": "Acrescenta essa hipótese ao art. 46 da Lei nº 9.610, de 19 de fevereiro de 1998. A reprodução vale só para uso exclusivo de pessoas com deficiência, em especial com deficiência intelectual, e só sem fins comerciais. A adaptação em linguagem simples ou procedimento congênere tem por finalidade assegurar a devida acessibilidade a essas pessoas. Vale a partir da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2412504",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2374424"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206803"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2374424",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206803",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2026-11-27",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

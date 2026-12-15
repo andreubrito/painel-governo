@@ -1,21 +1,22 @@
 {
  "chave": "PL-3501-2025",
  "rotulo": "PL 3501/2025",
- "dica": "Obriga o governo federal a fazer pesquisas nacionais periódicas sobre as condições de vida de cuidadores familiares de pessoas com deficiência.",
- "ficha": "Determina a realização de pesquisas nacionais, ao menos a cada 4 anos, sobre o perfil, a renda, a saúde, o acesso a serviços públicos e a rotina de cuidadores familiares de pessoas com deficiência. A execução cabe a órgãos federais de estatística e pesquisa, como o IBGE e o IPEA, com divulgação em formato aberto e acessível e sem identificar os participantes. Os resultados devem orientar políticas públicas de saúde, educação, assistência social e outras áreas.",
+ "dica": "Obriga a realização periódica de pesquisas nacionais sobre as condições de vida dos cuidadores familiares de pessoas com deficiência, com informações produzidas e divulgadas em intervalos não superiores a quatro anos.",
+ "ficha": "As pesquisas levantam, entre outros pontos, perfil demográfico, condição socioeconômica, saúde, acesso a serviços públicos, impacto do cuidado na rotina e desigualdades de gênero na distribuição do cuidado. Cabe ao Poder Executivo federal definir os órgãos responsáveis, que podem firmar acordos e convênios com instituições públicas ou privadas. Os dados são divulgados em formatos acessíveis e abertos, garantindo o anonimato dos participantes.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2537530",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959035"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959035",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211511"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959035",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

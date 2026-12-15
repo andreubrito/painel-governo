@@ -1,21 +1,21 @@
 {
  "chave": "PL-3286-2024",
  "rotulo": "PL 3286/2024",
- "dica": "Muda o Estatuto da Pessoa com Deficiência: fixa reserva mínima de moradias acessíveis, prevê incentivos a construtoras e libera catraca em transporte público para pessoas com obesidade.",
- "ficha": "Altera o Estatuto da Pessoa com Deficiência. Fixa reserva mínima de unidades de moradia para pessoas com deficiência, permite que municípios deem incentivos fiscais, como redução de IPTU e ISS, a construtoras que ofereçam unidades acessíveis, e cria um selo de acessibilidade. Também garante a pessoas com obesidade comprovada por laudo o acesso ao transporte público sem passar pela catraca, com cartão de identificação.",
+ "dica": "Fixa a reserva, para pessoas com deficiência, de no mínimo 3% das unidades de programas habitacionais públicos ou subsidiados com recursos públicos, e de no mínimo 5% nos integralmente subsidiados. Também assegura prioridade e segurança no embarque e desembarque no transporte coletivo.",
+ "ficha": "Muda o Estatuto da Pessoa com Deficiência. A reserva é de no mínimo 3% das unidades habitacionais e, nos programas integralmente subsidiados com recursos públicos, de no mínimo 5%. Pessoas com deficiência ou mobilidade reduzida têm assegurada prioridade e segurança nos procedimentos de embarque e desembarque nos veículos de transporte coletivo, de acordo com as normas técnicas. Vale a partir da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2454684",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2468587"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197002"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2468587",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197002",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

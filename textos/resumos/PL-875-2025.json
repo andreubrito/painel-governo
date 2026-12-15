@@ -1,21 +1,22 @@
 {
  "chave": "PL-875-2025",
  "rotulo": "PL 875/2025",
- "dica": "Cria o Dia Nacional de Conscientização sobre o Climatério e a Menopausa, em 18 de outubro, com ações educativas sobre o tema.",
- "ficha": "Institui o Dia Nacional de Conscientização sobre o Climatério e a Menopausa, celebrado todo ano em 18 de outubro. A data busca informar sobre sintomas e tratamentos, combater desinformação e preconceito e incentivar o acompanhamento médico. Poderão ocorrer palestras, campanhas, materiais informativos e iluminação de prédios públicos. O Executivo pode firmar parcerias com entidades da sociedade civil, universidades e instituições de saúde.",
+ "dica": "Institui o Dia Nacional de Conscientização sobre o Climatério e a Menopausa, celebrado todo ano em 18 de outubro, e define climatério como o período de transição entre a fase reprodutiva e a não reprodutiva da vida da mulher.",
+ "ficha": "A data tem como objetivos informar a população, combater a desinformação e os preconceitos, incentivar o acompanhamento médico e multidisciplinar, capacitar profissionais de saúde e estimular pesquisas científicas. Poderão ser feitas palestras, campanhas, distribuição de materiais e iluminação de prédios públicos, e o Poder Executivo poderá firmar parcerias com entidades da sociedade civil, associações médicas, universidades e instituições de saúde.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2486419",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864942"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864942",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203652"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864942",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,21 +1,21 @@
 {
  "chave": "PL-193-2023",
  "rotulo": "PL 193/2023",
- "dica": "Muda a Lei dos Partidos Políticos para simplificar a desfiliação: o filiado a pede por escrito ao diretório municipal, inclusive pela internet, sem justificativa, e o partido tem 5 dias úteis para providenciá-la.",
- "ficha": "Muda o art. 21 da Lei dos Partidos Políticos. O filiado faz solicitação escrita ao diretório municipal, que pode ser feita pela internet, sempre gratuita e por formulário padronizado, sem exigência de justificativa, e dívida de contribuições partidárias não veda a desfiliação. O partido providencia a desfiliação em até 5 dias úteis e fornece recibo eletrônico. Se não cumprir o prazo ou não disponibilizar o serviço pela internet, mesmo por falha técnica, o filiado poderá pedir à Justiça Eleitoral, que notificará o partido e fornecerá a declaração de desfiliação.",
+ "dica": "Simplifica a desfiliação partidária: o filiado comunica por escrito ao órgão de direção municipal ou por formulário no sítio do partido, e o vínculo se extingue 3 dias após o recebimento, ou na data do registro eletrônico, se este ocorrer antes.",
+ "ficha": "É vedado exigir justificativa, cobrar taxas ou dívidas de contribuições partidárias para efetivar a desfiliação. Se o partido não remover o filiado da lista no prazo legal ou não oferecer o serviço pela internet, o filiado pode pedir a remoção ao juiz da zona eleitoral, que fornece certidão em até 24 horas. Se a justificativa do partido não for plausível, a Justiça Eleitoral aplica multa de até R$ 10.000,00. A lei entra em vigor 180 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2346932",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232384"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2284555"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232384",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2284555",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-11-25",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

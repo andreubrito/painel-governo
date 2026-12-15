@@ -1,22 +1,22 @@
 {
  "chave": "PEC-3-2021",
  "rotulo": "PEC 3/2021",
- "dica": "Altera a Constituição sobre prerrogativas parlamentares: veda o afastamento judicial cautelar de membro do Congresso, e as medidas cautelares que afetem o mandato só valem após confirmação do Plenário do Supremo Tribunal Federal.",
- "ficha": "Deputados e Senadores são julgados pelo Supremo Tribunal Federal por crimes cometidos durante o exercício do cargo e relacionados às funções parlamentares. Preso em flagrante, o parlamentar vai à sua Casa, que resolve pelo voto da maioria; mantida a prisão, o juízo faz audiência em até vinte e quatro horas. Busca e apreensão em dependências das Casas ou residências de parlamentares é de competência exclusiva do Supremo Tribunal Federal. Aplica o art. 53 aos Deputados Estaduais, no que couber.",
+ "dica": "Muda o art. 53 da Constituição: deputados e senadores, desde a expedição do diploma, passam a ser julgados pelo Supremo Tribunal Federal e só podem ser processados criminalmente com licença de sua Casa, decidida em voto secreto da maioria absoluta dos membros.",
+ "ficha": "Desde a expedição do diploma, o Supremo Tribunal Federal só poderá aplicar a eles medidas cautelares de natureza pessoal ou real. A prisão segue possível apenas em flagrante de crime inafiançável. A Casa deve deliberar em até noventa dias do recebimento da ordem do Supremo, e o indeferimento da licença suspende a prescrição enquanto durar o mandato. No art. 102, o Supremo julga nas infrações penais comuns os presidentes nacionais de partidos políticos com representação no Congresso Nacional.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2270800",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170519",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1966562"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003057"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1966562",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003057",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2025-09-17",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

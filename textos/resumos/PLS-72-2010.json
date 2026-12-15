@@ -1,14 +1,17 @@
 {
  "chave": "PLS-72-2010",
  "rotulo": "PLS 72/2010",
- "dica": "Muda a lei do ITR para estender até um ano antes da declaração de calamidade pública a possibilidade de considerar como utilizada a área de imóvel rural atingido, com frustração de safras ou destruição de pastagens.",
- "ficha": "Altera a Lei nº 9.393 para efeitos de ITR. Estende até um ano antes da declaração do estado de calamidade pública a possibilidade de considerar como efetivamente utilizada a área dos imóveis rurais comprovadamente situados em área de calamidade pública da qual resulte frustração de safras ou destruição de pastagens.",
+ "dica": "Considera efetivamente utilizada, para efeitos do ITR, a área de imóveis rurais situados em área de calamidade pública que cause frustração de safras ou destruição de pastagens, decretada pelo Poder Público no ano anterior ao do fato gerador do imposto.",
+ "ficha": "Altera a Lei nº 9.393, de 19 de dezembro de 1996, para que seja considerada efetivamente utilizada, para efeitos do Imposto sobre a Propriedade Territorial Rural (ITR), a área dos imóveis rurais comprovadamente situados em área de calamidade pública da qual resulte frustração de safras ou destruição de pastagens, decretada pelo Poder Público no ano anterior ao de ocorrência do fato gerador do ITR.",
  "fontes": [
-  "https://www25.senado.leg.br/web/atividade/materias/-/materia/96030"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/96030",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b14633b1-48b5-4de0-978d-cb4dea693976"
  ],
- "texto_lido": null,
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b14633b1-48b5-4de0-978d-cb4dea693976",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2012-01-02",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

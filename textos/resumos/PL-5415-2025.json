@@ -1,15 +1,17 @@
 {
  "chave": "PL-5415-2025",
  "rotulo": "PL 5415/2025",
- "dica": "Determina que instituições financeiras e instituições de pagamento, inclusive fintechs, sigam as mesmas exigências quando ofertarem produtos e serviços substancialmente equivalentes, como tarifas, governança e prevenção a fraudes e à lavagem de dinheiro.",
- "ficha": "Quando instituições financeiras e as instituições de que tratam as Leis nºs 12.865 e 14.478 ofertarem produtos e serviços substancialmente equivalentes, valem as mesmas exigências sobre cobrança de tarifas ao usuário final, governança, auditoria e compliance, prevenção a fraudes, lavagem de dinheiro e financiamento do terrorismo, transparência e segurança das operações. Regras diferenciadas só são admitidas quando demonstrada tecnicamente a necessidade de tratamento proporcional à complexidade, ao risco e ao impacto sistêmico. Veda às instituições de que trata a Lei nº 12.865 usar a palavra \"banco\" na denominação, inclusive de fantasia.",
+ "dica": "Sujeita às mesmas exigências as instituições autorizadas pelo Banco Central do Brasil que, a critério dele, ofereçam produtos e serviços substancialmente equivalentes ou gerem riscos equivalentes, em tarifas, governança e prevenção a fraudes e à lavagem de dinheiro.",
+ "ficha": "A equivalência de produtos e serviços orienta as regras sobre tarifas, transparência e informação ao consumidor; a de riscos orienta as de governança, segurança e prevenção a ilícitos. Regras diferenciadas só valem se demonstrada tecnicamente a necessidade de tratamento proporcional à complexidade, ao risco e ao impacto sistêmico, sem redução injustificada da proteção do consumidor. Fica vedada norma mais vantajosa a instituições sob a justificativa de atendimento digital ou de vantagem concorrencial.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2576171",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029811"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210030"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029811",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210030",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

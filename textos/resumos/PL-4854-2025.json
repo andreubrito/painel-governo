@@ -1,21 +1,21 @@
 {
  "chave": "PL-4854-2025",
  "rotulo": "PL 4854/2025",
- "dica": "Garante às gestantes atendidas pelo SUS a oferta de cesariana a pedido, analgesia no parto normal e informação clara sobre os riscos e benefícios de cada tipo de parto.",
- "ficha": "Define diretrizes de parto humanizado nos serviços públicos de saúde e nos privados que atendem pelo SUS. A gestante pode escolher cesariana a partir da trigésima nona semana, com consentimento informado, e analgesia no parto normal, quando indicada e disponível. Os serviços devem informar a gestante sobre seus direitos. Descumprir a lei é infração sanitária.",
+ "dica": "Estabelece diretrizes para a atenção obstétrica e neonatal humanizada, segura e baseada em evidências e para a prevenção de maus-tratos, abusos e más práticas na gestação, no parto, no nascimento, no puerpério e nos cuidados imediatos ao recém-nascido.",
+ "ficha": "Estabelece diretrizes para a atenção obstétrica e neonatal humanizada, segura e baseada em evidências. Gestantes, parturientes e puérperas têm direito a informações sobre vias de parto, intervenções propostas e alívio da dor, e a decisão sobre o parto é compartilhada. Os serviços de saúde devem adotar medidas contra maus-tratos, como tratamento desrespeitoso, recusa injustificada de atendimento, procedimento sem consentimento (ressalvadas urgência e emergência) e impedimento injustificado de acompanhante. O Ministério da Saúde promove monitoramento e orientações técnicas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2565717",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009947"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209576"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009947",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209576",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

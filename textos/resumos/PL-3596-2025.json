@@ -1,15 +1,17 @@
 {
  "chave": "PL-3596-2025",
  "rotulo": "PL 3596/2025",
- "dica": "Considera violação gravíssima de direitos humanos a violência sexual contra crianças e adolescentes mediante oferta ou troca de alimentos, abrigo ou item necessário à sobrevivência, com pena agravada em certos casos, e cria protocolos de denúncia e um mecanismo emergencial de assistência às vítimas.",
- "ficha": "Trata como crime de extrema gravidade, com pena agravada em certos casos, a violência sexual contra crianças e adolescentes cometida mediante oferecimento, promessa ou troca de alimentos, abrigo ou outro item necessário à sobrevivência da vítima ou de sua família. Obriga quem presenciar ou suspeitar do fato a comunicar as autoridades, inclusive profissionais de saúde, educação, segurança e assistência social, podendo haver responsabilização civil, administrativa e penal. Institui protocolos nacionais de enfrentamento e um mecanismo emergencial de proteção à vítima, com acolhimento, alimentação, apoio psicológico e orientação jurídica. O Poder Executivo regulamenta em até 60 dias.",
+ "dica": "Cria aumento de pena de um terço até a metade para crime contra a dignidade sexual de criança ou adolescente praticado mediante oferecimento, promessa, entrega ou troca de alimentos, abrigo, medicamentos, dinheiro ou outro bem ou serviço indispensável à subsistência da vítima ou de sua família.",
+ "ficha": "Acrescenta o inciso V ao art. 226 do Código Penal. O aumento de um terço até a metade se aplica quando o crime é praticado mediante oferecimento, promessa, entrega ou troca de alimentos, abrigo, medicamentos, recursos financeiros, utensílios domésticos ou qualquer outro bem ou serviço indispensável à subsistência da vítima ou de sua família. Vale a partir da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2538304",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960953"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3174070"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960953",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3174070",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

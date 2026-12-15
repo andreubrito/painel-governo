@@ -1,22 +1,22 @@
 {
  "chave": "PL-2143-2025",
  "rotulo": "PL 2143/2025",
- "dica": "Muda a Lei de Proteção de Cultivares para aumentar o prazo de proteção de novas cultivares: 20 anos, e 25 anos para videiras, árvores frutíferas e florestais, árvores e plantas ornamentais e cana-de-açúcar.",
- "ficha": "Aumenta o prazo de vigência da proteção de novas cultivares: 20 anos a partir da concessão do Certificado Provisório de Proteção, e 25 anos para videiras, árvores frutíferas, árvores florestais, árvores e plantas ornamentais, seus porta-enxertos e cultivares de cana-de-açúcar. Também determina que o inciso I do § 1º do art. 10 só se aplica às lavouras destinadas à produção para fins de processamento industrial, conduzidas por produtores com propriedades de no mínimo 4 módulos fiscais ou 150 ha, o que for maior. Exclui flores e plantas ornamentais dos incisos I, IV e V do art. 10.",
+ "dica": "Muda a Lei de Proteção de Cultivares: a proteção vigora por 15 anos a partir da concessão do Certificado Provisório de Proteção, e por 25 anos para videiras, árvores frutíferas, florestais e ornamentais, porta-enxertos e cana-de-açúcar.",
+ "ficha": "Altera a Lei nº 9.456, de 25 de abril de 1997, para aumentar o prazo de vigência do direito de proteção de novas cultivares. Também restringe a regra do inciso I do § 1º do art. 10: ela só se aplica a lavouras destinadas à produção para processamento industrial, conduzidas por produtores com propriedades rurais de, no mínimo, 4 módulos fiscais ou 150 ha, o que for maior.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2504793",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175107",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2899446"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158568"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2899446",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158568",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-07-08",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

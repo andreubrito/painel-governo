@@ -1,22 +1,22 @@
 {
  "chave": "PL-3337-2024",
  "rotulo": "PL 3337/2024",
- "dica": "Admite transferir, entre contratos vigentes de exploração e produção de petróleo e gás natural, os valores de conteúdo local que passarem do mínimo previsto. A Agência Nacional do Petróleo registra e controla as transferências.",
- "ficha": "Admite a transferência de excedentes de conteúdo local mínimo, em valores monetários, entre contratos vigentes de exploração e produção de petróleo e gás natural. As empresas dos contratos pedem a transferência à ANP, que a registra e controla. A transferência pode ser total ou parcial, não pode ser computada em duplicidade e é restrita a contratos em que ao menos uma das empresas consorciadas seja parte. Não exclui penalidades já aplicadas nem extingue processos já abertos pela ANP.",
+ "dica": "Admite a transferência de excedentes de conteúdo local mínimo, certificados, entre contratos vigentes de exploração e produção de petróleo e gás natural, com apuração e controle pela ANP.",
+ "ficha": "A transferência pode ser total ou parcial, não pode ser contada em duplicidade nem usar créditos gerados antes da publicação da lei, e só ocorre dentro dos mesmos ambientes, fases, etapas e macrogrupos. Não exclui penalidades aplicadas pela ANP. A lei também permite ao Executivo reduzir os royalties dos contratos da Rodada Zero para até 5% da produção e fixa em 35 anos o prazo dos contratos de partilha de produção, com prorrogação condicionada à demonstração de vantagem para a União.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2455557",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166860",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470515"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cb797e06-3003-462c-b3f9-3729131de576"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470515",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cb797e06-3003-462c-b3f9-3729131de576",
+ "fonte_lida_em": "2026-12-11",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2024-12-23",
+ "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
