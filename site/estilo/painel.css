@@ -104,8 +104,9 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 12px)}
 .cs-rolou .cs--busca .cs__busca{position:fixed;z-index:60;top:calc(var(--topo-fixo) + 8px);right:max(var(--m),calc((100vw - var(--larg))/2 + var(--m)));width:min(460px,calc(100vw - 2*var(--m)));box-shadow:0 0 0 8px var(--fundo)}
 /* o menu cabe sempre em uma linha, também com o botão Buscar do cabeçalho compacto: primeiro aperta o espaço,
    depois troca o nome do grupo por um traço, diminui a letra e, por fim, tira o traço e encolhe a margem.
-   Larguras medidas em 15/12/2026, com "O que se votou" no menu (testes/navegador.js confere em várias larguras) */
-@media (max-width:1470px){
+   Larguras medidas em 15/12/2026, com Emendas e "O que se votou" no menu, 12 links (testes/navegador.js confere em
+   várias larguras): cada estado cabe a partir de 1.473, 1.377, 1.089, 966 e 861 px */
+@media (max-width:1490px){
   .cs-nav__dentro,.cs-nav ul{gap:0 16px}
 }
 @media (max-width:1385px){

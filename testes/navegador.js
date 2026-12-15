@@ -32,6 +32,7 @@ const ROTAS_PADRAO = [
   '/', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
   '/congresso/votacoes', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
   '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/partido?sigla=PT', '/proposicao?id=MPV-1381-2026',
+  '/emendas', '/emendas?aba=partidos&ano=todos', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
 
@@ -260,7 +261,7 @@ const ROTAS_PADRAO = [
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 11 && m.visiveis === 11 && fechou, `${L} no meio da página, o Menu abre os 11 links logo abaixo da linha fixa e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 12 && m.visiveis === 12 && fechou, `${L} no meio da página, o Menu abre os 12 links logo abaixo da linha fixa e fecha com Esc`, { ...m, fechou });
         }
 
         // 2. busca: sugestões ao digitar, tolerância a erro, apelido de MP, número de proposição, índice pesado só quando preciso
@@ -851,11 +852,11 @@ const ROTAS_PADRAO = [
               const tops = links.map(r => Math.round(r.top));
               return { n: links.length, linhas: new Set(tops.map(t => Math.round(t / 8))).size, dif: Math.max(...tops) - Math.min(...tops), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
             });
-            if (m.n !== 11 || m.dif > 4 || m.sobra > 0) ruins.push({ w, y, ...m });
+            if (m.n !== 12 || m.dif > 4 || m.sobra > 0) ruins.push({ w, y, ...m });
           }
         }
       } catch (e) { ruins.push({ erro: e.message.slice(0, 200) }); }
-      confere(!ruins.length, 'menu do computador com os 11 links numa linha só, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
+      confere(!ruins.length, 'menu do computador com os 12 links numa linha só, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
       await ctx.close();
     }
   }

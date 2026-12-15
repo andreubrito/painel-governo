@@ -21,6 +21,10 @@
   {
    "id": "calendario",
    "nome": "Calendário e mandato"
+  },
+  {
+   "id": "emendas",
+   "nome": "Orçamento e emendas"
   }
  ],
  "fontes": {
@@ -39,6 +43,14 @@
   "l14208": {
    "nome": "Lei nº 14.208/2021",
    "url": "https://legis.senado.leg.br/norma/34969522/publicacao/34969687"
+  },
+  "l4320": {
+   "nome": "Lei nº 4.320/1964",
+   "url": "https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-4320-17-marco-1964-376590-normaatualizada-pl.html"
+  },
+  "rescn1": {
+   "nome": "Resolução nº 1/2006-CN",
+   "url": "https://www2.camara.leg.br/legin/fed/rescon/2006/resolucao-1-22-dezembro-2006-548706-normaatualizada-pl.html"
   }
  },
  "termos": [
@@ -1289,6 +1301,82 @@
     {
      "de": "cf",
      "ref": "arts. 46, § 3º, e 56, § 1º"
+    }
+   ]
+  },
+  {
+   "id": "empenho",
+   "termo": "Empenho",
+   "grupo": "emendas",
+   "def": "Ato da autoridade que compromete o dinheiro do orçamento com uma despesa e cria para o governo a obrigação de pagá-la. Não pode passar do crédito aprovado. É o primeiro passo da execução de uma emenda; depois vêm a liquidação e o pagamento.",
+   "fonte": [
+    {
+     "de": "l4320",
+     "ref": "arts. 58 e 59"
+    }
+   ]
+  },
+  {
+   "id": "liquidacao",
+   "termo": "Liquidação",
+   "grupo": "emendas",
+   "def": "Conferência, com os documentos, de que o credor tem direito ao pagamento: o que se deve pagar, quanto e a quem. Na obra, na compra ou no serviço, é a verificação do que foi entregue. Vem depois do empenho e antes do pagamento.",
+   "fonte": [
+    {
+     "de": "l4320",
+     "ref": "art. 63"
+    }
+   ]
+  },
+  {
+   "id": "restos-a-pagar",
+   "termo": "Restos a pagar",
+   "grupo": "emendas",
+   "def": "Despesa empenhada e não paga até 31 de dezembro, que passa para os anos seguintes. A lei separa os processados dos não processados.",
+   "fonte": [
+    {
+     "de": "l4320",
+     "ref": "art. 36"
+    }
+   ]
+  },
+  {
+   "id": "emenda-individual",
+   "termo": "Emenda individual",
+   "grupo": "emendas",
+   "def": "Emenda de um deputado ou senador ao projeto de orçamento. A Constituição limita o total a 2% da receita corrente líquida do ano anterior, metade para a saúde, e obriga o governo a executá-las. Para estados e municípios, o dinheiro vai por transferência especial, direto ao caixa do ente e sem convênio, ou por transferência com finalidade definida.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 166, §§ 9º e 11, e art. 166-A"
+    }
+   ]
+  },
+  {
+   "id": "emenda-bancada",
+   "termo": "Emenda de bancada",
+   "grupo": "emendas",
+   "def": "Emenda da bancada de um estado ou do Distrito Federal ao projeto de orçamento, decidida em reunião com o apoio de pelo menos três quartos dos deputados e dois terços dos senadores do estado. A Constituição também obriga a execução, até 1% da receita corrente líquida.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 166, § 12"
+    },
+    {
+     "de": "rescn1",
+     "ref": "art. 47"
+    }
+   ]
+  },
+  {
+   "id": "emenda-comissao",
+   "termo": "Emenda de comissão",
+   "grupo": "emendas",
+   "def": "Emenda ao projeto de orçamento apresentada por uma comissão permanente da Câmara, do Senado ou do Congresso, sobre assunto da sua área e com a ata da reunião que a decidiu. Deve ter caráter institucional e interesse nacional ou regional.",
+   "fonte": [
+    {
+     "de": "rescn1",
+     "ref": "arts. 43 e 44"
     }
    ]
   }

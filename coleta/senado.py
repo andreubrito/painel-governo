@@ -65,6 +65,20 @@ def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_anterior=
     gravar_json(p("detalhes.json"), detalhes)
     log(f"  senado: {len(sen)} senadores em exercício")
 
+    # 1b. Senadores das três últimas legislaturas, com os períodos de exercício (serviço testado em 15/12/2026): liga o
+    # autor de uma emenda parlamentar ao senador, inclusive quem já saiu. Uma falha aqui não derruba a fonte.
+    leg = cfg["legislatura_atual"]
+    try:
+        d = json_de(f"{API}/senador/lista/legislatura/{leg - 2}/{leg}", tempo=180)
+        todos = _lista(d["ListaParlamentarLegislatura"]["Parlamentares"]["Parlamentar"])
+        gravar_json(p("senadores_legislaturas.json"), todos)
+        resumo["senadores_legislaturas"] = len(todos)
+    except Exception as e:
+        anterior = os.path.join(base_anterior or "", "senadores_legislaturas.json")
+        if base_anterior and os.path.exists(anterior):
+            shutil.copy(anterior, p("senadores_legislaturas.json"))
+        resumo["avisos"].append(f"senadores das legislaturas {leg - 2} a {leg} indisponíveis ({type(e).__name__}); vale a lista anterior")
+
     # 2. Blocos, lideranças, comissões
     gravar_json(p("blocos.json"), _lista(json_de(f"{API}/composicao/lista/blocos")["ListaBlocoParlamentar"]["Blocos"]["Bloco"]))
     gravar_json(p("liderancas.json"), json_de(f"{API}/composicao/lideranca?vigente=S"))

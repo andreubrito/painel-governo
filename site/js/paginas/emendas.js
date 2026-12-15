@@ -1,0 +1,184 @@
+/* Emendas parlamentares: empenho e pagamento por autor, partido, estado e área, com filtros na URL.
+   Fonte: arquivo diário do Portal da Transparência (CGU). Nada aqui cruza emenda com voto. */
+(function () {
+  'use strict';
+  const { esc, json, num, reais, reaisCsv, lParl, lPart, fonte, dataHora, data } = P;
+  const PADRAO = { ano: '', tipo: '', casa: '', partido: '', uf: '', area: '', q: '', autor: '', aba: '' };
+  const UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
+  const TIPO_PORTAL = { especial: 1, individual: 2 };   // codigoTipoEmenda da página da emenda no Portal (conferido em 15/12/2026)
+  const portal = (c, tid) => `https://portaldatransparencia.gov.br/emendas/detalhe?codigoEmenda=${c}${TIPO_PORTAL[tid] ? '&codigoTipoEmenda=' + TIPO_PORTAL[tid] : ''}`;
+  const R = (v) => reais(v, true);
+  const val = (rot, id, extra) => Object.assign({ id, rot, cls: 'n', ordem: 'desc', html: x => reais(x[id]), csv: x => reaisCsv(x[id]) }, extra || {});
+  const VALORES = () => [val('Empenhado', 'emp'), val('Liquidado', 'liq'), val('Pago no ano', 'pago'), val('Restos a pagar pagos', 'rap')];
+
+  let D, anoCache = {};
+  const carregaAno = a => anoCache[a] || (anoCache[a] = json(`emendas/ano-${a}.json`));
+
+  function destino(loc, uf) {
+    if (/^\d+$/.test(loc)) { const m = D.mun_ibge[loc]; return m ? `${m[0]} (${m[1]})` : `Município ${loc}`; }
+    return { U: `Estado ${uf ? '(' + uf + ')' : ''}`, V: `Vários municípios${uf ? ' (' + uf + ')' : ''}`, N: 'Nacional', E: 'Exterior', R: 'Região' }[loc] || '—';
+  }
+  function soma(ls, chave) {
+    const g = new Map();
+    for (const l of ls) {
+      const k = chave(l);
+      if (k == null) continue;
+      let s = g.get(k);
+      if (!s) g.set(k, s = { k, cods: new Set(), emp: 0, liq: 0, pago: 0, rap: 0 });
+      s.cods.add(l[0]); s.emp += l[6]; s.liq += l[7]; s.pago += l[8]; s.rap += l[9];
+    }
+    return [...g.values()].map(s => Object.assign(s, { n: s.cods.size }));
+  }
+  const rotAutor = a => a.t === 'parlamentar' ? (a.pid ? lParl(a.pid, a.n) : esc(a.n)) : esc(a.n);
+  const tipoAutor = a => a.t === 'parlamentar' ? [a.casa === 'senado' ? 'Senado' : a.casa === 'camara' ? 'Câmara' : '', [a.partido, a.uf].filter(Boolean).join('-')].filter(Boolean).join(' · ') : { bancada: 'Bancada estadual', comissao: 'Comissão', relator: 'Relator-geral', outro: '—' }[a.t];
+
+  async function iniciar() {
+    const el = document.getElementById('emendas');
+    try { D = await json('emendas/painel.json'); } catch (e) { P.falha(el, e, 'as emendas'); return; }
+    const ult = D.anos_detalhe[D.anos_detalhe.length - 1];
+    const partidos = [...new Set(D.autores.filter(a => a.pid && a.partido).map(a => a.partido))].sort();
+    el.innerHTML = `<form class="filtros" id="f">
+        <label class="campo"><span>Ano da emenda</span><select class="sel" name="ano">${D.anos_detalhe.slice().reverse().map(a => `<option value="${a === ult ? '' : a}">${a}</option>`).join('')}<option value="todos">${D.anos_detalhe[0]} a ${ult}</option></select></label>
+        <label class="campo"><span>Tipo</span><select class="sel" name="tipo"><option value="">Todos</option><option value="ind">Individuais (as duas)</option>${D.tipos.map(t => `<option value="${t[0]}">${esc(t[1])}</option>`).join('')}</select></label>
+        <label class="campo"><span>Casa do autor</span><select class="sel" name="casa"><option value="">Todas</option><option value="camara">Câmara</option><option value="senado">Senado</option></select></label>
+        <label class="campo"><span>Partido atual do autor</span><select class="sel" name="partido"><option value="">Todos</option>${partidos.map(p => `<option>${esc(p)}</option>`).join('')}</select></label>
+        <label class="campo"><span>Estado do destino</span><select class="sel" name="uf"><option value="">Todos</option>${Object.entries(UFS).map(([s, n]) => `<option value="${s}">${n}</option>`).join('')}<option value="-">Nacional, região ou exterior</option></select></label>
+        <label class="campo"><span>Área</span><select class="sel" name="area"><option value="">Todas</option>${D.funcoes.map((f, i) => `<option value="${i}">${esc(f)}</option>`).join('')}</select></label>
+        <label class="campo" style="flex:1 1 220px"><span>Autor ou código</span><input class="inp" name="q" type="search" placeholder="Nome do autor ou código da emenda"></label>
+        <input type="hidden" name="autor"><input type="hidden" name="aba"><button class="lnk" type="button" id="limpa">Limpar filtros</button>
+      </form>
+      <p class="nota" id="autorSel" hidden></p>
+      <section class="bloco" style="padding-top:12px"><div class="cifras" id="cif"></div>${fonte(D.fonte, `arquivo do Portal de ${dataHora(D.arquivo_modificado_em)}`)}</section>
+      <section class="bloco" id="corte"><div class="bloco__top"><h2 id="tituloCorte"></h2></div><p class="bloco__sub" id="subCorte"></p><div id="t"></div></section>
+      <section class="bloco"><div class="bloco__top"><h2>Empenhado por ano e tipo</h2><span class="contagem">${D.anos[0]} a ${ult}, em reais de cada ano</span></div>
+        <div class="grafico" id="gSerie" role="img" aria-label="Valor empenhado das emendas por ano e tipo"></div><div id="tSerie"></div>${fonte(D.fonte)}</section>
+      <section class="bloco"><p class="nota"><b>Empenho</b> é a reserva do dinheiro para a despesa: o primeiro passo da execução. Depois vêm a <b>liquidação</b> (a entrega conferida) e o <b>pagamento</b>. “Restos a pagar pagos”: o que foi pago em anos seguintes. Valores em reais correntes, sem correção pela inflação. Partido: o atual de cada parlamentar, não o da época da emenda. Detalhe por emenda de ${D.desde} em diante; antes disso, só os totais do gráfico. Nada aqui é comparado com votos. <a href="/sobre#emendas">Método</a></p></section>`;
+    const form = document.getElementById('f');
+    Object.keys(PADRAO).forEach(k => { form.elements[k].value = P.param(k, PADRAO[k]); });
+    if (form.elements.ano.selectedIndex < 0) form.elements.ano.value = '';
+    let tab, abaAtual, grafSerie, tabSerie;
+    serie();
+    const desenha = async () => {
+      const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]));
+      const aba = f.aba || 'autores';
+      document.querySelectorAll('[data-aba]').forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === aba));
+      const anos = f.ano === 'todos' ? D.anos_detalhe : [f.ano ? +f.ano : ult];
+      let linhas;
+      try { linhas = (await Promise.all(anos.map(carregaAno))).flatMap(x => x.linhas); } catch (e) { P.falha(document.getElementById('t'), e, 'as emendas do ano'); return; }
+      const q = P.semAcento(f.q).trim(), cod = /^\d{8,12}$/.test(f.q) ? f.q : null;
+      const ok = l => {
+        const a = D.autores[l[2]] || {}, tid = (D.tipos[l[1]] || [])[0];
+        return (!f.tipo || (f.tipo === 'ind' ? (tid === 'individual' || tid === 'especial') : tid === f.tipo))
+          && (!f.casa || a.casa === f.casa) && (!f.partido || (a.pid && a.partido === f.partido))
+          && (!f.uf || (f.uf === '-' ? !l[3] : l[3] === f.uf)) && (!f.area || l[5] === +f.area)
+          && (!f.autor || a.id === f.autor)
+          && (!f.q || (cod ? l[0].startsWith(cod) : P.semAcento((a.n || '') + ' ' + (a.ex || '')).includes(q)));
+      };
+      const ls = linhas.filter(ok);
+      const okNovos = l => ok(l.slice(0, 5).concat([+f.area || -1], l.slice(6)));
+      const sel = f.autor && D.autores.find(a => a.id === f.autor);
+      const as = document.getElementById('autorSel');
+      as.hidden = !sel;
+      if (sel) as.innerHTML = `Só as emendas de <b>${rotAutor(sel)}</b>${sel.ex ? ` (inclui as herdadas de ${esc(sel.ex)})` : ''}. <button class="lnk" type="button" id="tiraAutor">Ver todos os autores</button>`;
+      const t = soma(ls, () => 1)[0] || { n: 0, emp: 0, liq: 0, pago: 0, rap: 0 };
+      const rotAno = f.ano === 'todos' ? `${D.anos_detalhe[0]} a ${ult}` : String(anos[0]);
+      document.getElementById('cif').innerHTML = `<div class="cifra"><span class="cifra__n">${R(t.emp)}</span><span class="cifra__r">empenhado nas emendas de ${rotAno}</span></div>
+        <div class="cifra"><span class="cifra__n">${R(t.liq)}</span><span class="cifra__r">liquidado</span></div>
+        <div class="cifra"><span class="cifra__n">${R(t.pago)}</span><span class="cifra__r">pago no ano</span></div>
+        <div class="cifra"><span class="cifra__n">${R(t.rap)}</span><span class="cifra__r">restos a pagar pagos depois</span></div>
+        <div class="cifra"><span class="cifra__n">${num(t.n)}</span><span class="cifra__r">${t.n === 1 ? 'emenda' : 'emendas'}</span></div>`;
+      const filtroLink = (k, v) => { const p = new URLSearchParams(location.search); p.set(k, v); p.set('aba', 'emendas'); return '?' + p.toString(); };
+      let linhasT, colunas, titulo, sub = '', nome = 'emendas_' + rotAno.replace(/ /g, '_'), ordenar = 'emp';
+      const nLink = (k, v) => ({ id: 'n', rot: 'Emendas', cls: 'n', ordem: 'desc', html: x => `<a href="${filtroLink(k, typeof v === 'function' ? v(x) : x.k)}">${num(x.n)}</a>`, csv: x => x.n });
+      if (aba === 'autores') {
+        titulo = 'Por autor';
+        sub = 'Parlamentares, bancadas estaduais e comissões. O número de emendas leva à lista delas.';
+        linhasT = soma(ls, l => l[2]).map(s => Object.assign(s, { a: D.autores[s.k] }));
+        colunas = [{ id: 'nome', rot: 'Autor', v: x => x.a.n, html: x => rotAutor(x.a) + (x.a.ex ? `<br><small>herdou emendas de ${esc(x.a.ex)}</small>` : '') },
+          { id: 'tipo', rot: 'Casa, partido e UF', v: x => tipoAutor(x.a) }, nLink('autor', x => x.a.id)].concat(VALORES());
+        nome = 'emendas_por_autor_' + rotAno.replace(/ /g, '_');
+      } else if (aba === 'partidos') {
+        titulo = 'Por partido';
+        sub = 'Só emendas individuais de parlamentares, pelo partido atual de cada um. Bancadas e comissões ficam fora.';
+        const pls = ls.filter(l => D.autores[l[2]].pid && D.autores[l[2]].partido);
+        linhasT = soma(pls, l => D.autores[l[2]].partido).map(s => Object.assign(s, { na: new Set(pls.filter(l => D.autores[l[2]].partido === s.k).map(l => l[2])).size }));
+        colunas = [{ id: 'k', rot: 'Partido', html: x => lPart(x.k) }, { id: 'na', rot: 'Autores', cls: 'n', ordem: 'desc' }, nLink('partido')].concat(VALORES());
+        nome = 'emendas_por_partido_' + rotAno.replace(/ /g, '_');
+      } else if (aba === 'estados') {
+        titulo = 'Por estado do destino';
+        sub = 'Estado onde a emenda vai ser gasta, segundo o orçamento. Emendas nacionais, para uma região ou para o exterior ficam numa linha só.';
+        linhasT = soma(ls, l => l[3] || '-');
+        colunas = [{ id: 'k', rot: 'Estado', v: x => x.k === '-' ? 'Nacional, região ou exterior' : UFS[x.k] || x.k }, nLink('uf')].concat(VALORES());
+        nome = 'emendas_por_estado_' + rotAno.replace(/ /g, '_');
+      } else if (aba === 'areas') {
+        titulo = 'Por área';
+        sub = 'Função do orçamento a que a emenda se destina (saúde, urbanismo, agricultura...).';
+        linhasT = soma(ls, l => l[5]);
+        colunas = [{ id: 'k', rot: 'Área', v: x => D.funcoes[x.k] }, nLink('area', x => String(x.k))].concat(VALORES());
+        nome = 'emendas_por_area_' + rotAno.replace(/ /g, '_');
+      } else if (aba === 'emendas') {
+        titulo = 'Emendas';
+        sub = 'Uma linha por emenda, ação e destino, como no Portal. O código leva à página oficial da emenda.';
+        linhasT = ls.map(l => ({ c: l[0], ti: l[1], a: D.autores[l[2]], dest: destino(l[4], l[3]), area: D.funcoes[l[5]], emp: l[6], liq: l[7], pago: l[8], rap: l[9] }));
+        colunas = [{ id: 'c', rot: 'Código', cls: 'nw', html: x => `<a href="${portal(x.c, (D.tipos[x.ti] || [])[0])}" rel="noopener" target="_blank">${x.c}</a>` },
+          { id: 'autor', rot: 'Autor', v: x => x.a.n, html: x => rotAutor(x.a) }, { id: 'tipo', rot: 'Tipo', v: x => (D.tipos[x.ti] || [, '—'])[1] },
+          { id: 'dest', rot: 'Destino' }, { id: 'area', rot: 'Área' }].concat(VALORES());
+        nome = 'emendas_lista_' + rotAno.replace(/ /g, '_');
+      }
+      document.getElementById('tituloCorte').textContent = aba === 'novos' ? 'Empenhos e pagamentos novos' : titulo;
+      document.getElementById('subCorte').textContent = sub;
+      if (aba === 'novos') { tab = null; abaAtual = aba; return novos(f, f.area ? okNovos : ok); }
+      const op = { linhas: linhasT, colunas, nomeCsv: nome, ordenar, dir: 'desc', limite: 50, passo: 100,
+        contagem: n => `${num(n)} ${aba === 'emendas' ? (n === 1 ? 'linha' : 'linhas') : (n === 1 ? 'item' : 'itens')}` };
+      if (tab && abaAtual === aba) tab.redesenhar(linhasT); else tab = P.tabela('#t', op);
+      abaAtual = aba;
+      const ta = document.getElementById('tiraAutor');
+      if (ta) ta.onclick = () => { form.elements.autor.value = ''; form.onchange(); };
+    };
+    // empenhos e pagamentos novos: o que mudou de um arquivo diário do Portal para o seguinte
+    async function novos(f, ok) {
+      const alvo = document.getElementById('t');
+      let n;
+      try { n = await json('emendas/novos.json'); } catch (e) { P.falha(alvo, e, 'os empenhos novos'); return; }
+      document.getElementById('subCorte').textContent = `Diferença entre um arquivo diário do Portal e o anterior, nos últimos ${n.dias} dias, emenda por emenda. Vale qualquer ano de emenda e qualquer área; os outros filtros valem.`;
+      if (!n.arquivos.length) { alvo.innerHTML = '<p class="vazio">Ainda não há dois arquivos do Portal para comparar. A primeira comparação aparece depois da próxima atualização do arquivo, que o Portal publica uma vez por dia.</p>'; return; }
+      const its = n.itens.filter(x => ok([x[1], x[3], x[4] == null ? -1 : x[4], x[7], x[6], -1, 0, 0, 0, 0]))
+        .map(x => ({ data: x[0], c: x[1], ano: x[2], ti: x[3], a: x[4] != null ? D.autores[x[4]] : { n: x[5] || '—', t: 'outro' }, dest: destino(x[6], x[7]), demp: x[8], dpago: x[9], nova: x[10] }));
+      P.tabela(alvo, {
+        linhas: its, nomeCsv: 'emendas_empenhos_novos', ordenar: 'data', dir: 'desc', limite: 50, passo: 100,
+        vazio: 'Nenhuma mudança com estes filtros.',
+        colunas: [{ id: 'data', rot: 'Arquivo do Portal', cls: 'nw', html: x => data(x.data), ordem: 'desc' },
+          { id: 'c', rot: 'Emenda', cls: 'nw', html: x => `<a href="${portal(x.c, (D.tipos[x.ti] || [])[0])}" rel="noopener" target="_blank">${x.c}</a>${x.nova ? '<br><small>nova no arquivo</small>' : ''}` },
+          { id: 'autor', rot: 'Autor', v: x => x.a.n, html: x => rotAutor(x.a) }, { id: 'dest', rot: 'Destino' },
+          val('Empenho novo', 'demp'), val('Pagamento novo', 'dpago')],
+      });
+    }
+    function serie() {
+      const anos = D.anos, tids = D.tipos.map(t => t[0]);
+      const f = form.elements.tipo.value;
+      const usa = tids.map((t, i) => i).filter(i => !f || (f === 'ind' ? i < 2 : tids[i] === f));
+      const v = (a, i, k) => D.serie.filter(s => s[0] === a && s[1] === i).reduce((t, s) => t + s[k], 0);
+      const cores = P.tons('marca').concat([P.cor('line')]);
+      const opcao = {
+        grid: { left: 64, right: 12, top: 34, bottom: 24 },
+        legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 12 } },
+        tooltip: { trigger: 'axis', valueFormatter: x => R(x) },
+        xAxis: { type: 'category', data: anos.map(String), axisTick: { show: false } },
+        yAxis: { type: 'value', axisLabel: { formatter: x => R(x).replace('R$ ', ''), fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
+        series: usa.map(i => ({ name: D.tipos[i][1], type: 'bar', stack: 'e', barMaxWidth: 30, itemStyle: { color: cores[i] }, data: anos.map(a => v(a, i, 4) || null) })),
+      };
+      if (grafSerie) grafSerie.then(g => g && g.setOption(opcao, true)); else grafSerie = P.grafico(document.getElementById('gSerie'), opcao);
+      const linhas = anos.flatMap(a => usa.map(i => ({ ano: a, tipo: D.tipos[i][1], n: D.serie.filter(s => s[0] === a && s[1] === i).reduce((t, s) => t + s[3], 0), emp: v(a, i, 4), liq: v(a, i, 5), pago: v(a, i, 6), rap: v(a, i, 7) })).filter(x => x.emp || x.pago || x.rap));
+      if (tabSerie) return tabSerie.redesenhar(linhas);
+      tabSerie = P.tabela('#tSerie', { linhas, nomeCsv: 'emendas_serie_anual', ordenar: 'ano', dir: 'desc', limite: 10, passo: 100,
+        colunas: [{ id: 'ano', rot: 'Ano', ordem: 'desc' }, { id: 'tipo', rot: 'Tipo' }, { id: 'n', rot: 'Emendas', cls: 'n', ordem: 'desc' }].concat(VALORES()) });
+    }
+    form.oninput = form.onchange = () => { P.params(Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]))); desenha(); };
+    form.onsubmit = ev => ev.preventDefault();
+    form.elements.tipo.addEventListener('change', serie);
+    document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => { form.elements.aba.value = b.dataset.aba === 'autores' ? '' : b.dataset.aba; form.onchange(); });
+    document.getElementById('limpa').onclick = () => { Object.keys(PADRAO).forEach(k => { if (k !== 'aba') form.elements[k].value = ''; }); form.onchange(); };
+    desenha();
+  }
+  document.addEventListener('DOMContentLoaded', iniciar);
+})();

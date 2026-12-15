@@ -41,6 +41,7 @@ FONTES = {
         "documentacao": "https://legis.senado.leg.br/dadosabertos/v3/api-docs",
         "servicos": [
             ("Senadores em exercício", "/dadosabertos/senador/lista/atual", TESTADO_EM),
+            ("Senadores das três últimas legislaturas, com os períodos de exercício (autores de emendas)", "/dadosabertos/senador/lista/legislatura/{inicio}/{fim}", "2026-12-15"),
             ("Filiações, mandatos e comissões do senador", "/dadosabertos/senador/{codigo}/filiacoes, /mandatos, /comissoes", TESTADO_EM),
             ("Blocos parlamentares", "/dadosabertos/composicao/lista/blocos", TESTADO_EM),
             ("Lideranças vigentes", "/dadosabertos/composicao/lideranca?vigente=S", TESTADO_EM),
@@ -80,6 +81,16 @@ FONTES = {
              "/dadosabertos/senador/{codigo}/discursos?dataInicio=AAAAMMDD&dataFim=AAAAMMDD", "2026-12-07"),
         ],
         "aviso": "Guarda o registro oficial de cada discurso desde 01/02/2023, sem o texto inteiro. A primeira coleta se espalha por várias rotinas.",
+    },
+    "emendas": {
+        "nome": "Portal da Transparência (CGU) — Emendas parlamentares",
+        "pagina": "https://portaldatransparencia.gov.br/emendas",
+        "documentacao": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares",
+        "servicos": [
+            ("Arquivo único das emendas (seis tabelas: emendas, por favorecido, convênios, parcerias e planos de trabalho)",
+             "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares/UNICO", "2026-12-15"),
+        ],
+        "aviso": "O Portal refaz o arquivo uma vez por dia; a rotina baixa só quando ele muda. Valores em reais correntes. A API do Portal pede chave e não é usada.",
     },
     "tse": {
         "nome": "Tribunal Superior Eleitoral — resultados oficiais de 2026",

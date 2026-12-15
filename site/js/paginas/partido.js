@@ -67,6 +67,9 @@
         <p class="nota">O tom de cada discurso é lido pelo Claude, modelo de inteligência artificial da Anthropic, a partir do texto oficial: apoia, critica, misto, cita o governo sem avaliar ou não trata dele. Apoio nos discursos: apoia vale 1, misto vale meio e critica vale 0, entre os que avaliam o governo; a porcentagem de cada parlamentar aparece com ao menos ${num(f.minimo_tom || 5)} desses discursos. Média do partido: a média simples desses parlamentares, cada um com o mesmo peso, quando há ao menos ${num(f.minimo_partido_tom || 3)} deles. O trecho de cada discurso está na ficha do parlamentar. <a href="/sobre#tom">Método completo</a>.</p>
         ${fonte(f.fonte_tom, 'leitura do tom fora do site, conferida por trecho literal')}</section>` : ''}
       <section class="bloco"><div class="bloco__top"><h2>Entradas e saídas na legislatura</h2><span class="contagem">trocas de partido desde fevereiro de 2023</span></div><div id="tMov"></div>${fonte(f.fonte)}</section>
+      ${f.emendas && f.emendas.anos.length ? `<section class="bloco" id="emendas"><div class="bloco__top"><h2>Emendas ao orçamento</h2><span class="contagem">emendas individuais de ${num(f.emendas.n_autores)} parlamentares que hoje estão no partido</span></div>
+        <div class="colunas colunas--tab"><div><div id="tEmAno"></div></div><div><h3>Autores com mais empenho</h3><div id="tEmAut"></div></div></div>
+        <p class="nota">Partido atual de cada parlamentar, mesmo que a emenda seja de quando estava em outro. Empenho é a reserva do dinheiro; pagamento inclui os restos a pagar pagos nos anos seguintes. <a href="/emendas?partido=${encodeURIComponent(f.sigla)}&ano=todos">Ver no painel de emendas</a>.</p>${fonte(f.emendas.fonte)}</section>` : ''}
       <section class="bloco"><div class="bloco__top"><h2>Proposições recentes de parlamentares do partido</h2><span class="contagem">primeiro autor do ${esc(f.sigla)}, apresentadas nos últimos 12 meses</span></div><div id="tProp"></div>${fonte(f.fonte)}</section>`;
     document.getElementById('acoes').append(P.botaoAcompanhar('partido', f.sigla, f.sigla));
     for (const casa of ['camara', 'senado']) {
@@ -90,6 +93,14 @@
       colunas: [{ id: 'chave', rot: 'Proposição', cls: 'nw', v: x => P.rotProp(x.chave), html: x => lProp(x.chave) }, { id: 'ementa', rot: 'Ementa', cls: 'larga' },
         { id: 'autor', rot: 'Primeiro autor', html: x => lParl(x.pid, x.autor) }, { id: 'data', rot: 'Apresentação', cls: 'nw', html: x => data(x.data), ordem: 'desc' }],
     });
+    if (f.emendas && f.emendas.anos.length) {
+      const val = (rot, id) => ({ id, rot, cls: 'n', ordem: 'desc', html: x => P.reais(x[id]), csv: x => P.reaisCsv(x[id]) });
+      P.tabela('#tEmAno', { linhas: f.emendas.anos.map(x => ({ ano: x[0], n: x[1], emp: x[2], pago: x[4] + x[5] })), nomeCsv: `emendas_${f.sigla}`, ordenar: 'ano', dir: 'desc', limite: 10,
+        colunas: [{ id: 'ano', rot: 'Ano', html: x => `<a href="/emendas?partido=${encodeURIComponent(f.sigla)}&ano=${x.ano}">${x.ano}</a>` }, { id: 'n', rot: 'Emendas', cls: 'n' }, val('Empenhado', 'emp'), val('Pago', 'pago')] });
+      P.tabela('#tEmAut', { linhas: f.emendas.autores, nomeCsv: `emendas_autores_${f.sigla}`, ordenar: 'empenhado', dir: 'desc', limite: 10, passo: 20,
+        contagem: n => `${num(n)} de ${num(f.emendas.n_autores)}`,
+        colunas: [{ id: 'nome', rot: 'Parlamentar', html: a => lParl(a.id, a.nome) }, { id: 'uf', rot: 'UF' }, { id: 'n', rot: 'Emendas', cls: 'n', ordem: 'desc' }, val('Empenhado', 'empenhado'), val('Pago', 'pago')] });
+    }
     const anos = [...new Set(['camara', 'senado'].flatMap(c => Object.keys(f.casas[c].governismo_ano || {})))].sort();
     if (!anos.length) { document.getElementById('gGov').outerHTML = '<p class="vazio">Sem votos nominais com orientação do Governo.</p>'; return; }
     P.grafico(document.getElementById('gGov'), {

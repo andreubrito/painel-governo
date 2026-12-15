@@ -107,6 +107,25 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if sem_data == 0 else erro)(f"discursos sem data: {sem_data}")
             m = _encolheu(resumo, resumo_anterior, "discursos")
             (erro if m else ok)(m or f"discursos: sem queda relevante ({(resumo or {}).get('discursos')})")
+        elif fonte == "emendas":
+            con = duckdb.connect()
+            arq = os.path.join(d, "emendas.parquet")
+            cols = {c[0] for c in con.execute(f"describe select * from read_parquet('{arq}')").fetchall()}
+            faltam = {"codigo", "ano", "tipo", "cod_autor", "autor", "empenhado", "liquidado", "pago", "rap_pago"} - cols
+            (ok if not faltam else erro)("colunas esperadas presentes" if not faltam else "colunas ausentes: " + ", ".join(sorted(faltam)))
+            anos = con.execute(f"select min(ano), max(ano), count(*) from read_parquet('{arq}')").fetchone()
+            (ok if anos[1] and anos[1] >= hoje.year - 1 else erro)(f"emendas de {anos[0]} a {anos[1]} ({anos[2]} linhas)")
+            neg = con.execute(f"select count(*) from read_parquet('{arq}') where empenhado < 0 or pago < 0").fetchone()[0]
+            (ok if neg == 0 else aviso)(f"emendas com valor empenhado ou pago negativo: {neg}")
+            maior = con.execute(f"select count(*) from read_parquet('{arq}') where pago > empenhado + 0.01").fetchone()[0]
+            (ok if maior == 0 else aviso)(f"emendas com pago maior que o empenhado: {maior}")
+            tipos = {r[0] for r in con.execute(f"select distinct tipo from read_parquet('{arq}')").fetchall()}
+            from tratamento.emendas import TIPOS
+            novos = tipos - set(TIPOS)
+            (ok if not novos else aviso)("tipos de emenda conhecidos" if not novos else "tipos de emenda novos na fonte: " + ", ".join(sorted(novos)))
+            for k in ("emendas", "convenios", "parcerias", "favorecidos"):
+                m = _encolheu(resumo, resumo_anterior, k)
+                (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
         elif fonte == "tse":
             import csv
             with open(os.path.join(d, "camara_2027.csv"), encoding="utf-8") as f:
