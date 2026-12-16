@@ -1,22 +1,22 @@
 {
  "chave": "PDL-174-2024",
  "rotulo": "PDL 174/2024",
- "dica": "Aprova a renovação, por dez anos e sem exclusividade, da autorização da Associação Comunitária de Apoio às Entidades - ACAE para executar rádio comunitária em Caibi, Estado de Santa Catarina.",
- "ficha": "Aprova o ato que renova a autorização da Associação Comunitária de Apoio às Entidades - ACAE para executar serviço de radiodifusão comunitária. A renovação vale por dez anos, sem direito de exclusividade, no Município de Caibi, Estado de Santa Catarina.",
+ "dica": "Aprova a renovação, por 10 anos a partir de 8 de dezembro de 2019, da autorização da Associação Comunitária de Apoio às Entidades - ACAE para executar radiodifusão comunitária em Caibi, Santa Catarina, sem direito de exclusividade.",
+ "ficha": "Aprova o ato da Portaria nº 3.495, de 31 de agosto de 2021, do Ministério das Comunicações, que renova a autorização da Associação Comunitária de Apoio às Entidades - ACAE. O serviço é de radiodifusão comunitária, no Município de Caibi, Estado de Santa Catarina. A renovação vale por 10 anos, a partir de 8 de dezembro de 2019, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2428290",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165500",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2410524"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4ec1bd12-e985-4adc-af94-efcfa3a1ab79"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2410524",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4ec1bd12-e985-4adc-af94-efcfa3a1ab79",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

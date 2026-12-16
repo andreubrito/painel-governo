@@ -1,18 +1,18 @@
 {
  "chave": "PDL-274-2026",
  "rotulo": "PDL 274/2026",
- "dica": "Aprova o Acordo sobre o Reconhecimento Mútuo de Medidas de Proteção às Mulheres em Situações de Violência de Gênero entre Estados Partes do Mercosul e Estados Associados, assinado em Assunção, em 20 de julho de 2022.",
- "ficha": "Aprova o Acordo sobre o Reconhecimento Mútuo de Medidas de Proteção às Mulheres em Situações de Violência de Gênero, assinado em Assunção em 20 de julho de 2022. Ficam sujeitos à aprovação do Congresso os atos que possam resultar em denúncia ou revisão do Acordo e os ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional. A expressão “violência de gênero” será interpretada conforme a Constituição Federal e a legislação brasileira de proteção à mulher.",
+ "dica": "Aprova o texto do Acordo sobre o Reconhecimento Mútuo de Medidas de Proteção às Mulheres em Situações de Violência de Gênero entre Estados Partes do Mercosul e Estados Associados, assinado em Assunção, em 20 de julho de 2022.",
+ "ficha": "Aprova o texto do Acordo, assinado em Assunção, em 20 de julho de 2022. Ficam sujeitos à aprovação do Congresso Nacional os atos que possam resultar em denúncia ou revisão do Acordo e os ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional. A expressão violência de gênero será interpretada em conformidade com a Constituição Federal e com a legislação brasileira de proteção à mulher.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2620905",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176152",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187453"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a18fc50-7cfb-4929-83fb-3d4526cde6d2"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187453",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-10-29",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a18fc50-7cfb-4929-83fb-3d4526cde6d2",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

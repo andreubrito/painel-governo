@@ -1,22 +1,22 @@
 {
  "chave": "PDL-519-2023",
  "rotulo": "PDL 519/2023",
- "dica": "Aprova a autorização, por dez anos e sem exclusividade, para a Associação Comunitária de Sumaré executar rádio comunitária no Município de Sumaré, Estado de São Paulo.",
- "ficha": "Aprova o ato do Ministério das Comunicações que autoriza a Associação Comunitária de Sumaré a executar serviço de radiodifusão comunitária. A autorização vale por dez anos, sem direito de exclusividade, no Município de Sumaré, Estado de São Paulo.",
+ "dica": "Aprova a autorização à Associação Cultural Comunitária de Sumaré para executar, por 10 anos e sem exclusividade, radiodifusão comunitária em Sumaré, São Paulo.",
+ "ficha": "Aprova o ato da Portaria nº 892, de 10 de maio de 2016, do Ministério das Comunicações, que outorga autorização à Associação Cultural Comunitária de Sumaré. O serviço é de radiodifusão comunitária, no Município de Sumaré, Estado de São Paulo. A autorização é por 10 anos, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2414748",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165438",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2378301"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a1c14fc7-c3f4-423d-a0d6-15d7a523d7b1"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2378301",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a1c14fc7-c3f4-423d-a0d6-15d7a523d7b1",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

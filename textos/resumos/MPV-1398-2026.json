@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1398-2026",
  "rotulo": "MPV 1398/2026",
- "dica": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 300.000.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional, para a ação Ações de Proteção e Defesa Civil.",
- "ficha": "Abre crédito extraordinário, isto é, acrescenta ao orçamento, como despesa urgente, R$ 300.000.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional. O dinheiro atende à programação do Anexo: a ação Ações de Proteção e Defesa Civil, do programa Gestão de Riscos e de Desastres, na Administração Direta do ministério.",
+ "dica": "Abre crédito extraordinário de R$ 300.000.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional, para a ação Ações de Proteção e Defesa Civil - Nacional.",
+ "ficha": "Fica aberto crédito extraordinário de R$ 300.000.000,00 em favor do Ministério da Integração e do Desenvolvimento Regional. O valor é destinado ao programa Gestão de Riscos e de Desastres, na ação Ações de Proteção e Defesa Civil. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2648616",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176006",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2c9576ed-917e-4792-a2d8-5b250281e75a"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0314a108-f88f-4d64-85a0-f3cec4679249"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2c9576ed-917e-4792-a2d8-5b250281e75a",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0314a108-f88f-4d64-85a0-f3cec4679249",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-11",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

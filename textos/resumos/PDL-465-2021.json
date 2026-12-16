@@ -1,16 +1,18 @@
 {
  "chave": "PDL-465-2021",
  "rotulo": "PDL 465/2021",
- "dica": "Aprova o ato que renova a autorização da Associação Cultural e Comunitária Prima para executar, por dez anos e sem exclusividade, serviço de radiodifusão comunitária em Monte Mor (SP).",
- "ficha": "Aprova a portaria do Ministério das Comunicações nº 2.624, de 29 de junho de 2015, que renova, a partir de 12 de dezembro de 2011, a autorização da Associação Cultural e Comunitária Prima para executar serviço de radiodifusão comunitária no Município de Monte Mor, Estado de São Paulo. O prazo é de dez anos, sem direito de exclusividade.",
+ "dica": "Aprova a renovação, por 10 anos a partir de 12 de dezembro de 2011, da autorização da Associação Cultural e Comunitária Prima para executar radiodifusão comunitária em Monte Mor, São Paulo, sem direito de exclusividade.",
+ "ficha": "Aprova o ato da Portaria nº 2.624, de 29 de junho de 2015, do Ministério das Comunicações, que renova a autorização da Associação Cultural e Comunitária Prima. O serviço é de radiodifusão comunitária, no Município de Monte Mor, Estado de São Paulo. A renovação vale por 10 anos, a partir de 12 de dezembro de 2011, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2294847",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168498",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2059327"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9f38837c-744a-4097-9fb3-0e6eb6e67a48"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2059327",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9f38837c-744a-4097-9fb3-0e6eb6e67a48",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
