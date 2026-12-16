@@ -1,22 +1,22 @@
 {
  "chave": "PDL-404-2024",
  "rotulo": "PDL 404/2024",
- "dica": "Aprova a renovação, por dez anos e sem exclusividade, da permissão da Rádio Marabá LTDA para executar rádio em frequência modulada no Município de Maracaju, Estado do Mato Grosso do Sul.",
- "ficha": "Aprova o ato do Ministério das Comunicações que renova a permissão da Rádio Marabá LTDA para executar serviço de radiodifusão sonora em frequência modulada. A renovação vale por dez anos, sem direito de exclusividade, e conta a partir de 1 de agosto de 2013. A emissora atua no Município de Maracaju, Estado do Mato Grosso do Sul.",
+ "dica": "Aprova a renovação, por 10 anos a partir de 1º de agosto de 2013, da permissão da Rádio Marabá Ltda. para explorar rádio em frequência modulada em Maracaju, Mato Grosso do Sul, sem direito de exclusividade.",
+ "ficha": "Aprova o ato da Portaria nº 5.370, de 25 de abril de 2022, do Ministério das Comunicações, que renova a permissão da Rádio Marabá Ltda. O serviço é de radiodifusão sonora em frequência modulada, no Município de Maracaju, Estado de Mato Grosso do Sul. A renovação vale por 10 anos, a partir de 1º de agosto de 2013, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2474077",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171145",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830665"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b827933a-6df7-4d42-a059-d8b56f41c7a5"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830665",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b827933a-6df7-4d42-a059-d8b56f41c7a5",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PDL-127-2024",
  "rotulo": "PDL 127/2024",
- "dica": "Aprova a renovação, por dez anos e sem exclusividade, da autorização da Associação Comunitária de Conchal para executar rádio comunitária no Município de Conchal, Estado de São Paulo.",
- "ficha": "Aprova o ato que renova a autorização da Associação Comunitária de Conchal para executar serviço de radiodifusão comunitária. A renovação vale por dez anos, sem direito de exclusividade, no Município de Conchal, Estado de São Paulo.",
+ "dica": "Aprova a renovação, por 10 anos a partir de 5 de março de 2017, da autorização da Associação Comunitária de Conchal para executar radiodifusão comunitária em Conchal, São Paulo, sem direito de exclusividade.",
+ "ficha": "Aprova o ato da Portaria nº 135, de 22 de julho de 2020, do Ministério das Comunicações, que renova a autorização da Associação Comunitária de Conchal. O serviço é de radiodifusão comunitária, no Município de Conchal, Estado de São Paulo. A renovação vale por 10 anos, a partir de 5 de março de 2017, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2426548",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165472",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406576"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2e9621d9-4790-4522-a586-a9ec8c776d97"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406576",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2e9621d9-4790-4522-a586-a9ec8c776d97",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

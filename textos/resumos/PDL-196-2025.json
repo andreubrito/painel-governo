@@ -1,22 +1,22 @@
 {
  "chave": "PDL-196-2025",
  "rotulo": "PDL 196/2025",
- "dica": "Aprova a renovação da permissão da Rádio Metrópole Regional FM Ltda. para executar rádio em frequência modulada no Município de Ouro Verde, Estado de São Paulo.",
- "ficha": "Aprova o ato que renova a permissão da Rádio Metrópole Regional FM Ltda. para executar serviço de radiodifusão sonora em frequência modulada. A emissora atua no Município de Ouro Verde, Estado de São Paulo.",
+ "dica": "Aprova a renovação, por 10 anos a partir de 12 de fevereiro de 2020, da permissão da Rádio Metrópole Regional FM Ltda. para explorar rádio em frequência modulada em Ouro Verde, São Paulo, sem direito de exclusividade.",
+ "ficha": "Aprova o ato da Portaria nº 5.921, de 13 de junho de 2022, do Ministério das Comunicações, que renova a permissão da Rádio Metrópole Regional FM Ltda. O serviço é de radiodifusão sonora em frequência modulada, no Município de Ouro Verde, Estado de São Paulo. A renovação vale por 10 anos, a partir de 12 de fevereiro de 2020, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2507008",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173193",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2902695"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d4b442ed-5b46-423f-8f4c-82ee5f7c8ef0"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2902695",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d4b442ed-5b46-423f-8f4c-82ee5f7c8ef0",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

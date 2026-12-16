@@ -1,22 +1,22 @@
 {
  "chave": "PDL-189-2024",
  "rotulo": "PDL 189/2024",
- "dica": "Aprova a renovação, por dez anos e sem exclusividade, da autorização da Associação Comunitária Cultural Amigos de Monte Carlo para executar rádio comunitária em Monte Carlo, Estado de Santa Catarina.",
- "ficha": "Aprova o ato que renova a autorização da Associação Comunitária Cultural Amigos de Monte Carlo para executar serviço de radiodifusão comunitária. A renovação vale por dez anos, sem direito de exclusividade, no Município de Monte Carlo, Estado de Santa Catarina.",
+ "dica": "Aprova a renovação, por 10 anos a partir de 28 de agosto de 2018, da autorização da Associação Comunitária Cultural Amigos de Monte Carlo para executar radiodifusão comunitária em Monte Carlo, Santa Catarina, sem direito de exclusividade.",
+ "ficha": "Aprova o ato da Portaria nº 1.095, de 16 de outubro de 2020, do Ministério das Comunicações, que renova a autorização da Associação Comunitária Cultural Amigos de Monte Carlo. O serviço é de radiodifusão comunitária, no Município de Monte Carlo, Estado de Santa Catarina. A renovação vale por 10 anos, a partir de 28 de agosto de 2018, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2428308",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168492",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2410545"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1257e1af-7197-4260-8ac8-aaca7e1422aa"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2410545",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1257e1af-7197-4260-8ac8-aaca7e1422aa",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

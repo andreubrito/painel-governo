@@ -1,22 +1,22 @@
 {
  "chave": "PDL-156-2024",
  "rotulo": "PDL 156/2024",
- "dica": "Aprova a permissão, por dez anos e sem exclusividade, para o Instituto Federal de Educação, Ciência e Tecnologia Catarinense executar rádio educativa em frequência modulada em Videira, Estado de Santa Catarina.",
- "ficha": "Aprova o ato do Ministério da Ciência, Tecnologia, Inovações e Comunicações que dá permissão ao Instituto Federal de Educação, Ciência e Tecnologia Catarinense para executar serviço de radiodifusão sonora em frequência modulada, com fins exclusivamente educativos. A permissão vale por dez anos, sem direito de exclusividade, no Município de Videira, Estado de Santa Catarina.",
+ "dica": "Aprova a permissão ao Instituto Federal de Educação, Ciência e Tecnologia Catarinense para explorar, por 10 anos e sem exclusividade, rádio em frequência modulada com fins exclusivamente educativos em Videira, Santa Catarina.",
+ "ficha": "Aprova o ato da Portaria nº 4.416, de 28 de setembro de 2018, do Ministério da Ciência, Tecnologia, Inovações e Comunicações, que outorga permissão ao Instituto Federal de Educação, Ciência e Tecnologia Catarinense. O serviço é de radiodifusão sonora em frequência modulada, com fins exclusivamente educativos, no Município de Videira, Estado de Santa Catarina. A permissão é por 10 anos, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2426584",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165493",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406614"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/22c18c2e-81f0-41c4-b628-475a4b8daa98"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406614",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/22c18c2e-81f0-41c4-b628-475a4b8daa98",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

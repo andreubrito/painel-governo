@@ -1,22 +1,22 @@
 {
  "chave": "PDL-462-2023",
  "rotulo": "PDL 462/2023",
- "dica": "Aprova a autorização, por dez anos e sem exclusividade, para a Associação Comunitária Cultural Ação e Cidadania de Vinhedo executar rádio comunitária no Município de Vinhedo, Estado de São Paulo.",
- "ficha": "Aprova o ato do Ministério da Ciência, Tecnologia, Inovações e Comunicações que autoriza a associação a executar serviço de radiodifusão comunitária em Vinhedo, Estado de São Paulo. A autorização vale por dez anos, sem direito de exclusividade.",
+ "dica": "Aprova a autorização à Associação Comunitária Cultural Ação e Cidadania de Vinhedo para executar, por 10 anos e sem exclusividade, radiodifusão comunitária em Vinhedo, São Paulo.",
+ "ficha": "Aprova o ato da Portaria nº 4.979, de 24 de setembro de 2019, do Ministério da Ciência, Tecnologia, Inovações e Comunicações, que outorga autorização à Associação Comunitária Cultural Ação e Cidadania de Vinhedo. O serviço é de radiodifusão comunitária, no Município de Vinhedo, Estado de São Paulo. A autorização é por 10 anos, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2406628",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/163654",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364419"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ea9c00f6-7741-4c1c-a956-b20e4fc1f5e4"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364419",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ea9c00f6-7741-4c1c-a956-b20e4fc1f5e4",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

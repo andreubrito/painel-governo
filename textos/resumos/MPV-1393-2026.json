@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1393-2026",
  "rotulo": "MPV 1393/2026",
- "dica": "Cria o Desenrola Brasil 3.0, que autoriza a União a comprar carteiras de dívidas atrasadas de pessoas físicas, com deságio, para renegociá-las, e prevê medidas de crédito responsável.",
- "ficha": "A União poderá comprar carteiras de dívidas de pessoas físicas, de instituições financeiras e de outros credores, como serviços públicos e comércio varejista, em disputa pelo maior deságio. Valem dívidas com valor original inferior a R$ 10.000,00 e deságio mínimo de 90%. O Conselho Monetário Nacional adotará medidas de crédito responsável. A medida também dá novo prazo ao Desenrola Adimplentes.",
+ "dica": "Institui o Desenrola Brasil 3.0: a União fica autorizada a comprar e renegociar dívidas inadimplidas de pessoas físicas e microempreendedores individuais. Aumenta as multas por elevação de preço sem justa causa de combustíveis.",
+ "ficha": "Institui o Desenrola Brasil 3.0, com duração até 30 de junho de 2028. A União fica autorizada a adquirir de forma onerosa carteiras de dívidas inadimplidas de pessoas físicas e microempreendedores individuais, por procedimento competitivo com regras definidas em ato do Ministério da Fazenda. Aumenta as multas por elevação de preço sem justa causa na comercialização de combustíveis, biocombustíveis e derivados de petróleo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2647154",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175870",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182103"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217131"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182103",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217131",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto aprovado na comissão mista",
+ "texto_lido_data": "2026-12-15",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

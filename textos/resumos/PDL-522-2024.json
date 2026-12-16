@@ -1,22 +1,22 @@
 {
  "chave": "PDL-522-2024",
  "rotulo": "PDL 522/2024",
- "dica": "Aprova a renovação, por dez anos e sem exclusividade, da autorização da Associação Cultural e Beneficente de Marapanim para executar rádio comunitária em Marapanim, Estado do Pará.",
- "ficha": "Aprova o ato que renova a autorização da Associação Cultural e Beneficente de Marapanim para executar serviço de radiodifusão comunitária. A renovação vale por dez anos, sem direito de exclusividade, no Município de Marapanim, Estado do Pará.",
+ "dica": "Aprova a renovação, por 10 anos a partir de 23 de junho de 2015, da autorização da Associação Cultural e Beneficente de Marapanim para executar radiodifusão comunitária em Marapanim, Pará, sem direito de exclusividade.",
+ "ficha": "Aprova o ato da Portaria nº 5.230, de 28 de setembro de 2017, do Ministério da Ciência, Tecnologia, Inovações e Comunicações, que renova a autorização da Associação Cultural e Beneficente de Marapanim. O serviço é de radiodifusão comunitária, no Município de Marapanim, Estado do Pará. A renovação vale por 10 anos, a partir de 23 de junho de 2015, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2476159",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171392",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2834190"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/73b56453-243b-4c88-8232-80a66826a743"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2834190",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/73b56453-243b-4c88-8232-80a66826a743",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

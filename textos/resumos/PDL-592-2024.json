@@ -1,22 +1,22 @@
 {
  "chave": "PDL-592-2024",
  "rotulo": "PDL 592/2024",
- "dica": "Aprova a renovação da permissão de uma empresa para operar uma rádio no município de Pedro Gomes, em Mato Grosso do Sul, por dez anos, sem exclusividade.",
- "ficha": "Aprova o ato do Ministério das Comunicações que renova a permissão da Sistema de Radiodifusão Ribas do Rio Pardo Ltda. para executar serviço de rádio em frequência modulada em Pedro Gomes (MS). A renovação vale por dez anos e não dá direito de exclusividade à empresa.",
+ "dica": "Aprova a renovação, por 10 anos a partir de 4 de abril de 2015, da permissão do Sistema de Radiodifusão Ribas do Rio Pardo Ltda. para explorar rádio em frequência modulada em Pedro Gomes, Mato Grosso do Sul, sem exclusividade.",
+ "ficha": "Aprova o ato da Portaria nº 12.447, de 6 de março de 2024, do Ministério das Comunicações, que renova a permissão do Sistema de Radiodifusão Ribas do Rio Pardo Ltda. O serviço é de radiodifusão sonora em frequência modulada, no Município de Pedro Gomes, Estado de Mato Grosso do Sul. A renovação vale por 10 anos, a partir de 4 de abril de 2015, sem direito de exclusividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2477140",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171052",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836502"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/668171d7-67e6-4445-9db1-19b8fdfd2678"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836502",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/668171d7-67e6-4445-9db1-19b8fdfd2678",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

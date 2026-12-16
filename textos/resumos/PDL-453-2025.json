@@ -1,22 +1,22 @@
 {
  "chave": "PDL-453-2025",
  "rotulo": "PDL 453/2025",
- "dica": "Aprova a renovação da concessão da Super Rádio Ltda. (antes Rádio Cacique de São Caetano do Sul) para explorar rádio em frequência modulada, antes em onda média, em São Caetano do Sul (SP).",
- "ficha": "Aprova o ato que renova a concessão dada à Rádio Cacique de São Caetano do Sul, depois transferida à Rádio Difusora do Brasil, hoje chamada Super Rádio Ltda. O serviço de radiodifusão sonora era em onda média e foi adaptado para frequência modulada. Atua no Município de São Caetano do Sul, Estado de São Paulo.",
+ "dica": "Aprova o ato que renova, por 10 anos a partir de 1º de maio de 2014, a concessão outorgada à Rádio Cacique de São Caetano do Sul, depois transferida à Rádio Difusora do Brasil, hoje denominada Super Rádio Ltda., para radiodifusão sonora em São Caetano do Sul.",
+ "ficha": "Aprova o ato da Portaria nº 11.535, de 11 de dezembro de 2023, do Ministério das Comunicações, que renova a concessão outorgada à Rádio Cacique de São Caetano do Sul, depois transferida à Rádio Difusora do Brasil, hoje denominada Super Rádio Ltda. A renovação vale por 10 anos, a partir de 1º de maio de 2014, sem direito de exclusividade, para radiodifusão sonora em onda média, depois adaptada para frequência modulada, em São Caetano do Sul, Estado de São Paulo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2535339",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174712",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955193"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5e2a69ca-dd0a-4034-8859-239341345504"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955193",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5e2a69ca-dd0a-4034-8859-239341345504",
+ "fonte_lida_em": "2026-12-15",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-15",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
