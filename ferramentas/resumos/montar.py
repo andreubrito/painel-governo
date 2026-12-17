@@ -30,9 +30,11 @@ GRUPOS = {1: "Hoje e carteira do Executivo em tramitação", 2: "Prazos e pauta 
 
 
 def _ordem(f):
-    """lote-07 antes de refazer-01: a versão refeita substitui a primeira."""
+    """Vale o rascunho gravado por último: a reescrita substitui a primeira versão, e o lote de uma noite nova
+    substitui a reescrita de uma noite anterior (antes de 16/12/2026 a ordem era pelo nome, e um refazer-NN
+    antigo vencia o resumo novo de uma proposição que ganhou outro texto). No empate, lote-07 antes de refazer-01."""
     nome = os.path.basename(f)
-    return (nome.startswith("refazer"), nome)
+    return (os.path.getmtime(f), nome.startswith("refazer"), nome)
 
 
 def carregar():
