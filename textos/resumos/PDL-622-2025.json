@@ -1,22 +1,22 @@
 {
  "chave": "PDL-622-2025",
  "rotulo": "PDL 622/2025",
- "dica": "Aprova a renovação, por quinze anos e sem exclusividade, da concessão da Fundação Educativa e Cultural de Araras para serviço de sons e imagens com fins exclusivamente educativos em Araras, Estado de São Paulo.",
- "ficha": "Aprova o ato, feito por decreto, que renova a concessão da Fundação Educativa e Cultural de Araras para executar serviço de radiodifusão de sons e imagens, com fins exclusivamente educativos. A renovação vale por quinze anos, sem direito de exclusividade, e conta a partir de 18 de dezembro de 2017. A emissora atua no Município de Araras, Estado de São Paulo.",
+ "dica": "Aprova a renovação, por 15 anos, da concessão da Fundação Educativa e Cultural de Araras para radiodifusão de sons e imagens, com fins exclusivamente educativos, em Araras, São Paulo.",
+ "ficha": "Aprova o ato previsto em decreto que renova, por 15 anos, a partir de 18 de dezembro de 2017, a concessão da Fundação Educativa e Cultural de Araras para explorar, sem direito de exclusividade, radiodifusão de sons e imagens, com fins exclusivamente educativos, em Araras, São Paulo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2550987",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175002",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2982171"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/85e5c6b8-885f-4442-acec-706e10f6c41c"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2982171",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/85e5c6b8-885f-4442-acec-706e10f6c41c",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

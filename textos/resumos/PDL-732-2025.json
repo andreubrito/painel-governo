@@ -1,22 +1,22 @@
 {
  "chave": "PDL-732-2025",
  "rotulo": "PDL 732/2025",
- "dica": "Aprova a renovação da permissão da Santa Cruz FM Ltda. para executar rádio em frequência modulada no Município de Brodowski, Estado de São Paulo.",
- "ficha": "Aprova o ato que renova a permissão da Santa Cruz FM Ltda. para executar serviço de radiodifusão sonora em frequência modulada, no Município de Brodowski, Estado de São Paulo.",
+ "dica": "Aprova a renovação, por 10 anos, da permissão da Santa Cruz FM Ltda. para rádio em frequência modulada em Brodowski, São Paulo, sem direito de exclusividade.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que renova, por 10 anos, a partir de 4 de agosto de 2016, a permissão da Santa Cruz FM Ltda. para explorar, sem direito de exclusividade, radiodifusão sonora em frequência modulada em Brodowski, São Paulo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2565015",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175013",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008511"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bc26de3f-20e1-48b7-92e6-8cce8d5cf732"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008511",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bc26de3f-20e1-48b7-92e6-8cce8d5cf732",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

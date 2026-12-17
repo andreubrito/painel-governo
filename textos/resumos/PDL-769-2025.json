@@ -1,22 +1,22 @@
 {
  "chave": "PDL-769-2025",
  "rotulo": "PDL 769/2025",
- "dica": "Aprova a renovação da permissão da Fundação Cultural São Judas Tadeu para executar rádio em frequência modulada, com fins exclusivamente educativos, em Paraíso do Tocantins, Estado do Tocantins.",
- "ficha": "Aprova o ato que renova a permissão da Fundação Cultural São Judas Tadeu para executar serviço de radiodifusão sonora em frequência modulada, com fins exclusivamente educativos, no Município de Paraíso do Tocantins, Estado do Tocantins.",
+ "dica": "Aprova a renovação, por 10 anos, da permissão da Fundação Cultural São Judas Tadeu para rádio em frequência modulada com fins exclusivamente educativos em Paraíso do Tocantins, Tocantins.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que renova, por 10 anos, a partir de 21 de junho de 2023, a permissão da Fundação Cultural São Judas Tadeu para explorar, sem direito de exclusividade, radiodifusão sonora em frequência modulada, com fins exclusivamente educativos, em Paraíso do Tocantins, Tocantins.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2566825",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174718",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3011811"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/323a3356-e1c2-41f8-9db8-2863498f7748"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3011811",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/323a3356-e1c2-41f8-9db8-2863498f7748",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
