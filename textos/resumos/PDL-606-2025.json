@@ -1,22 +1,22 @@
 {
  "chave": "PDL-606-2025",
  "rotulo": "PDL 606/2025",
- "dica": "Aprova a renovação da concessão da Rádio Itapuã de Pato Branco Ltda. (antes Ampla Rádio e Comunicações Ltda.) para explorar rádio em frequência modulada, antes em onda média, em Pato Branco, Estado do Paraná.",
- "ficha": "Aprova o ato que renova a concessão dada à Ampla Rádio e Comunicações Ltda., hoje chamada Rádio Itapuã de Pato Branco Ltda. O serviço de radiodifusão sonora era em onda média e foi adaptado para frequência modulada. Atua no Município de Pato Branco, Estado do Paraná.",
+ "dica": "Aprova a renovação, por 10 anos, da concessão da Ampla Rádio e Comunicações Ltda., hoje Rádio Itapuã de Pato Branco Ltda., para rádio em onda média, depois adaptada para frequência modulada, em Pato Branco, Paraná.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que renova, por 10 anos, a partir de 7 de julho de 2023, a concessão da Ampla Rádio e Comunicações Ltda., atualmente denominada Rádio Itapuã de Pato Branco Ltda., para explorar, sem direito de exclusividade, rádio em onda média, posteriormente adaptada para frequência modulada, em Pato Branco, Paraná.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2547314",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173240",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2976910"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a8777a99-9964-44c2-b228-090b3aa9ac41"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2976910",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a8777a99-9964-44c2-b228-090b3aa9ac41",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

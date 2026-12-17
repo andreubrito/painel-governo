@@ -1,21 +1,21 @@
 {
  "chave": "PDL-383-2025",
  "rotulo": "PDL 383/2025",
- "dica": "Aprova a renovação, por dez anos, da permissão da Rádio Lontrense FM Ltda. para o serviço de rádio em frequência modulada em Salto do Lontra, no Paraná.",
- "ficha": "Aprova o ato do governo que renova, por dez anos e sem direito de exclusividade, a permissão da Rádio Lontrense FM Ltda. para executar serviço de radiodifusão sonora em frequência modulada. A emissora continua autorizada a funcionar no Município de Salto do Lontra, no Paraná.",
+ "dica": "Aprova a renovação, por 10 anos, da permissão da Rádio Lontrense FM Ltda. para rádio em frequência modulada em Salto do Lontra, Paraná, sem direito de exclusividade.",
+ "ficha": "Aprova o ato que renova, por 10 anos, a partir de 13 de outubro de 2018, a permissão da Rádio Lontrense FM Ltda. para explorar, sem direito de exclusividade, radiodifusão sonora em frequência modulada em Salto do Lontra, Paraná.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2532232",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949626"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209330"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949626",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209330",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

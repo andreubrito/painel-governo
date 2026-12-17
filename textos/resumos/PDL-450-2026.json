@@ -1,15 +1,18 @@
 {
  "chave": "PDL-450-2026",
  "rotulo": "PDL 450/2026",
- "dica": "Aprova a portaria que autoriza a Associação Comunitária Cultural e Educacional Bom Samaritano a executar, por dez anos e sem exclusividade, serviço de radiodifusão comunitária em São José da Bela Vista, Estado de São Paulo.",
- "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 11.737, de 02 de janeiro de 2024, que autoriza a Associação Comunitária Cultural e Educacional Bom Samaritano a executar serviço de radiodifusão comunitária no Município de São José da Bela Vista, Estado de São Paulo. A autorização é pelo prazo de dez anos, sem direito de exclusividade.",
+ "dica": "Aprova a outorga de autorização, por 10 anos, à Associação Comunitária Cultural e Educacional Bom Samaritano para executar rádio comunitária em São José da Bela Vista, São Paulo.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que outorga autorização à Associação Comunitária Cultural e Educacional Bom Samaritano para executar, por 10 anos, sem direito de exclusividade, serviço de radiodifusão comunitária em São José da Bela Vista, São Paulo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2627008",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3134565"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177101",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213504"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3134565",
- "fonte_lida_em": "2026-12-06",
- "escrito_em": "2026-12-06",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213504",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

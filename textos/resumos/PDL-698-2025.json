@@ -1,15 +1,18 @@
 {
  "chave": "PDL-698-2025",
  "rotulo": "PDL 698/2025",
- "dica": "Aprova a portaria que autoriza a Associação Cultural e Ambiental de Campo Alegre de Goiás a executar, por dez anos e sem direito de exclusividade, serviço de radiodifusão comunitária no Município de Campo Alegre de Goiás, Estado de Goiás.",
- "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 6.732, de 12 de setembro de 2022, que autoriza a Associação Cultural e Ambiental de Campo Alegre de Goiás a executar, pelo prazo de dez anos, sem direito de exclusividade, serviço de radiodifusão comunitária no Município de Campo Alegre de Goiás, Estado de Goiás.",
+ "dica": "Aprova a outorga de autorização, por 10 anos, à Associação Cultural e Ambiental de Campo Alegre de Goiás para executar rádio comunitária em Campo Alegre de Goiás, Goiás.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que outorga autorização à Associação Cultural e Ambiental de Campo Alegre de Goiás para executar, por 10 anos, sem direito de exclusividade, serviço de radiodifusão comunitária em Campo Alegre de Goiás, Goiás.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2560598",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999070"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177070",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213366"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999070",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213366",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

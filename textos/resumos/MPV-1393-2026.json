@@ -1,18 +1,18 @@
 {
  "chave": "MPV-1393-2026",
  "rotulo": "MPV 1393/2026",
- "dica": "Institui o Desenrola Brasil 3.0: a União fica autorizada a comprar e renegociar dívidas inadimplidas de pessoas físicas e microempreendedores individuais. Aumenta as multas por elevação de preço sem justa causa de combustíveis.",
- "ficha": "Institui o Desenrola Brasil 3.0, com duração até 30 de junho de 2028. A União fica autorizada a adquirir de forma onerosa carteiras de dívidas inadimplidas de pessoas físicas e microempreendedores individuais, por procedimento competitivo com regras definidas em ato do Ministério da Fazenda. Aumenta as multas por elevação de preço sem justa causa na comercialização de combustíveis, biocombustíveis e derivados de petróleo.",
+ "dica": "Cria o Desenrola Brasil 3.0, que autoriza a União a comprar e renegociar dívidas inadimplidas de pessoas físicas e microempreendedores individuais, até 30 de junho de 2028. Aumenta multas por elevação de preço sem justa causa de combustíveis.",
+ "ficha": "Cria o Desenrola Brasil 3.0, modalidade emergencial de renegociação de dívidas de pessoas físicas e microempreendedores individuais inadimplentes, com duração até 30 de junho de 2028. A União fica autorizada a comprar essas dívidas por procedimento competitivo, com deságio mínimo de 90% sobre o valor de face de cada carteira. Também prorroga por cinco anos o Auxílio Gás do Povo e tira da portabilidade automática de salários os benefícios do INSS.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2647154",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175870",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217131"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217938"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217131",
- "fonte_lida_em": "2026-12-15",
- "texto_lido_desc": "texto aprovado na comissão mista",
- "texto_lido_data": "2026-12-15",
- "escrito_em": "2026-12-15",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217938",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

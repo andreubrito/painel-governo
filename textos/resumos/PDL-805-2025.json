@@ -1,22 +1,22 @@
 {
  "chave": "PDL-805-2025",
  "rotulo": "PDL 805/2025",
- "dica": "Aprova a concessão de permissão a uma empresa para explorar uma rádio no município de São Cristóvão, em Sergipe, por dez anos, sem exclusividade.",
- "ficha": "Aprova o ato do Ministério da Ciência, Tecnologia, Inovações e Comunicações que dá à G R Sistema de Comunicação Ltda. a permissão para explorar serviço de rádio em frequência modulada em São Cristóvão (SE). A permissão vale por dez anos e não dá direito de exclusividade.",
+ "dica": "Aprova a outorga de permissão, por 10 anos, à G R Sistema de Comunicação Ltda. para rádio em frequência modulada em São Cristóvão, Sergipe, sem direito de exclusividade.",
+ "ficha": "Aprova o ato do Ministério da Ciência, Tecnologia, Inovações e Comunicações que outorga permissão à G R Sistema de Comunicação Ltda. para explorar, por 10 anos, sem direito de exclusividade, radiodifusão sonora em frequência modulada em São Cristóvão, Sergipe.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2570166",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173411",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3018268"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9ba290a0-1ced-482c-904c-ebdb17fef537"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3018268",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9ba290a0-1ced-482c-904c-ebdb17fef537",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

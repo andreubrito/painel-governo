@@ -1,15 +1,18 @@
 {
  "chave": "PDL-120-2026",
  "rotulo": "PDL 120/2026",
- "dica": "Aprova a portaria que autoriza a Associação Comunitária Social e Artística Amigos da Praia - ACAAP a executar, por dez anos e sem direito de exclusividade, serviço de radiodifusão comunitária no Município de Matinhos, Estado do Paraná.",
- "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 10.865, de 31 de outubro de 2023, que autoriza a Associação Comunitária Social e Artística Amigos da Praia - ACAAP a executar, pelo prazo de dez anos, sem direito de exclusividade, serviço de radiodifusão comunitária no Município de Matinhos, Estado do Paraná.",
+ "dica": "Aprova a outorga de autorização, por 10 anos, à Associação Comunitária Social e Artística Amigos da Praia - ACAAP para executar rádio comunitária em Matinhos, Paraná, sem direito de exclusividade.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que outorga autorização à Associação Comunitária Social e Artística Amigos da Praia - ACAAP para executar, por 10 anos, sem direito de exclusividade, serviço de radiodifusão comunitária em Matinhos, Paraná.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2608732",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3097070"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177072",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213509"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3097070",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213509",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

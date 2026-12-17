@@ -1,21 +1,22 @@
 {
  "chave": "PDL-665-2025",
  "rotulo": "PDL 665/2025",
- "dica": "Aprova a renovação, por dez anos, da concessão da Rádio Difusora de São João Nepomuceno Ltda. para o serviço de rádio em frequência modulada em São João Nepomuceno, em Minas Gerais.",
- "ficha": "Aprova o ato do governo que renova, por dez anos e sem direito de exclusividade, a concessão da Rádio Difusora de São João Nepomuceno Ltda. A concessão era de rádio em onda média, depois adaptada para frequência modulada. A emissora continua autorizada a funcionar no município de São João Nepomuceno, em Minas Gerais.",
+ "dica": "Aprova a renovação, por 10 anos, da concessão da Rádio Difusora de São João Nepomuceno Ltda. para rádio em onda média, depois adaptada para frequência modulada, em São João Nepomuceno, Minas Gerais.",
+ "ficha": "Aprova o ato do Ministério das Comunicações que renova, por 10 anos, a partir de 1º de maio de 2024, a concessão da Rádio Difusora de São João Nepomuceno Ltda. para explorar, sem direito de exclusividade, rádio em onda média, posteriormente adaptada para frequência modulada, em São João Nepomuceno, Minas Gerais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2560560",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999005"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177081",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209339"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999005",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209339",
+ "fonte_lida_em": "2026-12-16",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-16",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
