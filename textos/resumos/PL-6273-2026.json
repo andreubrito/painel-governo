@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6273-2026",
+ "rotulo": "PL 6273/2026",
+ "dica": "Exclui do cálculo da renda familiar do Benefício de Prestação Continuada os rendimentos do trabalho, de até 1 salário-mínimo, da pessoa cuidadora do mesmo grupo familiar que cuida de idoso acima de 65 anos ou de pessoa com deficiência.",
+ "ficha": "Muda a regra de renda do Benefício de Prestação Continuada: deixam de ser computados os rendimentos do trabalho, de até 1 salário-mínimo, da pessoa cuidadora integrante do mesmo grupo familiar que exerça efetiva e habitualmente o cuidado do requerente idoso acima de 65 anos ou pessoa com deficiência, conforme dispuser o regulamento. A lei vale na data da publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176960",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1fe571f3-1997-4194-8afa-5cd006f8796f"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1fe571f3-1997-4194-8afa-5cd006f8796f",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-15",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

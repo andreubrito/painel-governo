@@ -1,0 +1,22 @@
+{
+ "chave": "PL-2413-2021",
+ "rotulo": "PL 2413/2021",
+ "dica": "Declara a nadadora Maria Lenk Patronesse do Esporte Brasileiro.",
+ "ficha": "Declara a nadadora Maria Lenk Patronesse do Esporte Brasileiro. Autoriza citar essa designação logo após o nome dela no texto de todas as publicações oficiais que a ela se refiram. A lei vale na data da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2289354",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172259",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067467"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067467",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-19",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "chave": "PL-3675-2024",
+ "rotulo": "PL 3675/2024",
+ "dica": "Confere ao Município de Porto Alegre, no Rio Grande do Sul, o título de Capital Nacional da Cerveja Artesanal e prevê que o poder público poderá apoiar eventos, feiras e festivais ligados à cerveja artesanal.",
+ "ficha": "Confere ao Município de Porto Alegre, no Estado do Rio Grande do Sul, o título de Capital Nacional da Cerveja Artesanal. O poder público municipal e estadual, em cooperação com a União, poderá apoiar e incentivar eventos, feiras e festivais de promoção da cerveja artesanal, bem como a formação e a capacitação de produtores locais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2459035",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175239",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158180"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158180",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-07-17",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

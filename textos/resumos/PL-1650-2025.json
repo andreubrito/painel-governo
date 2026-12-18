@@ -1,0 +1,22 @@
+{
+ "chave": "PL-1650-2025",
+ "rotulo": "PL 1650/2025",
+ "dica": "Institui o Dia Nacional das Famílias Atípicas, em 15 de maio, e prevê que o Poder Executivo federal poderá promover ações de conscientização, de combate ao preconceito e de divulgação de direitos.",
+ "ficha": "Institui o Dia Nacional das Famílias Atípicas, a ser celebrado anualmente em 15 de maio. Considera atípicas as famílias compostas de pessoas com deficiência, doenças raras, transtornos do neurodesenvolvimento ou outras condições que demandem cuidados especiais e acolhimento contínuo. Nessa data, o Poder Executivo federal poderá promover ações como palestras, oficinas, campanhas de mídia e eventos culturais, também em parceria com órgãos públicos e entidades.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2497079",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172511",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060174"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060174",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

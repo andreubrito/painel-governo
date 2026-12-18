@@ -1,0 +1,22 @@
+{
+ "chave": "PL-2331-2022",
+ "rotulo": "PL 2331/2022",
+ "dica": "Regula serviços de vídeo sob demanda, plataformas de compartilhamento de vídeos e televisão por internet oferecidos a usuários no Brasil, mesmo com sede fora do país, e cria nova modalidade de Condecine, a contribuição para o cinema nacional.",
+ "ficha": "Regula serviços de vídeo sob demanda, plataformas de compartilhamento de conteúdos audiovisuais e televisão por aplicação de internet oferecidos a usuários baseados no Brasil, independentemente da localização da sede ou da infraestrutura, e cria nova modalidade de Condecine. Define esses serviços e deixa de fora, entre outros, conteúdo jornalístico, jogos eletrônicos, material educacional e a transmissão simultânea de canais de radiodifusão.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2432409",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154545",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1f0882ff-d68f-400d-9df2-d25fefa5b4fc"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1f0882ff-d68f-400d-9df2-d25fefa5b4fc",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-14",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

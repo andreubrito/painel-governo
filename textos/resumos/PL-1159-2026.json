@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1159-2026",
+ "rotulo": "PL 1159/2026",
+ "dica": "Garante, a pedido, atendimento presencial e suporte humano nos serviços essenciais à pessoa idosa, ao consumidor e ao usuário de serviço público. O fornecedor só digital pode cumprir com atendimento humano remoto e gratuito, se houver alternativa presencial em outros fornecedores.",
+ "ficha": "Garante, mediante solicitação, atendimento presencial e suporte humano nos serviços essenciais à pessoa idosa, ao consumidor e ao usuário de serviço público. São essenciais os serviços financeiros prestados por instituições autorizadas pelo Banco Central do Brasil, os de saúde, previdência social, água e energia elétrica, entre outros definidos em regulamento. O fornecedor que presta o serviço só por meios digitais pode cumprir com atendimento humano remoto e gratuito, se o consumidor tiver alternativa presencial em outros fornecedores. Para a pessoa idosa, as instituições devem manter profissional capacitado de forma permanente; a lei vale 180 dias após a publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173057",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4e842d23-da4f-498a-8a50-284041a770e2"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4e842d23-da4f-498a-8a50-284041a770e2",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado em turno no Senado",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
