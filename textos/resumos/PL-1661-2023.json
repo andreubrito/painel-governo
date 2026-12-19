@@ -1,0 +1,22 @@
+{
+ "chave": "PL-1661-2023",
+ "rotulo": "PL 1661/2023",
+ "dica": "Inclui a Modamix, evento realizado no Município de Itabaianinha, no Estado de Sergipe, no Calendário Turístico Oficial do Brasil, vinculado ao Ministério do Turismo.",
+ "ficha": "Inclui a Modamix, evento realizado no Município de Itabaianinha, no Estado de Sergipe, no Calendário Turístico Oficial do Brasil, vinculado ao Ministério do Turismo. A lei vale na data da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2355102",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172515",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060162"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060162",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

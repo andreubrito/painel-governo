@@ -1,0 +1,22 @@
+{
+ "chave": "PL-984-2023",
+ "rotulo": "PL 984/2023",
+ "dica": "Dá o nome de Ponte do Turismo Ecológico à ponte que liga Capanema, no Paraná, a Comandante Andresito, na Província de Misiones, na Argentina.",
+ "ficha": "Dá o nome de Ponte do Turismo Ecológico à ponte que faz a integração internacional entre a cidade de Capanema, no Estado do Paraná, e a cidade de Comandante Andresito, na Província de Misiones, na Argentina. A lei vale na data da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2350483",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174946",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154013"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154013",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-07-03",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

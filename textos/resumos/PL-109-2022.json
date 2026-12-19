@@ -1,0 +1,22 @@
+{
+ "chave": "PL-109-2022",
+ "rotulo": "PL 109/2022",
+ "dica": "Cria a Rota Turística da Quarta Colônia, em municípios do Rio Grande do Sul, com apoio dos programas oficiais de regionalização do turismo.",
+ "ficha": "Cria a Rota Turística da Quarta Colônia, para estimular as atividades turísticas em municípios do Rio Grande do Sul, entre eles Agudo, Dona Francisca e Silveira Martins, e a direciona aos segmentos de turismo cultural, rural e científico, entre outros. A estruturação, a gestão e a promoção dos atrativos da rota recebem apoio dos programas oficiais de regionalização do turismo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2313953",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175232",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158163"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158163",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-07-17",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

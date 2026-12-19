@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4874-2026",
+ "rotulo": "PL 4874/2026",
+ "dica": "Reserva no mínimo 15% de percentuais de investimento em pesquisa e inovação, contrapartida dos incentivos da Zona Franca de Manaus e da Lei de Informática, a instituições com sede ou estabelecimento principal no Acre, Amapá, Rondônia, Roraima e Amazonas, exceto a região metropolitana de Manaus.",
+ "ficha": "No mínimo 15% de percentuais de investimento em pesquisa, desenvolvimento e inovação das Leis nºs 8.248 e 8.387, de 1991, vai a Instituições Científicas, Tecnológicas e de Inovação (ICTs) e a instituições de pesquisa ou ensino mantidas pelo poder público, com sede ou estabelecimento principal no Acre, Amapá, Rondônia, Roraima e Amazonas, exceto a região metropolitana de Manaus. No percentual do inciso VI do § 4º do art. 2º da Lei nº 8.387, vai só a ICTs criadas e mantidas pelo poder público nesses estados. Os órgãos federais que acompanham as contrapartidas divulgam todo ano os valores aplicados. Vale a partir do exercício seguinte ao da publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175341",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2d9a19b7-411b-49bb-aeda-4b84eb2574bf"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2d9a19b7-411b-49bb-aeda-4b84eb2574bf",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2026-12-11",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

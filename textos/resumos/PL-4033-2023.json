@@ -1,0 +1,22 @@
+{
+ "chave": "PL-4033-2023",
+ "rotulo": "PL 4033/2023",
+ "dica": "Confere ao Município de Cachoeiro de Itapemirim, no Estado do Espírito Santo, o título de Capital Nacional do Mármore.",
+ "ficha": "Confere ao Município de Cachoeiro de Itapemirim, no Estado do Espírito Santo, o título de Capital Nacional do Mármore. A lei vale na data da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2381032",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172475",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067675"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067675",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-19",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

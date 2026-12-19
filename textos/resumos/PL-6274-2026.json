@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6274-2026",
+ "rotulo": "PL 6274/2026",
+ "dica": "Fixa em R$ 100,00 o valor mínimo que operadoras de planos de saúde e plataformas digitais de intermediação devem pagar ao psicólogo por atendimento individual, sem desconto de taxas ou comissões, sob pena de sanções.",
+ "ficha": "Fixa em R$ 100,00 o valor mínimo pago ao psicólogo por atendimento individual de até cinquenta minutos pelas operadoras de planos de saúde e pelas plataformas digitais de intermediação, sem dedução de taxas, comissões e encargos, ressalvados os tributos. O valor é reajustado em 1º de janeiro pelo INPC. Cláusula com remuneração menor é nula, e as operadoras e plataformas sujeitam-se a sanções. Vale 180 dias após a publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176961",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/105b9494-ac84-4e62-b33a-3888d281367a"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/105b9494-ac84-4e62-b33a-3888d281367a",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-15",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

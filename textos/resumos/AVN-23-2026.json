@@ -1,0 +1,22 @@
+{
+ "chave": "AVN-23-2026",
+ "rotulo": "AVN 23/2026",
+ "dica": "Encaminha à Comissão Mista de Planos, Orçamentos Públicos e Fiscalização cópia de acórdãos do Tribunal de Contas da União sobre o acompanhamento dos resultados fiscais da União, nas receitas e despesas primárias do 4º bimestre de 2026.",
+ "ficha": "Encaminha ao presidente da Comissão Mista de Planos, Orçamentos Públicos e Fiscalização cópia dos Acórdãos 3217/2026 e 3309/2026, proferidos pelo Plenário do Tribunal de Contas da União nas sessões de 25/11/2026 e 2/12/2026. O processo trata do acompanhamento dos resultados fiscais da União quanto às receitas e despesas primárias do 4º bimestre de 2026, para subsidiar a Comissão e o relatório sobre as contas do Presidente da República relativas a 2026.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2666743",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177049",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218273"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218273",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

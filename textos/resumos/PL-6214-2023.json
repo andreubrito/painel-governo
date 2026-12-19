@@ -1,0 +1,22 @@
+{
+ "chave": "PL-6214-2023",
+ "rotulo": "PL 6214/2023",
+ "dica": "Confere ao Município de Guarapuava, no Estado do Paraná, o título de Capital Nacional da Madeira Engenheirada.",
+ "ficha": "Confere ao Município de Guarapuava, no Estado do Paraná, o título de Capital Nacional da Madeira Engenheirada. A lei vale na data da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2416561",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173145",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094717"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094717",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-03-18",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

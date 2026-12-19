@@ -1,0 +1,22 @@
+{
+ "chave": "PL-3387-2023",
+ "rotulo": "PL 3387/2023",
+ "dica": "Dá o nome de Rodovia Gil Galdino ao trecho da BR-426 entre os Municípios de Piancó e de Santana dos Garrotes, na Paraíba.",
+ "ficha": "Dá o nome de Rodovia Gil Galdino ao trecho da BR-426 localizado entre os Municípios de Piancó e de Santana dos Garrotes, no Estado da Paraíba. A lei vale na data da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2372596",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175236",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158166"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158166",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-07-17",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

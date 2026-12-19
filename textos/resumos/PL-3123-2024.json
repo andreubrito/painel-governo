@@ -1,0 +1,22 @@
+{
+ "chave": "PL-3123-2024",
+ "rotulo": "PL 3123/2024",
+ "dica": "Cria a Rota Turística da Fé Padre Cícero/Frei Damião, em municípios de Pernambuco e do Ceará, voltada ao turismo cultural, religioso e de natureza, entre outros, com apoio dos programas oficiais de regionalização do turismo.",
+ "ficha": "Cria a Rota Turística da Fé Padre Cícero/Frei Damião, em Araripina, Bodocó, Exu, Ouricuri e Santa Cruz, em Pernambuco, e em Barbalha, Crato, Juazeiro do Norte e Santana do Cariri, no Ceará, incluídos os Municípios criados por desmembramento ou fusão deles. Entre os objetivos estão fortalecer o potencial turístico dos municípios e formar um polo de turismo religioso. A estruturação, a gestão e a promoção dos atrativos recebem apoio dos programas oficiais de regionalização do turismo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2452092",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172320",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060175"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060175",
+ "fonte_lida_em": "2026-12-17",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-19",
+ "escrito_em": "2026-12-17",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
