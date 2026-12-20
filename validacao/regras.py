@@ -10,6 +10,10 @@ import os
 import duckdb
 
 ENCOLHIMENTO_MAXIMO = 0.20
+# Proposições sem ementa: a Câmara às vezes registra um projeto com a ementa em branco (PL 6463/2026, apresentado em
+# 17/12/2026, veio assim na API e no arquivo anual; era 1 em 27.647). Até 10 publicam com aviso em /dados; mais que
+# isso indica arquivo mal lido ou coluna trocada na fonte e reprova a coleta (vale o dado anterior).
+SEM_EMENTA_MAXIMO = 10
 
 
 def _ler(d, nome):
@@ -24,6 +28,42 @@ def _encolheu(novo, anterior, chave):
     if n < a * (1 - ENCOLHIMENTO_MAXIMO):
         return f"{chave}: {n} contra {a} na coleta anterior (queda maior que {int(ENCOLHIMENTO_MAXIMO * 100)}%)"
     return None
+
+
+def _nome_prop(t, n, a):
+    return f"{t} {n}/{a}"
+
+
+def regra_sem_ementa(linhas):
+    """linhas: (siglaTipo, numero, ano, dataApresentacao) de cada proposição sem ementa. Devolve (nivel, mensagem)."""
+    if not linhas:
+        return "ok", "proposições sem ementa: 0"
+    nomes = ", ".join(_nome_prop(*x[:3]) + (f" de {x[3][8:10]}/{x[3][5:7]}/{x[3][:4]}" if x[3] else "") for x in linhas[:5])
+    nomes += f" e mais {len(linhas) - 5}" if len(linhas) > 5 else ""
+    if len(linhas) > SEM_EMENTA_MAXIMO:
+        return "erro", f"proposições sem ementa: {len(linhas)}, mais que as {SEM_EMENTA_MAXIMO} toleradas ({nomes})"
+    return "aviso", f"proposições sem ementa na fonte: {len(linhas)} ({nomes}); vão ao site sem ementa até a Câmara registrá-la"
+
+
+def regra_queda_vetos(resumo, resumo_anterior):
+    """Queda grande de vetos só passa quando a fonte confirma, veto a veto, que os que saíram da lista não tramitam mais
+    (coleta/congresso.py grava a conferência em resumo["vetos_saidos"]). Devolve (nivel, mensagem)."""
+    m = _encolheu(resumo, resumo_anterior, "vetos")
+    if not m:
+        return "ok", f"vetos: sem queda relevante ({(resumo or {}).get('vetos')})"
+    s = (resumo or {}).get("vetos_saidos")
+    n, a = resumo["vetos"], resumo_anterior["vetos"]
+    if not s:
+        return "erro", m + "; sem a conferência dos vetos que saíram da lista"
+    if s["total"] >= a - n and s["sem_tramitacao"] == s["total"]:
+        sit = "; ".join(f"{k.lower()}: {q}" for k, q in sorted(s["situacoes"].items(), key=lambda x: -x[1]))
+        return "ok", (f"vetos: {n} contra {a} na coleta anterior; os {s['total']} que saíram da lista não tramitam mais, "
+                      f"conferidos um a um no processo do Senado ({sit})")
+    if s["total"] < a - n:
+        return "erro", m + f"; a conferência achou só {s['total']} vetos fora da lista, menos que a queda de {a - n}"
+    falta = s["total"] - s["sem_tramitacao"]
+    ex = (s.get("ainda_tramitando") or []) + (s.get("sem_resposta") or [])
+    return "erro", m + f"; dos {s['total']} que saíram, {falta} não tiveram confirmado o fim da tramitação" + (f" (ex.: {', '.join(ex[:3])})" if ex else "")
 
 
 def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
@@ -49,9 +89,12 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if sem == 0 else aviso)(f"votos sem votação correspondente: {sem}")
             dup = con.execute(f"select count(*) - count(distinct idVotacao || '-' || deputado_id) from read_parquet('{d}/votos.parquet')").fetchall()[0][0]
             (ok if dup == 0 else erro)(f"votos repetidos (mesmo deputado na mesma votação): {dup}")
-            for col in ("id", "siglaTipo", "numero", "ano", "ementa"):
+            for col in ("id", "siglaTipo", "numero", "ano"):
                 nulos = con.execute(f"select count(*) from read_parquet('{d}/proposicoes.parquet') where {col} is null").fetchall()[0][0]
                 (ok if nulos == 0 else erro)(f"proposições sem {col}: {nulos}")
+            sem_ementa = con.execute(f"""select siglaTipo, numero, ano, dataApresentacao from read_parquet('{d}/proposicoes.parquet')
+                                         where ementa is null or trim(ementa) = '' order by dataApresentacao""").fetchall()
+            regras.append(regra_sem_ementa(sem_ementa))
             for k in ("votacoes", "votos", "proposicoes", "comissoes", "partidos"):
                 m = _encolheu(resumo, resumo_anterior, k)
                 (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
@@ -78,9 +121,9 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if all(x.get("fimPrazo") for x in pz) else aviso)(f"{len(pz)} prazos vigentes com data final")
             vet = _ler(d, "vetos.json")
             (ok if all((x.get("Materia") or {}).get("Numero") for x in vet) else erro)(f"{len(vet)} vetos com número")
-            for k in ("vetos", "processos_presidencia"):
-                m = _encolheu(resumo, resumo_anterior, k)
-                (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
+            regras.append(regra_queda_vetos(resumo, resumo_anterior))
+            m = _encolheu(resumo, resumo_anterior, "processos_presidencia")
+            (erro if m else ok)(m or f"processos_presidencia: sem queda relevante ({(resumo or {}).get('processos_presidencia')})")
         elif fonte == "discursos":
             chaves, futuras, sem_data = set(), 0, 0
             repetidas = 0

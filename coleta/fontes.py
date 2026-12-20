@@ -66,6 +66,8 @@ FONTES = {
             ("Prazos vigentes", "/dadosabertos/processo/prazo?dataReferencia=", TESTADO_EM),
             ("Processo por identificador", "/dadosabertos/processo/{idProcesso}", TESTADO_EM),
             ("Vetos em tramitação", "/dadosabertos/materia/vetos/aposrcn", TESTADO_EM),
+            ("Situação de cada veto que saiu da lista (confirma deliberado ou prejudicado antes de aceitar uma queda grande)",
+             "/dadosabertos/processo?sigla=VET&numero=&ano=", "2026-12-20"),
             ("Agenda do Congresso", "/dadosabertos/plenario/agenda/cn/{inicio}/{fim}", TESTADO_EM),
             ("Processos de autoria da Presidência", "/dadosabertos/processo?autor=Presidência da República&tramitando=S", TESTADO_EM),
         ],
