@@ -1,0 +1,70 @@
+"""Confere as regras de validação que separam caso real de falha da fonte (validacao/regras.py).
+
+Uso: python testes/conferir_validacao.py
+Sai com código 1 se alguma regra der nível diferente do esperado.
+
+Casos tirados do que aconteceu em 18 e 19/12/2026:
+- A sessão conjunta de 17/12/2026 deliberou dezenas de vetos e a lista caiu de 118 para 82. A queda só passa quando
+  cada veto que saiu consta sem tramitação no processo do Senado; se algum ainda tramita (resposta cortada da fonte)
+  ou não pôde ser conferido, a coleta reprova e vale o dado anterior.
+- A Câmara registrou o PL 6463/2026 com a ementa em branco. Poucas proposições assim publicam com aviso; muitas
+  (arquivo mal lido, coluna trocada) reprovam.
+"""
+import os
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+from validacao.regras import SEM_EMENTA_MAXIMO, regra_queda_vetos, regra_sem_ementa  # noqa: E402
+
+
+def saidos(total, sem_tramitacao, ainda=(), sem_resposta=()):
+    return {"total": total, "sem_tramitacao": sem_tramitacao,
+            "situacoes": {"VETO DELIBERADO PELO PLENÁRIO": sem_tramitacao - 1, "PREJUDICADA": 1} if sem_tramitacao else {},
+            "ainda_tramitando": list(ainda), "sem_resposta": list(sem_resposta)}
+
+
+ANTES = {"vetos": 118}
+VETOS = [
+    # (descrição, resumo novo, nível esperado)
+    ("sem queda", {"vetos": 120}, "ok"),
+    ("queda pequena (até 20%)", {"vetos": 100}, "ok"),
+    ("sessão conjunta: os 36 que saíram estão sem tramitação", {"vetos": 82, "vetos_saidos": saidos(36, 36)}, "ok"),
+    ("saíram 40 e entraram 4: todos os 40 sem tramitação", {"vetos": 82, "vetos_saidos": saidos(40, 40)}, "ok"),
+    ("resposta cortada: 3 dos que saíram ainda tramitam", {"vetos": 82, "vetos_saidos": saidos(36, 33, ["VET 1/2026", "VET 2/2026", "VET 3/2026"])}, "erro"),
+    ("serviço de processos não respondeu para 1", {"vetos": 82, "vetos_saidos": saidos(36, 35, sem_resposta=["VET 4/2026"])}, "erro"),
+    ("lista vazia da fonte, nenhum confirmado", {"vetos": 0, "vetos_saidos": saidos(118, 0, ["VET 5/2026"])}, "erro"),
+    ("sem a conferência (coletor antigo ou primeira coleta)", {"vetos": 82}, "erro"),
+    ("conferência com menos saídos que a queda", {"vetos": 82, "vetos_saidos": saidos(30, 30)}, "erro"),
+]
+
+PL = ("PL", "6463", "2026", "2026-12-17T19:52:33")
+EMENTA = [
+    ("nenhuma sem ementa", [], "ok"),
+    ("PL 6463/2026, apresentado em 17/12/2026 sem ementa", [PL], "aviso"),
+    ("proposição sem data de apresentação", [("PL", "1", "2026", None)], "aviso"),
+    (f"{SEM_EMENTA_MAXIMO} sem ementa (limite)", [PL] * SEM_EMENTA_MAXIMO, "aviso"),
+    (f"{SEM_EMENTA_MAXIMO + 1} sem ementa", [PL] * (SEM_EMENTA_MAXIMO + 1), "erro"),
+    ("coluna de ementa perdida (todas em branco)", [PL] * 27647, "erro"),
+]
+
+
+def main():
+    falhas = 0
+    for desc, novo, esperado in VETOS:
+        nivel, msg = regra_queda_vetos(novo, ANTES)
+        certo = nivel == esperado
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} vetos · {desc}: {nivel} — {msg}")
+    for desc, linhas, esperado in EMENTA:
+        nivel, msg = regra_sem_ementa(linhas)
+        certo = nivel == esperado
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} ementa · {desc}: {nivel} — {msg[:160]}")
+    total = len(VETOS) + len(EMENTA)
+    print(f"{total - falhas} de {total} casos conferidos")
+    sys.exit(1 if falhas else 0)
+
+
+if __name__ == "__main__":
+    main()
