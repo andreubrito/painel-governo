@@ -1,17 +1,17 @@
 {
  "chave": "PL-1172-2025",
  "rotulo": "PL 1172/2025",
- "dica": "Institui a Carteira Nacional de Pacientes com Doenças Crônicas e Raras e Transplantados, que reúne e disponibiliza informações essenciais de saúde desses pacientes para facilitar o atendimento em serviços de saúde públicos e privados.",
- "ficha": "A carteira terá formato preferencialmente digital e será integrada aos demais meios de identificação do SUS. O Poder Executivo definirá os critérios para emissão, as informações disponibilizadas, a atualização dos dados, o acesso por profissionais de saúde, com autorização do paciente ou em caso de urgência, e a proteção de dados conforme a LGPD. Emissão e uso são gratuitos, com cooperação entre União, Estados, Distrito Federal e Municípios.",
+ "dica": "Cria a Carteira Nacional de Pacientes com Doenças Crônicas e Raras e Transplantados, de âmbito nacional, para reunir e disponibilizar informações de saúde desses pacientes e facilitar o atendimento nos serviços de saúde públicos e privados.",
+ "ficha": "A carteira terá formato preferencialmente digital e será integrada aos demais meios de identificação do Sistema Único de Saúde. O Poder Executivo define os critérios de emissão, as informações disponibilizadas, a atualização dos dados, o acesso pelos profissionais de saúde (com autorização do paciente ou em caso de urgência) e a proteção de dados. Emissão e uso são gratuitos. A lei entra em vigor 180 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2488444",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3024467"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3024467",
- "fonte_lida_em": "2026-12-11",
+ "fonte_lida_em": "2026-12-19",
  "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
  "texto_lido_data": "2025-12-03",
- "escrito_em": "2026-12-11",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

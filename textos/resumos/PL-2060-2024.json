@@ -1,17 +1,17 @@
 {
  "chave": "PL-2060-2024",
  "rotulo": "PL 2060/2024",
- "dica": "Destina ao Fundo Nacional para Calamidades Públicas, Proteção e Defesa Civil (Funcap) a renda líquida de um concurso especial por ano da loteria de prognósticos esportivos, dentro da divisão alternada de quatro concursos anuais com Fenapaes, Cruz Vermelha e Fenapestalozzi.",
- "ficha": "A data do concurso especial é definida pelo gestor do Funcap ou, se não for indicada, pela Caixa Econômica Federal. A Caixa repassa os recursos ao Funcap em até 3 dias úteis da realização do concurso e divulga em seu site a data, o montante arrecadado, a renda líquida e o valor destinado ao Fundo. Os recursos devem ser aplicados nas finalidades do Fundo, especialmente no atendimento a entes federativos atingidos por desastres.",
+ "dica": "Destina ao Fundo Nacional para Calamidades Públicas, Proteção e Defesa Civil a renda líquida de um concurso especial por ano da loteria de prognósticos esportivos, alterando a Lei nº 13.756, de 12 de dezembro de 2018.",
+ "ficha": "A renda líquida de quatro concursos por ano é destinada, alternadamente, à Federação Nacional das Associações de Pais e Amigos dos Excepcionais, à Cruz Vermelha Brasileira, à Federação Nacional das Associações Pestalozzi e ao fundo de calamidades. A Caixa Econômica Federal repassa os recursos ao fundo em até três dias úteis após o concurso e divulga a data, o montante arrecadado, a renda líquida e o valor destinado.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2436538",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3130738"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3130738",
- "fonte_lida_em": "2026-12-11",
+ "fonte_lida_em": "2026-12-19",
  "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
  "texto_lido_data": "2026-06-10",
- "escrito_em": "2026-12-11",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

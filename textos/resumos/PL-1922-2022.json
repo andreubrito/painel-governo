@@ -1,21 +1,21 @@
 {
  "chave": "PL-1922-2022",
  "rotulo": "PL 1922/2022",
- "dica": "Muda a Lei de Saneamento Básico para tratar a água potável e o esgotamento sanitário como direitos humanos, prever bebedouros e banheiros públicos nos logradouros e assegurar tarifa residencial social a famílias do CadÚnico ou com beneficiário do BPC.",
- "ficha": "Passa a prever a disponibilidade de bebedouros e banheiros públicos nos logradouros públicos. Assegura tarifa residencial social à família inscrita no CadÚnico, com membro que receba o BPC ou ocupante de edificação multifamiliar de programas habitacionais para famílias de baixa renda. Essas tarifas não devem comprometer o orçamento familiar acima de 5% da renda. Sem ligação à rede pública, o prestador deve oferecer alternativa que assegure cem litros diários de água potável por residente.",
+ "dica": "Altera a Lei de Saneamento Básico para garantir o acesso à água potável e ao esgotamento sanitário como direitos humanos. Prevê bebedouros e banheiros públicos nos logradouros, tarifa residencial social e ligação de água ou esgoto sem pagamento para quem tem direito a ela.",
+ "ficha": "Garante tarifa residencial social à família que esteja em pelo menos uma destas situações: inscrita no Cadastro Único para Programas Sociais; com membro que receba o Benefício de Prestação Continuada; ou ocupante de edificação multifamiliar de programa habitacional para baixa renda, com medição não individualizada do consumo de água. As tarifas não devem comprometer a renda familiar acima de 5%, nem passar de 50% do valor das unidades residenciais padrões para consumos mensais de até 35 metros cúbicos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2331573",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2195518"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2195518",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2022-07-06",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

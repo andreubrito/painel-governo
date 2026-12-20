@@ -1,17 +1,17 @@
 {
  "chave": "PL-2392-2026",
  "rotulo": "PL 2392/2026",
- "dica": "Institui o Protocolo Nacional de Atendimento e Abordagem Policial à Pessoa com Transtorno do Espectro Autista (TEA), com diretrizes como técnicas de desescalonamento, redução de estímulos sonoros e luminosos, presença de familiar ou cuidador e vedação de condutas vexatórias.",
- "ficha": "Na abordagem, o agente deve, sempre que possível e sem prejuízo da segurança da ocorrência, usar linguagem simples, dar tempo adicional para resposta e acionar apoio especializado em caso de crise. Veda, salvo estrita necessidade, o uso de força física como primeira resposta a manifestações compatíveis com o TEA. Os órgãos do Susp devem elaborar procedimentos operacionais padronizados em 180 dias.",
+ "dica": "Estabelece diretrizes nacionais para o atendimento e a abordagem policial à pessoa com Transtorno do Espectro Autista pelos órgãos de segurança pública e defesa social, com cautelas na abordagem, vedações ao uso da força e capacitação dos agentes.",
+ "ficha": "Na abordagem, o agente deve, sempre que as circunstâncias permitirem, identificar-se, usar linguagem simples, dar tempo adicional para resposta e priorizar a mediação verbal. É vedada a força física exclusivamente por comportamentos associados ao autismo. Os órgãos do Sistema Único de Segurança Pública devem criar procedimentos padronizados e incluir o tema na formação dos profissionais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2624778",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129571"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209445"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129571",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto inicial",
- "texto_lido_data": "2026-05-14",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209445",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

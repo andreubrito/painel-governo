@@ -1,22 +1,22 @@
 {
  "chave": "PL-2720-2023",
  "rotulo": "PL 2720/2023",
- "dica": "Tipifica como crime, com reclusão de 2 a 4 anos e multa, negar conta corrente, crédito ou outro serviço a alguém por ser pessoa exposta politicamente, investigada ou ré em processo em curso. Obriga o banco a justificar por escrito a negativa de conta ou crédito.",
- "ficha": "Tipifica crimes de discriminação contra pessoas expostas politicamente, contra quem responde a investigação ou procedimento investigatório de infração penal, civil ou administrativa e contra réus em processo judicial em curso. Negar-lhes conta corrente, crédito ou outro serviço por essa condição tem pena de reclusão de 2 a 4 anos e multa. Altera a Lei nº 13.506, de 13 de novembro de 2017: a instituição financeira que negar abrir ou manter conta, ou recusar crédito, deve entregar ao solicitante documento escrito com a motivação em até 5 dias úteis, sob multa de R$ 10.000,00 por dia de atraso. A regra vale também para administradoras de meios de pagamento.",
+ "dica": "Veda que instituições financeiras recusem abrir ou manter conta, ou conceder crédito, exclusivamente por a pessoa ser exposta politicamente, define quem são essas pessoas e institui o Fundo para Supervisão do Sistema Financeiro Nacional.",
+ "ficha": "A recusa deve ser motivada por escrito, com fundamento técnico e objetivo, no prazo de 5 dias úteis, e cabe recurso em 30 dias úteis. Medidas de avaliação de risco, diligência reforçada, monitoramento e comunicação ao Conselho de Controle de Atividades Financeiras não são discriminação. A condição de pessoa exposta politicamente dura 180 dias após a pessoa deixar as posições previstas na lei. Familiares, estreitos colaboradores e pessoas jurídicas que ela controle ou de que seja beneficiária final também são alcançados pela proteção da lei.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2364109",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/158351",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cae81d7-f67c-46c4-8ed5-c9976b85b23b"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/124f386e-8e53-4363-8c17-60b68ef6cd11"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cae81d7-f67c-46c4-8ed5-c9976b85b23b",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/124f386e-8e53-4363-8c17-60b68ef6cd11",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

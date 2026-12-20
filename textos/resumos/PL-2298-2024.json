@@ -2,15 +2,17 @@
  "chave": "PL-2298-2024",
  "rotulo": "PL 2298/2024",
  "dica": "Concede ao Município de Toledo, no Estado do Paraná, o título de Capital Nacional da Proteína Animal.",
- "ficha": "Confere ao Município de Toledo, localizado no Estado do Paraná, o título de Capital Nacional da Proteína Animal. A lei entra em vigor na data de sua publicação.",
+ "ficha": "A lei confere o título de Capital Nacional da Proteína Animal ao Município de Toledo, no Estado do Paraná, e entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2439714",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174605",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435312"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4f594799-106a-4e4c-a9b1-04bb67c0ec65"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435312",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4f594799-106a-4e4c-a9b1-04bb67c0ec65",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

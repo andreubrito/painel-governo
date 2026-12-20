@@ -1,15 +1,17 @@
 {
  "chave": "PL-1186-2026",
  "rotulo": "PL 1186/2026",
- "dica": "Dá acréscimo de 10% no valor da Bolsa-Atleta ao beneficiário que comprovar matrícula e frequência regular em instituição de ensino, exceto na categoria estudantil.",
- "ficha": "Acrescenta o § 3º ao art. 52 da Lei Geral do Esporte (Lei nº 14.597, de 14 de junho de 2023). O atleta beneficiário da Bolsa-Atleta, exceto na categoria estudantil, que comprovar matrícula e frequência regular em instituição de ensino fundamental, médio ou superior, pública ou privada, terá acréscimo de 10% sobre o valor da bolsa, observado o limite das dotações orçamentárias disponíveis e na forma do regulamento.",
+ "dica": "Cria acréscimo de 10% no valor da Bolsa-Atleta para o atleta que comprovar matrícula e frequência regular em instituição de ensino fundamental, médio ou superior, pública ou privada. A regra não vale para a categoria estudantil.",
+ "ficha": "Altera a Lei Geral do Esporte. O acréscimo de 10% incide sobre o valor da bolsa recebida, observado o limite das dotações orçamentárias disponíveis e na forma do regulamento. Fica de fora o atleta da categoria estudantil. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2609080",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3098259"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3098259",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-03-16",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

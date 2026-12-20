@@ -1,21 +1,21 @@
 {
  "chave": "PL-1051-2025",
  "rotulo": "PL 1051/2025",
- "dica": "Cria um comitê para analisar investimentos de estrangeiros em empresas brasileiras. O comitê pode restringir, condicionar ou vetar os que afetem a segurança nacional, a ordem pública ou setores estratégicos.",
- "ficha": "Cria o Comitê de Triagem e Cooperação para Investimentos Estrangeiros Diretos no Brasil, formado por representantes de ministérios, pelos presidentes das comissões de relações exteriores da Câmara e do Senado e por representantes da sociedade civil. Investimentos estrangeiros em setores sensíveis, como defesa, energia, telecomunicações, transportes e saúde, terão de ser notificados ao comitê; nos demais setores, a notificação é voluntária. O comitê avalia os riscos de cada caso e pode restringir, condicionar ou vetar a operação. Atinge investidores estrangeiros e empresas brasileiras que os recebem.",
+ "dica": "Institui o Marco Legal de Facilitação de Investimentos Estrangeiros Diretos, com princípios e diretrizes para simplificar procedimentos administrativos e assegurar aos investidores informações claras sobre requisitos, documentos, prazos e custos.",
+ "ficha": "Vale para a administração pública federal direta e indireta, admitida a cooperação com estados, Distrito Federal e municípios. A disponibilização das informações aos investidores privilegiará a integração das bases de dados e dos canais oficiais existentes ao ponto único digital. Fica vedado exigir do investidor informações ou documentos já apresentados por ele ou disponíveis em sistemas oficiais aos quais a autoridade tenha acesso, salvo hipóteses expressamente previstas em lei e necessidade justificada de atualização, complementação ou verificação de autenticidade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2487308",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868538"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217343"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868538",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217343",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

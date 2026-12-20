@@ -1,18 +1,18 @@
 {
  "chave": "MPV-1393-2026",
  "rotulo": "MPV 1393/2026",
- "dica": "Cria o Desenrola Brasil 3.0, que autoriza a União a comprar e renegociar dívidas inadimplidas de pessoas físicas e microempreendedores individuais, até 30 de junho de 2028. Aumenta multas por elevação de preço sem justa causa de combustíveis.",
- "ficha": "Cria o Desenrola Brasil 3.0, modalidade emergencial de renegociação de dívidas de pessoas físicas e microempreendedores individuais inadimplentes, com duração até 30 de junho de 2028. A União fica autorizada a comprar essas dívidas por procedimento competitivo, com deságio mínimo de 90% sobre o valor de face de cada carteira. Também prorroga por cinco anos o Auxílio Gás do Povo e tira da portabilidade automática de salários os benefícios do INSS.",
+ "dica": "Cria o Desenrola Brasil 3.0, que autoriza a União a comprar e renegociar dívidas inadimplidas de pessoas físicas e microempreendedores individuais. Também aumenta multas por elevação de preço sem justa causa de combustíveis e prorroga por cinco anos o Auxílio Gás do Povo.",
+ "ficha": "A União fica autorizada a adquirir carteiras de dívidas inadimplidas por procedimento competitivo, com deságio mínimo de 90% sobre o valor de face e, em regra, para dívidas de valor original inferior a R$ 10.000,00. O programa dura até 30 de junho de 2028. O texto também altera regras do Programa Minha Casa, Minha Vida e amplia prazos de novação de dívidas do Fundo de Compensação de Variações Salariais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2647154",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175870",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217938"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/657bd2ed-007d-4aad-baf6-726c29c9719a"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217938",
- "fonte_lida_em": "2026-12-16",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-12-16",
- "escrito_em": "2026-12-16",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/657bd2ed-007d-4aad-baf6-726c29c9719a",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

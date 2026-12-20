@@ -1,22 +1,22 @@
 {
  "chave": "PL-1874-2022",
  "rotulo": "PL 1874/2022",
- "dica": "Institui a Política Nacional de Economia Circular, com conceitos, objetivos e instrumentos, e altera a Lei nº 10.332, a Lei do Pré-Sal e a Lei de Licitações e Contratos Administrativos para adequá-las à nova política.",
- "ficha": "Institui a Política Nacional de Economia Circular (PNEC), que se aplica às ações do poder público e do setor empresarial industrial, comercial, agropecuário e de serviços. Entre os instrumentos estão o Fórum Nacional de Economia Circular, planos de ação nacional e estaduais, compras públicas, financiamento de pesquisa, direito de reparar, incentivo fiscal, Mecanismo de Transição Justa e educação com foco na circularidade. Altera a Lei nº 10.332, a Lei do Pré-Sal e a Lei de Licitações e Contratos Administrativos para adequá-las à nova política.",
+ "dica": "Cria a Política Nacional de Economia Circular, com conceitos, objetivos e instrumentos como o Fórum Nacional de Economia Circular, planos de ação, compras públicas e incentivo fiscal, e altera a Lei do Pré-Sal e a Lei de Licitações para adequá-las à nova política.",
+ "ficha": "As regras valem para as ações do poder público e do setor empresarial industrial, comercial, agropecuário e de serviços. Entre os instrumentos estão o direito de reparar e o Mecanismo de Transição Justa. A regulamentação de instrumentos que aumentem custos ou imponham obrigações a agentes econômicos ou usuários de serviços públicos deve ser antecedida de análise de impacto regulatório, com participação dos setores alcançados.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2422879",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/153918",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398443"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/72a7dd5d-5b92-46e3-97a1-f04aa04ddbd6"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398443",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/72a7dd5d-5b92-46e3-97a1-f04aa04ddbd6",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
