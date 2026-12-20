@@ -104,7 +104,7 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
         elif fonte == "senado":
             resumo = senado.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"), base_anterior=base)
         elif fonte == "congresso":
-            resumo = congresso.coletar(novo, cfg, hoje, log)
+            resumo = congresso.coletar(novo, cfg, hoje, log, base_anterior=base)
         elif fonte == "emendas":   # nas rotinas rápidas também: o coletor só baixa se o arquivo do Portal mudou
             resumo = emendas.coletar(novo, cfg, hoje, log, base_anterior=base)
         elif fonte == "discursos":

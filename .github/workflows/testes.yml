@@ -58,6 +58,8 @@ jobs:
         run: python testes/conferir_texto.py
       - name: Regras de leitura de Hoje e da Pauta (cancelamento, prazo resolvido, andamento com destaque)
         run: python testes/conferir_leitura.py
+      - name: Validação separa caso real de falha da fonte (vetos deliberados em sessão conjunta, proposição sem ementa)
+        run: python testes/conferir_validacao.py
       - name: Cores nos tokens do estilo e contraste de leitura (paleta Petróleo)
         run: python testes/conferir_cores.py
       - name: Rápida sem a completa da manhã vira coleta inteira

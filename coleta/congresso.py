@@ -2,8 +2,12 @@
 
 Grava em dados/base/congresso/:
   mpv.json, prazos.json, vetos.json, agenda_cn.json, processos_presidencia.json
+  vetos_saidos.json: os vetos que estavam na coleta anterior e saíram da lista, com a situação de cada um no
+  serviço de processos do Senado (a validação só aceita uma queda grande de vetos quando a fonte confirma que
+  os que saíram não tramitam mais: deliberados numa sessão conjunta, prejudicados etc.)
 """
 import datetime as dt
+import json
 import os
 
 from .fontes import SENADO_API as API
@@ -16,7 +20,48 @@ def _lista(x):
     return x if isinstance(x, list) else [x]
 
 
-def coletar(destino, cfg, hoje=None, log=print):
+def _chave_veto(v):
+    m = v.get("Materia") or {}
+    return f"VET {m.get('Numero')}/{m.get('Ano')}"
+
+
+def _conferir_saidos(vetos, base_anterior, log):
+    """Vetos da coleta anterior que não estão na lista nova, com a situação de cada um no serviço de processos.
+
+    Uma sessão conjunta pode deliberar dezenas de vetos de uma vez (17/12/2026: 34 de uma vez, e a lista caiu de
+    118 para 82). Uma resposta cortada da fonte também derruba o número. A diferença está no processo de cada
+    veto que saiu: deliberado ou prejudicado não tramita mais; numa resposta cortada, ele continua tramitando."""
+    arq = os.path.join(base_anterior or "", "vetos.json")
+    if not base_anterior or not os.path.exists(arq):
+        return None
+    with open(arq, encoding="utf-8") as f:
+        antes = json.load(f)
+    agora = {_chave_veto(v) for v in vetos}
+    saidos = [v for v in antes if _chave_veto(v) not in agora]
+
+    def situacao(v):
+        m = v["Materia"]
+        r = json_de(f"{API}/processo?sigla=VET&numero={m['Numero']}&ano={m['Ano']}")
+        r = [x for x in r if x.get("identificacao") == _chave_veto(v)]
+        if len(r) != 1:
+            raise ValueError(f"{len(r)} processos com a identificação {_chave_veto(v)}")
+        return r[0]
+
+    lista = []
+    for v, r in em_paralelo(situacao, saidos, 4):
+        item = {"veto": _chave_veto(v), "codigo": (v.get("Materia") or {}).get("Codigo"), "assunto": v.get("Assunto")}
+        if isinstance(r, Exception):
+            item["erro"] = f"{type(r).__name__}: {r}"[:200]
+        else:
+            item.update(tramitando=r.get("tramitando"), situacao=r.get("situacaoAtual"), atualizado=r.get("dataUltimaAtualizacao"))
+        lista.append(item)
+    encerrados = sum(1 for x in lista if x.get("tramitando") == "Não")
+    if lista:
+        log(f"  congresso: {len(lista)} vetos saíram da lista desde a coleta anterior; {encerrados} sem tramitação no processo do Senado")
+    return lista
+
+
+def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     hoje = hoje or dt.date.today()
     os.makedirs(destino, exist_ok=True)
     p = lambda n: os.path.join(destino, n)
@@ -47,6 +92,16 @@ def coletar(destino, cfg, hoje=None, log=print):
     vet = json_de(f"{API}/materia/vetos/aposrcn")
     vetos = _lista(((vet.get("VetosAposRcnTramitandoCN") or {}).get("Vetos") or {}).get("Veto"))
     gravar_json(p("vetos.json"), vetos)
+    saidos = _conferir_saidos(vetos, base_anterior, log)
+    if saidos is not None:
+        gravar_json(p("vetos_saidos.json"), saidos)
+        situacoes = {}
+        for x in saidos:
+            if x.get("tramitando") == "Não":
+                situacoes[x["situacao"] or "sem situação"] = situacoes.get(x["situacao"] or "sem situação", 0) + 1
+        resumo["vetos_saidos"] = {"total": len(saidos), "sem_tramitacao": sum(situacoes.values()), "situacoes": situacoes,
+                                  "ainda_tramitando": [x["veto"] for x in saidos if x.get("tramitando") == "Sim"][:10],
+                                  "sem_resposta": [x["veto"] for x in saidos if "erro" in x][:10]}
 
     ini = hoje - dt.timedelta(days=hoje.weekday() + 7)
     fim = hoje + dt.timedelta(days=60)
