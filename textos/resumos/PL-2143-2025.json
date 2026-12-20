@@ -1,18 +1,18 @@
 {
  "chave": "PL-2143-2025",
  "rotulo": "PL 2143/2025",
- "dica": "Muda a Lei de Proteção de Cultivares: a proteção vigora por 15 anos a partir da concessão do Certificado Provisório de Proteção, e por 25 anos para videiras, árvores frutíferas, florestais e ornamentais, porta-enxertos e cana-de-açúcar.",
- "ficha": "Altera a Lei nº 9.456, de 25 de abril de 1997, para aumentar o prazo de vigência do direito de proteção de novas cultivares. Também restringe a regra do inciso I do § 1º do art. 10: ela só se aplica a lavouras destinadas à produção para processamento industrial, conduzidas por produtores com propriedades rurais de, no mínimo, 4 módulos fiscais ou 150 ha, o que for maior.",
+ "dica": "Aumenta o prazo de proteção das novas cultivares, que passa a ser de 15 anos, ou de 25 anos para videiras, árvores frutíferas, árvores florestais, árvores e plantas ornamentais, porta-enxertos e cana-de-açúcar.",
+ "ficha": "O prazo conta da concessão do Certificado Provisório de Proteção. O texto também limita um dispositivo do art. 10 a lavouras destinadas ao processamento industrial, conduzidas por produtores com propriedade rural de, no mínimo, 4 módulos fiscais ou 150 hectares, o que for maior, e afasta outras regras do artigo da cultura de flores e plantas ornamentais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2504793",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175107",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158568"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/32bafa9f-2f44-481b-a92c-12e767403fcf"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158568",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-07-08",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/32bafa9f-2f44-481b-a92c-12e767403fcf",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-11",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

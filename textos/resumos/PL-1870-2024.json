@@ -1,16 +1,18 @@
 {
  "chave": "PL-1870-2024",
  "rotulo": "PL 1870/2024",
- "dica": "Reconhece o Movimento Cultural Roraimeira, do Estado de Roraima, como manifestação da cultura nacional.",
- "ficha": "Reconhece o Movimento Cultural Roraimeira, do Estado de Roraima, como manifestação da cultura nacional. A lei passa a valer na data de sua publicação.",
+ "dica": "Reconhece o Movimento Cultural Roraimeira, realizado no Estado de Roraima, como manifestação da cultura nacional.",
+ "ficha": "A lei reconhece como manifestação da cultura nacional o Movimento Cultural Roraimeira, realizado no Estado de Roraima, e entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2434251",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171069",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424629"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6c992e94-0baf-41a2-901e-41700eb884d7"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424629",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6c992e94-0baf-41a2-901e-41700eb884d7",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-11",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,17 +1,17 @@
 {
  "chave": "PL-1000-2025",
  "rotulo": "PL 1000/2025",
- "dica": "Institui a Lei de Incentivo à Economia Azul na Baía de Guanabara: autoriza zonas de desenvolvimento azul, cria programas de fomento à biotecnologia marinha e de incentivos fiscais à reciclagem e remediação ambiental e um sistema de monitoramento da qualidade da água da Baía.",
- "ficha": "Autoriza a criação das Zonas de Desenvolvimento Azul na Baía, delimitadas pelo Ministério do Meio Ambiente e Mudança do Clima com o Governo do Estado do Rio de Janeiro e municípios litorâneos. Prevê isenção de IPI para equipamentos de limpeza e filtragem e redução de até 50% do Imposto de Renda sobre Lucro Real para empresas que destinem pelo menos 30% do faturamento a despoluição e reciclagem de resíduos marinhos. Quem descumprir a lei sujeita-se a multa de até 50 milhões de reais, cancelamento dos incentivos e interdição de atividades poluentes nas zonas.",
+ "dica": "Cria a Lei de Incentivo à Economia Azul na Baía de Guanabara e autoriza zonas de desenvolvimento azul na baía, com programas de apoio à biotecnologia marinha e à reciclagem e remediação ambiental, incluindo incentivos fiscais.",
+ "ficha": "As zonas de desenvolvimento azul são delimitadas pelo Ministério do Meio Ambiente e Mudança do Clima, com o Governo do Estado do Rio de Janeiro e os municípios litorâneos. Prevê isenção do Imposto sobre Produtos Industrializados para equipamentos de limpeza e filtragem da água e redução de até 50% do Imposto de Renda sobre Lucro Real para empresas que destinem pelo menos 30% do faturamento à despoluição e à reciclagem de resíduos marinhos. O descumprimento sujeita a multa de até 50 milhões de reais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2487065",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3011555"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3011555",
- "fonte_lida_em": "2026-12-11",
+ "fonte_lida_em": "2026-12-19",
  "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
  "texto_lido_data": "2026-03-18",
- "escrito_em": "2026-12-11",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

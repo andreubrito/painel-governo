@@ -1,18 +1,18 @@
 {
  "chave": "PL-1134-2025",
  "rotulo": "PL 1134/2025",
- "dica": "Acrescenta ao Código de Trânsito Brasileiro um artigo segundo o qual os padrões de segurança e de saúde dos motoristas profissionais, em relação aos veículos que conduzem, observarão exclusivamente as especificações dos fabricantes, conforme o homologado pela autoridade competente.",
- "ficha": "A regra vale para os padrões de segurança e de saúde dos motoristas profissionais em relação aos veículos por eles conduzidos: observarão apenas as especificações dos fabricantes, de acordo com o homologado pela autoridade competente. A lei entra em vigor na data de sua publicação.",
+ "dica": "Acrescenta ao Código de Trânsito Brasileiro regra segundo a qual os padrões de segurança e de saúde dos motoristas profissionais, quanto às características dos veículos, têm como parâmetro as especificações dos fabricantes, conforme homologado pela autoridade competente.",
+ "ficha": "A regra vale para as características construtivas e técnicas dos veículos conduzidos por motoristas profissionais e preserva as demais normas de segurança e saúde no trabalho. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2487944",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173897",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107893"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ec250a3b-4acc-4768-96a2-1a2837d684cc"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107893",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-05-04",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ec250a3b-4acc-4768-96a2-1a2837d684cc",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,18 +1,18 @@
 {
  "chave": "PL-1024-2020",
  "rotulo": "PL 1024/2020",
- "dica": "Altera a lei que regula as profissões de engenheiro e de engenheiro-agrônomo e revoga a Lei nº 8.195, de 26 de junho de 1991. As áreas de atuação passam a seguir as diretrizes curriculares nacionais, e conflitos com outros conselhos se resolvem por resolução conjunta.",
- "ficha": "O Confea especificará as áreas privativas e as compartilhadas com outras profissões. São privativas de profissional especializado as áreas que exponham o usuário a risco ou possam causar danos à segurança, à saúde ou ao meio ambiente. Enquanto não houver resolução conjunta, vale a norma do conselho que garanta ao profissional a maior margem de atuação. A fiscalização do exercício profissional abrange os tecnólogos das áreas de engenharia e de agronomia.",
+ "dica": "Muda a lei que regula as profissões de engenheiro e de engenheiro-agrônomo, inclusive a definição das áreas de atuação, e revoga a Lei nº 8.195, de 26 de junho de 1991. A fiscalização passa a abranger os tecnólogos das áreas de engenharia e de agronomia.",
+ "ficha": "As áreas de atuação passam a ser definidas com base nas diretrizes curriculares nacionais, e o Conselho Federal de Engenharia e Agronomia detalha as áreas privativas e as compartilhadas com outras profissões. Havendo conflito com outro conselho profissional, a solução é por resolução conjunta; até lá, vale a norma que der ao profissional maior margem de atuação. Estrangeiros contratados podem ter o título registrado temporariamente, considerados a escassez de profissionais de uma especialidade e o interesse nacional.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2242049",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174059",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121288"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/002bf429-8b2f-41d2-905b-22af3609a793"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121288",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-05-06",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/002bf429-8b2f-41d2-905b-22af3609a793",
+ "fonte_lida_em": "2026-12-19",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-19",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
