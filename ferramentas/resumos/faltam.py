@@ -61,7 +61,15 @@ def velhos(dias):
         tipo, num, ano = k.split("-")
         r = suspeitos[k]
         c = candidatos(tipo, camara(tipo, num, ano), senado(tipo, num, ano), num, ano)
-        if not c or c[0]["url"] == r.get("texto_lido"):
+        # o texto mais novo já foi lido: como texto, ou como as emendas juntadas ao texto-base (fica em "fontes")
+        if not c or c[0]["url"] == r.get("texto_lido") or c[0]["url"] in (r.get("fontes") or []):
+            return False
+        # documento de antes da leitura já estava na lista quando o preparar leu, e foi descartado por não trazer o
+        # texto (parecer que só adota o substitutivo de outra comissão, por exemplo); sem isto, a mesma proposição
+        # voltava todas as noites (PL 1000/2025 e PL 1186/2026, em 19 e 20/12/2026). Dois dias de folga para o
+        # documento que entra na lista da Câmara depois da data dele.
+        lido = r.get("fonte_lida_em") or ""
+        if lido and c[0]["data"] < (dt.date.fromisoformat(lido) - dt.timedelta(days=2)).isoformat():
             return False
         atual = (r.get("texto_lido_data") or r.get("fonte_lida_em") or "")
         # o mesmo texto aprovado pela Câmara, servido de novo pelo Senado ao recebê-lo, não conta como mudança
