@@ -1,18 +1,18 @@
 {
  "chave": "PL-2926-2023",
  "rotulo": "PL 2926/2023",
- "dica": "Regula as instituições operadoras de infraestruturas do mercado financeiro no Sistema de Pagamentos Brasileiro, que devem atuar de forma neutra e dar acesso amplo e não discriminatório aos serviços, e dá ao Banco Central do Brasil e à Comissão de Valores Mobiliários a edição das normas.",
- "ficha": "Regula o funcionamento das instituições operadoras de infraestruturas do mercado financeiro sediadas no País, no âmbito do Sistema de Pagamentos Brasileiro. Elas devem atuar de forma neutra, garantir a confiabilidade e a segurança dos serviços, dar acesso amplo e não discriminatório e proteger os dados. O Banco Central do Brasil classifica a infraestrutura cujo volume, natureza dos negócios ou criticidade possa implicar risco ao Sistema Financeiro Nacional, e ele e a Comissão de Valores Mobiliários editam as normas.",
+ "dica": "Define regras para as instituições que operam infraestruturas do mercado financeiro no Sistema de Pagamentos Brasileiro, como processamento de operações para liquidação, depósito centralizado e registro, sob normas do Banco Central e da Comissão de Valores Mobiliários.",
+ "ficha": "Essas instituições devem atuar de forma neutra, com acesso amplo e não discriminatório aos serviços. O Banco Central e a Comissão de Valores Mobiliários editam as normas, inclusive sobre acesso, interconexão e, se houver razoabilidade econômica identificada e fundamentada, tarifas. O Banco Central classifica como sistêmicas as infraestruturas cujo volume, natureza ou criticidade possam implicar risco ao Sistema Financeiro Nacional. A lei revoga a Lei nº 10.214, de 27 de março de 2001.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2367423",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166290",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2826898"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/739d5cef-fa75-4658-8eb8-e1e5c1e681d5"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2826898",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto final aprovado pela Câmara",
- "texto_lido_data": "2024-11-18",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/739d5cef-fa75-4658-8eb8-e1e5c1e681d5",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

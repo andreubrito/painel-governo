@@ -1,17 +1,17 @@
 {
  "chave": "PL-3523-2026",
  "rotulo": "PL 3523/2026",
- "dica": "Torna gratuita a disponibilização eletrônica do Certificado de Registro e Licenciamento de Veículo ao proprietário e proíbe taxa cuja hipótese de incidência seja apenas a emissão ou o envio eletrônico do documento.",
- "ficha": "Acrescenta ao Código de Trânsito Brasileiro a regra de que o certificado é disponibilizado gratuitamente em meio eletrônico, pelos sistemas oficiais. Impressão física ou remessa postal, quando o proprietário pedir, podem ser cobradas até o custo efetivo do serviço. Estados e Distrito Federal têm 180 dias para adequar a legislação tributária.",
+ "dica": "Torna gratuita a expedição e a disponibilização do Certificado de Licenciamento Anual em meio digital ao proprietário do veículo, sem prejuízo das cobranças legalmente devidas pelo licenciamento anual.",
+ "ficha": "A via impressa fornecida pelo órgão de trânsito a pedido do proprietário pode ser cobrada, em valor limitado ao custo efetivo do serviço. Não pode haver cobrança quando o próprio proprietário imprime o documento digital. A mudança no Código de Trânsito Brasileiro vale após sessenta dias da publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2637610",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157940"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207470"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157940",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto inicial",
- "texto_lido_data": "2026-07-07",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207470",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

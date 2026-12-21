@@ -1,18 +1,18 @@
 {
  "chave": "PL-3401-2023",
  "rotulo": "PL 3401/2023",
- "dica": "Institui o Dia da Diversidade Surda, comemorado todo ano em 10 de agosto.",
- "ficha": "Institui o Dia da Diversidade Surda, a ser comemorado todo ano em 10 de agosto. A lei entra em vigor na data de sua publicação.",
+ "dica": "Institui o Dia da Diversidade Surda, a ser comemorado todos os anos em 10 de agosto.",
+ "ficha": "Cria a data comemorativa anual do Dia da Diversidade Surda, em 10 de agosto.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2372660",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172288",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3045746"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5bd83586-ddc0-408e-9ea5-7e6a10eb45b4"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3045746",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2025-12-19",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5bd83586-ddc0-408e-9ea5-7e6a10eb45b4",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-14",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

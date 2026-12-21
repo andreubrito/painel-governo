@@ -1,15 +1,17 @@
 {
  "chave": "PL-3565-2025",
  "rotulo": "PL 3565/2025",
- "dica": "Institui o Polo Nacional de Economia Criativa de Roraima, com sede em Boa Vista, para fomentar atividades econômicas baseadas na cultura, na criatividade e nos saberes ancestrais, como artesanato indígena, audiovisual, turismo cultural e gastronomia regional.",
- "ficha": "Institui, no âmbito da Política Nacional de Economia Criativa, o Polo Nacional de Economia Criativa de Roraima, com sede em Boa Vista e atuação em todo o território do estado e regiões amazônicas conectadas. O Polo funciona como rede articuladora de iniciativas públicas, privadas, comunitárias e institucionais e pode oferecer formação, incubação e capacitação, apoiar cooperativas e empreendimentos criativos e viabilizar espaços para criação e comercialização de bens e serviços culturais. A implementação pode ser feita em parceria entre ministérios, o governo do Estado de Roraima, prefeituras locais, SEBRAE, SESC e SENAC.",
+ "dica": "Inclui no Plano Nacional de Cultura a estratégia de estimular polos territoriais de economia criativa em rede, com prioridade para a Amazônia Legal, as capitais da Região Norte e territórios com baixo acesso a bens, serviços e equipamentos culturais.",
+ "ficha": "Os polos serão apoiados por cooperação federativa, com adesão voluntária dos entes federados e parcerias com instituições públicas, privadas e da sociedade civil. Prevê mapear vocações culturais, criativas, ambientais e socioeconômicas dos territórios e monitorar os polos com indicadores. Na Amazônia Legal, a prioridade são ações voltadas a povos indígenas, comunidades quilombolas, povos e comunidades tradicionais, mestres da cultura popular, juventudes periféricas e agentes culturais locais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2538272",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960868"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189542"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960868",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189542",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-15",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,18 +1,18 @@
 {
  "chave": "PL-4133-2023",
  "rotulo": "PL 4133/2023",
- "dica": "Fixa as bases da política industrial, tecnológica, de inovação e de comércio exterior, apresentada no primeiro ano de cada governo e reunindo os programas oficiais de fomento da administração direta e indireta da União, com objetivos e metas por setores estratégicos, missões ou desafios.",
- "ficha": "Fixa as bases da política industrial, tecnológica, de inovação e de comércio exterior, apresentada no primeiro ano de cada governo. Os órgãos da administração federal, direta e indireta, deverão priorizar as diretrizes dessa política e atuar de forma coordenada. Os objetivos e metas serão formulados por indicadores como níveis de produção, conteúdo nacional, empregos criados e redução das emissões de gases de efeito estufa. Altera as Leis nºs 15.122, 14.133, 8.987 e 11.079 e revoga dispositivo da Lei nº 14.195.",
+ "dica": "Estabelece a política industrial, tecnológica, de inovação e de comércio exterior, apresentada no primeiro ano de cada governo, com objetivos e metas por setores estratégicos, missões ou desafios, medidos por indicadores, e manda os órgãos federais priorizarem suas diretrizes.",
+ "ficha": "Abrange programas de fomento, projetos e ações da administração direta e indireta da União. Será articulada com a estratégia de descarbonização e de transição energética e promoverá iniciativas para o refino e para a cadeia de fornecedores da indústria de petróleo e gás, da indústria naval e da geração de energias renováveis. Na política de comércio exterior, prevê diplomacia econômica, acordos comerciais estratégicos, enfrentamento de barreiras comerciais e defesa comercial.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2382675",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175231",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3161285"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/67855cb3-02a4-4d52-9652-dd8aca55d684"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3161285",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-07-15",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/67855cb3-02a4-4d52-9652-dd8aca55d684",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

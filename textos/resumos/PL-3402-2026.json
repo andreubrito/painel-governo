@@ -1,18 +1,18 @@
 {
  "chave": "PL-3402-2026",
  "rotulo": "PL 3402/2026",
- "dica": "Limita a até 2,5% do saldo dos recursos repassados ao BNDES as aprovações de financiamento à inovação e à digitalização em cada exercício até 2030, remuneradas pela TR; o Conselho Monetário Nacional pode ampliar o percentual.",
- "ficha": "Muda o parágrafo único do art. 18-A da Lei nº 13.483, de 21 de setembro de 2017. Em cada exercício até 2030, as aprovações do BNDES para financiamento à inovação e à digitalização, remuneradas pela TR, ficam limitadas a até 2,5% do saldo dos recursos do FAT repassados segundo o § 1º do art. 239 da Constituição Federal. O Conselho Monetário Nacional pode ampliar esse percentual.",
+ "dica": "Limita, em cada exercício até 2030, as aprovações do BNDES para financiamento à inovação e à digitalização remuneradas pela TR a até 2,5% do saldo dos recursos do FAT repassados ao banco. O Conselho Monetário Nacional pode ampliar esse percentual.",
+ "ficha": "Muda o parágrafo único do art. 18-A da Lei nº 13.483, de 21 de setembro de 2017. O teto de 2,5% incide sobre o saldo dos recursos repassados segundo o § 1º do art. 239 da Constituição Federal e vale para as aprovações de cada exercício até 2030.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2636164",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176737",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209395"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/211b904d-9160-48d6-84c5-ec74fcbb7e22"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209395",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-12-03",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/211b904d-9160-48d6-84c5-ec74fcbb7e22",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

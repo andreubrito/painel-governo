@@ -1,18 +1,18 @@
 {
  "chave": "PL-4675-2025",
  "rotulo": "PL 4675/2025",
- "dica": "Cria, no Cade, a Superintendência Especial de Relevância Sistêmica, Livre Concorrência e Defesa do Consumidor em Mercados Digitais e dispõe sobre processos para designar agentes econômicos de relevância sistêmica em mercados digitais e impor-lhes obrigações especiais.",
- "ficha": "O Tribunal Administrativo de Defesa Econômica aprova a designação desses agentes, decide sobre as obrigações especiais e julga as sanções por descumprimento. A Superintendência Especial instaura e instrui os processos, acompanha as práticas comerciais dos agentes em mercados digitais e fiscaliza o cumprimento das obrigações. O Superintendente Especial é nomeado pelo Presidente da República, depois de aprovado pelo Senado Federal, com mandato de 2 anos, permitida 1 recondução, entre cidadãos com mais de 30 anos, de notório saber jurídico ou econômico e reputação ilibada.",
+ "dica": "Cria, no Cade, a Superintendência Especial de Relevância Sistêmica, Livre Concorrência e Defesa do Consumidor em Mercados Digitais, para fiscalizar agentes econômicos de relevância sistêmica em mercados digitais; o Tribunal aprova a designação desses agentes e decide sobre obrigações especiais.",
+ "ficha": "O Superintendente Especial é escolhido entre cidadãos com mais de 30 anos, de notório saber jurídico ou econômico e reputação ilibada, nomeado pelo Presidente da República após aprovação do Senado Federal, com mandato de 2 anos e 1 recondução permitida. A superintendência instaura os processos de designação, de obrigações especiais e de sanções por descumprimento. A análise de atos de concentração continua com a Superintendência-Geral.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2562481",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176925",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212802"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2d5890b7-9e0c-422e-8c0b-6f59c2a1eeab"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212802",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-12-09",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2d5890b7-9e0c-422e-8c0b-6f59c2a1eeab",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

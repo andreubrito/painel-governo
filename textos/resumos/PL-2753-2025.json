@@ -1,21 +1,21 @@
 {
  "chave": "PL-2753-2025",
  "rotulo": "PL 2753/2025",
- "dica": "Dispensa o produtor rural das exigências da Resolução ANTT nº 5.947/2021 ao transportar combustível para uso exclusivo na propriedade rural, até 1.000 litros por viagem, em recipientes homologados pelo INMETRO, com nota fiscal.",
- "ficha": "Dispensa produtor rural, pessoa física ou jurídica, das exigências da Resolução ANTT nº 5.947/2021 no transporte de combustível para uso exclusivo na propriedade rural, se o volume por viagem não passar de 1.000 litros, em recipientes homologados pelo INMETRO, identificados e vedados, e com nota fiscal. Ficam dispensados o curso MOPP, o registro como transportador na ANTT e o Manifesto de Carga, este se o transporte for para uso próprio. Acrescenta à Lei nº 8.176, de 1991, que esse transporte para consumo próprio não constitui crime, observados os limites e requisitos de legislação específica.",
+ "dica": "Autoriza o produtor rural a transportar combustíveis líquidos para uso exclusivo na propriedade, até 1.000 litros de óleo diesel ou 500 litros dos demais por viagem, e dispensa curso de produtos perigosos, registro na ANTT e manifesto de carga.",
+ "ficha": "O produtor rural, pessoa física ou jurídica registrada, deve usar recipientes homologados pelo INMETRO, identificados e vedados, e comprovar a compra do combustível com nota fiscal. Na Lei nº 8.176, de 8 de fevereiro de 1991, passa a constar que esse transporte para consumo próprio na propriedade não é crime, se respeitados os limites e requisitos da legislação específica. A ANTT, o INMETRO e outros órgãos têm 90 dias para revisar suas normas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2521141",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2928723"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193406"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2928723",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193406",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
