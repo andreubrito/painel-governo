@@ -1,17 +1,17 @@
 {
  "chave": "PL-5289-2025",
  "rotulo": "PL 5289/2025",
- "dica": "Obriga concessionárias e permissionárias de rodovias federais e estaduais a instalar, manter e operar Pontos de Descanso e Conforto, no máximo a 100 quilômetros um do outro, sob pena de advertência, multa e até intervenção parcial no trecho.",
- "ficha": "Cada ponto deve ter vagas segregadas para veículos leves e pesados, banheiros acessíveis, área de alimentação, água potável gratuita e iluminação. A agência reguladora pode reduzir o intervalo em rodovias de alto fluxo de caminhões, após estudo de demanda. Penalidades: advertência com 60 dias para regularizar e multa de R$ 50.000,00 por ponto, com aumento de 50% na reincidência. Prazo de 2 anos para adequar os trechos.",
+ "dica": "Fixa instalações mínimas para os pontos de parada e descanso das concessionárias de rodovias: vagas separadas para veículos leves e pesados, banheiros acessíveis, área de alimentação, água potável gratuita e iluminação adequada.",
+ "ficha": "O órgão competente da União deve regulamentar a distância mínima entre pontos de parada e de descanso em trechos concedidos, de forma a atender aos intervalos mínimos de descanso do art. 67-C da Lei nº 9.503, de 23 de setembro de 1997. O poder público apoiará ou incentivará, em caráter permanente, a implantação desses locais pela iniciativa privada.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2573579",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3025360"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206457"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3025360",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto inicial",
- "texto_lido_data": "2025-10-21",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206457",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

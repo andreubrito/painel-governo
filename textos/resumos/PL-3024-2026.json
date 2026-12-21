@@ -1,21 +1,21 @@
 {
  "chave": "PL-3024-2026",
  "rotulo": "PL 3024/2026",
- "dica": "Exige registro ou averbação na matrícula do imóvel para que a representação digital de direitos relativos a imóvel produza efeitos jurídicos, e limita os emolumentos do registro de sua instituição e de suas cessões.",
- "ficha": "Acrescenta à Lei dos Registros Públicos regra pela qual instituir, emitir, alterar, ceder ou cancelar representação digital de direitos relativos a imóvel só produz efeitos com prévio registro ou averbação na matrícula, no Registro de Imóveis competente. Os atos integram o Sistema de Registro Eletrônico de Imóveis. Até haver previsão nas leis estaduais, o registro da instituição e das cessões tem valor único de emolumentos, limitado a 0,5% do valor do negócio jurídico; averbações de alteração ou cancelamento são consideradas sem conteúdo econômico para cobrança de emolumentos.",
+ "dica": "Determina que a criação, emissão, alteração, cessão ou cancelamento de representação digital de direitos sobre imóveis só produza efeitos depois de registrado ou averbado na matrícula, no Registro de Imóveis competente.",
+ "ficha": "Considera representação digital qualquer unidade, registro, certificado, identificador, código ou estrutura eletrônica que represente direito real ou obrigacional relativo a imóvel. Os atos integram o SREI e seguem os padrões do ONR. Até lei estadual dispor, o registro da instituição e das cessões tem emolumento único de no máximo 0,5% do valor do negócio, e as averbações de alteração ou cancelamento são tratadas como sem conteúdo econômico.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2631311",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3144391"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3144391",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-06-10",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

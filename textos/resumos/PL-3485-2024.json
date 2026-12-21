@@ -1,15 +1,18 @@
 {
  "chave": "PL-3485-2024",
  "rotulo": "PL 3485/2024",
- "dica": "Cria a profissão de Brigadista Florestal, de exercício livre em todo o território nacional, para o profissional habilitado em curso de formação em combate a incêndio florestal.",
- "ficha": "Cria e regulamenta a profissão de Brigadista Florestal, de exercício livre em todo o território nacional. É brigadista o profissional habilitado em curso de formação em combate a incêndio florestal. Cabe a ele prevenir e combater incêndio florestal, atuar em educação ambiental, reflorestamento, manutenção florestal e atividades congêneres de preservação ambiental, além de ações de combate à poluição.",
+ "dica": "Cria a profissão de brigadista florestal, agente capacitado em curso para prevenir e combater incêndios florestais e manejar o fogo, e assegura equipamentos de proteção, seguro de vida e de acidentes pessoais, adicional de periculosidade ou insalubridade e assistência médica e psicológica.",
+ "ficha": "Os cursos e o credenciamento de empresas formadoras seguem o Comitê Nacional de Manejo Integrado do Fogo (Comif), e a certificação vale entre contratantes e entes federativos. O brigadista pode ser contratado por instituições públicas ou privadas e por pessoas físicas e deslocado para qualquer parte do País. Prevê contratação preferencial de membros de povos indígenas, quilombolas e comunidades tradicionais em seus territórios. Altera a Lei nº 11.952, de 25 de junho de 2009, para permitir a regularização de territórios de povos e comunidades tradicionais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2457270",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2474145"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177167",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219326"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2474145",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219326",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

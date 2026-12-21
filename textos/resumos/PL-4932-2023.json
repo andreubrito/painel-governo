@@ -1,18 +1,18 @@
 {
  "chave": "PL-4932-2023",
  "rotulo": "PL 4932/2023",
- "dica": "Obriga as prestadoras de serviços de ativos virtuais a movimentar dinheiro com os usuários por conta em instituição autorizada pelo Banco Central do Brasil e determina que recursos e ativos virtuais dos clientes formem patrimônio separado, que não responde por obrigações da prestadora.",
- "ficha": "Acrescenta artigos à Lei nº 14.478, de 21 de dezembro de 2022. Os recursos e ativos virtuais dos clientes em depósito ou custódia não podem ser dados em garantia, não compõem o ativo da prestadora na falência ou na liquidação e devem ser restituídos aos titulares. Até a regulamentação, a prestadora deve se constituir no País, identificar clientes e comunicar ao Coaf, em 24 horas, transações acima de R$ 10.000,00 e operações com sérios indícios dos crimes da Lei nº 9.613, de 3 de março de 1998.",
+ "dica": "Exige que qualquer transferência de moeda entre usuário e prestadora de serviços de ativos virtuais seja feita por conta em nome do usuário em instituição autorizada pelo Banco Central do Brasil, e separa o patrimônio dos clientes do da prestadora.",
+ "ficha": "Os recursos em conta e os ativos virtuais dos clientes em depósito ou custódia constituem patrimônio separado, não respondem por obrigações da prestadora e não podem sofrer arresto, sequestro ou busca e apreensão por obrigações dela. Não compõem o ativo dela em falência ou liquidação, não podem ser dados em garantia em obrigações assumidas por ela e devem ser restituídos aos titulares em falência, liquidação ou concurso de credores. Muda a Lei nº 13.506, de 13 de novembro de 2017, para proibir prestar serviços de ativos virtuais em desacordo com princípios previstos em normas legais e regulamentares.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2395230",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166179",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2822509"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/43399bf9-2c02-4718-86f6-7d8aced77cf0"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2822509",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto final aprovado pela Câmara",
- "texto_lido_data": "2024-11-12",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/43399bf9-2c02-4718-86f6-7d8aced77cf0",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

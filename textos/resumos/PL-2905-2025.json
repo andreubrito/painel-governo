@@ -1,18 +1,17 @@
 {
  "chave": "PL-2905-2025",
  "rotulo": "PL 2905/2025",
- "dica": "Institui o Programa Atleta sem Fronteiras, que concede bolsas de estudo e treinamento no exterior a jovens e atletas brasileiros matriculados em instituição de ensino superior e com desempenho esportivo de destaque, com apoio financeiro ao intercâmbio.",
- "ficha": "Institui o Programa Atleta sem Fronteiras, com bolsas de estudo e treinamento no exterior para jovens e atletas brasileiros matriculados em instituição de ensino superior pública ou privada e com desempenho esportivo de destaque. Prevê apoio financeiro para passagens, hospedagem, alimentação, permanência e materiais esportivos, além de cursos de língua estrangeira. A seleção é anual, por edital público, e a execução depende da disponibilidade orçamentária e financeira da União.",
+ "dica": "Cria a Política Nacional de Intercâmbio Esportivo-Educacional do Atleta sem fronteira, com bolsas de estudo e treinamento no exterior para jovens atletas do ensino superior em modalidades olímpicas, paralímpicas ou surdolímpicas, exceto futebol.",
+ "ficha": "Os atletas são escolhidos todo ano por edital público e precisam, cumulativamente, estar matriculados no ensino superior, ter integrado a seleção brasileira ou estar entre os melhores do ranking mundial, praticar modalidade olímpica, paralímpica ou surdolímpica (exceto futebol), assumir compromisso com a formação, o treinamento e a cidadania brasileira e cumprir o edital. Além das bolsas, há apoio para passagens, hospedagem e alimentação e cursos de língua estrangeira. O financiamento vem prioritariamente de recursos do Ministério do Esporte.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2525732",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2936246",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115272"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162901"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2936246",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
- "texto_lido_data": "2026-04-29",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162901",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

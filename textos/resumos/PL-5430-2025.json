@@ -1,15 +1,18 @@
 {
  "chave": "PL-5430-2025",
  "rotulo": "PL 5430/2025",
- "dica": "Institui a campanha Setembro Dourado, repetida todo ano em setembro, com ações de prevenção, detecção precoce e conscientização da população sobre o câncer infantojuvenil.",
- "ficha": "Institui a campanha Setembro Dourado, repetida anualmente em setembro, com ações de prevenção, detecção precoce e conscientização sobre o câncer infantojuvenil. A critério das instâncias gestoras do SUS, em cooperação com entidades civis, conselhos, associações profissionais e instituições de ensino, as ações podem incluir divulgação de sinais e sintomas de alerta, informações sobre serviços de referência e direitos de crianças e adolescentes com câncer, capacitações e estímulo à coleta de dados epidemiológicos. Não podem gerar novas despesas obrigatórias permanentes.",
+ "dica": "Institui a campanha Setembro Dourado, todo mês de setembro, para detecção precoce e diagnóstico oportuno do câncer infantojuvenil, e o Dia Nacional de Conscientização e Combate ao Câncer Infantojuvenil, em 22 de setembro.",
+ "ficha": "Prevê campanhas nacionais e regionais, com foco em sinais e sintomas e na educação continuada de profissionais de saúde. No Setembro Dourado, a critério das instâncias gestoras do SUS, podem ocorrer ações como divulgação de fluxos de encaminhamento, capacitações e coleta de dados epidemiológicos. Revoga a Lei nº 11.650, de 4 de abril de 2008, e o art. 11 da Lei nº 14.308, de 8 de março de 2022.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2577143",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3031186"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177168",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219256"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3031186",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219256",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

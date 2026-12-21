@@ -1,15 +1,17 @@
 {
  "chave": "PL-4187-2025",
  "rotulo": "PL 4187/2025",
- "dica": "Altera a lei do Sistema Nacional de Sementes e Mudas para incluir biólogos registrados no CRBio como responsáveis técnicos e isentar da inscrição no Renasem agricultores familiares, assentados e indígenas que multipliquem sementes ou mudas para distribuição, troca ou comercialização.",
- "ficha": "Não é obrigatória a inscrição no RNC de espécies de interesse ambiental. As análises de sementes e mudas só valem se feitas pelo Mapa ou IBAMA, ou por laboratório por eles credenciados ou reconhecidos; a certificação cabe ao Mapa, ao IBAMA ou a pessoa jurídica credenciada. Dá nova redação ao artigo das Comissões de Sementes e Mudas, coordenadas nacionalmente pelo Mapa, às quais compete propor normas e procedimentos complementares.",
+ "dica": "Isenta da inscrição no Renasem agricultores familiares, assentados, indígenas e povos e comunidades tradicionais que multipliquem sementes ou mudas para distribuição, troca ou venda entre si, e dispensa o RNC para espécies nativas usadas só na restauração de vegetação nativa.",
+ "ficha": "Define como responsável técnico pela produção, beneficiamento, reembalagem ou análise de sementes o engenheiro agrônomo ou florestal registrado no Crea, o biólogo ou ecólogo registrado no CRBio ou o técnico agrícola registrado no CFTA. Cria as Comissões de Sementes e Mudas, órgãos colegiados consultivos, deliberativos e de assessoramento ao Mapa, que as coordena nacionalmente, ouvindo antes as comissões das unidades da Federação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2551682",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2983376"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212307"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2983376",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212307",
+ "fonte_lida_em": "2026-12-20",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-20",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
