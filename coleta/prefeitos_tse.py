@@ -55,10 +55,14 @@ def _nacional(zipf):
 
 
 def eleitos(linhas):
-    """{código TSE: {"prefeito": pessoa, "vice": pessoa}} da última eleição com eleito em cada município."""
-    por = {}
+    """({código TSE: {"prefeito": pessoa, "vice": pessoa}} da última eleição com eleito em cada município,
+    {código TSE: [[nome, nome de urna, partido, data]]} dos candidatos onde o arquivo não traz eleito, por candidatura em julgamento)"""
+    por, disputa = {}, {}
     for r in linhas:
-        if r["CD_CARGO"] not in ("11", "12") or not r["DS_SIT_TOT_TURNO"].startswith("ELEITO"):
+        if r["CD_CARGO"] not in ("11", "12"):
+            continue
+        if not r["DS_SIT_TOT_TURNO"].startswith("ELEITO"):
+            disputa.setdefault(r["SG_UE"].zfill(5), []).append([r["NM_CANDIDATO"].strip(), r["NM_URNA_CANDIDATO"].strip(), r["SG_PARTIDO"].strip(), data_iso(r["DT_ELEICAO"])])
             continue
         papel = "prefeito" if r["CD_CARGO"] == "11" else "vice"
         p = {"nome": r["NM_CANDIDATO"].strip(), "urna": r["NM_URNA_CANDIDATO"].strip(), "partido": r["SG_PARTIDO"].strip(),
@@ -70,7 +74,7 @@ def eleitos(linhas):
     for m in por.values():   # suplementar só para prefeito não acontece: a chapa é uma só; vice de outra data não vale
         if "vice" in m and "prefeito" in m and m["vice"]["data"] != m["prefeito"]["data"] and m["prefeito"]["suplementar"]:
             del m["vice"]
-    return por
+    return por, {k: v for k, v in disputa.items() if "prefeito" not in por.get(k, {})}
 
 
 def _dirigentes(args):
@@ -103,7 +107,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     baixar_arquivo(CAND_2024, z24, tempo=600)
     baixar_arquivo(CAND_2026, z26, tempo=600)
     baixar_arquivo(ORGAOS, zorg, tempo=600)
-    por = eleitos(_linhas(z24, _nacional(z24)))
+    por, sem_eleito = eleitos(_linhas(z24, _nacional(z24)))
     pessoas = {p["_titulo"]: p for m in por.values() for p in m.values() if p["_titulo"]}
 
     for r in _linhas(z26, _nacional(z26)):
@@ -130,6 +134,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         for p in m.values():
             p.pop("_titulo")
     gravar_json(os.path.join(destino, "eleitos.json"), por)
+    gravar_json(os.path.join(destino, "candidatos.json"), sem_eleito)
     prefeitos = [m["prefeito"] for m in por.values() if "prefeito" in m]
     resumo = {"municipios": len(prefeitos), "suplementares": sum(p["suplementar"] for p in prefeitos),
               "concorreram_2026": sum("cand_2026" in p for p in prefeitos), "dirigentes": sum("direcao" in p for p in prefeitos),

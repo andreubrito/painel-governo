@@ -37,7 +37,7 @@
     if (!c) return '';
     const cifra = (n, r) => `<div class="cifra"><span class="cifra__n">${n}</span><span class="cifra__r">${r}</span></div>`;
     return `<section class="bloco" id="prefeitos"><div class="bloco__top"><h2>Prefeitos no cargo</h2><span class="contagem">${num(c.municipios)} municípios, em ${P.data(c.calculado_em)}</span></div>
-      <div class="cifras">${cifra(num(c.confirmados), 'com o prefeito confirmado')}${cifra(`<a href="/municipios?prefeito=confirmar">${num(c.a_confirmar)}</a>`, 'a confirmar')}${cifra(num(c.duas_fontes), 'confirmados por duas fontes ou mais')}${cifra(num(c.fora_do_eleito), 'com outra pessoa no lugar de quem foi eleito')}${cifra(num(c.partido_atual), 'com o partido atual conhecido')}</div>
+      <div class="cifras">${cifra(num(c.confirmados), 'com o prefeito confirmado')}${cifra(`<a href="/municipios?prefeito=confirmar">${num(c.a_confirmar)}</a>`, 'a confirmar')}${cifra(num(c.duas_fontes), 'confirmados por duas fontes ou mais')}${cifra(`<a href="/municipios?prefeito=mudou">${num(c.fora_do_eleito)}</a>`, 'trocaram de prefeito desde a eleição de 2024')}${cifra(num(c.partido_atual), 'com o partido atual conhecido')}</div>
       <p class="nota">${num(c.confirmados_30_dias)} foram conferidos nos últimos 30 dias. ${c.auditados ? `Na amostra conferida à mão até ${P.data(c.auditado_em)}, ${num(c.auditados_certos)} de ${num(c.auditados)} nomes estavam certos.` : ''}${c.leitura_em ? ` Última leitura dos casos em dúvida: ${P.data(c.leitura_em)}.` : ''} <a href="/sobre#prefeitos">Como é feito</a></p></section>`;
   }
 

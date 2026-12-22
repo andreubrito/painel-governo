@@ -421,6 +421,7 @@ div.blk__tit{margin-top:2px}
 .dados div{min-width:0}
 .dados dt{font-size:11px;font-weight:800;font-stretch:112%;letter-spacing:.07em;text-transform:uppercase;color:var(--sec)}
 .dados dd{margin:3px 0 0;font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
+.dados__nota{font-size:12.5px;font-weight:400;color:var(--sec)}
 .colunas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}
 .colunas--tab{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}  /* tabela de muitas colunas ao lado de um gráfico */
 .grafico{width:100%;height:320px}
@@ -528,7 +529,7 @@ div.blk__tit{margin-top:2px}
   .item__lado,.blk__meta,.blk__l1,.contagem,.tab-ordem,.tempo p{font-size:14px}
   .nota,.cifra__r,.cifra__regua,.leg,.item__quando,.rodape,.faixa-rot,.blk small,.atalhos small{font-size:13.5px}
   .desf__bts .cifra{min-height:44px}
-  .fonte,.tab small,.tempo time,.tempo small,.faixa__eixo,.faixa > span > i,.item__tit small,.item__lado small{font-size:13px}
+  .fonte,.dados__nota,.tab small,.tempo time,.tempo small,.faixa__eixo,.faixa > span > i,.item__tit small,.item__lado small{font-size:13px}
   .tag,.atalhos__rot,.atalhos__grupo b,.sobretit,.casa__nome,.dados dt,.tab th,.campo > span,.resumo__rot{font-size:13px;font-stretch:106%;letter-spacing:.04em}
   .tag{line-height:19px}
   /* toque */

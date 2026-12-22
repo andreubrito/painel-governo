@@ -201,13 +201,22 @@ class Prefeitos:
 
     def _eleitos(self):
         tse = _ler(os.path.join(self.base, "prefeitos_tse", "eleitos.json"), {})
-        con = duckdb.connect()
+        candidatos = _ler(os.path.join(self.base, "prefeitos_tse", "candidatos.json"), {})
+        con, interinos = duckdb.connect(), {}
         for ibge, cod, nome, uf, pop in con.execute(
                 f"select ibge, tse, nome, uf, pop from read_parquet('{self.base}/municipios/municipios.parquet') where uf <> 'DF'").fetchall():
             if ibge == "2605459":      # Fernando de Noronha é distrito estadual e não elege prefeito
                 continue
             e = tse.get(cod or "") or {}
-            self.municipios[ibge] = {"nome": nome, "uf": uf, "pop": pop, "eleito": e.get("prefeito"), "vice": e.get("vice")}
+            if (self.leituras.get(ibge) or {}).get("situacao") in ("interino", "outro"):     # quase sempre o presidente da Câmara
+                interinos[cod] = ibge
+            self.municipios[ibge] = {"nome": nome, "uf": uf, "pop": pop, "eleito": e.get("prefeito"), "vice": e.get("vice"),
+                                     "candidatos": candidatos.get(cod or "") or []}
+        vereadores = os.path.join(self.base, "eleicoes", "eleitos_2024.parquet")
+        if interinos and os.path.exists(vereadores):
+            for cod, *c in con.execute(f"select tse, nome, urna, partido, cast(data as varchar) from read_parquet('{vereadores}') where cargo = 13 and list_contains(?, tse)",
+                                       [list(interinos)]).fetchall():
+                self.municipios[interinos[cod]]["candidatos"].append(c)
 
     def quem(self, ibge, nome):
         """"eleito", "vice" ou "outro": de quem é este nome no município."""
@@ -291,20 +300,23 @@ class Prefeitos:
             return p
         return {"nome": nome, "urna": None, "partido": None}
 
-    def _partido(self, ibge, papel, leitura):
-        """(sigla, de onde veio, data) do partido atual, ou o da eleição, dito como tal."""
+    def _partido(self, ibge, papel, nome, leitura):
+        """(sigla, de onde veio, data, endereço da matéria) do partido atual, ou o da eleição, dito como tal."""
         if leitura and leitura.get("partido"):
-            return leitura["partido"], f"{leitura['fonte']}", leitura["fonte_data"]
+            return leitura["partido"], f"segundo {leitura['fonte']}", leitura["fonte_data"], leitura["url"]
         p = self.municipios[ibge].get(papel) or {}
         direcao = [d for d in p.get("direcao") or [] if d[0] and (d[0] >= "2025" or simples(d[1]) == simples(p["partido"]))]
         cand = p.get("cand_2026")
         if direcao and not (cand and direcao[0][0] < "2026-04" and simples(cand["partido"]) != simples(direcao[0][1])):
-            return direcao[0][1], "dirige o partido, segundo o TSE", direcao[0][0]
+            return direcao[0][1], "dirige o partido, segundo o TSE", direcao[0][0], None
         if cand:
-            return cand["partido"], "partido na eleição de 2026", "2026-10-04"
+            return cand["partido"], "partido na eleição de 2026", "2026-10-04", None
         if p.get("partido"):
-            return p["partido"], "partido na eleição suplementar" if p.get("suplementar") else "partido na eleição de 2024", p["data"]
-        return None, None, None
+            return p["partido"], "partido na eleição suplementar" if p.get("suplementar") else "partido na eleição de 2024", p["data"], None
+        for c in self.municipios[ibge].get("candidatos") or []:   # interino, ou município sem eleito no arquivo do TSE: o partido em que a pessoa concorreu
+            if mesma_pessoa(nome, c[0]) or simples(nome) == simples(c[1]):
+                return c[2], "partido na eleição de 2024", c[3], None
+        return None, None, None, None
 
     def _decidir(self, ibge):
         m, L = self.municipios[ibge], self.leituras.get(ibge)
@@ -426,12 +438,12 @@ class Prefeitos:
             motivo = "Nenhuma fonte além da eleição confirmou o nome nos últimos meses." if not renunciou else \
                      "O eleito concorreu em 2026 e deixou o cargo; falta uma fonte que confirme a posse do vice."
 
-        partido, partido_fonte, partido_data = self._partido(ibge, papel, L if nome and L and L.get("nome") and mesma_pessoa(nome, L["nome"]) else None) if nome else (None,) * 3
+        partido, partido_fonte, partido_data, partido_url = self._partido(ibge, papel, nome, L if nome and L and L.get("nome") and mesma_pessoa(nome, L["nome"]) else None) if nome else (None,) * 4
         troca_partido = next((a for a in recentes if a["tipo"] == "partido"), None)
         processo = next((a for a in recentes if a["tipo"] == "processo" and a["data"] > max(prova_datada, (L or {}).get("lido_em") or "")), None)
         pessoa = self._pessoa(ibge, papel, nome) if nome else {}
         return {"nome": nome, "urna": pessoa.get("urna"), "papel": papel, "situacao": "a_confirmar" if motivo else sit, "sit_provavel": sit, "desde": desde,
-                "partido": partido, "partido_fonte": partido_fonte, "partido_data": partido_data, "confirmado_por": unicos,
+                "partido": partido, "partido_fonte": partido_fonte, "partido_data": partido_data, "partido_url": partido_url, "confirmado_por": unicos,
                 "conferido_em": max((c[1] for c in unicos if c[1]), default=None), "motivo": motivo, "aviso": aviso, "aviso_partido": troca_partido, "processo": processo,
                 "substituto": substituto, "obs": nota or ((L.get("obs") or None) if L and L["situacao"] != "a_confirmar" else None)}
 
@@ -458,7 +470,7 @@ class Prefeitos:
         conf = [x for x in n if x["situacao"] != "a_confirmar"]
         aud = [a for a in self.auditoria if a.get("resultado") in ("certo", "errado")]
         return {"municipios": len(n), "confirmados": len(conf), "a_confirmar": len(n) - len(conf),
-                "duas_fontes": sum(len(x["confirmado_por"]) >= 2 for x in conf), "fora_do_eleito": sum(x["papel"] != "eleito" for x in conf),
+                "duas_fontes": sum(len(x["confirmado_por"]) >= 2 for x in conf), "fora_do_eleito": sum(x["situacao"] != "eleito" for x in conf),
                 "confirmados_30_dias": sum(bool(x["conferido_em"]) and len(x["conferido_em"]) >= 10 and self._dias(x["conferido_em"]) <= 30 for x in conf),
                 "partido_atual": sum(bool(x["partido_fonte"]) and not x["partido_fonte"].startswith("partido na eleição") for x in conf),
                 "partido_mudou": sum(1 for k, x in self.no_cargo.items() if x["papel"] in ("eleito", "vice") and x["partido"] and self.municipios[k][x["papel"]]

@@ -21,13 +21,14 @@
     if (!n) return '';
     const certo = n.situacao !== 'a_confirmar';
     const daEleicao = p.nome ? `<dl class="dados">${dado(`Eleito em ${data(p.data)}${p.suplementar ? ', em eleição suplementar' : ''}`, comPartido(p.nome, p.partido))}${p.vice ? dado('Vice na chapa', comPartido(p.vice, p.vice_partido)) : ''}</dl>` : '<p class="vazio">O arquivo do TSE não traz prefeito eleito neste município.</p>';
-    const notaPartido = !n.partido ? '' : n.partido_atual ? `${esc(n.partido_fonte)}${n.partido_data ? `, desde ${quando(n.partido_data)}` : ''}` : `${esc(n.partido_fonte)}; pode ter mudado`;
-    const hoje = certo ? `<dl class="dados">${dado('No cargo', esc(n.nome_completo))}${dado('Partido', n.partido ? `${lPart(n.partido)} <small>${notaPartido}</small>` : 'Não informado nas fontes')}${dado('Situação', SITUACAO[n.situacao])}${n.desde ? dado('Desde', quando(n.desde)) : ''}</dl>
+    const notaPartido = !n.partido ? '' : n.partido_url ? `<a href="${esc(n.partido_url)}" target="_blank" rel="noopener">${esc(n.partido_fonte)}</a>, em ${quando(n.partido_data)}`
+      : n.partido_atual ? `${esc(n.partido_fonte)}${n.partido_data ? `, desde ${quando(n.partido_data)}` : ''}` : `${esc(n.partido_fonte)}; pode ter mudado`;
+    const hoje = certo ? `<dl class="dados">${dado('No cargo', esc(n.nome_completo))}${dado('Partido', n.partido ? `${lPart(n.partido)} <small class="dados__nota">${notaPartido}</small>` : 'Não informado nas fontes')}${dado('Situação', SITUACAO[n.situacao])}${n.desde ? dado('Desde', quando(n.desde)) : ''}</dl>
         ${n.obs ? `<p class="nota" style="color:var(--ink)">${esc(n.obs)}</p>` : ''}
         ${n.substituto ? `<p class="nota">${esc(n.substituto.nome)} assinou como prefeito em exercício em ${quando(n.substituto.data)}. Substituição curta, por férias ou viagem, não muda quem está no cargo. <a href="${esc(n.substituto.url)}" target="_blank" rel="noopener">Ver o diário</a></p>` : ''}
         ${n.processo ? `<p class="nota">No noticiário, em ${quando(n.processo.data)}: <a href="${esc(n.processo.url)}" target="_blank" rel="noopener">${esc(n.processo.titulo)}</a></p>` : ''}
         <p class="nota"><b>Confirmado por:</b> ${n.fontes.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.data ? ` (${quando(x.data)})` : ''}`).join(' · ')}.${n.so_cadastro ? ' Só um cadastro confirma: uma troca das últimas semanas pode ainda não aparecer.' : ''}</p>`
-      : `<p class="msg"><b>A confirmar.</b> ${esc(n.motivo)}</p><p class="nota">O nome só aparece aqui com uma fonte que confirme quem está no cargo. Ao lado, o resultado da eleição.</p>`;
+      : `<p class="msg" style="margin-top:12px"><b>A confirmar.</b> ${esc(n.motivo)}</p><p class="nota">O nome só aparece aqui com uma fonte que confirme quem está no cargo. Ao lado, o resultado da eleição.</p>`;
     return `<section class="bloco" id="prefeitura"><div class="bloco__top"><h2>Prefeitura</h2><span class="contagem">${certo ? `quem está no cargo, conferido em ${quando(n.conferido_em)}` : 'quem está no cargo: a confirmar'}</span></div>
       <div class="colunas"><div><h3>No cargo hoje</h3>${hoje}</div><div><h3>Na eleição</h3>${daEleicao}</div></div>
       <p class="nota">Não existe cadastro público de prefeitos em exercício. O painel cruza eleição, cadastros, diários oficiais, sites das prefeituras e imprensa. <a href="/sobre#prefeitos">Como é feito</a></p>${F.fontes(ref, ['eleicoes', 'prefeitos_tse', 'cadsuas', 'diarios_municipais', 'sites_prefeituras', 'noticias_prefeitos'])}</section>`;
