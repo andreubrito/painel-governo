@@ -184,4 +184,53 @@ FONTES = {
         ],
         "aviso": "Só o Novo PAC Seleções, em que a prefeitura ou o estado inscreve a proposta. As obras escolhidas direto pelo governo federal não têm lista aberta por município e não entram. A lista é relida uma vez por semana.",
     },
+    "prefeitos_tse": {
+        "nome": "Tribunal Superior Eleitoral — prefeitos eleitos, suplementares e dirigentes de partido",
+        "pagina": "https://dadosabertos.tse.jus.br/",
+        "documentacao": "https://dadosabertos.tse.jus.br/dataset/candidatos-2024",
+        "servicos": [
+            ("Prefeitos e vices eleitos, com as eleições suplementares", "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip", "2026-12-22"),
+            ("Prefeitos que concorreram a outro cargo em 2026", "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2026.zip", "2026-12-22"),
+            ("Dirigentes dos partidos (partido atual do prefeito)", "https://cdn.tse.jus.br/estatistica/sead/odsele/orgao_partidario/orgao_partidario.zip", "2026-12-22"),
+        ],
+        "aviso": "O TSE diz quem foi eleito, não quem está no cargo. O partido atual só é conhecido quando o prefeito dirige o partido ou concorreu em 2026.",
+    },
+    "cadsuas": {
+        "nome": "CadSUAS (MDS) — prefeito informado por cada prefeitura",
+        "pagina": "https://aplicacoes.mds.gov.br/cadsuas/visualizarConsultaExterna.html",
+        "documentacao": "https://aplicacoes.mds.gov.br/cadsuas/visualizarConsultaExterna.html",
+        "servicos": [
+            ("Prefeituras de cada estado", "https://aplicacoes.mds.gov.br/cadsuas/pesquisarConsultaExterna.html", "2026-12-22"),
+            ("Dados gerenciais da prefeitura, com o mandato do prefeito", "https://aplicacoes.mds.gov.br/cadsuas/visualizarEntidadeConsultaExterna.html", "2026-12-22"),
+        ],
+        "aviso": "Quem preenche é a prefeitura, e a troca recente demora a aparecer. A rotina refaz um sétimo do país por dia.",
+    },
+    "diarios_municipais": {
+        "nome": "Diários oficiais dos municípios — quem assina como prefeito",
+        "pagina": "https://www.diariomunicipal.com.br/",
+        "documentacao": "https://dados.ciga.sc.gov.br/dataset/",
+        "servicos": [
+            ("Última edição do diário de 16 associações de municípios", "https://www.diariomunicipal.com.br/{associação}/", "2026-12-22"),
+            ("Dados abertos do diário dos municípios de Santa Catarina", "https://dados.ciga.sc.gov.br/api/3/action/package_show?id=domsc-publicacoes-de-{MM}-{AAAA}", "2026-12-22"),
+        ],
+        "aviso": "Cobre os municípios que publicam nesses diários. Só o nome de quem assina, o cargo e a data são guardados.",
+    },
+    "noticias_prefeitos": {
+        "nome": "Projeto GDELT — manchetes sobre prefeitos",
+        "pagina": "https://www.gdeltproject.org/",
+        "documentacao": "https://blog.gdeltproject.org/announcing-the-gdelt-article-list-rss-feed/",
+        "servicos": [
+            ("Lista de matérias publicadas, por minuto", "https://data.gdeltproject.org/gdeltv3/gal/{AAAAMMDDHHMM}00.gal.json.gz", "2026-12-22"),
+        ],
+        "aviso": "A manchete avisa de uma troca e põe o nome em dúvida até outra fonte confirmar; ela não troca o nome de ninguém. A imprensa de cidade pequena aparece pouco.",
+    },
+    "sites_prefeituras": {
+        "nome": "Sites oficiais das prefeituras",
+        "pagina": "https://www.gov.br/pt-br",
+        "documentacao": "https://www.gov.br/governodigital/pt-br/legislacao/gov-br",
+        "servicos": [
+            ("Nome que o site mostra como prefeito", "https://www.{município}.{uf}.gov.br/", "2026-12-22"),
+        ],
+        "aviso": "Um lote por dia. Site que recusa acesso automático fica de fora. Menos da metade mostra o nome ao lado do cargo.",
+    },
 }

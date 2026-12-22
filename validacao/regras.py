@@ -244,6 +244,41 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             if r.get("completa") and (resumo_anterior or {}).get("completa"):
                 m = _encolheu(resumo, resumo_anterior, "propostas")
                 (erro if m else ok)(m or "propostas: sem queda relevante")
+        elif fonte == "prefeitos_tse":
+            r = resumo or {}
+            (ok if 5500 <= r.get("municipios", 0) <= 5570 else erro)(f"prefeito eleito em {r.get('municipios')} municípios (o Distrito Federal e Fernando de Noronha não elegem)")
+            (ok if 0 < r.get("suplementares", 0) < 300 else erro)(f"{r.get('suplementares')} eleitos em eleição suplementar")
+            (ok if 0 < r.get("concorreram_2026", 0) < 600 else erro)(f"{r.get('concorreram_2026')} prefeitos eleitos aparecem como candidatos em 2026")
+            (ok if r.get("dirigentes", 0) >= 1000 else erro)(f"{r.get('dirigentes')} prefeitos dirigem partido hoje, segundo o TSE")
+            m = _encolheu(resumo, resumo_anterior, "dirigentes")
+            (aviso if m else ok)(m or "prefeitos que dirigem partido: sem queda relevante")
+        elif fonte == "cadsuas":
+            r = resumo or {}
+            (ok if r.get("prefeituras", 0) >= 5450 else erro)(f"{r.get('prefeituras')} prefeituras na lista do CadSUAS (esperado: 5.569)")
+            vistas = r.get("vistas") or 0
+            (ok if vistas >= 0.95 * (r.get("prefeituras") or 1) else aviso)(f"{vistas} prefeituras já consultadas, uma a uma")
+            (ok if r.get("com_mandato", 0) >= 0.9 * vistas and vistas else erro)(f"{r.get('com_mandato')} com mandato de prefeito vigente no cadastro")
+            idade = (hoje - dt.date.fromisoformat(r["mais_antiga"])).days if r.get("mais_antiga") else None
+            (ok if idade is not None and idade <= 15 else aviso)(f"consulta mais antiga: {idade} dias")
+            m = _encolheu(resumo, resumo_anterior, "com_mandato")
+            (erro if m else ok)(m or "mandatos vigentes: sem queda relevante")
+        elif fonte == "diarios_municipais":
+            r = resumo or {}
+            (ok if r.get("associacoes", 0) >= 12 else aviso)(f"{r.get('associacoes')} associações de municípios com diário lido")
+            (ok if r.get("assinaturas", 0) else erro)(f"{r.get('assinaturas')} assinaturas de prefeito guardadas")
+            idade = (hoje - dt.date.fromisoformat(r["ultima_edicao"])).days if r.get("ultima_edicao") else 999
+            (ok if idade <= 7 else aviso)(f"edição mais nova: {idade} dias antes da coleta")
+            (ok if not r.get("falhas") else aviso)(f"diários sem resposta: {len(r.get('falhas') or [])}" + (f" ({', '.join(r['falhas'])})" if r.get("falhas") else ""))
+        elif fonte == "noticias_prefeitos":
+            r = resumo or {}
+            (ok if r.get("materias_em_portugues", 0) >= 1000 else erro)(f"{r.get('materias_em_portugues')} matérias em português na lista do GDELT")
+            (ok if r.get("manchetes", 0) else erro)(f"{r.get('manchetes')} manchetes com prefeito guardadas")
+            lidos, sem = r.get("arquivos_lidos") or 0, r.get("sem_resposta") or 0
+            (ok if sem <= 0.1 * (lidos + sem) else aviso)(f"arquivos do GDELT sem resposta: {sem} de {lidos + sem}")
+        elif fonte == "sites_prefeituras":
+            r = resumo or {}
+            (ok if r.get("lidos_agora", 0) else erro)(f"{r.get('lidos_agora')} sites de prefeitura lidos nesta coleta")
+            (ok if r.get("com_nome", 0) else erro)(f"{r.get('com_nome')} sites mostram o nome de quem está no cargo, em {r.get('sites_vistos')} visitados nos últimos meses")
         elif fonte == "tse":
             import csv
             with open(os.path.join(d, "camara_2027.csv"), encoding="utf-8") as f:
@@ -354,3 +389,12 @@ def validar_municipios(saida, ok, erro, aviso):
         if r and any(abs(sum(b[1][j] for b in r["blocos"]) - r["total"][j]) > 1 for j in range(len(r["total"]))):
             ruins += 1
     (ok if ruins == 0 else erro)(f"fichas da amostra com soma que não fecha: {ruins}")
+    c = lista.get("prefeitos")
+    if c:
+        sem_fonte = sum(1 for x in ls if x[col["cargo"]] and not (x[col["cargo_fontes"]] and x[col["cargo_em"]]))
+        (ok if sem_fonte == 0 else erro)(f"prefeitos no cargo sem fonte ou sem data: {sem_fonte}")
+        duvida = sum(1 for x in ls if x[col["cargo_sit"]] == "a_confirmar" and (x[col["cargo"]] or not x[col["cargo_motivo"]]))
+        (ok if duvida == 0 else erro)(f'prefeitos "a confirmar" com nome ou sem motivo: {duvida}')
+        parte = c["confirmados"] / (c["municipios"] or 1)
+        (ok if parte >= 0.95 else aviso)(f"municípios com o prefeito no cargo confirmado: {c['confirmados']} de {c['municipios']} ({100 * parte:.1f}%)")
+        (ok if c["fora_do_eleito"] <= 600 else erro)(f"municípios em que o prefeito no cargo não é o eleito: {c['fora_do_eleito']}")

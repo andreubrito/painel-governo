@@ -21,16 +21,30 @@
     vereadores_2024: 'vereadores eleitos em 2024', suplementares: 'eleições suplementares', linhas_votos: 'somas de voto por candidato e município', municipios_2026: 'municípios com votos de 2026', votos_presidente_1t: 'votos para presidente no 1º turno',
     meses: 'meses', ultimo_mes: 'último mês (ano e mês)', familias: 'famílias no Bolsa Família', valor: 'valor (R$)', empreendimentos: 'empreendimentos', uh_ogu: 'moradias subsidiadas', uh_entregues: 'moradias entregues', linhas_fgts: 'linhas do FGTS', uh_fgts: 'moradias financiadas pelo FGTS',
     vagas: 'vagas ativas', ocupadas: 'vagas ocupadas', propostas: 'propostas selecionadas lidas', propostas_na_fonte: 'propostas na fonte', de_prefeituras: 'propostas de prefeituras', programas: 'programas', proponentes_pendentes: 'cadastros sem resposta',
+    concorreram_2026: 'prefeitos candidatos a outro cargo em 2026', dirigentes: 'prefeitos e vices que dirigem partido', linhas_orgaos: 'dirigentes de partido lidos',
+    prefeituras: 'prefeituras no cadastro', vistas: 'prefeituras já lidas', com_mandato: 'com prefeito informado', lidas_agora: 'lidas agora', sem_par: 'sem município correspondente',
+    associacoes: 'diários de associações', com_edicao_recente: 'com edição recente', paginas_lidas: 'páginas lidas agora', atos_sc: 'atos de Santa Catarina lidos', assinaturas: 'assinaturas de prefeito guardadas',
+    manchetes: 'manchetes guardadas', arquivos_lidos: 'arquivos lidos', sem_resposta: 'arquivos sem resposta', materias_em_portugues: 'matérias em português', megabytes: 'megabytes lidos',
+    sites_vistos: 'sites já lidos', com_nome: 'com o nome do prefeito', recusam: 'recusam acesso automático', sem_site: 'sem site no endereço padrão', lidos_agora: 'lidos agora', fila: 'por ler',
     emendas: 'linhas de emenda', convenios: 'convênios', parcerias: 'parcerias', favorecidos: 'pagamentos por favorecido', movimentos: 'mudanças entre arquivos', arquivo_bytes: 'tamanho do arquivo (bytes)', bytes: 'tamanho do arquivo (bytes)',
   };
   function dur(s) { return s == null ? '—' : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`; }
   // atualização rápida dos horários do dia (agenda, pauta, votações recentes, tramitação), quando é mais nova que a completa
   function rapida(f) { return f.rapida_em && f.rapida_em > (f.ultimo_sucesso || '') ? f.rapida_em : null; }
 
+  // quem está no cargo de prefeito: quantos confirmados, por quantas fontes, e o resultado da amostra conferida todo mês
+  function prefeitos(c) {
+    if (!c) return '';
+    const cifra = (n, r) => `<div class="cifra"><span class="cifra__n">${n}</span><span class="cifra__r">${r}</span></div>`;
+    return `<section class="bloco" id="prefeitos"><div class="bloco__top"><h2>Prefeitos no cargo</h2><span class="contagem">${num(c.municipios)} municípios, em ${P.data(c.calculado_em)}</span></div>
+      <div class="cifras">${cifra(num(c.confirmados), 'com o prefeito confirmado')}${cifra(`<a href="/municipios?prefeito=confirmar">${num(c.a_confirmar)}</a>`, 'a confirmar')}${cifra(num(c.duas_fontes), 'confirmados por duas fontes ou mais')}${cifra(`<a href="/municipios?prefeito=mudou">${num(c.fora_do_eleito)}</a>`, 'trocaram de prefeito desde a eleição de 2024')}${cifra(num(c.partido_atual), 'com o partido atual conhecido')}</div>
+      <p class="nota">${num(c.confirmados_30_dias)} foram conferidos nos últimos 30 dias. ${c.auditados ? `Na amostra conferida à mão até ${P.data(c.auditado_em)}, ${num(c.auditados_certos)} de ${num(c.auditados)} nomes estavam certos.` : ''}${c.leitura_em ? ` Última leitura dos casos em dúvida: ${P.data(c.leitura_em)}.` : ''} <a href="/sobre#prefeitos">Como é feito</a></p></section>`;
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     const el = document.getElementById('saude');
-    let s, meta;
-    try { [s, meta] = await Promise.all([json('saude.json'), json('meta.json')]); } catch (e) { P.falha(el, e, 'o relatório de saúde'); return; }
+    let s, meta, pref;
+    try { [s, meta, pref] = await Promise.all([json('saude.json'), json('meta.json'), json('prefeitos_cobertura.json').catch(() => null)]); } catch (e) { P.falha(el, e, 'o relatório de saúde'); return; }
     const fs = Object.entries(s.fontes);
     const ok = fs.filter(([, f]) => f.ok).length;
     const rec = s.execucao.recortes || {};
@@ -39,6 +53,7 @@
         <div class="cifra"><span class="cifra__n">${dataHora(s.execucao.fim)}</span><span class="cifra__r">fim da última execução (horário de Brasília)</span></div>
         <div class="cifra"><span class="cifra__n ${rec.ok ? 'ok' : 'ruim'}">${rec.ok ? 'Aprovados' : 'Reprovados'}</span><span class="cifra__r">dados do site na conferência final${rec.ok ? '' : ': vale a versão anterior'}</span></div></div></section>
       <section class="bloco"><div class="bloco__top"><h2>Fontes</h2></div><div id="tFontes"></div></section>
+      ${prefeitos(pref)}
       ${fs.map(([id, f]) => `<section class="bloco"><div class="bloco__top"><h3>${esc(f.nome)}</h3><span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span></div>
         ${f.ok ? '' : `<p class="erro">${esc(f.mensagem || 'falha sem mensagem')}${f.ultimo_sucesso ? ` · vale o dado coletado em ${dataHora(f.ultimo_sucesso)}${rapida(f) ? `, com atualização rápida em ${dataHora(rapida(f))}` : ''}` : ' · sem dado anterior: os blocos desta fonte ficam vazios'}</p>`}
         <details><summary class="lnk">Regras de validação (${(f.regras || []).length})</summary>${regras(f.regras)}</details>

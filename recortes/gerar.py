@@ -163,7 +163,9 @@ class Recortes:
                  "discursos": "Câmara dos Deputados e Senado Federal (discursos)", "emendas": "Portal da Transparência (CGU)",
                  "municipios": "IBGE", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE",
                  "bolsa_familia": "Ministério do Desenvolvimento e Assistência Social", "mcmv": "Ministério das Cidades",
-                 "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br"}
+                 "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br",
+                 "prefeitos_tse": "TSE", "cadsuas": "CadSUAS (MDS)", "diarios_municipais": "diários oficiais dos municípios",
+                 "noticias_prefeitos": "imprensa (Projeto GDELT)", "sites_prefeituras": "sites das prefeituras"}
         def data(f):
             m = self.fontes_meta.get(f, {})
             return max([d for d in (m.get("atualizado_em"), m.get("rapida_em") if rapida else None) if d] or [None])

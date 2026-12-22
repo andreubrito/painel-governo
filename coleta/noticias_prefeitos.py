@@ -1,0 +1,97 @@
+"""Coletor das manchetes que falam de prefeito, para avisar de troca no cargo ou de partido antes de os cadastros mudarem.
+
+Serviço (testado em 22/12/2026):
+  data.gdeltproject.org/gdeltv3/gal/AAAAMMDDHHMMSS.gal.json.gz     lista de matérias do projeto GDELT, um arquivo por minuto (título e endereço)
+
+O GDELT acompanha a imprensa do mundo e deixa a lista aberta a qualquer uso, inclusive de governo, desde que citado
+(www.gdeltproject.org/about.html). O Google Notícias e o Bing não servem aqui: as regras deles não permitem consulta por robô.
+
+Os arquivos saem nos minutos seguintes a cada quarto de hora; um dia inteiro soma uns 130 MB e é lido em poucos segundos.
+Guarda só data, título e endereço das matérias em português com "prefeito" ou "prefeita" no título, por `DIAS_GUARDA` dias.
+Manchete serve de aviso e aponta o que reler; ela sozinha não troca o nome de ninguém.
+"""
+import datetime as dt
+import gzip
+import json
+import os
+import re
+import urllib.error
+import urllib.request
+from concurrent.futures import ProcessPoolExecutor
+
+from .http import AGENTE, _contexto, gravar_json
+
+RAIZ = "https://data.gdeltproject.org/gdeltv3/gal"
+DIAS_GUARDA = 120
+DIAS_PRIMEIRA = int(os.environ.get("PAINEL_NOTICIAS_DIAS", "45"))   # na primeira execução; depois, só o que falta
+PREFEITO = re.compile(r"\bprefeit", re.I)
+
+
+def _minuto(quando):
+    """(minuto, bytes lidos, matérias em português, manchetes com prefeito); bytes -1 se o servidor falhou, 0 se não há arquivo."""
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(f"{RAIZ}/{quando}00.gal.json.gz", headers={"User-Agent": AGENTE})
+            with urllib.request.urlopen(req, timeout=40, context=_contexto()) as r:
+                corpo = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return quando, 0, 0, []
+        except Exception:
+            continue
+    else:
+        return quando, -1, 0, []
+    portugues, achadas = 0, []
+    for linha in gzip.decompress(corpo).split(b"\n"):
+        if b'"pt"' not in linha:
+            continue
+        try:
+            x = json.loads(linha)
+        except ValueError:
+            continue
+        if x.get("lang") != "pt":
+            continue
+        portugues += 1
+        titulo = " ".join((x.get("title") or "").split())
+        if PREFEITO.search(titulo) and (x.get("url") or "").startswith("http"):
+            achadas.append([(x.get("date") or "")[:10], titulo[:300], x["url"], x.get("domain") or ""])
+    return quando, len(corpo), portugues, achadas
+
+
+def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
+    os.makedirs(destino, exist_ok=True)
+    agora = dt.datetime.now(dt.timezone.utc).replace(second=0, microsecond=0, tzinfo=None)
+    d = {"ate": None, "manchetes": []}
+    if base_anterior and os.path.exists(os.path.join(base_anterior, "manchetes.json")):
+        with open(os.path.join(base_anterior, "manchetes.json"), encoding="utf-8") as f:
+            d = json.load(f)
+    fim = agora - dt.timedelta(minutes=20)    # o arquivo aparece uns dois minutos depois; a folga cobre atraso
+    ini = dt.datetime.fromisoformat(d["ate"]) if d["ate"] else fim - dt.timedelta(days=DIAS_PRIMEIRA)
+    ini = max(ini, fim - dt.timedelta(days=DIAS_PRIMEIRA))
+    quarto = ini.replace(minute=ini.minute - ini.minute % 15)
+    minutos = []
+    while quarto <= fim:
+        minutos += [f"{quarto + dt.timedelta(minutes=m):%Y%m%d%H%M}" for m in (1, 2, 3)]
+        quarto += dt.timedelta(minutes=15)
+    por_url = {x[2]: x for x in d["manchetes"]}
+    lidos = falhas = volume = portugues = 0
+    with ProcessPoolExecutor(min(12, 4 * (os.cpu_count() or 2))) as ex:
+        for _, n, pt, achadas in ex.map(_minuto, minutos, chunksize=8):
+            falhas += n < 0
+            lidos += n > 0
+            volume += max(n, 0)
+            portugues += pt
+            for x in achadas:
+                por_url.setdefault(x[2], x)
+    if not lidos and minutos and (fim - ini).total_seconds() > 3 * 3600:
+        raise RuntimeError(f"notícias: nenhum arquivo do GDELT entre {ini.isoformat()} e {fim.isoformat()}")
+    if falhas > max(6, 0.1 * len(minutos)):
+        raise RuntimeError(f"notícias: {falhas} de {len(minutos)} arquivos do GDELT sem resposta")
+    corte = (fim.date() - dt.timedelta(days=DIAS_GUARDA)).isoformat()
+    manchetes = sorted((x for x in por_url.values() if x[0] >= corte), reverse=True)
+    gravar_json(os.path.join(destino, "manchetes.json"), {"ate": fim.isoformat(), "desde": min((x[0] for x in manchetes), default=None), "manchetes": manchetes})
+    resumo = {"manchetes": len(manchetes), "arquivos_lidos": lidos, "sem_resposta": falhas, "materias_em_portugues": portugues, "megabytes": round(volume / 1e6),
+              "ate": fim.isoformat(), "consultado_em": (hoje or fim.date()).isoformat(), "avisos": []}
+    log(f"  notícias: {lidos} arquivos ({resumo['megabytes']} MB), {portugues} matérias em português; {len(manchetes)} manchetes com prefeito guardadas")
+    return resumo
