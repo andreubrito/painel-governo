@@ -877,7 +877,7 @@ const ROTAS_PADRAO = [
         await vai('/municipios?uf=PE&porte=5');
         const n1 = await pg.textContent('#cif .cifra__n');
         await pg.selectOption('[name="porte"]', ''); await pg.waitForTimeout(200);
-        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#cif .cifra__n').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]').length }));
+        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#cif .cifra__n').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href$="#prefeitura"])').length }));   // o "a confirmar" também leva à ficha
         confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
         await vai('/municipios?prefeito=mudou'); await pg.waitForSelector('#t a');
         const mu = await pg.evaluate(() => { const ls = [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent); return { url: location.search, sel: document.querySelector('[name="prefeito"]').value, n: +document.querySelector('#cif .cifra__n').textContent.replace(/\D/g, ''),
