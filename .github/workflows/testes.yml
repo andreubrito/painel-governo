@@ -36,6 +36,11 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: Rotina (coleta, validação, recortes)
+        env:   # cada pedido de revisão parte do zero: aqui os coletores de prefeitos leem só um pedaço do país
+          PAINEL_CADSUAS_SEGUNDOS: "90"
+          PAINEL_SITES_SEGUNDOS: "40"
+          PAINEL_NOTICIAS_DIAS: "5"
+          PAINEL_DIARIO_SC_DIAS: "3"
         run: python pipeline.py
       - name: Rotina rápida sobre o dado da completa (horários de 13h07 e 18h07)
         run: |
@@ -60,6 +65,8 @@ jobs:
         run: python testes/conferir_leitura.py
       - name: Validação separa caso real de falha da fonte (vetos deliberados em sessão conjunta, proposição sem ementa)
         run: python testes/conferir_validacao.py
+      - name: Quem está no cargo de prefeito (nomes, manchetes, assinaturas e a decisão em casos fictícios)
+        run: python testes/conferir_prefeitos.py
       - name: Cores nos tokens do estilo e contraste de leitura (paleta Petróleo)
         run: python testes/conferir_cores.py
       - name: Rápida sem a completa da manhã vira coleta inteira
