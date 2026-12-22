@@ -28,7 +28,8 @@ LEITURAS = os.path.join(RAIZ, "textos", "prefeitos")
 # Por quantos dias cada prova vale
 VALE = {"leitura": 60, "diario": 60, "cadsuas": 45, "site": 75}
 DIAS_ALERTA = 45
-DIAS_SUBSTITUICAO = 21      # substituto assinando há mais que isso, sem o titular, deixa de ser férias ou viagem
+DIAS_SUBSTITUICAO = {"vice": 21, "outro": 7}      # substituto assinando há mais que isso, sem o titular, é quem está no cargo
+MANDATO_CURTO = 100         # mandato de semanas no CadSUAS é férias ou licença do titular
 RENUNCIA_2026 = "2026-04-04"   # seis meses antes do primeiro turno de 04/10/2026
 
 NOME_FONTE = {"leitura": "Leitura de notícia ou ato", "diario": "Diário oficial dos municípios", "cadsuas": "CadSUAS (MDS)", "site": "Site da prefeitura"}
@@ -40,11 +41,15 @@ SITUACAO = {
 
 # ---------------------------------------------------------------- manchetes
 _POSSE = r"(ASSUME|ASSUMIU|ASSUMIRA|VAI ASSUMIR|TOMA POSSE|TOMOU POSSE|E EMPOSSAD[OA]|EMPOSSAD[OA])"
+# "Justiça autoriza volta do prefeito", "TJ determina retorno de Fulano à Prefeitura": quem volta é o titular
+_VOLTA = (r"\b(AUTORIZA|DETERMINA|MANDA|GARANTE|CONSEGUE|OBTEM|ORDENA|DECIDE)\b.{0,40}\b(RETORNO|VOLTA|RECONDUCAO|VOLTAR|RETORNAR)\b.{0,50}\bPREFEIT(O|A|URA)\b|"
+          r"\bSUSPENDE (O )?AFASTAMENTO D[EOA] PREFEIT[OA]\b|\bPREFEIT[OA]\b.{0,60}\bCONSEGUE .{0,30}\b(VOLTAR|RETORNAR) AO CARGO\b")
+VOLTA = re.compile(_VOLTA + r"|\bPREFEIT[OA]\b.{0,60}\b(REASSUME|(RETORNAR?|VOLTAR?) AO CARGO|RECONDUZID[OA])\b")
 ENTRA = [re.compile(x) for x in (
     rf"\b(VICE|PRESIDENTE D[AEO] CAMARA|VEREADORA?)\b.{{0,70}}\b{_POSSE}\b.{{0,50}}\b(PREFEIT(O|A|URA)|EXECUTIVO|COMANDO|CARGO)\b",
     rf"\b{_POSSE} (INTERINAMENTE |OFICIALMENTE |DEFINITIVAMENTE )?(A |O )?(COMANDO D[AEO] |CARGO D[EOA] |COMO |GESTAO D[AE] )?(NOV[OA] )?PREFEIT(O|A|URA)\b",
     r"\bNOV[OA] PREFEIT[OA]\b", r"\bPREFEIT[OA] (EM EXERCICIO|INTERIN[OA])\b",
-    r"\bPREFEIT[OA]\b.{0,40}\b(REASSUME|RETORNA AO CARGO|VOLTA AO CARGO|RECONDUZID[OA])\b")]
+    r"\bPREFEIT[OA]\b.{0,60}\b(REASSUME|(RETORNAR?|VOLTAR?) AO CARGO|RECONDUZID[OA])\b", _VOLTA)]
 SAI = [re.compile(x) for x in (
     r"\bPREFEIT[OA]\b[^,:]{0,45}\b(E|FOI|SAO|SERA) (NOVAMENTE )?(AFASTAD[OA]|PRES[OA]|DESTITUID[OA]|MORT[OA]|ASSASSINAD[OA])\b",
     r"\bPREFEIT[OA]\b[^,:]{0,45}\b(RENUNCIA|RENUNCIOU|MORRE|MORREU|FALECE|FALECEU|SE LICENCIA|SE AFASTA|PEDE LICENCA)\b",
@@ -68,6 +73,8 @@ PARTIDO = [re.compile(x) for x in (
 def quem_entra(titulo, pessoas, municipio):
     """Chaves das {chave: (nome, urna)} que são o sujeito da posse: o nome vem logo antes do verbo, sem vírgula no meio.
     Em "Com Fulano preso, Beltrana assume a prefeitura", só Beltrana."""
+    if VOLTA.search(simples(titulo)):
+        return ["eleito"] if "eleito" in pessoas else []
     m = re.search(r"(?i)\b(assume|assumiu|assumirá|vai assumir|toma posse|tomou posse|é empossad[oa]|empossad[oa]|reassume|retorna|volta)\b", titulo)
     if not m:
         return []
@@ -80,6 +87,8 @@ def tipo_manchete(titulo):
     t = simples(titulo)
     if any(r.search(t) for r in PARTIDO):
         return "partido"
+    if VOLTA.search(t) and not re.search(r"\b(NEGA|BARRA|IMPEDE|PEDE|TENTA|EX PREFEIT[OA]|VICE|FERIAS|VIAGEM|(19\d\d|20[01]\d|202[0-4]))\b", t):
+        return "entra"
     if NAO_TROCA.search(t):
         return None
     for tipo, regras in (("sai", SAI), ("entra", ENTRA), ("processo", PROCESSO)):
@@ -218,8 +227,10 @@ class Prefeitos:
                 continue
             vigentes = [x for x in v["m"] if x[1] <= h and (x[2] or "9") >= h]
             if vigentes:        # com dois mandatos abertos, vale o que começou por último
-                nome, desde, _ = max(vigentes, key=lambda x: x[1])
-                self._prova(ibge, "cadsuas", nome, v["em"], desde=desde, url="https://aplicacoes.mds.gov.br/cadsuas/visualizarConsultaExterna.html")
+                nome, desde, fim = max(vigentes, key=lambda x: x[1])
+                curto = bool(fim) and (dt.date.fromisoformat(fim) - dt.date.fromisoformat(desde)).days < MANDATO_CURTO
+                self._prova(ibge, "cadsuas", nome, v["em"], desde=desde, subst=curto,
+                            url="https://aplicacoes.mds.gov.br/cadsuas/visualizarConsultaExterna.html")
 
     def _diarios(self):
         d = _ler(os.path.join(self.base, "diarios_municipais", "assinaturas.json"), {"assinaturas": []})
@@ -304,12 +315,19 @@ class Prefeitos:
         # 1. ponto de partida: a leitura; senão a renúncia para concorrer; senão a eleição
         if L and L["situacao"] != "a_confirmar":
             papel, nome, sit, desde = self.quem(ibge, L["nome"]), L["nome"], L["situacao"], L["desde"]
+        elif L and L.get("eleito_saiu"):       # morreu ou foi afastado, e ainda não se sabe quem assumiu
+            papel, nome, sit = None, None, None
         elif eleito and eleito.get("cand_2026") and vice:
             papel, nome, sit, desde = "vice", vice["nome"], "vice", None
         elif eleito:
             papel, nome, sit, desde = "eleito", eleito["nome"], "suplementar" if eleito["suplementar"] else "eleito", None
         else:
             papel, nome, sit = None, None, None
+
+        # quem assina ora "prefeito em exercício", ora só "prefeito", é substituto
+        subst = [p for p in provas if p["fonte"] == "diario" and p["subst"]]
+        provas = [p | {"subst": True} if p["fonte"] == "diario" and not p["subst"] and p["papel"] != "eleito" and any(
+                      mesma_pessoa(p["nome"], q["nome"]) and self._dias(p["data"]) - self._dias(q["data"]) >= -30 for q in subst) else p for p in provas]
 
         desde_leitura = (L or {}).get("fonte_data") or ""
         mesmo = lambda p: nome and (p["papel"] == papel if papel in ("eleito", "vice") else mesma_pessoa(p["nome"], nome))
@@ -318,10 +336,10 @@ class Prefeitos:
         contra = []
         ult_favor_ato = max((p["data"] for p in a_favor if p["fonte"] == "diario"), default="")
         for p in provas:
-            if mesmo(p):
+            if mesmo(p) or L and L.get("eleito_saiu") and p["papel"] == "eleito" and p["fonte"] != "diario":
                 continue
             marca = p["desde"] or p["data"] if p["fonte"] == "cadsuas" else p["data"]
-            if p["fonte"] == "diario" and (p["subst"] or p["data"] <= ult_favor_ato):
+            if p["subst"] or p["fonte"] == "diario" and p["data"] <= ult_favor_ato:
                 continue            # substituto assina junto com o titular; ato mais velho que o último do titular não conta
             if p["fonte"] == "site" and (not p["sozinho"] or a_favor):
                 continue            # site atrasa: só pesa quando mostra um nome só e nada confirma o outro
@@ -339,7 +357,8 @@ class Prefeitos:
         outros = collections.defaultdict(set)
         for p in contra:
             outros[p["papel"] if p["papel"] != "outro" else "outro:" + " ".join(partes(p["nome"])[:1] + partes(p["nome"])[-1:])].add(p["fonte"])
-        forte = [k for k, f in outros.items() if len(f) >= 2 and "site" not in f or len(f) >= 3]
+        # Uma fonte só nunca troca o nome: em Nhandeara (SP) a prefeitura fechou o mandato do eleito no CadSUAS e ele voltou três meses depois
+        forte = [k for k, f in outros.items() if len(f) >= 2]
         renunciou = bool(eleito and eleito.get("cand_2026"))
         if len(forte) == 1 and not a_favor or (not nome and len(outros) == 1):
             escolhido = [p for p in contra if (forte or list(outros))[0] in (p["papel"], "outro:" + " ".join(partes(p["nome"])[:1] + partes(p["nome"])[-1:]))]
@@ -350,14 +369,21 @@ class Prefeitos:
         if sit == "vice" and not desde:
             desde = next((p["desde"] for p in a_favor if p["fonte"] == "cadsuas" and (p["desde"] or "") > "2025-01-01"), None)
 
-        # 3. substituto assinando há semanas, sem o titular: não é férias
-        substituto = None
-        subs = [p for p in provas if p["fonte"] == "diario" and p["subst"] and not mesmo(p) and p["data"] >= ult_favor_ato]
-        if subs and titular and sit != "a_confirmar":
-            s = subs[0]
-            inicio = min(p["desde"] or p["data"] for p in subs if mesma_pessoa(p["nome"], s["nome"]))
-            tempo = (dt.date.fromisoformat(s["data"]) - dt.date.fromisoformat(max(inicio, ult_favor_ato or inicio))).days
-            substituto = {"nome": self._nome(ibge, s), "desde": inicio, "data": s["data"], "url": s["url"], "dias": tempo}
+        # 3. substituto: nos primeiros dias é férias ou viagem e fica só anotado; depois disso, é ele quem está no cargo
+        substituto, nota = None, None
+        subs = [p for p in provas if p["subst"] and not mesmo(p) and p["data"] >= ult_favor_ato and self._dias(p["data"]) <= 30]
+        if subs and titular and nome and not (L and L["situacao"] != "a_confirmar" and subs[0]["data"] <= desde_leitura):
+            s = next((p for p in subs if p["fonte"] == "diario"), subs[0])
+            dele = [p for p in subs if p["fonte"] == s["fonte"] and mesma_pessoa(p["nome"], s["nome"])]
+            inicio = max(min(p["desde"] or p["data"] for p in dele), ult_favor_ato)
+            dias = (dt.date.fromisoformat(s["data"]) - dt.date.fromisoformat(inicio)).days
+            substituto = {"nome": self._nome(ibge, s), "papel": s["papel"], "desde": inicio, "data": s["data"], "url": s["url"], "dias": dias}
+            if s["fonte"] == "diario" and s["papel"] != "eleito" and dias >= DIAS_SUBSTITUICAO[s["papel"]]:
+                nota = f"Assina como prefeito em exercício no diário oficial desde {_br(inicio)}, pelo menos."
+                papel, nome, sit, desde = s["papel"], max((p["nome"] for p in dele), key=len), "vice_exercicio" if s["papel"] == "vice" else "interino", None
+                a_favor, contra, substituto = dele, [], None
+                if L and L["situacao"] == "a_confirmar":
+                    L = None
 
         # 4. notícia de troca mais nova que a última prova datada
         prova_datada = max([p["data"] for p in a_favor if p["fonte"] == "diario"] + [desde_leitura] + ([RENUNCIA_2026] if renunciou else []), default="")
@@ -394,8 +420,6 @@ class Prefeitos:
                 motivo = f"{eleito['urna'].title()} concorreu a {eleito['cand_2026']['cargo'].lower()} em 2026, o que obriga a renunciar, mas outra fonte ainda traz o nome."
         elif aviso:
             motivo = f"Notícia de {_br(aviso['data'])} fala em troca no cargo."
-        elif substituto and substituto["dias"] >= DIAS_SUBSTITUICAO:
-            motivo = f"{substituto['nome']} assina como prefeito em exercício desde {_br(substituto['desde'])}."
         elif not unicos:
             motivo = "Nenhuma fonte além da eleição confirmou o nome nos últimos meses." if not renunciou else \
                      "O eleito concorreu em 2026 e deixou o cargo; falta uma fonte que confirme a posse do vice."
@@ -407,7 +431,7 @@ class Prefeitos:
         return {"nome": nome, "urna": pessoa.get("urna"), "papel": papel, "situacao": "a_confirmar" if motivo else sit, "sit_provavel": sit, "desde": desde,
                 "partido": partido, "partido_fonte": partido_fonte, "partido_data": partido_data, "confirmado_por": unicos,
                 "conferido_em": max((c[1] for c in unicos if c[1]), default=None), "motivo": motivo, "aviso": aviso, "aviso_partido": troca_partido, "processo": processo,
-                "substituto": substituto, "obs": (L or {}).get("obs") or None if L and L["situacao"] != "a_confirmar" else None}
+                "substituto": substituto, "obs": nota or ((L.get("obs") or None) if L and L["situacao"] != "a_confirmar" else None)}
 
     def _nome(self, ibge, p):
         q = self.municipios[ibge].get(p["papel"]) if p["papel"] in ("eleito", "vice") else None
