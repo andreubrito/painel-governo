@@ -199,7 +199,7 @@
         yAxis: { type: 'value', axisLabel: { formatter: x => R(x).replace('R$ ', ''), fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
         series: usa.map(i => ({ name: D.tipos[i][1], type: 'bar', stack: 'e', barMaxWidth: 30, itemStyle: { color: cores[i] }, data: anos.map(a => v(a, i, 4) || null) })),
       };
-      if (grafSerie) grafSerie.then(g => g && g.setOption(opcao, true)); else grafSerie = P.grafico(document.getElementById('gSerie'), opcao);
+      if (grafSerie) grafSerie.then(g => g && P.desenhar(g, opcao)); else grafSerie = P.grafico(document.getElementById('gSerie'), opcao);
       const linhas = anos.flatMap(a => usa.map(i => ({ ano: a, tipo: D.tipos[i][1], n: D.serie.filter(s => s[0] === a && s[1] === i).reduce((t, s) => t + s[3], 0), emp: v(a, i, 4), liq: v(a, i, 5), pago: v(a, i, 6), rap: v(a, i, 7) })).filter(x => x.emp || x.pago || x.rap));
       if (tabSerie) return tabSerie.redesenhar(linhas);
       tabSerie = P.tabela('#tSerie', { linhas, nomeCsv: 'emendas_serie_anual', ordenar: 'ano', dir: 'desc', limite: 10, passo: 100,

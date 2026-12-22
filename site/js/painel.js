@@ -34,11 +34,13 @@
   const nf = new Intl.NumberFormat('pt-BR');
   function num(n) { return n == null || n === '' ? '—' : nf.format(n); }
   function pct(n, casas) { return n == null ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: casas == null ? 1 : casas, maximumFractionDigits: casas == null ? 1 : casas }) + '%'; }
-  // dinheiro: R$ 1.234.567,89 por extenso; curto (cifras e gráficos) em mil, mi e bi, sempre com a unidade escrita
+  // dinheiro: R$ 1.234.567,89 por extenso; curto (cifras e gráficos) em mil, mi, bi e tri, sempre com a unidade escrita
   function reais(v, curto) {
     if (v == null || v === '' || isNaN(v)) return '—';
+    if (v < 0) return '-' + reais(-v, curto);
     if (!curto) return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const a = Math.abs(v), f = (x, c) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+    if (a >= 1e12) return `R$ ${f(v / 1e12, 2)} tri`;
     if (a >= 1e9) return `R$ ${f(v / 1e9, a >= 1e11 ? 1 : 2)} bi`;
     if (a >= 1e6) return `R$ ${f(v / 1e6, a >= 1e8 ? 0 : 1)} mi`;
     if (a >= 1e3) return `R$ ${f(v / 1e3, 0)} mil`;
@@ -395,17 +397,29 @@
     ['xAxis', 'yAxis'].forEach(e => [].concat(o[e] || []).forEach(x => { x.axisLabel = Object.assign({ fontSize: 13 }, x.axisLabel); }));
     return o;
   }
+  // A legenda quebra em mais linhas quando o gráfico é estreito: a área das barras desce o que for preciso
+  function folgaDaLegenda(g) {
+    const leg = g.getModel().getComponent('legend');
+    if (!leg || g.topo == null) return;
+    const topo = Math.max(g.topo, Math.ceil(g.getViewOfComponentModel(leg).group.getBoundingRect().height) + 14);
+    if (g.getOption().grid[0].top !== topo) g.setOption({ grid: { top: topo } });
+  }
+  function desenhar(g, opcao) {
+    g.topo = opcao.legend && opcao.grid && !Array.isArray(opcao.grid) ? opcao.grid.top : null;
+    g.setOption(letraDoGrafico(Object.assign({ textStyle: { fontFamily: 'Archivo, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao)), true);
+    folgaDaLegenda(g);
+  }
   function grafico(el, opcao) {
     return comGrafico().then(ec => {
       if (!el.isConnected) return null;
       const g = ec.init(el, null, { renderer: 'svg' });
-      g.setOption(letraDoGrafico(Object.assign({ textStyle: { fontFamily: 'Archivo, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao)));
+      desenhar(g, opcao);
       graficos.push(g);
       return g;
     }).catch(() => { el.innerHTML = '<p class="vazio">O gráfico não pôde ser carregado. Os números estão na tabela.</p>'; return null; });
   }
   let tRes;
-  window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => graficos.forEach(g => { try { g.resize(); } catch (e) { /* removido */ } }), 120); });
+  window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => graficos.forEach(g => { try { g.resize(); folgaDaLegenda(g); } catch (e) { /* removido */ } }), 120); });
 
   // ---------- busca: índice leve, sugestões e tolerância a erro de digitação ----------
   // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e medidas provisórias com apelido (m).
@@ -508,7 +522,7 @@
     function deItem(it, i) {
       const casa = it.t === 'p' || it.t === 'c' ? it.id.split('-')[0] : it.t === 'm' ? 'congresso' : '';
       const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : ({ g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || 'MP';
-      return opcao(i, destinoBusca(it.t, it.id), it.rot, it.desc, tipo, casa);
+      return opcao(i, destinoBusca(it.t, it.id), it.rot, it.t === 'u' || it.t === 'e' ? it.desc.split(' · ')[1] : it.desc, tipo, casa);
     }
     async function montar(q) {
       const chave = chaveDeTexto(q);
@@ -949,7 +963,7 @@
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
-    carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
+    carregando, falha, grafico, desenhar, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml,
   };
 })();

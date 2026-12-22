@@ -20,6 +20,7 @@ Regras (CLAUDE.md e decisões do André de 22/12/2026):
 import datetime as dt
 import json
 import os
+import unicodedata
 from collections import Counter, defaultdict
 
 from recortes.emendas import nome_proprio
@@ -298,6 +299,7 @@ class _Gerador:
             for uf, nivel, v, o in q(f"select uf, nivel, sum(vagas)::integer, sum(ocupadas)::integer from {arq} group by 1, 2"):
                 if uf in self.e:
                     self.e[uf].setdefault("prog", {}).setdefault("mm", {})[nivel] = [v, o]
+        from recortes.gerar import curto, limpo        # aqui dentro: gerar.py também importa este módulo
         self.pac_ok = self.tem["novo_pac"] and bool(self.resumo["novo_pac"].get("completa"))
         if self.pac_ok:
             arq = f"read_parquet('{self.base}/novo_pac/novo_pac.parquet')"
@@ -308,7 +310,7 @@ class _Gerador:
             for i, numero, prog, org, obj, v, data in q(f"""select cast(ibge as varchar), numero, programa, orgao, objeto, valor, selecionada from {arq} where municipal
                     qualify row_number() over (partition by ibge order by valor desc, id) <= {N_LISTA} order by 1, valor desc, id"""):
                 if i in self.f:
-                    obj = obj if len(obj) <= 170 else obj[:169].rsplit(" ", 1)[0] + "…"
+                    obj = curto(unicodedata.normalize("NFC", limpo(obj)), 170)
                     self.f[i]["prog"]["pac"]["lista"].append([numero, prog, self.ac.nome(nome_proprio(org)), obj, _r(v), data])
             for uf, mun, n, v in q(f"select uf, municipal, count(*), sum(valor) from {arq} where uf is not null group by 1, 2"):
                 if uf in self.e:

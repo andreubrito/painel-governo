@@ -263,7 +263,7 @@ const ROTAS_PADRAO = [
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 12 && m.visiveis === 12 && fechou, `${L} no meio da página, o Menu abre os 12 links logo abaixo da linha fixa e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 13 && m.visiveis === 13 && fechou, `${L} no meio da página, o Menu abre os 13 links logo abaixo da linha fixa e fecha com Esc`, { ...m, fechou });
         }
 
         // 2. busca: sugestões ao digitar, tolerância a erro, apelido de MP, número de proposição, índice pesado só quando preciso
@@ -838,6 +838,47 @@ const ROTAS_PADRAO = [
       } catch (e) { confere(false, `${L} O que se votou e glossário`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
+    // municípios: busca, lista com filtros, ficha, estado, emendas por município e a volta pela ficha do parlamentar
+    for (const w of [390, 1280]) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra });
+      const pg = await ctx.newPage();
+      const L = `${w === 390 ? ' ' : ''}${w} municípios:`;
+      const vai = async r => { await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForTimeout(300); };
+      try {
+        await vai('/dados');
+        if (w === 390) await pg.click('#buscaBt');
+        await pg.fill('#buscaTopo', 'recife'); await pg.waitForSelector('#csSug [role="option"]', { timeout: 15000 });
+        await pg.waitForFunction(() => /Município/.test((document.querySelector('#csSug [role="option"]') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {});
+        const sug = await pg.textContent('#csSug [role="option"]');
+        await Promise.all([pg.waitForURL(/municipio|busca/, { timeout: 15000 }), pg.press('#buscaTopo', 'Enter')]); await pg.waitForLoadState('networkidle');
+        confere(/Recife/.test(sug) && /Município/.test(sug) && /\/municipio\?id=2611606/.test(pg.url()), `${L} a busca sugere o município e abre a ficha`, { sug, url: pg.url() });
+        await pg.waitForSelector('#tLado a');
+        const f = await pg.evaluate(() => { const t = document.getElementById('ficha').textContent; return { eleito: /Eleito para a prefeitura em \d\d\/\d\d\/20\d\d/.test(t), aviso: /não quem está no cargo hoje/.test(t), atual: /prefeit[oa] atual/i.test(t),
+          estado: !!document.querySelector('#ficha a[href="/estado?uf=PE"]'), parl: document.querySelectorAll('#tLado a[href^="/parlamentar?id="]').length, emenda: document.querySelectorAll('#tUlt a[href*="portaldatransparencia"]').length, csv: document.querySelectorAll('#ficha .tab-barra').length }; });
+        confere(f.eleito && f.aviso && !f.atual && f.estado && f.parl > 3 && f.emenda > 3 && f.csv >= 6, `${L} a ficha diz "eleito em", com o aviso, e liga com estado, parlamentares e emendas`, f);
+        await pg.click('[data-cargo="senador"]'); await pg.waitForTimeout(200);
+        const c = await pg.evaluate(() => ({ url: location.search, sub: document.getElementById('votosSub').textContent, n: document.querySelectorAll('#tVotos a[href^="/partido"]').length }));
+        confere(/cargo=senador/.test(c.url) && /dois nomes/.test(c.sub) && c.n > 1, `${L} o cargo dos votos vai para a URL e muda a tabela`, c);
+        await pg.click('.acomp'); await vai('/');
+        const ac = await pg.evaluate(() => { const a = [...document.querySelectorAll('a[href="/municipio?id=2611606"]')].pop(); const it = a && a.closest('li'); return it ? it.textContent : ''; });
+        confere(/Recife/.test(ac) && /Município/.test(ac), `${L} o município acompanhado aparece na Hoje`, ac);
+        await vai('/municipios?uf=PE&porte=5');
+        const n1 = await pg.textContent('#cif .cifra__n');
+        await pg.selectOption('[name="porte"]', ''); await pg.waitForTimeout(200);
+        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#cif .cifra__n').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]').length }));
+        confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
+        await vai('/emendas?aba=municipios&uf=PE'); await pg.waitForSelector('#tMun a');
+        const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('t').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
+        confere(em.sem && em.links === 50 && !em.fora, `${L} emendas por município, com o que não tem município à parte`, em);
+        await vai('/parlamentar?id=senado-5008'); await pg.waitForSelector('#tMun a', { timeout: 15000 });
+        const pa = await pg.evaluate(() => ({ links: document.querySelectorAll('#tMun a[href^="/municipio?id="]').length, txt: document.getElementById('municipios').textContent }));
+        confere(pa.links === 10 && /sem município identificado/.test(pa.txt) && /Uma coluna não explica a outra/.test(pa.txt), `${L} a ficha do parlamentar traz votos e emendas por município`, { links: pa.links });
+        await vai('/estado?uf=PE'); await pg.click('[data-rep="rep_mun"]'); await pg.waitForTimeout(300);
+        const es = await pg.evaluate(() => ({ url: location.search, fpm: /Fundo de Participação dos Municípios/.test(document.getElementById('tRep').textContent), banc: document.querySelectorAll('#bancada a[href^="/parlamentar"]').length }));
+        confere(/repasses=municipios/.test(es.url) && es.fpm && es.banc >= 12, `${L} a ficha do estado troca entre governo e municípios e traz a bancada`, es);
+      } catch (e) { confere(false, `${L} interações`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
     // menu do computador numa linha só, de 861 a 1.920 pixels, no alto da página e depois de rolar (com o botão Buscar)
     {
       const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: extra });
@@ -854,11 +895,11 @@ const ROTAS_PADRAO = [
               const tops = links.map(r => Math.round(r.top));
               return { n: links.length, linhas: new Set(tops.map(t => Math.round(t / 8))).size, dif: Math.max(...tops) - Math.min(...tops), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
             });
-            if (m.n !== 12 || m.dif > 4 || m.sobra > 0) ruins.push({ w, y, ...m });
+            if (m.n !== 13 || m.dif > 4 || m.sobra > 0) ruins.push({ w, y, ...m });
           }
         }
       } catch (e) { ruins.push({ erro: e.message.slice(0, 200) }); }
-      confere(!ruins.length, 'menu do computador com os 12 links numa linha só, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
+      confere(!ruins.length, 'menu do computador com os 13 links numa linha só, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
       await ctx.close();
     }
   }
