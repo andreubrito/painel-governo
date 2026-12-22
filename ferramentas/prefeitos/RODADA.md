@@ -24,6 +24,9 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
 3. Procure trocas que ninguém avisou: uma busca por estado e tema dos últimos 45 dias (posse de vice, posse de presidente da Câmara,
    afastamento, renúncia, morte, cassação com cumprimento imediato, volta ao cargo, eleição suplementar) e o
    calendário de eleições suplementares do TSE e dos TREs. Município que aparecer e não estiver na fila entra também.
+   Faça o mesmo com o partido: por estado, "prefeito se filia", "prefeito deixa o partido" e "partido filia prefeitos".
+   Uma matéria costuma trazer vários de uma vez. O registro de dirigentes do TSE atrasa e pode manter no comando quem já saiu.
+   Leitura só de partido repete o nome e a situação que o painel mostra e preenche `partido`; convite ou promessa de filiação não conta.
 4. Faça a auditoria: ache o nome de cada município da amostra por uma fonte sua, com data dos últimos 60 dias.
    Só depois de anotar os 40, abra `https://painel-governo.vercel.app/recortes/municipios.json` e compare. Diferença de
    grafia não é erro; pessoa diferente é. Erro achado vira também uma leitura.

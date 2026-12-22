@@ -93,6 +93,19 @@
    "obs": "O vice também assina como prefeito em exercício."
   },
   {
+   "ibge": "1501402",
+   "municipio": "Belém",
+   "uf": "PA",
+   "situacao": "eleito",
+   "nome": "IGOR WANDER CENTENO NORMANDO",
+   "desde": null,
+   "partido": "PSDB",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/pa/para/noticia/2026/05/20/prefeito-de-belem-igor-normando-se-filia-ao-psdb.ghtml",
+   "fonte_data": "2026-05-20",
+   "obs": "Deixou o MDB e se filiou ao PSDB."
+  },
+  {
    "ibge": "1506609",
    "municipio": "Santa Maria do Pará",
    "uf": "PA",
@@ -328,6 +341,19 @@
    "obs": "O TSE suspendeu a cassação em 26/08/2026."
   },
   {
+   "ibge": "2111201",
+   "municipio": "São José de Ribamar",
+   "uf": "MA",
+   "situacao": "eleito",
+   "nome": "JÚLIO CESAR DE SOUZA MATOS",
+   "desde": null,
+   "partido": null,
+   "fonte": "Blog do Daniel Matos",
+   "url": "https://www.blogsoestado.com/danielmatos/prefeitura-de-sao-jose-de-ribamar-paga-segunda-parcela-do-13o-salario-e-mantem-pagamento-dos-servidores-em-dia-ha-72-meses/",
+   "fonte_data": "2026-12-11",
+   "obs": ""
+  },
+  {
    "ibge": "2111300",
    "municipio": "São Luís",
    "uf": "MA",
@@ -341,6 +367,19 @@
    "obs": "Prefeito eleito renunciou e se elegeu governador."
   },
   {
+   "ibge": "2112407",
+   "municipio": "Turiaçu",
+   "uf": "MA",
+   "situacao": "eleito",
+   "nome": "EDESIO JOAO CAVALCANTI",
+   "desde": null,
+   "partido": null,
+   "fonte": "Site da prefeitura",
+   "url": "https://www.turiacu.ma.gov.br/",
+   "fonte_data": "2026-12-22",
+   "obs": ""
+  },
+  {
    "ibge": "2112456",
    "municipio": "Turilândia",
    "uf": "MA",
@@ -352,6 +391,19 @@
    "url": "https://oimparcial.com.br/politica/2026/12/prefeito-de-turilandia-acusado-de-desviar-r-56-milhoes-volta-ao-cargo-e-fecha-contrato-de-r-165-mil-para-eventos/",
    "fonte_data": "2026-12-10",
    "obs": "Voltou por decisão do STF em outubro de 2026."
+  },
+  {
+   "ibge": "2112803",
+   "municipio": "Viana",
+   "uf": "MA",
+   "situacao": "eleito",
+   "nome": "CARLOS AUGUSTO FURTADO CIDREIRA",
+   "desde": null,
+   "partido": null,
+   "fonte": "Blog do Jorge Aragão",
+   "url": "https://blogdojorgearagao.com/2026/12/20/a-valorizacao-do-servidor-publico-de-viana-na-gestao-carrinho-cidreira/",
+   "fonte_data": "2026-12-20",
+   "obs": ""
   },
   {
    "ibge": "2113009",
@@ -484,6 +536,45 @@
    "obs": "O TRE-PB manteve a cassação do prefeito e do vice e determinou o afastamento imediato; falta confirmar se o presidente da Câmara já assumiu."
   },
   {
+   "ibge": "2600203",
+   "municipio": "Afrânio",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "CLOVES RAMOS DE MACEDO",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Diario de Pernambuco",
+   "url": "https://www.diariodepernambuco.com.br/politica/2026/08/11720662-psd-de-raquel-lyra-filia-dois-prefeitos-que-integravam-base-de-joao-campos.html",
+   "fonte_data": "2026-08-07",
+   "obs": "Deixou o MDB e se filiou ao PSD."
+  },
+  {
+   "ibge": "2602001",
+   "municipio": "Bodocó",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "OTÁVIO AUGUSTO TAVARES PEDROSA CAVALCANTE",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Diario de Pernambuco",
+   "url": "https://www.diariodepernambuco.com.br/politica/2026/08/11720662-psd-de-raquel-lyra-filia-dois-prefeitos-que-integravam-base-de-joao-campos.html",
+   "fonte_data": "2026-08-07",
+   "obs": "Deixou o MDB e se filiou ao PSD."
+  },
+  {
+   "ibge": "2603801",
+   "municipio": "Capoeiras",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "JOAQUIM COSTA TEIXEIRA",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Movimento Econômico",
+   "url": "https://movimentoeconomico.com.br/politica/2025/04/17/psd-prefeitos/",
+   "fonte_data": "2025-04-17",
+   "obs": "Deixou o PSB e se filiou ao PSD."
+  },
+  {
    "ibge": "2604155",
    "municipio": "Casinhas",
    "uf": "PE",
@@ -497,6 +588,71 @@
    "obs": ""
   },
   {
+   "ibge": "2605152",
+   "municipio": "Dormentes",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "MARIA DO SOCORRO COELHO DE SOUSA",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Folha de Pernambuco",
+   "url": "https://www.folhape.com.br/colunistas/blogdafolha/raquel-filia-prefeita-de-dormentes-ao-psd/51276/",
+   "fonte_data": "2025-06-10",
+   "obs": "Deixou o PSB e se filiou ao PSD."
+  },
+  {
+   "ibge": "2605509",
+   "municipio": "Ferreiros",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "JOSE ROBERTO DE OLIVEIRA",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03",
+   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
+  },
+  {
+   "ibge": "2605608",
+   "municipio": "Flores",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "CICERO GILBERTO CAVALCANTI RIBEIRO",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03",
+   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
+  },
+  {
+   "ibge": "2605806",
+   "municipio": "Frei Miguelinho",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "JOSÉ LINDONALDO DE FRANÇA",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03",
+   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
+  },
+  {
+   "ibge": "2606507",
+   "municipio": "Iati",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "CAMILA APARECIDA TENORIO SOUTO DE SOUZA",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03",
+   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
+  },
+  {
    "ibge": "2607950",
    "municipio": "Jaqueira",
    "uf": "PE",
@@ -508,6 +664,84 @@
    "url": "https://aplicacoes.mds.gov.br/cadsuas/",
    "fonte_data": "2026-12-22",
    "obs": "Mesma pessoa; o CadSUAS grafa o nome de outro jeito."
+  },
+  {
+   "ibge": "2608008",
+   "municipio": "Jataúba",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "CÁTIA JUNSARA RODRIGUES AQUILINO",
+   "desde": null,
+   "partido": null,
+   "fonte": "Site da prefeitura",
+   "url": "https://jatauba.pe.gov.br/o-municipio/prefeita-e-vice/",
+   "fonte_data": "2026-12-22",
+   "obs": ""
+  },
+  {
+   "ibge": "2608107",
+   "municipio": "João Alfredo",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "JOSÉ ANTONIO MARTINS DA SILVA",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03",
+   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
+  },
+  {
+   "ibge": "2609105",
+   "municipio": "Machados",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "JUAREZ RODRIGUES FERNANDES",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03",
+   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
+  },
+  {
+   "ibge": "2609303",
+   "municipio": "Mirandiba",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "EVALDO BEZERRA DE CARVALHO",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03",
+   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
+  },
+  {
+   "ibge": "2611408",
+   "municipio": "Primavera",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "JEYSON CAVALCANTI DE ALMEIDA FALCÃO",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Jamildo.com",
+   "url": "https://jamildo.com/politica/mais-um-prefeito-deixa-o-psb-e-se-filia-ao-psd-de-raquel-lyra.html",
+   "fonte_data": "2026-06-06",
+   "obs": "Deixou o PSB e se filiou ao PSD."
+  },
+  {
+   "ibge": "2611507",
+   "municipio": "Quipapá",
+   "uf": "PE",
+   "situacao": "eleito",
+   "nome": "GENIVALDO TEMOTEO BEZERRA",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Jornal do Commercio",
+   "url": "https://jc.uol.com.br/politica/2026/06/30/prefeito-de-quipapa-deixa-republicanos-e-se-filia-ao-psd.html",
+   "fonte_data": "2026-06-30",
+   "obs": "Deixou o Republicanos e se filiou ao PSD."
   },
   {
    "ibge": "2611606",
@@ -534,6 +768,19 @@
    "url": "https://www.diariomunicipal.com.br/ama/download/edicao/CC52258A",
    "fonte_data": "2026-12-03",
    "obs": "Prefeito eleito morreu em 14/01/2025."
+  },
+  {
+   "ibge": "2702355",
+   "municipio": "Craíbas",
+   "uf": "AL",
+   "situacao": "eleito",
+   "nome": "TEÓFILO JOSÉ BARROSO PEREIRA",
+   "desde": null,
+   "partido": null,
+   "fonte": "Francês News",
+   "url": "https://francesnews.com.br/post/2026/12/18/50045-craibas-altera-plano-para-cobrir-deficit-previdenciario-e-preve-contribuicoes-suplementares-ate-2065",
+   "fonte_data": "2026-12-18",
+   "obs": "Sancionou a Lei Municipal 607/2026."
   },
   {
    "ibge": "2706802",
@@ -601,6 +848,32 @@
    "obs": ""
   },
   {
+   "ibge": "2901353",
+   "municipio": "Andorinha",
+   "uf": "BA",
+   "situacao": "eleito",
+   "nome": "ADILBERTO EVANGELISTA DE SOUZA",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "A Notícia do Vale",
+   "url": "https://anoticiadovale.com/2026/12/11/ligado-a-gabriel-nunes-prefeito-de-andorinha-troca-podemos-pelo-psd/",
+   "fonte_data": "2026-12-11",
+   "obs": "Deixou o Podemos e se filiou ao PSD."
+  },
+  {
+   "ibge": "2902104",
+   "municipio": "Araci",
+   "uf": "BA",
+   "situacao": "eleito",
+   "nome": "MARIA BETIVANIA LIMA DA SILVA",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Bahia Notícias",
+   "url": "https://www.bahianoticias.com.br/municipios/noticia/50663-prefeita-deixa-pdt-e-se-filia-ao-psd-em-movimento-politico-na-regiao-sisaleira",
+   "fonte_data": "2026-05-05",
+   "obs": "Deixou o PDT e se filiou ao PSD."
+  },
+  {
    "ibge": "2908200",
    "municipio": "Conceição da Feira",
    "uf": "BA",
@@ -612,6 +885,19 @@
    "url": "https://tvconca.com/2026/06/prefeito-joao-lefundes-garante-novas-obras-em-parceria-com-o-governo-da-bahia/",
    "fonte_data": "2026-06-11",
    "obs": "O prefeito eleito renunciou e se elegeu deputado estadual em 2026."
+  },
+  {
+   "ibge": "2911907",
+   "municipio": "Iaçu",
+   "uf": "BA",
+   "situacao": "eleito",
+   "nome": "NIXON DUARTE MUNIZ FERREIRA",
+   "desde": null,
+   "partido": null,
+   "fonte": "Jornal da Chapada",
+   "url": "https://jornaldachapada.com.br/2026/12/13/chapada-prefeito-de-iacu-participa-de-confraternizacao-da-policlinica-de-itaberaba-e-destaca-uniao-entre-municipios-para-fortalecer-saude-regional/",
+   "fonte_data": "2026-12-13",
+   "obs": ""
   },
   {
    "ibge": "3101003",
@@ -784,6 +1070,19 @@
    "obs": ""
   },
   {
+   "ibge": "3146305",
+   "municipio": "Padre Paraíso",
+   "uf": "MG",
+   "situacao": "eleito",
+   "nome": "DIEGO FERDINANDO MENDES OLIVEIRA",
+   "desde": null,
+   "partido": "PL",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/politica/2026/4/27/pl-passa-a-ter-mais-prefeitos-e-psdb-recua-em-minas-apos-prazos-para-renuncia-e-troca-partidaria",
+   "fonte_data": "2026-04-27",
+   "obs": "Deixou o Solidariedade e se filiou ao PL."
+  },
+  {
    "ibge": "3154150",
    "municipio": "Reduto",
    "uf": "MG",
@@ -823,6 +1122,19 @@
    "obs": "Prefeito eleito renunciou para concorrer em 2026."
   },
   {
+   "ibge": "3169109",
+   "municipio": "Toledo",
+   "uf": "MG",
+   "situacao": "eleito",
+   "nome": "ZILDO ALEXANDRO DE OLIVEIRA",
+   "desde": null,
+   "partido": null,
+   "fonte": "Site da prefeitura",
+   "url": "https://www.toledo.mg.gov.br/",
+   "fonte_data": "2026-12-22",
+   "obs": ""
+  },
+  {
    "ibge": "3169356",
    "municipio": "Três Marias",
    "uf": "MG",
@@ -834,6 +1146,32 @@
    "url": "https://setelagoas.com.br/noticias/regiao/tres-marias/292877-apos-retornar-ao-cargo-prefeito-de-tres-marias-demite-52-comissionados-e-nomeia-o-pai/",
    "fonte_data": "2026-12-09",
    "obs": "Voltou por decisão do STJ em 02/12/2026."
+  },
+  {
+   "ibge": "3170206",
+   "municipio": "Uberlândia",
+   "uf": "MG",
+   "situacao": "eleito",
+   "nome": "PAULO SÉRGIO FERREIRA",
+   "desde": null,
+   "partido": "PL",
+   "fonte": "Regionalzão",
+   "url": "https://regionalzao.com.br/poder/analise/paulo-sergio-pl-disputa-presidencial-uberlandia/",
+   "fonte_data": "2026-10-26",
+   "obs": "Deixou o PP e se filiou ao PL em outubro."
+  },
+  {
+   "ibge": "3171204",
+   "municipio": "Vespasiano",
+   "uf": "MG",
+   "situacao": "eleito",
+   "nome": "JOSE WINSTON DA SILVA",
+   "desde": null,
+   "partido": "PP",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/politica/2026/4/27/pl-passa-a-ter-mais-prefeitos-e-psdb-recua-em-minas-apos-prazos-para-renuncia-e-troca-partidaria",
+   "fonte_data": "2026-04-27",
+   "obs": "Deixou o PSDB e se filiou ao PP."
   },
   {
    "ibge": "3203346",
@@ -1005,6 +1343,19 @@
    "obs": ""
   },
   {
+   "ibge": "3531100",
+   "municipio": "Mongaguá",
+   "uf": "SP",
+   "situacao": "suplementar",
+   "nome": "TERESA CRISTINA AGUIAR TOFANELLO WIAZOWSKI",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "Diário do Litoral",
+   "url": "https://www.diariodolitoral.com.br/nacional/politica/cristina-wiazowski-prefeita-de-mongagua-deixa-o-progressistas-e/216262/",
+   "fonte_data": "2026-03-28",
+   "obs": "Deixou o PP e se filiou ao PSD."
+  },
+  {
    "ibge": "3532207",
    "municipio": "Narandiba",
    "uf": "SP",
@@ -1174,6 +1525,19 @@
    "obs": ""
   },
   {
+   "ibge": "4114203",
+   "municipio": "Mandaguari",
+   "uf": "PR",
+   "situacao": "eleito",
+   "nome": "IVONÉIA DE ANDRADE APARECIDO FURTADO",
+   "desde": null,
+   "partido": "PSD",
+   "fonte": "O Maringá",
+   "url": "https://omaringa.com.br/noticias/regiao/mandaguari/mandaguari-e-premiada-no-premio-gestor-publico-parana/",
+   "fonte_data": "2026-11-11",
+   "obs": ""
+  },
+  {
    "ibge": "4116109",
    "municipio": "Moreira Sales",
    "uf": "PR",
@@ -1245,11 +1609,11 @@
    "situacao": "vice",
    "nome": "ALEXANDRE MARTINS DE SOUZA",
    "desde": "2026-03-30",
-   "partido": null,
-   "fonte": "Prefeitura de Biguaçu",
-   "url": "https://www.bigua.sc.gov.br/alexandre-martins-de-souza-toma-posse-como-prefeito-de-biguacu/",
-   "fonte_data": "2026-03-30",
-   "obs": ""
+   "partido": "PL",
+   "fonte": "Biguá News",
+   "url": "https://biguanews.com.br/alexandre-oficializa-filiacao-ao-pl-em-ato-com-jorginho-mello/",
+   "fonte_data": "2026-12-17",
+   "obs": "Deixou o Podemos e se filiou ao PL."
   },
   {
    "ibge": "4203808",
@@ -1263,6 +1627,32 @@
    "url": "https://www.jmais.com.br/precisamos-salvar-vidas-prefeita-de-canoinhas-detalha-plano-de-contingencia-para-enfrentar-o-el-nino/",
    "fonte_data": "2026-05-12",
    "obs": "Prefeita eleita renunciou e se elegeu deputada estadual."
+  },
+  {
+   "ibge": "4206702",
+   "municipio": "Herval d'Oeste",
+   "uf": "SC",
+   "situacao": "eleito",
+   "nome": "RONALDO LORENÇO DA ROSA",
+   "desde": null,
+   "partido": "PL",
+   "fonte": "Rádio Catarinense",
+   "url": "https://www.radiocatarinense.com.br/2026/12/prefeito-de-herval-doeste-assina-no-pl-e-diz-que-colega-de-joacaba-se-filiara-em-janeiro/",
+   "fonte_data": "2026-12-18",
+   "obs": "Assinou a filiação ao PL."
+  },
+  {
+   "ibge": "4206900",
+   "municipio": "Ibirama",
+   "uf": "SC",
+   "situacao": "eleito",
+   "nome": "DUÍLIO GEHRKE",
+   "desde": null,
+   "partido": "PL",
+   "fonte": "Rede Vale Norte",
+   "url": "https://redevalenorte.com/pl-filia-tres-prefeitos-e-passa-a-comandar-15-prefeituras-no-alto-vale/",
+   "fonte_data": "2026-12-17",
+   "obs": "Deixou o PSD e se filiou ao PL."
   },
   {
    "ibge": "4209102",
@@ -1315,6 +1705,45 @@
    "url": "https://diariomunicipal.sc.gov.br/",
    "fonte_data": "2026-12-21",
    "obs": "A Justiça afastou o prefeito por 180 dias em 29/10/2026; o vice assina como prefeito em exercício desde 02/12/2026, pelo menos."
+  },
+  {
+   "ibge": "4215679",
+   "municipio": "Santa Terezinha",
+   "uf": "SC",
+   "situacao": "eleito",
+   "nome": "VALQUIRIA SCHWARZ",
+   "desde": null,
+   "partido": "PL",
+   "fonte": "Rede Vale Norte",
+   "url": "https://redevalenorte.com/pl-filia-tres-prefeitos-e-passa-a-comandar-15-prefeituras-no-alto-vale/",
+   "fonte_data": "2026-12-17",
+   "obs": "Deixou o PSD e se filiou ao PL."
+  },
+  {
+   "ibge": "4218608",
+   "municipio": "Trombudo Central",
+   "uf": "SC",
+   "situacao": "eleito",
+   "nome": "MARLON GOEDE",
+   "desde": null,
+   "partido": "PL",
+   "fonte": "Rede Vale Norte",
+   "url": "https://redevalenorte.com/pl-filia-tres-prefeitos-e-passa-a-comandar-15-prefeituras-no-alto-vale/",
+   "fonte_data": "2026-12-17",
+   "obs": "Deixou o PP e se filiou ao PL."
+  },
+  {
+   "ibge": "4218905",
+   "municipio": "Urubici",
+   "uf": "SC",
+   "situacao": "eleito",
+   "nome": "LEANDRO DE SOUZA CORRÊA",
+   "desde": null,
+   "partido": "PL",
+   "fonte": "Olivete Salmória",
+   "url": "https://olivetesalmoria.com.br/137512-prefeito-de-uruibici-se-filia-hoje-no-pl/",
+   "fonte_data": "2026-12-18",
+   "obs": "Deixou o PSD e assinou a filiação ao PL."
   },
   {
    "ibge": "4301503",
@@ -1434,6 +1863,19 @@
    "obs": "Prefeito eleito foi internado em outubro de 2026."
   },
   {
+   "ibge": "4321204",
+   "municipio": "Taquara",
+   "uf": "RS",
+   "situacao": "eleito",
+   "nome": "SIRLEI TERESINHA BERNARDES DA SILVEIRA",
+   "desde": null,
+   "partido": null,
+   "fonte": "Rádio Taquara",
+   "url": "https://www.radiotaquara.com.br/novo/prazo-para-destinar-parte-do-imposto-de-renda-a-projetos-sociais-de-taquara-termina-em-31-de-dezembro/",
+   "fonte_data": "2026-12-09",
+   "obs": ""
+  },
+  {
    "ibge": "5004700",
    "municipio": "Ivinhema",
    "uf": "MS",
@@ -1510,6 +1952,19 @@
    "url": "https://g1.globo.com/go/goias/noticia/2026/11/14/apos-prefeita-de-ipora-ter-mandato-cassado-vice-assume-prefeitura-e-declara-desgaste-terrivel.ghtml",
    "fonte_data": "2026-11-14",
    "obs": "Prefeita eleita foi cassada; a Justiça negou o retorno em 26/11/2026."
+  },
+  {
+   "ibge": "5212501",
+   "municipio": "Luziânia",
+   "uf": "GO",
+   "situacao": "eleito",
+   "nome": "DIEGO VAZ SORGATTO",
+   "desde": null,
+   "partido": null,
+   "fonte": "Diário Goianiense",
+   "url": "https://www.diariogoianiense.com.br/noticia/inauguracoes-de-obras-marcam-as-comemoracoes-dos-280-anos-de-luziania",
+   "fonte_data": "2026-12-13",
+   "obs": ""
   },
   {
    "ibge": "5217609",

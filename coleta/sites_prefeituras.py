@@ -6,6 +6,9 @@ ao lado da palavra "prefeito" e for de alguém que o TSE registra como eleito ou
 descobre nome novo. Na medição de 22/12/2026, cerca de 40% dos sites mostravam o nome e, em 114 cidades com troca conhecida, só
 três exibiam apenas o nome antigo.
 
+Quando nenhuma outra fonte confirma o prefeito, a busca vai mais fundo (`PAGINAS_FUNDO`): entram galeria de prefeitos, história,
+administração e notícias. Notícia só vale se a própria página declarar a data de publicação, com até `DIAS_NOTICIA` dias.
+
 Site que recusa o acesso automático (erro 403 ou regra do robots.txt) ou não existe fica de fora, sem insistência. Um lote por dia (`SEGUNDOS`): primeiro quem não
 tem confirmação de outra fonte, depois quem foi visto há mais tempo.
 """
@@ -29,8 +32,13 @@ from .http import _contexto, em_paralelo, gravar_json
 AGENTE = "Mozilla/5.0 (compatible; PainelDeGoverno/0.1; coleta de dados abertos)"
 SEGUNDOS = int(os.environ.get("PAINEL_SITES_SEGUNDOS", "150"))
 TRABALHADORES = 24
-PAGINAS = 8
-TEMPO_SITE = 30
+PAGINAS, PAGINAS_FUNDO = 8, 20
+TEMPO_SITE, TEMPO_FUNDO = 30, 60
+DIAS_NOTICIA = 60
+NOTICIA = re.compile(r"NOTICIA|\bNEWS\b|\bPOST\b|LEGISLACAO|DECRETO|PORTARIA|IMPRENSA|\bLEI(S)?\b")
+PUBLICADA = re.compile(r"""(?:article:published_time["'][^>]*content=["']|datePublished["']\s*:\s*["']|itemprop=["']datePublished["'][^>]*(?:content|datetime)=["'])(\d{4}-\d{2}-\d{2})""")
+# sites fora do endereço padrão, achados na leitura de 22/12/2026
+OUTROS = {("São Caitano", "PE"): "https://www.saocaetano.pe.gov.br/"}
 ANTES = re.compile(r"(VICE|EX|SUB)\s*$")
 CORTE = re.compile(r"\b(VICE|EX PREFEIT[OA]|SECRETARI[OA]S?|CHEFE DE GABINETE)\b")
 CARGO = re.compile(r"\bPREFEIT[OA]\b")
@@ -54,7 +62,8 @@ def _pagina(url, tempo=8):
 
 def enderecos(nome, uf):
     junto = re.sub(r"[^a-z0-9]", "", simples(nome.replace("'", "").replace("’", "")).lower())
-    return [f"{p}{junto}.{uf.lower()}.gov.br/" for p in ("https://www.", "https://", "http://www.", "http://")]
+    padrao = [f"{p}{junto}.{uf.lower()}.gov.br/" for p in ("https://www.", "https://", "http://www.", "http://")]
+    return ([OUTROS[nome, uf]] if (nome, uf) in OUTROS else []) + padrao
 
 
 def permissao(endereco):
@@ -92,9 +101,21 @@ def mostrados(txt, pessoas, municipio):
     return achados
 
 
-def ler_site(municipio, uf, pessoas, fim=float("inf")):
-    """{"url", "visto": {pessoa: endereço da página}} ou {"motivo"} se o site não abriu."""
-    limite = min(time.time() + TEMPO_SITE, fim + 5)
+def noticia_recente(pagina, hoje, exige_data):
+    """A data de publicação declarada na página tem até `DIAS_NOTICIA` dias? Sem data declarada, só passa se `exige_data` for falso."""
+    m = PUBLICADA.search(pagina)
+    if not m:
+        return not exige_data
+    try:
+        return -1 <= (hoje - dt.date.fromisoformat(m[1])).days <= DIAS_NOTICIA
+    except ValueError:
+        return False
+
+
+def ler_site(municipio, uf, pessoas, fim=float("inf"), fundo=False, hoje=None):
+    """{"url", "visto": {pessoa: endereço da página}} ou {"motivo"} se o site não abriu. `fundo`: abre mais páginas, notícias inclusive."""
+    hoje = hoje or dt.date.today()
+    limite = min(time.time() + (TEMPO_FUNDO if fundo else TEMPO_SITE), fim + 5)
     for u in enderecos(municipio, uf):
         codigo, final, pagina = _pagina(u)
         if codigo == 200 and len(pagina) > 1500:
@@ -107,6 +128,8 @@ def ler_site(municipio, uf, pessoas, fim=float("inf")):
     if not pode(final):
         return {"motivo": "recusa o acesso automático"}
     dominio = urlparse(final).netloc.lower().removeprefix("www.")
+    if not dominio.endswith(".gov.br"):
+        return {"motivo": "sem site no endereço padrão"}
     visto = {k: final for k in mostrados(texto(pagina), pessoas, municipio)}
     links = {}
     for href, rotulo in re.findall(r'(?is)<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', pagina):
@@ -121,13 +144,16 @@ def ler_site(municipio, uf, pessoas, fim=float("inf")):
             continue
         s = simples(l + " " + rotulo)
         pontos = 5 * bool(re.search(r"\bPREFEIT[OA]\b", s)) + 3 * bool(re.search(r"GABINETE|AUTORIDADE|ESTRUTURA|GESTOR|GOVERNO|QUEM E QUEM|ORGANOGRAMA", s))
+        if fundo and not pontos:
+            pontos = 2.5 if re.search(r"PREFEITURA\b|GESTAO|ADMINISTRACAO|HISTORIA|MUNICIPIO|GALERIA|INSTITUCIONAL", s) else 2.2 if len(l) > len(final) + 25 else 0
         if pontos:
-            links[l] = max(pontos - 2 * bool(re.search(r"NOTICIA|\bNEWS\b|\bPOST\b|LEGISLACAO|DECRETO", s)), links.get(l, 0))
-    for l in sorted(links, key=lambda x: -links[x])[:PAGINAS]:
+            noticia = bool(NOTICIA.search(s))
+            links[l] = max((pontos - 2 * noticia, noticia or pontos < 2.5), links.get(l, (0, False)))
+    for l in sorted(links, key=lambda x: -links[x][0])[:PAGINAS_FUNDO if fundo else PAGINAS]:
         if time.time() > limite or len(visto) == len(pessoas):
             break
         codigo, f2, pagina = _pagina(l)
-        if codigo == 200 and not pagina_do_vice(f2):
+        if codigo == 200 and not pagina_do_vice(f2) and (not links[l][1] or noticia_recente(pagina, hoje, fundo)):
             for k in mostrados(texto(pagina), pessoas, municipio):
                 visto.setdefault(k, f2)
     return {"url": final, "visto": visto}
@@ -162,7 +188,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     fim = time.time() + SEGUNDOS
 
     def um(a):
-        return ler_site(a[1], a[2], a[3], fim) if time.time() < fim else None
+        return ler_site(a[1], a[2], a[3], fim, fundo=a[4], hoje=hoje) if time.time() < fim else None
 
     lidos = 0
     for a, r in em_paralelo(um, fila, TRABALHADORES):
