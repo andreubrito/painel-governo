@@ -31,6 +31,13 @@ def _som(t):
     return re.sub(r"(.)\1", r"\1", t)
 
 
+def _casa(x, y):
+    """Duas palavras do mesmo lugar do nome: iguais, uma inicial da outra ou com uma letra trocada."""
+    if len(x) == 1 or len(y) == 1:
+        return x[0] == y[0]
+    return x == y or (min(len(x), len(y)) >= 5 and difflib.SequenceMatcher(None, x, y).ratio() >= 0.8)
+
+
 def mesma_pessoa(a, b):
     """True se os dois nomes completos são da mesma pessoa, com folga para abreviação, sobrenome a menos e erro de digitação."""
     pa, pb = [_som(t) for t in partes(a)], [_som(t) for t in partes(b)]
@@ -43,6 +50,8 @@ def mesma_pessoa(a, b):
     if pa[0] == pb[0] and comuns >= 2 and comuns >= menor - 1:
         return True
     if comuns >= 3 and comuns >= menor - 1 and max(len(sa), len(sb)) - comuns <= 2:
+        return True
+    if len(pa) == len(pb) >= 3 and pa[0] == pb[0] and comuns >= 2 and all(_casa(x, y) for x, y in zip(pa, pb)):
         return True
     if difflib.SequenceMatcher(None, pa[0], pb[0]).ratio() < 0.75:
         return False

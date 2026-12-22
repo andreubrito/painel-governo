@@ -91,7 +91,7 @@ def tipo_manchete(titulo):
         return "entra"
     if NAO_TROCA.search(t):
         return None
-    for tipo, regras in (("sai", SAI), ("entra", ENTRA), ("processo", PROCESSO)):
+    for tipo, regras in (("entra", ENTRA[:1]), ("sai", SAI), ("entra", ENTRA), ("processo", PROCESSO)):
         if any(r.search(t) for r in regras):
             return tipo
     return None
@@ -174,8 +174,8 @@ def ler_leituras(pasta=LEITURAS):
 
 
 class Prefeitos:
-    def __init__(self, base, hoje=None, leituras=None):
-        self.base = base
+    def __init__(self, base, hoje=None, leituras=None, nomear=str.title):
+        self.base, self.nomear = base, nomear
         self.hoje = hoje or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
         self.leituras, self.auditoria = ler_leituras() if leituras is None else leituras
         self.municipios, self.no_cargo, self.fila = {}, {}, []
@@ -413,11 +413,11 @@ class Prefeitos:
             motivo = L["obs"]
         elif contra:
             p = contra[0]
-            motivo = {"cadsuas": f"O cadastro do MDS traz {self._nome(ibge, p)} desde {_br(p['desde'])}.",
-                      "diario": f"{self._nome(ibge, p)} assinou como prefeito em {_br(p['data'])}.",
-                      "site": f"O site da prefeitura mostra {self._nome(ibge, p)}."}[p["fonte"]]
+            motivo = {"cadsuas": f"O CadSUAS, cadastro do MDS, traz {self._nome(ibge, p)}, desde {_br(p['desde'])}; falta uma segunda fonte.",
+                      "diario": f"No diário oficial, {self._nome(ibge, p)}, assinou como prefeito em {_br(p['data'])}; falta uma segunda fonte.",
+                      "site": f"O site da prefeitura mostra {self._nome(ibge, p)}; falta uma segunda fonte."}[p["fonte"]]
             if renunciou and p["papel"] == "eleito":
-                motivo = f"{eleito['urna'].title()} concorreu a {eleito['cand_2026']['cargo'].lower()} em 2026, o que obriga a renunciar, mas outra fonte ainda traz o nome."
+                motivo = f"{self.nomear(eleito['urna'])} concorreu a {eleito['cand_2026']['cargo'].lower()} em 2026, o que obriga a renunciar, mas outra fonte ainda traz o nome."
         elif aviso:
             motivo = f"Notícia de {_br(aviso['data'])} fala em troca no cargo."
         elif not unicos:
@@ -435,7 +435,7 @@ class Prefeitos:
 
     def _nome(self, ibge, p):
         q = self.municipios[ibge].get(p["papel"]) if p["papel"] in ("eleito", "vice") else None
-        return f"{(q['urna'] if q else p['nome']).title()}" + {"vice": ", eleito vice,", "eleito": ", o eleito,"}.get(p["papel"], ",").rstrip(",") * bool(q)
+        return self.nomear(q["urna"] if q else p["nome"]) + {"vice": ", eleito vice", "eleito": ", o eleito"}.get(p["papel"], "") * bool(q)
 
     # ------------------------------------------------------------ fila de leitura e cobertura
     def _montar_fila(self):

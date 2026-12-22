@@ -1,0 +1,222 @@
+"""Confere as regras que dizem quem está no cargo de prefeito (tratamento/prefeitos.py, tratamento/nomes.py e os coletores).
+
+Uso: python testes/conferir_prefeitos.py [--recortes dados/recortes]
+Sai com código 1 se alguma regra der resposta diferente da esperada.
+
+1. Nomes: a mesma pessoa escrita de dois modos é reconhecida, e parentes com sobrenome igual não são confundidos.
+2. Manchetes: o que avisa troca no cargo, volta do titular, processo ou mudança de partido, e de que cidade se fala.
+3. Assinaturas de diário oficial e página de mandatos do CadSUAS.
+4. Decisão: cidades inventadas, uma para cada situação que a coleta de 22/12/2026 mostrou existir. As pessoas são fictícias.
+5. Se a pasta de recortes existir: todo nome mostrado tem fonte com data, e nenhum caso "a confirmar" mostra nome.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import tempfile
+
+import duckdb
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+from coleta.cadsuas import mandatos  # noqa: E402
+from coleta.diarios_municipais import assinaturas  # noqa: E402
+from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
+from tratamento.nomes import citada, mesma_pessoa, simples  # noqa: E402
+from tratamento.prefeitos import Lugares, Prefeitos, ler_leituras, quem_entra, tipo_manchete  # noqa: E402
+
+HOJE = dt.date(2026, 12, 22)
+dia = lambda n: (HOJE - dt.timedelta(days=n)).isoformat()
+
+NOMES = [
+    ("ANTÔNIO CARLOS PEREIRA LIMA", "Antonio Carlos P. Lima", True),
+    ("LUIZ FERNANDO TEIXEIRA", "Luís Fernando Teixeira", True),
+    ("JOSE RIBAMAR COSTA DOS SANTOS", "JOSÉ RIBAMAR COSTA SANTOS JUNIOR", True),
+    ("MARIA APARECIDA NOGUEIRA PRADO", "MARIA APARECIDA NOGUEIRA", True),
+    ("RAIMUNDA CELESTE P. DE MACEDO OLIVEIRA", "RAIMUNDA CELESTI PELEGRINO DE MACEDO OLIVEIRA", True),
+    ("CARLOS EDUARDO NOGUEIRA PRADO", "PAULO ROBERTO NOGUEIRA PRADO", False),
+    ("JOÃO BATISTA ALVES", "JOÃO PEDRO MOREIRA", False),
+    ("FRANCISCO DE ASSIS LIMA", "FRANCISCA MARTINS LIMA", False),
+]
+
+MANCHETES = [
+    ("Vice-prefeita assume prefeitura de Serra Alta após morte do prefeito", "entra"),
+    ("Presidente da Câmara toma posse como prefeito interino de Serra Alta", "entra"),
+    ("Prefeito de Serra Alta é afastado do cargo por 180 dias", "sai"),
+    ("Morre prefeito de Serra Alta, aos 61 anos", "sai"),
+    ("Justiça autoriza volta do prefeito de Serra Alta ao cargo", "entra"),
+    ("TJ determina retorno de Zeca Amaral à Prefeitura de Serra Alta", "entra"),
+    ("TRE cassa mandato do prefeito de Serra Alta", "processo"),
+    ("Serra Alta terá eleição suplementar em março", "processo"),
+    ("Prefeito de Serra Alta se filia ao PSD", "partido"),
+    ("Ex-prefeito de Serra Alta é preso", None),
+    ("Vice assume prefeitura de Serra Alta durante viagem do prefeito", None),
+    ("Vice assume o cargo durante férias do prefeito de Serra Alta", None),
+    ("Câmara rejeita pedido de cassação do prefeito de Serra Alta", None),
+    ("Vice-prefeito de Serra Alta morre em acidente", None),
+    ("Prefeito de Serra Alta entrega novas moradias", None),
+]
+
+ATO = """DECRETO Nº 10, DE 21 DE DEZEMBRO DE 2026
+Registre-se e publique-se.
+ZENAIDE AMARAL COUTINHO
+Prefeita Municipal
+PORTARIA Nº 11
+OTACILIO BRAGA MOURA
+Prefeito em Exercício
+Secretário Municipal de Administração
+"""
+
+# (nome da cidade, o que as fontes dizem, situação e nome esperados)
+E, V, O = "ZENAIDE AMARAL COUTINHO", "OTACILIO BRAGA MOURA", "GENIVAL TORRES PACHECO"
+
+
+def cad(nome, desde="2025-01-01", fim="2028-12-31", em=dia(3)):
+    return {"cadsuas": {"em": em, "m": [[nome, desde, fim]]}}
+
+
+def ass(nome, data, primeira=None, subst=False):
+    return {"nome": nome, "data": data, "primeira": primeira or data, "subst": subst}
+
+
+def lei(nome, sit, fonte_data, **mais):
+    return {"leitura": {"situacao": sit, "nome": nome, "desde": None, "partido": None, "fonte": "Diário da Serra", "url": "https://exemplo.com.br/a",
+                        "fonte_data": fonte_data, "obs": "", "lido_em": dia(2)} | mais}
+
+
+CASOS = [
+    ("Confirmado pelo cadastro", cad(E), "eleito", E),
+    ("Sem nenhuma fonte", {}, "a_confirmar", E),
+    ("Uma fonte só não troca o nome", cad(V, "2026-10-01"), "a_confirmar", E),
+    ("Cadastro e diário trocam", cad(V, "2026-10-01") | {"diario": [ass(V, dia(1), dia(40))]}, "vice", V),
+    ("Cadastro e site trocam", cad(V, "2026-10-01") | {"site": ["vice"]}, "vice", V),
+    ("Site que mostra os dois não troca", cad(E) | {"site": ["eleito", "vice"]}, "eleito", E),
+    ("Substituto de poucos dias", cad(E) | {"diario": [ass(V, dia(1), dia(9), True), ass(E, dia(10), dia(100))]}, "eleito", E),
+    ("Substituto há um mês", cad(E) | {"diario": [ass(V, dia(1), dia(32), True), ass(E, dia(33), dia(100))]}, "vice_exercicio", V),
+    ("Mandato curto no cadastro é licença", cad(V, dia(5), dia(-20)), "a_confirmar", E),
+    ("Presidente da Câmara assina há dez dias", cad(E) | {"diario": [ass(O, dia(1), dia(11), True)], "nomes": [O]}, "interino", O),
+    ("Concorreu em 2026 e saiu", cad(V, "2026-04-04") | {"cand": {"cargo": "DEPUTADO FEDERAL", "partido": "PSD"}}, "vice", V),
+    ("Concorreu em 2026 sem prova do vice", {"cand": {"cargo": "DEPUTADO FEDERAL", "partido": "PSD"}}, "a_confirmar", V),
+    ("Notícia de saída depois da última prova", cad(E) | {"manchete": [dia(4), "Prefeito de {} é afastado do cargo"]}, "a_confirmar", E),
+    ("Ato assinado depois da notícia", {"diario": [ass(E, dia(1), dia(60))], "manchete": [dia(4), "Prefeito de {} é afastado do cargo"]}, "eleito", E),
+    ("Processo não põe o nome em dúvida", cad(E) | {"manchete": [dia(4), "TRE cassa mandato do prefeito de {}"]}, "eleito", E),
+    ("Leitura vale mais que cadastro velho", cad(E) | lei(V, "vice", "2026-11-20"), "vice", V),
+    ("Leitura diz que o eleito saiu, sem dizer quem entrou", cad(E) | lei(None, "a_confirmar", dia(5), eleito_saiu=True, obs="O prefeito morreu."), "a_confirmar", None),
+    ("Eleito voltou por decisão da Justiça", cad(V, "2026-10-01") | {"diario": [ass(E, dia(1), dia(15))]}, "eleito", E),
+]
+
+
+def montar_base(pasta):
+    linhas, tse, visto, diarios, sites, manchetes, leituras = [], {}, {}, [], {}, [], {}
+    for i, (_, f, _, _) in enumerate(CASOS):
+        ibge, cod, nome = f"99{i:05d}", f"{i:05d}", f"Serra {chr(65 + i)}lta"
+        linhas.append((ibge, cod, nome, "SC", 1000 + i))
+        eleito = {"nome": E, "urna": "ZENAIDE COUTINHO", "partido": "MDB", "suplementar": False, "data": "2024-10-06", "direcao": []}
+        if f.get("cand"):
+            eleito["cand_2026"] = f["cand"]
+        tse[cod] = {"prefeito": eleito, "vice": {"nome": V, "urna": "OTACILIO DA FARMACIA", "partido": "PP", "suplementar": False, "data": "2024-10-06", "direcao": []}}
+        if f.get("cadsuas"):
+            visto[ibge] = f["cadsuas"]
+        diarios += [a | {"uf": "SC", "assoc": "sc", "municipio": nome, "vezes": 3} for a in f.get("diario") or []]
+        if f.get("site"):
+            sites[ibge] = {"em": dia(2), "url": "https://exemplo.gov.br/", "visto": {k: "https://exemplo.gov.br/gabinete" for k in f["site"]}}
+        if f.get("manchete"):
+            manchetes.append([f["manchete"][0], f["manchete"][1].format(nome), f"https://exemplo.com.br/{i}", "exemplo.com.br"])
+        if f.get("leitura"):
+            leituras[ibge] = {"ibge": ibge} | f["leitura"]
+    for sub, arq, d in (("prefeitos_tse", "eleitos.json", tse), ("cadsuas", "mandatos.json", {"visto": visto}),
+                        ("diarios_municipais", "assinaturas.json", {"assinaturas": diarios}), ("sites_prefeituras", "sites.json", sites),
+                        ("noticias_prefeitos", "manchetes.json", {"manchetes": manchetes})):
+        os.makedirs(os.path.join(pasta, sub))
+        with open(os.path.join(pasta, sub, arq), "w", encoding="utf-8") as g:
+            json.dump(d, g)
+    os.makedirs(os.path.join(pasta, "municipios"))
+    con = duckdb.connect()
+    con.execute("create table m (ibge varchar, tse varchar, nome varchar, uf varchar, pop bigint)")
+    con.executemany("insert into m values (?, ?, ?, ?, ?)", linhas)
+    con.execute(f"copy m to '{pasta}/municipios/municipios.parquet' (format parquet)")
+    return leituras
+
+
+def principal():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--recortes", default=os.path.join(RAIZ, "dados", "recortes"))
+    a = ap.parse_args()
+    erros, feitos = [], 0
+
+    def confere(oque, obtido, esperado):
+        nonlocal feitos
+        feitos += 1
+        if obtido != esperado:
+            erros.append(f"{oque}: deu {obtido!r}, esperado {esperado!r}")
+
+    for x, y, e in NOMES:
+        confere(f"mesma pessoa? {x} / {y}", mesma_pessoa(x, y), e)
+        confere(f"mesma pessoa? {y} / {x}", mesma_pessoa(y, x), e)
+    confere("cidade com nome de gente", citada("PREFEITURA DE SANTA HELENA".split(), "HELENA SILVA SOUZA", "HELENA", "Santa Helena"), False)
+
+    for t, e in MANCHETES:
+        confere(f"manchete: {t}", tipo_manchete(t), e)
+    lug = Lugares({"1": {"nome": "Serra Alta", "uf": "SC"}, "2": {"nome": "Bom Jesus", "uf": "PB"}, "3": {"nome": "Bom Jesus", "uf": "RS"}, "4": {"nome": "Serra", "uf": "ES"}})
+    confere("cidade da manchete", lug.achar("Prefeito de Serra Alta é afastado", "https://exemplo.com.br/x"), ["1"])
+    confere("cidade de nome repetido, com estado", lug.achar("Prefeito de Bom Jesus (RS) renuncia", "https://exemplo.com.br/x"), ["3"])
+    confere("cidade de nome repetido, sem estado", sorted(lug.achar("Prefeito de Bom Jesus renuncia", "https://exemplo.com.br/x")), ["2", "3"])
+    gente = {"eleito": (E, "ZENAIDE COUTINHO"), "vice": (V, "OTACILIO DA FARMACIA")}
+    confere("quem assume", quem_entra("Com Zenaide Coutinho afastada, Otacílio Moura assume a prefeitura", gente, "Serra Alta"), ["vice"])
+    confere("quem volta", quem_entra("Justiça autoriza volta da prefeita de Serra Alta", gente, "Serra Alta"), ["eleito"])
+
+    confere("assinaturas do diário", {k: v for k, v in assinaturas(ATO).items()}, {(E, False): 1, (V, True): 1})
+    confere("mandatos em página vazia", mandatos("<html><body>erro</body></html>"), None)
+    pag = texto("<div>Prefeita</div><h2>Zenaide Coutinho</h2><p>Vice-Prefeito</p><h2>Otacílio Moura</h2>")
+    confere("site mostra a prefeita", list(mostrados(pag, gente, "Serra Alta")), ["eleito"])
+    confere("página do vice", [pagina_do_vice("https://x.gov.br/governo/vice-prefeito/"), pagina_do_vice("https://x.gov.br/prefeito-e-vice/")], [True, False])
+
+    with tempfile.TemporaryDirectory() as pasta:
+        leituras = montar_base(pasta)
+        p = Prefeitos(pasta, HOJE, (leituras, [])).montar()
+        for i, (oque, _, sit, nome) in enumerate(CASOS):
+            n = p.no_cargo[f"99{i:05d}"]
+            confere(oque, (n["situacao"], n["nome"]), (sit, nome))
+            if n["situacao"] == "a_confirmar":
+                confere(f"{oque}: tem motivo", bool(n["motivo"]), True)
+            else:
+                confere(f"{oque}: tem fonte com data", all(c[0] and c[1] for c in n["confirmado_por"]) and bool(n["confirmado_por"]), True)
+        na_fila = {x["ibge"] for x in p.fila}
+        confere("toda dúvida vai para a leitura do mês", {k for k, n in p.no_cargo.items() if n["situacao"] == "a_confirmar"} <= na_fila, True)
+
+    # leituras guardadas no repositório: campos obrigatórios, situação conhecida e endereço da fonte
+    leituras, auditoria = ler_leituras()
+    ruins = [x.get("municipio") for x in leituras.values() if x["situacao"] not in ("eleito", "suplementar", "vice", "vice_exercicio", "interino", "outro", "a_confirmar")
+             or x["situacao"] != "a_confirmar" and not (x["nome"] and (x["url"] or "").startswith("https://") and x["fonte"])
+             or x["situacao"] == "a_confirmar" and not x["obs"]]
+    confere("leituras sem nome, fonte, endereço ou motivo", ruins, [])
+
+    arq = os.path.join(a.recortes, "prefeitos_cobertura.json")
+    if os.path.exists(arq):
+        with open(arq, encoding="utf-8") as f:
+            c = json.load(f)
+        lista = os.path.join(a.recortes, "municipio")
+        sem_fonte, nome_em_duvida, vistos = [], [], 0
+        for x in sorted(os.listdir(lista)) if os.path.isdir(lista) else []:
+            with open(os.path.join(lista, x), encoding="utf-8") as f:
+                n = json.load(f).get("no_cargo")
+            if not n:
+                continue
+            vistos += 1
+            if n["situacao"] == "a_confirmar":
+                nome_em_duvida += [x] * bool(n["nome"] or not n["motivo"])
+            else:
+                sem_fonte += [x] * (not n["fontes"] or not n["nome"])
+        confere("nome mostrado sem fonte", sem_fonte[:5], [])
+        confere('"a confirmar" com nome ou sem motivo', nome_em_duvida[:5], [])
+        print(f"recortes: {vistos} fichas; {c['confirmados']} de {c['municipios']} municípios com o prefeito confirmado")
+
+    for e in erros:
+        print("✗", e)
+    print(f"{feitos - len(erros)} de {feitos} conferências certas")
+    return 1 if erros else 0
+
+
+if __name__ == "__main__":
+    sys.exit(principal())

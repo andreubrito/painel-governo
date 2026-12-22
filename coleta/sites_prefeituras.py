@@ -6,7 +6,7 @@ ao lado da palavra "prefeito" e for de alguém que o TSE registra como eleito ou
 descobre nome novo. Na medição de 22/12/2026, cerca de 40% dos sites mostravam o nome e, em 114 cidades com troca conhecida, só
 três exibiam apenas o nome antigo.
 
-Site que recusa o acesso automático (403) ou não existe fica de fora, sem insistência. Um lote por dia (`SEGUNDOS`): primeiro quem não
+Site que recusa o acesso automático (erro 403 ou regra do robots.txt) ou não existe fica de fora, sem insistência. Um lote por dia (`SEGUNDOS`): primeiro quem não
 tem confirmação de outra fonte, depois quem foi visto há mais tempo.
 """
 import datetime as dt
@@ -18,6 +18,7 @@ import time
 import urllib.error
 import urllib.request
 from urllib.parse import urljoin, urlparse
+from urllib.robotparser import RobotFileParser
 
 import duckdb
 
@@ -56,6 +57,22 @@ def enderecos(nome, uf):
     return [f"{p}{junto}.{uf.lower()}.gov.br/" for p in ("https://www.", "https://", "http://www.", "http://")]
 
 
+def permissao(endereco):
+    """Função que diz se o robots.txt do site deixa ler um endereço. Sem robots.txt, tudo é permitido; se ele próprio recusa, nada é."""
+    codigo, _, corpo = _pagina(urljoin(endereco, "/robots.txt"), 6)
+    if codigo in (401, 403, 429):
+        return lambda url: False
+    regras = RobotFileParser()
+    regras.parse(corpo.splitlines() if codigo == 200 and "<html" not in corpo[:500].lower() else [])
+    return lambda url: regras.can_fetch(AGENTE, url)
+
+
+def pagina_do_vice(url, rotulo=""):
+    """Página só do vice-prefeito: o nome ali vem ao lado de "Prefeito" no menu e enganaria a leitura."""
+    s = simples(url.replace("-", " ").replace("_", " ") + " " + rotulo)
+    return bool(re.search(r"\bVICE\b|\bVICEPREFEIT", s)) and not re.search(r"PREFEIT[OA] E VICE|PREFEIT[OA]\b.{0,12}\bE\b.{0,12}\bVICE", s)
+
+
 def texto(pagina):
     t = re.sub(r"(?s)<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", pagina)
     return simples(html.unescape(re.sub(r"<[^>]+>", " ", t)))
@@ -86,6 +103,9 @@ def ler_site(municipio, uf, pessoas, fim=float("inf")):
             return {"motivo": "recusa o acesso automático"}
     else:
         return {"motivo": "sem site no endereço padrão"}
+    pode = permissao(final)
+    if not pode(final):
+        return {"motivo": "recusa o acesso automático"}
     dominio = urlparse(final).netloc.lower().removeprefix("www.")
     visto = {k: final for k in mostrados(texto(pagina), pessoas, municipio)}
     links = {}
@@ -96,7 +116,10 @@ def ler_site(municipio, uf, pessoas, fim=float("inf")):
             continue
         if not l.startswith("http") or dominio not in urlparse(l).netloc.lower() or re.search(r"\.(pdf|jpe?g|png|zip|docx?|xlsx?)$", l, re.I):
             continue
-        s = simples(l + " " + re.sub(r"<[^>]+>", " ", rotulo))
+        rotulo = re.sub(r"<[^>]+>", " ", rotulo)
+        if pagina_do_vice(l, rotulo) or not pode(l):
+            continue
+        s = simples(l + " " + rotulo)
         pontos = 5 * bool(re.search(r"\bPREFEIT[OA]\b", s)) + 3 * bool(re.search(r"GABINETE|AUTORIDADE|ESTRUTURA|GESTOR|GOVERNO|QUEM E QUEM|ORGANOGRAMA", s))
         if pontos:
             links[l] = max(pontos - 2 * bool(re.search(r"NOTICIA|\bNEWS\b|\bPOST\b|LEGISLACAO|DECRETO", s)), links.get(l, 0))
@@ -104,7 +127,7 @@ def ler_site(municipio, uf, pessoas, fim=float("inf")):
         if time.time() > limite or len(visto) == len(pessoas):
             break
         codigo, f2, pagina = _pagina(l)
-        if codigo == 200:
+        if codigo == 200 and not pagina_do_vice(f2):
             for k in mostrados(texto(pagina), pessoas, municipio):
                 visto.setdefault(k, f2)
     return {"url": final, "visto": visto}
