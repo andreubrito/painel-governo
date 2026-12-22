@@ -508,7 +508,7 @@
     function deItem(it, i) {
       const casa = it.t === 'p' || it.t === 'c' ? it.id.split('-')[0] : it.t === 'm' ? 'congresso' : '';
       const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : ({ g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || 'MP';
-      return opcao(i, destinoBusca(it.t, it.id), it.rot, it.desc, tipo, casa);
+      return opcao(i, destinoBusca(it.t, it.id), it.rot, it.t === 'u' || it.t === 'e' ? it.desc.split(' · ')[1] : it.desc, tipo, casa);
     }
     async function montar(q) {
       const chave = chaveDeTexto(q);
