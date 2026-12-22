@@ -187,7 +187,8 @@ def novo_pac(destino, cfg, hoje=None, log=print, base_anterior=None):
     """Lista das propostas selecionadas no Novo PAC Seleções, com o programa e o município de quem propôs.
 
     O serviço responde devagar. Cada execução tem um tempo (`TEMPO_PAC`): o que não coube fica anotado e entra na próxima.
-    Enquanto faltar página da lista, `completa` é falso e o site não mostra número nenhum do Novo PAC.
+    Enquanto faltar página da lista ou cadastro de quem propôs, o site não mostra número nenhum do Novo PAC. Na releitura
+    semanal, vale a lista anterior até a nova ficar inteira.
     """
     os.makedirs(destino, exist_ok=True)
     hoje = hoje or dt.date.today()
@@ -255,10 +256,18 @@ def novo_pac(destino, cfg, hoje=None, log=print, base_anterior=None):
                 if str(x["id_proponente"]) in precisa:
                     entra(x)
     um_a_um, _ = tenta(lambda i: _transferegov("proponentes", id_proponente=i, pagina=1, tamanho_da_pagina=1)["data"], sorted(precisa - set(proponentes)))
-    for r in um_a_um.values():
+    for i, r in um_a_um.items():
         if r:
             entra(r[0])
+        else:       # o serviço respondeu que não tem esse cadastro: a proposta fica sem município
+            proponentes[i] = {"ibge": None, "uf": None, "municipal": False, "nome": None}
     pendentes = len(precisa - set(proponentes)) + len({str(x[2]) for x in lista.values()} - set(programas))
+    if nova and pendentes and ant.get("completa") and not ant.get("proponentes_pendentes") and copiar_anterior(base_anterior, destino):
+        # guarda os cadastros já lidos, para a próxima rotina terminar; a lista de propostas continua sendo a anterior
+        gravar_json(os.path.join(destino, "programas.json"), programas)
+        gravar_json(os.path.join(destino, "proponentes.json"), proponentes)
+        log(f"  Novo PAC: releitura incompleta ({pendentes} cadastros sem resposta); vale a lista de {ant['lista_de']}")
+        return ant | {"avisos": [f"Novo PAC: a releitura da lista não terminou; vale a de {ant['lista_de'][8:10]}/{ant['lista_de'][5:7]}/{ant['lista_de'][:4]}"]}
     gravar_json(os.path.join(destino, "programas.json"), programas)
     gravar_json(os.path.join(destino, "proponentes.json"), proponentes)
     gravar_json(os.path.join(destino, "propostas.json"), lista)
@@ -274,7 +283,8 @@ def novo_pac(destino, cfg, hoje=None, log=print, base_anterior=None):
     con.execute(f"copy (select * from t order by ibge, selecionada, id) to '{destino}/novo_pac.parquet' (format parquet, compression zstd)")
     n, valor, mun, nmun = con.execute("select count(*), sum(valor), count(*) filter (municipal), count(distinct ibge) filter (municipal) from t").fetchone()
     log(f"  Novo PAC: {n} de {total} propostas selecionadas, R$ {valor / 1e9:.1f} bi; {mun} de prefeituras em {nmun} municípios; {len(faltam)} páginas e {pendentes} cadastros para a próxima")
-    avisos = [f"Novo PAC: faltam {len(faltam)} páginas da lista; a leitura continua na próxima rotina e, até lá, o site não mostra o programa"] if not completa else []
+    avisos = [f"Novo PAC: faltam {len(faltam)} páginas da lista; a leitura continua na próxima rotina e, até lá, o site não mostra o programa"] if not completa else \
+        [f"Novo PAC: falta o cadastro de quem fez parte das propostas ({pendentes}); a leitura continua na próxima rotina e, até lá, o site não mostra o programa"] if pendentes else []
     return {"propostas": n, "propostas_na_fonte": total, "valor": valor, "de_prefeituras": mun, "municipios": nmun, "programas": len(programas), "completa": completa,
             "paginas_pendentes": faltam, "proponentes_pendentes": pendentes, "lista_de": hoje.isoformat() if nova else ant["lista_de"],
             "consultado_em": hoje.isoformat(), "avisos": avisos}

@@ -2,14 +2,16 @@
 CSV do Portal da Transparência com aspas soltas no meio do texto."""
 import datetime as dt
 import email.utils
+import io
 import json
 import os
 import shutil
 import time
 import urllib.error
 import urllib.request
+import zipfile
 
-from .http import AGENTE, FalhaDeColeta, _contexto
+from .http import AGENTE, FalhaDeColeta, _contexto, _restante, em_paralelo
 
 BRASILIA = dt.timezone(dt.timedelta(hours=-3))
 
@@ -32,6 +34,69 @@ def cabecalho(url, tentativas=4, tempo=60):
             ultimo = f"{type(e).__name__}: {e}"
         time.sleep(2 ** n)
     raise FalhaDeColeta(f"{url}: {ultimo}")
+
+
+class _Remoto(io.RawIOBase):
+    """Arquivo no servidor lido aos pedaços (HTTP Range), para tirar de um .zip só o que interessa."""
+
+    def __init__(self, url, tamanho):
+        self.url, self.tamanho, self.pos = url, tamanho, 0
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def seek(self, pos, de=0):
+        self.pos = max(0, pos + (0 if de == 0 else self.pos if de == 1 else self.tamanho))
+        return self.pos
+
+    def tell(self):
+        return self.pos
+
+    def readinto(self, b):
+        if not len(b) or self.pos >= self.tamanho:
+            return 0
+        ate, ultimo = min(self.pos + len(b), self.tamanho) - 1, None
+        for n in range(4):
+            resta = _restante(self.url, ultimo)
+            try:
+                req = urllib.request.Request(self.url, headers={"User-Agent": AGENTE, "Range": f"bytes={self.pos}-{ate}"})
+                with urllib.request.urlopen(req, timeout=min(120, max(5, resta)), context=_contexto()) as r:
+                    if r.status != 206:
+                        raise FalhaDeColeta(f"o servidor não entrega o arquivo em partes (HTTP {r.status})")
+                    d = r.read()
+                if len(d) != ate - self.pos + 1:
+                    raise FalhaDeColeta(f"parte incompleta: {len(d)} bytes")
+                b[:len(d)] = d
+                self.pos += len(d)
+                return len(d)
+            except Exception as e:
+                ultimo = f"{type(e).__name__}: {e}"
+                time.sleep(min(2 * 2 ** n, max(0, _restante(self.url, ultimo))))
+        raise FalhaDeColeta(f"{self.url}: {ultimo}")
+
+
+def extrair_do_zip(url, destino, nomes, trabalhadores=4, parte=8 << 20):
+    """Baixa só os membros pedidos de um .zip remoto e os grava descompactados em `destino`, conferindo o CRC de cada um."""
+    tamanho = cabecalho(url)[1]
+    if not tamanho:
+        raise FalhaDeColeta(f"{url}: arquivo não encontrado")
+    os.makedirs(destino, exist_ok=True)
+
+    def abrir():
+        return zipfile.ZipFile(io.BufferedReader(_Remoto(url, tamanho), parte))
+
+    def um(nome):
+        with abrir() as z:
+            return z.extract(nome, destino)
+    saida = {}
+    for nome, r in em_paralelo(um, nomes, trabalhadores):
+        if isinstance(r, Exception):
+            raise r
+        saida[nome] = r
+    return saida
 
 
 def resumo_anterior(base_anterior):
