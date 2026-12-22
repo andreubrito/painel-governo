@@ -48,9 +48,9 @@
    "nome": "MANOEL ADAIL AMARAL PINHEIRO",
    "desde": null,
    "partido": null,
-   "fonte": "Segundo a Segundo",
+   "fonte": "G1",
    "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/14/justica-determina-bloqueio-de-30percent-do-salario-do-prefeito-de-coari-para-pagar-divida-de-improbidade.ghtml",
-   "fonte_data": "2026-12-15",
+   "fonte_data": "2026-12-14",
    "obs": "Voltou por decisão do STF em 25/09/2026."
   },
   {
@@ -107,6 +107,19 @@
    "eleito_saiu": true
   },
   {
+   "ibge": "1507201",
+   "municipio": "São Domingos do Capim",
+   "uf": "PA",
+   "situacao": "vice_exercicio",
+   "nome": "MICHELE BORCEM DE LIMA",
+   "desde": "2026-10-14",
+   "partido": null,
+   "fonte": "Prefeitura de São Domingos do Capim (Portaria 463/2026)",
+   "url": "https://saodomingosdocapim.pa.gov.br/portaria.php?id=1276",
+   "fonte_data": "2026-12-18",
+   "obs": "O prefeito eleito está afastado desde outubro de 2026, depois de um acidente."
+  },
+  {
    "ibge": "1507508",
    "municipio": "São João do Araguaia",
    "uf": "PA",
@@ -127,8 +140,8 @@
    "nome": "ALEXANDRE FRANCA SIQUEIRA",
    "desde": "2025-01-01",
    "partido": null,
-   "fonte": "Gazeta Carajás",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQlpqRHo2VmFIOGtXWmdNemlTSW5EX1JKZGxQUWpMcllWbElmTUlmOEJWUEJfcWRSNDNWaDhpaTB5M1ZiX2JqZG45MVpQeHBxUi1XUEtVRWNTa1lqaC1Hc1V5NTY3NXphQldRUW9QWGVlZzZIdXp2T0JDa1J4a3lvVVFfUC1vQUl0Mm4yS2RuQkVlQ1JBNkRUa3VwaTFSUk5yT0FwTFl3cmtkalhyWVNFVHNvQU9kQkl0NG9RdFpzdXhqYnRzNVVlWXkycw?oc=5",
+   "fonte": "Correio de Carajás",
+   "url": "https://correiodecarajas.com.br/tucurui-stf-suspende-novas-eleicoes-e-determina-retorno-de-alexandre-siqueira/",
    "fonte_data": "2025-07-15",
    "obs": "Voltou ao cargo por decisão do STF em julho de 2025."
   },
@@ -141,8 +154,8 @@
    "desde": "2026-03",
    "partido": null,
    "fonte": "SelesNafes.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWWJ3QWFvWlMyZkFEQmQ5RVhVeVlQM29RbFNHYTFnNHpMRTBaUG05bGdaLUNrbnp1SWZ4MDIta1hfRWxBcWpqRENhQ3o1Zkt3ckdha1dncUNTazJvX0lsZ0VYRk1yeFJkOTRVUXlvYWhRaE5jcXZsdDlEWTJTZ2JraHF3eG1yZkxTbl9XMG03bkdnWTBUSGpBbTVuRmd1elVxdE9FNVlyZ0Q5UUV1Y1ptX3Vn?oc=5",
-   "fonte_data": "2026-12-09",
+   "url": "https://selesnafes.com/2026/12/dalua-garante-pagamento-de-salarios-e-reveillon-com-atracoes-nao-sera-o-pessoal-mais-famoso/",
+   "fonte_data": "2026-12-02",
    "obs": "Presidente da Câmara. Prefeito eleito renunciou e o vice está afastado."
   },
   {
@@ -166,9 +179,9 @@
    "nome": "RONIVON TEODORO DA SILVA",
    "desde": "2025-10-23",
    "partido": null,
-   "fonte": "Notícias do Tocantins",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNTllrOG16WDl1NXppM0NiLVVHRkNYSkpZWE9PdTlLa3lkTGFLSGgwbUNocEJWRkZUaVdSS2VTZHdhMjYtZ2F3bXBaWVVtTFRUSVN3dmJXQXRpNElMY3otQWpDU0xpS3NEeThsMkRodW9SOThxQURfaDBkVjVpWDhLSkhQcDkydWRBOHZST2U5QlJ2Q05EYnJZa3Y2d3hCOThUSVp5OG9GRjgteGZfeTJyUnlESGU?oc=5",
-   "fonte_data": "2025-10-23",
+   "fonte": "Prefeitura de Augustinópolis (Lei 928/2026)",
+   "url": "https://www.augustinopolis.to.gov.br/documentos/legislacao/000411-lei-ordinaria-928-2026.pdf",
+   "fonte_data": "2026-08-28",
    "obs": "Prefeito eleito morreu em 23/10/2025."
   },
   {
@@ -309,8 +322,8 @@
    "nome": "EMERSON LIVIO SOARES PINTO",
    "desde": null,
    "partido": null,
-   "fonte": "Blog do Domingos Costa",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPa0dzRlJnSEt4THdyXzlNVnJUX1JUTmNVVGtsTFN1dGtNbXJwX0NwVFFZd2NDdVpGTzJRWXB2VDNnUUZobDd2TXRSS1paLUdfS2pNVEU3MHhOU25Rak5PdnBpc2ZJcE1uenF2eWtYU1FmUnFwVmJuYzZnc3U4SU9TaHViN2FhS1lNekJaSElOU1kybHV3RzdpVXFSWEFaeHdtTmxtWWxjbkZTMTRxUDRocmI4b3EwcWtxUThiSlVR?oc=5",
+   "fonte": "Imirante",
+   "url": "https://imirante.com/noticias/sao-joao-batista/2026/08/26/ipolitica-tse-suspende-cassacao-do-prefeito-de-sao-joao-batista",
    "fonte_data": "2026-08-26",
    "obs": "O TSE suspendeu a cassação em 26/08/2026."
   },
@@ -322,9 +335,9 @@
    "nome": "ESMÊNIA MIRANDA FERREIRA DA SILVA",
    "desde": "2026-04",
    "partido": null,
-   "fonte": "Maranhão Hoje",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUzcwTWRFZ0thRk92dnJOekd3ZnFCUk9mVFhrZUx4bWNZcUIyZDdEMzFRNWE5eVAyT3FuczZ4NUhQemk1RXlEODM3YUhEQ2k5R3FPQ19GRjN5a0x1OUgwM0pmdEVHNWUzOFhieUdMRDBiYm8wV1RUVU91c01kVkNZYV9kS2s5alJnZHhZZnpITkREeUVxVTFEbWF2ak1kQUNpZnQ1MXNOYVlISkFHQU5kU2hR?oc=5",
-   "fonte_data": "2026-12-22",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/ma/maranhao/eleicoes/2026/noticia/2026/03/31/esmenia-miranda-toma-posse-como-prefeita-de-sao-luis-apos-renuncia-de-braide.ghtml",
+   "fonte_data": "2026-03-31",
    "obs": "Prefeito eleito renunciou e se elegeu governador."
   },
   {
@@ -361,9 +374,9 @@
    "nome": "LIANALDO LUZ LEÃO",
    "desde": "2026-04-05",
    "partido": null,
-   "fonte": "Cidadesnanet.com",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPNTM1bFpDS3lSRWp4RnJfSzJ5SF9BYW5RT0x5MzJZd2lVb0pIUERHT3k5b2IzMlFibGJwaFZxa0VMaDdJV3ZCNVVsTXdadGZkWWFRb1IxS05mRHgzWGF6ek1HTHRYdkZTNFo4YWE2M2RuckgtN0RGWk9Ua29ISlBqc2NVZk1tMWVBWEYtRzlCWGY3MDFoVTFZelA2UzR3LVNFWGxlTkVaUWp3NTlMT2R2VTJrM21fSFE0OE53RG5lYkVhVG1wVWExSDR5ejRPYkFpcVNHcDczY3hPbDdDaUJNT052OA?oc=5",
-   "fonte_data": "2026-11-11",
+   "fonte": "Cidades na Net",
+   "url": "https://cidadesnanet.com/portal/municipios/bocaina/quatro-atracoes-sao-anunciadas-para-o-festeja-bocaina/",
+   "fonte_data": "2026-11-25",
    "obs": "O site da prefeitura ainda mostra o eleito."
   },
   {
@@ -375,7 +388,7 @@
    "desde": "2026-03",
    "partido": null,
    "fonte": "G1",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQc2V3VGZwQnJQUWszb0FTNVpDVndrZVptc1E0X1JiODVGVlRDbU1HeXRyY0g4aDh6QUdCQmVDdUxyUmloSWhmbk8xX19UODFXTFFQQk05cjI4a3FfRkI1Mzk0d1ZRUURLdUdjUnJQbzU3VzNTWkUtNnNXTnkyYmg4ZTZzYWVVYnNISUdSUUQwZXpNa1piMF9mSnpBUnZ6dy1JQ1lrcXhLYldTMTNHeXBNUk5YODRxaUV4SFNtbnhlUVhrd3ljbTlEdm1YcmvSAdsBQVVfeXFMTl9QOEpzcmJoeWEzTXUta2RBMkdCSENnSkZtY1l6R0N0VkMyLS1tTVhReHNJOGtsY254TjlXX2lwODdPNkYzX2VPVzJ4QUZTVE95OFlldF93MGgybU9WUVhNLWJ3cU9ON0ZMTk55NDRJaFo1LXpzbVJOSnUzTmdKQ21GQ2Z3ZXJnQ0l0ekhhS0NmbnlqVnVDTFNvT0JhY3AyYXk4RTlTN3ZpVU5PeWQ1dXZLZnVvMkgtQldXWDUzeUgwUi1EeUpxaUY3a1ZleHpGalhqT1RZelZJQUE4?oc=5",
+   "url": "https://g1.globo.com/ce/ceara/noticia/2026/03/01/paulinho-e-eleito-prefeito-de-choro-ce-neste-domingo-apos-eleicao-suplementar.ghtml",
    "fonte_data": "2026-03-01",
    "obs": ""
   },
@@ -422,13 +435,13 @@
    "ibge": "2503209",
    "municipio": "Cabedelo",
    "uf": "PB",
-   "situacao": "interino",
+   "situacao": "vice_exercicio",
    "nome": "EVILÁSIO CAVALCANTI NETO",
    "desde": "2026-05-25",
    "partido": null,
    "fonte": "O POVO PB",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQbDNFZ3dvc1NoT0U2cFg4eGtDQ3I1NnhvZlR0emhveWFYb2FYeTMtUTMwaFFZMkYtclhraDdVUHVIWHBtVldyNWZ4dzF4VGoxcTM0SzE5emM3SWxoa1BtbUkzWDd3TU0xRkxyX2VtdEVtemtnNXprY1pmVDRpeFJ6NkVEWXVCZ1luRnVNTlFEOF95NTVabUl4TmZ1NHVwWk5kcDJGT1B0THVvRjdYZnNIbw?oc=5",
-   "fonte_data": "2026-12-03",
+   "url": "https://www.opovopb.com.br/evilasio-assume-prefeitura-de-cabedelo-interinamente-apos-posse-da-chapa-eleita/",
+   "fonte_data": "2026-05-26",
    "obs": "O eleito na suplementar, Edvaldo Neto, está afastado pela Justiça."
   },
   {
@@ -456,6 +469,19 @@
    "url": "https://www.pbagora.com.br/noticia/saude/prefeito-de-campina-grande-e-ministerio-da-saude-anunciam-inicio-da-construcao-da-nova-policlinica-das-malvinas/",
    "fonte_data": "2026-12-21",
    "obs": "Licença paternidade no início de dezembro de 2026; já voltou."
+  },
+  {
+   "ibge": "2512804",
+   "municipio": "Riacho dos Cavalos",
+   "uf": "PB",
+   "situacao": "a_confirmar",
+   "nome": "",
+   "desde": null,
+   "partido": null,
+   "fonte": "Repórter PB",
+   "url": "https://www.reporterpb.com.br/noticia/sertao/2026/12/10/tre-pb-rejeita-embargos-mantem-cassacao-de-prefeito-e-vice-de-riacho-dos-cavalos-e-confirma-novas-eleicoes/195612.html",
+   "fonte_data": "2026-12-10",
+   "obs": "O TRE-PB manteve a cassação do prefeito e do vice e determinou o afastamento imediato; falta confirmar se o presidente da Câmara já assumiu."
   },
   {
    "ibge": "2604155",
@@ -502,11 +528,11 @@
    "uf": "AL",
    "situacao": "vice",
    "nome": "LUIZ HENRIQUE LIMA ALVES PINTO",
-   "desde": "2025-01",
+   "desde": "2025-01-14",
    "partido": null,
-   "fonte": "G1",
-   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNLU1vdEdkNk1Sd2Mwd2V4ekhjQTRLeGY5TEFTdmdTamtiamczemJaNnN5clkyeVVWMVpvVnIwTVJFYVFTTWYtdGVwUHFfbE1FTUN3ajQ2RC1pSzNVMWZ4RkZoOHpNRVpvcU9OYkRBTVBJLURJOUUyb2lsZzF2bVBEa3U2anZaWVpWSkxVYWVmeGdpNU9RMzU4WXVrODlRQlBpb1FJRVFtYWVmaUoxUV9FRkJhcWNKTVgtc0lBSTNmajFhMXdvRWN2Q2FHNXJMZW5hb1luak9ZdTZ5LU9PaF96UHM3UFMyNjBNX2dUTWplMmVLcDRrNUZJNy1TMNIBigJBVV95cUxNY3F0Z2hwTVJKMHNJNDRwZWxENTdMMGY3dGxHdFJ0VHRsWmpGNW1VaF9oSHY2WW03V04tWGg1WkxaMUpSTG5uYUdXRVpLbWhSdmJkUVhhSThiNnIyaWlCRmd0bjR2QUFFcmZweFlKVEN4aWtYZUFSVjRfNllHMGtvYVlSWTVibmt6X0J1ZXpSbFpXemhqWGxOZ3NVZkRlTnFQVDlucGdsRmhjWU1TWTk1cHNEMDJySy0tS2sxMkszMjR3dVE0WTJhVjRJV3pSOWJKVXhWeE0yUE92enFZYmtSOFdKRnJlT0FMVXFBZGNZZE5oQXVUNHpLT0tIWVAwSDAxa09JVjZtWDNFUQ?oc=5",
-   "fonte_data": "2025-01-24",
+   "fonte": "Diário Oficial dos Municípios de Alagoas",
+   "url": "https://www.diariomunicipal.com.br/ama/download/edicao/CC52258A",
+   "fonte_data": "2026-12-03",
    "obs": "Prefeito eleito morreu em 14/01/2025."
   },
   {
@@ -530,9 +556,9 @@
    "nome": "AIRTON SAMPAIO MARTINS",
    "desde": "2025-01-01",
    "partido": null,
-   "fonte": "Instagram",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBLbkxvQUowUEd4YVhIUXpnYlZiMHJNUU1OamE1RkFvR2VGR0dHbkdMbXhKQzNaTzlpMGk0SnM1OXd0bDhaN1NsSjBEQ29RMGxLQy1qVkhn?oc=5",
-   "fonte_data": "2026-12-02",
+   "fonte": "Fan F1",
+   "url": "https://fanf1.com.br/2026/11/09/el-nino-a-barra-dos-coqueiros-esta-incluida-afirma-prefeito-airton-martins-sobre-reforco-no-abastecimento-com-carros-pipa/",
+   "fonte_data": "2026-11-09",
    "obs": "O arquivo do TSE não traz eleito para este município."
   },
   {
@@ -556,9 +582,9 @@
    "nome": "SAMUEL CARVALHO DOS SANTOS JÚNIOR",
    "desde": null,
    "partido": null,
-   "fonte": "O Caju",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQSS1EaC1scklrY19wQWwyd1N2S3FZSWlfSThTTHJZelBobldOZGx4MzJKSjZMdy1HRFBhWmRXRHU3bXpRMTNxN1RCWENnbzVTY3B6NmFYTEdncmtHcVhYeFc0ZnJHdk54X0Z4S2ZhVVg0b1ozSUpqRzNrN1BhMFhIRU00SHRKNXJpbmpIdTFiZlJCQjZTOVdjZHZaR2pVU3VTemd1RUhPUUo2dEVt?oc=5",
-   "fonte_data": "2026-11-28",
+   "fonte": "Prefeitura de Nossa Senhora do Socorro",
+   "url": "https://socorro.se.gov.br/orgao/secretaria/gabinete-do-prefeito",
+   "fonte_data": "2026-12-22",
    "obs": "O arquivo do TSE não traz eleito para este município."
   },
   {
@@ -609,8 +635,8 @@
    "nome": "AILA MARTINS VIANA BARBOSA",
    "desde": "2026-06",
    "partido": null,
-   "fonte": "Avante 70",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdUt1ejhSaDNNbkkzNUV5c1F4WTE0blJKWnJCWHFsV0hYYXJWaVpXSEpXLUJ0VXJ0UHVja0ZZOEZaalBIQmJ1ZmNUVkZyOU5CMDFuUlNjUGtaZFlHNDdvU1ZON1ZOVW42RHg5ak53dWFkV1BNVG9SbHRMZ2NVMXJua1djRDFvdkhvTHgwV3h4Mk9yOVFMOVV0TUhPWWpTanM5empxZ0sxcHBSN1l4ZVIya3VFMk5tdmIwMVE4MDdkeEY?oc=5",
+   "fonte": "TRE-MG",
+   "url": "https://www.tre-mg.jus.br/comunicacao/noticias/2026/Junho/amparo-do-serra-e-bonito-de-minas-tem-nova-prefeita-e-novo-prefeito",
    "fonte_data": "2026-06-22",
    "obs": ""
   },
@@ -700,8 +726,8 @@
    "nome": "ALINI FERNANDA BICALHO NORONHA",
    "desde": null,
    "partido": null,
-   "fonte": "Tribunal Regional Eleitoral de Minas Gerais",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVVFZYzVENzAzN09CYVNlTjdTZ0hMbGhjSElFdVUwci1mUmZ3MTE1ZE5ENkNkMkdZRUp1ZEZEYWwyaDl4WkRFZmZTdDBZRUNoeFk5TFVBTk5wTWVQZTQ3YmdEdnZOa1pLeXFFbFA2SDVSd293Y0xYNjgxOXZDQlNTbFYteVVfalFYSEgtelZNTklrTk1ONml4dFpSazdfanBKM0M3bTFYbVlQQ1pab0dsYUhtczMtOWJqNERtUFBtYw?oc=5",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/parceiros/webterra/2026/11/25/ministro-do-tse-reverte-cassacao-de-alini-bicalho-determina-retorno-a-prefeitura-de-francisco-sa-e-cancela-novas-eleicoes",
    "fonte_data": "2026-11-25",
    "obs": "O TSE restabeleceu o mandato em 25/11/2026."
   },
@@ -713,8 +739,8 @@
    "nome": "",
    "desde": null,
    "partido": null,
-   "fonte": "Rádio Itatiaia",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQM1lUUWMtcGktVjJfdndNVVJPUVdpWV9EUUVpZDVMQUFQcmVoV2FBd09weV9ROV9zdm5ZUGtGb3YzVGM2bU5laFh3VW04dVppRDgxU3NjRDZJX1FRZ1NGR2pBc0RHOV9WalNSNDhndEhNTFlGNWI0dzhpSHREWlpza0VQTXhkLTBhOE1COFVoME53X2NwZHRPaw?oc=5",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/12/06/unico-candidato-a-prefeito-de-cidade-de-mg-e-eleito-com-11-mil-votos-em-eleicao-suplementar.ghtml",
    "fonte_data": "2026-12-06",
    "obs": "Enezio Davi de Resende foi eleito na suplementar de 06/12/2026; falta confirmar a posse."
   },
@@ -726,9 +752,9 @@
    "nome": "PAULO DE TARSO DELLARETI PENNA",
    "desde": "2026-04-09",
    "partido": null,
-   "fonte": "O Fator",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNVWVmMkNmVkVPSFByOHFBU3FDMmh3UXRsdGNWNC1JUTNtNnBybXNBWFJkUF9VdGpPbUl5NXJGYUZ0UDF5cDl4YzMxRjlWb2hNd290aGFqSS0wMUdBT0ZHekNvQlNhNGdYelVHaDBmMEhOdlFPZDZqYTRsc1pUWWI1NVFxODhLQ3UybEpXNXp4WENCSlBpUUs1T2t5eWI2cHRRXzQyZk1EWU0xVnBLTGhHdXpyaFNLSURWVFlxUGQ0TjFHck9TSWIyTGZUVXI?oc=5",
-   "fonte_data": "2026-11-11",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2026/04/7392316-prefeito-de-guanhaes-e-afastado-do-cargo-e-vice-toma-posse-nesta-terca.html",
+   "fonte_data": "2026-04-07",
    "obs": "Eleito é tratado como ex-prefeito; o vice consta no CadSUAS desde 09/04/2026."
   },
   {
@@ -739,9 +765,9 @@
    "nome": "ARMANDO RODRIGUES PEREIRA",
    "desde": "2026-03-18",
    "partido": null,
-   "fonte": "G1",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSDlKMGluVU93T1ZKd2g4MGJ3ZFAyWjRyUnRqenFSRUlDay1jT2lXY29BckY4WllvSmJSclBjYlZwbXFocF91VWdSVVpFRUtBNlB2RjdhZDdKeWlfZkxrMU42QW1TU0Q4X3lqa2J4ZEFrZ2J3cVZBeUFxYk1hWkxjdmQxdlRWWW43dmxpTjBNUjhQUVFhZ25Wa2c4dWFPT1FENllrM3M5czEtZDlNcE04Rm9vNnVkMEpPb29HZlQtS3NpNUxvM1NkaXRKcjnSAdsBQVVfeXFMTXNCZmc3cEpMRUt1TmJXQzVZU0ZHUmQ2cWwyaHgwUWhjNkNWTGlHVHh3STdLMTBQb1JwVnF3ajVqSGtVYTJtaW1MYmdrRjJfOEVXNkdjV0VDSExJY3ZTcE84dXZZMm05aVBXY21GS0FlUkUzRmV3cEVuNWxtZXNQSERjN1BZMjkwV1RqSDVTRF9heVRZSGkxU0tLbDNIUkhhRnhoc0JjbnMzT3haYUN2WjVONll0RTllQU0xWGtuTU53c1hHM0VRZmpTX3ZpY1Y0VG1McmpfT1BPSEpF?oc=5",
-   "fonte_data": "2026-03-17",
+   "fonte": "Portal da Cidade Ibertioga",
+   "url": "https://ibertioga.portaldacidade.com/noticias/politica/armando-rodrigues-assume-oficialmente-a-prefeitura-de-madre-de-deus-de-minas-1710",
+   "fonte_data": "2026-03-31",
    "obs": "Prefeito eleito morreu em março de 2026; o vice consta no CadSUAS desde 18/03/2026."
   },
   {
@@ -778,9 +804,9 @@
    "nome": "",
    "desde": null,
    "partido": null,
-   "fonte": "DeFato Online",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUU5hU25pWkY2NTRaSm55QUxZQld6NUxrbnBnSGU2T1g0NzN6ZmR1Rm9rb3NjMEN2YU1oemtBaWhYTm5IeU9RWmFmTWk0NmFXdENKVFozN2IyMy1vWUZFQnJIQ0R1aUFndWhnVzN2MjJJNDVCRjY3Z3ZwS3lLYlpVYm5lVEtMMmRRRHhaNGdObVRlOWNETHVrbmQ5WkNxUEJLeElMV21GelM?oc=5",
-   "fonte_data": "2026-12-06",
+   "fonte": "O Folha de Minas",
+   "url": "https://ofolhademinas.com.br/nilsinho-e-eleito-prefeito-de-santo-antonio-do-rio-abaixo-com-5464-dos-votos/",
+   "fonte_data": "2026-12-07",
    "obs": "Nilsinho foi eleito na suplementar de 06/12/2026; falta confirmar a posse."
   },
   {
@@ -830,9 +856,9 @@
    "nome": "DENIS PEREIRA AMANCIO",
    "desde": "2026-05-27",
    "partido": null,
-   "fonte": "A Gazeta",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPblpoVVhsU0ZLUnpZQXg2SmZ2Y2k5c0Z5RTVkVkFmd2lRalVsaXdac2dlUkZhRWZaLTRiQjBublItc3BBMTFleElWMXBrYjJNbHZQWE8wLW9EM3F3WGsyT3JPWVFoemVCLUt2LUQyLVNXU05wNGprS2VTZ2RBWURnNjFkeWZUUWN1U0ZfcDJUVlk2ejJ4NjhNOF84WTQxbENUZWFVSjZtRTFZWWVUdjJJNWZrdW15WUE?oc=5",
-   "fonte_data": "2026-05-26",
+   "fonte": "Folha Vitória",
+   "url": "https://www.folhavitoria.com.br/politica/vice-assume-prefeitura-de-pedro-canario-nesta-quarta-apos-prisao-do-prefeito/",
+   "fonte_data": "2026-05-27",
    "obs": "Prefeito eleito está preso e afastado."
   },
   {
@@ -844,8 +870,8 @@
    "desde": "2026-10",
    "partido": null,
    "fonte": "G1",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOY0lpSHZoMGwzdUd0d1l3N05DeFFjNjlBWUFEZ0RKbVNIT2N2eTNXbDlZOXA3Um5HcHdMNUhadFVBc3F4M0RkUUt4dDY3UENoOWVQVGFlbTNENUU2bzZvZ2VaUzVIaHpQTEFNaThmX0c4REFjeGx2RDFfNmhQaFZ4UWV0MTQ4OURqQU45YWFEaERTMW5aUXhaa1NvNjBGblFGUHFzRlZpQ3V1d9IBuAFBVV95cUxPaU12SWhVN3NLNGEyc3FVRk1PbDhuek1NSFRFQTBhWlNqVWxPVDVvZWRfdDVuY0FTWGdjREwwRVh1cU5Sdm15M2h5WjRocmpkMEdVbndIM3RLanRxanhqOG1KX21GdU9nRDlVWndVOGtUODViTUlPYjBUWmFMYjY0YzFiMnJhdWY2VnRmWnU3T0FnMHl6T0VVSWI3Rmp2M2pxZkVuU3QtV3NVTUpDcVNfRWF3OWUwbnJh?oc=5",
-   "fonte_data": "2026-10-20",
+   "url": "https://g1.globo.com/rj/rio-de-janeiro/eleicoes/2026/noticia/2026/10/10/camara-de-japeri-cassa-mandato-da-prefeita.ghtml",
+   "fonte_data": "2026-10-10",
    "obs": "Prefeita eleita foi cassada; a Justiça negou o retorno em novembro."
   },
   {
@@ -934,9 +960,9 @@
    "nome": "NOEMI MEDEIROS BERNARDES",
    "desde": "2025-01",
    "partido": null,
-   "fonte": "Jornal Periscópio",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeGFzb29EUThMblBpZldkSzN0am51ZkRESVp0MGkwcXRlQ3lmbEc3NTRfVjlmSUExaFdQSUQydnVUdmtNZUJ0dDFnVVNOd0JYQnVUZG83QXJ1RWpiM2thZkJHWVplMW4wX0owRU56Q3FKc21UMEtFa25pUEdpRDJNOV8wOHphSHNSWUsyTG4wd1d4SHU5YVZSMllzdHlJSWl2aXk0?oc=5",
-   "fonte_data": "2025-01-04",
+   "fonte": "Tribuna de Jundiaí",
+   "url": "https://tribunadejundiai.com.br/cidades/cabreuva/professora-noemi-bernardes-toma-posse-como-prefeita-de-cabreuva/",
+   "fonte_data": "2025-01-02",
    "obs": "Prefeito eleito morreu em janeiro de 2025."
   },
   {
@@ -947,9 +973,9 @@
    "nome": "",
    "desde": null,
    "partido": null,
-   "fonte": "sampi.net.br",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWjNyTkhteGNGSHhXUzFnSkxoRDBXUk9ia0hBT3NFNm1pVmNUcWpvVXpnVUJrWFU1MlJMSW9meU1BTkRQaGVsZ3BlMGZJMUY1NmZ3Ykxxb3c4UTNldDVtb0ZHY0ZZdkFjLUVQMGlRZTNxdVpGbG5feWJyNjZJMXRtQWZ3N2hIOGVmaW1GWFVIcEVjbjhCb3dJTU04X3dDLTI5NVdBeV9taVIxTmlmM3RQYnJaNmtSRHRYSi1nNHh0YVNtX2tMeU1V?oc=5",
-   "fonte_data": "2026-12-16",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2026/12/06/zinho-miranda-e-eleito-prefeito-de-conchas-em-eleicao-suplementar.ghtml",
+   "fonte_data": "2026-12-06",
    "obs": "Zinho Miranda (MDB) foi eleito na suplementar de 06/12/2026 e diplomado em 16/12; falta confirmar a posse."
   },
   {
@@ -1012,9 +1038,9 @@
    "nome": "ALEXANDRE ARAUJO DAUAGE",
    "desde": "2026-09",
    "partido": null,
-   "fonte": "Visão Notícias",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNenZfWFk2M3daNERYYl9FNFBPcEhEUFFhVGIyLWx1RS1weTBqOTMzRVEtMzZ3WGlVd1RsSUxyLWN2OEMwLUU4VmN3eGQ2SjdXNkFXYTZ0a3dQR3VXanhGU2VaeGt2R3Z6TEgtU3JfNXZrY01MWmxOYzZ3TlFRMl9vNVBYd0RSQU9tS05WZ1NXU0tKbjBmai1fRmtsb1FWSXd5SmdObW9lai1ZYW82Nm14UUZBaW5RX2FJ?oc=5",
-   "fonte_data": "2026-09-17",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/sp/bauru-marilia/noticia/2026/09/03/camara-de-ourinhos-cassa-mandato-do-prefeito-guilherme-goncalves-apos-11-horas-de-sessao.ghtml",
+   "fonte_data": "2026-09-03",
    "obs": "Prefeito eleito foi cassado em setembro de 2026."
   },
   {
@@ -1025,9 +1051,9 @@
    "nome": "RENALDO CORREA DA SILVA",
    "desde": "2025-12",
    "partido": null,
-   "fonte": "G1",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZ3ByN3ZUNTZ1NFdRQkJKdUhRdjQ2Ny1BSVJSUDJWc1hkQVJVLW5USFJFdnVFeVFyaHFpRkRiWlI1TG95MHRPNE9KUERlZnN1M195Sm5wa3loLXJGbmdSY3ROVVJ4SXRyS0pITHl3Q0QxUkxhT3AyR3Q4eFJ1S18xUktFM1lWNjVjRk4tQzk2dEgxUdIBoAFBVV95cUxPc1BaTDVRYXNlX1pZUnJ3Rkx3N25POUZseXEyeUJnbUhaSTFpbTNtZGJBY0VrcGdQZFg3R0hzSmxobG03cm1HU0VFTFplbVN0eHVQYmhHTnFDOTRMVjRSYzRjZWdqSmR0TjNIN2ZpMnhpUkRLajVybW5yMGlrXzZuenlJc3JMRFB1eVhYOGJCRmhIcmdtbE9Vei11ZzJheUZG?oc=5",
-   "fonte_data": "2025-12-18",
+   "fonte": "Prefeitura de Piedade (decreto)",
+   "url": "https://www.piedade.sp.gov.br/portal/leis_decretos/11696/",
+   "fonte_data": "2026-08-05",
    "obs": "Prefeito eleito morreu em 18/12/2025; o vice consta no CadSUAS desde 19/12/2025."
   },
   {
@@ -1090,9 +1116,9 @@
    "nome": "ROBERVAL DE OLIVEIRA",
    "desde": "2025-06",
    "partido": null,
-   "fonte": "G1",
-   "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNS19sN2NGN1RfcFR5cUU3MzEzNFZXcGFLRHFkMEJfVTVpNmt4TnhMU2tpNncyR25WT3lscHU3SG82Nk80NkRMb1R1X0pRWWdpT245QlFDd3pPM3pSc1MyN0JSZkpxTFZWWGVOWUl0RVIwV1VxNm5kY3VVMUFGWnJRUjViYy1sdGlhTWlLUWpkT1MzVmtfT2doZ0V6a2R3b29fMFhvbHVWRVladTFic3pST08tQUVlYjZRZXJOS3ZDbW1XZXRyY3BzdTctemhhdl9mbFRxak14dWhLMEl1TzZlX0pQNDBtMkVrUWt5ZEtLd1BRekk4cE1xT2JvUjhUbjNsUzdBdF90T3JPVExmYXNaMkNSN2hTTTFsRVNuZWRFZWk0QXVwMDhkWkJodGJyUdIBvAJBVV95cUxQT1ZySzdkVEp1TWV3X1Y4VWE2S1YtQ2xLbTVCVXAwaG5kWGNEU2hIdUhDN3pqbFFfN2lvUzlXRkZYVEJfVVphMFkyV09jSFNGaUdNV0JXNHRyOUxDNFpIVlRwbWxTcTJCOE4zZmJ6WFo5R2wtdUZjYXpJbXQzM3VVbEY2TGtyVkxxVjZmbXFYRmFwbjdjbEt4UkxxRXFrZmZUWEh1aDlOSlZHWTZGQmY1U09rSFZOaDhsZ2pXN0tMLXhteEViMGtQU2xMNHYxRGtUOGc4c25ma3lPX2JRTktGT1V0Z3VydXgzbzNqSHFmSFdnc1ExWDhieWpzNVpXOFUtYl9sb01iMjhoXzBZamVsTDZqaDZBd3o0MThtTERLUTBGRHRuWDZmVGNvQkE5YnBlQzJMeVpyVEFkS0k5?oc=5",
-   "fonte_data": "2025-06-16",
+   "fonte": "Prefeitura de Tejupá (edital 01/2026)",
+   "url": "https://www.tejupa.sp.gov.br/assets/uploads/files/01-Edital%20de%20Retifica%C3%A7%C3%A3o%20e%20Republica%C3%A7%C3%A3o%20Integral%20n%C2%BA%2001-2026.pdf",
+   "fonte_data": "2026-08-26",
    "obs": "Prefeito eleito foi afastado e morreu em 10/08/2025."
   },
   {
@@ -1103,9 +1129,9 @@
    "nome": "APARECIDO FAZZIO",
    "desde": "2025-07",
    "partido": null,
-   "fonte": "R7",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZUpDV1JTbjlNcTZ6OUJpRnNJOFdZOThhS3A1cFg4NzR3S3JUMnhQQU5aQUJIcmZFVHBtaGRPejNiZGJ5NThuaDE4UmFFc3VyUjUyYjFnTzZsX2xGcUREbVVlWXhCR3lkeThwdUpFTWlKVjJqV0Q5dVBGOEhJbVV4U2RrVi0xeVRveEJub3YxNUVSTnhGZUtqRl9IRWNZV3ItZDRfRGJfWHFXMWZRczJaaVhsTDZLclVp?oc=5",
-   "fonte_data": "2025-07-03",
+   "fonte": "Diário Oficial de Urânia",
+   "url": "https://dosp.com.br/exibe_do.php?i=ODU0NDc3",
+   "fonte_data": "2026-07-28",
    "obs": "Prefeito eleito renunciou em 01/07/2025."
   },
   {
@@ -1129,9 +1155,9 @@
    "nome": "ROGÉRIO PÉCORA NETO",
    "desde": "2026-09",
    "partido": null,
-   "fonte": "Gazeta de Votorantim",
-   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOQWF0ZnBJSEZHRGJvRElNQW5JakJuTkYyTnh3UU95S2J2bHRFejU5YzdyRHNaOUdyUzhieG91SDlSUi0za2V6bXJ3OVFPMS1wT1d0SUgzeGxXMlRnNWh3TDdmZHdUMlR3Ujh2QTBHUEVPa3E5QXZFY05hQnJJNzQ3WlRNRVNRZDFsbHlKeTduR3JLaEVOSUxMaDNybFNNLTFuakRVQ09CdGM5SENhMnhEYzc4Ymd2SkJtYlpYUzl6YzBYRGdFdzQtdGlCSjJnTk1CckJwNS00dWYyRm14RlRfQmdJQTFSWDlPM0s0bjRmbGpUR1l0dWFHZkFaQQ?oc=5",
-   "fonte_data": "2026-09-24",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/09/28/novo-prefeito-de-votorantim-fala-em-raio-x-na-administracao-apos-assumir-cargo-com-a-morte-de-weber-manga.ghtml",
+   "fonte_data": "2026-09-28",
    "obs": "Prefeito eleito morreu em setembro de 2026."
   },
   {
@@ -1194,9 +1220,9 @@
    "nome": "JOSE DE JESUZ IZAC",
    "desde": "2026-11-13",
    "partido": null,
-   "fonte": "G1",
-   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPYk9TZDFaZ19JSS00MExqaDlOLU5tMmxTR2lyWTRjVjNLQk1CZkpPTGV5WDFCaFFlN1h6UnZ3dTVqUEZMNmpUUjdidV9mUlNVR1NXQ0JtYVFYQlJLanhHejlFc0pJWmY0RnVkOFRoLWNFa2Y1MTJuNVdTenZSaHowcWxtWF9zY0N0ZGtvVEJONXhHS3hBelNnMWVGYXk5bXFzaFdFNHJPdXNUNDh4TUxfRmx1MmRJZ29HRWltajNzRUJlbFU3d1FjaE9NWkNwNmZfOW1qaXUtWERFeENybUJiYVZRSTFYbm5JWndiWUFjcl9ZdlVs0gGDAkFVX3lxTE5rYmc0N1ZweGdQdUthZHNnUzNBNzFiS0JGbmhqYnFNOF9FS2VPM0F6Mnc5MmpZc1gyZ2h3b0JNRmx4VV83bVV4elFwX0RqZEs5Y0VQQVByRXU0NUtNazRCV1FlSG5Cb0RMSUtRcmVEa1k2aW9BWmJaYXc4Mm1wcFV4SEUyUHpjdHktRHRYUmd1NDZNS3hWWFh1Y3lUSi00d2tRcVp3dm42UHl3TkxyX2NqejN0TFVpNmJxQmRfNFdoVzhWRUh6N1Bwa0Q0UUQxRG5VZkUxNmNLS0V4Y2Npb3pIXzZsUG44THhlanFLM0R3NU4zU3lRbUtJUDMyaFNORGNpTEk?oc=5",
-   "fonte_data": "2026-10-25",
+   "fonte": "Bonde",
+   "url": "https://www.bonde.com.br/bondenews/parana/ze-izac-candidato-do-pt-sera-o-novo-prefeito-de-santana-do-itarare",
+   "fonte_data": "2026-10-26",
    "obs": ""
   },
   {
@@ -1234,8 +1260,8 @@
    "desde": "2026-04",
    "partido": null,
    "fonte": "JMais",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPREhYR0ZwWlhIR3U2NTY0M1J0UlBoakVIWjduWm1pcmVDVFI3UjBVc2czZkd4UnhfdnFfVzVTa2hueVFNVWV2QjI4TWtRLTB2R1BlMkQycGU0SlRvbXA3S01YUEpjQmFFZVZtWWR5WEh2LW9nUndCajl5M1FPemZtX21jWWRJQ0lqRk10dHllWDFlZ01hTDBfLWhyUklpbzBnVzJHUDdFZmcydw?oc=5",
-   "fonte_data": "2026-10-30",
+   "url": "https://www.jmais.com.br/precisamos-salvar-vidas-prefeita-de-canoinhas-detalha-plano-de-contingencia-para-enfrentar-o-el-nino/",
+   "fonte_data": "2026-05-12",
    "obs": "Prefeita eleita renunciou e se elegeu deputada estadual."
   },
   {
@@ -1259,9 +1285,9 @@
    "nome": "FABIANO JOSÉ ALVES",
    "desde": "2026-05-19",
    "partido": null,
-   "fonte": "Carneiro News",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbnpTZnRuRU9VbmYwTVVzTThQRWluZG5MNllrZnZ5aTJRU0ozNExpSXQ5d2NLS09yZlllOWR2VUZ1NU5vVHl2dENRTU9yb0xield2UktfNC1rMEVmMnFJcERCM2ZhRVRTUDBvTU1NLU93VzZmVDRwZVBPa21zYzFaUkJ5bldFSklIdk9iRlJteDFSVlI1akFvaGhWSVdVQS02elZXbHpvRUNDTUZLYnBEZTllY29IRnhl?oc=5",
-   "fonte_data": "2026-12-18",
+   "fonte": "Jornal JC",
+   "url": "https://jornaljc.com.br/geral/2026/stj-determina-ao-tjsc-nova-analise-do-afastamento-de-tiago-baltt-da-prefeitura-de-balneario-picarras/",
+   "fonte_data": "2026-12-17",
    "obs": "Prefeito eleito está afastado; o STJ mandou o TJSC reexaminar o caso em 17/12/2026."
   },
   {
@@ -1389,8 +1415,8 @@
    "nome": "DARLENE TORRADA PEREIRA",
    "desde": null,
    "partido": null,
-   "fonte": "Prefeitura Municipal de Rio Grande",
-   "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPMUVua25XMVd3NnZxcTBYUUk4QjFoaTJ1THBoVkZHcF9qbHZoMmpLOTFmQXBCQTVMbTdxQXFPelJsaFZHMVNRak5iNko3SXNWRFA1MXd3bDZYZGNzdWRWb1VrMmtMNTJucW81SEtLRWpWbFY5ZEFuWUZVRlJlSndBSlNWQTFpMTRBYlpkSmszYmRzdHJrRi1ReFAyVllEUUdoZHBRMEdyVXRMeUZ2THEzYVJnUUpFNGpaWVBibTdjRlFhYnVwNGVySllYMzRiS3N6Y0hNeUtDMXFnRmZtQWdCX01BNmxnRkdhVTE2bEgtR1VUQTBUaGtYMm1nSW8?oc=5",
+   "fonte": "O Litorâneo",
+   "url": "https://www.olitoraneo.com.br/noticia/32249/rio-grande/rio-grande/presidente-da-camara-rogerio-gomes-assume-como-prefeito-em-exercicio.html",
    "fonte_data": "2026-12-04",
    "obs": "A substituição pelo presidente da Câmara foi só até 04/12/2026."
   },
@@ -1428,9 +1454,9 @@
    "nome": "HELIO RAMÃO ACOSTA",
    "desde": "2025-11",
    "partido": null,
-   "fonte": "G1",
-   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPTU5iT2JEc1dsNi05T185V0w3V0Z2elo2bVlPaG5ZaE5GZUNnODlrS0J3WnlzQjhJdWJmaTc1eFVwRTM4OTF1MmIxYWVyMlJ5UG44UmxrbksxSGVhUzhZUUUyUTFpUTA3LTNrdkl1aTNpdEFFYk82dWtsYnZkRkItTFJmZ2pDQjZnck9hckVQV3JtOUphbVoxcGprQURGSUhaT2cza2ROVVk1VnIydlJUeFlRa21NZDNQSGpjNXV4Z0VwcmJFRk1rbVlkeTFzSG81OWFPOEZPSFhYZmZoc28wTmVuN191WUNLZUFNUGp1UWNsMFlXTHE00gGGAkFVX3lxTE9nb3Z2VHpNa2t5NnJVUTBuVlhIVmFkU3VZMzNuVEJLeEdhc1NLdEdaeTVZQUc0TEZtaGRyYnJTbVRpNVIyQVN5bWZYVkFacFVzV2QyN2VuVnRBRUdFME10QllTOHdsOC0zSnNVTWhGTDFDQklkX3dnci1BQnZ0SEJzRGF5X3lqQ2JhRjJpYlpGaG9XUG5VZU1CdVcwM0htNEUzS1hJa0w3R2taTjJOVlk0SGRHYVRHUWpNLWVNMjNIRDQyOWRDOW9BcURfOHdEQUhRWTJ4Smg3SEZXQkJ3Z2hhYzZIZXZ4WlZsTzZWYUZ1S2szdzJkNVd4cG9abjBSckRSOUIwZWc?oc=5",
-   "fonte_data": "2025-11-07",
+   "fonte": "A Crítica",
+   "url": "https://acritica.net/cidades/prefeito-paranhos-balanco-um-ano-programacao-39-anos-band-fm/",
+   "fonte_data": "2026-11-12",
    "obs": "Uma cassação foi suspensa pela Justiça em 23/07/2026."
   },
   {
@@ -1441,9 +1467,9 @@
    "nome": "CLAYTON PARREIRA DA SILVA",
    "desde": "2025-01",
    "partido": null,
-   "fonte": "SEMANA 7",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbTluSTY5d3kwRjVncUdFOWd5Y05Ba2pBbEE2UDlqeUxackJ3SnBYOTB3d25ISDY1LU92TW1hbWY2U0d6c0ZDNXNWcndycFdteXp5TEF5UXR0RlZaMmF4eWg1a3FrRXZ2WnJUUGc5WEs4bWE0YVM0RjhTcV9iWWtWbktLck5WYnEwMHJMSjROM2NMNDZ1ZDdwOFNWLW5TVko1QUZtLVRwU2RWLWNXaklHWW5oMi1pMGJieHc?oc=5",
-   "fonte_data": "2026-11-06",
+   "fonte": "Semana 7",
+   "url": "https://www.semana7.com.br/cidade/clayton-parreira-anuncia-shows-da-26-festa-da-familia-de-ponte-branca/85391",
+   "fonte_data": "2026-12",
    "obs": ""
   },
   {
@@ -1454,9 +1480,9 @@
    "nome": "TARCISIO ANOR GARBIN",
    "desde": "2026-04-26",
    "partido": null,
-   "fonte": "Fatos de Mato Grosso",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxObC1HSHZ5STdKMTBRVFc0ek1jNEp5YUlqV0Y3azBKRS1mOTFqdm8zcVJCQnlNcjhlUzFwTmtrYkdBb0pkakhNWlViX1hPY3Ffd3FNZWRJemRibG9YUFFoVHVEaGFZRGVlNW4zQUkyYk5ueE9femxhaWZrV2NOM29rQTVVVjlRdzlZY3pTeGg5bTVzdFFHTXlrTFFxVVNnc09PT3JtMTNkSFB0QjZXdHg3dUJOY1cydlczM0ttSjVTUW5RbnhOMjRmX3c0SlFNN0QtbzMzN3VMSQ?oc=5",
-   "fonte_data": "2026-05-12",
+   "fonte": "Só Notícias",
+   "url": "https://www.sonoticias.com.br/politica/vice-e-empossado-prefeito-de-sao-jose-do-rio-claro-apos-cassacao-de-levi-momento-sensivel/",
+   "fonte_data": "2026-04-26",
    "obs": "Prefeito eleito foi cassado em 25/04/2026."
   },
   {
@@ -1493,8 +1519,8 @@
    "nome": "JOSÉ VENCESLAU DE SOUSA",
    "desde": "2026-04-02",
    "partido": null,
-   "fonte": "Jornal Opção",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNmFWcTRjNDhnSGJWMDh3ZktxY1hCQ2dZbS1kZE5xb2MzSER4cl83SnBIOHRlbWdFaVpUdERZb1g1aDFsU0NZNGwzb05uM2tSTWFWYUY3QTJvTWk1VnhCbWxZa0NPcl9fRjZGczg0eEVFR2IxbEE0bFFaa1Vvb3RvaTYxa2p3RVlXQXlSdUR0VWEyQ2ZySE9LUk9heHhHZUVmYUJJcGJqRFdRX3RKdk10dGQzQ3M4UW4xaUhKa09CUllvTkNUSXJZT1RrYjF4MTNuSGlEREhpOA?oc=5",
+   "fonte": "Jornal Opção Entorno",
+   "url": "https://entorno.jornalopcao.com.br/politica/prefeito-delegado-cristiomario-renuncia-e-vice-assume-comando-da-prefeitura-de-planaltina-31023/",
    "fonte_data": "2026-04-02",
    "obs": "Prefeito eleito renunciou."
   },
