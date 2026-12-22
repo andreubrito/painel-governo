@@ -2,7 +2,9 @@
 
 Serviço (página "Download de dados > Recursos transferidos", testado em 22/12/2026):
   https://portaldatransparencia.gov.br/download-de-dados/transferencias/AAAAMM
-  redireciona para dadosabertos-download.cgu.gov.br/.../AAAAMM_Transferencias.zip (um CSV de ~120 MB por mês)
+  redireciona para https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/transferencias/AAAAMM_Transferencias.zip
+  (um CSV de ~120 MB por mês). São 48 meses: o coletor usa o servidor de arquivos direto, para não pesar na página do Portal,
+  que passa a recusar pedidos (HTTP 405) depois de algumas dezenas seguidas. Mês não publicado responde 403.
 
 São os pagamentos do mês, pela data de emissão da ordem bancária. O mês corrente entra parcial e o Portal corrige meses
 passados, por isso a rotina consulta o cabeçalho de todos os arquivos e baixa de novo só o que mudou de tamanho.
@@ -21,7 +23,7 @@ import duckdb
 from .arquivos import cabecalho, copiar_anterior, ler_portal, reais, resumo_anterior, texto
 from .http import baixar_arquivo, em_paralelo
 
-URL = "https://portaldatransparencia.gov.br/download-de-dados/transferencias/{}"
+URL = "https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/transferencias/{}_Transferencias.zip"
 
 SQL = f"""
     select {texto('TIPO TRANSFERÊNCIA')} as tipo, {texto('TIPO FAVORECIDO')} as recebedor, {texto('UF')} as uf,
@@ -83,9 +85,14 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     ant = os.path.join(base_anterior or "", "codigos.parquet")
     if base_anterior and os.path.exists(ant):
         codigos.update(duckdb.connect().execute(f"select * from read_parquet('{ant}')").fetchall())
+    avisos = []
     for mes, r in em_paralelo(um, baixar, 3):
         if isinstance(r, Exception):
-            raise r
+            if not (antes.get(mes) and copiar_anterior(base_anterior, destino, [f"{mes}.parquet"])):
+                raise r
+            arquivos[mes] = antes[mes]      # vale o mês como estava; o tamanho antigo faz a próxima rotina tentar de novo
+            avisos.append(f"{mes[4:]}/{mes[:4]}: o arquivo novo não veio; vale o anterior")
+            continue
         codigos.update(r[0])
         arquivos[mes].update(linhas=r[1], total=r[2])
     shutil.rmtree(tmp, ignore_errors=True)
@@ -96,7 +103,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     con.execute(f"copy c to '{destino}/codigos.parquet' (format parquet, compression zstd)")
     ultimo = max(arquivos)
     resumo = {"arquivos": arquivos, "meses": [min(arquivos), ultimo], "baixados": len(baixar), "codigos": len({c[0] for c in codigos}),
-              "linhas": sum(a["linhas"] for a in arquivos.values()), "arquivo_modificado_em": arquivos[ultimo]["modificado_em"], "avisos": []}
+              "linhas": sum(a["linhas"] for a in arquivos.values()), "arquivo_modificado_em": arquivos[ultimo]["modificado_em"], "avisos": avisos}
     log(f"  transferências: {len(arquivos)} meses, de {resumo['meses'][0]} a {ultimo} ({len(baixar)} baixados agora), "
         f"{resumo['linhas']} pagamentos, {resumo['codigos']} códigos de município")
     return resumo

@@ -38,6 +38,11 @@ def definir_prazo(segundos):
     _PRAZO["esgotado"] = False
 
 
+def resta_do_prazo(padrao=None):
+    """Segundos que faltam para o prazo da fonte, sem interromper nada. Sem prazo definido, devolve `padrao`."""
+    return padrao if _PRAZO["fim"] is None else _PRAZO["fim"] - time.time()
+
+
 def prazo_esgotado():
     return _PRAZO["esgotado"]
 

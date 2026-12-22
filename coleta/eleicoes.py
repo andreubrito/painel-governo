@@ -2,7 +2,7 @@
 
 Serviços (cdn.tse.jus.br/estatistica/sead/odsele, testados em 22/12/2026):
   consulta_cand/consulta_cand_2024.zip                              prefeito, vice e vereadores eleitos
-  votacao_candidato_munzona/votacao_candidato_munzona_2026.zip      votos por candidato, município e zona (469 MB)
+  votacao_candidato_munzona/votacao_candidato_munzona_2026.zip      votos por candidato, município e zona (398 MB; vem só a parte por estado, 184 MB)
 
 Só contexto de ficha (decisão do André de 22/12/2026): nada de pesquisa, projeção ou análise de campanha.
 
@@ -10,22 +10,23 @@ O arquivo de 2024 já traz as eleições suplementares feitas depois (2025 e 202
 ELEITO, não quem está no cargo hoje: posse, morte, renúncia, cassação e afastamento não aparecem.
 Do arquivo de 2026 saem presidente, governador, senador e deputado federal; deputado estadual fica de fora.
 
-O TSE regrava os arquivos todo dia sem mudar o resultado, então o dado anterior vale por uma semana (`DIAS_VALIDADE`).
+O TSE regrava os arquivos todo dia sem mudar o resultado, então o dado anterior vale por uma semana no de 2024, que recebe
+eleições suplementares, e por um mês no de 2026 (`DIAS_VALIDADE`). Cada .zip repete tudo num arquivo do país inteiro: o
+coletor lê do servidor só os membros que usa.
 """
 import datetime as dt
 import os
 import shutil
-import zipfile
 
 import duckdb
 
-from .arquivos import cabecalho, copiar_anterior, dias_desde, resumo_anterior
-from .http import baixar_arquivo, em_paralelo
+from .arquivos import cabecalho, copiar_anterior, dias_desde, extrair_do_zip, resumo_anterior
+from .http import em_paralelo
 
 RAIZ = "https://cdn.tse.jus.br/estatistica/sead/odsele"
 CAND_2024 = f"{RAIZ}/consulta_cand/consulta_cand_2024.zip"
 VOTOS_2026 = f"{RAIZ}/votacao_candidato_munzona/votacao_candidato_munzona_2026.zip"
-DIAS_VALIDADE = 7
+DIAS_VALIDADE = {"2024": 7, "2026": 30}
 UFS = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split()
 
 
@@ -34,32 +35,22 @@ def _ler(csv):
 
 
 def _eleitos_2024(con, tmp, destino):
-    zipf = os.path.join(tmp, "cand2024.zip")
-    baixar_arquivo(CAND_2024, zipf, tempo=600)
-    with zipfile.ZipFile(zipf) as z:
-        nome = next(n for n in z.namelist() if n.endswith("_BRASIL.csv"))   # já reúne os 26 estados
-        z.extract(nome, tmp)
-    csv = os.path.join(tmp, nome)
+    nome = "consulta_cand_2024_BRASIL.csv"      # já reúne os 26 estados
+    csv = extrair_do_zip(CAND_2024, tmp, [nome])[nome]
     con.execute(f"""copy (
         select lpad(SG_UE, 5, '0') as tse, SG_UF as uf, cast(CD_CARGO as integer) as cargo, NM_CANDIDATO as nome, NM_URNA_CANDIDATO as urna,
                SG_PARTIDO as partido, strptime(DT_ELEICAO, '%d/%m/%Y')::date as data, NM_TIPO_ELEICAO ilike '%suplementar%' as suplementar
         from {_ler(csv)} where DS_SIT_TOT_TURNO like 'ELEITO%' and CD_CARGO in ('11', '12', '13')
         ) to '{destino}/eleitos_2024.parquet' (format parquet, compression zstd)""")
     os.remove(csv)
-    os.remove(zipf)
     return con.execute(f"""select count(distinct tse) filter (cargo = 11), count(*) filter (cargo = 13), count(distinct tse) filter (cargo = 11 and suplementar)
                            from read_parquet('{destino}/eleitos_2024.parquet')""").fetchone()
 
 
 def _votos_2026(tmp, destino):
-    zipf = os.path.join(tmp, "votos2026.zip")
-    baixar_arquivo(VOTOS_2026, zipf, tempo=600)
-
     def um(sigla):
         nome = f"votacao_candidato_munzona_2026_{sigla}.csv"
-        with zipfile.ZipFile(zipf) as z:
-            z.extract(nome, tmp)
-        csv = os.path.join(tmp, nome)
+        csv = extrair_do_zip(VOTOS_2026, tmp, [nome])[nome]
         con = duckdb.connect()
         con.execute("set threads=2; set preserve_insertion_order=false")
         con.execute(f"""create table t as
@@ -75,9 +66,9 @@ def _votos_2026(tmp, destino):
                               from t group by sq, cargo, turno) to '{tmp}/c_{sigla}.parquet' (format parquet)""")
         os.remove(csv)
 
-    # os maiores primeiro, para os dois trabalhadores terminarem juntos
+    # os maiores primeiro, para os trabalhadores terminarem juntos
     ordem = ["SP", "MG", "RS", "BA", "PR", "RJ"]
-    for sigla, r in em_paralelo(um, ordem + ["BR"] + [u for u in UFS if u not in ordem], 2):
+    for sigla, r in em_paralelo(um, ordem + ["BR"] + [u for u in UFS if u not in ordem], 4):
         if isinstance(r, Exception):
             raise r
     con = duckdb.connect()
@@ -93,19 +84,25 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     os.makedirs(destino, exist_ok=True)
     hoje = hoje or dt.date.today()
     ant = resumo_anterior(base_anterior)
-    if ant.get("linhas_votos") and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino):
-        log(f"  eleições: arquivos do TSE lidos em {ant['consultado_em']}; o dado vale por {DIAS_VALIDADE} dias")
-        return ant | {"sem_mudanca": True}
+
+    def vale(ano, arquivos):
+        lido = ant.get(f"lido_{ano}_em") or ant.get("consultado_em")
+        return dias_desde(lido, hoje) < DIAS_VALIDADE[ano] and copiar_anterior(base_anterior, destino, arquivos)
     tmp = os.path.join(destino, "_arquivo")
     os.makedirs(tmp, exist_ok=True)
-    mod24, mod26 = cabecalho(CAND_2024)[0], cabecalho(VOTOS_2026)[0]
-    con = duckdb.connect()
-    prefeitos, vereadores, suplementares = _eleitos_2024(con, tmp, destino)
-    linhas, municipios, eleitos, presid = _votos_2026(tmp, destino)
+    resumo = {k: v for k, v in ant.items() if k != "sem_mudanca"} | {"consultado_em": hoje.isoformat(), "avisos": []}
+    tem24, tem26 = vale("2024", ["eleitos_2024.parquet"]), vale("2026", ["votos_2026.parquet", "candidatos_2026.parquet"])
+    for ano, tem in (("2024", tem24), ("2026", tem26)):
+        resumo[f"lido_{ano}_em"] = (ant.get(f"lido_{ano}_em") or ant.get("consultado_em")) if tem else hoje.isoformat()
+    if not tem24:
+        prefeitos, vereadores, suplementares = _eleitos_2024(duckdb.connect(), tmp, destino)
+        resumo |= {"municipios_com_prefeito_eleito": prefeitos, "vereadores_2024": vereadores, "suplementares": suplementares, "arquivo_2024_em": cabecalho(CAND_2024)[0]}
+    if not tem26:
+        linhas, municipios, eleitos, presid = _votos_2026(tmp, destino)
+        resumo |= {"linhas_votos": linhas, "municipios_2026": municipios, "eleitos_2026": {str(k): v for k, v in eleitos.items()},
+                   "votos_presidente_1t": presid, "arquivo_2026_em": cabecalho(VOTOS_2026)[0]}
     shutil.rmtree(tmp, ignore_errors=True)
-    resumo = {"municipios_com_prefeito_eleito": prefeitos, "vereadores_2024": vereadores, "suplementares": suplementares,
-              "linhas_votos": linhas, "municipios_2026": municipios, "eleitos_2026": {str(k): v for k, v in eleitos.items()},
-              "votos_presidente_1t": presid, "arquivo_2024_em": mod24, "arquivo_2026_em": mod26, "consultado_em": hoje.isoformat(), "avisos": []}
-    log(f"  eleições: prefeito eleito em {prefeitos} municípios ({suplementares} em eleição suplementar) e {vereadores} vereadores de 2024; "
-        f"votos de 2026 em {municipios} municípios, {linhas} linhas")
-    return resumo
+    log(f"  eleições: prefeito eleito em {resumo['municipios_com_prefeito_eleito']} municípios ({resumo['suplementares']} em eleição suplementar) e "
+        f"{resumo['vereadores_2024']} vereadores de 2024, lidos em {resumo['lido_2024_em']}; votos de 2026 em {resumo['municipios_2026']} municípios, "
+        f"lidos em {resumo['lido_2026_em']}")
+    return resumo | ({"sem_mudanca": True} if tem24 and tem26 else {})

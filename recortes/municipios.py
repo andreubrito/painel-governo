@@ -302,7 +302,7 @@ class _Gerador:
                 if uf in self.e:
                     self.e[uf].setdefault("prog", {}).setdefault("mm", {})[nivel] = [v, o]
         from recortes.gerar import curto, limpo        # aqui dentro: gerar.py também importa este módulo
-        self.pac_ok = self.tem["novo_pac"] and bool(self.resumo["novo_pac"].get("completa"))
+        self.pac_ok = self.tem["novo_pac"] and bool(self.resumo["novo_pac"].get("completa")) and not self.resumo["novo_pac"].get("proponentes_pendentes")
         if self.pac_ok:
             arq = f"read_parquet('{self.base}/novo_pac/novo_pac.parquet')"
             for i, n, v in q(f"select cast(ibge as varchar), count(*), sum(valor) from {arq} where municipal group by 1"):

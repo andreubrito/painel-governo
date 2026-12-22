@@ -132,7 +132,7 @@ FONTES = {
         "documentacao": "https://portaldatransparencia.gov.br/download-de-dados/transferencias",
         "servicos": [
             ("Pagamentos do mês a estados, municípios e entidades (um arquivo por mês)",
-             "https://portaldatransparencia.gov.br/download-de-dados/transferencias/{AAAAMM}", "2026-12-22"),
+             "https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/transferencias/{AAAAMM}_Transferencias.zip", "2026-12-22"),
         ],
         "aviso": "Valores pagos, em reais correntes, desde janeiro de 2023. O mês corrente entra parcial. Benefícios pagos direto às pessoas, como o Bolsa Família, não estão neste arquivo.",
     },
