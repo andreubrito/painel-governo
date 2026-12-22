@@ -59,7 +59,7 @@ env:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 70
     steps:
       - name: Segredo da Vercel
         env:
@@ -101,7 +101,7 @@ jobs:
           if [ "$MODO" = "rapida" ]; then
             PAINEL_PRAZO_TOTAL=1800 python pipeline.py --rapida
           else
-            PAINEL_PRAZO_TOTAL=1800 python pipeline.py
+            PAINEL_PRAZO_TOTAL=2400 python pipeline.py
           fi
       - name: Guarda o dado validado
         uses: actions/cache/save@v4

@@ -21,7 +21,7 @@ concurrency:
 jobs:
   site:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75   # sem dado guardado, a coleta das 14 fontes do zero leva de 25 a 40 minutos
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,6 +36,8 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: Rotina (coleta, validação, recortes)
+        env:
+          PAINEL_TEMPO_PAC: "180"   # o Transferegov é lento; aqui basta uma parte da lista, na produção ela termina na próxima rotina
         run: python pipeline.py
       - name: Rotina rápida sobre o dado da completa (horários de 13h07 e 18h07)
         run: |

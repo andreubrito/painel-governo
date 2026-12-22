@@ -25,7 +25,7 @@ import zipfile
 import duckdb
 
 from .arquivos import cabecalho, copiar_anterior, dias_desde, reais, resumo_anterior
-from .http import FalhaDeColeta, baixar, baixar_arquivo, em_paralelo, gravar_json, json_de
+from .http import FalhaDeColeta, baixar, baixar_arquivo, em_paralelo, gravar_json, json_de, resta_do_prazo
 
 # ---------------------------------------------------------------------------------------------- Bolsa Família (MDS)
 MISOCIAL = "https://aplicacoes.mds.gov.br/sagi/servicos/misocial"
@@ -196,7 +196,8 @@ def novo_pac(destino, cfg, hoje=None, log=print, base_anterior=None):
     if not nova and ant.get("completa") and not ant.get("proponentes_pendentes") and copiar_anterior(base_anterior, destino):
         log(f"  Novo PAC: lista lida em {ant['lista_de']}; é refeita a cada {DIAS_PAC} dias")
         return ant | {"sem_mudanca": True}
-    fim = time.time() + TEMPO_PAC
+    # termina 40 s antes do prazo da fonte: passar dele jogaria fora o que já veio
+    fim = time.time() + min(TEMPO_PAC, resta_do_prazo(TEMPO_PAC + 40) - 40)
 
     def guardado(nome, padrao):
         p = os.path.join(base_anterior or "", nome)
