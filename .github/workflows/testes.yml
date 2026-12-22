@@ -21,7 +21,7 @@ concurrency:
 jobs:
   site:
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # sem dado guardado, a coleta das 14 fontes do zero leva de 25 a 40 minutos
+    timeout-minutes: 90   # a coleta das fontes do zero leva de 20 a 35 minutos; os repasses, quando não há cópia, mais 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,8 +35,20 @@ jobs:
           python -m pip install --disable-pip-version-check -r requirements.txt
           npm install --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
+      # Tudo é coletado do zero, menos os repasses: a CGU limita os pedidos por endereço, e baixar os 48 meses a cada pedido
+      # de revisão passaria do limite. Aqui vale a última cópia guardada (por estes testes ou pela rotina da main), e o
+      # coletor confere no servidor o que mudou, como na produção. Sem cópia, ele baixa tudo no ritmo aceito.
+      - name: Repasses já lidos
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            dados/base/transferencias
+            dados/base/_parcial_transferencias
+          key: repasses-${{ github.run_id }}
+          restore-keys: repasses-
       - name: Rotina (coleta, validação, recortes)
         env:
+          PAINEL_PRAZO_TOTAL: "3000"
           PAINEL_TEMPO_PAC: "180"   # o Transferegov é lento; aqui basta uma parte da lista, na produção ela termina na próxima rotina
           # cada pedido de revisão parte do zero: aqui os coletores de prefeitos leem só um pedaço do país
           PAINEL_CADSUAS_SEGUNDOS: "90"
@@ -44,6 +56,13 @@ jobs:
           PAINEL_NOTICIAS_DIAS: "5"
           PAINEL_DIARIO_SC_DIAS: "3"
         run: python pipeline.py
+      - name: Guarda os repasses lidos
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            dados/base/transferencias
+            dados/base/_parcial_transferencias
+          key: repasses-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Rotina rápida sobre o dado da completa (horários de 13h07 e 18h07)
         run: |
           python pipeline.py --rapida

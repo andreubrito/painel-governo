@@ -16,7 +16,7 @@ Pastas (fora do git):
 Para simular a queda de uma fonte: PAINEL_DERRUBAR=senado python pipeline.py
 
 Prazos (para um serviço que para de responder não prender a rotina):
-  PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600); passado o prazo, a fonte falha e vale o dado anterior
+  PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600; os repasses têm 1500, em PRAZO_PROPRIO); passado o prazo, a fonte falha e vale o dado anterior
   PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 1500); a segunda tentativa
                        só acontece se ainda houver tempo
 """
@@ -40,6 +40,9 @@ FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas", "munic
           "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
           # quem está no cargo de prefeito; o leitor de sites vem por último, porque começa por quem as outras não confirmaram
           "prefeitos_tse", "cadsuas", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras"]
+# Os repasses vão por último e com mais tempo: a CGU limita os pedidos, e a primeira leitura dos 48 meses leva uns 12 minutos.
+ORDEM = [f for f in FONTES if f != "transferencias"] + ["transferencias"]
+PRAZO_PROPRIO = {"transferencias": 1500}
 # Mudam uma vez por dia, por semana ou por mês: só a rotina completa consulta
 SO_NA_COMPLETA = ("tse", "discursos", "municipios", "transferencias", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
                  "prefeitos_tse", "cadsuas", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras")
@@ -210,10 +213,14 @@ def principal():
         t_ini = time.time()
         prazo_fonte = float(os.environ.get("PAINEL_PRAZO_FONTE", "600"))
         total = os.environ.get("PAINEL_PRAZO_TOTAL")
-        prazo = lambda: prazo_fonte if not total else min(prazo_fonte, float(total) - (time.time() - t_ini))
-        for f in [x for x in FONTES if x in a.fontes.split(",") and not (a.rapida and x in SO_NA_COMPLETA)]:
+
+        def prazo(f=None):
+            da_fonte = max(prazo_fonte, PRAZO_PROPRIO.get(f, 0))
+            return da_fonte if not total else min(da_fonte, float(total) - (time.time() - t_ini))
+
+        for f in [x for x in ORDEM if x in a.fontes.split(",") and not (a.rapida and x in SO_NA_COMPLETA)]:
             log(f"— {f}")
-            execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(), a.rapida)
+            execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(f), a.rapida)
         # Segunda tentativa, um minuto depois, para as fontes que falharam (os serviços às vezes cortam uma resposta)
         repetir = [f for f, r in execucao["fontes"].items() if not r["ok"] and f not in (os.environ.get("PAINEL_DERRUBAR") or "").split(",")]
         espera = int(os.environ.get("PAINEL_ESPERA_REPETICAO", "60"))
@@ -221,7 +228,7 @@ def principal():
             time.sleep(espera)
             for f in repetir:
                 log(f"— {f} (segunda tentativa)")
-                execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(), a.rapida)
+                execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(f), a.rapida)
         elif repetir:
             log(f"  sem tempo para a segunda tentativa ({', '.join(repetir)}); vale o dado anterior")
     try:

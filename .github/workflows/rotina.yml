@@ -59,7 +59,7 @@ env:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 80
     steps:
       - name: Segredo da Vercel
         env:
@@ -101,7 +101,7 @@ jobs:
           if [ "$MODO" = "rapida" ]; then
             PAINEL_PRAZO_TOTAL=1800 python pipeline.py --rapida
           else
-            PAINEL_PRAZO_TOTAL=2400 python pipeline.py
+            PAINEL_PRAZO_TOTAL=2700 python pipeline.py
           fi
       - name: Guarda o dado validado
         uses: actions/cache/save@v4
@@ -111,6 +111,13 @@ jobs:
             dados/recortes
             dados/historico.json
           key: painel-dados-${{ github.run_id }}
+      - name: Guarda os repasses para os testes dos pedidos de revisão
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            dados/base/transferencias
+            dados/base/_parcial_transferencias
+          key: repasses-${{ github.run_id }}
       - name: Monta e publica na Vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

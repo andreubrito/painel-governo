@@ -21,8 +21,10 @@ def quando_mudou(last_modified):
     return email.utils.parsedate_to_datetime(last_modified).astimezone(BRASILIA).isoformat(timespec="seconds") if last_modified else None
 
 
-def cabecalho(url, tentativas=4, tempo=60):
-    """(data de modificação em Brasília, bytes) do arquivo no servidor, sem baixar. (None, None) se ele não existe (403 e 404)."""
+def cabecalho(url, tentativas=4, tempo=60, desiste=()):
+    """(data de modificação em Brasília, bytes) do arquivo no servidor, sem baixar. (None, None) se ele não existe (403 e 404).
+
+    `desiste`: códigos HTTP em que não se insiste; o erro sai como urllib.error.HTTPError."""
     ultimo = None
     for n in range(tentativas):
         try:
@@ -33,6 +35,8 @@ def cabecalho(url, tentativas=4, tempo=60):
         except urllib.error.HTTPError as e:
             if e.code in (403, 404):
                 return None, None
+            if e.code in desiste:
+                raise
             ultimo = f"HTTP {e.code}"
         except Exception as e:
             ultimo = f"{type(e).__name__}: {e}"

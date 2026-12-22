@@ -26,6 +26,7 @@
 const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
+const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const SELO_RESUMO = /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;   // "texto oficial" ou qual texto foi lido e a data dele
 const ROTAS_PADRAO = [
@@ -50,6 +51,15 @@ const ROTAS_PADRAO = [
   const falhaEsperada = iFal >= 0 ? new RegExp(args[iFal + 1]) : null;
   const extra = process.env.PAINEL_BYPASS ? { 'x-vercel-protection-bypass': process.env.PAINEL_BYPASS } : {};
   const nav = await chromium.launch();
+  // A foto da ficha vem do site de cada Casa. Quando ele não responde (o do Senado, para as máquinas do GitHub, várias vezes
+  // em 22/12/2026), a página abre sem a foto, mas o navegador segue esperando e a rota seria reprovada por um serviço de
+  // fora. Aqui a foto é uma imagem local; se o endereço de cada foto responde, quem confere é a rotina (recortes/fotos.py).
+  const abrirContexto = nav.newContext.bind(nav);
+  nav.newContext = async opcoes => {
+    const ctx = await abrirContexto(opcoes);
+    await ctx.route(FOTO_OFICIAL, r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="114" height="152"/>' }));
+    return ctx;
+  };
   let problemas = 0;
   for (const w of larguras) {
     const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1, extraHTTPHeaders: extra });
