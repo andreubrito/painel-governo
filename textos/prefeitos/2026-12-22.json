@@ -2044,6 +2044,16 @@
    "fonte_data": "2025-04-08"
   },
   {
+   "ibge": "2607505",
+   "municipio": "Itaíba",
+   "uf": "PE",
+   "nome": "PEDRO TEOTÔNIO DA SILVA NETO",
+   "partido": "PSD",
+   "fonte": "Jamildo",
+   "url": "https://jamildo.com/politica/novo-prefeito-adere-ao-psd-e-legenda-de-raquel-deve-chegar-em-68-lideres-com-entrada-de-pinheiro.html",
+   "fonte_data": "2025-06-26"
+  },
+  {
    "ibge": "2607604",
    "municipio": "Ilha de Itamaracá",
    "uf": "PE",
@@ -2252,6 +2262,16 @@
    "fonte": "PSD",
    "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
    "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2616183",
+   "municipio": "Vertente do Lério",
+   "uf": "PE",
+   "nome": "HISTÊNIO JÚNIOR DA SILVA SALES",
+   "partido": "PSD",
+   "fonte": "LeiaJá",
+   "url": "https://www.leiaja.com/politica/2025/03/26/prefeito-e-vice-de-vertente-do-lerio-deixam-mbd-e-uniao-brasil-e-se-filiam-ao-psd-de-raquel-lyra/",
+   "fonte_data": "2025-03-26"
   },
   {
    "ibge": "2616209",
@@ -2690,6 +2710,16 @@
    "fonte_data": "2025-09-05"
   },
   {
+   "ibge": "5100102",
+   "municipio": "Acorizal",
+   "uf": "MT",
+   "nome": "DIEGO EWERTON FIGUEIREDO TAQUES",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
+  },
+  {
    "ibge": "5100359",
    "municipio": "Alto Boa Vista",
    "uf": "MT",
@@ -2708,6 +2738,16 @@
    "fonte": "O Documento",
    "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
    "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5101001",
+   "municipio": "Araguaiana",
+   "uf": "MT",
+   "nome": "JOSE MARRA NERY",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
   },
   {
    "ibge": "5101852",
@@ -2748,6 +2788,16 @@
    "fonte": "O Documento",
    "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
    "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5103353",
+   "municipio": "Confresa",
+   "uf": "MT",
+   "nome": "RICARDO ALOISIO BABINSKI",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
   },
   {
    "ibge": "5103601",
@@ -2800,6 +2850,26 @@
    "fonte_data": "2026-09-25"
   },
   {
+   "ibge": "5105200",
+   "municipio": "Juscimeira",
+   "uf": "MT",
+   "nome": "ALEXANDRE RUSSI",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
+  },
+  {
+   "ibge": "5105309",
+   "municipio": "Luciara",
+   "uf": "MT",
+   "nome": "PARASSU DE SOUZA FREITAS",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
+  },
+  {
    "ibge": "5106281",
    "municipio": "Novo São Joaquim",
    "uf": "MT",
@@ -2808,6 +2878,16 @@
    "fonte": "O Documento",
    "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
    "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5106307",
+   "municipio": "Paranatinga",
+   "uf": "MT",
+   "nome": "ANTONIO MARCOS THOMAZINI",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
   },
   {
    "ibge": "5106315",
@@ -2840,6 +2920,16 @@
    "fonte_data": "2026-09-25"
   },
   {
+   "ibge": "5107198",
+   "municipio": "Ribeirãozinho",
+   "uf": "MT",
+   "nome": "DANILO COELHO DOMINGOS",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
+  },
+  {
    "ibge": "5107297",
    "municipio": "São José do Povo",
    "uf": "MT",
@@ -2858,6 +2948,26 @@
    "fonte": "O Documento",
    "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
    "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5107354",
+   "municipio": "São José do Xingu",
+   "uf": "MT",
+   "nome": "SANDRO JOSE LUZ COSTA",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
+  },
+  {
+   "ibge": "5107404",
+   "municipio": "São Pedro da Cipa",
+   "uf": "MT",
+   "nome": "EDUARDO JOSE DA SILVA ABREU",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
   },
   {
    "ibge": "5107701",
@@ -2888,6 +2998,26 @@
    "fonte": "O Documento",
    "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
    "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5107800",
+   "municipio": "Santo Antônio de Leverger",
+   "uf": "MT",
+   "nome": "FRANCIELI MAGALHÃES DE ARRUDA VIEIRA PIRES",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
+  },
+  {
+   "ibge": "5108105",
+   "municipio": "Tesouro",
+   "uf": "MT",
+   "nome": "JOÃO ISAACK MOREIRA CASTELO BRANCO",
+   "partido": "PODE",
+   "fonte": "Baixada Cuiabana News",
+   "url": "https://www.baixadacuiabananews.com.br/Ler/11092/max-leva-29-prefeitos-e-14-vice-para-o-podemos-veja-lista",
+   "fonte_data": "2026-03-07"
   },
   {
    "ibge": "5108204",
