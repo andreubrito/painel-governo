@@ -36,6 +36,7 @@ LEITURAS = os.path.join(RAIZ, "textos", "prefeitos")
 VALE = {"leitura": 60, "diario": 60, "cadsuas": 45, "saude": 150, "site": 75}     # o relatório da saúde sai a cada quatro meses
 DIAS_ALERTA = 45
 DIAS_SUBSTITUICAO = {"vice": 21, "outro": 7}      # substituto assinando há mais que isso, sem o titular, é quem está no cargo
+DIAS_POSSE = 35             # entre a eleição suplementar e a posse passam de três a cinco semanas
 MANDATO_CURTO = 100         # mandato de semanas no CadSUAS é férias ou licença do titular
 RENUNCIA_2026 = "2026-04-04"   # seis meses antes do primeiro turno de 04/10/2026
 
@@ -441,6 +442,12 @@ class Prefeitos:
                 if L and L["situacao"] == "a_confirmar":
                     L = None
 
+        # o interino que venceu a eleição suplementar segue interino até a posse
+        if sit == "suplementar" and papel == "eleito" and not L and self._dias(eleito["data"]) <= DIAS_POSSE:
+            antes = next((p["desde"] for p in a_favor if p["fonte"] == "cadsuas" and "2025-01-01" < (p["desde"] or "") < eleito["data"]), None)
+            if antes:
+                sit, desde, nota = "interino", antes, f"Venceu a eleição suplementar de {_br(eleito['data'])}; falta confirmar a posse."
+
         # 4. notícia de troca mais nova que a última prova datada
         prova_datada = max([p["data"] for p in a_favor if p["fonte"] == "diario"] + [desde_leitura] + ([RENUNCIA_2026] if renunciou else []), default="")
         recentes = sorted(self.alertas[ibge], key=lambda a: a["data"], reverse=True)
@@ -514,6 +521,7 @@ class Prefeitos:
         n = list(self.no_cargo.values())
         conf = [x for x in n if x["situacao"] != "a_confirmar"]
         aud = [a for a in self.auditoria if a.get("resultado") in ("certo", "errado")]
+        ultima = [a for a in aud if a["lido_em"] == max(x["lido_em"] for x in aud)]
         partido = lambda x: "nenhum" if not x["partido"] else "eleicao" if x["partido_fonte"].startswith("partido na eleição") else "tse" if x["partido_url"] is None else "lido"
         return {"municipios": len(n), "confirmados": len(conf), "a_confirmar": len(n) - len(conf),
                 "graus": {g: sum(x["grau"] == g for x in conf) for g in "ABC"}, "partidos_por": dict(collections.Counter(map(partido, conf))),
@@ -523,7 +531,8 @@ class Prefeitos:
                 "partido_atual": sum(bool(x["partido"]) and not x["partido_fonte"].startswith("partido na eleição") for x in conf),
                 "partido_mudou": sum(1 for k, x in self.no_cargo.items() if x["papel"] in ("eleito", "vice") and x["partido"] and self.municipios[k][x["papel"]]
                                      and simples(x["partido"]) != simples(self.municipios[k][x["papel"]]["partido"])),
-                "auditados": len(aud), "auditados_certos": sum(a["resultado"] == "certo" for a in aud), "auditado_em": max((a["lido_em"] for a in aud), default=None)}
+                "auditados": len(aud), "auditados_certos": sum(a["resultado"] == "certo" for a in aud), "auditado_em": max((a["lido_em"] for a in aud), default=None),
+                "auditoria_ultima": [sum(a["resultado"] == "certo" for a in ultima), len(ultima)]}
 
 
 def conferir_com_diarios(p):

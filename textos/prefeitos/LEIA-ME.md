@@ -1,6 +1,6 @@
 # Prefeitos em exercício: casos lidos
 
-Não existe no Brasil um cadastro público que diga quem é o prefeito hoje. O painel cruza cinco fontes por programa
+Não existe no Brasil um cadastro público que diga quem é o prefeito hoje. O painel cruza as fontes por programa
 (`tratamento/prefeitos.py`), e o que elas não resolvem é lido caso a caso, uma vez por mês. O resultado da leitura
 fica aqui, um arquivo por rodada (`AAAA-MM-DD.json`, a data em que os casos foram lidos).
 
@@ -18,6 +18,7 @@ cadastro atualizado, eleição suplementar) passa por cima dela.
 - `partido`: só quando a fonte traz o partido atual. Vazio, vale o do TSE.
 - `fonte`, `url`, `fonte_data`: quem publicou, o endereço da própria matéria ou do ato (nunca de agregador) e a data dela.
 - `obs`: uma frase que aparece no site. Em `a_confirmar`, é o motivo da dúvida e é obrigatória.
+- `corrige`: `true` quando o painel mostrava outro nome como confirmado e estava errado. O registro de trocas passa a dizer "correção do nome".
 - `eleito_saiu`: `true` quando o eleito morreu ou foi afastado e ainda não se sabe quem assumiu. O painel deixa de mostrar o nome.
 
 ## Campos de `partidos`
@@ -32,7 +33,7 @@ por isso pode ser antiga. Vale enquanto a pessoa no cargo for a mesma. Um regist
 ## Campos de `auditoria`
 
 Amostra sorteada a cada mês entre os municípios confirmados, para medir o erro do painel. Quem lê procura o nome sem ver
-a resposta do painel e só depois compara: `ibge`, `municipio`, `uf`, `nome_lido`, `resultado` (`certo`, `errado` ou
+a resposta do painel e só depois compara: `ibge`, `municipio`, `uf`, `grau` (o da fila), `nome_lido`, `resultado` (`certo`, `errado` ou
 `sem_fonte`), `fonte`, `url` e `fonte_data`. A conta aparece na página Saúde dos dados.
 
 As leituras são feitas fora do site, por inteligência artificial, com a fonte à vista em cada caso, pelo método de

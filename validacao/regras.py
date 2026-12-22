@@ -408,5 +408,6 @@ def validar_municipios(saida, ok, erro, aviso):
         sem_grau = sum(1 for x in ls if (x[col["cargo_grau"]] in ("A", "B", "C")) != (x[col["cargo_sit"]] not in (None, "a_confirmar")))
         (ok if sem_grau == 0 else erro)(f"prefeitos confirmados sem grau de prova, ou dúvida com grau: {sem_grau}")
         comuns = [(certos, total) for certos, total in c["diarios_graus"].values() if total >= 50]
-        (ok if all(certos >= 0.98 * total for certos, total in comuns) else erro)("nome igual ao de quem assinou no diário oficial: " + (", ".join(f"{a} de {b}" for a, b in comuns) or "ainda sem atos bastantes"))
+        pior = min((certos / total for certos, total in comuns), default=1)      # abaixo de 98% a edição do mês não sai (ferramentas/prefeitos/edicao.py)
+        (ok if pior >= 0.98 else aviso if pior >= 0.95 else erro)("nome igual ao de quem assinou no diário oficial: " + (", ".join(f"{a} de {b}" for a, b in comuns) or "ainda sem atos bastantes"))
         (ok if c["fora_do_eleito"] <= 600 else erro)(f"municípios em que o prefeito no cargo não é o eleito: {c['fora_do_eleito']}")

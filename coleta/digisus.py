@@ -24,9 +24,9 @@ import duckdb
 from .http import FalhaDeColeta, baixar, em_paralelo, gravar_json
 
 LISTA = "https://digisusgmp.saude.gov.br/v1.5/transparencia/downloads/list"
-SEGUNDOS = int(os.environ.get("PAINEL_DIGISUS_SEGUNDOS", "480"))
+SEGUNDOS = int(os.environ.get("PAINEL_DIGISUS_SEGUNDOS", "300"))
 TRABALHADORES = 4
-DIAS_CICLO = 7
+DIAS_CICLO = 14      # o relatório muda a cada quatro meses: basta ver cada município de novo em duas semanas
 FASES = {2026: 9}            # ano em que a gestão da saúde começa -> código da gestão no serviço
 _pdfium = threading.Lock()   # a biblioteca de PDF não aceita duas leituras ao mesmo tempo
 

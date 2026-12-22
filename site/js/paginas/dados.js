@@ -50,7 +50,7 @@
     P.tabela('#tProva', {
       linhas: ['A', 'B', 'C'].map(g => ({ id: g, grau: g, prova: PROVA[g], n: c.graus[g], diario: c.diarios_graus[g] ? parte(c.diarios_graus[g]) : '', mao: parte(c.auditoria_graus[g]) })), nomeCsv: 'prefeitos_grau_de_prova', semOrdem: true,
       colunas: [{ id: 'grau', rot: 'Grau', cls: 'nw' }, { id: 'prova', rot: 'O que prova' }, { id: 'n', rot: 'Municípios', cls: 'n', html: x => `<a href="/municipios?prova=${x.grau}">${num(x.n)}</a>` },
-        { id: 'diario', rot: 'Acerto contra o diário', cls: 'n', html: x => x.diario || (x.grau === 'A' ? 'é o próprio diário' : '—') }, { id: 'mao', rot: 'Acerto na amostra lida à mão', cls: 'n', html: x => x.mao || '—' }],
+        { id: 'diario', rot: 'Acerto contra o diário', cls: 'n', html: x => x.diario || (x.grau === 'A' ? 'é a própria prova' : '—') }, { id: 'mao', rot: 'Acerto na amostra lida à mão', cls: 'n', html: x => x.mao || '—' }],
     });
     if (mud.linhas.length) P.tabela('#tTrocas', {
       linhas: mud.linhas.map(l => Object.fromEntries(['em', 'ibge', 'municipio', 'uf', 'tipo', 'antes', 'depois', 'desde', 'grau', 'fonte', 'url'].map((k, i) => [k, l[i]]))), nomeCsv: 'prefeitos_trocas', limite: 15, ordenar: 'em', dir: 'desc',

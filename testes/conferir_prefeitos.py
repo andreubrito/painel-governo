@@ -120,6 +120,9 @@ CASOS = [
     ("Relatório da saúde ainda com o prefeito do mandato passado", cad(E) | sau(O), "eleito", E),
     ("Relatório da saúde traz o vice", cad(E) | sau(V), "a_confirmar", E),
     ("Cadastro e relatório da saúde trocam", cad(V, "2026-10-01") | sau(V), "vice", V),
+    ("Interino venceu a suplementar e ainda não tomou posse", cad(E, "2026-07-21") | {"supl": dia(16)}, "interino", E),
+    ("Venceu a suplementar e tomou posse", cad(E, dia(5)) | {"supl": dia(30)}, "suplementar", E),
+    ("Suplementar antiga com o mandato de antes no cadastro", cad(E, "2026-07-21") | {"supl": dia(60)}, "suplementar", E),
     ("Relatório da saúde vencido", cad(E) | sau(V, dia(200)), "eleito", E),
 ]
 GRAUS = {"Confirmado pelo cadastro": "C", "Cadastro e relatório da saúde repetem o eleito": "C", "Cadastro e relatório da saúde trocam": "B", "Cadastro e site trocam": "B",
@@ -133,6 +136,8 @@ def montar_base(pasta):
         ibge, cod, nome = f"99{i:05d}", f"{i:05d}", f"Serra {chr(65 + i)}lta"
         linhas.append((ibge, cod, nome, "SC", 1000 + i))
         eleito = {"nome": E, "urna": "ZENAIDE COUTINHO", "partido": "MDB", "suplementar": False, "data": "2024-10-06", "direcao": []}
+        if f.get("supl"):
+            eleito |= {"suplementar": True, "data": f["supl"]}
         if f.get("cand"):
             eleito["cand_2026"] = f["cand"]
         tse[cod] = {"prefeito": eleito, "vice": {"nome": V, "urna": "OTACILIO DA FARMACIA", "partido": "PP", "suplementar": False, "data": "2024-10-06", "direcao": []}}

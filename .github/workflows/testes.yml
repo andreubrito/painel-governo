@@ -53,6 +53,7 @@ jobs:
           # cada pedido de revisão parte do zero: aqui os coletores de prefeitos leem só um pedaço do país
           PAINEL_CADSUAS_SEGUNDOS: "90"
           PAINEL_SITES_SEGUNDOS: "40"
+          PAINEL_DIGISUS_SEGUNDOS: "60"
           PAINEL_NOTICIAS_DIAS: "5"
           PAINEL_DIARIO_SC_DIAS: "3"
         run: python pipeline.py

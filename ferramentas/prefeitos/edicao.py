@@ -32,6 +32,7 @@ SITE = "https://painel-governo.vercel.app/recortes"
 AVISO = "Edição de teste, para conferência. Ainda não foi aberta ao público."
 MUNICIPIOS = 5569            # todos menos Brasília e Fernando de Noronha, que não elegem prefeito
 ACERTO_MINIMO = 0.98         # contra quem assinou no diário oficial, por grau de prova
+ERROS_NA_AMOSTRA = 1         # erros aceitos nos 40 da amostra do mês; com dois ou mais, a edição espera a causa ser corrigida
 COMPARACOES_MINIMAS = 50     # com menos que isso, a porcentagem não diz nada
 MUDANCAS_MAXIMAS = 0.03      # troca de prefeito em mais de 3% das cidades num mês é fonte com defeito, e não notícia
 PESSOAL = re.compile(r"\d{3}\.\d{3}\.\d{3}-\d{2}|[\w.+-]+@[\w-]+\.[\w.]+|\(\d{2}\)\s?9?\d{4}-?\d{4}")
@@ -109,6 +110,8 @@ def conferir(linhas, cobertura, mudancas, tem_anterior):
     for g, (iguais, total) in cobertura["diarios_graus"].items():
         if total >= COMPARACOES_MINIMAS:
             r.append((iguais >= ACERTO_MINIMO * total, f"grau {g}: {iguais} de {total} nomes iguais aos de quem assinou no diário oficial (mínimo: {ACERTO_MINIMO:.0%})"))
+    certas, lidas = cobertura["auditoria_ultima"]
+    r.append((lidas - certas <= ERROS_NA_AMOSTRA, f"amostra lida à mão: {certas} de {lidas} nomes certos (até {ERROS_NA_AMOSTRA} erro)" if lidas else "amostra lida à mão: ainda não houve (começa na primeira rodada mensal)"))
     if tem_anterior:
         trocas = sum(m["o_que_mudou"] == "prefeito" for m in mudancas)
         r.append((trocas <= MUDANCAS_MAXIMAS * MUNICIPIOS, f"{trocas} trocas de prefeito desde a edição anterior (acima de {MUDANCAS_MAXIMAS:.0%} das cidades, a edição para e o caso é visto à mão)"))
@@ -159,7 +162,7 @@ def leia_me(nome, data, c, conferencias, mudancas, anterior):
          f"São {mil(c['confirmados'])} confirmados e {mil(c['a_confirmar'])} a confirmar. O método está em `docs/12_PROTOCOLO_PREFEITOS.md`, no repositório do Painel de Governo.", "",
          "## Quanto dá para confiar", "", "| Grau | Prova | Municípios | Acerto contra o diário oficial | Acerto na amostra lida à mão |", "|---|---|---|---|---|"]
     for g in "ABC":
-        t.append(f"| {g} | {prova[g]} | {mil(c['graus'][g])} | {parte(c['diarios_graus'].get(g)) if g != 'A' else 'é o próprio diário ou a matéria'} | {parte(c['auditoria_graus'].get(g))} |")
+        t.append(f"| {g} | {prova[g]} | {mil(c['graus'][g])} | {parte(c['diarios_graus'].get(g)) if g != 'A' else 'é a própria prova'} | {parte(c['auditoria_graus'].get(g))} |")
     p = c["partidos_por"]
     t += ["", f"Partido: {mil(p.get('lido', 0))} por notícia ou ato, {mil(p.get('tse', 0))} por registro do TSE, {mil(p.get('eleicao', 0))} só com a sigla da eleição e {mil(p.get('nenhum', 0))} sem sigla encontrada. "
           "Nenhum órgão publica a filiação atual dos prefeitos. A sigla da eleição pode ter mudado.", "",

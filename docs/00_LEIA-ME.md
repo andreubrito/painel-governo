@@ -39,6 +39,7 @@ Este pacote reúne o quadro completo do que existe na pasta e nos projetos ligad
 | `08_INSTRUCOES_DO_PROJETO.md` | Texto pronto para colar nas instruções do projeto, configurações e primeira mensagem |
 | `09_LOG_DA_SESSAO.md` | Registro da sessão de 24 e 25/11: pedidos, respostas, verificações e decisões |
 | `10_REGRAS_E_ARMADILHAS.md` | Regras herdadas e armadilhas conhecidas, por assunto |
+| `12_PROTOCOLO_PREFEITOS.md` | Protocolo da base de prefeitos em exercício: regras, grau de prova, medida do erro e o que falta para abrir (22/12/2026) |
 | `raiz_do_repo/` | Os quatro arquivos que foram para a raiz do repositório novo (`CLAUDE.md`, `README.md`, `CONTEXTO.md` e `.gitignore`) |
 | `anexos/ferramentas_de_governo/` | Nove notas sobre os simuladores, a identidade visual e a avaliação da SRI |
 | `anexos/projeto_antigo/` | `CONTEXTO.md` e `CLAUDE.md` da pasta, notas de `documentos/`, LEIA-ME dos estudos e 18 documentos do projeto antigo do Claude |
