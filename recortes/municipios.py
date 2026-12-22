@@ -409,7 +409,7 @@ class _Gerador:
             "mcmv": self.tem["mcmv"] and {"ogu": self.resumo["mcmv"].get("referencia_ogu"), "fgts": self.resumo["mcmv"].get("referencia_fgts")},
             "mm": self.tem["mais_medicos"] and {"em": self.resumo["mais_medicos"].get("referencia")},
             "pac": self.pac_ok and {"em": self.resumo["novo_pac"].get("lista_de")},
-            "fontes": fontes, "ano": self.ano}
+            "fontes": fontes, "ano": self.ano, "fonte_bancada": self.fonte("camara", "senado")}
         self.gravar(self.saida, "municipios_ref.json", ref)
         bancada = defaultdict(list)
         for pid, p in m.parl.items():
@@ -438,7 +438,7 @@ class _Gerador:
             "campos": campos, "linhas": linhas, "estados": est,
             "campos_estados": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "emp_ano", "emp_ano_sem", "bf"],
             "sem_municipio": getattr(self, "sem_mun", []), "nacional": self.nac})
-        self.gravar(self.saida, "busca_municipios.json", {"itens": [[i, x["nome"], x["uf"]] for i, x in self.T.lista.items()],
+        self.gravar(self.saida, "busca_municipios.json", {"itens": [[i, x["nome"], x["uf"]] for i, x in sorted(self.T.lista.items(), key=lambda z: -(z[1]["pop"] or 0))],
                                                           "estados": [[uf, x["nome"]] for uf, x in self.T.ufs.items()]})
         # prefeitos eleitos por partido e estado, para a ficha do partido
         pref = defaultdict(lambda: defaultdict(lambda: [0, 0]))

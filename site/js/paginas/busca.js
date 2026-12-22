@@ -1,11 +1,11 @@
-/* Busca: parlamentares, partidos, comissões e proposições.
+/* Busca: parlamentares, municípios, estados, partidos, comissões e proposições.
    Nomes, siglas e apelidos de medida provisória vêm do índice leve (busca.json), o mesmo das sugestões do cabeçalho.
    O número de uma proposição lê só a fatia dela. O índice das ementas (busca_proposicoes.json, o arquivo pesado) só é
    baixado quando a busca precisa dele: tipo Proposições, "só do Executivo", nenhum nome encontrado ou a pedido. */
 (function () {
   'use strict';
   const { esc, json, num, semAcento, chaveDeTexto, rotProp, lProp } = P;
-  const GRUPOS = { p: 'Parlamentares', g: 'Partidos', c: 'Comissões', r: 'Proposições' };
+  const GRUPOS = { p: 'Parlamentares', g: 'Partidos', e: 'Estados', u: 'Municípios', c: 'Comissões', r: 'Proposições' };
   let leve = null, pesado = null, meta = null, vez = 0;
   const el = id => document.getElementById(id);
 
@@ -39,7 +39,7 @@
     const q = P.param('q', '').trim(), tipo = P.param('tipo', ''), soExec = P.param('exec') === '1', pediuEmentas = P.param('ementas') === '1';
     const minha = ++vez, alvo = el('buscaRes');
     el('buscaTit').textContent = q ? `Resultados para “${q}”` : 'Buscar';
-    if (!q) { alvo.innerHTML = '<p class="vazio">Digite um nome, uma sigla, o apelido de uma medida provisória ou o número de uma proposição.</p>'; fonte(); return; }
+    if (!q) { alvo.innerHTML = '<p class="vazio">Digite um nome, um município, uma sigla, o apelido de uma medida provisória ou o número de uma proposição.</p>'; fonte(); return; }
 
     // 1. número de proposição: lê só a fatia dela
     const chave = chaveDeTexto(q);
@@ -55,7 +55,7 @@
     // 2. nomes, siglas e apelidos de MP, no índice leve
     const soProp = tipo === 'r' || soExec;   // medida provisória é sempre do Executivo
     const r = P.procurar(leve, q, soProp ? 'm' : tipo);
-    const nomes = { p: [], g: [], c: [], m: [] };
+    const nomes = { p: [], g: [], e: [], u: [], c: [], m: [] };
     r.itens.forEach(it => nomes[it.t].push(it));
 
     // 3. ementas das proposições: o índice pesado, só quando preciso
@@ -72,11 +72,11 @@
     const aprox = r.aprox && !(props && props.length);
     if (r.aprox && !aprox) Object.keys(nomes).forEach(t => { nomes[t] = []; });   // achou ao pé da letra nas ementas: o parecido sai
     if (aprox) html += `<p class="vazio">Nada com a grafia “${esc(q)}”. Resultados parecidos:</p>`;
-    for (const t of ['p', 'g', 'c']) if (nomes[t].length) html += grupo(t, nomes[t], deNome);
+    for (const t of ['p', 'g', 'e', 'u', 'c']) if (nomes[t].length) html += grupo(t, nomes[t], deNome);
     const mps = new Set(nomes.m.map(x => x.id));
     const lista = [...nomes.m.map(x => ({ id: x.id, rot: x.rot, desc: x.desc, exec: 1 })), ...(props || []).filter(x => !mps.has(x.id))];
     if (lista.length) html += grupo('r', lista, x => linha(lProp(x.id, x.rot), x.desc, x.exec));
-    const total = nomes.p.length + nomes.g.length + nomes.c.length + lista.length;
+    const total = ['p', 'g', 'e', 'u', 'c'].reduce((n, t) => n + nomes[t].length, 0) + lista.length;
     if (!total) {
       html += precisa && !props ? `<p class="vazio">Nenhum nome ou sigla com “${esc(q)}”. Tecle Enter para procurar também nas ementas das proposições.</p>`
         : `<p class="vazio">Nada encontrado para “${esc(q)}”. Confira a grafia ou procure por uma palavra só.</p>`;
@@ -92,7 +92,7 @@
   function fonte() {
     if (!meta || !leve) return;
     Promise.resolve(pesado).then(p => {
-      el('buscaFonte').innerHTML = P.fonteDe(['camara', 'senado', 'congresso'], meta,
+      el('buscaFonte').innerHTML = P.fonteDe(['camara', 'senado', 'congresso'].concat(leve.some(x => x.t === 'u') ? ['municipios'] : []), meta,
         `${num(leve.length)} nomes, siglas e apelidos no índice` + (p ? ` e ${num(p.length)} proposições` : ''));
     }).catch(() => {});
   }

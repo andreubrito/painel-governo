@@ -2,9 +2,8 @@
    Fonte: arquivo diário do Portal da Transparência (CGU). Nada aqui cruza emenda com voto. */
 (function () {
   'use strict';
-  const { esc, json, num, reais, reaisCsv, lParl, lPart, fonte, dataHora, data } = P;
+  const { esc, json, num, reais, reaisCsv, lParl, lPart, lMun, fonte, dataHora, data, UFS } = P;
   const PADRAO = { ano: '', tipo: '', casa: '', partido: '', uf: '', area: '', q: '', autor: '', aba: '' };
-  const UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
   const TIPO_PORTAL = { especial: 1, individual: 2 };   // codigoTipoEmenda da página da emenda no Portal (conferido em 15/12/2026)
   const portal = (c, tid) => `https://portaldatransparencia.gov.br/emendas/detalhe?codigoEmenda=${c}${TIPO_PORTAL[tid] ? '&codigoTipoEmenda=' + TIPO_PORTAL[tid] : ''}`;
   const R = (v) => reais(v, true);

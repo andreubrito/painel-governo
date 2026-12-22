@@ -4,7 +4,10 @@
   const CFG = window.PAINEL || {};
   const cache = {};
   const CASAS = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' };
-  const FONTES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional', tse: 'TSE', discursos: 'Discursos', emendas: 'Portal da Transparência' };
+  const FONTES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional', tse: 'TSE', discursos: 'Discursos', emendas: 'Portal da Transparência',
+    municipios: 'IBGE', empenhos: 'Portal da Transparência (empenhos de emendas)', transferencias: 'Portal da Transparência (repasses)', eleicoes: 'TSE (eleitos e votos por município)',
+    bolsa_familia: 'Ministério do Desenvolvimento e Assistência Social', mcmv: 'Ministério das Cidades', mais_medicos: 'Ministério da Saúde', novo_pac: 'Transferegov.br (Novo PAC)' };
+  const UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
   const VOTOS = { S: 'Sim', N: 'Não', A: 'Abstenção', O: 'Obstrução', P: 'Presidente', X: 'Não votou', L: 'Liberado' };
   const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
@@ -104,6 +107,8 @@
   function lPart(s) { return s ? `<a href="/partido?sigla=${encodeURIComponent(s)}">${esc(s)}</a>` : ''; }
   function lProp(k, texto) { return k ? `<a href="/proposicao?id=${encodeURIComponent(k)}">${esc(texto || rotProp(k))}</a>` : esc(texto || ''); }
   function lVot(id, texto) { return `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}">${esc(texto)}</a>`; }
+  function lMun(ibge, nome) { return ibge ? `<a href="/municipio?id=${encodeURIComponent(ibge)}">${esc(nome || ibge)}</a>` : esc(nome || ''); }
+  function lEst(uf, nome) { return uf ? `<a href="/estado?uf=${encodeURIComponent(uf)}">${esc(nome || UFS[uf] || uf)}</a>` : esc(nome || ''); }
   function tagCasa(c) { return c ? `<span class="tag tag--${c}">${CASAS[c] || c}</span>` : ''; }
   function fatia(k) { const n = parseInt(String(k).split('-')[1], 10); return isNaN(n) ? 0 : n % (CFG.fatias || 512); }
 
@@ -404,12 +409,17 @@
 
   // ---------- busca: índice leve, sugestões e tolerância a erro de digitação ----------
   // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e medidas provisórias com apelido (m).
+  // busca_municipios.json acrescenta os municípios (u), do mais para o menos populoso, e os estados (e).
   // Cada item: [tipo, id, rótulo, descrição, chave de busca]. As ementas ficam em busca_proposicoes.json, que só a
   // página de resultados carrega, e só quando precisa.
   let indLeve = null;
   function indiceLeve() {
     if (!indLeve) {
-      indLeve = json('busca.json').then(d => d.itens.map(it => ({ t: it[0], id: it[1], rot: it[2], desc: it[3], k: it[4], pal: it[4].split(' ') })));
+      const chave = (...x) => { const k = semAcento(x.join(' ')).replace(/['’-]/g, ' '); return { k, pal: k.split(' ') }; };
+      indLeve = Promise.all([json('busca.json'), json('busca_municipios.json').catch(() => null)]).then(([d, f]) => d.itens
+        .map(it => ({ t: it[0], id: it[1], rot: it[2], desc: it[3], k: it[4], pal: it[4].split(' ') }))
+        .concat(f ? f.estados.map(([uf, nome]) => ({ t: 'e', id: uf, rot: nome, desc: `Estado · ${uf}`, ...chave(nome, uf) })) : [])
+        .concat(f ? f.itens.map(([id, nome, uf], i) => ({ t: 'u', id, rot: nome, desc: `Município · ${UFS[uf] || uf}`, ordem: 1 - i / f.itens.length, ...chave(nome, uf) })) : []));
       indLeve.catch(() => { indLeve = null; });
     }
     return indLeve;
@@ -417,6 +427,8 @@
   function destinoBusca(t, id) {
     if (t === 'p') return '/parlamentar?id=' + encodeURIComponent(id);
     if (t === 'g') return '/partido?sigla=' + encodeURIComponent(id);
+    if (t === 'u') return '/municipio?id=' + encodeURIComponent(id);
+    if (t === 'e') return '/estado?uf=' + encodeURIComponent(id);
     if (t === 'c') return `/congresso/bancadas?aba=comissoes&casa=${id.split('-')[0]}&comissao=${encodeURIComponent(id)}`;
     return '/proposicao?id=' + encodeURIComponent(id);
   }
@@ -448,15 +460,24 @@
     if (!termos.length) return { itens: [], aprox: false };
     for (const it of itens) {
       if (tipo && it.t !== tipo) continue;
-      const ativo = /fora de exerc/.test(it.desc) ? 0 : 5;
+      const lugar = it.t === 'u' || it.t === 'e';
+      const ativo = lugar || /fora de exerc/.test(it.desc) ? 0 : 5;
       let p = 0;
-      if (it.t !== 'p' && semAcento(it.rot) === nq) p = 1000;
+      if (lugar) {
+        // 5.571 nomes de município não podem empurrar para baixo quem o painel acompanha: o nome começado pelo termo vale
+        // menos que o do parlamentar, e entre municípios vem antes o mais populoso
+        const nome = semAcento(it.rot), igual = nome === nq || it.k === nq;
+        if (igual) p = it.t === 'e' ? 48 : 45;
+        else if (it.t === 'e' && it.id.toLowerCase() === nq) p = 60;
+        else if (termos.every(x => it.k.includes(x))) p = it.k.startsWith(nq) ? 18 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 8 : 0.5;
+        if (p) p += (it.ordem || 0) * 0.4;
+      } else if (it.t !== 'p' && semAcento(it.rot) === nq) p = 1000;
       else if (termos.every(x => it.k.includes(x))) p = it.k.startsWith(nq) ? 50 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 20 : 1;
       if (p) exatos.push([p + ativo, it]);
       else if (!exatos.length && termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([ativo, it]);
     }
     const lista = exatos.length ? exatos : perto;
-    const ORDEM = 'pgcm';
+    const ORDEM = 'pgcmeu';
     lista.sort((a, b) => b[0] - a[0] || ORDEM.indexOf(a[1].t) - ORDEM.indexOf(b[1].t) || a[1].rot.localeCompare(b[1].rot, 'pt-BR'));
     return { itens: lista.map(x => x[1]), aprox: !exatos.length && perto.length > 0 };
   }
@@ -486,7 +507,7 @@
     const todos = (i, q, txt) => `<a class="cs__op cs__op--todos" role="option" id="csOp${i}" aria-selected="false" href="/busca?q=${encodeURIComponent(q)}">${txt}</a>`;
     function deItem(it, i) {
       const casa = it.t === 'p' || it.t === 'c' ? it.id.split('-')[0] : it.t === 'm' ? 'congresso' : '';
-      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : it.t === 'g' ? 'Partido' : it.t === 'c' ? 'Comissão' : 'MP';
+      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : ({ g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || 'MP';
       return opcao(i, destinoBusca(it.t, it.id), it.rot, it.desc, tipo, casa);
     }
     async function montar(q) {
@@ -927,7 +948,7 @@
 
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
-    lParl, lPart, lProp, lVot, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
+    UFS, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml,
   };

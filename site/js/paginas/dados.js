@@ -16,6 +16,12 @@
     eventos: 'eventos da agenda', votacoes_recentes: 'votações recentes', tramitacoes_atualizadas: 'tramitações atualizadas', orientacoes: 'orientações de bancada',
     processos_ligados: 'proposições da Câmara achadas no Senado', mpv_tramitando: 'medidas provisórias em tramitação', prazos: 'prazos', vetos: 'vetos',
     processos_presidencia: 'matérias de autoria da Presidência', deputados_2027: 'deputados eleitos para 2027', senadores_2027: 'senadores na composição de 2027',
+    municipios: 'municípios', ufs: 'estados', ano_populacao: 'ano da população', ano_censo: 'ano do Censo', ano_pib: 'ano do PIB', populacao: 'habitantes', sem_pib: 'municípios sem PIB na fonte',
+    empenhos: 'notas de empenho', baixados: 'arquivos baixados agora', codigos: 'códigos de município', linhas: 'pagamentos lidos', municipios_com_prefeito_eleito: 'municípios com prefeito eleito',
+    vereadores_2024: 'vereadores eleitos em 2024', suplementares: 'eleições suplementares', linhas_votos: 'somas de voto por candidato e município', municipios_2026: 'municípios com votos de 2026', votos_presidente_1t: 'votos para presidente no 1º turno',
+    meses: 'meses', ultimo_mes: 'último mês (ano e mês)', familias: 'famílias no Bolsa Família', valor: 'valor (R$)', empreendimentos: 'empreendimentos', uh_ogu: 'moradias subsidiadas', uh_entregues: 'moradias entregues', linhas_fgts: 'linhas do FGTS', uh_fgts: 'moradias financiadas pelo FGTS',
+    vagas: 'vagas ativas', ocupadas: 'vagas ocupadas', propostas: 'propostas selecionadas lidas', propostas_na_fonte: 'propostas na fonte', de_prefeituras: 'propostas de prefeituras', programas: 'programas', proponentes_pendentes: 'cadastros sem resposta',
+    emendas: 'linhas de emenda', convenios: 'convênios', parcerias: 'parcerias', favorecidos: 'pagamentos por favorecido', movimentos: 'mudanças entre arquivos', arquivo_bytes: 'tamanho do arquivo (bytes)', bytes: 'tamanho do arquivo (bytes)',
   };
   function dur(s) { return s == null ? '—' : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`; }
   // atualização rápida dos horários do dia (agenda, pauta, votações recentes, tramitação), quando é mais nova que a completa
@@ -36,7 +42,7 @@
       ${fs.map(([id, f]) => `<section class="bloco"><div class="bloco__top"><h3>${esc(f.nome)}</h3><span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span></div>
         ${f.ok ? '' : `<p class="erro">${esc(f.mensagem || 'falha sem mensagem')}${f.ultimo_sucesso ? ` · vale o dado coletado em ${dataHora(f.ultimo_sucesso)}${rapida(f) ? `, com atualização rápida em ${dataHora(rapida(f))}` : ''}` : ' · sem dado anterior: os blocos desta fonte ficam vazios'}</p>`}
         <details><summary class="lnk">Regras de validação (${(f.regras || []).length})</summary>${regras(f.regras)}</details>
-        ${f.resumo ? `<p class="nota">${Object.entries(f.resumo).filter(([k, v]) => typeof v === 'number').map(([k, v]) => `${esc(CONTAGENS[k] || k.replace(/_/g, ' '))}: <b>${num(v)}</b>`).join(' · ')}</p>` : ''}
+        ${f.resumo ? `<p class="nota">${Object.entries(f.resumo).filter(([k, v]) => typeof v === 'number').map(([k, v]) => `${esc(CONTAGENS[k] || k.replace(/_/g, ' '))}: <b>${/^(ano_|ultimo_mes)/.test(k) ? v : num(Math.round(v))}</b>`).join(' · ')}</p>` : ''}
         ${(f.resumo && f.resumo.avisos || []).map(a => `<p class="nota atencao">${esc(a)}</p>`).join('')}</section>`).join('')}
       <section class="bloco"><div class="bloco__top"><h2>Conferência final dos dados do site</h2></div><p class="bloco__sub">Feita depois de juntar as fontes e antes de publicar. Se uma regra falha, o site fica com a versão anterior.</p>${regras(rec.regras)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Histórico de execuções</h2><span class="contagem">últimas ${num(s.historico.length)}</span></div><div id="tHist"></div></section>

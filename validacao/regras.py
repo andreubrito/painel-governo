@@ -336,7 +336,7 @@ def validar_municipios(saida, ok, erro, aviso):
     ref = _ler(saida, "municipios_ref.json")
     if ref.get("rep"):
         soma = sum(x[col["rep"]] or 0 for x in ls)
-        cheio = next((sum(v for a, d, v in lista["nacional"]["repasses"]["por_destino"] if a == ref["rep"]["ano_cheio"] and d == "M"), ), 0)
+        cheio = sum(v for a, d, v in lista["nacional"]["repasses"]["por_destino"] if a == ref["rep"]["ano_cheio"] and d == "M")
         dif = abs(soma - cheio) / (cheio or 1)
         (ok if dif < 0.001 else erro)(f"repasses de {ref['rep']['ano_cheio']}: a soma das fichas (R$ {soma / 1e9:.1f} bilhões) é igual à do arquivo (R$ {cheio / 1e9:.1f} bilhões)")
         sem = sum(1 for x in ls if not x[col["rep"]])

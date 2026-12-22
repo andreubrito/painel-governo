@@ -165,7 +165,9 @@ def gerar_recortes(dados, cfg, hoje, log):
     for f in FONTES:
         c = ler_json(os.path.join(base, f, "_coleta.json"))
         if c:
-            meta[f] = {"atualizado_em": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"), "resumo": c.get("resumo")}
+            # a lista de arquivos baixados só serve ao coletor; meta.json é lido por toda página e fica pequeno
+            meta[f] = {"atualizado_em": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"),
+                       "resumo": {k: v for k, v in (c.get("resumo") or {}).items() if k != "arquivos"}}
     saida_nova = os.path.join(dados, "recortes_novo")
     shutil.rmtree(saida_nova, ignore_errors=True)
     t0 = time.time()
@@ -247,7 +249,7 @@ def principal():
         c = ler_json(os.path.join(dados, "base", f, "_coleta.json"), {})
         ult = execucao["fontes"].get(f)
         saude["fontes"][f] = {"nome": fontes.FONTES[f]["nome"], "ultimo_sucesso": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"),
-                              "modo": (ult or c).get("modo"), "resumo": c.get("resumo"),
+                              "modo": (ult or c).get("modo"), "resumo": {k: v for k, v in (c.get("resumo") or {}).items() if k != "arquivos"},
                               "regras": (ult or c).get("regras"), "ultima_tentativa": (ult or c).get("fim"),
                               "ok": (ult["ok"] if ult else bool(c.get("ok"))), "mensagem": (ult or {}).get("mensagem"),
                               "vale_anterior": (ult or {}).get("vale_anterior"), "segundos": (ult or c).get("segundos")}
