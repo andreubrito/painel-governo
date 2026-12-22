@@ -16,6 +16,11 @@ from .http import AGENTE, FalhaDeColeta, _contexto, _restante, em_paralelo
 BRASILIA = dt.timezone(dt.timedelta(hours=-3))
 
 
+def quando_mudou(last_modified):
+    """A data do cabeçalho Last-Modified, em Brasília; None se o servidor não informa."""
+    return email.utils.parsedate_to_datetime(last_modified).astimezone(BRASILIA).isoformat(timespec="seconds") if last_modified else None
+
+
 def cabecalho(url, tentativas=4, tempo=60):
     """(data de modificação em Brasília, bytes) do arquivo no servidor, sem baixar. (None, None) se ele não existe (403 e 404)."""
     ultimo = None
@@ -24,8 +29,7 @@ def cabecalho(url, tentativas=4, tempo=60):
             req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": AGENTE})
             with urllib.request.urlopen(req, timeout=tempo, context=_contexto()) as r:
                 lm, tam = r.headers.get("Last-Modified"), r.headers.get("Content-Length")
-            quando = email.utils.parsedate_to_datetime(lm).astimezone(BRASILIA).isoformat(timespec="seconds") if lm else None
-            return quando, int(tam) if tam else None
+            return quando_mudou(lm), int(tam) if tam else None
         except urllib.error.HTTPError as e:
             if e.code in (403, 404):
                 return None, None
