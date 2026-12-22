@@ -6,7 +6,7 @@ window.F = (function () {
   const mesAno = m => `${MES[m % 100 - 1]} de ${Math.floor(m / 100)}`;
   const mesCurto = m => `${MES[m % 100 - 1].slice(0, 3)}/${String(Math.floor(m / 100)).slice(2)}`;
   const R = v => reais(v, true);
-  const inteiro = v => v == null ? '—' : 'R$ ' + num(Math.round(v));
+  const inteiro = v => v == null ? '—' : (Math.round(v) < 0 ? '-' : '') + 'R$ ' + num(Math.abs(Math.round(v)));
   const val = (rot, id, extra) => Object.assign({ id, rot, cls: 'n', ordem: 'desc', v: x => x[id], html: x => inteiro(x[id]), csv: x => reaisCsv(x[id]) }, extra || {});
   const qtd = (rot, id, extra) => Object.assign({ id, rot, cls: 'n', ordem: 'desc', v: x => x[id], html: x => num(x[id]) }, extra || {});
   const cifra = (n, rot) => `<div class="cifra"><span class="cifra__n">${n}</span><span class="cifra__r">${rot}</span></div>`;
@@ -60,7 +60,7 @@ window.F = (function () {
       tooltip: { trigger: 'axis', valueFormatter: R },
       xAxis: { type: 'category', data: ref.rep.meses.map(m => mesCurto(m) + (ref.rep.incompletos.includes(m) ? '*' : '')), axisTick: { show: false } },
       yAxis: { type: 'value', axisLabel: { formatter: x => R(x).replace('R$ ', ''), fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
-      series: [['Constitucionais e royalties', c1, 0], ['Legais, voluntárias e específicas', c3, 1]].map(([name, color, k]) => ({ name, type: 'bar', stack: 'r', barMaxWidth: 16, itemStyle: { color }, data: r.meses.map(x => x[k]) })),
+      series: [['Constitucionais e royalties', c1, 0], ['Demais repasses', c3, 1]].map(([name, color, k]) => ({ name, type: 'bar', stack: 'r', barMaxWidth: 16, itemStyle: { color }, data: r.meses.map(x => x[k]) })),
     });
   }
 

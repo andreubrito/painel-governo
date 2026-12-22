@@ -554,6 +554,7 @@ div.blk__tit{margin-top:2px}
   .item__tit a::after,.blk__tit a::after,.blk__l1 a::after,a.resumo__rot::after,.atalhos a::after{top:-15px;bottom:-15px}
 }
 @media (max-width:480px){
+  .cifras--ficha .cifra__n:not(.cifra__n--txt){font-size:min(26px,6.6vw);white-space:nowrap}   /* "R$ 365,7 bi" em meia tela, sem quebrar */
   .ficha-cab{grid-template-columns:minmax(0,1fr)}
   .foto{width:84px;height:108px}
   .linha-barra{grid-template-columns:122px minmax(0,1fr) 46px;gap:8px}   /* cabe o nome de partido mais longo (Solidariedade, Republicanos) */

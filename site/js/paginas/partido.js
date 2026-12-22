@@ -109,7 +109,7 @@
     const anos = [...new Set(['camara', 'senado'].flatMap(c => Object.keys(f.casas[c].governismo_ano || {})))].sort();
     if (!anos.length) { document.getElementById('gGov').outerHTML = '<p class="vazio">Sem votos nominais com orientação do Governo.</p>'; return; }
     P.grafico(document.getElementById('gGov'), {
-      grid: { left: 36, right: 12, top: 30, bottom: 24 },
+      grid: { left: 46, right: 12, top: 30, bottom: 24 },
       legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 12 } },
       tooltip: { trigger: 'axis', valueFormatter: v => v == null ? '—' : pct(v) },
       xAxis: { type: 'category', data: anos, axisTick: { show: false } },
