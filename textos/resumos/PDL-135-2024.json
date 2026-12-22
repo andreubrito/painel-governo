@@ -1,16 +1,18 @@
 {
  "chave": "PDL-135-2024",
  "rotulo": "PDL 135/2024",
- "dica": "Aprova a renovação, por dez anos e sem exclusividade, da autorização da Associação Cultural Comunitária Cerqueirense para rádio comunitária em Cerqueira Cesar (SP).",
- "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 1.850, de 9 de maio de 2016. A portaria renova, a partir de 14 de dezembro de 2010, a autorização da Associação Cultural Comunitária Cerqueirense para executar radiodifusão comunitária no Município de Cerqueira Cesar, São Paulo, por dez anos e sem direito de exclusividade.",
+ "dica": "Aprova o ato que renova, por 10 (dez) anos, a autorização da Associação Cultural Comunitária Cerqueirense para executar serviço de radiodifusão comunitária no Município de Cerqueira César, Estado de São Paulo.",
+ "ficha": "Aprova a Portaria nº 1.850, de 9 de maio de 2016, do Ministério das Comunicações. A renovação vale por 10 (dez) anos, a partir de 14 de dezembro de 2010, sem direito de exclusividade. O decreto legislativo entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2426557",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/164674",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406585"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f83d8a50-5c1d-4a6a-943d-387b08cfdd6d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406585",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f83d8a50-5c1d-4a6a-943d-387b08cfdd6d",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

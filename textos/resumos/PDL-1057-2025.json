@@ -1,16 +1,18 @@
 {
  "chave": "PDL-1057-2025",
  "rotulo": "PDL 1057/2025",
- "dica": "Aprova a renovação da permissão da Fundação Educacional Cultural João Calvino para rádio em frequência modulada com fins exclusivamente educativos em Resplendor (MG).",
- "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 14.482, de 11 de setembro de 2024. A portaria renova, a partir de 24 de agosto de 2019, a permissão da Fundação Educacional Cultural João Calvino para executar radiodifusão sonora em frequência modulada, com fins exclusivamente educativos, no Município de Resplendor, Minas Gerais, por dez anos e sem direito de exclusividade.",
+ "dica": "Aprova o ato que renova, por 10 (dez) anos, a permissão da Fundação Educacional Cultural João Calvino para explorar serviço de radiodifusão sonora em frequência modulada no Município de Resplendor, Estado de Minas Gerais.",
+ "ficha": "Aprova a Portaria nº 14.482, de 11 de setembro de 2024, do Ministério das Comunicações. A renovação vale por 10 (dez) anos, a partir de 24 de agosto de 2019, sem direito de exclusividade e com fins exclusivamente educativos. O decreto legislativo entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2589834",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174999",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055647"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/53cde925-6e9b-432a-af05-c749f90d34ef"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055647",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/53cde925-6e9b-432a-af05-c749f90d34ef",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

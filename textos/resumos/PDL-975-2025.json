@@ -1,16 +1,18 @@
 {
  "chave": "PDL-975-2025",
  "rotulo": "PDL 975/2025",
- "dica": "Aprova a renovação, por dez anos e sem exclusividade, da autorização da Associação dos Moradores do Centro de Borda da Mata para rádio comunitária em Borda da Mata (MG).",
- "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 14.448, de 9 de setembro de 2024. A portaria renova, a partir de 30 de junho de 2016, a autorização da Associação dos Moradores do Centro de Borda da Mata para executar radiodifusão comunitária no Município de Borda da Mata, Minas Gerais, por dez anos e sem direito de exclusividade.",
+ "dica": "Aprova o ato que renova, por 10 (dez) anos, a autorização da Associação dos Moradores do Centro de Borda da Mata para executar serviço de radiodifusão comunitária no Município de Borda da Mata, Estado de Minas Gerais.",
+ "ficha": "Aprova a Portaria nº 14.448, de 9 de setembro de 2024, do Ministério das Comunicações. A renovação vale por 10 (dez) anos, a partir de 30 de junho de 2016, sem direito de exclusividade. O decreto legislativo entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2583499",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174815",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043734"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/864e0e45-ca6a-4bc5-82f1-3fa4eddf8ca8"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043734",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/864e0e45-ca6a-4bc5-82f1-3fa4eddf8ca8",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

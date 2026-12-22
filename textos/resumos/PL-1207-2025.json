@@ -2,16 +2,16 @@
  "chave": "PL-1207-2025",
  "rotulo": "PL 1207/2025",
  "dica": "Declara a cantora Elis Regina Patrona dos Intérpretes da Música Brasileira.",
- "ficha": "Declara a cantora Elis Regina Patrona dos Intérpretes da Música Brasileira, título que passa a valer na data de publicação da lei.",
+ "ficha": "Declara a cantora Elis Regina Patrona dos Intérpretes da Música Brasileira. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2488957",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969970"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969970",
- "fonte_lida_em": "2026-12-11",
+ "fonte_lida_em": "2026-12-21",
  "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
  "texto_lido_data": "2025-08-27",
- "escrito_em": "2026-12-11",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

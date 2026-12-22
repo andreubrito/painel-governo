@@ -1,16 +1,18 @@
 {
  "chave": "PDL-504-2024",
  "rotulo": "PDL 504/2024",
- "dica": "Aprova a renovação da concessão da Rede Tocantins de Comunicação Ltda para rádio em Porto Nacional (TO), serviço que começou em onda média e foi adaptado para frequência modulada.",
- "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 9.741, de 13 de junho de 2023. A portaria renova, a partir de 15 de março de 2015, a concessão da Rede Tocantins de Comunicação Ltda, por dez anos e sem direito de exclusividade, para o serviço de radiodifusão sonora no Município de Porto Nacional, Tocantins.",
+ "dica": "Aprova o ato que renova, por 10 (dez) anos, a concessão da Rede Tocantins de Comunicação Ltda. para explorar radiodifusão sonora em onda média, depois adaptada para frequência modulada, no Município de Porto Nacional, Estado do Tocantins.",
+ "ficha": "Aprova a Portaria nº 9.741, de 13 de junho de 2023, do Ministério das Comunicações. A renovação vale por 10 (dez) anos, a partir de 15 de março de 2015, sem direito de exclusividade. O serviço era de radiodifusão sonora em onda média e foi posteriormente adaptado para frequência modulada. O decreto legislativo entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2476063",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169209",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2834055"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8fccbef2-a022-44c4-82f4-7e11f5565c88"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2834055",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8fccbef2-a022-44c4-82f4-7e11f5565c88",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

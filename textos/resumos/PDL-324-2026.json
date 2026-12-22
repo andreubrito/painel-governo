@@ -1,21 +1,22 @@
 {
  "chave": "PDL-324-2026",
  "rotulo": "PDL 324/2026",
- "dica": "Aprova a concessão de permissão à Fundação Glória para operar, por dez anos, uma rádio em frequência modulada com fins exclusivamente educativos em Santa Teresa, no Espírito Santo.",
- "ficha": "Aprova o ato do governo que dá à Fundação Glória a permissão para executar, por dez anos e sem direito de exclusividade, serviço de radiodifusão sonora em frequência modulada. A rádio deve ter fins exclusivamente educativos e funcionar no Município de Santa Teresa, no Espírito Santo.",
+ "dica": "Aprova o ato que outorga à Fundação Glória permissão, por 10 (dez) anos, para explorar serviço de radiodifusão sonora em frequência modulada, com fins exclusivamente educativos, no Município de Santa Teresa, Estado do Espírito Santo.",
+ "ficha": "Aprova a Portaria nº 11.771, de 4 de janeiro de 2024, do Ministério das Comunicações. A permissão é dada sem direito de exclusividade e por 10 (dez) anos. O decreto legislativo entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2621477",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123294"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177213",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209323"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123294",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209323",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-21",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

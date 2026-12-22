@@ -1,16 +1,18 @@
 {
  "chave": "PDL-619-2025",
  "rotulo": "PDL 619/2025",
- "dica": "Aprova a autorização para a Associação Comunitária Cultural e Educacional de Barra Bonita executar rádio comunitária em Barra Bonita (SP), por dez anos e sem exclusividade.",
- "ficha": "Aprova o ato da Portaria do Ministério das Comunicações nº 1.769, de 7 de janeiro de 2021, que autoriza a Associação Comunitária Cultural e Educacional de Barra Bonita a executar serviço de radiodifusão comunitária no Município de Barra Bonita, São Paulo, pelo prazo de dez anos e sem direito de exclusividade.",
+ "dica": "Aprova o ato que outorga à Associação Comunitária Cultural e Educacional de Barra Bonita autorização, por 10 (dez) anos, para executar serviço de radiodifusão comunitária no Município de Barra Bonita, Estado de São Paulo.",
+ "ficha": "Aprova a Portaria nº 1.769, de 7 de janeiro de 2021, do Ministério das Comunicações. A autorização é dada por 10 (dez) anos, sem direito de exclusividade. O decreto legislativo entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2550984",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174036",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2982168"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d327adc5-e2ff-418c-8a90-4c2d18afc282"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2982168",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d327adc5-e2ff-418c-8a90-4c2d18afc282",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

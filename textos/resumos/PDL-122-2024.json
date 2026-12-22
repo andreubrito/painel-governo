@@ -1,16 +1,18 @@
 {
  "chave": "PDL-122-2024",
  "rotulo": "PDL 122/2024",
- "dica": "Aprova a renovação, por dez anos e sem exclusividade, da autorização da Associação Comunitária Atividade de Juquiá para rádio comunitária em Juquiá (SP).",
- "ficha": "Aprova o ato da Portaria do Ministério da Ciência, Tecnologia, Inovações e Comunicações nº 2.624, de 7 de junho de 2017. A portaria renova, a partir de 16 de setembro de 2015, a autorização da Associação Comunitária Atividade de Juquiá para executar radiodifusão comunitária no Município de Juquiá, São Paulo, por dez anos e sem direito de exclusividade.",
+ "dica": "Aprova o ato que renova, por 10 (dez) anos, a autorização da Associação Rádio Comunitária Atividade de Juquiá para executar serviço de radiodifusão comunitária no Município de Juquiá, Estado de São Paulo.",
+ "ficha": "Aprova a Portaria nº 2.624, de 7 de junho de 2017, do Ministério da Ciência, Tecnologia, Inovações e Comunicações. A renovação vale por 10 (dez) anos, a partir de 16 de setembro de 2015, sem direito de exclusividade. O decreto legislativo entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2426543",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170859",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406570"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4f1a7236-53c2-4d3b-861c-9f0437619e86"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2406570",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4f1a7236-53c2-4d3b-861c-9f0437619e86",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

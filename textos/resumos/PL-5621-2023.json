@@ -1,18 +1,18 @@
 {
  "chave": "PL-5621-2023",
  "rotulo": "PL 5621/2023",
- "dica": "Entre as famílias que já têm prioridade no Programa Minha Casa, Minha Vida em situações previstas na lei, passam a ter precedência aquelas em que a pessoa acometida por câncer é criança ou adolescente.",
- "ficha": "Acrescenta parágrafo ao art. 8º da Lei nº 14.620, de 13 de julho de 2023. Entre as famílias priorizadas na alínea c do inciso II, passam à frente aquelas em que a criança ou o adolescente é a pessoa acometida por câncer; entre as priorizadas na alínea d, aquelas em que a pessoa acometida por câncer é criança ou adolescente. A regra vale 180 dias após a publicação.",
+ "dica": "Dá precedência, no acesso ao Minha Casa, Minha Vida, às famílias em que a criança ou o adolescente tem câncer, dentro dos grupos já priorizados nas alíneas “c” e “d” do inciso II do art. 8º da Lei nº 14.620.",
+ "ficha": "Entre as famílias priorizadas na alínea “c”, terão precedência aquelas em que a criança ou o adolescente é a pessoa com câncer. Entre as priorizadas na alínea “d”, terão precedência aquelas em que a pessoa com câncer é criança ou adolescente. A lei entra em vigor após 180 (cento e oitenta) dias de sua publicação oficial.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2405324",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176752",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210345"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b7f1e2e0-e5ac-4b62-bd22-156f326f6616"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210345",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-12-04",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b7f1e2e0-e5ac-4b62-bd22-156f326f6616",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

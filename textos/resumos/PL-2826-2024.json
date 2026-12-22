@@ -1,17 +1,17 @@
 {
  "chave": "PL-2826-2024",
  "rotulo": "PL 2826/2024",
- "dica": "Muda o crime de atentado contra a segurança de transporte marítimo, fluvial ou aéreo, que vale ainda que a embarcação ou aeronave seja controlada remotamente, e cria o crime de dirigir aeronave sem licença, com detenção de seis meses a um ano e multa.",
- "ficha": "Define pena de reclusão de quatro a seis anos para quem expõe a perigo embarcação ou aeronave, ainda que controlada remotamente, ou impede ou dificulta a navegação. Prevê aumento de 1/3 na pena de quem adquire, prepara ou utiliza embarcação ou aeronave remotamente controlada para emprego de arma de fogo ou lançamento de artefato explosivo. Cria o crime de dirigir aeronave sem a devida licença, com detenção de seis meses a um ano e multa, e revoga os arts. 33 e 35 da Lei nº 3.688.",
+ "dica": "Muda o Código Penal: o crime de expor a perigo embarcação ou aeronave, ou dificultar a navegação, vale também para a embarcação ou aeronave controlada remotamente, e cria o crime de dirigir aeronave sem a licença exigida ou com o licenciamento cassado.",
+ "ficha": "Expor a perigo embarcação ou aeronave, ainda que controlada remotamente, tem pena de reclusão de 4 (quatro) a 6 (seis) anos. A pena prevista no § 1º do art. 261 aumenta em 1/3 (um terço) se o agente adquire, prepara ou utiliza embarcação ou aeronave controlada remotamente para o emprego de arma de fogo ou lançamento de artefato explosivo. Dirigir aeronave sem a licença exigida ou com o licenciamento cassado tem pena de detenção de 6 (seis) meses a 1 (um) ano, e multa. Ficam revogados os arts. 33 e 35 da Lei das Contravenções Penais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2448532",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991219"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216315"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991219",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
- "texto_lido_data": "2025-09-09",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216315",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2026-12-15",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
