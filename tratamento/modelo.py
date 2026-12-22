@@ -20,7 +20,7 @@ import duckdb
 
 PARTIDOS_NOMES = {
     "PROGRESSISTAS": "PP", "PODEMOS": "PODE", "REPUBLICANOS": "REPUBLICANOS", "UNIAO": "UNIÃO", "UNIÃO": "UNIÃO",
-    "PCDOB": "PCdoB", "SOLIDARIED": "SOLIDARIEDADE", "SOLIDARIEDADE": "SOLIDARIEDADE", "NOVO": "NOVO",
+    "PCDOB": "PCdoB", "PC DO B": "PCdoB", "SOLIDARIED": "SOLIDARIEDADE", "SOLIDARIEDADE": "SOLIDARIEDADE", "NOVO": "NOVO",
     "CIDADANIA": "CIDADANIA", "S/PARTIDO": "S/PARTIDO", "SEM PARTIDO": "S/PARTIDO", "S.PART.": "S/PARTIDO",
     "PSDB": "PSDB", "MDB": "MDB", "PSD": "PSD", "PT": "PT", "PL": "PL", "PP": "PP", "PSB": "PSB", "PDT": "PDT",
     "PSOL": "PSOL", "PV": "PV", "REDE": "REDE", "AVANTE": "AVANTE", "PRD": "PRD", "PODE": "PODE", "MISSÃO": "MISSÃO",
@@ -86,7 +86,8 @@ class Modelo:
         self.props = {}         # chave -> dict
         self.votacoes = {}      # vid -> dict
         self.votos = defaultdict(list)   # vid -> [(pid, voto)]
-        self.fontes_ok = {f: os.path.isdir(os.path.join(base, f)) for f in ("camara", "senado", "congresso", "tse", "discursos", "emendas")}
+        self.fontes_ok = {f: os.path.isdir(os.path.join(base, f)) for f in ("camara", "senado", "congresso", "tse", "discursos", "emendas", "municipios", "transferencias", "empenhos", "eleicoes",
+                                                                                 "bolsa_familia", "mcmv", "mais_medicos", "novo_pac")}
         self.discursos = {}     # pid -> registro oficial de cada discurso, do mais antigo ao mais recente
         self.tom = {}           # chave do discurso -> rótulo do tom (leitura feita fora do site; ver ferramentas/tom)
         self.tom_metodo = None

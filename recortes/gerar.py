@@ -119,6 +119,7 @@ class Recortes:
         self._votacoes()
         self._discursos()
         self._emendas()
+        self._municipios()
         self._parlamentares()
         self._partidos()
         self._bancadas()
@@ -159,12 +160,15 @@ class Recortes:
         data da coleta completa, porque a rápida não os toca.
         """
         nomes = {"camara": "Câmara dos Deputados", "senado": "Senado Federal", "congresso": "Congresso Nacional", "tse": "TSE",
-                 "discursos": "Câmara dos Deputados e Senado Federal (discursos)", "emendas": "Portal da Transparência (CGU)"}
+                 "discursos": "Câmara dos Deputados e Senado Federal (discursos)", "emendas": "Portal da Transparência (CGU)",
+                 "municipios": "IBGE", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE",
+                 "bolsa_familia": "Ministério do Desenvolvimento e Assistência Social", "mcmv": "Ministério das Cidades",
+                 "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br"}
         def data(f):
             m = self.fontes_meta.get(f, {})
             return max([d for d in (m.get("atualizado_em"), m.get("rapida_em") if rapida else None) if d] or [None])
         datas = [data(f) for f in fontes]
-        return {"fontes": [nomes[f] for f in fontes], "atualizado_em": min([d for d in datas if d] or [None]) if any(datas) else None,
+        return {"fontes": list(dict.fromkeys(nomes[f] for f in fontes)), "atualizado_em": min([d for d in datas if d] or [None]) if any(datas) else None,
                 "ids": list(fontes)}
 
     def _emendas(self):
@@ -182,6 +186,20 @@ class Recortes:
             if os.environ.get("PAINEL_DEBUG"):
                 raise
         self.cont["emendas_linhas"] = self.em.get("n_linhas", 0)
+
+    def _municipios(self):
+        """Área Municípios (recortes/municipios.py). Como nas emendas, uma falha aqui não derruba os outros recortes."""
+        self.mun = {}
+        if not self.m.fontes_ok.get("municipios"):
+            return
+        from recortes import municipios as mu
+        try:
+            self.mun = mu.gerar(self.m, self.saida, gravar, self._fonte, self.em, self.fontes_meta) or {}
+        except Exception as e:
+            self.mun = {"erro": f"{type(e).__name__}: {e}"}
+            if os.environ.get("PAINEL_DEBUG"):
+                raise
+        self.cont["municipios"] = self.mun.get("n", 0)
 
     def _rot_vot(self, v):
         if v.get("prop"):
@@ -397,7 +415,7 @@ class Recortes:
                           "fonte": self._fonte(p["casa"]) if p["casa"] else None,
                           "governismo_partido": self._gov_partido(p["casa"], p["partido"]),
                           "discursos": self._disc_ficha(pid, p),
-                          "emendas": self.em.get("parl", {}).get(pid)})
+                          "emendas": self.em.get("parl", {}).get(pid), "municipios": self.mun.get("parl", {}).get(pid)})
             gravar(self.saida, f"parlamentar/{pid}.json", ficha)
         idx.sort(key=lambda x: chave_busca(x["nome"]))
         gravar(self.saida, "parlamentares.json", {"parlamentares": idx, "reguas": reguas(idx), "minimo_votos": MINIMO_VOTOS_REGUA,
@@ -515,7 +533,8 @@ class Recortes:
                                       "senado": sum(1 for e in getattr(m, "eleitos_senado", []) if _p(e["partido"]) == s)},
                      "logo": (info.get("camara") or {}).get("logo"), "fonte": self._fonte("camara", "senado", "tse"),
                      "fonte_tom": self._fonte("discursos"), "metodo_tom": self.tom_metodo, "minimo_tom": disc.MINIMO_AVALIAM,
-                     "minimo_partido_tom": disc.MINIMO_PARTIDO, "emendas": self.em.get("partido", {}).get(s)}
+                     "minimo_partido_tom": disc.MINIMO_PARTIDO, "emendas": self.em.get("partido", {}).get(s),
+                     "prefeitos": self.mun.get("partido", {}).get(s)}
             if not casas["camara"]["bancada"] and not casas["senado"]["bancada"] and not ficha["eleitos_2027"]["camara"] and not ficha["eleitos_2027"]["senado"]:
                 continue
             self.fichas_partidos[s] = ficha
@@ -994,7 +1013,7 @@ class Recortes:
             "mpvs_novas": mpv_novas, "vetos_novos": vetos_novos, "pauta_hoje": ev_hoje, "fora_hoje": fora_hoje, "pauta_semana": ev_semana,
             "prazos_7": self.prazos_7, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
             "orgaos": self._orgaos(x.get("orgao") for a in andamentos[:60] for x in [a] + a["outros"]),
-            "emendas": self.em.get("hoje"),
+            "emendas": self.em.get("hoje"), "municipios": self.mun.get("hoje"),
             "fontes": {"camara": self._fonte("camara"), "senado": self._fonte("senado"), "congresso": self._fonte("congresso")}})
 
     # ------------------------------------------------------------------ busca

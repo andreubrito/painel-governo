@@ -32,10 +32,19 @@ import traceback
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RAIZ)
 
-from coleta import camara, congresso, discursos, emendas, fontes, http, senado, tse  # noqa: E402
+from coleta import (camara, congresso, discursos, eleicoes, emendas, empenhos, fontes, http, municipios, programas, senado,  # noqa: E402
+                    transferencias, tse)
 from validacao.regras import validar_fonte, validar_recortes  # noqa: E402
 
-FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas"]
+FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas", "municipios", "empenhos", "transferencias", "eleicoes",
+          "bolsa_familia", "mcmv", "mais_medicos", "novo_pac"]
+# Mudam uma vez por dia, por semana ou por mês: só a rotina completa consulta
+SO_NA_COMPLETA = ("tse", "discursos", "municipios", "transferencias", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac")
+# Coletores com a mesma chamada: coletar(destino, cfg, hoje, log, base_anterior). Emendas e empenhos entram também nas rotinas
+# rápidas, porque só baixam quando o Portal trocou o arquivo.
+SIMPLES = {"congresso": congresso.coletar, "emendas": emendas.coletar, "empenhos": empenhos.coletar, "municipios": municipios.coletar,
+           "transferencias": transferencias.coletar, "eleicoes": eleicoes.coletar, "bolsa_familia": programas.bolsa_familia,
+           "mcmv": programas.mcmv, "mais_medicos": programas.mais_medicos, "novo_pac": programas.novo_pac}
 FUSO = dt.timezone(dt.timedelta(hours=-3))
 
 
@@ -103,10 +112,8 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
             resumo = camara.coletar(novo, cfg, hoje, log)
         elif fonte == "senado":
             resumo = senado.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"), base_anterior=base)
-        elif fonte == "congresso":
-            resumo = congresso.coletar(novo, cfg, hoje, log, base_anterior=base)
-        elif fonte == "emendas":   # nas rotinas rápidas também: o coletor só baixa se o arquivo do Portal mudou
-            resumo = emendas.coletar(novo, cfg, hoje, log, base_anterior=base)
+        elif fonte in SIMPLES:
+            resumo = SIMPLES[fonte](novo, cfg, hoje, log, base_anterior=base)
         elif fonte == "discursos":
             resumo = discursos.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"),
                                        base_senado=os.path.join(dados, "base", "senado"), base_anterior=base)
@@ -197,7 +204,7 @@ def principal():
         prazo_fonte = float(os.environ.get("PAINEL_PRAZO_FONTE", "600"))
         total = os.environ.get("PAINEL_PRAZO_TOTAL")
         prazo = lambda: prazo_fonte if not total else min(prazo_fonte, float(total) - (time.time() - t_ini))
-        for f in [x for x in FONTES if x in a.fontes.split(",") and not (a.rapida and x in ("tse", "discursos"))]:
+        for f in [x for x in FONTES if x in a.fontes.split(",") and not (a.rapida and x in SO_NA_COMPLETA)]:
             log(f"— {f}")
             execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(), a.rapida)
         # Segunda tentativa, um minuto depois, para as fontes que falharam (os serviços às vezes cortam uma resposta)
