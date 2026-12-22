@@ -175,11 +175,22 @@ def ler_leituras(pasta=LEITURAS):
     return por, auditoria
 
 
+def ler_partidos(pasta=LEITURAS):
+    """{ibge: [filiações lidas em matéria com data, da mais nova para a mais velha]}. Servem só ao partido, nunca de prova de quem está no cargo."""
+    por = collections.defaultdict(list)
+    for a in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+        if re.fullmatch(r"\d{4}-\d\d-\d\d(-\d{4})?\.json", a):
+            for x in _ler(os.path.join(pasta, a)).get("partidos") or []:
+                por[x["ibge"]].append(x)
+    return {k: sorted(v, key=lambda x: x["fonte_data"], reverse=True) for k, v in por.items()}
+
+
 class Prefeitos:
-    def __init__(self, base, hoje=None, leituras=None, nomear=str.title):
+    def __init__(self, base, hoje=None, leituras=None, nomear=str.title, partidos=None):
         self.base, self.nomear = base, nomear
         self.hoje = hoje or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
         self.leituras, self.auditoria = ler_leituras() if leituras is None else leituras
+        self.partidos = partidos if partidos is not None else ler_partidos() if leituras is None else {}
         self.municipios, self.no_cargo, self.fila = {}, {}, []
         self.provas = collections.defaultdict(list)       # ibge -> provas de quem está no cargo
         self.alertas = collections.defaultdict(list)      # ibge -> manchetes de troca ou de partido
@@ -302,10 +313,15 @@ class Prefeitos:
 
     def _partido(self, ibge, papel, nome, leitura):
         """(sigla, de onde veio, data, endereço da matéria) do partido atual, ou o da eleição, dito como tal."""
-        if leitura and leitura.get("partido"):
-            return leitura["partido"], f"segundo {leitura['fonte']}", leitura["fonte_data"], leitura["url"]
         p = self.municipios[ibge].get(papel) or {}
         direcao = [d for d in p.get("direcao") or [] if d[0] and (d[0] >= "2025" or simples(d[1]) == simples(p["partido"]))]
+        lidas = [x for x in self.partidos.get(ibge) or [] if mesma_pessoa(nome, x["nome"])] + ([leitura] if leitura and leitura.get("partido") else [])
+        if lidas:
+            x = max(lidas, key=lambda x: x["fonte_data"])
+            # o registro do TSE costuma guardar a sigla velha; só vale mais que a matéria quando é mais novo e traz uma terceira
+            outra = direcao and direcao[0][0] > x["fonte_data"] and simples(direcao[0][1]) not in (simples(x["partido"]), simples(p.get("partido")))
+            if not outra:
+                return x["partido"], f"segundo {x['fonte']}" if x["partido"] else f"deixou o {x['deixou']}, segundo {x['fonte']}", x["fonte_data"], x["url"]
         cand = p.get("cand_2026")
         if direcao and not (cand and direcao[0][0] < "2026-04" and simples(cand["partido"]) != simples(direcao[0][1])):
             return direcao[0][1], "dirige o partido, segundo o TSE", direcao[0][0], None
@@ -472,7 +488,7 @@ class Prefeitos:
         return {"municipios": len(n), "confirmados": len(conf), "a_confirmar": len(n) - len(conf),
                 "duas_fontes": sum(len(x["confirmado_por"]) >= 2 for x in conf), "fora_do_eleito": sum(x["situacao"] != "eleito" for x in conf),
                 "confirmados_30_dias": sum(bool(x["conferido_em"]) and len(x["conferido_em"]) >= 10 and self._dias(x["conferido_em"]) <= 30 for x in conf),
-                "partido_atual": sum(bool(x["partido_fonte"]) and not x["partido_fonte"].startswith("partido na eleição") for x in conf),
+                "partido_atual": sum(bool(x["partido"]) and not x["partido_fonte"].startswith("partido na eleição") for x in conf),
                 "partido_mudou": sum(1 for k, x in self.no_cargo.items() if x["papel"] in ("eleito", "vice") and x["partido"] and self.municipios[k][x["papel"]]
                                      and simples(x["partido"]) != simples(self.municipios[k][x["papel"]]["partido"])),
                 "auditados": len(aud), "auditados_certos": sum(a["resultado"] == "certo" for a in aud), "auditado_em": max((a["lido_em"] for a in aud), default=None)}

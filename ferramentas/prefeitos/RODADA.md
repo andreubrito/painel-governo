@@ -24,13 +24,15 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
 3. Procure trocas que ninguém avisou: uma busca por estado e tema dos últimos 45 dias (posse de vice, posse de presidente da Câmara,
    afastamento, renúncia, morte, cassação com cumprimento imediato, volta ao cargo, eleição suplementar) e o
    calendário de eleições suplementares do TSE e dos TREs. Município que aparecer e não estiver na fila entra também.
-   Faça o mesmo com o partido: por estado, "prefeito se filia", "prefeito deixa o partido" e "partido filia prefeitos".
-   Uma matéria costuma trazer vários de uma vez. O registro de dirigentes do TSE atrasa e pode manter no comando quem já saiu.
-   Leitura só de partido repete o nome e a situação que o painel mostra e preenche `partido`; convite ou promessa de filiação não conta.
+   Faça o mesmo com o partido e grave em `partidos`. O que mais rende são as **listas de atos de filiação**, em que uma matéria
+   só traz de 5 a 30 prefeitos com nome e cidade: por estado, "prefeitos se filiam ao PARTIDO lista", "PARTIDO chega a N prefeitos",
+   "prefeitos deixam PARTIDO", e as páginas de notícias dos próprios partidos. Compare cada nome com o do painel antes de gravar.
+   Anúncio de debandada costuma encolher: no Paraná, em março de 2026, falaram em 50 saídas e 6 se confirmaram. Convite, promessa e
+   "deve se filiar" não contam. O registro de dirigentes do TSE atrasa e pode manter no comando quem já saiu.
 4. Faça a auditoria: ache o nome de cada município da amostra por uma fonte sua, com data dos últimos 60 dias.
    Só depois de anotar os 40, abra `https://painel-governo.vercel.app/recortes/municipios.json` e compare. Diferença de
    grafia não é erro; pessoa diferente é. Erro achado vira também uma leitura.
-5. Grave `textos/prefeitos/DIA.json` com `lido_em`, `leituras` e `auditoria` (campos em `textos/prefeitos/LEIA-ME.md`).
+5. Grave `textos/prefeitos/DIA.json` com `lido_em`, `leituras`, `partidos` e `auditoria` (campos em `textos/prefeitos/LEIA-ME.md`).
 6. Rode `python3 testes/conferir_prefeitos.py` e corrija até passar.
 7. Publique: commit só de `textos/prefeitos/` (prefixo `data:`), pedido de revisão e, com os testes verdes, merge (squash). Confira
    que a rotina depois do merge terminou e que dois ou três casos lidos aparecem certos no site.

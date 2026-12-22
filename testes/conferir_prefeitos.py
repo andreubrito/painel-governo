@@ -24,7 +24,7 @@ from coleta.cadsuas import mandatos  # noqa: E402
 from coleta.diarios_municipais import assinaturas  # noqa: E402
 from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
 from tratamento.nomes import citada, mesma_pessoa, simples  # noqa: E402
-from tratamento.prefeitos import Lugares, Prefeitos, ler_leituras, quem_entra, tipo_manchete  # noqa: E402
+from tratamento.prefeitos import Lugares, Prefeitos, ler_leituras, ler_partidos, quem_entra, tipo_manchete  # noqa: E402
 
 HOJE = dt.date(2026, 12, 22)
 dia = lambda n: (HOJE - dt.timedelta(days=n)).isoformat()
@@ -188,6 +188,16 @@ def principal():
                 confere(f"{oque}: tem motivo", bool(n["motivo"]), True)
             else:
                 confere(f"{oque}: tem fonte com data", all(c[0] and c[1] for c in n["confirmado_por"]) and bool(n["confirmado_por"]), True)
+        # filiação lida em matéria: muda o partido, nunca confirma quem está no cargo
+        ibge, filia = "9900000", lambda sigla, em, **k: {"9900000": [{"nome": E, "partido": sigla, "fonte": "Jornal", "url": "https://exemplo.com.br/", "fonte_data": em} | k]}
+        def partido(lidas, direcao=()):
+            q = Prefeitos(pasta, HOJE, (leituras, []), partidos=lidas).montar()
+            q.municipios[ibge]["eleito"]["direcao"] = list(direcao)
+            return q._partido(ibge, "eleito", E, None)[:2], len(q.no_cargo[ibge]["confirmado_por"])
+        confere("filiação lida muda o partido e não vira prova do cargo", (partido(filia("PSD", "2025-09-01")), partido({})[1]), ((("PSD", "segundo Jornal"), 1), 1))
+        confere("registro velho do TSE não desfaz a filiação", partido(filia("PSD", "2025-09-01"), [["2025-10-01", "MDB"]])[0][0], "PSD")
+        confere("registro mais novo com terceira sigla vale", partido(filia("PSD", "2025-09-01"), [["2026-11-06", "PL"]])[0][0], "PL")
+        confere("saiu do partido sem destino conhecido", partido(filia(None, "2026-04-06", deixou="MDB"))[0], (None, "deixou o MDB, segundo Jornal"))
         na_fila = {x["ibge"] for x in p.fila}
         confere("toda dúvida vai para a leitura do mês", {k for k, n in p.no_cargo.items() if n["situacao"] == "a_confirmar"} <= na_fila, True)
 
@@ -197,6 +207,9 @@ def principal():
              or x["situacao"] != "a_confirmar" and not (x["nome"] and (x["url"] or "").startswith("https://") and x["fonte"])
              or x["situacao"] == "a_confirmar" and not x["obs"]]
     confere("leituras sem nome, fonte, endereço ou motivo", ruins, [])
+    ruins = [x.get("municipio") for v in ler_partidos().values() for x in v if not (x["nome"] and x["fonte"] and x["url"].startswith("https://") and len(x["fonte_data"]) == 10
+             and (x["partido"] or x.get("deixou")))]
+    confere("filiações sem nome, sigla, fonte, endereço ou data", ruins, [])
 
     arq = os.path.join(a.recortes, "prefeitos_cobertura.json")
     if os.path.exists(arq):

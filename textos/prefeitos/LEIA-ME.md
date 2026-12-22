@@ -20,6 +20,15 @@ cadastro atualizado, eleição suplementar) passa por cima dela.
 - `obs`: uma frase que aparece no site. Em `a_confirmar`, é o motivo da dúvida e é obrigatória.
 - `eleito_saiu`: `true` quando o eleito morreu ou foi afastado e ainda não se sabe quem assumiu. O painel deixa de mostrar o nome.
 
+## Campos de `partidos`
+
+Filiação de um prefeito publicada em matéria com data. Muda só o partido que aparece no site e não serve de prova de quem está no cargo,
+por isso pode ser antiga. Vale enquanto a pessoa no cargo for a mesma. Um registro mais novo do TSE com uma terceira sigla passa por cima.
+
+- `ibge`, `municipio`, `uf`, `nome`: o município e a pessoa, como no registro do TSE.
+- `partido`: a sigla nova. Vazio quando a matéria só diz que a pessoa saiu; nesse caso, `deixou` traz a sigla antiga.
+- `fonte`, `url`, `fonte_data`: quem publicou, o endereço da matéria e a data dela. Convite, promessa ou "deve se filiar" não entra.
+
 ## Campos de `auditoria`
 
 Amostra sorteada a cada mês entre os municípios confirmados, para medir o erro do painel. Quem lê procura o nome sem ver

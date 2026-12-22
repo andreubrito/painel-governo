@@ -21,9 +21,9 @@
     if (!n) return '';
     const certo = n.situacao !== 'a_confirmar';
     const daEleicao = p.nome ? `<dl class="dados">${dado(`Eleito em ${data(p.data)}${p.suplementar ? ', em eleição suplementar' : ''}`, comPartido(p.nome, p.partido))}${p.vice ? dado('Vice na chapa', comPartido(p.vice, p.vice_partido)) : ''}</dl>` : '<p class="vazio">O arquivo do TSE não traz prefeito eleito neste município.</p>';
-    const notaPartido = !n.partido ? '' : n.partido_url ? `<a href="${esc(n.partido_url)}" target="_blank" rel="noopener">${esc(n.partido_fonte)}</a>, em ${quando(n.partido_data)}`
+    const notaPartido = !n.partido_fonte ? '' : n.partido_url ? `<a href="${esc(n.partido_url)}" target="_blank" rel="noopener">${esc(n.partido_fonte)}</a>, em ${quando(n.partido_data)}`
       : n.partido_atual ? `${esc(n.partido_fonte)}${n.partido_data ? `, desde ${quando(n.partido_data)}` : ''}` : `${esc(n.partido_fonte)}; pode ter mudado`;
-    const hoje = certo ? `<dl class="dados">${dado('No cargo', esc(n.nome_completo))}${dado('Partido', n.partido ? `${lPart(n.partido)} <small class="dados__nota">${notaPartido}</small>` : 'Não informado nas fontes')}${dado('Situação', SITUACAO[n.situacao])}${n.desde ? dado('Desde', quando(n.desde)) : ''}</dl>
+    const hoje = certo ? `<dl class="dados">${dado('No cargo', esc(n.nome_completo))}${dado('Partido', n.partido ? `${lPart(n.partido)} <small class="dados__nota">${notaPartido}</small>` : notaPartido ? `Não encontrado <small class="dados__nota">${notaPartido}</small>` : 'Não informado nas fontes')}${dado('Situação', SITUACAO[n.situacao])}${n.desde ? dado('Desde', quando(n.desde)) : ''}</dl>
         ${n.obs ? `<p class="nota" style="color:var(--ink)">${esc(n.obs)}</p>` : ''}
         ${n.substituto ? `<p class="nota">${esc(n.substituto.nome)} assinou como prefeito em exercício em ${quando(n.substituto.data)}. Substituição curta, por férias ou viagem, não muda quem está no cargo. <a href="${esc(n.substituto.url)}" target="_blank" rel="noopener">Ver o diário</a></p>` : ''}
         ${n.processo ? `<p class="nota">No noticiário, em ${quando(n.processo.data)}: <a href="${esc(n.processo.url)}" target="_blank" rel="noopener">${esc(n.processo.titulo)}</a></p>` : ''}

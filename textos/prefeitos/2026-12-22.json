@@ -93,19 +93,6 @@
    "obs": "O vice também assina como prefeito em exercício."
   },
   {
-   "ibge": "1501402",
-   "municipio": "Belém",
-   "uf": "PA",
-   "situacao": "eleito",
-   "nome": "IGOR WANDER CENTENO NORMANDO",
-   "desde": null,
-   "partido": "PSDB",
-   "fonte": "G1",
-   "url": "https://g1.globo.com/pa/para/noticia/2026/05/20/prefeito-de-belem-igor-normando-se-filia-ao-psdb.ghtml",
-   "fonte_data": "2026-05-20",
-   "obs": "Deixou o MDB e se filiou ao PSDB."
-  },
-  {
    "ibge": "1506609",
    "municipio": "Santa Maria do Pará",
    "uf": "PA",
@@ -536,45 +523,6 @@
    "obs": "O TRE-PB manteve a cassação do prefeito e do vice e determinou o afastamento imediato; falta confirmar se o presidente da Câmara já assumiu."
   },
   {
-   "ibge": "2600203",
-   "municipio": "Afrânio",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "CLOVES RAMOS DE MACEDO",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Diario de Pernambuco",
-   "url": "https://www.diariodepernambuco.com.br/politica/2026/08/11720662-psd-de-raquel-lyra-filia-dois-prefeitos-que-integravam-base-de-joao-campos.html",
-   "fonte_data": "2026-08-07",
-   "obs": "Deixou o MDB e se filiou ao PSD."
-  },
-  {
-   "ibge": "2602001",
-   "municipio": "Bodocó",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "OTÁVIO AUGUSTO TAVARES PEDROSA CAVALCANTE",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Diario de Pernambuco",
-   "url": "https://www.diariodepernambuco.com.br/politica/2026/08/11720662-psd-de-raquel-lyra-filia-dois-prefeitos-que-integravam-base-de-joao-campos.html",
-   "fonte_data": "2026-08-07",
-   "obs": "Deixou o MDB e se filiou ao PSD."
-  },
-  {
-   "ibge": "2603801",
-   "municipio": "Capoeiras",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "JOAQUIM COSTA TEIXEIRA",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Movimento Econômico",
-   "url": "https://movimentoeconomico.com.br/politica/2025/04/17/psd-prefeitos/",
-   "fonte_data": "2025-04-17",
-   "obs": "Deixou o PSB e se filiou ao PSD."
-  },
-  {
    "ibge": "2604155",
    "municipio": "Casinhas",
    "uf": "PE",
@@ -586,71 +534,6 @@
    "url": "https://falape.com/de-olho-em-brasilia-juliana-de-chaparral-renuncia-e-lucio-silva-assume-prefeitura-de-casinhas/",
    "fonte_data": "2026-04-01",
    "obs": ""
-  },
-  {
-   "ibge": "2605152",
-   "municipio": "Dormentes",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "MARIA DO SOCORRO COELHO DE SOUSA",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Folha de Pernambuco",
-   "url": "https://www.folhape.com.br/colunistas/blogdafolha/raquel-filia-prefeita-de-dormentes-ao-psd/51276/",
-   "fonte_data": "2025-06-10",
-   "obs": "Deixou o PSB e se filiou ao PSD."
-  },
-  {
-   "ibge": "2605509",
-   "municipio": "Ferreiros",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "JOSE ROBERTO DE OLIVEIRA",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Portal de Prefeitura",
-   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
-   "fonte_data": "2026-07-03",
-   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
-  },
-  {
-   "ibge": "2605608",
-   "municipio": "Flores",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "CICERO GILBERTO CAVALCANTI RIBEIRO",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Portal de Prefeitura",
-   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
-   "fonte_data": "2026-07-03",
-   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
-  },
-  {
-   "ibge": "2605806",
-   "municipio": "Frei Miguelinho",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "JOSÉ LINDONALDO DE FRANÇA",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Portal de Prefeitura",
-   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
-   "fonte_data": "2026-07-03",
-   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
-  },
-  {
-   "ibge": "2606507",
-   "municipio": "Iati",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "CAMILA APARECIDA TENORIO SOUTO DE SOUZA",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Portal de Prefeitura",
-   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
-   "fonte_data": "2026-07-03",
-   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
   },
   {
    "ibge": "2607950",
@@ -677,71 +560,6 @@
    "url": "https://jatauba.pe.gov.br/o-municipio/prefeita-e-vice/",
    "fonte_data": "2026-12-22",
    "obs": ""
-  },
-  {
-   "ibge": "2608107",
-   "municipio": "João Alfredo",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "JOSÉ ANTONIO MARTINS DA SILVA",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Portal de Prefeitura",
-   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
-   "fonte_data": "2026-07-03",
-   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
-  },
-  {
-   "ibge": "2609105",
-   "municipio": "Machados",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "JUAREZ RODRIGUES FERNANDES",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Portal de Prefeitura",
-   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
-   "fonte_data": "2026-07-03",
-   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
-  },
-  {
-   "ibge": "2609303",
-   "municipio": "Mirandiba",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "EVALDO BEZERRA DE CARVALHO",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Portal de Prefeitura",
-   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
-   "fonte_data": "2026-07-03",
-   "obs": "Listado entre os prefeitos que trocaram o PSB pelo PSD."
-  },
-  {
-   "ibge": "2611408",
-   "municipio": "Primavera",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "JEYSON CAVALCANTI DE ALMEIDA FALCÃO",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Jamildo.com",
-   "url": "https://jamildo.com/politica/mais-um-prefeito-deixa-o-psb-e-se-filia-ao-psd-de-raquel-lyra.html",
-   "fonte_data": "2026-06-06",
-   "obs": "Deixou o PSB e se filiou ao PSD."
-  },
-  {
-   "ibge": "2611507",
-   "municipio": "Quipapá",
-   "uf": "PE",
-   "situacao": "eleito",
-   "nome": "GENIVALDO TEMOTEO BEZERRA",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Jornal do Commercio",
-   "url": "https://jc.uol.com.br/politica/2026/06/30/prefeito-de-quipapa-deixa-republicanos-e-se-filia-ao-psd.html",
-   "fonte_data": "2026-06-30",
-   "obs": "Deixou o Republicanos e se filiou ao PSD."
   },
   {
    "ibge": "2611606",
@@ -859,19 +677,6 @@
    "url": "https://anoticiadovale.com/2026/12/11/ligado-a-gabriel-nunes-prefeito-de-andorinha-troca-podemos-pelo-psd/",
    "fonte_data": "2026-12-11",
    "obs": "Deixou o Podemos e se filiou ao PSD."
-  },
-  {
-   "ibge": "2902104",
-   "municipio": "Araci",
-   "uf": "BA",
-   "situacao": "eleito",
-   "nome": "MARIA BETIVANIA LIMA DA SILVA",
-   "desde": null,
-   "partido": "PSD",
-   "fonte": "Bahia Notícias",
-   "url": "https://www.bahianoticias.com.br/municipios/noticia/50663-prefeita-deixa-pdt-e-se-filia-ao-psd-em-movimento-politico-na-regiao-sisaleira",
-   "fonte_data": "2026-05-05",
-   "obs": "Deixou o PDT e se filiou ao PSD."
   },
   {
    "ibge": "2908200",
@@ -1070,19 +875,6 @@
    "obs": ""
   },
   {
-   "ibge": "3146305",
-   "municipio": "Padre Paraíso",
-   "uf": "MG",
-   "situacao": "eleito",
-   "nome": "DIEGO FERDINANDO MENDES OLIVEIRA",
-   "desde": null,
-   "partido": "PL",
-   "fonte": "O Tempo",
-   "url": "https://www.otempo.com.br/politica/2026/4/27/pl-passa-a-ter-mais-prefeitos-e-psdb-recua-em-minas-apos-prazos-para-renuncia-e-troca-partidaria",
-   "fonte_data": "2026-04-27",
-   "obs": "Deixou o Solidariedade e se filiou ao PL."
-  },
-  {
    "ibge": "3154150",
    "municipio": "Reduto",
    "uf": "MG",
@@ -1159,19 +951,6 @@
    "url": "https://regionalzao.com.br/poder/analise/paulo-sergio-pl-disputa-presidencial-uberlandia/",
    "fonte_data": "2026-10-26",
    "obs": "Deixou o PP e se filiou ao PL em outubro."
-  },
-  {
-   "ibge": "3171204",
-   "municipio": "Vespasiano",
-   "uf": "MG",
-   "situacao": "eleito",
-   "nome": "JOSE WINSTON DA SILVA",
-   "desde": null,
-   "partido": "PP",
-   "fonte": "O Tempo",
-   "url": "https://www.otempo.com.br/politica/2026/4/27/pl-passa-a-ter-mais-prefeitos-e-psdb-recua-em-minas-apos-prazos-para-renuncia-e-troca-partidaria",
-   "fonte_data": "2026-04-27",
-   "obs": "Deixou o PSDB e se filiou ao PP."
   },
   {
    "ibge": "3203346",
@@ -1991,6 +1770,1174 @@
    "url": "https://g1.globo.com/go/goias/noticia/2026/10/27/prefeito-de-sao-miguel-do-araguaia-tem-mandato-cassado-apos-atraso-no-pagamento-de-servidores.ghtml",
    "fonte_data": "2026-10-27",
    "obs": "Prefeito eleito foi cassado em 26/10/2026."
+  }
+ ],
+ "partidos": [
+  {
+   "ibge": "1501402",
+   "municipio": "Belém",
+   "uf": "PA",
+   "nome": "IGOR WANDER CENTENO NORMANDO",
+   "partido": "PSDB",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/pa/para/noticia/2026/05/20/prefeito-de-belem-igor-normando-se-filia-ao-psdb.ghtml",
+   "fonte_data": "2026-05-20"
+  },
+  {
+   "ibge": "2201919",
+   "municipio": "Bom Princípio do Piauí",
+   "uf": "PI",
+   "nome": "FRANCISCO APOLINARIO COSTA MORAES",
+   "partido": "PSD",
+   "fonte": "O Dia",
+   "url": "https://portalodia.com/noticias/politica/psd-filia-cinco-prefeitos-no-piaui-chega-a-70-gestores-e-projeta-ate-80-nomes-para-eleicoes-2028-600004339.html",
+   "fonte_data": "2026-12-16"
+  },
+  {
+   "ibge": "2202059",
+   "municipio": "Cabeceiras do Piauí",
+   "uf": "PI",
+   "nome": "JOSE DA SILVA FILHO",
+   "partido": "PSD",
+   "fonte": "O Dia",
+   "url": "https://portalodia.com/noticias/politica/psd-filia-cinco-prefeitos-no-piaui-chega-a-70-gestores-e-projeta-ate-80-nomes-para-eleicoes-2028-600004339.html",
+   "fonte_data": "2026-12-16"
+  },
+  {
+   "ibge": "2207959",
+   "municipio": "Nova Santa Rita",
+   "uf": "PI",
+   "nome": "HELI MARQUES DE CARVALHO",
+   "partido": "PSD",
+   "fonte": "O Dia",
+   "url": "https://portalodia.com/noticias/politica/psd-filia-cinco-prefeitos-no-piaui-chega-a-70-gestores-e-projeta-ate-80-nomes-para-eleicoes-2028-600004339.html",
+   "fonte_data": "2026-12-16"
+  },
+  {
+   "ibge": "2209658",
+   "municipio": "São Francisco de Assis do Piauí",
+   "uf": "PI",
+   "nome": "ANDRELINO MAXIMIANO DA COSTA FILHO",
+   "partido": "PSD",
+   "fonte": "O Dia",
+   "url": "https://portalodia.com/noticias/politica/psd-filia-cinco-prefeitos-no-piaui-chega-a-70-gestores-e-projeta-ate-80-nomes-para-eleicoes-2028-600004339.html",
+   "fonte_data": "2026-12-16"
+  },
+  {
+   "ibge": "2210052",
+   "municipio": "São José do Divino",
+   "uf": "PI",
+   "nome": "MILTON GOMES MACHADO",
+   "partido": "PSD",
+   "fonte": "O Dia",
+   "url": "https://portalodia.com/noticias/politica/psd-filia-cinco-prefeitos-no-piaui-chega-a-70-gestores-e-projeta-ate-80-nomes-para-eleicoes-2028-600004339.html",
+   "fonte_data": "2026-12-16"
+  },
+  {
+   "ibge": "2301208",
+   "municipio": "Aracoiaba",
+   "uf": "CE",
+   "nome": "WELLINGTON SILVA DE OLIVEIRA",
+   "partido": "PSB",
+   "fonte": "CN7",
+   "url": "https://cn7.com.br/com-novas-filiacoes-psb-projeta-chegar-a-80-prefeitos-ate-o-fim-de-2025/",
+   "fonte_data": "2025-10-04"
+  },
+  {
+   "ibge": "2303501",
+   "municipio": "Cascavel",
+   "uf": "CE",
+   "nome": "ANA AFIF MATEUS SARQUIS QUEIROZ",
+   "partido": "PSB",
+   "fonte": "CN7",
+   "url": "https://cn7.com.br/com-novas-filiacoes-psb-projeta-chegar-a-80-prefeitos-ate-o-fim-de-2025/",
+   "fonte_data": "2025-10-04"
+  },
+  {
+   "ibge": "2306256",
+   "municipio": "Itaitinga",
+   "uf": "CE",
+   "nome": "ANTONIO MARCOS TAVARES",
+   "partido": "PSB",
+   "fonte": "CN7",
+   "url": "https://cn7.com.br/com-novas-filiacoes-psb-projeta-chegar-a-80-prefeitos-ate-o-fim-de-2025/",
+   "fonte_data": "2025-10-04"
+  },
+  {
+   "ibge": "2307601",
+   "municipio": "Limoeiro do Norte",
+   "uf": "CE",
+   "nome": "DILMARA AMARAL SILVA",
+   "partido": "PSB",
+   "fonte": "CN7",
+   "url": "https://cn7.com.br/com-novas-filiacoes-psb-projeta-chegar-a-80-prefeitos-ate-o-fim-de-2025/",
+   "fonte_data": "2025-10-04"
+  },
+  {
+   "ibge": "2600203",
+   "municipio": "Afrânio",
+   "uf": "PE",
+   "nome": "CLOVES RAMOS DE MACEDO",
+   "partido": "PSD",
+   "fonte": "Diario de Pernambuco",
+   "url": "https://www.diariodepernambuco.com.br/politica/2026/08/11720662-psd-de-raquel-lyra-filia-dois-prefeitos-que-integravam-base-de-joao-campos.html",
+   "fonte_data": "2026-08-07"
+  },
+  {
+   "ibge": "2600609",
+   "municipio": "Alagoinha",
+   "uf": "PE",
+   "nome": "SIMAO CIRINEU DA COSTA NETO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2601300",
+   "municipio": "Barra de Guabiraba",
+   "uf": "PE",
+   "nome": "DIOGO CARLOS DE LIMA SILVA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2602001",
+   "municipio": "Bodocó",
+   "uf": "PE",
+   "nome": "OTÁVIO AUGUSTO TAVARES PEDROSA CAVALCANTE",
+   "partido": "PSD",
+   "fonte": "Diario de Pernambuco",
+   "url": "https://www.diariodepernambuco.com.br/politica/2026/08/11720662-psd-de-raquel-lyra-filia-dois-prefeitos-que-integravam-base-de-joao-campos.html",
+   "fonte_data": "2026-08-07"
+  },
+  {
+   "ibge": "2603801",
+   "municipio": "Capoeiras",
+   "uf": "PE",
+   "nome": "JOAQUIM COSTA TEIXEIRA",
+   "partido": "PSD",
+   "fonte": "Movimento Econômico",
+   "url": "https://movimentoeconomico.com.br/politica/2025/04/17/psd-prefeitos/",
+   "fonte_data": "2025-04-17"
+  },
+  {
+   "ibge": "2603926",
+   "municipio": "Carnaubeira da Penha",
+   "uf": "PE",
+   "nome": "ELIZIO SOARES FILHO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2604205",
+   "municipio": "Catende",
+   "uf": "PE",
+   "nome": "GRACINA MARIA RAMOS BRAZ DA SILVA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2604809",
+   "municipio": "Cortês",
+   "uf": "PE",
+   "nome": "MARIA DE FATIMA CYSNEIROS SAMPAIO BORBA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2605152",
+   "municipio": "Dormentes",
+   "uf": "PE",
+   "nome": "MARIA DO SOCORRO COELHO DE SOUSA",
+   "partido": "PSD",
+   "fonte": "Folha de Pernambuco",
+   "url": "https://www.folhape.com.br/colunistas/blogdafolha/raquel-filia-prefeita-de-dormentes-ao-psd/51276/",
+   "fonte_data": "2025-06-10"
+  },
+  {
+   "ibge": "2605301",
+   "municipio": "Exu",
+   "uf": "PE",
+   "nome": "JOSÉ PINTO SARAIVA JÚNIOR",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2605509",
+   "municipio": "Ferreiros",
+   "uf": "PE",
+   "nome": "JOSE ROBERTO DE OLIVEIRA",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03"
+  },
+  {
+   "ibge": "2605608",
+   "municipio": "Flores",
+   "uf": "PE",
+   "nome": "CICERO GILBERTO CAVALCANTI RIBEIRO",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03"
+  },
+  {
+   "ibge": "2605806",
+   "municipio": "Frei Miguelinho",
+   "uf": "PE",
+   "nome": "JOSÉ LINDONALDO DE FRANÇA",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03"
+  },
+  {
+   "ibge": "2606507",
+   "municipio": "Iati",
+   "uf": "PE",
+   "nome": "CAMILA APARECIDA TENORIO SOUTO DE SOUZA",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03"
+  },
+  {
+   "ibge": "2606606",
+   "municipio": "Ibimirim",
+   "uf": "PE",
+   "nome": "JOSÉ WELLITON DE MELO SIQUEIRA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2606705",
+   "municipio": "Ibirajuba",
+   "uf": "PE",
+   "nome": "MARIA IZALTA SILVA LOPES GAMA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2606903",
+   "municipio": "Iguaracy",
+   "uf": "PE",
+   "nome": "PEDRO ALVES DE OLIVEIRA NETO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2607604",
+   "municipio": "Ilha de Itamaracá",
+   "uf": "PE",
+   "nome": "PAULO FERNANDO PIMENTEL GALVÃO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2608107",
+   "municipio": "João Alfredo",
+   "uf": "PE",
+   "nome": "JOSÉ ANTONIO MARTINS DA SILVA",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03"
+  },
+  {
+   "ibge": "2608206",
+   "municipio": "Joaquim Nabuco",
+   "uf": "PE",
+   "nome": "MARCIA ROBERTA BARRETO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2609105",
+   "municipio": "Machados",
+   "uf": "PE",
+   "nome": "JUAREZ RODRIGUES FERNANDES",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03"
+  },
+  {
+   "ibge": "2609204",
+   "municipio": "Maraial",
+   "uf": "PE",
+   "nome": "MARLOS HENRIQUE CAVALCANTI",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2609303",
+   "municipio": "Mirandiba",
+   "uf": "PE",
+   "nome": "EVALDO BEZERRA DE CARVALHO",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/07/03/mais-de-10-prefeitos-deixam-psb-e-passam-a-apoiar-governo-raquel-lyra-confira-nomes-e-cidades.html",
+   "fonte_data": "2026-07-03"
+  },
+  {
+   "ibge": "2609501",
+   "municipio": "Nazaré da Mata",
+   "uf": "PE",
+   "nome": "ADRIANA ANDRADE LIMA VASCONCELOS COUTINHO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2609709",
+   "municipio": "Orobó",
+   "uf": "PE",
+   "nome": "SEVERINO LUIZ PEREIRA DE ABREU",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2610707",
+   "municipio": "Paulista",
+   "uf": "PE",
+   "nome": "SEVERINO RAMOS DE SANTANA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2611408",
+   "municipio": "Primavera",
+   "uf": "PE",
+   "nome": "JEYSON CAVALCANTI DE ALMEIDA FALCÃO",
+   "partido": "PSD",
+   "fonte": "Jamildo.com",
+   "url": "https://jamildo.com/politica/mais-um-prefeito-deixa-o-psb-e-se-filia-ao-psd-de-raquel-lyra.html",
+   "fonte_data": "2026-06-06"
+  },
+  {
+   "ibge": "2611507",
+   "municipio": "Quipapá",
+   "uf": "PE",
+   "nome": "GENIVALDO TEMOTEO BEZERRA",
+   "partido": "PSD",
+   "fonte": "Jornal do Commercio",
+   "url": "https://jc.uol.com.br/politica/2026/06/30/prefeito-de-quipapa-deixa-republicanos-e-se-filia-ao-psd.html",
+   "fonte_data": "2026-06-30"
+  },
+  {
+   "ibge": "2611705",
+   "municipio": "Riacho das Almas",
+   "uf": "PE",
+   "nome": "DIOCLECIO ROSENDO DE LIMA FILHO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2611903",
+   "municipio": "Rio Formoso",
+   "uf": "PE",
+   "nome": "GUTEMBERG ALEXANDRE RODRIGUES DA SILVA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2612109",
+   "municipio": "Salgadinho",
+   "uf": "PE",
+   "nome": "JEOSADAQUE BARBOSA SALGADO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2612307",
+   "municipio": "Saloá",
+   "uf": "PE",
+   "nome": "RIVALDO ALVES DE SOUZA JUNIOR",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2614105",
+   "municipio": "Sertânia",
+   "uf": "PE",
+   "nome": "POLLYANNA BARBOSA DE ABREU",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2614303",
+   "municipio": "Moreilândia",
+   "uf": "PE",
+   "nome": "VICENTE TEIXEIRA SAMPAIO NETO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2614709",
+   "municipio": "Tacaimbó",
+   "uf": "PE",
+   "nome": "JOELDA LIMA DA SILVA PEREIRA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2615706",
+   "municipio": "Triunfo",
+   "uf": "PE",
+   "nome": "LUCIANO FERNANDO DE SOUSA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2615904",
+   "municipio": "Tuparetama",
+   "uf": "PE",
+   "nome": "DIÓGENES TORRES DA COSTA PATRIOTA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2616100",
+   "municipio": "Verdejante",
+   "uf": "PE",
+   "nome": "FRANCISCO DE ASSIS TAVARES FILHO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2616209",
+   "municipio": "Vertentes",
+   "uf": "PE",
+   "nome": "ISRAEL FERREIRA DE ANDRADE",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2616308",
+   "municipio": "Vicência",
+   "uf": "PE",
+   "nome": "EDER WALTTER JOSÉ DE OLIVEIRA SILVA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-se-consolida-como-maior-partido-de-pernambuco/",
+   "fonte_data": "2025-04-08"
+  },
+  {
+   "ibge": "2902104",
+   "municipio": "Araci",
+   "uf": "BA",
+   "nome": "MARIA BETIVANIA LIMA DA SILVA",
+   "partido": "PSD",
+   "fonte": "Bahia Notícias",
+   "url": "https://www.bahianoticias.com.br/municipios/noticia/50663-prefeita-deixa-pdt-e-se-filia-ao-psd-em-movimento-politico-na-regiao-sisaleira",
+   "fonte_data": "2026-05-05"
+  },
+  {
+   "ibge": "3146305",
+   "municipio": "Padre Paraíso",
+   "uf": "MG",
+   "nome": "DIEGO FERDINANDO MENDES OLIVEIRA",
+   "partido": "PL",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/politica/2026/4/27/pl-passa-a-ter-mais-prefeitos-e-psdb-recua-em-minas-apos-prazos-para-renuncia-e-troca-partidaria",
+   "fonte_data": "2026-04-27"
+  },
+  {
+   "ibge": "3171204",
+   "municipio": "Vespasiano",
+   "uf": "MG",
+   "nome": "JOSE WINSTON DA SILVA",
+   "partido": "PP",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/politica/2026/4/27/pl-passa-a-ter-mais-prefeitos-e-psdb-recua-em-minas-apos-prazos-para-renuncia-e-troca-partidaria",
+   "fonte_data": "2026-04-27"
+  },
+  {
+   "ibge": "4102000",
+   "municipio": "Assis Chateaubriand",
+   "uf": "PR",
+   "nome": "MARCEL HENRIQUE MICHELETTO",
+   "partido": null,
+   "fonte": "g1, reproduzido pelo Portal Medianeira",
+   "url": "https://portalmedianeiraonline.com.br/noticias-06-04-2026-com-anuncio-de-debandada-6-prefeitos-do-pl-do-parana-oficializam-saida-do-partido-apos-filiacao-de-sergio-moro",
+   "fonte_data": "2026-04-06",
+   "deixou": "PL"
+  },
+  {
+   "ibge": "4107405",
+   "municipio": "Enéas Marques",
+   "uf": "PR",
+   "nome": "EDSON LUPATINI",
+   "partido": null,
+   "fonte": "g1, reproduzido pelo Portal Medianeira",
+   "url": "https://portalmedianeiraonline.com.br/noticias-06-04-2026-com-anuncio-de-debandada-6-prefeitos-do-pl-do-parana-oficializam-saida-do-partido-apos-filiacao-de-sergio-moro",
+   "fonte_data": "2026-04-06",
+   "deixou": "PL"
+  },
+  {
+   "ibge": "4109906",
+   "municipio": "Icaraíma",
+   "uf": "PR",
+   "nome": "DEVAIR FABRIS",
+   "partido": null,
+   "fonte": "g1, reproduzido pelo Portal Medianeira",
+   "url": "https://portalmedianeiraonline.com.br/noticias-06-04-2026-com-anuncio-de-debandada-6-prefeitos-do-pl-do-parana-oficializam-saida-do-partido-apos-filiacao-de-sergio-moro",
+   "fonte_data": "2026-04-06",
+   "deixou": "PL"
+  },
+  {
+   "ibge": "4115358",
+   "municipio": "Maripá",
+   "uf": "PR",
+   "nome": "RODRIGO ANDRE SCHANOSKI",
+   "partido": null,
+   "fonte": "g1, reproduzido pelo Portal Medianeira",
+   "url": "https://portalmedianeiraonline.com.br/noticias-06-04-2026-com-anuncio-de-debandada-6-prefeitos-do-pl-do-parana-oficializam-saida-do-partido-apos-filiacao-de-sergio-moro",
+   "fonte_data": "2026-04-06",
+   "deixou": "PL"
+  },
+  {
+   "ibge": "4118808",
+   "municipio": "Peabiru",
+   "uf": "PR",
+   "nome": "JOSÉ MARCOS GONÇALVES LOPES",
+   "partido": null,
+   "fonte": "g1, reproduzido pelo Portal Medianeira",
+   "url": "https://portalmedianeiraonline.com.br/noticias-06-04-2026-com-anuncio-de-debandada-6-prefeitos-do-pl-do-parana-oficializam-saida-do-partido-apos-filiacao-de-sergio-moro",
+   "fonte_data": "2026-04-06",
+   "deixou": "PL"
+  },
+  {
+   "ibge": "4122404",
+   "municipio": "Rolândia",
+   "uf": "PR",
+   "nome": "AILTON APARECIDO MAÍSTRO",
+   "partido": null,
+   "fonte": "g1, reproduzido pelo Portal Medianeira",
+   "url": "https://portalmedianeiraonline.com.br/noticias-06-04-2026-com-anuncio-de-debandada-6-prefeitos-do-pl-do-parana-oficializam-saida-do-partido-apos-filiacao-de-sergio-moro",
+   "fonte_data": "2026-04-06",
+   "deixou": "PL"
+  },
+  {
+   "ibge": "4300034",
+   "municipio": "Aceguá",
+   "uf": "RS",
+   "nome": "MARCUS VINÍCIUS GODOY DE AGUIAR",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4301925",
+   "municipio": "Barra do Rio Azul",
+   "uf": "RS",
+   "nome": "ANDERSON FERNANDO BAGATINI",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4302709",
+   "municipio": "Butiá",
+   "uf": "RS",
+   "nome": "JEFFERSON SALATIEL DA SILVA VIEIRA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4305850",
+   "municipio": "Coqueiros do Sul",
+   "uf": "RS",
+   "nome": "RAFAEL KOCHENBORGER",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4305959",
+   "municipio": "Cotiporã",
+   "uf": "RS",
+   "nome": "JOSÉ CARLOS BREDA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4306130",
+   "municipio": "Cruzaltense",
+   "uf": "RS",
+   "nome": "ANDRÉ GAZZONI",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4306767",
+   "municipio": "Eldorado do Sul",
+   "uf": "RS",
+   "nome": "JULIANA DIAS FAGUNDES CARVALHO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4306809",
+   "municipio": "Encantado",
+   "uf": "RS",
+   "nome": "JONAS CALVI",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4307559",
+   "municipio": "Estação",
+   "uf": "RS",
+   "nome": "GEVERSON ZIMMERMANN",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4307609",
+   "municipio": "Estância Velha",
+   "uf": "RS",
+   "nome": "DIEGO WILLIAN FRANCISCO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4311254",
+   "municipio": "Lagoão",
+   "uf": "RS",
+   "nome": "NELIO FORNARI",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4311734",
+   "municipio": "Mampituba",
+   "uf": "RS",
+   "nome": "GILBERTO LOPES ROLDÃO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4312104",
+   "municipio": "Mata",
+   "uf": "RS",
+   "nome": "SANDRO SAVEGNAGO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4313953",
+   "municipio": "Pantano Grande",
+   "uf": "RS",
+   "nome": "ALCIDES EMILIO PAGANOTTO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4316907",
+   "municipio": "Santa Maria",
+   "uf": "RS",
+   "nome": "RODRIGO DECIMO",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4318408",
+   "municipio": "São Jerônimo",
+   "uf": "RS",
+   "nome": "JÚLIO CESAR PRATES CUNHA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4318622",
+   "municipio": "São José dos Ausentes",
+   "uf": "RS",
+   "nome": "JOSÉ CARLOS PEREIRA BECKER",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4319505",
+   "municipio": "São Sebastião do Caí",
+   "uf": "RS",
+   "nome": "JOÃO MARCOS DUARTE GUARÁ",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4321402",
+   "municipio": "Tenente Portela",
+   "uf": "RS",
+   "nome": "ROSEMAR ANTONIO SALA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4322541",
+   "municipio": "Vale Real",
+   "uf": "RS",
+   "nome": "MARCELO ANTONIO BETTEGA",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "4323507",
+   "municipio": "Vista Alegre",
+   "uf": "RS",
+   "nome": "RUDINEI BRIDI",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "5000708",
+   "municipio": "Anastácio",
+   "uf": "MS",
+   "nome": "MANOEL APARECIDO DA SILVA",
+   "partido": "PL",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/politica/divulgados-os-nomes-dos-18-prefeitos-que-trocarao-o-psdb-pelo-pl-no/453874/",
+   "fonte_data": "2025-09-05"
+  },
+  {
+   "ibge": "5002209",
+   "municipio": "Bonito",
+   "uf": "MS",
+   "nome": "JOSMAIL RODRIGUES",
+   "partido": "PL",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/politica/divulgados-os-nomes-dos-18-prefeitos-que-trocarao-o-psdb-pelo-pl-no/453874/",
+   "fonte_data": "2025-09-05"
+  },
+  {
+   "ibge": "5002803",
+   "municipio": "Caracol",
+   "uf": "MS",
+   "nome": "CARLOS HUMBERTO PAGLIOSA",
+   "partido": "PL",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/politica/divulgados-os-nomes-dos-18-prefeitos-que-trocarao-o-psdb-pelo-pl-no/453874/",
+   "fonte_data": "2025-09-05"
+  },
+  {
+   "ibge": "5003454",
+   "municipio": "Deodápolis",
+   "uf": "MS",
+   "nome": "JEAN CARLOS SILVA GOMES",
+   "partido": "PP",
+   "fonte": "MS Especial",
+   "url": "https://msespecial.com.br/2025/10/05/pp-filia-prefeitos-ex-prefeitos-e-secretarios-de-governo-mirando-reeleicao-em-2026/",
+   "fonte_data": "2025-10-05"
+  },
+  {
+   "ibge": "5003801",
+   "municipio": "Fátima do Sul",
+   "uf": "MS",
+   "nome": "WAGNER ROBERTO PONSIANO",
+   "partido": "PL",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/politica/divulgados-os-nomes-dos-18-prefeitos-que-trocarao-o-psdb-pelo-pl-no/453874/",
+   "fonte_data": "2025-09-05"
+  },
+  {
+   "ibge": "5005152",
+   "municipio": "Juti",
+   "uf": "MS",
+   "nome": "GILSON MARCOS DA CRUZ",
+   "partido": "PP",
+   "fonte": "MS Especial",
+   "url": "https://msespecial.com.br/2025/10/05/pp-filia-prefeitos-ex-prefeitos-e-secretarios-de-governo-mirando-reeleicao-em-2026/",
+   "fonte_data": "2025-10-05"
+  },
+  {
+   "ibge": "5005681",
+   "municipio": "Mundo Novo",
+   "uf": "MS",
+   "nome": "ROSARIA DE FATIMA IVANTES LUCCA ANDRADE",
+   "partido": "PL",
+   "fonte": "TV Sobrinho",
+   "url": "https://www.tvsobrinho.com.br/2026/03/05/prefeita-do-pl-de-mundo-novo-mostra-preferencia-por-reinaldo-e-cita-nelsinho-na-corrida-ao-senado/",
+   "fonte_data": "2026-03-05"
+  },
+  {
+   "ibge": "5006259",
+   "municipio": "Novo Horizonte do Sul",
+   "uf": "MS",
+   "nome": "ALDENIR BARBOSA DO NASCIMENTO",
+   "partido": "PL",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/politica/divulgados-os-nomes-dos-18-prefeitos-que-trocarao-o-psdb-pelo-pl-no/453874/",
+   "fonte_data": "2025-09-05"
+  },
+  {
+   "ibge": "5006275",
+   "municipio": "Paraíso das Águas",
+   "uf": "MS",
+   "nome": "IVAN DA CRUZ PEREIRA",
+   "partido": "PL",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/politica/divulgados-os-nomes-dos-18-prefeitos-que-trocarao-o-psdb-pelo-pl-no/453874/",
+   "fonte_data": "2025-09-05"
+  },
+  {
+   "ibge": "5007703",
+   "municipio": "Sete Quedas",
+   "uf": "MS",
+   "nome": "ERLON FERNANDO POSSA DANELUZ",
+   "partido": "PL",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/politica/divulgados-os-nomes-dos-18-prefeitos-que-trocarao-o-psdb-pelo-pl-no/453874/",
+   "fonte_data": "2025-09-05"
+  },
+  {
+   "ibge": "5007950",
+   "municipio": "Tacuru",
+   "uf": "MS",
+   "nome": "ROGÉRIO DE SOUZA TORQUETTI",
+   "partido": "PL",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/politica/divulgados-os-nomes-dos-18-prefeitos-que-trocarao-o-psdb-pelo-pl-no/453874/",
+   "fonte_data": "2025-09-05"
+  },
+  {
+   "ibge": "5100359",
+   "municipio": "Alto Boa Vista",
+   "uf": "MT",
+   "nome": "JOSÉ PEREIRA MARANHÃO",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5100607",
+   "municipio": "Alto Taquari",
+   "uf": "MT",
+   "nome": "MARILDA GAROFOLO SPERANDIO",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5101852",
+   "municipio": "Bom Jesus do Araguaia",
+   "uf": "MT",
+   "nome": "MARCILEI ALVES DE OLIVEIRA",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5102504",
+   "municipio": "Cáceres",
+   "uf": "MT",
+   "nome": "ANTÔNIA ELIENE LIBERATO DIAS",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5102678",
+   "municipio": "Campo Verde",
+   "uf": "MT",
+   "nome": "ALEXANDRE LOPES DE OLIVEIRA",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5103205",
+   "municipio": "Colíder",
+   "uf": "MT",
+   "nome": "RODRIGO LUIZ BENASSI",
+   "partido": "REPUBLICANOS",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5103601",
+   "municipio": "Dom Aquino",
+   "uf": "MT",
+   "nome": "CARLOS ALBERTO DA COSTA",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5103858",
+   "municipio": "Gaúcha do Norte",
+   "uf": "MT",
+   "nome": "ARI DO PRADO",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5104559",
+   "municipio": "Itaúba",
+   "uf": "MT",
+   "nome": "ANTONIO  FERREIRA DE OLIVEIRA NETO",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5104807",
+   "municipio": "Jaciara",
+   "uf": "MT",
+   "nome": "ANDREIA WAGNER",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5105101",
+   "municipio": "Juara",
+   "uf": "MT",
+   "nome": "VALDINEI HOLANDA MORAES",
+   "partido": "REPUBLICANOS",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5106281",
+   "municipio": "Novo São Joaquim",
+   "uf": "MT",
+   "nome": "LEONARDO FARIA ZAMPA",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5106315",
+   "municipio": "Novo Santo Antônio",
+   "uf": "MT",
+   "nome": "CLEOMENES JUNIOR DIAS COSTA",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5106703",
+   "municipio": "Ponte Branca",
+   "uf": "MT",
+   "nome": "CLAYTON PARREIRA DA SILVA",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5107065",
+   "municipio": "Querência",
+   "uf": "MT",
+   "nome": "GILMAR REINOLDO WENTZ",
+   "partido": "REPUBLICANOS",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5107297",
+   "municipio": "São José do Povo",
+   "uf": "MT",
+   "nome": "IVANILDO VILELA DA SILVA",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5107305",
+   "municipio": "São José do Rio Claro",
+   "uf": "MT",
+   "nome": "TARCISIO ANOR GARBIN",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5107701",
+   "municipio": "Rosário Oeste",
+   "uf": "MT",
+   "nome": "MARIANO BALABAM",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5107776",
+   "municipio": "Santa Terezinha",
+   "uf": "MT",
+   "nome": "THIAGO CASTELLAN RIBEIRO",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5107792",
+   "municipio": "Santo Antônio do Leste",
+   "uf": "MT",
+   "nome": "MIGUEL JOSE BRUNETTA",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5108204",
+   "municipio": "Torixoréu",
+   "uf": "MT",
+   "nome": "THIAGO TIMO OLIVEIRA",
+   "partido": "PODE",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5108501",
+   "municipio": "Vera",
+   "uf": "MT",
+   "nome": "YAGO PEZARICO GIACOMELLI",
+   "partido": "UNIÃO",
+   "fonte": "O Documento",
+   "url": "https://odocumento.com.br/pivetta-e-mauro-reunem-cem-prefeitos-e-reforcam-parceria-entre-estado-e-municipios-veja-lista/",
+   "fonte_data": "2026-09-25"
+  },
+  {
+   "ibge": "5210109",
+   "municipio": "Ipameri",
+   "uf": "GO",
+   "nome": "JANIO PACHECO",
+   "partido": "PSD",
+   "fonte": "Diário de Goiás",
+   "url": "https://diariodegoias.com.br/com-caiado-psd-chega-a-40-prefeitos-filiados-em-goias/553021/",
+   "fonte_data": "2026-11-02"
+  },
+  {
+   "ibge": "5211503",
+   "municipio": "Itumbiara",
+   "uf": "GO",
+   "nome": "DIONE JOSE DE ARAUJO",
+   "partido": "PSD",
+   "fonte": "O Hoje",
+   "url": "https://ohoje.com/2026/11/03/caiado-leva-prefeitos-de-itumbiara-e-porangatu-do-ub-para-o-psd/",
+   "fonte_data": "2026-11-03"
+  },
+  {
+   "ibge": "5218003",
+   "municipio": "Porangatu",
+   "uf": "GO",
+   "nome": "VANUZA PRIMO DE ARAÚJO VALADARES",
+   "partido": "PSD",
+   "fonte": "O Hoje",
+   "url": "https://ohoje.com/2026/11/03/caiado-leva-prefeitos-de-itumbiara-e-porangatu-do-ub-para-o-psd/",
+   "fonte_data": "2026-11-03"
   }
  ],
  "auditoria": []

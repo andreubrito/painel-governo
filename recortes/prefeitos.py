@@ -34,7 +34,7 @@ def gerar(base, hoje, saida, gravar, nome_urna, nome_proprio):
             "desde": n["desde"] if confirmado else None, "partido": n["partido"] if confirmado else None,
             "partido_fonte": n["partido_fonte"] if confirmado else None, "partido_data": n["partido_data"] if confirmado else None,
             "partido_url": n["partido_url"] if confirmado else None,
-            "partido_atual": bool(confirmado and n["partido_fonte"] and not n["partido_fonte"].startswith("partido na eleição")),
+            "partido_atual": bool(confirmado and n["partido"] and n["partido_fonte"] and not n["partido_fonte"].startswith("partido na eleição")),
             "mudou": confirmado and n["papel"] != "eleito",       # não é quem a última eleição elegeu
             "fontes": [_fonte(c) for c in n["confirmado_por"]] if confirmado else [],
             "so_cadastro": confirmado and not datado and len(n["confirmado_por"]) < 2,
