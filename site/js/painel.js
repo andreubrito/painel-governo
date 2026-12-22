@@ -34,12 +34,13 @@
   const nf = new Intl.NumberFormat('pt-BR');
   function num(n) { return n == null || n === '' ? '—' : nf.format(n); }
   function pct(n, casas) { return n == null ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: casas == null ? 1 : casas, maximumFractionDigits: casas == null ? 1 : casas }) + '%'; }
-  // dinheiro: R$ 1.234.567,89 por extenso; curto (cifras e gráficos) em mil, mi e bi, sempre com a unidade escrita
+  // dinheiro: R$ 1.234.567,89 por extenso; curto (cifras e gráficos) em mil, mi, bi e tri, sempre com a unidade escrita
   function reais(v, curto) {
     if (v == null || v === '' || isNaN(v)) return '—';
     if (v < 0) return '-' + reais(-v, curto);
     if (!curto) return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const a = Math.abs(v), f = (x, c) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+    if (a >= 1e12) return `R$ ${f(v / 1e12, 2)} tri`;
     if (a >= 1e9) return `R$ ${f(v / 1e9, a >= 1e11 ? 1 : 2)} bi`;
     if (a >= 1e6) return `R$ ${f(v / 1e6, a >= 1e8 ? 0 : 1)} mi`;
     if (a >= 1e3) return `R$ ${f(v / 1e3, 0)} mil`;
