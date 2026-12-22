@@ -1,15 +1,18 @@
 {
  "chave": "PL-5538-2026",
  "rotulo": "PL 5538/2026",
- "dica": "Inclui entre as diretrizes da política de proteção da pessoa com transtorno do espectro autista a inclusão no trabalho e a atenção à saúde mental, com prevenção da depressão, da automutilação e do suicídio na adolescência e na vida adulta.",
- "ficha": "Acrescenta uma diretriz à Lei nº 12.764, de 27 de dezembro de 2012, sobre inclusão no trabalho e atenção à saúde mental de pessoas com transtorno do espectro autista na adolescência e na vida adulta. A União, com Estados, Distrito Federal e Municípios, promoverá, nos termos do regulamento, articulação com as políticas de trabalho e emprego, adaptação comunicacional e sensorial dos canais públicos de apoio emocional e prevenção do suicídio, como contato por texto e chat, capacitação de equipes e campanhas educativas.",
+ "dica": "Muda a Lei nº 12.764 para incluir, entre as diretrizes de atenção às pessoas com transtorno do espectro autista, a prevenção da depressão, da automutilação e do suicídio e o incentivo ao diagnóstico em adultos e idosos. Recebe o nome de Lei Fernanda Fialho.",
+ "ficha": "A União, com Estados, Distrito Federal e Municípios, promoverá, nos termos do regulamento, a inclusão no trabalho de pessoas com autismo, atendimento acessível nos canais públicos de apoio emocional, inclusive por mensagens de texto e chat, e a capacitação de equipes de saúde e de atendentes. Também promoverá informações técnicas e campanhas educativas, intensificadas entre 10 de setembro e 10 de outubro.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2647400",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183407"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177179",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219282"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183407",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219282",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

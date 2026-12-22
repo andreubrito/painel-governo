@@ -1,17 +1,17 @@
 {
  "chave": "PL-5855-2025",
  "rotulo": "PL 5855/2025",
- "dica": "Inclui Estados e Distrito Federal como destinatários de bens e valores perdidos em crimes da Justiça Estadual: a perda vai à União, aos Estados ou ao Distrito Federal, conforme a Justiça competente, e valores do tráfico revertem ao Funad ou a fundo estadual com idêntica função.",
- "ficha": "O valor apurado é recolhido ao Fundo Penitenciário Nacional ou a fundo estadual com idêntica função, conforme a Justiça competente. O produto da alienação dos bens apreendidos ou confiscados reverte integralmente ao Funad ou ao fundo estadual, vedada a sub-rogação sobre o valor da arrematação para saldar multas, encargos ou tributos. Bens e valores não reclamados após 360 dias do trânsito em julgado também revertem a esses fundos.",
+ "dica": "Muda o Código Penal para que a perda de bens e valores ligados ao crime possa ser decretada também em favor dos Estados e do Distrito Federal, e define a destinação desses bens ao ente responsável pela persecução penal ou, na atuação conjunta, a partilha entre os entes.",
+ "ficha": "A destinação dos bens cuja perda for decretada é definida em favor do ente federativo responsável pela persecução penal, ressalvadas as destinações legais específicas. Em atuação conjunta entre entes, os bens são partilhados proporcionalmente entre os participantes. A destinação aos fundos estaduais fica condicionada a mecanismos mínimos de transparência, controle com prestação de contas periódica, vinculação às finalidades do fundo e identificação do órgão gestor. Sem fundo estadual que atenda a esses requisitos, os bens vão ao fundo federal correspondente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2584902",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3046390"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189314"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3046390",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto inicial",
- "texto_lido_data": "2025-11-13",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189314",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

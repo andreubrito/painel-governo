@@ -1,17 +1,17 @@
 {
  "chave": "PL-487-2026",
  "rotulo": "PL 487/2026",
- "dica": "Trata o descumprimento de medida protetiva de urgência como situação de risco qualificado. A polícia deve comunicar o fato ao juiz em até 24 horas, e no primeiro descumprimento o juiz deve decretar prisão preventiva, salvo fundamentação expressa de que medida menos gravosa basta.",
- "ficha": "Se não decretar a prisão preventiva, o juiz deve impor medidas mínimas, como monitoramento eletrônico do agressor com distância mínima e proibição de contato. A vítima tem direito a acolhimento seguro, escolta policial emergencial e atendimento psicológico imediato. Institui Centros de Acolhimento 24 horas para mulheres vítimas de violência, com acolhimento imediato sem boletim de ocorrência prévio, e prevê responsabilização do Estado e de agentes públicos por omissão.",
+ "dica": "Muda a Lei nº 11.340 e o Código de Processo Penal: o descumprimento de medida protetiva passa a presumir risco à vítima, o primeiro descumprimento recomenda a prisão preventiva do agressor, e ficam instituídos Centros de Acolhimento 24 horas para mulheres vítimas de violência.",
+ "ficha": "Comunicado o descumprimento, a polícia deve registrar a ocorrência, avaliar o risco e avisar o Judiciário em até 24 (vinte e quatro) horas, e o juiz deve decidir de forma imediata. Se não decretar a prisão preventiva, o juiz precisa justificar e determinar monitoramento eletrônico do agressor. Os Centros de Acolhimento funcionam sem interrupção e acolhem sem exigir boletim de ocorrência prévio. O Estado responde civilmente por omissão injustificada ou falha grave que resulte em lesão grave ou morte da vítima.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2602591",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081953"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194696"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081953",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto inicial",
- "texto_lido_data": "2026-02-11",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194696",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-15",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

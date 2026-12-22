@@ -1,17 +1,18 @@
 {
  "chave": "PL-5478-2025",
  "rotulo": "PL 5478/2025",
- "dica": "Institui a Política Nacional de Diagnóstico e Vigilância Laboratorial (PNDVL) no SUS, para organizar e integrar a rede de laboratórios públicos e privados que fazem exames de análises clínicas ou ações de vigilância laboratorial.",
- "ficha": "Os serviços de diagnóstico laboratorial devem observar as normas da ANVISA. São requisitos de funcionamento da rede: responsável técnico habilitado, programas de controle de qualidade e rastreabilidade das amostras da coleta ao descarte. Os serviços da rede do SUS devem ser interoperáveis com a Rede Nacional de Dados em Saúde. A lei não restringe testes de triagem em unidades básicas, farmácias, consultórios e serviços itinerantes, observada a regulamentação sanitária.",
+ "dica": "Institui a Política Nacional de Diagnóstico e Vigilância Laboratorial no SUS, para organizar, fortalecer e integrar a rede de diagnóstico laboratorial do País, com diretrizes e requisitos obrigatórios para o funcionamento dessa rede.",
+ "ficha": "A rede diagnóstica deve manter responsável técnico habilitado, programas de controle de qualidade e rastreabilidade das amostras biológicas, da coleta ao descarte final. Os serviços da rede do SUS devem assegurar a interoperabilidade de seus sistemas com a Rede Nacional de Dados em Saúde. Os dados laboratoriais dos usuários são confidenciais. A coordenação nacional cabe à direção nacional do SUS, e a lei não restringe testes de triagem por serviços públicos ou privados, observada a regulamentação sanitária.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2578689",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211864"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177077",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6254a818-a761-4ce4-9015-99a008d2bf01"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211864",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
- "texto_lido_data": "2026-12-09",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6254a818-a761-4ce4-9015-99a008d2bf01",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

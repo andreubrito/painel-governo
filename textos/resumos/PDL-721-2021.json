@@ -1,16 +1,18 @@
 {
  "chave": "PDL-721-2021",
  "rotulo": "PDL 721/2021",
- "dica": "Aprova a renovação, por dez anos e sem direito de exclusividade, da autorização à Associação Cultural e Educativa de Radiodifusão Comunitária para executar radiodifusão comunitária em Santa Branca, no Estado de São Paulo.",
- "ficha": "Aprova o ato constante da Portaria do Ministério da Ciência, Tecnologia, Inovações e Comunicações nº 1.085, de 07 de junho de 2017, que renova, a partir de 16 de junho de 2015, a autorização à Associação Cultural e Educativa de Radiodifusão Comunitária para executar serviço de radiodifusão comunitária no Município de Santa Branca, no Estado de São Paulo. A renovação é pelo prazo de dez anos, sem direito de exclusividade.",
+ "dica": "Aprova o ato que renova, por 10 (dez) anos, a autorização da Associação Cultural e Educativa de Radiodifusão Comunitária - ACERC para executar serviço de radiodifusão comunitária no Município de Santa Branca, Estado de São Paulo.",
+ "ficha": "Aprova a Portaria nº 1.085, de 7 de junho de 2017, do Ministério da Ciência, Tecnologia, Inovações e Comunicações. A renovação vale por 10 (dez) anos, a partir de 16 de junho de 2015, sem direito de exclusividade. O decreto legislativo entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2299850",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/162010",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2077745"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fe985d99-22f5-4761-941a-bd3ac3aafaf5"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2077745",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fe985d99-22f5-4761-941a-bd3ac3aafaf5",
+ "fonte_lida_em": "2026-12-21",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-21",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
