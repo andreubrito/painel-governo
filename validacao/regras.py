@@ -30,6 +30,18 @@ def _encolheu(novo, anterior, chave):
     return None
 
 
+def regra_materias(materias, arquivos):
+    """Matérias em português que a lista do GDELT trouxe nesta coleta. Devolve (nivel, mensagem).
+
+    A coleta lê só o que saiu desde a anterior. Um dia inteiro passa de 250 arquivos e traz mais de 10 mil matérias; a segunda
+    coleta do mesmo dia lê poucos arquivos e traz poucas, sem que isso seja falha. Cobra-se, então, por arquivo, até o mínimo do dia.
+    """
+    if not arquivos:
+        return "ok", "nenhum arquivo novo na lista do GDELT desde a coleta anterior"
+    minimo = min(1000, 10 * arquivos)
+    return ("ok" if materias >= minimo else "erro"), f"{materias} matérias em português em {arquivos} arquivos do GDELT (mínimo: {minimo})"
+
+
 def _nome_prop(t, n, a):
     return f"{t} {n}/{a}"
 
@@ -279,7 +291,7 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if not r.get("falhas") else aviso)(f"diários sem resposta: {len(r.get('falhas') or [])}" + (f" ({', '.join(r['falhas'])})" if r.get("falhas") else ""))
         elif fonte == "noticias_prefeitos":
             r = resumo or {}
-            (ok if r.get("materias_em_portugues", 0) >= 1000 else erro)(f"{r.get('materias_em_portugues')} matérias em português na lista do GDELT")
+            regras.append(regra_materias(r.get("materias_em_portugues") or 0, r.get("arquivos_lidos") or 0))
             (ok if r.get("manchetes", 0) else erro)(f"{r.get('manchetes')} manchetes com prefeito guardadas")
             lidos, sem = r.get("arquivos_lidos") or 0, r.get("sem_resposta") or 0
             (ok if sem <= 0.1 * (lidos + sem) else aviso)(f"arquivos do GDELT sem resposta: {sem} de {lidos + sem}")
