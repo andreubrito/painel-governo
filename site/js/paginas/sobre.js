@@ -45,7 +45,7 @@
           + `${x.rotulos.length > 1 ? `<span class="glos__fonte">Vale também para: ${x.rotulos.slice(1).map(r => esc(P.frase(r))).join('; ')}</span>` : ''}`
           + `${x.termos.length ? `<span class="glos__fonte">No glossário: ${x.termos.map(id => P.termo(id)).join(', ')}</span>` : ''}</dd></div>`).join('')}</dl></div>` : '';
       }).join('') : '<p class="vazio">Nenhuma situação com esse texto.</p>';
-      document.getElementById('glosConta').textContent = q ? `${termos.length} de ${g.termos.length} termos` : `${g.termos.length} termos · conferidos em ${data(g.conferido_em)}`;
+      document.getElementById('glosConta').textContent = q ? `${termos.length} de ${g.termos.length} termos` : `${g.termos.length} termos · conferidos ${g.conferido_ate ? `de ${data(g.conferido_em)} a ${data(g.conferido_ate)}` : `em ${data(g.conferido_em)}`}`;
       document.getElementById('sitConta').textContent = q ? `${ss.length} de ${sits.length} explicações` : `${sits.length} explicações · conferidas em ${data(g.situacoes_conferidas_em)}`;
       P.params({ q: inp.value.trim() });
     };

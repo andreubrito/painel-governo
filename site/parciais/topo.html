@@ -4,8 +4,8 @@
   <div class="cs__linha">
     <a class="cs__marca" href="/" aria-label="{{NOME}}: página inicial"><svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true"><path class="cs__senado" d="M2 20 A9 9 0 0 1 20 20 Z"/><path class="cs__camara" d="M24 8 A10.5 10.5 0 0 0 45 8 Z"/></svg><span class="cs__id"><span class="cs__nome">{{NOME}}</span><span class="cs__selo" title="Ferramenta em validação: números, textos e layout podem mudar">{{SELO}}</span></span></a>
     <!--busca--><form class="cs__busca" id="csBusca" action="/busca" method="get" role="search">
-      <label class="vis-oculto" for="buscaTopo">Buscar parlamentar, partido, comissão ou proposição</label>
-      <input id="buscaTopo" name="q" type="search" placeholder="Nome, partido, comissão ou “PL 1087/2025”" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="csSug">
+      <label class="vis-oculto" for="buscaTopo">Buscar parlamentar, município, partido, comissão ou proposição</label>
+      <input id="buscaTopo" name="q" type="search" placeholder="Nome, município, partido ou “PL 1087/2025”" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="csSug">
       <button type="submit">Buscar</button>
       <div class="cs__sug" id="csSug" role="listbox" aria-label="Sugestões da busca" hidden></div>
       <span class="vis-oculto" id="csSugN" role="status"></span>
@@ -20,6 +20,7 @@
     <ul>
       <li><a href="/" data-rota="/">Hoje</a></li>
       <li><a href="/emendas" data-rota="/emendas">Emendas</a></li>
+      <li><a href="/municipios" data-rota="/municipios">Municípios</a></li>
       <li class="cs-nav__grupo" aria-hidden="true"><span>Congresso</span></li>
       <li><a href="/congresso/bancadas" data-rota="/congresso/bancadas">Bancadas</a></li>
       <li><a href="/congresso/votacoes" data-rota="/congresso/votacoes">Votações</a></li>

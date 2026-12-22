@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 
 import duckdb
 
+from tratamento.acentos import Acentos
 from tratamento.emendas import ESTADOS, TIPOS, UF_IBGE, UF_NOME, Autores, norm, separar_ex, sem_acento, titulo
 
 DESDE = 2023                      # detalhe (linhas, fichas, cortes) a partir deste ano; antes, só a série anual
@@ -34,6 +35,14 @@ def nome_proprio(s):
         partes = [x if (x in MINUSCULAS and (i or j)) else x[:1].upper() + x[1:] for j, x in enumerate(partes)]
         out.append("-".join(partes))
     return " ".join(out)
+
+
+def nome_comissao(nome, acentos):
+    """"COM. EDUCACAO" → "Comissão de Educação". O que a fonte corta ou abrevia no meio fica como está."""
+    t = re.sub(r"\bPEC Abast\b", "Pec. Abast.", titulo(nome or "Comissão"))
+    t = re.sub(r"^Com\.? (?=Mista|de |da |do |Senado)", "Comissão ", t)
+    t = re.sub(r"^Com\.? ", "Comissão de ", t)
+    return acentos.texto(re.sub(r"([,.])(?=[^\W\d_])", r"\1 ", t))
 
 
 def _r(x):
@@ -77,6 +86,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
         if UF_IBGE.get(uf):
             uf_dest[(cod, nome, ano)][UF_IBGE[uf]] += n
     autores, idx_autor, sem_ligacao = [], {}, []
+    acentos = Acentos(m.base)
 
     def autor_idx(cod, nome, ano, tipo):
         tid = TIPOS.get(tipo, ("outro",))[0]
@@ -116,7 +126,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
             k = f"c:{cod}"
             if k not in idx_autor:
                 idx_autor[k] = len(autores)
-                autores.append({"k": k, "n": titulo(nome or "Comissão"), "pid": None, "casa": None, "partido": None, "uf": None,
+                autores.append({"k": k, "n": nome_comissao(nome, acentos), "pid": None, "casa": None, "partido": None, "uf": None,
                                 "t": "comissao", "ex": None, "cods": []})
         elif tid == "relator":
             k = f"r:{cod}"
@@ -140,7 +150,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
     # comissão com dois nomes na fonte (abreviado e por extenso, cortado em 50 letras): fica o do ano mais recente
     for cod, nome in q("select cod_autor, arg_max(autor, ano) from e where tipo = 'Emenda de Comissão' and cod_autor is not null group by 1"):
         if f"c:{cod}" in idx_autor:
-            autores[idx_autor[f"c:{cod}"]]["n"] = titulo(nome)
+            autores[idx_autor[f"c:{cod}"]]["n"] = nome_comissao(nome, acentos)
 
     tipos = list(TIPOS)
     tipo_i = {t: i for i, t in enumerate(tipos)}
@@ -288,4 +298,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
         ep["autores"] = ep["autores"][:20]
     return {"parl": em_parl, "partido": em_part, "hoje": (resumo_novos and {**resumo_novos, "fonte": fonte}) or {"fonte": fonte, "sem_comparacao": True},
             "sem_ligacao": sem_ligacao, "n_linhas": sum(len(x) for x in por_ano.values()), "n_autores": len(autores),
-            "municipios": municipios}
+            "municipios": municipios, "autores": autores, "tipo_i": tipo_i, "funcao_i": funcao_i, "anos_detalhe": anos_det,
+            # emenda → autor, para o corte por município (recortes/municipios.py)
+            "autor_da_emenda": {c: chave_autor[(cod, nome, ano, tipo)] for c, cod, nome, ano, tipo in q(
+                "select distinct codigo, cod_autor, autor, ano, tipo from e where ano >= 2019 and codigo is not null")}}

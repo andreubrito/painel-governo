@@ -1,6 +1,7 @@
 {
  "sobre": "Glossário do Painel de Governo. Textos escritos em linguagem simples a partir das fontes oficiais citadas em cada termo; nenhum número vem de IA. Conferido em 15/12/2026.",
  "conferido_em": "2026-12-15",
+ "conferido_ate": "2026-12-22",
  "grupos": [
   {
    "id": "tipos",
@@ -25,6 +26,10 @@
   {
    "id": "emendas",
    "nome": "Orçamento e emendas"
+  },
+  {
+   "id": "federacao",
+   "nome": "Repasses a estados e municípios"
   }
  ],
  "fontes": {
@@ -1377,6 +1382,78 @@
     {
      "de": "rescn1",
      "ref": "arts. 43 e 44"
+    }
+   ]
+  },
+  {
+   "id": "transferencia-constitucional",
+   "termo": "Transferência constitucional",
+   "grupo": "federacao",
+   "def": "Parte da arrecadação de impostos da União que a Constituição manda entregar aos estados e municípios. O governo federal não escolhe quem recebe nem quanto: a regra já está escrita. O FPM e o FPE são as maiores.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "arts. 157 a 162"
+    }
+   ]
+  },
+  {
+   "id": "fpm",
+   "termo": "Fundo de Participação dos Municípios (FPM)",
+   "grupo": "federacao",
+   "def": "Fundo que divide entre todos os municípios uma parte do imposto de renda e do imposto sobre produtos industrializados que a União arrecada. Para a maioria dos municípios pequenos, é a principal receita. Há uma parte extra em julho, em setembro e em dezembro.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 159, I"
+    }
+   ]
+  },
+  {
+   "id": "fpe",
+   "termo": "Fundo de Participação dos Estados (FPE)",
+   "grupo": "federacao",
+   "def": "Fundo que divide entre os estados e o Distrito Federal uma parte do imposto de renda e do imposto sobre produtos industrializados que a União arrecada.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 159, I"
+    }
+   ]
+  },
+  {
+   "id": "fundeb",
+   "termo": "Fundeb",
+   "grupo": "federacao",
+   "def": "Fundo de cada estado que junta parte dos impostos estaduais e municipais, com complemento da União, e a distribui para a educação básica conforme o número de alunos. No painel aparece a parte que passa pela União.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 212-A"
+    }
+   ]
+  },
+  {
+   "id": "royalties",
+   "termo": "Royalties e compensações",
+   "grupo": "federacao",
+   "def": "Pagamento aos estados e municípios pela exploração de petróleo, gás, minérios e água para energia em seu território ou no mar em frente a ele.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 20, § 1º"
+    }
+   ]
+  },
+  {
+   "id": "transferencia-especial",
+   "termo": "Transferência especial",
+   "grupo": "federacao",
+   "def": "Forma de emenda individual em que o dinheiro vai direto para o estado ou o município, sem convênio nem projeto definido antes. Ficou conhecida como “emenda Pix”. Não pode pagar pessoal nem dívida.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 166-A"
     }
    ]
   }

@@ -104,24 +104,29 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 12px)}
 .cs-rolou .cs--busca .cs__busca{position:fixed;z-index:60;top:calc(var(--topo-fixo) + 8px);right:max(var(--m),calc((100vw - var(--larg))/2 + var(--m)));width:min(460px,calc(100vw - 2*var(--m)));box-shadow:0 0 0 8px var(--fundo)}
 /* o menu cabe sempre em uma linha, também com o botão Buscar do cabeçalho compacto: primeiro aperta o espaço,
    depois troca o nome do grupo por um traço, diminui a letra e, por fim, tira o traço e encolhe a margem.
-   Larguras medidas em 15/12/2026, com Emendas e "O que se votou" no menu, 12 links (testes/navegador.js confere em
-   várias larguras): cada estado cabe a partir de 1.473, 1.377, 1.089, 966 e 861 px */
-@media (max-width:1490px){
+   Larguras medidas em 22/12/2026, com Emendas, Municípios e "O que se votou" no menu, 13 links (testes/navegador.js
+   confere em várias larguras): cada estado cabe a partir de 1.571, 1.476, 1.181, 1.061, 931 e 861 px */
+@media (max-width:1590px){
   .cs-nav__dentro,.cs-nav ul{gap:0 16px}
 }
-@media (max-width:1385px){
+@media (max-width:1490px){
   .cs-nav li.cs-nav__grupo{align-self:center;height:16px;padding:0}
   .cs-nav__grupo span{display:none}
 }
-@media (max-width:1095px){
+@media (max-width:1195px){
   .cs-nav__dentro,.cs-nav ul{gap:0 10px}
   .cs-nav a{font-size:13.5px}
 }
-@media (min-width:861px) and (max-width:980px){
+@media (min-width:861px) and (max-width:1070px){
   .cs-nav__dentro{padding:0 16px}
   .cs-nav__dentro,.cs-nav ul{gap:0 8px}
   .cs-nav a{font-size:13px}
   .cs-nav li.cs-nav__grupo{display:none}
+}
+@media (min-width:861px) and (max-width:945px){
+  .cs-nav__dentro,.cs-nav ul{gap:0 5px}
+  .cs-nav a{font-size:12.5px}
+  .cs-nav__busca{padding:0 7px}
 }
 @media (max-width:860px){
   :root{--topo-fixo:55px}
@@ -549,6 +554,7 @@ div.blk__tit{margin-top:2px}
   .item__tit a::after,.blk__tit a::after,.blk__l1 a::after,a.resumo__rot::after,.atalhos a::after{top:-15px;bottom:-15px}
 }
 @media (max-width:480px){
+  .cifras--ficha .cifra__n:not(.cifra__n--txt){font-size:min(26px,6.6vw);white-space:nowrap}   /* "R$ 365,7 bi" em meia tela, sem quebrar */
   .ficha-cab{grid-template-columns:minmax(0,1fr)}
   .foto{width:84px;height:108px}
   .linha-barra{grid-template-columns:122px minmax(0,1fr) 46px;gap:8px}   /* cabe o nome de partido mais longo (Solidariedade, Republicanos) */

@@ -169,6 +169,81 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             for k in ("emendas", "convenios", "parcerias", "favorecidos"):
                 m = _encolheu(resumo, resumo_anterior, k)
                 (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
+        elif fonte == "municipios":
+            con = duckdb.connect()
+            n, dist, pop, sem_pop, sem_pib, sem_tse = con.execute(f"""select count(*), count(distinct ibge), sum(pop), count(*) filter (pop is null), count(*) filter (pib is null),
+                count(*) filter (tse is null) from read_parquet('{d}/municipios.parquet')""").fetchone()
+            (ok if 5565 <= n <= 5600 and dist == n else erro)(f"{n} municípios, {dist} códigos do IBGE diferentes (esperado: 5.571)")
+            (ok if 190e6 < (pop or 0) < 240e6 else erro)(f"população somada: {pop}")
+            (ok if sem_pop == 0 else aviso)(f"municípios sem população: {sem_pop}")
+            (ok if sem_pib <= 5 else aviso if sem_pib < 60 else erro)(f"municípios sem PIB na fonte: {sem_pib}")
+            (ok if sem_tse == 0 else aviso)(f"municípios sem código do TSE: {sem_tse}")
+            ufs = _ler(d, "ufs.json")
+            (ok if len(ufs) == 27 else erro)(f"{len(ufs)} estados")
+            dif = abs(sum(u["pop"] or 0 for u in ufs.values()) - (pop or 0))
+            (ok if dif <= 100 else aviso)(f"diferença entre a soma dos municípios e a dos estados: {dif} habitantes")
+        elif fonte == "transferencias":
+            meses = sorted((resumo or {}).get("arquivos") or {})
+            esperado = (hoje.year - int(meses[0][:4])) * 12 + hoje.month - int(meses[0][4:]) if meses else 0
+            (ok if len(meses) >= esperado else erro)(f"{len(meses)} meses, de {meses[0] if meses else None} a {meses[-1] if meses else None}")
+            con = duckdb.connect()
+            total, neg, tipos = con.execute(f"select sum(valor), count(*) filter (valor < 0), count(distinct tipo) from read_parquet('{d}/2*.parquet')").fetchone()
+            (ok if total and total / max(len(meses), 1) > 30e9 else erro)(f"média de R$ {(total or 0) / max(len(meses), 1) / 1e9:.1f} bilhões transferidos por mês")
+            (ok if tipos == 2 else aviso)(f"tipos de transferência na fonte: {tipos} (esperado: 2)")
+            cods = con.execute(f"select count(*) from read_parquet('{d}/codigos.parquet')").fetchone()[0]
+            (ok if cods >= 5560 else erro)(f"{cods} códigos de município no arquivo")
+            m = _encolheu(resumo, resumo_anterior, "linhas")
+            (erro if m else ok)(m or f"pagamentos: sem queda relevante ({(resumo or {}).get('linhas')})")
+        elif fonte == "empenhos":
+            con = duckdb.connect()
+            arq = f"read_parquet('{d}/2*.parquet')"
+            ate, fut, sem_cod, com, tot = con.execute(f"""select max(data), count(*) filter (data > '{hoje.isoformat()}'), count(*) filter (codigo is null),
+                sum(empenhado) filter (ibge is not null), sum(empenhado) from {arq}""").fetchone()
+            dias = (hoje - ate).days if ate else 999
+            (ok if dias <= 15 else aviso if dias <= 60 else erro)(f"empenhos até {ate.strftime('%d/%m/%Y') if ate else None}, {dias} dias antes da coleta")
+            (ok if fut == 0 else erro)(f"documentos com data futura: {fut}")
+            (ok if sem_cod == 0 else aviso)(f"documentos sem código de emenda: {sem_cod}")
+            parte = 100 * (com or 0) / (tot or 1)
+            (ok if parte >= 50 else erro)(f"valor empenhado com município identificado: {parte:.0f}%")
+            m = _encolheu(resumo, resumo_anterior, "empenhos")
+            (erro if m else ok)(m or f"empenhos: sem queda relevante ({(resumo or {}).get('empenhos')})")
+        elif fonte == "eleicoes":
+            r = resumo or {}
+            (ok if 5500 <= r.get("municipios_com_prefeito_eleito", 0) <= 5570 else erro)(f"prefeito eleito em {r.get('municipios_com_prefeito_eleito')} municípios")
+            (ok if r.get("municipios_2026", 0) >= 5565 else erro)(f"votos de 2026 em {r.get('municipios_2026')} municípios")
+            el = r.get("eleitos_2026") or {}
+            certo = el == {"1": 1, "3": 27, "5": 54, "6": 513}
+            (ok if certo else erro)(f"eleitos de 2026 no arquivo: {el.get('1')} presidente, {el.get('3')} governadores, {el.get('5')} senadores e {el.get('6')} deputados federais")
+            con = duckdb.connect()
+            dif = con.execute(f"""select count(*) from (select sq, turno, sum(votos) v from read_parquet('{d}/votos_2026.parquet') group by 1, 2) a
+                join read_parquet('{d}/candidatos_2026.parquet') c using (sq, turno) where a.v <> c.votos""").fetchone()[0]
+            (ok if dif == 0 else erro)(f"candidatos com soma dos municípios diferente do total: {dif}")
+        elif fonte == "bolsa_familia":
+            r = resumo or {}
+            (ok if r.get("municipios", 0) >= 5560 else erro)(f"{r.get('municipios')} municípios no último mês")
+            (ok if 10e6 < r.get("familias", 0) < 30e6 else erro)(f"{r.get('familias')} famílias no último mês ({r.get('ultimo_mes')})")
+            u = r.get("ultimo_mes") or 0
+            atraso = (hoje.year - u // 100) * 12 + hoje.month - u % 100
+            (ok if atraso <= 2 else aviso)(f"último mês publicado: {u % 100:02d}/{u // 100}")
+        elif fonte == "mcmv":
+            r = resumo or {}
+            (ok if r.get("uh_entregues", 0) <= r.get("uh_ogu", 0) else erro)(f"moradias entregues ({r.get('uh_entregues')}) não passam das contratadas ({r.get('uh_ogu')})")
+            for k in ("empreendimentos", "uh_ogu", "uh_fgts"):
+                m = _encolheu(resumo, resumo_anterior, k)
+                (erro if m or not r.get(k) else ok)(m or f"{k}: sem queda relevante ({r.get(k)})")
+        elif fonte == "mais_medicos":
+            r = resumo or {}
+            (ok if r.get("municipios", 0) >= 5000 else erro)(f"{r.get('municipios')} municípios no arquivo")
+            (ok if 0 < r.get("ocupadas", 0) <= r.get("vagas", 0) else erro)(f"{r.get('ocupadas')} vagas ocupadas de {r.get('vagas')} ativas")
+            m = _encolheu(resumo, resumo_anterior, "ocupadas")
+            (erro if m else ok)(m or "vagas ocupadas: sem queda relevante")
+        elif fonte == "novo_pac":
+            r = resumo or {}
+            (ok if r.get("completa") else aviso)(f"{r.get('propostas')} de {r.get('propostas_na_fonte')} propostas selecionadas lidas")
+            (ok if not r.get("proponentes_pendentes") else aviso)(f"cadastros de proponente ou programa sem resposta: {r.get('proponentes_pendentes')}")
+            if r.get("completa") and (resumo_anterior or {}).get("completa"):
+                m = _encolheu(resumo, resumo_anterior, "propostas")
+                (erro if m else ok)(m or "propostas: sem queda relevante")
         elif fonte == "tse":
             import csv
             with open(os.path.join(d, "camara_2027.csv"), encoding="utf-8") as f:
@@ -241,6 +316,41 @@ def validar_recortes(saida, cont):
         (ok if fora == 0 else erro)(f"eventos cancelados ou adiados na pauta de hoje ou da semana: {fora}")
         vencidos = sum(1 for p in hj["prazos_7"] if p.get("dias") is None or p["dias"] < 0)
         (ok if vencidos == 0 else aviso)(f"prazos já vencidos na lista de alerta de Hoje: {vencidos}")
+        if (cont or {}).get("municipios"):
+            validar_municipios(saida, ok, erro, aviso)
     except Exception as e:
         erro(f"validação dos recortes interrompida: {type(e).__name__}: {e}")
     return regras
+
+
+def validar_municipios(saida, ok, erro, aviso):
+    """Fichas de município e de estado: todas gravadas, somas que fecham e votos que não passam do total."""
+    lista = _ler(saida, "municipios.json")
+    col = {c: i for i, c in enumerate(lista["campos"])}
+    ls = lista["linhas"]
+    fichas = set(os.listdir(os.path.join(saida, "municipio")))
+    faltam = [x[0] for x in ls if f"{x[0]}.json" not in fichas]
+    (ok if not faltam else erro)(f"fichas de município gravadas: {len(fichas)} de {len(ls)}")
+    est = {uf[:-5] for uf in os.listdir(os.path.join(saida, "estado"))}
+    (ok if len(est) == 27 else erro)(f"fichas de estado gravadas: {len(est)}")
+    ref = _ler(saida, "municipios_ref.json")
+    if ref.get("rep"):
+        soma = sum(x[col["rep"]] or 0 for x in ls)
+        cheio = sum(v for a, d, v in lista["nacional"]["repasses"]["por_destino"] if a == ref["rep"]["ano_cheio"] and d == "M")
+        dif = abs(soma - cheio) / (cheio or 1)
+        (ok if dif < 0.001 else erro)(f"repasses de {ref['rep']['ano_cheio']}: a soma das fichas (R$ {soma / 1e9:.1f} bilhões) é igual à do arquivo (R$ {cheio / 1e9:.1f} bilhões)")
+        sem = sum(1 for x in ls if not x[col["rep"]])
+        (ok if sem <= 3 else aviso if sem <= 30 else erro)(f"municípios sem repasse em {ref['rep']['ano_cheio']}: {sem}")
+    ruins = 0
+    for x in ls[::23]:     # uma amostra de ~240 fichas, espalhada pelo país
+        f = _ler(saida, f"municipio/{x[0]}.json")
+        for b in (f.get("v26") or {}).values():
+            if sum(c[2] for c in b["c"]) > b["total"]:
+                ruins += 1
+        for a in (f.get("em") or {}).get("anos", []):
+            if a[1] < 0:
+                ruins += 1
+        r = f.get("rep")
+        if r and any(abs(sum(b[1][j] for b in r["blocos"]) - r["total"][j]) > 1 for j in range(len(r["total"]))):
+            ruins += 1
+    (ok if ruins == 0 else erro)(f"fichas da amostra com soma que não fecha: {ruins}")

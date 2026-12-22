@@ -48,17 +48,40 @@
       <div class="cifras"><div class="cifra"><span class="cifra__n">${P.reais(t[1], true)}</span><span class="cifra__r">empenhado</span></div>
         <div class="cifra"><span class="cifra__n">${P.reais(t[2], true)}</span><span class="cifra__r">pago, no ano e em restos a pagar</span></div>
         <div class="cifra"><span class="cifra__n">${num(t[0])}</span><span class="cifra__r">emendas</span></div></div>
-      <div class="colunas colunas--tab"><div><div id="tEmAno"></div></div><div>${e.destinos.length ? `<h3>Municípios que mais receberam pagamentos</h3><div id="tEmDest"></div><p class="nota">Pago a quem fica no município (prefeitura, entidade, empresa). Repasses por Banco do Brasil e Caixa e fundos estaduais ficam fora.</p>` : ''}</div></div>
-      <p class="nota"><a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=todos&aba=emendas">Ver cada emenda no painel de emendas</a>. Empenho é a reserva do dinheiro; pagamento é a saída. Nada aqui é comparado com votos.</p>${fonte(e.fonte)}</section>`;
+      <div id="tEmAno"></div>
+      <p class="nota"><a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=todos&aba=emendas">Ver cada emenda no painel de emendas</a>. Empenho é a reserva do dinheiro; pagamento é a saída.${p.municipios && p.municipios.n_emendas ? ' <a href="#municipios">Municípios que receberam</a>.' : ''} Nada aqui é comparado com os votos dados em Plenário.</p>${fonte(e.fonte)}</section>`;
   }
   function tabelaEmendas(p) {
     const e = p.emendas, R = v => P.reais(v), C = P.reaisCsv;
     const val = (rot, id) => ({ id, rot, cls: 'n', ordem: 'desc', html: x => R(x[id]), csv: x => C(x[id]) });
     P.tabela('#tEmAno', { linhas: e.anos.map(x => ({ ano: x[0], n: x[1], emp: x[2], liq: x[3], pago: x[4], rap: x[5] })), nomeCsv: `emendas_${p.id}`, ordenar: 'ano', dir: 'desc', limite: 10,
       colunas: [{ id: 'ano', rot: 'Ano', html: x => `<a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=${x.ano}&aba=emendas">${x.ano}</a>` }, { id: 'n', rot: 'Emendas', cls: 'n' }, val('Empenhado', 'emp'), val('Liquidado', 'liq'), val('Pago no ano', 'pago'), val('Restos a pagar pagos', 'rap')] });
-    if (e.destinos.length) P.tabela('#tEmDest', { linhas: e.destinos.map(x => ({ mun: x[0], uf: x[1], v: x[2] })), nomeCsv: `emendas_municipios_${p.id}`, ordenar: 'v', dir: 'desc', limite: 5,
-      colunas: [{ id: 'mun', rot: 'Município' }, { id: 'uf', rot: 'UF' }, val('Pago', 'v')] });
   }
+
+  // ---------- municípios: votos de 2026 e emendas, lado a lado ----------
+  const CARGO_2026 = { deputado: 'deputado federal', senador: 'senador', governador: 'governador', presidente: 'presidente' };
+  function secaoMunicipios(p) {
+    const m = p.municipios;
+    if (!m || !(m.n_votos || m.n_emendas)) return '';
+    const v = m.votos, t = v && v.t1;
+    return `<section class="bloco" id="municipios"><div class="bloco__top"><h2>Municípios: votos de 2026 e emendas</h2><span class="contagem">dois números, lado a lado</span></div>
+      <p class="bloco__sub">${v ? `Em 2026 concorreu a ${CARGO_2026[v.cargo]}${v.uf !== 'BR' ? ' por ' + P.lEst(v.uf) : ''}${t ? ` e teve ${num(t.votos)} votos${v.t2 ? ' no 1º turno' : ''}` : ''}. ` : 'Não aparece entre os candidatos de 2026 a presidente, governador, senador ou deputado federal. '}Emendas: empenhos de 2023 em diante com aplicação em cada município. Uma coluna não explica a outra.</p>
+      <div id="tMun"><p class="carregando">Carregando os municípios…</p></div><div id="fMun"></div></section>`;
+  }
+  async function municipios(p) {
+    const caixa = document.getElementById('tMun');
+    if (!caixa) return;
+    let d;
+    try { d = await json(`parlamentar_mun/${p.id}.json`); } catch (e) { P.falha(caixa, e, 'os municípios'); return; }
+    const C = P.reaisCsv, linhas = d.linhas.map(([id, v, tot, emp, pago]) => ({ id, nome: d.nomes[id][0], uf: d.nomes[id][1], v, p: v != null && tot ? 100 * v / tot : null, emp, pago }));
+    const temV = linhas.some(x => x.v != null), din = (rot, id) => ({ id, rot, cls: 'n', ordem: 'desc', html: x => x[id] ? 'R$ ' + num(Math.round(x[id])) : '—', csv: x => C(x[id]) });
+    P.tabela(caixa, { linhas, nomeCsv: `municipios_${p.id}`, ordenar: temV ? 'v' : 'emp', dir: 'desc', limite: 10, passo: 100, contagem: n => `${num(n)} ${n === 1 ? 'município' : 'municípios'}`,
+      colunas: [{ id: 'nome', rot: 'Município', html: x => `${P.lMun(x.id, x.nome)} <small>${x.uf}</small>` }]
+        .concat(temV ? [{ id: 'v', rot: 'Votos em 2026', cls: 'n', ordem: 'desc', html: x => num(x.v) }, { id: 'p', rot: '% dos votos no município', cls: 'n', ordem: 'desc', html: x => P.pct(x.p), csv: x => x.p == null ? '' : x.p.toFixed(2).replace('.', ',') }] : [], [din('Emendas empenhadas', 'emp'), din('Emendas pagas', 'pago')]),
+      csvColunas: [{ id: 'id', rot: 'Código IBGE' }, { id: 'nome', rot: 'Município' }, { id: 'uf', rot: 'UF' }, { id: 'v', rot: 'Votos em 2026' }, { id: 'p', rot: '% dos votos no município', v: x => x.p == null ? '' : x.p.toFixed(2).replace('.', ',') }, din('Emendas empenhadas desde 2023 (R$)', 'emp'), din('Emendas pagas desde 2023 (R$)', 'pago')] });
+    document.getElementById('fMun').innerHTML = `<p class="nota">${d.sem_municipio[0] > 0 ? `Mais ${P.reais(d.sem_municipio[0], true)} empenhados em emendas sem município identificado na fonte. ` : ''}O percentual é sobre os votos em candidatos ao mesmo cargo no município${v26Senador(d) ? '; para o Senado, cada eleitor votou em dois nomes' : ''}. <a href="/sobre#municipios">Método</a></p>${d.fonte ? fonte(d.fonte, d.ate ? 'empenhos até ' + data(d.ate) : '') : ''}`;
+  }
+  const v26Senador = d => d.votos && d.votos.cargo === 'senador';
 
   async function iniciar() {
     const id = P.param('id');
@@ -136,7 +159,7 @@
         <section class="bloco"><div class="bloco__top"><h2>Lideranças e cargos</h2></div>${(p.liderancas || []).length ? `<ul class="itens">${p.liderancas.map(l => `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${esc(l.cargo)}</div><p class="item__txt">${esc(l.bancada)}</p></div><span class="item__lado">desde ${data(l.desde)}</span></li>`).join('')}</ul>` : '<p class="vazio">Sem liderança registrada.</p>'}${fonte(p.fonte)}</section>
       </div>
 
-      ${secaoEmendas(p)}
+      ${secaoEmendas(p)}${secaoMunicipios(p)}
       <section class="bloco" id="autorias"><div class="bloco__top"><h2>Proposições de autoria</h2><span class="contagem">${camara ? 'PL, PLP, PEC, MPV, PLN, PDL e PLV desde 2023' : 'PL, PLP, PEC e PDL com tramitação nesta legislatura'}, inclusive em coautoria</span></div>
         <div id="desf"></div><div id="tAut"></div>
         <p class="nota">Desfecho: onde cada proposição está hoje, pela situação que ${camara ? 'a Câmara e o Senado informam' : 'o Senado informa'}. As aprovadas na Casa de origem seguem na outra Casa, no Congresso ou na sanção. Os números somam todas as proposições de autoria e filtram a lista.</p>
@@ -162,6 +185,7 @@
     }
     if (p.discursos) discursos(p, naCasa);
     if (p.emendas) tabelaEmendas(p);
+    municipios(p);
     P.irParaAncora();
   }
 

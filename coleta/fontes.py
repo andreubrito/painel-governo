@@ -103,4 +103,85 @@ FONTES = {
         ],
         "aviso": "Só contexto de ficha e composição eleita. Nenhum conteúdo eleitoral além do resultado oficial.",
     },
+    "municipios": {
+        "nome": "IBGE — municípios, população e PIB",
+        "pagina": "https://www.ibge.gov.br/cidades-e-estados",
+        "documentacao": "https://servicodados.ibge.gov.br/api/docs/localidades e https://servicodados.ibge.gov.br/api/docs/agregados?versao=3",
+        "servicos": [
+            ("Municípios, estados e regiões", "https://servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado", "2026-12-22"),
+            ("População estimada do ano (tabela 6579)", "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/-1/variaveis/9324", "2026-12-22"),
+            ("Censo 2022: população, área e densidade (tabela 4714)", "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/-1/variaveis/93|6318|614", "2026-12-22"),
+            ("Produto interno bruto dos municípios (tabela 5938)", "https://servicodados.ibge.gov.br/api/v3/agregados/5938/periodos/-1/variaveis/37|497", "2026-12-22"),
+            ("Código do município no TSE e no IBGE", "https://cdn.tse.jus.br/estatistica/sead/odsele/municipio_tse_ibge/municipio_tse_ibge.zip", "2026-12-22"),
+        ],
+        "aviso": "O IBGE troca essas tabelas uma vez por ano; o painel consulta de novo a cada sete dias. O PIB sai com cerca de três anos de atraso.",
+    },
+    "empenhos": {
+        "nome": "Portal da Transparência (CGU) — Empenhos e pagamentos de emendas",
+        "pagina": "https://portaldatransparencia.gov.br/emendas",
+        "documentacao": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos",
+        "servicos": [
+            ("Documentos de despesa das emendas, com o município de aplicação (um arquivo por ano)",
+             "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos/{AAAA}", "2026-12-22"),
+        ],
+        "aviso": "O arquivo não desconta anulação de empenho: a soma por município fica um pouco acima do empenhado do ano no arquivo das emendas. Pessoa física não aparece pelo nome.",
+    },
+    "transferencias": {
+        "nome": "Portal da Transparência (CGU) — Recursos transferidos",
+        "pagina": "https://portaldatransparencia.gov.br/transferencias",
+        "documentacao": "https://portaldatransparencia.gov.br/download-de-dados/transferencias",
+        "servicos": [
+            ("Pagamentos do mês a estados, municípios e entidades (um arquivo por mês)",
+             "https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/transferencias/{AAAAMM}_Transferencias.zip", "2026-12-22"),
+        ],
+        "aviso": "Valores pagos, em reais correntes, desde janeiro de 2023. O mês corrente entra parcial. Benefícios pagos direto às pessoas, como o Bolsa Família, não estão neste arquivo.",
+    },
+    "eleicoes": {
+        "nome": "Tribunal Superior Eleitoral — eleitos de 2024 e votos de 2026 por município",
+        "pagina": "https://dadosabertos.tse.jus.br/",
+        "documentacao": "https://dadosabertos.tse.jus.br/dataset/candidatos-2024 e https://dadosabertos.tse.jus.br/dataset/resultados-2026",
+        "servicos": [
+            ("Candidatos de 2024 e das eleições suplementares (prefeito, vice e vereadores eleitos)",
+             "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip", "2026-12-22"),
+            ("Votos por candidato, município e zona em 2026",
+             "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_2026.zip", "2026-12-22"),
+        ],
+        "aviso": "O arquivo diz quem foi eleito, não quem está no cargo hoje: renúncia, morte, cassação e afastamento não aparecem.",
+    },
+    "bolsa_familia": {
+        "nome": "Ministério do Desenvolvimento e Assistência Social — Bolsa Família",
+        "pagina": "https://visdata.mds.gov.br/vis/data3/data-explorer.php",
+        "documentacao": "https://visdata.mds.gov.br/vis/data3/data-explorer.php",
+        "servicos": [
+            ("Famílias, pessoas e valor pago por município e mês", "https://aplicacoes.mds.gov.br/sagi/servicos/misocial?q=*:*&fq=anomes_s:[{AAAA}01 TO {AAAA}12]", "2026-12-22"),
+        ],
+    },
+    "mcmv": {
+        "nome": "Ministério das Cidades — Minha Casa, Minha Vida",
+        "pagina": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/bases-de-dados-do-programa-minha-casa-minha-vida",
+        "documentacao": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/bases-de-dados-do-programa-minha-casa-minha-vida",
+        "servicos": [
+            ("Moradias subsidiadas com recurso da União, por empreendimento", "planilha publicada na página (o endereço muda a cada mês)", "2026-12-22"),
+            ("Moradias financiadas com recurso do FGTS, por município e ano", "planilha publicada na página (o endereço muda a cada mês)", "2026-12-22"),
+        ],
+    },
+    "mais_medicos": {
+        "nome": "Ministério da Saúde — Mais Médicos",
+        "pagina": "https://opendatasus.saude.gov.br/dataset/mais-medicos",
+        "documentacao": "https://opendatasus.saude.gov.br/dataset/mais-medicos",
+        "servicos": [
+            ("Vagas ativas e ocupadas por município", "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/MaisMedicos/csv/ppf_mais_medicos.csv.zip", "2026-12-22"),
+        ],
+    },
+    "novo_pac": {
+        "nome": "Transferegov.br — Novo PAC Seleções",
+        "pagina": "https://www.gov.br/transferegov/pt-br",
+        "documentacao": "https://api-publica.transferegov.gestao.gov.br/discricionarias/openapi.json",
+        "servicos": [
+            ("Propostas selecionadas no Novo PAC Seleções", "/discricionarias/propostas-selecao-pac?situacao_proposta_selecao_pac=SELECIONADA", "2026-12-22"),
+            ("Município de quem propôs", "/discricionarias/proponentes", "2026-12-22"),
+            ("Programa e órgão", "/discricionarias/todos-programas", "2026-12-22"),
+        ],
+        "aviso": "Só o Novo PAC Seleções, em que a prefeitura ou o estado inscreve a proposta. As obras escolhidas direto pelo governo federal não têm lista aberta por município e não entram. A lista é relida uma vez por semana.",
+    },
 }

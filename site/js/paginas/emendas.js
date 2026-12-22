@@ -1,10 +1,9 @@
-/* Emendas parlamentares: empenho e pagamento por autor, partido, estado e área, com filtros na URL.
-   Fonte: arquivo diário do Portal da Transparência (CGU). Nada aqui cruza emenda com voto. */
+/* Emendas parlamentares: empenho e pagamento por autor, partido, estado, município e área, com filtros na URL.
+   Fonte: arquivos do Portal da Transparência (CGU). Nada aqui cruza emenda com voto. */
 (function () {
   'use strict';
-  const { esc, json, num, reais, reaisCsv, lParl, lPart, fonte, dataHora, data } = P;
+  const { esc, json, num, reais, reaisCsv, lParl, lPart, lMun, fonte, dataHora, data, UFS } = P;
   const PADRAO = { ano: '', tipo: '', casa: '', partido: '', uf: '', area: '', q: '', autor: '', aba: '' };
-  const UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
   const TIPO_PORTAL = { especial: 1, individual: 2 };   // codigoTipoEmenda da página da emenda no Portal (conferido em 15/12/2026)
   const portal = (c, tid) => `https://portaldatransparencia.gov.br/emendas/detalhe?codigoEmenda=${c}${TIPO_PORTAL[tid] ? '&codigoTipoEmenda=' + TIPO_PORTAL[tid] : ''}`;
   const R = (v) => reais(v, true);
@@ -52,7 +51,7 @@
       <section class="bloco" id="corte"><div class="bloco__top"><h2 id="tituloCorte"></h2></div><p class="bloco__sub" id="subCorte"></p><div id="t"></div></section>
       <section class="bloco"><div class="bloco__top"><h2>Empenhado por ano e tipo</h2><span class="contagem">${D.anos[0]} a ${ult}, em reais de cada ano</span></div>
         <div class="grafico" id="gSerie" role="img" aria-label="Valor empenhado das emendas por ano e tipo"></div><div id="tSerie"></div>${fonte(D.fonte)}</section>
-      <section class="bloco"><p class="nota"><b>Empenho</b> é a reserva do dinheiro para a despesa: o primeiro passo da execução. Depois vêm a <b>liquidação</b> (a entrega conferida) e o <b>pagamento</b>. “Restos a pagar pagos”: o que foi pago em anos seguintes. Valores em reais correntes, sem correção pela inflação. Partido: o atual de cada parlamentar, não o da época da emenda. Detalhe por emenda de ${D.desde} em diante; antes disso, só os totais do gráfico. Nada aqui é comparado com votos. <a href="/sobre#emendas">Método</a></p></section>`;
+      <section class="bloco"><p class="nota"><b>Empenho</b> é a reserva do dinheiro para a despesa: o primeiro passo da execução. Depois vêm a <b>liquidação</b> (a entrega conferida) e o <b>pagamento</b>. “Restos a pagar pagos”: o que foi pago em anos seguintes. Valores em reais correntes, sem correção pela inflação. Partido: o atual de cada parlamentar, não o da época da emenda. Detalhe por emenda de ${D.desde} em diante; antes disso, só os totais do gráfico. Nada aqui é comparado com os votos dados em Plenário. <a href="/sobre#emendas">Método</a></p></section>`;
     const form = document.getElementById('f');
     Object.keys(PADRAO).forEach(k => { form.elements[k].value = P.param(k, PADRAO[k]); });
     if (form.elements.ano.selectedIndex < 0) form.elements.ano.value = '';
@@ -72,7 +71,7 @@
           && (!f.casa || a.casa === f.casa) && (!f.partido || (a.pid && a.partido === f.partido))
           && (!f.uf || (f.uf === '-' ? !l[3] : l[3] === f.uf)) && (!f.area || l[5] === +f.area)
           && (!f.autor || a.id === f.autor)
-          && (!f.q || (cod ? l[0].startsWith(cod) : P.semAcento((a.n || '') + ' ' + (a.ex || '')).includes(q)));
+          && (!f.q || (cod ? String(l[0]).startsWith(cod) : P.semAcento((a.n || '') + ' ' + (a.ex || '')).includes(q)));
       };
       const ls = linhas.filter(ok);
       const okNovos = l => ok(l.slice(0, 5).concat([+f.area || -1], l.slice(6)));
@@ -108,7 +107,7 @@
         titulo = 'Por estado do destino';
         sub = 'Estado onde a emenda vai ser gasta, segundo o orçamento. Emendas nacionais, para uma região ou para o exterior ficam numa linha só.';
         linhasT = soma(ls, l => l[3] || '-');
-        colunas = [{ id: 'k', rot: 'Estado', v: x => x.k === '-' ? 'Nacional, região ou exterior' : UFS[x.k] || x.k }, nLink('uf')].concat(VALORES());
+        colunas = [{ id: 'k', rot: 'Estado', v: x => x.k === '-' ? 'Nacional, região ou exterior' : UFS[x.k] || x.k, html: x => x.k === '-' ? 'Nacional, região ou exterior' : P.lEst(x.k, UFS[x.k]) }, nLink('uf')].concat(VALORES());
         nome = 'emendas_por_estado_' + rotAno.replace(/ /g, '_');
       } else if (aba === 'areas') {
         titulo = 'Por área';
@@ -125,9 +124,10 @@
           { id: 'dest', rot: 'Destino' }, { id: 'area', rot: 'Área' }].concat(VALORES());
         nome = 'emendas_lista_' + rotAno.replace(/ /g, '_');
       }
-      document.getElementById('tituloCorte').textContent = aba === 'novos' ? 'Empenhos e pagamentos novos' : titulo;
+      document.getElementById('tituloCorte').textContent = aba === 'novos' ? 'Empenhos e pagamentos novos' : aba === 'municipios' ? 'Por município' : titulo;
       document.getElementById('subCorte').textContent = sub;
       if (aba === 'novos') { tab = null; abaAtual = aba; return novos(f, f.area ? okNovos : ok); }
+      if (aba === 'municipios') { tab = null; abaAtual = aba; return municipios(ok, anos, rotAno); }
       const op = { linhas: linhasT, colunas, nomeCsv: nome, ordenar, dir: 'desc', limite: 50, passo: 100,
         contagem: n => `${num(n)} ${aba === 'emendas' ? (n === 1 ? 'linha' : 'linhas') : (n === 1 ? 'item' : 'itens')}` };
       if (tab && abaAtual === aba) tab.redesenhar(linhasT); else tab = P.tabela('#t', op);
@@ -135,6 +135,38 @@
       const ta = document.getElementById('tiraAutor');
       if (ta) ta.onclick = () => { form.elements.autor.value = ''; form.onchange(); };
     };
+    // por município de aplicação: vem das notas de empenho, não do arquivo de emendas, que só traz o município em parte das linhas
+    let nomesMun = null;
+    const munAno = {};
+    async function municipios(ok, anos, rotAno) {
+      const alvo = document.getElementById('t'), vez = municipios.vez = (municipios.vez || 0) + 1;
+      document.getElementById('subCorte').textContent = 'Município onde o dinheiro é aplicado, segundo as notas de empenho. O que a fonte não liga a um município fica numa linha à parte, sem rateio.';
+      let ds;
+      try {
+        ds = await Promise.all(anos.map(a => munAno[a] || (munAno[a] = json(`emendas/mun-${a}.json`))));
+        nomesMun = nomesMun || new Map((await json('busca_municipios.json')).itens.map(x => [x[0], x]));
+      } catch (e) { P.falha(alvo, e, 'as emendas por município'); return; }
+      if (vez !== municipios.vez) return;   // o filtro mudou enquanto carregava
+      const g = new Map();
+      for (const l of ds.flatMap(d => d.linhas)) {
+        if (!ok([l[5], l[2], l[1], l[4], '', l[3]])) continue;
+        const k = l[0] || '-';
+        let x = g.get(k);
+        if (!x) g.set(k, x = { k, autores: new Set(), emp: 0, pago: 0 });
+        x.autores.add(l[1]); x.emp += l[6]; x.pago += l[7];
+      }
+      const sem = g.get('-') || { emp: 0, pago: 0 };
+      g.delete('-');
+      const ls = [...g.values()].map(x => { const m = nomesMun.get(x.k) || [x.k, 'Município ' + x.k, '']; return { id: x.k, nome: m[1], uf: m[2], na: x.autores.size, emp: x.emp, pago: x.pago }; });
+      const com = ls.reduce((t, x) => [t[0] + x.emp, t[1] + x.pago], [0, 0]);
+      alvo.innerHTML = `<div class="cifras" style="margin-bottom:12px"><div class="cifra"><span class="cifra__n">${R(com[0])}</span><span class="cifra__r">empenhado com município identificado</span></div>
+        <div class="cifra"><span class="cifra__n">${R(sem.emp)}</span><span class="cifra__r">empenhado sem município identificado</span></div></div><div id="tMun"></div>
+        <p class="nota">Soma das notas de empenho das emendas de ${rotAno}, emitidas até ${data(ds[ds.length - 1].ate)}, sem descontar as anuladas: por isso o total fica um pouco acima do empenhado mostrado no alto da página. “Pago” é o que foi pago dessas notas, no ano e depois. <a href="/sobre#municipios">Método</a></p>${fonte(ds[ds.length - 1].fonte)}`;
+      P.tabela('#tMun', { linhas: ls, nomeCsv: 'emendas_por_municipio_' + rotAno.replace(/ /g, '_'), ordenar: 'emp', dir: 'desc', limite: 50, passo: 200, vazio: 'Nenhum município com estes filtros.',
+        contagem: n => `${num(n)} ${n === 1 ? 'município' : 'municípios'}`,
+        colunas: [{ id: 'nome', rot: 'Município', html: x => `${lMun(x.id, x.nome)} <small>${x.uf}</small>` }, { id: 'na', rot: 'Autores', cls: 'n', ordem: 'desc' }, val('Empenhado', 'emp'), val('Pago', 'pago')],
+        csvColunas: [{ id: 'id', rot: 'Código IBGE' }, { id: 'nome', rot: 'Município' }, { id: 'uf', rot: 'UF' }, { id: 'na', rot: 'Autores' }, val('Empenhado (R$)', 'emp'), val('Pago (R$)', 'pago')] });
+    }
     // empenhos e pagamentos novos: o que mudou de um arquivo diário do Portal para o seguinte
     async function novos(f, ok) {
       const alvo = document.getElementById('t');
@@ -167,7 +199,7 @@
         yAxis: { type: 'value', axisLabel: { formatter: x => R(x).replace('R$ ', ''), fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
         series: usa.map(i => ({ name: D.tipos[i][1], type: 'bar', stack: 'e', barMaxWidth: 30, itemStyle: { color: cores[i] }, data: anos.map(a => v(a, i, 4) || null) })),
       };
-      if (grafSerie) grafSerie.then(g => g && g.setOption(opcao, true)); else grafSerie = P.grafico(document.getElementById('gSerie'), opcao);
+      if (grafSerie) grafSerie.then(g => g && P.desenhar(g, opcao)); else grafSerie = P.grafico(document.getElementById('gSerie'), opcao);
       const linhas = anos.flatMap(a => usa.map(i => ({ ano: a, tipo: D.tipos[i][1], n: D.serie.filter(s => s[0] === a && s[1] === i).reduce((t, s) => t + s[3], 0), emp: v(a, i, 4), liq: v(a, i, 5), pago: v(a, i, 6), rap: v(a, i, 7) })).filter(x => x.emp || x.pago || x.rap));
       if (tabSerie) return tabSerie.redesenhar(linhas);
       tabSerie = P.tabela('#tSerie', { linhas, nomeCsv: 'emendas_serie_anual', ordenar: 'ano', dir: 'desc', limite: 10, passo: 100,

@@ -83,6 +83,11 @@
     if (em && !em.sem_comparacao && (em.d_empenhado || em.d_pago)) {
       poe(60, 5.5, 'Novo', 'novo', `<b>Emendas</b>: ${[em.d_empenhado > 0 ? `${P.reais(em.d_empenhado, true)} em empenhos novos` : '', em.d_pago > 0 ? `${P.reais(em.d_pago, true)} em pagamentos` : ''].filter(Boolean).join(' e ')} no arquivo do Portal da Transparência de ${ddmm(em.data_arquivo)}, em ${pl(em.n, 'emenda', 'emendas')}. <a href="/emendas?aba=novos">Ver quais</a>.`);
     }
+    const mun = h.municipios && h.municipios.empenhos;
+    if (mun && mun.n && mun.top.length) {
+      const [id, nome, uf, v] = mun.top[0];
+      poe(45, 5.7, 'Novo', 'novo', `<b>Municípios</b>: ${P.reais(mun.com, true)} empenhados em emendas para ${pl(mun.municipios, 'município', 'municípios')} entre ${ddmm(mun.de)} e ${ddmm(mun.ate)}. O maior valor foi para ${P.lMun(id, nome)} (${uf}), ${P.reais(v, true)}.`);
+    }
     const mud = h.mudancas || [];
     if (mud.length) {
       const trocas = mud.filter(m => m.de).length, outras = mud.length - trocas;
@@ -197,8 +202,17 @@
     return { tit: 'Mudanças nas bancadas', html: `<ul class="itens">${ms.map(m => `<li class="item"><span class="item__quando">${data(m.data)}<br>${tagCasa(m.casa)}</span>
       <div class="item__o"><div class="item__tit">${lParl(m.id, m.nome)}</div><p class="item__txt">${m.de ? `Mudou de partido: ${lPart(m.de)} → ${lPart(m.para)}` : esc(m.evento) + (m.situacao ? ' · ' + esc(m.situacao) : '')}</p></div><span></span></li>`).join('')}</ul>` + P.fonteDe(['camara', 'senado'], meta) };
   }
+  // o arquivo do Portal anda alguns dias atrás: o bloco diz de quando a quando são os empenhos
+  function blocoMunicipios(h) {
+    const m = h.municipios || {}, e = m.empenhos, r = m.mes;
+    if (!e || !e.n) return null;
+    const mes = r && `${['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'][r.mes % 100 - 1]} de ${Math.floor(r.mes / 100)}`;
+    return { tit: 'Empenhos de emendas nos municípios', html: `<p class="bloco__sub">De ${data(e.de)} a ${data(e.ate)}: ${P.reais(e.com, true)} para ${pl(e.municipios, 'município', 'municípios')} e ${P.reais(e.sem, true)} sem município identificado. Os cinco com mais valor:</p>
+      <ul class="itens">${e.top.slice(0, 5).map(([id, nome, uf, v, n]) => `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${P.lMun(id, nome)} <small>${uf}</small></div><p class="item__txt">${pl(n, 'emenda', 'emendas')}</p></div><span class="item__lado"><b>${P.reais(v, true)}</b></span></li>`).join('')}</ul>
+      ${r ? `<p class="nota">Repasses da União às prefeituras em ${mes}, o último mês completo: <b>${P.reais(r.total, true)}</b>, dos quais ${P.reais(r.fpm, true)} do Fundo de Participação dos Municípios. <a href="/municipios">Ver por município</a></p>` : ''}${P.fonte(m.fontes.empenhos)}` };
+  }
   function novo(h, meta) {
-    const blocos = [blocoMpvs(h, meta), blocoAndamentos(h, meta), blocoVotacoes(h, meta), blocoMudancas(h, meta)];
+    const blocos = [blocoMpvs(h, meta), blocoAndamentos(h, meta), blocoVotacoes(h, meta), blocoMudancas(h, meta), blocoMunicipios(h)].filter(Boolean);
     const cheios = blocos.filter(b => b.html), vazios = blocos.filter(b => !b.html);
     el('hojeDesde').textContent = `desde ${diaSemana(h.desde)}, ${data(h.desde)}`;
     // os blocos sem novidade cabem juntos numa linha
@@ -255,10 +269,14 @@
           const sit = p.sit || (p.camara && p.camara.situacao);
           return { x, txt: `${esc(p.fase || '')}${sit ? ' · ' + esc(frase(sit)) : ''}${ult ? ' · última tramitação em ' + data(ult.data) : ''}` }; } catch (e) { return { x, txt: '' }; }
       }
+      if (x.tipo === 'municipio') {
+        try { const m = await json(`municipio/${x.id}.json`), u = m.em && m.em.ult[0];
+          return { x, txt: u ? `Último empenho de emenda em ${data(u[0])}: ${P.reais(u[7], true)}, ${esc(m.em.autores[u[1]][0])}` : 'Sem empenho de emenda desde 2023' }; } catch (e) { return { x, txt: '' }; }
+      }
       return { x, txt: '' };
     }));
-    const link = x => x.tipo === 'parlamentar' ? lParl(x.id, x.rotulo) : x.tipo === 'partido' ? lPart(x.id) : lProp(x.id, x.rotulo);
-    caixa.innerHTML = `<ul class="itens">${linhas.map(({ x, txt }) => `<li class="item"><span class="item__quando">${esc({ parlamentar: 'Parlamentar', partido: 'Partido', proposicao: 'Proposição' }[x.tipo] || '')}</span><div class="item__o"><div class="item__tit">${link(x)}</div>${txt ? `<p class="item__txt">${txt}</p>` : ''}</div><span class="item__lado"><button class="lnk" type="button" data-tira="${esc(x.tipo + '|' + x.id)}">Tirar</button></span></li>`).join('')}</ul>
+    const link = x => x.tipo === 'parlamentar' ? lParl(x.id, x.rotulo) : x.tipo === 'partido' ? lPart(x.id) : x.tipo === 'municipio' ? P.lMun(x.id, x.rotulo) : x.tipo === 'estado' ? P.lEst(x.id, x.rotulo) : lProp(x.id, x.rotulo);
+    caixa.innerHTML = `<ul class="itens">${linhas.map(({ x, txt }) => `<li class="item"><span class="item__quando">${esc({ parlamentar: 'Parlamentar', partido: 'Partido', municipio: 'Município', estado: 'Estado', proposicao: 'Proposição' }[x.tipo] || '')}</span><div class="item__o"><div class="item__tit">${link(x)}</div>${txt ? `<p class="item__txt">${txt}</p>` : ''}</div><span class="item__lado"><button class="lnk" type="button" data-tira="${esc(x.tipo + '|' + x.id)}">Tirar</button></span></li>`).join('')}</ul>
       <p class="nota"><button class="lnk" type="button" id="listaExp">Exportar a lista</button> · <label class="lnk" style="cursor:pointer">Importar lista<input type="file" id="listaImp" accept=".json,application/json" hidden></label></p>`;
     caixa.querySelectorAll('[data-tira]').forEach(b => b.onclick = () => { const [t, i] = b.dataset.tira.split('|'); P.salvarLista(P.lista().filter(x => !(x.tipo === t && x.id === i))); minhaLista(); });
     el('listaExp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(P.lista(), null, 1)], { type: 'application/json' })); a.download = 'minha_lista_painel.json'; a.click(); };

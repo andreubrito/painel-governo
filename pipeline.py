@@ -16,7 +16,7 @@ Pastas (fora do git):
 Para simular a queda de uma fonte: PAINEL_DERRUBAR=senado python pipeline.py
 
 Prazos (para um serviço que para de responder não prender a rotina):
-  PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600); passado o prazo, a fonte falha e vale o dado anterior
+  PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600; os repasses têm 1500, em PRAZO_PROPRIO); passado o prazo, a fonte falha e vale o dado anterior
   PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 1500); a segunda tentativa
                        só acontece se ainda houver tempo
 """
@@ -32,10 +32,22 @@ import traceback
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RAIZ)
 
-from coleta import camara, congresso, discursos, emendas, fontes, http, senado, tse  # noqa: E402
+from coleta import (camara, congresso, discursos, eleicoes, emendas, empenhos, fontes, http, municipios, programas, senado,  # noqa: E402
+                    transferencias, tse)
 from validacao.regras import validar_fonte, validar_recortes  # noqa: E402
 
-FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas"]
+FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas", "municipios", "empenhos", "transferencias", "eleicoes",
+          "bolsa_familia", "mcmv", "mais_medicos", "novo_pac"]
+# Os repasses vão por último e com mais tempo: a CGU limita os pedidos, e a primeira leitura dos 48 meses leva uns 12 minutos.
+ORDEM = [f for f in FONTES if f != "transferencias"] + ["transferencias"]
+PRAZO_PROPRIO = {"transferencias": 1500}
+# Mudam uma vez por dia, por semana ou por mês: só a rotina completa consulta
+SO_NA_COMPLETA = ("tse", "discursos", "municipios", "transferencias", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac")
+# Coletores com a mesma chamada: coletar(destino, cfg, hoje, log, base_anterior). Emendas e empenhos entram também nas rotinas
+# rápidas, porque só baixam quando o Portal trocou o arquivo.
+SIMPLES = {"congresso": congresso.coletar, "emendas": emendas.coletar, "empenhos": empenhos.coletar, "municipios": municipios.coletar,
+           "transferencias": transferencias.coletar, "eleicoes": eleicoes.coletar, "bolsa_familia": programas.bolsa_familia,
+           "mcmv": programas.mcmv, "mais_medicos": programas.mais_medicos, "novo_pac": programas.novo_pac}
 FUSO = dt.timezone(dt.timedelta(hours=-3))
 
 
@@ -103,10 +115,8 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
             resumo = camara.coletar(novo, cfg, hoje, log)
         elif fonte == "senado":
             resumo = senado.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"), base_anterior=base)
-        elif fonte == "congresso":
-            resumo = congresso.coletar(novo, cfg, hoje, log, base_anterior=base)
-        elif fonte == "emendas":   # nas rotinas rápidas também: o coletor só baixa se o arquivo do Portal mudou
-            resumo = emendas.coletar(novo, cfg, hoje, log, base_anterior=base)
+        elif fonte in SIMPLES:
+            resumo = SIMPLES[fonte](novo, cfg, hoje, log, base_anterior=base)
         elif fonte == "discursos":
             resumo = discursos.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"),
                                        base_senado=os.path.join(dados, "base", "senado"), base_anterior=base)
@@ -158,7 +168,9 @@ def gerar_recortes(dados, cfg, hoje, log):
     for f in FONTES:
         c = ler_json(os.path.join(base, f, "_coleta.json"))
         if c:
-            meta[f] = {"atualizado_em": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"), "resumo": c.get("resumo")}
+            # a lista de arquivos baixados só serve ao coletor; meta.json é lido por toda página e fica pequeno
+            meta[f] = {"atualizado_em": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"),
+                       "resumo": {k: v for k, v in (c.get("resumo") or {}).items() if k != "arquivos"}}
     saida_nova = os.path.join(dados, "recortes_novo")
     shutil.rmtree(saida_nova, ignore_errors=True)
     t0 = time.time()
@@ -196,10 +208,14 @@ def principal():
         t_ini = time.time()
         prazo_fonte = float(os.environ.get("PAINEL_PRAZO_FONTE", "600"))
         total = os.environ.get("PAINEL_PRAZO_TOTAL")
-        prazo = lambda: prazo_fonte if not total else min(prazo_fonte, float(total) - (time.time() - t_ini))
-        for f in [x for x in FONTES if x in a.fontes.split(",") and not (a.rapida and x in ("tse", "discursos"))]:
+
+        def prazo(f=None):
+            da_fonte = max(prazo_fonte, PRAZO_PROPRIO.get(f, 0))
+            return da_fonte if not total else min(da_fonte, float(total) - (time.time() - t_ini))
+
+        for f in [x for x in ORDEM if x in a.fontes.split(",") and not (a.rapida and x in SO_NA_COMPLETA)]:
             log(f"— {f}")
-            execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(), a.rapida)
+            execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(f), a.rapida)
         # Segunda tentativa, um minuto depois, para as fontes que falharam (os serviços às vezes cortam uma resposta)
         repetir = [f for f, r in execucao["fontes"].items() if not r["ok"] and f not in (os.environ.get("PAINEL_DERRUBAR") or "").split(",")]
         espera = int(os.environ.get("PAINEL_ESPERA_REPETICAO", "60"))
@@ -207,7 +223,7 @@ def principal():
             time.sleep(espera)
             for f in repetir:
                 log(f"— {f} (segunda tentativa)")
-                execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(), a.rapida)
+                execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(f), a.rapida)
         elif repetir:
             log(f"  sem tempo para a segunda tentativa ({', '.join(repetir)}); vale o dado anterior")
     try:
@@ -240,7 +256,7 @@ def principal():
         c = ler_json(os.path.join(dados, "base", f, "_coleta.json"), {})
         ult = execucao["fontes"].get(f)
         saude["fontes"][f] = {"nome": fontes.FONTES[f]["nome"], "ultimo_sucesso": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"),
-                              "modo": (ult or c).get("modo"), "resumo": c.get("resumo"),
+                              "modo": (ult or c).get("modo"), "resumo": {k: v for k, v in (c.get("resumo") or {}).items() if k != "arquivos"},
                               "regras": (ult or c).get("regras"), "ultima_tentativa": (ult or c).get("fim"),
                               "ok": (ult["ok"] if ult else bool(c.get("ok"))), "mensagem": (ult or {}).get("mensagem"),
                               "vale_anterior": (ult or {}).get("vale_anterior"), "segundos": (ult or c).get("segundos")}

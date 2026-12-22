@@ -38,6 +38,11 @@ def definir_prazo(segundos):
     _PRAZO["esgotado"] = False
 
 
+def resta_do_prazo(padrao=None):
+    """Segundos que faltam para o prazo da fonte, sem interromper nada. Sem prazo definido, devolve `padrao`."""
+    return padrao if _PRAZO["fim"] is None else _PRAZO["fim"] - time.time()
+
+
 def prazo_esgotado():
     return _PRAZO["esgotado"]
 
@@ -95,8 +100,12 @@ def json_de(url, **kw):
     return json.loads(baixar(url, **kw).decode("utf-8-sig"))
 
 
-def baixar_arquivo(url, destino, tentativas=4, tempo=300):
-    """Baixa um arquivo grande direto para o disco."""
+def baixar_arquivo(url, destino, tentativas=4, tempo=300, desiste=(), resposta=None):
+    """Baixa um arquivo grande direto para o disco.
+
+    `desiste`: códigos HTTP em que não adianta (ou não se deve) insistir; o erro sai como urllib.error.HTTPError.
+    `resposta`: dicionário que recebe os cabeçalhos da resposta (tamanho, data de modificação).
+    """
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     ultimo = None
     for n in range(tentativas):
@@ -106,6 +115,8 @@ def baixar_arquivo(url, destino, tentativas=4, tempo=300):
             with urllib.request.urlopen(req, timeout=min(tempo, max(5, resta)), context=_contexto()) as r, open(destino + ".parcial", "wb") as f:
                 esperado = r.headers.get("Content-Length")
                 shutil.copyfileobj(r, f, 1 << 20)
+                if resposta is not None:
+                    resposta.update(r.headers.items())
             recebido = os.path.getsize(destino + ".parcial")
             if esperado and int(esperado) != recebido:
                 raise FalhaDeColeta(f"download incompleto: {recebido} de {esperado} bytes")
@@ -117,6 +128,8 @@ def baixar_arquivo(url, destino, tentativas=4, tempo=300):
             os.replace(destino + ".parcial", destino)
             return os.path.getsize(destino)
         except Exception as e:
+            if isinstance(e, urllib.error.HTTPError) and e.code in desiste:
+                raise
             ultimo = f"{type(e).__name__}: {e}"
             print(f"  aviso: tentativa {n + 1} de {tentativas} falhou em {url[:140]}: {ultimo}", file=sys.stderr, flush=True)
             if n + 1 < tentativas:
