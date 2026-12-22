@@ -41,7 +41,7 @@
       if (forma !== nova) corpo.innerHTML = `<section class="bloco" style="padding-top:16px"><div class="cifras" id="cif"></div></section>
         <section class="bloco"><div class="bloco__top"><h2>Municípios</h2></div><div id="t"></div>
         <p class="nota">${f.ver === 'programas' ? `Bolsa Família: famílias em ${ref.bf ? F.mesAno(ref.bf.meses[ref.bf.meses.length - 1]) : '—'}. Moradias: as subsidiadas do Minha Casa, Minha Vida contratadas desde 2009. Mais Médicos: vagas ocupadas. ${ref.pac ? 'Novo PAC: propostas da prefeitura selecionadas.' : 'Novo PAC: lista em leitura, entra quando estiver completa.'}` : `Repasses: o que a União pagou à prefeitura e aos fundos municipais em ${cheio}, o último ano completo. Emendas: empenhos com aplicação no município em ${ref.ano}, até ${ref.em ? P.data(ref.em.ate) : '—'}. As emendas pagas já estão dentro dos repasses, então as duas colunas não se somam.`} O nome é o de quem foi <b>eleito</b> em 2024 ou em eleição suplementar, não de quem está no cargo hoje. <a href="/sobre#municipios">Método</a></p>
-        ${(f.ver === 'programas' ? ['bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac'] : ['transferencias', 'empenhos']).concat(['municipios', 'eleicoes']).map(k => fonte(ref.fontes[k])).join('')}</section>`;
+        ${F.fontes(ref, (f.ver === 'programas' ? ['bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac'] : ['transferencias', 'empenhos']).concat(['municipios', 'eleicoes']))}</section>`;
       document.getElementById('cif').innerHTML = cifra(num(ls.length), ls.length === 1 ? 'município' : 'municípios') + cifra(num(soma(ls, 'pop')), `habitantes em ${ref.ibge.pop}`)
         + (f.ver === 'programas' ? (ref.bf ? cifra(num(soma(ls, 'bf')), 'famílias no Bolsa Família') : '') + (ref.mm ? cifra(num(soma(ls, 'mm')), 'vagas ocupadas no Mais Médicos') : '')
           : (ref.rep ? cifra(R(soma(ls, 'rep')), `repassados em ${cheio}`) : '') + (ref.em ? cifra(R(soma(ls, 'emp_ano')), `empenhados em emendas em ${ref.ano}`) : ''));
@@ -58,7 +58,7 @@
     function estados(f) {
       const ls = E.filter(e => (!f.uf || e.uf === f.uf) && (!f.regiao || e.regiao === f.regiao));
       corpo.innerHTML = `<section class="bloco"><div class="bloco__top"><h2>Estados</h2></div><p class="bloco__sub">Os filtros de estado e de região valem aqui. O nome abre a ficha do estado, com os repasses ao governo estadual, os municípios, a bancada no Congresso e as eleições.</p><div id="t"></div>
-        <p class="nota">Repasses de ${cheio}, o último ano completo. Emendas empenhadas em ${ref.ano}, até ${ref.em ? P.data(ref.em.ate) : '—'}. “Sem município”: a fonte só diz o estado.</p>${['transferencias', 'empenhos', 'municipios', 'bolsa_familia'].map(k => fonte(ref.fontes[k])).join('')}</section>`;
+        <p class="nota">Repasses de ${cheio}, o último ano completo. Emendas empenhadas em ${ref.ano}, até ${ref.em ? P.data(ref.em.ate) : '—'}. “Sem município”: a fonte só diz o estado.</p>${F.fontes(ref, ['transferencias', 'empenhos', 'municipios', 'bolsa_familia'])}</section>`;
       forma = 'e'; tab = null;
       P.tabela('#t', { linhas: ls, nomeCsv: 'estados', ordenar: 'pop', dir: 'desc', limite: 27, contagem: n => `${num(n)} ${n === 1 ? 'estado' : 'estados'}`,
         colunas: [{ id: 'nome', rot: 'Estado', html: e => lEst(e.uf, e.nome) }, { id: 'municipios', rot: 'Municípios', cls: 'n', ordem: 'desc', html: e => `<a href="/municipios?uf=${e.uf}">${num(e.municipios)}</a>` }, qtd('População', 'pop'),

@@ -120,7 +120,7 @@ def gravar_glossario(saida):
             raise SystemExit(f"situação {x['nomes'][0]} cita termo que não existe: {faltam}")
         for n in x["nomes"]:
             indice[chave_situacao(x["casa"], n)] = i
-    doc = {"conferido_em": g["conferido_em"], "grupos": g["grupos"], "termos": termos,
+    doc = {"conferido_em": g["conferido_em"], "conferido_ate": g.get("conferido_ate"), "grupos": g["grupos"], "termos": termos,
            "situacoes": s["situacoes"], "indice": indice,
            "fonte_situacoes": s["fonte"], "situacoes_conferidas_em": s["conferido_em"]}
     gravar(os.path.join(saida, "recortes", "glossario.json"), json.dumps(doc, ensure_ascii=False, separators=(",", ":")))

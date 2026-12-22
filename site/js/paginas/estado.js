@@ -8,18 +8,18 @@
     if (!ref.rep || !(e.rep || e.rep_mun)) return '';
     const df = e.uf === 'DF';
     return `<section class="bloco" id="repasses"><div class="bloco__top"><h2>Repasses da União</h2><span class="contagem">valores pagos, em reais de cada ano</span></div>
-      ${df ? '' : `<div class="seg" role="group" aria-label="Quem recebe"><button type="button" data-rep="rep">Governo do estado</button><button type="button" data-rep="rep_mun">Municípios do estado, somados</button></div>`}
+      <div class="seg" role="group" aria-label="Quem recebe"><button type="button" data-rep="rep">${df ? 'Parte de estado' : 'Governo do estado'}</button><button type="button" data-rep="rep_mun">${df ? 'Parte de município' : 'Municípios do estado, somados'}</button></div>
       <div class="colunas colunas--tab" style="margin-top:16px"><div><div id="tRep"></div></div><div><h3>Mês a mês</h3><div class="grafico" id="gRep" role="img" aria-label="Repasses mês a mês, constitucionais e demais"></div></div></div>
       <h3 style="margin-top:26px">Por ação do orçamento</h3><div id="tRepAcoes"></div>
-      <p class="nota">${F.avisoMeses(ref)} As emendas já pagas estão dentro destes valores. O Bolsa Família vai direto às famílias e não está aqui. <a href="/sobre#municipios">Método</a></p>${fonte(ref.fontes.transferencias)}</section>`;
+      <p class="nota">${F.avisoMeses(ref)} As emendas já pagas estão dentro destes valores. O Bolsa Família vai direto às famílias e não está aqui.${df ? ' O governo distrital recebe como estado e como município. O Fundo Constitucional do Distrito Federal, que custeia segurança, saúde e educação, não aparece neste arquivo como repasse ao governo distrital.' : ''}${F.temNegativo(e.rep) || F.temNegativo(e.rep_mun) ? ' ' + F.NEGATIVO : ''} <a href="/sobre#municipios">Método</a></p>${fonte(ref.fontes.transferencias)}</section>`;
   }
   function secaoEmendas(e, ref) {
     if (!ref.em || !e.em) return '';
-    const u = e.em.anos.find(x => x[0] === ref.ano) || [0, 0, 0, 0, 0];
-    return `<section class="bloco" id="emendas"><div class="bloco__top"><h2>Emendas para o estado</h2><span class="contagem">empenhos e pagamentos até ${data(ref.em.ate)}, pela data do documento</span></div>
-      <div class="cifras">${cifra(R(u[1] + u[3]), `empenhado em ${ref.ano}`)}${cifra(R(u[1]), 'com município identificado')}${cifra(R(u[3]), 'sem município: a fonte só diz o estado')}</div>
+    const u = e.em.anos.find(x => x[0] === ref.ano) || [0, 0, 0, 0, 0], df = e.uf === 'DF';
+    return `<section class="bloco" id="emendas"><div class="bloco__top"><h2>Emendas para o ${df ? 'Distrito Federal' : 'estado'}</h2><span class="contagem">empenhos e pagamentos até ${data(ref.em.ate)}, pela data do documento</span></div>
+      <div class="cifras">${cifra(R(u[1] + u[3]), `empenhado em ${ref.ano}`)}${df ? '' : cifra(R(u[1]), 'com município identificado') + cifra(R(u[3]), 'sem município: a fonte só diz o estado')}</div>
       <div class="colunas" style="margin-top:22px"><div><h3>Por ano</h3><div id="tEm"></div></div><div>${e.em.muns.length ? `<h3>Municípios com mais empenho em ${ref.ano}</h3><div id="tEmMun"></div>` : ''}</div></div>
-      <p class="nota"><a href="/emendas?aba=municipios&uf=${e.uf}">Ver todos os municípios, com filtro por autor, partido e área</a>. O arquivo não desconta empenho anulado.</p>${fonte(ref.fontes.empenhos)}</section>`;
+      <p class="nota">${df ? '<a href="/emendas?uf=DF">Ver no painel de emendas</a>' : `<a href="/emendas?aba=municipios&uf=${e.uf}">Ver todos os municípios, com filtro por autor, partido e área</a>`}. O arquivo não desconta empenho anulado.</p>${fonte(ref.fontes.empenhos)}</section>`;
   }
   function secaoProgramas(e, ref) {
     const g = e.prog || {}, fs = ref.fontes, ps = [];
@@ -41,8 +41,8 @@
     alvo.innerHTML = `<div class="cab"><div><span class="sobretit">${uf === 'DF' ? 'Distrito Federal' : 'Estado'} · ${esc(e.regiao)}</span><h1>${esc(e.nome)}</h1>
         <p class="cab__sub">${num(e.pop)} habitantes em ${ref.ibge.pop}${e.n_municipios > 1 ? `, em ${num(e.n_municipios)} municípios. <a href="/municipios?uf=${uf}">Ver os municípios</a>` : '.'}</p></div><div class="cab__acoes" id="acoes"></div></div>
       <nav class="atalhos" aria-label="Nesta ficha"><span class="atalhos__rot">Nesta ficha</span>${secoes.map(([a, r]) => `<a href="#${a}">${r}</a>`).join('')}</nav>
-      <section class="bloco bloco--cifras" aria-label="Números do estado"><div class="cifras cifras--ficha">${e.rep ? cifra(R(e.rep.total[j]), `repasses ao governo ${uf === 'DF' ? 'distrital' : 'do estado'} em ${ref.rep.ano_cheio}`) : ''}${e.rep_mun && uf !== 'DF' ? cifra(R(e.rep_mun.total[j]), `repasses aos municípios em ${ref.rep.ano_cheio}`) : ''}${cifra(R(e.pib), `PIB de ${ref.ibge.pib}`)}${cifra(num(dep.length + sen.length), 'parlamentares em exercício')}</div>
-        <dl class="dados">${dado('PIB por habitante', F.inteiro(e.pib / e.pop))}${dado('Área', e.area ? num(Math.round(e.area)) + ' km²' : null)}${dado('Censo 2022', e.censo ? num(e.censo) + ' habitantes' : null)}</dl>${fonte(ref.fontes.municipios)}</section>
+      <section class="bloco bloco--cifras" aria-label="Números do estado"><div class="cifras cifras--ficha">${e.rep ? cifra(R(e.rep.total[j]), `${uf === 'DF' ? 'repasses como estado' : 'repasses ao governo do estado'} em ${ref.rep.ano_cheio}`) : ''}${e.rep_mun ? cifra(R(e.rep_mun.total[j]), `${uf === 'DF' ? 'repasses como município' : 'repasses aos municípios'} em ${ref.rep.ano_cheio}`) : ''}${cifra(R(e.pib), `PIB de ${ref.ibge.pib}`)}${cifra(num(dep.length + sen.length), 'parlamentares em exercício')}</div>
+        <dl class="dados">${dado('PIB por habitante', F.inteiro(e.pib / e.pop))}${dado('Área', e.area ? num(Math.round(e.area)) + ' km²' : null)}${dado('Censo 2022', e.censo ? num(e.censo) + ' habitantes' : null)}</dl><p class="nota">PIB por habitante: PIB de ${ref.ibge.pib} dividido pela população de ${ref.ibge.pop}.</p>${F.fontes(ref, ['municipios', 'transferencias'])}</section>
       ${secaoRepasses(e, ref)}${secaoEmendas(e, ref)}${secaoProgramas(e, ref)}
       <section class="bloco" id="bancada"><div class="bloco__top"><h2>Bancada no Congresso</h2><span class="contagem">${num(dep.length)} deputados e ${num(sen.length)} senadores em exercício</span></div>
         <div class="casas"><div class="casa casa--camara"><h3 class="casa__nome">Câmara dos Deputados</h3><div id="tDep"></div></div><div class="casa casa--senado"><h3 class="casa__nome">Senado Federal</h3><div id="tSen"></div></div></div>${ref.fonte_bancada ? fonte(ref.fonte_bancada) : ''}</section>
@@ -55,11 +55,11 @@
         F.repasses({ blocos: '#tRep', acoes: '#tRepAcoes', grafico: '#gRep' }, e[k], ref, `${uf.toLowerCase()}_${k === 'rep' ? 'governo' : 'municipios'}`);
       };
       bts.forEach(b => { b.onclick = () => { P.params({ repasses: b.dataset.rep === 'rep' ? '' : 'municipios' }); pinta(b.dataset.rep); }; });
-      pinta(e.rep_mun && P.param('repasses') === 'municipios' && uf !== 'DF' ? 'rep_mun' : e.rep ? 'rep' : 'rep_mun');
+      pinta(e.rep_mun && P.param('repasses') === 'municipios' ? 'rep_mun' : e.rep ? 'rep' : 'rep_mun');
     }
     if (document.getElementById('tEm')) {
-      P.tabela('#tEm', { linhas: e.em.anos.map(x => ({ ano: x[0], emp: x[1], sem: x[3], pago: x[2] + x[4] })), nomeCsv: `emendas_${uf}`, ordenar: 'ano', dir: 'desc', limite: 10,
-        colunas: [{ id: 'ano', rot: 'Ano', ordem: 'desc' }, val('Empenhado com município', 'emp'), val('Empenhado sem município', 'sem'), val('Pago', 'pago')] });
+      P.tabela('#tEm', { linhas: e.em.anos.map(x => ({ ano: x[0], emp: x[1], sem: x[3], tudo: x[1] + x[3], pago: x[2] + x[4] })), nomeCsv: `emendas_${uf}`, ordenar: 'ano', dir: 'desc', limite: 10,
+        colunas: [{ id: 'ano', rot: 'Ano', ordem: 'desc' }].concat(uf === 'DF' ? [val('Empenhado', 'tudo')] : [val('Empenhado com município', 'emp'), val('Empenhado sem município', 'sem')], [val('Pago', 'pago')]) });
       if (e.em.muns.length) P.tabela('#tEmMun', { linhas: e.em.muns.map(x => ({ id: x[0], nome: x[1], emp: x[2], pago: x[3], n: x[4] })), nomeCsv: `emendas_municipios_${uf}`, ordenar: 'emp', dir: 'desc', limite: 8, passo: 20, contagem: n => `${num(n)} com mais empenho`,
         colunas: [{ id: 'nome', rot: 'Município', html: x => lMun(x.id, x.nome) }, val('Empenhado', 'emp'), qtd('Emendas', 'n')] });
     }

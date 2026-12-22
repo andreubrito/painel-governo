@@ -48,16 +48,14 @@
       <div class="cifras"><div class="cifra"><span class="cifra__n">${P.reais(t[1], true)}</span><span class="cifra__r">empenhado</span></div>
         <div class="cifra"><span class="cifra__n">${P.reais(t[2], true)}</span><span class="cifra__r">pago, no ano e em restos a pagar</span></div>
         <div class="cifra"><span class="cifra__n">${num(t[0])}</span><span class="cifra__r">emendas</span></div></div>
-      <div class="colunas colunas--tab"><div><div id="tEmAno"></div></div><div>${e.destinos.length ? `<h3>Municípios que mais receberam pagamentos</h3><div id="tEmDest"></div><p class="nota">Pago a quem fica no município (prefeitura, entidade, empresa). Repasses por Banco do Brasil e Caixa e fundos estaduais ficam fora.</p>` : ''}</div></div>
-      <p class="nota"><a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=todos&aba=emendas">Ver cada emenda no painel de emendas</a>. Empenho é a reserva do dinheiro; pagamento é a saída. Nada aqui é comparado com votos.</p>${fonte(e.fonte)}</section>`;
+      <div id="tEmAno"></div>
+      <p class="nota"><a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=todos&aba=emendas">Ver cada emenda no painel de emendas</a>. Empenho é a reserva do dinheiro; pagamento é a saída.${p.municipios && p.municipios.n_emendas ? ' <a href="#municipios">Municípios que receberam</a>.' : ''} Nada aqui é comparado com os votos dados em Plenário.</p>${fonte(e.fonte)}</section>`;
   }
   function tabelaEmendas(p) {
     const e = p.emendas, R = v => P.reais(v), C = P.reaisCsv;
     const val = (rot, id) => ({ id, rot, cls: 'n', ordem: 'desc', html: x => R(x[id]), csv: x => C(x[id]) });
     P.tabela('#tEmAno', { linhas: e.anos.map(x => ({ ano: x[0], n: x[1], emp: x[2], liq: x[3], pago: x[4], rap: x[5] })), nomeCsv: `emendas_${p.id}`, ordenar: 'ano', dir: 'desc', limite: 10,
       colunas: [{ id: 'ano', rot: 'Ano', html: x => `<a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=${x.ano}&aba=emendas">${x.ano}</a>` }, { id: 'n', rot: 'Emendas', cls: 'n' }, val('Empenhado', 'emp'), val('Liquidado', 'liq'), val('Pago no ano', 'pago'), val('Restos a pagar pagos', 'rap')] });
-    if (e.destinos.length) P.tabela('#tEmDest', { linhas: e.destinos.map(x => ({ mun: x[0], uf: x[1], v: x[2] })), nomeCsv: `emendas_municipios_${p.id}`, ordenar: 'v', dir: 'desc', limite: 5,
-      colunas: [{ id: 'mun', rot: 'Município' }, { id: 'uf', rot: 'UF' }, val('Pago', 'v')] });
   }
 
   // ---------- municípios: votos de 2026 e emendas, lado a lado ----------

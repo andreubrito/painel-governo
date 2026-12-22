@@ -1,6 +1,7 @@
 {
  "sobre": "Glossário do Painel de Governo. Textos escritos em linguagem simples a partir das fontes oficiais citadas em cada termo; nenhum número vem de IA. Conferido em 15/12/2026.",
  "conferido_em": "2026-12-15",
+ "conferido_ate": "2026-12-22",
  "grupos": [
   {
    "id": "tipos",
@@ -1456,6 +1457,5 @@
     }
    ]
   }
- ],
- "conferido_em_repasses": "2026-12-22"
+ ]
 }

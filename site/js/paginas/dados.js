@@ -17,7 +17,7 @@
     processos_ligados: 'proposições da Câmara achadas no Senado', mpv_tramitando: 'medidas provisórias em tramitação', prazos: 'prazos', vetos: 'vetos',
     processos_presidencia: 'matérias de autoria da Presidência', deputados_2027: 'deputados eleitos para 2027', senadores_2027: 'senadores na composição de 2027',
     municipios: 'municípios', ufs: 'estados', ano_populacao: 'ano da população', ano_censo: 'ano do Censo', ano_pib: 'ano do PIB', populacao: 'habitantes', sem_pib: 'municípios sem PIB na fonte',
-    empenhos: 'notas de empenho', baixados: 'arquivos baixados agora', codigos: 'códigos de município', linhas: 'pagamentos lidos', municipios_com_prefeito_eleito: 'municípios com prefeito eleito',
+    empenhos: 'notas de empenho', baixados: 'arquivos baixados agora', codigos: 'códigos diferentes', plano_te: 'planos de trabalho de transferência especial', linhas: 'pagamentos lidos', municipios_com_prefeito_eleito: 'municípios com prefeito eleito',
     vereadores_2024: 'vereadores eleitos em 2024', suplementares: 'eleições suplementares', linhas_votos: 'somas de voto por candidato e município', municipios_2026: 'municípios com votos de 2026', votos_presidente_1t: 'votos para presidente no 1º turno',
     meses: 'meses', ultimo_mes: 'último mês (ano e mês)', familias: 'famílias no Bolsa Família', valor: 'valor (R$)', empreendimentos: 'empreendimentos', uh_ogu: 'moradias subsidiadas', uh_entregues: 'moradias entregues', linhas_fgts: 'linhas do FGTS', uh_fgts: 'moradias financiadas pelo FGTS',
     vagas: 'vagas ativas', ocupadas: 'vagas ocupadas', propostas: 'propostas selecionadas lidas', propostas_na_fonte: 'propostas na fonte', de_prefeituras: 'propostas de prefeituras', programas: 'programas', proponentes_pendentes: 'cadastros sem resposta',

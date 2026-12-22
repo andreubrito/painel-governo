@@ -18,6 +18,11 @@ window.F = (function () {
   const tipoAutor = a => a[2] === 'parlamentar' ? [a[3], a[4]].filter(Boolean).join('-') || 'Parlamentar' : TIPO_AUTOR[a[2]] || '—';
   const portalEmenda = c => `https://portaldatransparencia.gov.br/emendas/detalhe?codigoEmenda=${encodeURIComponent(c)}`;
 
+  // várias fontes numa linha só, sem repetir nome; a data é a da coleta mais antiga entre elas
+  function fontes(ref, ids, extra) {
+    const fs = ids.map(k => ref.fontes[k]).filter(Boolean);
+    return !fs.length ? '' : P.fonte({ fontes: [...new Set(fs.flatMap(f => f.fontes))], atualizado_em: fs.map(f => f.atualizado_em).filter(Boolean).sort()[0] }, extra);
+  }
   // "novembro e dezembro de 2026": meses que o Portal ainda não fechou
   function incompletos(ref) {
     const ms = (ref.rep && ref.rep.incompletos) || [];
@@ -25,6 +30,9 @@ window.F = (function () {
     const mesmo = ms.every(m => Math.floor(m / 100) === Math.floor(ms[0] / 100));
     return mesmo ? `${lista(ms.map(m => MES[m % 100 - 1]))} de ${Math.floor(ms[0] / 100)}` : lista(ms.map(mesAno));
   }
+  // estorno ou devolução maior que o repasse do ano
+  const NEGATIVO = 'Valor negativo: estorno ou devolução maior que o pago no período, como está na fonte.';
+  const temNegativo = r => !!r && (r.meses.some(x => x[0] < 0 || x[1] < 0) || r.blocos.some(([, vs]) => vs.some(v => v < 0)) || r.acoes.some(([, , vs]) => vs.some(v => v < 0)));
   function avisoMeses(ref) {
     const t = incompletos(ref);
     return t ? `* Os dados de ${t} ainda estão incompletos na fonte: o Portal publica o FPM e o Fundeb do mês com atraso.` : '';
@@ -85,5 +93,5 @@ window.F = (function () {
     pinta(bts.some(b => b.dataset.cargo === pedido) ? pedido : bts[0].dataset.cargo);
   }
 
-  return { MES, mesAno, mesCurto, R, inteiro, val, qtd, cifra, dado, lista, rotAutor, tipoAutor, portalEmenda, incompletos, avisoMeses, repasses, secaoVotos, votos };
+  return { MES, mesAno, mesCurto, R, inteiro, val, qtd, cifra, dado, lista, rotAutor, tipoAutor, portalEmenda, fontes, NEGATIVO, temNegativo, incompletos, avisoMeses, repasses, secaoVotos, votos };
 })();

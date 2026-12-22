@@ -32,7 +32,9 @@ const ROTAS_PADRAO = [
   '/', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
   '/congresso/votacoes', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
   '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/partido?sigla=PT', '/proposicao?id=MPV-1381-2026',
-  '/emendas', '/emendas?aba=partidos&ano=todos', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos',
+  '/emendas', '/emendas?aba=partidos&ano=todos', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
+  '/municipios', '/municipios?ver=programas&uf=PE', '/municipios?aba=estados', '/municipios?aba=pais',
+  '/municipio?id=2611606', '/municipio?id=5300108', '/municipio?id=1100015&cargo=senador', '/estado?uf=PE', '/estado?uf=DF', '/busca?q=recife',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
 
