@@ -5,8 +5,8 @@ Sai com código 1 se alguma regra der resposta diferente da esperada.
 
 1. Nomes: a mesma pessoa escrita de dois modos é reconhecida, e parentes com sobrenome igual não são confundidos.
 2. Manchetes: o que avisa troca no cargo, volta do titular, processo ou mudança de partido, e de que cidade se fala.
-3. Assinaturas de diário oficial e página de mandatos do CadSUAS.
-4. Decisão: cidades inventadas, uma para cada situação que a coleta de 22/12/2026 mostrou existir. As pessoas são fictícias.
+3. Assinaturas de diário oficial, página de mandatos do CadSUAS e relatório de gestão da saúde.
+4. Decisão e grau de prova: cidades inventadas, uma para cada situação que a coleta de 22/12/2026 mostrou existir. As pessoas são fictícias.
 5. Se a pasta de recortes existir: todo nome mostrado tem fonte com data, e nenhum caso "a confirmar" mostra nome.
 """
 import argparse
@@ -22,8 +22,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from coleta.cadsuas import mandatos  # noqa: E402
 from coleta.diarios_municipais import assinaturas  # noqa: E402
+from coleta.digisus import prefeito, relatorios  # noqa: E402
 from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
-from tratamento.nomes import citada, mesma_pessoa, simples  # noqa: E402
+from tratamento.nomes import citada, consertar, mesma_pessoa, simples  # noqa: E402
 from tratamento.prefeitos import Lugares, Prefeitos, ler_leituras, ler_partidos, quem_entra, tipo_manchete  # noqa: E402
 
 HOJE = dt.date(2026, 12, 22)
@@ -82,6 +83,10 @@ def cad(nome, desde="2025-01-01", fim="2028-12-31", em=dia(3)):
     return {"cadsuas": {"em": em, "m": [[nome, desde, fim]]}}
 
 
+def sau(nome, consulta=dia(60)):
+    return {"saude": {"em": dia(3), "nome": nome, "consulta": consulta, "emissao": consulta, "tipo": "2º RDQA", "url": "https://exemplo.gov.br/rdqa.pdf"}}
+
+
 def ass(nome, data, primeira=None, subst=False):
     return {"nome": nome, "data": data, "primeira": primeira or data, "subst": subst}
 
@@ -110,11 +115,20 @@ CASOS = [
     ("Leitura vale mais que cadastro velho", cad(E) | lei(V, "vice", "2026-11-20"), "vice", V),
     ("Leitura diz que o eleito saiu, sem dizer quem entrou", cad(E) | lei(None, "a_confirmar", dia(5), eleito_saiu=True, obs="O prefeito morreu."), "a_confirmar", None),
     ("Eleito voltou por decisão da Justiça", cad(V, "2026-10-01") | {"diario": [ass(E, dia(1), dia(15))]}, "eleito", E),
+    ("Só o relatório da saúde repete o eleito", sau(E), "a_confirmar", E),
+    ("Cadastro e relatório da saúde repetem o eleito", cad(E) | sau("ZENAIDE AMARAL COUT¿NHO"), "eleito", E),
+    ("Relatório da saúde ainda com o prefeito do mandato passado", cad(E) | sau(O), "eleito", E),
+    ("Relatório da saúde traz o vice", cad(E) | sau(V), "a_confirmar", E),
+    ("Cadastro e relatório da saúde trocam", cad(V, "2026-10-01") | sau(V), "vice", V),
+    ("Relatório da saúde vencido", cad(E) | sau(V, dia(200)), "eleito", E),
 ]
+GRAUS = {"Confirmado pelo cadastro": "C", "Cadastro e relatório da saúde repetem o eleito": "C", "Cadastro e relatório da saúde trocam": "B", "Cadastro e site trocam": "B",
+         "Relatório da saúde ainda com o prefeito do mandato passado": "C", "Ato assinado depois da notícia": "A", "Leitura vale mais que cadastro velho": "A",
+         "Cadastro e diário trocam": "A", "Sem nenhuma fonte": None, "Relatório da saúde traz o vice": None}
 
 
 def montar_base(pasta):
-    linhas, tse, visto, diarios, sites, manchetes, leituras = [], {}, {}, [], {}, [], {}
+    linhas, tse, visto, diarios, sites, manchetes, leituras, saude = [], {}, {}, [], {}, [], {}, {}
     for i, (_, f, _, _) in enumerate(CASOS):
         ibge, cod, nome = f"99{i:05d}", f"{i:05d}", f"Serra {chr(65 + i)}lta"
         linhas.append((ibge, cod, nome, "SC", 1000 + i))
@@ -127,12 +141,14 @@ def montar_base(pasta):
         diarios += [a | {"uf": "SC", "assoc": "sc", "municipio": nome, "vezes": 3} for a in f.get("diario") or []]
         if f.get("site"):
             sites[ibge] = {"em": dia(2), "url": "https://exemplo.gov.br/", "visto": {k: "https://exemplo.gov.br/gabinete" for k in f["site"]}}
+        if f.get("saude"):
+            saude[ibge] = f["saude"]
         if f.get("manchete"):
             manchetes.append([f["manchete"][0], f["manchete"][1].format(nome), f"https://exemplo.com.br/{i}", "exemplo.com.br"])
         if f.get("leitura"):
             leituras[ibge] = {"ibge": ibge} | f["leitura"]
     for sub, arq, d in (("prefeitos_tse", "eleitos.json", tse), ("cadsuas", "mandatos.json", {"visto": visto}),
-                        ("diarios_municipais", "assinaturas.json", {"assinaturas": diarios}), ("sites_prefeituras", "sites.json", sites),
+                        ("diarios_municipais", "assinaturas.json", {"assinaturas": diarios}), ("sites_prefeituras", "sites.json", sites), ("digisus", "gestores.json", {"visto": saude}),
                         ("noticias_prefeitos", "manchetes.json", {"manchetes": manchetes})):
         os.makedirs(os.path.join(pasta, sub))
         with open(os.path.join(pasta, sub, arq), "w", encoding="utf-8") as g:
@@ -174,6 +190,14 @@ def principal():
 
     confere("assinaturas do diário", {k: v for k, v in assinaturas(ATO).items()}, {(E, False): 1, (V, True): 1})
     confere("mandatos em página vazia", mandatos("<html><body>erro</body></html>"), None)
+    rel = "1.3. Informações da Gestão\r\nPrefeito(a) ZENAIDE AMARAL COUTINHO\r\nSecretário(a) de Saúde FULANA\r\nFonte: (SIOPS)\r\nData da consulta: 19/10/2026\r\n"
+    confere("prefeita no relatório da saúde", prefeito(rel), (E, "2026-10-19"))
+    confere("relatório da saúde sem o nome", prefeito(rel.replace(E, "Informação indisponível na base de dados do SIOPS")), None)
+    docs = {"projetos": [{"tipo": {"ds_projeto_tipo": "1º RDQA"}, "documentos_vigentes": [{"dt_emissao": "2026-06-15 13:35:35", "ds_url_download_documento": "https://x/relatorio/rdaq/1/a.pdf"},
+                          {"dt_emissao": "2026-06-16 13:35:05", "ds_url_download_documento": "https://x/relatorio/parecer/b.pdf"}]},
+                         {"tipo": {"ds_projeto_tipo": "2º RDQA"}, "documentos_vigentes": [{"dt_emissao": "2026-10-14 13:41:15", "ds_url_download_documento": "https://x/relatorio/rdaq/1/c.pdf"}]}]}
+    confere("relatório mais novo primeiro, sem o parecer", [d[2][-5:] for d in relatorios(docs)], ["c.pdf", "a.pdf"])
+    confere("nome com letra perdida", consertar("JO¿O JOS¿ MOURA", ["JOÃO JOSÉ DE MOURA"]), "JOAO JOSE MOURA")
     pag = texto("<div>Prefeita</div><h2>Zenaide Coutinho</h2><p>Vice-Prefeito</p><h2>Otacílio Moura</h2>")
     confere("site mostra a prefeita", list(mostrados(pag, gente, "Serra Alta")), ["eleito"])
     confere("página do vice", [pagina_do_vice("https://x.gov.br/governo/vice-prefeito/"), pagina_do_vice("https://x.gov.br/prefeito-e-vice/")], [True, False])
@@ -184,6 +208,8 @@ def principal():
         for i, (oque, _, sit, nome) in enumerate(CASOS):
             n = p.no_cargo[f"99{i:05d}"]
             confere(oque, (n["situacao"], n["nome"]), (sit, nome))
+            if oque in GRAUS:
+                confere(f"{oque}: grau de prova", n["grau"], GRAUS[oque])
             if n["situacao"] == "a_confirmar":
                 confere(f"{oque}: tem motivo", bool(n["motivo"]), True)
             else:

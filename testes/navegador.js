@@ -886,8 +886,8 @@ const ROTAS_PADRAO = [
         const du = await pg.evaluate(() => ({ url: location.search, links: document.querySelectorAll('#t a[href$="#prefeitura"]').length }));
         confere(mu.sel === 'mudou' && mu.n > 20 && mu.n < 600 && mu.certos && /prefeito=confirmar/.test(du.url) && du.links > 0, `${L} a lista separa quem mudou desde a eleição e quem está a confirmar`, { ...mu, ...du });
         await vai('/dados');
-        const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.cifra__n')].map(x => x.textContent) : []; });
-        confere(co.length === 5 && co.every(x => /\d/.test(x)), `${L} a saúde dos dados mostra quantos prefeitos estão confirmados`, co);
+        const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.cifra__n')].map(x => x.textContent).concat([...b.querySelectorAll('#tProva tbody tr, #tProva .blk')].map(x => x.textContent)) : []; });
+        confere(co.length === 7 && co.every(x => /\d/.test(x)), `${L} a saúde dos dados mostra quantos prefeitos estão confirmados e com que prova`, co);
         await vai('/emendas?aba=municipios&uf=PE'); await pg.waitForSelector('#tMun a');
         const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('t').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
         confere(em.sem && em.links === 50 && !em.fora, `${L} emendas por município, com o que não tem município à parte`, em);

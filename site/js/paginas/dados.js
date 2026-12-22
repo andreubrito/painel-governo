@@ -33,18 +33,39 @@
   function rapida(f) { return f.rapida_em && f.rapida_em > (f.ultimo_sucesso || '') ? f.rapida_em : null; }
 
   // quem está no cargo de prefeito: quantos confirmados, por quantas fontes, e o resultado da amostra conferida todo mês
-  function prefeitos(c) {
-    if (!c) return '';
+  const PROVA = { A: 'Ato assinado no diário oficial, ou matéria lida, com a data', B: 'Dois cadastros ou mais com o mesmo nome', C: 'Um cadastro só' };
+  function prefeitos(c, mud) {
+    if (!c || !c.graus) return '';
     const cifra = (n, r) => `<div class="cifra"><span class="cifra__n">${n}</span><span class="cifra__r">${r}</span></div>`;
     return `<section class="bloco" id="prefeitos"><div class="bloco__top"><h2>Prefeitos no cargo</h2><span class="contagem">${num(c.municipios)} municípios, em ${P.data(c.calculado_em)}</span></div>
-      <div class="cifras">${cifra(num(c.confirmados), 'com o prefeito confirmado')}${cifra(`<a href="/municipios?prefeito=confirmar">${num(c.a_confirmar)}</a>`, 'a confirmar')}${cifra(num(c.duas_fontes), 'confirmados por duas fontes ou mais')}${cifra(`<a href="/municipios?prefeito=mudou">${num(c.fora_do_eleito)}</a>`, 'trocaram de prefeito desde a eleição de 2024')}${cifra(num(c.partido_atual), 'com o partido atual conhecido')}</div>
-      <p class="nota">${num(c.confirmados_30_dias)} foram conferidos nos últimos 30 dias. ${c.auditados ? `Na amostra conferida à mão até ${P.data(c.auditado_em)}, ${num(c.auditados_certos)} de ${num(c.auditados)} nomes estavam certos.` : ''}${c.leitura_em ? ` Última leitura dos casos em dúvida: ${P.data(c.leitura_em)}.` : ''} <a href="/sobre#prefeitos">Como é feito</a></p></section>`;
+      <div class="cifras">${cifra(num(c.confirmados), 'com o prefeito confirmado')}${cifra(`<a href="/municipios?prefeito=confirmar">${num(c.a_confirmar)}</a>`, 'a confirmar')}${cifra(`<a href="/municipios?prefeito=mudou">${num(c.fora_do_eleito)}</a>`, 'trocaram de prefeito desde a eleição de 2024')}${cifra(num(c.partido_atual), 'com o partido atual conhecido')}</div>
+      <p class="nota">${num(c.confirmados_30_dias)} foram conferidos nos últimos 30 dias e ${num(c.duas_fontes)} têm duas fontes ou mais. ${c.auditados ? `Na amostra conferida à mão até ${P.data(c.auditado_em)}, ${num(c.auditados_certos)} de ${num(c.auditados)} nomes estavam certos.` : ''}${c.leitura_em ? ` Última leitura dos casos em dúvida: ${P.data(c.leitura_em)}.` : ''} <a href="/sobre#prefeitos">Como é feito</a></p>
+      <h3 style="margin-top:22px">Que prova sustenta cada nome</h3><div id="tProva"></div>
+      <p class="nota">Acerto: nos municípios em que o prefeito também assinou ato no diário oficial, o painel refaz a conta só com os cadastros e compara o nome com o de quem assinou.</p>
+      <h3 style="margin-top:22px">Trocas registradas na base</h3>${mud.linhas.length ? '<div id="tTrocas"></div>' : `<p class="vazio">Nenhuma troca de prefeito ou de partido desde ${P.data(mud.desde)}, quando o registro começou.</p>`}</section>`;
+  }
+
+  function tabelasPrefeitos(c, mud) {
+    const parte = ([certos, total]) => total ? `${num(certos)} de ${num(total)}` : '';
+    P.tabela('#tProva', {
+      linhas: ['A', 'B', 'C'].map(g => ({ id: g, grau: g, prova: PROVA[g], n: c.graus[g], diario: c.diarios_graus[g] ? parte(c.diarios_graus[g]) : '', mao: parte(c.auditoria_graus[g]) })), nomeCsv: 'prefeitos_grau_de_prova', semOrdem: true,
+      colunas: [{ id: 'grau', rot: 'Grau', cls: 'nw' }, { id: 'prova', rot: 'O que prova' }, { id: 'n', rot: 'Municípios', cls: 'n', html: x => `<a href="/municipios?prova=${x.grau}">${num(x.n)}</a>` },
+        { id: 'diario', rot: 'Acerto contra o diário', cls: 'n', html: x => x.diario || (x.grau === 'A' ? 'é o próprio diário' : '—') }, { id: 'mao', rot: 'Acerto na amostra lida à mão', cls: 'n', html: x => x.mao || '—' }],
+    });
+    if (mud.linhas.length) P.tabela('#tTrocas', {
+      linhas: mud.linhas.map(l => Object.fromEntries(['em', 'ibge', 'municipio', 'uf', 'tipo', 'antes', 'depois', 'desde', 'grau', 'fonte', 'url'].map((k, i) => [k, l[i]]))), nomeCsv: 'prefeitos_trocas', limite: 15, ordenar: 'em', dir: 'desc',
+      colunas: [{ id: 'em', rot: 'Registrada em', cls: 'nw', html: x => P.data(x.em), ordem: 'desc' }, { id: 'municipio', rot: 'Município', v: x => `${x.municipio} (${x.uf})`, html: x => `<a href="/municipio?id=${x.ibge}#prefeitura">${esc(x.municipio)}</a> (${x.uf})` },
+        { id: 'tipo', rot: 'O que mudou' }, { id: 'antes', rot: 'Antes' }, { id: 'depois', rot: 'Depois' }, { id: 'desde', rot: 'Desde', cls: 'nw', v: x => !x.desde ? '' : x.desde.length >= 10 ? P.data(x.desde) : x.desde.split('-').reverse().join('/') },
+        { id: 'fonte', rot: 'Fonte', html: x => x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.fonte)}</a>` : esc(x.fonte) }],
+      csvColunas: [{ id: 'em', rot: 'Registrada em' }, { id: 'ibge', rot: 'Código do IBGE' }, { id: 'municipio', rot: 'Município' }, { id: 'uf', rot: 'UF' }, { id: 'tipo', rot: 'O que mudou' }, { id: 'antes', rot: 'Antes' }, { id: 'depois', rot: 'Depois' },
+        { id: 'desde', rot: 'Desde' }, { id: 'grau', rot: 'Grau de prova' }, { id: 'fonte', rot: 'Fonte' }, { id: 'url', rot: 'Endereço' }],
+    });
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
     const el = document.getElementById('saude');
-    let s, meta, pref;
-    try { [s, meta, pref] = await Promise.all([json('saude.json'), json('meta.json'), json('prefeitos_cobertura.json').catch(() => null)]); } catch (e) { P.falha(el, e, 'o relatório de saúde'); return; }
+    let s, meta, pref, mud;
+    try { [s, meta, pref, mud] = await Promise.all([json('saude.json'), json('meta.json'), json('prefeitos_cobertura.json').catch(() => null), json('prefeitos_mudancas.json').catch(() => ({ desde: null, linhas: [] }))]); } catch (e) { P.falha(el, e, 'o relatório de saúde'); return; }
     const fs = Object.entries(s.fontes);
     const ok = fs.filter(([, f]) => f.ok).length;
     const rec = s.execucao.recortes || {};
@@ -53,7 +74,7 @@
         <div class="cifra"><span class="cifra__n">${dataHora(s.execucao.fim)}</span><span class="cifra__r">fim da última execução (horário de Brasília)</span></div>
         <div class="cifra"><span class="cifra__n ${rec.ok ? 'ok' : 'ruim'}">${rec.ok ? 'Aprovados' : 'Reprovados'}</span><span class="cifra__r">dados do site na conferência final${rec.ok ? '' : ': vale a versão anterior'}</span></div></div></section>
       <section class="bloco"><div class="bloco__top"><h2>Fontes</h2></div><div id="tFontes"></div></section>
-      ${prefeitos(pref)}
+      ${prefeitos(pref, mud)}
       ${fs.map(([id, f]) => `<section class="bloco"><div class="bloco__top"><h3>${esc(f.nome)}</h3><span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span></div>
         ${f.ok ? '' : `<p class="erro">${esc(f.mensagem || 'falha sem mensagem')}${f.ultimo_sucesso ? ` · vale o dado coletado em ${dataHora(f.ultimo_sucesso)}${rapida(f) ? `, com atualização rápida em ${dataHora(rapida(f))}` : ''}` : ' · sem dado anterior: os blocos desta fonte ficam vazios'}</p>`}
         <details><summary class="lnk">Regras de validação (${(f.regras || []).length})</summary>${regras(f.regras)}</details>
@@ -63,6 +84,7 @@
       <section class="bloco"><div class="bloco__top"><h2>Histórico de execuções</h2><span class="contagem">últimas ${num(s.historico.length)}</span></div><div id="tHist"></div></section>
       <section class="bloco"><div class="bloco__top"><h2>Proposições com pendência na fonte</h2></div>
         <p class="bloco__sub">Casos que o painel não resolve sozinho. Proposição do Executivo achada no Senado com o mesmo tipo, número e ano, mas sem indicação de que veio da Câmara: fica fora da ligação até conferência. Número repetido em dois registros da Câmara: vale o mais antigo.</p><div id="tLig"></div></section>`;
+    if (pref && pref.graus) tabelasPrefeitos(pref, mud);
     P.tabela('#tFontes', {
       linhas: fs.map(([id, f]) => Object.assign({ id }, f)), nomeCsv: 'saude_fontes', semOrdem: true, limite: 10,
       colunas: [{ id: 'nome', rot: 'Fonte' }, { id: 'ok', rot: 'Estado', bloco: 'dest', v: f => f.ok ? 'Atualizada' : 'Falhou', html: f => `<span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span>` },

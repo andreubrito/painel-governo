@@ -164,7 +164,7 @@ class Recortes:
                  "municipios": "IBGE", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE",
                  "bolsa_familia": "Ministério do Desenvolvimento e Assistência Social", "mcmv": "Ministério das Cidades",
                  "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br",
-                 "prefeitos_tse": "TSE", "cadsuas": "CadSUAS (MDS)", "diarios_municipais": "diários oficiais dos municípios",
+                 "prefeitos_tse": "TSE", "cadsuas": "CadSUAS (MDS)", "digisus": "DigiSUS (Ministério da Saúde)", "diarios_municipais": "diários oficiais dos municípios",
                  "noticias_prefeitos": "imprensa (Projeto GDELT)", "sites_prefeituras": "sites das prefeituras"}
         def data(f):
             m = self.fontes_meta.get(f, {})

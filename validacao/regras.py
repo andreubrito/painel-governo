@@ -262,6 +262,14 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if idade is not None and idade <= 15 else aviso)(f"consulta mais antiga: {idade} dias")
             m = _encolheu(resumo, resumo_anterior, "com_mandato")
             (erro if m else ok)(m or "mandatos vigentes: sem queda relevante")
+        elif fonte == "digisus":
+            r = resumo or {}
+            vistos = r.get("vistos") or 0
+            (ok if r.get("municipios", 0) >= 5500 else erro)(f"{r.get('municipios')} municípios na lista (esperado: 5.570)")
+            (ok if vistos >= 0.95 * (r.get("municipios") or 1) else aviso)(f"{vistos} municípios já consultados, um a um")
+            (ok if r.get("com_nome", 0) >= 0.6 * vistos and vistos else erro)(f"{r.get('com_nome')} com o nome do prefeito no relatório de gestão da saúde")
+            m = _encolheu(resumo, resumo_anterior, "com_nome")
+            (erro if m else ok)(m or "relatórios com o nome do prefeito: sem queda relevante")
         elif fonte == "diarios_municipais":
             r = resumo or {}
             (ok if r.get("associacoes", 0) >= 12 else aviso)(f"{r.get('associacoes')} associações de municípios com diário lido")
@@ -397,4 +405,8 @@ def validar_municipios(saida, ok, erro, aviso):
         (ok if duvida == 0 else erro)(f'prefeitos "a confirmar" com nome ou sem motivo: {duvida}')
         parte = c["confirmados"] / (c["municipios"] or 1)
         (ok if parte >= 0.95 else aviso)(f"municípios com o prefeito no cargo confirmado: {c['confirmados']} de {c['municipios']} ({100 * parte:.1f}%)")
+        sem_grau = sum(1 for x in ls if (x[col["cargo_grau"]] in ("A", "B", "C")) != (x[col["cargo_sit"]] not in (None, "a_confirmar")))
+        (ok if sem_grau == 0 else erro)(f"prefeitos confirmados sem grau de prova, ou dúvida com grau: {sem_grau}")
+        comuns = [(certos, total) for certos, total in c["diarios_graus"].values() if total >= 50]
+        (ok if all(certos >= 0.98 * total for certos, total in comuns) else erro)("nome igual ao de quem assinou no diário oficial: " + (", ".join(f"{a} de {b}" for a, b in comuns) or "ainda sem atos bastantes"))
         (ok if c["fora_do_eleito"] <= 600 else erro)(f"municípios em que o prefeito no cargo não é o eleito: {c['fora_do_eleito']}")

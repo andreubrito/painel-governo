@@ -5,12 +5,19 @@ Não existe cadastro público que diga isso. O TSE diz quem foi ELEITO; o resto 
   leitura      caso em dúvida lido um a um, com a fonte (textos/prefeitos/, uma rodada por mês)
   diário       quem assinou como prefeito no diário oficial, com a data (coleta/diarios_municipais.py)
   CadSUAS      prefeito informado pela prefeitura ao MDS, com o mandato (coleta/cadsuas.py)
+  saúde        prefeito que aparece no relatório de gestão da saúde, com a data (coleta/digisus.py). Só entra na conta quando traz
+               alguém diferente do eleito em 2024: perde metade das trocas, e repetir o eleito não prova que ele continua
   site         nome que o site da prefeitura mostra (coleta/sites_prefeituras.py)
   TSE 2026     prefeito que concorreu a outro cargo teve de renunciar (coleta/prefeitos_tse.py)
   manchete     notícia de troca (coleta/noticias_prefeitos.py): avisa e põe na fila de leitura, não troca o nome
 
 A regra é errar para o lado da dúvida. O nome só sai como "em exercício" se ao menos uma fonte além da eleição o confirma e
-nenhuma mais nova o contradiz; senão sai "a confirmar", com o motivo e o eleito à vista. Cada nome leva a fonte e a data.
+nenhuma mais nova o contradiz; senão sai "a confirmar", com o motivo e o eleito à vista. Cada nome leva a fonte, a data e o
+grau de prova (docs/12_PROTOCOLO_PREFEITOS.md):
+
+  A   prova datada: ato assinado no diário oficial, ou notícia ou ato lido, com endereço
+  B   dois ou mais registros públicos independentes trazem o mesmo nome (CadSUAS e site da prefeitura; o relatório da saúde, nas trocas)
+  C   um registro só
 """
 import collections
 import datetime as dt
@@ -20,19 +27,21 @@ import re
 
 import duckdb
 
-from .nomes import citada, mesma_pessoa, partes, simples
+from .nomes import citada, consertar, mesma_pessoa, partes, simples
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEITURAS = os.path.join(RAIZ, "textos", "prefeitos")
 
 # Por quantos dias cada prova vale
-VALE = {"leitura": 60, "diario": 60, "cadsuas": 45, "site": 75}
+VALE = {"leitura": 60, "diario": 60, "cadsuas": 45, "saude": 150, "site": 75}     # o relatório da saúde sai a cada quatro meses
 DIAS_ALERTA = 45
 DIAS_SUBSTITUICAO = {"vice": 21, "outro": 7}      # substituto assinando há mais que isso, sem o titular, é quem está no cargo
 MANDATO_CURTO = 100         # mandato de semanas no CadSUAS é férias ou licença do titular
 RENUNCIA_2026 = "2026-04-04"   # seis meses antes do primeiro turno de 04/10/2026
 
-NOME_FONTE = {"leitura": "Leitura de notícia ou ato", "diario": "Diário oficial dos municípios", "cadsuas": "CadSUAS (MDS)", "site": "Site da prefeitura"}
+NOME_FONTE = {"leitura": "Leitura de notícia ou ato", "diario": "Diário oficial dos municípios", "cadsuas": "CadSUAS (MDS)",
+              "saude": "Relatório de gestão da saúde (DigiSUS)", "site": "Site da prefeitura"}
+ORDEM_FONTE = ("diario", "cadsuas", "saude", "site")
 SITUACAO = {
     "eleito": "eleito em 2024", "suplementar": "eleito em eleição suplementar", "vice": "vice que assumiu",
     "vice_exercicio": "vice em exercício, com o titular afastado", "interino": "interino, por vaga ou afastamento do prefeito e do vice",
@@ -186,8 +195,8 @@ def ler_partidos(pasta=LEITURAS):
 
 
 class Prefeitos:
-    def __init__(self, base, hoje=None, leituras=None, nomear=str.title, partidos=None):
-        self.base, self.nomear = base, nomear
+    def __init__(self, base, hoje=None, leituras=None, nomear=str.title, partidos=None, sem_diario=False):
+        self.base, self.nomear, self.sem_diario = base, nomear, sem_diario
         self.hoje = hoje or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
         self.leituras, self.auditoria = ler_leituras() if leituras is None else leituras
         self.partidos = partidos if partidos is not None else ler_partidos() if leituras is None else {}
@@ -202,7 +211,9 @@ class Prefeitos:
     def montar(self):
         self._eleitos()
         self._cadsuas()
-        self._diarios()
+        self._saude()
+        if not self.sem_diario:
+            self._diarios()
         self._sites()
         self._manchetes()
         for ibge in self.municipios:
@@ -253,6 +264,17 @@ class Prefeitos:
                 curto = bool(fim) and (dt.date.fromisoformat(fim) - dt.date.fromisoformat(desde)).days < MANDATO_CURTO
                 self._prova(ibge, "cadsuas", nome, v["em"], desde=desde, subst=curto,
                             url="https://aplicacoes.mds.gov.br/cadsuas/visualizarConsultaExterna.html")
+
+    def _saude(self):
+        for ibge, v in (_ler(os.path.join(self.base, "digisus", "gestores.json"), {}).get("visto") or {}).items():
+            if ibge not in self.municipios or not v.get("nome") or self._dias(v["consulta"]) > VALE["saude"]:
+                continue
+            m = self.municipios[ibge]
+            conhecidos = [m[p]["nome"] for p in ("eleito", "vice") if m[p]] + [(self.leituras.get(ibge) or {}).get("nome")] + [p["nome"] for p in self.provas[ibge]]
+            nome = consertar(v["nome"], conhecidos)
+            if m["eleito"] and not m["eleito"]["suplementar"] and mesma_pessoa(nome, m["eleito"]["nome"]):
+                continue            # só repete a eleição de 2024
+            self._prova(ibge, "saude", nome, v["consulta"], url=v["url"])
 
     def _diarios(self):
         d = _ler(os.path.join(self.base, "diarios_municipais", "assinaturas.json"), {"assinaturas": []})
@@ -375,9 +397,11 @@ class Prefeitos:
                 continue            # site atrasa: só pesa quando mostra um nome só e nada confirma o outro
             if L and marca <= desde_leitura and L["situacao"] != "a_confirmar":
                 continue            # a leitura já levou isso em conta
-            if p["fonte"] == "site" and L and L["situacao"] != "a_confirmar":
+            if p["fonte"] == "saude" and a_favor and p["papel"] != "vice":
+                continue            # esse cadastro atrasa e às vezes guarda o prefeito do mandato passado; o vice ali é que é novidade
+            if p["fonte"] in ("site", "saude") and L and L["situacao"] != "a_confirmar":
                 continue
-            if p["fonte"] == "cadsuas" and ult_favor_ato > marca:
+            if p["fonte"] in ("cadsuas", "saude") and ult_favor_ato > marca:
                 continue            # cadastro mais velho que o ato assinado
             if p["fonte"] == "diario" and p["papel"] == "outro" and self._dias(p["desde"] or p["data"]) - self._dias(p["data"]) < 3:
                 continue            # nome desconhecido numa assinatura só costuma ser erro de leitura do diário
@@ -390,8 +414,10 @@ class Prefeitos:
         # Uma fonte só nunca troca o nome: em Nhandeara (SP) a prefeitura fechou o mandato do eleito no CadSUAS e ele voltou três meses depois
         forte = [k for k, f in outros.items() if len(f) >= 2]
         renunciou = bool(eleito and eleito.get("cand_2026"))
-        if len(forte) == 1 and not a_favor or (not nome and len(outros) == 1):
-            escolhido = [p for p in contra if (forte or list(outros))[0] in (p["papel"], "outro:" + " ".join(partes(p["nome"])[:1] + partes(p["nome"])[-1:]))]
+        unico = [k for k, f in outros.items() if f != {"saude"}] if not nome else []
+        unico = unico if len(unico) == 1 else []
+        if len(forte) == 1 and not a_favor or unico:
+            escolhido = [p for p in contra if (forte or unico)[0] in (p["papel"], "outro:" + " ".join(partes(p["nome"])[:1] + partes(p["nome"])[-1:]))]
             papel, nome = escolhido[0]["papel"], max((p["nome"] for p in escolhido), key=len)
             sit = {"vice": "vice", "eleito": "eleito"}.get(papel, "outro")
             desde = next((p["desde"] for p in escolhido if p["fonte"] == "cadsuas"), None)
@@ -426,15 +452,15 @@ class Prefeitos:
             aviso = None            # quem leu o caso já tinha essa notícia
 
         lido = L and L["situacao"] != "a_confirmar" and self._dias(L["lido_em"]) <= VALE["leitura"]
-        confirmado = [[NOME_FONTE[p["fonte"]], p["data"], p["url"]] for p in sorted(a_favor, key=lambda p: ("diario", "cadsuas", "site").index(p["fonte"]))]
+        confirmado = [[NOME_FONTE[p["fonte"]], p["data"], p["url"]] for p in sorted(a_favor, key=lambda p: ORDEM_FONTE.index(p["fonte"]))]
         if lido:
             confirmado.insert(0, [L["fonte"] or NOME_FONTE["leitura"], L["fonte_data"] or L["lido_em"], L["url"]])
         if posse:
             confirmado.insert(0, [posse["veiculo"], posse["data"], posse["url"]])
         vistos, unicos = set(), []
         for c in confirmado:
-            if c[0] not in vistos:
-                vistos.add(c[0])
+            if c[0] not in vistos and (c[0] in NOME_FONTE.values() or c[2] not in vistos):      # a mesma matéria não conta duas vezes
+                vistos |= {c[0], c[2]}
                 unicos.append(c)
 
         if not nome:
@@ -445,6 +471,7 @@ class Prefeitos:
             p = contra[0]
             motivo = {"cadsuas": f"O CadSUAS, cadastro do MDS, traz {self._nome(ibge, p)}, desde {_br(p['desde'])}; falta uma segunda fonte.",
                       "diario": f"No diário oficial, {self._nome(ibge, p)}, assinou como prefeito em {_br(p['data'])}; falta uma segunda fonte.",
+                      "saude": f"O relatório de gestão da saúde consultado em {_br(p['data'])} traz {self._nome(ibge, p)}; falta uma segunda fonte.",
                       "site": f"O site da prefeitura mostra {self._nome(ibge, p)}; falta uma segunda fonte."}[p["fonte"]]
             if renunciou and p["papel"] == "eleito":
                 motivo = f"{self.nomear(eleito['urna'])} concorreu a {eleito['cand_2026']['cargo'].lower()} em 2026, o que obriga a renunciar, mas outra fonte ainda traz o nome."
@@ -458,9 +485,11 @@ class Prefeitos:
         troca_partido = next((a for a in recentes if a["tipo"] == "partido"), None)
         processo = next((a for a in recentes if a["tipo"] == "processo" and a["data"] > max(prova_datada, (L or {}).get("lido_em") or "")), None)
         pessoa = self._pessoa(ibge, papel, nome) if nome else {}
+        registros = {p["fonte"] for p in a_favor} - {"diario"}
+        grau = None if motivo else "A" if lido or posse or any(p["fonte"] == "diario" for p in a_favor) else "B" if len(registros) >= 2 else "C"
         return {"nome": nome, "urna": pessoa.get("urna"), "papel": papel, "situacao": "a_confirmar" if motivo else sit, "sit_provavel": sit, "desde": desde,
                 "partido": partido, "partido_fonte": partido_fonte, "partido_data": partido_data, "partido_url": partido_url, "confirmado_por": unicos,
-                "conferido_em": max((c[1] for c in unicos if c[1]), default=None), "motivo": motivo, "aviso": aviso, "aviso_partido": troca_partido, "processo": processo,
+                "conferido_em": max((c[1] for c in unicos if c[1]), default=None), "grau": grau, "motivo": motivo, "aviso": aviso, "aviso_partido": troca_partido, "processo": processo,
                 "substituto": substituto, "obs": nota or ((L.get("obs") or None) if L and L["situacao"] != "a_confirmar" else None)}
 
     def _nome(self, ibge, p):
@@ -485,10 +514,31 @@ class Prefeitos:
         n = list(self.no_cargo.values())
         conf = [x for x in n if x["situacao"] != "a_confirmar"]
         aud = [a for a in self.auditoria if a.get("resultado") in ("certo", "errado")]
+        partido = lambda x: "nenhum" if not x["partido"] else "eleicao" if x["partido_fonte"].startswith("partido na eleição") else "tse" if x["partido_url"] is None else "lido"
         return {"municipios": len(n), "confirmados": len(conf), "a_confirmar": len(n) - len(conf),
+                "graus": {g: sum(x["grau"] == g for x in conf) for g in "ABC"}, "partidos_por": dict(collections.Counter(map(partido, conf))),
+                "auditoria_graus": {g: [sum(a["resultado"] == "certo" for a in aud if a.get("grau") == g), sum(a.get("grau") == g for a in aud)] for g in "ABC"},
                 "duas_fontes": sum(len(x["confirmado_por"]) >= 2 for x in conf), "fora_do_eleito": sum(x["situacao"] != "eleito" for x in conf),
                 "confirmados_30_dias": sum(bool(x["conferido_em"]) and len(x["conferido_em"]) >= 10 and self._dias(x["conferido_em"]) <= 30 for x in conf),
                 "partido_atual": sum(bool(x["partido"]) and not x["partido_fonte"].startswith("partido na eleição") for x in conf),
                 "partido_mudou": sum(1 for k, x in self.no_cargo.items() if x["papel"] in ("eleito", "vice") and x["partido"] and self.municipios[k][x["papel"]]
                                      and simples(x["partido"]) != simples(self.municipios[k][x["papel"]]["partido"])),
                 "auditados": len(aud), "auditados_certos": sum(a["resultado"] == "certo" for a in aud), "auditado_em": max((a["lido_em"] for a in aud), default=None)}
+
+
+def conferir_com_diarios(p):
+    """Acerto dos graus B e C onde há ato assinado para comparar: {grau: [certos, conferidos]} e os casos diferentes.
+
+    Refaz a decisão sem os diários e sem as leituras, só com os registros, e compara o nome com o de quem assinou como prefeito."""
+    so_registros = Prefeitos(p.base, p.hoje, ({}, []), p.nomear, sem_diario=True).montar()
+    conta, diferentes = {"B": [0, 0], "C": [0, 0]}, []
+    for ibge, n in p.no_cargo.items():
+        r = so_registros.no_cargo[ibge]
+        if r["grau"] not in conta or n["situacao"] == "a_confirmar" or NOME_FONTE["diario"] not in {c[0] for c in n["confirmado_por"]}:
+            continue
+        certo = mesma_pessoa(n["nome"], r["nome"])
+        conta[r["grau"]][0] += certo
+        conta[r["grau"]][1] += 1
+        if not certo:
+            diferentes.append([ibge, r["grau"], r["nome"], n["nome"], n["situacao"], n["desde"]])
+    return conta, diferentes

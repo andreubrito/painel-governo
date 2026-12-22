@@ -205,6 +205,16 @@ FONTES = {
         ],
         "aviso": "Quem preenche é a prefeitura, e a troca recente demora a aparecer. A rotina refaz um sétimo do país por dia.",
     },
+    "digisus": {
+        "nome": "DigiSUS Gestor (Ministério da Saúde) — prefeito no relatório de gestão da saúde",
+        "pagina": "https://digisusgmp.saude.gov.br/v1.5/transparencia/downloads",
+        "documentacao": "https://digisusgmp.saude.gov.br/v1.5/perguntas-frequentes",
+        "servicos": [
+            ("Documentos de cada município", "https://digisusgmp.saude.gov.br/v1.5/transparencia/downloads/list", "2026-12-22"),
+            ("Relatório quadrimestral ou anual, em PDF", "https://digisusgmp.saude.gov.br/storage/relatorio/", "2026-12-22"),
+        ],
+        "aviso": "O nome vem do cadastro do Siops na data do relatório, que sai a cada quatro meses. Metade das trocas demora a aparecer nele. A rotina refaz um sétimo do país por dia.",
+    },
     "diarios_municipais": {
         "nome": "Diários oficiais dos municípios — quem assina como prefeito",
         "pagina": "https://www.diariomunicipal.com.br/",

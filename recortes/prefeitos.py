@@ -1,17 +1,68 @@
 """Quem está no cargo de prefeito, no formato que as páginas leem (a decisão é de tratamento/prefeitos.py).
 
 Grava em recortes/:
-  prefeitos_cobertura.json   quantos municípios estão confirmados, por quantas fontes, e o resultado da auditoria (página /dados)
+  prefeitos_cobertura.json   quantos municípios estão confirmados, com que grau de prova, e o acerto medido (página /dados)
+  prefeitos_mudancas.json    trocas de prefeito e de partido registradas de uma rotina para a outra (página /dados)
+  prefeitos_base.json        a base inteira, uma linha por município, de onde sai a edição do mês (ferramentas/prefeitos/edicao.py)
   prefeitos_fila.json        os casos que a leitura do mês precisa olhar, com as manchetes, e a amostra da auditoria (ferramentas/prefeitos/)
+
+O último nome confirmado de cada município fica em base/_prefeitos_registro/, que passa de uma rotina para a outra: é dele que sai o histórico.
 
 Devolve {ibge: no_cargo} para a ficha, a lista de municípios e a ficha do partido.
 """
+import json
 import os
 import random
 
-from tratamento.prefeitos import SITUACAO, Prefeitos
+from coleta.http import gravar_json
+from tratamento.nomes import mesma_pessoa, simples
+from tratamento.prefeitos import SITUACAO, Prefeitos, conferir_com_diarios
 
-N_AUDITORIA = 40        # municípios confirmados, sorteados a cada mês, que a leitura confere sem ver a resposta do painel
+# Municípios confirmados, sorteados a cada mês, que a leitura confere sem ver a resposta do painel. Metade vai para o grau C, o mais fraco
+AUDITORIA = {"A": 8, "B": 12, "C": 20}
+REGISTRO = "_prefeitos_registro"
+CAMPOS = ["ibge", "municipio", "uf", "populacao", "prefeito", "nome_de_urna", "situacao", "desde", "grau_de_prova", "conferido_em", "fontes", "motivo_da_duvida",
+          "partido", "partido_prova", "partido_fonte", "partido_data", "partido_endereco", "eleito", "partido_do_eleito", "eleito_em", "vice_da_chapa", "partido_do_vice"]
+
+
+def _linha(ibge, m, n, nome_proprio):
+    e, v = m["eleito"] or {}, m["vice"] or {}
+    prova = None if not n["partido"] else "eleição" if not n["partido_atual"] else "notícia ou ato" if n["partido_url"] else "registro do TSE"
+    return [ibge, m["nome"], m["uf"], m["pop"], n["nome_completo"], n["nome"], n["rotulo"], n["desde"], n["grau"], n["conferido_em"],
+            [[f["nome"], f["data"], f["url"]] for f in n["fontes"]], n["motivo"], n["partido"], prova, n["partido_fonte"], n["partido_data"], n["partido_url"],
+            nome_proprio(e["nome"]) if e.get("nome") else None, e.get("partido"), e.get("data"), nome_proprio(v["nome"]) if v.get("nome") else None, v.get("partido")]
+
+
+def registrar(base, hoje, p, fichas):
+    """Compara com o último estado confirmado e anota o que mudou: [registrada em, ibge, "prefeito", "partido" ou "correção do nome", antes, depois, desde, grau, fonte, endereço].
+
+    O registro novo só vira o oficial se a conferência final aprovar os recortes (guardar_registro, chamado por pipeline.py)."""
+    try:
+        with open(os.path.join(base, REGISTRO, "registro.json"), encoding="utf-8") as f:
+            r = json.load(f)
+    except (OSError, ValueError):
+        r = {"desde": hoje.isoformat(), "atual": {}, "mudancas": []}
+    for ibge, n in fichas.items():
+        if n["situacao"] == "a_confirmar":
+            continue            # sem confirmação, vale como referência o último nome confirmado
+        antes, fonte = r["atual"].get(ibge), n["fontes"][0]
+        agora = [n["nome_completo"], n["partido"], n["partido_atual"]]
+        if antes and not mesma_pessoa(antes[0], agora[0]):
+            leitura = p.leituras.get(ibge) or {}
+            tipo = "correção do nome" if leitura.get("corrige") and mesma_pessoa(leitura["nome"], agora[0]) else "prefeito"      # erro da base, e não troca no cargo
+            r["mudancas"].append([hoje.isoformat(), ibge, tipo, antes[0], agora[0], n["desde"], n["grau"], fonte["nome"], fonte["url"]])
+        elif antes and antes[1] and agora[1] and agora[2] and simples(antes[1]) != simples(agora[1]):
+            r["mudancas"].append([hoje.isoformat(), ibge, "partido", antes[1], agora[1], n["partido_data"], None, n["partido_fonte"], n["partido_url"]])
+        r["atual"][ibge] = agora
+    gravar_json(os.path.join(base, REGISTRO, "novo.json"), r)
+    return {"desde": r["desde"], "linhas": [x[:2] + [p.municipios[x[1]]["nome"], p.municipios[x[1]]["uf"]] + x[2:] for x in reversed(r["mudancas"]) if x[1] in p.municipios]}
+
+
+def guardar_registro(base):
+    """Depois de aprovados os recortes: o registro desta rotina passa a ser a referência da próxima."""
+    novo = os.path.join(base, REGISTRO, "novo.json")
+    if os.path.exists(novo):
+        os.replace(novo, os.path.join(base, REGISTRO, "registro.json"))
 
 
 def _fonte(c):
@@ -27,7 +78,6 @@ def gerar(base, hoje, saida, gravar, nome_urna, nome_proprio):
     for ibge, n in p.no_cargo.items():
         nome = nome_proprio(n["nome"]) if n["nome"] and n["nome"].isupper() else n["nome"]
         confirmado = n["situacao"] != "a_confirmar"
-        datado = any(c[0] != "CadSUAS (MDS)" and c[0] != "Site da prefeitura" for c in n["confirmado_por"])
         fichas[ibge] = {
             "situacao": n["situacao"], "rotulo": SITUACAO[n["situacao"]],
             "nome": (nome_urna(n["urna"]) or nome) if confirmado else None, "nome_completo": nome if confirmado else None,
@@ -37,17 +87,21 @@ def gerar(base, hoje, saida, gravar, nome_urna, nome_proprio):
             "partido_atual": bool(confirmado and n["partido"] and n["partido_fonte"] and not n["partido_fonte"].startswith("partido na eleição")),
             "mudou": confirmado and n["papel"] != "eleito",       # não é quem a última eleição elegeu
             "fontes": [_fonte(c) for c in n["confirmado_por"]] if confirmado else [],
-            "so_cadastro": confirmado and not datado and len(n["confirmado_por"]) < 2,
+            "grau": n["grau"],
             "conferido_em": n["conferido_em"] if confirmado else None,
             "motivo": n["motivo"], "obs": n["obs"],
             "substituto": n["substituto"] and {k: n["substituto"][k] for k in ("nome", "desde", "data", "url")} if confirmado else None,
             "processo": n["processo"] and {k: n["processo"][k] for k in ("titulo", "data", "url")} if confirmado else None}
-    cobertura = p.cobertura() | {"calculado_em": hoje.isoformat(), "leitura_em": max((x["lido_em"] for x in p.leituras.values()), default=None)}
+    diarios, diferentes = conferir_com_diarios(p)
+    cobertura = p.cobertura() | {"diarios_graus": diarios, "calculado_em": hoje.isoformat(), "leitura_em": max((x["lido_em"] for x in p.leituras.values()), default=None)}
     gravar(saida, "prefeitos_cobertura.json", cobertura)
-    sorteio = random.Random(hoje.strftime("%Y-%m"))       # a mesma amostra o mês todo
-    certos = sorted(k for k, n in p.no_cargo.items() if n["situacao"] != "a_confirmar")
-    amostra = sorted(sorteio.sample(certos, min(N_AUDITORIA, len(certos))))
+    gravar(saida, "prefeitos_base.json", {"calculado_em": hoje.isoformat(), "campos": CAMPOS, "linhas": [_linha(k, p.municipios[k], fichas[k], nome_proprio) for k in sorted(fichas)]})
+    gravar(saida, "prefeitos_mudancas.json", registrar(base, hoje, p, fichas))
+    sorteio, amostra = random.Random(hoje.strftime("%Y-%m")), []       # a semente é o mês: qualquer pessoa refaz o sorteio
+    for grau, quantos in AUDITORIA.items():
+        do_grau = sorted(k for k, n in p.no_cargo.items() if n["grau"] == grau)
+        amostra += [{"ibge": k, "municipio": p.municipios[k]["nome"], "uf": p.municipios[k]["uf"], "grau": grau} for k in sorted(sorteio.sample(do_grau, min(quantos, len(do_grau))))]
     gravar(saida, "prefeitos_fila.json", {
-        "gerado_em": hoje.isoformat(), "fila": p.fila,
-        "auditoria": [{"ibge": k, "municipio": p.municipios[k]["nome"], "uf": p.municipios[k]["uf"]} for k in amostra]})
+        "gerado_em": hoje.isoformat(), "fila": p.fila, "auditoria": amostra,
+        "diferentes_do_diario": [dict(zip(("ibge", "grau", "nome_nos_registros", "nome_no_diario", "situacao", "desde"), x)) for x in diferentes]})
     return fichas, cobertura

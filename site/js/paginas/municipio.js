@@ -6,6 +6,7 @@
   const { R, val, qtd, cifra, dado } = F;
 
   const SITUACAO = { eleito: 'Eleição de 2024', suplementar: 'Eleição suplementar', vice: 'Vice que assumiu o cargo', vice_exercicio: 'Vice em exercício, com o titular afastado', interino: 'Interino', outro: 'Assumiu depois da eleição' };
+  const GRAU = { A: 'ato assinado no diário oficial ou matéria lida, com a data', B: 'dois cadastros ou mais com o mesmo nome', C: 'um cadastro só; uma troca das últimas semanas pode ainda não aparecer' };
   // "2026-10-14" → "14/10/2026"; "2026-10" → "10/2026"
   const quando = d => !d ? '' : d.length >= 10 ? data(d) : d.split('-').reverse().join('/');
   const comPartido = (nome, part) => `${esc(nome)}${part ? ` (${lPart(part)})` : ''}`;
@@ -27,11 +28,11 @@
         ${n.obs ? `<p class="nota" style="color:var(--ink)">${esc(n.obs)}</p>` : ''}
         ${n.substituto ? `<p class="nota">${esc(n.substituto.nome)} assinou como prefeito em exercício em ${quando(n.substituto.data)}. Substituição curta, por férias ou viagem, não muda quem está no cargo. <a href="${esc(n.substituto.url)}" target="_blank" rel="noopener">Ver o diário</a></p>` : ''}
         ${n.processo ? `<p class="nota">No noticiário, em ${quando(n.processo.data)}: <a href="${esc(n.processo.url)}" target="_blank" rel="noopener">${esc(n.processo.titulo)}</a></p>` : ''}
-        <p class="nota"><b>Confirmado por:</b> ${n.fontes.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.data ? ` (${quando(x.data)})` : ''}`).join(' · ')}.${n.so_cadastro ? ' Só um cadastro confirma: uma troca das últimas semanas pode ainda não aparecer.' : ''}</p>`
+        <p class="nota"><b>Confirmado por:</b> ${n.fontes.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.data ? ` (${quando(x.data)})` : ''}`).join(' · ')}.${n.grau ? ` <b>Grau de prova ${n.grau}:</b> ${GRAU[n.grau]}.` : ''}</p>`
       : `<p class="msg" style="margin-top:12px"><b>A confirmar.</b> ${esc(n.motivo)}</p><p class="nota">O nome só aparece aqui com uma fonte que confirme quem está no cargo. Ao lado, o resultado da eleição.</p>`;
     return `<section class="bloco" id="prefeitura"><div class="bloco__top"><h2>Prefeitura</h2><span class="contagem">${certo ? `quem está no cargo, conferido em ${quando(n.conferido_em)}` : 'quem está no cargo: a confirmar'}</span></div>
       <div class="colunas"><div><h3>No cargo hoje</h3>${hoje}</div><div><h3>Na eleição</h3>${daEleicao}</div></div>
-      <p class="nota">Não existe cadastro público de prefeitos em exercício. O painel cruza eleição, cadastros, diários oficiais, sites das prefeituras e imprensa. <a href="/sobre#prefeitos">Como é feito</a></p>${F.fontes(ref, ['eleicoes', 'prefeitos_tse', 'cadsuas', 'diarios_municipais', 'sites_prefeituras', 'noticias_prefeitos'])}</section>`;
+      <p class="nota">Não existe cadastro público de prefeitos em exercício. O painel cruza eleição, cadastros, diários oficiais, sites das prefeituras e imprensa. <a href="/sobre#prefeitos">Como é feito</a></p>${F.fontes(ref, ['eleicoes', 'prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'sites_prefeituras', 'noticias_prefeitos'])}</section>`;
   }
 
   function secaoRepasses(m, ref) {
