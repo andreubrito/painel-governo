@@ -1796,6 +1796,19 @@
    "url": "https://g1.globo.com/go/goias/noticia/2026/10/27/prefeito-de-sao-miguel-do-araguaia-tem-mandato-cassado-apos-atraso-no-pagamento-de-servidores.ghtml",
    "fonte_data": "2026-10-27",
    "obs": "Prefeito eleito foi cassado em 26/10/2026."
+  },
+  {
+   "ibge": "3552205",
+   "municipio": "Sorocaba",
+   "uf": "SP",
+   "situacao": "eleito",
+   "nome": "RODRIGO MAGANHATO",
+   "desde": null,
+   "partido": null,
+   "fonte": "Correio da Manhã",
+   "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/campinas/interior-de-sao-paulo/regiao-de-sorocaba/2026/12/344280-base-de-manga-mantem-dominio-na-camara-de-sorocaba.html",
+   "fonte_data": "2026-12-16",
+   "obs": "Foi afastado e voltou ao cargo em 2026, por decisão do STF."
   }
  ],
  "partidos": [
