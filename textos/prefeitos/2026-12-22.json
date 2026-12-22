@@ -679,6 +679,19 @@
    "obs": "Deixou o Podemos e se filiou ao PSD."
   },
   {
+   "ibge": "2904001",
+   "municipio": "Boninal",
+   "uf": "BA",
+   "situacao": "eleito",
+   "nome": "CELESTE AUGUSTA ARAUJO PAIVA",
+   "desde": null,
+   "partido": null,
+   "fonte": "Agência Sebrae de Notícias",
+   "url": "https://ba.agenciasebrae.com.br/cultura-empreendedora/produtos-da-bahia-sao-expostos-no-terroirs-da-bahia-salao-da-chapada-em-lencois-ate-sabado-19/",
+   "fonte_data": "2026-09-17",
+   "obs": null
+  },
+  {
    "ibge": "2908200",
    "municipio": "Conceição da Feira",
    "uf": "BA",
@@ -1341,6 +1354,19 @@
    "url": "https://arede.info/cotidiano/700648/presidente-da-camara-assume-prefeitura-de-morretes-apos-cassacao-de-prefeito",
    "fonte_data": "2026-12-18",
    "obs": ""
+  },
+  {
+   "ibge": "4121901",
+   "municipio": "Ribeirão do Pinhal",
+   "uf": "PR",
+   "situacao": "eleito",
+   "nome": "DARTAGNAN CALIXTO FRAIZ",
+   "desde": null,
+   "partido": null,
+   "fonte": "NP Diário",
+   "url": "https://npdiario.com.br/cidades/concurso-de-miss-ribeirao-do-pinhal-vira-caso-de-politica-policia/",
+   "fonte_data": "2026-10-13",
+   "obs": null
   },
   {
    "ibge": "4122206",
