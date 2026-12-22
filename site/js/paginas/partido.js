@@ -51,6 +51,13 @@
     }).then(ch => { if (ch) ch.on('click', e => { if (e.data && e.data[2]) location.href = '/parlamentar?id=' + encodeURIComponent(e.data[2]); }); });
   }
 
+  function secaoPrefeitos(f) {
+    const p = f.prefeitos, h = p.hoje, cifra = (n, r) => `<div class="cifra"><span class="cifra__n">${num(n)}</span><span class="cifra__r">${r}</span></div>`;
+    return `<section class="bloco" id="prefeitos"><div class="bloco__top"><h2>Prefeitos</h2><span class="contagem">${h ? 'no cargo hoje e na eleição de 2024' : 'eleições de 2024 e suplementares'}</span></div>
+        <div class="cifras">${h ? cifra(h.n, `prefeitos no cargo hoje, ${h.pos}º maior número`) + cifra(h.pop, 'habitantes nesses municípios') : ''}${cifra(p.n, `prefeitos eleitos pelo partido, ${p.pos}º maior número`)}${h ? '' : cifra(p.pop, 'habitantes nesses municípios')}</div>
+        <div id="tPref" style="margin-top:16px"></div><p class="nota">${h ? `No cargo hoje: os ${num(h.confirmados)} municípios com o prefeito confirmado. O partido é o mais recente que as fontes públicas mostram; em ${num(h.sem_partido_atual)} deles, só se conhece o da eleição, que pode ter mudado. <a href="/sobre#prefeitos">Como é feito</a> · ` : 'Partido pelo qual cada um foi eleito, não o atual, e não quem está no cargo hoje. '}<a href="/municipios?partido=${encodeURIComponent(f.sigla)}">Ver os municípios</a></p>${fonte(h ? h.fonte : p.fonte)}</section>`;
+  }
+
   async function iniciar() {
     const s = P.param('sigla');
     const alvo = document.getElementById('ficha');
@@ -70,9 +77,7 @@
       ${f.emendas && f.emendas.anos.length ? `<section class="bloco" id="emendas"><div class="bloco__top"><h2>Emendas ao orçamento</h2><span class="contagem">emendas individuais de ${num(f.emendas.n_autores)} parlamentares que hoje estão no partido</span></div>
         <div class="colunas colunas--tab"><div><div id="tEmAno"></div></div><div><h3>Autores com mais empenho</h3><div id="tEmAut"></div></div></div>
         <p class="nota">Partido atual de cada parlamentar, mesmo que a emenda seja de quando estava em outro. Empenho é a reserva do dinheiro; pagamento inclui os restos a pagar pagos nos anos seguintes. <a href="/emendas?partido=${encodeURIComponent(f.sigla)}&ano=todos">Ver no painel de emendas</a>.</p>${fonte(f.emendas.fonte)}</section>` : ''}
-      ${f.prefeitos ? `<section class="bloco" id="prefeitos"><div class="bloco__top"><h2>Prefeitos eleitos</h2><span class="contagem">eleições de 2024 e suplementares</span></div>
-        <div class="cifras"><div class="cifra"><span class="cifra__n">${num(f.prefeitos.n)}</span><span class="cifra__r">prefeitos eleitos pelo partido, ${f.prefeitos.pos}º maior número</span></div><div class="cifra"><span class="cifra__n">${num(f.prefeitos.pop)}</span><span class="cifra__r">habitantes nesses municípios</span></div></div>
-        <div id="tPref" style="margin-top:16px"></div><p class="nota">Partido pelo qual cada um foi eleito, não o atual, e não quem está no cargo hoje. <a href="/municipios?partido=${encodeURIComponent(f.sigla)}">Ver os municípios</a></p>${fonte(f.prefeitos.fonte)}</section>` : ''}
+      ${f.prefeitos ? secaoPrefeitos(f) : ''}
       <section class="bloco"><div class="bloco__top"><h2>Proposições recentes de parlamentares do partido</h2><span class="contagem">primeiro autor do ${esc(f.sigla)}, apresentadas nos últimos 12 meses</span></div><div id="tProp"></div>${fonte(f.fonte)}</section>`;
     document.getElementById('acoes').append(P.botaoAcompanhar('partido', f.sigla, f.sigla));
     for (const casa of ['camara', 'senado']) {
@@ -96,8 +101,12 @@
       colunas: [{ id: 'chave', rot: 'Proposição', cls: 'nw', v: x => P.rotProp(x.chave), html: x => lProp(x.chave) }, { id: 'ementa', rot: 'Ementa', cls: 'larga' },
         { id: 'autor', rot: 'Primeiro autor', html: x => lParl(x.pid, x.autor) }, { id: 'data', rot: 'Apresentação', cls: 'nw', html: x => data(x.data), ordem: 'desc' }],
     });
-    if (f.prefeitos) P.tabela('#tPref', { linhas: f.prefeitos.ufs.map(([uf, n, pop]) => ({ uf, nome: P.UFS[uf], n, pop })), nomeCsv: `prefeitos_${f.sigla}`, ordenar: 'n', dir: 'desc', limite: 8, passo: 30, contagem: n => `${num(n)} ${n === 1 ? 'estado' : 'estados'}`,
-      colunas: [{ id: 'nome', rot: 'Estado', html: x => P.lEst(x.uf, x.nome) }, { id: 'n', rot: 'Prefeitos eleitos', cls: 'n', ordem: 'desc', html: x => `<a href="/municipios?partido=${encodeURIComponent(f.sigla)}&uf=${x.uf}">${num(x.n)}</a>` }, { id: 'pop', rot: 'Habitantes', cls: 'n', ordem: 'desc', html: x => num(x.pop) }] });
+    if (f.prefeitos) {
+      const p = f.prefeitos, n = (rot, id, html) => ({ id, rot, cls: 'n', ordem: 'desc', html: html || (x => num(x[id])) });
+      const lista = x => x.hoje ? `<a href="/municipios?partido=${encodeURIComponent(f.sigla)}&uf=${x.uf}">${num(x.hoje)}</a>` : '0';
+      P.tabela('#tPref', { linhas: p.ufs.map(([uf, el, pop, hoje, popHoje]) => ({ uf, nome: P.UFS[uf], el, pop, hoje, popHoje })), nomeCsv: `prefeitos_${f.sigla}`, ordenar: p.hoje ? 'hoje' : 'el', dir: 'desc', limite: 8, passo: 30, contagem: x => `${num(x)} ${x === 1 ? 'estado' : 'estados'}`,
+        colunas: [{ id: 'nome', rot: 'Estado', html: x => P.lEst(x.uf, x.nome) }].concat(p.hoje ? [n('No cargo hoje', 'hoje', lista), n('Habitantes', 'popHoje')] : [], [n('Eleitos pelo partido', 'el', p.hoje ? null : x => `<a href="/municipios?partido=${encodeURIComponent(f.sigla)}&uf=${x.uf}">${num(x.el)}</a>`), n(p.hoje ? 'Habitantes (eleitos)' : 'Habitantes', 'pop')]) });
+    }
     if (f.emendas && f.emendas.anos.length) {
       const val = (rot, id) => ({ id, rot, cls: 'n', ordem: 'desc', html: x => P.reais(x[id]), csv: x => P.reaisCsv(x[id]) });
       P.tabela('#tEmAno', { linhas: f.emendas.anos.map(x => ({ ano: x[0], n: x[1], emp: x[2], pago: x[4] + x[5] })), nomeCsv: `emendas_${f.sigla}`, ordenar: 'ano', dir: 'desc', limite: 10,

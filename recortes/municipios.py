@@ -14,7 +14,8 @@ Regras (CLAUDE.md e decisões do André de 22/12/2026):
 - emendas já pagas estão dentro dos repasses: os dois números nunca são somados;
 - o que a fonte não liga a um município aparece com esse nome, nunca some;
 - votos e emendas ficam lado a lado, só em números: nenhum índice nem ordem que misture os dois;
-- o prefeito é "eleito em <data>"; quem está no cargo hoje só entra quando houver conferência (campo `no_cargo`);
+- o prefeito da eleição é "eleito em <data>"; quem está no cargo hoje vem à parte (campo `no_cargo`, de recortes/prefeitos.py), com
+  fonte e data, ou "a confirmar";
 - conta bancária, contato e nome de pessoa física não entram.
 """
 import datetime as dt
@@ -23,6 +24,7 @@ import os
 import unicodedata
 from collections import Counter, defaultdict
 
+from recortes import prefeitos
 from recortes.emendas import nome_proprio
 from tratamento.acentos import Acentos, siglas
 from tratamento.modelo import chave_busca
@@ -401,10 +403,24 @@ class _Gerador:
                 "ate": getattr(self, "emendas_ate", None), "fonte": fonte})
             self.parl_mun[pid] = {"votos": self.votos_parl.get(pid), "n_votos": len(votos), "n_emendas": sum(1 for v in emp.values() if v[0] > 0)}
 
+    # ------------------------------------------------------------------ quem está no cargo de prefeito
+    def no_cargo(self):
+        """Prefeito em exercício em cada ficha e na lista. Sem as fontes, a ficha fica só com o eleito, como resultado da eleição."""
+        fichas, self.cobertura = prefeitos.gerar(self.m.base, self.m.hoje, self.saida, self.gravar, nome_urna, nome_proprio)
+        for i, f in self.f.items():
+            n = f["no_cargo"] = fichas.get(i)
+            if not n:
+                continue
+            n["partido"] = partido(n["partido"]) if n["partido"] else None
+            self.lin[i].update({
+                "cargo_sit": n["situacao"], "cargo": n["nome"], "cargo_part": n["partido"], "cargo_part_atual": 1 if n["partido_atual"] else 0,
+                "cargo_desde": n["desde"], "cargo_em": n["conferido_em"], "cargo_fontes": ", ".join(x["nome"] for x in n["fontes"]) or None, "cargo_motivo": n["motivo"]})
+
     # ------------------------------------------------------------------ gravação
     def fechar(self):
         m = self.m
         ids = [k for k in ("municipios", "transferencias", "empenhos", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac") if k == "municipios" or self.tem[k]]
+        ids += [k for k in ("prefeitos_tse", "cadsuas", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras") if os.path.exists(os.path.join(m.base, k, "_coleta.json"))]
         fontes = {k: self.fonte(k) for k in ids}
         ref = {
             "ibge": self.anos_ibge,
@@ -420,17 +436,18 @@ class _Gerador:
         for pid, p in m.parl.items():
             if p.get("em_exercicio") and p.get("uf"):
                 bancada[p["uf"]].append([pid, p["nome"], p.get("partido"), p["casa"]])
+        self.no_cargo()
         for i, f in self.f.items():
-            f["no_cargo"] = None        # quem exerce o cargo hoje: preenchido só quando houver conferência com fonte e data
             self.gravar(self.saida, f"municipio/{i}.json", f)
         for uf, e in self.e.items():
             e["bancada"] = sorted(bancada[uf], key=lambda x: (x[3], chave_busca(x[1])))
             self.gravar(self.saida, f"estado/{uf}.json", e)
         campos = ["id", "nome", "uf", "pop", "pib", "rep", "rep_ano", "emp_ano", "emp", "bf", "mcmv", "mm", "pac", "pref", "pref_part", "pref_supl"]
+        cargo = ["cargo_sit", "cargo", "cargo_part", "cargo_part_atual", "cargo_desde", "cargo_em", "cargo_fontes", "cargo_motivo"] if self.cobertura else []
         linhas = []
         for i, x in self.T.lista.items():
             n = self.lin[i]
-            linhas.append([i, x["nome"], x["uf"], x["pop"], x["pib"]] + [n.get(c) for c in campos[5:-1]] + [1 if n.get("pref_supl") else 0])
+            linhas.append([i, x["nome"], x["uf"], x["pop"], x["pib"]] + [n.get(c) for c in campos[5:-1]] + [1 if n.get("pref_supl") else 0] + [n.get(c) for c in cargo])
         est = []
         for uf, e in self.e.items():
             rep = e.get("rep") or {}
@@ -440,22 +457,26 @@ class _Gerador:
             est.append([uf, e["nome"], e["regiao"], e["n_municipios"], e["pop"], e["pib"], rep["total"][j] if rep else None, rm["total"][j] if rm else None,
                         em[1] if em else None, em[3] if em else None, ((e.get("prog") or {}).get("bf") or {}).get("familias")])
         self.gravar(self.saida, "municipios.json", {
-            "campos": campos, "linhas": linhas, "estados": est,
+            "campos": campos + cargo, "linhas": linhas, "estados": est, "prefeitos": self.cobertura,
             "campos_estados": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "emp_ano", "emp_ano_sem", "bf"],
             "sem_municipio": getattr(self, "sem_mun", []), "nacional": self.nac})
         self.gravar(self.saida, "busca_municipios.json", {"itens": [[i, x["nome"], x["uf"]] for i, x in sorted(self.T.lista.items(), key=lambda z: -(z[1]["pop"] or 0))],
                                                           "estados": [[uf, x["nome"]] for uf, x in self.T.ufs.items()]})
-        # prefeitos eleitos por partido e estado, para a ficha do partido
-        pref = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+        # prefeitos por partido e estado, para a ficha do partido: [eleitos, habitantes, no cargo hoje, habitantes]
+        pref = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0]))
         for i, n in self.lin.items():
-            if n.get("pref_part"):
-                y = pref[n["pref_part"]][self.T.lista[i]["uf"]]
-                y[0] += 1
-                y[1] += self.T.lista[i]["pop"] or 0
-        total_pref = sum(v[0] for p in pref.values() for v in p.values())
-        ordem = sorted(pref, key=lambda s: -sum(v[0] for v in pref[s].values()))
-        part = {s: {"n": sum(v[0] for v in u.values()), "pop": sum(v[1] for v in u.values()), "pos": ordem.index(s) + 1, "total": total_pref,
-                    "ufs": [[uf, *v] for uf, v in sorted(u.items(), key=lambda x: -x[1][0])], "fonte": fontes.get("eleicoes")} for s, u in pref.items()}
+            for sigla, k in ((n.get("pref_part"), 0), (n.get("cargo_part"), 2)):
+                if sigla:
+                    y = pref[sigla][self.T.lista[i]["uf"]]
+                    y[k] += 1
+                    y[k + 1] += self.T.lista[i]["pop"] or 0
+        soma = {s: [sum(v[k] for v in u.values()) for k in range(4)] for s, u in pref.items()}
+        ordem = sorted(pref, key=lambda s: -soma[s][0])
+        hoje_ = sorted(pref, key=lambda s: -soma[s][2])
+        part = {s: {"n": soma[s][0], "pop": soma[s][1], "pos": ordem.index(s) + 1, "total": sum(x[0] for x in soma.values()),
+                    "hoje": {"n": soma[s][2], "pop": soma[s][3], "pos": hoje_.index(s) + 1, "confirmados": self.cobertura["confirmados"],
+                             "sem_partido_atual": self.cobertura["confirmados"] - self.cobertura["partido_atual"], "fonte": fontes.get("prefeitos_tse")} if self.cobertura else None,
+                    "ufs": [[uf, *v] for uf, v in sorted(u.items(), key=lambda x: (-x[1][0], -x[1][2]))], "fonte": fontes.get("eleicoes")} for s, u in pref.items()}
         hoje = {"empenhos": self.nac.get("empenhos"), "mes": self.nac.get("mes"), "fontes": {k: fontes[k] for k in ("empenhos", "transferencias") if k in fontes}}
         return {"partido": part, "hoje": hoje, "parl": self.parl_mun, "n": len(self.f), "sem_siafi": self.T.siafi_sem_ibge,
                 "candidatos_ligados": len(self.pid_sq)}

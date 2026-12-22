@@ -227,7 +227,7 @@ FONTES = {
     "sites_prefeituras": {
         "nome": "Sites oficiais das prefeituras",
         "pagina": "https://www.gov.br/pt-br",
-        "documentacao": "https://registro.br/dominio/categorias/",
+        "documentacao": "https://www.gov.br/governodigital/pt-br/legislacao/gov-br",
         "servicos": [
             ("Nome que o site mostra como prefeito", "https://www.{município}.{uf}.gov.br/", "2026-12-22"),
         ],

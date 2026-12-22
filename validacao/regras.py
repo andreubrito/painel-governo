@@ -389,3 +389,12 @@ def validar_municipios(saida, ok, erro, aviso):
         if r and any(abs(sum(b[1][j] for b in r["blocos"]) - r["total"][j]) > 1 for j in range(len(r["total"]))):
             ruins += 1
     (ok if ruins == 0 else erro)(f"fichas da amostra com soma que não fecha: {ruins}")
+    c = lista.get("prefeitos")
+    if c:
+        sem_fonte = sum(1 for x in ls if x[col["cargo"]] and not (x[col["cargo_fontes"]] and x[col["cargo_em"]]))
+        (ok if sem_fonte == 0 else erro)(f"prefeitos no cargo sem fonte ou sem data: {sem_fonte}")
+        duvida = sum(1 for x in ls if x[col["cargo_sit"]] == "a_confirmar" and (x[col["cargo"]] or not x[col["cargo_motivo"]]))
+        (ok if duvida == 0 else erro)(f'prefeitos "a confirmar" com nome ou sem motivo: {duvida}')
+        parte = c["confirmados"] / (c["municipios"] or 1)
+        (ok if parte >= 0.95 else aviso)(f"municípios com o prefeito no cargo confirmado: {c['confirmados']} de {c['municipios']} ({100 * parte:.1f}%)")
+        (ok if c["fora_do_eleito"] <= 600 else erro)(f"municípios em que o prefeito no cargo não é o eleito: {c['fora_do_eleito']}")

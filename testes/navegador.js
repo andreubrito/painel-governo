@@ -853,9 +853,11 @@ const ROTAS_PADRAO = [
         await Promise.all([pg.waitForURL(/municipio|busca/, { timeout: 15000 }), pg.press('#buscaTopo', 'Enter')]); await pg.waitForLoadState('networkidle');
         confere(/Recife/.test(sug) && /Município/.test(sug) && /\/municipio\?id=2611606/.test(pg.url()), `${L} a busca sugere o município e abre a ficha`, { sug, url: pg.url() });
         await pg.waitForSelector('#tLado a');
-        const f = await pg.evaluate(() => { const t = document.getElementById('ficha').textContent; return { eleito: /Eleito para a prefeitura em \d\d\/\d\d\/20\d\d/.test(t), aviso: /não quem está no cargo hoje/.test(t), atual: /prefeit[oa] atual/i.test(t),
+        const f = await pg.evaluate(() => { const t = document.getElementById('ficha').textContent; const p = document.getElementById('prefeitura'), tp = p ? p.textContent : '';
+          return { eleito: /Eleito em \d\d\/\d\d\/20\d\d/.test(tp), aviso: /não quem está no cargo hoje/.test(t),
+          hoje: /Confirmado por:/.test(tp) ? p.querySelectorAll('.nota a[href^="https://"]').length > 0 && /conferido em \d\d\/\d\d\/20\d\d/.test(tp) : /A confirmar\. \S/.test(tp),
           estado: !!document.querySelector('#ficha a[href="/estado?uf=PE"]'), parl: document.querySelectorAll('#tLado a[href^="/parlamentar?id="]').length, emenda: document.querySelectorAll('#tUlt a[href*="portaldatransparencia"]').length, csv: document.querySelectorAll('#ficha .tab-barra').length }; });
-        confere(f.eleito && f.aviso && !f.atual && f.estado && f.parl > 3 && f.emenda > 3 && f.csv >= 6, `${L} a ficha diz "eleito em", com o aviso, e liga com estado, parlamentares e emendas`, f);
+        confere(f.eleito && f.aviso && f.hoje && f.estado && f.parl > 3 && f.emenda > 3 && f.csv >= 6, `${L} a ficha separa quem foi eleito de quem está no cargo, com fonte e data, e liga com estado, parlamentares e emendas`, f);
         await pg.click('[data-cargo="senador"]'); await pg.waitForTimeout(200);
         const c = await pg.evaluate(() => ({ url: location.search, sub: document.getElementById('votosSub').textContent, n: document.querySelectorAll('#tVotos a[href^="/partido"]').length }));
         confere(/cargo=senador/.test(c.url) && /dois nomes/.test(c.sub) && c.n > 1, `${L} o cargo dos votos vai para a URL e muda a tabela`, c);
@@ -867,6 +869,15 @@ const ROTAS_PADRAO = [
         await pg.selectOption('[name="porte"]', ''); await pg.waitForTimeout(200);
         const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#cif .cifra__n').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]').length }));
         confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
+        await vai('/municipios?prefeito=mudou'); await pg.waitForSelector('#t a');
+        const mu = await pg.evaluate(() => { const ls = [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent); return { url: location.search, sel: document.querySelector('[name="prefeito"]').value, n: +document.querySelector('#cif .cifra__n').textContent.replace(/\D/g, ''),
+          certos: ls.length && ls.every(t => /eleição suplementar|vice que assumiu|vice em exercício|interino|assumiu depois/.test(t)) }; });
+        await pg.selectOption('[name="prefeito"]', 'confirmar'); await pg.waitForTimeout(200);
+        const du = await pg.evaluate(() => ({ url: location.search, links: document.querySelectorAll('#t a[href$="#prefeitura"]').length }));
+        confere(mu.sel === 'mudou' && mu.n > 20 && mu.n < 600 && mu.certos && /prefeito=confirmar/.test(du.url) && du.links > 0, `${L} a lista separa quem mudou desde a eleição e quem está a confirmar`, { ...mu, ...du });
+        await vai('/dados');
+        const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.cifra__n')].map(x => x.textContent) : []; });
+        confere(co.length === 5 && co.every(x => /\d/.test(x)), `${L} a saúde dos dados mostra quantos prefeitos estão confirmados`, co);
         await vai('/emendas?aba=municipios&uf=PE'); await pg.waitForSelector('#tMun a');
         const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('t').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
         confere(em.sem && em.links === 50 && !em.fora, `${L} emendas por município, com o que não tem município à parte`, em);

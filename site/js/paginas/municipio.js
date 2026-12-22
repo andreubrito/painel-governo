@@ -5,10 +5,32 @@
   const { esc, json, num, pct, reais, reaisCsv, data, lParl, lPart, lEst, fonte } = P;
   const { R, val, qtd, cifra, dado } = F;
 
-  function prefeito(m) {
+  const SITUACAO = { eleito: 'Eleição de 2024', suplementar: 'Eleição suplementar', vice: 'Vice que assumiu o cargo', vice_exercicio: 'Vice em exercício, com o titular afastado', interino: 'Interino', outro: 'Assumiu depois da eleição' };
+  // "2026-10-14" → "14/10/2026"; "2026-10" → "10/2026"
+  const quando = d => !d ? '' : d.length >= 10 ? data(d) : d.split('-').reverse().join('/');
+  const comPartido = (nome, part) => `${esc(nome)}${part ? ` (${lPart(part)})` : ''}`;
+
+  function eleito(m) {
     const p = m.prefeito;
-    if (!p || !p.nome) return '';
-    return `${esc(p.urna || p.nome)} (${lPart(p.partido)})`;
+    return p && p.nome ? comPartido(p.urna || p.nome, p.partido) : '';
+  }
+
+  // Quem está no cargo hoje, sempre com a fonte e a data; sem confirmação, "a confirmar" com o motivo. O eleito fica ao lado.
+  function secaoPrefeitura(m, ref) {
+    const n = m.no_cargo, p = m.prefeito || {};
+    if (!n) return '';
+    const certo = n.situacao !== 'a_confirmar';
+    const daEleicao = p.nome ? `<dl class="dados">${dado(`Eleito em ${data(p.data)}${p.suplementar ? ', em eleição suplementar' : ''}`, comPartido(p.nome, p.partido))}${p.vice ? dado('Vice na chapa', comPartido(p.vice, p.vice_partido)) : ''}</dl>` : '<p class="vazio">O arquivo do TSE não traz prefeito eleito neste município.</p>';
+    const notaPartido = !n.partido ? '' : n.partido_atual ? `${esc(n.partido_fonte)}${n.partido_data ? `, desde ${quando(n.partido_data)}` : ''}` : `${esc(n.partido_fonte)}; pode ter mudado`;
+    const hoje = certo ? `<dl class="dados">${dado('No cargo', esc(n.nome_completo))}${dado('Partido', n.partido ? `${lPart(n.partido)} <small>${notaPartido}</small>` : 'Não informado nas fontes')}${dado('Situação', SITUACAO[n.situacao])}${n.desde ? dado('Desde', quando(n.desde)) : ''}</dl>
+        ${n.obs ? `<p class="nota" style="color:var(--ink)">${esc(n.obs)}</p>` : ''}
+        ${n.substituto ? `<p class="nota">${esc(n.substituto.nome)} assinou como prefeito em exercício em ${quando(n.substituto.data)}. Substituição curta, por férias ou viagem, não muda quem está no cargo. <a href="${esc(n.substituto.url)}" target="_blank" rel="noopener">Ver o diário</a></p>` : ''}
+        ${n.processo ? `<p class="nota">No noticiário, em ${quando(n.processo.data)}: <a href="${esc(n.processo.url)}" target="_blank" rel="noopener">${esc(n.processo.titulo)}</a></p>` : ''}
+        <p class="nota"><b>Confirmado por:</b> ${n.fontes.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.data ? ` (${quando(x.data)})` : ''}`).join(' · ')}.${n.so_cadastro ? ' Só um cadastro confirma: uma troca das últimas semanas pode ainda não aparecer.' : ''}</p>`
+      : `<p class="msg"><b>A confirmar.</b> ${esc(n.motivo)}</p><p class="nota">O nome só aparece aqui com uma fonte que confirme quem está no cargo. Ao lado, o resultado da eleição.</p>`;
+    return `<section class="bloco" id="prefeitura"><div class="bloco__top"><h2>Prefeitura</h2><span class="contagem">${certo ? `quem está no cargo, conferido em ${quando(n.conferido_em)}` : 'quem está no cargo: a confirmar'}</span></div>
+      <div class="colunas"><div><h3>No cargo hoje</h3>${hoje}</div><div><h3>Na eleição</h3>${daEleicao}</div></div>
+      <p class="nota">Não existe cadastro público de prefeitos em exercício. O painel cruza eleição, cadastros, diários oficiais, sites das prefeituras e imprensa. <a href="/sobre#prefeitos">Como é feito</a></p>${F.fontes(ref, ['eleicoes', 'prefeitos_tse', 'cadsuas', 'diarios_municipais', 'sites_prefeituras', 'noticias_prefeitos'])}</section>`;
   }
 
   function secaoRepasses(m, ref) {
@@ -80,7 +102,7 @@
     let quem;
     if (p && p.nome) {
       quem = `<dl class="dados">${dado(`Prefeitura: eleito em ${data(p.data)}`, `${esc(p.nome)} (${lPart(p.partido)})`)}${p.vice ? dado('Vice na chapa', `${esc(p.vice)} (${lPart(p.vice_partido)})`) : ''}${p.suplementar ? dado('Tipo de eleição', 'Suplementar') : ''}</dl>
-        <p class="nota"><b>É o resultado da eleição, não quem está no cargo hoje.</b> O TSE não registra renúncia, morte, cassação nem afastamento que vieram depois.</p>`;
+        <p class="nota"><b>É o resultado da eleição, não quem está no cargo hoje.</b> O TSE não registra renúncia, morte, cassação nem afastamento que vieram depois.${m.no_cargo ? ' <a href="#prefeitura">Ver quem está no cargo</a>' : ''}</p>`;
     } else if (m.id === '5300108') quem = '<p class="vazio">Brasília não elege prefeito nem vereadores: o Distrito Federal elege governador e deputados distritais.</p>';
     else if (m.id === '2605459') quem = '<p class="vazio">Fernando de Noronha é distrito estadual de Pernambuco e não elege prefeito.</p>';
     else quem = '<p class="vazio">O arquivo do TSE não traz prefeito eleito neste município. Acontece quando o resultado foi anulado ou espera decisão da Justiça Eleitoral.</p>';
@@ -154,16 +176,16 @@
     try { [m, ref] = await Promise.all([json(`municipio/${id}.json`), json('municipios_ref.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste município'); return; }
     document.title = `${m.nome} (${m.uf}) · ${P.CFG.nome}`;
     const j = ref.rep ? ref.rep.anos.indexOf(ref.rep.ano_cheio) : -1, emAno = m.em && m.em.anos.find(x => x[0] === ref.ano);
-    const secoes = [ref.rep && ['repasses', 'Repasses'], ref.em && ['emendas', 'Emendas'], ['programas', 'Programas federais'], m.lado && ['parlamentares', 'Parlamentares'], ref.fontes.eleicoes && ['eleicoes', 'Eleições']].filter(Boolean);
+    const secoes = [m.no_cargo && ['prefeitura', 'Prefeitura'], ref.rep && ['repasses', 'Repasses'], ref.em && ['emendas', 'Emendas'], ['programas', 'Programas federais'], m.lado && ['parlamentares', 'Parlamentares'], ref.fontes.eleicoes && ['eleicoes', 'Eleições']].filter(Boolean);
     alvo.innerHTML = `<div class="cab"><div><span class="sobretit">${m.capital ? 'Capital' : 'Município'} · ${lEst(m.uf, m.uf_nome)} · ${esc(m.regiao)}</span><h1>${esc(m.nome)}</h1>
         <p class="cab__sub">${m.pop ? `${num(m.pop)} habitantes em ${ref.ibge.pop}${m.pos_pop[1] > 1 ? `, ${m.pos_pop[0]}º mais populoso dos ${num(m.pos_pop[1])} municípios do estado` : ''}.` : ''}</p></div><div class="cab__acoes" id="acoes"></div></div>
       <nav class="atalhos" aria-label="Nesta ficha"><span class="atalhos__rot">Nesta ficha</span>${secoes.map(([a, r]) => `<a href="#${a}">${r}</a>`).join('')}</nav>
       ${m.id === '5300108' ? `<p class="msg">A União repassa ao governo do Distrito Federal uma parte como município, que está aqui, e outra como estado. As duas, as emendas e as propostas do Novo PAC estão na ${lEst('DF', 'ficha do Distrito Federal')}.</p>` : ''}
       <section class="bloco bloco--cifras" aria-label="Números do município"><div class="cifras cifras--ficha">
         ${m.rep ? cifra(R(m.rep.total[j]), `repasses da União em ${ref.rep.ano_cheio}`) : ''}${ref.em ? cifra(R(emAno ? emAno[1] : 0), `empenhado em emendas em ${ref.ano}`) : ''}${m.prog && m.prog.bf ? cifra(num(m.prog.bf.familias), 'famílias no Bolsa Família') : ''}${m.pib ? cifra(R(m.pib), `PIB de ${ref.ibge.pib}`) : ''}</div>
-        <dl class="dados">${m.prefeito && m.prefeito.nome ? dado(`Eleito para a prefeitura em ${data(m.prefeito.data)}`, prefeito(m)) : ''}${m.pib && m.pop ? dado('PIB por habitante', `${F.inteiro(m.pib / m.pop)}`) : ''}${dado('Área', m.area ? num(Math.round(m.area)) + ' km²' : null)}${dado('Densidade', m.densidade ? `${num(m.densidade)} hab./km²` : null)}${dado('Censo 2022', m.censo ? num(m.censo) + ' habitantes' : null)}${dado('Região imediata', esc(m.imediata))}${dado('Região intermediária', esc(m.intermediaria))}</dl>
+        <dl class="dados">${m.no_cargo ? dado('Prefeito hoje', m.no_cargo.nome ? comPartido(m.no_cargo.nome, m.no_cargo.partido) : '<a href="#prefeitura">A confirmar</a>') : ''}${m.prefeito && m.prefeito.nome && !(m.no_cargo && m.no_cargo.situacao === 'eleito') ? dado(`Eleito para a prefeitura em ${data(m.prefeito.data)}`, eleito(m)) : ''}${m.pib && m.pop ? dado('PIB por habitante', `${F.inteiro(m.pib / m.pop)}`) : ''}${dado('Área', m.area ? num(Math.round(m.area)) + ' km²' : null)}${dado('Densidade', m.densidade ? `${num(m.densidade)} hab./km²` : null)}${dado('Censo 2022', m.censo ? num(m.censo) + ' habitantes' : null)}${dado('Região imediata', esc(m.imediata))}${dado('Região intermediária', esc(m.intermediaria))}</dl>
         ${m.pib == null ? '<p class="nota">O IBGE ainda não publicou o PIB deste município.</p>' : `<p class="nota">PIB por habitante: PIB de ${ref.ibge.pib} dividido pela população de ${ref.ibge.pop}.</p>`}${F.fontes(ref, ['municipios', 'transferencias', 'empenhos', 'bolsa_familia', 'eleicoes'])}</section>
-      ${secaoRepasses(m, ref)}${secaoEmendas(m, ref)}${secaoProgramas(m, ref)}${secaoLado(m, ref)}${secaoEleicoes(m, ref)}`;
+      ${secaoPrefeitura(m, ref)}${secaoRepasses(m, ref)}${secaoEmendas(m, ref)}${secaoProgramas(m, ref)}${secaoLado(m, ref)}${secaoEleicoes(m, ref)}`;
     document.getElementById('acoes').append(P.botaoAcompanhar('municipio', m.id, `${m.nome} (${m.uf})`));
     tabelas(m, ref);
     P.irParaAncora();
