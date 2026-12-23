@@ -8,6 +8,7 @@ quando a Casa não publicou o texto. O site só conta os rótulos: nenhum númer
 Grava discursos/<pid>.json e devolve, por parlamentar, o resumo que vai na ficha e na página do partido.
 """
 import html
+import re
 from collections import Counter, defaultdict
 
 ROTULOS = ("apoia", "critica", "misto", "cita", "nao_trata")
@@ -24,6 +25,11 @@ def _tipo(t):
     return (t[:1].upper() + t[1:].lower()) if t and t.isupper() else (t or "")
 
 
+def _texto(t):
+    """Texto da fonte com as entidades trocadas; o travessão do Windows (byte 0x96) chega como caractere de controle."""
+    return re.sub("[\x80-\x9f]", lambda m: bytes([ord(m.group())]).decode("cp1252", "ignore"), html.unescape(t or ""))
+
+
 def item(it, tom):
     """Linha da lista de discursos. O rótulo só vale se a data bate com a do registro oficial."""
     r = tom.get(it["k"])
@@ -32,7 +38,7 @@ def item(it, tom):
     tipo, fase = _tipo(it.get("t")), it.get("f") or ""
     o = {"k": it["k"], "d": it.get("d"), "h": it.get("h"), "t": tipo,
          "f": fase if fase and fase.lower() != tipo.lower() and it["k"].startswith("C") else None,
-         "r": html.unescape(it.get("r") or ""), "a": None if it.get("r") else html.unescape(it.get("a") or ""),   # começo da fala só sem resumo
+         "r": _texto(it.get("r")), "a": None if it.get("r") else _texto(it.get("a")),   # começo da fala só sem resumo
          "u": it.get("u"), "v": it.get("v")}
     if r:
         o.update(tom=r["rotulo"], tr=r.get("trecho"), al=r.get("alvo"), nl=r.get("leituras"))

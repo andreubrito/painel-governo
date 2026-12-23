@@ -286,7 +286,7 @@
   async function iniciar() {
     try {
       const [h, meta, saude] = await Promise.all([json('hoje.json'), json('meta.json'), json('saude.json').catch(() => null)]);
-      el('hojeData').textContent = `${diaSemana(h.hoje)}, ${data(h.hoje)}`;
+      el('hojeData').textContent = `${P.maiuscula(diaSemana(h.hoje))}, ${data(h.hoje)}.`;
       if (saude) {
         const falhas = Object.entries(saude.fontes).filter(([, f]) => !f.ok);
         if (falhas.length) el('hojeAlerta').innerHTML = `<p class="erro" style="margin-top:18px"><b>Fonte com falha na última atualização:</b> ${falhas.map(([, f]) => esc(f.nome) + (f.ultimo_sucesso ? ' (vale o dado de ' + dataHora(f.ultimo_sucesso) + ')' : '')).join('; ')}. <a href="/dados">Detalhes</a></p>`;

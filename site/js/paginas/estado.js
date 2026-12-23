@@ -57,13 +57,11 @@
     cx.innerHTML = `${so ? '' : `<div class="seg seg--campo" role="group" aria-label="O que o mapa mostra">${ks.map(k => `<button type="button" data-med="${k}">${MEDIDAS[k][0]}</button>`).join('')}</div>`}<div id="mapaCx"></div><div id="mapaLeg"></div>`;
     const alvo = document.getElementById('mapaCx'), linha = x => x[3] ? `${num(x[3])} habitantes` : '';
     const pinta = k => {
-      const [, titulo, valor, texto] = MEDIDAS[k], vs = M.m.map(valor), ordem = vs.filter(v => v > 0).sort((a, b) => a - b), cortes = [1, 2, 3, 4].map(i => ordem[Math.floor(ordem.length * i / 5)]);
-      const tom = v => v > 0 ? 't' + (1 + cortes.filter(c => v >= c).length) : 't0';
+      const [, titulo, valor, texto] = MEDIDAS[k], vs = M.m.map(valor), { tom, escala } = P.quintos(vs, texto);
       P.mapa(alvo, M.w, M.h, M.m.map((x, i) => [x[0], x[1], so ? '' : tom(vs[i]), '/municipio?id=' + x[0], x[2], so ? linha(x) : `${vs[i] > 0 ? texto(vs[i]) : 'sem registro'}<br>${linha(x)}`]), `Mapa ${P.deUf(e.uf)}: cada município abre a sua página`, so ? '' : 'mapa--tons');
       if (so) return;
       cx.querySelectorAll('[data-med]').forEach(b => b.setAttribute('aria-pressed', b.dataset.med === k));
-      const t = v => texto(v).replace('R$ ', ''), faixa = ['menos de ' + t(cortes[0]), ...cortes.slice(0, 3).map((c, i) => `${t(c)} a ${t(cortes[i + 1])}`), t(cortes[3]) + ' ou mais'];
-      document.getElementById('mapaLeg').innerHTML = `<div class="escala-cx"><p>${titulo(ref)}. Cada tom tem um quinto das cidades${vs.some(v => !(v > 0)) ? '; no tom escuro, as sem registro' : ''}.${M.ampliada ? ' Fernando de Noronha aparece ampliada e fora de escala.' : ''}</p><div class="escala">${faixa.map((f, i) => `<span><i class="m${i + 1}"></i>${f}</span>`).join('')}</div></div>`;
+      document.getElementById('mapaLeg').innerHTML = `<div class="escala-cx"><p>${titulo(ref)}. Cada tom tem um quinto das cidades${vs.some(v => !(v > 0)) ? '; no tom escuro, as sem registro' : ''}.${M.ampliada ? ' Fernando de Noronha aparece ampliada e fora de escala.' : ''}</p>${escala}</div>`;
     };
     cx.onclick = ev => { const b = ev.target.closest('[data-med]'); if (b) { P.params({ mapa: b.dataset.med }); pinta(b.dataset.med); } };
     const pedida = P.param('mapa', '');

@@ -138,6 +138,13 @@
     return `<figure class="bancada"><svg class="lajes" viewBox="0 0 ${l.w} ${l.h}" role="img" aria-label="${num(n)} de ${num(casa.length)} cadeiras">${l.svg}</svg>
       <figcaption>${lPart(p.partido)}: ${num(n)} ${n === 1 ? 'cadeira' : 'cadeiras'} de ${num(casa.length)} em exercício ${p.casa === 'camara' ? 'na Câmara' : 'no Senado'}</figcaption></figure>`;
   }
+  // "Líder" + "Governo na CD" → "Líder do Governo na Câmara"; "Líder do Senado Federal" + "Liderança de Partido no Senado Federal" → "Líder do partido no Senado"
+  function fraseLider(l) {
+    const b = String(l.bancada || '').replace(/^Liderança /, '').replace('de Partido', 'do partido').replace('de Bloco', 'do bloco')
+      .replace(/ na CD$/, ' na Câmara').replace(/ no (CN|Congresso Nacional)$/, ' no Congresso').replace(/ no Senado Federal$/, ' no Senado');
+    const de = /^d[oa] /.test(b) ? '' : b.includes(',') ? 'do bloco ' : /^(Federação|Maioria|Minoria|Oposição|Bancada|REDE)/.test(b) ? 'da ' : 'do ';
+    return `${l.cargo.replace(/ do (Senado Federal|Congresso Nacional)$/, '')} ${de}${b}`;
+  }
   function praca(f, idx) {
     const p = f.p, lugar = P.UFS[p.uf] ? ` por ${P.lEst(p.uf)}` : '';
     const sit = p.em_exercicio ? 'em exercício' : esc((p.situacao || 'fora de exercício').toLowerCase());
@@ -147,7 +154,7 @@
         <h1>${esc(p.nome)}</h1><p class="praca__sub">${esc(f.cargo)}${lugar}, ${sit}</p></div>
       <div class="praca__forma">${P.bandeira(p.uf, 'band--grande')}</div>
       <div class="praca__quem">${p.foto ? `<img class="arco" src="${esc(p.foto)}" width="161" height="225" alt="Foto oficial de ${esc(p.nome)}" onerror="this.remove()">` : ''}<div class="praca__txt"><a class="placa placa--g" href="/partido?sigla=${encodeURIComponent(p.partido)}">${esc(p.partido)}</a>
-        <p>${lider ? `${esc(lider.cargo)} ${esc(lider.bancada)}. ` : ''}<a href="${esc(p.url_oficial)}" target="_blank" rel="noopener">Página oficial ${f.naCasa}</a></p></div></div>
+        <p>${lider ? `${esc(fraseLider(lider))}. ` : ''}<a href="${esc(p.url_oficial)}" target="_blank" rel="noopener">Página oficial ${f.naCasa}</a></p></div></div>
       <div class="praca__mapa">${bancada(p, idx)}</div></div>`;
   }
   function faixa({ p, g, fid, par, r, daCasa }) {
@@ -173,7 +180,7 @@
     const dadoLinha = (rot, x) => x ? `<div><dt>${esc(rot)}</dt><dd>${x}</dd></div>` : '';
     return `<div class="lado-a-lado"><section aria-labelledby="hRes"><h2 id="hRes">Em resumo</h2>${P.conversa(its)}
         <p class="nota">Frases montadas por regra fixa, com os números das outras abas. Votações nominais do Plenário desde fevereiro de 2023. Mediana: o valor do meio entre os ${num(r.em_exercicio)} ${colegas} em exercício; nas taxas de voto, só entra quem tem ao menos ${num(min)} votos na conta. <a href="#governo">Como cada número é calculado</a></p>
-        <section class="abaixo"><h2>Cadastro</h2><dl class="dados">${dadoLinha('Nome civil', esc(p.nome_civil || ''))}${dadoLinha('Bloco no Senado', esc(p.bloco || ''))}${dadoLinha('Condição', esc(p.condicao || ''))}${dadoLinha('Exercício na legislatura', esc(exerc))}${dadoLinha('Mandato até', p.mandato_ate ? data(p.mandato_ate) : '')}
+        <section class="abaixo"><h2>Cadastro</h2><dl class="dados">${dadoLinha('Nome civil', esc(P.nomeProprio(p.nome_civil || '')))}${dadoLinha('Bloco no Senado', esc(p.bloco || ''))}${dadoLinha('Condição', esc(p.condicao || ''))}${dadoLinha('Exercício na legislatura', esc(exerc))}${dadoLinha('Mandato até', p.mandato_ate ? data(p.mandato_ate) : '')}
           ${dadoLinha('Nascimento', p.nascimento ? data(p.nascimento) : '')}${dadoLinha('Naturalidade', esc(p.naturalidade || ''))}${dadoLinha('E-mail institucional', p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '')}</dl></section></section>
       <div><section><h2>Comissões</h2>${lista((p.comissoes || []).map(x => [`<a href="/congresso/bancadas?aba=comissoes&casa=${p.casa}&comissao=${encodeURIComponent(x.oid)}">${esc(x.sigla)}</a>`, esc(x.nome), esc(x.cargo || '')]), 'Sem comissão permanente na fonte.')}</section>
         <section class="abaixo"><h2>Lideranças e cargos</h2>${lista((p.liderancas || []).map(l => [esc(l.cargo), esc(l.bancada), 'desde ' + data(l.desde)]), 'Sem liderança ou cargo na fonte.')}</section>
@@ -492,7 +499,7 @@
         { name: `colegas do ${p.partido}`, type: 'scatter', symbolSize: 8, data: doPartido.map(ponto), itemStyle: { color: tons[2] }, cursor: 'pointer' },
         { name: p.nome, type: 'scatter', symbolSize: 15, z: 5, data: [[g.taxa, 0, p.id, p.nome, p.partido, p.uf, g.votos]],
           itemStyle: { color: tons[0], borderColor: P.cor('branco'), borderWidth: 2 },
-          label: { show: true, position: g.taxa > 70 ? 'left' : 'right', distance: 8, formatter: () => pct(g.taxa), fontWeight: 800, fontSize: 13, color: P.cor('ink') } },
+          label: { show: true, position: 'top', distance: 6, textBorderColor: P.cor('branco'), textBorderWidth: 3, formatter: () => pct(g.taxa), fontWeight: 800, fontSize: 13, color: P.cor('ink') } },
       ],
     }).then(ch => {
       if (ch) ch.on('click', e => { if (e.data && e.data[2] && e.data[2] !== p.id) location.href = '/parlamentar?id=' + encodeURIComponent(e.data[2]); });

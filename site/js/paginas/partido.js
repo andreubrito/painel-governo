@@ -143,8 +143,8 @@
       <div class="praca__alto"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/bancadas">Partidos</a><span id="acoes"></span></div><h1>${esc(f.sigla)}</h1><p class="praca__sub">${esc(f.nome)}</p></div>
       <div class="praca__quem"><div class="praca__txt">${lider(cam, 'na Câmara')}${lider(sen, 'no Senado')}</div></div>
       <div class="praca__mapa">${mosaico(cam, 513, 14, 'na Câmara')}${mosaico(sen, 81, 4, 'no Senado')}</div></div>
-      ${P.numeros([[num(cam.bancada), `${cam.bancada === 1 ? 'parlamentar' : 'parlamentares'} em exercício na Câmara<small>${num(f.eleitos_2027.camara)} eleitos para 2027, TSE</small>`],
-        [num(sen.bancada), `${sen.bancada === 1 ? 'parlamentar' : 'parlamentares'} em exercício no Senado<small>${num(f.eleitos_2027.senado)} na composição de 2027, TSE</small>`],
+      ${P.numeros([[num(cam.bancada), `${cam.bancada === 1 ? 'deputado' : 'deputados'} em exercício<small>${num(f.eleitos_2027.camara)} eleitos para 2027, TSE</small>`],
+        [num(sen.bancada), `${sen.bancada === 1 ? 'senador' : 'senadores'} em exercício<small>${num(f.eleitos_2027.senado)} na composição de 2027, TSE</small>`],
         [pct(cam.governismo.taxa), `de voto com o governo na Câmara desde 2023${sen.governismo.taxa != null ? `<small>No Senado: ${pct(sen.governismo.taxa)}</small>` : ''}`],
         f.prefeitos && [num(h ? h.n : f.prefeitos.n), h ? `prefeitos no cargo hoje, ${h.pos}º maior número<small>${num(f.prefeitos.n)} eleitos pelo partido</small>` : `prefeitos eleitos, ${f.prefeitos.pos}º maior número`]].filter(Boolean))}`;
     document.getElementById('acoes').append(P.botaoAcompanhar('partido', f.sigla, f.sigla));

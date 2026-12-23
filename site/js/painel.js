@@ -13,6 +13,8 @@
   const DA = ['BA', 'PB'], DO = ['AC', 'AP', 'AM', 'CE', 'DF', 'ES', 'MA', 'PA', 'PR', 'PI', 'RJ', 'RN', 'RS', 'TO'];
   const deUf = uf => `${DA.includes(uf) ? 'da' : DO.includes(uf) ? 'do' : 'de'} ${UFS[uf] || uf}`;
   const maiuscula = t => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+  // "MARIA DAS DORES E SILVA" → "Maria das Dores e Silva"; o que já vem com minúsculas fica como está
+  const nomeProprio = t => t !== t.toUpperCase() ? t : t.toLowerCase().split(/\s+/).map((p, i) => i && /^(d[aeo]s?|e|d')$/.test(p) ? p : p.split('-').map(maiuscula).join('-')).join(' ');
   const VOTOS = { S: 'Sim', N: 'Não', A: 'Abstenção', O: 'Obstrução', P: 'Presidente', X: 'Não votou', L: 'Liberado' };
   const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
@@ -248,7 +250,7 @@
         ? `<div class="blk__l1"><span>${junta(p.sobre, emLinha)}</span>${dest}</div><div class="blk__tit">${junta(p.tit)}</div>`
         : `<div class="blk__l1"><span class="blk__tit">${junta(p.tit)}</span>${dest}</div>`)
         + p.txt.map(x => `<div class="blk__txt">${x[1]}</div>`).join('')
-        + (p.par.length ? `<div class="blk__meta">${p.par.map(([c, h]) => `<span class="blk__par"><span>${esc(c.rot)}</span> ${emLinha(h, ', ')}</span>`).join(' ')}</div>` : '');
+        + (p.par.length ? `<div class="blk__meta${p.par.length > 3 ? ' blk__meta--grade' : ''}">${p.par.map(([c, h]) => `<span class="blk__par"><span>${esc(c.rot)}</span> ${emLinha(h, ', ')}</span>`).join(' ')}</div>` : '');
     }
 
     function pintar(ls, mostra, blocos) {
@@ -457,6 +459,12 @@
   function colunasAno(xs, alt) {
     const mx = Math.max(...xs.map(x => x[1]), 1);
     return `<div class="colunas-ano" role="img" aria-label="${esc(alt)}">${xs.map(([ano, v, t, p]) => `<div><b>${t}</b><span style="height:calc((100% - 52px)*${(Math.max(0, v) / mx).toFixed(4)})">${p == null ? '' : `<i style="height:${(100 * p / v).toFixed(2)}%"></i>`}</span><small>${ano}</small></div>`).join('')}</div>`;
+  }
+  // cinco tons de mapa, com um quinto dos lugares em cada um. texto(v) escreve o limite de cada faixa na escala
+  function quintos(vs, texto) {
+    const ordem = vs.filter(v => v > 0).sort((a, b) => a - b), cortes = [1, 2, 3, 4].map(i => ordem[Math.floor(ordem.length * i / 5)]), t = v => String(texto(v)).replace('R$ ', '');
+    const faixas = ordem.length < 5 ? [] : ['menos de ' + t(cortes[0]), ...cortes.slice(0, 3).map((c, i) => `${t(c)} a ${t(cortes[i + 1])}`), t(cortes[3]) + ' ou mais'];
+    return { tom: v => v > 0 ? 't' + (1 + cortes.filter(c => v >= c).length) : 't0', escala: `<div class="escala">${faixas.map((f, i) => `<span><i class="m${i + 1}"></i>${f}</span>`).join('')}</div>` };
   }
   // mapa clicável com a dica que acompanha o cursor. areas = [[id, caminho, classe, endereço, nome, linha de baixo]]
   function mapa(cx, w, h, areas, rotulo, cls) {
@@ -1082,6 +1090,6 @@
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, desenhar, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, aoTrocarAba, abasDaFicha, numeros, conversa, deUf, maiuscula, bandeira, corpo, lajes, barras, colunasAno, mapa,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, aoTrocarAba, abasDaFicha, numeros, conversa, deUf, maiuscula, nomeProprio, bandeira, corpo, lajes, barras, colunasAno, quintos, mapa,
   };
 })();

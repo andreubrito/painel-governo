@@ -83,7 +83,7 @@
     json('hoje.json').then(h => { hoje(h); novidades(h); }).catch(e => P.falha('#capaHoje', e, 'o dia de hoje'));
     json('saude.json').then(s => {
       const f = Object.values(s.fontes).filter(x => !x.ok);
-      if (f.length) el('capaAviso').innerHTML = `<p class="erro"><b>Fonte com falha na última atualização:</b> ${f.map(x => esc(x.nome)).join('; ')}. Vale o último dado bom. <a href="/dados">Detalhes</a></p>`;
+      if (f.length) el('capaAviso').innerHTML = `<p class="erro">${f.length > 2 ? `<b>${num(f.length)} fontes não responderam na última atualização.</b>` : `<b>Fonte com falha na última atualização:</b> ${f.map(x => esc(x.nome)).join('; ')}.`} Vale o último dado bom. <a href="/dados">${f.length > 2 ? 'Ver quais' : 'Detalhes'}</a></p>`;
     }).catch(() => {});
   }
   document.addEventListener('DOMContentLoaded', iniciar);
