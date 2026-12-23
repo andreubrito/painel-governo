@@ -39,8 +39,8 @@
   // presidente da câmara municipal: vale o mandato de hoje; as mesas trocam em janeiro, e sem fonte fica "a confirmar"
   function presidenteCamara(m, folha) {
     if (SEM[m.id]) return '';
-    const hoje = new Date().toISOString().slice(0, 10), l = m.presidente_camara || [], a = l.find(x => (!x.desde || x.desde <= hoje) && (!x.ate || hoje <= x.ate)), prox = l.find(x => x.desde > hoje);
-    if (!a) return Q.preside(Q.av('', ''), 'A confirmar', null, 'Presidente da Câmara Municipal. A maioria das câmaras troca de presidente em janeiro, e a coleta dos nomes começa depois das posses.');
+    const hoje = P.hojeISO(), l = m.presidente_camara || [], a = l.find(x => (!x.desde || x.desde <= hoje) && (!x.ate || hoje <= x.ate)), prox = l.find(x => x.desde > hoje);
+    if (!a) return Q.preside('', '', null, 'Presidente da Câmara Municipal: a confirmar. A maioria das câmaras troca de presidente em janeiro, e os nomes entram depois das posses.');
     const i = (m.vereadores || []).findIndex(v => v[0].toLowerCase() === a.nome.toLowerCase());
     return Q.preside(i >= 0 ? Q.avFolha(folha, i, a.nome) : Q.av('', a.nome), esc(a.nome), a.partido, `Presidente da Câmara Municipal.${prox ? ` ${esc(prox.nome)} (${esc(part(prox.partido))}) assume em ${quando(prox.desde)}.` : ''} <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fonte)}</a>, ${quando(a.em)}`);
   }
@@ -99,7 +99,7 @@
     const vs = m.vereadores || [], notaVer = { 1: 'Venceu para a Câmara dos Deputados em 2026', 2: `Venceu para a ${m.uf === 'DF' ? 'Câmara Legislativa' : 'Assembleia'} em 2026` };
     const rkVer = k => Q.rank(vs.slice(0, k).map((x, i) => ({ foto: Q.avFolha(folhaVer, i, x[0]), nome: x[0], part: x[1], v: x[2], el: 1, nota: notaVer[x[3]] || '' })), m.vereadores_total);
     const ordemVer = vs.length > 1 && vs.some(x => x[2]);
-    const daCidade = c => c[6] === m.id ? 'da Câmara Municipal' : '';
+    const daCidade = c => c[6] === m.id ? 'Mandato na Câmara Municipal' : '';
     const cad = Q.porPartido(vs.map(x => x[1])), estaduais = m.uf === 'DF' ? 'Deputados distritais' : 'Deputados estaduais';
     const pres = () => { const l = [[m.nome, T.pcPres(v, d.comp), 1], [m.uf_nome === m.nome ? `Estado ${P.deUf(m.uf)}` : m.uf_nome, (d.comp.pres.uf[m.uf] || [])[0]], ['Brasil', d.comp.pres.br[0]]].filter(x => x[1] != null && !(m.id === BRASILIA && x[0] === m.uf_nome)); return T.presidente(v, d.comp, l); };
     const temPres = v['presidente' + d.comp.pres.turno], gov = T.doTurno(v, 'governador'), turnoGov = v.governador2 ? ', 2º turno' : '';

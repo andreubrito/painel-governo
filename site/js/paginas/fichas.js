@@ -83,7 +83,7 @@ window.T = (function () {
   // os maiores grupos do ano cheio e o resto somado
   function deOnde(r, ref, j, k = 4) {
     const l = r.blocos.map(b => [curto(nomeBloco(ref, b[0])), b[1][j]]).filter(b => b[1] > 0).sort((a, b) => b[1] - a[1]), t = r.total[j], g = l.length > k + 1 ? l.slice(0, k) : l, o = t - soma(g, 1);
-    return Q.bh([...g, ...(l.length > g.length ? [['Outros', o]] : [])].map(b => [esc(b[0]), `${R(b[1])}${b[1] > 0 ? `<span class="nada">, ${pc(100 * b[1] / t, 0)}</span>` : ''}`, b[1], null]));
+    return Q.bh([...g, ...(l.length > g.length ? [['Outros', o]] : [])].map(b => [esc(b[0]), `${R(b[1])}${b[1] > 0 ? `<span class="nada">, ${pc(100 * b[1] / t, 0)}</span>` : ''}`, b[1], null]), t);
   }
   function porTipo(r, ref, j, nomeCsv) {
     const l = r.blocos.slice().sort((a, b) => b[1][j] - a[1][j]), anos = ref.rep.anos;
@@ -108,9 +108,10 @@ window.T = (function () {
   const csvUrna = (v, nome) => Q.csv(nome, [['Candidato', x => x[0]], ['Partido', x => x[1]], ['Votos', x => x[2]], ['% dos votos em candidatos', x => (100 * x[2] / v.total).toFixed(2).replace('.', ',')], ['Eleito', x => x[4] ? 'sim' : 'não']], v.c);
 
   // deputados mais votados: uf = lista de candidatos do estado, v = { total, n, l: [[posição na lista, votos]] }
+  const HOJE = { camara: 'Hoje na Câmara dos Deputados', senado: 'Hoje no Senado' };
   function deputados(v, uf, k, { nota, csv, eleitos } = {}) {
     const f = Q.folha(`/recortes/fotos/cand/${uf.uf}.avif`, uf.cand.length, uf.cand_sem_foto);
-    const l = v.l.map(([i, vt]) => { const c = uf.cand[i]; return { foto: c[4] ? Q.av(Q.fotoPar(c[4]), c[0]) : Q.avFolha(f, i, c[0]), nome: c[0], part: c[1], v: vt, el: c[3] === 1, url: c[4] && '/parlamentar?id=' + c[4], c, nota: [c[3] === 2 && !eleitos ? 'Suplente' : '', nota ? nota(c) : '', c[5] ? 'No mandato atual' : ''].filter(Boolean).join(', ').replace(/, N/, ', n') }; });
+    const l = v.l.map(([i, vt]) => { const c = uf.cand[i]; return { foto: c[4] ? Q.av(Q.fotoPar(c[4]), c[0]) : Q.avFolha(f, i, c[0]), nome: c[0], part: c[1], v: vt, el: c[3] === 1, url: c[4] && '/parlamentar?id=' + c[4], c, nota: [c[3] === 2 && !eleitos ? 'Suplente' : '', nota ? nota(c) : '', c[5] ? HOJE[String(c[4]).split('-')[0]] || '' : ''].filter(Boolean).map((x, k) => k ? x[0].toLowerCase() + x.slice(1) : x).join(', ') }; });
     const corpo = m => Q.rank(l.slice(0, m), v.total);
     return !csv ? corpo(Math.min(k, l.length)) : Q.abre(l.length, k, corpo, { rotulo: `Mostrar os ${l.length}`, pe: Q.csv(csv, [['Candidato', x => x.nome], ['Partido', x => x.part], ['Votos', x => x.v], ['% dos votos em candidatos', x => (100 * x.v / v.total).toFixed(2).replace('.', ',')], ['Situação', x => ({ 1: 'eleito', 2: 'suplente' }[x.c[3]] || 'não eleito')]], l) });
   }

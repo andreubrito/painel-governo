@@ -485,7 +485,7 @@ class Recortes:
             gp = self._gov_partido(p["casa"], p["partido"]) if g.get("votos") else {}
             itens[pid] = [p["nome"], p["casa"], p.get("sexo"), p.get("partido"), p.get("uf"), 1 if p.get("em_exercicio") else 0,
                           None if p.get("em_exercicio") else _fora_de_exercicio(p.get("situacao")), g.get("taxa"), g.get("votos") or 0,
-                          gp.get("taxa"), cargo_de_destaque(p), composicao_2027(p), 1 if pid in self.fotos else 0]
+                          gp.get("taxa"), cargo_de_destaque(p), composicao_2027(p, self.traj.get(pid)), 1 if pid in self.fotos else 0]
         datas = {f: (self.fontes_meta.get(f) or {}).get("atualizado_em") for f in ("camara", "senado", "tse")}
         gravar(self.saida, "parlamentares_dica.json", {
             "campos": ["nome", "casa", "sexo", "partido", "uf", "em_exercicio", "situacao", "governismo", "votos_com_orientacao",
@@ -1152,9 +1152,15 @@ def cargo_de_destaque(p):
     return min(peso)[1] if peso else None
 
 
-def composicao_2027(p):
+def composicao_2027(p, traj=None):
     """A situação na composição eleita para 2027 (resultado oficial do TSE), como a ficha mostra."""
     f = p.get("sexo") == "F"
+    # quem venceu outra disputa em 2026 (governo, Senado, Assembleia) não está só "fora da Câmara"
+    outro = next((c[1] for c in (traj or {}).get("c") or [] if c[0] == 2026 and c[5] == "e"), None)
+    if outro and not p.get("eleito_2027") and not (p.get("senado_2027") and outro == "Senador"):
+        nome = {"Senador": "Senadora", "Governador": "Governadora", "Vice-governador": "Vice-governadora", "Deputado estadual": "Deputada estadual",
+                "Deputado distrital": "Deputada distrital", "Deputado federal": "Deputada federal"}.get(outro, outro) if f else outro
+        return f"{'Eleita' if f else 'Eleito'} {nome[0].lower() + nome[1:]} em 2026"
     if p.get("eleito_2027"):
         e = p["eleito_2027"]
         return f"{'Eleita' if f else 'Eleito'} para a Câmara de 2027" + (f", pelo {e['partido']}" if e.get("partido") else "")
