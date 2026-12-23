@@ -666,6 +666,8 @@ span.av{display:grid;place-items:center;color:var(--sec);font-size:13px;overflow
 .av--folha{background-repeat:no-repeat;background-size:calc(var(--k)*var(--s)) auto;background-position:calc(-1*var(--c)*var(--s)) calc(-1*var(--l)*var(--s))}
 .lupa{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;width:20px;height:20px;flex:none}
 .ver{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--area);font-size:16px}
+.pe{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
+.ver--csv{color:var(--sec);font-size:15px}
 .fch .ver:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* capa */

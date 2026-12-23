@@ -120,12 +120,29 @@ window.Q = (function () {
   // ---------- "Baixar CSV" fora das tabelas ordenáveis: cols = [[rótulo, linha => valor]] ----------
   const CSV = {};
   let csvk = 0;
-  const csv = (nome, colunas, linhas) => { const k = 'c' + csvk++; CSV[k] = [nome, colunas, linhas]; return `<button type="button" class="bt bt--leve" data-csvq="${k}">Baixar CSV</button>`; };
+  const csv = (nome, colunas, linhas) => { const k = 'c' + csvk++; CSV[k] = [nome, colunas, linhas]; return `<button type="button" class="ver ver--csv" data-csvq="${k}">Baixar CSV</button>`; };
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-csvq]');
     if (!b) return;
     const [nome, colunas, linhas] = CSV[b.dataset.csvq];
     P.baixarCsv(nome, colunas.map(([rot, v]) => ({ rot, v })), typeof linhas === 'function' ? linhas() : linhas);
+  });
+
+  // ---------- lista que abre: mostra k itens e um botão que traz o resto; corpo(k) devolve o HTML dos k primeiros ----------
+  const LST = {};
+  let lstk = 0;
+  function abre(total, k, corpo, { rotulo, passo, pe = '' } = {}) {
+    const id = 'l' + lstk++, vis = Math.min(k, total);
+    LST[id] = { total, corpo, passo, k: vis };
+    return `<div data-lst="${id}"><div>${corpo(vis)}</div>${total > vis || pe ? `<div class="pe">${total > vis ? `<button type="button" class="ver" data-abre>${rotulo || `Mostrar os ${n(total)}`}</button>` : ''}${pe}</div>` : ''}</div>`;
+  }
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-abre]');
+    if (!b) return;
+    const cx = b.closest('[data-lst]'), l = LST[cx.dataset.lst];
+    l.k = Math.min(l.total, l.passo ? l.k + l.passo : l.total);
+    cx.firstElementChild.innerHTML = l.corpo(l.k);
+    if (l.k >= l.total) b.remove();
   });
 
   // ---------- dica curta: do próprio elemento (data-d) ou do ponto mais próximo ----------
@@ -168,5 +185,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, fx, q, vai, regs, aberto, preside, satelite, encarte, csv };
+  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, fx, q, vai, regs, aberto, preside, satelite, encarte, csv, abre };
 })();

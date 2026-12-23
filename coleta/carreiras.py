@@ -115,8 +115,9 @@ def _votos(con, tmp, log):
             continue
         nome = f"votacao_candidato_munzona_{ano}_BRASIL.csv"
         csv = extrair_do_zip(f"{RAIZ}/votacao_candidato_munzona/votacao_candidato_munzona_{ano}.zip", tmp, [nome])[nome]
-        cols = [x[0] for x in con.execute(f"describe select * from {_ler(csv)}").fetchall()]
-        validos = "coalesce(nullif(try_cast(QT_VOTOS_NOMINAIS_VALIDOS as bigint), 0), try_cast(QT_VOTOS_NOMINAIS as bigint))" if "QT_VOTOS_NOMINAIS_VALIDOS" in cols else "try_cast(QT_VOTOS_NOMINAIS as bigint)"
+        with open(csv, "rb") as f:
+            cols = f.readline()
+        validos = "coalesce(nullif(try_cast(QT_VOTOS_NOMINAIS_VALIDOS as bigint), 0), try_cast(QT_VOTOS_NOMINAIS as bigint))" if b"QT_VOTOS_NOMINAIS_VALIDOS" in cols else "try_cast(QT_VOTOS_NOMINAIS as bigint)"
         _tenta(con, csv, f"""insert into v select {ano}, try_cast(NR_TURNO as integer) as t, SG_UE, {_norm('DS_CARGO')} as cg, NR_CANDIDATO, sum({validos})
                         from {_ler(csv)} where NR_CANDIDATO in (select numero from l where ano = {ano}) and SG_UE in (select ue from l where ano = {ano}) group by all""")
         os.remove(csv)

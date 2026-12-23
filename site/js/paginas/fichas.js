@@ -1,0 +1,133 @@
+/* Peças comuns das fichas da cidade e do estado (window.T): emendas uma a uma, repasses, urnas, rankings e programas.
+   Emenda paga já está dentro dos repasses: os dois números nunca são somados. */
+window.T = (function () {
+  'use strict';
+  const { esc, data } = P;
+  const { n, R, Rx, pc, part, plural, soma, MES } = Q;
+  const CAPITAIS_BR = '5300108', NORONHA = '2605459';
+  const UF_DO_CODIGO = { 11: 'RO', 12: 'AC', 13: 'AM', 14: 'RR', 15: 'PA', 16: 'AP', 17: 'TO', 21: 'MA', 22: 'PI', 23: 'CE', 24: 'RN', 25: 'PB', 26: 'PE', 27: 'AL', 28: 'SE', 29: 'BA', 31: 'MG', 32: 'ES', 33: 'RJ', 35: 'SP', 41: 'PR', 42: 'SC', 43: 'RS', 50: 'MS', 51: 'MT', 52: 'GO', 53: 'DF' };
+  const linhaObj = (campos, l) => Object.fromEntries(campos.map((c, i) => [c, l[i]]));
+  const csvVal = k => x => P.reaisCsv(typeof k === 'function' ? k(x) : x[k]);
+  const fontes = (ref, ids, extra) => { const fs = ids.map(k => ref.fontes[k]).filter(Boolean); return !fs.length ? '' : P.fonte({ fontes: [...new Set(fs.flatMap(f => f.fontes))], atualizado_em: fs.map(f => f.atualizado_em).filter(Boolean).sort()[0] }, extra); };
+  // "novembro e dezembro de 2026": meses que o Portal ainda não fechou
+  const NOMES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const mesAno = m => `${NOMES[m % 100 - 1]} de ${Math.floor(m / 100)}`;
+  const incompletos = ref => { const ms = ref.rep.incompletos || []; return !ms.length ? '' : `${P.maiuscula(ms.map((m, i) => i < ms.length - 1 && Math.floor(m / 100) === Math.floor(ms[i + 1] / 100) ? NOMES[m % 100 - 1] : mesAno(m)).join(' e '))} ${ms.length > 1 ? 'estão incompletos' : 'está incompleto'} na fonte.`; };
+
+  // quem está na prefeitura, em uma linha: "Fulano, PSD"
+  const governa = m => m.id === NORONHA ? 'Distrito do estado, sem prefeito' : m.id === CAPITAIS_BR ? 'Governo do Distrito Federal' : m.pref ? `${esc(m.pref)}${m.part ? `, ${esc(part(m.part))}` : ''}` : 'Prefeito a confirmar';
+
+  // ---------- emendas ----------
+  const TIPO = { d: ['Deputados', 'Individual, de deputado', 'Emendas de deputados'], s: ['Senadores', 'Individual, de senador', 'Emendas de senadores'], b: ['Bancada', 'Da bancada estadual', 'Emendas da bancada estadual'], c: ['Comissões', 'De comissão', 'Emendas de comissão'], r: ['Relator-geral', 'Do relator-geral', 'Emendas do relator-geral'] };
+  // as linhas dos recortes guardam só números de ordem: aqui viram objetos com os nomes por extenso
+  function emendas(linhas, nomes) {
+    const d0 = Date.parse(nomes.dia_zero + 'T00:00:00Z');
+    return linhas.map(x => {
+      const a = nomes.autores[x[3]], ac = nomes.acoes[x[1]];
+      return { cod: String(x[0]), ano: +String(x[0]).slice(0, 4), acao: ac[0], oficial: ac[1], area: nomes.areas[x[2]], autor: a[0], pid: a[1], tipo: a[2], part: a[3], uf: a[4], emp: x[4], pago: x[5], falta: Math.max(0, x[4] - x[5]), dia: x[6] == null ? '' : new Date(d0 + x[6] * 864e5).toISOString().slice(0, 10), dest: x[7], cidades: x[8], ibge: x[9] };
+    });
+  }
+  const porAno = (l, anos) => anos.map(a => { const y = l.filter(x => x.ano === a), e = soma(y, 'emp'), p = soma(y, 'pago'); return ["'" + String(a).slice(2), e, p, `<b>${a}</b><br>${R(e)} empenhados<br>${R(p)} pagos`]; });
+  const grupos = (l, k, f) => { const o = {}; l.forEach(x => { const c = k(x), a = o[c] || (o[c] = { n: c, emp: 0, pago: 0, x }); a.emp += x.emp; a.pago += x.pago; }); return Object.values(o).sort((a, b) => b.emp - a.emp).map(f); };
+  const quem = x => `${Q.lPar(x.pid, x.autor)}`;
+  const pessoa = x => `<span class="pes">${x.pid ? Q.av(Q.fotoPar(x.pid), x.autor) : ''}<span>${quem(x)}`;
+  const notaEm = ref => `Portal da Transparência (CGU), notas de empenho até ${data(ref.em.ate)}, emendas dos orçamentos de ${ref.em.anos[0]} a ${ref.em.anos[ref.em.anos.length - 1]}. O arquivo não desconta empenho anulado: antes de citar um valor em aberto, confirme no Transferegov.`;
+  const barraPaga = x => `<span class="tr"><i class="e" style="width:100%"></i><i style="width:${x.emp > 0 ? (100 * Math.min(1, x.pago / x.emp)).toFixed(1) : 100}%"></i></span>`;
+
+  /* A tela das emendas, igual na cidade e no estado: um botão por tipo de autor, dois ou três gráficos e a lista.
+     o = { l: emendas, ref, estado: há cidade em cada linha, cidades: { tipo: [[ibge, nome, emp, pago]] }, csv: nome do arquivo } */
+  const ORD = { v: ['Valor', (a, b) => b.emp - a.emp], f: ['Falta pagar', (a, b) => b.falta - a.falta], r: ['Mais recente', (a, b) => b.dia.localeCompare(a.dia)], t: ['Tipo de autor', (a, b) => 'dsbcr'.indexOf(a.tipo) - 'dsbcr'.indexOf(b.tipo) || b.emp - a.emp] };
+  function abaEmendas(o) {
+    if (!o.l.length) return Q.fx(Q.q('i', 'Emendas', '', `<p class="sub">Nenhum empenho de emenda dos orçamentos de ${o.ref.em.anos[0]} a ${o.ref.em.anos[o.ref.em.anos.length - 1]}${o.estado ? ' para o estado' : ' com aplicação neste município'}. Emenda sem cidade definida aparece só na página do estado.</p>${fontes(o.ref, ['empenhos'])}`));
+    return Q.fx(Q.q('i', 'Emendas por tipo de autor', 'Escolha um tipo para ver só as emendas dele. Colunas por ano do orçamento, na mesma escala.', '<div id="emTipos" style="margin-top:20px"></div>')) + '<div id="emLista"></div>';
+  }
+  function ligaEmendas(o) {
+    const cx = document.getElementById('emTipos');
+    if (!cx) return;
+    const tipos = Object.keys(TIPO).filter(k => o.l.some(x => x.tipo === k)), anos = o.ref.em.anos;
+    const st = { t: tipos.includes(P.param('tipo')) ? P.param('tipo') : '*', o: ORD[P.param('ordem')] ? P.param('ordem') : 'v' };
+    const mx = Math.max(...porAno(o.l, anos).map(x => x[1]));
+    const falta = l => o.estado ? Math.max(0, soma(l, 'emp') - soma(l, 'pago')) : soma(l, 'falta');
+    const bt = (k, t, l) => `<button type="button" data-tipo="${k}" aria-pressed="${st.t === k}"><span>${t}</span><strong>${R(soma(l, 'emp'), soma(l, 'emp') >= 1e9 ? 2 : 1)}</strong><span class="sub">${plural(l.length, 'emenda', 'emendas')}</span>${Q.cols(porAno(l, anos), 92, { mx })}</button>`;
+    const pintaTipos = () => { cx.innerHTML = `<div class="tipos" role="group" aria-label="Tipo de autor">${bt('*', 'Todas', o.l)}${tipos.map(k => bt(k, TIPO[k][0], o.l.filter(x => x.tipo === k))).join('')}</div>${Q.leg2(Q.EMP_PAGO)}`; };
+    function lista() {
+      const l = o.l.filter(x => st.t === '*' || x.tipo === st.t), t = st.t === '*' ? 'Todas as emendas' : TIPO[st.t][2], ord = st.t !== '*' && st.o === 't' ? 'v' : st.o;
+      const areas = k => Q.bh(grupos(l, x => x.area, a => [esc(a.n), R(a.emp, 1), a.emp, a.pago]).slice(0, k));
+      const autores = k => `<div class="autx">${Q.bh(grupos(l, x => x.autor, a => [`${pessoa(a.x)} <span class="nada">${a.x.part ? esc(part(a.x.part)) : ''}</span></span></span>`, R(a.emp, 1), a.emp, a.pago]).slice(0, k))}</div>`;
+      const acoes = k => Q.bh(grupos(l, x => x.acao, a => [esc(a.n), R(a.emp, 1), a.emp, a.pago]).slice(0, k));
+      const cid = o.estado && ((o.cidades || {})[st.t] || []).slice(0, 8).map(a => [Q.lMun(a[0], a[1]), R(a[2], 1), a[2], a[3]]), so = st.t === 'b';
+      const alto = o.estado ? Q.fx(Q.q(so ? '' : 't', 'Por área', t, areas(8)), so ? '' : Q.q('t', 'Quem mandou', t, autores(8)), cid.length ? Q.q(so ? '' : 't', 'Cidades que mais receberam', t, Q.bh(cid)) : '')
+        : Q.fx(Q.q('', 'Por área', t, areas(7)), Q.q('', so ? 'O que a bancada priorizou' : 'Quem mandou', t, so ? acoes(7) : autores(7)));
+      const cada = {}, todas = l.slice().sort(ORD[ord][1]), vis = todas.filter(x => !o.estado || ord !== 't' || (cada[x.tipo] = (cada[x.tipo] || 0) + 1) <= 10);
+      const lugar = x => o.estado ? (x.cidades > 1 ? `, ${n(x.cidades)} cidades` : x.ibge ? `, ${esc(o.nomeDe[x.ibge] || '')}` : ', sem cidade definida') : x.dest === 'm' ? '' : ', para outra entidade na cidade';
+      const lin = x => `<tr><td>${esc(o.estado ? x.area : x.acao)}<span class="sub"><a class="liga" href="${F.portalEmenda(x.cod)}" target="_blank" rel="noopener" title="Abrir a emenda ${x.cod} no Portal da Transparência">${x.ano}</a>${ord === 'r' && x.dia ? `, empenho de ${data(x.dia)}` : ''}${lugar(x)}</span></td><td>${pessoa(x)}<span class="sub">${TIPO[x.tipo][1]}</span></span></span></td><td class="n so-desk">${R(x.emp)}</td><td class="n">${x.falta > 1000 ? R(x.falta) : '<span class="nada">Paga</span>'}<span class="sub so-cel">de ${R(x.emp)}</span>${barraPaga(x)}</td></tr>`;
+      const corpo = k => { let ant = ''; return `<table class="tq emt"><thead><tr><th scope="col">Emenda</th><th scope="col">Autor</th><th scope="col" class="n so-desk">Empenhado</th><th scope="col" class="n">Falta pagar</th></tr></thead><tbody>${vis.slice(0, k).map(x => { let h = ''; if (ord === 't' && x.tipo !== ant) { ant = x.tipo; const z = l.filter(y => y.tipo === ant); h = `<tr class="grupo"><td colspan="2">${TIPO[ant][0]}, ${plural(z.length, 'emenda', 'emendas')}</td><td class="n so-desk">${R(soma(z, 'emp'), 1)}</td><td class="n so-desk">${R(falta(z), 1)}</td></tr>`; } return h + lin(x); }).join('')}</tbody></table>`; };
+      const csv = Q.csv(`emendas_${o.csv}`, [['Código da emenda', x => x.cod], ['Ano', x => x.ano], ['Autor', x => x.autor], ['Tipo de autor', x => TIPO[x.tipo][1]], ['Partido atual', x => x.part || ''], ['Área', x => x.area], ['Ação do orçamento', x => x.oficial], ...(o.estado ? [['Cidades', x => x.cidades || ''], ['Município', x => x.ibge ? o.nomeDe[x.ibge] : '']] : [['Para a prefeitura', x => x.dest === 'm' ? 'sim' : 'não']]), ['Último empenho', x => x.dia ? data(x.dia) : ''], ['Empenhado', csvVal('emp')], ['Pago', csvVal('pago')], ['Falta pagar', csvVal('falta')]], todas);
+      const mostra = ord === 't' ? vis.length : 12;
+      document.getElementById('emLista').innerHTML = alto + Q.fx(Q.q('i', `${t}, uma a uma`, `${plural(l.length, 'emenda', 'emendas')}, ${R(soma(l, 'emp'), 1)} empenhados e ${R(falta(l), 1)} por pagar.`, `<div class="ord" role="group" aria-label="Ordenar por"><span>Ordenar por</span>${Object.keys(ORD).filter(k => st.t === '*' || k !== 't').map(k => `<button type="button" data-ord="${k}" aria-pressed="${ord === k}">${ORD[k][0]}</button>`).join('')}</div>${Q.abre(vis.length, mostra, corpo, { passo: 50, rotulo: vis.length > 62 ? 'Mostrar mais 50' : `Mostrar as ${vis.length}`, pe: csv })}${o.estado && ord === 't' ? '<p class="fonte">As dez maiores de cada tipo. Para ver todas, escolha um tipo no alto da página.</p>' : ''}<p class="fonte">${notaEm(o.ref)}</p>`));
+    }
+    const url = () => P.params({ tipo: st.t === '*' ? '' : st.t, ordem: st.o === 'v' ? '' : st.o });
+    cx.addEventListener('click', ev => { const b = ev.target.closest('[data-tipo]'); if (!b) return; st.t = b.dataset.tipo; if (st.t !== '*' && st.o === 't') st.o = 'v'; url(); pintaTipos(); cx.querySelector(`[data-tipo="${st.t}"]`).focus({ preventScroll: true }); lista(); });
+    document.getElementById('emLista').addEventListener('click', ev => { const b = ev.target.closest('[data-ord]'); if (!b) return; st.o = b.dataset.ord; url(); lista(); document.querySelector(`#emLista [data-ord="${st.o}"]`).focus({ preventScroll: true }); });
+    pintaTipos(); lista();
+  }
+
+  // ---------- repasses ----------
+  // meses = [[parte escura, parte clara]]
+  function meses(l, ref, h, rot, leg) {
+    const inc = new Set(ref.rep.incompletos), ms = ref.rep.meses;
+    return `${Q.cols(l.map((x, i) => ['', x[0] + x[1], x[0], `<b>${MES[ms[i] % 100 - 1]}. de ${Math.floor(ms[i] / 100)}</b><br>${R(x[0])} ${rot[0]}<br>${R(x[1])} ${rot[1]}${inc.has(ms[i]) ? '<br>Mês incompleto' : ''}`, inc.has(ms[i]) ? 'par' : '']), h, { c: 'mm', rot: 0, alt: `Repasses por mês, de ${mesAno(ms[0])} a ${mesAno(ms[ms.length - 1])}` })}<div class="anos">${ref.rep.anos.map(a => `<span>${a}</span>`).join('')}</div>${Q.leg2(leg)}`;
+  }
+  const nomeBloco = (ref, k) => ref.rep.blocos[k] || k;
+  const curto = t => t.replace('Fundo de Participação dos Municípios (FPM)', 'Fundo de Participação (FPM)').replace('Fundo de Participação dos Estados (FPE)', 'Fundo de Participação (FPE)');
+  // os maiores grupos do ano cheio e o resto somado
+  function deOnde(r, ref, j, k = 4) {
+    const l = r.blocos.map(b => [curto(nomeBloco(ref, b[0])), b[1][j]]).filter(b => b[1] > 0).sort((a, b) => b[1] - a[1]), t = r.total[j], g = l.length > k + 1 ? l.slice(0, k) : l, o = t - soma(g, 1);
+    return Q.bh([...g, ...(l.length > g.length ? [['Outros', o]] : [])].map(b => [esc(b[0]), `${R(b[1])}<span class="nada">, ${pc(100 * b[1] / t, 0)}</span>`, b[1], null]));
+  }
+  function porTipo(r, ref, j, nomeCsv) {
+    const l = r.blocos.slice().sort((a, b) => b[1][j] - a[1][j]), anos = ref.rep.anos;
+    return Q.tq([['Repasse'], [`${anos[0]} a ${anos[anos.length - 1]}`, 1], [String(anos[j]), 1], ['Mudança', 1]], l.map(b => [esc(nomeBloco(ref, b[0])), Q.mini(b[1], R, anos), R(b[1][j]), Q.mudou(b[1][j - 1], b[1][j], anos[j - 1])]), 'mud')
+      + `<div class="pe">${Q.csv(`repasses_${nomeCsv}`, [['Repasse', x => nomeBloco(ref, x[0])], ...anos.map((a, i) => [String(a), csvVal(x => x[1][i])])], l)}</div>`;
+  }
+  function porAcao(r, ref, j, nomeCsv, nomes) {
+    const l = r.acoes.slice().sort((a, b) => b[2][j] - a[2][j]), anos = ref.rep.anos, nome = x => typeof x[0] === 'number' ? nomes.rep[x[0]] : x[0];
+    return Q.abre(l.length, 10, k => Q.tq([['Programa'], [`${anos[0]} a ${anos[anos.length - 1]}`, 1], [String(anos[j]), 1]], l.slice(0, k).map(a => [esc(nome(a)), Q.mini(a[2], R, anos), R(a[2][j])]), 'mud'), { rotulo: `Mostrar os ${l.length}`, pe: Q.csv(`repasses_por_programa_${nomeCsv}`, [['Programa', nome], ['Grupo', x => nomeBloco(ref, x[1])], ...anos.map((a, i) => [String(a), csvVal(x => x[2][i])])], l) })
+      + (r.n_acoes > l.length ? `<p class="fonte">${n(l.length)} maiores de ${n(r.n_acoes)} programas.</p>` : '');
+  }
+
+  // ---------- urnas e rankings de 2026 ----------
+  const doTurno = (v, c) => v[c + '2'] || v[c + '1'];
+  // presidente: o mesmo candidato no lugar, no estado e no país. lugares = [[nome, percentual, é o da página?]]
+  function presidente(v, comp, lugares) {
+    const k = comp.pres.cands[0], w = v['presidente' + comp.pres.turno], r = w.c.find(c => c[0] !== k[0]);
+    return `<ol class="bh">${lugares.map(x => `<li${x[2] ? ' class="eu"' : ''}><span>${esc(x[0])}</span><span>${pc(x[1])}</span>${Q.trilho(x[1], 100)}</li>`).join('')}</ol>${w.n === 2 && r ? `<p class="sub" style="margin-top:8px">O restante foi para ${esc(r[0])} (${esc(part(r[1]))}).</p>` : ''}`;
+  }
+  const pcPres = (v, comp) => { const w = v['presidente' + comp.pres.turno], c = w && w.c.find(x => x[0] === comp.pres.cands[0][0]); return w ? 100 * (c ? c[2] : 0) / w.total : null; };
+  const tituloPres = comp => [`Presidente, ${comp.pres.turno}º turno`, `Votos em ${esc(comp.pres.cands[0][0])} (${esc(part(comp.pres.cands[0][1]))}), 2026`];
+  const csvUrna = (v, nome) => Q.csv(nome, [['Candidato', x => x[0]], ['Partido', x => x[1]], ['Votos', x => x[2]], ['% dos votos em candidatos', x => (100 * x[2] / v.total).toFixed(2).replace('.', ',')], ['Eleito', x => x[4] ? 'sim' : 'não']], v.c);
+
+  // deputados mais votados: uf = lista de candidatos do estado, v = { total, n, l: [[posição na lista, votos]] }
+  function deputados(v, uf, k, { nota, csv, eleitos } = {}) {
+    const f = Q.folha(`/recortes/fotos/cand/${uf.uf}.avif`, uf.cand.length, uf.cand_sem_foto);
+    const l = v.l.map(([i, vt]) => { const c = uf.cand[i]; return { foto: c[4] ? Q.av(Q.fotoPar(c[4]), c[0]) : Q.avFolha(f, i, c[0]), nome: c[0], part: c[1], v: vt, el: c[3] === 1, url: c[4] && '/parlamentar?id=' + c[4], c, nota: [c[3] === 2 && !eleitos ? 'Suplente' : '', nota ? nota(c) : '', c[5] ? 'No mandato atual' : ''].filter(Boolean).join(', ').replace(/, N/, ', n') }; });
+    const corpo = m => Q.rank(l.slice(0, m), v.total);
+    return !csv ? corpo(Math.min(k, l.length)) : Q.abre(l.length, k, corpo, { rotulo: `Mostrar os ${l.length}`, pe: Q.csv(csv, [['Candidato', x => x.nome], ['Partido', x => x.part], ['Votos', x => x.v], ['% dos votos em candidatos', x => (100 * x.v / v.total).toFixed(2).replace('.', ',')], ['Situação', x => ({ 1: 'eleito', 2: 'suplente' }[x.c[3]] || 'não eleito')]], l) });
+  }
+
+  // ---------- programas ----------
+  const redondo = v => { const p = 10 ** Math.floor(Math.log10(v || 1)), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 3 ? 3 : m <= 4 ? 4 : m <= 5 ? 5 : m <= 6 ? 6 : m <= 8 ? 8 : 10) * p; };
+  function linhaBf(fam, ref, h) {
+    const ms = ref.bf.meses, mx = redondo(Math.max(...fam.filter(x => x != null), 4)), r = m => `${MES[m % 100 - 1]}. ${Math.floor(m / 100)}`;
+    return Q.linha([{ v: fam, c: 'a' }], { h, mn: 0, mx, eixo: [0, mx / 2, mx], fmt: v => v >= 1e6 ? n(v / 1e6, 1) + ' mi' : v >= 1e4 ? n(v / 1000) + ' mil' : n(v), dica: i => `<b>${r(ms[i]).replace('. ', '. de ')}</b><br>${fam[i] == null ? 'sem dado' : n(fam[i]) + ' famílias'}`, rot: [r(ms[0]), r(ms[ms.length - 1])], alt: `Famílias no Bolsa Família, de ${mesAno(ms[0])} a ${mesAno(ms[ms.length - 1])}` });
+  }
+  // moradias financiadas pelo FGTS, por ano: [ano, unidades, financiado, subsídio]
+  function fgts(l, ref, nomeCsv) {
+    const mil = Math.max(...l.map(x => x[1])) >= 10000;
+    return Q.cols(l.map(x => [String(x[0]), x[1], x[1], `<b>${x[0]}</b><br>${plural(x[1], 'moradia', 'moradias')}<br>${R(x[2])} financiados`]), 200, { topo: v => mil ? n(v / 1000) + ' mil' : n(v), alt: `Moradias financiadas pelo FGTS por ano: ${l.map(x => `${x[0]}, ${n(x[1])}`).join('; ')}` })
+      + `<div class="pe">${Q.csv(`mcmv_fgts_${nomeCsv}`, [['Ano', x => x[0]], ['Moradias', x => x[1]], ['Financiado', csvVal(2)], ['Subsídio', csvVal(3)]], l)}</div><p class="fonte">Ministério das Cidades, FGTS até ${data(ref.mcmv.fgts)}.</p>`;
+  }
+  const nomePac = t => String(t).replace(/^Novo PAC - /, '').replace(/ - OGU$/, '').replace('Cidades Sustentáveis e Resilientes - ', '').replace('Prevenção a Desastres Naturais: ', '');
+
+  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, governa, TIPO, emendas, porAno, notaEm, barraPaga, abaEmendas, ligaEmendas, meses, nomeBloco, deOnde, porTipo, porAcao, doTurno, presidente, pcPres, tituloPres, csvUrna, deputados, linhaBf, fgts, nomePac };
+})();
