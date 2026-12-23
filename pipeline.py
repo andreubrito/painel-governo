@@ -11,14 +11,14 @@ Pastas (fora do git):
   dados/base/<fonte>/    último dado validado de cada fonte (vale o anterior se a coleta falhar)
   dados/novo/<fonte>/    coleta em andamento
   dados/recortes/        recortes publicados pelo site (servidos em /recortes/)
-  dados/base/_fotos_prefeitos/      foto de quem está no cargo de prefeito, uma por município
+  dados/base/_fotos_*, _satelite    fotos do TSE (prefeitos, vereadores, governadores e candidatos de 2026) e quadros de satélite já lidos
   dados/base/_prefeitos_registro/   último prefeito confirmado de cada município e o histórico de trocas
   dados/historico.json   execuções anteriores, para a página de saúde
 
 Para simular a queda de uma fonte: PAINEL_DERRUBAR=senado python pipeline.py
 
 Prazos (para um serviço que para de responder não prender a rotina):
-  PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600; os repasses têm 1500, em PRAZO_PROPRIO); passado o prazo, a fonte falha e vale o dado anterior
+  PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600; os repasses e as candidaturas têm 1500, em PRAZO_PROPRIO); passado o prazo, a fonte falha e vale o dado anterior
   PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 1500); a segunda tentativa
                        só acontece se ainda houver tempo
 """
@@ -34,25 +34,25 @@ import traceback
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RAIZ)
 
-from coleta import (cadsuas, camara, congresso, diarios_municipais, digisus, discursos, eleicoes, emendas, empenhos, fontes, http,  # noqa: E402
+from coleta import (cadsuas, camara, carreiras, congresso, diarios_municipais, digisus, discursos, eleicoes, emendas, empenhos, fontes, http,  # noqa: E402
                     mapas, municipios, noticias_prefeitos, prefeitos_tse, programas, senado, sites_prefeituras, transferencias, tse)
 from recortes.prefeitos import guardar_registro  # noqa: E402
 from validacao.regras import validar_fonte, validar_recortes  # noqa: E402
 
-FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas", "municipios", "mapas", "empenhos", "transferencias", "eleicoes",
+FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas", "municipios", "mapas", "empenhos", "transferencias", "eleicoes", "carreiras",
           "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
           # quem está no cargo de prefeito; o leitor de sites vem por último, porque começa por quem as outras não confirmaram
           "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras"]
 # Os repasses vão por último e com mais tempo: a CGU limita os pedidos, e a primeira leitura dos 48 meses leva uns 12 minutos.
 ORDEM = [f for f in FONTES if f != "transferencias"] + ["transferencias"]
-PRAZO_PROPRIO = {"transferencias": 1500}
+PRAZO_PROPRIO = {"transferencias": 1500, "carreiras": 1500}   # carreiras: a primeira leitura soma uns 2 GB; depois, só com parlamentar novo
 # Mudam uma vez por dia, por semana ou por mês: só a rotina completa consulta
-SO_NA_COMPLETA = ("tse", "discursos", "municipios", "mapas", "transferencias", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
+SO_NA_COMPLETA = ("tse", "discursos", "municipios", "mapas", "transferencias", "eleicoes", "carreiras", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
                  "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras")
 # Coletores com a mesma chamada: coletar(destino, cfg, hoje, log, base_anterior). Emendas e empenhos entram também nas rotinas
 # rápidas, porque só baixam quando o Portal trocou o arquivo.
 SIMPLES = {"congresso": congresso.coletar, "emendas": emendas.coletar, "empenhos": empenhos.coletar, "municipios": municipios.coletar, "mapas": mapas.coletar,
-           "transferencias": transferencias.coletar, "eleicoes": eleicoes.coletar, "bolsa_familia": programas.bolsa_familia,
+           "transferencias": transferencias.coletar, "eleicoes": eleicoes.coletar, "carreiras": carreiras.coletar, "bolsa_familia": programas.bolsa_familia,
            "mcmv": programas.mcmv, "mais_medicos": programas.mais_medicos, "novo_pac": programas.novo_pac,
            "prefeitos_tse": prefeitos_tse.coletar, "cadsuas": cadsuas.coletar, "digisus": digisus.coletar, "diarios_municipais": diarios_municipais.coletar,
            "noticias_prefeitos": noticias_prefeitos.coletar, "sites_prefeituras": sites_prefeituras.coletar}
@@ -178,7 +178,7 @@ def gerar_recortes(dados, cfg, hoje, log):
         if c:
             # a lista de arquivos baixados só serve ao coletor; meta.json é lido por toda página e fica pequeno
             meta[f] = {"atualizado_em": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"),
-                       "resumo": {k: v for k, v in (c.get("resumo") or {}).items() if k != "arquivos"}}
+                       "resumo": {k: v for k, v in (c.get("resumo") or {}).items() if k not in ("arquivos", "lidos")}}
     saida_nova = os.path.join(dados, "recortes_novo")
     shutil.rmtree(saida_nova, ignore_errors=True)
     t0 = time.time()

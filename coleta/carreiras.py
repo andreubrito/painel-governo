@@ -51,6 +51,12 @@ def _norm(c):
     return f"trim(regexp_replace(upper(strip_accents({c})), '[^A-Z ]+', ' ', 'g'))"
 
 
+def _lugar(ano):
+    """Onde se disputa: o município nas eleições municipais e o estado (ou o Brasil) nas gerais. Em 2002 e 2010 o arquivo de votos traz o
+    município da apuração no lugar do estado, por isso nas gerais o lugar sai do cargo e da UF, igual nos dois arquivos."""
+    return "SG_UE" if ano % 4 == 0 else "case when upper(DS_CARGO) like '%PRESIDENTE' then 'BR' else SG_UF end"
+
+
 def pessoas(base):
     """[(id, nome civil, nascimento, uf)] de quem exerceu mandato nesta legislatura, do último cadastro das duas Casas."""
     saida = []
@@ -82,7 +88,7 @@ def _candidaturas(con, tmp, log):
     for ano in ANOS:
         nome = f"consulta_cand_{ano}_BRASIL.csv"
         csv = extrair_do_zip(f"{RAIZ}/consulta_cand/consulta_cand_{ano}.zip", tmp, [nome])[nome]
-        _tenta(con, csv, f"""insert into c select {ano}, try_cast(NR_TURNO as integer), SG_UE, SG_UF, NM_UE, {_norm('DS_CARGO')}, NR_CANDIDATO, {_norm('NM_CANDIDATO')},
+        _tenta(con, csv, f"""insert into c select {ano}, try_cast(NR_TURNO as integer), {_lugar(ano)}, SG_UF, NM_UE, {_norm('DS_CARGO')}, NR_CANDIDATO, {_norm('NM_CANDIDATO')},
                         try_strptime(DT_NASCIMENTO, '%d/%m/%Y')::date, case when regexp_matches(NR_TITULO_ELEITORAL_CANDIDATO, '^[0-9]{{10,12}}$') then lpad(NR_TITULO_ELEITORAL_CANDIDATO, 12, '0') end,
                         SG_PARTIDO, DS_SIT_TOT_TURNO, NM_TIPO_ELEICAO ilike '%suplementar%' from {_ler(csv)}""")
         os.remove(csv)
@@ -118,8 +124,8 @@ def _votos(con, tmp, log):
         with open(csv, "rb") as f:
             cols = f.readline()
         validos = "coalesce(nullif(try_cast(QT_VOTOS_NOMINAIS_VALIDOS as bigint), 0), try_cast(QT_VOTOS_NOMINAIS as bigint))" if b"QT_VOTOS_NOMINAIS_VALIDOS" in cols else "try_cast(QT_VOTOS_NOMINAIS as bigint)"
-        _tenta(con, csv, f"""insert into v select {ano}, try_cast(NR_TURNO as integer) as t, SG_UE, {_norm('DS_CARGO')} as cg, NR_CANDIDATO, sum({validos})
-                        from {_ler(csv)} where NR_CANDIDATO in (select numero from l where ano = {ano}) and SG_UE in (select ue from l where ano = {ano}) group by all""")
+        _tenta(con, csv, f"""insert into v select {ano}, try_cast(NR_TURNO as integer) as t, {_lugar(ano)} as lg, {_norm('DS_CARGO')} as cg, NR_CANDIDATO, sum({validos})
+                        from {_ler(csv)} where NR_CANDIDATO in (select numero from l where ano = {ano}) and lg in (select ue from l where ano = {ano}) group by all""")
         os.remove(csv)
     log(f"  carreiras: votos de {con.execute('select count(*) from l').fetchone()[0]} candidaturas conferidos")
 

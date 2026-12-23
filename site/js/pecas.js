@@ -96,6 +96,22 @@ window.Q = (function () {
     return `<svg class="pt ${c}" data-g="${k}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${camadas.map(x => `<path class="${x.c}" stroke-width="${x.d || dia}" d="${x.pts.map(p => `M${p[0]} ${p[1]}h0`).join('')}"/>`).join('')}${extra}<circle class="z" r="${(dia * .85).toFixed(1)}"/></svg>`;
   }
 
+  // uma Casa inteira, um ponto por pessoa, empilhados em faixas do valor (0 a 100): quem vota mais com o governo fica à direita.
+  // o.v = valor, o.forte = destaque de cor, o.eu = a pessoa da página
+  function nuvem(l, { v, forte, eu, alt, faixa = 2, lado = 3, W = 1100, H = 230, c = '', eixo = [0, 25, 50, 75, 100] }) {
+    if (W > 600 && matchMedia('(max-width:860px)').matches) { W = 420; H = 260; faixa = 5; lado = 4; }
+    const N = Math.round(100 / faixa), vao = W / N, col = Array.from({ length: N }, () => []);
+    l.forEach(x => col[Math.min(N - 1, Math.floor(v(x) / faixa))].push(x));
+    const passo = Math.min(vao / lado, H / Math.max(1, ...col.map(x => Math.ceil(x.length / lado)))), A = [], B = [];
+    let extra = '';
+    col.forEach((xs, k) => xs.sort((a, b) => (forte(b) ? 1 : 0) - (forte(a) ? 1 : 0)).forEach((x, i) => {
+      const px = +(k * vao + (vao - passo * lado) / 2 + passo * (i % lado + .5)).toFixed(1), py = +(H - passo * (Math.floor(i / lado) + .5)).toFixed(1);
+      (forte(x) ? B : A).push([px, py, `<b>${esc(x.nome)}</b><br>${esc(part(x.partido))}${x.uf ? '-' + x.uf : ''}, ${pc(v(x))}`, eu && eu(x) ? null : '/parlamentar?id=' + encodeURIComponent(x.id)]);
+      if (eu && eu(x)) extra = `<circle class="eu" cx="${px}" cy="${py}" r="${(passo * .62).toFixed(1)}"/>`;
+    }));
+    return `${pontos(W, H, +(passo * .74).toFixed(1), [{ c: 'c', pts: A }, { c: 'f', pts: B }], alt, extra, c)}<div class="eixo">${eixo.map(x => `<span>${x}%</span>`).join('')}</div>`;
+  }
+
   // ---------- quadros ----------
   // dois quadros de um terço viram duas metades, e um sozinho ocupa a linha
   const TERCO = '<div class="q t"';
@@ -187,5 +203,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, fx, q, vai, regs, aberto, preside, satelite, encarte, csv, abre };
+  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, q, vai, regs, aberto, preside, satelite, encarte, csv, abre };
 })();

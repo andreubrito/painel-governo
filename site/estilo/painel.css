@@ -745,7 +745,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .elei > div{display:flex;gap:20px}
 .elei > div > div{flex:1 1 0;min-width:56px}
 .elei .cols{gap:8px;margin-top:8px}
-.elei .elei__cargo{font-size:13px;line-height:18px;text-align:center;margin-top:3px;white-space:nowrap}
+.elei .elei__cargo{font-size:13px;line-height:18px;text-align:center;margin-top:3px}
 
 /* quadros: duas ou três colunas, separadas por linha */
 .fx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 64px;border-top:1px solid var(--line);padding:44px 0 48px}
@@ -766,6 +766,10 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .cols .h{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--line-2)}
 .cols .e{display:flex;flex-direction:column;justify-content:flex-end;background:var(--area-3);border-radius:3px 3px 0 0;min-height:2px;overflow:hidden}
 .cols .e i{display:block;background:var(--area)}
+.cc,.ct{gap:4px}
+.cc .e{background:var(--critica)} .cc .e i{border-top:2px solid var(--branco)}
+.ct .h{gap:2px}.ct b{display:block;border-radius:2px}
+.t-n{background:var(--neutro)}.t-e{background:var(--area-3)}.t-a{background:var(--area)}.t-k{background:var(--critica)}.t-m{background:linear-gradient(90deg,var(--area) 50%,var(--critica) 50%)}.t-x{background:var(--track)}
 .cols .cz .e i{background:var(--neutro)}
 .cols .v{display:block;color:var(--ink);padding-bottom:5px;white-space:nowrap}
 .cols .r{display:block;padding-top:7px}
@@ -773,13 +777,13 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .anos{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;line-height:18px;color:var(--sec);padding-top:7px}
 .leg2{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;line-height:18px;color:var(--sec);margin-top:14px}
 .leg2 span{display:flex;align-items:center;gap:7px}.leg2 i{width:12px;height:12px;border-radius:3px;background:var(--area);flex:none}
-.leg2 .l{background:var(--area-3)}.leg2 .n{background:var(--neutro)}.leg2 .k{background:var(--critica)}.leg2 .o{border-radius:50%;border:1.5px solid var(--ink);background:none}
+.leg2 .l{background:var(--area-3)}.leg2 .n{background:var(--neutro)}.leg2 .k{background:var(--critica)}.leg2 .c{background:var(--ponto)}.leg2 .eu{border-radius:50%;background:var(--ink)}.leg2 .o{border-radius:50%;border:1.5px solid var(--ink);background:none}
 /* barras deitadas */
 .bh{margin-top:12px}
 .bh li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;padding:8px 0;font-size:15px;line-height:21px;align-items:end}
 .bh .tr{grid-column:1/-1}
 .tr{display:block;height:8px;background:var(--track);border-radius:4px;overflow:hidden;position:relative}
-.tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--area)}.tr .e{background:var(--area-3)}.tr .n{background:var(--neutro)}.tr .k{background:var(--critica)}
+.tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--area)}.tr .e{background:var(--area-3)}.tr .n{background:var(--neutro)}.tr .k{background:var(--critica)}.tr .m{background:linear-gradient(180deg,var(--area) 50%,var(--critica) 50%)}.tr .x{background:var(--ponto)}
 .bh li.eu{font-weight:500}
 .bh .pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;grid-column:1/-1;width:calc(100% + 20px);padding:8px 10px;margin:-8px -10px;border-radius:8px}
 .bh .pp:hover,.bh .pp[aria-pressed="true"]{background:var(--tinta)}.bh .pp[aria-pressed="true"]{font-weight:500}
@@ -824,6 +828,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .tq tr:last-child td{border-bottom:0}
 .tq .n{text-align:right;white-space:nowrap}
 .tq .sub{font-size:13px;line-height:18px}
+.tr--reg{margin:11px 0 9px}
 .fch td .tr{height:5px;margin-top:5px;min-width:72px}
 .pes{display:flex;align-items:center;gap:12px;min-width:0}
 .pes .av{--s:32px}
@@ -833,7 +838,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 /* pontos, réguas, linhas e mapas */
 .pt{width:100%;height:auto;overflow:visible;touch-action:manipulation}
 .pt path{fill:none;stroke-linecap:round}
-.pt .c{stroke:var(--ponto)}.pt .f{stroke:var(--area)}
+.pt .c{stroke:var(--ponto)}.pt .f{stroke:var(--area)}.pt .eu{fill:var(--ink);stroke:var(--branco);stroke-width:1.5}
 .pt .z{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:0}
 .br .c{stroke:var(--ponto-2)}.nv{fill:var(--area);fill-opacity:.78;stroke:var(--tinta);stroke-width:1.5}
 .eixo{display:flex;justify-content:space-between;font-size:13px;line-height:18px;color:var(--sec);margin-top:8px}

@@ -450,8 +450,9 @@ class _Gerador:
         turno = q("select max(turno) from v26 where cargo = 1")[0][0]
         dois = [sq for (sq,) in q(f"select sq from v26 where cargo = 1 and turno = {turno} group by 1 order by sum(votos) desc limit 2")]
         if len(dois) == 2:
+            brasil = dict(q(f"select sq, votos from read_parquet('{self.base}/eleicoes/candidatos_2026.parquet') where cargo = 1 and turno = {turno}"))   # com o exterior
             parte = lambda sq, onde, grupo: dict(q(f"select {grupo}, round(100.0 * sum(votos) filter (sq = '{sq}') / sum(votos), 2) from v26 where cargo = 1 and turno = {turno} {onde} group by 1"))
-            self.pres = {"turno": turno, "cands": [cand[(sq, turno)][:2] for sq in dois], "br": [parte(sq, "", "'BR'")["BR"] for sq in dois]}
+            self.pres = {"turno": turno, "cands": [cand[(sq, turno)][:2] for sq in dois], "br": [round(100.0 * brasil[sq] / sum(brasil.values()), 2) for sq in dois]}
             ufs = [parte(sq, "", "uf") for sq in dois]
             self.pres["uf"] = {uf: [x.get(uf) for x in ufs] for uf in ufs[0]}
             for i, v in parte(dois[0], "", "ibge").items():

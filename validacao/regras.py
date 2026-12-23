@@ -231,12 +231,16 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if nv >= 57000 and cv >= 0.995 * nv else erro)(f"{nv} vereadores eleitos em 2024, {cv} com a votação encontrada")
             (ok if r.get("municipios_2026", 0) >= 5565 else erro)(f"votos de 2026 em {r.get('municipios_2026')} municípios")
             el = r.get("eleitos_2026") or {}
-            certo = el == {"1": 1, "3": 27, "5": 54, "6": 513}
-            (ok if certo else erro)(f"eleitos de 2026 no arquivo: {el.get('1')} presidente, {el.get('3')} governadores, {el.get('5')} senadores e {el.get('6')} deputados federais")
+            certo = el == {"1": 1, "3": 27, "5": 54, "6": 513, "7": 1035, "8": 24}
+            (ok if certo else erro)(f"eleitos de 2026 no arquivo: {el.get('1')} presidente, {el.get('3')} governadores, {el.get('5')} senadores, {el.get('6')} deputados federais e {(el.get('7') or 0) + (el.get('8') or 0)} estaduais e distritais")
             con = duckdb.connect()
             dif = con.execute(f"""select count(*) from (select sq, turno, sum(votos) v from read_parquet('{d}/votos_2026.parquet') group by 1, 2) a
-                join read_parquet('{d}/candidatos_2026.parquet') c using (sq, turno) where a.v <> c.votos""").fetchone()[0]
+                join read_parquet('{d}/candidatos_2026.parquet') c using (sq, turno) where a.v <> c.votos and (c.cargo <> 1 or a.v > c.votos)""").fetchone()[0]   # presidente: o total soma o exterior
             (ok if dif == 0 else erro)(f"candidatos com soma dos municípios diferente do total: {dif}")
+        elif fonte == "carreiras":
+            r = resumo or {}
+            (ok if r.get("parlamentares", 0) >= 0.9 * max(1, r.get("procurados", 0)) and r.get("parlamentares", 0) >= 500 else erro)(f"candidaturas de {r.get('parlamentares')} dos {r.get('procurados')} parlamentares procurados")
+            (ok if r.get("cargos", 0) >= 500 else aviso)(f"cargos informados por {r.get('cargos')} deputados")
         elif fonte == "bolsa_familia":
             r = resumo or {}
             (ok if r.get("municipios", 0) >= 5560 else erro)(f"{r.get('municipios')} municípios no último mês")
