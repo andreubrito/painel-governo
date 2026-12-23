@@ -876,12 +876,14 @@ const ROTAS_PADRAO = [
           const vis = (s, min) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width >= min && r.height >= min && r.left >= 0 && r.right <= larg + 1; };
           const foto = document.querySelector('.quem__foto');
           if (foto) await foto.decode().catch(() => {});
+          // o teste do pedido de revisão baixa só uma parte dos quadros: os que faltam vêm ditos no recorte, e os desenhados têm de existir
+          const quadros = [...document.querySelectorAll('.sat image')], noAr = await Promise.all(quadros.map(x => fetch(x.href.baseVal).then(r => r.ok, () => false)));
           return { h1: document.querySelector('.cabf h1').textContent, bandeira: vis('.cabf .band', 14), satelite: vis('.sat svg', 100),
             // cada quadro tem 512 pixels do mosaico e o desenho vai em meios pontos: fora dessa escala, o contorno cai no lugar errado
-            escala: !m.sat || [...document.querySelectorAll('.sat image')].every(x => Math.abs(x.width.baseVal.value - 1024 * m.sat.v[1]) < 2), quadros: document.querySelectorAll('.sat image').length, satNaBase: !!m.sat, camara: !!document.querySelector('.pcam'),
+            escala: !m.sat || [...document.querySelectorAll('.sat image')].every(x => Math.abs(x.width.baseVal.value - 1024 * m.sat.v[1]) < 2), quadros: quadros.length, quadrosNoAr: noAr.every(Boolean), semQuadro: ((m.sat || {}).sem || []).length, satNaBase: !!m.sat, camara: !!document.querySelector('.pcam'),
             fotoNaBase: !!(m.no_cargo && m.no_cargo.foto), foto: !!foto && foto.complete && foto.naturalWidth > 0, abas: document.querySelectorAll('.abas--pg [role="tab"]').length, numeros: document.querySelectorAll('.regs > div').length, aberto: document.querySelectorAll('.abt button').length };
         });
-        confere(al.h1 === 'Recife' && al.bandeira && al.satelite === al.satNaBase && (!al.satNaBase || al.quadros >= 1) && al.escala && al.camara && al.foto === al.fotoNaBase && al.abas === 5 && al.numeros === 4 && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o satélite, quatro números, o que está em andamento e cinco abas`, al);
+        confere(al.h1 === 'Recife' && al.bandeira && al.satelite === al.satNaBase && (!al.satNaBase || al.quadros + al.semQuadro >= 1) && al.quadrosNoAr && al.escala && al.camara && al.foto === al.fotoNaBase && al.abas === 5 && al.numeros === 4 && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o satélite, quatro números, o que está em andamento e cinco abas`, al);
         await pg.click('#aba-politica'); await pg.waitForSelector('#prefeitura');
         const f = await pg.evaluate(() => { const p = document.getElementById('prefeitura'), tp = p.textContent, cx = p.closest('.fx').textContent;
           return { aba: new URLSearchParams(location.search).get('aba'), eleito: /Na eleição/.test(cx) && /\d\d\/\d\d\/20\d\d/.test(cx), aviso: /Não existe cadastro público de prefeitos em exercício/.test(cx),
