@@ -117,12 +117,13 @@ FONTES = {
         "aviso": "O IBGE troca essas tabelas uma vez por ano; o painel consulta de novo a cada sete dias. O PIB sai com cerca de três anos de atraso.",
     },
     "mapas": {
-        "nome": "IBGE — contorno dos municípios e dos estados",
+        "nome": "IBGE — contorno dos municípios e dos estados; EOX — imagem de satélite",
         "pagina": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html",
         "documentacao": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
         "servicos": [
             ("Malha dos municípios de cada estado", "https://servicodados.ibge.gov.br/api/v3/malhas/estados/{código}?intrarregiao=municipio&formato=application/vnd.geo+json", "2026-12-23"),
             ("Malha dos estados", "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?intrarregiao=UF&formato=application/vnd.geo+json", "2026-12-23"),
+            ("Imagem de satélite Sentinel-2 cloudless 2016 (EOX, com dados Copernicus de 2016 e 2017, licença CC BY 4.0)", "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{linha}/{coluna}.jpg", "2026-12-23"),
         ],
         "aviso": "A malha do serviço é a de 2022 e não traz Boa Esperança do Norte (MT), instalado em 2025. Ilhas oceânicas ficam fora do quadro, menos Fernando de Noronha.",
     },

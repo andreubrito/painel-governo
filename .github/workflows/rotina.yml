@@ -59,7 +59,7 @@ env:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 150   # a primeira execução baixa cerca de 71 mil fotos e 5.571 recortes de satélite, em partes; depois, só o que mudou
     steps:
       - name: Segredo da Vercel
         env:
@@ -99,9 +99,9 @@ jobs:
           echo "disparo: $EVENTO${AGENDA:+ (agenda \"$AGENDA\")}, às $(TZ=America/Sao_Paulo date '+%d/%m %Hh%M') de Brasília"
           echo "rotina $MODO"
           if [ "$MODO" = "rapida" ]; then
-            PAINEL_PRAZO_TOTAL=1800 python pipeline.py --rapida
+            PAINEL_FOTOS_SEGUNDOS=120 PAINEL_FOLHAS_SEGUNDOS=600 PAINEL_SATELITE_SEGUNDOS=180 PAINEL_PRAZO_TOTAL=1800 python pipeline.py --rapida
           else
-            PAINEL_PRAZO_TOTAL=2700 python pipeline.py
+            PAINEL_FOLHAS_SEGUNDOS=1200 PAINEL_PRAZO_TOTAL=2700 python pipeline.py
           fi
       - name: Guarda o dado validado
         uses: actions/cache/save@v4
@@ -125,6 +125,8 @@ jobs:
           npm install --global --no-audit --no-fund vercel@66.6.0
           vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
           PAINEL_DADOS_PRONTOS=1 vercel build --prod --token="$VERCEL_TOKEN"
+          # O pacote tem de ficar abaixo de 100 MB, o limite de envio do plano Hobby: as fotos entram nessa conta.
+          echo "pacote: $(tar czf - .vercel/output | wc -c | numfmt --to=si)B"
           # Um pacote só: o plano Hobby aceita 5.000 envios de arquivo por dia e cada publicação tem cerca de 10 mil arquivos,
           # todos novos a cada rotina (os recortes levam a data da coleta). Sem o pacote, a segunda publicação do dia
           # é recusada (30/11/2026: "Too many requests - try again in 1 day", código api-upload-free).

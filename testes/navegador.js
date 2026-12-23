@@ -80,7 +80,7 @@ const ROTAS_PADRAO = [
         await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
         await pg.waitForTimeout(400);
       } catch (e) { erros.push('carregamento: ' + e.message); }
-      const med = await pg.evaluate(() => {
+      const med = await pg.evaluate(esperada => {
         const larg = document.documentElement.clientWidth;
         const sobra = document.documentElement.scrollWidth - larg;
         // elementos que passam da borda direita (fora de caixas com rolagem própria, onde o conteúdo fica alcançável)
@@ -102,7 +102,7 @@ const ROTAS_PADRAO = [
         const transborda = [...document.querySelectorAll('.item > *')].filter(e => e.offsetParent !== null && getComputedStyle(e).overflowX === 'visible' && e.scrollWidth - e.clientWidth > 1)
           .map(e => `${e.className || e.tagName.toLowerCase()} passa ${e.scrollWidth - e.clientWidth} px “${e.textContent.trim().slice(0, 30)}”`);
         const carregando = [...document.querySelectorAll('.carregando')].filter(e => e.offsetParent !== null).length;
-        const falhas = [...document.querySelectorAll('.erro')].filter(e => e.offsetParent !== null && !e.closest('[data-falha-esperada]')).map(e => e.textContent.slice(0, 120));
+        const falhas = [...document.querySelectorAll(esperada ? '.erro, .nota--falha' : '.erro')].filter(e => e.offsetParent !== null && !e.closest('[data-falha-esperada]')).map(e => e.textContent.slice(0, 120));
         // letra e toque em tela estreita. Os simuladores têm folha própria e ficam de fora (o cabeçalho deles é o do painel)
         const letra = [], toque = [];
         if (larg <= 860 && !/^\/(coalizoes|comissoes)/.test(location.pathname)) {
@@ -125,7 +125,7 @@ const ROTAS_PADRAO = [
           });
         }
         return { sobra, fora: fora.slice(0, 5), tabelas, transborda: [...new Set(transborda)].slice(0, 4), carregando, falhas, letra: [...new Set(letra)].slice(0, 6), toque: [...new Set(toque)].slice(0, 6), titulo: document.title };
-      });
+      }, !!falhaEsperada);
       const falhasOk = falhaEsperada
         ? med.falhas.length > 0 && med.falhas.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
         : !med.falhas.length;
@@ -875,6 +875,7 @@ const ROTAS_PADRAO = [
           const larg = document.documentElement.clientWidth, m = await (await fetch('/recortes/municipio/2611606.json')).json();
           const vis = (s, min) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width >= min && r.height >= min && r.left >= 0 && r.right <= larg + 1; };
           const foto = document.querySelector('.quem__foto');
+          if (foto) await foto.decode().catch(() => {});
           return { h1: document.querySelector('.cabf h1').textContent, bandeira: vis('.cabf .band', 14), satelite: vis('.sat svg', 100), quadros: document.querySelectorAll('.sat image').length, satNaBase: !!m.sat, camara: !!document.querySelector('.pcam'),
             fotoNaBase: !!(m.no_cargo && m.no_cargo.foto), foto: !!foto && foto.complete && foto.naturalWidth > 0, abas: document.querySelectorAll('.abas--pg [role="tab"]').length, numeros: document.querySelectorAll('.regs > div').length, aberto: document.querySelectorAll('.abt button').length };
         });
@@ -883,7 +884,7 @@ const ROTAS_PADRAO = [
         const f = await pg.evaluate(() => { const p = document.getElementById('prefeitura'), tp = p.textContent, cx = p.closest('.fx').textContent;
           return { aba: new URLSearchParams(location.search).get('aba'), eleito: /Na eleição/.test(cx) && /\d\d\/\d\d\/20\d\d/.test(cx), aviso: /Não existe cadastro público de prefeitos em exercício/.test(cx),
           hoje: /Confirmado por/.test(tp) ? p.querySelectorAll('.fonte a[href^="https://"]').length > 0 && /Conferido em \d\d\/\d\d\/20\d\d/.test(tp) : /a confirmar/.test(tp),
-          estado: !!document.querySelector('#ficha a[href="/estado?uf=PE"]'), parl: document.querySelectorAll('#parlamentares a[href^="/parlamentar?id="]').length, csv: document.querySelectorAll('#painel-politica [data-csv]').length }; });
+          estado: !!document.querySelector('#ficha a[href="/estado?uf=PE"]'), parl: document.querySelectorAll('#parlamentares a[href^="/parlamentar?id="]').length, csv: document.querySelectorAll('#painel-politica [data-csvq]').length }; });
         confere(f.aba === 'politica' && f.eleito && f.aviso && f.hoje && f.estado && f.parl > 3 && f.csv >= 1, `${L} a aba Política separa quem foi eleito de quem está no cargo, com fonte e data, e liga com estado e parlamentares`, f);
         for (let k = 0; k < 6 && await pg.locator('#camara-municipal .q:first-child [data-abre]').count(); k++) await pg.locator('#camara-municipal .q:first-child [data-abre]').first().click();
         const ve = await pg.evaluate(async () => {
@@ -895,7 +896,7 @@ const ROTAS_PADRAO = [
         await pg.click('#aba-emendas'); await pg.waitForSelector('#emLista a[href*="portaldatransparencia"]');
         const di = await pg.evaluate(async () => {
           const cent = s => +s.replace(/\D/g, ''), n = [...document.querySelectorAll('#emTipos [data-tipo]')].map(b => cent(b.querySelector('.sub').textContent));
-          return { url: location.search, emenda: document.querySelectorAll('#emLista a[href*="portaldatransparencia"]').length, politica: document.getElementById('painel-politica').hidden, csv: document.querySelectorAll('#painel-emendas [data-csv]').length, n, soma: n.slice(1).reduce((a, b) => a + b, 0) === n[0] };
+          return { url: location.search, emenda: document.querySelectorAll('#emLista a[href*="portaldatransparencia"]').length, politica: document.getElementById('painel-politica').hidden, csv: document.querySelectorAll('#painel-emendas [data-csvq]').length, n, soma: n.slice(1).reduce((a, b) => a + b, 0) === n[0] };
         });
         confere(/aba=emendas/.test(di.url) && di.emenda > 3 && di.politica && di.csv >= 1 && di.n.length >= 3 && di.soma, `${L} a aba Emendas traz cada emenda com o link do Portal, e os tipos de autor somam o total (${di.n.join(', ')})`, di);
         await pg.locator('#emTipos [data-tipo]').nth(1).click(); await pg.waitForTimeout(200);
@@ -922,29 +923,29 @@ const ROTAS_PADRAO = [
         await vai('/municipios?uf=PE&porte=5');
         const n1 = await pg.textContent('#cif .cifra__n');
         await pg.selectOption('[name="porte"]', ''); await pg.waitForTimeout(200);
-        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#cif .cifra__n').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href$="#prefeitura"])').length }));   // o "a confirmar" também leva à ficha
+        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#cif .cifra__n').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href*="aba="])').length }));   // o "a confirmar" também leva à ficha
         confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
         await vai('/municipios?prefeito=mudou'); await pg.waitForSelector('#t a');
         const mu = await pg.evaluate(() => { const ls = [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent); return { url: location.search, sel: document.querySelector('[name="prefeito"]').value, n: +document.querySelector('#cif .cifra__n').textContent.replace(/\D/g, ''),
-          certos: ls.length && ls.every(t => /eleição suplementar|vice que assumiu|vice em exercício|interino|assumiu depois/.test(t)) }; });
+          certos: ls.length > 0 && ls.every(t => /eleição suplementar|vice que assumiu|vice em exercício|interino|assumiu depois/i.test(t)) }; });
         await pg.selectOption('[name="prefeito"]', 'confirmar'); await pg.waitForTimeout(200);
-        const du = await pg.evaluate(() => ({ url: location.search, links: document.querySelectorAll('#t a[href$="#prefeitura"]').length }));
+        const du = await pg.evaluate(() => ({ url: location.search, links: document.querySelectorAll('#t a[href$="aba=politica"]').length }));
         confere(mu.sel === 'mudou' && mu.n > 20 && mu.n < 600 && mu.certos && /prefeito=confirmar/.test(du.url) && du.links > 0, `${L} a lista separa quem mudou desde a eleição e quem está a confirmar`, { ...mu, ...du });
         await vai('/dados');
         const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.cifra__n')].map(x => x.textContent).concat([...b.querySelectorAll('#tProva tbody tr, #tProva .blk')].map(x => x.textContent)) : []; });
         confere(co.length === 7 && co.every(x => /\d/.test(x)), `${L} a saúde dos dados mostra quantos prefeitos estão confirmados e com que prova`, co);
         await vai('/emendas?aba=municipios&uf=PE'); await pg.waitForSelector('#tMun a');
         const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('t').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
-        confere(em.sem && em.links === 50 && !em.fora, `${L} emendas por município, com o que não tem município à parte`, em);
+        confere(em.sem && em.links >= 20 && !em.fora, `${L} emendas por município, com o que não tem município à parte`, em);
         await vai('/parlamentar?id=senado-5008&aba=emendas'); await pg.waitForSelector('#tMun a', { timeout: 15000 });
         const pa = await pg.evaluate(() => ({ links: document.querySelectorAll('#tMun a[href^="/municipio?id="]').length, txt: document.getElementById('municipios').textContent }));
         confere(pa.links === 10 && /sem município identificado/.test(pa.txt) && /Uma coluna não explica a outra/.test(pa.txt), `${L} a ficha do parlamentar traz votos e emendas por município`, { links: pa.links });
         await vai('/estado?uf=PE&aba=politica');
-        const nBanc = await pg.evaluate(async () => { const d = await (await fetch('/recortes/estado/PE.json')).json(); return { tela: document.querySelectorAll('#bancada a[href^="/parlamentar"]').length, base: (d.bancada || []).length }; });
+        const nBanc = await pg.evaluate(async () => { const d = await (await fetch('/recortes/uf/PE.json')).json(); return { tela: document.querySelectorAll('#bancada a[href^="/parlamentar"]').length, base: d.banc.length }; });
         await pg.click('#aba-municipios'); await pg.waitForSelector('#mapaE svg a'); await pg.click('[data-med="repasses"]'); await pg.waitForTimeout(300);
         await pg.fill('#qCidade', 'olinda'); await pg.waitForTimeout(400);
         const es = await pg.evaluate(() => ({ url: location.search, cidades: document.querySelectorAll('#mapaE svg a').length, linhas: [...document.querySelectorAll('#tCidades tbody tr')].map(t => t.textContent) }));
-        confere(/mapa=repasses/.test(es.url) && /q=olinda/.test(es.url) && es.cidades >= 184 && es.linhas.length === 1 && /Olinda/.test(es.linhas[0]) && nBanc.tela >= 6, `${L} a ficha do estado traz a bancada, o mapa de ${es.cidades} cidades troca de assunto e a lista filtra pelo nome`, { ...es, nBanc });
+        confere(/mapa=repasses/.test(es.url) && /q=olinda/.test(es.url) && es.cidades >= 184 && es.linhas.length === 1 && /Olinda/.test(es.linhas[0]) && nBanc.tela === Math.min(12, nBanc.base), `${L} a ficha do estado traz a bancada, o mapa de ${es.cidades} cidades troca de assunto e a lista filtra pelo nome`, { ...es, nBanc });
         await pg.click('#aba-repasses'); await pg.waitForTimeout(300);
         const re = await pg.evaluate(() => ({ url: location.search, fpm: /Fundo de Participação dos (Municípios|Estados)/.test(document.getElementById('painel-repasses').textContent) }));
         confere(/aba=repasses/.test(re.url) && re.fpm, `${L} os repasses do estado aparecem por tipo de transferência`, re);

@@ -43,7 +43,7 @@
     function governo() {
       const a = (e.autoridades || {}).governo, atual = a && (!a.ate || hoje <= a.ate) ? a : null, mesmo = atual && eleito && P.semAcento(atual.nome) === P.semAcento(eleito[0]);
       const fonteA = atual ? ` <a class="liga" href="${esc(atual.url)}" target="_blank" rel="noopener">${esc(atual.fonte)}</a>, ${data(atual.em)}.` : '';
-      let nome, linha, frase, foto = e.foto;
+      let nome, linha, frase, foto = e.foto && `/recortes/fotos/gov/${e.uf}.avif`;
       if (atual) {
         nome = atual.nome; linha = `${esc(atual.cargo)}${atual.partido ? `, ${esc(part(atual.partido))}` : ''}`; if (!mesmo) foto = null;
         frase = `${atual.nota ? esc(atual.nota) + ' ' : ''}${mesmo ? `${/a$/.test(atual.cargo) ? 'Reeleita' : 'Reeleito'} ${venceu}.` : eleito ? `${esc(eleito[0])} (${esc(part(eleito[1]))}) venceu ${venceu}, e assume em ${data(POSSE)}.` : ''}${fonteA}`;

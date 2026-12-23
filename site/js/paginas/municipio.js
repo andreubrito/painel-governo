@@ -79,7 +79,7 @@
   function pagina(d) {
     const { m, ref, nomes, uf } = d, el = document.getElementById('ficha'), g = m.prog || {}, v = m.v26 || {};
     const nomeCsv = P.semAcento(`${m.nome}_${m.uf}`).replace(/[^a-z0-9]+/g, '_'), em = T.emendas(m.emd || [], nomes), j = ref.rep ? ref.rep.anos.indexOf(ref.rep.ano_cheio) : -1;
-    const [rot, nome, partido, frase] = quemGoverna(m), foto = (m.no_cargo || {}).foto, folhaVer = Q.folha(`/recortes/fotos/ver/${m.id}.avif`, (m.vereadores || []).length, m.ver_sem_foto);
+    const [rot, nome, partido, frase] = quemGoverna(m), foto = (m.no_cargo || {}).foto && `/recortes/fotos/pref/${m.id}.avif`, folhaVer = Q.folha(`/recortes/fotos/ver/${m.id}.avif`, (m.vereadores || []).length, m.ver_sem_foto);
     const naPref = em.filter(x => x.dest === 'm'), aberto = naPref.filter(x => x.falta > 1000).sort((a, b) => b.falta - a.falta), vAberto = soma(aberto, 'falta');
     const [pos, de] = m.pos_pop || [0, 0], og = g.mcmv && g.mcmv.ogu, pac = ref.pac && g.pac, ultBf = ref.bf && ref.bf.meses[ref.bf.meses.length - 1];
     document.title = `${m.nome} (${m.uf}) · ${window.PAINEL.nome}`;
