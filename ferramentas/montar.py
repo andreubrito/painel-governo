@@ -5,9 +5,10 @@ hospedeiro (cabeçalho, login, folha de estilo base, ECharts e o nome do site no
 
 - cabeçalho: o mesmo do painel (site/parciais/topo.html), com o estilo dele (trecho marcado em site/estilo/painel.css)
   e o script comum (/js/painel.js), que cuida do menu, da busca e do que fica fixo ao rolar;
-- paleta Petróleo: os tokens do painel mais ferramentas/paleta.css, e as cores dos gráficos trocadas pelos tokens.
+- identidade Brasília: os tokens e as letras do painel mais ferramentas/paleta.css, e as cores dos gráficos trocadas
+  pelos tokens.
 
-Também gera os dois arquivos únicos, com o nome do painel e a mesma paleta, para baixar e compartilhar. Eles não levam
+Também gera os dois arquivos únicos, com a mesma identidade, para baixar e compartilhar. Eles não levam
 o cabeçalho do site: abrem sozinhos, sem internet.
 
 Uso: python ferramentas/montar.py --saida publico
@@ -41,7 +42,11 @@ CORES_JS = [
     ('#101513', '{marca}', 6),
 ]
 
-LETRA_SITE = '@font-face{font-family:"Archivo";src:url(/vendor/archivo-variable.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}\n'
+# a letra escrita nos scripts do pacote (gráficos)
+LETRA_JS = [('fontFamily: "Archivo, Arial, sans-serif"', 2), ('px Archivo, Arial', 1)]
+# a marca do painel no alto do arquivo único, no lugar das duas cúpulas do pacote
+SINAL = ('<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path style="fill:var(--azul)" d="M0 0h18v18H0z"/>'
+         '<path style="fill:var(--tijolo)" d="M18 0a18 18 0 0 1 18 18H18z"/><path style="fill:var(--verde)" d="M18 18h18v18H18z"/></svg>')
 
 
 def le(*p):
@@ -68,22 +73,27 @@ def esc(s):
 
 
 def do_painel():
-    """O que os simuladores tomam do painel: os tokens de cor (bloco :root), o estilo do cabeçalho (trecho marcado)
-    e o próprio cabeçalho."""
+    """O que os simuladores tomam do painel: as letras (@font-face), os tokens de cor (bloco :root), o estilo do cabeçalho
+    (trecho marcado) e o próprio cabeçalho."""
     css = le(RAIZ, "site", "estilo", "painel.css")
     ini = css.index(":root{")
+    letras = "\n".join(re.findall(r"^@font-face\{.*\}$", css[:ini], re.M)) + "\n"
+    assert letras.count("@font-face") >= 2, "não achei as letras do painel em painel.css"
     raiz = css[ini:css.index("}", ini) + 1]
     tokens = dict(re.findall(r"--([a-z0-9-]+):(#[0-9A-Fa-f]{3,8})\b", raiz))
     fim = "/* <<< cabeçalho */"
     estilo = css[css.index("/* >>> cabeçalho"):css.index(fim) + len(fim)]
     topo = re.sub(r"<!--/?(?:busca|menu)-->", "", le(RAIZ, "site", "parciais", "topo.html"))
-    return raiz, tokens, estilo, topo
+    return letras, raiz, tokens, estilo, topo
 
 
 def cores_js(js, tokens):
     for velho, novo, n in CORES_JS:
         assert js.count(velho) == n, f"cor {velho!r}: esperava {n} no script do pacote, achei {js.count(velho)}"
         js = js.replace(velho, novo.format(**tokens))
+    for velho, n in LETRA_JS:
+        assert js.count(velho) == n, f"letra {velho!r}: esperava {n} no script do pacote, achei {js.count(velho)}"
+        js = js.replace(velho, velho.replace("Archivo", "Figtree"))
     assert "#101513" not in js and "#55605A" not in js, "sobrou cor do modelo antigo no script do simulador"
     return js
 
@@ -94,10 +104,10 @@ def adapta(tpl, cfg):
     assert "Panorama Eleitoral" not in tpl, "o modelo ainda cita o Panorama Eleitoral"
     tpl = tpl.replace('<span class="selo" title="Ferramenta em validação: números, textos e layout podem mudar">Versão de teste</span>',
                       f'<span class="selo" title="Ferramenta em validação: números, textos e layout podem mudar">{esc(cfg["selo"])}</span>')
-    # as duas cúpulas da marca, que o pacote desenha com a cor escrita, passam a ler os tokens
-    for cor, token in (("#1B4B9B", "senado"), ("#0E6B45", "camara")):
-        assert tpl.count(f'fill="{cor}"') == 1, f"marca do modelo: esperava uma cúpula {cor}"
-        tpl = tpl.replace(f'fill="{cor}"', f'style="fill:var(--{token})"')
+    tpl, n = re.subn(r'(<div class="marca">)<svg .*?</svg>', lambda m: m.group(1) + SINAL, tpl, count=1, flags=re.S)
+    assert n == 1, "não achei a marca do modelo"
+    assert tpl.count('<html lang="pt-BR" data-theme="light">') == 1
+    tpl = tpl.replace('<html lang="pt-BR" data-theme="light">', '<html lang="pt-BR" data-area="simuladores">')
     return tpl
 
 
@@ -130,16 +140,18 @@ def config_do_painel(cfg, demo):
 def montar(saida, demo):
     cfg = json.loads(le(RAIZ, "config", "site.json"))
     dest = os.path.join(saida, PASTA)
-    letra64 = base64.b64encode(open(os.path.join(SITE, "vendor", "archivo-variable.woff2"), "rb").read()).decode()
-    letra_unico = ('@font-face{font-family:"Archivo";src:url(data:font/woff2;base64,' + letra64 +
-                   ') format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}\n')
-    raiz, tokens, css_cab, topo = do_painel()
+    letras, raiz, tokens, css_cab, topo = do_painel()
+    def embute(m):
+        with open(os.path.join(RAIZ, "site", "vendor", m.group(1)), "rb") as f:
+            return "url('data:font/woff2;base64," + base64.b64encode(f.read()).decode() + "')"
+    letras_unico = re.sub(r"url\('/vendor/([a-z-]+\.woff2)'\)", embute, letras)
+    assert "/vendor/" not in letras_unico
     paleta = "\n/* tokens do painel */\n" + raiz + "\n" + le(RAIZ, "ferramentas", "paleta.css")
     css_base = le(SITE, "coalizoes.css") + paleta          # vale para a página do site e para o arquivo único
     css_cm = le(SITE, "comissoes.css")
     ech = le(SITE, "vendor", "echarts.min.js")
     arquivos = {
-        "coalizoes.css": LETRA_SITE + css_base + "\n" + css_cab + "\n" + le(RAIZ, "ferramentas", "no_site.css"),
+        "coalizoes.css": letras + css_base + "\n" + css_cab + "\n" + le(RAIZ, "ferramentas", "no_site.css"),
         "comissoes.css": css_cm,
         "coalizoes.js": cores_js(le(SITE, "coalizoes.js"), tokens),
         "comissoes.js": le(SITE, "comissoes.js"),
@@ -153,7 +165,8 @@ def montar(saida, demo):
     comum = os.path.join(saida, "js", "painel.js")
     assert os.path.exists(comum), "falta js/painel.js na saída: rode scripts/montar_site.py, que copia o site antes de chamar este script"
     cabeca = ('  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
-              '  <link rel="preload" href="/vendor/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>\n')
+              '  <link rel="preload" href="/vendor/figtree.woff2" as="font" type="font/woff2" crossorigin>\n'
+              '  <link rel="preload" href="/vendor/gabarito.woff2" as="font" type="font/woff2" crossorigin>\n')
     painel = (f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo), ensure_ascii=False)};</script>\n'
               f'<script src="/js/painel.js?v={h(le(comum))}" defer></script>\n')
     cab = topo.replace("{{NOME}}", esc(cfg["nome"])).replace("{{SELO}}", esc(cfg["selo"]))
@@ -169,7 +182,7 @@ def montar(saida, demo):
                  ' Veja também: <a href="/comissoes" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">Comissões e blocos</a>.'
                  + baixar("coalizoes", "o simulador"))
     grava(os.path.join(saida, "coalizoes.html"), html)
-    unico = monta(tpl, "<style>\n" + letra_unico + css_base + "</style>", "",
+    unico = monta(tpl, "<style>\n" + letras_unico + css_base + "</style>", "",
                   "<script>" + fecha(ech) + "</script>\n<script>" + fecha(arquivos["coalizoes_dados.js"]) + "</script>\n<script>" + fecha(arquivos["coalizoes.js"]) + "</script>", "")
     grava(os.path.join(dest, UNICOS["coalizoes"]), unico)
 
@@ -181,7 +194,7 @@ def montar(saida, demo):
                  painel + f'<script src="{url("comissoes_dados.js")}"></script>\n<script src="{url("comissoes.js")}"></script>',
                  '<span class="cm-irma">Página irmã do <a href="/coalizoes">Simulador de coalizões</a>.' + baixar("comissoes", "esta página") + '</span>')
     grava(os.path.join(saida, "comissoes.html"), html)
-    unico = monta(tpl, "<style>\n" + letra_unico + css_base + "\n" + css_cm + "</style>", "",
+    unico = monta(tpl, "<style>\n" + letras_unico + css_base + "\n" + css_cm + "</style>", "",
                   "<script>" + fecha(arquivos["comissoes_dados.js"]) + "</script>\n<script>" + fecha(arquivos["comissoes.js"]) + "</script>", "")
     grava(os.path.join(dest, UNICOS["comissoes"]), unico)
     print(f"simuladores montados em {saida}: /coalizoes e /comissoes, mais os dois arquivos únicos em /{PASTA}/")

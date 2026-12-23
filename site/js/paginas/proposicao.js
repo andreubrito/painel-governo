@@ -1,4 +1,5 @@
-/* Ficha de proposição: situação em cada Casa, prazos, autoria, votações, tramitação */
+/* Ficha de proposição. No alto, número, ementa e autoria; a faixa com fase, apresentação e votações; depois, o resumo em poucas
+   palavras, onde está em cada Casa, prazo da medida provisória, votações nominais e tramitação. */
 (function () {
   'use strict';
   const { esc, json, num, pct, data, dataHora, lParl, lPart, lVot, tagCasa, rotProp, VOTOS, fonteDe, frase } = P;
@@ -22,16 +23,22 @@
     if (!k) { alvo.innerHTML = '<p class="vazio">Procure uma proposição pela <a href="/busca">busca</a>, por exemplo “PL 1087/2025”.</p>'; return; }
     let p, meta;
     try { const [d, m] = await Promise.all([json(`prop/${P.fatia(k)}.json`), json('meta.json'), P.glossario()]); p = d[k]; meta = m; } catch (e) { P.falha(alvo, e, 'esta proposição'); return; }
-    if (!p) { alvo.innerHTML = `<div class="cab"><div><span class="sobretit">Proposição</span><h1>${esc(rotProp(k))}</h1></div></div><p class="vazio">Esta proposição não está na base do painel (PL, PLP, PEC, MPV, PLN, PDL e PLV apresentados desde 2023 na Câmara, votados em Plenário ou de autoria da Presidência em tramitação). <a href="/busca?q=${encodeURIComponent(rotProp(k))}">Buscar</a></p>`; return; }
+    if (!p) { alvo.innerHTML = `<div class="cab"><div><h1>${esc(rotProp(k))}</h1></div></div><p class="vazio">Esta proposição não está na base do painel (PL, PLP, PEC, MPV, PLN, PDL e PLV apresentados desde 2023 na Câmara, votados em Plenário ou de autoria da Presidência em tramitação). <a href="/busca?q=${encodeURIComponent(rotProp(k))}">Buscar</a></p>`; return; }
     document.title = `${rotProp(k)} · ${P.CFG.nome}`;
     const fontes = [p.camara && 'camara', (p.senado || p.congresso) && 'senado', p.congresso && 'congresso'].filter(Boolean);
     const camara = p.camara ? Object.assign({ url: `https://www.camara.leg.br/propostas-legislativas/${p.camara.id}` }, p.camara) : null;
     const relCam = camara && camara.relator ? `<div><dt>Relator</dt><dd>${lParl(camara.relator, p.relator_nome || 'ver ficha')}</dd></div>` : (p.relator_texto ? `<div><dt>Relator designado</dt><dd>${esc(p.relator_texto)}</dd></div>` : '');
     const mpv = p.mpv;
-    alvo.innerHTML = `<div class="cab"><div><span class="sobretit">${esc(p.descricao_tipo || p.tipo)}${p.executivo ? ' · <span class="tag tag--exec">Autoria do Executivo</span>' : ''} · ${esc(p.fase || '')}</span><h1>${esc(rotProp(k))}</h1><p class="cab__sub">${esc(p.ementa || '')}</p></div>
-      <div class="cab__acoes" id="acoes">${p.inteiro_teor ? `<a class="bt" href="${esc(p.inteiro_teor)}" target="_blank" rel="noopener">Inteiro teor</a>` : ''}</div></div>
-      <dl class="dados"><div><dt>Apresentação</dt><dd>${data(p.apresentacao)}</dd></div><div><dt>Fase atual</dt><dd>${esc(p.fase || '—')}</dd></div>
-        <div><dt>Autoria</dt><dd>${(p.autores || []).map(a => a.pid ? lParl(a.pid, a.nome) + (a.partido ? ` <small>(${esc(a.partido)}${a.uf ? '-' + esc(a.uf) : ''})</small>` : '') : esc(a.nome)).join(', ') || '—'}${p.n_autores > (p.autores || []).length ? ` e mais ${num(p.n_autores - p.autores.length)}` : ''}</dd></div></dl>
+    const autores = (p.autores || []).map(a => a.pid ? `${lParl(a.pid, a.nome)}${a.partido ? ` (${esc(a.partido)}${a.uf ? '-' + esc(a.uf) : ''})` : ''}` : esc(a.nome));
+    const autoria = autores.length ? `${autores.join(', ')}${p.n_autores > autores.length ? ` e mais ${num(p.n_autores - autores.length)}` : ''}` : '';
+    const vts = p.votacoes || [], ult = vts.reduce((m, v) => !m || v.data > m ? v.data : m, null);
+    alvo.innerHTML = `<div class="praca praca--prop" style="--h:8.4;--hm:15.5">
+      <div class="praca__alto"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/proposicoes">Proposições</a><span id="acoes">${p.inteiro_teor ? `<a class="bt" href="${esc(p.inteiro_teor)}" target="_blank" rel="noopener">Inteiro teor</a>` : ''}</span></div>
+        <h1>${esc(rotProp(k))}</h1><p class="praca__sub">${esc(p.ementa || '')}</p>
+        <p class="praca__autor">${p.executivo ? '<span class="placa">Autoria do Executivo</span> ' : ''}${esc(p.descricao_tipo || p.tipo)}${autoria && !p.executivo ? `, de ${autoria}` : ''}</p></div></div>
+      ${P.numeros([[esc(p.fase || '—'), 'fase atual'], [data(p.apresentacao), 'apresentação'],
+        mpv && mpv.prazo_fim ? [data(mpv.prazo_fim), `fim do prazo de deliberação${mpv.prorrogada ? ', já prorrogado' : ''}`] : null,
+        [num(vts.length), `${vts.length === 1 ? 'votação nominal' : 'votações nominais'} em Plenário desde 2023${ult ? `<small>A última em ${data(ult)}</small>` : ''}`]].filter(Boolean)).replace('class="numeros', 'class="numeros numeros--txt')}
       <section class="bloco" id="emPoucas" hidden></section>
       ${mpv ? `<section class="bloco"><div class="bloco__top"><h2>${mpv.prazo_fim ? 'Prazo da medida provisória' : 'Medida provisória no Congresso'}</h2></div>
         <div class="cifras">${mpv.prazo_fim ? `<div class="cifra"><span class="cifra__n">${data(mpv.prazo_fim)}</span><span class="cifra__r">fim do prazo de deliberação${mpv.prorrogada ? ', já prorrogado' : ''}</span></div>` : ''}
@@ -41,7 +48,7 @@
       <section class="bloco"><div class="bloco__top"><h2>Onde está</h2></div><div class="casas${p.congresso ? ' casas--3' : ''}">${situacao('Câmara dos Deputados', 'camara', camara, relCam, p.orgaos)}${situacao('Senado Federal', 'senado', p.senado)}${p.congresso ? situacao('Congresso Nacional', 'congresso', p.congresso) : ''}</div>${fonteDe(fontes, meta, '', !!p.executivo)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Votações nominais em Plenário</h2></div><div id="tVot"></div>${fonteDe(['camara', 'senado'], meta)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Tramitação na Câmara</h2>${(p.tramitacao || []).length > 12 ? '<button class="lnk" type="button" id="tramTudo">Mostrar todos os andamentos</button>' : ''}</div><div id="tram"></div>${fonteDe(['camara'], meta, 'tramitação oficial', !!p.executivo)}</section>`;
-    document.getElementById('acoes').prepend(P.botaoAcompanhar('proposicao', k, rotProp(k)));
+    document.getElementById('acoes').append(P.botaoAcompanhar('proposicao', k, rotProp(k)));
     // "Em poucas palavras": resumo escrito antes a partir do texto oficial e conferido (método em /sobre#resumos)
     P.resumoCompleto(k).then(r => {
       const el = document.getElementById('emPoucas');

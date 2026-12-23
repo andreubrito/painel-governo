@@ -474,6 +474,56 @@
     base.addEventListener('pointerleave', () => { dica.hidden = true; });
   }
 
+  // Abas no corpo de uma ficha. abas = { chave: rótulo } (a primeira tem a chave vazia); corpo(chave) devolve o HTML e
+  // depois(chave) desenha tabelas e gráficos, só quando a aba abre pela primeira vez. onde = { âncora: chave }: a seção
+  // continua com endereço próprio; padrao: a aba que abre quando a URL não pede nenhuma. Um botão com data-ir="chave" abre a
+  // aba de qualquer ponto da ficha.
+  function abasDaFicha(alvo, { abas, corpo, depois, onde = {}, padrao = '' }) {
+    const ks = Object.keys(abas), nome = k => k || 'resumo';
+    alvo.insertAdjacentHTML('beforeend', `<div class="abas abas--pg" role="tablist" aria-label="Assuntos">${ks.map(k => `<button type="button" role="tab" id="aba-${nome(k)}" data-ab="${k}" aria-controls="painel-${nome(k)}">${abas[k]}</button>`).join('')}</div>
+      ${ks.map(k => `<div class="aba-pg" role="tabpanel" id="painel-${nome(k)}" aria-labelledby="aba-${nome(k)}" hidden></div>`).join('')}`);
+    const barra = alvo.querySelector('.abas--pg'), bts = [...barra.children], prontas = {};
+    const abrir = k => {
+      ks.forEach((x, i) => {
+        const b = bts[i], on = x === k;
+        b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+        document.getElementById('painel-' + nome(x)).hidden = !on;
+        if (on && barra.scrollWidth > barra.clientWidth) barra.scrollLeft = b.offsetLeft - 24;
+      });
+      if (prontas[k]) return;
+      prontas[k] = true;
+      document.getElementById('painel-' + nome(k)).innerHTML = corpo(k) || '<p class="vazio">Fonte indisponível nesta atualização. Veja a <a href="/dados">saúde dos dados</a>.</p>';
+      if (depois) depois(k);
+    };
+    const ir = (k, ancora) => {
+      params({ aba: k });
+      abrir(k);
+      (ancora && document.getElementById(ancora) || barra).scrollIntoView();
+    };
+    bts.forEach((b, i) => {
+      b.onclick = () => { params({ aba: ks[i] }); abrir(ks[i]); };
+      b.onkeydown = ev => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+        if (!d) return;
+        ev.preventDefault();
+        const x = bts[(i + d + bts.length) % bts.length];
+        x.focus(); x.click();
+      };
+    });
+    alvo.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-ir]'), a = ev.target.closest('a[href^="#"]'), sec = a && a.hash.slice(1);
+      if (b) { ir(b.dataset.ir, b.dataset.sec); document.getElementById('aba-' + nome(b.dataset.ir)).focus({ preventScroll: true }); }
+      else if (sec && sec in onde) { ev.preventDefault(); ir(onde[sec], sec); }
+    });
+    const ancora = location.hash.slice(1), pedida = param('aba', '');
+    abrir(ancora in onde ? onde[ancora] : pedida && pedida in abas ? pedida : padrao);
+    return { ir };
+  }
+  // faixa de números logo abaixo do alto da ficha: [[valor, rótulo]]
+  const numeros = xs => `<dl class="numeros${xs.length !== 4 ? ` numeros--${xs.length}` : ''}">${xs.map(([v, r]) => `<div><dt>${r}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  // lista de assunto e frase, com o caminho para a aba: [[assunto, frase, aba, rótulo da aba]]
+  const conversa = its => `<dl class="conversa">${its.map(([t, f, k, r]) => `<div><dt>${t}</dt><dd>${f}${k ? ` <button type="button" data-ir="${k}">Ver ${r}</button>` : ''}</dd></div>`).join('')}</dl>`;
+
   // ---------- busca: índice leve, sugestões e tolerância a erro de digitação ----------
   // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e medidas provisórias com apelido (m).
   // busca_municipios.json acrescenta os municípios (u), do mais para o menos populoso, e os estados (e).
@@ -1032,6 +1082,6 @@
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, desenhar, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, aoTrocarAba, deUf, maiuscula, bandeira, corpo, lajes, barras, colunasAno, mapa,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, aoTrocarAba, abasDaFicha, numeros, conversa, deUf, maiuscula, bandeira, corpo, lajes, barras, colunasAno, mapa,
   };
 })();

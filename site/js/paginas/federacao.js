@@ -67,7 +67,7 @@ window.F = (function () {
   // ---------- votos de 2026 (resultado oficial do TSE) ----------
   const CARGOS = [['presidente', 'Presidente'], ['governador', 'Governador'], ['senador', 'Senador'], ['deputado', 'Deputado federal']];
   function secaoVotos(v26, onde) {
-    return `<h3 id="votos">Votos de 2026 ${esc(onde)}</h3>
+    return `<div class="bloco__top"><h2 id="votos">Votos de 2026 ${esc(onde)}</h2><span class="contagem">resultado oficial, TSE</span></div>
       <div class="seg" role="group" aria-label="Cargo" id="segCargo">${CARGOS.filter(([c]) => v26[c] || v26[c + '1']).map(([c, r]) => `<button type="button" data-cargo="${c}">${r}</button>`).join('')}</div>
       <p class="bloco__sub" id="votosSub" style="margin-top:12px"></p><div id="tVotos"></div>`;
   }

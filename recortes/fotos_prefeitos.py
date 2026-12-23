@@ -1,8 +1,9 @@
-"""Foto de quem está no cargo de prefeito, para o alto da ficha do município.
+"""Foto de quem está no cargo de prefeito, para o alto da ficha do município, e de quem foi eleito governador em 2026, para a do estado.
 
 A foto é a da candidatura de 2024, publicada pelo TSE nos dados abertos (portal dadosabertos.tse.jus.br, conjunto
 "Candidatos - 2024", licença Creative Commons Atribuição), um .zip por estado:
   cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2024/fotos/foto_cand2024_<UF>_div.zip   (testado em 22 e 23/12/2026)
+  cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/fotos/foto_cand2026_<UF>_div.zip   (testado em 23/12/2026)
 Dentro, F<UF><número da candidatura>_div.jpg, 161 × 225 px. O de São Paulo tem 2,3 GB, mas o servidor entrega o arquivo em
 partes: o painel lê o índice do .zip e depois só a foto de quem precisa.
 
@@ -32,7 +33,7 @@ from coleta.arquivos import _Remoto, cabecalho
 from coleta.http import AGENTE, _contexto
 from tratamento.nomes import mesma_pessoa
 
-ENDERECO = "https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2024/fotos/foto_cand2024_{uf}_div.zip"
+ENDERECO = "https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes{ano}/fotos/foto_cand{ano}_{uf}_div.zip"
 LARGURA, ALTURA = 161, 225
 PRAZO_SEGUNDOS = int(os.environ.get("PAINEL_FOTOS_SEGUNDOS", "600"))
 TRABALHADORES = 8
@@ -61,8 +62,8 @@ def escolher(situacao, nome, chapa):
 class _Zip:
     """O índice de um .zip do servidor e a leitura de um arquivo de dentro com um pedido só."""
 
-    def __init__(self, uf):
-        self.url = ENDERECO.format(uf=uf)
+    def __init__(self, uf, ano):
+        self.url = ENDERECO.format(uf=uf, ano=ano)
         tamanho = cabecalho(self.url)[1]
         if not tamanho:
             raise RuntimeError(f"arquivo de fotos de {uf} não encontrado")
@@ -114,10 +115,23 @@ def candidaturas(base, no_cargo, lista):
 
 def atualizar(base, quem, no_cargo, lista, hoje, log=print):
     """Garante a foto de cada prefeito confirmado. Devolve {ibge: "data:image/webp;base64,..."}. `quem`: o que candidaturas() devolve."""
-    if not quem:
+    return _garantir(os.path.join(base, "_fotos_prefeitos"), 2024, {i: sq for i, (sq, _) in quem.items()}, lambda i: lista[i]["uf"],
+                     lambda i: -(lista[i]["pop"] or 0), hoje, log, f"prefeitos ({len(no_cargo)} municípios)")
+
+
+def governadores(base, hoje, log=print):
+    """{uf: foto} de quem foi eleito governador em 2026, pela candidatura."""
+    arq = os.path.join(base, "eleicoes", "candidatos_2026.parquet")
+    if not os.path.exists(arq):
         return {}
-    alvo = {i: sq for i, (sq, _) in quem.items()}
-    pasta = os.path.join(base, "_fotos_prefeitos")
+    alvo = dict(duckdb.connect().execute(f"select uf, any_value(sq) from read_parquet('{arq}') where cargo = 3 and situacao like 'ELEITO%' group by uf having count(distinct sq) = 1").fetchall())
+    return _garantir(os.path.join(base, "_fotos_governadores"), 2026, alvo, lambda uf: uf, lambda uf: uf, hoje, log, "governadores eleitos em 2026")
+
+
+def _garantir(pasta, ano, alvo, uf_de, ordem, hoje, log, nome):
+    """Baixa as fotos que faltam de `alvo` ({id: número da candidatura}), na ordem dada e até o prazo, e devolve as que existem."""
+    if not alvo:
+        return {}
     os.makedirs(pasta, exist_ok=True)
     c_indice = os.path.join(pasta, "_indice.json")
     try:
@@ -133,22 +147,22 @@ def atualizar(base, quem, no_cargo, lista, hoje, log=print):
         if x.get("sq") != alvo[i]:
             return True
         return (x.get("em") or "") < limite if x.get("sem") else not os.path.exists(arq(i))
-    pedir = sorted((i for i in alvo if falta(i)), key=lambda i: -(lista[i]["pop"] or 0))
+    pedir = sorted((i for i in alvo if falta(i)), key=ordem)
     fim, novas, sem, falhas = time.time() + PRAZO_SEGUNDOS, 0, 0, []
     if pedir:
         zips = {}
 
         def abrir(uf):
             try:
-                return uf, _Zip(uf)
+                return uf, _Zip(uf, ano)
             except Exception as e:
                 return uf, e
         with ThreadPoolExecutor(TRABALHADORES) as ex:
-            for uf, z in ex.map(abrir, sorted({lista[i]["uf"] for i in pedir})):
+            for uf, z in ex.map(abrir, sorted({uf_de(i) for i in pedir})):
                 zips[uf] = z
 
             def um(i):
-                z = zips[lista[i]["uf"]]
+                z = zips[uf_de(i)]
                 if time.time() > fim:
                     return i, None, "prazo"
                 if isinstance(z, Exception):
@@ -178,7 +192,7 @@ def atualizar(base, quem, no_cargo, lista, hoje, log=print):
         if (indice.get(i) or {}).get("sq") == sq and not indice[i].get("sem") and os.path.exists(arq(i)):
             with open(arq(i), "rb") as f:
                 saida[i] = "data:image/webp;base64," + base64.b64encode(f.read()).decode()
-    log(f"  fotos dos prefeitos: {len(saida)} de {len(no_cargo)} municípios; {novas} baixadas agora, {sem} sem foto no arquivo do TSE"
+    log(f"  fotos de {nome}: {len(saida)} no painel; {novas} baixadas agora, {sem} sem foto no arquivo do TSE"
         + (f", {len(falhas)} falhas (ex.: {falhas[0][0]}: {falhas[0][1]})" if falhas else "")
         + (f", {len(pedir) - novas - sem - len(falhas)} ficam para a próxima execução" if len(pedir) > novas + sem + len(falhas) else ""))
     return saida

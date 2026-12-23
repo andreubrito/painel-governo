@@ -430,7 +430,7 @@ class _Gerador:
 
     # ------------------------------------------------------------------ mapas e fotos
     def desenhos(self):
-        """Contorno de cada município, mapa de cada estado e a foto do prefeito. Uma falha aqui não tira a ficha do ar."""
+        """Contorno de cada município, mapa de cada estado e as fotos de prefeitos e governadores. Uma falha aqui não tira a ficha do ar."""
         try:
             self._mapas()
         except Exception as e:                                    # sem mapa a página abre com o resto
@@ -438,7 +438,7 @@ class _Gerador:
         try:
             self._fotos()
         except Exception as e:
-            print(f"  aviso: fotos dos prefeitos fora desta rodada: {type(e).__name__}: {e}")
+            print(f"  aviso: fotos de prefeitos e governadores fora desta rodada: {type(e).__name__}: {e}")
 
     def _mapas(self):
         malha = mapas.ler(self.base)
@@ -462,6 +462,8 @@ class _Gerador:
         fotos = fotos_prefeitos.atualizar(self.base, quem, no_cargo, lista, self.m.hoje)
         for i, foto in fotos.items():
             self.f[i]["no_cargo"]["foto"] = foto
+        for uf, foto in fotos_prefeitos.governadores(self.base, self.m.hoje).items():
+            self.e[uf]["governador_foto"] = foto
 
     # ------------------------------------------------------------------ gravação
     def fechar(self):

@@ -243,7 +243,7 @@ h2{margin:0;font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.012
 h3{margin:0;font-size:19px;line-height:1.2;font-weight:700}
 .bloco{padding:0}
 .bloco + .bloco,.resumo + .bloco{margin-top:52px;padding-top:20px;border-top:4px solid var(--area)}
-.bloco__top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin:0 0 12px}
+.bloco__top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin:0 0 18px}
 .bloco__sub{margin:4px 0 14px;color:var(--sec);font-size:15px;max-width:100ch}
 .fonte{margin:14px 0 0;font-size:13.5px;line-height:1.45;color:var(--sec)}
 .fonte b{font-weight:700;color:var(--ink)}
@@ -724,6 +724,38 @@ a.placa:hover{text-decoration:underline}
 .escala{display:flex;flex-wrap:wrap;gap:8px 0;align-items:flex-end;margin-top:12px;font-size:14px}
 .escala span{display:block;min-width:74px}
 .escala i{display:block;height:12px;margin-bottom:5px}
+/* ficha do estado: bandeira no quarto de círculo, mapa maior, com a escolha da medida em cima e a escala embaixo */
+.band--grande{width:clamp(150px,17vw,252px);height:auto;aspect-ratio:3/2;margin-top:8px}
+.praca--estado .praca__mapa{padding:6px 0 26px}
+.praca--estado .mapa__cx{max-width:760px;margin:0 auto}
+.praca--estado .praca__mapa svg{max-height:min(62vh,540px)}
+.praca--estado .escala-cx{max-width:640px}
+.seg--campo{justify-content:center;margin-bottom:12px}
+.seg--campo button{border-color:var(--branco);background:transparent;color:var(--branco)}
+.seg--campo button:hover,.seg--campo button[aria-pressed="true"]{background:var(--branco);color:var(--area)}
+.ir-cidade{display:block;margin-top:22px;max-width:400px;font-size:17px}
+.ir-cidade > span{display:block;margin-bottom:7px}
+.ir-cidade .sel{width:100%;height:52px;border:0;color:var(--ink);font-size:17px}
+/* a Casa em azulejos, um por cadeira, com a bancada do partido acesa */
+.bancada{margin:0;max-width:640px;margin-left:auto}
+.bancada .lajes{width:100%;height:auto;max-height:280px}
+.bancada figcaption{margin-top:10px;font-size:15px;text-align:right}
+.placa--g{padding:5px 14px 6px;font:800 clamp(24px,2.1vw,31px)/1.1 var(--tit)}
+.praca--partido::before,.praca--prop::before{content:"";position:absolute;z-index:-1;top:0;right:calc(50% - 50vw);width:min(34vw,520px);height:min(70%,420px);background:var(--area-escura);border-radius:0 0 0 100%}
+.praca--partido .bancada + .bancada{margin-top:22px}
+.praca--partido .bancada + .bancada .lajes{max-width:52%;margin-left:auto}
+.praca--partido .praca__alto,.praca--prop .praca__alto{grid-column:1/-1}
+.praca--prop .praca__alto{padding-bottom:38px}
+.praca--prop .praca__sub{max-width:82ch;font-size:20px}
+.praca__autor{margin:18px 0 0;font-size:16px;max-width:90ch}
+#acoes{display:flex;flex-wrap:wrap;gap:10px}
+.praca--voto .praca__alto{grid-column:1/-1}
+.praca--voto .praca__quem{grid-column:1/2}
+.praca--voto .praca__txt p{max-width:52ch}
+.praca__txt .praca__desc{font-size:19px;font-weight:600}
+.leg-lajes{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:flex-end}
+.leg-lajes i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;border-radius:0 100% 0 0}
+.leg-lajes .z0{background:var(--lj-0)}.leg-lajes .z1{background:var(--lj-1)}.leg-lajes .z2{background:var(--lj-2)}.leg-lajes .z4{background:var(--lj-4)}
 /* faixa de números logo abaixo da praça */
 .numeros{--fora:max(var(--m),calc((100vw - var(--larg))/2 + var(--m)));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 calc(-1*var(--fora));padding:0}
 .numeros > div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;padding:22px 20px 20px clamp(16px,2.6vw,40px);background:var(--area-lav);min-width:0}
@@ -734,7 +766,9 @@ a.placa:hover{text-decoration:underline}
 .numeros--2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .numeros--5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .numeros dd{margin:0;font:800 clamp(26px,2.7vw,41px)/1.02 var(--tit);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.numeros--txt dd{font-size:clamp(21px,1.9vw,28px);line-height:1.1}
 .numeros dt{font-size:15px;line-height:1.35}
+.numeros small{display:block;margin-top:4px;font-size:14px;color:var(--sec)}
 /* painel de uma aba da ficha */
 .aba-pg{padding-top:36px}
 .aba-pg > .bloco:first-child{margin-top:0;padding-top:0;border-top:0}
@@ -756,7 +790,7 @@ a.placa:hover{text-decoration:underline}
 /* barras na horizontal e colunas por ano, em HTML */
 .barras{list-style:none;margin:14px 0 0;padding:0}
 .barras li{display:grid;grid-template-columns:minmax(90px,34%) minmax(0,1fr) auto;gap:14px;align-items:center;min-height:32px;font-size:16px}
-.barras li > span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barras li > span:first-child{line-height:1.2;overflow-wrap:anywhere}
 .barras i{display:block;height:20px;background:var(--area)}
 .barras .resto i{background:var(--area-3)}
 .barras b{min-width:2.2em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -820,6 +854,14 @@ a.placa:hover{text-decoration:underline}
   .praca__forma svg{height:118px}
   .praca__mapa{grid-column:1;grid-row:2;padding:18px 10px 18px 0}
   .praca--sem-forma .praca__mapa{grid-column:1/-1}
+  /* bandeira no alto, ao lado da trilha, e o mapa ou o mosaico na largura toda */
+  :is(.praca--estado,.praca--pessoa) .praca__alto{grid-row:1;padding-top:14px}
+  :is(.praca--estado,.praca--pessoa) .trilha{max-width:56%;flex-direction:column;align-items:flex-start;min-height:104px}
+  :is(.praca--estado,.praca--pessoa) #acoes{margin-left:0}
+  :is(.praca--estado,.praca--pessoa) .praca__forma{grid-row:1;padding:16px var(--fora) 24px 30%}
+  :is(.praca--estado,.praca--pessoa) .praca__mapa{grid-column:1/-1;padding:20px 0 4px}
+  .band--grande{width:94px;margin:0}
+  .bancada figcaption{text-align:left}
   .praca__quem{grid-column:1/-1;grid-row:3;padding:16px 0 0;gap:16px}
   .arco{width:124px;height:173px;border-radius:62px 62px 0 0}
   .praca__txt{padding-bottom:20px}

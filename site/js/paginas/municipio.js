@@ -54,7 +54,7 @@
     const j = ref.rep ? ref.rep.anos.indexOf(ref.rep.ano_cheio) : -1, emAno = m.em && m.em.anos.find(x => x[0] === ref.ano);
     const xs = [m.pop && [num(m.pop), `habitantes em ${ref.ibge.pop}, IBGE`], m.pib && m.pop && [F.inteiro(m.pib / m.pop), `PIB por habitante em ${ref.ibge.pib}, IBGE`],
       m.rep && j >= 0 && [R(m.rep.total[j]), `repasses da União em ${ref.rep.ano_cheio}, CGU`], ref.em && [R(emAno ? emAno[1] : 0), `emendas empenhadas em ${ref.ano}, CGU`]].filter(Boolean);
-    return `<dl class="numeros${xs.length < 4 ? ` numeros--${xs.length}` : ''}">${xs.map(([v, r]) => `<div><dt>${r}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+    return P.numeros(xs);
   }
 
   // ---------- resumo: um assunto por linha, com o caminho para a aba ----------
@@ -92,7 +92,7 @@
     const cs = cadeiras(m), topo = cs.slice(0, 6), e = m.em, semPref = m.id === BRASILIA || m.id === NORONHA;
     const ids = ['municipios', 'eleicoes', 'transferencias', 'empenhos', 'novo_pac', 'mcmv', 'bolsa_familia', 'mais_medicos', 'mapas'];
     return `<div class="lado-a-lado"><section aria-labelledby="hConv"><h2 id="hConv">${semPref ? 'A cidade em resumo' : `Para a conversa com ${m.no_cargo && m.no_cargo.mulher ? 'a prefeita' : 'o prefeito'}`}</h2>
-        <dl class="conversa">${conversa(m, ref).map(([r, t, a]) => `<div><dt>${r}</dt><dd>${t} <button type="button" data-ir="${a}">Ver ${ABAS[a].toLowerCase()}</button></dd></div>`).join('')}</dl></section>
+        ${P.conversa(conversa(m, ref).map(x => [...x, ABAS[x[2]].toLowerCase()]))}</section>
       <div>${ref.em && e ? `<section><h2>Emendas por ano</h2>${P.colunasAno(e.anos.map(x => [x[0], x[1], R(x[1]).replace('R$ ', '')]), `Emendas empenhadas para o município: ${e.anos.map(x => `${x[0]}, ${R(x[1])}`).join('; ')}`)}<p class="nota">Empenhado em cada ano, em reais.</p></section>` : ''}
         ${cs.length ? `<section class="abaixo"><h2>Cadeiras na Câmara municipal</h2>${P.barras(topo.map(([p, n]) => [lPart(p), n]))}${cs.length > topo.length ? `<p class="nota">Os ${num(topo.length)} maiores de ${num(cs.length)} partidos.</p>` : ''}</section>` : ''}
         <section class="abaixo"><h2>A cidade</h2><dl class="dados">${dado('Área', m.area ? num(Math.round(m.area)) + ' km²' : null)}${dado('Densidade', m.densidade ? `${num(m.densidade)} hab./km²` : null)}${dado('PIB', m.pib ? `${R(m.pib)} em ${ref.ibge.pib}` : null)}${dado('Censo 2022', m.censo ? num(m.censo) + ' habitantes' : null)}${dado('Região imediata', esc(m.imediata))}${dado('Região intermediária', esc(m.intermediaria))}</dl></section></div></div>
@@ -189,7 +189,7 @@
       ${vs.length ? `<p class="bloco__sub">${num(vs.length)} vereadores eleitos em 2024${comVoto ? ', do mais votado ao menos votado' : ''}. Quem se licenciou ou assumiu depois não aparece aqui.</p>
         <div class="lado-a-lado"><div id="tVer"></div><div><h3>Cadeiras por partido</h3>${P.barras(cs.map(([p, n]) => [lPart(p), n]))}</div></div>` : `<p class="vazio">${vazio}</p>`}${fonte(ref.fontes.eleicoes)}</section>`;
   }
-  const secaoUrnas = (m, ref) => m.v26 && ref.fontes.eleicoes ? `<section class="bloco" id="eleicoes">${F.secaoVotos(m.v26, 'no município').replace(/<(\/?)h3/g, '<$1h2')}${fonte(ref.fontes.eleicoes)}</section>` : '';
+  const secaoUrnas = (m, ref) => m.v26 && ref.fontes.eleicoes ? `<section class="bloco" id="eleicoes">${F.secaoVotos(m.v26, 'no município')}${fonte(ref.fontes.eleicoes)}</section>` : '';
 
   // as tabelas e os gráficos de uma aba, desenhados quando ela abre pela primeira vez
   function tabelas(aba, m, ref) {
@@ -268,7 +268,7 @@
       if (e.m.length > 1) P.mapa(cx, e.w, e.h, areas, `Mapa ${P.deUf(m.uf)}: cada município abre a sua página; ${m.nome} em branco`);
       // onde a cidade fica no estado, pelo repasse por habitante do último ano completo
       const hab = e.m.filter(x => x[3] && x[4]).map(x => [x[0], x[4] / x[3]]).sort((a, b) => b[1] - a[1]), pos = hab.findIndex(x => x[0] === m.id) + 1, el = document.getElementById('posRep');
-      if (el && pos && hab.length > 4) el.textContent = ` É ${pos === 1 ? 'o maior valor' : `o ${num(pos)}º maior valor`} por habitante entre ${num(hab.length)} cidades ${P.deUf(m.uf)}.`;
+      if (el && pos && hab.length > 4) el.textContent = ` Por habitante, é o ${num(pos)}º valor, do maior para o menor, entre ${num(hab.length)} cidades ${P.deUf(m.uf)}.`;
     }).catch(() => {});      // sem o mapa, a página fica com o resto
   }
 
@@ -279,40 +279,10 @@
     try { [m, ref] = await Promise.all([json(`municipio/${id}.json`), json('municipios_ref.json')]); } catch (e) { P.falha(alvo, e, 'a página deste município'); return; }
     document.title = `${m.nome} (${m.uf}) · ${P.CFG.nome}`;
     alvo.innerHTML = `${praca(m, ref)}${numeros(m, ref)}
-      ${m.id === BRASILIA ? `<p class="msg" style="margin-top:24px">A União repassa ao governo do Distrito Federal uma parte como município, que está aqui, e outra como estado. As duas, as emendas e as propostas do Novo PAC estão na ${lEst('DF', 'página do Distrito Federal')}.</p>` : ''}
-      <div class="abas abas--pg" role="tablist" aria-label="Assuntos">${Object.entries(ABAS).map(([k, r]) => `<button type="button" role="tab" id="aba-${k || 'resumo'}" data-ab="${k}" aria-controls="painel-${k || 'resumo'}">${r}</button>`).join('')}</div>
-      ${Object.keys(ABAS).map(k => `<div class="aba-pg" role="tabpanel" id="painel-${k || 'resumo'}" aria-labelledby="aba-${k || 'resumo'}" hidden></div>`).join('')}`;
+      ${m.id === BRASILIA ? `<p class="msg" style="margin-top:24px">A União repassa ao governo do Distrito Federal uma parte como município, que está aqui, e outra como estado. As duas, as emendas e as propostas do Novo PAC estão na ${lEst('DF', 'página do Distrito Federal')}.</p>` : ''}`;
     document.getElementById('acoes').append(P.botaoAcompanhar('municipio', m.id, `${m.nome} (${m.uf})`));
 
-    const bts = [...alvo.querySelectorAll('[role="tab"]')], painel = k => document.getElementById('painel-' + (k || 'resumo')), prontas = {};
-    const abrir = k => {
-      bts.forEach(b => { const on = b.dataset.ab === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-      Object.keys(ABAS).forEach(x => { painel(x).hidden = x !== k; });
-      if (!prontas[k]) { prontas[k] = true; painel(k).innerHTML = CORPO[k](m, ref) || '<p class="vazio">Fonte indisponível nesta atualização. Veja a <a href="/dados">saúde dos dados</a>.</p>'; tabelas(k, m, ref); }
-    };
-    // k: a aba; ancora: a seção dentro dela
-    const ir = (k, ancora) => {
-      P.params({ aba: k });
-      abrir(k);
-      (ancora && document.getElementById(ancora) || alvo.querySelector('.abas--pg')).scrollIntoView();
-    };
-    bts.forEach((b, i) => {
-      b.onclick = () => { P.params({ aba: b.dataset.ab }); abrir(b.dataset.ab); };
-      b.onkeydown = ev => {
-        const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
-        if (!d) return;
-        ev.preventDefault();
-        const x = bts[(i + d + bts.length) % bts.length];
-        x.focus(); x.click();
-      };
-    });
-    alvo.addEventListener('click', ev => {
-      const b = ev.target.closest('[data-ir]'), a = ev.target.closest('a[href^="#"]');
-      if (b) { ir(b.dataset.ir); document.getElementById('aba-' + b.dataset.ir).focus({ preventScroll: true }); }
-      else if (a && ONDE[a.hash.slice(1)]) { ev.preventDefault(); ir(ONDE[a.hash.slice(1)], a.hash.slice(1)); }
-    });
-    const ancora = location.hash.slice(1), pedida = P.param('aba', '');
-    abrir(ONDE[ancora] || (pedida in ABAS ? pedida : ''));
+    P.abasDaFicha(alvo, { abas: ABAS, onde: ONDE, corpo: k => CORPO[k](m, ref), depois: k => tabelas(k, m, ref) });
     mapaDoEstado(m, ref);
     P.irParaAncora();
   }

@@ -27,8 +27,7 @@
     let d;
     try { d = await json('votacoes.json'); } catch (e) { P.falha(el, e, 'as votações'); return; }
     const anos = [...new Set(d.votacoes.map(v => (v.data || '').slice(0, 4)))].filter(Boolean).sort().reverse();
-    el.innerHTML = `<div class="cab"><div><span class="sobretit">Congresso</span><h1>Votações e voto com o governo</h1><p class="cab__sub">Votações nominais dos Plenários da Câmara e do Senado desde 2023, com a orientação do Governo e quanto cada bancada a seguiu.</p></div></div>
-      <form class="filtros" id="fVot">
+    el.innerHTML = `<form class="filtros" id="fVot">
         <label class="campo"><span>Casa</span><select class="sel" name="casa"><option value="">Câmara e Senado</option><option value="camara">Câmara</option><option value="senado">Senado</option></select></label>
         <label class="campo"><span>Ano</span><select class="sel" name="ano"><option value="">Todos</option>${anos.map(a => `<option>${a}</option>`).join('')}</select></label>
         <label class="campo"><span>Orientação do Governo</span><select class="sel" name="ori"><option value="">Todas</option><option value="com">Orientou Sim ou Não</option><option value="S">Orientou Sim</option><option value="N">Orientou Não</option><option value="sem">Sem orientação ou liberou</option></select></label>
@@ -85,16 +84,18 @@
     const og = v.og === 'S' || v.og === 'N';
     let volta = '/congresso/votacoes';
     try { volta = sessionStorage.getItem('painel:votacoes') || volta; } catch (e) { /* sem armazenamento */ }
-    el.innerHTML = `<div class="cab"><div><span class="sobretit"><a href="${esc(volta)}">← Votações</a> · ${tagCasa(v.casa)} ${data(v.data)}${v.hora ? ' às ' + esc(v.hora) : ''}</span><h1>${esc(v.rot)}</h1>
-        <p class="cab__sub">${esc(v.descricao || '')}</p>${v.ementa_prop ? `<p class="cab__sub"><b>Ementa:</b> ${esc(v.ementa_prop)}</p>` : ''}</div>
-        <div class="cab__acoes">${v.prop ? `<a class="bt" href="/proposicao?id=${encodeURIComponent(v.prop)}">Ficha da proposição</a>` : ''}${v.url ? `<a class="bt" href="${esc(v.url)}" target="_blank" rel="noopener">Página oficial</a>` : ''}</div></div>
-      <section class="bloco"><div class="cifras">
-        <div class="cifra"><span class="cifra__n">${esc(v.res || '—')}</span><span class="cifra__r">resultado${v.provisoria ? ' (registro do dia, ainda sem o arquivo consolidado)' : ''}</span></div>
-        <div class="cifra"><span class="cifra__n">${num(v.s)}</span><span class="cifra__r">votos Sim</span></div><div class="cifra"><span class="cifra__n">${num(v.n)}</span><span class="cifra__r">votos Não</span></div>
-        <div class="cifra"><span class="cifra__n">${num(v.o)}</span><span class="cifra__r">abstenções e obstruções</span></div>
-        <div class="cifra"><span class="cifra__n">${v.sec ? 'Secreta' : og ? VOTOS[v.og] : 'Sem orientação'}</span><span class="cifra__r">orientação do Governo</span></div>
-        ${og && v.base ? `<div class="cifra"><span class="cifra__n">${pct(100 * v.al / v.base)}</span><span class="cifra__r">dos votos registrados seguiram o Governo (${num(v.al)} de ${num(v.base)})</span></div>` : ''}</div>
-        ${fonte(v.fonte)}</section>
+    // o Plenário em azulejos, um por voto: Sim em branco, Não no tom claro, quem não registrou voto no tom do fundo
+    const conta = k => votos.filter(x => k.includes(x.voto)).length, sim = conta('S'), nao = conta('N'), abst = conta('AO'), sem = votos.length - sim - nao - abst;
+    const l = v.sec || !votos.length ? null : P.lajes([[sim, 'z0', 'Sim'], [nao, 'z1', 'Não'], [abst, 'z4', 'Abstenção ou obstrução'], [sem, 'z2', 'Não votou']], { linhas: v.casa === 'camara' ? 14 : 6 });
+    el.innerHTML = `<div class="praca praca--voto" style="${P.corpo(v.rot)}">
+      <div class="praca__alto"><div class="trilha"><a href="/congresso">Congresso</a><a href="${esc(volta)}" id="volta">Votações</a><span>${P.CASAS[v.casa]}, ${data(v.data)}${v.hora ? ' às ' + esc(v.hora) : ''}</span></div><h1>${esc(v.rot)}</h1></div>
+      <div class="praca__quem"><div class="praca__txt"><p class="praca__desc">${esc(v.descricao || '')}</p>${v.ementa_prop ? `<p>Ementa: ${esc(v.ementa_prop)}</p>` : ''}
+        <div class="praca__acoes">${v.prop ? `<a class="bt" href="/proposicao?id=${encodeURIComponent(v.prop)}">Ficha da proposição</a>` : ''}${v.url ? `<a class="bt" href="${esc(v.url)}" target="_blank" rel="noopener">Página oficial</a>` : ''}</div></div></div>
+      <div class="praca__mapa">${l ? `<figure class="bancada"><svg class="lajes" viewBox="0 0 ${l.w} ${l.h}" role="img" aria-label="${num(sim)} votos Sim, ${num(nao)} Não, ${num(abst)} abstenções e obstruções, ${num(sem)} sem voto">${l.svg}</svg>
+        <figcaption class="leg-lajes"><span><i class="z0"></i>Sim</span><span><i class="z1"></i>Não</span>${abst ? '<span><i class="z4"></i>Abstenção ou obstrução</span>' : ''}${sem ? '<span><i class="z2"></i>Não votou</span>' : ''}</figcaption></figure>` : ''}</div></div>
+      ${P.numeros([[esc(v.res || '—'), `resultado${v.provisoria ? '<small>Registro do dia, ainda sem o arquivo consolidado</small>' : ''}`], [`${num(v.s)} a ${num(v.n)}`, `Sim e Não<small>${num(v.o)} ${v.o === 1 ? 'abstenção ou obstrução' : 'abstenções e obstruções'}</small>`],
+        [v.sec ? 'Secreta' : og ? VOTOS[v.og] : 'Sem orientação', 'orientação do Governo'], og && v.base ? [pct(100 * v.al / v.base), `dos votos registrados seguiram o Governo<small>${num(v.al)} de ${num(v.base)}</small>`] : null].filter(Boolean)).replace('class="numeros', 'class="numeros numeros--txt')}
+      ${fonte(v.fonte)}
       ${v.orientacoes.length ? `<section class="bloco"><div class="bloco__top"><h2>${P.termo('orientacao', 'Orientação das bancadas')}</h2></div><p class="faixa-rot">${v.orientacoes.map(([b, o]) => `<span><b>${esc(b)}</b> ${esc(o)}</span>`).join('')}</p>${fonte(v.fonte)}</section>` : ''}
       ${v.sec ? '<section class="bloco"><p class="vazio">Votação secreta: a fonte não publica o voto de cada parlamentar.</p></section>' : `
       <section class="bloco"><div class="bloco__top"><h2>Votos por partido</h2></div><div class="colunas colunas--tab"><div id="tPart"></div><div><div class="grafico" id="gPart" role="img" aria-label="Votos por partido"></div></div></div>${fonte(v.fonte)}</section>
@@ -103,7 +104,7 @@
         <label class="campo"><span>Voto</span><select class="sel" id="fVoto"><option value="">Todos</option>${Object.entries(VOTOS).filter(([k]) => votos.some(x => x.voto === k)).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
         ${og ? '<label class="chk"><input type="checkbox" id="fDiv"> Só quem votou contra a orientação do Governo</label>' : ''}</div>
         <div id="tVotos"></div>${fonte(v.fonte)}</section>`}`;
-    const aVolta = el.querySelector('.sobretit a');
+    const aVolta = document.getElementById('volta');
     aVolta.onclick = ev => {
       let ant = '';
       try { const u = new URL(document.referrer); if (u.origin === location.origin) ant = u.pathname + u.search; } catch (e) { /* sem página anterior */ }
@@ -143,7 +144,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const id = P.param('id');
-    if (id) detalhe(id);
+    if (id) { document.getElementById('cabLista').remove(); detalhe(id); }
     else {
       lista();
       document.addEventListener('click', ev => { const a = ev.target.closest('a[href*="votacoes?id="]'); if (a) try { sessionStorage.setItem('painel:votacoes', location.pathname + location.search); } catch (e) { /* sem armazenamento */ } });
