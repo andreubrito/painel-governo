@@ -9,6 +9,7 @@ Grava em recortes/:
   nomes.json                 nomes das ações, das áreas e dos autores de emenda, citados por posição nas fichas
   comparar.json              números das capitais e dos estados, para as réguas, e o segundo turno para presidente
   emendas/mun-<ano>.json     emendas do ano por município de aplicação, autor, tipo e área
+  emendas/resumo.json        empenho mês a mês, cidades que mais receberam e maiores empenhos novos, no total e por quem mandou
   parlamentar_mun/<pid>.json os municípios de cada parlamentar: votos de 2026 e emendas
   busca_municipios.json      municípios e estados do índice de busca
   mapa/                      o desenho de cada estado e do país (recortes/mapas.py)
@@ -30,7 +31,7 @@ import unicodedata
 from collections import Counter, defaultdict
 
 from recortes import fotos_tse, mapas, prefeitos, satelite
-from recortes.emendas import nome_proprio
+from recortes.emendas import grupo, nome_proprio
 from tratamento import acoes
 from tratamento.acentos import Acentos, siglas
 from tratamento.modelo import chave_busca
@@ -259,7 +260,6 @@ class _Gerador:
         Linha da cidade: [código, ação, área, autor, empenhado, pago, dias do último empenho, destino].
         Linha do estado: a mesma, mais o número de cidades e a que mais recebeu. Ação, área e autor são posições em nomes.json."""
         n_acao, n_area, n_autor = self.nomes["acoes"], self.nomes["areas"], self.nomes["autores"]
-        tipo_de = {"parlamentar": "d", "bancada": "b", "comissao": "c"}
         con, q = self.con, self.q
 
         def autor(ai, nome):
@@ -267,8 +267,7 @@ class _Gerador:
             if ai is None:
                 return n_autor(("x", nome), [nome_proprio(nome) if nome else "Autor não informado", None, "r", None, None])
             a = autores[ai]
-            t = "s" if a["t"] == "parlamentar" and a["casa"] == "senado" else tipo_de.get(a["t"], "r")
-            return n_autor(("a", ai), [a["n"], a["pid"], t, a["partido"], a["uf"]])
+            return n_autor(("a", ai), [a["n"], a["pid"], grupo(a), a["partido"], a["uf"]])
 
         def acao(nome):
             oficial = self.ac.texto(nome_acao(None, nome))
@@ -304,6 +303,43 @@ class _Gerador:
                                      select * from s2 where em > 0 qualify row_number() over (partition by ufm, t order by em desc, ibge) <= 10 order by 1, 2, em desc"""):
             if uf in self.e:
                 self.e[uf].setdefault("em_cidades", {}).setdefault(t, []).append([i, self.T.lista[i]["nome"], _i(em), _i(pg)])
+        self._resumo_emendas()
+
+    def _resumo_emendas(self):
+        """O resumo da página Emendas. Chaves: "*" todas, d deputados, s senadores, b bancadas, c comissões, r relator; ano 0 é a soma dos anos."""
+        q, lista = self.q, self.T.lista
+        mes = defaultdict(lambda: defaultdict(lambda: [0] * 12))
+        for t, a, m, em in q("""select coalesce(t, 'r'), ano_emenda, month(data), sum(empenhado) from e23 left join ta using (ai)
+                                where empenhado > 0 and ano = ano_emenda group by all"""):
+            for g in ("*", t):
+                mes[g][a][m - 1] += _i(em)
+        # quanto já tinha saído nesta mesma data em cada ano, para comparar anos incompletos com completos
+        fim = dt.date.fromisoformat(self.emendas_ate)
+        ate_dia = defaultdict(list)
+        for t, a, em, pg in q(f"""with s as (select coalesce(t, 'r') as t, ano_emenda as a, sum(empenhado) as em, sum(pago) as pg from e23 left join ta using (ai)
+                                             where ano = ano_emenda and strftime(data, '%m-%d') <= '{fim:%m-%d}' group by all)
+                                  select t, a, em, pg from s union all select '*', a, sum(em), sum(pg) from s group by a order by 1, 2"""):
+            ate_dia[t].append([a, _i(em), _i(pg)])
+        cidades = defaultdict(lambda: defaultdict(list))
+        for t, a, i, em, pg in q("""with s as (select coalesce(t, 'r') as t, ano_emenda as a, ibge, sum(empenhado) as em, sum(pago) as pg
+                                               from e23 left join ta using (ai) where ibge is not null group by all),
+                                         g as (select coalesce(t, '*') as t, coalesce(a, 0) as a, ibge, sum(em) as em, sum(pg) as pg
+                                               from s group by grouping sets ((t, a, ibge), (a, ibge), (t, ibge), (ibge)))
+                                    select * from g where em > 0 qualify row_number() over (partition by t, a order by em desc, ibge) <= 10 order by 1, 2, em desc"""):
+            cidades[t][a].append([i, lista[i]["nome"], lista[i]["uf"], _i(em), _i(pg)])
+        de = fim - dt.timedelta(days=DIAS_HOJE - 1)
+        novos = {}
+        for t, d, cod, ai, i, uf, ac, em, n, tot in q(f"""
+                with s as (select coalesce(t, 'r') as t, max(data) as d, codigo, any_value(ai) as ai, ibge, ufm, acao, sum(empenhado) as em
+                           from e23 left join ta using (ai) where empenhado > 0 and data >= '{de}' group by coalesce(t, 'r'), codigo, ibge, ufm, acao),
+                     g as (select * from s union all select '*', d, codigo, ai, ibge, ufm, acao, em from s)
+                select t, d, codigo, ai, ibge, ufm, acao, em, count(*) over (partition by t), sum(em) over (partition by t)
+                from g qualify row_number() over (partition by t order by em desc, codigo, ibge) <= 10 order by t, em desc"""):
+            x = novos.setdefault(t, {"n": n, "v": _i(tot), "l": []})
+            x["l"].append([d.isoformat(), cod, ai, i, lista[i]["nome"] if i else None, uf, acoes.curta(nome_acao(None, ac)) or self.ac.texto(nome_acao(None, ac)), _i(em)])
+        self.gravar(self.saida, "emendas/resumo.json", {
+            "de": de.isoformat(), "ate": self.emendas_ate, "mes": {g: sorted([a, v] for a, v in x.items()) for g, x in mes.items()},
+            "ate_dia": ate_dia, "cidades": cidades, "novos": novos, "fonte": self.fonte("empenhos")})
 
     # ------------------------------------------------------------------ programas federais
     def programas(self):

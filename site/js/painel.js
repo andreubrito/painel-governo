@@ -259,8 +259,8 @@
       if (!ls.length) { caixa.innerHTML = `<p class="vazio">${vazio}</p>`; return; }
       const ordenaveis = op.colunas.filter(c => !c.semOrdem);
       const semOrdemEscolhida = !(st.col && ordenaveis.some(c => c.id === st.col));
-      const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label><span>Ordenar por</span> <select class="sel" data-ordem>${semOrdemEscolhida ? '<option value="">ordem da fonte</option>' : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rot)}</option>`).join('')}</select></label>`
-        + `<button class="bt bt--leve" type="button" data-dir aria-label="Inverter a ordem"${semOrdemEscolhida ? ' disabled' : ''}>${st.dir === 'asc' ? '▲ Crescente' : '▼ Decrescente'}</button></span>` : '';
+      const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label class="campo"><span>Ordenar por</span><select class="sel" data-ordem>${semOrdemEscolhida ? '<option value="">ordem da fonte</option>' : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rot)}</option>`).join('')}</select></label>`
+        + `<button class="bt" type="button" data-dir aria-label="Inverter a ordem, agora ${st.dir === 'asc' ? 'crescente' : 'decrescente'}"${semOrdemEscolhida ? ' disabled' : ''}>${st.dir === 'asc' ? '▲' : '▼'}</button></span>` : '';
       let corpo;
       if (blocos) {
         corpo = mostra.length ? `<ul class="blocos" role="list">${mostra.map(l => `<li class="blk">${bloco(l)}</li>`).join('')}</ul>` : `<p class="vazio">${vazio}</p>`;
@@ -727,6 +727,22 @@
     }));
   }
 
+  // filtros de uma lista: "Limpar" só aparece com filtro ligado e, no celular, os campos abrem por um botão que diz quantos estão em uso
+  function filtros(form) {
+    const cs = [...form.querySelectorAll('.campo, .chk')], bt = document.createElement('button'), limpa = form.querySelector('#limpa, [data-limpa]');
+    bt.type = 'button'; bt.className = 'bt filtros__bt'; bt.setAttribute('aria-expanded', 'false');
+    bt.onclick = () => bt.setAttribute('aria-expanded', String(form.classList.toggle('aberto')));
+    const conta = () => {
+      const k = cs.filter(c => { const e = c.querySelector('select,input'); return e && (e.type === 'checkbox' ? e.checked : e.value && e !== form.elements.ano); }).length;
+      bt.textContent = k ? `Filtros (${k})` : 'Filtros';
+      if (limpa) limpa.hidden = !k;
+    };
+    if (cs.length > 2) { form.classList.add('filtros--abre'); form.prepend(bt); }
+    ['input', 'change', 'click'].forEach(t => form.addEventListener(t, () => setTimeout(conta)));
+    conta();
+    return conta;
+  }
+
   function iniciarTopo() {
     const raiz = document.documentElement;
     const cs = document.getElementById('cs'), nav = document.getElementById('nav');
@@ -1082,6 +1098,6 @@
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, desenhar, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, aoTrocarAba, abasDaFicha, numeros, conversa, deUf, maiuscula, nomeProprio, bandeira, lajes, barras, colunasAno, quintos, mapa,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, aoTrocarAba, filtros, abasDaFicha, numeros, conversa, deUf, maiuscula, nomeProprio, bandeira, lajes, barras, colunasAno, quintos, mapa,
   };
 })();

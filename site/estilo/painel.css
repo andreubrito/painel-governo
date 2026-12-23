@@ -205,12 +205,13 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .escala .m1{background:var(--mapa-1)}.escala .m2{background:var(--mapa-2)}.escala .m3{background:var(--mapa-3)}.escala .m4{background:var(--mapa-4)}.escala .m5{background:var(--mapa-5)}
 .escala-cx .escala{display:grid;align-items:start;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
 .escala-cx .escala span{min-width:0}
+.mapa-em{max-width:520px;margin:14px auto 0}
 .acha{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;max-width:560px}
 .acha .campo{flex:1 1 180px}
 .acha .campo--larga{flex:1.6 1 230px}
 .acha .sel{width:100%;height:50px;font-size:16px}
 .acha .sel:disabled{opacity:1;color:var(--sec)}
-.com-band{display:inline-flex;align-items:center;gap:11px}
+.com-band{display:inline-flex;align-items:center;gap:11px}.com-band > :last-child{align-self:baseline}   /* a linha de base é a do nome, não a da bandeira */
 .band{flex:none;display:block;width:42px;height:28px;object-fit:cover;border-radius:3px;background:var(--track);box-shadow:0 0 0 1px var(--fio-foto)}
 .com-band .band{width:27px;height:19px;border-radius:2px}
 
@@ -339,9 +340,14 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .dia{margin:20px 0 8px}
 
 /* ---------- controles ---------- */
-.filtros{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:flex-end;padding:18px 20px;border-radius:16px;background:var(--tinta)}
-.campo{display:flex;flex-direction:column;gap:5px;min-width:0}
-.campo > span{font-size:14px;color:var(--sec)}
+/* filtros em uma linha: o nome do campo fica dentro da caixa, acima do valor */
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.campo{display:grid;min-width:0}
+.campo > *{grid-area:1/1}
+.campo > span{z-index:1;align-self:start;padding:8px 34px 0 15px;font-size:13px;line-height:16px;color:var(--sec);white-space:nowrap;pointer-events:none}
+.campo > :is(.sel,.inp){width:100%;height:56px;padding-top:22px;border-radius:12px}
+.campo--larga{flex:1 1 220px}
+.bt.filtros__bt{display:none}
 .sel,.inp{height:44px;max-width:100%;min-width:0;padding:0 14px;border:1px solid var(--line-2);border-radius:10px;background-color:var(--branco);font-size:15px}
 .sel:hover,.inp:hover{border-color:var(--neutro)}
 .sel:focus-visible,.inp:focus-visible{outline-offset:0}
@@ -391,11 +397,9 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .tab small{color:var(--sec);font-size:13px}
 .tab-mais{margin:14px 0 22px}
 /* a mesma tabela em lista de blocos, quando não cabe na largura */
-.tab-ordem{display:flex;align-items:center;gap:8px;flex:1 1 100%;min-width:0;font-size:14px;color:var(--sec)}
-.tab-ordem label{display:flex;align-items:center;gap:8px;min-width:0;flex:0 1 auto}
-.tab-ordem label > span{white-space:nowrap}
-.tab-ordem .sel{height:40px;font-size:15px;min-width:0;flex:0 1 auto;color:var(--ink)}
-.tab-ordem .bt{flex:none}
+.tab-ordem{display:flex;align-items:stretch;gap:8px;flex:1 1 100%;min-width:0}
+.tab-ordem .campo{flex:1 1 auto;max-width:360px}
+.tab-ordem .bt{flex:none;width:56px;height:56px;padding:0;border-radius:12px;font-size:14px}
 .tab-ordem .bt:disabled{color:var(--ter);cursor:default;background:var(--branco)}
 .blocos{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
 .blk{padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45;overflow-wrap:anywhere}
@@ -543,7 +547,8 @@ a.placa:hover{text-decoration:underline;text-underline-offset:3px}
 .estado{display:inline-flex;align-items:center;gap:8px}
 .estado::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block}
 /* rodapé */
-.rodape{max-width:var(--larg);margin:0 auto;padding:22px var(--m) 44px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;font-size:14px;color:var(--sec)}
+.rodape{max-width:var(--larg);margin:0 auto;padding:0 var(--m) 44px;display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;font-size:14px;color:var(--sec)}
+.rodape::before{content:"";flex:1 0 100%;height:1px;margin-bottom:12px;background:var(--line)}
 .rodape p{margin:0;max-width:80ch}
 .rodape__ir{display:flex;flex-wrap:wrap;gap:8px 24px}
 /* login */
@@ -639,6 +644,10 @@ button:where(.fch *):where(:not(.bt,.dica)){background:none;border:0;padding:0;t
 .fch :where(a){text-decoration:none}
 .fch :where(a):hover{color:var(--area)}
 .fch{font-size:16px;line-height:24px}
+.frase{font-size:20px;line-height:28px;font-weight:300;margin:30px 0 0}.frase b{font-weight:400;color:var(--area)}
+:has(> .frase) + .sub{margin:4px 0 24px}
+.sel-autor{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:22px}.sel-autor[hidden]{display:none}
+.tit2{font-size:22px;line-height:29px;margin:44px 0 0!important}
 .fch .fonte{line-height:19px;max-width:84ch;margin-top:14px}
 .fch .fonte a,.fch .sub a.liga{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ponto)}
 .fch * + .bloco{margin-top:48px}
@@ -649,6 +658,7 @@ button:where(.fch *):where(:not(.bt,.dica)){background:none;border:0;padding:0;t
 span.av{display:grid;place-items:center;color:var(--sec);font-size:13px;overflow:hidden}
 /* um quadradinho da folha de fotos: --k colunas na folha, coluna --c e linha --l */
 .av--folha{background-repeat:no-repeat;background-size:calc(var(--k)*var(--s)) auto;background-position:calc(-1*var(--c)*var(--s)) calc(-1*var(--l)*var(--s))}
+.av--uf{background:none;overflow:visible;border-radius:0}.av--uf .band{width:32px;height:22px;border-radius:3px}
 .lupa{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;width:20px;height:20px;flex:none}
 .ver{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--area);font-size:16px}
 .pe{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
@@ -738,7 +748,16 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .q{grid-column:span 6;min-width:0;position:relative}.q.i{grid-column:1/-1}.q.t{grid-column:span 4}.q.g{grid-column:span 7}.q.p{grid-column:span 5}
 .q + .q:not(.i)::before{content:"";position:absolute;left:-32px;top:0;bottom:0;width:1px;background:var(--line)}
 .q > h2{font-size:22px;line-height:29px}
-.q > h2 b{font-weight:400;color:var(--area)}
+.q h2 b{font-weight:400;color:var(--area)}
+.q.i + .q::before{display:none}
+.q.i ~ .q:not(.i){margin-top:30px}
+.q.r1::before{display:none}   /* começa outra linha da grade: sem o fio que separa os vizinhos */
+.fx--topo{border-top:0;padding-top:4px}
+.topo-l{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 40px}
+.topo-l > div:first-child{flex:1 1 420px;max-width:78ch}.topo-l h2{font-size:22px;line-height:29px}.topo-l > h2{font-size:26px;line-height:34px}.topo-l .sub{margin-top:4px}
+.topo-l .ord{margin:0}
+.topo-l + .tipos{margin-top:24px}
+.tit3{font-size:15px;line-height:22px;margin:28px 0 2px!important}
 .q > h2 + .sub{margin-top:4px}
 .q > h3{margin:32px 0 6px}
 .num{font-size:44px;line-height:52px;font-weight:300;letter-spacing:-.03em;display:block}
@@ -758,6 +777,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .cols .cz .e i{background:var(--neutro)}
 .cols .v{display:block;color:var(--ink);padding-bottom:5px;white-space:nowrap}
 .cols .r{display:block;padding-top:7px}
+.cols .ap .e{opacity:.42}.cols .fut .e{visibility:hidden}
 .cols.mm{gap:2px}.cols.mm .e{border-radius:1.5px 1.5px 0 0}.cols.mm .par .e{opacity:.45}
 .anos{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;line-height:18px;color:var(--sec);padding-top:7px}
 .leg2{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;line-height:18px;color:var(--sec);margin-top:14px}
@@ -818,6 +838,15 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .pes{display:flex;align-items:center;gap:12px;min-width:0}
 .pes .av{--s:32px}
 .emt td:first-child{width:38%}.emt td:nth-child(2){width:28%}
+/* linha compacta das tabelas no celular: foto ou bandeira, nome, valor à direita e a barra embaixo */
+.lc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;line-height:22px}
+.lc--foto{grid-template-columns:36px minmax(0,1fr) auto;gap:0 12px}
+.lc--foto > :first-child{grid-row:1 / span 3}
+.lc .sub{display:block;font-size:14px;line-height:20px}
+.lc__v{text-align:right;white-space:nowrap}
+.lc .tr{grid-column:1/-1;margin-top:8px}
+.lc__p{grid-column:1/-1;margin-top:4px}
+.lc--foto :is(.tr,.lc__p){grid-column:2/-1}
 .tq .grupo td{padding-top:26px;font-weight:500;border-bottom-color:var(--line-2)}
 .mini{display:inline-flex;align-items:flex-end;gap:3px;height:24px;vertical-align:middle}.mini i{width:9px;background:var(--area-3);border-radius:1.5px 1.5px 0 0;min-height:1px}.mini i.u{background:var(--area)}
 /* pontos, réguas, linhas e mapas */
@@ -910,7 +939,13 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
   .soma__grupo > .cifra{display:flex;align-items:baseline;gap:9px;justify-self:start;min-height:44px}
   .soma__grupo > .cifra .cifra__r{margin:0}
   .soma__partes{padding-top:0;gap:6px 22px}
-  .filtros{padding:14px 16px}
+  .bt.filtros__bt{display:inline-flex}
+  .filtros--abre > :not(.filtros__bt,.sempre){display:none}
+  .filtros--abre.aberto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filtros--abre.aberto > .campo{display:grid}.filtros--abre.aberto > .chk{display:inline-flex}.filtros--abre.aberto > .lnk:not([hidden]){display:inline-flex}
+  .filtros--abre.aberto > :is(.filtros__bt,.campo--larga,.sempre){grid-column:1/-1;justify-self:start}
+  .filtros--abre.aberto > .campo--larga{justify-self:stretch}
+  .filtros .sel{max-width:none}
   small{font-size:max(13px,.86em)}
   .linha-barra{grid-template-columns:minmax(70px,128px) minmax(0,1fr) 50px}
   .desf__bts .cifra{min-height:44px}
@@ -918,7 +953,8 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
   .acha{margin-top:18px}
   #acoes{margin-left:0}
   /* toque */
-  .sel,.inp,.tab-ordem .sel,.fil input{height:44px;font-size:16px}   /* abaixo de 16 px o iPhone amplia a página ao focar o campo */
+  .sel,.inp,.fil input{height:44px;font-size:16px}   /* abaixo de 16 px o iPhone amplia a página ao focar o campo */
+  .campo > :is(.sel,.inp){height:56px;padding-top:22px}
   .chk input{width:20px;height:20px}
   .lnk,.liga{display:inline-flex;align-items:center;min-height:44px}
   summary.lnk{display:list-item;min-height:0;padding:11px 0}   /* o abre e fecha mantém a seta */
@@ -960,11 +996,13 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
   .emt td{border:0!important;padding:0!important;width:auto!important}.emt thead{display:none}
   .emt td:nth-child(2){grid-column:1/-1;order:3}
   .emt .grupo{padding-top:22px}.emt .grupo td{grid-column:1/-1}
+  .emt--3 td:nth-child(3){order:4;grid-column:1/-1;color:var(--sec);font-size:14px}.emt--3 td:nth-child(3) .sub{display:inline}.emt--3 td:nth-child(3) .sub::before{content:", "}
   .rg text{font-size:22px}
   .fil{max-width:none}.lim{min-height:44px}
   .fch .pp{min-height:44px}
   .fch .liga{display:inline;min-height:0}
   .tipos button:first-child{grid-column:1/-1}
+  .cel5 :is(.bh,.rk) > li:nth-child(n+6),.cel5 .emt tbody tr:nth-child(n+6){display:none}   /* no celular o ranking mostra cinco; o resto está no atalho "Ver" logo abaixo */
 }
 @media (max-width:600px){
   .barras li{grid-template-columns:minmax(84px,38%) minmax(0,1fr) auto;gap:10px}
@@ -974,6 +1012,8 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
   .fch .abt button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}
   .abt button strong{order:2;font-size:22px;line-height:40px}
   .tipos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tipos button:not(:first-child) .cols > div:not(:first-child,:last-child) .r{visibility:hidden}.tipos .cols .r{white-space:nowrap}
+  .tipos .cols > div:first-child .r{margin-right:-12px;text-align:left}.tipos .cols > div:last-child .r{margin-left:-12px;text-align:right}
   .nums{gap:8px 28px}
   .quem{grid-template-columns:104px minmax(0,1fr);gap:18px}
   .quem__foto{width:104px;height:139px}
@@ -982,7 +1022,5 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 }
 @media (max-width:480px){
   .linha-barra{grid-template-columns:122px minmax(0,1fr) 46px;gap:8px}   /* cabe o nome de partido mais longo (Solidariedade, Republicanos) */
-  .filtros .campo{flex:1 1 140px}
-  .filtros .campo .sel,.filtros .campo .inp{width:100%;max-width:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

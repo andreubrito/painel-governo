@@ -14,7 +14,7 @@ window.Q = (function () {
   const plural = (k, s, p) => `${n(k)} ${k === 1 ? s : p}`;
   const soma = (l, k) => l.reduce((a, x) => a + (x[k] || 0), 0);
   const MES = 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
-  const PART = { REPUBLICANOS: 'Republicanos', SOLIDARIEDADE: 'Solidariedade', PODE: 'Podemos', PODEMOS: 'Podemos', AVANTE: 'Avante', 'UNIÃO': 'União Brasil', CIDADANIA: 'Cidadania', SD: 'Solidariedade', PCDOB: 'PCdoB', REDE: 'Rede', NOVO: 'Novo', 'MISSÃO': 'Missão', PATRIOTA: 'Patriota', 'DEMOCRACIA CRISTÃ': 'Democracia Cristã', MOBILIZA: 'Mobiliza', AGIR: 'Agir' };
+  const PART = { REPUBLICANOS: 'Republicanos', SOLIDARIEDADE: 'Solidariedade', PODE: 'Podemos', PODEMOS: 'Podemos', AVANTE: 'Avante', 'UNIÃO': 'União Brasil', CIDADANIA: 'Cidadania', SD: 'Solidariedade', PCDOB: 'PCdoB', REDE: 'Rede', NOVO: 'Novo', 'MISSÃO': 'Missão', PATRIOTA: 'Patriota', 'DEMOCRACIA CRISTÃ': 'Democracia Cristã', MOBILIZA: 'Mobiliza', AGIR: 'Agir', 'S/PARTIDO': 'sem partido', 'S.PART.': 'sem partido' };
   const part = p => PART[p] || p || '';
   // "R$ 2,3 mi, 5% a mais que em 2024": variação em palavras
   const variou = (a, b, ano) => { const d = b ? 100 * (a / b - 1) : null; return d == null || !isFinite(d) || Math.abs(d) > 200 ? '' : Math.abs(d) < 0.05 ? `, o mesmo que em ${ano}` : `, ${pc(Math.abs(d))} a ${d > 0 ? 'mais' : 'menos'} que em ${ano}`; };
@@ -48,11 +48,16 @@ window.Q = (function () {
   const larg = (v, mx) => (100 * Math.max(0, v) / (mx || 1)).toFixed(2);
   const trilho = (v, mx, cheio, cor) => `<span class="tr">${cheio != null ? `<i class="e" style="width:${larg(v, mx)}%"></i><i style="width:${larg(Math.min(cheio, v), mx)}%"></i>` : `<i class="${cor || ''}" style="width:${larg(v, mx)}%"></i>`}</span>`;
   const bh = (l, mx = Math.max(...l.map(x => x[2]), 1)) => `<ol class="bh">${l.map(x => `<li${x[5] ? ` class="${x[5]}"` : ''}><span>${x[0]}</span><span>${x[1]}</span>${trilho(x[2], mx, x[3], x[4])}</li>`).join('')}</ol>`;
-  // ranking: x = { foto (html), nome, part, v, el, nota, url }
+  // ranking: x = { foto (html), nome, part, v, el, nota, url }; txt = o valor já escrito, pago = parte escura da barra, d = dica
   function rank(l, tot, de) {
-    const mx = de || (l[0] ? l[0].v : 1);
-    return `<ol class="rk">${l.map((x, i) => `<li><span>${i + 1}</span>${x.foto}<div class="c"><span>${x.url ? lk(x.url, esc(x.nome)) : esc(x.nome)}<small>${esc(part(x.part))}</small></span><span${tot ? ` data-d="${pc(100 * x.v / tot)} dos votos válidos"` : ''}>${n(x.v)}</span>${trilho(x.v, mx, null, x.el ? '' : 'n')}${x.nota ? `<em>${x.nota}</em>` : ''}</div></li>`).join('')}</ol>`;
+    const mx = de || Math.max(...l.map(x => x.v), 1);
+    return `<ol class="rk">${l.map((x, i) => { const d = x.d || (tot ? `${pc(100 * x.v / tot)} dos votos válidos` : ''); return `<li><span>${i + 1}</span>${x.foto}<div class="c"><span>${x.url ? lk(x.url, esc(x.nome)) : esc(x.nome)}<small>${esc(part(x.part))}</small></span><span${d ? ` data-d="${esc(d)}"` : ''}>${x.txt || n(x.v)}</span>${trilho(x.v, mx, x.pago == null ? null : x.pago, x.el ? '' : 'n')}${x.nota ? `<em>${x.nota}</em>` : ''}</div></li>`; }).join('')}</ol>`;
   }
+  // pessoa, bancada ou lugar dentro de uma tabela: foto pequena, nome e uma linha de apoio
+  const pes = (foto, nome, sub) => `<span class="pes">${foto || ''}<span>${nome}${sub ? `<span class="sub">${sub}</span>` : ''}</span></span>`;
+  const avUf = uf => P.UFS[uf] ? `<span class="av av--uf" aria-hidden="true">${P.bandeira(uf, 'band--fio')}</span>` : av('', '');
+  // linha curta das tabelas no celular: foto e nome, o número principal à direita e a barra embaixo
+  const cel = ({ foto, nome, sub, v, vs, tr, pe }) => `<div class="lc${foto ? ' lc--foto' : ''}">${foto || ''}<div class="lc__n">${nome}${sub ? `<span class="sub">${sub}</span>` : ''}</div>${v != null ? `<div class="lc__v">${v}${vs ? `<span class="sub">${vs}</span>` : ''}</div>` : ''}${tr || ''}${pe ? `<div class="lc__p sub">${pe}</div>` : ''}</div>`;
   // tabela pequena, sem ordenação: cab = [[título, à direita?]]
   const tq = (cab, ls, c = '') => `<table class="tq ${c}"><thead><tr>${cab.map(x => `<th scope="col"${x[1] ? ' class="n"' : ''}>${x[0]}</th>`).join('')}</tr></thead><tbody>${ls.map(l => `<tr>${l.map((x, i) => `<td${cab[i][1] ? ' class="n"' : ''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const mini = (v, f, anos) => { const mx = Math.max(...v, 1); return `<span class="mini" role="img" aria-label="${esc(v.map((x, i) => `${anos[i]}: ${f(x)}`).join(', '))}">${v.map((x, i) => `<i class="${i === v.length - 2 ? 'u' : ''}" style="height:${(24 * Math.max(x, 0) / mx).toFixed(1)}px" data-d="${anos[i]}: ${f(x)}"></i>`).join('')}</span>`; };
@@ -118,6 +123,8 @@ window.Q = (function () {
   // dois quadros de um terço viram duas metades, e um sozinho ocupa a linha
   const TERCO = '<div class="q t"';
   const fx = (...q) => { const l = q.filter(Boolean), so = l.length < 3 && l.every(x => x.startsWith(TERCO)); return l.length ? `<section class="fx">${(so ? l.map(x => x.replace(TERCO, l.length === 1 ? '<div class="q i"' : '<div class="q "')) : l).join('')}</section>` : ''; };
+  // faixa que no celular mostra só os cinco primeiros de cada ranking: precisa ter o atalho "Ver" para a lista inteira
+  const curto = h => h.replace('<section class="fx', '<section class="fx cel5');
   const q = (c, t, sub, corpo) => `<div class="q ${c}"><h2>${t}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}${corpo}</div>`;
   const vai = (k, t, sec) => `<button type="button" class="ver" data-ir="${k}"${sec ? ` data-sec="${sec}"` : ''}>${t}</button>`;
   const regs = (l, nota) => l.length ? `<div class="regs">${l.map(x => `<div><span>${x[0]}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span></div>`).join('')}${nota ? `<p class="fonte">${nota}</p>` : ''}</div>` : '';
@@ -213,5 +220,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, q, vai, regs, aberto, preside, satelite, encarte, csv, abre };
+  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre };
 })();

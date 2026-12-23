@@ -34,7 +34,7 @@ const ROTAS_PADRAO = [
   '/congresso/votacoes', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
   '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/parlamentar?id=camara-160541&aba=votos', '/parlamentar?id=camara-160541&aba=discursos',
   '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
-  '/emendas', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
+  '/emendas', '/emendas?casa=senado&ano=todos', '/emendas?aba=autores', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
   '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=5300108', '/municipio?id=2605459',
   '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=DF', '/busca?q=recife',
@@ -276,7 +276,7 @@ const ROTAS_PADRAO = [
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 27 && m.visiveis === 27 && m.areas === 4 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as quatro áreas à vista sem rolar e os 27 links, e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 28 && m.visiveis === 28 && m.areas === 4 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as quatro áreas à vista sem rolar e os 28 links, e fecha com Esc`, { ...m, fechou });
         }
 
         // 2. busca: sugestões ao digitar, tolerância a erro, apelido de MP, número de proposição, índice pesado só quando preciso
@@ -939,8 +939,23 @@ const ROTAS_PADRAO = [
         const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.cifra__n')].map(x => x.textContent).concat([...b.querySelectorAll('#tProva tbody tr, #tProva .blk')].map(x => x.textContent)) : []; });
         confere(co.length === 7 && co.every(x => /\d/.test(x)), `${L} a saúde dos dados mostra quantos prefeitos estão confirmados e com que prova`, co);
         await vai('/emendas?aba=municipios&uf=PE'); await pg.waitForSelector('#tMun a');
-        const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('t').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
+        const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('cortes').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
         confere(em.sem && em.links >= 20 && !em.fora, `${L} emendas por município, com o que não tem município à parte`, em);
+        // resumo das emendas: o cartão de quem mandou e o ano trocam a página inteira e ficam na URL; os cartões somam o total
+        await vai('/emendas'); await pg.waitForSelector('#emTipos [data-tipo]');
+        const lerResumo = () => pg.evaluate(() => ({ url: location.search, tit: document.querySelector('#resumo h2').textContent, n: [...document.querySelectorAll('#emTipos .sub')].map(x => +x.textContent.replace(/\D/g, '')), marcado: document.querySelector('#emTipos [aria-pressed="true"]').dataset.tipo, fotos: document.querySelectorAll('#resumo .rk img').length, ufs: document.querySelectorAll('#figMapa svg a').length, novos: document.querySelectorAll('#resumo .emt tbody tr').length }));
+        const r0 = await lerResumo();
+        await pg.click('#emTipos [data-tipo="s"]'); await pg.waitForFunction(t => document.querySelector('#resumo h2').textContent !== t, r0.tit, { timeout: 15000 });
+        const r1 = await lerResumo();
+        await pg.click('#resumo [data-ano="2024"]'); await pg.waitForFunction(t => document.querySelector('#resumo h2').textContent !== t, r1.tit, { timeout: 15000 });
+        const r2 = await lerResumo();
+        confere(r0.n[0] === r0.n.slice(1).reduce((a, b) => a + b, 0) && r0.fotos >= 16 && r0.ufs === 27 && r0.novos === 10 && r1.marcado === 's' && /casa=senado/.test(r1.url) && /ano=2024/.test(r2.url) && /casa=senado/.test(r2.url) && /em 2024/.test(r2.tit), `${L} o resumo das emendas troca de autor e de ano, e os tipos somam o total (${r0.n.join(', ')})`, { r0, r1, r2 });
+        await vai('/emendas?aba=autores'); await pg.waitForSelector('#t .pes, #t .lc');
+        const fechado = await pg.evaluate(() => ({ bt: document.querySelector('.filtros__bt').offsetHeight, campo: document.querySelector('#f [name="uf"]').offsetHeight, limpa: document.getElementById('limpa').offsetHeight }));
+        if (w === 390) await pg.click('.filtros__bt');
+        await pg.selectOption('#f [name="uf"]', 'PE'); await pg.waitForTimeout(300);
+        const aberto = await pg.evaluate(() => ({ url: location.search, bt: document.querySelector('.filtros__bt').textContent, campo: document.querySelector('#f [name="uf"]').offsetHeight, limpa: document.getElementById('limpa').offsetHeight, linhas: document.querySelectorAll('#t a[href^="/parlamentar"]').length }));
+        confere((w === 390 ? fechado.bt >= 44 && !fechado.campo : !fechado.bt && fechado.campo >= 44) && !fechado.limpa && aberto.limpa > 0 && aberto.campo >= 44 && /uf=PE/.test(aberto.url) && /1/.test(aberto.bt) && aberto.linhas > 5, `${L} os filtros ficam ${w === 390 ? 'atrás de um botão que diz quantos estão em uso' : 'à vista, em linha'}, e "Limpar" só aparece com filtro ligado`, { fechado, aberto });
         await vai('/parlamentar?id=senado-5008&aba=emendas'); await pg.waitForSelector('#tMun a', { timeout: 15000 });
         const pa = await pg.evaluate(() => ({ links: document.querySelectorAll('#tMun a[href^="/municipio?id="]').length, txt: document.getElementById('municipios').textContent }));
         confere(pa.links === 10 && /sem município identificado/.test(pa.txt) && /Uma coluna não explica a outra/.test(pa.txt), `${L} a ficha do parlamentar traz votos e emendas por município`, { links: pa.links });
