@@ -7,7 +7,7 @@
   const FONTES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional', tse: 'TSE', discursos: 'Discursos', emendas: 'Portal da Transparência',
     municipios: 'IBGE', empenhos: 'Portal da Transparência (empenhos de emendas)', transferencias: 'Portal da Transparência (repasses)', eleicoes: 'TSE (eleitos e votos por município)',
     bolsa_familia: 'Ministério do Desenvolvimento e Assistência Social', mcmv: 'Ministério das Cidades', mais_medicos: 'Ministério da Saúde', novo_pac: 'Transferegov.br (Novo PAC)',
-    prefeitos_tse: 'TSE (prefeitos e dirigentes de partido)', cadsuas: 'CadSUAS (MDS)', diarios_municipais: 'Diários oficiais dos municípios', noticias_prefeitos: 'Imprensa (Projeto GDELT)', sites_prefeituras: 'Sites das prefeituras' };
+    prefeitos_tse: 'TSE (prefeitos e dirigentes de partido)', cadsuas: 'CadSUAS (MDS)', digisus: 'DigiSUS (Ministério da Saúde)', diarios_municipais: 'Diários oficiais dos municípios', noticias_prefeitos: 'Imprensa (Projeto GDELT)', sites_prefeituras: 'Sites das prefeituras' };
   const UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
   const VOTOS = { S: 'Sim', N: 'Não', A: 'Abstenção', O: 'Obstrução', P: 'Presidente', X: 'Não votou', L: 'Liberado' };
   const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];

@@ -3,12 +3,14 @@
   'use strict';
   const { esc, json, num, reaisCsv, lPart, lMun, lEst, fonte, UFS } = P;
   const { R, val, qtd, cifra } = F;
-  const PADRAO = { uf: '', regiao: '', porte: '', partido: '', prefeito: '', ver: '', q: '', aba: '' };
+  const PADRAO = { uf: '', regiao: '', porte: '', partido: '', prefeito: '', prova: '', ver: '', q: '', aba: '' };
   const PORTES = [['1', 'Até 10 mil', 0, 1e4], ['2', '10 mil a 50 mil', 1e4, 5e4], ['3', '50 mil a 100 mil', 5e4, 1e5], ['4', '100 mil a 500 mil', 1e5, 5e5], ['5', 'Mais de 500 mil', 5e5, Infinity]];
   // situação de quem está no cargo (recortes/prefeitos.py); a lista usa a forma curta
   const SITUACAO = { eleito: '', suplementar: 'eleição suplementar', vice: 'vice que assumiu', vice_exercicio: 'vice em exercício', interino: 'interino', outro: 'assumiu depois', a_confirmar: 'a confirmar' };
   const NO_CARGO = [['eleito', 'Quem foi eleito em 2024', s => s === 'eleito'], ['mudou', 'Mudou desde a eleição de 2024', s => !!s && s !== 'eleito' && s !== 'a_confirmar'],
     ['temporario', 'Vice em exercício ou interino', s => s === 'vice_exercicio' || s === 'interino'], ['confirmar', 'A confirmar', s => s === 'a_confirmar']];
+  // grau de prova do nome (tratamento/prefeitos.py)
+  const PROVA = [['A', 'A: ato assinado ou matéria lida'], ['B', 'B: dois cadastros ou mais'], ['C', 'C: um cadastro só']];
   const REGIOES = ['Norte', 'Nordeste', 'Sudeste', 'Sul', 'Centro-Oeste'];
 
   async function iniciar() {
@@ -31,6 +33,7 @@
         <label class="campo"><span>População</span><select class="sel" name="porte"><option value="">Todas</option>${PORTES.map(([v, r]) => `<option value="${v}">${r}</option>`).join('')}</select></label>
         <label class="campo"><span>${tem ? 'Partido do prefeito' : 'Partido do eleito'}</span><select class="sel" name="partido"><option value="">Todos</option>${partidos.map(p => `<option>${esc(p)}</option>`).join('')}</select></label>
         <label class="campo"${tem ? '' : ' hidden'}><span>Prefeito hoje</span><select class="sel" name="prefeito"><option value="">Todos</option>${NO_CARGO.map(([v, r]) => `<option value="${v}">${r}</option>`).join('')}</select></label>
+        <label class="campo"${tem ? '' : ' hidden'}><span>Grau de prova</span><select class="sel" name="prova"><option value="">Todos</option>${PROVA.map(([v, r]) => `<option value="${v}">${r}</option>`).join('')}</select></label>
         <label class="campo"><span>Mostrar</span><select class="sel" name="ver"><option value="">Repasses e emendas</option><option value="programas">Programas federais</option></select></label>
         <label class="campo" style="flex:1 1 200px"><span>Município</span><input class="inp" name="q" type="search" placeholder="Nome do município"></label>
         <input type="hidden" name="aba"><button class="lnk" type="button" id="limpa">Limpar filtros</button>
@@ -47,12 +50,12 @@
 
     function municipios(f) {
       const q = P.semAcento(f.q), faixa = PORTES.find(p => p[0] === f.porte), sit = tem && NO_CARGO.find(x => x[0] === f.prefeito);
-      const ls = M.filter(m => (!f.uf || m.uf === f.uf) && (!f.regiao || regiaoDe[m.uf] === f.regiao) && (!faixa || (m.pop > faixa[2] && m.pop <= faixa[3])) && (!f.partido || (tem ? m.cargo_part : m.pref_part) === f.partido) && (!sit || sit[2](m.cargo_sit)) && (!q || m.k.includes(q)));
+      const ls = M.filter(m => (!f.uf || m.uf === f.uf) && (!f.regiao || regiaoDe[m.uf] === f.regiao) && (!faixa || (m.pop > faixa[2] && m.pop <= faixa[3])) && (!f.partido || (tem ? m.cargo_part : m.pref_part) === f.partido) && (!sit || sit[2](m.cargo_sit)) && (!tem || !f.prova || m.cargo_grau === f.prova) && (!q || m.k.includes(q)));
       const nova = 'm' + f.ver;
       if (forma !== nova) corpo.innerHTML = `<section class="bloco" style="padding-top:16px"><div class="cifras" id="cif"></div></section>
         <section class="bloco"><div class="bloco__top"><h2>Municípios</h2></div><div id="t"></div>
         <p class="nota">${f.ver === 'programas' ? '' : aviso}${f.ver === 'programas' ? `Bolsa Família: famílias em ${ref.bf ? F.mesAno(ref.bf.meses[ref.bf.meses.length - 1]) : '—'}. Moradias: as subsidiadas do Minha Casa, Minha Vida contratadas desde 2009. Mais Médicos: vagas ocupadas. ${ref.pac ? 'Novo PAC: propostas da prefeitura selecionadas.' : 'Novo PAC: lista em leitura, entra quando estiver completa.'}` : `Repasses: o que a União pagou à prefeitura e aos fundos municipais em ${cheio}, o último ano completo. Emendas: empenhos com aplicação no município em ${ref.ano}, até ${ref.em ? P.data(ref.em.ate) : '—'}. As emendas pagas já estão dentro dos repasses, então as duas colunas não se somam.`} ${tem ? `Prefeito hoje: ${num(D.prefeitos.confirmados)} de ${num(D.prefeitos.municipios)} municípios confirmados por fonte com data; os outros aparecem “a confirmar”. O partido é o atual em ${num(D.prefeitos.partido_atual)} deles; nos demais, o da eleição. <a href="/sobre#prefeitos">Como é feito</a>` : 'O nome é o de quem foi <b>eleito</b> em 2024 ou em eleição suplementar, não de quem está no cargo hoje. <a href="/sobre#municipios">Método</a>'}</p>
-        ${F.fontes(ref, (f.ver === 'programas' ? ['bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac'] : ['transferencias', 'empenhos']).concat(['municipios', 'eleicoes'], tem ? ['prefeitos_tse', 'cadsuas', 'diarios_municipais', 'sites_prefeituras', 'noticias_prefeitos'] : []))}</section>`;
+        ${F.fontes(ref, (f.ver === 'programas' ? ['bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac'] : ['transferencias', 'empenhos']).concat(['municipios', 'eleicoes'], tem ? ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'sites_prefeituras', 'noticias_prefeitos'] : []))}</section>`;
       document.getElementById('cif').innerHTML = cifra(num(ls.length), ls.length === 1 ? 'município' : 'municípios') + cifra(num(soma(ls, 'pop')), `habitantes em ${ref.ibge.pop}`)
         + (f.ver === 'programas' ? (ref.bf ? cifra(num(soma(ls, 'bf')), 'famílias no Bolsa Família') : '') + (ref.mm ? cifra(num(soma(ls, 'mm')), 'vagas ocupadas no Mais Médicos') : '')
           : (ref.rep ? cifra(R(soma(ls, 'rep')), `repassados em ${cheio}`) : '') + (ref.em ? cifra(R(soma(ls, 'emp_ano')), `empenhados em emendas em ${ref.ano}`) : ''));
@@ -61,9 +64,9 @@
         : [nome, qtd('População', 'pop'), val(`Repasses de ${cheio}`, 'rep'), val('Por habitante', 'hab'), val(`Emendas empenhadas em ${ref.ano}`, 'emp_ano'), val(`Emendas desde ${ref.em ? ref.em.anos[0] : 2023}`, 'emp'), quem];
       const csv = [{ id: 'id', rot: 'Código IBGE' }, { id: 'nome', rot: 'Município' }, { id: 'uf', rot: 'UF' }, { id: 'pop', rot: `População ${ref.ibge.pop}` }, { id: 'pib', rot: `PIB ${ref.ibge.pib} (R$)` },
         val(`Repasses ${cheio} (R$)`, 'rep'), val(`Repasses ${ref.ano} até agora (R$)`, 'rep_ano'), val(`Emendas empenhadas em ${ref.ano} (R$)`, 'emp_ano'), val(`Emendas empenhadas desde ${ref.em ? ref.em.anos[0] : 2023} (R$)`, 'emp'),
-        { id: 'bf', rot: 'Famílias no Bolsa Família' }, { id: 'mcmv', rot: 'Moradias subsidiadas' }, { id: 'mm', rot: 'Mais Médicos ocupadas' }].concat(ref.pac ? [{ id: 'pac', rot: 'Propostas no Novo PAC' }] : [], tem ? [{ id: 'cargo', rot: 'Prefeito hoje' }, { id: 'cargo_part', rot: 'Partido do prefeito' }, { id: 'cargo_part_atual', rot: 'Partido é o atual', v: x => !x.cargo_part ? '' : x.cargo_part_atual ? 'sim' : 'não: é o da eleição' },
+        { id: 'bf', rot: 'Famílias no Bolsa Família' }, { id: 'mcmv', rot: 'Moradias subsidiadas' }, { id: 'mm', rot: 'Mais Médicos ocupadas' }].concat(ref.pac ? [{ id: 'pac', rot: 'Propostas no Novo PAC' }] : [], tem ? [{ id: 'cargo', rot: 'Prefeito hoje' }, { id: 'cargo_part', rot: 'Partido do prefeito' }, { id: 'cargo_part_atual', rot: 'De onde vem o partido', v: x => !x.cargo_part ? '' : ['partido na eleição; pode ter mudado', 'notícia ou ato de filiação', 'registro do TSE'][x.cargo_part_atual] },
           { id: 'cargo_sit', rot: 'Situação', v: x => x.cargo_sit === 'eleito' ? 'eleito em 2024' : SITUACAO[x.cargo_sit] || '' }, { id: 'cargo_desde', rot: 'Desde', v: x => dia(x.cargo_desde) }, { id: 'cargo_em', rot: 'Conferido em', v: x => dia(x.cargo_em) },
-          { id: 'cargo_fontes', rot: 'Fontes' }, { id: 'cargo_motivo', rot: 'Por que está a confirmar' }] : [], [{ id: 'pref', rot: 'Eleito para a prefeitura' }, { id: 'pref_part', rot: 'Partido do eleito' }, { id: 'pref_supl', rot: 'Eleição suplementar', v: x => x.pref_supl ? 'sim' : 'não' }]);
+          { id: 'cargo_grau', rot: 'Grau de prova', v: x => x.cargo_grau || '' }, { id: 'cargo_fontes', rot: 'Fontes' }, { id: 'cargo_motivo', rot: 'Por que está a confirmar' }] : [], [{ id: 'pref', rot: 'Eleito para a prefeitura' }, { id: 'pref_part', rot: 'Partido do eleito' }, { id: 'pref_supl', rot: 'Eleição suplementar', v: x => x.pref_supl ? 'sim' : 'não' }]);
       if (tab && forma === nova) tab.redesenhar(ls);
       else tab = P.tabela('#t', { linhas: ls, colunas: cols, csvColunas: csv, nomeCsv: 'municipios', ordenar: 'pop', dir: 'desc', limite: 50, passo: 200, vazio: 'Nenhum município com estes filtros.', contagem: n => `${num(n)} ${n === 1 ? 'município' : 'municípios'}` });
       forma = nova;
@@ -96,7 +99,7 @@
       const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()])), aba = f.aba || 'municipios';
       document.querySelectorAll('[data-aba]').forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === aba));
       form.hidden = aba === 'pais';
-      ['porte', 'partido', 'ver', 'q'].concat(tem ? ['prefeito'] : []).forEach(k => { form.elements[k].closest('.campo').hidden = aba !== 'municipios'; });
+      ['porte', 'partido', 'ver', 'q'].concat(tem ? ['prefeito', 'prova'] : []).forEach(k => { form.elements[k].closest('.campo').hidden = aba !== 'municipios'; });
       if (aba === 'estados') estados(f); else if (aba === 'pais') pais(); else municipios(f);
     };
     form.oninput = form.onchange = () => { P.params(Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]))); desenha(); };

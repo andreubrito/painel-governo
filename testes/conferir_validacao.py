@@ -9,13 +9,14 @@ Casos tirados do que aconteceu em 18 e 19/12/2026:
   ou não pôde ser conferido, a coleta reprova e vale o dado anterior.
 - A Câmara registrou o PL 6463/2026 com a ementa em branco. Poucas proposições assim publicam com aviso; muitas
   (arquivo mal lido, coluna trocada) reprovam.
+- Em 22/12/2026, a segunda coleta do dia leu só oito arquivos de notícias e reprovou à toa: o mínimo era o de um dia inteiro.
 """
 import os
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
-from validacao.regras import SEM_EMENTA_MAXIMO, regra_queda_vetos, regra_sem_ementa  # noqa: E402
+from validacao.regras import SEM_EMENTA_MAXIMO, regra_materias, regra_queda_vetos, regra_sem_ementa  # noqa: E402
 
 
 def saidos(total, sem_tramitacao, ainda=(), sem_resposta=()):
@@ -49,6 +50,16 @@ EMENTA = [
 ]
 
 
+# (descrição, matérias em português, arquivos lidos, nível esperado). Os números são de coletas reais de 22/12/2026.
+MATERIAS = [
+    ("um dia e meio de lista", 19509, 374, "ok"),
+    ("segunda coleta do mesmo dia, com oito arquivos", 503, 8, "ok"),
+    ("coleta logo depois da outra, sem arquivo novo", 0, 0, "ok"),
+    ("arquivos lidos e nenhuma matéria em português: o formato mudou", 0, 8, "erro"),
+    ("um dia inteiro com poucas matérias", 600, 280, "erro"),
+]
+
+
 def main():
     falhas = 0
     for desc, novo, esperado in VETOS:
@@ -61,7 +72,12 @@ def main():
         certo = nivel == esperado
         falhas += not certo
         print(f"{'ok ' if certo else 'ERRO'} ementa · {desc}: {nivel} — {msg[:160]}")
-    total = len(VETOS) + len(EMENTA)
+    for desc, materias, arquivos, esperado in MATERIAS:
+        nivel, msg = regra_materias(materias, arquivos)
+        certo = nivel == esperado
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} notícias · {desc}: {nivel} — {msg}")
+    total = len(VETOS) + len(EMENTA) + len(MATERIAS)
     print(f"{total - falhas} de {total} casos conferidos")
     sys.exit(1 if falhas else 0)
 

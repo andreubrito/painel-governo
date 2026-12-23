@@ -2,7 +2,7 @@
 
 Uma vez por mês, uma tarefa agendada na assinatura do André lê o que as fontes automáticas não resolveram e confere uma
 amostra. Não usa API paga. Pedido do André em 22/12/2026: a maior taxa de coleta e de acerto possível, com o prefeito
-atual e o partido.
+atual e o partido. As regras que esta rodada segue estão em `docs/12_PROTOCOLO_PREFEITOS.md`: leia antes de começar.
 
 ## O que já vem pronto
 
@@ -11,7 +11,9 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
 - `fila`: municípios a ler, na ordem. `por` diz o motivo: `dúvida` (nome a confirmar), `temporário` (vice ou interino em exercício,
   que pode ter acabado), `substituição` (outra pessoa assina no diário há sete dias ou mais), `processo` (cassação ou
   eleição suplementar no noticiário) e `partido` (notícia de troca de partido). Traz o eleito, o vice e as manchetes.
-- `auditoria`: 40 municípios confirmados, sorteados no mês, sem o nome que o painel mostra.
+- `auditoria`: 40 municípios confirmados, sorteados no mês (8 do grau de prova A, 12 do B e 20 do C), sem o nome que o painel mostra.
+- `diferentes_do_diario`: cidades em que os cadastros trazem um nome e o diário oficial, outro. O painel já usa o do diário; serve
+  para achar a causa do erro.
 
 ## Passos
 
@@ -31,12 +33,18 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
    "deve se filiar" não contam. O registro de dirigentes do TSE atrasa e pode manter no comando quem já saiu.
 4. Faça a auditoria: ache o nome de cada município da amostra por uma fonte sua, com data dos últimos 60 dias.
    Só depois de anotar os 40, abra `https://painel-governo.vercel.app/recortes/municipios.json` e compare. Diferença de
-   grafia não é erro; pessoa diferente é. Erro achado vira também uma leitura.
+   grafia não é erro; pessoa diferente é. Erro achado vira também uma leitura, com `corrige: true`. Com dois erros ou mais, ache a
+   causa e corrija a regra ou a fonte antes da edição do mês.
 5. Grave `textos/prefeitos/DIA.json` com `lido_em`, `leituras`, `partidos` e `auditoria` (campos em `textos/prefeitos/LEIA-ME.md`).
 6. Rode `python3 testes/conferir_prefeitos.py` e corrija até passar.
 7. Publique: commit só de `textos/prefeitos/` (prefixo `data:`), pedido de revisão e, com os testes verdes, merge (squash). Confira
    que a rotina depois do merge terminou e que dois ou três casos lidos aparecem certos no site.
-8. Avise o André em poucas linhas: quantos confirmados, quantos a confirmar, o que mudou no mês e o resultado da auditoria.
+8. Gere a edição do mês, só depois de o site mostrar as leituras novas:
+   `python3 ferramentas/prefeitos/edicao.py --saida /mnt/project-files/prefeitos-atuais/edicoes --anterior /mnt/project-files/prefeitos-atuais/edicoes/<última edição>`.
+   Se uma conferência falhar, a edição não sai: diga qual e por quê. Edição entregue não se altera; correção sai com `--revisao 1`.
+   A base ainda não está aberta ao público: não publique a edição em lugar nenhum sem a palavra do André.
+9. Avise o André em poucas linhas: quantos confirmados, quantos a confirmar, o que mudou no mês, o resultado da auditoria por grau
+   e a planilha da edição.
 
 ## Regras de leitura
 

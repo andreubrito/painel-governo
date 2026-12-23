@@ -413,14 +413,14 @@ class _Gerador:
                 continue
             n["partido"] = partido(n["partido"]) if n["partido"] else None
             self.lin[i].update({
-                "cargo_sit": n["situacao"], "cargo": n["nome"], "cargo_part": n["partido"], "cargo_part_atual": 1 if n["partido_atual"] else 0,
-                "cargo_desde": n["desde"], "cargo_em": n["conferido_em"], "cargo_fontes": ", ".join(x["nome"] for x in n["fontes"]) or None, "cargo_motivo": n["motivo"]})
+                "cargo_sit": n["situacao"], "cargo": n["nome"], "cargo_part": n["partido"], "cargo_part_atual": 0 if not n["partido_atual"] else 1 if n["partido_url"] else 2,      # 1 = lido em notícia ou ato, 2 = registro do TSE
+                "cargo_desde": n["desde"], "cargo_em": n["conferido_em"], "cargo_fontes": ", ".join(x["nome"] for x in n["fontes"]) or None, "cargo_grau": n["grau"], "cargo_motivo": n["motivo"]})
 
     # ------------------------------------------------------------------ gravação
     def fechar(self):
         m = self.m
         ids = [k for k in ("municipios", "transferencias", "empenhos", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac") if k == "municipios" or self.tem[k]]
-        ids += [k for k in ("prefeitos_tse", "cadsuas", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras") if os.path.exists(os.path.join(m.base, k, "_coleta.json"))]
+        ids += [k for k in ("prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras") if os.path.exists(os.path.join(m.base, k, "_coleta.json"))]
         fontes = {k: self.fonte(k) for k in ids}
         ref = {
             "ibge": self.anos_ibge,
@@ -443,7 +443,7 @@ class _Gerador:
             e["bancada"] = sorted(bancada[uf], key=lambda x: (x[3], chave_busca(x[1])))
             self.gravar(self.saida, f"estado/{uf}.json", e)
         campos = ["id", "nome", "uf", "pop", "pib", "rep", "rep_ano", "emp_ano", "emp", "bf", "mcmv", "mm", "pac", "pref", "pref_part", "pref_supl"]
-        cargo = ["cargo_sit", "cargo", "cargo_part", "cargo_part_atual", "cargo_desde", "cargo_em", "cargo_fontes", "cargo_motivo"] if self.cobertura else []
+        cargo = ["cargo_sit", "cargo", "cargo_part", "cargo_part_atual", "cargo_desde", "cargo_em", "cargo_fontes", "cargo_grau", "cargo_motivo"] if self.cobertura else []
         linhas = []
         for i, x in self.T.lista.items():
             n = self.lin[i]

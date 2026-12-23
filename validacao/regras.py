@@ -30,6 +30,18 @@ def _encolheu(novo, anterior, chave):
     return None
 
 
+def regra_materias(materias, arquivos):
+    """Matérias em português que a lista do GDELT trouxe nesta coleta. Devolve (nivel, mensagem).
+
+    A coleta lê só o que saiu desde a anterior. Um dia inteiro passa de 250 arquivos e traz mais de 10 mil matérias; a segunda
+    coleta do mesmo dia lê poucos arquivos e traz poucas, sem que isso seja falha. Cobra-se, então, por arquivo, até o mínimo do dia.
+    """
+    if not arquivos:
+        return "ok", "nenhum arquivo novo na lista do GDELT desde a coleta anterior"
+    minimo = min(1000, 10 * arquivos)
+    return ("ok" if materias >= minimo else "erro"), f"{materias} matérias em português em {arquivos} arquivos do GDELT (mínimo: {minimo})"
+
+
 def _nome_prop(t, n, a):
     return f"{t} {n}/{a}"
 
@@ -262,6 +274,14 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if idade is not None and idade <= 15 else aviso)(f"consulta mais antiga: {idade} dias")
             m = _encolheu(resumo, resumo_anterior, "com_mandato")
             (erro if m else ok)(m or "mandatos vigentes: sem queda relevante")
+        elif fonte == "digisus":
+            r = resumo or {}
+            vistos = r.get("vistos") or 0
+            (ok if r.get("municipios", 0) >= 5500 else erro)(f"{r.get('municipios')} municípios na lista (esperado: 5.570)")
+            (ok if vistos >= 0.95 * (r.get("municipios") or 1) else aviso)(f"{vistos} municípios já consultados, um a um")
+            (ok if r.get("com_nome", 0) >= 0.6 * vistos and vistos else erro)(f"{r.get('com_nome')} com o nome do prefeito no relatório de gestão da saúde")
+            m = _encolheu(resumo, resumo_anterior, "com_nome")
+            (erro if m else ok)(m or "relatórios com o nome do prefeito: sem queda relevante")
         elif fonte == "diarios_municipais":
             r = resumo or {}
             (ok if r.get("associacoes", 0) >= 12 else aviso)(f"{r.get('associacoes')} associações de municípios com diário lido")
@@ -271,7 +291,7 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if not r.get("falhas") else aviso)(f"diários sem resposta: {len(r.get('falhas') or [])}" + (f" ({', '.join(r['falhas'])})" if r.get("falhas") else ""))
         elif fonte == "noticias_prefeitos":
             r = resumo or {}
-            (ok if r.get("materias_em_portugues", 0) >= 1000 else erro)(f"{r.get('materias_em_portugues')} matérias em português na lista do GDELT")
+            regras.append(regra_materias(r.get("materias_em_portugues") or 0, r.get("arquivos_lidos") or 0))
             (ok if r.get("manchetes", 0) else erro)(f"{r.get('manchetes')} manchetes com prefeito guardadas")
             lidos, sem = r.get("arquivos_lidos") or 0, r.get("sem_resposta") or 0
             (ok if sem <= 0.1 * (lidos + sem) else aviso)(f"arquivos do GDELT sem resposta: {sem} de {lidos + sem}")
@@ -397,4 +417,9 @@ def validar_municipios(saida, ok, erro, aviso):
         (ok if duvida == 0 else erro)(f'prefeitos "a confirmar" com nome ou sem motivo: {duvida}')
         parte = c["confirmados"] / (c["municipios"] or 1)
         (ok if parte >= 0.95 else aviso)(f"municípios com o prefeito no cargo confirmado: {c['confirmados']} de {c['municipios']} ({100 * parte:.1f}%)")
+        sem_grau = sum(1 for x in ls if (x[col["cargo_grau"]] in ("A", "B", "C")) != (x[col["cargo_sit"]] not in (None, "a_confirmar")))
+        (ok if sem_grau == 0 else erro)(f"prefeitos confirmados sem grau de prova, ou dúvida com grau: {sem_grau}")
+        comuns = [(certos, total) for certos, total in c["diarios_graus"].values() if total >= 50]
+        pior = min((certos / total for certos, total in comuns), default=1)      # abaixo de 98% a edição do mês não sai (ferramentas/prefeitos/edicao.py)
+        (ok if pior >= 0.98 else aviso if pior >= 0.95 else erro)("nome igual ao de quem assinou no diário oficial: " + (", ".join(f"{a} de {b}" for a, b in comuns) or "ainda sem atos bastantes"))
         (ok if c["fora_do_eleito"] <= 600 else erro)(f"municípios em que o prefeito no cargo não é o eleito: {c['fora_do_eleito']}")

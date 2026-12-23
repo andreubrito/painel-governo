@@ -58,6 +58,21 @@ def mesma_pessoa(a, b):
     return difflib.SequenceMatcher(None, "".join(pa), "".join(pb)).ratio() >= 0.88
 
 
+def consertar(nome, conhecidos):
+    """Há serviço público que perde as letras acentuadas ("JO¿O"). Cada palavra furada vira a palavra dos nomes conhecidos do
+    município que cabe nela; sem nenhuma, o furo some."""
+    if "¿" not in (nome or "") and "\ufffd" not in (nome or ""):
+        return nome
+    palavras = {t for c in conhecidos if c for t in simples(c).split()}
+    saida = []
+    for t in re.sub("\ufffd", "¿", nome).upper().split():
+        if "¿" in t:
+            molde = re.compile(".".join(re.escape(simples(x)) for x in t.split("¿")))
+            t = next((q for q in sorted(palavras) if molde.fullmatch(q)), t.replace("¿", ""))
+        saida.append(t)
+    return " ".join(saida)
+
+
 def citada(palavras, nome, urna, municipio=""):
     """True se um trecho curto (lista de palavras em ordem, sem acento) cita a pessoa pelo nome de urna inteiro ou pelo
     primeiro nome mais um sobrenome próprio. O nome do município não conta: "Santa Helena" não é a prefeita Helena."""
