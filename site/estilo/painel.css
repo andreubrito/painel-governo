@@ -24,7 +24,7 @@
   /* mapas: do menor para o maior valor (recortes/mapas.py lê estes cinco), sem dado, fundo da vizinhança e contorno */
   --mapa-1:#ECEFF1;--mapa-2:#D3E2E5;--mapa-3:#A3C6CD;--mapa-4:#5B9CAA;--mapa-5:#0A6B7E;--mapa-vazio:#FFFFFF;--mapa-agua:#EEF4F6;--mapa-fora:#F7F9FA;--mapa-fio:#C3CED3;
   /* sobre a imagem de satélite */
-  --sat-fundo:#17324A;--sat-fio:rgb(255 255 255/.34);--sat-sombra:rgb(0 0 0/.75);--sat-encarte:rgb(255 255 255/.94);
+  --sat-fundo:#182D4C;--sat-fio:rgb(255 255 255/.34);--sat-sombra:rgb(0 0 0/.75);--sat-encarte:rgb(255 255 255/.94);
   --sombra:rgb(23 25 28/.14);--fio-foto:rgb(0 0 0/.1);
   --m:clamp(20px,3.2vw,32px);--larg:1264px;
   --txt:'Geist',system-ui,Arial,sans-serif;--tit:'Geist',system-ui,Arial,sans-serif;
@@ -652,11 +652,11 @@ a.termo::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
 .fch :where(h1,h2,h3,p,ul,ol,figure,strong){margin:0}
 .fch :where(ul,ol){list-style:none;padding:0}
 .fch :where(img,svg){display:block;max-width:100%}
-.fch :where(button){background:none;border:0;padding:0;text-align:left}
+button:where(.fch *):where(:not(.bt,.dica)){background:none;border:0;padding:0;text-align:left}
 .fch :where(a){text-decoration:none}
 .fch :where(a):hover{color:var(--area)}
 .fch{font-size:16px;line-height:24px}
-.fch .fonte{line-height:19px;max-width:84ch}
+.fch .fonte{line-height:19px;max-width:84ch;margin-top:14px}
 .fch .fonte a,.fch .sub a.liga{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ponto)}
 .sub{color:var(--sec);font-size:14px;line-height:20px;display:block}
 .nada{color:var(--sec)}
@@ -749,7 +749,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 
 /* quadros: duas ou três colunas, separadas por linha */
 .fx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 64px;border-top:1px solid var(--line);padding:44px 0 48px}
-.aba-pg > .fx:first-child{border-top:0;padding-top:0}
+.aba-pg > .fx:first-child,.aba-pg > div:first-child > .fx:first-child{border-top:0;padding-top:0}
 .q{grid-column:span 6;min-width:0;position:relative}.q.i{grid-column:1/-1}.q.t{grid-column:span 4}.q.g{grid-column:span 7}.q.p{grid-column:span 5}
 .q + .q:not(.i)::before{content:"";position:absolute;left:-32px;top:0;bottom:0;width:1px;background:var(--line)}
 .q > h2{font-size:22px;line-height:29px}
@@ -814,6 +814,8 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .fil input{flex:1;min-width:0;border:0;background:none;outline:0;height:100%}
 .fil .lupa{width:16px;color:var(--sec)}
 .lim{color:var(--area)!important;text-decoration:underline!important;text-underline-offset:3px}
+/* a mesma informação em lugar diferente: na linha de baixo em tela estreita, na coluna própria em tela larga */
+.so-cel{display:none!important}
 /* tabelas pequenas, sem ordenação */
 .tq{border-collapse:collapse;width:100%;font-size:15px;line-height:21px}
 .tq th{text-align:left;font-weight:400;color:var(--sec);font-size:13px;line-height:18px;vertical-align:bottom}
@@ -825,6 +827,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .fch td .tr{height:5px;margin-top:5px;min-width:72px}
 .pes{display:flex;align-items:center;gap:12px;min-width:0}
 .pes .av{--s:32px}
+.emt td:first-child{width:38%}.emt td:nth-child(2){width:28%}
 .tq .grupo td{padding-top:26px;font-weight:500;border-bottom-color:var(--line-2)}
 .mini{display:inline-flex;align-items:flex-end;gap:3px;height:24px;vertical-align:middle}.mini i{width:9px;background:var(--area-3);border-radius:1.5px 1.5px 0 0;min-height:1px}.mini i.u{background:var(--area)}
 /* pontos, réguas, linhas e mapas */
@@ -957,13 +960,30 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
   .q + .q{margin-top:32px;border-top:1px solid var(--line);padding-top:30px}
   .q + .q::before{display:none!important}
   .q.t + .q.t{margin-top:32px}
+  .q > h2{font-size:21px;line-height:28px}
+  .num{font-size:38px;line-height:46px}
+  .fch .cols{gap:8px}.fch .cols.mm{gap:1px}
+  .bh li,.rk .c,.tq,.ord,.traj li,.traj h3,.elei h3,.abt h3{font-size:16px;line-height:22px}
+  .tq :is(th,td){padding-right:12px}.tq td:nth-child(n+2){white-space:normal}
+  .mud :is(th,td){padding-right:8px}.mud td{font-size:15px}
+  /* emendas uma a uma: a emenda e o que falta na primeira linha, o autor embaixo */
+  .so-cel{display:block!important}.so-desk{display:none!important}
+  .emt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .emt td{border:0!important;padding:0!important;width:auto!important}.emt thead{display:none}
+  .emt td:nth-child(2){grid-column:1/-1;order:3}
+  .emt .grupo{padding-top:22px}.emt .grupo td{grid-column:1/-1}
+  .rg text{font-size:22px}
+  .fil{max-width:none}.lim{min-height:44px}
+  .fch .pp{min-height:44px}
+  .fch .liga{display:inline;min-height:0}
+  .tipos button:first-child{grid-column:1/-1}
 }
 @media (max-width:600px){
   .barras li{grid-template-columns:minmax(84px,38%) minmax(0,1fr) auto;gap:10px}
   .regs{gap:22px 24px}
   .regs strong{font-size:24px;line-height:32px}
   .abt > div{grid-template-columns:minmax(0,1fr);gap:0}
-  .abt button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;width:100%;min-height:44px;border-bottom:1px solid var(--line)}
+  .fch .abt button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}
   .abt button strong{order:2;font-size:22px;line-height:40px}
   .tipos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nums{gap:8px 28px}

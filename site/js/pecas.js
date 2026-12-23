@@ -17,7 +17,7 @@ window.Q = (function () {
   const PART = { REPUBLICANOS: 'Republicanos', SOLIDARIEDADE: 'Solidariedade', PODE: 'Podemos', PODEMOS: 'Podemos', AVANTE: 'Avante', 'UNIÃO': 'União Brasil', CIDADANIA: 'Cidadania', SD: 'Solidariedade', PCDOB: 'PCdoB', REDE: 'Rede', NOVO: 'Novo', 'MISSÃO': 'Missão', PATRIOTA: 'Patriota', 'DEMOCRACIA CRISTÃ': 'Democracia Cristã', MOBILIZA: 'Mobiliza', AGIR: 'Agir' };
   const part = p => PART[p] || p || '';
   // "R$ 2,3 mi, 5% a mais que em 2024": variação em palavras
-  const variou = (a, b, ano) => { const d = b ? 100 * (a / b - 1) : null; return d == null || !isFinite(d) ? '' : Math.abs(d) < 0.05 ? `, o mesmo que em ${ano}` : `, ${pc(Math.abs(d))} a ${d > 0 ? 'mais' : 'menos'} que em ${ano}`; };
+  const variou = (a, b, ano) => { const d = b ? 100 * (a / b - 1) : null; return d == null || !isFinite(d) || Math.abs(d) > 200 ? '' : Math.abs(d) < 0.05 ? `, o mesmo que em ${ano}` : `, ${pc(Math.abs(d))} a ${d > 0 ? 'mais' : 'menos'} que em ${ano}`; };
 
   // ---------- ligações e fotos ----------
   const lk = (u, t, c) => `<a href="${u}"${c ? ` class="${c}"` : ''}>${t}</a>`;
@@ -97,7 +97,9 @@ window.Q = (function () {
   }
 
   // ---------- quadros ----------
-  const fx = (...q) => { const l = q.filter(Boolean); return l.length ? `<section class="fx">${l.join('')}</section>` : ''; };
+  // dois quadros de um terço viram duas metades, e um sozinho ocupa a linha
+  const TERCO = '<div class="q t"';
+  const fx = (...q) => { const l = q.filter(Boolean), so = l.length < 3 && l.every(x => x.startsWith(TERCO)); return l.length ? `<section class="fx">${(so ? l.map(x => x.replace(TERCO, l.length === 1 ? '<div class="q i"' : '<div class="q "')) : l).join('')}</section>` : ''; };
   const q = (c, t, sub, corpo) => `<div class="q ${c}"><h2>${t}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}${corpo}</div>`;
   const vai = (k, t, sec) => `<button type="button" class="ver" data-ir="${k}"${sec ? ` data-sec="${sec}"` : ''}>${t}</button>`;
   const regs = (l, nota) => l.length ? `<div class="regs">${l.map(x => `<div><span>${x[0]}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span></div>`).join('')}${nota ? `<p class="fonte">${nota}</p>` : ''}</div>` : '';
@@ -109,8 +111,8 @@ window.Q = (function () {
   // s = { v: [zoom, escala, x, y], d: contorno, viz: contornos vizinhos }, em meios pontos de uma janela de 392 × 240
   function satelite(s, nome, alt, encarte, credito) {
     if (!s || !s.v) return '';
-    const [z, k, x, y] = s.v, L = 512, W = 784, H = 480, im = [];
-    for (let c = Math.floor(x / L); (c * L - x) * k < W; c++) for (let l = Math.floor(y / L); (l * L - y) * k < H; l++) if (c >= 0 && l >= 0) im.push(`<image href="/recortes/sat/${z}/${c}-${l}.avif" x="${((c * L - x) * k).toFixed(1)}" y="${((l * L - y) * k).toFixed(1)}" width="${(L * k + .8).toFixed(1)}" height="${(L * k + .8).toFixed(1)}" preserveAspectRatio="none"/>`);
+    const [z, k, x, y] = s.v, L = 512, W = 784, H = 480, im = [], sem = new Set(s.sem);   // sem: quadros que a coleta ainda não trouxe
+    for (let c = Math.floor(x / L); (c * L - x) * k < W; c++) for (let l = Math.floor(y / L); (l * L - y) * k < H; l++) if (c >= 0 && l >= 0 && !sem.has(`${c}-${l}`)) im.push(`<image href="/recortes/sat/${z}/${c}-${l}.avif" x="${((c * L - x) * k).toFixed(1)}" y="${((l * L - y) * k).toFixed(1)}" width="${(L * k + .8).toFixed(1)}" height="${(L * k + .8).toFixed(1)}" preserveAspectRatio="none"/>`);
     const viz = (s.viz || []).map(v => Array.isArray(v) ? v[1] : v).join('');
     return `<figure class="sat"><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${im.join('')}<path d="${viz}"/><path class="eu" d="${s.d}"/></svg><span class="nm" style="left:16px;top:12px">${esc(nome)}</span>${encarte || ''}</div><figcaption class="sub">Satélite: ${esc(credito || 'Sentinel-2 cloudless, EOX, com dados Copernicus')}</figcaption></figure>`;
   }

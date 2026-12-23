@@ -30,7 +30,7 @@ window.T = (function () {
   const porAno = (l, anos) => anos.map(a => { const y = l.filter(x => x.ano === a), e = soma(y, 'emp'), p = soma(y, 'pago'); return ["'" + String(a).slice(2), e, p, `<b>${a}</b><br>${R(e)} empenhados<br>${R(p)} pagos`]; });
   const grupos = (l, k, f) => { const o = {}; l.forEach(x => { const c = k(x), a = o[c] || (o[c] = { n: c, emp: 0, pago: 0, x }); a.emp += x.emp; a.pago += x.pago; }); return Object.values(o).sort((a, b) => b.emp - a.emp).map(f); };
   const quem = x => `${Q.lPar(x.pid, x.autor)}`;
-  const pessoa = x => `<span class="pes">${x.pid ? Q.av(Q.fotoPar(x.pid), x.autor) : ''}<span>${quem(x)}`;
+  const pessoa = x => `<span class="pes">${'ds'.includes(x.tipo) ? Q.av(Q.fotoPar(x.pid), x.autor) : ''}<span>${quem(x)}`;
   const notaEm = ref => `Portal da Transparência (CGU), notas de empenho até ${data(ref.em.ate)}, emendas dos orçamentos de ${ref.em.anos[0]} a ${ref.em.anos[ref.em.anos.length - 1]}. O arquivo não desconta empenho anulado: antes de citar um valor em aberto, confirme no Transferegov.`;
   const barraPaga = x => `<span class="tr"><i class="e" style="width:100%"></i><i style="width:${x.emp > 0 ? (100 * Math.min(1, x.pago / x.emp)).toFixed(1) : 100}%"></i></span>`;
 
@@ -64,7 +64,7 @@ window.T = (function () {
       const corpo = k => { let ant = ''; return `<table class="tq emt"><thead><tr><th scope="col">Emenda</th><th scope="col">Autor</th><th scope="col" class="n so-desk">Empenhado</th><th scope="col" class="n">Falta pagar</th></tr></thead><tbody>${vis.slice(0, k).map(x => { let h = ''; if (ord === 't' && x.tipo !== ant) { ant = x.tipo; const z = l.filter(y => y.tipo === ant); h = `<tr class="grupo"><td colspan="2">${TIPO[ant][0]}, ${plural(z.length, 'emenda', 'emendas')}</td><td class="n so-desk">${R(soma(z, 'emp'), 1)}</td><td class="n so-desk">${R(falta(z), 1)}</td></tr>`; } return h + lin(x); }).join('')}</tbody></table>`; };
       const csv = Q.csv(`emendas_${o.csv}`, [['Código da emenda', x => x.cod], ['Ano', x => x.ano], ['Autor', x => x.autor], ['Tipo de autor', x => TIPO[x.tipo][1]], ['Partido atual', x => x.part || ''], ['Área', x => x.area], ['Ação do orçamento', x => x.oficial], ...(o.estado ? [['Cidades', x => x.cidades || ''], ['Município', x => x.ibge ? o.nomeDe[x.ibge] : '']] : [['Para a prefeitura', x => x.dest === 'm' ? 'sim' : 'não']]), ['Último empenho', x => x.dia ? data(x.dia) : ''], ['Empenhado', csvVal('emp')], ['Pago', csvVal('pago')], ['Falta pagar', csvVal('falta')]], todas);
       const mostra = ord === 't' ? vis.length : 12;
-      document.getElementById('emLista').innerHTML = alto + Q.fx(Q.q('i', `${t}, uma a uma`, `${plural(l.length, 'emenda', 'emendas')}, ${R(soma(l, 'emp'), 1)} empenhados e ${R(falta(l), 1)} por pagar.`, `<div class="ord" role="group" aria-label="Ordenar por"><span>Ordenar por</span>${Object.keys(ORD).filter(k => st.t === '*' || k !== 't').map(k => `<button type="button" data-ord="${k}" aria-pressed="${ord === k}">${ORD[k][0]}</button>`).join('')}</div>${Q.abre(vis.length, mostra, corpo, { passo: 50, rotulo: vis.length > 62 ? 'Mostrar mais 50' : `Mostrar as ${vis.length}`, pe: csv })}${o.estado && ord === 't' ? '<p class="fonte">As dez maiores de cada tipo. Para ver todas, escolha um tipo no alto da página.</p>' : ''}<p class="fonte">${notaEm(o.ref)}</p>`));
+      document.getElementById('emLista').innerHTML = alto + Q.fx(Q.q('i', `${t}, uma a uma`, `${plural(l.length, 'emenda', 'emendas')}, ${R(soma(l, 'emp'), 1)} empenhados e ${R(falta(l), 1)} por pagar.`, `<div class="ord" role="group" aria-label="Ordenar por"><span>Ordenar por</span>${Object.keys(ORD).filter(k => st.t === '*' || k !== 't').map(k => `<button type="button" data-ord="${k}" aria-pressed="${ord === k}">${ORD[k][0]}</button>`).join('')}</div>${Q.abre(vis.length, mostra, corpo, { passo: vis.length > 150 ? 50 : 0, rotulo: vis.length > 150 ? 'Mostrar mais 50' : `Mostrar as ${vis.length}`, pe: csv })}${o.estado && ord === 't' ? '<p class="fonte">As dez maiores de cada tipo. Para ver todas, escolha um tipo no alto da página.</p>' : ''}<p class="fonte">${notaEm(o.ref)}</p>`));
     }
     const url = () => P.params({ tipo: st.t === '*' ? '' : st.t, ordem: st.o === 'v' ? '' : st.o });
     cx.addEventListener('click', ev => { const b = ev.target.closest('[data-tipo]'); if (!b) return; st.t = b.dataset.tipo; if (st.t !== '*' && st.o === 't') st.o = 'v'; url(); pintaTipos(); cx.querySelector(`[data-tipo="${st.t}"]`).focus({ preventScroll: true }); lista(); });
@@ -83,7 +83,7 @@ window.T = (function () {
   // os maiores grupos do ano cheio e o resto somado
   function deOnde(r, ref, j, k = 4) {
     const l = r.blocos.map(b => [curto(nomeBloco(ref, b[0])), b[1][j]]).filter(b => b[1] > 0).sort((a, b) => b[1] - a[1]), t = r.total[j], g = l.length > k + 1 ? l.slice(0, k) : l, o = t - soma(g, 1);
-    return Q.bh([...g, ...(l.length > g.length ? [['Outros', o]] : [])].map(b => [esc(b[0]), `${R(b[1])}<span class="nada">, ${pc(100 * b[1] / t, 0)}</span>`, b[1], null]));
+    return Q.bh([...g, ...(l.length > g.length ? [['Outros', o]] : [])].map(b => [esc(b[0]), `${R(b[1])}${b[1] > 0 ? `<span class="nada">, ${pc(100 * b[1] / t, 0)}</span>` : ''}`, b[1], null]));
   }
   function porTipo(r, ref, j, nomeCsv) {
     const l = r.blocos.slice().sort((a, b) => b[1][j] - a[1][j]), anos = ref.rep.anos;
