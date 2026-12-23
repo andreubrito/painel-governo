@@ -25,8 +25,12 @@ class Manipulador(http.server.SimpleHTTPRequestHandler):
         elif caminho != "/" and not caminho.endswith("/") and os.path.isfile(os.path.join(local, "index.html")):
             self.path = caminho + "/index.html" + (self.path[len(caminho):])   # /congresso abre congresso/index.html, sem desvio
         elif caminho != "/" and not os.path.exists(local):
-            self.path = "/404.html"
+            self.path, self.falta = "/404.html", True   # a página de aviso vai com o código 404, como na Vercel
         return super().send_head()
+
+    def send_response(self, code, message=None):
+        super().send_response(404 if getattr(self, "falta", False) and code == 200 else code, message)
+        self.falta = False
 
     def log_message(self, *a):
         pass

@@ -125,16 +125,17 @@ window.Q = (function () {
   const preside = (foto, nome, p, txt) => `<div class="pcam">${foto}<div><b>${nome}</b>${p ? ` <span class="nada">${esc(part(p))}</span>` : ''}<span class="sub">${txt}</span></div></div>`;
 
   // ---------- satélite: a imagem mostra a região, o encarte mostra o lugar no estado ou no país ----------
-  // s = { v: [zoom, escala, x, y], d: contorno, viz: contornos vizinhos }, em meios pontos de uma janela de 392 × 240
+  // s = { v: [zoom, escala, x, y], d: contorno, viz: contornos vizinhos }. A janela tem 392 × 240 pontos e o desenho vai em meios pontos:
+  // a escala vem em pontos por pixel do mosaico, por isso entra em dobro
   function satelite(s, nome, alt, encarte, credito) {
     if (!s || !s.v) return '';
-    const [z, k, x, y] = s.v, L = 512, W = 784, H = 480, im = [], sem = new Set(s.sem);   // sem: quadros que a coleta ainda não trouxe
+    const [z, escala, x, y] = s.v, k = 2 * escala, L = 512, W = 784, H = 480, im = [], sem = new Set(s.sem);   // sem: quadros que a coleta ainda não trouxe
     for (let c = Math.floor(x / L); (c * L - x) * k < W; c++) for (let l = Math.floor(y / L); (l * L - y) * k < H; l++) if (c >= 0 && l >= 0 && !sem.has(`${c}-${l}`)) im.push(`<image href="/recortes/sat/${z}/${c}-${l}.avif" x="${((c * L - x) * k).toFixed(1)}" y="${((l * L - y) * k).toFixed(1)}" width="${(L * k + .8).toFixed(1)}" height="${(L * k + .8).toFixed(1)}" preserveAspectRatio="none"/>`);
     const viz = (s.viz || []).map(v => Array.isArray(v) ? v[1] : v).join('');
     return `<figure class="sat"><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${im.join('')}<path d="${viz}"/><path class="eu" d="${s.d}"/></svg><span class="nm" style="left:16px;top:12px">${esc(nome)}</span>${encarte || ''}</div><figcaption class="sub">Satélite: ${esc(credito || 'Sentinel-2 cloudless, EOX, com dados Copernicus')}</figcaption></figure>`;
   }
-  // encarte: c = {w, h, d}; marca = contorno do estado (texto) ou [x, y] da cidade; larg em pixels
-  const encarte = (c, marca, rot, larg) => !c ? '' : `<div class="enc"><svg viewBox="0 0 ${c.w} ${c.h}" style="width:${larg}px" aria-hidden="true"><path d="${c.d}"/>${Array.isArray(marca) ? `<circle cx="${marca[0]}" cy="${marca[1]}" r="${(5 * c.w / larg).toFixed(1)}" style="stroke-width:${(1.6 * c.w / larg).toFixed(1)}"/>` : marca ? `<path class="eu" d="${marca}"/>` : ''}</svg><span>${rot}</span></div>`;
+  // encarte: c = {w, h, d}; marca = contorno do estado (texto) ou [x, y] da cidade; largura em pixels, com até 76 de altura
+  const encarte = (c, marca, rot, largura, larg = c && Math.round(Math.min(largura, 76 * c.w / c.h))) => !c ? '' : `<div class="enc"><svg viewBox="0 0 ${c.w} ${c.h}" style="width:${larg}px" aria-hidden="true"><path d="${c.d}"/>${Array.isArray(marca) ? `<circle cx="${marca[0]}" cy="${marca[1]}" r="${(5 * c.w / larg).toFixed(1)}" style="stroke-width:${(1.6 * c.w / larg).toFixed(1)}"/>` : marca ? `<path class="eu" d="${marca}"/>` : ''}</svg><span>${rot}</span></div>`;
 
   // ---------- "Baixar CSV" fora das tabelas ordenáveis: cols = [[rótulo, linha => valor]] ----------
   const CSV = {};
