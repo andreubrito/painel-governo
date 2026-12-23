@@ -7,6 +7,7 @@ Grava em recortes/:
   emendas/mun-<ano>.json     emendas do ano por município de aplicação, autor, tipo e área
   parlamentar_mun/<pid>.json os municípios de cada parlamentar: votos de 2026 e emendas
   busca_municipios.json      municípios e estados do índice de busca
+  mapa/                      o desenho de cada estado e do país (recortes/mapas.py)
 
 Devolve o que entra na ficha do parlamentar, na do partido e na Hoje.
 
@@ -24,7 +25,7 @@ import os
 import unicodedata
 from collections import Counter, defaultdict
 
-from recortes import prefeitos
+from recortes import fotos_prefeitos, mapas, prefeitos
 from recortes.emendas import nome_proprio
 from tratamento.acentos import Acentos, siglas
 from tratamento.modelo import chave_busca
@@ -67,6 +68,7 @@ class _Gerador:
         self.tem = {k: self.T.tem(k) for k in ("transferencias", "empenhos", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac")}
         self.resumo = {k: (metas.get(k) or {}).get("resumo") or {} for k in self.tem}
         self.ano = m.hoje.year
+        self.tem_mapa = False
 
     # ------------------------------------------------------------------ dados gerais
     def gerais(self):
@@ -335,8 +337,17 @@ class _Gerador:
                 self.lin[i]["pref"], self.lin[i]["pref_part"], self.lin[i]["pref_supl"] = nome_urna(urna), partido(part), supl
             else:
                 p.update({"vice": nome_proprio(nome), "vice_partido": partido(part)})
-        for i, urna, part in q(f"select m.ibge, urna, partido from {el} e join mun m using (tse) where cargo = 13 order by 1, partido, urna"):
-            self.f[i].setdefault("vereadores", []).append([nome_urna(urna), partido(part)])
+        # vereadores do mais votado ao menos votado; sem o arquivo dos votos (dado anterior), em ordem alfabética
+        ver = os.path.join(self.base, "eleicoes", "vereadores_2024.parquet")
+        if os.path.exists(ver):
+            for i, total in q(f"select m.ibge, sum(votos)::bigint from read_parquet('{ver}') v join mun m using (tse) group by 1"):
+                self.f[i]["vereadores_total"] = total
+            linhas = q(f"""select m.ibge, urna, partido, v.votos from {el} e join mun m using (tse) left join read_parquet('{ver}') v using (tse, sq)
+                           where cargo = 13 order by 1, v.votos desc nulls last, urna""")
+        else:
+            linhas = q(f"select m.ibge, urna, partido, null from {el} e join mun m using (tse) where cargo = 13 order by 1, urna")
+        for i, urna, part, votos in linhas:
+            self.f[i].setdefault("vereadores", []).append([nome_urna(urna), partido(part), votos])
         ca, vo = (f"read_parquet('{self.base}/eleicoes/{x}_2026.parquet')" for x in ("candidatos", "votos"))
         cand = {}
         for sq, cargo, turno, uf, nome, urna, part, sit, votos in q(f"select sq, cargo, turno, uf, nome, urna, partido, situacao, votos::bigint from {ca} order by turno"):
@@ -416,10 +427,44 @@ class _Gerador:
                 "cargo_sit": n["situacao"], "cargo": n["nome"], "cargo_part": n["partido"], "cargo_part_atual": 0 if not n["partido_atual"] else 1 if n["partido_url"] else 2,      # 1 = lido em notícia ou ato, 2 = registro do TSE
                 "cargo_desde": n["desde"], "cargo_em": n["conferido_em"], "cargo_fontes": ", ".join(x["nome"] for x in n["fontes"]) or None, "cargo_grau": n["grau"], "cargo_motivo": n["motivo"]})
 
+    # ------------------------------------------------------------------ mapas e fotos
+    def desenhos(self):
+        """Contorno de cada município, mapa de cada estado e a foto do prefeito. Uma falha aqui não tira a ficha do ar."""
+        try:
+            self._mapas()
+        except Exception as e:                                    # sem mapa a página abre com o resto
+            print(f"  aviso: mapas não desenhados: {type(e).__name__}: {e}")
+        try:
+            self._fotos()
+        except Exception as e:
+            print(f"  aviso: fotos dos prefeitos fora desta rodada: {type(e).__name__}: {e}")
+
+    def _mapas(self):
+        malha = mapas.ler(self.base)
+        if not malha:
+            return
+        for i in self.f:
+            self.f[i]["contorno"] = mapas.contorno(malha, i)
+        hab = {i: (self.lin[i]["rep"] / x["pop"] if self.lin[i].get("rep") and x["pop"] else None) for i, x in self.T.lista.items()}
+        numeros = {i: [x["pop"], self.lin[i].get("rep"), self.lin[i].get("emp_ano"), self.lin[i].get("bf"), self.lin[i].get("cargo_part")] for i, x in self.T.lista.items()}
+        com_contorno = {i: x for i, x in self.T.lista.items() if i in malha["min"]}
+        mapas.gerar(malha, self.saida, self.gravar, com_contorno, numeros, hab)
+        self.tem_mapa = True
+
+    def _fotos(self):
+        tse = dict(self.q("select ibge, tse from mun"))
+        fotos = fotos_prefeitos.atualizar(self.base, {i: f.get("no_cargo") for i, f in self.f.items()},
+                                          {i: {"uf": x["uf"], "pop": x["pop"], "tse": tse.get(i)} for i, x in self.T.lista.items()}, self.m.hoje)
+        for i, foto in fotos.items():
+            self.f[i]["no_cargo"]["foto"] = foto
+
     # ------------------------------------------------------------------ gravação
     def fechar(self):
         m = self.m
+        self.no_cargo()
+        self.desenhos()
         ids = [k for k in ("municipios", "transferencias", "empenhos", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac") if k == "municipios" or self.tem[k]]
+        ids += ["mapas"] if self.tem_mapa else []
         ids += [k for k in ("prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras") if os.path.exists(os.path.join(m.base, k, "_coleta.json"))]
         fontes = {k: self.fonte(k) for k in ids}
         ref = {
@@ -436,7 +481,6 @@ class _Gerador:
         for pid, p in m.parl.items():
             if p.get("em_exercicio") and p.get("uf"):
                 bancada[p["uf"]].append([pid, p["nome"], p.get("partido"), p["casa"]])
-        self.no_cargo()
         for i, f in self.f.items():
             self.gravar(self.saida, f"municipio/{i}.json", f)
         for uf, e in self.e.items():

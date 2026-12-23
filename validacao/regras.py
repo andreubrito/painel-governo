@@ -194,6 +194,11 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if len(ufs) == 27 else erro)(f"{len(ufs)} estados")
             dif = abs(sum(u["pop"] or 0 for u in ufs.values()) - (pop or 0))
             (ok if dif <= 100 else aviso)(f"diferença entre a soma dos municípios e a dos estados: {dif} habitantes")
+        elif fonte == "mapas":
+            r = resumo or {}
+            (ok if 5565 <= r.get("municipios", 0) <= 5600 and r.get("municipios_min") == r.get("municipios") else erro)(f"contorno de {r.get('municipios')} municípios (esperado: 5.570, a malha de 2022)")
+            (ok if r.get("ufs") == 27 else erro)(f"contorno de {r.get('ufs')} estados")
+            (ok if r.get("pontos", 0) > 300000 else erro)(f"{r.get('pontos')} pontos no contorno")
         elif fonte == "transferencias":
             meses = sorted((resumo or {}).get("arquivos") or {})
             esperado = (hoje.year - int(meses[0][:4])) * 12 + hoje.month - int(meses[0][4:]) if meses else 0
@@ -222,6 +227,8 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
         elif fonte == "eleicoes":
             r = resumo or {}
             (ok if 5500 <= r.get("municipios_com_prefeito_eleito", 0) <= 5570 else erro)(f"prefeito eleito em {r.get('municipios_com_prefeito_eleito')} municípios")
+            nv, cv = r.get("vereadores_2024", 0), r.get("vereadores_com_votos", 0)
+            (ok if nv >= 57000 and cv >= 0.995 * nv else erro)(f"{nv} vereadores eleitos em 2024, {cv} com a votação encontrada")
             (ok if r.get("municipios_2026", 0) >= 5565 else erro)(f"votos de 2026 em {r.get('municipios_2026')} municípios")
             el = r.get("eleitos_2026") or {}
             certo = el == {"1": 1, "3": 27, "5": 54, "6": 513}
