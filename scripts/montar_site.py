@@ -41,13 +41,13 @@ def cabecalho(topo, busca=True, menu=True):
     return re.sub(r"<!--/?(?:busca|menu)-->", "", topo)
 
 
-# área da página: a cor do campo do alto e o item marcado no menu (tokens em site/estilo/painel.css)
+# área da página: o item marcado no menu e as abas do alto
 AREAS = {"congresso", "emendas", "cidades", "simuladores", "geral"}
 ABAS_GERAL = '<li><a href="/sobre">Fontes e método</a></li><li><a href="/dados">Saúde dos dados</a></li>'
 
 
 def abas(topo, area):
-    """As páginas da área, para a base do campo de cor: a mesma lista do menu de site/parciais/topo.html."""
+    """As páginas da área, em abas logo abaixo do título: a mesma lista do menu de site/parciais/topo.html."""
     if area == "geral":
         nome, itens = "Sobre o painel", ABAS_GERAL
     else:
@@ -185,8 +185,6 @@ def montar(dados, saida, demo):
             for js in meta.get("js", []):
                 scripts.append(f'<script src="/js/{js}?v={hash_de(os.path.join(SITE, "js", js))}" defer></script>')
             cab = cabecalho(topo, busca=not (meta.get("simples") or meta.get("sem_busca")), menu=not meta.get("simples"))
-            if meta.get("capa"):
-                cab = cab.replace('<header class="cs"', '<header class="cs cs--capa"')
             titulo = f"{meta['titulo']} · {cfg['nome']}" if meta.get("titulo") else cfg["nome"]
             html = f"""<!DOCTYPE html>
 <html lang="pt-BR" data-area="{area}">
@@ -196,8 +194,7 @@ def montar(dados, saida, demo):
 <meta name="robots" content="noindex, nofollow">
 <title>{titulo}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/vendor/gabarito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/vendor/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo/painel.css?v={versoes['estilo/painel.css']}">
 <script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};</script>
 {chr(10).join(scripts)}

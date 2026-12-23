@@ -413,7 +413,7 @@
   }
   function desenhar(g, opcao) {
     g.topo = opcao.legend && opcao.grid && !Array.isArray(opcao.grid) ? opcao.grid.top : null;
-    g.setOption(letraDoGrafico(Object.assign({ textStyle: { fontFamily: 'Figtree, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao)), true);
+    g.setOption(letraDoGrafico(Object.assign({ textStyle: { fontFamily: 'Geist, system-ui, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao)), true);
     folgaDaLegenda(g);
   }
   function grafico(el, opcao) {
@@ -430,22 +430,14 @@
 
   // ---------- peças da identidade: bandeira, nome grande, azulejos, barras e mapas ----------
   const bandeira = (uf, cls) => UFS[uf] ? `<img class="band${cls ? ' ' + cls : ''}" src="/bandeiras/${uf}.webp" alt="" width="42" height="28" loading="lazy">` : '';
-  // corpo do nome no alto da ficha: o maior que cabe em uma linha (nome curto) ou em duas. Vai para --h e --hm (.praca h1)
-  function corpo(nome, larga) {
-    const t = String(nome).length, maior = Math.max(...String(nome).split(/[\s-]+/).map(x => x.length)), uma = t <= 12;
-    const n = uma ? t : Math.max(maior, Math.ceil(t / 2) + 1), vw = (espaco, teto) => Math.min(teto, espaco / (n * 0.55)).toFixed(2);
-    return `--h:${vw(larga ? 88 : 60, uma ? 13.5 : 8.4)};--hm:${vw(88, uma ? 27 : 15.5)}`;
-  }
-  // Azulejos: um quarto de círculo para cada cadeira, em colunas, na ordem dada. grupos = [[quantos, classe, nome], ...]
+  // as cadeiras de uma Casa: um ponto para cada uma, em colunas, na ordem dada. grupos = [[quantos, classe, nome], ...]
   function lajes(grupos, o) {
-    o = Object.assign({ linhas: 19, y: 0 }, o);
-    const L = 10, y0 = o.y;
-    // quatro giros do mesmo azulejo; a posição decide qual, sem sorteio, e os vizinhos formam pétalas e estrelas
-    const giro = ['h10a10 10 0 0 1-10 10z', 'm10 0v10a10 10 0 0 1-10-10z', 'm10 10h-10a10 10 0 0 1 10-10z', 'm0 10v-10a10 10 0 0 1 10 10z'];
+    o = Object.assign({ linhas: 19 }, o);
+    const L = 10;
     let i = 0;
     const svg = grupos.map(([n, cls, nome]) => {
       let d = '';
-      for (let k = 0; k < n; k++, i++) { const c = Math.floor(i / o.linhas), l = i % o.linhas; d += `M${c * L} ${y0 + l * L}${giro[(c + l * (l % 3 + 1)) % 4]}`; }
+      for (let k = 0; k < n; k++, i++) d += `M${Math.floor(i / o.linhas) * L + 1} ${(i % o.linhas) * L + 5}a3.9 3.9 0 1 0 7.8 0a3.9 3.9 0 1 0-7.8 0`;
       return `<path class="${cls}" d="${d}">${nome ? `<title>${esc(nome)}</title>` : ''}</path>`;
     }).join('');
     return { w: Math.ceil(i / o.linhas) * L, h: o.linhas * L, svg };
@@ -1090,6 +1082,6 @@
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, desenhar, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, aoTrocarAba, abasDaFicha, numeros, conversa, deUf, maiuscula, nomeProprio, bandeira, corpo, lajes, barras, colunasAno, quintos, mapa,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, aoTrocarAba, abasDaFicha, numeros, conversa, deUf, maiuscula, nomeProprio, bandeira, lajes, barras, colunasAno, quintos, mapa,
   };
 })();

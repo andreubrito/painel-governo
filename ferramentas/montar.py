@@ -5,7 +5,7 @@ hospedeiro (cabeçalho, login, folha de estilo base, ECharts e o nome do site no
 
 - cabeçalho: o mesmo do painel (site/parciais/topo.html), com o estilo dele (trecho marcado em site/estilo/painel.css)
   e o script comum (/js/painel.js), que cuida do menu, da busca e do que fica fixo ao rolar;
-- identidade Brasília: os tokens e as letras do painel mais ferramentas/paleta.css, e as cores dos gráficos trocadas
+- identidade Ficha: os tokens e a letra do painel mais ferramentas/paleta.css, e as cores dos gráficos trocadas
   pelos tokens.
 
 Também gera os dois arquivos únicos, com a mesma identidade, para baixar e compartilhar. Eles não levam
@@ -44,9 +44,6 @@ CORES_JS = [
 
 # a letra escrita nos scripts do pacote (gráficos)
 LETRA_JS = [('fontFamily: "Archivo, Arial, sans-serif"', 2), ('px Archivo, Arial', 1)]
-# a marca do painel no alto do arquivo único, no lugar das duas cúpulas do pacote
-SINAL = ('<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path style="fill:var(--azul)" d="M0 0h18v18H0z"/>'
-         '<path style="fill:var(--tijolo)" d="M18 0a18 18 0 0 1 18 18H18z"/><path style="fill:var(--verde)" d="M18 18h18v18H18z"/></svg>')
 
 
 def le(*p):
@@ -87,13 +84,22 @@ def do_painel():
     return letras, raiz, tokens, estilo, topo
 
 
+def suaviza(css):
+    """A folha do pacote na identidade do painel: letra de no máximo peso médio e sem esticar, fio fino e cinza no lugar
+    do traço preto. Cor, canto e medida própria ficam em ferramentas/paleta.css."""
+    css = re.sub(r"font-stretch:[0-9.]+%;?", "", css)
+    css = re.sub(r"font-weight:(\d{3})", lambda m: "font-weight:" + ("500" if int(m.group(1)) >= 600 else "400"), css)
+    css = re.sub(r"(border(?:-(?:top|bottom|left|right))?:)[0-9.]+px solid var\(--ink\)", r"\1 1px solid var(--line-2)", css)
+    return css.replace(": 1px", ":1px").replace("#fff", "var(--branco)").replace("#2A322E", "var(--sec)").replace("#8A938D", "var(--ter)").replace("#aab2ad", "var(--ponto)")
+
+
 def cores_js(js, tokens):
     for velho, novo, n in CORES_JS:
         assert js.count(velho) == n, f"cor {velho!r}: esperava {n} no script do pacote, achei {js.count(velho)}"
         js = js.replace(velho, novo.format(**tokens))
     for velho, n in LETRA_JS:
         assert js.count(velho) == n, f"letra {velho!r}: esperava {n} no script do pacote, achei {js.count(velho)}"
-        js = js.replace(velho, velho.replace("Archivo", "Figtree"))
+        js = js.replace(velho, velho.replace("Archivo", "Geist"))
     assert "#101513" not in js and "#55605A" not in js, "sobrou cor do modelo antigo no script do simulador"
     return js
 
@@ -104,7 +110,7 @@ def adapta(tpl, cfg):
     assert "Panorama Eleitoral" not in tpl, "o modelo ainda cita o Panorama Eleitoral"
     tpl = tpl.replace('<span class="selo" title="Ferramenta em validação: números, textos e layout podem mudar">Versão de teste</span>',
                       f'<span class="selo" title="Ferramenta em validação: números, textos e layout podem mudar">{esc(cfg["selo"])}</span>')
-    tpl, n = re.subn(r'(<div class="marca">)<svg .*?</svg>', lambda m: m.group(1) + SINAL, tpl, count=1, flags=re.S)
+    tpl, n = re.subn(r'(<div class="marca">)<svg .*?</svg>', lambda m: f'{m.group(1)}<b class="marca__nome">{esc(cfg["nome"])}</b>', tpl, count=1, flags=re.S)
     assert n == 1, "não achei a marca do modelo"
     assert tpl.count('<html lang="pt-BR" data-theme="light">') == 1
     tpl = tpl.replace('<html lang="pt-BR" data-theme="light">', '<html lang="pt-BR" data-area="simuladores">')
@@ -147,8 +153,8 @@ def montar(saida, demo):
     letras_unico = re.sub(r"url\('/vendor/([a-z-]+\.woff2)'\)", embute, letras)
     assert "/vendor/" not in letras_unico
     paleta = "\n/* tokens do painel */\n" + raiz + "\n" + le(RAIZ, "ferramentas", "paleta.css")
-    css_base = le(SITE, "coalizoes.css") + paleta          # vale para a página do site e para o arquivo único
-    css_cm = le(SITE, "comissoes.css")
+    css_base = suaviza(le(SITE, "coalizoes.css")) + paleta          # vale para a página do site e para o arquivo único
+    css_cm = suaviza(le(SITE, "comissoes.css"))
     ech = le(SITE, "vendor", "echarts.min.js")
     arquivos = {
         "coalizoes.css": letras + css_base + "\n" + css_cab + "\n" + le(RAIZ, "ferramentas", "no_site.css"),
@@ -165,8 +171,7 @@ def montar(saida, demo):
     comum = os.path.join(saida, "js", "painel.js")
     assert os.path.exists(comum), "falta js/painel.js na saída: rode scripts/montar_site.py, que copia o site antes de chamar este script"
     cabeca = ('  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
-              '  <link rel="preload" href="/vendor/figtree.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '  <link rel="preload" href="/vendor/gabarito.woff2" as="font" type="font/woff2" crossorigin>\n')
+              '  <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>\n')
     painel = (f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo), ensure_ascii=False)};</script>\n'
               f'<script src="/js/painel.js?v={h(le(comum))}" defer></script>\n')
     cab = topo.replace("{{NOME}}", esc(cfg["nome"])).replace("{{SELO}}", esc(cfg["selo"]))

@@ -2,15 +2,15 @@
 <div class="aviso-demo" id="faixaDemo" hidden><b>Modo de demonstração.</b> <span class="aviso-demo__mais">O login por e-mail ainda não está ligado: até lá, o endereço principal fica aberto, só com dado público e fora dos buscadores.</span> <a href="/sobre#acesso">Saiba mais</a></div>
 <header class="cs" id="cs">
   <div class="cs__linha">
-    <a class="cs__marca" href="/" aria-label="{{NOME}}: página inicial"><span class="cs__sinal" aria-hidden="true"></span><span class="cs__id"><span class="cs__nome">{{NOME}}</span><span class="cs__selo" title="Ferramenta em validação: números, textos e layout podem mudar">{{SELO}}</span></span></a>
+    <a class="cs__marca" href="/" aria-label="{{NOME}}: página inicial"><span class="cs__nome">{{NOME}}</span><span class="cs__selo" title="Ferramenta em validação: números, textos e layout podem mudar">{{SELO}}</span></a>
     <!--busca--><form class="cs__busca" id="csBusca" action="/busca" method="get" role="search">
       <label class="vis-oculto" for="buscaTopo">Buscar parlamentar, município, estado, partido, comissão ou proposição</label>
-      <input id="buscaTopo" name="q" type="search" placeholder="Recife, Humberto Costa, PL 5742/2026" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="csSug">
+      <svg class="cs__lupa" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+      <input id="buscaTopo" name="q" type="search" placeholder="Nome, cidade, partido ou projeto" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="csSug">
       <button type="submit">Buscar</button>
       <div class="cs__sug" id="csSug" role="listbox" aria-label="Sugestões da busca" hidden></div>
       <span class="vis-oculto" id="csSugN" role="status"></span>
     </form><!--/busca-->
-    <p class="cs__hoje" id="csHoje"></p>
     <span class="cs__conta" id="conta"></span>
     <!--busca--><button class="cs__bt cs__bt--busca" type="button" id="buscaBt" aria-expanded="false" aria-controls="csBusca">Buscar</button><!--/busca-->
     <!--menu--><button class="cs__bt cs__bt--menu" type="button" id="menuBt" aria-expanded="false" aria-controls="nav">Menu</button>

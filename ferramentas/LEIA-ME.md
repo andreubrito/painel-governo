@@ -16,17 +16,17 @@ que vinha do site hospedeiro:
 - cabeçalho: o do painel, o mesmo das outras páginas (`site/parciais/topo.html`, com menu e busca). O estilo dele é
   copiado do trecho marcado `>>> cabeçalho` em `site/estilo/painel.css`, e a página carrega `/js/painel.js`;
 - login: o do painel (a verificação de sessão fica no `middleware.js`), sem `auth.js`;
-- folha base: não há `styles.css`; a letra Archivo vem de `/vendor/`;
+- folha base: não há `styles.css`; a letra Geist vem de `/vendor/`;
 - ECharts 5.5.1: de `/vendor/echarts.min.js`, não do jsDelivr;
 - nome do site no título e texto do selo: de `config/site.json`.
 
 ## Paleta
 
-Os simuladores usam a paleta do painel (Petróleo, desde 01/12/2026) sem mudar o pacote:
+Os simuladores usam a identidade do painel (Ficha, desde 23/12/2026) sem mudar o pacote:
 
 - `montar.py` lê o bloco `:root` de `site/estilo/painel.css` e o põe na folha dos simuladores;
-- `paleta.css` liga as variáveis do pacote (`--ink`, `--verde`, `--azul` e as de estado) aos tokens do painel e troca
-  o fundo branco pelo papel;
+- `paleta.css` liga as variáveis do pacote (`--ink`, `--verde`, `--azul` e as de estado) aos tokens do painel e
+  acerta cantos, abas e títulos; `suaviza`, em `montar.py`, troca o peso da letra e os fios pretos da folha do pacote;
 - as poucas cores escritas no JavaScript do pacote (gráficos) são trocadas pela tabela `CORES_JS` de `montar.py`, que
   confere a contagem de cada troca: se o pacote mudar, a montagem para em vez de publicar cor errada;
 - `no_site.css` vale só nas páginas do site: esconde a marca do pacote (o cabeçalho do painel já a mostra) e põe a

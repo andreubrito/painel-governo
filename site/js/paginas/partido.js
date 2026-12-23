@@ -139,7 +139,7 @@
       return `<figure class="bancada"><svg class="lajes" viewBox="0 0 ${l.w} ${l.h}" role="img" aria-label="${num(c.bancada)} de ${total} cadeiras ${nome}">${l.svg}</svg><figcaption>${num(c.bancada)} das ${total} cadeiras ${nome}</figcaption></figure>`;
     };
     const lider = (c, nome) => c.lider || c.lider_nome ? `<p>Liderança ${nome}: ${c.lider ? lParl(c.lider, c.lider_nome) : esc(c.lider_nome)}</p>` : '';
-    alvo.innerHTML = `<div class="praca praca--partido" style="${P.corpo(f.sigla)}">
+    alvo.innerHTML = `<div class="praca praca--partido">
       <div class="praca__alto"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/bancadas">Partidos</a><span id="acoes"></span></div><h1>${esc(f.sigla)}</h1><p class="praca__sub">${esc(f.nome)}</p></div>
       <div class="praca__quem"><div class="praca__txt">${lider(cam, 'na Câmara')}${lider(sen, 'no Senado')}</div></div>
       <div class="praca__mapa">${mosaico(cam, 513, 14, 'na Câmara')}${mosaico(sen, 81, 4, 'no Senado')}</div></div>

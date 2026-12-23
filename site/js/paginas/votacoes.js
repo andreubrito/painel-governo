@@ -87,7 +87,7 @@
     // o Plenário em azulejos, um por voto: Sim em branco, Não no tom claro, quem não registrou voto no tom do fundo
     const conta = k => votos.filter(x => k.includes(x.voto)).length, sim = conta('S'), nao = conta('N'), abst = conta('AO'), sem = votos.length - sim - nao - abst;
     const l = v.sec || !votos.length ? null : P.lajes([[sim, 'z0', 'Sim'], [nao, 'z1', 'Não'], [abst, 'z4', 'Abstenção ou obstrução'], [sem, 'z2', 'Não votou']], { linhas: v.casa === 'camara' ? 14 : 6 });
-    el.innerHTML = `<div class="praca praca--voto" style="${P.corpo(v.rot)}">
+    el.innerHTML = `<div class="praca praca--voto">
       <div class="praca__alto"><div class="trilha"><a href="/congresso">Congresso</a><a href="${esc(volta)}" id="volta">Votações</a><span>${P.CASAS[v.casa]}, ${data(v.data)}${v.hora ? ' às ' + esc(v.hora) : ''}</span></div><h1>${esc(v.rot)}</h1></div>
       <div class="praca__quem"><div class="praca__txt"><p class="praca__desc">${esc(v.descricao || '')}</p>${v.ementa_prop ? `<p>Ementa: ${esc(v.ementa_prop)}</p>` : ''}
         <div class="praca__acoes">${v.prop ? `<a class="bt" href="/proposicao?id=${encodeURIComponent(v.prop)}">Ficha da proposição</a>` : ''}${v.url ? `<a class="bt" href="${esc(v.url)}" target="_blank" rel="noopener">Página oficial</a>` : ''}</div></div></div>
