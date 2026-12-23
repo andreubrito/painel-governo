@@ -69,7 +69,7 @@
     const fs = Object.entries(s.fontes);
     const ok = fs.filter(([, f]) => f.ok).length;
     const rec = s.execucao.recortes || {};
-    el.innerHTML = `<section class="bloco"><div class="cifras">
+    el.innerHTML = `<section class="bloco"><div class="cifras cifras--faixa">
         <div class="cifra"><span class="cifra__n ${ok === fs.length ? 'ok' : 'ruim'}">${ok} de ${fs.length}</span><span class="cifra__r">fontes atualizadas na última execução</span></div>
         <div class="cifra"><span class="cifra__n">${dataHora(s.execucao.fim)}</span><span class="cifra__r">fim da última execução (horário de Brasília)</span></div>
         <div class="cifra"><span class="cifra__n ${rec.ok ? 'ok' : 'ruim'}">${rec.ok ? 'Aprovados' : 'Reprovados'}</span><span class="cifra__r">dados do site na conferência final${rec.ok ? '' : ': vale a versão anterior'}</span></div></div></section>

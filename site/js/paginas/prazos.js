@@ -23,7 +23,7 @@
     const rodape = fonte(d.fonte, 'prazos calculados pelo Congresso Nacional' + (rec ? ` · recesso considerado: ${rec}` : ''));
     if (aba === 'mpv') {
       const venc = d.mpvs.filter(m => m.dias != null && m.dias <= 15).length;
-      el.innerHTML = `<section class="bloco"><div class="cifras"><div class="cifra"><span class="cifra__n">${num(d.mpvs.length)}</span><span class="cifra__r">medidas provisórias em tramitação</span></div>
+      el.innerHTML = `<section class="bloco"><div class="cifras cifras--faixa"><div class="cifra"><span class="cifra__n">${num(d.mpvs.length)}</span><span class="cifra__r">medidas provisórias em tramitação</span></div>
         <div class="cifra"><span class="cifra__n">${num(venc)}</span><span class="cifra__r">perdem a eficácia em até 15 dias se não forem votadas</span></div>
         <div class="cifra"><span class="cifra__n">${num(d.mpvs.filter(m => m.prorrogada).length)}</span><span class="cifra__r">já prorrogadas</span></div></div></section>
         <section class="bloco"><div id="t"></div>${rodape}</section>`;
@@ -54,7 +54,7 @@
       });
     } else if (aba === 'vetos') {
       const sob = d.vetos.filter(v => v.sobrestando).length;
-      el.innerHTML = `<section class="bloco"><div class="cifras"><div class="cifra"><span class="cifra__n">${num(d.vetos.length)}</span><span class="cifra__r">vetos aguardando deliberação do Congresso</span></div>
+      el.innerHTML = `<section class="bloco"><div class="cifras cifras--faixa"><div class="cifra"><span class="cifra__n">${num(d.vetos.length)}</span><span class="cifra__r">vetos aguardando deliberação do Congresso</span></div>
         <div class="cifra"><span class="cifra__n">${num(sob)}</span><span class="cifra__r">${P.termo('sobrestamento', 'sobrestando a pauta')} (prazo de 30 dias vencido)</span></div>
         <div class="cifra"><span class="cifra__n">${num(d.vetos.filter(v => v.total).length)}</span><span class="cifra__r">vetos totais</span></div></div></section>
         <section class="bloco"><div id="t"></div>${rodape}</section>`;

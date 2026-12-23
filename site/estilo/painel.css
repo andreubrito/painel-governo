@@ -219,6 +219,8 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .cab--mapa .abas{grid-column:1/-1;justify-self:start}
 .cab--colunas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:end;padding-top:26px}
 .cab--colunas .abas{grid-column:1/-1;min-width:0}
+#cif:has(.numeros){margin-top:28px}
+.seg + .bloco{margin-top:26px}
 .cab__colunas{margin:0;min-width:0;font-size:14.5px;line-height:1.35}
 .cab__colunas .colunas-ano{height:190px;gap:0;margin:0 0 8px}
 .cab__colunas .colunas-ano b{font:700 16px/1.6 var(--tit)}
@@ -250,7 +252,7 @@ h2,h3{font-family:var(--tit)}
 h2{margin:0;font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.012em;text-wrap:balance}
 h3{margin:0;font-size:19px;line-height:1.2;font-weight:700}
 .bloco{padding:0}
-.bloco + .bloco,.resumo + .bloco{margin-top:52px;padding-top:20px;border-top:4px solid var(--area)}
+.bloco + .bloco,.resumo + .bloco,.fonte + .bloco{margin-top:52px;padding-top:20px;border-top:4px solid var(--area)}
 .bloco__top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin:0 0 18px}
 .numeros ~ .bloco:not(.bloco ~ .bloco),.numeros ~ #emPoucas{padding-top:36px}
 .numeros ~ #emPoucas[hidden] + .bloco{margin-top:0;border-top:0;padding-top:36px}
@@ -438,6 +440,7 @@ div.blk__tit{margin-top:2px}
 .blk__l1 > span:not(.blk__tit) a{color:var(--ink);font-size:15.5px;font-weight:600}
 .blk__par{display:inline-block;max-width:100%}
 .blk__meta--grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px}
+.blk__meta--tres{grid-template-columns:repeat(3,minmax(0,1fr))}
 .blk__meta--grade .blk__par::after{content:none!important}
 .blk__meta--grade .blk__par > span:first-child{display:block;font-size:14px;line-height:1.3}
 .blk__par > span:first-child{color:var(--sec)}
@@ -573,7 +576,7 @@ div.blk__tit{margin-top:2px}
   .abas--pg{gap:4px;margin:26px calc(-1*var(--m)) 0;padding:0 var(--m);overflow-x:auto;scrollbar-width:none}
   .abas--pg :is(a,button){flex:none;min-height:52px;padding:0 15px;font-size:18px;border-radius:0 18px 0 0}
   h2{font-size:26px}
-  .bloco + .bloco,.resumo + .bloco{margin-top:40px;padding-top:16px}
+  .bloco + .bloco,.resumo + .bloco,.fonte + .bloco{margin-top:40px;padding-top:16px}
   .casas,.casas--3,.colunas{grid-template-columns:minmax(0,1fr);gap:28px 0}
   .item{grid-template-columns:minmax(0,1fr);gap:2px}
   .resumo__l{grid-template-columns:minmax(0,1fr)}
@@ -732,7 +735,7 @@ a.placa:hover{text-decoration:underline}
 .mapa a:hover path,.mapa a:focus-visible path{fill:var(--branco)}
 .mapa .t1{fill:var(--mapa-1)}.mapa .t2{fill:var(--mapa-2)}.mapa .t3{fill:var(--mapa-3)}.mapa .t4{fill:var(--mapa-4)}.mapa .t5{fill:var(--mapa-5)}.mapa .t0{fill:var(--area-escura)}
 /* o mesmo mapa sobre a página branca, nos tons da área */
-.mapa--claro,.escala-cx--claro{--mapa-1:var(--area-lav2);--mapa-2:var(--area-4);--mapa-3:var(--area-3);--mapa-4:var(--area-2);--mapa-5:var(--area)}
+.mapa--claro,.escala-cx--claro{--mapa-1:var(--area-lav2);--mapa-2:color-mix(in srgb,var(--area-4),var(--area-3));--mapa-3:var(--area-3);--mapa-4:var(--area-2);--mapa-5:var(--area)}
 .mapa--claro path{stroke:var(--branco)}
 .mapa--claro .t0{fill:var(--track)}
 .mapa--claro a:hover path,.mapa--claro a:focus-visible path{fill:var(--marca)}
@@ -798,6 +801,16 @@ a.placa:hover{text-decoration:underline}
 .numeros--txt dd{font-size:clamp(21px,1.9vw,28px);line-height:1.1}
 .numeros dt{font-size:15px;line-height:1.35}
 .numeros small{display:block;margin-top:4px;font-size:14px;color:var(--sec)}
+/* a mesma faixa com as cifras das listas (#cif e parecidos), que as páginas atualizam a cada filtro */
+.cifras.cifras--faixa{--fora:max(var(--m),calc((100vw - var(--larg))/2 + var(--m)));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin:28px calc(-1*var(--fora)) 0}
+.bloco--cifras:has(.cifras--faixa){padding-top:0}
+.cifras--faixa .cifra{padding:22px 20px 20px clamp(16px,2.6vw,40px);background:var(--area-lav)}
+.cifras--faixa .cifra:nth-child(even){background:var(--area-lav2)}
+.cifras--faixa .cifra:first-child{padding-left:var(--fora)}
+.cifras--faixa .cifra:last-child{padding-right:var(--fora)}
+.cifras--faixa .cifra__n{font-size:clamp(26px,2.7vw,41px)}
+.cifras--faixa .cifra__r{max-width:34ch;color:var(--ink);font-size:15px;line-height:1.35}
+.cifras--faixa + .nota{margin-top:14px}
 /* painel de uma aba da ficha */
 .aba-pg{padding-top:36px}
 .aba-pg > .bloco:first-child{margin-top:0;padding-top:0;border-top:0}
@@ -894,7 +907,13 @@ a.placa:hover{text-decoration:underline}
   .praca--partido .praca__alto{grid-column:1/-1}
   .praca--partido .bancada + .bancada .lajes{margin-left:0;max-width:64%}
   .praca--voto .praca__quem{grid-column:1/-1;padding-top:6px}
-  .cifras:not(.cifras--ficha){display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:16px}
+  .cifras:not(.cifras--ficha,.cifras--faixa){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .casa .cifras:not(.cifras--ficha,.cifras--faixa){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cifras.cifras--faixa{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+  .cifras--faixa .cifra,.cifras--faixa .cifra:first-child,.cifras--faixa .cifra:last-child{padding:14px var(--m) 15px}
+  .cifras--faixa .cifra:nth-child(4n+2),.cifras--faixa .cifra:nth-child(4n+3){background:var(--area-lav2)}
+  .cifras--faixa .cifra:nth-child(4n),.cifras--faixa .cifra:nth-child(4n+1){background:var(--area-lav)}
+  .cifras--faixa .cifra:nth-child(odd):last-child{grid-column:1/-1}
   .praca--partido .praca__mapa{grid-column:1/-1;grid-row:2;padding:22px 0 4px}
   .band--grande{width:94px;margin:0}
   .bancada figcaption{text-align:left}

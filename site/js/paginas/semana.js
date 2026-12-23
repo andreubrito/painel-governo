@@ -143,7 +143,7 @@
       const nominais = mats.reduce((a, m) => a + m.casas.reduce((b, c) => b + c.ev.reduce((x, e) => x + (e.v ? e.v.length : 0), 0), 0), 0);
       const nav = `<div class="sv-nav">${sem.anterior ? `<a class="bt bt--leve" href="?semana=${sem.anterior}" data-sem="${sem.anterior}">← Semana anterior</a>` : ''}${sem.seguinte ? `<a class="bt bt--leve" href="?semana=${sem.seguinte}" data-sem="${sem.seguinte}">Semana seguinte →</a>` : ''}<button class="bt bt--leve" type="button" id="csv"${mats.length ? '' : ' hidden'}>Baixar CSV</button></div>`;
       const dias = sem.dias.map(d => `${P.diaSemana(d).replace('-feira', '')} ${ddmm(d)}`).join(', ');
-      alvo.innerHTML = `<section class="bloco"><div class="cifras">
+      alvo.innerHTML = `<section class="bloco"><div class="cifras cifras--faixa">
           <div class="cifra"><span class="cifra__n">${num(dec.length)}</span><span class="cifra__r">${dec.length === 1 ? 'proposição decidida' : 'proposições decididas'} (aprovadas ou rejeitadas)</span></div>
           <div class="cifra"><span class="cifra__n">${num(passo.length)}</span><span class="cifra__r">com passo de tramitação (urgência, adiamento, requerimento)</span></div>
           <div class="cifra"><span class="cifra__n">${num(nominais)}</span><span class="cifra__r">${P.termo('votacao-nominal', nominais === 1 ? 'votação nominal' : 'votações nominais')}; as demais foram ${P.termo('votacao-simbolica', 'simbólicas')}</span></div></div>

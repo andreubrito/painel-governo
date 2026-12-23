@@ -250,7 +250,7 @@
         ? `<div class="blk__l1"><span>${junta(p.sobre, emLinha)}</span>${dest}</div><div class="blk__tit">${junta(p.tit)}</div>`
         : `<div class="blk__l1"><span class="blk__tit">${junta(p.tit)}</span>${dest}</div>`)
         + p.txt.map(x => `<div class="blk__txt">${x[1]}</div>`).join('')
-        + (p.par.length ? `<div class="blk__meta${p.par.length > 3 ? ' blk__meta--grade' : ''}">${p.par.map(([c, h]) => `<span class="blk__par"><span>${esc(c.rot)}</span> ${emLinha(h, ', ')}</span>`).join(' ')}</div>` : '');
+        + (p.par.length ? `<div class="blk__meta${p.par.length > 3 ? ' blk__meta--grade' + (p.par.every(([c, h]) => Math.max(c.rot.length, String(h).replace(/<[^>]*>/g, '').length) < 15) ? ' blk__meta--tres' : '') : ''}">${p.par.map(([c, h]) => `<span class="blk__par"><span>${esc(c.rot)}</span> ${emLinha(h, ', ')}</span>`).join(' ')}</div>` : '');
     }
 
     function pintar(ls, mostra, blocos) {
@@ -543,8 +543,8 @@
       const chave = (...x) => { const k = semAcento(x.join(' ')).replace(/['’-]/g, ' '); return { k, pal: k.split(' ') }; };
       indLeve = Promise.all([json('busca.json'), json('busca_municipios.json').catch(() => null)]).then(([d, f]) => d.itens
         .map(it => ({ t: it[0], id: it[1], rot: it[2], desc: it[3], k: it[4], pal: it[4].split(' ') }))
-        .concat(f ? f.estados.map(([uf, nome]) => ({ t: 'e', id: uf, rot: nome, desc: `Estado · ${uf}`, ...chave(nome, uf) })) : [])
-        .concat(f ? f.itens.map(([id, nome, uf], i) => ({ t: 'u', id, rot: nome, desc: `Município · ${UFS[uf] || uf}`, ordem: 1 - i / f.itens.length, ...chave(nome, uf) })) : []));
+        .concat(f ? f.estados.map(([uf, nome]) => ({ t: 'e', id: uf, uf, rot: nome, desc: `Estado · ${uf}`, ...chave(nome, uf) })) : [])
+        .concat(f ? f.itens.map(([id, nome, uf], i) => ({ t: 'u', id, uf, rot: nome, desc: `Município · ${UFS[uf] || uf}`, ordem: 1 - i / f.itens.length, ...chave(nome, uf) })) : []));
       indLeve.catch(() => { indLeve = null; });
     }
     return indLeve;

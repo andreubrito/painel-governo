@@ -104,7 +104,7 @@
       const c = CORTES[f.aba], q = P.semAcento(f.q), faixa = PORTES.find(p => p[0] === f.porte), noPref = f.aba === 'prefeitos' && tem, sit = noPref && NO_CARGO.find(x => x[0] === f.prefeito);
       const ls = M.filter(m => (!f.uf || m.uf === f.uf) && (!f.regiao || regiaoDe[m.uf] === f.regiao) && (!faixa || (m.pop > faixa[2] && m.pop <= faixa[3])) && (!f.partido || partidoDe(m) === f.partido) && (!sit || sit[2](m.cargo_sit)) && (!noPref || !f.prova || m.cargo_grau === f.prova) && (!q || m.k.includes(q)));
       if (forma !== f.aba) {
-        corpo.innerHTML = `<section class="bloco bloco--cifras" aria-label="Soma da lista"><div class="cifras" id="cif"></div></section>
+        corpo.innerHTML = `<section class="bloco bloco--cifras" aria-label="Soma da lista"><div class="cifras cifras--faixa" id="cif"></div></section>
           <section class="bloco"><div class="${c.partidos ? 'lado-a-lado' : ''}"><div><div class="bloco__top"><h2>${c.h2}</h2></div><div id="t"></div></div>${c.partidos ? '<div><h2>Prefeituras por partido</h2><p class="bloco__sub">Com os filtros do alto.</p><div id="porPart"></div></div>' : ''}</div>
           <p class="nota">${c.nota}</p>${F.fontes(ref, c.fontes)}</section>${c.pais ? pais() : ''}`;
         tab = null;

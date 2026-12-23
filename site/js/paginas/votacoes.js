@@ -35,7 +35,7 @@
         <label class="campo" style="flex:1 1 220px"><span>Texto</span><input class="inp" name="q" type="search" placeholder="Proposição ou palavra da descrição"></label>
         <button class="lnk" type="button" id="limpa">Limpar filtros</button>
       </form>
-      <section class="bloco"><div class="cifras" id="cif"></div></section>
+      <section class="bloco"><div class="cifras cifras--faixa" id="cif"></div></section>
       <section class="bloco"><div class="bloco__top"><h2>Voto com o governo por partido</h2><span class="contagem">nas votações filtradas</span></div><div class="casas" id="gov"></div><p class="nota">${esc(d.definicao)}</p>${fonte(d.fonte)}</section>
       <section class="bloco"><div class="bloco__top"><h2>Votações</h2></div><div id="tVot"></div>${fonte(d.fonte)}</section>`;
     const form = document.getElementById('fVot');
