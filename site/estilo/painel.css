@@ -727,7 +727,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .abt > div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:8px}
 .abt strong{display:block;font-size:28px;line-height:38px;font-weight:300;letter-spacing:-.02em;color:var(--area)}
 .abt button:hover .sub{color:var(--area)}
-.elei > div{display:flex;gap:20px}
+.elei > div{display:flex;flex-wrap:wrap;gap:18px 20px}
 .elei > div > div{flex:1 1 0;min-width:56px}
 .elei .cols{gap:8px;margin-top:8px}
 .elei .elei__cargo{font-size:13px;line-height:18px;text-align:center;margin-top:3px}

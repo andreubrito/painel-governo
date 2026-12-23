@@ -47,8 +47,9 @@
   function quem({ p, camara, naCasa, ctx2027 }) {
     const l = (p.liderancas || []), i = l.findIndex(x => /^l[íi]der/i.test(x.cargo)), lider = i >= 0 ? l[i] : l[0], outros = l.filter(x => x !== lider), ex = p.exercicio || [], ult = ex[ex.length - 1];
     const SIT = { VACANCIA: 'Deixou o mandato', SUPLENCIA: 'Suplente, fora de exercício', SUSPENSO: 'Mandato suspenso' }, sit = esc(SIT[p.situacao] || P.frase(p.situacao || 'Fora de exercício'));
-    const h = lider ? esc(fraseLider(lider)) : p.em_exercicio ? 'Em exercício' : sit;
-    const sub = [lider ? `Desde ${data(lider.desde)}` : p.em_exercicio ? (ult ? `Desde ${data(ult[0])}` : '') : ult && ult[1] ? `Exerceu até ${data(ult[1])}` : ''].filter(Boolean).join('. ');
+    const [frase, membros] = lider ? fraseLider(lider).split(' que reúne ') : [];   // a lista de partidos do bloco vai na linha de baixo
+    const h = lider ? esc(frase) : p.em_exercicio ? 'Em exercício' : sit;
+    const sub = [membros ? esc(membros) : '', lider ? `Desde ${data(lider.desde)}` : p.em_exercicio ? (ult ? `Desde ${data(ult[0])}` : '') : ult && ult[1] ? `Exerceu até ${data(ult[1])}` : ''].filter(Boolean).join('. ');
     const mais = [lider && !p.em_exercicio ? sit + '.' : '', outros.length ? `Também é ${esc(minusc(fraseLider(outros[0])))}.` : '', ctx2027, `<a href="${esc(p.url_oficial)}" target="_blank" rel="noopener">Página oficial ${naCasa}</a>.`].filter(Boolean).join(' ');
     return `<div class="quem">${p.foto ? `<img class="quem__foto" src="${esc(p.foto)}" alt="Foto oficial de ${esc(p.nome)}" width="120" height="160" onerror="this.remove()">` : ''}<div><h2>${h}</h2>${sub ? `<p>${sub}</p>` : ''}<p class="sub">${mais}</p></div></div>`;
   }
