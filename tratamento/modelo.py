@@ -309,7 +309,7 @@ class Modelo:
             vid2 = f"camara-{vid}"
             self.votacoes[vid2] = {
                 "id": vid2, "casa": "camara", "cod": vid, "data": data, "hora": (dh or "")[11:16], "descricao": desc,
-                "resultado": "Aprovado" if aprov == "1" else "Rejeitado" if aprov == "0" else None,
+                "resultado": _resultado_camara(aprov, desc),
                 "placar": {"sim": int(s or 0), "nao": int(n or 0), "outros": int(o or 0)}, "registrados": nv,
                 "orient_gov": _orient(og), "prop": k, "prop_ementa": em, "evento": evento,
                 "url": f"https://www.camara.leg.br/presenca-comissoes/votacao-portal?reuniao={evento}&itemVotacao={vid.split('-')[-1]}" if evento and evento != "0" else None,
@@ -336,7 +336,7 @@ class Modelo:
                 cont = Counter(_voto(x.get("tipoVoto")) for x in v["votos"])
                 og = next((o.get("orientacaoVoto") for o in v.get("orientacoes", []) if o.get("siglaPartidoBloco") == "Governo"), None)
                 self.votacoes[vid2] = {"id": vid2, "casa": "camara", "cod": v["id"], "data": v["data"], "hora": (v.get("dataHoraRegistro") or "")[11:16],
-                                       "descricao": v.get("descricao"), "resultado": "Aprovado" if v.get("aprovacao") == 1 else "Rejeitado" if v.get("aprovacao") == 0 else None,
+                                       "descricao": v.get("descricao"), "resultado": _resultado_camara(v.get("aprovacao"), v.get("descricao")),
                                        "placar": {"sim": cont.get("S", 0), "nao": cont.get("N", 0), "outros": sum(cont.values()) - cont.get("S", 0) - cont.get("N", 0)},
                                        "registrados": len(v["votos"]), "orient_gov": _orient(og), "prop": None, "provisoria": True,
                                        "orientacoes": [[o.get("siglaPartidoBloco"), o.get("orientacaoVoto")] for o in v.get("orientacoes", [])],
@@ -586,7 +586,7 @@ class Modelo:
                     pa[0] += ok
                     pa[1] += 1
             v["alinhados"] = al
-            v["governo_venceu"] = (v.get("resultado") == "Aprovado") == (og == "S") if v.get("resultado") else None
+            v["governo_venceu"] = (v.get("resultado") in SIM_VENCEU) == (og == "S") if v.get("resultado") else None
         for pid, (a, n) in por_parl.items():
             if pid in self.parl:
                 self.parl[pid]["governismo"] = {"alinhados": a, "votos": n, "taxa": round(100 * a / n, 1) if n else None,
@@ -780,6 +780,19 @@ def _voto(v):
     if v.startswith(("art. 17", "artigo 17", "presidente")):
         return "P"
     return "X"  # ausência, licença, missão, não registrou voto etc.
+
+
+SIM_VENCEU = ("Aprovado", "Texto mantido")
+
+
+def _resultado_camara(aprovacao, descricao):
+    """Aprovado ou Rejeitado, como a Câmara marca. Na votação de destaque a marca vem vazia e quem diz o resultado é a
+    descrição: vota-se Sim para manter o trecho no texto ("Mantido o texto") e, sem os votos necessários, ele sai
+    ("Suprimido o texto", às vezes com mais Sim do que Não, porque emenda à Constituição pede 308)."""
+    if str(aprovacao) in ("0", "1"):
+        return "Aprovado" if str(aprovacao) == "1" else "Rejeitado"
+    d = (descricao or "").strip().lower()
+    return "Texto mantido" if d.startswith("mantid") else "Texto suprimido" if d.startswith("suprimid") else None
 
 
 def _orient(o):

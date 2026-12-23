@@ -14,8 +14,9 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fase_da_mp,
-                              fase_do_projeto, fora_da_agenda, nome_orgao, prazo_resolvido, sem_repeticao, situacao_da_fase)
+from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento,
+                              fase_da_mp, fase_do_projeto, fora_da_agenda, nome_bancada, nome_orgao, prazo_resolvido, sem_repeticao, situacao_da_fase,
+                              tipo_votacao, votos_necessarios)
 from recortes import capa
 from recortes import discursos as disc
 from tratamento.modelo import chave_busca, rotulo_prop
@@ -248,8 +249,10 @@ class Recortes:
                     pp[part][0] += voto == og
                     pp[part][1] += 1
             base = sum(x[1] for x in pp.values())
+            tipo = tipo_votacao(v["casa"], v.get("descricao"), bool(v.get("secreta")))
             item = {"id": vid, "casa": v["casa"], "data": v["data"], "hora": v.get("hora"), "prop": v.get("prop"),
                     "rot": self._rot_vot(v), "desc": curto(v.get("descricao"), 220), "ementa": curto(v.get("prop_ementa"), 200),
+                    "tp": tipo, "min": votos_necessarios(v["casa"], tipo, v.get("prop")),
                     "res": v.get("resultado"), "s": v["placar"]["sim"], "n": v["placar"]["nao"], "o": v["placar"]["outros"],
                     "og": og, "al": v.get("alinhados"), "base": base or None, "gv": v.get("governo_venceu"),
                     "sec": bool(v.get("secreta")), "pp": {k: x for k, x in pp.items()} if og in ("S", "N") else None}
@@ -257,15 +260,17 @@ class Recortes:
             det = dict(item)
             det.pop("pp", None)
             det.update({"descricao": v.get("descricao"), "ementa_prop": v.get("prop_ementa"), "url": v.get("url"), "url_api": v.get("url_api"),
-                        "orientacoes": v.get("orientacoes") or [], "provisoria": v.get("provisoria", False),
+                        "orientacoes": [[nome_bancada(b), o] for b, o in v.get("orientacoes") or []], "provisoria": v.get("provisoria", False),
                         "votos": [[pid.split("-", 1)[1], voto, part, uf] for pid, voto, part, uf in vs],
                         "por_partido": {k: dict(c) for k, c in sorted(cont_p.items(), key=lambda x: -sum(x[1].values()))},
                         "governismo_partidos": {k: x for k, x in pp.items()} if og in ("S", "N") else None,
+                        "tipo": DELIBERACOES[tipo][0], "termo": DELIBERACOES[tipo][1],
                         # a coleta rápida refaz as votações recentes: da Câmara pela API (provisórias) e do Senado dos últimos 7 dias
                         "fonte": self._fonte(v["casa"], rapida=bool(v.get("provisoria")) or (v["casa"] == "senado" and (v.get("data") or "") >= recentes))})
             gravar(self.saida, f"votacao/{vid}.json", det)
         self.lista_votacoes = lista
         gravar(self.saida, "votacoes.json", {"votacoes": lista, "fonte": self._fonte("camara", "senado", rapida=True),
+                                             "tipos": {t: v[0] for t, v in DELIBERACOES.items()}, "grupos": GRUPOS_VOTACAO,
                                              "definicao": DEFINICAO_GOVERNISMO})
         self.cont["votacoes"] = len(lista)
         # governismo por partido, ano e Casa (e por trimestre, para a linha da bancada na ficha)
@@ -684,6 +689,7 @@ class Recortes:
         carteira = []
         for k, p in m.props.items():
             vot = [{"id": vid, "casa": m.votacoes[vid]["casa"], "data": m.votacoes[vid]["data"], "desc": curto(m.votacoes[vid].get("descricao"), 160),
+                    "tp": tipo_votacao(m.votacoes[vid]["casa"], m.votacoes[vid].get("descricao"), bool(m.votacoes[vid].get("secreta"))),
                     "res": m.votacoes[vid].get("resultado"), "s": m.votacoes[vid]["placar"]["sim"], "n": m.votacoes[vid]["placar"]["nao"],
                     "og": m.votacoes[vid].get("orient_gov"), "al": m.votacoes[vid].get("alinhados")}
                    for vid in sorted(set(p.get("votacoes") or []), key=lambda v: m.votacoes[v]["data"] or "")]
@@ -918,6 +924,9 @@ class Recortes:
         if os.path.exists(cn):
             for s in _agenda_cn(json.load(open(cn, encoding="utf-8")), self._item_prop):
                 eventos.append(s)
+        # a sessão conjunta vem na agenda do Senado e na do Congresso, com o mesmo código: fica a do Congresso
+        conjuntas = {"senado-s" + e["id"].split("-")[1] for e in eventos if e["casa"] == "congresso"}
+        eventos = [e for e in eventos if e["id"] not in conjuntas]
         for e in eventos:
             e["estado"] = estado_evento(e.get("situacao"))   # marcada, andamento, encerrada, adiada ou cancelada
         eventos.sort(key=lambda e: (e["data"], e.get("hora") or "", e["casa"]))
@@ -981,9 +990,41 @@ class Recortes:
                          [da_sancao(x) for x in sancao if x["fim"] and x["fim"][:10] <= lim and not x["resolvido"]])
         self.prazos_7.sort(key=lambda x: x["fim"] or "")
         self.prazos_resolvidos_7 = [da_sancao(x) | {"desfecho": x["situacao"]} for x in sancao if x["fim"] and x["fim"][:10] <= lim and x["resolvido"]]
+        self.prazos_lidos = {"mpvs": mpvs, "sancao": sancao, "vetos": vetos, "outros": outros}
         self.cont.update(mpvs=len(mpvs), vetos=len(vetos))
 
     # ------------------------------------------------------------------ Hoje
+    def _quadro(self):
+        """Os gráficos fixos da abertura do Congresso: prazos por dia nos próximos 30 dias, medidas provisórias em vigor,
+        últimas votações com orientação do Governo, voto com o governo por ano e proposições do Executivo em andamento."""
+        pz = getattr(self, "prazos_lidos", None) or {"mpvs": [], "sancao": [], "vetos": [], "outros": []}
+        ate = (self.hoje + dt.timedelta(days=30)).isoformat()
+        nome = lambda x: x.get("identificacao") or (rotulo_prop(x["chave"]) if x.get("chave") else None)
+        dias = ([[x["prazo_fim"][:10], "mp", nome(x)] for x in pz["mpvs"] if x["prazo_fim"] and x["prazo_fim"][:10] <= ate]
+                + [[x["fim"][:10], "sancao", nome(x)] for x in pz["sancao"] if x["fim"] and x["fim"][:10] <= ate and not x["resolvido"]]
+                + [[x["fim"][:10], "outro", nome(x)] for x in pz["outros"] if x["fim"] and x["fim"][:10] <= ate])
+        com = [v for v in self.lista_votacoes if v["og"] in ("S", "N")]
+        ultimas = {casa: [[v[k] for k in ("id", "data", "rot", "tp", "res", "og", "gv", "s", "n")] for v in com if v["casa"] == casa][:30][::-1]
+                   for casa in ("camara", "senado")}
+        ano = {casa: {} for casa in ultimas}   # ano → [votos com o governo, votos, votações, resultado igual à orientação, com resultado]
+        for v in com:
+            a = ano[v["casa"]].setdefault((v["data"] or "")[:4], [0, 0, 0, 0, 0])
+            for i, x in enumerate((v["al"] or 0, v["base"] or 0, 1, v["gv"] is True, v["gv"] is not None)):
+                a[i] += int(x)
+        fases = defaultdict(Counter)
+        for x in self.carteira:
+            if x["fase"] in EM_ANDAMENTO:
+                fases[x["fase"]][x["tipo"]] += 1
+        # projetos de lei e emendas à Constituição do Executivo ainda em andamento, do último registro mais antigo ao mais novo
+        parados = sorted((x for x in self.carteira if x["fase"] in ("Câmara", "Senado") and x["ult"]), key=lambda x: (x["ult"], x["chave"]))[:5]
+        return {"parados": [[x["chave"], curto(x["ementa"], 110), x["fase"], x["ult"], x["sit"]] for x in parados],
+                "ate": ate, "dias": sorted(dias, key=lambda x: (x[0], x[1])),
+                "mpvs": [[x["chave"], x["apelido"] or curto(x["ementa"], 90), x["prazo_fim"], x["dias"], x["prorrogada"], x["situacao"]] for x in pz["mpvs"]],
+                "vetos": [len(pz["vetos"]), sum(1 for v in pz["vetos"] if v["sobrestando"])],
+                "sancao": sum(1 for x in pz["sancao"] if not x["resolvido"]),
+                "ultimas": ultimas, "ano": ano, "fases": {f: dict(fases[f].most_common()) for f in EM_ANDAMENTO if fases[f]},
+                "tipos": {t: v[0] for t, v in DELIBERACOES.items()}, "definicao": DEFINICAO_GOVERNISMO}
+
     def _hoje(self):
         m = self.m
         desde = dia_util_anterior(self.hoje).isoformat()
@@ -1047,8 +1088,9 @@ class Recortes:
         hoje = self.hoje.isoformat()
         fim_semana = (segunda(self.hoje) + dt.timedelta(days=6)).isoformat()
         def resumo_evento(e):
+            exe = list(dict.fromkeys(i["chave"] for i in e["itens"] if i["executivo"]))   # a mesma proposição pode estar em dois itens
             return {kk: e[kk] for kk in ("id", "casa", "data", "hora", "orgao", "orgao_nome", "plenario", "tipo", "situacao", "estado", "titulo", "url")} | {
-                "n_itens": len(e["itens"]), "executivo": [i["chave"] for i in e["itens"] if i["executivo"]][:8]}
+                "n_itens": len(e["itens"]), "executivo": exe[:8], "n_exec": len(exe)}
         vale = lambda e: not fora_da_agenda(e["estado"])   # cancelado ou adiado não entra na agenda do dia
         ev_hoje = [resumo_evento(e) for e in self.eventos if e["data"] == hoje and vale(e)]
         fora_hoje = [resumo_evento(e) for e in self.eventos if e["data"] == hoje and not vale(e)]
@@ -1066,7 +1108,7 @@ class Recortes:
             "mpvs_novas": mpv_novas, "vetos_novos": vetos_novos, "pauta_hoje": ev_hoje, "fora_hoje": fora_hoje, "pauta_semana": ev_semana,
             "prazos_7": self.prazos_7, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
             "orgaos": self._orgaos(x.get("orgao") for a in andamentos[:60] for x in [a] + a["outros"]),
-            "emendas": self.em.get("hoje"), "municipios": self.mun.get("hoje"),
+            "emendas": self.em.get("hoje"), "municipios": self.mun.get("hoje"), "quadro": self._quadro(),
             "fontes": {"camara": self._fonte("camara"), "senado": self._fonte("senado"), "congresso": self._fonte("congresso")}})
 
     # ------------------------------------------------------------------ busca

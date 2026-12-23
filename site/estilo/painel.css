@@ -217,7 +217,7 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 
 /* partes da página: linha fina e respiro */
 .bloco{padding:0}
-.bloco + .bloco,.resumo + .bloco,.fonte + .bloco{margin-top:48px;padding-top:36px;border-top:1px solid var(--line)}
+.bloco + .bloco,.resumo + .bloco,.fonte + .bloco,.fch + .bloco{margin-top:48px;padding-top:36px;border-top:1px solid var(--line)}
 .bloco__top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 24px;margin:0 0 16px}
 .numeros ~ .bloco:not(.bloco ~ .bloco),.numeros ~ #emPoucas{padding-top:36px}
 .numeros ~ #emPoucas[hidden] + .bloco{margin-top:0;border-top:0;padding-top:36px}
@@ -245,7 +245,7 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:13px;line-height:18px;white-space:nowrap;vertical-align:1px;background:var(--tinta);color:var(--ink)}
 .tag--camara{color:var(--camara);background:var(--camara-lav)} .tag--senado{color:var(--senado);background:var(--senado-lav)} .tag--congresso{color:var(--congresso);background:var(--congresso-lav)}
 .ok{color:var(--ok)!important} .atencao{color:var(--atencao)!important} .ruim{color:var(--ruim)!important}
-.diverge{color:var(--atencao)}
+.diverge,.sub.diverge{color:var(--atencao)}
 /* o número que pede atenção ganha superfície, não só cor de letra */
 .item__lado.ruim b,.tab td .ruim,.blk__dest .ruim{background:var(--ruim-lav);padding:1px 7px;border-radius:6px}
 .item__lado.atencao b,.tab td .atencao,.blk__dest .atencao{background:var(--atencao-lav);padding:1px 7px;border-radius:6px}
@@ -315,6 +315,7 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .resumo__l:first-child{border-top:0}
 .resumo__rot{font-size:16px;color:var(--sec)}
 .resumo__txt{margin:0;font-size:17px;line-height:1.5;max-width:96ch}
+.resumo__txt a{white-space:nowrap}
 .bloco .msg{margin:0 0 12px;max-width:120ch;line-height:1.5}
 /* andamento: a leitura direta ao lado da proposição; o despacho da fonte fica a um toque */
 .andou{font-weight:400;color:var(--sec)}
@@ -342,11 +343,14 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 /* ---------- controles ---------- */
 /* filtros em uma linha: o nome do campo fica dentro da caixa, acima do valor */
 .filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filtros + .fch,.filtros + div > .fch:first-child{margin-top:26px}.cabf:has(+ .fx){padding-bottom:28px}
+.q .cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin-top:18px}
+.bloco .filtros + div{margin-top:14px}
 .campo{display:grid;min-width:0}
 .campo > *{grid-area:1/1}
 .campo > span{z-index:1;align-self:start;padding:8px 34px 0 15px;font-size:13px;line-height:16px;color:var(--sec);white-space:nowrap;pointer-events:none}
 .campo > :is(.sel,.inp){width:100%;height:56px;padding-top:22px;border-radius:12px}
-.campo--larga{flex:1 1 220px}
+.campo--larga{flex:1 1 220px;max-width:560px}
 .bt.filtros__bt{display:none}
 .sel,.inp{height:44px;max-width:100%;min-width:0;padding:0 14px;border:1px solid var(--line-2);border-radius:10px;background-color:var(--branco);font-size:15px}
 .sel:hover,.inp:hover{border-color:var(--neutro)}
@@ -385,6 +389,7 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .tab th[aria-sort] button{color:var(--ink)}
 .tab th[aria-sort="ascending"] button::after{content:"▲";font-size:8px}
 .tab th[aria-sort="descending"] button::after{content:"▼";font-size:8px}
+.tab td:has(> .pes) ~ td{vertical-align:middle}
 .tab td{padding:11px 20px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .tab tr:last-child td{border-bottom:0}
 .tab :is(td,th):last-child{padding-right:0}
@@ -618,13 +623,28 @@ a.termo::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
 .sit-exp{margin:12px 0 0;font-size:15px;line-height:1.5}
 
 /* ---------- o que se votou (/congresso/semana) ---------- */
-.sv-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sv-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sv-csv{display:flex;align-items:center;justify-content:flex-end;gap:10px 20px}
+.sv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 48px;padding:22px 0;border-bottom:1px solid var(--line)}
+.itens--sv > .sv:last-child{border-bottom:0}
+.sv__dia{margin-left:12px;font-size:14px;font-weight:400;color:var(--sec);white-space:nowrap}
+.sv__b > .item__txt{margin-top:10px;font-size:14px;line-height:20px;color:var(--sec)}
+.sv__det{margin-top:6px}.sv .resumo-bt{display:none}   /* aqui o resumo já está escrito embaixo do título */
+.sv__pl{grid-column:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;font-size:14px;line-height:20px;white-space:nowrap}
+/* o ano em colunas, uma por semana */
+.sems{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:18px;border-bottom:1px solid var(--line-2)}
+.sems > *{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end}
+.sems i{display:block;width:100%;min-height:2px;border-radius:2px 2px 0 0;background:var(--area-3)}
+.sems a:is(:hover,:focus-visible) i{background:var(--neutro)}.sems a[aria-current] i{background:var(--area)}
+.sems__m{position:relative;height:18px;margin-top:6px;font-size:13px;line-height:18px;color:var(--sec)}.sems__m span{position:absolute;top:0}
 .sv__txt{margin-top:4px;color:var(--ink)}
 .sv__rot{font-size:13px;color:var(--sec);margin-right:4px}
 .sv__selo{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--sec)}
-.sv__casas{list-style:none;margin:8px 0 0;padding:0}
-.sv__casa{margin:6px 0 0;font-size:15px;line-height:1.5}
-.sv__casa .tag{margin-right:4px}
+.sv__casas{list-style:none;margin:0;padding:0}
+.sv__casa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:start;font-size:15px;line-height:22px}
+.sv__casa + .sv__casa{margin-top:14px}
+.sv__casa .tag{margin-top:2px;min-width:82px;text-align:center}
+.sv__casa .sub{display:block;margin-top:2px;font-size:14px;line-height:20px;color:var(--sec)}
 .sv__nota{color:var(--sec)}
 .sv__todas{list-style:none;margin:6px 0 0;padding:0}
 .sv__todas > li{margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
@@ -648,6 +668,7 @@ button:where(.fch *):where(:not(.bt,.dica)){background:none;border:0;padding:0;t
 :has(> .frase) + .sub{margin:4px 0 24px}
 .sel-autor{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:22px}.sel-autor[hidden]{display:none}
 .tit2{font-size:22px;line-height:29px;margin:44px 0 0!important}
+.fch :is(.nota,.msg,.vazio) a{color:var(--area);text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}
 .fch .fonte{line-height:19px;max-width:84ch;margin-top:14px}
 .fch .fonte a,.fch .sub a.liga{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ponto)}
 .fch * + .bloco{margin-top:48px}
@@ -791,6 +812,20 @@ section[id] > .fonte:last-child{margin-bottom:56px}
 .num{font-size:44px;line-height:52px;font-weight:300;letter-spacing:-.03em;display:block}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:8px 44px;margin:14px 0 4px}
 .nums b{display:block;font-size:26px;line-height:34px;font-weight:300;letter-spacing:-.02em}
+.nums a b{color:var(--area)}.nums a:hover .sub{color:var(--area)}
+/* listas de linhas dentro de um quadro: a data é mais estreita e a primeira linha não repete o fio do título */
+.q .itens{margin-top:10px;border-top:0}
+.q .item{grid-template-columns:92px minmax(0,1fr) auto}.q .item--sem-quando{grid-template-columns:minmax(0,1fr) auto}
+.q .vazio{border-top:0;padding:12px 0 0}
+.q > div > .msg:first-child{margin-top:14px}.q > div > .dia:first-child{margin-top:14px}
+.bh .nada{white-space:nowrap}
+.q--pilha > h2:not(:first-child){margin-top:38px}
+.fch > .casa-tit + div > .fx:first-child{border-top:0;padding-top:28px}
+.fch > .casa-tit + .fx{border-top:0;padding-top:28px}
+.fx > .q:not(.i) ~ .q.i{margin-top:44px}
+.fch > .casa-tit ~ div > .fonte:last-child{margin:-18px 0 56px}
+.fch > .casa-tit ~ div > .nota + .fonte:last-child{margin-top:12px}.fch > .casa-tit ~ div > .fx + .nota{margin-top:-18px}
+.fch > .casa-tit + div > .vazio:first-child{border-top:0;padding-top:12px}
 
 /* colunas: a clara é o empenhado, a cheia é o pago */
 .cols{display:flex;align-items:flex-end;gap:14px;margin-top:20px}
@@ -817,8 +852,47 @@ section[id] > .fonte:last-child{margin-bottom:56px}
 .bh .tr{grid-column:1/-1}
 .tr{display:block;height:8px;background:var(--track);border-radius:4px;overflow:hidden;position:relative}
 .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--area)}.tr .e{background:var(--area-3)}.tr .n{background:var(--neutro)}.tr .k{background:var(--critica)}.tr .m{background:linear-gradient(180deg,var(--area) 50%,var(--critica) 50%)}.tr .x{background:var(--ponto)}
-.tr .cam{background:var(--camara)}.tr .sen{background:var(--senado)}
+.tr .cam{background:var(--camara)}.tr .sen{background:var(--senado)}.tr .v{background:var(--atencao)}
+/* votação nominal: o placar é uma barra, Sim cheio e Não claro */
+.plc{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--area) var(--s,0%),transparent var(--s,0%) calc(var(--s,0%) + 2px),var(--ponto) calc(var(--s,0%) + 2px))}
+.plc.cam{background:linear-gradient(90deg,var(--camara) var(--s,0%),transparent var(--s,0%) calc(var(--s,0%) + 2px),var(--ponto) calc(var(--s,0%) + 2px))}
+.plc.sen{background:linear-gradient(90deg,var(--senado) var(--s,0%),transparent var(--s,0%) calc(var(--s,0%) + 2px),var(--ponto) calc(var(--s,0%) + 2px))}
+.vts{list-style:none;margin:10px 0 0;padding:0}
+.vt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.vts > .vt:last-child{border-bottom:0}
+.tab .vts{margin:0}.tab .vt{padding:1px 0}
+.vt b{font-weight:400;text-align:right}.vt .plc{grid-column:1/-1}.vt .sub:last-child{text-align:right;white-space:nowrap}
+/* últimas votações: para cima, o que o Governo orientou; para baixo, o contrário */
+.mks{display:flex;gap:3px;height:56px;margin-top:8px;background:linear-gradient(var(--line-2),var(--line-2)) 0 50%/100% 1px no-repeat;--cor:var(--area)}
+.mks.cam{--cor:var(--camara)}.mks.sen{--cor:var(--senado)}
+.mks a{flex:1 1 0;min-width:0;display:flex;align-items:flex-start}.mks a::before{content:"";width:100%;height:26px;border-radius:2px;background:var(--cor)}
+.mks .df{align-items:flex-end}.mks .df::before{background:var(--critica)}
+.mks .sr{align-items:center}.mks .sr::before{height:3px;background:var(--neutro)}
+.mks a:is(:hover,:focus-visible)::before{box-shadow:0 0 0 1.5px var(--ink)}
 .bh li.eu{font-weight:500}
+/* um ponto por Casa em cada partido, na mesma régua de 0% a 100% */
+.dp{margin-top:12px;font-size:15px;line-height:20px}
+.dp > div{display:grid;grid-template-columns:minmax(0,128px) minmax(0,1fr) repeat(var(--k,1),54px);gap:0 14px;align-items:center;min-height:33px;border-bottom:1px solid var(--line)}
+.dp > div:last-child{border-bottom:0}
+.dp .dp__c{color:var(--sec);font-size:13px;line-height:18px}
+.dp > div > span:nth-child(n+3){text-align:right}
+.dp__e{display:flex;justify-content:space-between}.dp__e i{font-style:normal}
+.dp__t{position:relative;align-self:stretch;margin:0 6px;background:linear-gradient(var(--line-2),var(--line-2)) 50% 0/1px 100% no-repeat}
+.dp__t i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--area)}
+.dp__t .cam{background:var(--camara)}.dp__t .sen{background:var(--senado)}
+.dp__t b{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--ponto)}
+/* página de uma votação: placar, votos por partido e quem votou diferente do próprio partido */
+.placar{display:flex;justify-content:space-between;margin-top:16px}.placar > :last-child{text-align:right}
+.placar b{display:block;font-size:46px;line-height:52px;font-weight:300;letter-spacing:-.035em}
+.plc--g{height:12px;border-radius:6px;margin-top:12px}
+.tab .pil{margin-top:5px}.lc .pil{margin:4px 0 2px}
+.pil{display:flex;gap:2px;height:12px;min-width:4px}.pil i{min-width:2px;border-radius:2px}
+.pil .s,.leg2 .pil-s{background:var(--area)}.cam .pil .s,.leg2 .pil-s.cam{background:var(--camara)}.sen .pil .s,.leg2 .pil-s.sen{background:var(--senado)}
+.pil .n,.leg2 .pil-n{background:var(--neutro)}.pil .a,.leg2 .pil-a{background:var(--ponto)}.pil .x,.leg2 .pil-x{background:var(--track)}
+.ors td:first-child{width:104px;vertical-align:top}.ors td + td{color:var(--sec)}
+.dif{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 48px;margin-top:8px}
+.dif li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:20px}
+.dif li > .sub{text-align:right;font-size:13px;line-height:18px}.dif li > .sub b{font-weight:400;color:var(--ink)}
 .bh .pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;grid-column:1/-1;width:calc(100% + 20px);padding:8px 10px;margin:-8px -10px;border-radius:8px}
 .bh .pp:hover,.bh .pp[aria-pressed="true"]{background:var(--tinta)}.bh .pp[aria-pressed="true"]{font-weight:500}
 /* ranking com foto pequena ao lado da barra */
@@ -908,6 +982,8 @@ section[id] > .fonte:last-child{margin-bottom:56px}
 .lin .f{position:absolute;font-size:13px;line-height:18px;color:var(--sec);transform:translateY(-50%);left:100%;padding-left:10px;white-space:nowrap}.lin .f.a{color:var(--ink);font-weight:500}
 .lin .p{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--area);box-shadow:0 0 0 2px var(--branco)}.lin .p.b{background:var(--neutro)}
 .lin .x{position:absolute;top:0;bottom:0}
+.lin path.cam{stroke:var(--camara);stroke-width:2}.lin path.sen{stroke:var(--senado);stroke-width:2}.lin .p.cam{background:var(--camara)}.lin .p.sen{background:var(--senado)}
+.lin .f:is(.cam,.sen){color:var(--ink)}
 .lin.r{margin-right:104px}
 .mv path{stroke:var(--branco);stroke-width:.8}
 .mv .v0{fill:var(--mapa-1)}.mv .v1{fill:var(--mapa-2)}.mv .v2{fill:var(--mapa-3)}.mv .v3{fill:var(--mapa-4)}.mv .v4{fill:var(--mapa-5)}
@@ -955,7 +1031,7 @@ section[id] > .fonte:last-child{margin-bottom:56px}
   /* as abas passam da largura e correm para o lado, com a escolhida à vista (painel.js) */
   .abas{gap:0 24px;margin-left:calc(-1*var(--m));margin-right:calc(-1*var(--m));padding:0 var(--m)}
   .cab .abas{flex-basis:calc(100% + 2*var(--m));margin-left:calc(-1*var(--m));margin-right:calc(-1*var(--m))}
-  .bloco + .bloco,.resumo + .bloco,.fonte + .bloco{margin-top:36px;padding-top:28px}
+  .bloco + .bloco,.resumo + .bloco,.fonte + .bloco,.fch + .bloco{margin-top:36px;padding-top:28px}
   .casas,.casas--3,.colunas,.colunas--tab,.lado-a-lado,.cab--mapa,.cab--colunas,.praca{grid-template-columns:minmax(0,1fr);gap:28px 0}
   .praca{gap:0}
   .praca__mapa,.praca__quem{grid-column:1}
@@ -965,6 +1041,9 @@ section[id] > .fonte:last-child{margin-bottom:56px}
   .item__lado{text-align:left;white-space:normal}
   .resumo__l{grid-template-columns:minmax(0,1fr)}
   .resumo__rot:empty{display:none}
+  .q :is(.item,.item--sem-quando){grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
+  .q .item__quando{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.q .item__quando br{display:none}
+  .q .item__quando ~ .item__o{grid-column:1/-1;grid-row:2}.q .item__quando ~ .item__lado{text-align:right}
   .cifra__n,.numeros dd{font-size:min(28px,7.2vw);line-height:36px}
   .cifras,.cifras.cifras--faixa,.numeros,.numeros--5{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 20px}
   .casa .cifras:not(.cifras--faixa){grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1026,6 +1105,12 @@ section[id] > .fonte:last-child{margin-bottom:56px}
   .tq :is(th,td){padding-right:12px}.tq :is(th,td):nth-child(n+2){white-space:normal}
   .plen{--rot:0px;padding-top:24px}.plen__l{grid-template-columns:minmax(0,1fr)}.plen__l > span{padding-bottom:4px}.plen__m span{left:auto;right:8px}
   .faixa > span{border-right-width:1px}
+  /* no celular a régua do partido desce para a linha de baixo, com a largura toda */
+  .dp > div{grid-template-columns:minmax(0,1fr) repeat(var(--k,1),58px);gap:0 10px;padding:7px 0;font-size:16px}
+  .dp > div > :nth-child(2){grid-column:1/-1;grid-row:2}.dp > div > span:nth-child(3){grid-column-start:2}.dp__t{height:24px;margin:0 7px}
+  .q .andou{display:block}.q .andou::before{content:none}.sv__dia{display:block;margin-left:0}
+  .dif,.sv{grid-template-columns:minmax(0,1fr)}
+  .sv__b{margin-top:14px}.sems{gap:1px}
   .casa-tit h2{font-size:27px;line-height:34px}.duas{grid-template-columns:minmax(0,1fr)}
   .mud :is(th,td){padding-right:8px}.mud td{font-size:15px}
   .mud--3 thead{display:none}.mud--3 tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.mud--3 td{border:0!important;padding:0!important}

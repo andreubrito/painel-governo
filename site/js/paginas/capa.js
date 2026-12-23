@@ -46,7 +46,7 @@
   const CASA = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' };
   function quando(d, hoje) {
     const k = Math.round((new Date(d + 'T12:00') - new Date(hoje + 'T12:00')) / 864e5);
-    return k === 0 ? 'Hoje' : k === -1 ? 'Ontem' : k === 1 ? 'Amanhã' : k > -7 && k < 7 ? P.frase(diaSemana(d)).replace('-feira', '') : curta(d);
+    return k === 0 ? 'Hoje' : k === -1 ? 'Ontem' : k === 1 ? 'Amanhã' : k > -7 && k < 7 ? P.maiuscula(diaSemana(d)).replace('-feira', '') : curta(d);
   }
   function hoje(h) {
     const recesso = h.recesso && h.hoje >= h.recesso.inicio && h.hoje < h.recesso.fim, A = [], B = [], C = [];
@@ -54,13 +54,13 @@
     (h.prazos_7 || []).forEach(p => A.push(prazo(p)));
     (h.pauta_hoje || []).filter(e => e.plenario).forEach(e => A.unshift([esc(e.hora || 'Hoje'), `${esc(e.tipo || 'Sessão')} no ${esc(e.orgao_nome || e.orgao)}`]));
     (h.mpvs_novas || []).forEach(m => A.push([quando(m.data, h.hoje), `${lProp(m.chave)}, medida provisória nova`]));
-    // votações de plenário: o que foi aprovado ou rejeitado, uma por proposição
-    const vistas = new Set();
-    (h.votacoes || []).filter(v => v.prop && v.res).sort((a, b) => b.data.localeCompare(a.data)).forEach(v => {
+    // votações de plenário: uma por proposição, a mais nova e, no mesmo dia, a que mais decide (o texto antes do destaque e do requerimento)
+    const vistas = new Set(), ordem = ['turno2', 'texto', 'emendas_senado', 'texto_base', 'turno1', 'redacao', 'urgencia', 'destaque', 'emenda'], peso = v => { const i = ordem.indexOf(v.tp); return i < 0 ? 99 : i; };
+    (h.votacoes || []).filter(v => v.prop && v.res).sort((a, b) => b.data.localeCompare(a.data) || peso(a) - peso(b)).forEach(v => {
       if (vistas.has(v.prop)) return; vistas.add(v.prop);
-      B.push([quando(v.data, h.hoje), `${v.casa === 'camara' ? 'Câmara' : CASA[v.casa]} ${/^rejeit/i.test(v.res) ? 'rejeitou' : 'aprovou'} ${lProp(v.prop, v.rot)}`]);
+      B.push([quando(v.data, h.hoje), `${CASA[v.casa]} ${Q.decidiu(v)}`]);
     });
-    (h.mudancas || []).forEach(m => B.push([quando(m.data, h.hoje), `${lPar(m.id, m.nome)} foi ${m.para === 'S.PART.' ? 'para sem partido' : `do ${esc(part(m.de))} ao ${esc(part(m.para))}`}`]));
+    (h.mudancas || []).forEach(m => B.push([quando(m.data, h.hoje), (t => `${lPar(m.id, m.nome)} ${t[0].toLowerCase()}${t.slice(1)}`)(Q.trocou(m))]));
     (h.andamentos || []).filter(a => a.nivel === 'alto').forEach(a => B.push([quando(a.data.slice(0, 10), h.hoje), `${lProp(a.chave)}, ${esc(P.frase(a.rotulo).toLowerCase())}`]));
     const e = h.emendas, m = h.municipios && h.municipios.empenhos;
     if (e && !e.sem_comparacao && (e.d_pago > 0 || e.d_empenhado > 0)) C.push([curta(e.data_arquivo), `<a href="/emendas">${[e.d_pago > 0 ? `${R(e.d_pago)} pagos` : '', e.d_empenhado > 0 ? `${R(e.d_empenhado)} empenhados` : ''].filter(Boolean).join(' e ')}</a> em emendas`]);

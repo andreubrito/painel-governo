@@ -274,6 +274,7 @@ DELIBERACOES = {
     "preferencia": ("Preferência", "preferencia"),
     "recurso": ("Recurso", "recurso"),
     "requerimento": ("Requerimento de procedimento", "requerimento"),
+    "indicacao": ("Escolha de autoridade", None),
     "outro": ("Outra decisão", None),
 }
 _D_REGIME = re.compile(r"^Altera[çc][ãa]o do Regime de Tramita[çc][ãa]o", re.I)
@@ -324,6 +325,87 @@ def deliberacao_camara(descricao, aprovacao=None):
     else:
         res = {1: "aprovado", 0: "rejeitado", "1": "aprovado", "0": "rejeitado"}.get(aprovacao)
     return tipo, res
+
+
+# Votação nominal do Senado: a descrição diz o que foi a voto ("Votação nominal do Projeto de Lei nº 4.675...", "da
+# Mensagem nº 91..."), e o resultado vem em campo próprio. Mensagem, ofício e decreto em votação secreta são escolha de
+# autoridade. Conferido nas 452 votações nominais de 01/02/2023 a 16/12/2026.
+_S_REGRAS = (
+    ("urgencia", re.compile(r"urg[êe]ncia", re.I)),
+    ("requerimento", re.compile(r"^\W*(Vota[çc][ãa]o nominal d[oa]s? )?(Requerimento|decis[ãa]o da Presid)", re.I)),
+    ("destaque", re.compile(r"destacad|^(Vota[çc][ãa]o nominal )?(d[oa]s? )?(Art\.|§|Express[ãa]o|dispositivos|Cap[íi]tulo)", re.I)),
+    ("turno2", re.compile(r"\b(2º|segundo) turno", re.I)),
+    ("turno1", re.compile(r"\b(1º|primeiro) turno", re.I)),
+    ("emendas_senado", re.compile(r"Substitutivo da C[âa]mara", re.I)),
+    ("texto", re.compile(r"\(Substitutivo\)|\b(Projeto|Proposta|Medida Provis[óo]ria|PEC|PLP|PLV|PL)\b", re.I)),
+    ("emenda", re.compile(r"Emendas?|Subemenda", re.I)),
+)
+
+
+def tipo_votacao(casa, descricao, secreta=False):
+    """O que foi a voto numa votação nominal, na mesma lista de DELIBERACOES, para a Câmara e para o Senado."""
+    if casa == "camara":
+        return (deliberacao_camara(descricao) or ("outro",))[0]
+    if secreta:
+        return "indicacao"
+    d = descricao or ""
+    tipo = next((t for t, exp in _S_REGRAS if exp.search(d)), "outro")
+    if tipo == "texto" and re.match(r"\W*(Vota[çc][ãa]o nominal d[ae]s? )?Emendas? n", d, re.I) and not re.search(r"\(Substitutivo\)", d, re.I):
+        tipo = "emenda"
+    return "texto_base" if tipo == "texto" and _D_RESSALVA.search(d) else tipo
+
+
+# Votos Sim de que o texto precisa. Emenda à Constituição: três quintos (art. 60, § 2º); lei complementar: maioria absoluta
+# (art. 69); as demais, a maioria de quem votou. Vale para o texto, os turnos, o trecho destacado, as emendas e a volta da
+# outra Casa, não para requerimento. Conferido nas 367 votações nominais de PEC e de PLP desde 2023: nenhuma foge.
+_QUORUM = {("PEC", "camara"): 308, ("PEC", "senado"): 49, ("PLP", "camara"): 257, ("PLP", "senado"): 41}
+_COM_QUORUM = {"texto", "texto_base", "turno1", "turno2", "destaque", "emendas_senado", "emenda"}
+
+
+def votos_necessarios(casa, tipo, prop):
+    """Quantos votos Sim a proposição precisava ter, ou None quando basta a maioria de quem votou."""
+    return _QUORUM.get(((prop or "").split("-")[0], casa)) if tipo in _COM_QUORUM else None
+
+
+# Nomes curtos que a Câmara e o Senado dão às bancadas nas orientações de voto. O bloco vem com pedaços das siglas
+# ("Bl UniPpPsd..."): cada pedaço conhecido vira o nome do partido, e as reticências viram "e outros". Pedaço
+# desconhecido deixa o nome como veio.
+_BANCADAS = {
+    "Solidaried": "Solidariedade", "Republican": "Republicanos", "Republica": "Republicanos", "Progressistas": "PP",
+    "Banc Fem": "Bancada feminina", "B.Feminina": "Bancada feminina", "UNIÃO": "União", "NOVO": "Novo", "AVANTE": "Avante",
+    "REDE": "Rede", "PODE": "Podemos",
+}
+_PEDACOS = {
+    "Uni": "União", "Pp": "PP", "Psdb": "PSDB", "Psd": "PSD", "Psc": "PSC", "Mdb": "MDB", "Rep": "Republicanos", "Pode": "Podemos",
+    "Avan": "Avante", "Solid": "Solidariedade", "Prd": "PRD", "Pl": "PL", "PT": "PT", "Pt": "PT", "Cid": "Cidadania",
+}
+_RE_PEDACO = re.compile("Fdr(?:Psdb|PT|Pt)(?:Cid)?|" + "|".join(sorted(_PEDACOS, key=len, reverse=True)))
+
+
+def nome_bancada(nome):
+    """O nome da bancada como se lê, a partir do nome curto da fonte (vistos até 23/12/2026: 31 na Câmara e 22 no Senado)."""
+    nome = (nome or "").strip()
+    if nome.startswith("Fdr "):
+        return "Federação " + nome[4:].replace("CIDADANIA", "Cidadania").replace("REDE", "Rede")
+    m = re.fullmatch(r"Bl ([A-Za-z]+)(\.\.\.)?", nome)
+    if not m:
+        return _BANCADAS.get(nome, nome)
+    achados = _RE_PEDACO.findall(m[1])
+    if "".join(achados) != m[1]:
+        return nome
+    partes = ["Federação " + "-".join(_PEDACOS[p] for p in re.findall("Psdb|PT|Pt|Cid", a[3:])) if a.startswith("Fdr") else _PEDACOS[a] for a in achados]
+    if m[2]:
+        partes.append("outros")
+    return "Bloco " + (", ".join(partes[:-1]) + " e " + partes[-1] if len(partes) > 1 else partes[0])
+
+
+# grupos do filtro da lista de votações: o texto da proposição, partes dele, o procedimento e a escolha de autoridades
+GRUPOS_VOTACAO = (
+    ("texto", "Texto da proposição", ("texto", "texto_base", "turno1", "turno2", "emendas_senado", "redacao", "pressupostos")),
+    ("partes", "Destaques e emendas", ("destaque", "emenda")),
+    ("procedimento", "Urgência e requerimentos", ("urgencia", "requerimento", "preferencia", "recurso", "intersticio", "outro")),
+    ("indicacao", "Escolha de autoridade", ("indicacao",)),
+)
 
 
 # Nome por extenso na descrição → sigla da Câmara. Decreto legislativo e resolução de antes de 2019 têm outra sigla (PDC, PRC).

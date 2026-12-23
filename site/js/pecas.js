@@ -14,8 +14,7 @@ window.Q = (function () {
   const plural = (k, s, p) => `${n(k)} ${k === 1 ? s : p}`;
   const soma = (l, k) => l.reduce((a, x) => a + (x[k] || 0), 0);
   const MES = 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
-  const PART = { REPUBLICANOS: 'Republicanos', SOLIDARIEDADE: 'Solidariedade', PODE: 'Podemos', PODEMOS: 'Podemos', AVANTE: 'Avante', 'UNIÃO': 'União Brasil', CIDADANIA: 'Cidadania', SD: 'Solidariedade', PCDOB: 'PCdoB', REDE: 'Rede', NOVO: 'Novo', 'MISSÃO': 'Missão', PATRIOTA: 'Patriota', 'DEMOCRACIA CRISTÃ': 'Democracia Cristã', MOBILIZA: 'Mobiliza', AGIR: 'Agir', 'S/PARTIDO': 'sem partido', 'S.PART.': 'sem partido' };
-  const part = p => PART[p] || p || '';
+  const part = P.partido;
   // artigo do nome do partido: "do PT", "da Rede"
   const FEM = ['REDE', 'DEMOCRACIA CRISTÃ', 'DC'], doPart = p => `${FEM.includes(p) ? 'da' : 'do'} ${part(p)}`, paraPart = p => `para ${FEM.includes(p) ? 'a' : 'o'} ${part(p)}`;
   // "R$ 2,3 mi, 5% a mais que em 2024": variação em palavras
@@ -55,6 +54,24 @@ window.Q = (function () {
     const mx = de || Math.max(...l.map(x => x.v), 1);
     return `<ol class="rk">${l.map((x, i) => { const d = x.d || (tot ? `${pc(100 * x.v / tot)} dos votos válidos` : ''); return `<li><span>${i + 1}</span>${x.foto}<div class="c"><span>${x.url ? lk(x.url, esc(x.nome)) : esc(x.nome)}<small>${esc(part(x.part))}</small></span><span${d ? ` data-d="${esc(d)}"` : ''}>${x.txt || n(x.v)}</span>${trilho(x.v, mx, x.pago == null ? null : x.pago, x.el ? '' : 'n')}${x.nota ? `<em>${x.nota}</em>` : ''}</div></li>`; }).join('')}</ol>`;
   }
+  // troca de partido em palavras: "Foi do PDT para o Republicanos", "Saiu do PL e está sem partido", "Entrou no Novo"
+  const SEM = ['S/PARTIDO', 'S.PART.'];
+  const trocou = m => SEM.includes(m.para) ? `Saiu ${esc(doPart(m.de))} e está sem partido` : SEM.includes(m.de) ? `Entrou n${esc(doPart(m.para).slice(1))}` : `Foi ${esc(doPart(m.de))} ${esc(paraPart(m.para))}`;
+  // o que a votação decidiu, em palavras e com o link: "aprovou a urgência do PL 1/2026", "manteve um trecho da PEC 2/2025"
+  function decidiu(v) {
+    const fem = /^(PEC|MPV|MSF)/.test(v.prop || ''), ap = /^rejeit/i.test(v.res) ? 'rejeitou' : 'aprovou', lig = P.lProp(v.prop, v.rot), o = fem ? 'a' : 'o', d = fem ? 'da' : 'do', a = fem ? 'à' : 'ao';
+    const T = { texto_base: 'o texto-base ' + d, urgencia: 'a urgência ' + d, redacao: 'a redação final ' + d, emendas_senado: 'as mudanças da outra Casa n' + o, emenda: 'uma emenda ' + a, preferencia: 'a preferência ' + d, intersticio: 'a dispensa de prazo ' + d, pressupostos: 'a relevância e a urgência ' + d, recurso: 'um recurso sobre ' + o, requerimento: 'um requerimento sobre ' + o, outro: 'uma decisão sobre ' + o };
+    if (v.tp === 'destaque') return /^texto/i.test(v.res) ? `${/suprim/i.test(v.res) ? 'retirou' : 'manteve'} um trecho ${d} ${lig}` : `${ap} um destaque ${d} ${lig}`;
+    if (v.tp === 'turno1' || v.tp === 'turno2') return `${ap} em ${v.tp === 'turno1' ? 'primeiro' : 'segundo'} turno ${o} ${lig}`;
+    return `${ap} ${T[v.tp] || o} ${lig}`;
+  }
+  // votação nominal: a barra do placar (Sim cheio, Não claro) e a linha com o que foi a voto, o resultado e a orientação do Governo
+  const COR_CASA = { camara: 'cam', senado: 'sen' };
+  const placar = (s, nao, casa) => `<span class="plc ${COR_CASA[casa] || ''}"${s + nao ? ` style="--s:${(100 * s / (s + nao)).toFixed(1)}%"` : ''} aria-hidden="true"></span>`;
+  const orientou = v => v.sec ? 'Votação secreta' : v.og === 'S' || v.og === 'N' ? `Governo orientou ${P.VOTOS[v.og]}` : 'Sem orientação do Governo';
+  const voto = (v, tipos, quando) => { const og = orientou(v); return `<li class="vt"><span>${P.lVot(v.id, v.rot)} <span class="nada">${esc((tipos && tipos[v.tp]) || '')}</span></span><b>${esc(v.res || 'Sem resultado')}</b>${placar(v.s, v.n, v.casa)}<span class="sub">${quando ? `${quando}, ${/^Gov/.test(og) ? og : og[0].toLowerCase() + og.slice(1)}` : og}</span><span class="sub">${n(v.s)} a ${n(v.n)}</span></li>`; };
+  // uma marca por votação, da mais antiga à mais nova: para cima, o resultado foi o que o Governo orientou; para baixo, não foi
+  const marcas = (l, casa, tipos, alt) => `<div class="mks ${COR_CASA[casa] || ''}" role="group" aria-label="${esc(alt)}">${l.map(([id, dia, rot, tp, res, og, gv, s, nao]) => `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}" class="${gv === false ? 'df' : gv ? 'ig' : 'sr'}" aria-label="${esc(rot)}, ${P.data(dia)}" data-d="${esc(`<b>${esc(rot)}</b>${tipos[tp] ? ' · ' + esc(tipos[tp]) : ''}<br>${P.data(dia)}. ${esc(res || 'Sem resultado')}, ${n(s)} a ${n(nao)}<br>Governo orientou ${P.VOTOS[og]}`)}"></a>`).join('')}</div>`;
   // pessoa, bancada ou lugar dentro de uma tabela: foto pequena, nome e uma linha de apoio
   const pes = (foto, nome, sub) => `<span class="pes">${foto || ''}<span>${nome}${sub ? `<span class="sub">${sub}</span>` : ''}</span></span>`;
   const avUf = uf => P.UFS[uf] ? `<span class="av av--uf" aria-hidden="true">${P.bandeira(uf, 'band--fio')}</span>` : av('', '');
@@ -228,5 +245,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre };
+  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, voto, trocou, decidiu, marcas, COR_CASA };
 })();

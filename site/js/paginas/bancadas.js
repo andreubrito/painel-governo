@@ -3,7 +3,7 @@
   'use strict';
   const { esc, json, data, fonte, UFS } = P, { n, pc, plural, part, q, fx } = Q;
   const CASA = { camara: { nome: 'Câmara dos Deputados', em: 'na Câmara', total: 513, cor: 'cam' }, senado: { nome: 'Senado Federal', em: 'no Senado', total: 81, cor: 'sen' } };
-  const lPart = s => s === 'S/PARTIDO' ? 'Sem partido' : Q.lk('/partido?sigla=' + encodeURIComponent(s), esc(part(s)));
+  const { lPart } = P;
   const quem = (m, sub) => Q.pes(Q.av(Q.fotoPar(m.id), m.nome), Q.lPar(m.id, m.nome), sub);
   const cel = () => matchMedia('(max-width:860px)').matches;
   const difere = d => d > 0 ? '+' + d : d === 0 ? '0' : '−' + Math.abs(d);
@@ -76,7 +76,7 @@
 
   function movimentos(b) {
     const tr = ['camara', 'senado'].flatMap(c => b[c].mudancas.map(m => ({ ...m, casa: c }))).sort((x, y) => (y.data || '').localeCompare(x.data || '')), sai = b.camara.afastamentos;
-    const vai = m => m.para === 'S/PARTIDO' ? `Saiu ${esc(Q.doPart(m.de))} e está sem partido` : m.de === 'S/PARTIDO' ? `Entrou ${esc(Q.paraPart(m.para).replace(/^para ([ao])/, 'n$1'))}` : `${P.maiuscula(esc(Q.doPart(m.de)))} ${esc(Q.paraPart(m.para))}`;
+    const vai = Q.trocou;
     const motivo = s => String(s || '').split(' - ').pop().replace('Afastamento de Suplente (automático)', 'Suplente: o titular voltou');
     return fx(q('', '<span id="trocas">Trocas de partido</span>', 'Deputados e senadores, nos últimos 180 dias', tr.length ? Q.abre(tr.length, 10, k => Q.tq([['Data'], ['Parlamentar'], ['Movimento']], tr.slice(0, k).map(m => [data(m.data), quem(m, `${m.casa === 'camara' ? 'Câmara' : 'Senado'}, ${esc(m.uf || '')}`), vai(m)]), 'mud mud--3'),
         { pe: Q.csv('trocas_de_partido', [['Data', m => data(m.data)], ['Parlamentar', m => m.nome], ['Casa', m => P.CASAS[m.casa]], ['UF', m => m.uf], ['De', m => m.de], ['Para', m => m.para]], tr) }) : '<p class="sub">Nenhuma troca de partido no período.</p>'),
