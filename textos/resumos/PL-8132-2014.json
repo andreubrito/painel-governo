@@ -1,21 +1,21 @@
 {
  "chave": "PL-8132-2014",
  "rotulo": "PL 8132/2014",
- "dica": "Cria 82 cargos de Juiz de Tribunal Regional Federal, distribuídos entre os Tribunais Regionais Federais da 1ª, 2ª, 3ª, 4ª e 5ª Regiões, e cria cargos efetivos, em comissão e funções comissionadas nos quadros de pessoal desses tribunais.",
- "ficha": "Distribui os 82 cargos de juiz assim: 33 na 1ª Região, 12 na 2ª, 17 na 3ª, 12 na 4ª e 8 na 5ª. As nomeações seguem as disponibilidades orçamentárias e a conveniência administrativa dos tribunais. As Turmas terão no mínimo 4 juízes, e o Tribunal da 3ª Região deverá criar pelo menos duas Turmas e uma Seção com competência exclusiva criminal. As despesas correm à conta dos recursos orçamentários dos tribunais, respeitados os limites da Lei de Responsabilidade Fiscal.",
+ "dica": "Cria 48 cargos de desembargador federal nos Tribunais Regionais Federais da 1ª à 5ª Região e cargos e funções comissionadas nas equipes dos Tribunais da 1ª à 6ª Região.",
+ "ficha": "Cria 48 cargos de desembargador federal: 21 no Tribunal Regional Federal da 1ª Região, 4 no da 2ª, 8 no da 3ª, 9 no da 4ª e 6 no da 5ª, além de cargos efetivos, em comissão e funções comissionadas nos tribunais da 1ª à 6ª Região. Os 6 primeiros desembargadores instalados dos 21 da 1ª Região vão para 2 Turmas descentralizadas no Amazonas. Esses cargos e funções de apoio serão implantados aos poucos, e o preenchimento segue a Constituição e a legislação orçamentária.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/796251",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1288100"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220411"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1288100",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220411",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2026-12-21",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

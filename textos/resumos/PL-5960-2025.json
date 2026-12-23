@@ -1,15 +1,17 @@
 {
  "chave": "PL-5960-2025",
  "rotulo": "PL 5960/2025",
- "dica": "Institui o Marco de Fomento à Economia Digital, que trata do uso de conteúdos por plataformas digitais e sistemas de inteligência artificial em respostas automatizadas, de bases públicas de dados anonimizados, de financiamento e de certificação de sistemas de IA.",
- "ficha": "Também prevê mecanismos de fomento ao ecossistema digital brasileiro, entidades de autorregulação e padronização em IA e autorização para criar o instituto de segurança e oportunidades em IA. Vale para plataformas e sistemas de IA que, por exemplo, dão respostas automatizadas a usuários finais ou usam algoritmos para publicidade ou recomendação. Ficam fora os sistemas de IA usados só em funções industriais, mecânicas, energéticas ou de automação de processos produtivos que não coletem dados de usuários finais.",
+ "dica": "Cria o Marco da Economia Digital, com uma política federal para desenvolver tecnologias e serviços digitais, como inteligência artificial, software, computação em nuvem, centros de dados, semicondutores e cibersegurança.",
+ "ficha": "Cria o Marco da Economia Digital, com a Política de Desenvolvimento da Economia Digital e seus instrumentos de fomento. Aplica-se à administração federal e aos instrumentos federais de apoio público; estados, Distrito Federal e municípios podem aderir por instrumento de cooperação. A política busca ampliar a capacidade do país de desenvolver, usar e exportar tecnologias digitais, elevar a produtividade e reduzir dependências tecnológicas críticas. O fomento abrange inteligência artificial, software, nuvem, centros de dados, conectividade, semicondutores, dados, cibersegurança e formação de profissionais, entre outras áreas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2587636",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3051792"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215814"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3051792",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215814",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

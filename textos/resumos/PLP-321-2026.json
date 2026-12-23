@@ -1,21 +1,22 @@
 {
  "chave": "PLP-321-2026",
  "rotulo": "PLP 321/2026",
- "dica": "Eleva o crédito presumido de IBS e CBS na compra de resíduos sólidos de coletores incentivados e adia o recolhimento desses tributos quando eles fornecem resíduos e serviços a empresas do regime regular.",
- "ficha": "O crédito presumido passa a ser calculado pela soma das alíquotas de referência do IBS estadual e municipal a partir de 2029 e pela alíquota de referência da CBS a partir de 2027. O recolhimento fica diferido no fornecimento de resíduos e nos serviços de coleta, triagem, transporte e logística reversa feitos por coletores incentivados. O adiamento vale só para essa operação, e não para as seguintes.",
+ "dica": "Muda regras de tributos para verbas de fomento cultural, parcerias de produção para o SUS, passagens aéreas e resíduos sólidos fornecidos por coletores incentivados.",
+ "ficha": "Tira da base de cálculo do imposto de renda, da CSLL e da receita do Simples Nacional recursos de fomento cultural e audiovisual, salvo a remuneração própria do proponente ou agente cultural. Permite deduzir do IRPJ e da CSLL receitas não operacionais ligadas a investimentos de parceiro privado em Parcerias para o Desenvolvimento Produtivo do SUS. No voo regular de passageiros, o IBS e a CBS seguem a alíquota da data de emissão do bilhete. Adia o recolhimento desses tributos nos resíduos sólidos e serviços fornecidos por coletores incentivados a contribuintes do regime regular.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2660024",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3205402"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177138",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e9d9f350-4707-4812-b113-b5a6db097f61"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3205402",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e9d9f350-4707-4812-b113-b5a6db097f61",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
