@@ -3,7 +3,7 @@
 Lê o Modelo (tratamento/modelo.py) e grava em <saida>/:
   meta.json, busca.json, hoje.json, bancadas.json, comissoes.json, governismo.json,
   votacoes.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
-  partido/<sigla>.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json,
+  partido/<sigla>.json, partidos.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json,
   semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana), capa.json
 A saúde dos dados (saude.json) e as fontes (fontes.json) são gravadas pelo pipeline.
 """
@@ -22,6 +22,10 @@ from tratamento.modelo import chave_busca, rotulo_prop
 
 FERIADOS_FIXOS = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"}
 N_FATIAS = 512
+# Trocas de partido contam depois da posse. O histórico da Câmara registra, de 1º a 3/2/2023, 189 idas e voltas da abertura
+# da legislatura (o partido da eleição, o anterior e o de hoje no mesmo dia), que não são trocas; e siglas que já não existiam.
+POSSE_LEGISLATURA = "2023-02-04"
+SIGLAS_EXTINTAS = {"PFL", "PPS", "PMDB", "PR", "PRB", "PTN", "PEN", "PTDOB", "PSDC", "PHS", "PRP", "PPL", "PSL", "DEM"}
 TIPOS_PRINCIPAIS = ("PL", "PLP", "PEC", "MPV", "PLN", "PDL", "PLV", "PRC", "PDC")  # proposições são divididas em fatias pelo número (numero % N_FATIAS)
 
 
@@ -500,6 +504,13 @@ class Recortes:
         return {"taxa": round(100 * a / n, 1) if n else None, "al": a, "n": n}
 
     # ------------------------------------------------------------------ partidos
+    @staticmethod
+    def _trocas(p, desde=POSSE_LEGISLATURA):
+        """[(de, para, data)] das trocas de partido de um parlamentar a partir de `desde`."""
+        hist = p.get("partidos") or []
+        return [(a["sigla"], b["sigla"], b["desde"]) for a, b in zip(hist, hist[1:])
+                if a["sigla"] != b["sigla"] and (b.get("desde") or "") >= desde and (a["sigla"] or "").upper() not in SIGLAS_EXTINTAS]
+
     def _partidos(self):
         m = self.m
         siglas = set(m.partidos) | {p["partido"] for p in m.parl.values() if p.get("em_exercicio")}
@@ -510,30 +521,30 @@ class Recortes:
             casas = {}
             for casa in ("camara", "senado"):
                 membros = sorted([p for p in m.parl.values() if p["casa"] == casa and p.get("em_exercicio") and p["partido"] == s], key=lambda p: chave_busca(p["nome"]))
-                lider = None
+                titulo = "Líder"
                 if casa == "camara":
-                    lider = (info.get("camara") or {}).get("lider")
+                    lider, titulo = (info.get("camara") or {}).get("lider"), (info.get("camara") or {}).get("lider_titulo")
                 else:
                     lider = next((l["pid"] for l in m.liderancas if l["casa"] == "SF" and l["partido"] == s and l.get("sigla_tipo") == "L"
                                   and (l.get("sigla_unidade") or "") in ("P", "PA", "PART")), None)
+                if (m.parl.get(lider) or {}).get("partido") != s or not m.parl[lider].get("em_exercicio"):
+                    lider = None   # a fonte ainda lista como líder quem já saiu do partido ou do mandato
                 casas[casa] = {"bancada": len(membros), "membros": [{"id": p["id"], "nome": p["nome"], "uf": p.get("uf"),
                                                                      "gov": (p.get("governismo") or {}).get("taxa"), "nv": (p.get("governismo") or {}).get("votos"),
                                                                      "tom": (self.disc_resumo.get(p["id"]) or {}).get("apoio"),
                                                                      "tav": (self.disc_resumo.get(p["id"]) or {}).get("avaliam"),
                                                                      "tl": (self.disc_resumo.get(p["id"]) or {}).get("lidos"),
                                                                      "tc": (self.disc_resumo.get(p["id"]) or {}).get("cont")} for p in membros],
+                               "lider_uf": (m.parl.get(lider) or {}).get("uf"),
                                "tom": self.tom_partido.get((casa, s)),
-                               "lider": lider if lider in m.parl else None,
-                               "lider_nome": ((m.parl.get(lider) or {}).get("nome") or (info.get("camara") or {}).get("lider_nome")) if lider and casa == "camara" else (m.parl.get(lider) or {}).get("nome") if lider else None,
+                               "lider": lider, "lider_nome": (m.parl.get(lider) or {}).get("nome"), "lider_titulo": titulo if lider else None,
                                "governismo": self._gov_partido(casa, s), "governismo_ano": (self.gov_partidos.get(casa) or {}).get(s) or {},
                                "bloco": self._bloco(casa, s)}
             # entradas e saídas na legislatura (Câmara, pelo histórico)
             mov = []
             for p in m.parl.values():
-                hist = p.get("partidos") or []
-                for a, b in zip(hist, hist[1:]):
-                    if (a["sigla"] == s or b["sigla"] == s) and a["sigla"] != b["sigla"] and (b.get("desde") or "") >= "2023-02-01":
-                        mov.append({"id": p["id"], "nome": p["nome"], "casa": p["casa"], "de": a["sigla"], "para": b["sigla"], "data": b.get("desde")})
+                mov += [{"id": p["id"], "nome": p["nome"], "casa": p["casa"], "uf": p.get("uf"), "de": de, "para": para, "data": dia}
+                        for de, para, dia in self._trocas(p) if s in (de, para)]
             mov.sort(key=lambda x: x["data"] or "", reverse=True)
             props = []
             for k, pr in m.props.items():
@@ -556,6 +567,13 @@ class Recortes:
             self.fichas_partidos[s] = ficha
             gravar(self.saida, f"partido/{_arq(s)}.json", ficha)
         self.cont["partidos"] = len(self.fichas_partidos)
+        # os partidos lado a lado: a ficha usa para dizer a posição de cada um, sem abrir as outras fichas
+        gravar(self.saida, "partidos.json", {
+            "campos": ["sigla", "nome", "camara", "senado", "camara_2027", "senado_2027", "gov_camara", "gov_senado", "prefeitos", "habitantes"],
+            "linhas": [[s, f["nome"], f["casas"]["camara"]["bancada"], f["casas"]["senado"]["bancada"], f["eleitos_2027"]["camara"], f["eleitos_2027"]["senado"],
+                        f["casas"]["camara"]["governismo"]["taxa"], f["casas"]["senado"]["governismo"]["taxa"], (f["prefeitos"] or {}).get("n"), (f["prefeitos"] or {}).get("pop")]
+                       for s, f in self.fichas_partidos.items()],
+            "fonte": self._fonte("camara", "senado", "tse")})
 
     def _bloco(self, casa, s):
         blocos = self.m.blocos_camara if casa == "camara" else self.m.blocos_senado
@@ -565,9 +583,36 @@ class Recortes:
         return None
 
     # ------------------------------------------------------------------ bancadas
+    def _lideres(self):
+        """Quem fala pelo governo, pela maioria, pela minoria e pela oposição na Câmara, no Senado e no Congresso, uma vez cada um.
+        O Senado lista os líderes do Congresso com um código próprio mesmo quando são deputados: vale a ficha do deputado."""
+        m, papeis, casas = self.m, ("Governo", "Maioria", "Minoria", "Oposição"), ("camara", "senado", "congresso")
+        deputados = {chave_busca(p["nome"]): p["id"] for p in m.parl.values() if p["casa"] == "camara" and p.get("em_exercicio")}
+        achados = [(l["bancada"] or "", l["pid"]) for l in m.lideres_camara if l["titulo"] == "Líder"]
+        for l in m.liderancas:
+            if l["casa"] in ("SF", "CN") and l.get("sigla_tipo") == "L":
+                pid = l["pid"] if (m.parl.get(l["pid"]) or {}).get("em_exercicio") else deputados.get(chave_busca(l["nome"] or ""), l["pid"])
+                achados.append((l["unidade"] or "", pid))
+        out = {}
+        for unidade, pid in achados:
+            papel = next((x for x in papeis if re.search(rf"\b{x}\b", unidade)), None)
+            p = m.parl.get(pid)
+            if not papel or not p:
+                continue
+            casa = "congresso" if re.search(r"\bCN\b|Congresso", unidade) else "camara" if re.search(r"\bCD\b|Câmara", unidade) else "senado"
+            out.setdefault((papel, casa, p["id"]), {"papel": papel, "casa": casa, "id": p["id"], "nome": p["nome"], "partido": p["partido"], "uf": p.get("uf")})
+        return sorted(out.values(), key=lambda x: (papeis.index(x["papel"]), casas.index(x["casa"]), x["nome"]))
+
     def _bancadas(self):
         m = self.m
-        out = {}
+        out = {"liderancas": self._lideres()}
+        lider_do_bloco = {l["bancada"]: l["pid"] for l in m.lideres_camara if l["titulo"] == "Líder"}
+        lider_do_bloco.update({l["bloco"]: l["pid"] for l in m.liderancas if l["casa"] == "SF" and l.get("sigla_tipo") == "L" and l.get("bloco")})
+
+        def lider(nome):
+            p = m.parl.get(lider_do_bloco.get(nome))
+            return {"id": p["id"], "nome": p["nome"], "partido": p["partido"]} if p and p.get("em_exercicio") else None
+
         for casa, total in (("camara", 513), ("senado", 81)):
             atual = Counter(p["partido"] for p in m.parl.values() if p["casa"] == casa and p.get("em_exercicio"))
             if casa == "camara":
@@ -578,29 +623,21 @@ class Recortes:
             for s in sorted(set(atual) | set(eleitos), key=lambda s: (-atual.get(s, 0), -eleitos.get(s, 0), s)):
                 f = self.fichas_partidos.get(s, {}).get("casas", {}).get(casa, {})
                 partidos.append({"sigla": s, "atual": atual.get(s, 0), "eleitos_2027": eleitos.get(s, 0), "lider": f.get("lider"),
-                                 "lider_nome": f.get("lider_nome"), "bloco": f.get("bloco"), "gov": (f.get("governismo") or {}).get("taxa"),
+                                 "lider_nome": f.get("lider_nome"), "lider_titulo": f.get("lider_titulo"), "lider_uf": f.get("lider_uf"), "bloco": f.get("bloco"), "gov": (f.get("governismo") or {}).get("taxa"),
                                  "ficha": s in self.fichas_partidos})
             if casa == "camara":
-                lid = [{"cargo": l["titulo"], "bancada": l["bancada"], "id": l["pid"], "nome": (m.parl.get(l["pid"]) or {}).get("nome"),
-                        "partido": (m.parl.get(l["pid"]) or {}).get("partido"), "tipo": l["tipo"]}
-                       for l in m.lideres_camara if (l["bancada"] or "").split(" ")[0] in ("Governo", "Maioria", "Minoria", "Oposição") and l["titulo"] == "Líder"]
-                blocos = [{"nome": b["nome"], "partidos": b["partidos"], "tipo": "Federação" if b.get("federacao") or "Federação" in b["nome"] else "Bloco",
-                           "cadeiras": sum(atual.get(x, 0) for x in b["partidos"]), "pelo_nome": b.get("pelo_nome")} for b in m.blocos_camara]
+                # um bloco pode ter uma federação dentro do nome ("UNIÃO, PP, …, Federação PSDB CIDADANIA, PODE") e continua sendo bloco
+                blocos = [{"nome": b["nome"], "partidos": b["partidos"], "tipo": "Federação" if b["nome"].startswith("Federação") and "," not in b["nome"] else "Bloco",
+                           "cadeiras": sum(atual.get(x, 0) for x in b["partidos"]), "pelo_nome": b.get("pelo_nome"), "lider": lider(b["nome"])} for b in m.blocos_camara]
             else:
-                lid = [{"cargo": l["cargo"], "bancada": l["unidade"], "id": l["pid"], "nome": l["nome"], "partido": l["partido"], "casa": l["casa"]}
-                       for l in m.liderancas if l["casa"] in ("SF", "CN") and l.get("sigla_tipo") == "L"
-                       and any(x in (l["unidade"] or "") for x in ("Governo", "Maioria", "Minoria", "Oposição"))]
                 blocos = [{"nome": b.get("apelido") or b["nome"], "nome_oficial": b["nome"], "partidos": b["partidos"], "tipo": "Bloco",
-                           "cadeiras": sum(atual.get(x, 0) for x in b["partidos"])} for b in m.blocos_senado if b["partidos"]]
+                           "cadeiras": sum(atual.get(x, 0) for x in b["partidos"]), "lider": lider(b["nome"])} for b in m.blocos_senado if b["partidos"]]
             mov = []
             desde = (self.hoje - dt.timedelta(days=180)).isoformat()
             for p in m.parl.values():
                 if p["casa"] != casa:
                     continue
-                hist = p.get("partidos") or []
-                for a, b in zip(hist, hist[1:]):
-                    if a["sigla"] != b["sigla"] and (b.get("desde") or "") >= desde:
-                        mov.append({"id": p["id"], "nome": p["nome"], "de": a["sigla"], "para": b["sigla"], "data": b.get("desde"), "uf": p.get("uf")})
+                mov += [{"id": p["id"], "nome": p["nome"], "de": de, "para": para, "data": dia, "uf": p.get("uf")} for de, para, dia in self._trocas(p, desde)]
             mov.sort(key=lambda x: x["data"] or "", reverse=True)
             fora = []
             if casa == "camara":
@@ -611,7 +648,7 @@ class Recortes:
                             fora.append({"id": p["id"], "nome": p["nome"], "partido": p["partido"], "uf": p.get("uf"), "data": ult["data"][:10],
                                          "situacao": ult.get("situacao"), "descricao": ult.get("descricao")})
                 fora.sort(key=lambda x: x["data"], reverse=True)
-            out[casa] = {"total": total, "em_exercicio": sum(atual.values()), "partidos": partidos, "liderancas": lid, "blocos": blocos,
+            out[casa] = {"total": total, "em_exercicio": sum(atual.values()), "partidos": partidos, "blocos": blocos,
                          "mudancas": mov, "afastamentos": fora[:40], "eleitos_total": sum(eleitos.values()),
                          "fonte": self._fonte(casa), "fonte_eleitos": self._fonte("tse")}
         gravar(self.saida, "bancadas.json", out)

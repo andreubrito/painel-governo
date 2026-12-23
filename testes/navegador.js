@@ -367,7 +367,7 @@ const ROTAS_PADRAO = [
         await abrir('/congresso/bancadas');
         await pg.click('.atalhos a[href="#senado-blocos"]'); await pg.waitForTimeout(400);
         const a1 = await pg.evaluate(() => ({ t: Math.round(document.getElementById('senado-blocos').getBoundingClientRect().top), fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')), y: Math.round(scrollY), n: document.querySelectorAll('.atalhos a').length }));
-        confere(a1.n === 9 && a1.y > 300 && a1.t >= a1.fixo && a1.t <= a1.fixo + 60, `${L} Bancadas: o atalho leva a “Blocos e federações” do Senado, logo abaixo do que fica fixo`, a1);
+        confere(a1.n === 7 && a1.y > 300 && a1.t >= a1.fixo && a1.t <= a1.fixo + 60, `${L} Bancadas: o atalho leva a “Blocos e federações” do Senado, logo abaixo do que fica fixo`, a1);
         await abrir('/congresso/pauta?todos=1');
         const dias = await pg.locator('.atalhos a').count();
         if (dias) {
@@ -417,9 +417,10 @@ const ROTAS_PADRAO = [
           const vis = [...fa.querySelectorAll(':scope > span')].filter(sg => !sg.firstElementChild.hidden);
           const rs = vis.map(sg => ({ r: sg.firstElementChild.getBoundingClientRect(), seg: sg.getBoundingClientRect() }));
           return { partidos: fa.children.length, siglas: vis.length, cabem: rs.every(x => x.r.width > 5 && x.r.right <= x.seg.right + 1), separadas: rs.every((x, k) => !k || x.r.left >= rs[k - 1].r.right),
-            legenda: fa.parentElement.parentElement.querySelectorAll('.faixa-rot__tom').length >= 1 };
+            // o trecho sem nome é de partido que está na tabela logo abaixo e na leitura em voz alta da faixa
+            lida: (fa.getAttribute('aria-label') || '').split(',').length === fa.children.length };
         }));
-        confere(fx.length >= 4 && fx.every(x => x.siglas >= 2 && x.cabem && x.separadas && x.legenda), `${L} Bancadas: faixas de cadeiras com a sigla onde cabe (${fx.map(x => x.siglas + ' de ' + x.partidos).join(', ')}) e legenda com o tom de cada partido`, fx);
+        confere(fx.length >= 4 && fx.every(x => x.siglas >= 2 && x.cabem && x.separadas && x.lida), `${L} Bancadas: faixas de cadeiras com a sigla onde cabe (${fx.map(x => x.siglas + ' de ' + x.partidos).join(', ')}) e todos os partidos na leitura em voz alta`, fx);
         // o que está em dia não tem cor: fica na cor do texto
         await abrir('/dados');
         const emDia = await pg.evaluate(() => { const e = document.querySelector('.estado.ok, .cifra__n.ok'); const t = document.createElement('span'); t.style.color = 'var(--ink)'; document.body.appendChild(t); const ink = getComputedStyle(t).color; t.remove(); return { tem: !!e, cor: e && getComputedStyle(e).color, ink }; });

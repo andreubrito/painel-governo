@@ -448,25 +448,25 @@ div.blk__tit{margin-top:2px}
 .colunas-ano span:has(i){background:var(--area-3)}
 .colunas-ano span i{display:block;background:var(--area)}
 .colunas-ano small{padding-top:7px;font-size:13px;border-top:1px solid var(--line-2);color:var(--sec)}
-/* faixa de cadeiras: um segmento por partido, em quatro tons da Casa. A sigla vai escrita sobre o segmento em que cabe
-   (bancadas.js mede) e a legenda repete a ordem com o tom de cada um */
-.faixa,.faixa-rot,.desf-cx{--t1:var(--area);--t2:var(--area-2);--t3:var(--area-3);--t4:var(--area-4)}
-:is(.casa--camara :is(.faixa,.faixa-rot)){--t1:var(--camara);--t2:var(--camara-2);--t3:var(--camara-3);--t4:var(--camara-4)}
-:is(.casa--senado :is(.faixa,.faixa-rot)){--t1:var(--senado);--t2:var(--senado-2);--t3:var(--senado-3);--t4:var(--senado-4)}
-.faixa-cx{position:relative;padding-top:19px}
-.faixa{display:flex;height:26px;width:100%;margin:6px 0 4px}
-.faixa > span{display:block;height:100%;min-width:1px;border-right:1.5px solid var(--fundo);background:var(--t1);position:relative}
-.faixa > span:first-child{border-radius:4px 0 0 4px}
-.faixa > span:last-child{border-right:0;border-radius:0 4px 4px 0}
-.faixa > span:nth-child(4n+2){background:var(--t2)} .faixa > span:nth-child(4n+3){background:var(--t3)} .faixa > span:nth-child(4n+4){background:var(--t4)}
-.faixa > span:hover{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
-.faixa > span > i{position:absolute;left:0;bottom:calc(100% + 5px);font-size:13px;line-height:1;white-space:nowrap;color:var(--ink)}
-.faixa__eixo{display:flex;justify-content:space-between;font-size:13px;color:var(--sec)}
+/* o plenário em faixa: um trecho por partido, na cor da Casa, com a linha da maioria absoluta atravessando hoje e 2027.
+   A sigla e o número vão dentro do trecho em que cabem (bancadas.js mede); a tabela abaixo traz todos */
+.desf-cx{--t1:var(--area);--t2:var(--area-2);--t4:var(--area-4)}
+.plen{--rot:84px;--c:var(--camara);position:relative;padding-top:26px;margin-top:22px}
+.plen--senado{--c:var(--senado)}
+.plen__l{display:grid;grid-template-columns:var(--rot) minmax(0,1fr);align-items:center}
+.plen__l + .plen__l{margin-top:12px}
+.plen__l > span{font-size:14px;color:var(--sec)}
+.faixa{display:flex;height:48px;width:100%}
+.faixa > span{display:block;height:100%;min-width:1px;border-right:2px solid var(--fundo);background:var(--c);overflow:hidden}
+.faixa > span:first-child{border-radius:5px 0 0 5px}
+.faixa > span:last-child{border-right:0;border-radius:0 5px 5px 0}
+.faixa > span:hover{background:var(--ink)}
+.faixa i{display:inline-block;padding:7px 0 0 7px;font-size:13px;line-height:17px;white-space:nowrap;color:var(--branco)}
+.faixa i :is(u,b){display:block;text-decoration:none}
+.plen__m{position:absolute;top:0;bottom:-6px;left:calc(var(--rot) + (100% - var(--rot))*var(--x));border-left:1.5px dashed var(--ink);pointer-events:none}
+.plen__m span{position:absolute;left:8px;top:-2px;font-size:13px;line-height:18px;white-space:nowrap;color:var(--sec)}
 .faixa-rot{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:8px 0 0}
 .faixa-rot b{font-weight:500}
-.faixa-rot__tom{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;background:var(--t1)}
-.faixa-rot__tom--2{background:var(--t2)} .faixa-rot__tom--3{background:var(--t3)} .faixa-rot__tom--4{background:var(--t4)}
-.meio{position:absolute;top:21px;bottom:-4px;width:0;border-left:1.5px dashed var(--ink)}
 
 /* ---------- fichas ---------- */
 .trilha{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:15px;color:var(--sec)}
@@ -709,6 +709,34 @@ span.av{display:grid;place-items:center;color:var(--sec);font-size:13px;overflow
 span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;font-weight:300}
 .quem h2{font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.01em}
 .quem p{margin-top:4px}.quem .sub{margin-top:10px}
+/* dois líderes, um embaixo do outro: retrato menor */
+.quem--p{grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:center}.quem--p .quem__foto{width:72px;height:96px;border-radius:10px}
+.quem--p + .quem--p{margin-top:18px}.quem--p h2{font-size:18px;line-height:24px}.quem--p .sub{margin-top:2px}.quem--p a{color:inherit;text-decoration:none}.quem--p a:hover{color:var(--area)}
+.quem__fed{margin-top:20px}
+/* Bancadas: quem fala por quem, o título de cada Casa, os círculos do voto com o governo e os blocos */
+#liderancas .fx{border-top:0;padding-top:30px}
+.lid{list-style:none;margin:10px 0 0;padding:0}
+.lid li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lid li:last-child{border-bottom:0}
+.lid li > .nada{flex:none;font-size:14px}
+.casa-tit{border-top:1px solid var(--line-2);padding-top:40px}
+.casa-tit h2{font-size:32px;line-height:40px;font-weight:400;letter-spacing:-.02em}
+.casa-tit .sub{margin-top:4px;font-size:16px}
+.casa-tit + .plen + .fonte{margin:14px 0 0}
+.casa-tit ~ .fx{border-top:0;padding-top:34px}
+#comCorpo > .casa-tit{border-top:0;padding-top:22px}
+#comCorpo > .fx:first-child{border-top:0}
+section[id] > .fonte:last-child{margin-bottom:56px}
+.bol svg{display:block;width:100%;height:auto;overflow:visible;margin-top:12px}
+.bol .g{stroke:var(--line);stroke-width:1}
+.bol text{font-size:13px;fill:var(--ink);pointer-events:none}.bol .ex{fill:var(--sec)}.bol .d{fill:var(--branco)}
+.bol .cam{fill:var(--camara)}.bol .sen{fill:var(--senado)}.bol a:is(:hover,:focus-visible) circle{fill:var(--ink)}
+:is(#abaBancadas,#abaComissoes) > :is(.atalhos,.filtros){margin-top:22px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:6px}
+.sem-cab thead{display:none}
+.blc .sub{display:block}.blc td{vertical-align:top}
+#tom{margin-top:44px}
+.q .tab-barra{margin-top:10px}
 .regs{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
 .regs > div{min-width:0}
 .regs > div > span:first-child{color:var(--sec);font-size:14px;line-height:20px;display:block}
@@ -781,7 +809,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .cols.mm{gap:2px}.cols.mm .e{border-radius:1.5px 1.5px 0 0}.cols.mm .par .e{opacity:.45}
 .anos{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;line-height:18px;color:var(--sec);padding-top:7px}
 .leg2{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;line-height:18px;color:var(--sec);margin-top:14px}
-.leg2 span{display:flex;align-items:center;gap:7px}.leg2 i{width:12px;height:12px;border-radius:3px;background:var(--area);flex:none}
+.leg2--mapa{justify-content:center}.leg2 span{display:flex;align-items:center;gap:7px}.leg2 i{width:12px;height:12px;border-radius:3px;background:var(--area);flex:none}
 .leg2 .l{background:var(--area-3)}.leg2 .n{background:var(--neutro)}.leg2 .k{background:var(--critica)}.leg2 .c{background:var(--ponto)}.leg2 .eu{border-radius:50%;background:var(--ink)}.leg2 .o{border-radius:50%;border:1.5px solid var(--ink);background:none}
 /* barras deitadas */
 .bh{margin-top:12px}
@@ -789,6 +817,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .bh .tr{grid-column:1/-1}
 .tr{display:block;height:8px;background:var(--track);border-radius:4px;overflow:hidden;position:relative}
 .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--area)}.tr .e{background:var(--area-3)}.tr .n{background:var(--neutro)}.tr .k{background:var(--critica)}.tr .m{background:linear-gradient(180deg,var(--area) 50%,var(--critica) 50%)}.tr .x{background:var(--ponto)}
+.tr .cam{background:var(--camara)}.tr .sen{background:var(--senado)}
 .bh li.eu{font-weight:500}
 .bh .pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;grid-column:1/-1;width:calc(100% + 20px);padding:8px 10px;margin:-8px -10px;border-radius:8px}
 .bh .pp:hover,.bh .pp[aria-pressed="true"]{background:var(--tinta)}.bh .pp[aria-pressed="true"]{font-weight:500}
@@ -854,6 +883,12 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 .pt path{fill:none;stroke-linecap:round}
 .pt .c{stroke:var(--ponto)}.pt .f{stroke:var(--area)}.pt .eu{fill:var(--ink);stroke:var(--branco);stroke-width:1.5}
 .pt .z{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:0}
+/* dois números de cada pessoa num plano: os limites de cada eixo vão escritos na ponta */
+.plano{position:relative;margin:22px 0 34px;border:solid var(--line-2);border-width:0 0 1px 1px}
+.plano__y,.plano__x{position:absolute;left:0;display:flex;justify-content:space-between;font-size:13px;line-height:18px;color:var(--sec);pointer-events:none}
+.plano__y{top:-10px;bottom:4px;flex-direction:column;align-items:flex-start;padding-left:8px}.plano__x{right:0;top:100%;padding-top:6px}
+.pt--cam .f{stroke:var(--camara)}.pt--sen .f{stroke:var(--senado)}
+.pt .diag{stroke:var(--neutro);stroke-width:1.2;stroke-dasharray:5 6;stroke-linecap:butt}
 .br .c{stroke:var(--ponto-2)}.nv{fill:var(--area);fill-opacity:.78;stroke:var(--tinta);stroke-width:1.5}
 .eixo{display:flex;justify-content:space-between;font-size:13px;line-height:18px;color:var(--sec);margin-top:8px}
 .regua{display:block;position:relative}
@@ -989,7 +1024,12 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
   .fch .cols{gap:8px}.fch .cols.mm{gap:1px}
   .bh li,.rk .c,.tq,.ord,.traj li,.traj h3,.elei h3,.abt h3{font-size:16px;line-height:22px}
   .tq :is(th,td){padding-right:12px}.tq :is(th,td):nth-child(n+2){white-space:normal}
+  .plen{--rot:0px;padding-top:24px}.plen__l{grid-template-columns:minmax(0,1fr)}.plen__l > span{padding-bottom:4px}.plen__m span{left:auto;right:8px}
+  .faixa > span{border-right-width:1px}
+  .casa-tit h2{font-size:27px;line-height:34px}.duas{grid-template-columns:minmax(0,1fr)}
   .mud :is(th,td){padding-right:8px}.mud td{font-size:15px}
+  .mud--3 thead{display:none}.mud--3 tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.mud--3 td{border:0!important;padding:0!important}
+  .mud--3 td:first-child{order:2;color:var(--sec);font-size:14px}.mud--3 td:nth-child(3){order:3;grid-column:1/-1;padding-left:44px!important;color:var(--sec);font-size:14px}
   /* emendas uma a uma: a emenda e o que falta na primeira linha, o autor embaixo */
   .so-cel{display:block!important}.so-desk{display:none!important}
   .emt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -1015,8 +1055,8 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
   .tipos button:not(:first-child) .cols > div:not(:first-child,:last-child) .r{visibility:hidden}.tipos .cols .r{white-space:nowrap}
   .tipos .cols > div:first-child .r{margin-right:-12px;text-align:left}.tipos .cols > div:last-child .r{margin-left:-12px;text-align:right}
   .nums{gap:8px 28px}
-  .quem{grid-template-columns:104px minmax(0,1fr);gap:18px}
-  .quem__foto{width:104px;height:139px}
+  .quem:not(.quem--p){grid-template-columns:104px minmax(0,1fr);gap:18px}
+  .quem:not(.quem--p) .quem__foto{width:104px;height:139px}
   .rk li{grid-template-columns:20px 34px minmax(0,1fr);gap:0 10px}
   .lin.r{margin-right:84px}
 }

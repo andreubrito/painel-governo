@@ -172,12 +172,9 @@ class Modelo:
         for p in ler(self.base, "camara", "partidos.json"):
             s = partido(p["sigla"])
             st = p.get("status") or {}
-            lider = st.get("lider") or {}
-            mid = re.search(r"/deputados/(\d+)", lider.get("uri") or "")
             self.partidos.setdefault(s, {"sigla": s, "nome": p.get("nome"), "camara": {}, "senado": {}})
             self.partidos[s]["nome"] = p.get("nome")
-            self.partidos[s]["camara"] = {"id": p["id"], "lider": f"camara-{mid.group(1)}" if mid else None, "lider_nome": lider.get("nome"),
-                                          "situacao": st.get("situacao"), "logo": p.get("urlLogo")}
+            self.partidos[s]["camara"] = {"id": p["id"], "lider": None, "situacao": st.get("situacao"), "logo": p.get("urlLogo")}
         self.blocos_camara = []
         brutos = ler(self.base, "camara", "blocos.json")
         com_lista = {partido(x.get("sigla")) for b in brutos for x in b.get("partidos", [])}
@@ -202,6 +199,16 @@ class Modelo:
             self.lideres_camara.append(item)
             if pid in self.parl:
                 self.parl[pid]["liderancas"].append({"cargo": l.get("titulo"), "bancada": l["bancada"]["nome"], "casa": "camara", "desde": l.get("dataInicio")})
+        # Quem lidera cada partido vem das lideranças vigentes: o campo "líder" da ficha do partido na API fica parado no
+        # tempo ou traz quem lidera outra coisa (em 23/12/2026, o PL aparecia com quem lidera a Minoria no Congresso).
+        titulos = {"Líder": "Líder", "Líder Administrativo": "Liderança administrativa", "Representante": "Representante"}
+        for s, info in self.partidos.items():
+            if "id" not in info["camara"]:
+                continue
+            do_partido = [(i["pid"], titulos[i["titulo"]]) for i in self.lideres_camara if i["tipo"] == "Partido Político" and partido(i["bancada"]) == s and i["titulo"] in titulos]
+            da_federacao = [(i["pid"], "Líder da federação") for i in self.lideres_camara if i["titulo"] == "Líder" and i["bancada"].startswith("Federação") and "," not in i["bancada"]
+                            and (self.parl.get(i["pid"]) or {}).get("partido") == s]
+            info["camara"]["lider"], info["camara"]["lider_titulo"] = (do_partido + da_federacao + [(None, None)])[0]
         for o in ler(self.base, "camara", "comissoes.json"):
             oid = f"camara-{o['id']}"
             membros = []
@@ -382,7 +389,7 @@ class Modelo:
             pid = f"senado-{l['codigoParlamentar']}" if l.get("casa") in ("SF", "CN") else None
             item = {"pid": pid, "nome": l.get("nomeParlamentar"), "casa": l.get("casa"), "cargo": l.get("descricaoTipoLideranca"),
                     "unidade": l.get("descricaoTipoUnidadeLideranca"), "partido": partido(l.get("siglaPartidoFiliacao")), "desde": l.get("dataDesignacao"),
-                    "sigla_tipo": l.get("siglaTipoLideranca"), "sigla_unidade": l.get("siglaTipoUnidadeLideranca")}
+                    "sigla_tipo": l.get("siglaTipoLideranca"), "sigla_unidade": l.get("siglaTipoUnidadeLideranca"), "bloco": l.get("nomeBloco")}
             self.liderancas.append(item)
             if pid and pid in self.parl:
                 self.parl[pid]["liderancas"].append({"cargo": l.get("descricaoTipoLideranca"), "bancada": l.get("descricaoTipoUnidadeLideranca"), "casa": "senado", "desde": l.get("dataDesignacao")})

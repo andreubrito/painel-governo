@@ -16,6 +16,8 @@ window.Q = (function () {
   const MES = 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
   const PART = { REPUBLICANOS: 'Republicanos', SOLIDARIEDADE: 'Solidariedade', PODE: 'Podemos', PODEMOS: 'Podemos', AVANTE: 'Avante', 'UNIÃO': 'União Brasil', CIDADANIA: 'Cidadania', SD: 'Solidariedade', PCDOB: 'PCdoB', REDE: 'Rede', NOVO: 'Novo', 'MISSÃO': 'Missão', PATRIOTA: 'Patriota', 'DEMOCRACIA CRISTÃ': 'Democracia Cristã', MOBILIZA: 'Mobiliza', AGIR: 'Agir', 'S/PARTIDO': 'sem partido', 'S.PART.': 'sem partido' };
   const part = p => PART[p] || p || '';
+  // artigo do nome do partido: "do PT", "da Rede"
+  const FEM = ['REDE', 'DEMOCRACIA CRISTÃ', 'DC'], doPart = p => `${FEM.includes(p) ? 'da' : 'do'} ${part(p)}`, paraPart = p => `para ${FEM.includes(p) ? 'a' : 'o'} ${part(p)}`;
   // "R$ 2,3 mi, 5% a mais que em 2024": variação em palavras
   const variou = (a, b, ano) => { const d = b ? 100 * (a / b - 1) : null; return d == null || !isFinite(d) || Math.abs(d) > 200 ? '' : Math.abs(d) < 0.05 ? `, o mesmo que em ${ano}` : `, ${pc(Math.abs(d))} a ${d > 0 ? 'mais' : 'menos'} que em ${ano}`; };
 
@@ -69,6 +71,12 @@ window.Q = (function () {
   }
   const porPartido = ls => Object.entries(ls.reduce((a, p) => (p && (a[p] = (a[p] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
   const tabPartidos = (l, k) => { const r = l.length > k + 1 ? l.slice(k) : []; return tq([['Partido'], ['Cadeiras', 1]], [...(r.length ? l.slice(0, k) : l).map(p => [lk('/partido?sigla=' + encodeURIComponent(p[0]), esc(part(p[0]))), n(p[1])]), ...(r.length ? [[`Outros ${r.length} partidos`, n(soma(r, 1))]] : [])]); };
+  // mapa de contagem: até cinco tons com limites inteiros, sem faixa vazia; com menos faixas, ficam os tons mais fortes
+  function faixas(vs) {
+    const l = vs.filter(v => v > 0).sort((a, b) => a - b), c = [...new Set([0, .3, .55, .75, .9].map(p => l[Math.floor(p * l.length)]))].filter(x => x != null), k = 5 - c.length;
+    const rot = i => i === c.length - 1 ? (c[i] === l[l.length - 1] ? n(c[i]) : `${n(c[i])} ou mais`) : c[i + 1] - c[i] === 1 ? n(c[i]) : `${n(c[i])} a ${n(c[i + 1] - 1)}`;
+    return { tom: v => v > 0 ? 't' + (k + c.filter(x => v >= x).length) : 't0', leg: c.length ? `<div class="leg2 leg2--mapa">${c.map((x, i) => `<span><i style="background:var(--mapa-${k + i + 1})"></i>${rot(i)}</span>`).join('')}</div>` : '' };
+  }
   // urna: v = {total, c:[[nome, partido, votos, pid, eleito]]}
   const urna = (v, k, eleito) => bh(v.c.slice(0, k).map(c => [`${lPar(c[3], c[0])} <span class="nada">${esc(part(c[1]))}${eleito && c[4] ? ', venceu' : ''}</span>`, pc(100 * c[2] / v.total), c[2] / v.total, null, c[4] || !eleito ? '' : 'n']), 1);
 
@@ -220,5 +228,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre };
+  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre };
 })();

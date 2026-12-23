@@ -89,7 +89,7 @@
     if (!p.governismo || !p.governismo.votos) return semVoto;
     return Q.linha([{ v: v('taxa'), c: 'a', n: p.nome }, { v: v('b_taxa'), c: 'b', n: part(p.partido) }], { h, alt: `Voto com o governo de ${p.nome}, por trimestre: ${TRIS.filter(t => T[t] && T[t].n).map(t => `${rotTri(t)}, ${pc(T[t].taxa)}`).join('; ')}`,
       dica: i => { const x = T[TRIS[i]]; return `<b>${rotTri(TRIS[i])}</b><br>${esc(p.nome)}: ${x && x.n ? `${pc(x.taxa)}, em ${nq(x.n, 'votação', 'votações')}` : 'sem votação com orientação'}<br>${esc(part(p.partido))}: ${x && x.b_n ? pc(x.b_taxa) : 'sem votação'}`; } })
-      + anosTri() + Q.leg2([['', esc(p.nome)], ['n', `Bancada do ${esc(part(p.partido))}`]]);
+      + anosTri() + Q.leg2([['', esc(p.nome)], ['n', `Bancada ${esc(Q.doPart(p.partido))}`]]);
   }
   function comContra(p, h) {
     const T = Object.fromEntries((p.governismo_trimestre || []).map(x => [x.t, x])), mx = Math.max(1, ...TRIS.map(t => T[t] ? T[t].n : 0));
