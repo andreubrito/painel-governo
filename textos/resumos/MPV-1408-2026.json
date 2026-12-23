@@ -1,0 +1,22 @@
+{
+ "chave": "MPV-1408-2026",
+ "rotulo": "MPV 1408/2026",
+ "dica": "Cria regime temporário, de adesão facultativa, para depósitos judiciais e administrativos e valores de precatórios e requisições de pequeno valor mantidos no Banco de Brasília (BRB), com transferência dessas obrigações a uma empresa pública do DF.",
+ "ficha": "Cria regime temporário para depósitos judiciais e administrativos e valores de precatórios e requisições de pequeno valor mantidos no BRB, conforme acordo homologado pelo Supremo. Autoriza transferir essas obrigações a uma empresa pública não financeira do Distrito Federal, que recebe ativos do BRB, e permite à Caixa fazer os pagamentos. A adesão exige que o banco, o governo que o controla e os tribunais credores aceitem todo o acordo. Exige ainda um fundo de reserva na Caixa e novos contratos dos Tribunais de Justiça com a Caixa, por ao menos quinze anos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2667676",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177177",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219978"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219978",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-19",
+ "escrito_em": "2026-12-22",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

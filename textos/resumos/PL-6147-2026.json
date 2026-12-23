@@ -1,15 +1,18 @@
 {
  "chave": "PL-6147-2026",
  "rotulo": "PL 6147/2026",
- "dica": "Muda o Código Penal para aplicar em dobro a pena do roubo quando o agente usa capacete de motociclista, ciclista, balaclava ou outro meio destinado a ocultar o rosto ou dificultar sua identificação pessoal.",
- "ficha": "Inclui no crime de roubo (art. 157 do Código Penal) um novo parágrafo, o § 2º-C. Se o agente usa capacete de motociclista, ciclista, balaclava ou qualquer outro meio destinado a ocultar o rosto ou dificultar sua identificação pessoal, aplica-se em dobro a pena prevista no caput do artigo.",
+ "dica": "Aumenta a pena de crimes dolosos com violência ou grave ameaça, inclusive roubo, quando o autor usa capacete, balaclava, máscara ou outro meio para esconder o rosto ou dificultar sua identificação.",
+ "ficha": "Muda o Código Penal para aumentar em 1/3 a pena de crimes dolosos com violência ou grave ameaça quando o autor usa capacete, balaclava, máscara ou outro meio para esconder o rosto ou dificultar a identificação. No roubo, o aumento vai de 1/3 até a metade. A regra geral não se aplica quando essa circunstância já fizer parte da definição do crime, o qualificar ou já for causa especial de aumento de pena.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2662557",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211125"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177252",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220294"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211125",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220294",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-22",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

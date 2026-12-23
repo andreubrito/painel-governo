@@ -1,0 +1,22 @@
+{
+ "chave": "PL-5981-2025",
+ "rotulo": "PL 5981/2025",
+ "dica": "Cria o Dia Nacional de Conscientização sobre as Doenças do Sangue, em 21 de março, e o inclui no calendário oficial de eventos de saúde.",
+ "ficha": "Cria o Dia Nacional de Conscientização sobre as Doenças do Sangue, celebrado todo ano em 21 de março; entram nesse grupo doenças como leucemias, linfomas e anemias. Entre os objetivos estão promover campanhas sobre diagnóstico precoce e tratamento, incentivar a doação voluntária de sangue e de medula óssea e estimular a pesquisa. O poder público poderá promover atividades em parceria com entidades da sociedade civil.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2588395",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176482",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/34792012-e4a6-49fe-9c74-ad9023e799d2"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/34792012-e4a6-49fe-9c74-ad9023e799d2",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-22",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

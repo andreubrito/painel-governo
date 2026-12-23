@@ -1,0 +1,22 @@
+{
+ "chave": "PL-6275-2026",
+ "rotulo": "PL 6275/2026",
+ "dica": "Reajusta a remuneração de servidores, cargos em comissão e funções de confiança da Defensoria Pública da União, em etapas a partir de 1º de setembro de 2027, e cria cargos em comissão no órgão.",
+ "ficha": "Reajusta vencimentos, gratificações de desempenho, cargos em comissão e funções de confiança da Defensoria Pública da União, com valores para 1º de setembro de 2027, 1º de julho de 2028 e 1º de julho de 2029. Cria cargos em comissão no quadro permanente, cujo preenchimento depende de autorização na lei de diretrizes orçamentárias, previsão no orçamento anual e dinheiro disponível. Os reajustes dependem de autorização expressa na lei orçamentária anual, com dotação prévia, e do cumprimento da Lei de Responsabilidade Fiscal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2665227",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177136",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ed4004d9-29aa-43a5-a337-27439b9ce446"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ed4004d9-29aa-43a5-a337-27439b9ce446",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-22",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

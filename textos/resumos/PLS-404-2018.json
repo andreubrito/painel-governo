@@ -1,0 +1,21 @@
+{
+ "chave": "PLS-404-2018",
+ "rotulo": "PLS 404/2018",
+ "dica": "Fixa em 20 anos a proteção de novas cultivares, com 25 anos para videiras, árvores frutíferas, florestais e ornamentais, plantas ornamentais e cana-de-açúcar.",
+ "ficha": "Muda a Lei de Proteção de Cultivares para que a proteção dure 20 anos a partir do Certificado Provisório de Proteção. O prazo é de 25 anos para videiras, árvores frutíferas, florestais e ornamentais, plantas ornamentais, seus porta-enxertos e cultivares de cana-de-açúcar. Uma das regras do art. 10, nas lavouras para processamento industrial, passa a valer só para produtores com ao menos 4 módulos fiscais ou 150 hectares, o que for maior. Os incisos I, IV e V desse artigo não se aplicam a flores e plantas ornamentais.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/134287",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6a057dfd-d53d-4bcb-a971-418219f206aa"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6a057dfd-d53d-4bcb-a971-418219f206aa",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2025-05-05",
+ "escrito_em": "2026-12-22",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,21 +1,22 @@
 {
  "chave": "PL-2493-2026",
  "rotulo": "PL 2493/2026",
- "dica": "Cria o crime de induzir ou instigar a mulher, cônjuge ou companheira, por violência psicológica, ao suicídio ou à automutilação, ou ajudá-la a isso, com pena de reclusão maior se houver lesão grave ou morte.",
- "ficha": "Acrescenta ao Código Penal esse crime, com pena maior quando há lesão grave, tentativa de suicídio ou morte, e aumento de até o dobro em casos como motivo torpe ou fútil, reincidência ou medida protetiva em vigor. Muda o Código de Processo Penal: em morte violenta de mulher ou suicídio ligado a violência doméstica, a investigação deve fazer perícia no local, ouvir familiares, amigos e colegas e avisar a família antes de qualquer pedido de arquivamento.",
+ "dica": "Cria o crime de induzir ou instigar mulher em situação de violência doméstica e familiar ao suicídio ou à automutilação, ou de auxiliá-la materialmente, e fixa medidas policiais em lesão grave ou gravíssima ou morte violenta de mulher com indício dessa violência ou de discriminação contra a mulher.",
+ "ficha": "Cria o crime de induzir ou instigar mulher em situação de violência doméstica e familiar ao suicídio ou à automutilação, ou de ajudá-la materialmente, com reclusão de 1 a 3 anos. A pena é de 2 a 5 anos se houver automutilação, tentativa de suicídio ou lesão grave ou gravíssima, e de 4 a 8 anos em caso de morte. A pena é duplicada em hipóteses como motivo torpe ou fútil, vítima menor ou medida protetiva de urgência em vigor. Em lesão grave ou gravíssima ou morte violenta de mulher com indícios de violência doméstica e familiar ou de menosprezo ou discriminação à condição de mulher, a polícia deve requisitar registros policiais e de saúde e verificar as medidas protetivas de urgência.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2626137",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132976"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177248",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220089"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132976",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220089",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-22",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
