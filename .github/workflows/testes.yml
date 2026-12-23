@@ -48,7 +48,7 @@ jobs:
           restore-keys: repasses-
       - name: Rotina (coleta, validação, recortes)
         env:
-          PAINEL_PRAZO_TOTAL: "3000"
+          PAINEL_PRAZO_TOTAL: "3600"
           PAINEL_TEMPO_PAC: "180"   # o Transferegov é lento; aqui basta uma parte da lista, na produção ela termina na próxima rotina
           # cada pedido de revisão parte do zero: aqui os coletores de prefeitos leem só um pedaço do país
           PAINEL_CADSUAS_SEGUNDOS: "90"
@@ -56,6 +56,7 @@ jobs:
           PAINEL_DIGISUS_SEGUNDOS: "60"
           PAINEL_NOTICIAS_DIAS: "5"
           PAINEL_DIARIO_SC_DIAS: "3"
+          PAINEL_CARREIRAS_SEGUNDOS: "120"   # votos antigos em partes: na produção a leitura termina na próxima rotina
           # fotos e satélite: só as primeiras cidades, para conferir o caminho; na produção elas vêm todas
           PAINEL_FOTOS_SEGUNDOS: "30"
           PAINEL_FOLHAS_SEGUNDOS: "45"

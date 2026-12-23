@@ -101,7 +101,7 @@ jobs:
           if [ "$MODO" = "rapida" ]; then
             PAINEL_FOTOS_SEGUNDOS=120 PAINEL_FOLHAS_SEGUNDOS=600 PAINEL_SATELITE_SEGUNDOS=180 PAINEL_PRAZO_TOTAL=1800 python pipeline.py --rapida
           else
-            PAINEL_FOLHAS_SEGUNDOS=1200 PAINEL_PRAZO_TOTAL=2700 python pipeline.py
+            PAINEL_FOLHAS_SEGUNDOS=1200 PAINEL_PRAZO_TOTAL=3600 python pipeline.py
           fi
       - name: Guarda o dado validado
         uses: actions/cache/save@v4

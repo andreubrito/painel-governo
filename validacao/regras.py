@@ -241,6 +241,8 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             r = resumo or {}
             (ok if r.get("parlamentares", 0) >= 0.9 * max(1, r.get("procurados", 0)) and r.get("parlamentares", 0) >= 500 else erro)(f"candidaturas de {r.get('parlamentares')} dos {r.get('procurados')} parlamentares procurados")
             (ok if r.get("cargos", 0) >= 500 else aviso)(f"cargos informados por {r.get('cargos')} deputados")
+            if r.get("sem_votos"):
+                aviso(f"votos de {', '.join(map(str, r['sem_votos']))} entram na próxima rodada")
         elif fonte == "bolsa_familia":
             r = resumo or {}
             (ok if r.get("municipios", 0) >= 5560 else erro)(f"{r.get('municipios')} municípios no último mês")

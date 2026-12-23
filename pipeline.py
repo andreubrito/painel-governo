@@ -19,6 +19,7 @@ Para simular a queda de uma fonte: PAINEL_DERRUBAR=senado python pipeline.py
 
 Prazos (para um serviço que para de responder não prender a rotina):
   PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600; os repasses e as candidaturas têm 1500, em PRAZO_PROPRIO); passado o prazo, a fonte falha e vale o dado anterior
+  PAINEL_CARREIRAS_SEGUNDOS   segundos para os votos das eleições antigas (padrão 900), da mais nova para a mais velha; o que faltar entra na próxima rodada
   PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 1500); a segunda tentativa
                        só acontece se ainda houver tempo
 """
@@ -43,8 +44,9 @@ FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas", "munic
           "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
           # quem está no cargo de prefeito; o leitor de sites vem por último, porque começa por quem as outras não confirmaram
           "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras"]
-# Os repasses vão por último e com mais tempo: a CGU limita os pedidos, e a primeira leitura dos 48 meses leva uns 12 minutos.
-ORDEM = [f for f in FONTES if f != "transferencias"] + ["transferencias"]
+# Os repasses vão no fim e com mais tempo: a CGU limita os pedidos, e a primeira leitura dos 48 meses leva uns 12 minutos.
+# As carreiras fecham a fila: a primeira leitura é a mais longa, e o que faltar dos votos antigos entra na próxima.
+ORDEM = [f for f in FONTES if f not in ("transferencias", "carreiras")] + ["transferencias", "carreiras"]
 PRAZO_PROPRIO = {"transferencias": 1500, "carreiras": 1500}   # carreiras: a primeira leitura soma uns 2 GB; depois, só com parlamentar novo
 # Mudam uma vez por dia, por semana ou por mês: só a rotina completa consulta
 SO_NA_COMPLETA = ("tse", "discursos", "municipios", "mapas", "transferencias", "eleicoes", "carreiras", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
