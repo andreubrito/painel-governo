@@ -213,6 +213,31 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .abas--pg :is(a,button){flex:1;min-height:60px;padding:0 20px;border-radius:0 24px 0 0;background:var(--tinta);color:var(--ink);font-size:21px;font-weight:800}
 .abas--pg :is([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]){background:var(--ink);color:var(--branco)}
 
+/* campo com mapa à direita (/estados): o mapa ocupa o lugar do quarto de círculo */
+.cab--mapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;padding-top:30px}
+.cab--mapa::before{width:min(52vw,900px)}
+.cab--mapa .abas{grid-column:1/-1;justify-self:start}
+.cab__mapa{min-width:0}
+.cab__mapa .mapa__cx{width:min(100%,560px);margin:0 auto}
+.cab__mapa .mapa__cx > img,.cab__mapa .mapa__cx > svg{display:block;width:100%;height:auto}
+.cab__mapa .mapa__cx > img{position:absolute;inset:0;height:100%}
+.cab__mapa .mapa__cx > svg{position:relative}
+.mapa.mapa--pais path{fill:transparent;stroke-width:1.6}
+.mapa.mapa--pais a:hover path,.mapa.mapa--pais a:focus-visible path{fill:var(--sombra-mapa);stroke:var(--branco)}
+.escala-cx{max-width:560px;margin:14px auto 0;font-size:14px;line-height:1.4}
+.escala-cx p{margin:0}
+.escala .m1{background:var(--mapa-1)}.escala .m2{background:var(--mapa-2)}.escala .m3{background:var(--mapa-3)}.escala .m4{background:var(--mapa-4)}.escala .m5{background:var(--mapa-5)}
+.escala-cx .escala{display:grid;align-items:start;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.escala-cx .escala span{min-width:0}
+.acha{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;max-width:560px}
+.acha .campo{flex:1 1 180px}
+.acha .campo--larga{flex:1.6 1 230px}
+.acha .campo > span{color:inherit}
+.acha .sel{width:100%;height:54px;border:0;color:var(--ink);font-size:17px}
+.acha .sel:disabled{opacity:1;background-color:var(--area-lav2);color:var(--sec)}
+.com-band{display:inline-flex;align-items:center;gap:11px}
+.com-band .band{width:33px;height:22px}
+
 h2,h3{font-family:var(--tit)}
 h2{margin:0;font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.012em;text-wrap:balance}
 h3{margin:0;font-size:19px;line-height:1.2;font-weight:700}
@@ -498,6 +523,7 @@ div.blk__tit{margin-top:2px}
 .rodape{max-width:var(--larg);margin:0 auto;padding:24px var(--m) 44px;border-top:3px solid var(--marca);display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;font-size:14px;color:var(--sec)}
 .rodape a{color:var(--ink)}
 .rodape p{margin:0;max-width:80ch}
+.rodape__ir{display:flex;flex-wrap:wrap;gap:8px 24px}
 
 /* login */
 .login{max-width:520px;margin:60px auto 0}
@@ -676,6 +702,9 @@ a.termo::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
 .placa{display:inline-block;padding:3px 10px;background:var(--branco);color:var(--area);font-weight:700;text-decoration:none}
 a.placa:hover{text-decoration:underline}
 .placa small{font-size:14px;font-weight:600}
+#acoes{margin-left:auto}
+.trilha .bt{height:40px}
+.placa-nota{margin-left:9px;font-size:14px}
 .praca__acoes{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:16px}
 .trilha{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:16px}
 .trilha a{display:inline-flex;align-items:center;gap:9px;min-height:28px}
@@ -719,6 +748,11 @@ a.placa:hover{text-decoration:underline}
 .conversa dd{margin:0;font-size:17px;line-height:1.5}
 .conversa dd button,.liga{border:0;background:none;padding:0;color:var(--area);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
 .conversa dd button:hover,.liga:hover{text-decoration-thickness:3px}
+.abaixo{margin-top:44px}
+/* número da ordem e fita do valor dentro da tabela */
+.posto{display:inline-block;min-width:1.9em;font-variant-numeric:tabular-nums;color:var(--sec)}
+.fita{display:inline-block;width:min(16vw,220px);height:14px;margin-right:12px;vertical-align:-1px;text-align:left}
+.fita i{display:block;height:100%;margin-left:auto;background:var(--area)}
 /* barras na horizontal e colunas por ano, em HTML */
 .barras{list-style:none;margin:14px 0 0;padding:0}
 .barras li{display:grid;grid-template-columns:minmax(90px,34%) minmax(0,1fr) auto;gap:14px;align-items:center;min-height:32px;font-size:16px}
@@ -796,7 +830,10 @@ a.placa:hover{text-decoration:underline}
   .numeros > div:last-child:nth-child(odd){grid-column:1/-1}
   .numeros dd{font-size:min(30px,7.4vw)}
   .aba-pg{padding-top:26px}
-  .lado-a-lado,.tres,.dois{grid-template-columns:minmax(0,1fr)}
+  .lado-a-lado,.tres,.dois,.cab--mapa{grid-template-columns:minmax(0,1fr)}
+  .cab--mapa::before{display:none}
+  .cab--mapa .abas{justify-self:stretch}
+  .acha{margin-top:18px}
   .conversa > div{grid-template-columns:minmax(0,1fr)}
   .conversa dd button,.liga{min-height:44px}
   .tres > article,.tres > article:first-child,.tres > article:last-child{padding:22px var(--m) 18px}

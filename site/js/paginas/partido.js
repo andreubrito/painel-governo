@@ -55,7 +55,7 @@
     const p = f.prefeitos, h = p.hoje, cifra = (n, r) => `<div class="cifra"><span class="cifra__n">${num(n)}</span><span class="cifra__r">${r}</span></div>`;
     return `<section class="bloco" id="prefeitos"><div class="bloco__top"><h2>Prefeitos</h2><span class="contagem">${h ? 'no cargo hoje e na eleição de 2024' : 'eleições de 2024 e suplementares'}</span></div>
         <div class="cifras">${h ? cifra(h.n, `prefeitos no cargo hoje, ${h.pos}º maior número`) + cifra(h.pop, 'habitantes nesses municípios') : ''}${cifra(p.n, `prefeitos eleitos pelo partido, ${p.pos}º maior número`)}${h ? '' : cifra(p.pop, 'habitantes nesses municípios')}</div>
-        <div id="tPref" style="margin-top:16px"></div><p class="nota">${h ? `No cargo hoje: os ${num(h.confirmados)} municípios com o prefeito confirmado. O partido é o mais recente que as fontes públicas mostram; em ${num(h.sem_partido_atual)} deles, só se conhece o da eleição, que pode ter mudado. <a href="/sobre#prefeitos">Como é feito</a> · ` : 'Partido pelo qual cada um foi eleito, não o atual, e não quem está no cargo hoje. '}<a href="/municipios?partido=${encodeURIComponent(f.sigla)}">Ver os municípios</a></p>${fonte(h ? h.fonte : p.fonte)}</section>`;
+        <div id="tPref" style="margin-top:16px"></div><p class="nota">${h ? `No cargo hoje: os ${num(h.confirmados)} municípios com o prefeito confirmado. O partido é o mais recente que as fontes públicas mostram; em ${num(h.sem_partido_atual)} deles, só se conhece o da eleição, que pode ter mudado. <a href="/sobre#prefeitos">Como é feito</a> · ` : 'Partido pelo qual cada um foi eleito, não o atual, e não quem está no cargo hoje. '}<a href="/municipios?aba=prefeitos&partido=${encodeURIComponent(f.sigla)}">Ver os municípios</a></p>${fonte(h ? h.fonte : p.fonte)}</section>`;
   }
 
   async function iniciar() {
@@ -103,9 +103,9 @@
     });
     if (f.prefeitos) {
       const p = f.prefeitos, n = (rot, id, html) => ({ id, rot, cls: 'n', ordem: 'desc', html: html || (x => num(x[id])) });
-      const lista = x => x.hoje ? `<a href="/municipios?partido=${encodeURIComponent(f.sigla)}&uf=${x.uf}">${num(x.hoje)}</a>` : '0';
+      const lista = x => x.hoje ? `<a href="/municipios?aba=prefeitos&partido=${encodeURIComponent(f.sigla)}&uf=${x.uf}">${num(x.hoje)}</a>` : '0';
       P.tabela('#tPref', { linhas: p.ufs.map(([uf, el, pop, hoje, popHoje]) => ({ uf, nome: P.UFS[uf], el, pop, hoje, popHoje })), nomeCsv: `prefeitos_${f.sigla}`, ordenar: p.hoje ? 'hoje' : 'el', dir: 'desc', limite: 8, passo: 30, contagem: x => `${num(x)} ${x === 1 ? 'estado' : 'estados'}`,
-        colunas: [{ id: 'nome', rot: 'Estado', html: x => P.lEst(x.uf, x.nome) }].concat(p.hoje ? [n('No cargo hoje', 'hoje', lista), n('Habitantes', 'popHoje')] : [], [n('Eleitos pelo partido', 'el', p.hoje ? null : x => `<a href="/municipios?partido=${encodeURIComponent(f.sigla)}&uf=${x.uf}">${num(x.el)}</a>`), n(p.hoje ? 'Habitantes (eleitos)' : 'Habitantes', 'pop')]) });
+        colunas: [{ id: 'nome', rot: 'Estado', html: x => P.lEst(x.uf, x.nome) }].concat(p.hoje ? [n('No cargo hoje', 'hoje', lista), n('Habitantes', 'popHoje')] : [], [n('Eleitos pelo partido', 'el', p.hoje ? null : x => `<a href="/municipios?aba=prefeitos&partido=${encodeURIComponent(f.sigla)}&uf=${x.uf}">${num(x.el)}</a>`), n(p.hoje ? 'Habitantes (eleitos)' : 'Habitantes', 'pop')]) });
     }
     if (f.emendas && f.emendas.anos.length) {
       const val = (rot, id) => ({ id, rot, cls: 'n', ordem: 'desc', html: x => P.reais(x[id]), csv: x => P.reaisCsv(x[id]) });

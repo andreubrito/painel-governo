@@ -90,14 +90,33 @@ class _Zip:
         raise ultimo
 
 
-def atualizar(base, no_cargo, lista, hoje, log=print):
-    """Garante a foto de cada prefeito confirmado. Devolve {ibge: "data:image/webp;base64,..."}.
+def candidaturas(base, no_cargo, lista):
+    """{ibge: (número, mulher)}: a candidatura de 2024 de quem está no cargo; `mulher` é o gênero declarado ao TSE.
 
     `no_cargo`: {ibge: ficha de recortes/prefeitos.py}; `lista`: {ibge: {"uf", "tse", "pop"}}."""
     eleitos = os.path.join(base, "eleicoes", "eleitos_2024.parquet")
     con = duckdb.connect()
-    if not os.path.exists(eleitos) or "sq" not in [c[0] for c in con.execute(f"describe select * from read_parquet('{eleitos}')").fetchall()]:
+    if not os.path.exists(eleitos) or "mulher" not in [c[0] for c in con.execute(f"describe select * from read_parquet('{eleitos}')").fetchall()]:
         return {}
+    chapas, genero = {}, {}
+    # do mais novo para o mais velho: numa eleição suplementar, o eleito dela vem antes do que saiu
+    for tse, cargo, sq, nome, mulher in con.execute(f"select tse, cargo, sq, nome, mulher from read_parquet('{eleitos}') order by data desc").fetchall():
+        chapas.setdefault(tse, []).append((cargo, sq, nome))
+        genero[sq] = bool(mulher)
+    alvo = {}
+    for i, n in no_cargo.items():
+        if n and n.get("nome_completo") and i in lista:
+            sq = escolher(n["situacao"], n["nome_completo"], chapas.get(lista[i].get("tse"), []))
+            if sq:
+                alvo[i] = (sq, genero[sq])
+    return alvo
+
+
+def atualizar(base, quem, no_cargo, lista, hoje, log=print):
+    """Garante a foto de cada prefeito confirmado. Devolve {ibge: "data:image/webp;base64,..."}. `quem`: o que candidaturas() devolve."""
+    if not quem:
+        return {}
+    alvo = {i: sq for i, (sq, _) in quem.items()}
     pasta = os.path.join(base, "_fotos_prefeitos")
     os.makedirs(pasta, exist_ok=True)
     c_indice = os.path.join(pasta, "_indice.json")
@@ -107,16 +126,6 @@ def atualizar(base, no_cargo, lista, hoje, log=print):
     except (OSError, ValueError):
         indice = {}
     arq = lambda i: os.path.join(pasta, f"{i}.webp")
-    chapas = {}
-    # do mais novo para o mais velho: numa eleição suplementar, o eleito dela vem antes do que saiu
-    for tse, cargo, sq, nome in con.execute(f"select tse, cargo, sq, nome from read_parquet('{eleitos}') order by data desc").fetchall():
-        chapas.setdefault(tse, []).append((cargo, sq, nome))
-    alvo = {}
-    for i, n in no_cargo.items():
-        if n and n.get("nome_completo") and i in lista:
-            sq = escolher(n["situacao"], n["nome_completo"], chapas.get(lista[i].get("tse"), []))
-            if sq:
-                alvo[i] = sq
     limite = (hoje - dt.timedelta(days=TENTA_DE_NOVO_DIAS)).isoformat()
 
     def falta(i):

@@ -53,7 +53,7 @@ window.F = (function () {
       contagem: n => r.n_acoes > n ? `${num(n)} maiores ações de ${num(r.n_acoes)}` : `${num(n)} ${n === 1 ? 'ação' : 'ações'}`,
       colunas: [{ id: 'rot', rot: 'Ação do orçamento' }, { id: 'grupo', rot: 'Grupo' }].concat(anos.map((a, i) => val(String(a) + (ref.rep.incompletos.some(m => Math.floor(m / 100) === a) ? '*' : ''), 'a' + i))),
     });
-    const [c1, , c3] = P.tons('marca');
+    const [c1, , c3] = P.tons('area');
     P.grafico(document.querySelector(ids.grafico), {
       grid: { left: 58, right: 10, top: 34, bottom: 24 },
       legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 12 } },

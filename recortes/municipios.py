@@ -328,15 +328,16 @@ class _Gerador:
         con, q, m = self.con, self.q, self.m
         self.pid_sq = ligar_candidatos(con, self.base, m.parl)
         el = f"read_parquet('{self.base}/eleicoes/eleitos_2024.parquet')"
+        genero = "mulher" if "mulher" in [c[0] for c in q(f"describe select * from {el}")] else "null"      # o dado anterior pode não ter a coluna
         # prefeito e vice da eleição mais recente (a suplementar, quando houve); vereadores da eleição de 2024
-        for i, cargo, nome, urna, part, data, supl in q(f"""select m.ibge, cargo, nome, urna, partido, data, suplementar from {el} e join mun m using (tse)
+        for i, cargo, nome, urna, part, data, supl, mulher in q(f"""select m.ibge, cargo, nome, urna, partido, data, suplementar, {genero} from {el} e join mun m using (tse)
                 where cargo in (11, 12) qualify data = max(data) over (partition by m.ibge) order by 1, 2"""):
             p = self.f[i].setdefault("prefeito", {})
             if cargo == 11:
-                p.update({"nome": nome_proprio(nome), "urna": nome_urna(urna), "partido": partido(part), "data": data.isoformat(), "suplementar": supl})
+                p.update({"nome": nome_proprio(nome), "urna": nome_urna(urna), "partido": partido(part), "data": data.isoformat(), "suplementar": supl, "mulher": mulher})
                 self.lin[i]["pref"], self.lin[i]["pref_part"], self.lin[i]["pref_supl"] = nome_urna(urna), partido(part), supl
             else:
-                p.update({"vice": nome_proprio(nome), "vice_partido": partido(part)})
+                p.update({"vice": nome_proprio(nome), "vice_partido": partido(part), "vice_mulher": mulher})
         # vereadores do mais votado ao menos votado; sem o arquivo dos votos (dado anterior), em ordem alfabética
         ver = os.path.join(self.base, "eleicoes", "vereadores_2024.parquet")
         if os.path.exists(ver):
@@ -453,8 +454,12 @@ class _Gerador:
 
     def _fotos(self):
         tse = dict(self.q("select ibge, tse from mun"))
-        fotos = fotos_prefeitos.atualizar(self.base, {i: f.get("no_cargo") for i, f in self.f.items()},
-                                          {i: {"uf": x["uf"], "pop": x["pop"], "tse": tse.get(i)} for i, x in self.T.lista.items()}, self.m.hoje)
+        no_cargo = {i: f.get("no_cargo") for i, f in self.f.items()}
+        lista = {i: {"uf": x["uf"], "pop": x["pop"], "tse": tse.get(i)} for i, x in self.T.lista.items()}
+        quem = fotos_prefeitos.candidaturas(self.base, no_cargo, lista)
+        for i, (_, mulher) in quem.items():
+            self.f[i]["no_cargo"]["mulher"] = mulher          # só para escrever "prefeita", "eleita"; sem candidatura achada, o texto fica neutro
+        fotos = fotos_prefeitos.atualizar(self.base, quem, no_cargo, lista, self.m.hoje)
         for i, foto in fotos.items():
             self.f[i]["no_cargo"]["foto"] = foto
 

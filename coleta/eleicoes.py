@@ -29,7 +29,7 @@ CAND_2024 = f"{RAIZ}/consulta_cand/consulta_cand_2024.zip"
 VOTOS_2024 = f"{RAIZ}/votacao_candidato_munzona/votacao_candidato_munzona_2024.zip"
 VOTOS_2026 = f"{RAIZ}/votacao_candidato_munzona/votacao_candidato_munzona_2026.zip"
 DIAS_VALIDADE = {"2024": 7, "2026": 30}
-FORMATO_2024 = 2      # muda quando o que se guarda de 2024 muda: o dado anterior no formato velho não serve (2: candidatura e votos dos vereadores)
+FORMATO_2024 = 3      # muda quando o que se guarda de 2024 muda: o dado anterior no formato velho não serve (3: gênero declarado, para escrever "prefeita")
 UFS = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split()
 
 
@@ -42,7 +42,8 @@ def _eleitos_2024(con, tmp, destino):
     csv = extrair_do_zip(CAND_2024, tmp, [nome])[nome]
     con.execute(f"""copy (
         select lpad(SG_UE, 5, '0') as tse, SG_UF as uf, cast(CD_CARGO as integer) as cargo, SQ_CANDIDATO as sq, NM_CANDIDATO as nome, NM_URNA_CANDIDATO as urna,
-               SG_PARTIDO as partido, strptime(DT_ELEICAO, '%d/%m/%Y')::date as data, NM_TIPO_ELEICAO ilike '%suplementar%' as suplementar
+               SG_PARTIDO as partido, strptime(DT_ELEICAO, '%d/%m/%Y')::date as data, NM_TIPO_ELEICAO ilike '%suplementar%' as suplementar,
+               CD_GENERO = '4' as mulher
         from {_ler(csv)} where DS_SIT_TOT_TURNO like 'ELEITO%' and CD_CARGO in ('11', '12', '13')
         ) to '{destino}/eleitos_2024.parquet' (format parquet, compression zstd)""")
     os.remove(csv)

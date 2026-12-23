@@ -37,7 +37,7 @@
       cx.innerHTML = `<div class="tres__pais" style="--prop:${m.w}/${m.h}"><img src="/recortes/mapa/repasse.webp" alt=""><svg class="pais" viewBox="0 0 ${m.w} ${m.h}" role="group" aria-label="Mapa do Brasil: cada estado abre a sua página">${m.uf.map(([uf, d]) => `<a href="/estado?uf=${uf}" tabindex="-1" aria-label="${esc(P.UFS[uf])}"><path d="${d}"><title>${esc(P.UFS[uf])}: ${num((muns[uf] || [])[2])} ${(muns[uf] || [])[2] === 1 ? 'município' : 'municípios'}</title></path></a>`).join('')}</svg></div>`;
     }
     el('numCidades').innerHTML = `<b>${num(c.municipios)}</b>municípios${m && c.ano_repasse ? `, mais claros onde a União repassou mais por habitante em ${c.ano_repasse}` : ''}`;
-    el('capaUfs').innerHTML = `<ul class="ufs">${c.estados.map(([uf, nome, n]) => `<li><a href="/estado?uf=${uf}">${P.bandeira(uf)}<span><b>${esc(nome)}</b><small>${uf === 'DF' ? 'Brasília' : `${num(n)} municípios`}</small></span></a></li>`).join('')}</ul>`;
+    el('capaUfs').innerHTML = `<ul class="ufs">${c.estados.map(([uf, nome, n]) => `<li><a href="/estado?uf=${uf}">${P.bandeira(uf, 'band--fio')}<span><b>${esc(nome)}</b><small>${uf === 'DF' ? 'Brasília' : `${num(n)} municípios`}</small></span></a></li>`).join('')}</ul>`;
   }
   const semDado = area => { el('num' + area).innerHTML = 'Dados indisponíveis nesta atualização. Veja a <a href="/dados">saúde dos dados</a>.'; };
 

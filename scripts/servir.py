@@ -1,12 +1,12 @@
 """Servidor local para conferir o site montado (imita as URLs limpas da Vercel).
 
-Uso: python scripts/servir.py [porta]   →   http://localhost:8000
+Uso: python scripts/servir.py [porta] [pasta]   →   http://localhost:8000
 """
 import http.server
 import os
 import sys
 
-RAIZ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "publico")
+RAIZ = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "publico")
 
 
 class Manipulador(http.server.SimpleHTTPRequestHandler):
@@ -21,6 +21,8 @@ class Manipulador(http.server.SimpleHTTPRequestHandler):
         local = os.path.join(RAIZ, caminho.lstrip("/"))
         if caminho != "/" and not os.path.exists(local) and os.path.exists(local + ".html"):
             self.path = caminho + ".html" + (self.path[len(caminho):])
+        elif caminho != "/" and not caminho.endswith("/") and os.path.isfile(os.path.join(local, "index.html")):
+            self.path = caminho + "/index.html" + (self.path[len(caminho):])   # /congresso abre congresso/index.html, sem desvio
         elif caminho != "/" and not os.path.exists(local):
             self.path = "/404.html"
         return super().send_head()

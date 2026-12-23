@@ -60,7 +60,6 @@
     const desenha = async () => {
       const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]));
       const aba = f.aba || 'autores';
-      document.querySelectorAll('[data-aba]').forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === aba));
       const anos = f.ano === 'todos' ? D.anos_detalhe : [f.ano ? +f.ano : ult];
       let linhas;
       try { linhas = (await Promise.all(anos.map(carregaAno))).flatMap(x => x.linhas); } catch (e) { P.falha(document.getElementById('t'), e, 'as emendas do ano'); return; }
@@ -190,7 +189,7 @@
       const f = form.elements.tipo.value;
       const usa = tids.map((t, i) => i).filter(i => !f || (f === 'ind' ? i < 2 : tids[i] === f));
       const v = (a, i, k) => D.serie.filter(s => s[0] === a && s[1] === i).reduce((t, s) => t + s[k], 0);
-      const cores = P.tons('marca').concat([P.cor('line')]);
+      const cores = P.tons('area').concat([P.cor('line')]);
       const opcao = {
         grid: { left: 64, right: 12, top: 34, bottom: 24 },
         legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 12 } },
@@ -208,7 +207,7 @@
     form.oninput = form.onchange = () => { P.params(Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]))); desenha(); };
     form.onsubmit = ev => ev.preventDefault();
     form.elements.tipo.addEventListener('change', serie);
-    document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => { form.elements.aba.value = b.dataset.aba === 'autores' ? '' : b.dataset.aba; form.onchange(); });
+    P.aoTrocarAba(aba => { form.elements.aba.value = aba; form.onchange(); });
     document.getElementById('limpa').onclick = () => { Object.keys(PADRAO).forEach(k => { if (k !== 'aba') form.elements[k].value = ''; }); form.onchange(); };
     desenha();
   }
