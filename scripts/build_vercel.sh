@@ -55,8 +55,8 @@ fi
 echo "== rotina"
 # A coleta tem 25 minutos (no máximo 10 por fonte; a fonte que passa disso falha e vale o dado anterior).
 # Uma requisição em curso pode passar alguns minutos do prazo (cada endereço do serviço tem seu tempo de conexão).
-# O limite de 35 minutos é a última defesa; a Vercel corta a montagem em 45.
-if ! PAINEL_PRAZO_TOTAL=1500 timeout 35m .venv/bin/python pipeline.py; then
+# Fotos e satélite entram só por amostra na prévia. O limite de 35 minutos é a última defesa; a Vercel corta a montagem em 45.
+if ! PAINEL_FOTOS_SEGUNDOS=30 PAINEL_FOLHAS_SEGUNDOS=60 PAINEL_SATELITE_SEGUNDOS=60 PAINEL_PRAZO_TOTAL=1500 timeout 35m .venv/bin/python pipeline.py; then
   echo "ERRO: a rotina não deixou recortes válidos; a publicação anterior continua no ar" >&2
   exit 1
 fi
