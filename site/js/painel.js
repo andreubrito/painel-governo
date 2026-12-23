@@ -369,9 +369,9 @@
     if (!(nome in tokens)) tokens[nome] = getComputedStyle(document.documentElement).getPropertyValue('--' + nome).trim();
     return tokens[nome];
   }
-  // os quatro tons de uma série: da Casa (camara, senado) ou, fora de uma Casa, do petróleo da marca
+  // os quatro tons de uma série: da Casa (camara, senado) ou, fora de uma Casa, da área da página
   function tons(casa) {
-    const b = casa === 'camara' || casa === 'senado' ? casa : 'marca';
+    const b = casa === 'camara' || casa === 'senado' ? casa : 'area';
     return [cor(b), cor(b + '-2'), cor(b + '-3'), cor(b + '-4')];
   }
   // A biblioteca de gráficos (1 MB) só é baixada pela página que desenha um gráfico, na hora em que desenha.
@@ -407,7 +407,7 @@
   }
   function desenhar(g, opcao) {
     g.topo = opcao.legend && opcao.grid && !Array.isArray(opcao.grid) ? opcao.grid.top : null;
-    g.setOption(letraDoGrafico(Object.assign({ textStyle: { fontFamily: 'Archivo, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao)), true);
+    g.setOption(letraDoGrafico(Object.assign({ textStyle: { fontFamily: 'Figtree, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao)), true);
     folgaDaLegenda(g);
   }
   function grafico(el, opcao) {
@@ -421,6 +421,54 @@
   }
   let tRes;
   window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => graficos.forEach(g => { try { g.resize(); folgaDaLegenda(g); } catch (e) { /* removido */ } }), 120); });
+
+  // ---------- peças da identidade: bandeira, nome grande, azulejos, barras e mapas ----------
+  const bandeira = (uf, cls) => UFS[uf] ? `<img class="band${cls ? ' ' + cls : ''}" src="/bandeiras/${uf}.webp" alt="" width="42" height="28" loading="lazy">` : '';
+  // corpo do nome no alto da ficha: o maior que cabe em uma linha (nome curto) ou em duas. Vai para --h e --hm (.praca h1)
+  function corpo(nome, larga) {
+    const t = String(nome).length, maior = Math.max(...String(nome).split(/[\s-]+/).map(x => x.length)), uma = t <= 12;
+    const n = uma ? t : Math.max(maior, Math.ceil(t / 2) + 1), vw = (espaco, teto) => Math.min(teto, espaco / (n * 0.55)).toFixed(2);
+    return `--h:${vw(larga ? 88 : 60, uma ? 13.5 : 8.4)};--hm:${vw(88, uma ? 27 : 15.5)}`;
+  }
+  // Azulejos: um quarto de círculo para cada cadeira, em colunas, na ordem dada. grupos = [[quantos, classe, nome], ...]
+  function lajes(grupos, o) {
+    o = Object.assign({ linhas: 19, y: 0 }, o);
+    const L = 10, y0 = o.y;
+    // quatro giros do mesmo azulejo; a posição decide qual, sem sorteio, e os vizinhos formam pétalas e estrelas
+    const giro = ['h10a10 10 0 0 1-10 10z', 'm10 0v10a10 10 0 0 1-10-10z', 'm10 10h-10a10 10 0 0 1 10-10z', 'm0 10v-10a10 10 0 0 1 10 10z'];
+    let i = 0;
+    const svg = grupos.map(([n, cls, nome]) => {
+      let d = '';
+      for (let k = 0; k < n; k++, i++) { const c = Math.floor(i / o.linhas), l = i % o.linhas; d += `M${c * L} ${y0 + l * L}${giro[(c + l * (l % 3 + 1)) % 4]}`; }
+      return `<path class="${cls}" d="${d}">${nome ? `<title>${esc(nome)}</title>` : ''}</path>`;
+    }).join('');
+    return { w: Math.ceil(i / o.linhas) * L, h: o.linhas * L, svg };
+  }
+  // barras na horizontal: [[rótulo (html), valor, texto do valor, classe]]
+  function barras(xs, max) {
+    const mx = max || Math.max(...xs.map(x => x[1]), 1);
+    return `<ol class="barras">${xs.map(([r, v, t, c]) => `<li${c ? ` class="${c}"` : ''}><span>${r}</span><i style="width:${Math.max(0.6, 100 * v / mx).toFixed(2)}%"></i><b>${t == null ? num(v) : t}</b></li>`).join('')}</ol>`;
+  }
+  // colunas por ano: [[ano, total, texto, parte]]; a parte aparece cheia dentro da coluna
+  function colunasAno(xs, alt) {
+    const mx = Math.max(...xs.map(x => x[1]), 1);
+    return `<div class="colunas-ano" role="img" aria-label="${esc(alt)}">${xs.map(([ano, v, t, p]) => `<div><b>${t}</b><span style="height:calc((100% - 52px)*${(Math.max(0, v) / mx).toFixed(4)})">${p == null ? '' : `<i style="height:${(100 * p / v).toFixed(2)}%"></i>`}</span><small>${ano}</small></div>`).join('')}</div>`;
+  }
+  // mapa clicável com a dica que acompanha o cursor. areas = [[id, caminho, classe, endereço, nome, linha de baixo]]
+  function mapa(cx, w, h, areas, rotulo, cls) {
+    cx.innerHTML = `<div class="mapa__cx"><svg class="mapa ${cls || ''}" viewBox="-4 -4 ${w + 8} ${h + 8}" role="group" aria-label="${esc(rotulo)}">${areas.map(a => `<a href="${a[3]}" tabindex="-1" aria-label="${esc(a[4])}" data-i="${a[0]}"><path class="${a[2] || ''}" d="${a[1]}"/></a>`).join('')}</svg><div class="mapa__dica" hidden></div></div>`;
+    const dica = cx.querySelector('.mapa__dica'), base = cx.firstChild, por = Object.fromEntries(areas.map(a => [String(a[0]), a]));
+    const mostra = ev => {
+      const el = ev.target.closest('a[data-i]');
+      if (!el) { dica.hidden = true; return; }
+      const a = por[el.dataset.i], b = base.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+      dica.innerHTML = `<b>${esc(a[4])}</b>${a[5] || ''}`; dica.hidden = false;
+      dica.style.left = Math.max(0, Math.min(x + 14, b.width - dica.offsetWidth)) + 'px';
+      dica.style.top = (y - dica.offsetHeight - 14 < -40 ? y + 18 : y - dica.offsetHeight - 14) + 'px';
+    };
+    base.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') mostra(ev); });
+    base.addEventListener('pointerleave', () => { dica.hidden = true; });
+  }
 
   // ---------- busca: índice leve, sugestões e tolerância a erro de digitação ----------
   // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e medidas provisórias com apelido (m).
@@ -598,19 +646,33 @@
     form.addEventListener('focusout', () => setTimeout(() => { if (!form.contains(document.activeElement)) { fechar(); if (aoFechar) aoFechar(true); } }, 0));
   }
 
+  // o item do menu e a aba do campo de cor que correspondem ao endereço: caminho e, quando há, o corte (?aba=)
+  function marcarAbas() {
+    const limpo = c => c.replace(/\.html$/, '').replace(/\/$/, '') || '/', rota = limpo(location.pathname), aba = param('aba', '');
+    const area = document.documentElement.dataset.area;
+    document.querySelectorAll('.cs-nav__area').forEach(a => { if (a.parentNode.dataset.ar === area) a.setAttribute('aria-current', 'true'); });
+    ['.cs-nav__sub a', '.cs-nav__mais a', '.cab .abas a'].forEach(q => {
+      const ls = [...document.querySelectorAll(q)].map(a => { const u = new URL(a.href); return { a, ok: limpo(u.pathname) === rota, aba: u.searchParams.get('aba') || '' }; });
+      // corte sem aba própria (?aba=comissoes nas bancadas): vale a página
+      const certa = ls.find(x => x.ok && x.aba === aba) || ls.find(x => x.ok && !x.aba);
+      ls.forEach(x => { if (x === certa) x.a.setAttribute('aria-current', 'page'); else x.a.removeAttribute('aria-current'); });
+      // no celular as abas correm para o lado: a escolhida fica à vista
+      const cx = certa && certa.a.closest('.abas');
+      if (cx && cx.scrollWidth > cx.clientWidth) cx.scrollLeft = certa.a.offsetLeft - (cx.clientWidth - certa.a.offsetWidth) / 2;
+    });
+  }
+
   function iniciarTopo() {
     const raiz = document.documentElement;
-    const rota = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
     const cs = document.getElementById('cs'), nav = document.getElementById('nav');
-    const bt = document.getElementById('menuBt'), btB = document.getElementById('buscaBt'), btN = document.getElementById('buscaBtNav');
+    const bt = document.getElementById('menuBt'), btB = document.getElementById('buscaBt');
     const form = document.getElementById('csBusca'), inp = document.getElementById('buscaTopo');
-    if (nav) nav.querySelectorAll('a[data-rota]').forEach(a => { if (a.dataset.rota === rota) a.setAttribute('aria-current', 'page'); });
+    marcarAbas();
 
-    // altura do que fica fixo no alto: no celular a linha da marca, no computador o menu
-    const celular = window.matchMedia('(max-width:860px)');
-    const medir = () => { const fixo = celular.matches ? cs : nav; raiz.style.setProperty('--topo-fixo', (fixo ? fixo.offsetHeight : 0) + 'px'); };
+    // altura do que fica fixo no alto (na capa, só no celular)
+    const medir = () => raiz.style.setProperty('--topo-fixo', (cs && getComputedStyle(cs).position === 'sticky' ? cs.offsetHeight : 0) + 'px');
     medir();
-    if (window.ResizeObserver) { const ro = new ResizeObserver(medir); [cs, nav].forEach(e => { if (e) ro.observe(e); }); }
+    if (window.ResizeObserver && cs) new ResizeObserver(medir).observe(cs);
     window.addEventListener('resize', medir);
 
     const abrirMenu = on => {
@@ -618,7 +680,7 @@
       nav.classList.toggle('aberta', on); bt.setAttribute('aria-expanded', on ? 'true' : 'false');
       if (on) abrirBusca(false);
     };
-    // no celular estreito e no computador com a página rolada, o campo de busca fica recolhido atrás do botão Buscar
+    // em tela média e estreita o campo de busca fica recolhido atrás do botão Buscar
     const abrirBusca = (on, foco) => {
       if (!cs || !form) return;
       cs.classList.toggle('cs--busca', on);
@@ -627,21 +689,11 @@
     };
     if (bt) bt.onclick = () => abrirMenu(!nav.classList.contains('aberta'));
     if (btB) btB.onclick = () => abrirBusca(!cs.classList.contains('cs--busca'), btB);
-    if (btN) btN.onclick = () => abrirBusca(!cs.classList.contains('cs--busca'), btN);
     if (form && inp) iniciarSugestoes(form, inp, document.getElementById('csSug'), saiu => {
-      // Esc devolve o foco ao botão; ao sair do campo, o painel de busca fecha se estava flutuando ou vazio
-      if (!saiu) abrirBusca(false, btN && btN.offsetParent ? btN : btB);
-      else if (raiz.classList.contains('cs-rolou') || !inp.value.trim()) abrirBusca(false);
+      // Esc devolve o foco ao botão; ao sair do campo vazio, o painel de busca fecha
+      if (!saiu) abrirBusca(false, btB);
+      else if (!inp.value.trim()) abrirBusca(false);
     });
-    // linha da marca fora da tela (só acontece no computador): o menu fixo mostra o seu botão Buscar
-    const linha = cs && cs.querySelector('.cs__linha');
-    if (linha && window.IntersectionObserver) {
-      new IntersectionObserver(es => {
-        const fora = !es[es.length - 1].isIntersecting;
-        if (!fora && raiz.classList.contains('cs-rolou') && !(form && form.contains(document.activeElement))) abrirBusca(false);
-        raiz.classList.toggle('cs-rolou', fora);
-      }).observe(linha);
-    }
     document.addEventListener('keydown', ev => {
       if (ev.key === 'Escape' && nav && nav.classList.contains('aberta')) { abrirMenu(false); bt.focus(); }
       // "/" leva ao campo de busca, de qualquer ponto da página
@@ -672,7 +724,7 @@
     }
     json('meta.json').then(m => {
       const g = document.getElementById('geradoEm');
-      if (g && m.gerado_em) g.textContent = 'Dados gerados em ' + dataHora(m.gerado_em);
+      if (g && m.gerado_em) g.textContent = `Dados gerados em ${dataHora(m.gerado_em)}.`;
     }).catch(() => {});
   }
   document.addEventListener('DOMContentLoaded', iniciarTopo);
@@ -965,6 +1017,6 @@
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, desenhar, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, bandeira, corpo, lajes, barras, colunasAno, mapa,
   };
 })();

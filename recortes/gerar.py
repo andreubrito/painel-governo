@@ -4,7 +4,7 @@ Lê o Modelo (tratamento/modelo.py) e grava em <saida>/:
   meta.json, busca.json, hoje.json, bancadas.json, comissoes.json, governismo.json,
   votacoes.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
   partido/<sigla>.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json,
-  semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana)
+  semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana), capa.json
 A saúde dos dados (saude.json) e as fontes (fontes.json) são gravadas pelo pipeline.
 """
 import datetime as dt
@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 
 from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fase_da_mp,
                               fase_do_projeto, fora_da_agenda, nome_orgao, prazo_resolvido, sem_repeticao, situacao_da_fase)
+from recortes import capa
 from recortes import discursos as disc
 from tratamento.modelo import chave_busca, rotulo_prop
 
@@ -130,6 +131,7 @@ class Recortes:
         self._semanas()
         self._hoje()
         self._busca()
+        capa.gerar(self.saida, gravar)
         gravar(self.saida, "meta.json", {"gerado_em": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
                                          "hoje": self.hoje.isoformat(), "fontes": self.fontes_meta, "site": m.cfg,
                                          "contagens": dict(self.cont)})

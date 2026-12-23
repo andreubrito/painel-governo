@@ -41,6 +41,22 @@ def cabecalho(topo, busca=True, menu=True):
     return re.sub(r"<!--/?(?:busca|menu)-->", "", topo)
 
 
+# área da página: a cor do campo do alto e o item marcado no menu (tokens em site/estilo/painel.css)
+AREAS = {"congresso", "emendas", "cidades", "simuladores", "geral"}
+ABAS_GERAL = '<li><a href="/sobre">Fontes e método</a></li><li><a href="/dados">Saúde dos dados</a></li>'
+
+
+def abas(topo, area):
+    """As páginas da área, para a base do campo de cor: a mesma lista do menu de site/parciais/topo.html."""
+    if area == "geral":
+        nome, itens = "Sobre o painel", ABAS_GERAL
+    else:
+        m = re.search(rf'<li data-ar="{area}"><a [^>]*>(.*?)</a>\s*<ul class="cs-nav__sub">(.*?)</ul>', topo, re.S)
+        nome, itens = m.group(1), m.group(2)
+    links = re.sub(r"</?li>", "", itens)
+    return f'<nav class="abas" aria-label="{nome}">{links}</nav>'
+
+
 FATIAS_RESUMO = 64   # recortes/resumos/<número % 64>.json: a ficha baixa só a fatia da proposição
 
 
@@ -131,7 +147,7 @@ def montar(dados, saida, demo):
     cfg = json.loads(ler(os.path.join(RAIZ, "config", "site.json")))
     shutil.rmtree(saida, ignore_errors=True)
     os.makedirs(saida)
-    for pasta in ("estilo", "js", "vendor"):
+    for pasta in ("estilo", "js", "vendor", "bandeiras"):
         shutil.copytree(os.path.join(SITE, pasta), os.path.join(saida, pasta))
     shutil.copy(os.path.join(SITE, "favicon.svg"), os.path.join(saida, "favicon.svg"))
     gravar(os.path.join(saida, "robots.txt"), "User-agent: *\nDisallow: /\n")
@@ -147,7 +163,8 @@ def montar(dados, saida, demo):
     resumos = ler_resumos(cfg)
     painel = {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"],
               "resumos": {"n": len(resumos), "fatias": FATIAS_RESUMO}}
-    sub = lambda t: t.replace("{{NOME}}", cfg["nome"]).replace("{{SELO}}", cfg["selo"])
+    selo_min = cfg["selo"][:1].lower() + cfg["selo"][1:]
+    sub = lambda t: t.replace("{{NOME}}", cfg["nome"]).replace("{{SELO}}", cfg["selo"]).replace("{{SELO_MIN}}", selo_min)
     paginas = 0
     for raiz, _, arqs in os.walk(os.path.join(SITE, "paginas")):
         for a in sorted(arqs):
@@ -159,20 +176,28 @@ def montar(dados, saida, demo):
             m = re.match(r"<!--(\{.*?\})-->\s*", txt, re.S)
             meta = json.loads(m.group(1)) if m else {}
             corpo = txt[m.end():] if m else txt
+            area = meta.get("area", "geral")
+            if area not in AREAS:
+                raise SystemExit(f"{rel}: área desconhecida: {area}")
+            corpo = corpo.replace("<!--abas-->", abas(topo, area))
             scripts = []
             scripts.append(f'<script src="/js/painel.js?v={versoes["js/painel.js"]}" defer></script>')
             for js in meta.get("js", []):
                 scripts.append(f'<script src="/js/{js}?v={hash_de(os.path.join(SITE, "js", js))}" defer></script>')
             cab = cabecalho(topo, busca=not (meta.get("simples") or meta.get("sem_busca")), menu=not meta.get("simples"))
+            if meta.get("capa"):
+                cab = cab.replace('<header class="cs"', '<header class="cs cs--capa"')
+            titulo = f"{meta['titulo']} · {cfg['nome']}" if meta.get("titulo") else cfg["nome"]
             html = f"""<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-area="{area}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>{meta.get('titulo', '')} · {cfg['nome']}</title>
+<title>{titulo}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/vendor/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo/painel.css?v={versoes['estilo/painel.css']}">
 <script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};</script>
 {chr(10).join(scripts)}
