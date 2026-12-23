@@ -1,4 +1,4 @@
-/* Capa: a busca, o que pede atenção hoje e as três áreas do painel, do mesmo tamanho, cada uma com a sua figura.
+/* Capa: a busca, o que pede atenção hoje e as três áreas do painel, do mesmo tamanho, cada uma com a sua figura; a lista de quem usa e os estados.
    Os números vêm de capa.json e de hoje.json. As frases são montadas aqui, por regra fixa; nenhum texto é gerado por IA. */
 (function () {
   'use strict';
@@ -74,7 +74,18 @@
       : `<p class="vazio">${recesso ? `Recesso parlamentar até ${data(h.recesso.fim)}, sem prazo correndo nos próximos sete dias.` : 'Nenhum prazo, sessão ou andamento de peso para hoje.'}</p>`;
   }
 
+  // ---------- sua lista: o que a pessoa acompanha, guardado no navegador ----------
+  const TIPO = { parlamentar: ['Parlamentar', id => '/parlamentar?id=' + encodeURIComponent(id)], partido: ['Partido', id => '/partido?sigla=' + encodeURIComponent(id)], proposicao: ['Proposição', id => '/proposicao?id=' + encodeURIComponent(id)],
+    municipio: ['Município', id => '/municipio?id=' + encodeURIComponent(id)], estado: ['Estado', id => '/estado?uf=' + encodeURIComponent(id)] };
+  function lista() {
+    const l = P.lista().filter(x => TIPO[x.tipo]);
+    if (!l.length) return;
+    el('capaItens').innerHTML = l.map(x => `<li><a href="${TIPO[x.tipo][1](x.id)}"><span><b>${esc(x.rotulo || x.id)}</b><small>${TIPO[x.tipo][0]}</small></span></a></li>`).join('');
+    el('capaLista').hidden = false;
+  }
+
   async function iniciar() {
+    lista();
     json('capa.json').then(c => {
       congresso(c.congresso); emendas(c.emendas); cidades(c.cidades);
       const fs = [...new Set(['congresso', 'emendas', 'cidades'].flatMap(k => (c[k] && c[k].fonte && c[k].fonte.fontes) || []))];

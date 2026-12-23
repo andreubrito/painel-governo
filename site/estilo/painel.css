@@ -168,6 +168,9 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 @media (max-width:600px){
   .aviso-demo__mais{display:none}
   .cs-nav__areas{grid-template-columns:minmax(0,1fr)}
+  .cs-nav__areas > li{padding:8px var(--m) 12px}
+  .cs-nav__sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+  .cs-nav__sub a{height:100%;line-height:1.15}
   .cs__id{flex-direction:column;align-items:flex-start}
   .cs__nome{font-size:19px;line-height:1}
   .cs__selo{font-size:13px;line-height:1.2}
@@ -879,6 +882,7 @@ a.placa:hover{text-decoration:underline}
 .dois > li{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 16px;padding:12px 0 11px;border-top:1px solid var(--line);font-size:16.5px;line-height:1.45}
 .dois > li > :first-child{font-weight:700}
 .ufs{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:0 24px;list-style:none;margin:16px 0 0;padding:0}
+.ufs--lista{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .ufs li{border-top:1px solid var(--line)}
 .ufs a{display:flex;align-items:center;gap:13px;min-height:62px;text-decoration:none}
 .ufs b{display:block;font-size:17px;font-weight:700;line-height:1.2}
@@ -946,6 +950,7 @@ a.placa:hover{text-decoration:underline}
   .tres__num{min-height:0}
   .capa-sec{padding-top:36px}
   .ufs{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .ufs--lista{grid-template-columns:minmax(0,1fr)}
   .ufs b{font-size:16px}
 }
 @media (max-width:600px){

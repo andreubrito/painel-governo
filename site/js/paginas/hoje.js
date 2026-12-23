@@ -294,7 +294,8 @@
       if (h.recesso && h.hoje < h.recesso.inicio) el('hojeAlerta').insertAdjacentHTML('beforeend', `<p class="nota">Recesso parlamentar de ${data(h.recesso.inicio)} a ${data(h.recesso.fim)}.</p>`);
       resumo(h); prazos(h, meta); novo(h, meta); pauta(h, meta); semana(h, meta);
     } catch (e) { P.falha('#hojeResumo', e, 'o resumo de hoje'); }
-    minhaLista();
+    await minhaLista();
+    P.irParaAncora();
   }
   document.addEventListener('DOMContentLoaded', iniciar);
 })();
