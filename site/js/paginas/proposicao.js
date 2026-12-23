@@ -32,7 +32,7 @@
     const autores = (p.autores || []).map(a => a.pid ? `${lParl(a.pid, a.nome)}${a.partido ? ` (${esc(a.partido)}${a.uf ? '-' + esc(a.uf) : ''})` : ''}` : esc(a.nome));
     const autoria = autores.length ? `${autores.join(', ')}${p.n_autores > autores.length ? ` e mais ${num(p.n_autores - autores.length)}` : ''}` : '';
     const vts = p.votacoes || [], ult = vts.reduce((m, v) => !m || v.data > m ? v.data : m, null);
-    alvo.innerHTML = `<div class="praca praca--prop" style="--h:8.4;--hm:15.5">
+    alvo.innerHTML = `<div class="praca praca--prop">
       <div class="praca__alto"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/proposicoes">Proposições</a><span id="acoes">${p.inteiro_teor ? `<a class="bt" href="${esc(p.inteiro_teor)}" target="_blank" rel="noopener">Inteiro teor</a>` : ''}</span></div>
         <h1>${esc(rotProp(k))}</h1><p class="praca__sub">${esc(p.ementa || '')}</p>
         <p class="praca__autor">${p.executivo ? '<span class="placa">Autoria do Executivo</span> ' : ''}${esc(p.descricao_tipo || p.tipo)}${autoria && !p.executivo ? `, de ${autoria}` : ''}</p></div></div>

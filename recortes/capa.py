@@ -1,4 +1,4 @@
-"""Recorte da capa (capa.json): o que os três campos de cor da primeira página mostram.
+"""Recorte da capa (capa.json): o que os três painéis da primeira página mostram.
 
 Não calcula nada novo: junta números que os outros recortes já gravaram nesta mesma rodada, para a capa abrir com um arquivo só.
 Cada parte é independente: se faltar a de uma área, a capa abre com as outras.
@@ -7,7 +7,7 @@ import json
 import os
 import unicodedata
 
-DESDE = 2019        # as colunas de emendas da capa
+DESDE = 2020        # as colunas de emendas da capa
 
 
 def sem_acento(t):
@@ -24,11 +24,12 @@ def _ler(saida, nome):
 
 def gerar(saida, gravar):
     c = {}
-    b = _ler(saida, "bancadas.json")
-    if b:
-        fs = [b[casa].get("fonte") or {} for casa in ("camara", "senado")]
-        c["congresso"] = {casa: [[p["sigla"], p["atual"]] for p in b[casa]["partidos"] if p["atual"]] for casa in ("camara", "senado")}
-        c["congresso"]["fonte"] = {"fontes": [n for f in fs for n in f.get("fontes", [])], "atualizado_em": min((f["atualizado_em"] for f in fs if f.get("atualizado_em")), default=None)}
+    p = _ler(saida, "parlamentares.json")
+    if p:
+        # deputados em exercício e a parte das votações em que cada um acompanhou o governo; sem votações bastantes, fica fora do gráfico e é contado
+        em = [x for x in p["parlamentares"] if x["casa"] == "camara" and x["ex"]]
+        com = [[x["id"], x["nome"], x["partido"], x["uf"], x["gov"]] for x in em if x["gov"] is not None and x["nv"] >= p["minimo_votos"]]
+        c["congresso"] = {"deputados": com, "total": len(em), "minimo": p["minimo_votos"], "fonte": p["fonte"]}
     e = _ler(saida, "emendas/painel.json")
     if e:
         anos = {}
@@ -41,7 +42,6 @@ def gerar(saida, gravar):
     if m and ref:
         j = m["campos_estados"].index("municipios")
         c["cidades"] = {"municipios": len(m["linhas"]), "estados": sorted([[x[0], x[1], x[j]] for x in m["estados"]], key=lambda x: sem_acento(x[1])),
-                        "ano_repasse": (ref.get("rep") or {}).get("ano_cheio"), "fonte": (ref.get("fontes") or {}).get("transferencias")}
-        c["cidades"]["mapa"] = _ler(saida, "mapa/BR.json")
+                        "fonte": (ref.get("fontes") or {}).get("transferencias")}
     gravar(saida, "capa.json", c)
     return c

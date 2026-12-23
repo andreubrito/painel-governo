@@ -249,7 +249,8 @@ class _Gerador:
                                 from d where fase = 'emp' and empenhado > 0 and data >= '{de}'""")[0]
         top = [[i, self.T.lista[i]["nome"], self.T.lista[i]["uf"], _r(v), k] for i, v, k in q(
             f"""select ibge, sum(empenhado), count(distinct codigo) from d where fase = 'emp' and data >= '{de}' and ibge is not null
-                group by 1 having sum(empenhado) > 0 order by 2 desc, 1 limit 8""")]
+                group by 1 having sum(empenhado) > 0 order by 2 desc, 1""")]
+        self.novos, top = top, top[:8]             # todos vão ao mapa da capa
         self.nac["empenhos"] = {"de": de.isoformat(), "ate": self.emendas_ate, "n": n, "municipios": nm, "com": _r(com), "sem": _r(sem), "top": top}
 
     def _uma_a_uma(self, autores):
@@ -546,6 +547,8 @@ class _Gerador:
         numeros = {i: [x["pop"], self.lin[i].get("rep"), self.lin[i].get("emp_ano"), self.lin[i].get("bf"), self.lin[i].get("cargo_part")] for i, x in self.T.lista.items()}
         com_contorno = {i: x for i, x in self.T.lista.items() if i in malha["min"]}
         mapas.gerar(malha, self.saida, self.gravar, com_contorno, numeros, hab)
+        e = self.nac.get("empenhos") or {}
+        mapas.pontos(malha, self.saida, self.gravar, com_contorno, getattr(self, "novos", []), {k: e.get(k) for k in ("de", "ate", "com", "sem", "municipios")})
         self.tem_mapa = True
 
     def _fotos(self):

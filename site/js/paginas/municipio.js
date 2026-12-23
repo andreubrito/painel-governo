@@ -152,7 +152,7 @@
     if (!c) return [];
     const certo = c.situacao !== 'a_confirmar';
     const nota = !c.partido_fonte ? '' : c.partido_url ? `${liga(c.partido_url, c.partido_fonte)}, em ${quando(c.partido_data)}` : c.partido_atual ? `${esc(c.partido_fonte)}${c.partido_data ? `, desde ${quando(c.partido_data)}` : ''}` : `${esc(c.partido_fonte)}; pode ter mudado`;
-    const hoje = certo ? `${Q.tq([['No cargo'], [esc(SITUACAO[c.situacao] || ''), 1]], [[esc(c.nome_completo), c.desde ? `Desde ${quando(c.desde)}` : ''], [`${c.partido ? lPart(c.partido) : nota ? 'Partido não encontrado' : 'Partido não informado nas fontes'}<span class="sub">${nota}</span>`, '']])}
+    const hoje = certo ? `${Q.tq([['Dado'], ['', 1]], [['No cargo', `${esc(c.nome_completo)}${SITUACAO[c.situacao] ? `<span class="sub">${esc(SITUACAO[c.situacao])}</span>` : ''}`], ...(c.desde ? [['Desde', quando(c.desde)]] : []), ['Partido', `${c.partido ? lPart(c.partido) : nota ? 'Não encontrado' : 'Não informado nas fontes'}<span class="sub">${nota}</span>`]], 'cad-t')}
         ${c.obs ? `<p style="margin-top:10px">${esc(c.obs)}</p>` : ''}
         ${c.substituto ? `<p class="fonte">${esc(c.substituto.nome)} assinou como prefeito em exercício em ${quando(c.substituto.data)}. Substituição curta, por férias ou viagem, não muda quem está no cargo. ${liga(c.substituto.url, 'Ver o diário')}</p>` : ''}
         ${c.processo ? `<p class="fonte">No noticiário, em ${quando(c.processo.data)}: ${liga(c.processo.url, c.processo.titulo)}</p>` : ''}

@@ -12,7 +12,7 @@
   /* cinzas de gráfico: a barra neutra, o ponto apagado e o mais claro */
   --neutro:#9AA3AB;--ponto:#C3C9CF;--ponto-2:#AEB6BE;
   /* petróleo: o acento, do cheio ao lavado */
-  --area:#0A6B7E;--area-escura:#07525F;--area-2:#5B9CAA;--area-3:#A9CBD2;--area-4:#D3E2E5;--area-lav:#EEF5F6;--area-lav2:#E3EEF0;
+  --area:#0A6B7E;--area-escura:#07525F;--area-2:#5B9CAA;--area-3:#A9CBD2;--area-4:#D3E2E5;--area-lav:#EEF5F6;
   /* Casas: a cor cheia, três tons para série de dados e a lavada para etiqueta */
   --camara:#2B7552;--camara-2:#5D9A7D;--camara-3:#93BEA9;--camara-4:#C7DED2;--camara-lav:#EAF3EE;
   --senado:#3D5FA6;--senado-2:#6B87BF;--senado-3:#9DB0D6;--senado-4:#CDD7EB;--senado-lav:#ECF0F8;
@@ -245,7 +245,7 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:13px;line-height:18px;white-space:nowrap;vertical-align:1px;background:var(--tinta);color:var(--ink)}
 .tag--camara{color:var(--camara);background:var(--camara-lav)} .tag--senado{color:var(--senado);background:var(--senado-lav)} .tag--congresso{color:var(--congresso);background:var(--congresso-lav)}
 .ok{color:var(--ok)!important} .atencao{color:var(--atencao)!important} .ruim{color:var(--ruim)!important}
-.diverge{color:var(--ruim)}
+.diverge{color:var(--atencao)}
 /* o número que pede atenção ganha superfície, não só cor de letra */
 .item__lado.ruim b,.tab td .ruim,.blk__dest .ruim{background:var(--ruim-lav);padding:1px 7px;border-radius:6px}
 .item__lado.atencao b,.tab td .atencao,.blk__dest .atencao{background:var(--atencao-lav);padding:1px 7px;border-radius:6px}
@@ -658,6 +658,8 @@ button:where(.fch *):where(:not(.bt,.dica)){background:none;border:0;padding:0;t
 .fch{font-size:16px;line-height:24px}
 .fch .fonte{line-height:19px;max-width:84ch;margin-top:14px}
 .fch .fonte a,.fch .sub a.liga{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ponto)}
+.fch * + .bloco{margin-top:48px}
+.cad-t td + td{overflow-wrap:anywhere;white-space:normal}.cad-t thead{display:none}
 .sub{color:var(--sec);font-size:14px;line-height:20px;display:block}
 .nada{color:var(--sec)}
 .av{--s:36px;width:var(--s);height:var(--s);border-radius:50%;object-fit:cover;flex:none;background-color:var(--track)}
@@ -690,7 +692,7 @@ span.av{display:grid;place-items:center;color:var(--sec);font-size:13px;overflow
 .portas p{font-size:15px;line-height:21px;margin-top:4px;min-height:42px}
 .porta__fig{height:252px;display:flex;flex-direction:column;justify-content:flex-end;margin-top:18px}
 .porta__fig--mapa{align-items:center}.porta__fig--mapa svg{height:252px;width:auto}
-.porta__leg{font-size:13px;line-height:18px;color:var(--sec);margin:14px 0;min-height:36px}
+.portas .porta__leg{font-size:13px;line-height:18px;color:var(--sec);margin:14px 0;min-height:36px}
 .portas .porta__ir{border-top:1px solid var(--line-2)}
 .porta__ir a{display:flex;justify-content:space-between;align-items:center;height:46px;border-bottom:1px solid var(--line-2)}.porta__ir li:last-child a{border:0}
 .porta__ir svg{width:7px;height:12px;fill:none;stroke:var(--sec);stroke-width:1.5}
@@ -762,7 +764,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
 
 /* colunas: a clara é o empenhado, a cheia é o pago */
 .cols{display:flex;align-items:flex-end;gap:14px;margin-top:20px}
-.cols > div{flex:1;min-width:0;text-align:center;font-size:13px;line-height:18px;color:var(--sec)}
+.cols > div{flex:1;min-width:0;max-width:150px;text-align:center;font-size:13px;line-height:18px;color:var(--sec)}
 .cols .h{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--line-2)}
 .cols .e{display:flex;flex-direction:column;justify-content:flex-end;background:var(--area-3);border-radius:3px 3px 0 0;min-height:2px;overflow:hidden}
 .cols .e i{display:block;background:var(--area)}
@@ -889,7 +891,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
   .q.t{grid-column:1/-1}.q.t + .q.t{margin-top:36px}.q.t + .q.t::before{display:none!important}
   .tipos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .portas,.agora{grid-template-columns:minmax(0,1fr)}
-  .portas p,.porta__leg{min-height:0}
+  .portas p,.portas .porta__leg{min-height:0}
   .porta__fig{height:auto}
   .porta__fig .cols .h{height:180px!important}
   .porta__fig .pt{max-width:440px}
@@ -969,7 +971,7 @@ span.quem__foto{display:grid;place-items:center;color:var(--sec);font-size:34px;
   .num{font-size:38px;line-height:46px}
   .fch .cols{gap:8px}.fch .cols.mm{gap:1px}
   .bh li,.rk .c,.tq,.ord,.traj li,.traj h3,.elei h3,.abt h3{font-size:16px;line-height:22px}
-  .tq :is(th,td){padding-right:12px}.tq td:nth-child(n+2){white-space:normal}
+  .tq :is(th,td){padding-right:12px}.tq :is(th,td):nth-child(n+2){white-space:normal}
   .mud :is(th,td){padding-right:8px}.mud td{font-size:15px}
   /* emendas uma a uma: a emenda e o que falta na primeira linha, o autor embaixo */
   .so-cel{display:block!important}.so-desk{display:none!important}

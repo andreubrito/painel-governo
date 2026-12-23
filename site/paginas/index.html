@@ -1,30 +1,27 @@
-<!--{"titulo": "", "capa": true, "js": ["paginas/capa.js"]}-->
-<h1 class="vis-oculto">{{NOME}}: Congresso, emendas, estados e municípios em dados públicos</h1>
-<div class="tres">
-  <article data-area="congresso">
-    <h2><a href="/congresso">Congresso</a></h2>
-    <div class="tres__fig" id="figCongresso"></div>
-    <p class="tres__num" id="numCongresso"></p>
-    <p class="tres__nov" id="novCongresso"></p>
-    <ul class="tres__ir"><li><a href="/congresso/pauta">Pauta e prazos</a></li><li><a href="/congresso/semana">O que se votou</a></li><li><a href="/congresso/votacoes">Votações</a></li><li><a href="/congresso/proposicoes">Proposições</a></li><li><a href="/congresso/bancadas">Bancadas e comissões</a></li></ul>
-  </article>
-  <article data-area="emendas">
-    <h2><a href="/emendas">Emendas</a></h2>
-    <div class="tres__fig" id="figEmendas"></div>
-    <p class="tres__num" id="numEmendas"></p>
-    <p class="tres__nov" id="novEmendas"></p>
-    <ul class="tres__ir"><li><a href="/emendas">Por autor</a></li><li><a href="/emendas?aba=partidos">Por partido</a></li><li><a href="/emendas?aba=estados">Por estado</a></li><li><a href="/emendas?aba=municipios">Por município</a></li><li><a href="/emendas?aba=areas">Por área</a></li></ul>
-  </article>
-  <article data-area="cidades">
-    <h2><a href="/estados">Estados e municípios</a></h2>
-    <div class="tres__fig" id="figCidades"></div>
-    <p class="tres__num" id="numCidades"></p>
-    <p class="tres__nov" id="novCidades"></p>
-    <ul class="tres__ir"><li><a href="/estados">Os 26 estados e o DF</a></li><li><a href="/municipios">Todos os municípios</a></li><li><a href="/municipios?aba=prefeitos">Prefeitos em exercício</a></li><li><a href="/municipios?aba=repasses">Repasses da União</a></li><li><a href="/municipios?aba=programas">Programas federais</a></li></ul>
-  </article>
-</div>
+<!--{"titulo": "", "sem_busca": true, "js": ["pecas.js", "paginas/capa.js"]}-->
+<div class="fch">
+<section class="heroi">
+  <h1>O que você procura?</h1>
+  <form class="cs__busca cs__busca--capa" id="csBusca" role="search" action="/busca" method="get">
+    <label class="vis-oculto" for="buscaTopo">Buscar parlamentar, município, estado, partido, comissão ou proposição</label>
+    <svg class="cs__lupa" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+    <input id="buscaTopo" name="q" type="search" placeholder="Nome, cidade, partido ou projeto" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="csSug">
+    <button type="submit">Buscar</button>
+    <div class="cs__sug" id="csSug" role="listbox" aria-label="Sugestões da busca" hidden></div>
+    <span class="vis-oculto" id="csSugN" role="status"></span>
+  </form>
+</section>
+<section class="agora" id="capaHoje" aria-label="Hoje"><p class="carregando">Carregando o dia…</p></section>
 <div id="capaAviso"></div>
-<section class="capa-sec" aria-labelledby="tHoje"><div class="bloco__top"><h2 id="tHoje">Hoje</h2><a class="lnk" href="/congresso">Tudo o que há hoje no Congresso</a></div><div id="capaHoje"><p class="carregando">Carregando o dia…</p></div></section>
-<section class="capa-sec" id="capaLista" aria-labelledby="tLista" hidden><div class="bloco__top"><h2 id="tLista">Sua lista</h2><a class="lnk" href="/congresso#lista">Ver o andamento de cada item</a></div><ul class="ufs ufs--lista" id="capaItens"></ul></section>
-<section class="capa-sec" aria-labelledby="tUfs"><h2 id="tUfs">Escolha um estado</h2><div id="capaUfs"></div></section>
+<div class="portas">
+  <section data-area="congresso" id="pCongresso" aria-labelledby="hCongresso"><h2 id="hCongresso">Congresso</h2><strong></strong><p></p><div class="porta__fig"></div><p class="porta__leg"></p>
+    <ul class="porta__ir"><li><a href="/congresso/pauta">Pauta e prazos</a></li><li><a href="/congresso/votacoes">Votações</a></li><li><a href="/congresso/proposicoes">Proposições do governo</a></li><li><a href="/congresso/bancadas">Bancadas e lideranças</a></li></ul></section>
+  <section data-area="emendas" id="pEmendas" aria-labelledby="hEmendas"><h2 id="hEmendas">Emendas</h2><strong></strong><p></p><div class="porta__fig"></div><p class="porta__leg"></p>
+    <ul class="porta__ir"><li><a href="/emendas">Por autor</a></li><li><a href="/emendas?aba=partidos">Por partido</a></li><li><a href="/emendas?aba=municipios">Por município</a></li><li><a href="/emendas?aba=areas">Por área</a></li></ul></section>
+  <section data-area="cidades" id="pCidades" aria-labelledby="hCidades"><h2 id="hCidades">Estados e municípios</h2><strong></strong><p></p><div class="porta__fig porta__fig--mapa"></div><p class="porta__leg"></p>
+    <ul class="porta__ir"><li><a href="/estados">Comparar os estados</a></li><li><a href="/municipios">Todos os municípios</a></li><li><a href="/municipios?aba=prefeitos">Prefeitos em exercício</a></li><li><a href="/municipios?aba=programas">Programas federais</a></li></ul></section>
+</div>
+<section class="estados" id="capaLista" aria-labelledby="tLista" hidden><h2 id="tLista">Sua lista</h2><div class="ests" id="capaItens"></div><a class="ver" href="/congresso#lista">Ver o andamento de cada item</a></section>
+<section class="estados" id="estados" aria-labelledby="tUfs"><h2 id="tUfs">Estados</h2><div class="ests" id="capaUfs"></div></section>
 <p class="fonte" id="capaFonte"></p>
+</div>

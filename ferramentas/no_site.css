@@ -1,5 +1,5 @@
 /* Só na página do site (não vai para o arquivo único): o simulador abaixo do cabeçalho comum do painel. */
-.pg{--m:clamp(16px,3.2vw,44px)}  /* a mesma margem lateral do cabeçalho */
+.pg{--m:clamp(20px,3.2vw,32px)}  /* a mesma margem lateral do cabeçalho */
 /* a marca e o selo já estão no cabeçalho do painel; da faixa do simulador fica só a data dos dados */
 .co-wrap{display:flex;flex-direction:column}
 .co-wrap > *{order:2}

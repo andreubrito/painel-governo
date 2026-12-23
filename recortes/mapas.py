@@ -132,6 +132,27 @@ def brasil(malha, lado=LADO):
     return q, {"w": q.w, "h": q.h, "uf": [[uf, caminho(q, _continente(malha["uf"][uf]))] for uf in sorted(malha["uf"])]}
 
 
+def pontos(malha, saida, gravar, lista, novos, periodo):
+    """mapa/novos.json: um ponto por município (o centro do contorno) e os que receberam empenho novo, do maior para o menor.
+
+    novos: [[ibge, nome, uf, valor, n]]; periodo: {"de", "ate", "com", "sem", "municipios"}. O desenho é o mesmo de BR.json."""
+    q, br = brasil(malha)
+    onde = {}
+    for i in sorted(lista):
+        ls = _continente(malha["min"].get(i) or [])
+        if i == NORONHA or not ls:
+            continue
+        a = max(ls, key=_area)
+        xs, ys, area = 0, 0, 0
+        for k in range(0, len(a), 2):
+            x0, y0, x1, y1 = a[k], a[k + 1], a[(k + 2) % len(a)], a[(k + 3) % len(a)]
+            z = x0 * y1 - x1 * y0
+            xs, ys, area = xs + (x0 + x1) * z, ys + (y0 + y1) * z, area + z
+        onde[i] = q.ponto(xs / (3 * area), ys / (3 * area)) if area else q.ponto(a[0], a[1])
+    gravar(saida, "mapa/novos.json", {"w": br["w"], "h": br["h"], "pontos": [v for i in sorted(onde) for v in onde[i]],
+                                      "novos": [[*onde[i], round(v), nome, uf, i] for i, nome, uf, v, _ in novos if i in onde], **periodo})
+
+
 def tons():
     """Os tons do mapa, lidos dos tokens de site/estilo/painel.css (--mapa-1 a --mapa-5): a cor não se escreve aqui."""
     with open(os.path.join(RAIZ, "site", "estilo", "painel.css"), encoding="utf-8") as f:

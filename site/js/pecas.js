@@ -102,7 +102,8 @@ window.Q = (function () {
     if (W > 600 && matchMedia('(max-width:860px)').matches) { W = 420; H = 260; faixa = 5; lado = 4; }
     const N = Math.round(100 / faixa), vao = W / N, col = Array.from({ length: N }, () => []);
     l.forEach(x => col[Math.min(N - 1, Math.floor(v(x) / faixa))].push(x));
-    const passo = Math.min(vao / lado, H / Math.max(1, ...col.map(x => Math.ceil(x.length / lado)))), A = [], B = [];
+    const linhas = Math.max(1, ...col.map(x => Math.ceil(x.length / lado))), passo = Math.min(vao / lado, H / linhas), A = [], B = [];
+    H = Math.ceil(passo * linhas) + 2;
     let extra = '';
     col.forEach((xs, k) => xs.sort((a, b) => (forte(b) ? 1 : 0) - (forte(a) ? 1 : 0)).forEach((x, i) => {
       const px = +(k * vao + (vao - passo * lado) / 2 + passo * (i % lado + .5)).toFixed(1), py = +(H - passo * (Math.floor(i / lado) + .5)).toFixed(1);
@@ -173,30 +174,36 @@ window.Q = (function () {
     dica.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 14)) + 'px';
     dica.style.top = (y + r.height + 26 > innerHeight ? y - r.height - 12 : y + 16) + 'px';
   }
+  // o ponto da nuvem mais perto do cursor ou do dedo, com a dica dele
+  function perto(s, ev, raio, extra) {
+    const m = s.getScreenCTM(), z = s.querySelector('.z');
+    if (!m) return some();
+    const x = (ev.clientX - m.e) / m.a, y = (ev.clientY - m.f) / m.d, max = (raio / m.a) ** 2;
+    let b = null, bd = 1e9;
+    for (const p of PTS[s.dataset.g]) { const w = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (w < bd) { bd = w; b = p; } }
+    s.style.cursor = b && bd <= max && b[3] ? 'pointer' : '';
+    if (!b || bd > max) { s._p = null; return some(); }
+    s._p = b; z.setAttribute('cx', b[0]); z.setAttribute('cy', b[1]); z.style.opacity = 1;
+    mostra(b[2] + (extra && b[3] ? extra : ''), ev.clientX, ev.clientY);
+  }
   document.addEventListener('pointermove', ev => {
     if (ev.pointerType !== 'mouse' || !ev.target.closest) return;
     const d = ev.target.closest('[data-d]');
     if (d) return mostra(d.dataset.d, ev.clientX, ev.clientY);
-    const s = ev.target.closest('.pt[data-g]'), m = s && s.getScreenCTM();
-    if (!m) return some();
-    const x = (ev.clientX - m.e) / m.a, y = (ev.clientY - m.f) / m.d;
-    let b = null, bd = 1e9;
-    for (const p of PTS[s.dataset.g]) { const w = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (w < bd) { bd = w; b = p; } }
-    const z = s.querySelector('.z');
-    s.style.cursor = b && bd <= 200 && b[3] ? 'pointer' : '';
-    if (!b || bd > 200) { s._p = null; return some(); }
-    s._p = b; z.setAttribute('cx', b[0]); z.setAttribute('cy', b[1]); z.style.opacity = 1;
-    mostra(b[2], ev.clientX, ev.clientY);
+    const s = ev.target.closest('.pt[data-g]');
+    if (s) perto(s, ev, 14); else some();
   });
   document.addEventListener('click', ev => {
     const s = ev.target.closest('.pt[data-g]');
-    if (s && s._p && s._p[3] && !ev.target.closest('a')) location.href = s._p[3];
+    if (!s || ev.target.closest('a')) return;
+    if (matchMedia('(hover:none)').matches) { const antes = s._p; perto(s, ev, 24, '<br>Toque de novo para abrir'); if (s._p !== antes || !antes) return; }
+    if (s._p && s._p[3]) location.href = s._p[3];
   });
   // no toque, o primeiro abre a dica; no mapa, o segundo toque no mesmo lugar abre a ficha
   document.addEventListener('click', ev => {
     if (!matchMedia('(hover:none)').matches) return;
     const d = ev.target.closest('[data-d]');
-    if (!d) { tocado = null; return some(); }
+    if (!d) { tocado = null; return ev.target.closest('.pt[data-g]') ? undefined : some(); }
     const a = d.closest('svg a');
     if (a && tocado !== d) ev.preventDefault();
     if (!a || tocado !== d) { tocado = d; mostra(d.dataset.d + (a ? '<br>Toque de novo para abrir' : ''), ev.clientX, ev.clientY); }

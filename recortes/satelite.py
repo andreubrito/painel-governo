@@ -28,7 +28,7 @@ LARG, ALT = 392, 240          # a janela, em pontos da tela
 CENTRO = 0.41                 # o lugar fica um pouco à esquerda: o canto direito de baixo é do encarte
 Z_MAX = 10
 LADO = 512
-QUALIDADE = 33
+QUALIDADE = 25
 TRABALHADORES = 8
 PRAZO_SEGUNDOS = int(os.environ.get("PAINEL_SATELITE_SEGUNDOS", "600"))
 

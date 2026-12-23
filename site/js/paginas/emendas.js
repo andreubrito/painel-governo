@@ -62,7 +62,7 @@
     serie();
     const doAno = (a, k) => D.serie.filter(s => s[0] === a).reduce((t, s) => t + s[k], 0), bi = v => num(Math.round(v / 1e9)), cols = D.anos.filter(a => a >= 2019);
     document.getElementById('cabColunas').innerHTML = P.colunasAno(cols.map(a => [a, doAno(a, 4), bi(doAno(a, 4)), Math.min(doAno(a, 4), doAno(a, 6) + doAno(a, 7))]), `Emendas empenhadas por ano, em bilhões de reais: ${cols.map(a => `${a}, ${bi(doAno(a, 4))}`).join('; ')}`)
-      + '<figcaption>Empenhado por ano, em bilhões de reais. A parte branca já foi paga.</figcaption>';
+      + '<figcaption>Empenhado por ano, em bilhões de reais. A parte escura já foi paga.</figcaption>';
     const desenha = async () => {
       const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]));
       const aba = f.aba || 'autores';

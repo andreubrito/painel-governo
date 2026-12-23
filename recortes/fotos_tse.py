@@ -239,7 +239,7 @@ def folhas(base, saida, sub, ano, alvo, uf_de, ordem, hoje, log=print, prazo=Non
 
 def retratos(base, saida, sub, ano, alvo, uf_de, ordem, hoje, log=print):
     """Uma foto por pessoa, para o alto da ficha. `alvo`: {id: número da candidatura}. Devolve o conjunto dos que têm foto."""
-    return set(folhas(base, saida, sub, ano, {i: [sq] for i, sq in alvo.items()}, uf_de, ordem, hoje, log, PRAZO_RETRATOS, RETRATO, 1, 46))
+    return set(folhas(base, saida, sub, ano, {i: [sq] for i, sq in alvo.items()}, uf_de, ordem, hoje, log, PRAZO_RETRATOS, RETRATO, 1, 38))
 
 
 def governadores(base, saida, hoje, log=print):
