@@ -33,7 +33,7 @@ git config user.email "andre.ubrito@gmail.com"
 ## Regras de código
 
 - Site estático em HTML, CSS e JavaScript sem framework; gráficos em ECharts 5.5.1. Não introduza React, Vue ou outro framework sem autorização.
-- Identidade do modelo A, paleta Petróleo (escolha do André em 01/12/2026): verde `#0E6B45` (Câmara), azul `#1B4B9B` (Senado), petróleo `#0E3A46` na moldura e nos títulos, no lugar do preto, e `#0E5464` para o Congresso; papel `#F5F8F7`, texto `#0D2027`; letra Archivo; cantos retos; sem cartões; só tema claro. A cor é reservada a significado: estado bom não tem cor (`--ok` é a cor do texto); só atenção e problema têm.
+- Identidade do modelo Ficha (aprovada pelo André em 23/12/2026; substitui o modelo A e a paleta Petróleo de 01/12): fundo branco, tinta `#17191C`, uma cor só, o petróleo `#0A6B7E`, para o que se clica e para o dado em destaque, com o tom claro `#A9CBD2` de par; cinzas no resto; verde `#2B7552` e azul `#3D5FA6` só onde a página separa Câmara de Senado; nenhuma cor por área; letra Geist, de 300 a 500, nunca pesada; só tema claro. Laranja só para voto contra e prazo que vence, vermelho só para falha. Sem enfeite, sem metáfora, sem mural de rostos e sem coluna de detalhes à direita: gráfico pequeno, tabela curta e foto pequena ao lado da barra.
 - Toda cor vive nos tokens de `site/estilo/painel.css`. Página e gráfico não escrevem cor: usam o token (`var(--camara)`, `P.cor('camara')`). `testes/conferir_cores.py` reprova cor solta e contraste de texto abaixo de 4,5.
 - De 390 a 1.920 pixels sem rolagem horizontal; filtros na URL; toda tabela exporta CSV.
 - No celular (até 860 pixels): corpo em 16 px, nenhum texto abaixo de 13 px, controle com 44 px de altura de toque. `testes/navegador.js` mede cada rota e reprova.

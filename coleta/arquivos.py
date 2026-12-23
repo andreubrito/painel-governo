@@ -6,10 +6,12 @@ import io
 import json
 import os
 import shutil
+import tempfile
 import time
 import urllib.error
 import urllib.request
 import zipfile
+import zlib
 
 from .http import AGENTE, FalhaDeColeta, _contexto, _restante, em_paralelo
 
@@ -44,11 +46,22 @@ def cabecalho(url, tentativas=4, tempo=60, desiste=()):
     raise FalhaDeColeta(f"{url}: {ultimo}")
 
 
+class OutraVersao(FalhaDeColeta):
+    """O servidor entregou um pedaço de outra versão do arquivo."""
+
+
 class _Remoto(io.RawIOBase):
-    """Arquivo no servidor lido aos pedaços (HTTP Range), para tirar de um .zip só o que interessa."""
+    """Arquivo no servidor lido aos pedaços (HTTP Range), para tirar de um .zip só o que interessa.
+
+    Quando o TSE troca um arquivo, por algumas horas os servidores dele entregam ora a versão velha, ora a nova (visto em
+    23/12/2026 com consulta_cand_2000.zip): pedaço de tamanho total diferente é de outra versão e é pedido de novo.
+    O TSE também às vezes ignora o pedaço pedido e manda o arquivo todo (HTTP 200; visto em 23/12/2026). Na segunda vez seguida o painel
+    aceita: grava num arquivo temporário, que some no fim, e passa a ler dele."""
+
+    INTEIRO_ATE = 1 << 30
 
     def __init__(self, url, tamanho):
-        self.url, self.tamanho, self.pos = url, tamanho, 0
+        self.url, self.tamanho, self.pos, self.copia = url, tamanho, 0, None
 
     def readable(self):
         return True
@@ -63,18 +76,42 @@ class _Remoto(io.RawIOBase):
     def tell(self):
         return self.pos
 
+    def _da_copia(self, b, ate):
+        self.copia.seek(self.pos)
+        d = self.copia.read(ate - self.pos + 1)
+        b[:len(d)] = d
+        self.pos += len(d)
+        return len(d)
+
     def readinto(self, b):
         if not len(b) or self.pos >= self.tamanho:
             return 0
-        ate, ultimo = min(self.pos + len(b), self.tamanho) - 1, None
-        for n in range(4):
+        ate, ultimo, falhas, outra = min(self.pos + len(b), self.tamanho) - 1, None, 0, False
+        if self.copia:
+            return self._da_copia(b, ate)
+        for n in range(10):
             resta = _restante(self.url, ultimo)
             try:
                 req = urllib.request.Request(self.url, headers={"User-Agent": AGENTE, "Range": f"bytes={self.pos}-{ate}"})
                 with urllib.request.urlopen(req, timeout=min(120, max(5, resta)), context=_contexto()) as r:
+                    if r.status == 200 and falhas and self.tamanho <= self.INTEIRO_ATE:
+                        copia = tempfile.TemporaryFile()
+                        while pedaco := r.read(1 << 20):
+                            copia.write(pedaco)
+                            _restante(self.url, "arquivo inteiro")
+                        if copia.tell() != self.tamanho:
+                            raise FalhaDeColeta(f"arquivo inteiro incompleto: {copia.tell()} de {self.tamanho} bytes")
+                        self.copia = copia
+                        return self._da_copia(b, ate)
                     if r.status != 206:
                         raise FalhaDeColeta(f"o servidor não entrega o arquivo em partes (HTTP {r.status})")
+                    veio, _, total = (r.headers.get("Content-Range") or "").partition("/")
+                    if total.isdigit() and int(total) != self.tamanho:
+                        raise OutraVersao(f"arquivo de {total} bytes no lugar do de {self.tamanho}")
+                    veio = veio.split()[-1:]
                     d = r.read()
+                if veio and veio[0] != f"{self.pos}-{ate}":
+                    raise FalhaDeColeta(f"parte trocada: pedido {self.pos}-{ate}, veio {veio[0]}")
                 if len(d) != ate - self.pos + 1:
                     raise FalhaDeColeta(f"parte incompleta: {len(d)} bytes")
                 b[:len(d)] = d
@@ -82,8 +119,12 @@ class _Remoto(io.RawIOBase):
                 return len(d)
             except Exception as e:
                 ultimo = f"{type(e).__name__}: {e}"
-                time.sleep(min(2 * 2 ** n, max(0, _restante(self.url, ultimo))))
-        raise FalhaDeColeta(f"{self.url}: {ultimo}")
+                outra = isinstance(e, OutraVersao)
+                falhas += not outra
+                if falhas == 4:
+                    break
+                time.sleep(min(1 if outra else 2 ** falhas, max(0, _restante(self.url, ultimo))))
+        raise (OutraVersao if outra else FalhaDeColeta)(f"{self.url}: {ultimo}")
 
 
 def extrair_do_zip(url, destino, nomes, trabalhadores=4, parte=8 << 20):
@@ -93,12 +134,19 @@ def extrair_do_zip(url, destino, nomes, trabalhadores=4, parte=8 << 20):
         raise FalhaDeColeta(f"{url}: arquivo não encontrado")
     os.makedirs(destino, exist_ok=True)
 
-    def abrir():
-        return zipfile.ZipFile(io.BufferedReader(_Remoto(url, tamanho), parte))
+    def abrir(tentativa):
+        # O tamanho é relido a cada nova tentativa: se veio de outra versão do arquivo, insistir com ele não adianta.
+        return zipfile.ZipFile(io.BufferedReader(_Remoto(url, (tentativa and cabecalho(url)[1]) or tamanho), parte))
 
     def um(nome):
-        with abrir() as z:
-            return z.extract(nome, destino)
+        for tentativa in range(4):   # o servidor às vezes devolve um pedaço trocado: a leitura recomeça do zero
+            try:
+                with abrir(tentativa) as z:
+                    return z.extract(nome, destino)
+            except (zipfile.BadZipFile, zlib.error, EOFError, OutraVersao) as e:
+                if tentativa == 3:
+                    raise FalhaDeColeta(f"{url}: {type(e).__name__}: {e}")
+                time.sleep(3 * (tentativa + 1))
     saida = {}
     for nome, r in em_paralelo(um, nomes, trabalhadores):
         if isinstance(r, Exception):

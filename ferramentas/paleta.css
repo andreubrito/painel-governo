@@ -1,11 +1,41 @@
-/* Paleta Petróleo nos simuladores (escolha do André em 01/12/2026).
-   Entra depois da folha do pacote original, na página do site e no arquivo único, junto com os tokens do painel
-   (o :root de site/estilo/painel.css, que montar.py copia). Aqui não se escreve cor: tudo aponta para os tokens.
-   No pacote, --ink é ao mesmo tempo o texto e a moldura. No painel, a moldura, os títulos e os botões são petróleo
-   (--marca) e o texto corrido é --ink: por isso --ink vira petróleo só dentro das peças do simulador. */
-html,body{background:var(--fundo)!important;color:var(--ink)}
-.co-wrap,.fixa,.co-tip,.co-toast{--ink:var(--marca);--verde:var(--camara);--azul:var(--senado);--okc:var(--ok);--midc:var(--atencao);--badc:var(--ruim)}
-.co-wrap h1,.co-wrap h2,.co-wrap h3{color:var(--marca)}
-/* o que era branco por estar sobre fundo branco passa a ser papel; campos, botões e janelas continuam brancos */
+/* Identidade Ficha nos simuladores (escolha do André em 23/12/2026).
+   Entra depois da folha do pacote original, na página do site e no arquivo único, junto com a letra e os tokens do painel
+   (site/estilo/painel.css, que montar.py copia). O peso da letra e os fios mudam em montar.py (suaviza). Aqui não se
+   escreve cor: tudo aponta para os tokens. */
+html,body{background:var(--fundo)!important;color:var(--ink);font-family:var(--txt)}
+body{font-weight:400;font-variant-numeric:tabular-nums}
+.co-wrap,.fixa,.co-tip,.co-toast{--verde:var(--camara);--azul:var(--senado);--okc:var(--ok);--midc:var(--atencao);--badc:var(--ruim)}
+.pg{max-width:var(--larg)}
+.co-wrap h2{font-size:24px;letter-spacing:-.02em}
+.co-lead,.cm-frase{font-weight:300!important;letter-spacing:-.025em}
+.co-lead b,.cm-frase b{font-weight:500}
+.selo{border:0;padding:0;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--sec)}
+.marca__nome{font-size:16px}
+.co-wrap > .topo{border-bottom:1px solid var(--line);padding:16px var(--m)}
+.co-wrap > .tit{display:block;padding:40px 0 0;margin:0 var(--m)}
+.co-wrap .tit h1{font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.035em}
+.co-wrap .tit__sub{margin-top:10px;max-width:74ch;font-size:16px}
+.co-wrap .abas{flex-wrap:nowrap;gap:28px;margin-top:26px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.co-wrap .abas::-webkit-scrollbar{display:none}
+.co-wrap .co-tab{flex:none;min-height:48px;padding:0;border-bottom:2px solid transparent;font-size:15.5px;font-weight:400;color:var(--sec)}
+.co-wrap .co-tab[aria-selected="true"]{border-color:var(--area);color:var(--ink);font-weight:500}
+.cen{border-top:0}
+.apoio::before{display:none}
+/* campos e botões com o mesmo canto dos do painel */
+.co-btn,.co-sel,.co-inp,.sel--g,.sel--m,.co-chk,.co-menu__pop,.co-form{border-radius:8px}
+.co-btn--pri{background:var(--area);border-color:var(--area)}
+.co-btn--pri:hover{background:var(--area-escura)}
+.placa{border-radius:10px;color:var(--ink)}
+.placa--C{background:var(--camara-lav)}.placa--S{background:var(--senado-lav)}
+.placa__nome svg{display:none}
+.placa--C .placa__nome{color:var(--camara)}.placa--S .placa__nome{color:var(--senado)}
+.placa__saldo{font-weight:400;letter-spacing:-.025em}
+.placa__nums{border-top-color:var(--line-2)}.placa__nums dt{opacity:1;color:var(--sec)}
 .co-tbl th,.fixa{background:var(--fundo)}
 .co-hemi .fio--dentro{stroke:var(--fundo)}
+.co-hemi .num{font-weight:300}
+@media (max-width:860px){
+  .co-wrap > .tit{padding-top:26px}
+  .co-wrap .co-tab{font-size:16px}
+  .co-wrap h2{font-size:22px}
+}

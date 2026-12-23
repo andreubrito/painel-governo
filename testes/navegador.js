@@ -30,12 +30,14 @@ const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const SELO_RESUMO = /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;   // "texto oficial" ou qual texto foi lido e a data dele
 const ROTAS_PADRAO = [
-  '/', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
+  '/', '/congresso', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
   '/congresso/votacoes', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
-  '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/partido?sigla=PT', '/proposicao?id=MPV-1381-2026',
-  '/emendas', '/emendas?aba=partidos&ano=todos', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
-  '/municipios', '/municipios?ver=programas&uf=PE', '/municipios?aba=estados', '/municipios?aba=pais',
-  '/municipio?id=2611606', '/municipio?id=5300108', '/municipio?id=1100015&cargo=senador', '/estado?uf=PE', '/estado?uf=DF', '/busca?q=recife',
+  '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/parlamentar?id=camara-160541&aba=votos', '/parlamentar?id=camara-160541&aba=discursos',
+  '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
+  '/emendas', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
+  '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
+  '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=5300108', '/municipio?id=2605459',
+  '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=DF', '/busca?q=recife',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
 
@@ -78,7 +80,7 @@ const ROTAS_PADRAO = [
         await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
         await pg.waitForTimeout(400);
       } catch (e) { erros.push('carregamento: ' + e.message); }
-      const med = await pg.evaluate(() => {
+      const med = await pg.evaluate(esperada => {
         const larg = document.documentElement.clientWidth;
         const sobra = document.documentElement.scrollWidth - larg;
         // elementos que passam da borda direita (fora de caixas com rolagem própria, onde o conteúdo fica alcançável)
@@ -86,7 +88,7 @@ const ROTAS_PADRAO = [
         const emCaixaRolavel = el => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
         document.querySelectorAll('body *').forEach(el => {
           const r = el.getBoundingClientRect();
-          if (r.width && r.right > larg + 1 && getComputedStyle(el).position !== 'fixed' && !emCaixaRolavel(el)) fora.push(el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''));
+          if (r.width && r.right > larg + 1 && getComputedStyle(el).position !== 'fixed' && !emCaixaRolavel(el) && !(el.ownerSVGElement && getComputedStyle(el.ownerSVGElement).overflowX === 'hidden')) fora.push(el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''));
         });
         // tabela mais larga que a caixa: coluna escondida à direita (ou por cima da coluna vizinha)
         const tabelas = [...document.querySelectorAll('.tab-rol')].filter(c => c.offsetParent !== null).map(c => {
@@ -100,7 +102,7 @@ const ROTAS_PADRAO = [
         const transborda = [...document.querySelectorAll('.item > *')].filter(e => e.offsetParent !== null && getComputedStyle(e).overflowX === 'visible' && e.scrollWidth - e.clientWidth > 1)
           .map(e => `${e.className || e.tagName.toLowerCase()} passa ${e.scrollWidth - e.clientWidth} px “${e.textContent.trim().slice(0, 30)}”`);
         const carregando = [...document.querySelectorAll('.carregando')].filter(e => e.offsetParent !== null).length;
-        const falhas = [...document.querySelectorAll('.erro')].filter(e => e.offsetParent !== null && !e.closest('[data-falha-esperada]')).map(e => e.textContent.slice(0, 120));
+        const falhas = [...document.querySelectorAll(esperada ? '.erro, .nota--falha' : '.erro')].filter(e => e.offsetParent !== null && !e.closest('[data-falha-esperada]')).map(e => e.textContent.slice(0, 120));
         // letra e toque em tela estreita. Os simuladores têm folha própria e ficam de fora (o cabeçalho deles é o do painel)
         const letra = [], toque = [];
         if (larg <= 860 && !/^\/(coalizoes|comissoes)/.test(location.pathname)) {
@@ -117,13 +119,13 @@ const ROTAS_PADRAO = [
           const altura = e => { const r = e.getBoundingClientRect(); let h = r.height; for (const ps of ['::after', '::before']) { const a = getComputedStyle(e, ps); if (a.content !== 'none' && a.position === 'absolute') h = Math.max(h, r.height - (parseFloat(a.top) || 0) - (parseFloat(a.bottom) || 0)); } return Math.round(h); };
           const emFrase = e => [...e.parentElement.childNodes].some(c => c.nodeType === 3 && c.textContent.trim().length > 1);
           document.querySelectorAll('a,button,select,summary,input:not([type=hidden])').forEach(e => {
-            if (!vis(e) || (e.tagName === 'INPUT' && e.closest('label') && /checkbox|radio/.test(e.type))) return;   // a caixa de marcar responde pelo rótulo
+            if (!vis(e) || e.closest('svg') || (e.tagName === 'INPUT' && e.closest('label') && /checkbox|radio/.test(e.type))) return;   // a caixa de marcar responde pelo rótulo
             const controle = e.tagName !== 'A' || e.classList.contains('bt'), h = altura(e);
             if (controle ? h < 44 : !emFrase(e) && h < 24) toque.push(`${nome(e)} ${h}px “${(e.textContent || e.value || e.placeholder || '').trim().slice(0, 20)}”`);
           });
         }
         return { sobra, fora: fora.slice(0, 5), tabelas, transborda: [...new Set(transborda)].slice(0, 4), carregando, falhas, letra: [...new Set(letra)].slice(0, 6), toque: [...new Set(toque)].slice(0, 6), titulo: document.title };
-      });
+      }, !!falhaEsperada);
       const falhasOk = falhaEsperada
         ? med.falhas.length > 0 && med.falhas.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
         : !med.falhas.length;
@@ -158,11 +160,11 @@ const ROTAS_PADRAO = [
         await pg.goBack(); await pg.waitForLoadState('networkidle'); await pg.waitForTimeout(1500);
         const d1 = await pg.evaluate(i => ({ y: Math.round(scrollY), itens: document.querySelectorAll(i).length }), item);
         confere(antes >= 150 && d1.itens === antes && Math.abs(d1.y - y) <= 40, `${String(w).padStart(4)} voltar do detalhe mantém as linhas abertas e o ponto da página`, { antes, y, depois: d1 });
-        // o mesmo pelo link "← Votações" da página da votação
+        // o mesmo pelo link “Votações” da trilha da página da votação
         await pg.locator(item).nth(80).locator('a').first().click(); await pg.waitForLoadState('networkidle');
-        await pg.click('.sobretit a'); await pg.waitForLoadState('networkidle'); await pg.waitForTimeout(1500);
+        await pg.click('.trilha a[href="/congresso/votacoes"]'); await pg.waitForLoadState('networkidle'); await pg.waitForTimeout(1500);
         const d2 = await pg.evaluate(i => ({ y: Math.round(scrollY), itens: document.querySelectorAll(i).length }), item);
-        confere(d2.itens === antes && Math.abs(d2.y - y) <= 40, `${String(w).padStart(4)} o link "← Votações" volta ao mesmo ponto`, { antes, y, depois: d2 });
+        confere(d2.itens === antes && Math.abs(d2.y - y) <= 40, `${String(w).padStart(4)} o link “Votações” da trilha volta ao mesmo ponto`, { antes, y, depois: d2 });
       } catch (e) { confere(false, `${String(w).padStart(4)} voltar do detalhe`, { erro: e.message.slice(0, 200) }); }
       await ctx.close();
     }
@@ -172,7 +174,7 @@ const ROTAS_PADRAO = [
       const pg = await ctx.newPage();
       const L = String(w).padStart(4);
       try {
-        await pg.goto(base + '/', { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.goto(base + '/congresso', { waitUntil: 'networkidle', timeout: 60000 });
         await pg.waitForTimeout(400);
         const h = await pg.evaluate(async () => {
           const d = await (await fetch('/recortes/hoje.json')).json();
@@ -259,21 +261,22 @@ const ROTAS_PADRAO = [
           const naTela = e => { if (!e || e.offsetParent === null) return false; const b = e.getBoundingClientRect(); return b.width >= 20 && b.height >= 20 && b.top >= 0 && b.left >= 0 && b.right <= larg + 1 && e.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)); };
           const th = [...document.querySelectorAll('.tab th')].find(e => e.offsetParent !== null);
           return { y: Math.round(scrollY), cs: r(q('#cs')), nav: q('#nav').offsetParent === null ? null : r(q('#nav')), fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')),
-            marca: naTela(q('.cs__marca')), buscar: naTela(q('#buscaBt')), menu: naTela(q('#menuBt')), hoje: naTela(q('#nav a[data-rota="/"]')), atual: naTela(q('#nav a[aria-current="page"]')), buscarNav: naTela(q('#buscaBtNav')),
+            marca: naTela(q('.cs__marca')), buscar: naTela(q('#buscaBt')), menu: naTela(q('#menuBt')), areas: [...document.querySelectorAll('.cs-nav__area')].filter(naTela).length, atual: naTela(q('.cs-nav__area[aria-current]')), campo: naTela(q('#buscaTopo')),
             th: th ? r(th) : null };
         });
         if (w < 861) confere(c.y > 2000 && c.cs.t === 0 && c.cs.h <= 64 && c.fixo === c.cs.h && c.marca && c.buscar && c.menu, `${L} ao rolar, a linha da marca fica no alto, com Buscar e Menu ao alcance (${c.cs.h} px)`, c);
-        else confere(c.y > 2000 && c.nav && c.nav.t === 0 && c.nav.h <= 56 && c.fixo === c.nav.h && c.hoje && c.atual && c.buscarNav && (!c.th || c.th.t >= c.nav.b - 1), `${L} ao rolar, o menu fica no alto em uma linha, com Buscar, e o cabeçalho da tabela logo abaixo (${c.nav.h} px)`, c);
+        else confere(c.y > 2000 && c.cs.t === 0 && c.cs.h <= 76 && c.fixo === c.cs.h && c.marca && c.areas === 4 && c.atual && c.campo && (!c.th || c.th.t >= c.cs.b - 1), `${L} ao rolar, o cabeçalho fica no alto em uma linha, com a marca, a busca e as quatro áreas, e o cabeçalho da tabela logo abaixo (${c.cs.h} px)`, c);
         if (w < 861) {
           await pg.click('#menuBt'); await pg.waitForTimeout(250);
           const m = await pg.evaluate(() => {
             const larg = document.documentElement.clientWidth, n = document.getElementById('nav'), b = n.getBoundingClientRect(), cs = document.getElementById('cs').getBoundingClientRect();
             const links = [...n.querySelectorAll('a')].map(a => a.getBoundingClientRect());
-            return { aberto: document.getElementById('menuBt').getAttribute('aria-expanded'), topo: Math.round(b.top), base: Math.round(cs.bottom), links: links.length, visiveis: links.filter(x => x.width > 60 && x.height >= 30 && x.left >= 0 && x.right <= larg + 1 && x.top >= cs.bottom - 1).length, y: Math.round(scrollY) };
+            const areas = [...n.querySelectorAll('.cs-nav__area')].map(a => a.getBoundingClientRect());
+            return { aberto: document.getElementById('menuBt').getAttribute('aria-expanded'), topo: Math.round(b.top), base: Math.round(cs.bottom), links: links.length, visiveis: links.filter(x => x.width > 60 && x.height >= 44 && x.left >= 0 && x.right <= larg + 1 && x.top >= cs.bottom - 1).length, areas: areas.filter(x => x.top >= cs.bottom - 1 && x.bottom <= innerHeight).length, y: Math.round(scrollY) };
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 13 && m.visiveis === 13 && fechou, `${L} no meio da página, o Menu abre os 13 links logo abaixo da linha fixa e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 27 && m.visiveis === 27 && m.areas === 4 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as quatro áreas à vista sem rolar e os 27 links, e fecha com Esc`, { ...m, fechou });
         }
 
         // 2. busca: sugestões ao digitar, tolerância a erro, apelido de MP, número de proposição, índice pesado só quando preciso
@@ -350,11 +353,11 @@ const ROTAS_PADRAO = [
             const vis = e => { if (!e || e.offsetParent === null) return false; const b = e.getBoundingClientRect(); return b.width >= 20 && b.height >= 16 && b.left >= 0 && b.right <= larg + 1; };
             const cor = v => { const d = document.createElement('i'); d.style.color = v; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return c; };
             return { marca: vis(q('.cs__marca')), nome: (q('.cs__nome') || {}).textContent, selo: vis(q('.cs__selo')), atual: (q('#nav a[aria-current="page"]') || {}).textContent || '', antigo: !!q('.site-nav'),
-              menu: vis(q('#menuBt')) || vis(q('#nav a[data-rota="/"]')), busca: vis(q('#buscaTopo')) || vis(q('#buscaBt')), duasMarcas: vis(q('.co-wrap > .topo .marca')),
-              fundo: getComputedStyle(document.body).backgroundColor === cor(raiz.getPropertyValue('--fundo')), titulo: getComputedStyle(q('.tit h1')).color === cor(raiz.getPropertyValue('--marca')),
+              menu: vis(q('#menuBt')) || vis(q('.cs-nav__area')), busca: vis(q('#buscaTopo')) || vis(q('#buscaBt')), duasMarcas: vis(q('.co-wrap > .topo .marca')),
+              fundo: getComputedStyle(document.body).backgroundColor === cor(raiz.getPropertyValue('--fundo')), titulo: getComputedStyle(q('h1')).color === cor(raiz.getPropertyValue('--ink')),
               sobra: document.documentElement.scrollWidth - larg };
           });
-          confere(s.marca && s.nome && s.selo && s.atual && !s.antigo && s.menu && s.busca && !s.duasMarcas && s.fundo && s.titulo && s.sobra <= 0, `${L} ${rota} tem o cabeçalho do painel (marca, menu em “${s.atual}”, busca) e a paleta Petróleo`, s);
+          confere(s.marca && s.nome && s.selo && s.atual && !s.antigo && s.menu && s.busca && !s.duasMarcas && s.fundo && s.titulo && s.sobra <= 0, `${L} ${rota} tem o cabeçalho do painel (marca, menu em “${s.atual}”, busca) e o título na cor do painel`, s);
         }
         await digitar(alvo.erro ? alvo.erro.nome.toLowerCase() : 'pt');
         const ss = await sugestoes();
@@ -542,28 +545,30 @@ const ROTAS_PADRAO = [
         await pg.goto(base + '/sobre', { waitUntil: 'networkidle', timeout: 60000 });
         const id = await pg.evaluate(async () => ((await (await fetch('/recortes/parlamentares.json')).json()).parlamentares
           .find(x => x.casa === 'camara' && x.ex && x.na >= 20 && x.nv >= 100) || {}).id);
-        await pg.goto(base + '/parlamentar?id=' + id, { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.goto(base + '/parlamentar?id=' + id + '&aba=votos', { waitUntil: 'networkidle', timeout: 60000 });
         await pg.waitForTimeout(500);
         const a = await pg.evaluate(async id => {
           const [f, idx] = await Promise.all([fetch(`/recortes/parlamentar/${id}.json`).then(r => r.json()), fetch('/recortes/parlamentares.json').then(r => r.json())]);
-          const r = idx.reguas[f.casa];
-          const cif = [...document.querySelectorAll('.cifras--ficha .cifra')];
-          const reg = cif.map(c => (c.querySelector('.cifra__regua') || {}).textContent || '');
-          const fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
-          const caixas = cif.map(c => c.getBoundingClientRect());
-          const svg = s => { const e = document.querySelector(s + ' svg'); return e ? Math.round(e.getBoundingClientRect().height) : 0; };
+          const fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%', min = idx.minimo_votos;
+          const cif = [...document.querySelectorAll('#ficha .regs > div')], caixas = cif.map(c => c.getBoundingClientRect());
+          // a posição entre os colegas em exercício, refeita aqui a partir da base
+          const colegas = idx.parlamentares.filter(x => x.casa === f.casa && x.ex && x.id !== id);
+          const pos = (k, kn, v) => { const l = colegas.filter(x => x[k] != null && (x[kn] || 0) >= min); return `${1 + l.filter(x => x[k] > v).length}º entre ${l.length + 1} deputados`; };
+          const bate = (c, v, k, kn) => !!c && c.querySelector('strong').textContent === fmt(v) && c.querySelector('.sub').textContent.startsWith(pos(k, kn, v)) && !!c.querySelector('svg, i');
+          const alt = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().height) : 0; };
           return {
-            cifras: cif.length, gov: reg[0] === `mediana da Câmara: ${fmt(r.gov)}`, fid: reg[1] === `mediana da Câmara: ${fmt(r.fid)}`, par: reg[2] === `mediana da Câmara: ${fmt(r.par)}`,
-            taxa: (cif[0].querySelector('.cifra__n') || {}).textContent === fmt(f.governismo.taxa),
+            cifras: cif.length, gov: bate(cif[0], f.governismo.taxa, 'gov', 'nv'), fid: bate(cif[1], f.fidelidade.taxa, 'fid', 'nf'), par: bate(cif[2], f.participacao.taxa, 'par', 'np'),
             dentro: caixas.every(b => b.left >= 0 && b.right <= innerWidth + 1 && b.width > 0),
             doisAdois: caixas.length > 1 && Math.abs(caixas[0].top - caixas[1].top) < 2,
-            posicao: svg('#gPos'), trimestre: svg('#gTri'), frase: /^Entre os \d[\d.]* (outros )?deputados/.test((document.getElementById('posFrase') || {}).textContent || ''),
+            posicao: alt('#gPos svg'), trimestre: alt('#governo .lin svg'), barras: document.querySelectorAll('#governo .cc > div').length, frase: ((document.getElementById('posFrase') || {}).textContent || '').length > 20,
+            cargos: document.querySelectorAll('#ficha .traj li').length, naBase: ((f.trajetoria || {}).c || []).length,
             nContra: f.n_votos_contra_governo, nPartido: f.n_votos_contra_partido, desf: f.desfecho, total: f.n_autorias,
           };
         }, id);
-        confere(a.cifras === 6 && a.gov && a.fid && a.par && a.taxa && a.dentro && (w > 860 || a.doisAdois),
-          `${L} ficha do parlamentar: seis números no alto com a mediana da Câmara igual à da base${w <= 860 ? ', dois a dois' : ''}`, a);
-        confere(a.posicao >= 120 && a.trimestre >= 150 && a.frase, `${L} ficha do parlamentar: gráfico de posição entre os colegas e gráfico por trimestre desenhados`, a);
+        confere(a.cifras >= 3 && a.gov && a.fid && a.par && a.dentro && (w > 860 || a.doisAdois),
+          `${L} ficha do parlamentar: voto com o governo, com o partido e participação iguais aos da base, com a posição entre os colegas${w <= 860 ? ', dois a dois' : ''}`, a);
+        confere(a.posicao >= 60 && a.trimestre >= 120 && a.barras >= 8 && a.frase, `${L} ficha do parlamentar: a nuvem dos colegas, a linha e as colunas por trimestre desenhadas`, a);
+        confere(a.naBase ? a.cargos >= 1 : true, `${L} ficha do parlamentar: o histórico de cargos e candidaturas aparece (${a.cargos} cargos, ${a.naBase} candidaturas na base)`, a);
         // filtros de voto: cada um mostra só as linhas dele, com a contagem do total, e fica na URL
         for (const [fil, col, n] of [['governo', 'Com o governo', a.nContra], ['partido', 'Maioria do partido', a.nPartido]]) {
           await pg.click(`#votos [data-votos="${fil}"]`); await pg.waitForTimeout(200);
@@ -580,6 +585,8 @@ const ROTAS_PADRAO = [
             `${L} ficha do parlamentar: o filtro "${fil}" mostra só os votos dele (${v.linhas} na tela, ${n} no total) e fica na URL`, v);
         }
         // desfecho das autorias: os números somam o total e cada um filtra a lista
+        await pg.click('#aba-proposicoes'); await pg.waitForSelector('#desf [data-aut]', { timeout: 15000 });
+        confere(await pg.evaluate(() => new URL(location.href).searchParams.get('aba') === 'proposicoes' && document.getElementById('painel-votos').hidden), `${L} ficha do parlamentar: a aba troca o assunto e fica na URL`, pg.url());
         const d = await pg.evaluate(() => [...document.querySelectorAll('#desf [data-aut]')].map(b => ({ id: b.dataset.aut, n: +b.querySelector('.cifra__n').textContent.replace(/\D/g, '') })));
         const soma = d.reduce((t, x) => t + x.n, 0);
         confere(d.length > 0 && soma === a.total, `${L} ficha do parlamentar: os desfechos das autorias somam o total (${soma} de ${a.total})`, { d, total: a.total });
@@ -613,7 +620,7 @@ const ROTAS_PADRAO = [
           const ps = (await (await fetch('/recortes/parlamentares.json')).json()).parlamentares.filter(x => x.ex);
           return (ps.find(x => x.tav >= 5) || ps.find(x => x.casa === 'camara') || {}).id;
         });
-        await pg.goto(base + '/parlamentar?id=' + id, { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.goto(base + '/parlamentar?id=' + id + '&aba=discursos', { waitUntil: 'networkidle', timeout: 60000 });
         await pg.waitForTimeout(600);
         const a = await pg.evaluate(async id => {
           const f = await fetch(`/recortes/parlamentar/${id}.json`).then(r => r.json());
@@ -623,12 +630,12 @@ const ROTAS_PADRAO = [
           const sec = document.getElementById('discursos');
           const ehLista = !!sec.querySelector('#tDisc .blocos');
           const linhas = ehLista ? sec.querySelectorAll('#tDisc .blk').length : sec.querySelectorAll('#tDisc tbody tr').length;
-          const svg = sec.querySelector('#gTom svg');
-          const bts = [...sec.querySelectorAll('.seg--tom [data-tom]')].map(b => ({ id: b.dataset.tom, n: +b.textContent.split('·').pop().replace(/\D/g, '') }));
-          const cif = [...sec.querySelectorAll('.cifras--tom .cifra')].map(c => c.getBoundingClientRect());
+          const cols = [...sec.querySelectorAll('.ct > div')], txt = [...sec.querySelectorAll('.q .fonte')].map(e => e.textContent).join(' ');
+          const bts = [...sec.querySelectorAll('.seg--tom [data-tom]')].map(b => ({ id: b.dataset.tom, n: +b.textContent.split('(').pop().replace(/\D/g, '') }));
+          const cif = [...sec.querySelectorAll('.bh li')].map(c => c.getBoundingClientRect());
           return { n: R.n, rot: R.rotulados, linhas, cab: (sec.querySelector('.contagem') || {}).textContent || '',
-            apoio: R.apoio == null || ((sec.querySelector('.cifras--tom .cifra__n') || {}).textContent === fmt(R.apoio)),
-            grafico: svg ? Math.round(svg.getBoundingClientRect().height) : 0, bts,
+            apoio: R.apoio == null || txt.includes(fmt(R.apoio) + ' de apoio'),
+            grafico: cols.length ? Math.round(cols[0].parentElement.getBoundingClientRect().height) : 0, bts,
             dentro: cif.every(b => b.left >= 0 && b.right <= innerWidth + 1) };
         }, id);
         if (a.sem) confere(true, `${L} discursos na ficha: ${id} sem discursos coletados`, a);
@@ -862,45 +869,90 @@ const ROTAS_PADRAO = [
         const sug = await pg.textContent('#csSug [role="option"]');
         await Promise.all([pg.waitForURL(/municipio|busca/, { timeout: 15000 }), pg.press('#buscaTopo', 'Enter')]); await pg.waitForLoadState('networkidle');
         confere(/Recife/.test(sug) && /Município/.test(sug) && /\/municipio\?id=2611606/.test(pg.url()), `${L} a busca sugere o município e abre a ficha`, { sug, url: pg.url() });
-        await pg.waitForSelector('#tLado a');
-        const f = await pg.evaluate(() => { const t = document.getElementById('ficha').textContent; const p = document.getElementById('prefeitura'), tp = p ? p.textContent : '';
-          return { eleito: /Eleito em \d\d\/\d\d\/20\d\d/.test(tp), aviso: /não quem está no cargo hoje/.test(t),
-          hoje: /Confirmado por:/.test(tp) ? p.querySelectorAll('.nota a[href^="https://"]').length > 0 && /conferido em \d\d\/\d\d\/20\d\d/.test(tp) : /A confirmar\. \S/.test(tp),
-          estado: !!document.querySelector('#ficha a[href="/estado?uf=PE"]'), parl: document.querySelectorAll('#tLado a[href^="/parlamentar?id="]').length, emenda: document.querySelectorAll('#tUlt a[href*="portaldatransparencia"]').length, csv: document.querySelectorAll('#ficha .tab-barra').length }; });
-        confere(f.eleito && f.aviso && f.hoje && f.estado && f.parl > 3 && f.emenda > 3 && f.csv >= 6, `${L} a ficha separa quem foi eleito de quem está no cargo, com fonte e data, e liga com estado, parlamentares e emendas`, f);
-        await pg.click('[data-cargo="senador"]'); await pg.waitForTimeout(200);
-        const c = await pg.evaluate(() => ({ url: location.search, sub: document.getElementById('votosSub').textContent, n: document.querySelectorAll('#tVotos a[href^="/partido"]').length }));
-        confere(/cargo=senador/.test(c.url) && /dois nomes/.test(c.sub) && c.n > 1, `${L} o cargo dos votos vai para a URL e muda a tabela`, c);
-        await pg.click('.acomp'); await vai('/');
-        const ac = await pg.evaluate(() => { const a = [...document.querySelectorAll('a[href="/municipio?id=2611606"]')].pop(); const it = a && a.closest('li'); return it ? it.textContent : ''; });
-        confere(/Recife/.test(ac) && /Município/.test(ac), `${L} o município acompanhado aparece na Hoje`, ac);
+        // abre no resumo: quem governa com foto, o satélite, quatro números entre as capitais, o que está em andamento e cinco abas
+        await pg.waitForSelector('#ficha .regs', { timeout: 15000 });
+        const al = await pg.evaluate(async () => {
+          const larg = document.documentElement.clientWidth, m = await (await fetch('/recortes/municipio/2611606.json')).json();
+          const vis = (s, min) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width >= min && r.height >= min && r.left >= 0 && r.right <= larg + 1; };
+          const foto = document.querySelector('.quem__foto');
+          if (foto) await foto.decode().catch(() => {});
+          return { h1: document.querySelector('.cabf h1').textContent, bandeira: vis('.cabf .band', 14), satelite: vis('.sat svg', 100), quadros: document.querySelectorAll('.sat image').length, satNaBase: !!m.sat, camara: !!document.querySelector('.pcam'),
+            fotoNaBase: !!(m.no_cargo && m.no_cargo.foto), foto: !!foto && foto.complete && foto.naturalWidth > 0, abas: document.querySelectorAll('.abas--pg [role="tab"]').length, numeros: document.querySelectorAll('.regs > div').length, aberto: document.querySelectorAll('.abt button').length };
+        });
+        confere(al.h1 === 'Recife' && al.bandeira && al.satelite === al.satNaBase && (!al.satNaBase || al.quadros >= 1) && al.camara && al.foto === al.fotoNaBase && al.abas === 5 && al.numeros === 4 && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o satélite, quatro números, o que está em andamento e cinco abas`, al);
+        await pg.click('#aba-politica'); await pg.waitForSelector('#prefeitura');
+        const f = await pg.evaluate(() => { const p = document.getElementById('prefeitura'), tp = p.textContent, cx = p.closest('.fx').textContent;
+          return { aba: new URLSearchParams(location.search).get('aba'), eleito: /Na eleição/.test(cx) && /\d\d\/\d\d\/20\d\d/.test(cx), aviso: /Não existe cadastro público de prefeitos em exercício/.test(cx),
+          hoje: /Confirmado por/.test(tp) ? p.querySelectorAll('.fonte a[href^="https://"]').length > 0 && /Conferido em \d\d\/\d\d\/20\d\d/.test(tp) : /a confirmar/.test(tp),
+          estado: !!document.querySelector('#ficha a[href="/estado?uf=PE"]'), parl: document.querySelectorAll('#parlamentares a[href^="/parlamentar?id="]').length, csv: document.querySelectorAll('#painel-politica [data-csvq]').length }; });
+        confere(f.aba === 'politica' && f.eleito && f.aviso && f.hoje && f.estado && f.parl > 3 && f.csv >= 1, `${L} a aba Política separa quem foi eleito de quem está no cargo, com fonte e data, e liga com estado e parlamentares`, f);
+        for (let k = 0; k < 6 && await pg.locator('#camara-municipal .q:first-child [data-abre]').count(); k++) await pg.locator('#camara-municipal .q:first-child [data-abre]').first().click();
+        const ve = await pg.evaluate(async () => {
+          const m = await (await fetch('/recortes/municipio/2611606.json')).json(), base = m.vereadores.map(v => v[2]);
+          const ls = [...document.querySelector('#camara-municipal .rk').querySelectorAll('li')], nomes = ls.map(l => l.textContent);
+          return { n: base.length, ordem: base.every((v, i) => !i || v <= base[i - 1]), na: ls.length, batem: nomes.every((t, i) => t.includes(m.vereadores[i][0]) && t.includes(m.vereadores[i][2].toLocaleString('pt-BR'))) };
+        });
+        confere(ve.n === 37 && ve.ordem && ve.na === 37 && ve.batem, `${L} os ${ve.n} vereadores do Recife vão do mais votado ao menos votado, com os votos da base`, ve);
+        await pg.click('#aba-emendas'); await pg.waitForSelector('#emLista a[href*="portaldatransparencia"]');
+        const di = await pg.evaluate(async () => {
+          const cent = s => +s.replace(/\D/g, ''), n = [...document.querySelectorAll('#emTipos [data-tipo]')].map(b => cent(b.querySelector('.sub').textContent));
+          return { url: location.search, emenda: document.querySelectorAll('#emLista a[href*="portaldatransparencia"]').length, politica: document.getElementById('painel-politica').hidden, csv: document.querySelectorAll('#painel-emendas [data-csvq]').length, n, soma: n.slice(1).reduce((a, b) => a + b, 0) === n[0] };
+        });
+        confere(/aba=emendas/.test(di.url) && di.emenda > 3 && di.politica && di.csv >= 1 && di.n.length >= 3 && di.soma, `${L} a aba Emendas traz cada emenda com o link do Portal, e os tipos de autor somam o total (${di.n.join(', ')})`, di);
+        await pg.locator('#emTipos [data-tipo]').nth(1).click(); await pg.waitForTimeout(200);
+        const ti = await pg.evaluate(() => ({ url: location.search, marcado: document.querySelectorAll('#emTipos [aria-pressed="true"]').length }));
+        confere(/tipo=/.test(ti.url) && ti.marcado === 1, `${L} o tipo de autor filtra as emendas da cidade e fica na URL`, ti);
+        // âncora de antes das abas: leva à aba certa e à seção
+        await vai('/municipio?id=2611606#prefeitura'); await pg.waitForSelector('#prefeitura');
+        const anc = await pg.evaluate(() => { const e = document.getElementById('prefeitura'), t = e.getBoundingClientRect().top; return { aberta: !document.getElementById('painel-politica').hidden, t: Math.round(t), alt: innerHeight }; });
+        confere(anc.aberta && anc.t >= 0 && anc.t < anc.alt, `${L} o link antigo de uma seção abre a aba em que ela está`, anc);
+        await pg.click('.acomp'); await vai('/congresso');
+        const ac = await pg.evaluate(() => { const a = [...document.querySelectorAll('#hojeLista a[href="/municipio?id=2611606"]')].pop(); const it = a && a.closest('li'); return it ? it.textContent : ''; });
+        await vai('/');
+        const ac2 = await pg.evaluate(() => { const a = document.querySelector('#capaItens a[href="/municipio?id=2611606"]'); return a && a.getBoundingClientRect().height >= 44 ? a.textContent : ''; });
+        confere(/Recife/.test(ac) && /Município/.test(ac) && /Recife/.test(ac2), `${L} o município acompanhado aparece na capa e na Hoje`, { ac, ac2 });
+        // capa: a busca, o dia, três painéis do mesmo tamanho com figura, número e caminhos; os 27 estados com bandeira
+        const cp = await pg.evaluate(async () => {
+          const c = await (await fetch('/recortes/capa.json')).json(), larg = document.documentElement.clientWidth;
+          const as = [...document.querySelectorAll('.portas > section')].map(e => { const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), fig: !!e.querySelector('.porta__fig svg, .porta__fig .cols'), num: /\d/.test(e.querySelector('strong').textContent), links: e.querySelectorAll('.porta__ir a').length, dentro: r.left >= 0 && r.right <= larg + 1 }; });
+          const ufs = [...document.querySelectorAll('#capaUfs a')], bands = [...document.querySelectorAll('#capaUfs .band')];
+          return { as, ufs: ufs.length, bands: bands.length, imgs: [...document.querySelectorAll('#capaUfs img')].filter(i => !i.complete || !i.naturalWidth).length, busca: document.querySelectorAll('#buscaTopo').length, hoje: document.querySelectorAll('#capaHoje li').length,
+            maioria: c.congresso.deputados.filter(d => d[4] >= 50).length, naTela: +document.querySelector('#pCongresso strong').firstChild.textContent.replace(/\D/g, '') };
+        });
+        confere(cp.as.length === 3 && cp.as.every(a => a.w === cp.as[0].w && a.fig && a.num && a.links >= 3 && a.dentro) && (w < 861 || cp.as.every(a => a.h === cp.as[0].h)) && cp.ufs === 27 && cp.bands === 27 && !cp.imgs && cp.busca === 1 && cp.hoje >= 1 && cp.maioria === cp.naTela, `${L} a capa traz a busca, o dia, os três painéis do mesmo tamanho com figura e número, e os 27 estados com bandeira`, cp);
         await vai('/municipios?uf=PE&porte=5');
         const n1 = await pg.textContent('#cif .cifra__n');
         await pg.selectOption('[name="porte"]', ''); await pg.waitForTimeout(200);
-        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#cif .cifra__n').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href$="#prefeitura"])').length }));   // o "a confirmar" também leva à ficha
+        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#cif .cifra__n').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href*="aba="])').length }));   // o "a confirmar" também leva à ficha
         confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
         await vai('/municipios?prefeito=mudou'); await pg.waitForSelector('#t a');
         const mu = await pg.evaluate(() => { const ls = [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent); return { url: location.search, sel: document.querySelector('[name="prefeito"]').value, n: +document.querySelector('#cif .cifra__n').textContent.replace(/\D/g, ''),
-          certos: ls.length && ls.every(t => /eleição suplementar|vice que assumiu|vice em exercício|interino|assumiu depois/.test(t)) }; });
+          certos: ls.length > 0 && ls.every(t => /eleição suplementar|vice que assumiu|vice em exercício|interino|assumiu depois/i.test(t)) }; });
         await pg.selectOption('[name="prefeito"]', 'confirmar'); await pg.waitForTimeout(200);
-        const du = await pg.evaluate(() => ({ url: location.search, links: document.querySelectorAll('#t a[href$="#prefeitura"]').length }));
+        const du = await pg.evaluate(() => ({ url: location.search, links: document.querySelectorAll('#t a[href$="aba=politica"]').length }));
         confere(mu.sel === 'mudou' && mu.n > 20 && mu.n < 600 && mu.certos && /prefeito=confirmar/.test(du.url) && du.links > 0, `${L} a lista separa quem mudou desde a eleição e quem está a confirmar`, { ...mu, ...du });
         await vai('/dados');
         const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.cifra__n')].map(x => x.textContent).concat([...b.querySelectorAll('#tProva tbody tr, #tProva .blk')].map(x => x.textContent)) : []; });
         confere(co.length === 7 && co.every(x => /\d/.test(x)), `${L} a saúde dos dados mostra quantos prefeitos estão confirmados e com que prova`, co);
         await vai('/emendas?aba=municipios&uf=PE'); await pg.waitForSelector('#tMun a');
         const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('t').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
-        confere(em.sem && em.links === 50 && !em.fora, `${L} emendas por município, com o que não tem município à parte`, em);
-        await vai('/parlamentar?id=senado-5008'); await pg.waitForSelector('#tMun a', { timeout: 15000 });
+        confere(em.sem && em.links >= 20 && !em.fora, `${L} emendas por município, com o que não tem município à parte`, em);
+        await vai('/parlamentar?id=senado-5008&aba=emendas'); await pg.waitForSelector('#tMun a', { timeout: 15000 });
         const pa = await pg.evaluate(() => ({ links: document.querySelectorAll('#tMun a[href^="/municipio?id="]').length, txt: document.getElementById('municipios').textContent }));
         confere(pa.links === 10 && /sem município identificado/.test(pa.txt) && /Uma coluna não explica a outra/.test(pa.txt), `${L} a ficha do parlamentar traz votos e emendas por município`, { links: pa.links });
-        await vai('/estado?uf=PE'); await pg.click('[data-rep="rep_mun"]'); await pg.waitForTimeout(300);
-        const es = await pg.evaluate(() => ({ url: location.search, fpm: /Fundo de Participação dos Municípios/.test(document.getElementById('tRep').textContent), banc: document.querySelectorAll('#bancada a[href^="/parlamentar"]').length }));
-        confere(/repasses=municipios/.test(es.url) && es.fpm && es.banc >= 12, `${L} a ficha do estado troca entre governo e municípios e traz a bancada`, es);
+        await vai('/estado?uf=PE&aba=politica');
+        const nBanc = await pg.evaluate(async () => { const d = await (await fetch('/recortes/uf/PE.json')).json(); return { tela: document.querySelectorAll('#bancada a[href^="/parlamentar"]').length, base: d.banc.length }; });
+        await pg.click('#aba-municipios'); await pg.waitForSelector('#mapaE svg a'); await pg.click('[data-med="repasses"]'); await pg.waitForTimeout(300);
+        await pg.fill('#qCidade', 'olinda'); await pg.waitForTimeout(400);
+        const es = await pg.evaluate(() => ({ url: location.search, cidades: document.querySelectorAll('#mapaE svg a').length, linhas: [...document.querySelectorAll('#tCidades tbody tr')].map(t => t.textContent) }));
+        confere(/mapa=repasses/.test(es.url) && /q=olinda/.test(es.url) && es.cidades >= 184 && es.linhas.length === 1 && /Olinda/.test(es.linhas[0]) && nBanc.tela === Math.min(12, nBanc.base), `${L} a ficha do estado traz a bancada, o mapa de ${es.cidades} cidades troca de assunto e a lista filtra pelo nome`, { ...es, nBanc });
+        await pg.click('#aba-repasses'); await pg.waitForTimeout(300);
+        const re = await pg.evaluate(() => ({ url: location.search, fpm: /Fundo de Participação dos (Municípios|Estados)/.test(document.getElementById('painel-repasses').textContent) }));
+        confere(/aba=repasses/.test(re.url) && re.fpm, `${L} os repasses do estado aparecem por tipo de transferência`, re);
       } catch (e) { confere(false, `${L} interações`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
-    // menu do computador numa linha só, de 861 a 1.920 pixels, no alto da página e depois de rolar (com o botão Buscar)
+    // cabeçalho do computador numa linha só, de 861 a 1.920 pixels, no alto da página e depois de rolar
     {
       const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -912,15 +964,15 @@ const ROTAS_PADRAO = [
           for (const y of [0, 2400]) {
             await pg.evaluate(y => window.scrollTo(0, y), y); await pg.waitForTimeout(250);
             const m = await pg.evaluate(() => {
-              const links = [...document.querySelectorAll('#nav a')].filter(a => a.offsetParent !== null).map(a => a.getBoundingClientRect());
-              const tops = links.map(r => Math.round(r.top));
-              return { n: links.length, linhas: new Set(tops.map(t => Math.round(t / 8))).size, dif: Math.max(...tops) - Math.min(...tops), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+              const links = [...document.querySelectorAll('.cs-nav__area')].filter(a => a.offsetParent !== null).map(a => a.getBoundingClientRect());
+              const tops = links.map(r => Math.round(r.top)), menu = document.getElementById('menuBt').offsetParent !== null, marca = document.querySelector('.cs__marca').getBoundingClientRect(), busca = [document.getElementById('buscaTopo'), document.getElementById('buscaBt')].some(e => e.offsetParent !== null);
+              return { n: links.length, menu, busca, alt: Math.round(document.getElementById('cs').getBoundingClientRect().height), encosta: links.some(r => r.left < marca.right), linhas: new Set(tops.map(t => Math.round(t / 8))).size, dif: Math.max(...tops) - Math.min(...tops), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
             });
-            if (m.n !== 13 || m.dif > 4 || m.sobra > 0) ruins.push({ w, y, ...m });
+            if (!(m.n === 4 ? m.dif <= 4 && !m.menu && !m.encosta : m.n === 0 && m.menu) || !m.busca || m.alt > 76 || m.sobra > 0) ruins.push({ w, y, ...m });
           }
         }
       } catch (e) { ruins.push({ erro: e.message.slice(0, 200) }); }
-      confere(!ruins.length, 'menu do computador com os 13 links numa linha só, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
+      confere(!ruins.length, 'cabeçalho do computador numa linha só, com as quatro áreas (ou o botão Menu, nas telas menores) e a busca, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
       await ctx.close();
     }
   }

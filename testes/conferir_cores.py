@@ -1,4 +1,4 @@
-"""Confere a regra de cores do painel (paleta Petróleo, escolhida em 01/12/2026).
+"""Confere a regra de cores do painel (identidade do modelo Ficha, aprovada pelo André em 23/12/2026).
 
 1. Toda cor vive nos tokens de `site/estilo/painel.css` (bloco `:root`): nenhuma cor escrita solta no estilo,
    nas páginas, no cabeçalho ou no JavaScript. Gráfico lê o token com `P.cor` e `P.tons`. Fica de fora o ícone do
@@ -28,7 +28,6 @@ PARES = [
     ("marca", "fundo", "títulos, marca, aba ativa"),
     ("marca", "branco", "selo e botões"),
     ("branco", "marca", "botão cheio, faixa de demonstração"),
-    ("branco", "congresso", "botão cheio sob o cursor"),
     ("sec", "fundo", "texto de apoio"),
     ("sec", "tinta", "rótulo de filtro"),
     ("ter", "fundo", "rótulo de grupo do menu"),
@@ -48,9 +47,15 @@ PARES = [
     ("atencao", "atencao-lav", "prazo próximo com fundo"),
     ("ruim", "fundo", "estado de falha"),
     ("ruim", "ruim-lav", "prazo vencendo com fundo, mensagem de erro"),
+    ("branco", "area", "botão cheio"),
+    ("branco", "area-escura", "botão cheio sob o cursor"),
+    ("area", "fundo", "link das fichas, área atual do menu"),
+    ("area", "tinta", "link nos painéis da capa e nos filtros"),
+    ("area", "area-lav", "opção marcada"),
+    ("ink", "area-lav", "opção marcada, texto"),
+    ("sec", "area-lav", "opção marcada, segunda linha"),
+    ("atencao", "tinta", "prazo próximo em faixa cinza"),
 ]
-
-
 def luminancia(cor):
     cor = cor.lstrip("#")
     if len(cor) == 3:
@@ -71,7 +76,6 @@ def main():
     ini = css.index(":root{")
     fim = css.index("}", ini)
     tokens = dict(re.findall(r"--([a-z0-9-]+):(#[0-9A-Fa-f]{3,8})\b", css[ini:fim]))
-
     # 1. nenhuma cor fora dos tokens
     sem_raiz = css[:ini] + css[fim:]
     for n, linha in enumerate(sem_raiz.splitlines(), 1):
@@ -97,7 +101,7 @@ def main():
     pedidos = set()
     for arq in (RAIZ / "site" / "js").rglob("*.js"):
         pedidos |= set(re.findall(r"\bP\.cor\('([a-z0-9-]+)'\)", arq.read_text(encoding="utf-8")))
-    pedidos |= {"ink"} | {f"{b}{s}" for b in ("marca", "camara", "senado") for s in ("", "-2", "-3", "-4")}
+    pedidos |= {"ink"} | {f"{b}{s}" for b in ("area", "camara", "senado") for s in ("", "-2", "-3", "-4")}
     for nome in sorted(pedidos):
         if nome not in tokens:
             falhas.append(f"o JavaScript pede o token --{nome}, que não existe em painel.css")

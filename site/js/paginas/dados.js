@@ -38,7 +38,7 @@
     if (!c || !c.graus) return '';
     const cifra = (n, r) => `<div class="cifra"><span class="cifra__n">${n}</span><span class="cifra__r">${r}</span></div>`;
     return `<section class="bloco" id="prefeitos"><div class="bloco__top"><h2>Prefeitos no cargo</h2><span class="contagem">${num(c.municipios)} municípios, em ${P.data(c.calculado_em)}</span></div>
-      <div class="cifras">${cifra(num(c.confirmados), 'com o prefeito confirmado')}${cifra(`<a href="/municipios?prefeito=confirmar">${num(c.a_confirmar)}</a>`, 'a confirmar')}${cifra(`<a href="/municipios?prefeito=mudou">${num(c.fora_do_eleito)}</a>`, 'trocaram de prefeito desde a eleição de 2024')}${cifra(num(c.partido_atual), 'com o partido atual conhecido')}</div>
+      <div class="cifras">${cifra(num(c.confirmados), 'com o prefeito confirmado')}${cifra(`<a href="/municipios?aba=prefeitos&prefeito=confirmar">${num(c.a_confirmar)}</a>`, 'a confirmar')}${cifra(`<a href="/municipios?aba=prefeitos&prefeito=mudou">${num(c.fora_do_eleito)}</a>`, 'trocaram de prefeito desde a eleição de 2024')}${cifra(num(c.partido_atual), 'com o partido atual conhecido')}</div>
       <p class="nota">${num(c.confirmados_30_dias)} foram conferidos nos últimos 30 dias e ${num(c.duas_fontes)} têm duas fontes ou mais. ${c.auditados ? `Na amostra conferida à mão até ${P.data(c.auditado_em)}, ${num(c.auditados_certos)} de ${num(c.auditados)} nomes estavam certos.` : ''}${c.leitura_em ? ` Última leitura dos casos em dúvida: ${P.data(c.leitura_em)}.` : ''} <a href="/sobre#prefeitos">Como é feito</a></p>
       <h3 style="margin-top:22px">Que prova sustenta cada nome</h3><div id="tProva"></div>
       <p class="nota">Acerto: nos municípios em que o prefeito também assinou ato no diário oficial, o painel refaz a conta só com os cadastros e compara o nome com o de quem assinou.</p>
@@ -49,7 +49,7 @@
     const parte = ([certos, total]) => total ? `${num(certos)} de ${num(total)}` : '';
     P.tabela('#tProva', {
       linhas: ['A', 'B', 'C'].map(g => ({ id: g, grau: g, prova: PROVA[g], n: c.graus[g], diario: c.diarios_graus[g] ? parte(c.diarios_graus[g]) : '', mao: parte(c.auditoria_graus[g]) })), nomeCsv: 'prefeitos_grau_de_prova', semOrdem: true,
-      colunas: [{ id: 'grau', rot: 'Grau', cls: 'nw' }, { id: 'prova', rot: 'O que prova' }, { id: 'n', rot: 'Municípios', cls: 'n', html: x => `<a href="/municipios?prova=${x.grau}">${num(x.n)}</a>` },
+      colunas: [{ id: 'grau', rot: 'Grau', cls: 'nw' }, { id: 'prova', rot: 'O que prova' }, { id: 'n', rot: 'Municípios', cls: 'n', html: x => `<a href="/municipios?aba=prefeitos&prova=${x.grau}">${num(x.n)}</a>` },
         { id: 'diario', rot: 'Acerto contra o diário', cls: 'n', html: x => x.diario || (x.grau === 'A' ? 'é a própria prova' : '—') }, { id: 'mao', rot: 'Acerto na amostra lida à mão', cls: 'n', html: x => x.mao || '—' }],
     });
     if (mud.linhas.length) P.tabela('#tTrocas', {
@@ -69,7 +69,7 @@
     const fs = Object.entries(s.fontes);
     const ok = fs.filter(([, f]) => f.ok).length;
     const rec = s.execucao.recortes || {};
-    el.innerHTML = `<section class="bloco"><div class="cifras">
+    el.innerHTML = `<section class="bloco"><div class="cifras cifras--faixa">
         <div class="cifra"><span class="cifra__n ${ok === fs.length ? 'ok' : 'ruim'}">${ok} de ${fs.length}</span><span class="cifra__r">fontes atualizadas na última execução</span></div>
         <div class="cifra"><span class="cifra__n">${dataHora(s.execucao.fim)}</span><span class="cifra__r">fim da última execução (horário de Brasília)</span></div>
         <div class="cifra"><span class="cifra__n ${rec.ok ? 'ok' : 'ruim'}">${rec.ok ? 'Aprovados' : 'Reprovados'}</span><span class="cifra__r">dados do site na conferência final${rec.ok ? '' : ': vale a versão anterior'}</span></div></div></section>

@@ -373,7 +373,9 @@ class Modelo:
         self.blocos_senado = []
         for b in ler(self.base, "senado", "blocos.json"):
             membros = lista((b.get("Membros") or {}).get("Membro"))
-            self.blocos_senado.append({"id": b["CodigoBloco"], "nome": b["NomeBloco"], "apelido": b.get("NomeApelido"),
+            self.blocos_senado.append({"id": b["CodigoBloco"], "nome": b["NomeBloco"],
+                                       # o apelido da fonte é um código ("BLPBR"); na tela, "Pelo Brasil"
+                                       "apelido": b["NomeBloco"].replace("Bloco Parlamentar ", "", 1),
                                        "partidos": [partido((x.get("Partido") or {}).get("SiglaPartido")) for x in membros if not x.get("DataDesligamento")]})
         self.liderancas = []
         for l in ler(self.base, "senado", "liderancas.json"):

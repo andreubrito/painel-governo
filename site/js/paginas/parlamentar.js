@@ -1,10 +1,10 @@
-/* Ficha de parlamentar: números do alto com a régua da Casa, posição entre os colegas, voto com o governo por
-   trimestre, discursos com o tom em relação ao governo, votos em Plenário (com os filtros contra o Governo e contra
-   o partido), comissões, lideranças, proposições de autoria com o desfecho, relatorias e histórico partidário.
-   Filtros na URL: tom=, votos=, aut=. */
+/* Ficha de parlamentar (modelo Ficha, 23/12/2026). No alto, quem é, o histórico de cargos e candidaturas embaixo da foto, a posição
+   entre os colegas da Casa e os votos em cada eleição; abaixo, cinco abas: resumo, votos, emendas e cidades, projetos e discursos.
+   Na URL: aba= e os filtros tom=, votos= e aut=, que abrem a aba deles. Votos e emendas saem lado a lado, sem conta que junte os dois. */
 (function () {
   'use strict';
-  const { esc, json, num, pct, data, lPart, lProp, lVot, tagCasa, VOTOS, fonte } = P;
+  const { esc, json, num, pct, data, lPart, lProp, lVot, VOTOS, fonte } = P;
+  const { n, R, Rx, pc, part, plural, soma, fx, q, vai } = Q;
 
   const REGISTRADO = v => v === 'S' || v === 'N' || v === 'A' || v === 'O';
   const contraGoverno = v => (v.og === 'S' || v.og === 'N') && REGISTRADO(v.voto) && v.voto !== v.og;
@@ -16,41 +16,299 @@
   ];
   // desfecho das proposições de autoria (recortes/gerar.py, _desfecho), na ordem da barra
   const DESFECHOS = [
-    { id: 'norma', rot: 'viraram norma', curto: 'Virou norma' },
-    { id: 'aprovada', rot: 'aprovadas na Casa de origem', curto: 'Aprovada na Casa de origem' },
-    { id: 'tramitacao', rot: 'em tramitação na Casa de origem', curto: 'Em tramitação' },
-    { id: 'encerrada', rot: 'arquivadas, retiradas ou prejudicadas', curto: 'Arquivada ou encerrada' },
-    { id: 'sem', rot: 'sem situação na fonte', curto: 'Sem situação na fonte' },
+    { id: 'norma', rot: 'viraram norma', curto: 'Virou norma', um: 'Viraram lei ou outra norma' },
+    { id: 'aprovada', rot: 'aprovadas na Casa de origem', curto: 'Aprovada na Casa de origem', um: 'Aprovados na Casa de origem' },
+    { id: 'tramitacao', rot: 'em tramitação na Casa de origem', curto: 'Em tramitação', um: 'Em tramitação' },
+    { id: 'encerrada', rot: 'arquivadas, retiradas ou prejudicadas', curto: 'Arquivada ou encerrada', um: 'Arquivados ou encerrados' },
+    { id: 'sem', rot: 'sem situação na fonte', curto: 'Sem situação na fonte', um: 'Sem situação na fonte' },
   ];
   // o que a ficha traz (gerar.py): os 40 votos mais recentes, os 60 mais recentes de cada filtro de voto e as 80 proposições
   // mais recentes, no total e de cada desfecho. Cada lista é cortada aqui no mesmo número, para não ter lacuna
   const NA_FICHA = { votos: 40, votosPorFiltro: 60, autorias: 80 };
+  const nq = (k, um, v) => `${num(k)} ${k === 1 ? um : v}`;
 
-  function dadoLinha(rot, val) { return val ? `<div><dt>${esc(rot)}</dt><dd>${val}</dd></div>` : ''; }
-  function cifra(n, rot, regua) {
-    return `<div class="cifra"><span class="cifra__n">${n}</span><span class="cifra__r">${rot}</span>${regua ? `<span class="cifra__regua">${regua}</span>` : ''}</div>`;
-  }
-  // deslocamento vertical fixo de cada ponto no gráfico de posição (o mesmo a cada visita), entre -1 e 1
-  function desloca(id) {
-    let h = 2166136261;
-    for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619) >>> 0;
-    return (h % 2001) / 1000 - 1;
-  }
+  // ---------- trimestres da legislatura, do primeiro de 2023 ao atual ----------
+  const triDe = d => `${d.slice(0, 4)}-${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
+  const TRIS = (() => { const out = [], [yb, qb] = triDe(new Date().toISOString()).split('-').map(Number); for (let y = 2023; y <= yb; y++) for (let k = 1; k <= 4; k++) if (y < yb || k <= qb) out.push(`${y}-${k}`); return out; })();
   const rotTri = t => `${t.slice(5)}º trimestre de ${t.slice(0, 4)}`;
+  const anosTri = () => { const a = [...new Set(TRIS.map(t => t.slice(0, 4)))]; return `<div class="anos" style="grid-template-columns:${a.map(y => TRIS.filter(t => t.startsWith(y)).length + 'fr').join(' ')}">${a.map(y => `<span>${y}</span>`).join('')}</div>`; };
 
-  // emendas individuais de que é autor (Portal da Transparência), por ano; nada aqui é comparado com votos
-  function secaoEmendas(p) {
-    const e = p.emendas;
-    if (!e || !e.anos.length) return '';
-    const t = e.anos.reduce((s, x) => [s[0] + x[1], s[1] + x[2], s[2] + x[4] + x[5]], [0, 0, 0]);
-    const anos = `${e.anos[0][0]} a ${e.anos[e.anos.length - 1][0]}`;
-    return `<section class="bloco" id="emendas"><div class="bloco__top"><h2>Emendas ao orçamento</h2><span class="contagem">emendas individuais de ${anos}</span></div>
-      <div class="cifras"><div class="cifra"><span class="cifra__n">${P.reais(t[1], true)}</span><span class="cifra__r">empenhado</span></div>
-        <div class="cifra"><span class="cifra__n">${P.reais(t[2], true)}</span><span class="cifra__r">pago, no ano e em restos a pagar</span></div>
-        <div class="cifra"><span class="cifra__n">${num(t[0])}</span><span class="cifra__r">emendas</span></div></div>
-      <div id="tEmAno"></div>
-      <p class="nota"><a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=todos&aba=emendas">Ver cada emenda no painel de emendas</a>. Empenho é a reserva do dinheiro; pagamento é a saída.${p.municipios && p.municipios.n_emendas ? ' <a href="#municipios">Municípios que receberam</a>.' : ''} Nada aqui é comparado com os votos dados em Plenário.</p>${fonte(e.fonte)}</section>`;
+  // ---------- quem é ----------
+  // "Líder" + "Governo na CD" → "Líder do Governo na Câmara"; "Líder do Senado Federal" + "Liderança de Partido no Senado Federal" → "Líder do partido no Senado"
+  function fraseLider(l) {
+    const b = String(l.bancada || '').replace(/^Liderança /, '').replace('de Partido', 'do partido').replace('de Bloco', 'do bloco')
+      .replace(/ na CD$/, ' na Câmara').replace(/ no (CN|Congresso Nacional)$/, ' no Congresso').replace(/ no Senado Federal$/, ' no Senado');
+    const partes = b.split(', ').map(x => part(x)), bloco = partes.length > 1;
+    const de = /^d[oa] /.test(b) ? '' : bloco ? 'do bloco que reúne ' : /^(Federação|Maioria|Minoria|Oposição|Bancada|REDE)/.test(b) ? 'da ' : 'do ';
+    return `${l.cargo.replace(/ do (Senado Federal|Congresso Nacional)$/, '')} ${de}${bloco ? partes.slice(0, -1).join(', ') + ' e ' + partes[partes.length - 1] : partes[0]}`;
   }
+  const minusc = t => t[0].toLowerCase() + t.slice(1);
+  const vira = (p, t) => p.sexo === 'F' ? t.replace(/(Deputad|Prefeit|Eleit|eleit)o/g, '$1a').replace(/^(Senador|Vereador|Governador)/, '$1a').replace(/(Vice-)(prefeit|governador)o?/, (m, a, b) => a + b + 'a').replace(/ federala/, ' federal') : t;
+  function quem({ p, camara, naCasa, ctx2027 }) {
+    const l = (p.liderancas || []), i = l.findIndex(x => /^l[íi]der/i.test(x.cargo)), lider = i >= 0 ? l[i] : l[0], outros = l.filter(x => x !== lider), ex = p.exercicio || [], ult = ex[ex.length - 1];
+    const SIT = { VACANCIA: 'Deixou o mandato', SUPLENCIA: 'Suplente, fora de exercício', SUSPENSO: 'Mandato suspenso' }, sit = esc(SIT[p.situacao] || P.frase(p.situacao || 'Fora de exercício'));
+    const [frase, membros] = lider ? fraseLider(lider).split(' que reúne ') : [];   // a lista de partidos do bloco vai na linha de baixo
+    const h = lider ? esc(frase) : p.em_exercicio ? 'Em exercício' : sit;
+    const sub = [membros ? esc(membros) : '', lider ? `Desde ${data(lider.desde)}` : p.em_exercicio ? (ult ? `Desde ${data(ult[0])}` : '') : ult && ult[1] ? `Exerceu até ${data(ult[1])}` : ''].filter(Boolean).join('. ');
+    const mais = [lider && !p.em_exercicio ? sit + '.' : '', outros.length ? `Também é ${esc(minusc(fraseLider(outros[0])))}.` : '', ctx2027, `<a href="${esc(p.url_oficial)}" target="_blank" rel="noopener">Página oficial ${naCasa}</a>.`].filter(Boolean).join(' ');
+    return `<div class="quem">${p.foto ? `<img class="quem__foto" src="${esc(p.foto)}" alt="Foto oficial de ${esc(p.nome)}" width="120" height="160" onerror="this.remove()">` : ''}<div><h2>${h}</h2>${sub ? `<p>${sub}</p>` : ''}<p class="sub">${mais}</p></div></div>`;
+  }
+
+  // ---------- cargos e candidaturas: uma linha por cargo disputado e por posto no Executivo, do mais novo ao mais antigo ----------
+  const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : String(a[0]);
+  function trajetoria(p) {
+    const t = p.trajetoria;
+    if (!t || !(t.c.length || t.k.length)) return '';
+    const g = {};
+    t.c.forEach(c => { const k = c[1] + '|' + (c[2] || ''); (g[k] = g[k] || []).push(c); });
+    const RES = { e: vira(p, 'Eleito'), s: 'Suplente', n: `Não ${vira(p, 'eleito')}` };
+    const ls = Object.values(g).map(l => {
+      const a = l.map(x => x[0]), ini = Math.min(...a), fim = Math.max(...a), por = r => l.filter(x => x[5] === r).map(x => x[0] + (x[7] ? ' (suplementar)' : ''));
+      const foraUf = !l[0][2] && l[0][3] !== 'BR' && l[0][3] !== p.uf ? P.UFS[l[0][3]] : '';
+      return { fim, ini, quando: ini === fim ? ini : `${ini} a ${fim}`, tit: esc(vira(p, l[0][1])), sub: [l[0][2] ? esc(l[0][2]) : foraUf, ['e', 's', 'n'].map(r => [r, por(r)]).filter(x => x[1].length).map(([r, xs]) => `${RES[r]} em ${lista(xs)}`).join('. ')].filter(Boolean).join('. ') + '.' };
+    }).concat(t.k.map(k => ({ fim: +(k[4] || k[3]), ini: +k[3], quando: k[4] && k[4] !== k[3] ? `${k[3]} a ${k[4]}` : k[4] ? k[3] : `Desde ${k[3]}`, tit: esc(k[0]), sub: esc([k[1], k[2] && P.UFS[k[2]] && !(k[1] || '').includes(P.UFS[k[2]]) ? k[2] : ''].filter(Boolean).join(', ')) })))
+      .sort((a, b) => b.fim - a.fim || b.ini - a.ini);
+    const corpo = k => `<ol>${ls.slice(0, k).map(x => `<li><span>${x.quando}</span><div>${x.tit}<span class="sub">${x.sub}</span></div></li>`).join('')}</ol>`;
+    return `<div class="traj"><h3>Cargos e candidaturas</h3>${Q.abre(ls.length, 5, corpo, { rotulo: `Mostrar os ${ls.length}` })}</div>`;
+  }
+  // votos em cada eleição, na mesma escala
+  function eleicoes(p) {
+    const l = ((p.trajetoria || {}).c || []).filter(c => c[6]);
+    if (l.length < 2) return '';
+    const g = [];
+    l.forEach(c => { const u = g[g.length - 1]; if (u && u[0] === c[1]) u[1].push(c); else g.push([c[1], [c]]); });
+    const mx = Math.max(...l.map(c => c[6])), RES = { e: vira(p, 'Eleito'), s: 'Suplente', n: `Não ${vira(p, 'eleito')}` }, tem = r => l.some(c => c[5] === r);
+    return `<div class="elei"><h3>Votos em cada eleição, em milhares</h3><div>${g.map(([cargo, xs]) => `<div style="flex-grow:${xs.length}">${Q.cols(xs.map(c => [`’${String(c[0]).slice(2)}`, c[6], c[6], `<b>${c[0]}, ${esc(minusc(vira(p, cargo)))}${c[2] ? ', ' + esc(c[2]) : ''}</b><br>${n(c[6])} votos, ${esc(part(c[4]))}<br>${RES[c[5]]}`, c[5] === 'e' ? '' : 'cz']), 104, { mx, topo: v => n(v / 1000, v < 9950 ? 1 : 0), alt: xs.map(c => `${c[0]}: ${n(c[6])} votos`).join('; ') })}<p class="elei__cargo">${esc(vira(p, cargo))}</p></div>`).join('')}</div>
+      ${Q.leg2([tem('e') && ['', RES.e], (tem('n') || tem('s')) && ['n', tem('n') && tem('s') ? `${RES.n} ou suplente` : tem('n') ? RES.n : 'Suplente']].filter(Boolean))}<p class="fonte">TSE, eleições de 1994 a 2026.</p></div>`;
+  }
+
+  // ---------- gráficos do voto com o governo ----------
+  const semVoto = '<p class="sub">Sem votações com orientação do Governo nesta legislatura.</p>';
+  function linhaGov(p, h) {
+    const T = Object.fromEntries((p.governismo_trimestre || []).map(x => [x.t, x])), v = k => TRIS.map(t => T[t] && T[t][k === 'taxa' ? 'n' : 'b_n'] ? T[t][k] : null);
+    if (!p.governismo || !p.governismo.votos) return semVoto;
+    return Q.linha([{ v: v('taxa'), c: 'a', n: p.nome }, { v: v('b_taxa'), c: 'b', n: part(p.partido) }], { h, alt: `Voto com o governo de ${p.nome}, por trimestre: ${TRIS.filter(t => T[t] && T[t].n).map(t => `${rotTri(t)}, ${pc(T[t].taxa)}`).join('; ')}`,
+      dica: i => { const x = T[TRIS[i]]; return `<b>${rotTri(TRIS[i])}</b><br>${esc(p.nome)}: ${x && x.n ? `${pc(x.taxa)}, em ${nq(x.n, 'votação', 'votações')}` : 'sem votação com orientação'}<br>${esc(part(p.partido))}: ${x && x.b_n ? pc(x.b_taxa) : 'sem votação'}`; } })
+      + anosTri() + Q.leg2([['', esc(p.nome)], ['n', `Bancada do ${esc(part(p.partido))}`]]);
+  }
+  function comContra(p, h) {
+    const T = Object.fromEntries((p.governismo_trimestre || []).map(x => [x.t, x])), mx = Math.max(1, ...TRIS.map(t => T[t] ? T[t].n : 0));
+    return `<div class="cols cc" role="img" aria-label="Votações por trimestre, com e contra o governo">${TRIS.map(t => { const x = T[t] || { n: 0, al: 0 }; return `<div data-d="${esc(`<b>${rotTri(t)}</b><br>${x.n ? `${n(x.al)} com o governo<br>${n(x.n - x.al)} contra` : 'Nenhuma votação com orientação'}`)}"><div class="h" style="height:${h}px"><div class="e" style="height:${(h * x.n / mx).toFixed(1)}px"><i style="height:${x.n ? (100 * x.al / x.n).toFixed(1) : 0}%"></i></div></div></div>`; }).join('')}</div>${anosTri()}${Q.leg2([['', 'Com o governo'], ['k', 'Contra']])}`;
+  }
+
+  // ---------- emendas individuais ----------
+  const anosEm = e => e.anos.map(x => { const pg = x[4] + x[5]; return [String(x[0]), x[2], pg, `<b>${x[0]}</b><br>${R(x[2])} empenhados<br>${R(pg)} pagos`]; });
+  const faltaEm = e => Math.max(0, e.anos.reduce((a, x) => a + x[2] - x[4] - x[5], 0));
+  const NOTA_EM = p => `<p class="fonte">Portal da Transparência (CGU), ${data(p.emendas.fonte.atualizado_em)}. O valor por pagar inclui empenho cancelado depois.</p>`;
+  const graficoAnos = (p, h) => Q.cols(anosEm(p.emendas), h, { topo: v => n(v / 1e6, 0), alt: `Emendas por ano: ${p.emendas.anos.map(x => `${x[0]}, ${R(x[2])} empenhados`).join('; ')}` }) + Q.leg2([['l', 'Empenhado, em R$ milhões'], ['', 'Já pago']]);
+  const areas = (p, k) => { const l = p.emendas.areas || [], g = l.slice(0, l.length > k + 1 ? k : l.length), o = l.slice(g.length); return Q.bh([...g.map(a => [esc(a[0]), R(a[1], 1), a[1], a[2]]), ...(o.length ? [[`Outras ${o.length} áreas`, R(soma(o, 1), 1), soma(o, 1), soma(o, 2)]] : [])]); };
+  const tituloFalta = p => { const f = faltaEm(p.emendas); return f > 1e4 ? `Falta pagar <b>${Rx(f)}</b> das emendas` : 'Emendas por ano'; };
+  const subEm = p => `${R(soma(p.emendas.anos, 2))} empenhados em emendas individuais desde ${p.emendas.anos[0][0]}`;
+
+  // ---------- cidades: votos de 2026 em tom, emendas em círculo ----------
+  const CARGO_2026 = { deputado: 'deputado federal', senador: 'senador', governador: 'governador', presidente: 'presidente' };
+  const FAIXAS = { deputado: [1, 5, 10, 20], outros: [10, 20, 30, 40] };
+  let munP = null;
+  const dadosMun = p => munP = munP || json(`parlamentar_mun/${p.id}.json`);
+  const ufDoMapa = p => { const v = p.municipios && p.municipios.votos; return v && v.uf !== 'BR' ? v.uf : P.UFS[p.uf] ? p.uf : null; };
+  async function mapa(p, id) {
+    const cx = document.getElementById(id), uf = ufDoMapa(p);
+    if (!cx) return;
+    let M, D;
+    try { [M, D] = await Promise.all([json(`mapa/${uf}.json`), dadosMun(p)]); } catch (e) { cx.innerHTML = '<p class="sub">O mapa não está disponível nesta atualização.</p>'; return; }
+    const L = Object.fromEntries(D.linhas.map(l => [l[0], l])), v = D.votos, temV = v && v.uf === uf, f = FAIXAS[v && v.cargo === 'deputado' ? 'deputado' : 'outros'], pv = l => l && l[2] ? 100 * (l[1] || 0) / l[2] : 0;
+    const alvo = M.m.map(m => m[0]), mE = Math.max(1, ...alvo.map(i => L[i] ? L[i][3] || 0 : 0)), nome = i => (D.nomes[i] || [])[0];
+    let nm = {};
+    if (alvo.some(i => !nome(i))) try { nm = Object.fromEntries((await json(`uf/${uf}.json`)).mun.map(m => [m[0], m[1]])); } catch (e) { /* a dica sai sem o nome */ }
+    cx.innerHTML = `<svg class="mv" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Mapa ${P.deUf(uf)}: tom mais forte onde teve mais votos em 2026, círculo maior onde pôs mais emendas">${M.m.map(([i, d]) => { const l = L[i]; return `<a href="/municipio?id=${i}" tabindex="-1" aria-label="${esc(nome(i) || nm[i] || '')}"><path class="v${temV ? f.filter(x => pv(l) >= x).length : 'x'}" d="${d}" data-m="${i}" data-d="${esc(`<b>${esc(nome(i) || nm[i] || '')}</b><br>${temV ? (l && l[1] ? `${n(l[1])} votos, ${pc(pv(l))} dos válidos<br>` : 'Sem voto<br>') : ''}${l && l[3] ? `${R(l[3])} em emendas desde 2023` : 'Sem emenda empenhada'}`)}"/></a>`; }).join('')}</svg>
+      <div class="leg2">${temV ? [`menos de ${f[0]}% dos votos`, `${f[0]}% a ${f[1]}%`, `${f[1]}% a ${f[2]}%`, `${f[2]}% a ${f[3]}%`, `${f[3]}% ou mais`].map((x, i) => `<span><i style="background:var(--mapa-${i + 1})"></i>${x}</span>`).join('') : ''}<span><i class="o"></i>emendas</span></div>`;
+    // o centro de cada círculo sai do próprio contorno
+    const svg = cx.querySelector('svg'), escala = M.w / 1000;
+    [...svg.querySelectorAll('path[data-m]')].filter(x => (L[x.dataset.m] || [])[3] > 0).map(x => [x.getBBox(), L[x.dataset.m][3]]).sort((a, b) => b[1] - a[1]).forEach(([b, e]) => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', b.x + b.width / 2); c.setAttribute('cy', b.y + b.height / 2); c.setAttribute('r', (escala * (2 + 17 * Math.sqrt(e / mE))).toFixed(1)); svg.append(c);
+    });
+  }
+  async function cidades(p, id) {
+    const cx = document.getElementById(id);
+    if (!cx) return;
+    let D;
+    try { D = await dadosMun(p); } catch (e) { P.falha(cx, e, 'as cidades'); return; }
+    const temV = D.linhas.some(l => l[1]), l = D.linhas.slice().sort((a, b) => temV ? (b[1] || 0) - (a[1] || 0) : (b[3] || 0) - (a[3] || 0)).slice(0, 6);
+    cx.innerHTML = Q.tq([['Cidade'], ...(temV ? [['Votos', 1]] : []), ['Emendas', 1]], l.map(x => [Q.lMun(x[0], D.nomes[x[0]][0]), ...(temV ? [`${n(x[1])}<span class="sub">${pc(100 * x[1] / x[2])}</span>`] : []), x[3] ? R(x[3]) : '<span class="nada">Nenhuma</span>']));
+  }
+  const temCidades = p => p.municipios && (p.municipios.n_votos || p.municipios.n_emendas);
+  const temMapa = p => temCidades(p) && ufDoMapa(p) && ufDoMapa(p) !== 'DF';
+  const TIT_MAPA = p => p.municipios.votos && p.municipios.votos.uf !== 'BR' ? ['Onde teve votos e onde pôs emendas', 'Tom mais forte, mais votos em 2026. Círculo maior, mais emendas desde 2023.'] : ['Onde pôs emendas', 'Círculo maior, mais emendas desde 2023.'];
+
+  // ---------- discursos: o que dizem do governo ----------
+  // Rótulos lidos fora do site (ferramentas/tom); aqui só se contam. Ordem dos botões e das cores do gráfico.
+  const TONS = [
+    { id: 'nao_trata', rot: 'Não tratam do governo', um: 'Não trata do governo', cor: 'n' },
+    { id: 'cita', rot: 'Citam sem avaliar', um: 'Cita o governo sem avaliar', cor: 'e' },
+    { id: 'apoia', rot: 'Apoiam', um: 'Apoia o governo', cor: '' },
+    { id: 'critica', rot: 'Criticam', um: 'Critica o governo', cor: 'k' },
+    { id: 'misto', rot: 'Mistos', um: 'Misto (apoia e critica)', cor: 'm' },
+    { id: 'sem_consenso', rot: 'Sem consenso', um: 'Sem consenso entre as leituras', cor: 'x' },
+    { id: 'sem_texto', rot: 'Sem texto oficial', um: 'Sem texto oficial para ler', cor: 'x' },
+    { id: 'nao_lido', rot: 'Ainda não lidos', um: 'Ainda não lido', cor: 'x' },
+  ];
+  const tomDe = d => d.tom || 'nao_lido';
+  const rotTom = id => (TONS.find(t => t.id === id) || {}).um || '—';
+  function barrasTom(D) {
+    const c = { ...D.cont };
+    if (D.n > D.rotulados) c.nao_lido = D.n - D.rotulados;
+    return Q.bh(TONS.filter(t => c[t.id] || ['nao_trata', 'cita', 'apoia', 'critica'].includes(t.id)).map(t => [t.rot, n(c[t.id] || 0), c[t.id] || 0, null, t.cor]));
+  }
+  function trisTom(D, h) {
+    const T = Object.fromEntries((D.trimestres || []).map(x => [x.t, x])), tot = x => x ? TONS.reduce((a, t) => a + (x[t.id] || 0), 0) : 0, mx = Math.max(1, ...TRIS.map(t => tot(T[t]))), usados = TONS.filter(t => TRIS.some(k => T[k] && T[k][t.id]));
+    return `<div class="cols ct" role="img" aria-label="Discursos por trimestre, pelo que dizem do governo">${TRIS.map(k => `<div data-d="${esc(`<b>${rotTri(k)}</b><br>${tot(T[k]) ? usados.filter(t => T[k][t.id]).map(t => `${t.rot}: ${T[k][t.id]}`).join('<br>') : 'Nenhum discurso'}`)}"><div class="h" style="height:${h}px">${usados.slice().reverse().filter(t => T[k] && T[k][t.id]).map(t => `<b class="t-${t.cor || 'a'}" style="height:${(h * T[k][t.id] / mx).toFixed(1)}px"></b>`).join('')}</div></div>`).join('')}</div>${anosTri()}`;
+  }
+
+  // ---------- a página ----------
+  async function iniciar() {
+    const id = P.param('id'), alvo = document.getElementById('ficha');
+    if (!id) { alvo.innerHTML = '<p class="vazio">Escolha um parlamentar pela <a href="/busca">busca</a> ou pelas <a href="/congresso/bancadas">bancadas</a>.</p>'; return; }
+    let p, gov, idx;
+    try { [p, gov, idx] = await Promise.all([json(`parlamentar/${id}.json`), json('governismo.json'), json('parlamentares.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste parlamentar'); return; }
+    document.title = `${p.nome} · ${P.CFG.nome}`;
+    const camara = p.casa === 'camara', cargo = camara ? (p.sexo === 'F' ? 'Deputada federal' : 'Deputado federal') : (p.sexo === 'F' ? 'Senadora' : 'Senador');
+    const e27 = p.eleito_2027, s27 = p.senado_2027;
+    const ctx2027 = e27 ? `${p.sexo === 'F' ? 'Eleita' : 'Eleito'} em 2026 para a Câmara de 2027${e27.partido && e27.partido !== p.partido ? `, pelo ${esc(part(e27.partido))}` : ''}${e27.votos ? `, com ${n(e27.votos)} votos` : ''}.`
+      : s27 ? `No Senado de 2027: ${esc(minusc(s27.origem || ''))}.` : camara && p.em_exercicio ? 'Fora da Câmara eleita para 2027.' : p.mandato_ate ? `Mandato até ${data(p.mandato_ate)}.` : '';
+    const F = { p, idx, gov, camara, cargo, ctx2027, g: p.governismo || {}, gp: p.governismo_partido || {}, fid: p.fidelidade || {}, par: p.participacao || {}, min: idx.minimo_votos || 30,
+      eu: idx.parlamentares.find(x => x.id === p.id) || {}, daCasa: camara ? 'da Câmara' : 'do Senado', naCasa: camara ? 'na Câmara' : 'no Senado', colegas: camara ? 'deputados' : 'senadores' };
+    alvo.className = 'fch';
+    alvo.innerHTML = alto(F);
+    document.getElementById('acoes').append(P.botaoAcompanhar('parlamentar', p.id, p.nome));
+    const temEm = p.emendas && p.emendas.anos.length, abas = { '': 'Resumo', votos: 'Votos' };
+    if (temEm || temCidades(p)) abas.emendas = 'Emendas e cidades';
+    abas.proposicoes = 'Projetos';
+    if (p.discursos) abas.discursos = 'Discursos';
+    const corpo = { '': abaResumo, votos: abaVotos, discursos: abaDiscursos, emendas: abaEmendas, proposicoes: abaProposicoes };
+    const depois = {
+      '': () => { if (temMapa(p)) mapa(p, 'mapaR'); if (temCidades(p)) cidades(p, 'cidR'); },
+      votos: () => { votos(p); if (F.g.votos) posicao(F); },
+      discursos: () => discursos(p),
+      emendas: () => { if (temMapa(p)) mapa(p, 'mapaE'); if (temEm) tabelaEmendas(p); municipios(p); },
+      proposicoes: () => { autorias(p, camara); if ((p.relatorias || []).length) relatorias(p); },
+    };
+    P.abasDaFicha(alvo, {
+      abas, corpo: k => corpo[k](F), depois: k => depois[k](),
+      padrao: P.param('tom') && p.discursos ? 'discursos' : P.param('votos') ? 'votos' : P.param('aut') ? 'proposicoes' : '',
+      onde: Object.fromEntries([['governo', 'votos'], ['votos', 'votos'], ['discursos', 'discursos'], ['emendas', 'emendas'], ['municipios', 'emendas'], ['autorias', 'proposicoes'], ['relatorias', 'proposicoes']].filter(x => x[1] in abas)),
+    });
+    P.irParaAncora();
+  }
+
+  function alto(F) {
+    const { p, idx, g, fid, par, min, colegas, naCasa } = F, casa = idx.parlamentares.filter(x => x.casa === p.casa && x.ex && x.id !== p.id);
+    // posição entre os colegas em exercício, com um mínimo de votos na conta
+    const regua = (rot, v, nv, k, kn, extra) => {
+      if (v == null) return null;
+      const l = casa.filter(x => x[k] != null && (x[kn] || 0) >= min), t = `${1 + l.filter(x => x[k] > v).length}º entre ${n(l.length + 1)} ${colegas}`;
+      return [rot, pc(v), l.length ? Q.reguaTracos(l.map(x => [x[k], x.partido === p.partido]), v, `${rot}: ${pc(v)}. ${t}`) : '', nv < min ? `Em só ${nq(nv, 'votação', 'votações')}: a comparação vale pouco` : `${t}${extra || ''}`];
+    };
+    const e = p.emendas, u = e && e.anos[e.anos.length - 1], pg = u && u[4] + u[5];
+    const regs = Q.regs([regua('Votou com o governo', g.taxa, g.votos, 'gov', 'nv', F.gp.taxa != null ? `. A bancada do ${esc(part(p.partido))} votou ${pc(F.gp.taxa)}` : ''),
+      regua('Votou com o próprio partido', fid.taxa, fid.votos, 'fid', 'nf'), regua('Participou das votações', par.taxa, par.votacoes, 'par', 'np'),
+      u && [`Emendas empenhadas em ${u[0]}`, R(u[2]), `<span class="tr tr--reg"><i class="e" style="width:100%"></i><i style="width:${u[2] ? Math.min(100, 100 * pg / u[2]).toFixed(1) : 0}%"></i></span>`, `${R(pg)} já foram pagos`]].filter(Boolean),
+      `Cada traço é ${F.camara ? 'um deputado' : 'um senador'} em exercício com ao menos ${n(min)} votos. Os coloridos são do ${esc(part(p.partido))}. <a href="#governo">Como cada número é calculado</a>`);
+    return `<section class="cabf"><div class="trilha"><a href="/congresso/bancadas">${F.camara ? 'Câmara dos Deputados' : 'Senado Federal'}</a>${P.UFS[p.uf] ? `<a href="/estado?uf=${p.uf}">${esc(P.UFS[p.uf])}</a>` : ''}<span id="acoes"></span></div>
+      <h1 class="cabf__nome">${esc(p.nome)}</h1><p class="cabf__sub">${esc(F.cargo)}, <a class="liga" href="/partido?sigla=${encodeURIComponent(p.partido)}">${esc(part(p.partido))}</a>${P.UFS[p.uf] ? ` ${P.deUf(p.uf)}` : ''}</p>
+      <div class="abre"><div>${quem(F)}${trajetoria(p)}</div><div>${regs}${eleicoes(p)}</div></div></section>`;
+  }
+
+  // o cadastro da Câmara repete, na data de cada posse, o partido das legislaturas anteriores: vale o da legislatura mais nova, sem repetir o nome
+  const MESMO = { SDD: 'SOLIDARIEDADE', SD: 'SOLIDARIEDADE', PMDB: 'MDB', PRB: 'REPUBLICANOS', PTN: 'PODE', PR: 'PL', PPS: 'CIDADANIA', DEMOCRATAS: 'DEM', 'S/PARTIDO': 'S.PART.' };
+  const PART_ANTIGO = { DEM: 'DEM', PSL: 'PSL', 'S.PART.': 'Sem partido' };
+  function partidos(p) {
+    const l = [];
+    (p.partidos || []).slice().sort((a, b) => a.desde.localeCompare(b.desde) || (a.legislatura || 0) - (b.legislatura || 0)).forEach(x => {
+      const s = MESMO[x.sigla] || x.sigla;
+      if (l.length && l[l.length - 1].desde === x.desde) l.pop();
+      if (!l.length || l[l.length - 1].s !== s) l.push({ s, desde: x.desde });
+    });
+    return l.map((x, i) => [PART_ANTIGO[x.s] || esc(part(x.s)), l[i + 1] ? `${data(x.desde)} a ${data(l[i + 1].desde)}` : `desde ${data(x.desde)}`]).reverse();
+  }
+
+  function abaResumo(F) {
+    const { p, g, camara, naCasa, eu } = F, e = p.emendas, temEm = e && e.anos.length, D = p.discursos, des = p.desfecho || {}, contra = g.votos - g.alinhados, dif = F.gp.taxa != null ? g.taxa - F.gp.taxa : 0;
+    const linhas = (xs, cab, k) => Q.abre(xs.length, k, m => Q.tq(cab, xs.slice(0, m)));
+    const com = (p.comissoes || []).slice().sort((a, b) => (b.cargo !== 'Suplente') - (a.cargo !== 'Suplente')).map(c => [`<a href="/congresso/bancadas?aba=comissoes&casa=${p.casa}&comissao=${encodeURIComponent(c.oid)}">${esc(c.nome || c.sigla)}</a>`, esc(c.cargo || '')]);
+    const cad = [['Nome civil', esc(P.nomeProprio(p.nome_civil || ''))], ['Nascimento', p.nascimento ? data(p.nascimento) : ''], ['Naturalidade', esc(p.naturalidade || '')], ['Condição', esc(p.condicao || '')], ['Bloco no Senado', esc(p.bloco || '')], ['Mandato até', p.mandato_ate ? data(p.mandato_ate) : ''],
+      ['Exercício na legislatura', (p.exercicio || []).map(([a, b]) => b ? `${data(a)} a ${data(b)}` : `desde ${data(a)}`).join('; ')], ['E-mail institucional', p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '']].filter(x => x[1]);
+    const mov = (p.eventos || []).slice().reverse().map(x => [`${esc(x.situacao || x.descricao || '')}<span class="sub">${esc([x.situacao ? x.descricao : '', x.condicao].filter(Boolean).join(', '))}</span>`, data(x.data)]);
+    const lid = (p.liderancas || []).map(l => [esc(fraseLider(l)), data(l.desde)]), pts = partidos(p);
+    return (g.votos ? fx(q('g', `Votou com o governo em <b>${pc(g.taxa)}</b> das votações${F.gp.taxa != null && Math.abs(dif) >= 1 ? `, ${dif > 0 ? 'mais' : 'menos'} que o partido` : ''}`, `Por trimestre, comparado com a bancada do ${esc(part(p.partido))} ${naCasa}`, linhaGov(p, 200)),
+        q('p', `${n(g.alinhados)} votos com o governo, ${n(contra)} contra`, 'Votações com orientação do governo, por trimestre', comContra(p, 168) + vai('votos', 'Ver as votações'))) : '')
+      + (temEm ? fx(q('p', tituloFalta(p), subEm(p), graficoAnos(p, 190)), q('g', 'Para que áreas foram', `Emendas de ${e.anos[0][0]} a ${e.anos[e.anos.length - 1][0]}`, areas(p, 6) + NOTA_EM(p))) : '')
+      + (temCidades(p) ? fx(temMapa(p) ? q('g', ...TIT_MAPA(p), '<div id="mapaR" class="mapa-cx"></div>') : '', q(temMapa(p) ? 'p' : 'i', p.municipios.votos ? 'Cidades com mais votos' : 'Cidades com mais emendas', p.municipios.votos ? 'Votos em 2026 e emendas desde 2023' : 'Emendas desde 2023', `<div id="cidR"></div>${vai('emendas', 'Ver as cidades')}`)) : '')
+      + fx(q('t', 'Projetos', `${nq(p.n_autorias, 'projeto', 'projetos')} de autoria, ${n(p.n_primeiro_autor)} como primeiro autor`, (Object.keys(des).length ? Q.bh(DESFECHOS.filter(d => des[d.id]).map(d => [d.um, n(des[d.id]), des[d.id], null, d.id === 'tramitacao' ? 'e' : d.id === 'norma' || d.id === 'aprovada' ? '' : 'n'])) : '') + (camara && eu.nr ? `<p class="sub" style="margin-top:8px">É relator${p.sexo === 'F' ? 'a' : ''} de ${nq(eu.nr, 'projeto', 'projetos')} no último andamento.</p>` : '') + vai('proposicoes', 'Ver os projetos')),
+        com.length ? q('t', 'Comissões', 'Onde tem vaga hoje', linhas(com, [['Comissão'], ['Vaga', 1]], 6)) : q('t', 'Comissões', '', '<p class="sub">Sem comissão permanente na fonte.</p>'),
+        D ? q('t', 'Discursos', `${nq(D.n, 'discurso', 'discursos')}${D.de ? ` desde ${data(D.de)}` : ''}`, (D.rotulados ? barrasTom(D) : '<p class="sub">Ainda não lidos quanto ao tom.</p>') + vai('discursos', 'Ver os discursos')) : '')
+      + fx(q('t', 'Cadastro', '', Q.tq([['Dado'], ['', 1]], cad, 'cad-t')), pts.length ? q('t', 'Partidos', `Desde que chegou ${camara ? 'à Câmara' : 'ao Senado'}`, linhas(pts, [['Partido'], ['Período', 1]], 6)) : '', lid.length || mov.length ? q('t', lid.length ? 'Lideranças e cargos' : 'Movimentos na legislatura', '', linhas(lid.length ? lid : mov, [[lid.length ? 'Cargo' : 'Movimento'], [lid.length ? 'Desde' : 'Data', 1]], 6) + (lid.length && mov.length ? `<details class="mais"><summary>Movimentos na legislatura</summary>${Q.tq([['Movimento'], ['Data', 1]], mov)}</details>` : '')) : '')
+      + fonte(p.fonte, 'cadastro oficial e votações nominais do Plenário desde fevereiro de 2023') + (p.trajetoria ? '<p class="fonte">Cargos e candidaturas: TSE, desde 1994, e o que cada deputado informou à Câmara. Candidatura sem resultado na fonte não aparece.</p>' : '');
+  }
+
+  function abaVotos(F) {
+    const { p, g, gp, gov, camara, naCasa } = F;
+    return `<div id="governo">${g.votos ? fx(q('g', 'Voto com o governo', `Por trimestre, comparado com a bancada atual do ${esc(part(p.partido))} ${naCasa}`, linhaGov(p, 230)), q('p', `${n(g.alinhados)} com o governo, ${n(g.votos - g.alinhados)} contra`, 'Votações com orientação do governo, por trimestre', comContra(p, 200)))
+        + fx(q('i', 'Entre os colegas', '<span id="posFrase"></span>', '<div id="gPos"></div>')) : fx(q('i', 'Voto com o governo', '', semVoto))}
+      <p class="nota">${esc(gov.definicao)} Partido de cada parlamentar na data da votação; a média geral da bancada do ${esc(part(p.partido))} ${naCasa} no período é ${pct(gp.taxa)}.
+        Maioria do partido: o voto dado por mais da metade dos colegas do mesmo partido na mesma votação, sem contar o da própria pessoa; entra só a votação em que ao menos dois colegas votaram e houve essa maioria.
+        Participação: votações nominais em que registrou voto (inclusive abstenção e obstrução) entre as realizadas enquanto estava em exercício; a ausência pode ter motivo, como licença curta ou missão oficial, que a fonte ${camara ? 'da Câmara não separa' : 'do Senado informa na própria votação'}.</p>${fonte(p.fonte, 'votações nominais e orientação de bancada')}</div>
+      <section class="bloco" id="votos"><div class="bloco__top"><h2>Votos em Plenário</h2></div>
+        <div class="seg" role="group" aria-label="Quais votos mostrar">${FILTROS_VOTO.map(f => `<button type="button" data-votos="${f.id}">${esc(f.rot)}${f.total ? ` (${num(f.total(p))})` : ''}</button>`).join('')}</div>
+        <div id="tVotos"></div>${fonte(p.fonte)}</section>`;
+  }
+
+  function abaEmendas({ p }) {
+    const e = p.emendas, temEm = e && e.anos.length, m = p.municipios, v = m && m.votos, t = v && v.t1;
+    return (temEm ? `<div id="emendas">${fx(q('p', tituloFalta(p), subEm(p), graficoAnos(p, 210)), q('g', 'Por área', `Emendas de ${e.anos[0][0]} a ${e.anos[e.anos.length - 1][0]}`, areas(p, 9) + Q.leg2(Q.EMP_PAGO) + NOTA_EM(p)))}</div>` : '')
+      + (temMapa(p) ? fx(q('i', ...TIT_MAPA(p), '<div id="mapaE" class="mapa-cx"></div>')) : '')
+      + (temCidades(p) ? `<section class="bloco" id="municipios"><div class="bloco__top"><h2>Cidade por cidade</h2></div>
+        <p class="bloco__sub">${v ? `Em 2026 concorreu a ${CARGO_2026[v.cargo]}${v.uf !== 'BR' ? ' por ' + P.lEst(v.uf) : ''}${t ? ` e teve ${num(t.votos)} votos${v.t2 ? ' no 1º turno' : ''}` : ''}. ` : 'Não aparece entre os candidatos de 2026 a presidente, governador, senador ou deputado federal. '}Emendas: empenhos de 2023 em diante com aplicação em cada cidade. Uma coluna não explica a outra.</p>
+        <div id="tMun"><p class="carregando">Carregando as cidades…</p></div><div id="fMun"></div></section>` : '')
+      + (temEm ? `<section class="bloco"><div class="bloco__top"><h2>Ano por ano</h2></div><div id="tEmAno"></div>
+        <p class="nota"><a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=todos&aba=emendas">Ver cada emenda no painel de emendas</a>. Empenho é a reserva do dinheiro; pagamento é a saída. Nada aqui é comparado com os votos dados em Plenário.</p>${fonte(e.fonte)}</section>` : '');
+  }
+
+  function abaDiscursos({ p, naCasa }) {
+    const D = p.discursos, c = D.cont || {}, pm = D.partido || {}, avaliam = D.avaliam || 0;
+    const apoio = D.apoio != null ? `${pc(D.apoio)} de apoio nos ${nq(avaliam, 'discurso que avalia', 'discursos que avaliam')} o governo` : `${avaliam ? `Só ${nq(avaliam, 'avalia', 'avaliam')}` : 'Nenhum avalia'} o governo, menos que o mínimo de ${num(D.minimo)} para calcular a porcentagem de apoio`;
+    return `<div id="discursos">${D.rotulados ? fx(q('g', c.nao_trata ? `Dos ${nq(D.lidos, 'discurso lido', 'discursos lidos')}, ${num(c.nao_trata)} não ${c.nao_trata === 1 ? 'trata' : 'tratam'} do governo federal` : `${nq(D.lidos, 'discurso lido', 'discursos lidos')}`, 'Discursos por trimestre, pelo que dizem do governo', trisTom(D, 190)),
+        q('p', 'O que dizem do governo', '', barrasTom(D) + `<p class="fonte">${apoio}.${pm.media != null ? ` Média do ${esc(part(p.partido))} ${naCasa}: ${pc(pm.media)}, entre ${num(pm.n)} parlamentares com ao menos ${num(D.minimo)}.` : ''}</p>`)) : ''}
+      <section class="bloco"><div class="bloco__top"><h2>Discurso por discurso</h2><span class="contagem">${nq(D.n, 'discurso', 'discursos')}${D.de ? ` de ${data(D.de)} a ${data(D.ate)}` : ''}</span></div>
+        ${D.rotulados ? '' : '<p class="bloco__sub">O tom destes discursos em relação ao governo ainda não foi lido. A lista traz o registro oficial de cada um, com o resumo da Casa quando existe.</p>'}
+        <div id="tDisc"><p class="carregando">Carregando os discursos…</p></div>${fonte(D.fonte, 'registro oficial de cada discurso')}</section></div>`;
+  }
+
+  function abaProposicoes({ p, camara }) {
+    return `<section class="bloco" id="autorias"><div class="bloco__top"><h2>Projetos de autoria</h2><span class="contagem">${camara ? 'PL, PLP, PEC, MPV, PLN, PDL e PLV desde 2023' : 'PL, PLP, PEC e PDL com tramitação nesta legislatura'}, inclusive em coautoria</span></div>
+        <div id="desf"></div><div id="tAut"></div>
+        <p class="nota">Desfecho: onde cada proposição está hoje, pela situação que ${camara ? 'a Câmara e o Senado informam' : 'o Senado informa'}. As aprovadas na Casa de origem seguem na outra Casa, no Congresso ou na sanção. Os números somam todas as proposições de autoria e filtram a lista.</p>
+        ${fonte(p.fonte)}</section>
+      ${(p.relatorias || []).length ? `<section class="bloco" id="relatorias"><div class="bloco__top"><h2>Relatorias atuais</h2><span class="contagem">projetos em que é ${p.sexo === 'F' ? 'a relatora' : 'o relator'} no último andamento</span></div><div id="tRel"></div>${fonte(p.fonte)}</section>` : ''}`;
+  }
+
+  async function discursos(p) {
+    let D;
+    try { D = await json(`discursos/${p.id}.json`); } catch (e) { P.falha(document.getElementById('tDisc'), e, 'os discursos deste parlamentar'); return; }
+    listaDiscursos(p, D);
+    nota(p, D);
+  }
+
+  // ---------- posição entre os colegas: um ponto por parlamentar em exercício ----------
+  function posicao({ p, idx, g, min, colegas, daCasa }) {
+    const l = idx.parlamentares.filter(x => x.casa === p.casa && x.ex && x.gov != null && (x.nv || 0) >= min && x.id !== p.id), dp = l.filter(x => x.partido === p.partido).map(x => x.gov);
+    const acima = l.filter(x => x.gov > g.taxa).length, abaixo = l.filter(x => x.gov < g.taxa).length, med = ((idx.reguas || {})[p.casa] || {}).gov;
+    document.getElementById('posFrase').innerHTML = `${n(acima)} ${colegas} votaram mais com o governo e ${n(abaixo)}, menos. A mediana ${daCasa} é ${pc(med)}.${dp.length ? ` ${dp.length > 1 ? `Os outros ${n(dp.length)}` : 'O outro'} do ${esc(part(p.partido))} ${dp.length > 1 ? `vão de ${pc(Math.min(...dp))} a ${pc(Math.max(...dp))}` : `tem ${pc(dp[0])}`}.` : ''}${g.votos < min ? ` ${esc(p.nome)} tem só ${n(g.votos)} votos com orientação: a comparação vale pouco.` : ''}`;
+    document.getElementById('gPos').innerHTML = Q.nuvem(l.concat({ ...p, gov: g.taxa, eu: 1 }), { v: x => x.gov, forte: x => x.partido === p.partido, eu: x => x.eu, alt: `Cada ponto é um dos ${n(l.length + 1)} ${colegas} em exercício, da esquerda para a direita conforme a parte das votações em que acompanhou o governo` })
+      + Q.leg2([['eu', esc(p.nome)], ['', `Do ${esc(part(p.partido))}`], ['c', `Demais ${colegas}`]]);
+  }
+
+  // ---------- tabelas com ordem, filtro e CSV ----------
   function tabelaEmendas(p) {
     const e = p.emendas, R = v => P.reais(v), C = P.reaisCsv;
     const val = (rot, id) => ({ id, rot, cls: 'n', ordem: 'desc', html: x => R(x[id]), csv: x => C(x[id]) });
@@ -58,16 +316,6 @@
       colunas: [{ id: 'ano', rot: 'Ano', html: x => `<a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=${x.ano}&aba=emendas">${x.ano}</a>` }, { id: 'n', rot: 'Emendas', cls: 'n' }, val('Empenhado', 'emp'), val('Liquidado', 'liq'), val('Pago no ano', 'pago'), val('Restos a pagar pagos', 'rap')] });
   }
 
-  // ---------- municípios: votos de 2026 e emendas, lado a lado ----------
-  const CARGO_2026 = { deputado: 'deputado federal', senador: 'senador', governador: 'governador', presidente: 'presidente' };
-  function secaoMunicipios(p) {
-    const m = p.municipios;
-    if (!m || !(m.n_votos || m.n_emendas)) return '';
-    const v = m.votos, t = v && v.t1;
-    return `<section class="bloco" id="municipios"><div class="bloco__top"><h2>Municípios: votos de 2026 e emendas</h2><span class="contagem">dois números, lado a lado</span></div>
-      <p class="bloco__sub">${v ? `Em 2026 concorreu a ${CARGO_2026[v.cargo]}${v.uf !== 'BR' ? ' por ' + P.lEst(v.uf) : ''}${t ? ` e teve ${num(t.votos)} votos${v.t2 ? ' no 1º turno' : ''}` : ''}. ` : 'Não aparece entre os candidatos de 2026 a presidente, governador, senador ou deputado federal. '}Emendas: empenhos de 2023 em diante com aplicação em cada município. Uma coluna não explica a outra.</p>
-      <div id="tMun"><p class="carregando">Carregando os municípios…</p></div><div id="fMun"></div></section>`;
-  }
   async function municipios(p) {
     const caixa = document.getElementById('tMun');
     if (!caixa) return;
@@ -82,201 +330,11 @@
     document.getElementById('fMun').innerHTML = `<p class="nota">${d.sem_municipio[0] > 0 ? `Mais ${P.reais(d.sem_municipio[0], true)} empenhados em emendas sem município identificado na fonte. ` : ''}O percentual é sobre os votos em candidatos ao mesmo cargo no município${v26Senador(d) ? '; para o Senado, cada eleitor votou em dois nomes' : ''}. <a href="/sobre#municipios">Método</a></p>${d.fonte ? fonte(d.fonte, d.ate ? 'empenhos até ' + data(d.ate) : '') : ''}`;
   }
   const v26Senador = d => d.votos && d.votos.cargo === 'senador';
-
-  async function iniciar() {
-    const id = P.param('id');
-    const alvo = document.getElementById('ficha');
-    if (!id) { alvo.innerHTML = '<p class="vazio">Escolha um parlamentar pela <a href="/busca">busca</a> ou pelas <a href="/congresso/bancadas">bancadas</a>.</p>'; return; }
-    let p, gov, idx;
-    try { [p, gov, idx] = await Promise.all([json(`parlamentar/${id}.json`), json('governismo.json'), json('parlamentares.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste parlamentar'); return; }
-    document.title = `${p.nome} · ${P.CFG.nome}`;
-    const camara = p.casa === 'camara';
-    const casa = camara ? 'Câmara' : 'Senado';
-    const daCasa = camara ? 'da Câmara' : 'do Senado', naCasa = camara ? 'na Câmara' : 'no Senado';
-    const colegas = camara ? 'deputados' : 'senadores';
-    const cargo = camara ? (p.sexo === 'F' ? 'Deputada federal' : 'Deputado federal') : (p.sexo === 'F' ? 'Senadora' : 'Senador');
-    const exerc = (p.exercicio || []).map(([a, b]) => b ? `${data(a)} a ${data(b)}` : `desde ${data(a)}`).join('; ');
-    let ctx2027 = '';
-    if (p.eleito_2027) ctx2027 = `${esc(p.eleito_2027.situacao || '')}${p.eleito_2027.partido ? ' pelo ' + lPart(p.eleito_2027.partido) : ''}${p.eleito_2027.votos ? ' · ' + num(p.eleito_2027.votos) + ' votos' : ''} <small>(TSE)</small>`;
-    else if (p.senado_2027) ctx2027 = `${esc(p.senado_2027.origem)} · ${lPart(p.senado_2027.partido)} <small>(TSE)</small>`;
-    else if (camara && p.em_exercicio) ctx2027 = 'Fora da composição eleita para 2027 <small>(TSE)</small>';
-    const g = p.governismo || {};
-    const gp = p.governismo_partido || {};
-    const fid = p.fidelidade || {}, par = p.participacao || {};
-    const r = (idx.reguas || {})[p.casa] || {};
-    const eu = idx.parlamentares.find(x => x.id === p.id) || {};
-    const min = idx.minimo_votos || 30;
-    const med = v => (v ? `mediana ${daCasa}: ${v}` : '');
-
-    // ---------- números do alto ----------
-    const cifras = [
-      cifra(pct(g.taxa), g.votos ? `voto com o governo, em ${num(g.votos)} votos com orientação` : 'voto com o governo: sem votos com orientação', med(r.gov != null && pct(r.gov))),
-      cifra(pct(fid.taxa), fid.votos ? `voto igual ao da maioria do partido, em ${num(fid.votos)} votos` : 'voto igual ao da maioria do partido: sem votos para comparar', med(r.fid != null && pct(r.fid))),
-      cifra(pct(par.taxa), par.votacoes ? `participação: votou em ${num(par.votou)} de ${num(par.votacoes)} votações nominais` : 'participação: sem votações nominais no período', med(r.par != null && pct(r.par))),
-      cifra(num(p.n_autorias), `proposições de autoria, ${num(p.n_primeiro_autor)} como primeiro autor`, med(r.na != null && num(r.na))),
-      camara ? cifra(num(eu.nr), 'proposições em que é o relator agora', med(r.nr != null && num(r.nr))) : '',
-      cifra(num(p.n_comissoes_titular), p.n_comissoes_titular === 1 ? 'comissão como titular' : 'comissões como titular', med(r.nc != null && num(r.nc))),
-    ].join('');
-
-    alvo.innerHTML = `
-      <div class="cab"><div class="ficha-cab">${p.foto ? `<img class="foto" src="${esc(p.foto)}" alt="Foto oficial de ${esc(p.nome)}" loading="lazy" onerror="this.remove()">` : ''}
-        <div><span class="sobretit">${tagCasa(p.casa)} ${esc(cargo)} · ${lPart(p.partido)}-${esc(p.uf || '')}</span><h1>${esc(p.nome)}</h1>
-        <p class="cab__sub">${p.em_exercicio ? 'Em exercício' : esc(p.situacao || 'Fora de exercício')}${p.nome_civil ? ' · ' + esc(p.nome_civil) : ''}</p></div></div>
-        <div class="cab__acoes" id="acoes"><a class="bt" href="${esc(p.url_oficial)}" target="_blank" rel="noopener">Página oficial na ${casa}</a></div></div>
-      <section class="bloco bloco--cifras" aria-label="Números do parlamentar"><div class="cifras cifras--ficha">${cifras}</div>
-        <p class="nota">Votações nominais do Plenário desde fevereiro de 2023. Mediana: o valor do meio entre os ${num(r.em_exercicio)} ${colegas} em exercício; nas três taxas, só entra quem tem ao menos ${num(min)} votos na conta. <a href="#governo">Como cada número é calculado</a></p></section>
-      <dl class="dados">
-        ${dadoLinha('Partido', lPart(p.partido))}${dadoLinha('Unidade da Federação', esc(p.uf))}${dadoLinha('Bloco no Senado', esc(p.bloco || ''))}
-        ${dadoLinha('Condição', esc(p.condicao || ''))}${dadoLinha('Exercício na legislatura', esc(exerc))}${dadoLinha('Mandato até', p.mandato_ate ? data(p.mandato_ate) : '')}
-        ${dadoLinha('Nascimento', p.nascimento ? data(p.nascimento) : '')}${dadoLinha('Naturalidade', esc(p.naturalidade || ''))}
-        ${dadoLinha('E-mail institucional', p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '')}${dadoLinha('Composição de 2027', ctx2027)}
-      </dl>
-      ${fonte(p.fonte, 'cadastro oficial e votações nominais')}
-
-      <section class="bloco" id="governo"><div class="bloco__top"><h2>Voto com o governo</h2></div>
-        ${g.votos ? `<div class="colunas">
-          <div><h3>Posição entre os colegas ${naCasa}</h3><p class="bloco__sub" id="posFrase"></p>
-            <div class="grafico grafico--pontos" id="gPos" role="img"></div><div class="leg" id="posLeg"></div></div>
-          <div><h3>Trimestre a trimestre</h3><p class="bloco__sub">${esc(p.nome)} e a bancada atual do ${esc(p.partido)} ${naCasa}, com o mesmo critério. O número de votos de cada trimestre aparece ao passar o cursor ou tocar no ponto.</p>
-            <div class="grafico grafico--baixo" id="gTri" role="img" aria-label="Voto com o governo por trimestre"></div></div></div>
-          <p class="nota">${esc(gov.definicao)} Partido de cada parlamentar na data da votação; a média geral da bancada do ${esc(p.partido)} ${naCasa} no período é ${pct(gp.taxa)}.
-          Maioria do partido: o voto dado por mais da metade dos colegas do mesmo partido na mesma votação, sem contar o da própria pessoa; entra só a votação em que ao menos dois colegas votaram e houve essa maioria.
-          Participação: votações nominais em que registrou voto (inclusive abstenção e obstrução) entre as realizadas enquanto estava em exercício; a ausência pode ter motivo, como licença curta ou missão oficial, que a fonte ${camara ? 'da Câmara não separa' : 'do Senado informa na própria votação'}.</p>`
-          : '<p class="vazio">Sem votos nominais com orientação do Governo registrados nesta legislatura.</p>'}
-        ${fonte(p.fonte, 'votações nominais e orientação de bancada')}</section>
-
-      ${p.discursos ? `<section class="bloco" id="discursos"><div class="bloco__top"><h2>${p.discursos.rotulados ? 'Discursos e tom em relação ao governo' : 'Discursos'}</h2>
-        <span class="contagem">${num(p.discursos.n)} ${p.discursos.n === 1 ? 'discurso' : 'discursos'}${p.discursos.de ? ` de ${data(p.discursos.de)} a ${data(p.discursos.ate)}` : ''}</span></div>
-        <div id="discTom"></div><div id="tDisc"><p class="carregando">Carregando os discursos…</p></div>
-        ${fonte(p.discursos.fonte, 'registro oficial de cada discurso')}</section>` : ''}
-
-      <section class="bloco" id="votos"><div class="bloco__top"><h2>Votos em Plenário</h2>
-        <div class="seg" role="group" aria-label="Quais votos mostrar">${FILTROS_VOTO.map(f => `<button type="button" data-votos="${f.id}">${esc(f.rot)}${f.total ? ` · ${num(f.total(p))}` : ''}</button>`).join('')}</div></div>
-        <div id="tVotos"></div>${fonte(p.fonte)}</section>
-
-      <div class="colunas">
-        <section class="bloco"><div class="bloco__top"><h2>Comissões</h2></div>${(p.comissoes || []).length ? `<ul class="itens">${p.comissoes.map(c => `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit"><a href="/congresso/bancadas?aba=comissoes&casa=${p.casa}&comissao=${encodeURIComponent(c.oid)}">${esc(c.sigla)}</a> · ${esc(c.nome)}</div></div><span class="item__lado">${esc(c.cargo || '')}</span></li>`).join('')}</ul>` : '<p class="vazio">Sem comissão permanente na composição atual.</p>'}${fonte(p.fonte)}</section>
-        <section class="bloco"><div class="bloco__top"><h2>Lideranças e cargos</h2></div>${(p.liderancas || []).length ? `<ul class="itens">${p.liderancas.map(l => `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${esc(l.cargo)}</div><p class="item__txt">${esc(l.bancada)}</p></div><span class="item__lado">desde ${data(l.desde)}</span></li>`).join('')}</ul>` : '<p class="vazio">Sem liderança registrada.</p>'}${fonte(p.fonte)}</section>
-      </div>
-
-      ${secaoEmendas(p)}${secaoMunicipios(p)}
-      <section class="bloco" id="autorias"><div class="bloco__top"><h2>Proposições de autoria</h2><span class="contagem">${camara ? 'PL, PLP, PEC, MPV, PLN, PDL e PLV desde 2023' : 'PL, PLP, PEC e PDL com tramitação nesta legislatura'}, inclusive em coautoria</span></div>
-        <div id="desf"></div><div id="tAut"></div>
-        <p class="nota">Desfecho: onde cada proposição está hoje, pela situação que ${camara ? 'a Câmara e o Senado informam' : 'o Senado informa'}. As aprovadas na Casa de origem seguem na outra Casa, no Congresso ou na sanção. Os números somam todas as proposições de autoria e filtram a lista.</p>
-        ${fonte(p.fonte)}</section>
-      ${(p.relatorias || []).length ? `<section class="bloco"><div class="bloco__top"><h2>Relatorias atuais</h2><span class="contagem">proposições em que é o relator no último andamento</span></div><div id="tRel"></div>${fonte(p.fonte)}</section>` : ''}
-
-      <section class="bloco"><div class="bloco__top"><h2>Histórico partidário</h2></div>
-        ${(p.partidos || []).length ? `<ul class="itens">${p.partidos.slice().reverse().map(x => `<li class="item"><span class="item__quando">${data(x.desde)}</span><div class="item__o"><div class="item__tit">${lPart(x.sigla)}</div>${x.ate ? `<p class="item__txt">até ${data(x.ate)}</p>` : ''}</div><span></span></li>`).join('')}</ul>` : '<p class="vazio">Sem histórico de filiação na fonte.</p>'}
-        ${(p.eventos || []).length ? `<h3 style="margin:22px 0 6px">Movimentos na legislatura</h3><ul class="itens">${p.eventos.slice().reverse().map(e => `<li class="item"><span class="item__quando">${data(e.data)}</span><div class="item__o"><div class="item__tit">${esc(e.situacao || '')}</div><p class="item__txt">${esc(e.descricao || '')}${e.condicao ? ' · ' + esc(e.condicao) : ''}</p></div><span class="item__lado">${esc(e.partido || '')}</span></li>`).join('')}</ul>` : ''}
-        ${fonte(p.fonte)}</section>`;
-    document.getElementById('acoes').prepend(P.botaoAcompanhar('parlamentar', p.id, p.nome));
-
-    votos(p);
-    autorias(p, camara);
-    if ((p.relatorias || []).length) P.tabela('#tRel', {
+  function relatorias(p) {
+    P.tabela('#tRel', {
       linhas: p.relatorias, nomeCsv: `relatorias_${p.id}`, limite: 10,
       colunas: [{ id: 'chave', rot: 'Proposição', cls: 'nw', v: a => P.rotProp(a.chave), html: a => lProp(a.chave) }, { id: 'ementa', rot: 'Ementa', cls: 'larga' }, { id: 'orgao', rot: 'Órgão', v: a => (a.orgao ? P.orgaoTxt(a.orgao, { [a.orgao]: a.orgao_nome }) : null), html: a => (a.orgao ? P.orgao(a.orgao, { [a.orgao]: a.orgao_nome }) : '—') },
         { id: 'situacao', rot: 'Situação', v: a => P.frase(a.situacao || '') || null }],
-    });
-    if (g.votos) {
-      posicao(p, idx, r, { colegas, daCasa, min });
-      trimestres(p, naCasa);
-    }
-    if (p.discursos) discursos(p, naCasa);
-    if (p.emendas) tabelaEmendas(p);
-    municipios(p);
-    P.irParaAncora();
-  }
-
-  // ---------- discursos e tom em relação ao governo ----------
-  // Rótulos lidos fora do site (ferramentas/tom); aqui só se contam. Ordem dos botões e das cores do gráfico.
-  const TONS = [
-    { id: 'apoia', rot: 'Apoiam', um: 'Apoia o governo' },
-    { id: 'critica', rot: 'Criticam', um: 'Critica o governo' },
-    { id: 'misto', rot: 'Mistos', um: 'Misto (apoia e critica)' },
-    { id: 'cita', rot: 'Citam sem avaliar', um: 'Cita o governo sem avaliar' },
-    { id: 'nao_trata', rot: 'Não tratam do governo', um: 'Não trata do governo' },
-    { id: 'sem_consenso', rot: 'Sem consenso', um: 'Sem consenso entre as leituras' },
-    { id: 'sem_texto', rot: 'Sem texto oficial', um: 'Sem texto oficial para ler' },
-    { id: 'nao_lido', rot: 'Ainda não lidos', um: 'Ainda não lido' },
-  ];
-  const tomDe = d => d.tom || 'nao_lido';
-  const rotTom = id => (TONS.find(t => t.id === id) || {}).um || '—';
-  const nq = (n, um, v) => `${num(n)} ${n === 1 ? um : v}`;
-  // trimestres corridos de a até b ('2023-1' … '2026-4')
-  function trimestresEntre(a, b) {
-    const out = [];
-    let [y, q] = a.split('-').map(Number);
-    const [yb, qb] = b.split('-').map(Number);
-    while (y < yb || (y === yb && q <= qb)) { out.push(`${y}-${q}`); q++; if (q > 4) { q = 1; y++; } }
-    return out;
-  }
-  const triDe = d => `${d.slice(0, 4)}-${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
-
-  async function discursos(p, naCasa) {
-    const R = p.discursos, c = R.cont || {};
-    const caixaTom = document.getElementById('discTom');
-    const g = p.governismo || {}, pm = R.partido || {};
-    if (R.rotulados) {
-      const avaliam = R.avaliam || 0;
-      const frase = `Dos ${nq(R.lidos, 'discurso lido', 'discursos lidos')}${R.lidos_de ? ` (de ${data(R.lidos_de)} a ${data(R.lidos_ate)})` : ''}, `
-        + `${num(c.apoia || 0)} ${c.apoia === 1 ? 'apoia' : 'apoiam'} o governo, ${num(c.critica || 0)} ${c.critica === 1 ? 'critica' : 'criticam'} e ${nq(c.misto || 0, 'é misto', 'são mistos')}; `
-        + `${num(c.cita || 0)} ${c.cita === 1 ? 'cita' : 'citam'} o governo sem avaliar e ${num(c.nao_trata || 0)} não ${c.nao_trata === 1 ? 'trata' : 'tratam'} dele.`
-        + (R.n > R.rotulados ? ` ${nq(R.n - R.rotulados, 'discurso ainda não foi lido', 'discursos ainda não foram lidos')}.` : '');
-      caixaTom.innerHTML = `<div class="cifras cifras--tom">
-          ${cifra(R.apoio != null ? pct(R.apoio) : '—', R.apoio != null ? `de apoio ao governo nos ${nq(avaliam, 'discurso que o avalia', 'discursos que o avaliam')}` : `apoio nos discursos: ${nq(avaliam, 'discurso avalia', 'discursos avaliam')} o governo, menos de ${num(R.minimo)} para a porcentagem`,
-            pm.media != null ? `média do ${esc(p.partido)} ${naCasa}: ${pct(pm.media)}, entre ${num(pm.n)} parlamentares com ao menos ${num(R.minimo)}` : '')}
-          ${cifra(pct(g.taxa), g.votos ? `voto com o governo, em ${num(g.votos)} votos com orientação` : 'voto com o governo: sem votos com orientação', '')}
-          ${cifra(num(c.apoia || 0), `${c.apoia === 1 ? 'discurso apoia' : 'discursos apoiam'} o governo`, '')}
-          ${cifra(num(c.critica || 0), `${c.critica === 1 ? 'discurso critica' : 'discursos criticam'} o governo${c.misto ? `; ${nq(c.misto, 'outro é misto', 'outros são mistos')}` : ''}`, '')}
-        </div>
-        <p class="bloco__sub">${frase}</p>
-        <h3>Trimestre a trimestre</h3><p class="bloco__sub">Acima da linha, os discursos que apoiam o governo; abaixo, os que criticam; o misto fica meio acima e meio abaixo. Os que citam sem avaliar ou não tratam do governo não aparecem; passe o cursor ou toque num trimestre para ver todos.</p>
-        <div class="grafico grafico--baixo" id="gTom" role="img"></div><div class="leg" id="tomLeg"></div>`;
-    } else {
-      caixaTom.innerHTML = `<p class="bloco__sub">O tom destes discursos em relação ao governo ainda não foi lido. A lista abaixo traz o registro oficial de cada um, com o resumo da Casa quando existe.</p>`;
-    }
-    let D;
-    try { D = await json(`discursos/${p.id}.json`); } catch (e) { P.falha(document.getElementById('tDisc'), e, 'os discursos deste parlamentar'); return; }
-    if (R.rotulados) graficoTom(p, D);
-    listaDiscursos(p, D);
-    nota(p, D);
-  }
-
-  function graficoTom(p, D) {
-    const lidos = D.itens.filter(d => d.tom && d.tom !== 'sem_texto');
-    const el = document.getElementById('gTom');
-    if (!lidos.length) { el.outerHTML = '<p class="vazio">Nenhum discurso lido para contar por trimestre.</p>'; return; }
-    const datas = lidos.map(d => d.d).sort();
-    const T = trimestresEntre(triDe(datas[0]), triDe(datas[datas.length - 1]));
-    const cont = Object.fromEntries(T.map(t => [t, {}]));
-    for (const d of lidos) { const q = cont[triDe(d.d)]; q[d.tom] = (q[d.tom] || 0) + 1; }
-    const v = (t, k) => cont[t][k] || 0;
-    el.setAttribute('aria-label', `Discursos de ${p.nome} por trimestre: ${T.map(t => `${rotTri(t)}, ${v(t, 'apoia')} apoiam e ${v(t, 'critica')} criticam`).join('; ')}`);
-    document.getElementById('tomLeg').innerHTML = `<span><i class="leg__q" style="background:var(--apoia)"></i>apoiam</span><span><i class="leg__q" style="background:var(--critica)"></i>criticam</span><span><i class="leg__q" style="background:var(--misto)"></i>mistos</span>`;
-    const max = Math.max(1, ...T.map(t => Math.max(v(t, 'apoia') + v(t, 'misto') / 2, v(t, 'critica') + v(t, 'misto') / 2)));
-    const teto = Math.max(2, Math.ceil(max / 2) * 2);
-    const barra = { type: 'bar', stack: 'tom', barMaxWidth: 26, barCategoryGap: '30%' };
-    P.grafico(el, {
-      grid: { left: 34, right: 12, top: 10, bottom: 26 },
-      tooltip: {
-        trigger: 'axis', confine: true, axisPointer: { type: 'shadow' },
-        formatter: ps => {
-          const t = T[ps[0].dataIndex], q = cont[t];
-          const tot = Object.values(q).reduce((a, b) => a + b, 0);
-          return `<b>${rotTri(t)}</b><br>${nq(tot, 'discurso lido', 'discursos lidos')}${tot ? `: ${num(v(t, 'apoia'))} apoiam, ${num(v(t, 'critica'))} criticam, ${num(v(t, 'misto'))} mistos, ${num(v(t, 'cita'))} citam sem avaliar, ${num(v(t, 'nao_trata'))} não tratam${v(t, 'sem_consenso') ? `, ${num(v(t, 'sem_consenso'))} sem consenso` : ''}` : ''}`;
-        },
-      },
-      xAxis: { type: 'category', data: T, axisTick: { show: false },
-        axisLabel: { interval: 0, formatter: (t, i) => (i === 0 || t.endsWith('-1') ? t.slice(0, 4) : ''), fontSize: 11, color: P.cor('sec') }, axisLine: { lineStyle: { color: P.cor('ink') } } },
-      yAxis: { type: 'value', min: -teto, max: teto, interval: teto / 2, axisLabel: { formatter: x => num(Math.abs(x)), fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
-      series: [
-        Object.assign({ name: 'apoiam', data: T.map(t => v(t, 'apoia')), itemStyle: { color: P.cor('apoia') } }, barra),
-        Object.assign({ name: 'mistos', data: T.map(t => v(t, 'misto') / 2), itemStyle: { color: P.cor('misto') } }, barra),
-        Object.assign({ name: 'mistos (metade abaixo)', data: T.map(t => -v(t, 'misto') / 2), itemStyle: { color: P.cor('misto') } }, barra),
-        Object.assign({ name: 'criticam', data: T.map(t => -v(t, 'critica')), itemStyle: { color: P.cor('critica') } }, barra),
-      ],
     });
   }
 
@@ -297,14 +355,14 @@
     }
     const pinta = () => {
       if (presentes.length < 2) return;
-      wrap.innerHTML = [{ id: '', rot: 'Todos' }].concat(presentes).map(t => `<button type="button" data-tom="${t.id}" aria-pressed="${ft === t.id}">${esc(t.rot)} · ${num(t.id ? conta[t.id] : D.itens.length)}</button>`).join('');
+      wrap.innerHTML = [{ id: '', rot: 'Todos' }].concat(presentes).map(t => `<button type="button" data-tom="${t.id}" aria-pressed="${ft === t.id}">${esc(t.rot)} (${num(t.id ? conta[t.id] : D.itens.length)})</button>`).join('');
     };
     pinta();
     const linhas = () => (ft ? D.itens.filter(d => tomDe(d) === ft) : D.itens);
     const colunas = [
       { id: 'd', rot: 'Data', cls: 'nw', v: d => d.d + (d.h ? ' ' + d.h : ''), html: d => data(d.d), ordem: 'desc' },
       { id: 't', rot: 'Discurso', cls: 'larga', bloco: 'tit', v: d => [d.t, d.f].filter(Boolean).join(' · '),
-        html: d => `<b>${esc(d.t || 'Discurso')}</b>${d.f ? ` · ${esc(d.f)}` : ''}<br><small>${d.r ? esc(d.r) : d.a ? `Começo da fala: “${esc(d.a)}”` : 'Sem resumo oficial.'}</small>` },
+        html: d => `<b>${esc(d.t || 'Discurso')}</b>${d.f ? `, ${esc(d.f)}` : ''}<br><small>${d.r ? esc(d.r) : d.a ? `Começo da fala: “${esc(d.a)}”` : 'Sem resumo oficial.'}</small>` },
       { id: 'r', rot: 'Resumo oficial', semOrdem: true, v: d => d.r || null, html: () => '', semTabela: true },
     ];
     if (lidos) {
@@ -313,7 +371,7 @@
       colunas.push({ id: 'tr', rot: 'Trecho', semOrdem: true, v: d => d.tr || null, semTabela: true });
     }
     colunas.push({ id: 'u', rot: 'Texto oficial', semOrdem: true, v: d => d.u || null,
-      html: d => [d.u ? `<a href="${esc(d.u)}" target="_blank" rel="noopener">${p.casa === 'camara' ? 'Diário da Câmara' : 'Texto'}</a>` : '', d.v ? `<a href="${esc(d.v)}" target="_blank" rel="noopener">Vídeo</a>` : ''].filter(Boolean).join(' · ') || '—' });
+      html: d => [d.u ? `<a href="${esc(d.u)}" target="_blank" rel="noopener">Texto</a>` : '', d.v ? `<a href="${esc(d.v)}" target="_blank" rel="noopener">Vídeo</a>` : ''].filter(Boolean).join(' ') || '—' });
     // colunas só do arquivo CSV (resumo e trecho por extenso): fora da tela, que já os mostra junto
     const naTela = colunas.filter(c => !c.semTabela);
     const tab = P.tabela('#tDisc', {
@@ -347,7 +405,7 @@
         + `Apoio nos discursos: apoia vale 1, misto vale meio e critica vale 0, entre os que avaliam o governo; a porcentagem aparece com ao menos ${num(p.discursos.minimo)}. Média do partido: a média simples desses parlamentares em exercício, cada um com o mesmo peso, quando há ao menos 3 deles. `
         + `O rótulo é uma leitura e pode errar: confira pelo trecho e pelo texto oficial. <a href="/sobre#tom">Método completo</a>.`
       : `O resumo é o da própria Casa; quando não há, aparece o começo da fala, copiado da transcrição oficial.`);
-    sec.querySelector('.fonte').before(el);
+    sec.querySelector('.bloco .fonte').before(el);
   }
 
   // ---------- votos em Plenário, com os filtros ----------
@@ -400,7 +458,7 @@
       if (!presentes.length) { caixa.innerHTML = ''; return; }
       caixa.innerHTML = `<div class="desf" aria-hidden="true">${presentes.map(d => `<span class="desf__s desf--${d.id}" style="flex-grow:${cont[d.id]}"></span>`).join('')}</div>
         <div class="desf__bts" role="group" aria-label="Desfecho das proposições de autoria">${presentes.map(d => `<button type="button" class="cifra cifra--filtro cifra--parte" data-aut="${d.id}" aria-pressed="${fa === d.id}" title="${fa === d.id ? 'Tirar o filtro' : 'Mostrar só estas na lista'}"><span class="cifra__n"><i class="desf__tom desf--${d.id}"></i>${num(cont[d.id])}</span><span class="cifra__r">${esc(d.rot)}</span></button>`).join('')}</div>`;
-      caixa.className = `desf-cx desf-cx--${p.casa}`;
+      caixa.className = 'desf-cx';
     }
     const contagem = n => {
       const total = fa ? cont[fa] : p.n_autorias;
@@ -433,67 +491,6 @@
   }
 
   // ---------- posição entre os colegas: um ponto por parlamentar em exercício ----------
-  function posicao(p, idx, r, o) {
-    const g = p.governismo;
-    const pares = idx.parlamentares.filter(x => x.casa === p.casa && x.ex && x.gov != null && (x.nv || 0) >= o.min && x.id !== p.id);
-    const doPartido = pares.filter(x => x.partido === p.partido);
-    const outros = pares.filter(x => x.partido !== p.partido);
-    const acima = pares.filter(x => x.gov > g.taxa).length, abaixo = pares.filter(x => x.gov < g.taxa).length;
-    const faixa = doPartido.length ? ` Os ${num(doPartido.length)} colegas do ${esc(p.partido)} com ao menos ${num(o.min)} votos vão de ${pct(Math.min(...doPartido.map(x => x.gov)))} a ${pct(Math.max(...doPartido.map(x => x.gov)))}.` : '';
-    const frase = `Entre os ${num(pares.length)} ${p.em_exercicio ? 'outros ' : ''}${o.colegas} em exercício com ao menos ${num(o.min)} votos com orientação, ${num(acima)} votaram mais com o governo e ${num(abaixo)}, menos.${faixa}`
-      + (g.votos < o.min ? ` ${esc(p.nome)} tem só ${num(g.votos)} votos com orientação: a comparação vale pouco.` : '');
-    document.getElementById('posFrase').innerHTML = frase;
-    const el = document.getElementById('gPos');
-    el.setAttribute('aria-label', `${p.nome}: ${pct(g.taxa)} de voto com o governo; mediana ${o.daCasa}: ${pct(r.gov)}. ${frase.replace(/<[^>]+>/g, '')}`);
-    const tons = P.tons(p.casa);
-    document.getElementById('posLeg').innerHTML = `<span><i class="leg__p" style="background:var(--${p.casa})"></i>${esc(p.nome)}</span>`
-      + (doPartido.length ? `<span><i class="leg__p" style="background:var(--${p.casa}-3)"></i>colegas do ${esc(p.partido)}</span>` : '')
-      + `<span><i class="leg__p" style="background:var(--marca-4)"></i>demais ${o.colegas}</span><span><i class="leg__l"></i>mediana ${o.daCasa}</span>`;
-    const ponto = x => [x.gov, desloca(x.id), x.id, x.nome, x.partido, x.uf, x.nv];
-    const dica = x => `<b>${esc(x.data[3])}</b> (${esc(x.data[4])}-${esc(x.data[5] || '')})<br>${pct(x.data[0])} de voto com o governo em ${num(x.data[6])} votos`;
-    P.grafico(el, {
-      grid: { left: 18, right: 24, top: 14, bottom: 26 },
-      tooltip: { trigger: 'item', formatter: dica, confine: true },
-      xAxis: { type: 'value', min: 0, max: 100, interval: 25, axisLabel: { formatter: '{value}%', fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } }, axisLine: { show: false }, axisTick: { show: false } },
-      yAxis: { type: 'value', min: -1.5, max: 1.5, show: false },
-      series: [
-        { name: `demais ${o.colegas}`, type: 'scatter', symbolSize: 7, data: outros.map(ponto), itemStyle: { color: P.cor('marca-4'), opacity: 0.95 }, cursor: 'pointer',
-          markLine: r.gov == null ? undefined : { silent: true, symbol: 'none', label: { show: false }, lineStyle: { color: P.cor('ink'), type: 'dashed', width: 1.5 }, data: [{ xAxis: r.gov }] } },
-        { name: `colegas do ${p.partido}`, type: 'scatter', symbolSize: 8, data: doPartido.map(ponto), itemStyle: { color: tons[2] }, cursor: 'pointer' },
-        { name: p.nome, type: 'scatter', symbolSize: 15, z: 5, data: [[g.taxa, 0, p.id, p.nome, p.partido, p.uf, g.votos]],
-          itemStyle: { color: tons[0], borderColor: P.cor('branco'), borderWidth: 2 },
-          label: { show: true, position: g.taxa > 70 ? 'left' : 'right', distance: 8, formatter: () => pct(g.taxa), fontWeight: 800, fontSize: 13, color: P.cor('ink') } },
-      ],
-    }).then(ch => {
-      if (ch) ch.on('click', e => { if (e.data && e.data[2] && e.data[2] !== p.id) location.href = '/parlamentar?id=' + encodeURIComponent(e.data[2]); });
-    });
-  }
-
-  // ---------- voto com o governo por trimestre ----------
-  function trimestres(p, naCasa) {
-    const T = (p.governismo_trimestre || []).filter(x => x.n || x.b_n);
-    const el = document.getElementById('gTri');
-    if (!T.length) { el.outerHTML = '<p class="vazio">Sem votos com orientação para contar por trimestre.</p>'; return; }
-    const tons = P.tons(p.casa);
-    P.grafico(el, {
-      grid: { left: 40, right: 12, top: 34, bottom: 26 },
-      legend: { top: 0, left: 0, itemWidth: 18, itemHeight: 10, textStyle: { fontSize: 12 } },
-      tooltip: {
-        trigger: 'axis', confine: true,
-        formatter: ps => {
-          const x = T[ps[0].dataIndex];
-          return `<b>${rotTri(x.t)}</b><br>${esc(p.nome)}: ${x.n ? `${pct(x.taxa)} em ${num(x.n)} ${x.n === 1 ? 'voto' : 'votos'}` : 'sem voto com orientação'}<br>Bancada do ${esc(p.partido)}: ${x.b_n ? `${pct(x.b_taxa)} em ${num(x.b_n)} votos` : '—'}`;
-        },
-      },
-      xAxis: { type: 'category', data: T.map(x => x.t), boundaryGap: false, axisTick: { show: false },
-        axisLabel: { interval: 0, formatter: (t, i) => (i === 0 || t.endsWith('-1') ? t.slice(0, 4) : ''), fontSize: 11, color: P.cor('sec') }, axisLine: { lineStyle: { color: P.cor('ink') } } },
-      yAxis: { type: 'value', min: 0, max: 100, interval: 25, axisLabel: { formatter: '{value}%', fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
-      series: [
-        { name: p.nome, type: 'line', data: T.map(x => (x.n ? x.taxa : null)), symbol: 'circle', symbolSize: 6, z: 3, lineStyle: { width: 2.5, color: tons[0] }, itemStyle: { color: tons[0] } },
-        { name: `Bancada do ${p.partido} ${naCasa}`, type: 'line', data: T.map(x => (x.b_n ? x.b_taxa : null)), symbol: 'none', lineStyle: { width: 2, type: 'dashed', color: P.cor('marca-3') }, itemStyle: { color: P.cor('marca-3') } },
-      ],
-    });
-  }
 
   document.addEventListener('DOMContentLoaded', iniciar);
 })();

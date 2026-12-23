@@ -4,7 +4,7 @@ Lê o Modelo (tratamento/modelo.py) e grava em <saida>/:
   meta.json, busca.json, hoje.json, bancadas.json, comissoes.json, governismo.json,
   votacoes.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
   partido/<sigla>.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json,
-  semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana)
+  semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana), capa.json
 A saúde dos dados (saude.json) e as fontes (fontes.json) são gravadas pelo pipeline.
 """
 import datetime as dt
@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 
 from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento, fase_da_mp,
                               fase_do_projeto, fora_da_agenda, nome_orgao, prazo_resolvido, sem_repeticao, situacao_da_fase)
+from recortes import capa
 from recortes import discursos as disc
 from tratamento.modelo import chave_busca, rotulo_prop
 
@@ -119,6 +120,7 @@ class Recortes:
         self._votacoes()
         self._discursos()
         self._emendas()
+        self._trajetorias()
         self._municipios()
         self._parlamentares()
         self._partidos()
@@ -130,6 +132,7 @@ class Recortes:
         self._semanas()
         self._hoje()
         self._busca()
+        capa.gerar(self.saida, gravar)
         gravar(self.saida, "meta.json", {"gerado_em": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
                                          "hoje": self.hoje.isoformat(), "fontes": self.fontes_meta, "site": m.cfg,
                                          "contagens": dict(self.cont)})
@@ -161,9 +164,9 @@ class Recortes:
         """
         nomes = {"camara": "Câmara dos Deputados", "senado": "Senado Federal", "congresso": "Congresso Nacional", "tse": "TSE",
                  "discursos": "Câmara dos Deputados e Senado Federal (discursos)", "emendas": "Portal da Transparência (CGU)",
-                 "municipios": "IBGE", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE",
+                 "municipios": "IBGE", "mapas": "IBGE", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE",
                  "bolsa_familia": "Ministério do Desenvolvimento e Assistência Social", "mcmv": "Ministério das Cidades",
-                 "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br",
+                 "carreiras": "TSE e Câmara dos Deputados", "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br",
                  "prefeitos_tse": "TSE", "cadsuas": "CadSUAS (MDS)", "digisus": "DigiSUS (Ministério da Saúde)", "diarios_municipais": "diários oficiais dos municípios",
                  "noticias_prefeitos": "imprensa (Projeto GDELT)", "sites_prefeituras": "sites das prefeituras"}
         def data(f):
@@ -188,6 +191,17 @@ class Recortes:
             if os.environ.get("PAINEL_DEBUG"):
                 raise
         self.cont["emendas_linhas"] = self.em.get("n_linhas", 0)
+
+    def _trajetorias(self):
+        """Candidaturas e cargos de cada parlamentar (recortes/trajetoria.py). Sem o dado, a ficha sai sem o histórico."""
+        self.traj = {}
+        try:
+            from recortes.trajetoria import trajetorias
+            self.traj = trajetorias(self.m.base)
+        except Exception as e:
+            print(f"  aviso: histórico de cargos fora desta rodada: {type(e).__name__}: {e}")
+            if os.environ.get("PAINEL_DEBUG"):
+                raise
 
     def _municipios(self):
         """Área Municípios (recortes/municipios.py). Como nas emendas, uma falha aqui não derruba os outros recortes."""
@@ -416,7 +430,7 @@ class Recortes:
                           "governismo_trimestre": trimestres,
                           "fonte": self._fonte(p["casa"]) if p["casa"] else None,
                           "governismo_partido": self._gov_partido(p["casa"], p["partido"]),
-                          "discursos": self._disc_ficha(pid, p),
+                          "discursos": self._disc_ficha(pid, p), "trajetoria": self.traj.get(pid),
                           "emendas": self.em.get("parl", {}).get(pid), "municipios": self.mun.get("parl", {}).get(pid)})
             gravar(self.saida, f"parlamentar/{pid}.json", ficha)
         idx.sort(key=lambda x: chave_busca(x["nome"]))

@@ -116,6 +116,17 @@ FONTES = {
         ],
         "aviso": "O IBGE troca essas tabelas uma vez por ano; o painel consulta de novo a cada sete dias. O PIB sai com cerca de três anos de atraso.",
     },
+    "mapas": {
+        "nome": "IBGE — contorno dos municípios e dos estados; EOX — imagem de satélite",
+        "pagina": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html",
+        "documentacao": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
+        "servicos": [
+            ("Malha dos municípios de cada estado", "https://servicodados.ibge.gov.br/api/v3/malhas/estados/{código}?intrarregiao=municipio&formato=application/vnd.geo+json", "2026-12-23"),
+            ("Malha dos estados", "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?intrarregiao=UF&formato=application/vnd.geo+json", "2026-12-23"),
+            ("Imagem de satélite Sentinel-2 cloudless 2016 (EOX, com dados Copernicus de 2016 e 2017, licença CC BY 4.0)", "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{linha}/{coluna}.jpg", "2026-12-23"),
+        ],
+        "aviso": "A malha do serviço é a de 2022 e não traz Boa Esperança do Norte (MT), instalado em 2025. Ilhas oceânicas ficam fora do quadro, menos Fernando de Noronha.",
+    },
     "empenhos": {
         "nome": "Portal da Transparência (CGU) — Empenhos e pagamentos de emendas",
         "pagina": "https://portaldatransparencia.gov.br/emendas",
@@ -143,10 +154,28 @@ FONTES = {
         "servicos": [
             ("Candidatos de 2024 e das eleições suplementares (prefeito, vice e vereadores eleitos)",
              "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip", "2026-12-22"),
+            ("Votos dos candidatos a vereador em 2024",
+             "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_2024.zip", "2026-12-23"),
+            ("Foto da candidatura de 2024 de prefeitos e vereadores (licença Creative Commons Atribuição)",
+             "https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2024/fotos/foto_cand2024_{UF}_div.zip", "2026-12-23"),
+            ("Foto da candidatura de 2026 de governadores e deputados (licença Creative Commons Atribuição)",
+             "https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/fotos/foto_cand2026_{UF}_div.zip", "2026-12-23"),
             ("Votos por candidato, município e zona em 2026",
              "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_2026.zip", "2026-12-22"),
         ],
         "aviso": "O arquivo diz quem foi eleito, não quem está no cargo hoje: renúncia, morte, cassação e afastamento não aparecem.",
+    },
+    "carreiras": {
+        "nome": "Tribunal Superior Eleitoral e Câmara dos Deputados — candidaturas e cargos de cada parlamentar",
+        "pagina": "https://dadosabertos.tse.jus.br/",
+        "documentacao": "https://dadosabertos.tse.jus.br/dataset/?groups=candidatos e https://dadosabertos.camara.leg.br/swagger/api.html",
+        "servicos": [
+            ("Candidaturas de 1994 a 2026", "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_{AAAA}.zip", "2026-12-23"),
+            ("Votos de cada candidatura", "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_{AAAA}.zip", "2026-12-23"),
+            ("Mandatos anteriores do deputado", "https://dadosabertos.camara.leg.br/api/v2/deputados/{id}/mandatosExternos", "2026-12-23"),
+            ("Cargos informados pelo deputado", "https://dadosabertos.camara.leg.br/api/v2/deputados/{id}/ocupacoes", "2026-12-23"),
+        ],
+        "aviso": "A pessoa é ligada pelo nome civil, pela data de nascimento e pelo título de eleitor, que não fica guardado. Candidatura antiga com outro nome pode faltar. Os cargos fora das eleições são os que o próprio deputado informou à Câmara; o Senado não publica essa lista.",
     },
     "bolsa_familia": {
         "nome": "Ministério do Desenvolvimento e Assistência Social — Bolsa Família",

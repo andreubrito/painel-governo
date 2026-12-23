@@ -22,7 +22,7 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 
 ### Rotas
 
-`/` (Hoje), `/busca`, `/parlamentar?id=`, `/partido?sigla=`, `/proposicao?id=`, `/congresso/bancadas`, `/congresso/votacoes` (e `?id=` para uma votação), `/congresso/semana` (o que se votou), `/congresso/proposicoes`, `/congresso/pauta`, `/congresso/prazos`, `/emendas`, `/municipios`, `/municipio?id=` (código do IBGE), `/estado?uf=`, `/coalizoes`, `/comissoes`, `/dados` (saúde dos dados), `/sobre` (fontes, método, glossário e situações), `/login`.
+`/` (capa), `/congresso` (Hoje), `/busca`, `/parlamentar?id=`, `/partido?sigla=`, `/proposicao?id=`, `/congresso/bancadas`, `/congresso/votacoes` (e `?id=` para uma votação), `/congresso/semana` (o que se votou), `/congresso/proposicoes`, `/congresso/pauta`, `/congresso/prazos`, `/emendas`, `/estados`, `/municipios`, `/municipio?id=` (código do IBGE), `/estado?uf=`, `/coalizoes`, `/comissoes`, `/dados` (saúde dos dados), `/sobre` (fontes, método, glossário e situações), `/login`.
 
 ### Decisões tomadas nesta frente (provisórias, para o André confirmar)
 
@@ -102,7 +102,7 @@ O lote 2 trocou a ordem e a leitura da tela Hoje e da Pauta. Nada aqui usa IA: s
 
 Conferido em 01/12/2026 com uma coleta completa feita às 18h15: 72 telas (18 rotas, 4 larguras) sem erro, sem sobra lateral e sem tabela cortada, e as 22 interações do teste de navegador. No dado do dia, 21 dos 23 eventos de hoje estavam cancelados ou adiados, entre eles a sessão deliberativa do Senado com 4 itens, e ficaram fora da pauta; dos 14 prazos da janela de 7 dias, 3 já tinham virado norma e 1 era repetição de um projeto, e o alerta ficou com 10; das 10 proposições do Executivo com andamento, 3 ganharam destaque (duas perdas de eficácia e uma prorrogação) e 5 só tinham registro de protocolo. Com os recortes no formato anterior (produção das 16h38), Hoje, Pauta e Prazos abrem sem erro. Não conferido: aparelho real e leitor de tela.
 
-## Cores: paleta Petróleo (01/12/2026)
+## Cores: paleta Petróleo (01/12/2026; trocada em 23/12, ver “Reforma geral”)
 
 O André achou a paleta entre o preto e o cinza pobre e escolheu, entre três propostas, a **B · Petróleo**. O que vale:
 
@@ -231,6 +231,21 @@ Pedido do André em 15/12/2026 (itens 4 e 5 da lista do que mais acrescentar): e
 - **Situações** (`textos/glossario/situacoes.json`): 58 explicações que cobrem 84 nomes de situação da Câmara, do Senado e das MPs (o que quer dizer, o que vem depois, termos ligados). Das 63 situações nos dados publicados em 15/12/2026, só "Ag. Análise de Inconstitucionalidade", da Câmara (17 proposições), ficou sem texto, por falta de regra pública clara. Aparecem na ficha ("O que quer dizer"), na situação das MPs em Prazos, no que se votou e em `/sobre#situacoes` (`#s-<n>`). `P.explicaSituacao(casa, nome)` compara sem acento nem caixa.
 - **Menu** (números de 15/12, com 12 links; os de hoje, com 13, estão no comentário de `site/estilo/painel.css`). Com Emendas e O que se votou, os pontos de quebra mudaram para continuar em uma linha de 861 a 1.920 px, no alto e depois de rolar: 1.490, 1.385 e 1.095 px, e de 861 a 980 px sem os nomes dos grupos, letra de 13 px. Larguras mínimas medidas de cada estado: 1.473, 1.377, 1.089, 966 e 861 px.
 - **Testes.** `conferir_leitura.py`: 19 descrições reais da Câmara, 6 proposições citadas e 9 desfechos do Senado e do Congresso. `navegador.js`: as duas rotas novas nas 4 larguras e o bloco "O que se votou e glossário" (390 e 1.280 px: contas iguais às da base, resumo ou ementa em cada decidida, filtro de Casa na URL, semana anterior, recesso e semana sem sessão simulados, dica e folha do termo, Sobre com termos, situações, filtro e âncora, situação explicada na ficha) e o menu numa linha de 861 a 1.920 px.
+
+## Reforma geral: o modelo Ficha (22 e 23/12/2026)
+
+**Vale mais que as seções antigas de cor, de capa e de ficha.** Pedido do André em 22/12 às 20h29: o painel estava confuso, sem hierarquia, com a parte parlamentar engolindo as outras. Depois de três rodadas de modelos ele escolheu o **Ficha**, pediu dois ajustes e, em 23/12 às 15h45, mandou subir tudo para o site; os próximos ajustes são feitos em cima dele.
+
+- **Áreas.** O menu tem Congresso, Emendas, Estados e municípios e Simuladores (`site/config.json`); cada área tem as próprias abas. `/` é a capa: busca, o que o dia pede numa faixa pequena, três painéis do mesmo tamanho com figura, número e quatro caminhos, e os 27 estados com bandeira. A antiga Hoje é `/congresso`.
+- **Identidade.** Regra no `CLAUDE.md`; tokens no `:root` de `site/estilo/painel.css`. O verde e o azul (`--camara`, `--senado`) ficaram mais suaves e só aparecem onde a página separa as duas Casas. `testes/conferir_cores.py` mede o contraste.
+- **Peças** (`site/js/pecas.js`, `window.Q`): ranking com foto e barra, tabela curta, colunas de empenhado e pago, régua de posição, nuvem de pontos, cadeiras por partido, lista que abre, CSV e dica curta. `site/js/paginas/fichas.js` (`window.T`) tem o que cidade e estado dividem. A grade é `.fx` com quadros `.q` (`g`, `p`, `t`, `i`) dentro de `.fch`.
+- **Cidade** (`/municipio?id=`): quem governa com foto, presidente da câmara, satélite com o contorno e o lugar no estado, quatro números com a posição entre cidades parecidas, o que está em andamento com a União; abas Resumo, Emendas (por tipo de autor: `tipo=` e `ordem=` na URL), Repasses, Política (vereadores e deputados em ranking) e Programas. Âncora antiga abre a aba certa.
+- **Estado** (`/estado?uf=`): a mesma estrutura, mais a aba Municípios, com mapa (`mapa=`), filtro e lista.
+- **Parlamentar**: histórico de cargos e candidaturas embaixo da foto (`coleta/carreiras.py`, TSE de 1994 a 2026 e API da Câmara), quatro números com a posição entre os colegas, a nuvem de votos com o governo e as abas. Voto para presidente de 2002 e 2010 usa a coluna `SG_UE` como município, e o voto no exterior (`ZZ`) entra na soma. Os votos são lidos da eleição mais nova para a mais velha: o que não couber no tempo fica em `pendente.parquet` e entra na rodada seguinte; os de 2026 saem do que o coletor de eleições já leu.
+- **Fotos** (`recortes/fotos_tse.py`): prefeitos, governadores, vereadores e candidatos de 2026, do registro de candidatura no TSE, lidas em partes do .zip. Vereadores e candidatos vão em folhas de um arquivo só. **Satélite** (`recortes/satelite.py`): EOX de 2016, o único ano com licença livre, com crédito no mapa. Os dois guardam o que já veio em `dados/base/_fotos_*` e `_satelite`; o que passa do prazo (`PAINEL_FOTOS_SEGUNDOS`, `PAINEL_FOLHAS_SEGUNDOS`, `PAINEL_SATELITE_SEGUNDOS`) fica para a rotina seguinte, das cidades maiores para as menores, e a ficha sai com as iniciais no lugar.
+- **Tamanho.** O pacote passou de 57 para cerca de 85 a 90 MB, perto do limite de 100 MB do plano Hobby; a rotina escreve o tamanho no registro. Se crescer, baixe `QUALIDADE` em `satelite.py` ou a das folhas.
+- **Presidente da câmara municipal.** Decisão do André: em janeiro, coletar só as 627 cidades com fonte automática (SAPL, do Interlegis); as demais ficam “a confirmar”, sem pesquisa cidade por cidade. A maioria das mesas troca em 01/01/2027.
+- **Conferido em 23/12:** todas as rotas de `testes/navegador.js` nas quatro larguras e as interações das páginas novas (só `/dados` acusou, por três fontes que esta cópia local nunca coletou); 60 de 62 números iguais aos das páginas oficiais, e os 2 diferentes são a troca de um deputado do Avante para o Podemos no mesmo dia; votos para presidente de 2026 iguais ao total do TSE; cores, textos, leitura, validação e prefeitos sem diferença. Não conferido: aparelho real e leitor de tela.
 
 ## Notas datadas
 

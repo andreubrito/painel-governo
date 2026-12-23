@@ -32,7 +32,7 @@
     return `<section class="res-grupo" data-grupo="${t}"><div class="bloco__top"><h2>${GRUPOS[t]}</h2><span class="contagem">${num(itens.length)} ${itens.length === 1 ? 'resultado' : 'resultados'}${itens.length > lim ? ', mostrando ' + lim : ''}</span></div>
       <ul class="itens">${itens.slice(0, lim).map(html).join('')}</ul></section>`;
   }
-  const deNome = it => linha(`<a href="${P.destinoBusca(it.t, it.id)}">${esc(it.rot)}</a>`, it.desc);
+  const deNome = it => { const a = `<a href="${P.destinoBusca(it.t, it.id)}">${esc(it.rot)}</a>`; return linha(it.uf ? `<span class="com-band">${P.bandeira(it.uf, 'band--fio')}${a}</span>` : a, it.desc); };
 
   // enviada = a pessoa pediu a busca (Enter, botão ou endereço aberto); falso enquanto ela ainda digita
   async function desenhar(enviada) {

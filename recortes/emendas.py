@@ -17,6 +17,7 @@ from collections import Counter, defaultdict
 import duckdb
 
 from tratamento.acentos import Acentos
+from tratamento.acoes import AREAS
 from tratamento.emendas import ESTADOS, TIPOS, UF_IBGE, UF_NOME, Autores, norm, separar_ex, sem_acento, titulo
 
 DESDE = 2023                      # detalhe (linhas, fichas, cortes) a partir deste ano; antes, só a série anual
@@ -37,8 +38,33 @@ def nome_proprio(s):
     return " ".join(out)
 
 
-def nome_comissao(nome, acentos):
-    """"COM. EDUCACAO" → "Comissão de Educação". O que a fonte corta ou abrevia no meio fica como está."""
+# nome por extenso das comissões que a fonte abrevia ou corta em 50 letras; a chave é o código do autor no Portal da Transparência
+COMISSOES = {
+    "5001": "Segurança Pública e Combate ao Crime Organizado", "5003": "Meio Ambiente e Desenvolvimento Sustentável",
+    "5008": "Defesa dos Direitos das Pessoas com Deficiência", "5010": "Agricultura, Pecuária, Abastecimento e Desenvolvimento Rural",
+    "5011": "Ciência e Tecnologia, Comunicação e Informática", "5012": "Constituição e Justiça e de Cidadania",
+    "5015": "Desenvolvimento Econômico, Indústria e Comércio", "5020": "Relações Exteriores e de Defesa Nacional",
+    "5022": "Trabalho, Administração e Serviço Público", "5023": "Desenvolvimento Urbano", "5031": "Fiscalização Financeira e Controle",
+    "5033": "Integração Nacional, Desenvolvimento Regional e Amazônia", "5041": "Saúde", "5048": "Integração Nacional e Desenvolvimento Regional",
+    "5049": "Previdência, Assistência Social, Infância, Adolescência e Família", "6001": "Serviços de Infraestrutura",
+    "6002": "Relações Exteriores e Defesa Nacional", "6003": "Constituição, Justiça e Cidadania", "6009": "Direitos Humanos e Legislação Participativa",
+    "6011": "Desenvolvimento Regional e Turismo", "6013": "Ciência, Tecnologia e Inovação",
+    "5035": "Transparência, Governança, Fiscalização e Controle e Defesa do Consumidor",
+}
+MISTAS = {
+    "5009": "Comissão Mista sobre Mudanças Climáticas", "5027": "Comissão Mista de Controle das Atividades de Inteligência",
+    "5038": "Comissão Mista sobre Migrações Internacionais e Refugiados", "6000": "Comissão Mista de Orçamento",
+    "6014": "Comissão Mista de Combate à Violência contra a Mulher", "5029": "Comissão Senado do Futuro",
+}
+
+
+def nome_comissao(cod, nome, acentos):
+    """"COM. EDUCACAO" → "Comissão de Educação". O que a fonte abrevia ou corta sai de COMISSOES, pelo código."""
+    cod = str(cod or "")
+    if cod in MISTAS:
+        return MISTAS[cod]
+    if cod in COMISSOES:
+        return "Comissão de " + COMISSOES[cod]
     t = re.sub(r"\bPEC Abast\b", "Pec. Abast.", titulo(nome or "Comissão"))
     t = re.sub(r"^Com\.? (?=Mista|de |da |do |Senado)", "Comissão ", t)
     t = re.sub(r"^Com\.? ", "Comissão de ", t)
@@ -126,7 +152,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
             k = f"c:{cod}"
             if k not in idx_autor:
                 idx_autor[k] = len(autores)
-                autores.append({"k": k, "n": nome_comissao(nome, acentos), "pid": None, "casa": None, "partido": None, "uf": None,
+                autores.append({"k": k, "n": nome_comissao(cod, nome, acentos), "pid": None, "casa": None, "partido": None, "uf": None,
                                 "t": "comissao", "ex": None, "cods": []})
         elif tid == "relator":
             k = f"r:{cod}"
@@ -150,7 +176,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
     # comissão com dois nomes na fonte (abreviado e por extenso, cortado em 50 letras): fica o do ano mais recente
     for cod, nome in q("select cod_autor, arg_max(autor, ano) from e where tipo = 'Emenda de Comissão' and cod_autor is not null group by 1"):
         if f"c:{cod}" in idx_autor:
-            autores[idx_autor[f"c:{cod}"]]["n"] = nome_comissao(nome, acentos)
+            autores[idx_autor[f"c:{cod}"]]["n"] = nome_comissao(cod, nome, acentos)
 
     tipos = list(TIPOS)
     tipo_i = {t: i for i, t in enumerate(tipos)}
@@ -245,7 +271,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
 
     # ---------------------------------------------------------------- resumos para fichas, partido e Hoje
     por_parl = defaultdict(lambda: defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0]))
-    cods_parl = defaultdict(set)
+    cods_parl, areas_parl = defaultdict(set), defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
     for ano, ls in por_ano.items():
         vistos = set()
         for codigo, ti, ai, uf, loc, fi, em, li, pa, rp in ls:
@@ -260,6 +286,9 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
             s[2] += li
             s[3] += pa
             s[4] += rp
+            area = areas_parl[pid][funcoes[fi]]
+            area[0] += em
+            area[1] += pa + rp
             cods_parl[pid].add(codigo[4:8])
     destinos = defaultdict(Counter)
     if tem_fav:
@@ -275,6 +304,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
     for pid, anos_p in por_parl.items():
         em_parl[pid] = {"anos": [[a] + [round(x, 2) if isinstance(x, float) else x for x in v] for a, v in sorted(anos_p.items())],
                         "cods": sorted(cods_parl[pid]),
+                        "areas": [[AREAS.get(a, a), round(v[0]), round(v[1])] for a, v in sorted(areas_parl[pid].items(), key=lambda x: -x[1][0]) if v[0] > 0],
                         "destinos": [municipios[mi] + [round(v, 2)] for mi, v in destinos[pid].most_common(5)],
                         "fonte": fonte}
     em_part = {}
