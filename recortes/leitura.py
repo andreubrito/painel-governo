@@ -408,6 +408,55 @@ GRUPOS_VOTACAO = (
 )
 
 
+# ---------- o que aconteceu com cada item da pauta ----------
+# A Câmara escreve no item o relato da sessão, de uma frase ("Retirado de pauta, de ofício.") a três páginas; o Senado e o
+# Congresso dão o resultado à parte, nas decisões do Plenário. O rótulo é curto e sai de regra fixa; a ordem das regras
+# importa, porque o relato conta também os requerimentos e os destaques ("Prejudicado o Requerimento de Retirada de Pauta").
+_I_DESTINO = re.compile(r"\b(vai|vão|retornam?|voltam?) (?:à|a|ao) (senado federal|câmara dos deputados|sanção|promulgação)", re.I)
+_I_PARA = {"senado federal": "ao Senado", "câmara dos deputados": "à Câmara", "sanção": "à sanção", "promulgação": "à promulgação"}
+_I_REGRAS = (
+    (re.compile(r"aprovado,?(?: por unanimidade,)? o requerimento de urgência", re.I), "passo", "Urgência aprovada"),
+    (re.compile(r"rejeitado o requerimento de urgência", re.I), "passo", "Urgência rejeitada"),
+    (re.compile(r"adiada a (?:continuação da )?votação", re.I), "adiado", "Votação não concluída"),
+    (re.compile(r"adiada a discussão", re.I), "adiado", "Discussão adiada"),
+    (re.compile(r"aprovado o parecer", re.I), "aprovado", "Parecer aprovado"),
+    (re.compile(r"rejeitado o parecer", re.I), "rejeitado", "Parecer rejeitado"),
+    (re.compile(r"\bvistas? (?:conjunta |coletiva )?(?:à|ao|aos|às|a) dep", re.I), "adiado", "Pedido de vista"),
+    (re.compile(r"(?<!requerimento de )retirad[oa] de pauta|aprovados? os? requerimentos? de retirada de pauta", re.I), "adiado", "Retirado de pauta"),
+    (re.compile(r"não deliberad[oa]|matéria não apreciada", re.I), "nao", "Não votado"),
+    (re.compile(r"aprovada a redação final", re.I), "aprovado", "Redação final aprovada"),
+    (re.compile(r"^aprovados? os? requerimentos?\.", re.I), "aprovado", "Requerimento aprovado"),
+)
+
+
+def destino_item(texto):
+    """A última frase que diz para onde a matéria vai: "vai ao Senado", "volta à Câmara", "vai à sanção"."""
+    achados = _I_DESTINO.findall(texto or "")
+    if not achados:
+        return None
+    verbo, para = achados[-1]
+    return f"{'vai' if verbo.lower().startswith('v') and not verbo.lower().startswith('volta') else 'volta'} {_I_PARA[para.lower()]}"
+
+
+def desfecho_item(texto):
+    """[código, rótulo] do que aconteceu com o item na sessão, pelo relato da Câmara; None quando o texto não diz.
+    Códigos: aprovado, rejeitado, passo (urgência), adiado (vista, retirada, votação interrompida) e nao (não chegou a ser votado)."""
+    t = re.sub(r"\s+", " ", texto or "").strip()
+    if not t:
+        return None
+    vai = destino_item(t)
+    if vai:   # no Plenário, a matéria só segue adiante depois de aprovada
+        return ["aprovado", "Aprovado e promulgado" if re.search(r"promulgada a resolução", t, re.I) else f"Aprovado, {vai}"]
+    return next(([cod, rot] for r, cod, rot in _I_REGRAS if r.search(t)), None)
+
+
+def desfecho_item_senado(res, destino):
+    """O mesmo rótulo a partir da decisão registrada pelo Senado ou pela sessão conjunta (ver desfecho_senado)."""
+    vai = destino_item(destino)
+    return {"aprovado": ["aprovado", f"Aprovado, {vai}" if vai else "Aprovado"], "rejeitado": ["rejeitado", "Rejeitado"], "retirado": ["adiado", "Retirado de pauta"],
+            "adiado": ["adiado", "Adiado"], "nao_concluida": ["adiado", "Votação não concluída"]}.get(res)
+
+
 # Nome por extenso na descrição → sigla da Câmara. Decreto legislativo e resolução de antes de 2019 têm outra sigla (PDC, PRC).
 _D_NOMES = (("Projeto de Lei Complementar", "PLP"), ("Projeto de Lei de Conversão", "PLV"), ("Projeto de Lei do Congresso Nacional", "PLN"),
             ("Projeto de Lei", "PL"), ("Proposta de Emenda à Constituição", "PEC"), ("Projeto de Decreto Legislativo", "PDL"),

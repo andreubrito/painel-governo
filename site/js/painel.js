@@ -736,7 +736,7 @@
     bt.type = 'button'; bt.className = 'bt filtros__bt'; bt.setAttribute('aria-expanded', 'false');
     bt.onclick = () => bt.setAttribute('aria-expanded', String(form.classList.toggle('aberto')));
     const conta = () => {
-      const k = cs.filter(c => { const e = c.querySelector('select,input'); return e && (e.type === 'checkbox' ? e.checked : e.value && e !== form.elements.ano); }).length;
+      const k = cs.filter(c => { const e = c.querySelector('select,input'); return e && (e.type === 'checkbox' ? e.checked : e.value && e !== form.elements.ano && !('fixo' in e.dataset)); }).length;
       bt.textContent = k ? `Filtros (${k})` : 'Filtros';
       if (limpa) limpa.hidden = !k;
     };

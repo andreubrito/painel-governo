@@ -188,7 +188,7 @@ const ROTAS_PADRAO = [
             frases: frases.length, visiveis: frases.filter(visivel).length,
             letra: frases.length ? parseFloat(getComputedStyle(frases[0].querySelector('.resumo__txt')).fontSize) : 0,
             alvosSemBloco: [...document.querySelectorAll('#hojeResumo a.resumo__rot')].map(a => a.getAttribute('href')).filter(x => !document.querySelector(x)),
-            ordem: ['hojeResumo', 'vence', 'novo', 'pauta', 'lista', 'semana'].map(topo),
+            ordem: ['hojeResumo', 'vence', 'novo', 'pauta', 'semana', 'quadro', 'lista'].map(topo),
             vazios: ['vence', 'novo', 'pauta', 'semana'].map(id => document.querySelectorAll(`#${id} .vazio`).length),
             abertosForaDaLista: (d.prazos_7 || []).filter(p => p.chave && !naLista.has(p.chave)).map(p => p.chave),
             resolvidosNaLista: (d.prazos_resolvidos_7 || []).filter(p => naLista.has(p.chave)).map(p => p.chave),
@@ -199,7 +199,8 @@ const ROTAS_PADRAO = [
           };
         });
         confere(h.frases >= 1 && h.frases <= 5 && h.visiveis === h.frases && h.letra >= 16 && !h.alvosSemBloco.length, `${L} Hoje abre com o resumo do dia: de 1 a 5 frases visíveis, cada uma com o bloco a que leva`, h);
-        confere(h.ordem.every((y, i) => y >= 0 && (i === 0 || y > h.ordem[i - 1])), `${L} Hoje em ordem de urgência: resumo, prazos, novo, pauta de hoje, sua lista, semana`, h.ordem);
+        // no computador, a pauta de hoje e o resto da semana ficam lado a lado
+        confere(h.ordem.every((y, i) => y >= 0 && (i === 0 || y > h.ordem[i - 1] || (i === 4 && w > 860 && y === h.ordem[3]))), `${L} Hoje em ordem de urgência: resumo, prazos, novo, agenda (hoje e semana), o Governo no Plenário, sua lista`, h.ordem);
         confere(h.vazios.every(n => n <= 1), `${L} bloco sem conteúdo ocupa uma linha só`, h.vazios);
         confere(!h.abertosForaDaLista.length && !h.resolvidosNaLista.length && (!h.resolvidos || h.notaResolvidos), `${L} prazo em aberto na lista de alerta; prazo já resolvido fora dela e citado na nota`, h);
         confere((h.fora ? h.avisoFora : true) && h.naPauta <= h.mantidos && !h.canceladoNaPauta, `${L} cancelamento e adiamento ditos por extenso, fora da pauta de hoje e da semana`, h);
@@ -369,14 +370,14 @@ const ROTAS_PADRAO = [
         const a1 = await pg.evaluate(() => ({ t: Math.round(document.getElementById('senado-blocos').getBoundingClientRect().top), fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')), y: Math.round(scrollY), n: document.querySelectorAll('.atalhos a').length }));
         confere(a1.n === 7 && a1.y > 300 && a1.t >= a1.fixo && a1.t <= a1.fixo + 60, `${L} Bancadas: o atalho leva a “Blocos e federações” do Senado, logo abaixo do que fica fixo`, a1);
         await abrir('/congresso/pauta?todos=1');
-        const dias = await pg.locator('.atalhos a').count();
+        const dias = await pg.locator('.dias a').count();
         if (dias) {
-          await pg.locator('.atalhos a').last().click(); await pg.waitForTimeout(400);
+          await pg.locator('.dias a').last().click(); await pg.waitForTimeout(400);
           const a2 = await pg.evaluate(() => { const e = document.querySelector(location.hash); return { hash: location.hash, t: e ? Math.round(e.querySelector('h2').getBoundingClientRect().top) : -1, fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')), secoes: document.querySelectorAll('#lista > section.bloco').length,
             fim: scrollY + innerHeight >= document.documentElement.scrollHeight - 2, alt: innerHeight }; });
           // o último dia pode ser curto: aí a página chega ao fim antes de o título encostar no alto
-          confere(dias === a2.secoes && a2.t >= a2.fixo && (a2.t <= a2.fixo + 80 || (a2.fim && a2.t < a2.alt - 60)), `${L} Pauta: um atalho por dia da semana (${dias}), e ele leva ao dia`, { dias, ...a2 });
-        } else console.log(`ok  ${L} Pauta: semana com um dia só, sem linha de atalhos`);
+          confere(dias === a2.secoes && a2.t >= a2.fixo && (a2.t <= a2.fixo + 80 || (a2.fim && a2.t < a2.alt - 60)), `${L} Pauta: uma coluna por dia com sessão (${dias}), e ela leva ao dia`, { dias, ...a2 });
+        } else confere(false, `${L} Pauta: colunas dos dias da semana`, { erro: 'nenhum dia com sessão na semana escolhida' });
         await abrir('/congresso/proposicoes');
         const fase = await pg.evaluate(() => { const b = document.querySelector('#cif [data-fase]'); return { fase: b.dataset.fase, n: b.querySelector('.cifra__n').textContent.trim() }; });
         await pg.click('#cif [data-fase]'); await pg.waitForTimeout(400);
@@ -729,6 +730,8 @@ const ROTAS_PADRAO = [
         if (!sem) throw new Error('nenhuma semana com cinco ou mais proposições decididas e decisões nas duas Casas');
         await pg.goto(base + '/congresso/semana?semana=' + sem, { waitUntil: 'networkidle', timeout: 60000 });
         await pg.waitForSelector('#sv .cifras', { timeout: 15000 });
+        const todas = pg.locator('#sv section.bloco:has(> .bloco__top h2:text-is("Decididas no Plenário")) [data-abre]');
+        if (await todas.count()) await todas.click();   // a lista abre com 20
         const s1 = await pg.evaluate(async sem => {
           const d = await (await fetch(`/recortes/semana/${sem}.json`)).json();
           const dicas = (await (await fetch('/recortes/resumos/dicas.json')).json()).itens;
@@ -736,7 +739,7 @@ const ROTAS_PADRAO = [
           const seloRe = /^Resumo · Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;
           const cif = [...document.querySelectorAll('#sv .cifra__n')].map(n);
           const sec = [...document.querySelectorAll('#sv section.bloco')].find(x => (x.querySelector('h2') || {}).textContent === 'Decididas no Plenário');
-          const itens = sec ? [...sec.querySelectorAll(':scope > .itens > li.sv')] : [];
+          const itens = sec ? [...sec.querySelectorAll('.itens--sv > li.sv')] : [];
           const porK = Object.fromEntries(d.materias.map(m => [m.k, m]));
           const sem_explica = [], resumoDiferente = [];
           let resumos = 0, ementas = 0;

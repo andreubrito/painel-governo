@@ -45,6 +45,12 @@ window.Q = (function () {
     mx = mx || Math.max(...l.map(x => x[1]), 1);
     return `<div class="cols ${c}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}>${l.map(x => `<div${x[3] ? ` data-d="${esc(x[3])}"` : ''}${x[4] ? ` class="${x[4]}"` : ''}><div class="h" style="height:${h}px">${topo ? `<span class="v">${topo(x[1])}</span>` : ''}<div class="e" style="height:${topo ? `calc((100% - 24px)*${(Math.max(0, x[1]) / mx).toFixed(4)})` : `${(100 * Math.max(0, x[1]) / mx).toFixed(2)}%`}"><i style="height:${x[1] > 0 ? Math.max(0, Math.min(100, 100 * x[2] / x[1])).toFixed(1) : 0}%"></i></div></div>${rot ? `<span class="r">${x[0]}</span>` : ''}</div>`).join('')}</div>`;
   }
+  // colunas em que se toca: cada uma leva a um dia ou filtra a tabela. x = { a: atributos do link ou do botão (sem eles, a coluna
+  // só diz que não há nada), t: total, p: parte cheia, rot, sub, dica }
+  function toque(l, rotulo, tag = 'a') {
+    const mx = Math.max(1, ...l.map(x => x.t || 0));
+    return `<nav class="dias" aria-label="${esc(rotulo)}" style="--n:${l.length}">${l.map(x => `<${x.a ? `${tag} ${x.a}` : 'span class="dias__vazio"'}${x.dica ? ` data-d="${esc(x.dica)}"` : ''}><span class="dias__h">${x.a ? `<b>${n(x.t)}</b><i style="--v:${(x.t / mx).toFixed(4)}"><i style="height:${x.t ? (100 * (x.p || 0) / x.t).toFixed(1) : 0}%"></i></i>` : ''}</span><span class="dias__r">${x.rot}</span><span class="sub">${x.sub}</span></${x.a ? tag : 'span'}>`).join('')}</nav>`;
+  }
   // barras deitadas: x = [rótulo, texto do valor, total, parte cheia ou null, cor, classe da linha]
   const larg = (v, mx) => (100 * Math.max(0, v) / (mx || 1)).toFixed(2);
   const trilho = (v, mx, cheio, cor) => `<span class="tr">${cheio != null ? `<i class="e" style="width:${larg(v, mx)}%"></i><i style="width:${larg(Math.min(cheio, v), mx)}%"></i>` : `<i class="${cor || ''}" style="width:${larg(v, mx)}%"></i>`}</span>`;
@@ -245,5 +251,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, voto, trocou, decidiu, marcas, COR_CASA };
+  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, voto, trocou, decidiu, marcas, COR_CASA };
 })();

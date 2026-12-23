@@ -21,8 +21,8 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
-                              desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, nome_bancada, nome_orgao,
-                              prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase, tipo_votacao, votos_necessarios)
+                              desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
+                              nome_bancada, nome_orgao, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase, tipo_votacao, votos_necessarios)
 from tratamento.modelo import SIM_VENCEU, _resultado_camara  # noqa: E402
 
 # situação do evento como a Casa manda → estado
@@ -236,6 +236,29 @@ BANCADAS = [
     ("Fdr PT-PCdoB-PV", "Federação PT-PCdoB-PV"), ("Banc Fem", "Bancada feminina"), ("Republica", "Republicanos"), ("Governo", "Governo"), ("Bl Xyz", "Bl Xyz"),
 ]
 
+# relato da Câmara sobre o item da pauta → o que aconteceu (textos reais de dezembro de 2026)
+ITENS = [
+    ("Aprovado o Parecer.", ["aprovado", "Parecer aprovado"]),
+    ("Lido o Parecer pelo Relator, Deputado Paulo Azi. Aprovado o Parecer. Prejudicado o Requerimento de Retirada de Pauta, de autoria do Deputado Rubens Pereira Júnior, em razão da ausência do Autor.", ["aprovado", "Parecer aprovado"]),
+    ("Aprovado o Requerimento de Retirada de Pauta, de autoria do Deputado Rubens Pereira Júnior.", ["adiado", "Retirado de pauta"]),
+    ("Retirado de pauta de ofício.", ["adiado", "Retirado de pauta"]),
+    ("Lido o Parecer do Relator pelo Deputado Danilo Forte. Vista ao Deputado Danilo Forte.", ["adiado", "Pedido de vista"]),
+    ("Não deliberado, por estar cumprindo prazo de vista.", ["nao", "Não votado"]),
+    ("Matéria sobre a Mesa. Aprovado, por unanimidade, o Requerimento de Urgência (Art. 155 do RICD).", ["passo", "Urgência aprovada"]),
+    ("Matéria sobre a Mesa. Rejeitado o Requerimento de Urgência (Art. 155 do RICD).", ["passo", "Urgência rejeitada"]),
+    ("Discussão em turno único. Rejeitado o Requerimento. Encerrada a discussão. Adiada a continuação da votação por acordo dos Srs. Líderes.", ["adiado", "Votação não concluída"]),
+    ("Discussão da Redação Final. Encerrada a discussão. Aprovada a Redação Final nos termos do art. 198, parágrafo 5º do Regimento Interno da Câmara dos Deputados. A Matéria vai ao Senado Federal (PL 464-C/2026).", ["aprovado", "Aprovado, vai ao Senado"]),
+    ("Aprovada a Redação Final. A matéria retorna ao Senado Federal (PL 8.085-B/2014).", ["aprovado", "Aprovado, volta ao Senado"]),
+    ("Votação em turno único. Aprovado o Projeto de Resolução nº 63, de 2026. A matéria vai à promulgação (PRC 63-A/2026). Promulgada a Resolução nº 42, de 2026.", ["aprovado", "Aprovado e promulgado"]),
+    ("Aprovada a Redação Final.", ["aprovado", "Redação final aprovada"]),
+    ("", None),
+]
+# resultado e destino registrados pelo Senado ou pela sessão conjunta → o mesmo rótulo
+ITENS_SENADO = [
+    ("aprovado", "A matéria vai à Câmara dos Deputados.", ["aprovado", "Aprovado, vai à Câmara"]), ("aprovado", "A matéria vai à sanção.", ["aprovado", "Aprovado, vai à sanção"]),
+    ("aprovado", None, ["aprovado", "Aprovado"]), ("nao_concluida", None, ["adiado", "Votação não concluída"]), (None, None, None),
+]
+
 FASES = EM_ANDAMENTO + ("Norma jurídica", "Convertida em lei", "Perdeu a eficácia", "Rejeitada", "Arquivada", "Retirada", "Encerrada", "—")
 
 
@@ -302,6 +325,13 @@ def main():
     for nome, esperado in BANCADAS:
         if nome_bancada(nome) != esperado:
             falhas.append(f"bancada {nome!r}: esperado {esperado!r}, veio {nome_bancada(nome)!r}")
+    for texto, esperado in ITENS:
+        if desfecho_item(texto) != esperado:
+            falhas.append(f"item da pauta {texto[:60]!r}: esperado {esperado}, veio {desfecho_item(texto)}")
+    for res, destino, esperado in ITENS_SENADO:
+        if desfecho_item_senado(res, destino) != esperado:
+            falhas.append(f"item do Senado {res!r} / {destino!r}: esperado {esperado}, veio {desfecho_item_senado(res, destino)}")
+    print(f"pauta: {len(ITENS)} relatos da Câmara e {len(ITENS_SENADO)} resultados do Senado")
     print(f"votações: {len(VOTACOES)} tipos, {len(RESULTADOS)} resultados e {len(BANCADAS)} nomes de bancada")
     print(f"o que se votou: {len(DELIB_CAMARA)} decisões da Câmara, {len(CITADAS)} proposições citadas e {len(DESFECHO_SENADO)} desfechos do Senado e do Congresso")
     print(f"regras: {len(EVENTOS)} situações de evento, {len(CAMARA)} tramitações, {len(SENADO)} situações do Senado, {len(PRAZOS) + 1} casos de prazo, "

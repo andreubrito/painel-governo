@@ -217,6 +217,7 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 
 /* partes da página: linha fina e respiro */
 .bloco{padding:0}
+.fch:has(+ .bloco) > .fx:last-child{padding-bottom:0}
 .bloco + .bloco,.resumo + .bloco,.fonte + .bloco,.fch + .bloco{margin-top:48px;padding-top:36px;border-top:1px solid var(--line)}
 .bloco__top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 24px;margin:0 0 16px}
 .numeros ~ .bloco:not(.bloco ~ .bloco),.numeros ~ #emPoucas{padding-top:36px}
@@ -324,10 +325,10 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .item__txt--forte{color:var(--ink)}
 /* abre e fecha */
 .mais{margin-top:6px}
-.mais > summary{display:inline-block;padding:3px 0;font-size:14px;color:var(--area);cursor:pointer;list-style:none}
+.mais > summary{display:inline-block;padding:3px 0 3px 15px;text-indent:-15px;font-size:14px;color:var(--area);cursor:pointer;list-style:none}
 .mais > summary:hover{text-decoration:underline;text-underline-offset:3px}
 .mais > summary::-webkit-details-marker{display:none}
-.mais > summary::before{content:"+";display:inline-block;width:15px}
+.mais > summary::before{content:"+";display:inline-block;width:15px;text-indent:0}
 .mais[open] > summary::before{content:"–"}
 .mais[open] > summary{margin-bottom:4px}
 .mais--bloco{margin-top:12px}
@@ -637,6 +638,31 @@ a.termo::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
 .sems i{display:block;width:100%;min-height:2px;border-radius:2px 2px 0 0;background:var(--area-3)}
 .sems a:is(:hover,:focus-visible) i{background:var(--neutro)}.sems a[aria-current] i{background:var(--area)}
 .sems__m{position:relative;height:18px;margin-top:6px;font-size:13px;line-height:18px;color:var(--sec)}.sems__m span{position:absolute;top:0}
+
+/* a semana em colunas: cada dia é o atalho para a sua parte da página */
+.dias{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 18px;margin-top:18px}
+.dias__vazio{color:var(--sec)}
+.dias > *{display:block;font-size:15px;line-height:21px}
+.dias :is(a,button){color:var(--ink);text-decoration:none;text-align:left;background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
+.dias__h{display:flex;flex-direction:column;justify-content:flex-end;height:150px;border-bottom:1px solid var(--line-2);margin-bottom:9px}
+.dias__h b{font-weight:400;font-size:15px;line-height:20px;padding-bottom:3px}
+.dias__h > i{display:flex;align-items:flex-end;flex:0 0 auto;height:calc((100% - 24px)*var(--v));min-height:2px;border-radius:2px 2px 0 0;background:var(--area-3)}
+.dias__h > i > i{display:block;width:100%;background:var(--area)}
+.dias__r,.dias .sub{display:block}
+.dias :is(a,button):is(:hover,:focus-visible,[aria-pressed="true"]) .dias__r{color:var(--area);text-decoration:underline;text-underline-offset:3px}
+.dias:has([aria-pressed="true"]) [aria-pressed="false"] .dias__h > i{opacity:.4}
+.dias + .leg2{margin-top:14px}
+.acoes{margin-top:14px}
+.seg small{margin-left:7px;font-size:13px;opacity:.72}
+
+/* proposições na pauta de um evento */
+.pau{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:2px 28px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:15px;line-height:22px;color:var(--sec)}
+.itens--pau{margin-top:12px;border-top:1px solid var(--line)}
+.itens--pau > .pau:last-child{border-bottom:0}
+.pau__p{color:var(--ink);font-weight:500;margin-right:6px;white-space:nowrap}
+.pau__o > .sub{display:block;margin-top:2px;font-size:14px;line-height:20px}.pau__o > .sub b{font-weight:500;color:var(--ink)}
+.pau__d{text-align:right;font-size:14px;line-height:20px}.pau__d.ok{color:var(--ink);font-weight:500}
+.pau__c b{font-weight:500;color:var(--ink)}
 .sv__txt{margin-top:4px;color:var(--ink)}
 .sv__rot{font-size:13px;color:var(--sec);margin-right:4px}
 .sv__selo{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--sec)}
@@ -674,6 +700,7 @@ button:where(.fch *):where(:not(.bt,.dica)){background:none;border:0;padding:0;t
 .fch * + .bloco{margin-top:48px}
 .cad-t td + td{overflow-wrap:anywhere;white-space:normal}.cad-t thead{display:none}
 .sub{color:var(--sec);font-size:14px;line-height:20px;display:block}
+.rot{margin-top:22px;font-size:14px;line-height:20px;color:var(--ink)}.rot + .cols{margin-top:12px}   /* o que o gráfico logo abaixo mostra */
 .nada{color:var(--sec)}
 .av{--s:36px;width:var(--s);height:var(--s);border-radius:50%;object-fit:cover;flex:none;background-color:var(--track)}
 span.av{display:grid;place-items:center;color:var(--sec);font-size:13px;overflow:hidden}
@@ -802,12 +829,14 @@ section[id] > .fonte:last-child{margin-bottom:56px}
 .q.i ~ .q:not(.i){margin-top:30px}
 .q.r1::before{display:none}   /* começa outra linha da grade: sem o fio que separa os vizinhos */
 .fx--topo{border-top:0;padding-top:4px}
+.seg + div > .fch > .fx:first-child{border-top:0;padding-top:34px}
 .topo-l{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 40px}
 .topo-l > div:first-child{flex:1 1 420px;max-width:78ch}.topo-l h2{font-size:22px;line-height:29px}.topo-l > h2{font-size:26px;line-height:34px}.topo-l .sub{margin-top:4px}
 .topo-l .ord{margin:0}
 .topo-l + .tipos{margin-top:24px}
 .tit3{font-size:15px;line-height:22px;margin:28px 0 2px!important}
 .q > h2 + .sub{margin-top:4px}
+.q > h2 ~ div > .filtros:first-child{margin-top:16px}
 .q > h3{margin:32px 0 6px}
 .num{font-size:44px;line-height:52px;font-weight:300;letter-spacing:-.03em;display:block}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:8px 44px;margin:14px 0 4px}
@@ -839,7 +868,7 @@ section[id] > .fonte:last-child{margin-bottom:56px}
 .t-n{background:var(--neutro)}.t-e{background:var(--area-3)}.t-a{background:var(--area)}.t-k{background:var(--critica)}.t-m{background:linear-gradient(90deg,var(--area) 50%,var(--critica) 50%)}.t-x{background:var(--track)}
 .cols .cz .e i{background:var(--neutro)}
 .cols .v{display:block;color:var(--ink);padding-bottom:5px;white-space:nowrap}
-.cols .r{display:block;padding-top:7px}
+.cols .r{display:block;padding-top:7px}.cols--data .r{white-space:nowrap}
 .cols .ap .e{opacity:.42}.cols .fut .e{visibility:hidden}
 .cols.mm{gap:2px}.cols.mm .e{border-radius:1.5px 1.5px 0 0}.cols.mm .par .e{opacity:.45}
 .anos{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;line-height:18px;color:var(--sec);padding-top:7px}
@@ -1039,11 +1068,12 @@ section[id] > .fonte:last-child{margin-bottom:56px}
   .cab--colunas .cab__colunas{display:none}
   .item{grid-template-columns:minmax(0,1fr);gap:2px}
   .item__lado{text-align:left;white-space:normal}
+  .item:has(> .item__quando){grid-template-columns:minmax(0,1fr) auto}
+  .item__quando{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.item__quando br{display:none}
+  .item__quando ~ .item__o{grid-column:1/-1;grid-row:2}.item__quando ~ .item__lado{text-align:right}
   .resumo__l{grid-template-columns:minmax(0,1fr)}
   .resumo__rot:empty{display:none}
   .q :is(.item,.item--sem-quando){grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
-  .q .item__quando{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.q .item__quando br{display:none}
-  .q .item__quando ~ .item__o{grid-column:1/-1;grid-row:2}.q .item__quando ~ .item__lado{text-align:right}
   .cifra__n,.numeros dd{font-size:min(28px,7.2vw);line-height:36px}
   .cifras,.cifras.cifras--faixa,.numeros,.numeros--5{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 20px}
   .casa .cifras:not(.cifras--faixa){grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1073,7 +1103,7 @@ section[id] > .fonte:last-child{margin-bottom:56px}
   .lnk,.liga{display:inline-flex;align-items:center;min-height:44px}
   summary.lnk{display:list-item;min-height:0;padding:11px 0}   /* o abre e fecha mantém a seta */
   .mais{margin-top:0}
-  .mais > summary,.mais--bloco > summary{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:15px}
+  .mais > summary,.mais--bloco > summary{padding:10px 0 10px 15px;font-size:15px;line-height:24px}
   .mais[open] > summary{margin-bottom:0}
   .seg button,.seg a{min-height:44px;padding:0 15px;border-radius:22px}
   .fch .ord button{min-height:44px;border-radius:22px}
@@ -1110,7 +1140,9 @@ section[id] > .fonte:last-child{margin-bottom:56px}
   .dp > div > :nth-child(2){grid-column:1/-1;grid-row:2}.dp > div > span:nth-child(3){grid-column-start:2}.dp__t{height:24px;margin:0 7px}
   .q .andou{display:block}.q .andou::before{content:none}.sv__dia{display:block;margin-left:0}
   .dif,.sv{grid-template-columns:minmax(0,1fr)}
-  .sv__b{margin-top:14px}.sems{gap:1px}
+  .sv__b{margin-top:14px}.sems{gap:1px}.sv-nav{gap:8px}.sv-nav .bt{padding:0 13px}
+  .dias{gap:0 8px}.dias > *{font-size:14px;line-height:20px}.dias__h{height:120px}.dias .sub{font-size:13px;line-height:17px}
+  .pau{grid-template-columns:minmax(0,1fr);font-size:16px;line-height:23px}.pau__d{text-align:left}
   .casa-tit h2{font-size:27px;line-height:34px}.duas{grid-template-columns:minmax(0,1fr)}
   .mud :is(th,td){padding-right:8px}.mud td{font-size:15px}
   .mud--3 thead{display:none}.mud--3 tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.mud--3 td{border:0!important;padding:0!important}

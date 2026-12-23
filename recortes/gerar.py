@@ -14,8 +14,8 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, andamento_camara, andamento_senado, estado_evento,
-                              fase_da_mp, fase_do_projeto, fora_da_agenda, nome_bancada, nome_orgao, prazo_resolvido, sem_repeticao, situacao_da_fase,
+from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, andamento_camara, andamento_senado, desfecho_item,
+                              desfecho_item_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, nome_bancada, nome_orgao, prazo_resolvido, sem_repeticao, situacao_da_fase,
                               tipo_votacao, votos_necessarios)
 from recortes import capa
 from recortes import discursos as disc
@@ -857,6 +857,37 @@ class Recortes:
             it.update(extra)
         return it
 
+    PESO_DESFECHO = {"aprovado": 0, "rejeitado": 1, "passo": 2, "adiado": 3, "nao": 4}
+
+    def _sem_repetir(self, itens):
+        """A Câmara traz uma linha por requerimento ou destaque da mesma proposição (a sessão de 16/12/2026 tinha 98 linhas
+        para 39 proposições): fica uma por proposição, com o desfecho de mais peso e sem os campos vazios."""
+        por = {}
+        for i in itens:
+            a = por.setdefault(i["chave"], i)
+            if a is not i:
+                desf = min((x["desf"] for x in (a, i) if x.get("desf")), key=lambda d: self.PESO_DESFECHO[d[0]], default=None)
+                a.update({k: v for k, v in i.items() if v and not a.get(k)})
+                a["desf"] = desf
+        return [{k: v for k, v in i.items() if v not in (None, "", False) or k in ("existe", "executivo", "ementa")} for i in por.values()]
+
+    def _desfechos_do_senado(self, eventos):
+        """A agenda do Senado e a do Congresso não dizem o que foi votado: o desfecho vem das decisões do Plenário, pela
+        proposição e pela data; com duas sessões no dia, vale a do horário da decisão."""
+        dec = defaultdict(list)
+        for x in getattr(self.m, "deliberacoes", None) or []:
+            if x["casa"] != "camara":
+                dec[(x["data"], x["k"])].append(x)
+        for e in eventos:
+            if e["casa"] == "camara" or not e["plenario"]:
+                continue
+            for i in e["itens"]:
+                do_dia = dec.get((e["data"], i["chave"])) or []
+                x = next((x for x in reversed(do_dia) if x.get("hora") == e.get("hora")), None)
+                if not x and do_dia and sum(1 for o in eventos if o["data"] == e["data"] and o["casa"] == e["casa"] and any(y["chave"] == i["chave"] for y in o["itens"])) == 1:
+                    x = do_dia[-1]
+                i["desf"] = desfecho_item_senado(x.get("res"), x.get("destino")) if x else None
+
     def _pauta(self):
         m = self.m
         eventos = []
@@ -876,7 +907,7 @@ class Recortes:
                     rel = it.get("relator") or {}
                     x = self._item_prop(pr.get("siglaTipo"), pr.get("numero"), pr.get("ano"), pr.get("ementa"),
                                         f"{rel.get('nome')} ({'-'.join(x for x in (rel.get('siglaPartido'), rel.get('siglaUf')) if x)})" if rel.get("nome") else None,
-                                        it.get("regime"), {"ordem": it.get("ordem"), "situacao": it.get("situacaoItem"),
+                                        it.get("regime"), {"ordem": it.get("ordem"), "desf": desfecho_item(it.get("situacaoItem")),
                                                            "relator_id": f"camara-{rel['id']}" if rel.get("id") else None})
                     if x:
                         itens.append(x)
@@ -891,7 +922,7 @@ class Recortes:
                 itens = []
                 for mt in _lista(((s.get("Materias") or {}).get("Materia"))):
                     x = self._item_prop(mt.get("SiglaMateria"), mt.get("NumeroMateria"), mt.get("AnoMateria"), mt.get("Ementa"),
-                                        extra={"ordem": mt.get("SequenciaOrdem"), "situacao": mt.get("DescricaoTipoPauta"), "apreciacao": mt.get("Apreciacao"),
+                                        extra={"ordem": mt.get("SequenciaOrdem"), "extrapauta": mt.get("DescricaoTipoPauta") == "Extrapauta", "apreciacao": mt.get("Apreciacao"),
                                                "url_senado": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{mt['CodigoMateria']}" if mt.get("CodigoMateria") else None})
                     if x and mt.get("SiglaMateria") not in ("RQS", "REQ"):
                         itens.append(x)
@@ -913,7 +944,7 @@ class Recortes:
                             continue
                         rel = it.get("relator") or {}
                         x = self._item_prop(*mm.groups(), extra={"ordem": it.get("ordem"), "terminativo": it.get("isTerminativo") == "true",
-                                                                 "relatorio": it.get("relatorio"), "situacao": it.get("tipoPauta")})
+                                                                 "relatorio": it.get("relatorio"), "extrapauta": it.get("tipoPauta") == "Extrapauta"})
                         if x:
                             itens.append(x)
                 eventos.append({"id": f"senado-r{r['codigo']}", "casa": "senado", "data": r["dataInicio"][:10], "hora": r["dataInicio"][11:16],
@@ -927,7 +958,9 @@ class Recortes:
         # a sessão conjunta vem na agenda do Senado e na do Congresso, com o mesmo código: fica a do Congresso
         conjuntas = {"senado-s" + e["id"].split("-")[1] for e in eventos if e["casa"] == "congresso"}
         eventos = [e for e in eventos if e["id"] not in conjuntas]
+        self._desfechos_do_senado(eventos)
         for e in eventos:
+            e["itens"] = self._sem_repetir(e["itens"])
             e["estado"] = estado_evento(e.get("situacao"))   # marcada, andamento, encerrada, adiada ou cancelada
         eventos.sort(key=lambda e: (e["data"], e.get("hora") or "", e["casa"]))
         ini = segunda(self.hoje) - dt.timedelta(days=7)
@@ -955,7 +988,8 @@ class Recortes:
             mpvs.append({**{k: x[k] for k in ("chave", "ementa", "situacao", "data_situacao", "apresentacao", "prazo_fim", "prorrogada", "url", "apelido", "prazos")},
                          "dias": dias(x["prazo_fim"]), "ementa": curto(x["ementa"], 220)})
         mpvs.sort(key=lambda x: (x["prazo_fim"] or "9999", x["chave"]))
-        vetos = [{**v, "ementa": curto(v["ementa"], 220)} for v in m.vetos]
+        do_executivo = lambda k: bool((m.props.get(k) or {}).get("executivo"))
+        vetos = [{**v, "ementa": curto(v["ementa"], 220), "exec": do_executivo(v.get("materia_vetada"))} for v in m.vetos]
         vetos.sort(key=lambda v: (not v["sobrestando"], v["sobrestamento"] or "9999"))
         sancao, outros = [], []
         procs = getattr(m, "processos_prazos", {})
@@ -977,6 +1011,7 @@ class Recortes:
         sancao = sem_repeticao(sancao)
         for x in sancao:   # prazo que já teve desfecho (sancionado, por exemplo) continua na lista, mas sai dos alertas
             x["resolvido"] = prazo_resolvido(x["fase"], x["situacao"])
+            x["exec"] = do_executivo(x["chave"])
         sancao.sort(key=lambda x: x["fim"] or "")
         outros.sort(key=lambda x: x["fim"] or "")
         gravar(self.saida, "prazos.json", {"mpvs": mpvs, "vetos": vetos, "sancao": sancao, "outros": outros,
@@ -1297,7 +1332,7 @@ def _agenda_cn(d, item_prop):
         itens = []
         for mt in _lista(((s.get("Materias") or {}).get("Materia"))):
             x = item_prop(mt.get("SiglaMateria"), mt.get("NumeroMateria"), mt.get("AnoMateria"), mt.get("Ementa"),
-                          extra={"ordem": mt.get("SequenciaOrdem"), "situacao": mt.get("DescricaoTipoPauta")})
+                          extra={"ordem": mt.get("SequenciaOrdem"), "extrapauta": mt.get("DescricaoTipoPauta") == "Extrapauta"})
             if x:
                 itens.append(x)
         ev = s.get("Evento") or {}
