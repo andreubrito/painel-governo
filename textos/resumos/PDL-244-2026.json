@@ -1,15 +1,18 @@
 {
  "chave": "PDL-244-2026",
  "rotulo": "PDL 244/2026",
- "dica": "Aprova o texto do Acordo entre o Brasil e a República Islâmica da Mauritânia sobre troca e proteção mútua de informações classificadas, assinado no Rio de Janeiro, em 1º de abril de 2025.",
- "ficha": "Aprova o texto do Acordo entre a República Federativa do Brasil e a República Islâmica da Mauritânia sobre Troca e Proteção Mútua de Informações Classificadas, assinado no Rio de Janeiro, em 1º de abril de 2025. Ficam sujeitos à aprovação do Congresso Nacional quaisquer atos que possam resultar em denúncia ou em revisão do acordo e quaisquer ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
+ "dica": "Aprova o acordo entre Brasil e Mauritânia sobre troca e proteção mútua de informações classificadas, assinado no Rio de Janeiro em 1º de abril de 2025.",
+ "ficha": "Aprova o acordo entre Brasil e Mauritânia sobre troca e proteção mútua de informações classificadas, assinado no Rio de Janeiro em 1º de abril de 2025. Atos que possam levar à denúncia ou à revisão do acordo, e ajustes complementares que tragam encargos ou compromissos gravosos ao patrimônio nacional, também precisam da aprovação do Congresso.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2615671",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3112576"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177251",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220206"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3112576",
- "fonte_lida_em": "2026-12-06",
- "escrito_em": "2026-12-06",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220206",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-22",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

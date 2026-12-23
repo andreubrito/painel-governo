@@ -1,15 +1,17 @@
 {
  "chave": "PL-6059-2026",
  "rotulo": "PL 6059/2026",
- "dica": "Obriga academias e estabelecimentos similares a exigir, na matrícula, o questionário PAR-Q, com atestado médico para quem responder sim a alguma questão. Quem tem mais de 1.000 clientes com matrícula ativa deve manter um desfibrilador externo automático.",
- "ficha": "Obriga academias de ginástica e estabelecimentos congêneres a exigir, para a matrícula e o início da frequência, o preenchimento do questionário PAR-Q, atualizado anualmente. Quem responder sim a qualquer questão deve apresentar atestado médico de aptidão para praticar atividades físicas. Estabelecimentos com mais de 1.000 clientes com matrícula ativa devem manter pelo menos um desfibrilador externo automático (DEA) em local de fácil acesso, e os funcionários designados para emergências devem receber capacitação periódica. O prazo para se adequar é de 180 dias.",
+ "dica": "Obriga academias e similares a ter profissional de Educação Física presente, exigir questionário de saúde dos usuários e, se tiverem mais de 1.000 matriculados na unidade, manter desfibrilador.",
+ "ficha": "Obriga academias, centros de treinamento e outros estabelecimentos comerciais de atividade física a manter em cada unidade ao menos 1 profissional de Educação Física na supervisão. Exige questionário de saúde para a matrícula ou o início da frequência, renovado todo ano; quem responder sim a alguma pergunta apresenta atestado médico, salvo dispensa ou triagem definida em regulamento. Unidades com mais de 1.000 usuários com matrícula ativa devem ter desfibrilador e treinar os funcionários designados para emergências. As regras valem 180 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2661182",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208346"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218732"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208346",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218732",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2026-12-21",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

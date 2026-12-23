@@ -1,15 +1,18 @@
 {
  "chave": "PDL-157-2026",
  "rotulo": "PDL 157/2026",
- "dica": "Aprova o texto do Acordo entre os governos do Brasil e da Finlândia sobre troca e proteção mútua de informações classificadas, assinado em Brasília, em 24 de julho de 2024, e sua Emenda por Troca de Notas.",
- "ficha": "Aprova o texto do Acordo entre o Governo da República Federativa do Brasil e o Governo da República da Finlândia sobre Troca e Proteção Mútua de Informações Classificadas, assinado em Brasília, em 24 de julho de 2024, e sua Emenda por Troca de Notas, realizada entre novembro de 2024 e abril de 2025. Ficam sujeitos à aprovação do Congresso Nacional quaisquer atos que possam resultar em denúncia ou em revisão do acordo e quaisquer ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
+ "dica": "Aprova o acordo entre Brasil e Finlândia sobre troca e proteção mútua de informações classificadas, assinado em 2024, e a emenda feita a ele por troca de notas.",
+ "ficha": "Aprova o acordo entre Brasil e Finlândia sobre troca e proteção mútua de informações classificadas, assinado em Brasília em 24 de julho de 2024, e sua emenda por troca de notas, feita entre novembro de 2024 e abril de 2025. Atos que possam levar à denúncia ou à revisão do acordo, e ajustes complementares que tragam encargos ou compromissos gravosos ao patrimônio nacional, também precisam da aprovação do Congresso.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2612008",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104914"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177249",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220202"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104914",
- "fonte_lida_em": "2026-12-06",
- "escrito_em": "2026-12-06",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220202",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-22",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

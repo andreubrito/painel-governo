@@ -1,18 +1,18 @@
 {
  "chave": "PL-2709-2022",
  "rotulo": "PL 2709/2022",
- "dica": "Inclui entre as funções de magistério as de caráter predominantemente pedagógico exercidas por professores de carreira no órgão gestor da rede de ensino, e prevê que o afastamento para treinamento ou pós-graduação não interrompe o exercício da função.",
- "ficha": "Inclui entre as funções de magistério, para os efeitos do § 5º do art. 40 e do § 8º do art. 201 da Constituição Federal, as de caráter predominantemente pedagógico exercidas por professores de carreira no órgão gestor da respectiva rede de ensino. O afastamento do professor para participar de programa de treinamento instituído regularmente ou de pós-graduação stricto sensu ligados à função exercida não caracteriza interrupção do exercício.",
+ "dica": "Inclui como função de magistério, para regras da Constituição, o trabalho predominantemente pedagógico de professores de carreira no órgão gestor da rede de ensino. Afastamento para treinamento regularmente instituído ou pós-graduação stricto sensu ligados à função não interrompe o exercício.",
+ "ficha": "Inclui entre as funções de magistério, para os efeitos do § 5º do art. 40 e do § 8º do art. 201 da Constituição, as de caráter predominantemente pedagógico exercidas por professores de carreira no órgão gestor da respectiva rede de ensino. O afastamento do professor em função de magistério para programa de treinamento regularmente instituído ou de pós-graduação stricto sensu, ligados à função exercida, não interrompe esse exercício para os mesmos efeitos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2336501",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172273",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060075"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0b3bb113-801f-44dc-8695-a2eca8352da8"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060075",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2025-12-19",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0b3bb113-801f-44dc-8695-a2eca8352da8",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-22",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

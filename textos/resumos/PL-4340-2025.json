@@ -1,17 +1,17 @@
 {
  "chave": "PL-4340-2025",
  "rotulo": "PL 4340/2025",
- "dica": "Inclui a prevenção de acidentes, além dos primeiros socorros, na capacitação de professores e funcionários de escolas públicas e privadas de educação básica e de estabelecimentos privados de recreação infantil.",
- "ficha": "Inclui a prevenção de acidentes, além das noções de primeiros socorros, na capacitação de professores e funcionários de escolas de educação básica da rede pública e de estabelecimentos de ensino e de recreação infantil da rede privada. Os cursos devem ser oferecidos anualmente, para capacitar ou reciclar parte dos professores e funcionários, sem prejuízo de suas atividades ordinárias. Os cursos de prevenção de acidentes seguem regulamento e as normas de segurança das autoridades competentes, considerados infraestrutura, mobiliário e organização dos espaços escolares.",
+ "dica": "Inclui a prevenção de acidentes no treinamento obrigatório em primeiros socorros de professores e funcionários de escolas de educação básica, públicas e privadas, e de estabelecimentos privados de recreação infantil.",
+ "ficha": "Obriga escolas de educação básica, públicas e privadas, e estabelecimentos privados de recreação infantil a capacitar professores e funcionários em prevenção de acidentes, além de primeiros socorros. Os cursos devem ser oferecidos todo ano, para capacitar ou reciclar parte das equipes, sem prejuízo das atividades normais. Os cursos de prevenção de acidentes seguirão regulamento e normas de segurança das autoridades competentes, considerando aspectos como infraestrutura, mobiliário e organização dos espaços escolares.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2555254",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3124378"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3124378",
- "fonte_lida_em": "2026-12-11",
+ "fonte_lida_em": "2026-12-22",
  "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
  "texto_lido_data": "2026-05-20",
- "escrito_em": "2026-12-11",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

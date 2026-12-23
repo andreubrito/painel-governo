@@ -1,15 +1,18 @@
 {
  "chave": "PDL-1029-2025",
  "rotulo": "PDL 1029/2025",
- "dica": "Aprova o texto do Acordo de Segurança entre os governos do Brasil e da França sobre a troca de informações classificadas e protegidas, assinado em Brasília, em 28 de março de 2024.",
- "ficha": "Aprova o texto do Acordo de Segurança Relativo à Troca de Informações Classificadas e Protegidas entre o Governo da República Federativa do Brasil e o Governo da República Francesa, assinado em Brasília, em 28 de março de 2024. Ficam sujeitos à aprovação do Congresso Nacional quaisquer atos que possam resultar em denúncia ou em revisão do acordo e quaisquer ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional.",
+ "dica": "Aprova o acordo entre o Brasil e a República Francesa sobre a troca de informações classificadas e protegidas, assinado em Brasília em 28 de março de 2024.",
+ "ficha": "Aprova o Acordo de Segurança entre o Brasil e a República Francesa para a troca de informações classificadas e protegidas, assinado em Brasília em 28 de março de 2024. Atos que possam levar à denúncia ou à revisão do acordo, e ajustes complementares que tragam encargos ou compromissos gravosos ao patrimônio nacional, também precisam da aprovação do Congresso.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2589379",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054706"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177250",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220186"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054706",
- "fonte_lida_em": "2026-12-06",
- "escrito_em": "2026-12-06",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220186",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-22",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

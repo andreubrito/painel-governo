@@ -1,0 +1,21 @@
+{
+ "chave": "PLS-342-2012",
+ "rotulo": "PLS 342/2012",
+ "dica": "Determina a criação de um cartão único de identificação do usuário do SUS, válido em todo o país; a falta do cartão não pode ser motivo para recusar atendimento.",
+ "ficha": "Determina a criação, sob coordenação do gestor federal do SUS e conforme regulamento, de um cartão único de identificação do usuário, para uso em todo o país. Não portar o cartão não permite recusar o atendimento, mesmo fora de casos de urgência ou emergência. A regra entra em vigor 1 ano após a publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/107337",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/783f132b-b135-46f1-89b4-7316d01c2d60"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/783f132b-b135-46f1-89b4-7316d01c2d60",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2013-07-03",
+ "escrito_em": "2026-12-22",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

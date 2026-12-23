@@ -1,18 +1,18 @@
 {
  "chave": "PL-3485-2024",
  "rotulo": "PL 3485/2024",
- "dica": "Cria a profissão de brigadista florestal, agente capacitado em curso para prevenir e combater incêndios florestais e manejar o fogo, e assegura equipamentos de proteção, seguro de vida e de acidentes pessoais, adicional de periculosidade ou insalubridade e assistência médica e psicológica.",
- "ficha": "Os cursos e o credenciamento de empresas formadoras seguem o Comitê Nacional de Manejo Integrado do Fogo (Comif), e a certificação vale entre contratantes e entes federativos. O brigadista pode ser contratado por instituições públicas ou privadas e por pessoas físicas e deslocado para qualquer parte do País. Prevê contratação preferencial de membros de povos indígenas, quilombolas e comunidades tradicionais em seus territórios. Altera a Lei nº 11.952, de 25 de junho de 2009, para permitir a regularização de territórios de povos e comunidades tradicionais.",
+ "dica": "Cria a profissão de brigadista florestal, que atua na prevenção e no combate a incêndios florestais e no manejo do fogo, e garante a ele equipamentos de proteção, seguro de vida e de acidentes e assistência médica e psicológica.",
+ "ficha": "Cria a profissão de brigadista florestal, exercida por quem fez curso específico, e permite sua contratação por instituições públicas ou privadas e por pessoas físicas. Garante equipamentos de proteção, seguro de vida e de acidentes, adicional de periculosidade ou insalubridade conforme a legislação e assistência médica e psicológica. Para brigadistas de povos indígenas, quilombolas e comunidades tradicionais, prevê capacitação e contratação preferencial para atuar em seus territórios.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2457270",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/177167",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219326"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/824f0e7f-29bc-41be-8ca6-04fe3c0cb5ff"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219326",
- "fonte_lida_em": "2026-12-20",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-12-17",
- "escrito_em": "2026-12-20",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/824f0e7f-29bc-41be-8ca6-04fe3c0cb5ff",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-22",
+ "escrito_em": "2026-12-22",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

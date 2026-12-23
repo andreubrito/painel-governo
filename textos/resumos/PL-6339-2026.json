@@ -1,0 +1,22 @@
+{
+ "chave": "PL-6339-2026",
+ "rotulo": "PL 6339/2026",
+ "dica": "Reajusta em 5% as tabelas de remuneração dos servidores da Câmara dos Deputados na publicação da lei e em janeiro de 2028, 2029 e 2030 e muda a estrutura dos cargos de natureza especial.",
+ "ficha": "Reajusta em 5% as tabelas de remuneração dos servidores da Câmara dos Deputados na publicação da lei e em 1º de janeiro de 2028, 2029 e 2030; a tabela dos cargos de natureza especial recebe só os reajustes de 2028 a 2030. A nova estrutura desses cargos vale a partir de 1º de fevereiro de 2027, com extinção dos atuais e criação dos novos por ato da Mesa, sem aumento de despesa. Os ocupantes recebem representação mensal no mesmo valor do vencimento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2666639",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177088",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b285ff3c-3d87-4bc2-993e-c25480df076a"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b285ff3c-3d87-4bc2-993e-c25480df076a",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-22",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

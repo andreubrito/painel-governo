@@ -1,0 +1,21 @@
+{
+ "chave": "PLS-179-2005",
+ "rotulo": "PLS 179/2005",
+ "dica": "Cria o regime penitenciário de segurança máxima para presos provisórios ou condenados com fundados indícios de envolvimento ou participação em organização criminosa.",
+ "ficha": "Cria o regime de segurança máxima para presos provisórios ou condenados com fundados indícios de envolvimento ou participação em organização criminosa, com inclusão decidida pelo juiz. Dura no máximo 720 dias, podendo haver repetição ou prorrogação, com cela individual, banho de sol de até duas horas diárias e proibição de telefone, aparelho de som, televisão e rádio. As visitas são mensais, de no máximo dois familiares separados por vidro, com filmagem e gravação. Os contatos com advogados são mensais, salvo autorização judicial.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/73782",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a5bc45b3-3b35-4e2d-a4fe-ea3a19492b4d"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a5bc45b3-3b35-4e2d-a4fe-ea3a19492b4d",
+ "fonte_lida_em": "2026-12-22",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2005-05-19",
+ "escrito_em": "2026-12-22",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
