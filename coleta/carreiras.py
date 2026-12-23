@@ -142,11 +142,13 @@ def _votos(con, tmp, fim, log, de_2026=None):
 
 
 def _gravar(con, destino, tem, faltam, trocar):
-    """Junta `l` e `v` ao que já havia: uma linha por eleição, a do último turno disputado. Os anos sem voto lido vão para pendente.parquet."""
+    """Junta `l` e `v` ao que já havia: uma linha por eleição, a do último turno disputado. Quando o TSE
+    traz dois registros da mesma disputa, um anulado (#NULO) e um com resultado, vale o que tem resultado. Os anos sem voto lido vão para pendente.parquet."""
     lista = ", ".join(map(str, faltam)) or "0"
     con.execute("""create table novas as select l.pid, l.ano, l.turno, l.cargo, l.lugar, l.uf, l.partido, l.situacao, v.votos, l.suplementar
                     from l left join v using (ano, turno, ue, cargo, numero)
-                    qualify row_number() over (partition by l.pid, l.ano, l.cargo, l.ue, l.suplementar order by l.turno desc, v.votos desc nulls last) = 1""")
+                    qualify row_number() over (partition by l.pid, l.ano, l.cargo, l.ue, l.suplementar
+                                               order by coalesce(starts_with(l.situacao, '#'), true), l.turno desc, v.votos desc nulls last, l.sq desc) = 1""")
     velhas = f"union all select {CAMPOS} from read_parquet('{destino}/candidaturas.parquet')" if tem else ""
     if trocar:   # as pendentes já estavam na lista, sem os votos
         velhas += " as a where not exists (select 1 from novas b where b.pid = a.pid and b.ano = a.ano)"
