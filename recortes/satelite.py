@@ -149,7 +149,7 @@ def garantir(base, saida, precisa, log=print):
             return q, None
         except Exception as e:
             return q, f"{type(e).__name__}: {str(e)[:100]}"
-    if faltam:
+    if faltam and PRAZO_SEGUNDOS > 0:
         with ThreadPoolExecutor(TRABALHADORES) as ex:
             for q, erro in ex.map(um, faltam):
                 if erro is None:

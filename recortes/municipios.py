@@ -2,8 +2,12 @@
 
 Grava em recortes/:
   municipios.json            uma linha por município (lista com filtros) e uma por estado
-  municipio/<ibge>.json      a ficha: dados gerais, repasses, emendas, programas federais e eleições
+  municipio/<ibge>.json      a ficha: dados gerais, repasses, emendas uma a uma, programas federais, eleições e contorno
   estado/<UF>.json           a ficha do estado
+  estado_emendas/<UF>.json   as emendas do estado, uma a uma
+  uf/<UF>.json               o que as fichas do estado dividem: números de cada cidade, candidatos de 2026 e bancada federal
+  nomes.json                 nomes das ações, das áreas e dos autores de emenda, citados por posição nas fichas
+  comparar.json              números das capitais e dos estados, para as réguas, e o segundo turno para presidente
   emendas/mun-<ano>.json     emendas do ano por município de aplicação, autor, tipo e área
   parlamentar_mun/<pid>.json os municípios de cada parlamentar: votos de 2026 e emendas
   busca_municipios.json      municípios e estados do índice de busca
@@ -25,16 +29,21 @@ import os
 import unicodedata
 from collections import Counter, defaultdict
 
-from recortes import fotos_prefeitos, mapas, prefeitos
+from recortes import fotos_tse, mapas, prefeitos, satelite
 from recortes.emendas import nome_proprio
+from tratamento import acoes
 from tratamento.acentos import Acentos, siglas
 from tratamento.modelo import chave_busca
 from tratamento.municipios import BLOCOS, CAPITAIS, DESTINO_SQL, Municipios, bloco_da_acao, ligar_candidatos, nome_acao, partido
 
-CARGOS = {1: "presidente", 3: "governador", 5: "senador", 6: "deputado"}
-N_DEPUTADOS = 25        # candidatos a deputado federal mais votados na ficha do município
-N_EMPENHOS = 30         # últimos empenhos de emenda na ficha
-N_ACOES = 40            # ações do orçamento na tabela de repasses
+CARGOS = {1: "presidente", 3: "governador", 5: "senador", 6: "deputado", 7: "estadual", 8: "estadual"}      # 8 é o deputado distrital
+DEPUTADOS = {6: "fed", 7: "est", 8: "est"}
+N_DEPUTADOS = 10        # mais votados para a Câmara e para a Assembleia na ficha do município
+N_ACOES = 30            # ações do orçamento na tabela de repasses
+EMENDAS_DESDE = 2023    # as emendas uma a uma são as dos orçamentos deste ano em diante
+DIA_ZERO = dt.date(2023, 1, 1)      # as datas da lista de emendas são dias contados daqui
+# a quem o dinheiro da emenda foi entregue, pela modalidade de aplicação do orçamento
+DESTINO_EM = "case when modalidade in ('40','41') then 'm' when modalidade in ('30','31','32') then 'e' when modalidade = '50' then 'o' else 'f' end"
 N_LISTA = 60            # empreendimentos e propostas de programa na ficha
 DIAS_HOJE = 7
 
@@ -45,6 +54,19 @@ def _r(x):
 
 def _i(x):
     return int(round(float(x or 0)))
+
+
+class _Nomes:
+    """Lista de nomes repetidos em muitas fichas: cada ficha guarda só a posição."""
+
+    def __init__(self):
+        self.lista, self.pos = [], {}
+
+    def __call__(self, chave, valor=None):
+        if chave not in self.pos:
+            self.pos[chave] = len(self.lista)
+            self.lista.append(chave if valor is None else valor)
+        return self.pos[chave]
 
 
 def nome_urna(s):
@@ -69,6 +91,9 @@ class _Gerador:
         self.resumo = {k: (metas.get(k) or {}).get("resumo") or {} for k in self.tem}
         self.ano = m.hoje.year
         self.tem_mapa = False
+        self.nomes = {"rep": _Nomes(), "acoes": _Nomes(), "areas": _Nomes(), "autores": _Nomes()}
+        self.uf = {uf: {"uf": uf, "nome": x["nome"], "cand": []} for uf, x in self.T.ufs.items()}
+        self.emh = {}                                   # emendas desde EMENDAS_DESDE, por município
 
     # ------------------------------------------------------------------ dados gerais
     def gerais(self):
@@ -138,7 +163,7 @@ class _Gerador:
                     continue
                 ls = sorted(linhas[k].items(), key=lambda x: -sum(x[1]))
                 alvo[k][campo] = {"blocos": [[b, bs[b]] for b in sorted(bs, key=nb.get)],
-                                  "acoes": [[n, b, vs] for (b, n), vs in ls[:N_ACOES]], "n_acoes": len(ls),
+                                  "acoes": [[self.nomes["rep"](n), b, vs] for (b, n), vs in ls[:N_ACOES]], "n_acoes": len(ls),
                                   "meses": serie[k], "total": [sum(v[j] for v in bs.values()) for j in range(len(self.anos))]}
         monta("tm", "ibge", self.f, "rep")
         monta("te", "uf", self.e, "rep")
@@ -162,7 +187,6 @@ class _Gerador:
     def emendas(self):
         self.emp_parl = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))    # pid → ibge → [empenhado, pago]
         self.emp_parl_sem = defaultdict(lambda: [0.0, 0.0])
-        self.em_mun_pid = defaultdict(dict)
         if not self.tem["empenhos"] or not self.em.get("autores"):
             return
         con, q = self.con, self.q
@@ -174,53 +198,21 @@ class _Gerador:
         # município que não existe na lista do IBGE vira "sem município identificado"
         con.execute("""create table d as select d0.* replace (m.ibge as ibge), ae.ai, year(d0.data) as ano
                        from d0 left join mun m on m.ibge = d0.ibge left join ae using (codigo)""")
-        nomes_livres = {}     # emendas antigas, sem autor na área Emendas: fica o nome da fonte
-
-        def autor(ai, nome, tipo):
-            """[nome, pid, tipo, partido, uf]"""
-            if ai is not None:
-                a = autores[ai]
-                return a["n"], a["pid"], a["t"], a["partido"], a["uf"]
-            if nome not in nomes_livres:
-                nomes_livres[nome] = nome_proprio(nome) if nome else "Autor não informado"
-            return nomes_livres[nome], None, "outro", None, None
         ate = q("select max(data) from d")[0][0]
         self.emendas_ate = ate.isoformat()
         anos = [a for (a,) in q("select distinct ano from d order by 1")]
         self.anos_em = anos
         for i, ano, em, pg, n in q("select ibge, ano, sum(empenhado), sum(pago), count(*) filter (fase = 'emp' and empenhado > 0) from d where ibge is not null group by all order by 1, 2"):
-            x = self.f[i].setdefault("em", {"anos": [], "autores": [], "ult": [], "areas": []})
-            x["anos"].append([ano, _r(em), _r(pg), n])
             if ano == self.ano:
                 self.lin[i]["emp_ano"] = _r(em)
             self.lin[i]["emp"] = _r(self.lin[i].get("emp", 0) + float(em or 0))
-        por_autor = defaultdict(lambda: [0.0, 0.0, 0.0, 0])
-        pos_autor = defaultdict(dict)      # ibge → autor → posição em "autores"
-        for i, ai, nome, tipo, ano, em, pg, n in q("""select ibge, ai, case when ai is null then autor end, case when ai is null then tipo end, ano,
-                                                      sum(empenhado), sum(pago), count(*) filter (fase = 'emp' and empenhado > 0) from d where ibge is not null group by all"""):
-            a = autor(ai, nome, tipo)
-            x = por_autor[(i, a)]
-            x[0] += float(em or 0)
-            x[1] += float(pg or 0)
-            x[2] += float(em or 0) if ano == self.ano else 0
-            x[3] += n
-            if a[1]:
-                y = self.emp_parl[a[1]][i]
+        for i, ai, em, pg in q("select ibge, ai, sum(empenhado), sum(pago) from d where ibge is not null and ai is not null group by all"):
+            pid = autores[ai]["pid"]
+            if pid:
+                y = self.emp_parl[pid][i]
                 y[0] += float(em or 0)
                 y[1] += float(pg or 0)
-        for (i, a), v in sorted(por_autor.items(), key=lambda x: (-x[1][0], -x[1][1])):
-            pos_autor[i][a] = len(self.f[i]["em"]["autores"])
-            self.f[i]["em"]["autores"].append(list(a) + [_r(v[0]), _r(v[1]), _r(v[2]), v[3]])
-            if a[1]:
-                self.em_mun_pid[i][a[1]] = [_r(v[0]), _r(v[1])]
-        for i, func, em in q("select ibge, coalesce(funcao, 'Sem informação'), sum(empenhado) from d where ibge is not null group by all having sum(empenhado) > 0 order by 3 desc"):
-            self.f[i]["em"]["areas"].append([func, _r(em)])
-        for i, data, ai, nome, tipo, codigo, func, acao, fav, doc, v in q(f"""
-                select ibge, data, ai, autor, tipo, codigo, funcao, acao, favorecido, documento, empenhado from d
-                where ibge is not null and fase = 'emp' and empenhado > 0
-                qualify row_number() over (partition by ibge order by data desc, empenhado desc, documento) <= {N_EMPENHOS} order by ibge, data desc, empenhado desc"""):
-            a = autor(ai, nome, tipo)
-            self.f[i]["em"]["ult"].append([data.isoformat(), pos_autor[i][a], codigo, func, self.ac.texto(nome_acao(None, acao)), self.ac.nome(nome_proprio(fav)), doc, _r(v)])
+        self._uma_a_uma(autores)
         # estados: com e sem município identificado
         for uf, ano, com, em, pg in q("""select coalesce(m.uf, d.uf) as u, d.ano, d.ibge is not null, sum(empenhado), sum(pago)
                                          from d left join mun m on m.ibge = d.ibge where coalesce(m.uf, d.uf) is not null group by all order by 1, 2"""):
@@ -260,6 +252,58 @@ class _Gerador:
                 group by 1 having sum(empenhado) > 0 order by 2 desc, 1 limit 8""")]
         self.nac["empenhos"] = {"de": de.isoformat(), "ate": self.emendas_ate, "n": n, "municipios": nm, "com": _r(com), "sem": _r(sem), "top": top}
 
+    def _uma_a_uma(self, autores):
+        """As emendas dos orçamentos de EMENDAS_DESDE em diante, uma linha por emenda, na ficha de cada cidade e na de cada estado.
+
+        Linha da cidade: [código, ação, área, autor, empenhado, pago, dias do último empenho, destino].
+        Linha do estado: a mesma, mais o número de cidades e a que mais recebeu. Ação, área e autor são posições em nomes.json."""
+        n_acao, n_area, n_autor = self.nomes["acoes"], self.nomes["areas"], self.nomes["autores"]
+        tipo_de = {"parlamentar": "d", "bancada": "b", "comissao": "c"}
+        con, q = self.con, self.q
+
+        def autor(ai, nome):
+            """Posição em nomes.json de [nome, pid, tipo (d deputado, s senador, b bancada, c comissão, r outro), partido, uf]."""
+            if ai is None:
+                return n_autor(("x", nome), [nome_proprio(nome) if nome else "Autor não informado", None, "r", None, None])
+            a = autores[ai]
+            t = "s" if a["t"] == "parlamentar" and a["casa"] == "senado" else tipo_de.get(a["t"], "r")
+            return n_autor(("a", ai), [a["n"], a["pid"], t, a["partido"], a["uf"]])
+
+        def acao(nome):
+            oficial = self.ac.texto(nome_acao(None, nome))
+            return n_acao(oficial, [acoes.curta(nome) or oficial, oficial])
+        dias = lambda d: (d - DIA_ZERO).days if d else None
+        con.execute(f"""create table e23 as select d.*, coalesce(m.uf, d.uf) as ufm, {DESTINO_EM} as dest from d left join mun m on m.ibge = d.ibge
+                        where codigo is not null and ano_emenda >= {EMENDAS_DESDE}""")
+        # a linha de pagamento da fonte não traz a ação ("Múltiplo"): vale a do empenho
+        campos = """any_value(ai), any_value(autor), coalesce(arg_max(acao, empenhado) filter (empenhado > 0), any_value(acao)),
+                    coalesce(arg_max(funcao, empenhado) filter (empenhado > 0), any_value(funcao), 'Sem informação'), sum(empenhado), sum(pago),
+                    max(data) filter (empenhado > 0), coalesce(arg_max(dest, empenhado) filter (empenhado > 0), any_value(dest))"""
+        linha = lambda cod, ai, nome, ac, fu, em, pg, d, de: [int(cod), acao(ac), n_area(acoes.area(fu)), autor(ai, nome), _i(em), _i(pg), dias(d), de]
+        for i, cod, *r in q(f"select ibge, codigo, {campos} from e23 where ibge is not null group by all having sum(empenhado) > 0 or sum(pago) > 0 order by ibge, sum(empenhado) desc, codigo"):
+            self.f[i].setdefault("emd", []).append(linha(cod, *r))
+            self.emh[i] = self.emh.get(i, 0) + float(r[4] or 0)
+        cid = {}
+        for uf, cod, i, n in q("""select ufm, codigo, arg_max(ibge, v), count(*) from (select ufm, codigo, ibge, sum(empenhado) as v from e23 where ibge is not null group by all) where v > 0 group by 1, 2"""):
+            cid[(uf, cod)] = [n, i]
+        for uf, cod, *r in q(f"select ufm, codigo, {campos} from e23 where ufm is not null group by all having sum(empenhado) > 0 order by ufm, sum(empenhado) desc, codigo"):
+            if uf in self.e:
+                self.e[uf].setdefault("emd", []).append(linha(cod, *r) + (cid.get((uf, cod)) or [0, None]))
+        for uf, de, em, pg in q("select ufm, dest, sum(empenhado), sum(pago) from e23 where ufm is not null group by all order by 1, 3 desc"):
+            if uf in self.e:
+                self.e[uf].setdefault("em_destino", []).append([de, _i(em), _i(pg)])
+        for uf, ano, em, pg in q("select ufm, ano_emenda, sum(empenhado), sum(pago) from e23 where ufm is not null group by all order by 1, 2"):
+            if uf in self.e:
+                self.e[uf].setdefault("em_anos", []).append([ano, _i(em), _i(pg)])
+        # as cidades que mais receberam, no total e por tipo de autor
+        con.execute("create table ta(ai integer, t varchar)")
+        con.executemany("insert into ta values (?, ?)", [(k, self.nomes["autores"].lista[autor(k, None)][2]) for (k,) in q("select distinct ai from e23 where ai is not null")])
+        for uf, t, i, em, pg in q("""with s as (select ufm, coalesce(t, 'r') as t, ibge, sum(empenhado) as em, sum(pago) as pg from e23 left join ta using (ai) where ibge is not null group by all),
+                                          s2 as (select * from s union all select ufm, '*', ibge, sum(em), sum(pg) from s group by all)
+                                     select * from s2 where em > 0 qualify row_number() over (partition by ufm, t order by em desc, ibge) <= 10 order by 1, 2, em desc"""):
+            if uf in self.e:
+                self.e[uf].setdefault("em_cidades", {}).setdefault(t, []).append([i, self.T.lista[i]["nome"], _i(em), _i(pg)])
+
     # ------------------------------------------------------------------ programas federais
     def programas(self):
         q = self.q
@@ -270,8 +314,8 @@ class _Gerador:
             self.meses_bf = meses
             ser = {}
             for i, mes, fam, pes, val, cad in q(f"select m.ibge, b.mes, b.familias, b.pessoas, b.valor, b.cadunico from {arq} b join mun m using (ibge6)"):
-                s = ser.setdefault(i, {"fam": [None] * len(meses), "val": [None] * len(meses)})
-                s["fam"][im[mes]], s["val"][im[mes]] = fam, _i(val)
+                s = ser.setdefault(i, {"fam": [None] * len(meses)})
+                s["fam"][im[mes]] = fam
                 if mes == u:
                     s.update({"familias": fam, "pessoas": pes, "valor": _r(val), "cadunico": cad})
                     self.lin[i]["bf"] = fam
@@ -343,37 +387,75 @@ class _Gerador:
         if os.path.exists(ver):
             for i, total in q(f"select m.ibge, sum(votos)::bigint from read_parquet('{ver}') v join mun m using (tse) group by 1"):
                 self.f[i]["vereadores_total"] = total
-            linhas = q(f"""select m.ibge, urna, partido, v.votos from {el} e join mun m using (tse) left join read_parquet('{ver}') v using (tse, sq)
-                           where cargo = 13 order by 1, v.votos desc nulls last, urna""")
+            linhas = q(f"""select m.ibge, m.uf, sq, nome, urna, partido, v.votos from {el} e join mun m using (tse) left join read_parquet('{ver}') v using (tse, sq)
+                           where cargo = 13 order by 1, v.votos desc nulls last, urna, sq""")
         else:
-            linhas = q(f"select m.ibge, urna, partido, null from {el} e join mun m using (tse) where cargo = 13 order by 1, urna")
-        for i, urna, part, votos in linhas:
-            self.f[i].setdefault("vereadores", []).append([nome_urna(urna), partido(part), votos])
+            linhas = q(f"select m.ibge, m.uf, sq, nome, urna, partido, null from {el} e join mun m using (tse) where cargo = 13 order by 1, urna, sq")
         ca, vo = (f"read_parquet('{self.base}/eleicoes/{x}_2026.parquet')" for x in ("candidatos", "votos"))
-        cand = {}
+        # vereador que concorreu a deputado em 2026: o mesmo nome civil no mesmo estado, quando só há um de cada lado
+        n_ver = Counter((uf, chave_busca(nome)) for _, uf, _, nome, *_ in linhas)
+        dep = defaultdict(list)
+        for sq, uf, nome, cargo, sit in q(f"select distinct sq, uf, nome, cargo, situacao from {ca} where cargo in (6, 7, 8)"):
+            dep[(uf, chave_busca(nome))].append((sq, cargo, (sit or "").startswith("ELEITO")))
+        self.ver_sq, de_vereador = defaultdict(list), {}
+        for i, uf, sq, nome, urna, part, votos in linhas:
+            k = (uf, chave_busca(nome))
+            d = dep.get(k, []) if n_ver[k] == 1 else []
+            if len(d) == 1:
+                de_vereador[d[0][0]] = i
+            self.f[i].setdefault("vereadores", []).append([nome_urna(urna), partido(part), votos] + ([1 if d[0][1] == 6 else 2] if len(d) == 1 and d[0][2] else []))
+            self.ver_sq[i].append(sq)
+        cand, dados = {}, {}
         for sq, cargo, turno, uf, nome, urna, part, sit, votos in q(f"select sq, cargo, turno, uf, nome, urna, partido, situacao, votos::bigint from {ca} order by turno"):
             pid = self.pid_sq.get(sq)
             p = m.parl.get(pid) or {}
-            cand[(sq, turno)] = [p.get("nome") or nome_urna(urna), partido(part), pid, 1 if (sit or "").startswith("ELEITO") else 0]
+            eleito = (sit or "").startswith("ELEITO") or sit == "MÉDIA"
+            cand[(sq, turno)] = [p.get("nome") or nome_urna(urna), partido(part), pid, 1 if eleito else 0]
+            dados[sq] = [cand[(sq, turno)][0], partido(part), cargo, 1 if eleito else 2 if sit == "SUPLENTE" else 0, pid, 1 if p.get("em_exercicio") else 0, de_vereador.get(sq)]
             if pid:
                 v = self.votos_parl.setdefault(pid, {"cargo": CARGOS[cargo], "uf": uf, "partido": partido(part)})
                 v[f"t{turno}"] = {"votos": votos, "situacao": sit}
         con.execute(f"""create table v26 as select m.ibge, m.uf, v.cargo, v.turno, v.sq, v.votos::bigint as votos, sum(v.votos) over (partition by m.ibge, v.cargo, v.turno)::bigint as total
                         from {vo} v join mun m using (tse)""")
+        self.cand_sq = defaultdict(list)          # uf → números, na ordem da lista de uf/<UF>.json e da folha de fotos
+        pos = {}
 
-        def bloco(chave, linhas, alvo):
+        def candidato(uf, sq):
+            if sq not in pos:
+                pos[sq] = len(self.cand_sq[uf])
+                self.cand_sq[uf].append(sq)
+                self.uf[uf]["cand"].append(dados[sq])
+            return pos[sq]
+
+        def bloco(linhas, alvo):
             for k, cargo, turno, sq, votos, total, n in linhas:
                 c = cand[(sq, turno)]
                 b = alvo[k].setdefault("v26", {}).setdefault(f"{CARGOS[cargo]}{turno if cargo in (1, 3) else ''}", {"total": total, "n": n, "c": []})
                 b["c"].append([c[0], c[1], votos, c[2], c[3]])
-        bloco("ibge", q(f"""select ibge, cargo, turno, sq, votos, total, count(*) over (partition by ibge, cargo, turno) from v26
-                qualify row_number() over (partition by ibge, cargo, turno order by votos desc, sq) <= case cargo when 6 then {N_DEPUTADOS} when 5 then 12 else 6 end
-                order by ibge, cargo, turno, votos desc, sq"""), self.f)
-        bloco("uf", q(f"""with s as (select uf, cargo, turno, sq, sum(votos)::bigint as votos from v26 group by all),
-                               w as (select *, sum(votos) over (partition by uf, cargo, turno)::bigint as total, count(*) over (partition by uf, cargo, turno) as n from s)
-                select uf, cargo, turno, sq, votos, total, n from w
-                qualify row_number() over (partition by uf, cargo, turno order by votos desc, sq) <= case cargo when 6 then 100 when 5 then 12 else 8 end
-                order by uf, cargo, turno, votos desc, sq"""), self.e)
+
+        def deputados(linhas, alvo, uf_de):
+            for k, cargo, sq, votos, total, n in linhas:
+                alvo[k].setdefault(DEPUTADOS[cargo], {"total": total, "n": n, "l": []})["l"].append([candidato(uf_de(k), sq), votos])
+        bloco(q("""select ibge, cargo, turno, sq, votos, total, count(*) over (partition by ibge, cargo, turno) from v26 where cargo in (1, 3, 5)
+                qualify row_number() over (partition by ibge, cargo, turno order by votos desc, sq) <= 8 order by ibge, cargo, turno, votos desc, sq"""), self.f)
+        con.execute("""create table s26 as with s as (select uf, cargo, turno, sq, sum(votos)::bigint as votos from v26 group by all)
+                select *, sum(votos) over (partition by uf, cargo, turno)::bigint as total, count(*) over (partition by uf, cargo, turno) as n from s""")
+        bloco(q("""select uf, cargo, turno, sq, votos, total, n from s26 where cargo in (1, 3, 5)
+                qualify row_number() over (partition by uf, cargo, turno order by votos desc, sq) <= 8 order by uf, cargo, turno, votos desc, sq"""), self.e)
+        eleitos = {sq for sq, d in dados.items() if d[3] == 1}
+        deputados([x for x in q("select uf, cargo, sq, votos, total, n from s26 where cargo in (6, 7, 8) order by uf, cargo, votos desc, sq") if x[2] in eleitos], self.e, lambda uf: uf)
+        deputados(q(f"""select ibge, cargo, sq, votos, total, count(*) over (partition by ibge, cargo) from v26 where cargo in (6, 7, 8)
+                qualify row_number() over (partition by ibge, cargo order by votos desc, sq) <= {N_DEPUTADOS} order by uf, ibge, cargo, votos desc, sq"""), self.f, lambda i: self.T.lista[i]["uf"])
+        # presidente: os dois primeiros do turno decisivo, por município, estado e país
+        turno = q("select max(turno) from v26 where cargo = 1")[0][0]
+        dois = [sq for (sq,) in q(f"select sq from v26 where cargo = 1 and turno = {turno} group by 1 order by sum(votos) desc limit 2")]
+        if len(dois) == 2:
+            parte = lambda sq, onde, grupo: dict(q(f"select {grupo}, round(100.0 * sum(votos) filter (sq = '{sq}') / sum(votos), 2) from v26 where cargo = 1 and turno = {turno} {onde} group by 1"))
+            self.pres = {"turno": turno, "cands": [cand[(sq, turno)][:2] for sq in dois], "br": [parte(sq, "", "'BR'")["BR"] for sq in dois]}
+            ufs = [parte(sq, "", "uf") for sq in dois]
+            self.pres["uf"] = {uf: [x.get(uf) for x in ufs] for uf in ufs[0]}
+            for i, v in parte(dois[0], "", "ibge").items():
+                self.lin[i]["pres"] = round(v, 1) if v is not None else None
         con.execute("create table ps(sq varchar, pid varchar)")
         con.executemany("insert into ps values (?, ?)", list(self.pid_sq.items()))
         self.votos_mun = defaultdict(dict)       # pid → ibge → [votos, total do cargo no município], 1º turno
@@ -386,21 +468,21 @@ class _Gerador:
     def lado_a_lado(self):
         m = self.m
         self.parl_mun = {}
+        # a bancada federal em exercício do estado; a ficha da cidade guarda só os votos de cada um, por posição nesta lista
+        for uf, x in self.uf.items():
+            no_estado = defaultdict(float)
+            for linha in self.e[uf].get("emd") or []:
+                pid = self.nomes["autores"].lista[linha[3]][1]
+                if pid:
+                    no_estado[pid] += linha[4]
+            ls = [[pid, p["nome"], p.get("partido"), p["casa"], (self.votos_parl.get(pid) or {}).get("cargo"), _i(no_estado.get(pid))] for pid, p in m.parl.items()
+                  if p.get("em_exercicio") and p.get("uf") == uf]
+            x["banc"] = sorted(ls, key=lambda y: (y[3], chave_busca(y[1])))
         for i in self.f:
-            votos, emp = getattr(self, "mun_votos", {}).get(i, {}), self.em_mun_pid.get(i, {})
-            # os dez mais votados para o Congresso no município entre os parlamentares do painel, mais todos os que mandaram emenda
-            legis = [p for p, v in votos.items() if (self.votos_parl.get(p) or {}).get("cargo") in ("deputado", "senador")]
-            escolhidos = set(sorted(legis, key=lambda p: -votos[p][0])[:10]) | set(sorted(emp, key=lambda p: -emp[p][0])[:40])
-            ls = []
-            for pid in escolhidos:
-                p = m.parl.get(pid)
-                if not p:
-                    continue
-                v = votos.get(pid)
-                ls.append([pid, p["nome"], p.get("partido"), p.get("uf"), (self.votos_parl.get(pid) or {}).get("cargo"), v[0] if v else None,
-                           round(100 * v[0] / v[1], 1) if v and v[1] else None] + (emp.get(pid) or [0, 0]))
+            votos = getattr(self, "mun_votos", {}).get(i, {})
+            ls = [[k, votos[b[0]][0]] for k, b in enumerate(self.uf[self.T.lista[i]["uf"]]["banc"]) if b[0] in votos]
             if ls:
-                self.f[i]["lado"] = sorted(ls, key=lambda x: chave_busca(x[1]))
+                self.f[i]["votos_banc"] = ls
         fonte = self.fonte(*[k for k in ("eleicoes", "empenhos") if self.tem[k]]) if (self.tem["eleicoes"] or self.tem["empenhos"]) else None
         for pid in set(self.votos_parl) | set(self.emp_parl):
             if pid not in m.parl:
@@ -444,8 +526,21 @@ class _Gerador:
         malha = mapas.ler(self.base)
         if not malha:
             return
-        for i in self.f:
-            self.f[i]["contorno"] = mapas.contorno(malha, i)
+        self.centro = {}
+        for uf in self.uf:
+            self.uf[uf]["contorno"], centros = mapas.encarte(malha, uf, [i for i, x in self.T.lista.items() if x["uf"] == uf])
+            self.centro.update(centros)
+        cidades, ufs = satelite.vistas(malha, self.T.lista)
+        precisa = set().union(*(satelite.quadros(x["v"]) for x in [*cidades.values(), *ufs.values()]))
+        try:
+            tem = satelite.garantir(self.base, self.saida, precisa)
+        except Exception as e:                                    # sem imagem, o contorno aparece sobre fundo liso
+            print(f"  aviso: satélite fora desta rodada: {type(e).__name__}: {e}")
+            tem = set()
+        for vista, alvo in ((cidades, self.f), (ufs, self.e)):
+            for k, x in vista.items():
+                sem = sorted(satelite.quadros(x["v"]) - tem)
+                alvo[k]["sat"] = {**x, "v": [x["v"][c] for c in ("z", "k", "x", "y")], **({"sem": [f"{a}-{b}" for _, a, b in sem]} if sem else {})}
         hab = {i: (self.lin[i]["rep"] / x["pop"] if self.lin[i].get("rep") and x["pop"] else None) for i, x in self.T.lista.items()}
         numeros = {i: [x["pop"], self.lin[i].get("rep"), self.lin[i].get("emp_ano"), self.lin[i].get("bf"), self.lin[i].get("cargo_part")] for i, x in self.T.lista.items()}
         com_contorno = {i: x for i, x in self.T.lista.items() if i in malha["min"]}
@@ -456,14 +551,48 @@ class _Gerador:
         tse = dict(self.q("select ibge, tse from mun"))
         no_cargo = {i: f.get("no_cargo") for i, f in self.f.items()}
         lista = {i: {"uf": x["uf"], "pop": x["pop"], "tse": tse.get(i)} for i, x in self.T.lista.items()}
-        quem = fotos_prefeitos.candidaturas(self.base, no_cargo, lista)
+        quem = fotos_tse.candidaturas(self.base, no_cargo, lista)
         for i, (_, mulher) in quem.items():
             self.f[i]["no_cargo"]["mulher"] = mulher          # só para escrever "prefeita", "eleita"; sem candidatura achada, o texto fica neutro
-        fotos = fotos_prefeitos.atualizar(self.base, quem, no_cargo, lista, self.m.hoje)
-        for i, foto in fotos.items():
-            self.f[i]["no_cargo"]["foto"] = foto
-        for uf, foto in fotos_prefeitos.governadores(self.base, self.m.hoje).items():
-            self.e[uf]["governador_foto"] = foto
+        uf_de, maiores = (lambda i: lista[i]["uf"]), (lambda i: -(lista[i]["pop"] or 0))
+        arg = (self.m.hoje,)
+        for uf in fotos_tse.governadores(self.base, self.saida, *arg):
+            self.e[uf]["foto"] = 1
+        for i in fotos_tse.retratos(self.base, self.saida, "pref", 2024, {i: sq for i, (sq, _) in quem.items()}, uf_de, maiores, *arg):
+            self.f[i]["no_cargo"]["foto"] = 1
+        for uf, sem in fotos_tse.folhas(self.base, self.saida, "cand", 2026, getattr(self, "cand_sq", {}), lambda uf: uf, lambda uf: uf, *arg).items():
+            self.uf[uf]["cand_sem_foto"] = sem
+        for i, sem in fotos_tse.folhas(self.base, self.saida, "ver", 2024, getattr(self, "ver_sq", {}), uf_de, maiores, *arg).items():
+            self.f[i]["ver_sem_foto"] = sem
+
+    # ------------------------------------------------------------------ o que as fichas do estado dividem
+    CAMPOS_UF = ["id", "nome", "pop", "pref", "part", "sit", "rep", "em", "bf", "pib", "pres", "x", "y"]
+
+    def _linha_uf(self, i):
+        """Uma cidade nos mapas, tabelas e réguas: repasses, emendas e PIB por habitante, Bolsa Família por mil habitantes."""
+        x, n, pop = self.T.lista[i], self.lin[i], self.T.lista[i]["pop"]
+        hab = lambda v, c=0, k=1: None if v is None or not pop else round(k * v / pop, c) if c else _i(k * v / pop)
+        sit = (self.f[i].get("no_cargo") or {}).get("situacao")
+        return [i, x["nome"], pop, n.get("cargo"), n.get("cargo_part"), {"a_confirmar": 0}.get(sit, 1) if sit else None, hab(n.get("rep")),
+                hab(self.emh.get(i, 0 if self.emh else None)), hab(n.get("bf"), 1, 1000), hab(x["pib"]), n.get("pres")] + list(getattr(self, "centro", {}).get(i) or [None, None])
+
+    def _dividido(self):
+        linhas = {i: self._linha_uf(i) for i in self.T.lista}
+        for uf, x in self.uf.items():
+            x["campos"], x["mun"] = self.CAMPOS_UF, [linhas[i] for i, y in sorted(self.T.lista.items(), key=lambda z: -(z[1]["pop"] or 0)) if y["uf"] == uf]
+            self.gravar(self.saida, f"uf/{uf}.json", x)
+        est = []
+        for uf, e in self.e.items():
+            pop, rep, bf = e["pop"], None, ((e.get("prog") or {}).get("bf") or {}).get("familias")
+            if self.tem["transferencias"]:
+                j = self.anos.index(self.ano_cheio)
+                rep = sum((e.get(k) or {}).get("total", [0] * (j + 1))[j] for k in ("rep", "rep_mun"))
+            em = sum(a[1] for a in e.get("em_anos") or [])
+            est.append([uf, e["nome"], pop, _i(rep / pop) if rep and pop else None, _i(em / pop) if em and pop else None, round(1000 * bf / pop, 1) if bf and pop else None, _i(e["pib"] / pop) if e.get("pib") and pop else None])
+        self.gravar(self.saida, "comparar.json", {"campos": self.CAMPOS_UF, "capitais": [linhas[i] for i in CAPITAIS if i in linhas], "estados": est, "pres": getattr(self, "pres", None)})
+        self.gravar(self.saida, "nomes.json", {k: v.lista for k, v in self.nomes.items()} | {"dia_zero": DIA_ZERO.isoformat(), "emendas_desde": EMENDAS_DESDE})
+        for uf, e in self.e.items():
+            self.gravar(self.saida, f"estado_emendas/{uf}.json", {"uf": uf, "linhas": e.pop("emd", [])})
 
     # ------------------------------------------------------------------ gravação
     def fechar(self):
@@ -482,16 +611,13 @@ class _Gerador:
             "mcmv": self.tem["mcmv"] and {"ogu": self.resumo["mcmv"].get("referencia_ogu"), "fgts": self.resumo["mcmv"].get("referencia_fgts")},
             "mm": self.tem["mais_medicos"] and {"em": self.resumo["mais_medicos"].get("referencia")},
             "pac": self.pac_ok and {"em": self.resumo["novo_pac"].get("lista_de")},
+            "satelite": self.tem_mapa and "Sentinel-2 cloudless 2016, EOX, com dados Copernicus de 2016 e 2017",
             "fontes": fontes, "ano": self.ano, "fonte_bancada": self.fonte("camara", "senado")}
         self.gravar(self.saida, "municipios_ref.json", ref)
-        bancada = defaultdict(list)
-        for pid, p in m.parl.items():
-            if p.get("em_exercicio") and p.get("uf"):
-                bancada[p["uf"]].append([pid, p["nome"], p.get("partido"), p["casa"]])
+        self._dividido()
         for i, f in self.f.items():
             self.gravar(self.saida, f"municipio/{i}.json", f)
         for uf, e in self.e.items():
-            e["bancada"] = sorted(bancada[uf], key=lambda x: (x[3], chave_busca(x[1])))
             self.gravar(self.saida, f"estado/{uf}.json", e)
         campos = ["id", "nome", "uf", "pop", "pib", "rep", "rep_ano", "emp_ano", "emp", "bf", "mcmv", "mm", "pac", "pref", "pref_part", "pref_supl"]
         cargo = ["cargo_sit", "cargo", "cargo_part", "cargo_part_atual", "cargo_desde", "cargo_em", "cargo_fontes", "cargo_grau", "cargo_motivo"] if self.cobertura else []

@@ -97,14 +97,18 @@ def caminho(quadro, aneis, dx=0, dy=0):
     return "".join(partes)
 
 
-def contorno(malha, ibge, lado=400):
-    """O município sozinho, para o alto da ficha: {"w", "h", "d"}."""
-    aneis = malha["med"].get(ibge)
-    if not aneis:
-        return None
-    aneis = aneis if ibge == NORONHA else _continente(aneis)
+def encarte(malha, uf, ids, lado=240):
+    """O estado pequeno, sem as divisas, para o canto do mapa de satélite: ({"w", "h", "d"}, {ibge: (x, y)} com o meio de cada município)."""
+    aneis = _continente(malha["uf"][uf])
     q = Quadro(_caixa(aneis), lado)
-    return {"w": q.w, "h": q.h, "d": caminho(q, aneis)}
+    centros = {}
+    for i in ids:
+        ls = malha["min"].get(i)
+        if ls:
+            x0, y0, x1, y1 = _caixa([max(ls, key=_area)])
+            x, y = q.ponto((x0 + x1) / 2, (y0 + y1) / 2)
+            centros[i] = (min(max(x, 0), q.w), min(max(y, 0), q.h))
+    return {"w": q.w, "h": q.h, "d": caminho(q, aneis)}, centros
 
 
 def estado(malha, uf, ids, dados):
