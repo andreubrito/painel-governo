@@ -9,7 +9,7 @@ Só contexto de ficha (decisão do André de 22/12/2026): nada de pesquisa, proj
 
 O arquivo de 2024 já traz as eleições suplementares feitas depois (2025 e 2026), com a data de cada uma. Ele diz quem foi
 ELEITO, não quem está no cargo hoje: posse, morte, renúncia, cassação e afastamento não aparecem.
-Do arquivo de 2026 saem presidente, governador, senador e deputado federal; deputado estadual fica de fora.
+Do arquivo de 2026 saem presidente, governador, senador, deputado federal e deputado estadual (distrital, no Distrito Federal).
 
 O TSE regrava os arquivos todo dia sem mudar o resultado, então o dado anterior vale por uma semana no de 2024, que recebe
 eleições suplementares, e por um mês no de 2026 (`DIAS_VALIDADE`). Cada .zip repete tudo num arquivo do país inteiro: o
@@ -30,6 +30,7 @@ VOTOS_2024 = f"{RAIZ}/votacao_candidato_munzona/votacao_candidato_munzona_2024.z
 VOTOS_2026 = f"{RAIZ}/votacao_candidato_munzona/votacao_candidato_munzona_2026.zip"
 DIAS_VALIDADE = {"2024": 7, "2026": 30}
 FORMATO_2024 = 3      # muda quando o que se guarda de 2024 muda: o dado anterior no formato velho não serve (3: gênero declarado, para escrever "prefeita")
+FORMATO_2026 = 2      # 2: entram deputado estadual e distrital
 UFS = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split()
 
 
@@ -73,7 +74,7 @@ def _votos_2026(tmp, destino):
                    SQ_CANDIDATO as sq, any_value(NM_CANDIDATO) as nome, any_value(NM_URNA_CANDIDATO) as urna, any_value(SG_PARTIDO) as partido,
                    any_value(DS_SIT_TOT_TURNO) as situacao, sum(cast(QT_VOTOS_NOMINAIS_VALIDOS as bigint)) as votos,
                    sum(cast(QT_VOTOS_NOMINAIS as bigint)) as nominais
-            from {_ler(csv)} where CD_CARGO in ('1', '3', '5', '6') and SG_UF <> 'ZZ' group by all""")
+            from {_ler(csv)} where CD_CARGO in ('1', '3', '5', '6', '7', '8') and SG_UF <> 'ZZ' group by all""")
         con.execute(f"copy (select tse, cargo, turno, sq, votos from t where votos > 0) to '{tmp}/v_{sigla}.parquet' (format parquet)")
         con.execute(f"""copy (select sq, cargo, turno, case when cargo = 1 then 'BR' else any_value(uf) end as uf, any_value(nome) as nome,
                               any_value(urna) as urna, any_value(partido) as partido, any_value(situacao) as situacao,
@@ -106,7 +107,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     tmp = os.path.join(destino, "_arquivo")
     os.makedirs(tmp, exist_ok=True)
     resumo = {k: v for k, v in ant.items() if k != "sem_mudanca"} | {"consultado_em": hoje.isoformat(), "avisos": []}
-    tem24, tem26 = ant.get("formato_2024") == FORMATO_2024 and vale("2024", ["eleitos_2024.parquet", "vereadores_2024.parquet"]), vale("2026", ["votos_2026.parquet", "candidatos_2026.parquet"])
+    tem24, tem26 = ant.get("formato_2024") == FORMATO_2024 and vale("2024", ["eleitos_2024.parquet", "vereadores_2024.parquet"]), ant.get("formato_2026") == FORMATO_2026 and vale("2026", ["votos_2026.parquet", "candidatos_2026.parquet"])
     for ano, tem in (("2024", tem24), ("2026", tem26)):
         resumo[f"lido_{ano}_em"] = (ant.get(f"lido_{ano}_em") or ant.get("consultado_em")) if tem else hoje.isoformat()
     if not tem24:
@@ -116,6 +117,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     if not tem26:
         linhas, municipios, eleitos, presid = _votos_2026(tmp, destino)
         resumo |= {"linhas_votos": linhas, "municipios_2026": municipios, "eleitos_2026": {str(k): v for k, v in eleitos.items()},
+                   "formato_2026": FORMATO_2026,
                    "votos_presidente_1t": presid, "arquivo_2026_em": cabecalho(VOTOS_2026)[0]}
     shutil.rmtree(tmp, ignore_errors=True)
     log(f"  eleições: prefeito eleito em {resumo['municipios_com_prefeito_eleito']} municípios ({resumo['suplementares']} em eleição suplementar) e "
