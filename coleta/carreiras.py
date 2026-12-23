@@ -32,6 +32,21 @@ CARGOS_POR_VEZ = 40
 CAMPOS = "pid, ano, turno, cargo, lugar, uf, partido, situacao, votos, suplementar"
 
 
+def _tenta(con, csv, sql):
+    """Alguns arquivos antigos trazem bytes de controle que não existem em latin-1 e o leitor recusa: viram espaço, e a leitura se repete."""
+    try:
+        return con.execute(sql)
+    except duckdb.InvalidInputException as e:
+        if "latin-1" not in str(e):
+            raise
+    tabela = bytes(32 if 0x7F <= b <= 0x9F else b for b in range(256))
+    with open(csv, "rb") as f, open(csv + ".limpo", "wb") as g:
+        while parte := f.read(16 << 20):
+            g.write(parte.translate(tabela))
+    os.replace(csv + ".limpo", csv)
+    return con.execute(sql)
+
+
 def _norm(c):
     return f"trim(regexp_replace(upper(strip_accents({c})), '[^A-Z ]+', ' ', 'g'))"
 
@@ -67,7 +82,7 @@ def _candidaturas(con, tmp, log):
     for ano in ANOS:
         nome = f"consulta_cand_{ano}_BRASIL.csv"
         csv = extrair_do_zip(f"{RAIZ}/consulta_cand/consulta_cand_{ano}.zip", tmp, [nome])[nome]
-        con.execute(f"""insert into c select {ano}, try_cast(NR_TURNO as integer), SG_UE, SG_UF, NM_UE, {_norm('DS_CARGO')}, NR_CANDIDATO, {_norm('NM_CANDIDATO')},
+        _tenta(con, csv, f"""insert into c select {ano}, try_cast(NR_TURNO as integer), SG_UE, SG_UF, NM_UE, {_norm('DS_CARGO')}, NR_CANDIDATO, {_norm('NM_CANDIDATO')},
                         try_strptime(DT_NASCIMENTO, '%d/%m/%Y')::date, case when regexp_matches(NR_TITULO_ELEITORAL_CANDIDATO, '^[0-9]{{10,12}}$') then lpad(NR_TITULO_ELEITORAL_CANDIDATO, 12, '0') end,
                         SG_PARTIDO, DS_SIT_TOT_TURNO, NM_TIPO_ELEICAO ilike '%suplementar%' from {_ler(csv)}""")
         os.remove(csv)
@@ -102,7 +117,7 @@ def _votos(con, tmp, log):
         csv = extrair_do_zip(f"{RAIZ}/votacao_candidato_munzona/votacao_candidato_munzona_{ano}.zip", tmp, [nome])[nome]
         cols = [x[0] for x in con.execute(f"describe select * from {_ler(csv)}").fetchall()]
         validos = "coalesce(nullif(try_cast(QT_VOTOS_NOMINAIS_VALIDOS as bigint), 0), try_cast(QT_VOTOS_NOMINAIS as bigint))" if "QT_VOTOS_NOMINAIS_VALIDOS" in cols else "try_cast(QT_VOTOS_NOMINAIS as bigint)"
-        con.execute(f"""insert into v select {ano}, try_cast(NR_TURNO as integer) as t, SG_UE, {_norm('DS_CARGO')} as cg, NR_CANDIDATO, sum({validos})
+        _tenta(con, csv, f"""insert into v select {ano}, try_cast(NR_TURNO as integer) as t, SG_UE, {_norm('DS_CARGO')} as cg, NR_CANDIDATO, sum({validos})
                         from {_ler(csv)} where NR_CANDIDATO in (select numero from l where ano = {ano}) and SG_UE in (select ue from l where ano = {ano}) group by all""")
         os.remove(csv)
     log(f"  carreiras: votos de {con.execute('select count(*) from l').fetchone()[0]} candidaturas conferidos")

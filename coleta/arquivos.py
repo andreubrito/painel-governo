@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.request
 import zipfile
+import zlib
 
 from .http import AGENTE, FalhaDeColeta, _contexto, _restante, em_paralelo
 
@@ -74,7 +75,10 @@ class _Remoto(io.RawIOBase):
                 with urllib.request.urlopen(req, timeout=min(120, max(5, resta)), context=_contexto()) as r:
                     if r.status != 206:
                         raise FalhaDeColeta(f"o servidor não entrega o arquivo em partes (HTTP {r.status})")
+                    veio = (r.headers.get("Content-Range") or "").split("/")[0].split()[-1:]
                     d = r.read()
+                if veio and veio[0] != f"{self.pos}-{ate}":
+                    raise FalhaDeColeta(f"parte trocada: pedido {self.pos}-{ate}, veio {veio[0]}")
                 if len(d) != ate - self.pos + 1:
                     raise FalhaDeColeta(f"parte incompleta: {len(d)} bytes")
                 b[:len(d)] = d
@@ -97,8 +101,14 @@ def extrair_do_zip(url, destino, nomes, trabalhadores=4, parte=8 << 20):
         return zipfile.ZipFile(io.BufferedReader(_Remoto(url, tamanho), parte))
 
     def um(nome):
-        with abrir() as z:
-            return z.extract(nome, destino)
+        for tentativa in range(4):   # o servidor às vezes devolve um pedaço trocado: a leitura recomeça do zero
+            try:
+                with abrir() as z:
+                    return z.extract(nome, destino)
+            except (zipfile.BadZipFile, zlib.error, EOFError):
+                if tentativa == 3:
+                    raise
+                time.sleep(3 * (tentativa + 1))
     saida = {}
     for nome, r in em_paralelo(um, nomes, trabalhadores):
         if isinstance(r, Exception):
