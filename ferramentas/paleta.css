@@ -27,6 +27,7 @@ body{font-weight:400;font-variant-numeric:tabular-nums}
 .co-btn--pri:hover{background:var(--area-escura)}
 .placa{border-radius:10px;color:var(--ink)}
 .placa--C{background:var(--camara-lav)}.placa--S{background:var(--senado-lav)}
+.placa__nome svg{display:none}
 .placa--C .placa__nome{color:var(--camara)}.placa--S .placa__nome{color:var(--senado)}
 .placa__saldo{font-weight:400;letter-spacing:-.025em}
 .placa__nums{border-top-color:var(--line-2)}.placa__nums dt{opacity:1;color:var(--sec)}

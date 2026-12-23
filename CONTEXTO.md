@@ -245,7 +245,7 @@ Pedido do André em 15/12/2026 (itens 4 e 5 da lista do que mais acrescentar): e
 - **Fotos** (`recortes/fotos_tse.py`): prefeitos, governadores, vereadores e candidatos de 2026, do registro de candidatura no TSE, lidas em partes do .zip. Vereadores e candidatos vão em folhas de um arquivo só. **Satélite** (`recortes/satelite.py`): EOX de 2016, o único ano com licença livre, com crédito no mapa. Os dois guardam o que já veio em `dados/base/_fotos_*` e `_satelite`; o que passa do prazo (`PAINEL_FOTOS_SEGUNDOS`, `PAINEL_FOLHAS_SEGUNDOS`, `PAINEL_SATELITE_SEGUNDOS`) fica para a rotina seguinte, das cidades maiores para as menores, e a ficha sai com as iniciais no lugar.
 - **Tamanho.** O pacote passou de 57 para cerca de 85 a 90 MB, perto do limite de 100 MB do plano Hobby; a rotina escreve o tamanho no registro. Se crescer, baixe `QUALIDADE` em `satelite.py` ou a das folhas.
 - **Presidente da câmara municipal.** Decisão do André: em janeiro, coletar só as 627 cidades com fonte automática (SAPL, do Interlegis); as demais ficam “a confirmar”, sem pesquisa cidade por cidade. A maioria das mesas troca em 01/01/2027.
-- **Conferido em 23/12:** @@CONF@@
+- **Conferido em 23/12:** todas as rotas de `testes/navegador.js` nas quatro larguras e as interações das páginas novas (só `/dados` acusou, por três fontes que esta cópia local nunca coletou); 60 de 62 números iguais aos das páginas oficiais, e os 2 diferentes são a troca de um deputado do Avante para o Podemos no mesmo dia; votos para presidente de 2026 iguais ao total do TSE; cores, textos, leitura, validação e prefeitos sem diferença. Não conferido: aparelho real e leitor de tela.
 
 ## Notas datadas
 
