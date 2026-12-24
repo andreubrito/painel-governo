@@ -103,15 +103,15 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         return {k: v for k, v in antes.items() if k != "em"}, False
 
     lidos = novos = falhas = 0
-    for ibge, r in em_paralelo(um, parte, TRABALHADORES):
+    for ibge, r in em_paralelo(um, parte, TRABALHADORES, desiste=8):
         if isinstance(r, Exception):
-            falhas += 1
+            falhas, erro = falhas + 1, r
         elif r is not None:
             lidos += 1
             novos += r[1]
             visto[ibge] = r[0] | {"em": hoje.isoformat()}
-    if parte and falhas > max(10, 0.2 * (lidos + falhas)):
-        raise FalhaDeColeta(f"digisus: {falhas} de {lidos + falhas} consultas falharam")
+    if falhas and (not lidos or falhas > max(10, 0.2 * (lidos + falhas))):
+        raise FalhaDeColeta(f"digisus: {falhas} de {lidos + falhas} consultas falharam (a última: {str(erro)[:200]})")
     gravar_json(os.path.join(destino, "gestores.json"), {"visto": visto})
     com = sum(1 for v in visto.values() if v.get("nome"))
     resumo = {"municipios": len(municipios), "vistos": len(visto), "com_nome": com, "lidos_agora": lidos, "relatorios_novos": novos, "falhas": falhas,
