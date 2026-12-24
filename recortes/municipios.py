@@ -212,7 +212,7 @@ class _Gerador:
             if ano == self.anos[-1]:                    # o último ano publicado: em janeiro ainda é o que terminou
                 self.lin[i]["rep_ano"] = _i(v)
         for uf, ls in self._por_uf({i: n["rep"] for i, n in self.lin.items() if n.get("rep", 0) > 0}).items():
-            self.e[uf]["rep_cidades"], self.e[uf]["rep_hab"] = ls
+            self.e[uf]["rep_cidades"], self.e[uf]["rep_hab"], self.e[uf]["rep_soma"] = ls
         self.nac["repasses"] = {"anos": self.anos, "por_destino": [[a, d, _r(v)] for a, d, v in q("select mes // 100, destino, sum(valor) from t group by all order by 1, 2")]}
         # o último mês fechado, para a Hoje
         fechados = [x for x in meses if x not in self.incompletos]
@@ -221,13 +221,15 @@ class _Gerador:
             self.nac["mes"] = {"mes": u, "total": _r(q(f"select sum(valor) from tm where mes = {u}")[0][0]), "fpm": _r(q(f"select sum(valor) from tm where mes = {u} and bloco = 'fpm'")[0][0])}
 
     def _por_uf(self, valores, resto=lambda i: []):
-        """{uf: (as cidades com os maiores valores, as com os maiores valores por habitante)}, cada uma como [ibge, nome, valor, ...resto]."""
+        """{uf: (as cidades com os maiores valores, as com os maiores valores por habitante, resumo)}, cada cidade como [ibge, nome, valor, ...resto].
+        O resumo diz o que as listas não mostram: [soma de todas as cidades, quantas receberam, valor por habitante da cidade do meio]."""
         por, lista = defaultdict(list), self.T.lista
         for i, v in valores.items():
             por[lista[i]["uf"]].append((v, i))
         linha = lambda v, i: [i, lista[i]["nome"], _i(v), *resto(i)]
         return {uf: ([linha(v, i) for v, i in sorted(ls, key=lambda x: (-x[0], x[1]))[:N_CIDADES]],
-                     [linha(v, i) for v, i in sorted((x for x in ls if lista[x[1]]["pop"]), key=lambda x: (-x[0] / lista[x[1]]["pop"], x[1]))[:N_CIDADES]]) for uf, ls in por.items()}
+                     [linha(v, i) for v, i in sorted((x for x in ls if lista[x[1]]["pop"]), key=lambda x: (-x[0] / lista[x[1]]["pop"], x[1]))[:N_CIDADES]],
+                     [_i(sum(v for v, _ in ls)), len(ls), round(statistics.median([v / lista[i]["pop"] for v, i in ls if lista[i]["pop"]] or [0]), 2)]) for uf, ls in por.items()}
 
     # ------------------------------------------------------------------ emendas por município
     def emendas(self):
@@ -336,8 +338,9 @@ class _Gerador:
             if em > 0:
                 self.emh_tipo[t][i] = [float(em), float(pg or 0)]
         for t, por in self.emh_tipo.items():
-            for uf, (total, hab) in self._por_uf({i: v[0] for i, v in por.items()}, lambda i: [_i(por[i][1])]).items():
-                self.e[uf].setdefault("em_cidades", {})[t], self.e[uf].setdefault("em_hab", {})[t] = total, hab
+            for uf, (total, hab, resumo) in self._por_uf({i: v[0] for i, v in por.items()}, lambda i: [_i(por[i][1])]).items():
+                for campo, x in (("em_cidades", total), ("em_hab", hab), ("em_soma", resumo)):
+                    self.e[uf].setdefault(campo, {})[t] = x
         self._resumo_emendas()
 
     def _resumo_emendas(self):

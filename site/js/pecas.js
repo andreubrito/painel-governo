@@ -195,7 +195,7 @@ window.Q = (function () {
   const vai = (k, t, sec) => `<button type="button" class="ver" data-ir="${k}"${sec ? ` data-sec="${sec}"` : ''}>${t}</button>`;
   // quadros de número com o desenho embaixo: x = [rótulo, valor, desenho, frase, medida]. Com medida, o quadro inteiro é um botão que
   // abre a comparação em tamanho grande (paginas/comparar.js)
-  const regs = (l, nota) => l.length ? `<div class="regs">${l.map(x => { const t = `<span>${x[0]}${x[4] ? AMPLIA : ''}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span>`; return x[4] ? `<button type="button" data-cmp="${x[4]}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}${nota ? `<p class="fonte">${nota}</p>` : ''}</div>` : '';
+  const regs = (l, nota) => l.length ? `<div class="regs${l.some(x => x[4]) ? ' regs--a' : ''}">${l.map(x => { const t = `<span>${x[0]}${x[4] ? AMPLIA : ''}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span>`; return x[4] ? `<button type="button" data-cmp="${x[4]}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}${nota ? `<p class="fonte">${nota}</p>` : ''}</div>` : '';
   // o que está em aberto: até três números que levam à aba certa. x = [aba, número, frase]
   const aberto = l => l.length ? `<div class="abt"><h3>Em andamento com a União</h3><div>${l.map(x => `<button type="button" data-ir="${x[0]}"><strong>${x[1]}</strong><span class="sub">${x[2]}</span></button>`).join('')}</div></div>` : '';
   // sem nome ainda, só a frase: o retrato vazio e o título grande anunciavam uma informação que não existe

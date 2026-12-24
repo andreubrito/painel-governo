@@ -14,7 +14,7 @@ window.K = (function () {
       r && ['rep', { t: `Repasses da União por habitante, ${r.ano_cheio}`, c: 'Repasses', f: inteiro, nota: estado ? 'O que a União pagou no ano ao governo do estado e às prefeituras, dividido pela população.' : 'O que a União pagou no ano à prefeitura e aos fundos municipais, dividido pela população.', log: 1, fonte: 'transferencias' }],
       m && ['em', { t: `Emendas por habitante, ${a[0]} a ${a[a.length - 1]}`, c: 'Emendas', f: inteiro, nota: `Emendas dos orçamentos de ${a[0]} a ${a[a.length - 1]} já empenhadas, divididas pela população.`, fonte: 'empenhos' }],
       ref.bf && ['bf', { t: 'Famílias no Bolsa Família por mil habitantes', c: 'Bolsa Família', f: v => n(v), nota: `Famílias atendidas em ${F.mesAno(ref.bf.meses[ref.bf.meses.length - 1])} para cada mil habitantes.`, fonte: 'bolsa_familia' }],
-      ['pib', { t: `PIB por habitante, ${ref.ibge.pib}`, c: 'PIB', f: inteiro, nota: 'Tudo o que se produziu no ano, dividido pela população. Não é a renda de quem mora ali.', log: 1, fonte: 'municipios' }],
+      ['pib', { t: `PIB por habitante, ${ref.ibge.pib}`, c: 'PIB', f: inteiro, nota: 'Tudo o que se produziu no ano, dividido pela população. Não é a renda de quem mora ali.', log: 1, fonte: p ? 'perfil' : 'municipios', quem: 'IBGE' }],
       ['pop', { t: `População, ${ref.ibge.pop}`, c: 'População', f: v => n(v), nota: `Habitantes, na estimativa do IBGE de ${ref.ibge.pop}.`, log: 1, fonte: 'municipios' }],
       p && ['idh', { t: estado ? `IDH, ${p.idh_uf[p.idh_uf.length - 1]}` : `IDH municipal, ${p.idh[p.idh.length - 1]}`, c: 'IDH', f: v => n(v, 3), e: v => n(v, 2), barra: 0, nota: `De 0 a 1, junta escola, tempo de vida e renda. ${estado ? 'O dos estados sai todo ano.' : 'O das cidades só sai com o Censo: o de 2022 ainda não foi publicado.'}`, fonte: 'perfil', quem: 'Atlas do Desenvolvimento Humano (Pnud, Ipea e Fundação João Pinheiro)' }],
       p && ['idade', { t: `Idade mediana, ${p.censo}`, c: 'Idade', f: v => `${n(v)} anos`, barra: 0, nota: 'Metade dos moradores tem menos que essa idade e metade tem mais.', fonte: 'perfil', quem: `IBGE, Censo de ${p.censo}` }],
@@ -29,7 +29,7 @@ window.K = (function () {
   const faixaIdh = v => v >= .8 ? 'Muito alto' : v >= .7 ? 'Alto' : v >= .6 ? 'Médio' : v >= .5 ? 'Baixo' : 'Muito baixo';
 
   // os números básicos, em faixa. l = [[medida, rótulo, valor, apoio, grupo]]; sem medida, não abre nada
-  const fatos = (l, falta) => `<div class="fatos">${l.filter(Boolean).map(([k, rot, v, sub, g]) => { const t = `<span class="fatos__r">${rot}</span><span class="fatos__v"><strong>${v}</strong>${k ? Q.AMPLIA : ''}</span><span class="sub">${sub}</span>`; return k ? `<button type="button" data-cmp="${k}${g ? '.' + g : ''}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}${falta ? `<p class="fatos__n sub">${falta}</p>` : ''}</div>`;
+  const fatos = (l, falta) => `<div class="fatos">${l.filter(Boolean).map(([k, rot, v, sub, g]) => { const t = `<span class="fatos__r">${rot}</span><span class="fatos__v"><strong${v.length > 11 ? ' class="lg"' : ''}>${v.replace(/ (km²|anos)$/, ' <small>$1</small>')}</strong>${k ? Q.AMPLIA : ''}</span><span class="sub">${sub}</span>`; return k ? `<button type="button" data-cmp="${k}${g ? '.' + g : ''}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}${falta ? `<p class="fatos__n sub">${falta}</p>` : ''}</div>`;
 
   // posição de quem está na ficha entre os do grupo, do maior para o menor
   const lugarDe = (l, k, v) => l.filter(x => x[k] > v).length + 1;
@@ -57,9 +57,16 @@ window.K = (function () {
   let regua = null;
   const largura = (t, px, peso) => { regua = regua || document.createElement('canvas').getContext('2d'); regua.font = `${peso} ${px}px Geist, system-ui, Arial, sans-serif`; return regua.measureText(t).width; };
 
-  /* Os nomes em volta da linha, cada um ligado ao seu ponto por um traço que não atravessa outro nome nem outro ponto. Tenta
-     várias ordens de escrita (sempre as mesmas, para o desenho não mudar de uma visita para outra) e fica com a que escreve
-     mais nomes, mais perto da linha. pts = [{x, y, t, w, eu}]; todos = os pontos [[x, y]]; xm = onde passa o risco do meio */
+  /* Os nomes em volta da linha, cada um ligado ao seu ponto por um traço que não atravessa outro nem encosta em outro nome ou
+     ponto: reto quando dá; inclinado quando só assim se sai do meio dos vizinhos. Tenta várias ordens de escrita (sempre as
+     mesmas, para o desenho não mudar de uma visita para outra) e fica com a que escreve mais nomes, mais perto da linha.
+     pts = [{x, y, t, w, eu}]; todos = os pontos [[x, y]]; xm = onde passa o risco do meio */
+  const DESVIOS = [[0], [10, -10, 20, -20, 32, -32, 46, -46, 62, -62]];
+  // um traço é [x de cima, y de cima, x de baixo, y de baixo]
+  const emY = (s, y) => s[0] + (s[2] - s[0]) * (y - s[1]) / (s[3] - s[1] || 1);
+  const naCaixa = (s, c) => { const a = Math.max(s[1], c[1]), z = Math.min(s[3], c[3]); if (a >= z) return false; const u = emY(s, a), v = emY(s, z); return Math.max(u, v) > c[0] - 3 && Math.min(u, v) < c[2] + 3; };
+  const cruza = (s, t) => { const a = Math.max(s[1], t[1]), z = Math.min(s[3], t[3]); return a < z && (emY(s, a) - emY(t, a)) * (emY(s, z) - emY(t, z)) < 0; };
+  const distancia = (s, x, y) => { const dx = s[2] - s[0], dy = s[3] - s[1], k = Math.max(0, Math.min(1, ((x - s[0]) * dx + (y - s[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(s[0] + k * dx - x, s[1] + k * dy - y); };
   function rotular(pts, todos, W, r, ALT, xm) {
     const base = [Math.min(...todos.map(p => p[1])) - r - 13, Math.max(...todos.map(p => p[1])) + r + 13], MAX = 7;
     let semente = 7, melhor = null;
@@ -67,21 +74,24 @@ window.K = (function () {
     for (let volta = 0; volta < (pts.length > 2 ? 260 : 1) && !(melhor && melhor.faltam === 0 && volta > melhor.volta + 60); volta++) {
       const cx = [], tr = [], sai = [];
       let custo = 0, faltam = 0;
-      const livre = (b, x, y0, y1) => b[0] >= 0 && b[2] <= W && !cx.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1] || x > c[0] - 3 && x < c[2] + 3 && y0 < c[3] && y1 > c[1])
-        && !tr.some(t => t[0] > b[0] - 3 && t[0] < b[2] + 3 && t[1] < b[3] && t[2] > b[1]) && !todos.some(p => Math.abs(p[0] - x) < r + 1.5 && p[1] > y0 + .5 && p[1] < y1 - .5);
+      const livre = (b, t, p) => b[0] >= 0 && b[2] <= W && !cx.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1] || naCaixa(t, c))
+        && !tr.some(u => naCaixa(u, b) || cruza(u, t)) && !todos.some(q => (q[0] !== p.x || q[1] !== p.y) && distancia(t, q[0], q[1]) < r + 1.5);
       // quem está na ficha escreve primeiro; os outros, da esquerda para a direita com cada vez mais acaso
       const ordem = pts.map(p => [p.eu ? -1e9 : (volta % 2 ? -p.x : p.x) + (sorte() - .5) * volta * 4, p]).sort((a, b) => a[0] - b[0]);
       for (const [, p] of ordem) {
         let achou = null;
-        for (let k = 0; k < MAX && !achou; k++) for (const s of [-1, 1]) for (const a of [0, 1, 2]) {
-          const y = (s < 0 ? base[0] : base[1]) + s * k * ALT, x0 = a === 0 ? p.x - p.w / 2 : a === 1 ? p.x - 4 : p.x - p.w + 4, de = p.y + s * (r + 1), ate = y - s * (ALT / 2 - 2), b = [x0 - 5, y - ALT / 2, x0 + p.w + 5, y + ALT / 2];
-          if (!livre(b, p.x, Math.min(de, ate), Math.max(de, ate))) continue;
-          const c = k * 2 + (a ? .6 : 0) + (xm > b[0] && xm < b[2] ? 2.5 : 0) + sorte() * .8;
-          if (!achou || c < achou.c) achou = { c, b, p, x: x0, y, de, ate };
+        for (const ds of DESVIOS) for (let k = 0; k < MAX && !achou; k++) for (const s of [-1, 1]) for (const d of ds) for (const a of [0, 1, 2]) {
+          const y = (s < 0 ? base[0] : base[1]) + s * k * ALT, ate = y - s * (ALT / 2 - 2), alto = Math.abs(ate - p.y), xe = p.x + d;
+          if (Math.abs(d) > alto) continue;
+          const f = (r + 1) / Math.hypot(d, alto), x0 = a === 0 ? xe - p.w / 2 : a === 1 ? xe - 4 : xe - p.w + 4, b = [x0 - 5, y - ALT / 2, x0 + p.w + 5, y + ALT / 2];
+          const de = [p.x + d * f, p.y + s * alto * f], t = s < 0 ? [xe, ate, ...de] : [...de, xe, ate];
+          if (!livre(b, t, p)) continue;
+          const c = k * 2 + (a ? .6 : 0) + Math.abs(d) / 12 + (xm > b[0] && xm < b[2] ? 2.5 : 0) + sorte() * .8;
+          if (!achou || c < achou.c) achou = { c, b, p, x: x0, y, t };
         }
         // quem está na ficha tem o nome escrito sempre, mesmo que o traço passe por cima de outros pontos
-        if (!achou && p.eu) { const s = p.y > 0 ? 1 : -1, y = s < 0 ? base[0] : base[1], x0 = Math.min(Math.max(p.x - p.w / 2, 5), W - p.w - 5); achou = { c: 0, b: [x0 - 5, y - ALT / 2, x0 + p.w + 5, y + ALT / 2], p, x: x0, y, de: p.y + s * (r + 1), ate: y - s * (ALT / 2 - 2) }; }
-        if (achou) { cx.push(achou.b); tr.push([p.x, Math.min(achou.de, achou.ate), Math.max(achou.de, achou.ate)]); sai.push(achou); custo += achou.c; } else { faltam++; custo += 1e3; }
+        if (!achou && p.eu) { const s = p.y > 0 ? 1 : -1, y = s < 0 ? base[0] : base[1], x0 = Math.min(Math.max(p.x - p.w / 2, 5), W - p.w - 5); const de = p.y + s * (r + 1), ate = y - s * (ALT / 2 - 2); achou = { c: 0, b: [x0 - 5, y - ALT / 2, x0 + p.w + 5, y + ALT / 2], p, x: x0, y, t: [p.x, Math.min(de, ate), p.x, Math.max(de, ate)] }; }
+        if (achou) { cx.push(achou.b); tr.push(achou.t); sai.push(achou); custo += achou.c; } else { faltam++; custo += 1e3; }
       }
       if (!melhor || custo < melhor.custo) melhor = { custo, sai, faltam, volta };
     }
@@ -89,7 +99,8 @@ window.K = (function () {
   }
 
   /* g = { l: [{id, nome, sigla, url, ...medidas}], eu: id, nome: 'capitais', um: '1ª' ou '1º' }; M = a medida. Desenha para a
-     largura W, em pontos da tela: o texto nunca encolhe */
+     largura W, em pontos da tela: o texto nunca encolhe. Com sigla (estados e capitais), ela vai dentro do ponto; sem ela, os
+     nomes vão em volta da linha */
   function linha(W, g, M, k) {
     const l = g.l.filter(x => x[k] != null), eu = l.find(x => x.id === g.eu), siglas = l[0] && l[0].sigla, estreito = W < 640;
     const vs = l.map(x => x[k]), mn = Math.min(...vs), mx = Math.max(...vs), log = M.log && mn > 0 && mx / mn > 30, e = log ? Math.log10 : v => v;
@@ -117,7 +128,7 @@ window.K = (function () {
     return `<svg class="cmpl${siglas ? ' cmpl--s' : ''}" width="${W}" height="${H}" viewBox="0 ${f1(alto)} ${W} ${H}" role="img" aria-label="${esc(`${M.t}: ${l.length} ${g.nome}, de ${M.f(mn)} a ${M.f(mx)}. ${tm}.`)}">
       ${eixo.map(([x]) => `<path class="gr" d="M${f1(x)} ${f1(alto + 26)}V${f1(baixo + 4)}"/>`).join('')}<path class="ln" d="M0 0H${W}"/><path class="md" d="M${f1(xm)} ${f1(alto + 22)}V${f1(baixo + 4)}"/>
       <text class="mdt" x="${f1(am === 'start' ? 0 : am === 'end' ? W : xm)}" y="${f1(alto + 14)}" text-anchor="${am}">${esc(tm)}</text>${rotEixo}
-      ${nomes.map(z => `<path class="tr${z.p.eu ? ' tr--eu' : ''}" d="M${f1(z.p.x)} ${f1(z.de)}V${f1(z.ate)}"/><text class="nm${z.p.eu ? ' nm--eu' : ''}" x="${f1(z.x)}" y="${f1(z.y + 5)}">${esc(z.p.t)}</text>`).join('')}
+      ${nomes.map(z => `<path class="tr${z.p.eu ? ' tr--eu' : ''}" d="M${f1(z.t[0])} ${f1(z.t[1])}L${f1(z.t[2])} ${f1(z.t[3])}"/><text class="nm${z.p.eu ? ' nm--eu' : ''}" x="${f1(z.x)}" y="${f1(z.y + 5)}">${esc(z.p.t)}</text>`).join('')}
       ${ordem.map(ponto).slice(1).join('')}${ordem.length ? ponto(ordem[0], 0) : ''}</svg>${log ? '<p class="fonte">Nesta medida, cada marca do eixo vale dez vezes a anterior: sem isso, quase todos ficariam amontoados na ponta esquerda.</p>' : ''}`;
   }
 
@@ -126,7 +137,7 @@ window.K = (function () {
     const l = g.l.filter(x => x[k] != null).sort((a, b) => b[k] - a[k] || a.nome.localeCompare(b.nome, 'pt-BR')), mx = Math.max(...l.map(x => x[k]), 1e-9), eu = l.findIndex(x => x.id === g.eu);
     const li = (x, sep) => `<li data-i="${x.id}" class="${x.id === g.eu ? 'eu' : ''}${sep ? ' sep' : ''}"><i>${lugarDe(l, k, x[k])}</i>${x.sigla ? P.bandeira(x.sigla) : ''}<span><a href="${x.url}">${esc(x.nome)}</a></span><b>${M.f(x[k])}</b>${M.barra === 0 ? '' : Q.trilho(x[k], mx, null, x.id === g.eu ? '' : 'e')}</li>`;
     return Q.abre(l.length, l.length <= 45 ? 45 : 15, q => `<ol class="cmp__l${l[0] && l[0].sigla ? ' cmp__l--uf' : ''}">${l.slice(0, q).map(x => li(x)).join('')}${eu >= q ? li(l[eu], 1) : ''}</ol>`, { rotulo: `Mostrar as ${n(l.length)}`,
-      pe: Q.csv(`${csv}_${k}`, [['Posição', x => lugarDe(l, k, x[k])], [l[0] && l[0].sigla ? 'Estado' : 'Cidade', x => x.nome], [M.t, x => String(x[k]).replace('.', ',')]], l) });
+      pe: Q.csv(`${csv}_${k}`, [['Posição', x => lugarDe(l, k, x[k])], [g.nome === 'estados' ? 'Estado' : 'Cidade', x => x.nome], [M.t, x => String(x[k]).replace('.', ',')]], l) });
   }
 
   // ---------- a janela ----------

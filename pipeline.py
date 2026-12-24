@@ -195,6 +195,7 @@ def gerar_recortes(dados, cfg, hoje, log):
     from recortes.gerar import Recortes, gravar
     from tratamento.modelo import Modelo
     base = os.path.join(dados, "base")
+    shutil.rmtree(os.path.join(base, "_satelite"), ignore_errors=True)   # a imagem de satélite saiu do site em 24/12/2026: o que estava guardado só ocupava o cache
     meta = {}
     for f in FONTES:
         c = ler_json(os.path.join(base, f, "_coleta.json"))

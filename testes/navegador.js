@@ -1050,23 +1050,49 @@ const letraEToque = () => {
         const sug = await pg.textContent('#csSug [role="option"]');
         await Promise.all([pg.waitForURL(/municipio|busca/, { timeout: 15000 }), pg.press('#buscaTopo', 'Enter')]); await pg.waitForLoadState('networkidle');
         confere(/Recife/.test(sug) && /Município/.test(sug) && /\/municipio\?id=2611606/.test(pg.url()), `${L} a busca sugere o município e abre a ficha`, { sug, url: pg.url() });
-        // abre no resumo: quem governa com foto, o satélite, os números entre as capitais (quatro, com todas as fontes lidas), o que está em andamento e cinco abas
+        // abre no resumo: quem governa com foto, o mapa desenhado, os números básicos, os que se comparam entre as capitais (quatro, com todas as fontes lidas), o que está em andamento e as abas
         await pg.waitForSelector('#ficha .regs', { timeout: 15000 });
         const al = await pg.evaluate(async () => {
           const larg = document.documentElement.clientWidth, [m, ref] = await Promise.all(['municipio/2611606', 'municipios_ref'].map(async a => (await fetch(`/recortes/${a}.json`)).json()));
           const vis = (s, min) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width >= min && r.height >= min && r.left >= 0 && r.right <= larg + 1; };
           const foto = document.querySelector('.quem__foto');
           if (foto) await foto.decode().catch(() => {});
-          // o teste do pedido de revisão baixa só uma parte dos quadros: os que faltam vêm ditos no recorte, e os desenhados têm de existir
-          const quadros = [...document.querySelectorAll('.sat image')], noAr = await Promise.all(quadros.map(x => fetch(x.href.baseVal).then(r => r.ok, () => false)));
-          return { h1: document.querySelector('.cabf h1').textContent, bandeira: vis('.cabf .band', 14), satelite: vis('.sat svg', 100),
-            // cada quadro tem 512 pixels do mosaico e o desenho vai em meios pontos: fora dessa escala, o contorno cai no lugar errado
-            escala: !m.sat || [...document.querySelectorAll('.sat image')].every(x => Math.abs(x.width.baseVal.value - 1024 * m.sat.v[1]) < 2), quadros: quadros.length, quadrosNoAr: noAr.every(Boolean), semQuadro: ((m.sat || {}).sem || []).length, satNaBase: !!m.sat, camara: !!document.querySelector('.pcam'),
-            fotoNaBase: !!(m.no_cargo && m.no_cargo.foto), foto: !!foto && foto.complete && foto.naturalWidth > 0, abas: document.querySelectorAll('.abas--pg [role="tab"]').length, numeros: document.querySelectorAll('.regs > div').length,
+          const abre = s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : { width: 0 }; }, mapa = abre('.carta svg'), eu = abre('.carta path.eu'), nomes = [...document.querySelectorAll('.carta .nms text')].map(x => x.textContent), br = x => x.toLocaleString('pt-BR');
+          return { h1: document.querySelector('.cabf h1').textContent, bandeira: vis('.cabf .band', 14), mapa: vis('.carta--ok svg', 200), encarte: vis('.carta .enc svg', 40), camara: !!document.querySelector('.pcam'),
+            // o contorno da cidade cai dentro do mapa, com os vizinhos em volta e o nome dela escrito
+            dentro: eu.width > 20 && eu.left >= mapa.left - 1 && eu.right <= mapa.right + 1 && eu.top >= mapa.top - 1 && eu.bottom <= mapa.bottom + 1, vizinhos: new Set([...document.querySelectorAll('.carta .lug a[data-i]')].map(a => a.dataset.i)).size, nome: nomes[0], nomes: nomes.length, vias: !!document.querySelector('.carta .br[d], .carta .br path'),
+            fatos: [...document.querySelectorAll('.fatos strong')].map(x => x.textContent.replace(/\s+/g, ' ')), base: ref.perfil ? [br(m.pop), String((m.perfil.idh[2][0] / 1000).toFixed(3)).replace('.', ','), `${m.perfil.n[0]} anos`, `R$ ${br(Math.round(m.perfil.n[13]))}`] : [br(m.pop)],
+            fotoNaBase: !!(m.no_cargo && m.no_cargo.foto), foto: !!foto && foto.complete && foto.naturalWidth > 0, abas: document.querySelectorAll('.abas--pg [role="tab"]').length, comPerfil: ref.perfil ? 6 : 5, numeros: document.querySelectorAll('.regs > button').length,
             naBase: 1 + ['rep', 'em', 'bf'].filter(k => ref[k]).length,   // PIB, repasses, emendas e Bolsa Família: a fonte que nunca foi lida não vira número
             aberto: document.querySelectorAll('.abt button').length };
         });
-        confere(al.h1 === 'Recife' && al.bandeira && al.satelite === al.satNaBase && (!al.satNaBase || al.quadros + al.semQuadro >= 1) && al.quadrosNoAr && al.escala && al.camara && al.foto === al.fotoNaBase && al.abas === 5 && al.numeros === al.naBase && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o satélite, ${al.numeros} números, o que está em andamento e cinco abas`, al);
+        confere(al.h1 === 'Recife' && al.bandeira && al.mapa && al.encarte && al.dentro && al.vizinhos >= 6 && al.nome === 'Recife' && al.nomes >= 4 && al.vias && al.camara && al.foto === al.fotoNaBase && al.abas === al.comPerfil && al.numeros === al.naBase && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o mapa com ${al.nomes} nomes, ${al.numeros} comparações, o que está em andamento e ${al.abas} abas`, al);
+        confere(al.base.every((v, i) => al.fatos[i] === v) && (al.base.length < 4 || al.fatos.length === 6), `${L} os números básicos do alto são os da base (${al.fatos.join(', ')})`, { tela: al.fatos, base: al.base });
+        // cada comparação abre maior: a sigla em cada ponto, sem um em cima do outro, a posição certa e a volta para o botão
+        await pg.click('.regs > button[data-cmp="pib"]'); await pg.waitForSelector('dialog[open] .cmpl');
+        const lerJanela = () => pg.evaluate(async () => {
+          const c = await (await fetch('/recortes/comparar.json')).json(), k = c.campos.indexOf('pib'), v = c.capitais.map(x => x[k]).filter(x => x != null), eu = c.capitais.find(x => x[0] === '2611606')[k], cx = document.querySelector('dialog[open]'), r = cx.getBoundingClientRect();
+          const cs = [...cx.querySelectorAll('.cmpl a[data-i]')].map(a => { const b = a.querySelector('circle').getBoundingClientRect(), t = a.querySelector('text'); return { x: b.left + b.width / 2, y: b.top + b.height / 2, r: b.width / 2, t: t ? t.textContent : '' }; }), sobre = cs.reduce((a, x, i) => a + cs.slice(i + 1).filter(y => Math.hypot(x.x - y.x, x.y - y.y) < x.r + y.r - .5).length, 0);
+          return { url: location.search, tit: cx.querySelector('h2').textContent, pontos: cx.querySelectorAll('.cmpl a[data-i]').length, siglas: new Set(cs.map(x => x.t).filter(t => /^[A-Z]{2}$/.test(t))).size, sobre, lista: cx.querySelectorAll('.cmp__l li').length, base: v.length, lugar: v.filter(x => x > eu).length + 1, dito: cx.querySelector('.cmp__eu').textContent, valor: cx.querySelector('.cmp__eu strong').textContent.replace(/\D/g, ''), eu, cabe: r.left >= 0 && r.right <= innerWidth + 1, csv: cx.querySelectorAll('[data-csvq]').length };
+        });
+        const j1 = await lerJanela();
+        await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+        const j2 = await pg.evaluate(() => ({ aberta: !!document.querySelector('dialog[open]'), foco: document.activeElement.dataset.cmp, url: location.search }));
+        confere(/comparar=pib/.test(j1.url) && j1.pontos === j1.base && j1.lista === j1.base && j1.siglas === j1.base && !j1.sobre && j1.dito.includes(`${j1.lugar}ª de ${j1.base} capitais`) && +j1.valor === j1.eu && j1.cabe && j1.csv === 1 && !j2.aberta && j2.foco === 'pib' && !/comparar/.test(j2.url), `${L} a comparação abre maior, com as ${j1.pontos} capitais na linha, cada uma com a sigla do estado, e o Recife em ${j1.lugar}º, e o Esc devolve ao botão`, { j1, j2 });
+        // o mapa abre maior, com mais nomes, e leva à ficha do vizinho
+        await pg.click('.carta__bt'); await pg.waitForSelector('dialog[open] .carta--ok .nms text');
+        const mg = await pg.evaluate(() => { const d = document.querySelector('dialog[open]'), s = d.querySelector('.carta svg').getBoundingClientRect(); return { larg: Math.round(s.width), nomes: d.querySelectorAll('.nms text').length, olinda: (d.querySelector('.lug a[data-i="2609600"]') || { getAttribute() {} }).getAttribute('href') }; });
+        await pg.click('dialog[open] [data-fecha]');
+        confere(mg.larg >= (w === 390 ? 700 : 900) && mg.nomes > al.nomes && mg.olinda === '/municipio?id=2609600', `${L} o mapa abre maior (${mg.larg} pixels), com ${mg.nomes} nomes, e leva à ficha do vizinho`, mg);
+        if (al.comPerfil === 6) {
+          await pg.click('#aba-perfil'); await pg.waitForSelector('#painel-perfil .pir');
+          const pf = await pg.evaluate(async () => {
+            const [m, ref] = await Promise.all(['municipio/2611606', 'municipios_ref'].map(async a => (await fetch(`/recortes/${a}.json`)).json())), t = document.getElementById('painel-perfil'), tits = [...t.querySelectorAll('.q h2')].map(x => x.textContent), h = p => p.reduce((a, x) => a + x, 0), k = ref.perfil.indicadores.indexOf('agua');
+            const pib = [...t.querySelectorAll('.bh li')].map(l => `${l.children[0].textContent} ${(l.children[1] || {}).textContent}`.replace(/\s+/g, ' ')).filter(x => /R\$ [\d.]+$/.test(x));
+            return { tits, faixas: t.querySelectorAll('.pir > div[data-d]').length, moradores: h(m.perfil.pir), agua: Math.round(m.perfil.n[k]), linhaAgua: (([...t.querySelectorAll('.dp > div')].find(x => /Água/.test(x.textContent)) || {}).textContent || ''), oficial: pib.filter(x => /^(Recife|Brasil) R\$ (4|5)\d\.\d{3}$/.test(x)), brasil: ref.ibge.pib_hab, csv: t.querySelectorAll('[data-csvq]').length, linhas: t.querySelectorAll('.lin svg').length, vazios: [...t.querySelectorAll('.q')].filter(q => q.getBoundingClientRect().height < 60).length };
+          });
+          confere(pf.tits.length >= 9 && ['Idade dos moradores', 'Condições de vida', 'Renda por pessoa', 'IDH', 'A economia por setor'].every(x => pf.tits.includes(x)) && pf.faixas === 18 && pf.moradores > 1.4e6 && pf.linhaAgua.includes(`${pf.agua}%`) && pf.oficial.length === 2 && pf.oficial[1].includes(pf.brasil.toLocaleString('pt-BR')) && pf.csv >= 4 && pf.linhas >= 4 && !pf.vazios, `${L} a aba Perfil traz ${pf.tits.length} quadros, com o PIB por habitante oficial (${pf.oficial.join(', ')})`, pf);
+        }
         await pg.click('#aba-politica'); await pg.waitForSelector('#prefeitura');
         const f = await pg.evaluate(() => { const p = document.getElementById('prefeitura'), tp = p.textContent, cx = p.closest('.fx').textContent;
           return { aba: new URLSearchParams(location.search).get('aba'), eleito: /Na eleição/.test(cx) && /\d\d\/\d\d\/20\d\d/.test(cx), aviso: /Não existe cadastro público de prefeitos em exercício/.test(cx),

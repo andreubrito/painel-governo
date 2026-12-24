@@ -698,6 +698,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .fatos__r{font-size:14px;line-height:20px;color:var(--sec)}
 .fatos__v{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
 .fatos strong{font-size:clamp(24px,2.45vw,31px);line-height:40px;font-weight:300;letter-spacing:-.025em;white-space:nowrap}
+.fatos strong small{font-size:.58em;line-height:0;font-weight:400;letter-spacing:0;color:var(--sec)}.fatos .lg{font-size:clamp(21px,2.1vw,27px)}
 .fatos .sub{font-size:13px;line-height:18px}
 .fch .fatos__n{grid-column:span 4;justify-content:center;max-width:62ch}
 .fatos .ampl,.regs .ampl{color:var(--neutro)}
@@ -1023,7 +1024,7 @@ html:has(.jan[open]){overflow:hidden}
 .tq th{text-align:left;font-weight:400;color:var(--sec);font-size:13px;line-height:18px;vertical-align:bottom}
 .tq :is(th,td){padding:10px 20px 10px 0;border-bottom:1px solid var(--line)}
 .tq :is(td,th):last-child{padding-right:0}
-.tq tr:last-child td{border-bottom:0}
+.tq tbody tr:last-child td{border-bottom:0}
 .tq .n{text-align:right;white-space:nowrap}
 @media print,screen and (min-width:601px) and (max-width:1180px){.tq thead .n{white-space:normal}}   /* em coluna estreita, o rótulo comprido quebra em vez de alargar a tabela */
 .tq .sub{font-size:13px;line-height:18px}
@@ -1084,10 +1085,7 @@ html:has(.jan[open]){overflow:hidden}
 .mv circle{fill:none;stroke:var(--ink);stroke-width:1.5;pointer-events:none}
 .mv a:hover path,.mv a:focus-visible path{stroke:var(--ink);stroke-width:1.4}.mv a{outline:0}
 .mv.so path{opacity:.22}.mv.so .sim{opacity:1;stroke:var(--ink);stroke-width:1.2}
-.mv,.rg{width:100%;height:auto;margin-top:20px}.mv{max-height:620px}   /* estado comprido (Tocantins, Espírito Santo) cabe numa tela */
-.rgb{border-radius:16px;overflow:hidden;background:var(--mapa-agua);margin-top:20px}.rgb .rg{margin:0}
-.rg path{fill:var(--mapa-vazio);stroke:var(--mapa-fio);stroke-width:1.4}.rg .fora{fill:var(--mapa-fora)}.rg .alvo{fill:var(--area);stroke:var(--area)}
-.rg text{font-size:16px;fill:var(--ink);stroke:var(--branco);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;pointer-events:none}   /* o contorno branco mantém o número legível por cima da divisa */
+.mv{width:100%;height:auto;margin-top:20px;max-height:620px}   /* estado comprido (Tocantins, Espírito Santo) cabe numa tela */
 .ord-l{display:grid;grid-template-columns:26px minmax(0,1fr)}.ord-l i{color:var(--sec)}
 /* a dica curta de barra, ponto e município */
 #dicaF{position:fixed;z-index:77;pointer-events:none;max-width:280px;padding:7px 10px;border-radius:6px;background:var(--ink);color:var(--branco);font:400 13px/18px var(--txt)}
@@ -1201,7 +1199,7 @@ html:has(.jan[open]){overflow:hidden}
   .aba-pg .tab th{top:calc(var(--topo-fixo,0px) + 54px)}
   .fatos{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}.fch .fatos__n{grid-column:auto}
   .fch .fatos > *{padding:14px 8px 14px 16px}.fch .fatos > :nth-child(odd){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+3){border-top:1px solid var(--line)}
-  .fatos strong{font-size:27px;line-height:36px}.fatos__v .ampl{margin-right:4px}
+  .fatos strong{font-size:27px;line-height:36px}.fatos .lg{font-size:23px}.fatos__v .ampl{margin-right:4px}
   /* a janela toma a tela inteira, com os botões de medida numa fila que corre para o lado */
   .jan,.jan--mapa{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
   .jan__c{padding:14px var(--m) 32px}.jan__h{gap:12px}.jan__h h2{font-size:22px;line-height:29px}.jan__x{margin:-8px -14px 0 0}
@@ -1268,7 +1266,8 @@ html:has(.jan[open]){overflow:hidden}
   .cel5 :is(.bh,.rk) > li:nth-child(n+6),.cel5 .emt tbody tr:nth-child(n+6){display:none}   /* no celular o ranking mostra cinco; o resto está no atalho "Ver" logo abaixo */
 }
 @media screen and (max-width:600px){
-  .regs{grid-template-columns:minmax(0,1fr);gap:20px}
+  .regs{gap:22px 24px}.regs strong{font-size:24px;line-height:32px}
+  .regs--a{grid-template-columns:minmax(0,1fr);gap:20px}.regs--a strong{font-size:28px;line-height:36px}   /* a comparação que abre maior ocupa a largura toda do celular */
   .cmp__l{columns:1}
   .abt > div{grid-template-columns:minmax(0,1fr);gap:0}
   .fch .abt button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}

@@ -37,13 +37,15 @@ window.T = (function () {
   // as cidades que mais receberam, no total ou por habitante. l = { t: [[ibge, nome, valor, parte paga?]], h: o mesmo, já na ordem por
   // habitante }; pop = habitantes de cada cidade
   const ORDENS = [['total', 'Total'], ['habitante', 'Por habitante']];
+  // l = { t: maiores no total, h: maiores por habitante, s: [soma de todas, quantas receberam, por habitante na do meio] }
   function cidadesMais(l, pop, k = 15) {
     const linhas = (x, hab) => x.slice(0, k).map(a => { const d = hab ? pop[a[0]] || 1 : 1; return [Q.lMun(a[0], a[1]), hab ? Q.inteiro(a[2] / d) : R(a[2], 1), a[2] / d, a[3] == null ? null : a[3] / d]; });
-    return !l.h || !l.h.length ? Q.fila(linhas(l.t)) : Q.troca('cidades', ORDENS, o => Q.fila(linhas(o === 'total' ? l.t : l.h, o !== 'total')), 'total', 'Valor das emendas e dos repasses de cada cidade');
+    const s = l.s, juntas = soma(l.t.slice(0, k), 2), nota = o => !s || s[1] <= l.t.length ? '' : `<p class="sub" style="margin-top:12px">${o === 'total' ? `Juntas, ficaram com <b>${pc(100 * juntas / s[0], 0)}</b> do que foi para ${n(s[1])} cidades.` : `Na cidade do meio, foram <b>${Q.inteiro(s[2])}</b> por habitante.`}</p>`;
+    return !l.h || !l.h.length ? Q.fila(linhas(l.t)) : Q.troca('cidades', ORDENS, o => Q.fila(linhas(o === 'total' ? l.t : l.h, o !== 'total')) + nota(o), 'total', 'Valor das emendas e dos repasses de cada cidade');
   }
 
   /* A tela das emendas, igual na cidade e no estado: um botão por tipo de autor, os gráficos e a lista.
-     o = { l: emendas, ref, estado: há cidade em cada linha, cidades e hab: { tipo: [[ibge, nome, emp, pago]] }, popDe: habitantes por
+     o = { l: emendas, ref, estado: há cidade em cada linha, cidades e hab: { tipo: [[ibge, nome, emp, pago]] }, soma: { tipo: o resumo delas }, popDe: habitantes por
      cidade, pop: habitantes do lugar, par: o mesmo por habitante na cidade do meio entre as parecidas, por tipo de autor, quais: com
      quem a cidade se compara, csv: nome do arquivo } */
   const DESTINO = { m: 'Prefeitura e fundos municipais', e: 'Governo do estado', o: 'Entidades sem fins lucrativos', f: 'Gasto direto do governo federal' };
@@ -71,7 +73,7 @@ window.T = (function () {
       const recebeu = () => Q.bh(grupos(l, x => x.dest, a => [DESTINO[a.n] || esc(a.n), R(a.emp, 1), a.emp, a.pago]));
       // por habitante, cada tipo de autor ao lado da cidade do meio entre as parecidas
       const parecidas = () => { const p = o.par || {}, x = Object.keys(TIPO).map(k => [TIPO[k][0], soma(o.l.filter(y => y.tipo === k), 'emp') / o.pop, p[k]]).filter(y => y[1] > 0 || y[2] > 0); return x.length && o.pop ? Q.q('', 'Por habitante, ao lado das parecidas', `Todas as emendas de ${anos[0]} a ${anos[anos.length - 1]}. O risco marca ${o.quais}.`, H.comRisco(x.map(y => [y[0], `${Q.inteiro(y[1])}${y[2] == null ? '' : `<span class="nada">, a do meio ${Q.inteiro(y[2])}</span>`}`, y[1], y[2]]))) : ''; };
-      const alto = o.estado ? Q.fx(Q.q(so ? '' : 't', 'Por área', t, areas(9)), so ? '' : Q.q('t', 'Quem mandou', t, autores(9)), cid.length ? Q.q(so ? '' : 't', 'Cidades que mais receberam', t, cidadesMais({ t: cid, h: (o.hab || {})[st.t] }, o.popDe)) : '')
+      const alto = o.estado ? Q.fx(Q.q(so ? '' : 't', 'Por área', t, areas(9)), so ? '' : Q.q('t', 'Quem mandou', t, autores(9)), cid.length ? Q.q(so ? '' : 't', 'Cidades que mais receberam', t, cidadesMais({ t: cid, h: (o.hab || {})[st.t], s: (o.soma || {})[st.t] }, o.popDe)) : '')
         : Q.fx(Q.q('', 'Por área', t, areas(7)), Q.q('', so ? 'O que a bancada priorizou' : 'Quem mandou', t, so ? acoes(7) : autores(7)))
           + Q.fx(Q.q('', 'Quem recebeu', t, recebeu()), st.t === '*' ? parecidas() : so ? '' : Q.q('', 'Para quê', t, acoes(6)));
       const cada = {}, todas = l.slice().sort(ORD[ord][1]), vis = todas.filter(x => !o.estado || ord !== 't' || (cada[x.tipo] = (cada[x.tipo] || 0) + 1) <= 10);

@@ -60,7 +60,7 @@
   function grupos({ m, comp, uf, eu }) {
     const url = x => Object.assign(x, { url: '/municipio?id=' + x.id }), noUf = uf.mun.map(x => url(T.linhaObj(uf.campos, x))), base = { eu: m.id, um: 'ª' }, bt = `Todas ${P.deUf(m.uf)}`;
     const todas = { ...base, l: noUf, nome: `cidades ${P.deUf(m.uf)}`, bt };
-    if (m.capital) return { '': { ...base, l: comp.capitais.map(x => url(T.linhaObj(comp.campos, x))), nome: 'capitais', tit: 'Entre as capitais', bt: 'Capitais', cada: 'Cada ponto é uma capital.' }, uf: todas };
+    if (m.capital) return { '': { ...base, l: comp.capitais.map(x => url(Object.assign(T.linhaObj(comp.campos, x), { sigla: T.UF_DO_CODIGO[x[0].slice(0, 2)] }))), nome: 'capitais', tit: 'Entre as capitais', bt: 'Capitais', cada: 'Cada ponto é uma capital.', maior: 'a sigla do estado de cada uma', nota: 'Cada capital aparece com a sigla do estado dela.' }, uf: todas };
     const l = noUf.filter(x => x.id !== m.id && x.pop && x.id !== NORONHA).sort((a, b) => Math.abs(Math.log(a.pop / eu.pop)) - Math.abs(Math.log(b.pop / eu.pop))).slice(0, 25), ps = l.map(x => x.pop);
     const quais = `as ${l.length} cidades ${P.deUf(m.uf)} com população mais próxima, de ${n(Math.min(...ps))} a ${n(Math.max(...ps))} habitantes`;
     return { '': { ...base, l: [...l, ...noUf.filter(x => x.id === m.id)], nome: 'cidades', tit: 'Entre as cidades do mesmo tamanho', bt: 'Do mesmo tamanho', cada: `Cada ponto é uma d${quais}.`, nota: `Comparação com ${quais}.` }, uf: todas };
@@ -73,7 +73,7 @@
       return [M.t, M.f(eu[k]), Q.regua(vs, [m.nome, eu[k]], M.f, `${M.t}: ${M.f(eu[k])}. ${t}`), t, k];
     };
     const l = ks.map(um).filter(Boolean);
-    return l.length ? `${tit ? `<h3 class="regs__t">${g.tit}</h3>` : ''}${Q.regs(l, `${g.cada} O risco marca a do meio. Clique em um dos quadros para ver maior, com os nomes.`)}` : '';
+    return l.length ? `${tit ? `<h3 class="regs__t">${g.tit}</h3>` : ''}${Q.regs(l, `${g.cada} O risco marca a do meio. Clique em um dos quadros para ver maior, com ${g.maior || 'os nomes'}.`)}` : '';
   }
   // os números básicos: o lugar é entre as cidades do estado, ou entre as capitais para Brasília
   function fatos({ m, ref, eu, uf }, gs, med) {
@@ -132,6 +132,7 @@
     const naCidade = m.id === BRASILIA ? 'no Distrito Federal' : 'na cidade', temPres = d.comp.pres && T.turnos(v, 'presidente').length > 0, temGov = T.turnos(v, 'governador').length > 0, titPres = temPres ? `Votos em ${T.nomePres(d.comp)} para presidente` : '';
     // as réguas dos dois turnos ficam uma ao lado da outra: o título já diz de quem é o voto
     const curtas = Object.fromEntries(Object.entries(med).map(([k, x]) => [k, k.startsWith('pres') ? { ...x, t: x.t.match(/\dº turno/)[0] } : x]));
+    const regPres = temPres ? posicoes(d, gs[''], curtas, ['pres1', 'pres'], 0) : '';
     const urnas = (cargo, k, arq) => T.porTurno(v, cargo, t => Q.urna(v[cargo + t], k) + (arq ? `<div class="pe">${T.csvUrna(v[cargo + t], `${arq}_${t}o_turno_${nomeCsv}`)}</div>` : ''));
     const quadroCam = k => SEM[m.id] ? '' : q('t', 'Câmara Municipal', cad.length > 1 && cad[0][1] === cad[1][1] ? `${esc(part(cad[0][0]))} e ${esc(part(cad[1][0]))} têm ${n(cad[0][1])} das ${n(vs.length)} cadeiras cada um` : cad.length ? `${esc(part(cad[0][0]))} tem ${n(cad[0][1])} das ${n(vs.length)} cadeiras` : '', cad.length ? Q.cadeiras(cad) + Q.tabPartidos(cad, k) : '<p class="sub">Sem vereadores eleitos no arquivo do TSE.</p>');
     const mesesRep = h => T.meses(m.rep.meses, ref, h, ['de impostos, royalties e Fundeb', 'de programas e convênios'], [['', 'Repartição de impostos, royalties e Fundeb'], ['l', 'Saúde, educação, assistência e convênios']]);
@@ -164,7 +165,7 @@
         + T.fontes(ref, ['transferencias', ['perfil', 'Tesouro Nacional (Siconfi)']]),
       politica: () => fx(...prefeitura(m, ref))
         + `<div id="eleicoes">${fx(temPres ? q('t', 'Presidente', `Votos válidos ${naCidade}, 2026`, urnas('presidente', 5, 'presidente')) : '', temGov ? q('t', 'Governador', `Votos válidos ${naCidade}, 2026${T.notaTurno(v, 'governador')}`, urnas('governador', 5, 'governador')) : '', v.senador ? q('t', 'Senador', `Votos válidos ${naCidade}, 2026. Cada eleitor votou em dois nomes.`, Q.urna(v.senador, 5) + `<div class="pe">${T.csvUrna(v.senador, `senador_${nomeCsv}`)}</div>`) : '')}
-          ${temPres ? fx(q('', `Votos em ${T.nomePres(d.comp)}, do 1º ao 2º turno`, 'Parte dos votos válidos para presidente, 2026', T.doisTurnos(d.comp, lugares)), q('', `Votos em ${T.nomePres(d.comp)}, ${gs[''].tit.toLowerCase()}`, 'Parte dos votos válidos para presidente, 2026', posicoes(d, gs[''], curtas, ['pres1', 'pres'], 0))) : ''}</div>`
+          ${temPres ? fx(q('', `Votos em ${T.nomePres(d.comp)}, do 1º ao 2º turno`, 'Parte dos votos válidos para presidente, 2026', T.doisTurnos(d.comp, lugares)), regPres && q('', `Votos em ${T.nomePres(d.comp)}, ${gs[''].tit.toLowerCase()}`, 'Parte dos votos válidos para presidente, 2026', regPres)) : ''}</div>`
         + `<div id="camara-municipal">${fx(
           ordemVer ? q('t', 'Vereadores', 'Eleitos em 2024, do mais votado ao menos votado', Q.abre(vs.length, 10, rkVer, { rotulo: `Mostrar os ${vs.length}`, pe: Q.csv(`vereadores_${nomeCsv}`, [['Vereador', x => x[0]], ['Partido', x => x[1]], ['Votos', x => x[2]], ['Eleição de 2026', x => notaVer[x[3]] || '']], vs) })) : quadroCam(12),
           m.fed ? q('t', 'Deputados federais', 'Os 10 mais votados na cidade em 2026', T.deputados(m.fed, uf, 10, { nota: daCidade, csv: `deputados_federais_${nomeCsv}` })) : '',
