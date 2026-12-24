@@ -124,7 +124,7 @@
     const pintaPrograma = () => {
       const x = PROG[st.g], cx = document.getElementById('progM');
       if (!cx) return;
-      cx.innerHTML = `<p class="sub">${MET[st.g][3]}. Clique em uma cidade para abrir a ficha.</p>${mapaCidades(st.g)}${legenda(st.g)}`;
+      cx.innerHTML = `<p class="sub">${Q.naTela(`${MET[st.g][3]}. Clique em uma cidade para abrir a ficha.`)}</p>${mapaCidades(st.g)}${legenda(st.g)}`;
       document.getElementById('progL').innerHTML = `<h2>As ${x.l.t.length} cidades com ${x.tit}</h2><p class="sub">${x.sub}</p>${T.cidadesMais(x.l, popDe, x.m)}${st.g === 'casas' ? Q.leg2([['l', 'Contratadas'], ['', 'Já entregues']]) : ''}`;
     };
     const porCidade = () => df || !d.mapa || !prog0 ? '' : `<div id="por-cidade">${fx(q('g', 'Cidade por cidade', '', `<div class="ord" role="group" aria-label="Programa">${Object.keys(PROG).map(k => `<button type="button" data-prog="${k}" aria-pressed="${st.g === k}">${MET[k][0]}</button>`).join('')}</div><div id="progM"></div>`), '<div class="q p" id="progL"></div>')}</div>`;

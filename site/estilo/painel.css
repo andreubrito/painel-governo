@@ -1115,18 +1115,18 @@ html:has(.jan[open]){overflow:hidden}
 
 /* ---------- impressão ---------- */
 /* impressão e PDF: folha A4 com o desenho do computador, reduzido. As barras são fundo de caixa: sem o ajuste de cor, sumiriam */
-.impresso{display:none}
+.impresso,.so-papel{display:none}
 @page{size:A4;margin:11mm 10mm}
 @media print{
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{zoom:.66}
   .pg{padding:0;max-width:none;min-height:0}
-  .tab-barra .bt,.tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.troca,.ampl,.carta__bt,.jan,.folha,.ver,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
+  .tab-barra .bt,.tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.troca,.ampl,.carta__bt,.jan,.folha,.ver,.so-tela,.tab-mais,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
   .abas :is(a,button):not([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]),.seg :is(a,button):not([aria-pressed="true"],[aria-current="true"]){display:none}
   .tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}
   .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3,h2 + .sub,.abas{break-after:avoid}
   .q.i:not(:has(.grafico)){break-inside:auto}.grafico{break-inside:avoid}details:is(.mais,:has(> summary.lnk)):not([open]){display:none}
-  .impresso{display:block}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
+  .impresso,.so-papel{display:block}.so-papel{margin:12px 0 0;font-size:13px;color:var(--sec)}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
 }
 
 /* ---------- telas menores ---------- */

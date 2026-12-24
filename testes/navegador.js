@@ -1109,6 +1109,11 @@ const letraEToque = () => {
         });
         confere(al.h1 === 'Recife' && al.bandeira && al.mapa && al.encarte && al.dentro && al.vizinhos >= 6 && (!al.cartaNaBase || al.nome === 'Recife' && al.nomes >= 4 && al.vias) && al.camara && al.foto === al.fotoNaBase && al.abas === al.comPerfil && al.numeros === al.naBase && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o mapa com ${al.nomes} nomes, ${al.numeros} comparações, o que está em andamento e ${al.abas} abas`, al);
         confere(al.base.every((v, i) => al.fatos[i] === v) && (al.base.length < 4 || al.fatos.length === 6), `${L} os números básicos do alto são os da base (${al.fatos.join(', ')})`, { tela: al.fatos, base: al.base });
+        // na folha impressa, que no celular é o PDF, as notas ficam e a instrução de clique some
+        await pg.emulateMedia({ media: 'print' });
+        const papel = await pg.evaluate(() => { const t = [...document.querySelectorAll('.pg p')].map(e => e.innerText); return { nota: t.some(x => /O risco marca a do meio/.test(x)), clique: t.filter(x => /(^|\. )(Clique|Toque) /.test(x)) }; });
+        await pg.emulateMedia({ media: null });
+        confere((papel.nota || al.numeros < 1) && !papel.clique.length, `${L} a folha impressa traz as notas, sem instrução de clique`, papel);
         // cada comparação abre maior: a sigla em cada ponto, sem um em cima do outro, a posição certa e a volta para o botão
         await pg.click('.regs > button[data-cmp="pib"]'); await pg.waitForSelector('dialog[open] .cmpl');
         const lerJanela = () => pg.evaluate(async () => {
@@ -1274,6 +1279,12 @@ const letraEToque = () => {
         confere(lg.length >= 5 && new Set(lg).size === lg.length && !lg.some(t => { const m = t.replace(/R\$ /g, '').match(/^(.+) a (.+)$/); return m && m[1] === m[2]; }), `${L} a legenda do mapa do Amapá não repete limite`, { lg });
         await vai('/estado?uf=PE&aba=politica');
         const nBanc = await pg.evaluate(async () => { const d = await (await fetch('/recortes/uf/PE.json')).json(); return { tela: document.querySelectorAll('#bancada a[href^="/parlamentar"]').length, base: d.banc.length }; });
+        if (nBanc.base > 12) {   // no papel, a lista cortada diz de quantos; aberta, a nota some
+          const nota = async () => { await pg.emulateMedia({ media: 'print' }); const x = await pg.evaluate(() => { const e = document.querySelector('#bancada .so-papel'); return e && e.getClientRects().length ? e.innerText : ''; }); await pg.emulateMedia({ media: null }); return x; }, cortada = await nota();
+          await pg.click('#bancada [data-abre]');
+          const inteira = await nota();
+          confere(cortada.startsWith(`${nBanc.tela} de ${nBanc.base} nesta folha`) && !inteira, `${L} na folha impressa, a lista cortada diz quantos foram (${cortada.split('.')[0]})`, { cortada, inteira });
+        }
         await pg.click('#aba-municipios'); await pg.waitForSelector('#mapaE svg a'); await pg.click('[data-med="repasses"]'); await pg.waitForTimeout(300);
         await pg.fill('#qCidade', 'olinda'); await pg.waitForTimeout(400);
         const es = await pg.evaluate(() => ({ url: location.search, cidades: document.querySelectorAll('#mapaE svg a').length, linhas: [...document.querySelectorAll('#tCidades tbody tr')].map(t => t.textContent) }));

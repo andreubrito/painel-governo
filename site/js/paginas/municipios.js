@@ -151,7 +151,7 @@
         tom: i => dentro.has(i) ? tom(PID.get(i)) : null, dica: i => { const m = PID.get(i); return m && `<b>${esc(m.nome)}</b> ${m.uf}<br>${dica(m)}${num(m.pop)} habitantes`; },
         endereco: s => { const u = new URLSearchParams(location.search); u.set('uf', s); return '?' + u; }, escolhe: s => { form.elements.uf.value = s; muda(); }, desenhadas: ids => { document.getElementById('mapaFora').textContent = F.foraDoMapa(ls, ids); } });
     };
-    const lugarMapa = () => f.uf ? `, ${esc(UFS[f.uf])}` : f.regiao ? `, ${esc(f.regiao)}` : '', peDoMapa = () => `${f.uf ? `Clique em uma cidade para abrir a ficha.${f.uf === 'PE' ? ' Fernando de Noronha aparece ampliada e fora de escala.' : ''}` : 'Clique em um estado para ver só as cidades dele.'} <span id="mapaFora"></span></p>
+    const lugarMapa = () => f.uf ? `, ${esc(UFS[f.uf])}` : f.regiao ? `, ${esc(f.regiao)}` : '', peDoMapa = () => `${Q.naTela(f.uf ? `Clique em uma cidade para abrir a ficha.${f.uf === 'PE' ? ' Fernando de Noronha aparece ampliada e fora de escala.' : ''}` : 'Clique em um estado para ver só as cidades dele.')} <span id="mapaFora"></span></p>
         ${f.uf ? `<div class="pe"><button type="button" class="ver" data-pais>Ver o país inteiro</button><a class="ver" href="/estado?uf=${f.uf}">Página ${P.deUf(f.uf)}</a></div>` : ''}`;
     let pinta = null;
     function bloco(ls, tipo = 'g') {
