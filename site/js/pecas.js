@@ -118,7 +118,7 @@ window.Q = (function () {
     return `<div class="cad" role="img" aria-label="${esc(l.map(p => `${part(p[0])}: ${p[1]}`).join(', '))}">${l.map((p, i) => `<i class="${i < 5 ? 'c1' : ''}"${i && i < 5 ? ` style="opacity:${op[i]}"` : ''} data-d="${esc(part(p[0]))}, ${plural(p[1], 'cadeira', 'cadeiras')}"></i>`.repeat(p[1])).join('')}</div>`;
   }
   const porPartido = ls => Object.entries(ls.reduce((a, p) => (p && (a[p] = (a[p] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
-  const tabPartidos = (l, k) => { const r = l.length > k + 1 ? l.slice(k) : []; return tq([['Partido'], ['Cadeiras', 1]], [...(r.length ? l.slice(0, k) : l).map(p => [lk('/partido?sigla=' + encodeURIComponent(p[0]), esc(part(p[0]))), n(p[1])]), ...(r.length ? [[`Outros ${r.length} partidos`, n(soma(r, 1))]] : [])]); };
+  const tabPartidos = (l, k) => { const r = l.length > k + 1 ? l.slice(k) : []; return tq([['Partido'], ['Cadeiras', 1]], [...(r.length ? l.slice(0, k) : l).map(p => [P.lPart(p[0]), n(p[1])]), ...(r.length ? [[`Outros ${r.length} partidos`, n(soma(r, 1))]] : [])]); };
   // mapa de contagem: até cinco tons com limites inteiros, sem faixa vazia; com menos faixas, ficam os tons mais fortes
   function faixas(vs) {
     const l = vs.filter(v => v > 0).sort((a, b) => a - b), c = [...new Set([0, .3, .55, .75, .9].map(p => l[Math.floor(p * l.length)]))].filter(x => x != null), k = 5 - c.length;

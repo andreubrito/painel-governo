@@ -21,7 +21,8 @@
   const faltam = d => d === 0 ? 'vence hoje' : d === 1 ? 'falta 1 dia' : `faltam ${d} dias`;
   // "30/11 12h18"; andamento que a fonte registra só com a data fica "30/11"
   const quando = s => /T00:00/.test(s || '') || !/T/.test(s || '') ? ddmm(s) : dataHora(s).replace(/\/\d{4}/, '');
-  const nomePrazo = p => p.chave ? lProp(p.chave, p.identificacao || undefined) : esc(p.identificacao || 'matéria');
+  // item sem ficha no painel (o coletor ainda não achou a origem) leva à página oficial dele
+  const nomePrazo = p => p.chave ? lProp(p.chave, p.identificacao || undefined) : p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.identificacao || 'matéria')}</a>` : esc(p.identificacao || 'matéria');
   const PLENARIO = { camara: 'Plenário da Câmara', senado: 'Plenário do Senado', congresso: 'Congresso Nacional' };
   const nomeEvento = e => e.plenario ? `${e.tipo || 'Sessão'} do ${PLENARIO[e.casa] || e.orgao_nome}` : `${e.tipo || 'Reunião'} (${e.orgao || e.orgao_nome})`;
   const itensDe = e => e.n_itens ? pl(e.n_itens, 'item em pauta', 'itens em pauta') : '';
@@ -297,9 +298,9 @@
     const nomes = l.some(x => x.tipo === 'municipio') ? await json('nomes.json').catch(() => null) : null;
     const linhas = await Promise.all(l.map(async x => {
       if (x.tipo === 'proposicao') {
-        try { const d = await json(`prop/${P.fatia(x.id)}.json`); const p = d[x.id] || {}; const ult = (p.tramitacao || []).slice(-1)[0];
+        try { const p = (await P.fichaDaProposicao(x.id)) || {}; const ult = (p.tramitacao || []).slice(-1)[0];
           const sit = p.sit || (p.camara && p.camara.situacao);
-          return { x, txt: `${esc(p.fase || '')}${sit ? ' · ' + esc(frase(sit)) : ''}${ult ? ' · última tramitação em ' + data(ult.data) : ''}` }; } catch (e) { return { x, txt: '' }; }
+          return { x, txt: `${esc(p.fase === '—' ? 'Sem desfecho na fonte' : p.fase || '')}${sit ? ' · ' + esc(frase(sit)) : ''}${ult ? ' · última tramitação em ' + data(ult.data) : ''}` }; } catch (e) { return { x, txt: '' }; }
       }
       if (x.tipo === 'municipio') {
         try { const m = await json(`municipio/${x.id}.json`), u = nomes && (m.emd || []).filter(e => e[6] != null).sort((a, b) => b[6] - a[6])[0];

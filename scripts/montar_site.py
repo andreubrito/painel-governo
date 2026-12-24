@@ -150,6 +150,15 @@ def descricao(meta, corpo):
     return meta.get("descricao") or (html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else "")
 
 
+def partidos_com_pagina(recortes):
+    """As siglas que têm página. As outras (partido só com prefeito, ou que já não existe) aparecem no site sem link."""
+    caminho = os.path.join(recortes, "partidos.json")
+    if not os.path.exists(caminho):
+        return []
+    d = json.loads(ler(caminho))
+    return [x[d["campos"].index("sigla")] for x in d["linhas"]]
+
+
 def montar(dados, saida, demo):
     cfg = json.loads(ler(os.path.join(RAIZ, "config", "site.json")))
     shutil.rmtree(saida, ignore_errors=True)
@@ -171,7 +180,8 @@ def montar(dados, saida, demo):
     resumos = ler_resumos(cfg)
     from recortes.fotos import sem_miniatura
     painel = {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"],
-              "resumos": {"n": len(resumos), "fatias": FATIAS_RESUMO}, "sem_foto": sem_miniatura(os.path.join(dados, "recortes"))}
+              "resumos": {"n": len(resumos), "fatias": FATIAS_RESUMO}, "sem_foto": sem_miniatura(os.path.join(dados, "recortes")),
+              "partidos": partidos_com_pagina(os.path.join(dados, "recortes"))}
     selo_min = cfg["selo"][:1].lower() + cfg["selo"][1:]
     sub = lambda t: t.replace("{{NOME}}", cfg["nome"]).replace("{{SELO}}", cfg["selo"]).replace("{{SELO_MIN}}", selo_min)
     paginas = 0

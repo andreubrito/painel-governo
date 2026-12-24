@@ -29,7 +29,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -147,7 +147,9 @@ const letraEToque = () => {
         const falhas = [...document.querySelectorAll(esperada ? '.erro, .nota--falha' : '.erro')].filter(e => e.offsetParent !== null && !e.closest('[data-falha-esperada]')).map(e => e.textContent.slice(0, 120));
         // conta ou nome que não chegou e foi parar na frase (24/12/2026: "concorreu a undefined" em quem disputou a Assembleia)
         const vazios = [...new Set((document.body.innerText.match(/[^\n]{0,30}(?:undefined|\bNaN\b|\bnull\b|\[object|Infinity)[^\n]{0,20}/g) || []))].slice(0, 3);
-        return { sobra, vazios, fora: fora.slice(0, 5), tabelas, transborda: [...new Set(transborda)].slice(0, 4), carregando, falhas, titulo: document.title };
+        // partido que não tem página (só com prefeitos, ou que já não existe) aparece sem link
+        const mortos = window.P && P.CFG.partidos ? [...new Set([...document.querySelectorAll('a[href*="/partido?sigla="]')].map(a => new URL(a.getAttribute('href'), location.href).searchParams.get('sigla')).filter(s => !P.CFG.partidos.includes(s)))] : [];
+        return { mortos, sobra, vazios, fora: fora.slice(0, 5), tabelas, transborda: [...new Set(transborda)].slice(0, 4), carregando, falhas, titulo: document.title };
       }, !!falhaEsperada);
       Object.assign(med, w <= 860 ? await pg.evaluate(letraEToque) : { letra: [], toque: [] });
       const daSaude = /^\/dados\b/.test(r), sobram = daSaude ? med.falhas.filter(f => !FORA_DO_AR.test(f)) : med.falhas;
@@ -155,7 +157,7 @@ const letraEToque = () => {
         ? med.falhas.length > 0 && sobram.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
         : !sobram.length) && (!daSaude || med.falhas.length === falharam.length);
       if (daSaude && w === larguras[0] && med.falhas.length && !sobram.length) console.log(`::warning::Fora do ar nesta coleta, com a falha à vista em /dados e os blocos conferidos sem o dado: ${falharam.join('; ')}`);
-      const ok = !erros.length && !med.vazios.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.transborda.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
+      const ok = !erros.length && !med.vazios.length && !med.mortos.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.transborda.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
       feitas++; if (!ok) problemas++;
       const falta = falhaEsperada && !med.falhas.length ? ' (a falha esperada não apareceu)' : '';
       console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), vazios: med.vazios, sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, transborda: med.transborda, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
@@ -565,6 +567,58 @@ const letraEToque = () => {
         const g = await pg.evaluate(() => ({ dentro: !!(document.activeElement && document.activeElement.closest('main')), tag: document.activeElement && document.activeElement.tagName }));
         confere(g.dentro, '1280 depois do atalho, o Tab seguinte cai dentro do conteúdo', g);
       } catch (e) { confere(false, '1280 atalho de teclado', { erro: e.message.slice(0, 200) }); }
+      await ctx.close();
+    }
+    // a página de um projeto: a que espera sanção abre inteira; o número antigo leva à do atual, no endereço e na busca; o veto total
+    // diz como está. Os desfechos do veto e a troca de número são conferidos sobre a mesma ficha, com o dado trocado na resposta
+    for (const w of so('projeto', [1280, 390])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra });
+      const pg = await ctx.newPage();
+      const L = String(w).padStart(4);
+      try {
+        await pg.goto(base + '/congresso/prazos?aba=sancao', { waitUntil: 'networkidle', timeout: 60000 });
+        const D = await pg.evaluate(async () => {
+          const pz = await P.json('prazos.json'), aberta = pz.sancao.find(x => x.chave && !x.resolvido), total = pz.vetos.find(v => v.total && v.materia_vetada);
+          let antiga = null;
+          for (const k of [...pz.sancao.map(x => x.chave), ...pz.vetos.map(v => v.materia_vetada)]) {
+            const p = k && await P.fichaDaProposicao(k), o = p && (p.outros || [])[0];
+            if (o) { antiga = [o, p.chave, P.rotProp(o), P.rotProp(p.chave)]; break; }
+          }
+          return { sancao: aberta && aberta.chave, total: total && total.materia_vetada, antiga, fatia: total && P.fatia(total.materia_vetada) };
+        });
+        const le = async id => {
+          await pg.goto(base + '/proposicao?id=' + id, { waitUntil: 'networkidle', timeout: 60000 });
+          return pg.evaluate(() => { const t = s => ((document.querySelector(s) || {}).textContent || '').trim();
+            return { id: new URLSearchParams(location.search).get('id'), h1: t('h1'), de: t('.cabf__de'), onde: t('.onde'), atual: t('.passos [aria-current] h3'), passos: [...document.querySelectorAll('.passos h3')].map(e => e.textContent), vazia: !!document.querySelector('#ficha > .vazio') }; });
+        };
+        if (D.sancao) {
+          const s = await le(D.sancao);
+          confere(!s.vazia && s.onde === 'À espera de sanção' && s.atual === 'Sanção ou veto' && s.de.length > 20, `${L} projeto à espera de sanção (${D.sancao}): a página abre inteira`, s);
+        }
+        if (D.antiga) {
+          const [velho, novo, rotVelho, rotNovo] = D.antiga, a = await le(velho);
+          if (!(await pg.locator('#buscaTopo').isVisible())) await pg.click('#buscaBt');
+          await pg.click('#buscaTopo'); await pg.keyboard.type(rotVelho, { delay: 5 });
+          const op = await pg.waitForSelector('#csOp0', { timeout: 15000 }).then(e => e.getAttribute('href')).catch(() => null);
+          confere(a.id === novo && a.h1 === rotNovo && a.de.includes(`Antes, ${rotVelho}`) && op === '/proposicao?id=' + novo, `${L} número antigo (${rotVelho}) leva ao atual (${rotNovo}), no endereço e na busca`, { a, op });
+        }
+        if (D.total) {
+          const v = await le(D.total);
+          confere(v.onde === 'Vetada, à espera do Congresso' && v.atual === 'Congresso vota o veto', `${L} veto total por votar (${D.total}): a página diz que espera o Congresso`, v);
+          const com = async troca => {
+            await pg.route(`**/recortes/prop/${D.fatia}.json`, async r => { const resp = await r.fetch(), d = await resp.json(); troca(d[D.total]); await r.fulfill({ response: resp, json: d }); });
+            const x = await le(D.total);
+            await pg.unroute(`**/recortes/prop/${D.fatia}.json`);
+            return x;
+          };
+          const veto = (resultado, fase, sit) => com(p => { p.fase = fase; p.sit = sit; Object.assign(p.veto, { resultado, data: '2026-12-17' }); });
+          const caiu = await veto('derrubado', 'Congresso', 'Veto derrubado, à espera da promulgação'), ficou = await veto('mantido', 'Encerrada', 'Veto mantido pelo Congresso'), sem = await veto('prejudicado', 'Encerrada', 'Veto prejudicado, sem votação');
+          confere(caiu.onde === 'Veto derrubado, falta promulgar' && caiu.atual === 'Lei' && caiu.passos.includes('Congresso derrubou o veto') && [ficou, sem].every(x => x.onde === 'Vetada' && !x.atual) && ficou.passos.slice(-1)[0] === 'Congresso manteve o veto' && sem.passos.slice(-1)[0] === 'Veto prejudicado',
+            `${L} veto total já votado: derrubado espera a promulgação; mantido e prejudicado encerram o caminho`, { caiu, ficou, sem });
+          const virou = await com(p => { p.virou = 'PLP-1-2026'; p.fase = 'Encerrada'; p.sit = 'Transformado em nova proposição'; delete p.veto; });
+          confere(virou.onde === 'Virou o PLP 1/2026' && virou.passos.slice(-1)[0] === 'Virou o PLP 1/2026', `${L} projeto renumerado pela Câmara: a página diz o número novo`, virou);
+        }
+      } catch (e) { confere(false, `${L} página do projeto`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
     // resumo das proposições: no computador, a dica abre com o cursor parado e com o foco do teclado; no celular, o

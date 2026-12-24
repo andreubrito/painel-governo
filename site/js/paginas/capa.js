@@ -85,7 +85,7 @@
   function lista() {
     const l = P.lista().filter(x => ONDE[x.tipo]);
     if (!l.length) return;
-    el('capaItens').innerHTML = l.map(x => lk(ONDE[x.tipo] + encodeURIComponent(x.id), (x.tipo === 'estado' ? P.bandeira(x.id, 'band--fio') : '') + esc(x.rotulo || x.id))).join('');
+    el('capaItens').innerHTML = l.map(x => lk(ONDE[x.tipo] + encodeURIComponent(x.id), (x.tipo === 'estado' ? P.bandeira(x.id, 'band--fio') : '') + esc(x.tipo === 'partido' ? P.partido(x.id) : x.rotulo || x.id))).join('');
     el('capaLista').hidden = false;
   }
 

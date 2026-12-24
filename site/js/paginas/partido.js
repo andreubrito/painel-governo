@@ -190,17 +190,21 @@
     if (!s) { alvo.innerHTML = '<p class="vazio">Escolha um partido nas <a href="/congresso/bancadas">bancadas</a>.</p>'; return; }
     let f, gov, todos;
     try { [f, gov, todos] = await Promise.all([json(`partido/${arq(s)}.json`), json('governismo.json'), json('partidos.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste partido', { registro: 'partido/', titulo: 'Partido não encontrado', procure: 'Escolha um partido nas <a href="/congresso/bancadas">bancadas</a>.' }); return; }
-    const T = todos.linhas.map(l => Object.fromEntries(todos.campos.map((c, i) => [c, l[i]]))), nome = part(f.sigla), igual = P.semAcento(nome) === P.semAcento(f.nome);
+    const T = todos.linhas.map(l => Object.fromEntries(todos.campos.map((c, i) => [c, l[i]]))), nome = P.maiuscula(part(f.sigla)), igual = P.semAcento(nome) === P.semAcento(f.nome);
+    const sem = f.sigla === 'S/PARTIDO';   // não é partido: só a lista de quem exerce o mandato sem filiação
     document.title = `${nome} · ${P.CFG.nome}`;
     alvo.className = 'fch';
     alvo.innerHTML = `<section class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/bancadas">Partidos</a></div><span id="acoes"></span>
       <h1 class="cabf__nome">${esc(nome)}</h1>${igual ? '' : `<p class="cabf__sub">${esc(f.nome)}</p>`}
-      <div class="abre"><div>${lideres(f) || '<p class="sub">As fontes não registram líder do partido em nenhuma das Casas.</p>'}</div><div>${posicoes(f, T)}</div></div></section>`;
-    P.acoes('partido', f.sigla, f.sigla);
-    const abas = { '': 'Bancada', governo: temTom(f) ? 'Votos e discursos' : 'Votos' };
-    if (f.emendas && f.emendas.anos.length) abas.emendas = 'Emendas';
-    if (f.prefeitos) abas.prefeitos = 'Prefeitos';
-    abas.proposicoes = 'Proposições';
+      ${sem ? '<p class="cabf__sub">Quem exerce o mandato de deputado ou senador sem filiação a um partido.</p>' : `<div class="abre"><div>${lideres(f) || '<p class="sub">As fontes não registram líder do partido em nenhuma das Casas.</p>'}</div><div>${posicoes(f, T)}</div></div>`}</section>`;
+    P.acoes('partido', f.sigla, nome);
+    const abas = { '': 'Bancada' };
+    if (!sem) {
+      abas.governo = temTom(f) ? 'Votos e discursos' : 'Votos';
+      if (f.emendas && f.emendas.anos.length) abas.emendas = 'Emendas';
+      if (f.prefeitos) abas.prefeitos = 'Prefeitos';
+      abas.proposicoes = 'Proposições';
+    }
     const corpo = { '': abaBancada, governo: abaGoverno, emendas: abaEmendas, prefeitos: abaPrefeitos, proposicoes: abaProposicoes };
     const depois = { '': depoisBancada, governo: depoisGoverno, emendas: depoisEmendas, prefeitos: depoisPrefeitos, proposicoes: depoisProposicoes };
     P.abasDaFicha(alvo, { abas, corpo: k => corpo[k](f, gov), depois: k => depois[k](f), onde: Object.fromEntries([['tom', 'governo'], ['emendas', 'emendas'], ['prefeitos', 'prefeitos']].filter(x => x[1] in abas)) });
