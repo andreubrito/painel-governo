@@ -1308,6 +1308,15 @@ const letraEToque = () => {
           return { pares, duvidas: pac ? pac.lista.filter(x => x[6]).length : 0, soma: pac ? Math.abs(pac.lista.filter(x => !x[6]).reduce((a, x) => a + x[4], 0) - pac.valor) < 1 : true, tela: [...t.querySelectorAll('#novo-pac .bh li')].filter(l => /valor a conferir/.test(l.textContent)).length, nota: /Fora da soma/.test(t.textContent) };
         }, duvida || '2611606');
         confere(cd.pares.length >= 1 && cd.pares.every(x => x === 3) && (!duvida || cd.duvidas > 0) && cd.tela === cd.duvidas && cd.nota === cd.duvidas > 0 && (!cd.duvidas || cd.soma), `${L} os programas da cidade ao lado do estado e do país${cd.duvidas ? `, com ${cd.duvidas} valor(es) a conferir fora da soma` : ''}`, cd);
+        // moradias: entregues e por entregar somam as contratadas; as de contrato desfeito ficam fora da conta, e a página diz quantas são
+        for (const [rota, arq] of [['/municipio?id=3304557', 'municipio/3304557'], ['/estado?uf=PA', 'estado/PA']]) {
+          await vai(`${rota}&aba=programas`); await pg.waitForSelector('#painel-programas .q');
+          const mo = await pg.evaluate(async arq => {
+            const x = ((await (await fetch(`/recortes/${arq}.json`)).json()).prog || {}).mcmv, o = x && x.ogu, c = document.getElementById('mcmv'), fmt = v => v.toLocaleString('pt-BR');
+            return !o || !c ? null : { soma: o.entregues + o.vigentes === o.uh, tit: c.querySelector('h2').textContent, certo: `${fmt(o.entregues)} de ${fmt(o.uh)}`, desfeitas: o.desfeitas || 0, aviso: (c.textContent.match(/Fora da conta, ([\d.]+) moradia/) || [0, '0'])[1], quer: fmt(o.desfeitas || 0) };
+          }, arq);
+          if (mo) confere(mo.soma && mo.tit.includes(mo.certo) && mo.aviso === mo.quer, `${L} ${rota}: ${mo.certo} moradias entregues${mo.desfeitas ? `, com ${mo.quer} de contrato desfeito fora da conta` : ''}`, mo);
+        }
         // as contas da prefeitura: uma coluna por ano declarado, e o ano que não se sustenta sai do desenho com a página dizendo qual foi
         await vai('/municipio?id=3170701&aba=repasses'); await pg.waitForSelector('#painel-repasses .q');
         const ct = await pg.evaluate(async () => {
@@ -1320,20 +1329,20 @@ const letraEToque = () => {
     }
     // larguras entre os pontos medidos nas rotas: nenhuma tabela, barra ou texto sai do próprio bloco e cobre o vizinho
     // (24/12/2026: a tabela das cinco regiões passava 43 pixels para cima da coluna ao lado, em 900)
-    for (const r of so('meio', ['/', '/congresso', '/estados', '/emendas', '/municipios?aba=programas', '/parlamentar?id=camara-160541', '/municipio?id=2611606', '/estado?uf=PE', '/partido?sigla=PT', '/congresso/bancadas'])) {
+    for (const r of so('meio', ['/', '/congresso', '/estados', '/emendas', '/municipios?aba=programas', '/parlamentar?id=camara-160541', '/municipio?id=2611606', '/estado?uf=SP', '/partido?sigla=PT', '/congresso/bancadas'])) {
       const pg = await nav.newPage({ extraHTTPHeaders: extra }), ruins = [];
       try {
         await pg.setViewportSize({ width: 1280, height: 900 });
         await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
-        for (const w of [640, 900, 1000, 1081, 1180]) {
+        for (const w of [640, 900, 1000, 1081, 1180, 1200, 1366]) {
           await pg.setViewportSize({ width: w, height: 900 }); await pg.waitForTimeout(150);
           ruins.push(...await pg.evaluate(w => [...document.querySelectorAll('.tq,.q > *,.bh li,.rk li')].filter(e => e.offsetParent !== null).map(e => {
             const p = e.closest('.q') || e.parentElement, sai = Math.round(e.getBoundingClientRect().right - p.getBoundingClientRect().right);
             return sai > 1 ? `${w}: ${e.className || e.tagName} passa ${sai} px em “${(p.querySelector('h2') || {}).textContent || ''}”` : null;
-          }).filter(Boolean).slice(0, 4), w));
+          }).filter(Boolean).slice(0, 4).concat([...document.querySelectorAll('.abas--pg :is(span,small)')].filter(e => e.offsetParent !== null && e.scrollWidth > e.clientWidth).map(e => `${w}: “${e.textContent}” cortado na aba`)), w));
         }
       } catch (e) { ruins.push(e.message.slice(0, 200)); }
-      confere(!ruins.length, `${r}: nada sai do próprio bloco entre 640 e 1.180 pixels`, ruins);
+      confere(!ruins.length, `${r}: nada sai do próprio bloco nem é cortado na aba entre 640 e 1.366 pixels`, ruins);
       await pg.close();
     }
     // cabeçalho do computador numa linha só, de 861 a 1.920 pixels, no alto da página e depois de rolar

@@ -202,7 +202,16 @@ window.T = (function () {
     return (l.length > 9 ? porAnos(l.map(x => [x[0], x[1], x[1], dica(x)]), ref.mcmv.fgts, 190, 'Moradias financiadas pelo FGTS por ano') : Q.cols(l.map(x => [String(x[0]), x[1], x[1], dica(x)]), 200, { topo: v => mil ? n(v / 1000) + ' mil' : n(v), alt: `Moradias financiadas pelo FGTS por ano: ${l.map(x => `${x[0]}, ${n(x[1])}`).join('; ')}` }))
       + `<div class="pe">${Q.csv(`mcmv_fgts_${nomeCsv}`, [['Ano', x => x[0]], ['Moradias', x => x[1]], ['Financiado', csvVal(2)], ['Subsídio', csvVal(3)]], l)}</div><p class="fonte">Ministério das Cidades, FGTS até ${data(ref.mcmv.fgts)}.</p>`;
   }
+  // as moradias que a fonte conta como contratadas e não vão sair, porque o contrato foi desfeito
+  const desfeitas = og => og && og.desfeitas ? `<p class="sub" style="margin-top:12px">Fora da conta, ${plural(og.desfeitas, 'moradia', 'moradias')} de contrato desfeito. ${Q.lk('/sobre#programas', 'Por quê')}</p>` : '';
+  // o Novo PAC de um estado, programa a programa, e somado por tipo de obra, do maior valor para o menor
+  const programasPac = (pac, nomes) => (pac && pac.programas || []).map(x => ({ nome: nomes.pac[x[0]][0], tipo: nomes.pac[x[0]][1], n: x[1], v: x[2], nm: x[3], vm: x[4] }));
+  function tiposPac(pac, nomes) {
+    const t = {};
+    programasPac(pac, nomes).forEach(x => { const a = t[x.tipo] || (t[x.tipo] = { t: x.tipo, n: 0, v: 0, vm: 0 }); a.n += x.n; a.v += x.v; a.vm += x.vm; });
+    return Object.values(t).sort((a, b) => b.v - a.v);
+  }
   const nomePac = t => P.nomeProprio(String(t)).replace(/^Novo PAC - /i, '').replace(/ - OGU$/, '').replace('Cidades Sustentáveis e Resilientes - ', '').replace('Prevenção a Desastres Naturais: ', '');
 
-  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, cidadesMais, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, porHabitante, quadroAno, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, variaBf, csvBf, porAnos, fgts, nomePac };
+  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, cidadesMais, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, porHabitante, quadroAno, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, variaBf, csvBf, porAnos, fgts, desfeitas, programasPac, tiposPac, nomePac };
 })();

@@ -95,14 +95,23 @@ def nome_urna(s):
     return siglas(nome_proprio(s)) if s and s.isupper() else s
 
 
+# as abreviações com que a fonte começa o nome de um empreendimento ("RES, SANTA CRUZ", "COND RESID NOVA VIDA")
+ABREVIADOS = {"resid": "Residencial", "resd": "Residencial", "res": "Residencial", "conj": "Conjunto", "cond": "Condomínio", "loteam": "Loteamento", "lot": "Loteamento",
+              "hab": "Habitacional", "emp": "Empreendimento", "jd": "Jardim", "pq": "Parque", "vl": "Vila"}
+COMECO = re.compile(rf"(?:(?:{'|'.join(ABREVIADOS)})\b[.,]?\s*)+(?=\w)", re.I)
+
+
 def nome_moradias(nome, modalidade):
-    """Nome do empreendimento como a fonte escreve, sem o ponto do fim e com o traço que ela perde na gravação ("Santa Cruz ? RN.").
-    As casas compradas prontas não têm nome: vale a modalidade ("FAR - Compra Assistida")."""
+    """Nome do empreendimento como a fonte escreve, sem o ponto do fim, com o traço que ela perde na gravação ("Santa Cruz ? RN.") e com o
+    começo por extenso. As casas compradas prontas não têm nome: vale a modalidade ("FAR - Compra Assistida")."""
     s = re.sub(r"(?<=\b[Dd])\?\s?(?=\w)", "'", nome or "")
     s = re.sub(r"(?<=[a-zà-ú])\?(?=[A-Z]{2}\b)", "-", re.sub(r"\s\?\s?(?=\w)", " - ", s))
     s = re.sub(r"\s+", " ", re.sub(r"_{2,}", " ", s)).strip(" .;,-")
     if not s:
         return (modalidade or "").split(" - ")[-1].capitalize() or "Sem nome na fonte"
+    if ini := COMECO.match(s):
+        por_extenso = " ".join(ABREVIADOS[x.lower()] for x in re.findall(r"\w+", ini.group(0)))
+        s = f"{por_extenso.upper() if s.isupper() else por_extenso} {s[ini.end():]}"
     return nome_proprio(s) if s.isupper() else s
 
 
@@ -425,8 +434,12 @@ class _Gerador:
                     self.e[uf]["prog"]["bf"]["fam"][im[mes]] = fam
         if self.tem["mcmv"]:
             ogu, fgts = (f"read_parquet('{self.base}/mcmv/{x}.parquet')" for x in ("ogu", "fgts"))
-            campos = "count(*), sum(uh)::bigint, sum(entregues)::bigint, sum(vigentes)::bigint, sum(contratado), sum(desembolsado)"
-            chave = lambda r: {"n": r[0], "uh": r[1], "entregues": r[2], "vigentes": r[3], "contratado": _r(r[4]), "desembolsado": _r(r[5])}
+            # a fonte soma entre as contratadas as moradias de contrato desfeito. Aqui `uh` são as que valem (entregues e por entregar), e as
+            # desfeitas vão à parte: assim "34 mil de 36 mil, faltam 2 mil" fecha a conta
+            vale = "coalesce(uh, 0) > coalesce(distratadas, 0)"
+            campos = (f"count(*) filter (where {vale}), coalesce(sum(uh - coalesce(distratadas, 0)), 0)::bigint, sum(entregues)::bigint, sum(vigentes)::bigint, "
+                      f"sum(contratado) filter (where {vale}), sum(desembolsado) filter (where {vale}), coalesce(sum(distratadas), 0)::bigint")
+            chave = lambda r: {"n": r[0], "uh": r[1], "entregues": r[2], "vigentes": r[3], "contratado": _r(r[4] or 0), "desembolsado": _r(r[5] or 0)} | ({"desfeitas": r[6]} if r[6] else {})
             for i, *r in q(f"select m.ibge, {campos} from {ogu} o join mun m using (ibge6) where not ({MCMV_DE_REGIAO}) group by 1"):
                 self.f[i].setdefault("prog", {}).setdefault("mcmv", {"lista": [], "fgts": []})["ogu"] = chave(r)
                 self.lin[i]["mcmv"], self.lin[i]["mcmv_ent"] = r[1], r[2]
@@ -434,11 +447,11 @@ class _Gerador:
                 self.e[uf].setdefault("prog", {}).setdefault("mcmv", {})["ogu"] = chave(r)
             # moradias contratadas em cada ano e quantas delas já foram entregues. O programa é de 2009: os poucos contratos anteriores
             # que ele herdou entram no primeiro ano, para a soma das colunas ser o total
-            for uf, ano, uh, ent in q(f"select m.uf, greatest(year(assinatura), 2009), sum(uh)::bigint, sum(entregues)::bigint from {ogu} o join mun m using (ibge6) where assinatura is not null group by 1, 2 order by 1, 2"):
+            for uf, ano, uh, ent in q(f"select m.uf, greatest(year(assinatura), 2009), sum(uh - coalesce(distratadas, 0))::bigint, sum(entregues)::bigint from {ogu} o join mun m using (ibge6) where assinatura is not null group by 1, 2 order by 1, 2"):
                 self.e[uf]["prog"]["mcmv"].setdefault("anos", []).append([ano, uh, ent])
-            for i, nome, mod, sit, uh, ent, val, ass in q(f"""select m.ibge, nome, modalidade, situacao, uh, entregues, contratado, assinatura from {ogu} o join mun m using (ibge6)
+            for i, nome, mod, sit, uh, ent, val, ass, dis in q(f"""select m.ibge, nome, modalidade, situacao, uh - coalesce(distratadas, 0), entregues, contratado, assinatura, coalesce(distratadas, 0) from {ogu} o join mun m using (ibge6)
                     where not ({MCMV_DE_REGIAO}) qualify row_number() over (partition by m.ibge order by assinatura desc nulls last, uh desc, nome) <= {N_LISTA} order by 1, assinatura desc nulls last, uh desc"""):
-                self.f[i]["prog"]["mcmv"]["lista"].append([self.ac.nome(nome_moradias(nome, mod)), mod, (sit or "").capitalize() or None, uh, ent, _r(val), ass.isoformat() if ass else None])
+                self.f[i]["prog"]["mcmv"]["lista"].append([self.ac.nome(nome_moradias(nome, mod)), mod, (sit or "").capitalize() or None, uh, ent, _r(val), ass.isoformat() if ass else None] + [dis] * (dis > 0))
             for i, ano, uh, fin, sub in q(f"select m.ibge, ano, sum(uh)::bigint, sum(financiamento), sum(subsidio) from {fgts} o join mun m using (ibge6) where ano >= 2019 group by 1, 2 order by 1, 2"):
                 self.f[i].setdefault("prog", {}).setdefault("mcmv", {"lista": [], "fgts": []})["fgts"].append([ano, uh, _r(fin), _r(sub)])
             for uf, ano, uh, fin, sub in q(f"select m.uf, ano, sum(uh)::bigint, sum(financiamento), sum(subsidio) from {fgts} o join mun m using (ibge6) where ano >= 2009 group by 1, 2 order by 1, 2"):

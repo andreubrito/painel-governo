@@ -12,6 +12,8 @@ PALAVRA = re.compile(r"[^\W\d_]+")
 ROMANOS = {"ii", "iii", "iv", "vi", "vii", "viii", "ix", "xi", "xii", "xiii", "xiv", "xv"}
 UFS = set("AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split())
 ABREVIADAS = {"dr", "drs", "sr", "srs", "jr", "pr", "prf", "prfª", "st", "sgt", "cb", "cmte", "bpo", "vl", "jd", "pq", "ltda"}
+# siglas com vogal, que se escrevem inteiras em maiúsculas. As que se leem como palavra ficam como estão: Samu, Apae, Cras
+COM_VOGAL = {"aabb", "acm", "acs", "inss", "oab", "ong", "pac", "pco", "psol", "sos", "sus", "ubs", "upa", "uti"}
 
 
 def sem_acento(s):
@@ -51,14 +53,14 @@ def vocabulario(base):
 
 
 def siglas(s):
-    """Em nome já com iniciais maiúsculas: algarismos romanos (II), siglas sem vogal (JHC) e a UF depois de barra ou hífen."""
+    """Em nome já com iniciais maiúsculas: algarismos romanos (II), siglas (JHC, ACM) e a UF depois de barra ou hífen."""
     if not s:
         return s
 
     def ajusta(m):
         w = m.group(0)
         b = w.lower()
-        if b in ROMANOS or (2 <= len(b) <= 5 and b not in ABREVIADAS and not re.search(r"[aeiouyáéíóúâêôãõ]", b)):
+        if b in ROMANOS or b in COM_VOGAL or (2 <= len(b) <= 5 and b not in ABREVIADAS and not re.search(r"[aeiouyáéíóúâêôãõ]", b)):
             return w.upper()
         return w
     uf = lambda m: m.group(0).upper() if m.group(0).strip().upper() in UFS else m.group(0)
