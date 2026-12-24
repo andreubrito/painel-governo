@@ -12,6 +12,8 @@ window.H = (function () {
   const fonte = (t, ano) => `<p class="fonte">${t}${ano ? `, ${ano}` : ''}.</p>`;
   // barras com um risco no lugar da comparação: l = [[rótulo, texto do valor, valor, valor do risco, dica]]
   const comRisco = (l, mx = Math.max(...l.flatMap(x => [x[2], x[3] || 0]), 1e-9)) => `<ol class="bh">${l.map(([rot, txt, v, r, d]) => `<li${d ? ` data-d="${esc(d)}"` : ''}><span>${rot}</span><span>${txt}</span><span class="tr tr--r"><i style="width:${(100 * Math.min(1, Math.max(0, v) / mx)).toFixed(1)}%"></i>${r == null ? '' : `<b style="left:${(100 * Math.min(1, Math.max(0, r) / mx)).toFixed(1)}%"></b>`}</span></li>`).join('')}</ol>`;
+  // o lugar da comparação com o artigo dele: "o Brasil", "a Bahia", "Pernambuco"
+  const comArtigo = x => x[0] === 'Brasil' ? 'o Brasil' : P.deUf(x[1]).replace(/^de /, '').replace(/^d/, '');
   const legRisco = (o, com) => Q.leg2([['', o.nome], ['r', com]].map(x => [x[0], esc(x[1])]));
 
   // ---------- idade e sexo ----------
@@ -67,10 +69,11 @@ window.H = (function () {
   const PARTES = [['Tempo de vida', 2], ['Renda', 3], ['Escola', 1]];
   function idh(o) {
     const ry = o.ref.perfil, anos = o.estado ? ry.idh_uf.filter(a => a >= 2012) : ry.idh, em = (p, i, a) => { const x = p.idh && p.idh[(i || o.estado ? ry.idh_uf : ry.idh).indexOf(a)]; return x || []; };
-    const l = lugares(o), ser = l.map((x, i) => ({ v: anos.map(a => em(x[2], i, a)[0] == null ? null : em(x[2], i, a)[0] / 1000), c: ['a', 'b', 'c'][o.estado && i ? 2 : i], n: x[1] })), todos = ser.flatMap(s => s.v).filter(v => v != null);
+    // o Ipeadata pode faltar (coleta/perfil.py): sem ele não há a linha do Brasil nem as partes do índice
+    const l = lugares(o).filter((x, i) => anos.some(a => em(x[2], i, a)[0] != null)), ser = l.map((x, i) => ({ v: anos.map(a => em(x[2], i, a)[0] == null ? null : em(x[2], i, a)[0] / 1000), c: ['a', 'b', 'c'][o.estado && i ? 2 : i], n: x[1] })), todos = ser.flatMap(s => s.v).filter(v => v != null);
     const mn = Math.floor(Math.min(...todos) * 10) / 10, mx = Math.ceil(Math.max(...todos) * 10) / 10, ult = anos[anos.length - 1], f = v => n(v, 3), v = o.acima[0];
     return Q.linha(ser, { h: 150, mn, mx, eixo: [mn, mx], fmt: x => n(x, 1), fim: true, rot: o.estado ? [anos[0], ult] : anos, dica: i => `<b>${anos[i]}</b>${ser.map((s, k) => `<br>${esc(l[k][0])}: ${s.v[i] == null ? 'sem dado' : f(s.v[i])}`).join('')}`, alt: `IDH de ${o.nome}: ${anos.map((a, i) => `${a}, ${ser[0].v[i] == null ? 'sem dado' : f(ser[0].v[i])}`).join('; ')}` })
-      + `<h3>O que entra na conta, ${ult}</h3>${comRisco(PARTES.map(([rot, i]) => [rot, f(em(o.p, 0, ult)[i] / 1000), em(o.p, 0, ult)[i], em(v[2], 1, ult)[i]]), 1000)}${legRisco(o, v[0])}`;
+      + (em(o.p, 0, ult)[1] == null ? '' : `<h3>O que entra na conta, ${ult}</h3>${comRisco(PARTES.map(([rot, i]) => [rot, f(em(o.p, 0, ult)[i] / 1000), em(o.p, 0, ult)[i], em(v[2], 1, ult)[i]]), 1000)}${legRisco(o, v[0])}`);
   }
 
   // ---------- escola e saúde ----------
@@ -108,9 +111,15 @@ window.H = (function () {
     const r = (o.p && o.p.rec || []), anos = o.ref.perfil && o.ref.perfil.rec, dep = r.map(x => x && x[0] > 0 ? 100 * x[2] / x[0] : null);
     let u = dep.length - 1; while (u >= 0 && dep[u] == null) u--;
     if (u < 0) return '';
+    // ano que a prefeitura declarou e que não se sustenta: sai do gráfico, e a página diz qual foi
+    const fora = o.p.rec_fora || [], semEsse = fora.length ? ` Fora dos gráficos, porque o declarado não fecha com as próprias partes ou destoa demais dos outros anos da cidade: ${F.lista(fora)}.` : '';
+    const maior = r.reduce((m, x, i) => x && (m < 0 || x[0] > r[m][0]) ? i : m, -1);
+    const porAno = r.filter(Boolean).length < 3 ? '' : `<h3>A receita, ano a ano</h3><p class="sub">A parte escura é a das transferências</p>` + Q.cols(anos.map((a, i) => { const x = r[i]; return [`'${String(a).slice(2)}`, x ? x[0] : 0, x ? x[2] : 0,
+      `<b>${a}</b><br>${x ? `${R(x[0] * 1000)} de receita<br>${R(x[2] * 1000)} de transferências` : fora.includes(a) ? 'Fora do gráfico: o declarado não fecha' : 'Sem declaração'}`, !x ? 'nd' : i === u || i === maior && u - maior > 2 ? 'dst' : '']; }),
+      120, { topo: v => R(v * 1000), c: 'cols--18', alt: `Receita corrente por ano: ${anos.map((a, i) => `${a}, ${r[i] ? R(r[i][0] * 1000) : 'sem dado'}`).join('; ')}` });
     const [t, imp, tr] = r[u], outras = Math.max(0, t - imp - tr), linha = (rot, v, c) => [rot, `${R(v * 1000)}<span class="nada">, ${pc0(100 * v / t)}</span>`, v, null, c];
-    return fx(q('g', `De cada R$ 100 da prefeitura, <b>R$ ${n(dep[u])}</b> vêm de transferências`, `Parte da receita corrente, de ${anos[0]} a ${anos[u]}`, dependencia(o, [{ v: dep, c: 'a', n: o.col, d: o.nome }, o.med && { v: o.med.dep, c: 'b', n: 'Do meio', d: 'Cidade do meio no estado' }].filter(Boolean), 190) + `<p class="fonte">${TESOURO} A cidade do meio é a que fica com metade das cidades do estado acima e metade abaixo.</p>`),
-      q('p', `De onde veio a receita de ${anos[u]}`, `${R(t * 1000)} de receita corrente, ${inteiro(t * 1000 / pop)} por habitante`, Q.bh([linha('Transferências', tr), linha('Impostos e taxas da cidade', imp, 'e'), linha('Outras receitas', outras, 'n')], t) + `<div class="pe">${Q.csv(`receita_da_prefeitura_${o.csv}`, [['Ano', x => anos[x]], ['Receita corrente', x => r[x] ? P.reaisCsv(r[x][0] * 1000) : ''], ['Impostos, taxas e contribuições', x => r[x] ? P.reaisCsv(r[x][1] * 1000) : ''], ['Transferências correntes', x => r[x] ? P.reaisCsv(r[x][2] * 1000) : '']], anos.map((_, i) => i))}</div>`));
+    return fx(q('g', `De cada R$ 100 da prefeitura, <b>R$ ${n(dep[u])}</b> vêm de transferências`, `Parte da receita corrente, de ${anos[0]} a ${anos[u]}`, dependencia(o, [{ v: dep, c: 'a', n: o.col, d: o.nome }, o.med && { v: o.med.dep, c: 'b', n: 'Do meio', d: 'Cidade do meio no estado' }].filter(Boolean), matchMedia('(max-width:860px)').matches ? 190 : 300) + `<p class="fonte">${TESOURO} A cidade do meio é a que fica com metade das cidades do estado acima e metade abaixo.${semEsse}</p>`),
+      q('p', `De onde veio a receita de ${anos[u]}`, `${R(t * 1000)} de receita corrente, ${inteiro(t * 1000 / pop)} por habitante`, Q.bh([linha('Transferências', tr), linha('Impostos e taxas da cidade', imp, 'e'), linha('Outras receitas', outras, 'n')], t) + porAno + `<div class="pe">${Q.csv(`receita_da_prefeitura_${o.csv}`, [['Ano', x => anos[x]], ['Receita corrente', x => r[x] ? P.reaisCsv(r[x][0] * 1000) : ''], ['Impostos, taxas e contribuições', x => r[x] ? P.reaisCsv(r[x][1] * 1000) : ''], ['Transferências correntes', x => r[x] ? P.reaisCsv(r[x][2] * 1000) : ''], ['Observação', x => r[x] ? '' : fora.includes(anos[x]) ? 'declarado, mas não fecha' : 'sem declaração']], anos.map((_, i) => i))}</div>`));
   }
   // na ficha do estado: a cidade do meio
   function contasDasCidades(o, c) {
@@ -123,7 +132,7 @@ window.H = (function () {
   const tem = o => !!(o.p && o.p.n && o.ref.perfil);
   function aba(o) {
     const etapas = Object.keys(ETAPAS).filter(k => temIdeb(o, k)), c = o.ref.perfil, censo = `IBGE, Censo de ${c.censo}`, semRede = [['esg_fossa', 'fossa séptica'], ['esg_rud', 'fossa rudimentar ou buraco']].map(([k, t]) => [val(o, o.p, k), t]).filter(x => x[0] >= .5);
-    return fx(o.p.pir ? q('g', 'Idade dos moradores', `${pc0(entre(o.p, 0, 3))} têm até 14 anos e ${pc0(entre(o.p, 13, 18))} têm 65 ou mais. O risco marca ${esc(o.acima[0][0])}.`, piramide(o) + `<div class="pe">${csvIdade(o)}</div>`) : '',
+    return fx(o.p.pir ? q('g', 'Idade dos moradores', `${pc0(entre(o.p, 0, 3))} têm até 14 anos e ${pc0(entre(o.p, 13, 18))} têm 65 ou mais. O risco marca ${esc(comArtigo(o.acima[0]))}.`, piramide(o) + `<div class="pe">${csvIdade(o)}</div>`) : '',
         temCenso(o) && q('p', 'Quem mora aqui', '', quemMora(o) + fonte(`${censo}. Metade dos moradores tem menos que a idade mediana e metade tem mais`)))
       + fx(temCenso(o) && q('g', 'Condições de vida', `Parte das casas ou das pessoas, no Censo de ${c.censo}`, `${vida(o)}<p class="fonte">${censo}. Água: casas em que a rede geral é a fonte principal. Esgoto: casas ligadas à rede, à galeria de chuva ou a fossa ligada à rede${semRede.length ? `; outras ${semRede.map(x => `${pc0(x[0])} usam ${x[1]}`).join(' e ')}` : ''}. Leitura: 15 anos ou mais. Superior: 18 anos ou mais.</p><div class="pe">${csvPerfil(o)}</div>`),
         val(o, o.p, 'renda') == null ? '' : q('p', 'Renda por pessoa', 'Tudo o que a casa recebe no mês, dividido pelos moradores', renda(o) + fonte(censo)))

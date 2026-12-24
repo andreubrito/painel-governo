@@ -118,12 +118,14 @@
     return m ? `${esc(m[1])} <small class="sg">${esc(m[2])}</small>` : esc(t);
   }
   function chaveDeTexto(t) {
-    const m = String(t || '').toUpperCase().match(/\b(PLP|PLS|PLC|PEC|MPV|MP|PLN|PDL|PLV|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
+    const m = String(t || '').toUpperCase().match(/\b(PLP|PLS|PLC|PEC|MPV|MP|PLN|PDL|PDC|PDS|PLV|PRS|PRC|MSF|OFS|SCD|MSC|REP|SAP|CMC|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
     if (!m) return null;
     let ano = m[3];
     if (ano.length === 2) ano = (+ano > 50 ? '19' : '20') + ano;
     return `${m[1] === 'MP' ? 'MPV' : m[1]}-${+m[2]}-${ano}`;
   }
+  // outro número da mesma proposição: o que ela tinha antes ou, se é mais novo que o da ficha, o que ganhou no Senado
+  const outroNumero = (p, k) => `${+k.split('-')[2] > p.ano ? 'no Senado' : 'antes'}, ${rotProp(k)}`;
 
   // ---------- links ----------
   function lParl(id, nome) { return id ? `<a href="/parlamentar?id=${encodeURIComponent(id)}">${esc(nome || id)}</a>` : esc(nome || ''); }
@@ -480,9 +482,10 @@
   const fotoPar = id => id && !SEM_FOTO.has(id) ? `/recortes/fotos/${encodeURIComponent(id)}.webp` : '';
   const bandeira = (uf, cls) => UFS[uf] ? `<img class="band${cls ? ' ' + cls : ''}" src="/bandeiras/${uf}.webp" alt="" width="42" height="28" loading="lazy">` : '';
   // cinco tons de mapa, com um quinto dos lugares em cada um. texto(v) escreve o limite de cada faixa na escala
-  function quintos(vs, texto) {
-    const ordem = vs.filter(v => v > 0).sort((a, b) => a - b), cortes = [1, 2, 3, 4].map(i => ordem[Math.floor(ordem.length * i / 5)]), t = v => String(texto(v)).replace('R$ ', '');
-    const faixas = ordem.length < 5 ? [] : ['menos de ' + t(cortes[0]), ...cortes.slice(0, 3).map((c, i) => `${t(c)} a ${t(cortes[i + 1])}`), t(cortes[3]) + ' ou mais'];
+  // com número inteiro (int), uma faixa acaba um antes de a outra começar
+  function quintos(vs, texto, int) {
+    const ordem = vs.filter(v => v > 0).sort((a, b) => a - b), cortes = [1, 2, 3, 4].map(i => ordem[Math.floor(ordem.length * i / 5)]), t = v => String(texto(v)).replace(/^R\$\s| anos$/g, '');
+    const faixas = ordem.length < 5 ? [] : ['menos de ' + t(cortes[0]), ...cortes.slice(0, 3).map((c, i) => int && cortes[i + 1] - c === 1 ? t(c) : `${t(c)} a ${t(cortes[i + 1] - (int ? 1 : 0))}`), t(cortes[3]) + ' ou mais'];
     return { tom: v => v > 0 ? 't' + (1 + cortes.filter(c => v >= c).length) : 't0', escala: `<div class="escala">${faixas.map((f, i) => `<span><i class="m${i + 1}"></i>${f}</span>`).join('')}</div>` };
   }
   // mapa clicável com a dica que acompanha o cursor. areas = [[id, caminho, classe, endereço, nome, linha de baixo]]
@@ -505,12 +508,14 @@
   // poucas palavras }, a linha pequena embaixo do rótulo em tela larga; corpo(chave) devolve o HTML e depois(chave) desenha
   // tabelas e gráficos, só quando a aba abre pela primeira vez. onde = { âncora: chave }: a seção continua com endereço
   // próprio; padrao: a aba que abre quando a URL não pede nenhuma. Um botão com data-ir="chave" abre a aba de qualquer ponto
-  // da ficha. A barra fica presa embaixo do cabeçalho; .abas-ini marca onde ela começa, para trocar de aba voltar ao alto.
+  // da ficha. A barra vem logo abaixo do nome e dos números básicos, à vista quando a página abre: o retrato, o mapa e as posições
+  // (.abre) são o começo da primeira aba. Fica presa embaixo do cabeçalho; .abas-ini marca onde ela começa, para trocar de aba voltar ao alto.
   function abasDaFicha(alvo, { abas, notas = {}, corpo, depois, onde = {}, padrao = '' }) {
-    const ks = Object.keys(abas), nome = k => k || 'resumo';
+    const ks = Object.keys(abas), nome = k => k || 'resumo', abre = alvo.querySelector('.abre');
     alvo.insertAdjacentHTML('beforeend', `<div class="abas-ini"></div><div class="abas abas--pg" role="tablist" aria-label="Assuntos">${ks.map(k => `<button type="button" role="tab" id="aba-${nome(k)}" data-ab="${k}" aria-controls="painel-${nome(k)}"><span>${abas[k]}</span>${notas[k] ? `<small>${notas[k]}</small>` : ''}</button>`).join('')}</div>
       ${ks.map(k => `<div class="aba-pg" role="tabpanel" id="painel-${nome(k)}" aria-labelledby="aba-${nome(k)}" hidden></div>`).join('')}`);
     const barra = alvo.querySelector('.abas--pg'), ini = barra.previousElementSibling, bts = [...barra.children], prontas = {};
+    if (abre) document.getElementById('painel-' + nome(ks[0])).append(abre);
     const abrir = k => {
       ks.forEach((x, i) => {
         const b = bts[i], on = x === k;
@@ -520,7 +525,7 @@
       });
       if (prontas[k]) return;
       prontas[k] = true;
-      document.getElementById('painel-' + nome(k)).innerHTML = corpo(k) || '<p class="vazio">Fonte indisponível nesta atualização. Veja a <a href="/dados">saúde dos dados</a>.</p>';
+      document.getElementById('painel-' + nome(k)).insertAdjacentHTML('beforeend', corpo(k) || '<p class="vazio">Fonte indisponível nesta atualização. Veja a <a href="/dados">saúde dos dados</a>.</p>');
       if (depois) depois(k);
     };
     const ir = (k, ancora) => {
@@ -668,7 +673,7 @@
       const chave = chaveDeTexto(q);
       if (chave) {
         const p = await proposicaoDaBase(chave);
-        if (p) return { html: opcao(0, destinoBusca('r', p.chave), rotProp(p.chave) + (p.chave === chave ? '' : `, antes ${rotProp(chave)}`), p.ementa || p.descricao_tipo || '', 'Proposição', ''), n: 1 };
+        if (p) return { html: opcao(0, destinoBusca('r', p.chave), rotProp(p.chave) + (p.chave === chave ? '' : ` (${outroNumero(p, chave)})`), p.ementa || p.descricao_tipo || '', 'Proposição', ''), n: 1 };
         return { html: `<p class="cs__sug-nota">${esc(rotProp(chave))} não está na base do painel.</p>` + todos(0, q, 'Ver o que a base reúne'), n: 0 };
       }
       const r = procurar(await indiceLeve(), q);
@@ -1135,7 +1140,7 @@
   }
 
   window.P = {
-    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
+    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, outroNumero, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,

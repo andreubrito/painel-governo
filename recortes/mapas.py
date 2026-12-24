@@ -3,6 +3,7 @@
 Grava em recortes/mapa/:
   <UF>.json      o estado com todos os municípios: contorno, nome e os números que colorem o mapa
   BR.json        o contorno dos 27 estados, para o mapa clicável do país
+  municipios.json  o país por município, um contorno para cada um: o mapa de /municipios, que o navegador pinta na medida escolhida
   repasse.webp   o país por município, em cinco tons conforme o repasse da União por habitante
 
 Projeção equirretangular com o fator do paralelo médio de cada desenho: para um estado, a deformação não se nota. Os pontos
@@ -160,6 +161,20 @@ def tons():
     return [t[f"mapa-{k}"] for k in range(1, FAIXAS + 1)]
 
 
+def _do_maior(malha):
+    """(ibge, anel) de todos os municípios, do maior anel para o menor: quem é cercado por outro (São Caetano, Águas de São Pedro) fica por cima."""
+    return [(i, a) for _, i, a in sorted(((_area(a), i, a) for i, ls in malha["min"].items() if i != NORONHA for a in _continente(ls)), key=lambda x: (-x[0], x[1]))]
+
+
+def municipios(malha, saida, gravar, lado=1400):
+    """mapa/municipios.json: {"w", "h", "uf": [[uf, contorno]], "m": [[ibge, contorno]]}, na ordem em que se pinta."""
+    q, br = brasil(malha, lado)
+    aneis = {}
+    for i, a in _do_maior(malha):
+        aneis.setdefault(i, []).append(a)
+    gravar(saida, "mapa/municipios.json", br | {"m": [[i, caminho(q, ls)] for i, ls in aneis.items()]})
+
+
 def faixas(valores):
     """Limites que dividem os municípios em cinco grupos com o mesmo número de municípios."""
     vs = sorted(v for v in valores if v is not None)
@@ -175,9 +190,7 @@ def imagem(malha, valores, arquivo, largura=1000, escala=3):
     im = Image.new("RGBA", (round(q.w * e), round(q.h * e)), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     q.e *= e
-    # do maior para o menor: um município cercado por outro (São Caetano, Águas de São Pedro) fica por cima
-    aneis = sorted(((_area(a), i, a) for i, ls in malha["min"].items() if i != NORONHA for a in _continente(ls)), key=lambda x: (-x[0], x[1]))
-    for _, i, a in aneis:
+    for i, a in _do_maior(malha):
         ps, v = q.anel(a), valores.get(i)
         if len(ps) >= 3:
             c = cor[0 if v is None else sum(v >= x for x in lim)]
@@ -198,4 +211,5 @@ def gerar(malha, saida, gravar, lista, numeros, repasse_hab):
         gravar(saida, f"mapa/{uf}.json", estado(malha, uf, ids, dados))
     lim = imagem(malha, repasse_hab, os.path.join(saida, "mapa", "repasse.webp"))
     gravar(saida, "mapa/BR.json", brasil(malha)[1] | {"faixas": [round(x) for x in lim]})
+    municipios(malha, saida, gravar)
     return lim

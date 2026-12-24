@@ -187,16 +187,17 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .abas :is([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]){color:var(--ink);border-color:var(--area)}
 .abas :focus-visible{outline:0;color:var(--area);background:var(--tinta);border-radius:6px 6px 0 0}
 .cab .abas{flex:1 0 100%;min-width:0;margin-top:8px}
-/* a barra que troca de assunto no corpo da ficha: letra maior, o que há em cada parte embaixo do nome, e presa sob o cabeçalho enquanto se lê */
-.abas--pg{position:sticky;top:var(--topo-fixo);z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin-top:40px;background:var(--branco);border-bottom-color:var(--line-2)}
-.abas--pg button{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-width:0;min-height:74px;padding:0 14px;border-bottom-width:3px;color:var(--ink);font-size:19px;line-height:26px}
+/* a barra que troca de assunto no corpo da ficha: letra maior, o que há em cada parte embaixo do nome, e presa sob o cabeçalho enquanto se lê.
+   A altura dela é --abas: a tabela prende o cabeçalho logo abaixo, e a rolagem até uma seção desconta as duas */
+html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(--abas) + 18px)}
+.abas--pg{position:sticky;top:var(--topo-fixo);z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;background:var(--branco);border-bottom-color:var(--line-2)}
+.abas--pg button{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-width:0;min-height:var(--abas);padding:0 14px;border-bottom-width:3px;color:var(--ink);font-size:19px;line-height:26px}
 .abas--pg button:hover{color:var(--area)}
 .abas--pg button[aria-selected="true"]{color:var(--area);font-weight:500;background:var(--area-lav)}
 .abas--pg button :is(span,small){max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .abas--pg small{font-size:13.5px;line-height:19px;font-weight:400;color:var(--sec)}
-.abas-ini{scroll-margin-top:-92px}
-html:has(.abas--pg){scroll-padding-top:calc(var(--topo-fixo) + 92px)}
-.aba-pg .tab th{top:calc(var(--topo-fixo,0px) + 74px)}
+.abas-ini{margin-top:32px;scroll-margin-top:calc(-1*var(--abas) - 18px)}
+.aba-pg .tab th{top:calc(var(--topo-fixo,0px) + var(--abas))}
 
 /* cabeça com a escolha da cidade à direita (/estados) */
 .cab__acha{flex:1 0 100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:0 56px;align-items:end}
@@ -204,16 +205,16 @@ html:has(.abas--pg){scroll-padding-top:calc(var(--topo-fixo) + 92px)}
 .mapa-pais{margin-top:22px}
 .mapa-pais .mapa__cx{width:min(100%,580px);margin:0 auto}
 .mapa-pais .mapa__cx > :is(img,svg){display:block;width:100%;height:auto}
-.mapa-pais .mapa__cx > img{position:absolute;inset:0;height:100%}
+.mapa-pais .mapa__cx > img{position:absolute}
 .mapa-pais .mapa__cx > svg{position:relative}
 .escala + p{margin-top:8px}
 .escala-cx{max-width:540px;margin:14px auto 0;font-size:13px;line-height:1.45;color:var(--sec)}
-.escala-cx p{margin:0}
+.escala-cx p{margin:8px 0 0}
 .escala{display:flex;flex-wrap:wrap;gap:8px 0;align-items:flex-end;margin-top:12px;font-size:13px;color:var(--sec)}
 .escala span{display:block;min-width:74px}
 .escala i{display:block;height:8px;margin-bottom:6px}
 .escala span:first-child i{border-radius:4px 0 0 4px}.escala span:last-child i{border-radius:0 4px 4px 0}
-.escala .m1{background:var(--mapa-1)}.escala .m2{background:var(--mapa-2)}.escala .m3{background:var(--mapa-3)}.escala .m4{background:var(--mapa-4)}.escala .m5{background:var(--mapa-5)}
+:is(.escala,.hst) .m1{background:var(--mapa-1)}:is(.escala,.hst) .m2{background:var(--mapa-2)}:is(.escala,.hst) .m3{background:var(--mapa-3)}:is(.escala,.hst) .m4{background:var(--mapa-4)}:is(.escala,.hst) .m5{background:var(--mapa-5)}
 .escala-cx .escala{display:grid;align-items:start;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
 .escala-cx .escala span{min-width:0}
 .mapa-em{max-width:520px;margin:14px auto 0}
@@ -656,7 +657,7 @@ span.av{display:grid;place-items:center;color:var(--congresso);font-size:13px;ov
 .cabf__sub{color:var(--sec);font-size:17px;margin-top:4px}
 .cabf__nome{display:flex;align-items:center;gap:18px}
 .cabf__nome .band{width:54px;height:38px;border-radius:4px;margin-top:6px}
-.abre{display:grid;grid-template-columns:392px minmax(0,1fr);gap:72px;margin-top:34px;align-items:start}
+.abre{display:grid;grid-template-columns:392px minmax(0,1fr);gap:72px;margin-bottom:44px;align-items:start}
 .abre > div{min-width:0}
 .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}
 .quem__foto{width:120px;height:160px;object-fit:cover;border-radius:12px;background:var(--track) center/cover}
@@ -856,11 +857,14 @@ html:has(.jan[open]){overflow:hidden}
 .cols .v{display:block;color:var(--ink);padding-bottom:5px;white-space:nowrap}
 .cols .r{display:block;padding-top:7px;white-space:nowrap}
 .cols--10{gap:8px}
+/* muitos anos lado a lado: o número só na maior coluna e na última */
+.cols--18{gap:5px}.cols--18 > div:not(.dst) .v,.cols--18 .nd .e{visibility:hidden}
+.cols--18 .v{margin:0 -24px}.cols--18 > :first-child .v{margin-left:0;text-align:left}.cols--18 > :last-child .v{margin:0 0 0 -48px;text-align:right}
 .cols .ap .e{opacity:.42}.cols .fut .e{visibility:hidden}
 .cols.mm{gap:2px}.cols.mm .e{border-radius:1.5px 1.5px 0 0}.cols.mm .par .e{opacity:.45}
 .anos{display:grid;font-size:13px;line-height:18px;color:var(--sec);padding-top:7px;white-space:nowrap}.anos .fim{justify-self:end}
 .leg2{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;line-height:18px;color:var(--sec);margin-top:14px}
-.leg2--mapa{justify-content:center}.leg2 span{display:flex;align-items:center;gap:7px}.leg2 i{width:12px;height:12px;border-radius:3px;background:var(--area);flex:none}
+.leg2 + .sub{margin-top:8px}.leg2--mapa{justify-content:center}.leg2 span{display:flex;align-items:center;gap:7px}.leg2 i{width:12px;height:12px;border-radius:3px;background:var(--area);flex:none}
 .leg2 .l{background:var(--area-3)}.leg2 .n{background:var(--neutro)}.leg2 .k{background:var(--critica)}.leg2 .c{background:var(--ponto)}.leg2 .eu{border-radius:50%;background:var(--ink)}.leg2 .o{border-radius:50%;border:1.5px solid var(--ink);background:none}
 /* barras deitadas */
 .bh{margin-top:12px}
@@ -919,6 +923,9 @@ html:has(.jan[open]){overflow:hidden}
 .tr--r{overflow:visible}.tr--r b{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
 .leg2 :is(.v0,.v1,.v2){border-radius:50%}.leg2 .v1{background:var(--area-3)}.leg2 .v2{background:none;box-shadow:inset 0 0 0 2px var(--neutro)}
 .q > .regs{margin-top:18px}.q > h3 + .regs{margin-top:10px}.q.p > .regs{grid-template-columns:minmax(0,1fr)}
+/* as réguas de um quadro de largura inteira ficam na mesma linha, com o título em duas */
+.q.i > .regs{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 36px}.q.i > .regs > button > span:first-child{min-height:40px;align-items:flex-start}.q.i > .regs .fonte{max-width:none}
+.q.i > .regs:not(:has(> button:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
 .leg2 .r{width:2px;height:14px;border-radius:0;background:var(--ink)}
 .fch h3.h3--1{margin-top:18px}.fch .lado h3.h3--1{margin-top:0}.fch h3.h3--2{margin:44px 0 0;font-size:22px;line-height:29px;font-weight:400}.h3--2 b{font-weight:400;color:var(--area)}
 :is(.q.t,.q.p) :is(.dp--p,.dp--v) .dp__c .dp__e{display:none}
@@ -1000,6 +1007,8 @@ html:has(.jan[open]){overflow:hidden}
 .cad .c1{background:var(--area)}.cad .c2{background:var(--area-3)}.cad .c3{background:var(--critica)}
 /* filtro das emendas: cada tipo de autor é um botão com o próprio gráfico */
 .tipos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+/* seis tipos (com o relator-geral): os seis na mesma linha, ou duas de três, para nenhum ficar sozinho */
+.tipos:has(> :nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}
 .fch .tipos button{border:1px solid var(--line-2);border-radius:14px;padding:16px 16px 12px;display:block;width:100%;min-width:0}
 .fch .tipos button:hover{border-color:var(--neutro)}
 .fch .tipos button[aria-pressed="true"]{border-color:var(--area);box-shadow:inset 0 0 0 1px var(--area)}
@@ -1012,6 +1021,19 @@ html:has(.jan[open]){overflow:hidden}
 .fch .ord button:hover{border-color:var(--neutro)}
 .fch .ord button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--branco)}
 .ord .bt{margin-left:auto}
+/* o país por município: a tela pinta as cidades, e por cima ficam os contornos dos estados, que são links */
+.mapa-m{margin-top:20px}.mapa-m:empty,.mbr{aspect-ratio:.974;max-width:600px;margin-inline:auto}
+.mbr{position:relative}.mbr > *{position:absolute;inset:0;width:100%;height:100%}
+.mbr path{fill:transparent;stroke:var(--branco);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mbr a{outline:0}.mbr a:hover path,.mbr a:focus-visible path{stroke:var(--neutro)}
+.mbr .mbr__m{stroke:var(--ink);stroke-width:1.5;pointer-events:none}
+.mbr circle{fill:none;stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
+/* como as cidades se distribuem, com as cores do mapa ao lado */
+.hst{margin-top:18px}.hst > div{position:relative;display:flex;align-items:flex-end;gap:2px;height:92px;border-bottom:1px solid var(--line-2)}
+.hst span[data-d]{flex:1;height:100%;display:flex;align-items:flex-end}.hst i{width:100%;min-height:1px;border-radius:2px 2px 0 0}.hst span:hover i{outline:1px solid var(--ink)}
+.hst b{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);pointer-events:none}
+.hst p{display:flex;justify-content:space-between;margin:6px 0 0;font-size:13px;line-height:18px;color:var(--sec)}
+.mapa-m .mv{margin-top:0}.mapa-m + .leg2{margin-top:16px}
 .fil{display:flex;align-items:center;gap:10px;height:44px;border-radius:22px;background:var(--tinta);padding:0 16px;margin:16px 0 6px;max-width:380px}
 .fil:focus-within{box-shadow:0 0 0 2px var(--area)}
 .fil input{flex:1;min-width:0;border:0;background:none;outline:0;height:100%}
@@ -1081,7 +1103,7 @@ html:has(.jan[open]){overflow:hidden}
 .lin.r{margin-right:104px}
 .mv path{stroke:var(--branco);stroke-width:.8}
 .mv .v0{fill:var(--mapa-1)}.mv .v1{fill:var(--mapa-2)}.mv .v2{fill:var(--mapa-3)}.mv .v3{fill:var(--mapa-4)}.mv .v4{fill:var(--mapa-5)}
-.mv .vx{fill:var(--mapa-vazio);stroke:var(--ponto)}
+.mv .vx{fill:var(--mapa-vazio);stroke:var(--ponto)}.mv .vf{fill:var(--mapa-fora);stroke:var(--line)}
 .mv circle{fill:none;stroke:var(--ink);stroke-width:1.5;pointer-events:none}
 .mv a:hover path,.mv a:focus-visible path{stroke:var(--ink);stroke-width:1.4}.mv a{outline:0}
 .mv.so path{opacity:.22}.mv.so .sim{opacity:1;stroke:var(--ink);stroke-width:1.2}
@@ -1101,7 +1123,7 @@ html:has(.jan[open]){overflow:hidden}
   .tab-barra .bt,.tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.troca,.ampl,.carta__bt,.jan,.folha,.ver,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
   .abas :is(a,button):not([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]),.seg :is(a,button):not([aria-pressed="true"],[aria-current="true"]){display:none}
   .tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}
-  .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3,.abas{break-after:avoid}
+  .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3,h2 + .sub,.abas{break-after:avoid}
   .q.i:not(:has(.grafico)){break-inside:auto}.grafico{break-inside:avoid}details:is(.mais,:has(> summary.lnk)):not([open]){display:none}
   .impresso{display:block}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
 }
@@ -1110,13 +1132,16 @@ html:has(.jan[open]){overflow:hidden}
 @media screen and (min-width:1081px) and (max-width:1180px){.q.t .tq :is(th,td){padding-right:12px}.q.t .tq :is(th,td):last-child{padding-right:0}}
 @media screen and (max-width:1100px){
 }
+@media screen and (max-width:1279px){
+  .tipos:has(> :nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media screen and (max-width:1080px){
+  .q.i > .regs,.q.i > .regs:not(:has(> button:nth-child(4))){grid-template-columns:repeat(2,minmax(0,1fr))}.q.i > .regs > button > span:first-child{min-height:0}
   .abre{grid-template-columns:minmax(0,1fr);gap:36px}
   .ests{grid-template-columns:repeat(4,minmax(0,1fr))}
   .fx{gap:0 48px}
   .q + .q:not(.i)::before{left:-24px}
-  .abas--pg button{min-height:58px;padding:0 10px;font-size:17px}.abas--pg small{display:none}
-  .aba-pg .tab th{top:calc(var(--topo-fixo,0px) + 58px)}
+  html:has(.abas--pg){--abas:58px}.abas--pg button{padding:0 10px;font-size:17px}.abas--pg small{display:none}
   .fatos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .q.t{grid-column:1/-1}.q.t + .q.t{margin-top:36px}.q.t + .q.t::before{display:none!important}
   .tipos{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1165,7 +1190,7 @@ html:has(.jan[open]){overflow:hidden}
   .filtros .sel{max-width:none}
   small{font-size:max(13px,.86em)}
   .glos{grid-template-columns:minmax(0,1fr)}
-  .cabf > .trilha:not(:last-child){grid-column:1/-1}.cabf > #acoes{grid-column:1/-1;grid-row:auto;order:1;margin-top:16px}.cabf > .abre{order:2}
+  .cabf > .trilha:not(:last-child){grid-column:1/-1}.cabf > #acoes{grid-column:1/-1;grid-row:auto;order:1;margin-top:16px}
   /* toque */
   .sel,.inp,.fil input{height:44px;font-size:16px}   /* abaixo de 16 px o iPhone amplia a página ao focar o campo */
   .campo > :is(.sel,.inp){height:56px;padding-top:22px}
@@ -1193,10 +1218,8 @@ html:has(.jan[open]){overflow:hidden}
   .estados{padding-top:48px}.ests{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cabf{padding-top:14px}.cabf h1{font-size:38px;line-height:44px}
   .cabf__nome{gap:14px}
-  .abas--pg{display:flex;gap:0;margin-top:28px;padding:0 calc(var(--m) - 14px)}
-  .abas--pg button{min-height:54px;font-size:18px}.abas--pg small{display:none}
-  .abas-ini{scroll-margin-top:-70px}html:has(.abas--pg){scroll-padding-top:calc(var(--topo-fixo) + 70px)}
-  .aba-pg .tab th{top:calc(var(--topo-fixo,0px) + 54px)}
+  .abas-ini{margin-top:28px}.abas--pg{display:flex;gap:0;padding:0 calc(var(--m) - 14px)}
+  html:has(.abas--pg){--abas:54px}.abas--pg button{font-size:18px}
   .fatos{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}.fch .fatos__n{grid-column:auto}
   .fch .fatos > *{padding:14px 8px 14px 16px}.fch .fatos > :nth-child(odd){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+3){border-top:1px solid var(--line)}
   .fatos strong{font-size:27px;line-height:36px}.fatos .lg{font-size:23px}.fatos__v .ampl{margin-right:4px}
@@ -1263,16 +1286,22 @@ html:has(.jan[open]){overflow:hidden}
   .fch .pp{min-height:44px}
   .fch .liga{display:inline;min-height:0}
   .tipos button:first-child{grid-column:1/-1}
+  .cols--18{gap:3px}.cols--18 > div:nth-child(even) .r{visibility:hidden}
   .cel5 :is(.bh,.rk) > li:nth-child(n+6),.cel5 .emt tbody tr:nth-child(n+6){display:none}   /* no celular o ranking mostra cinco; o resto está no atalho "Ver" logo abaixo */
 }
 @media screen and (max-width:600px){
+  /* só no celular a fila de medidas corre para o lado; dali para cima ela quebra em duas linhas */
+  .rola{flex-wrap:nowrap;margin-inline:calc(-1*var(--m));padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.rola::-webkit-scrollbar{display:none}.rola button{flex:none;white-space:nowrap}
   .regs{gap:22px 24px}.regs strong{font-size:24px;line-height:32px}
   .regs--a{grid-template-columns:minmax(0,1fr);gap:20px}.regs--a strong{font-size:28px;line-height:36px}   /* a comparação que abre maior ocupa a largura toda do celular */
   .cmp__l{columns:1}
-  .abt > div{grid-template-columns:minmax(0,1fr);gap:0}
+  .abre{margin-bottom:26px}
+  .abt > div{grid-template-columns:minmax(0,1fr);gap:0}.fch .abt button:last-child{border-bottom:0}
   .fch .abt button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}
   .abt button strong{order:2;font-size:22px;line-height:40px}
-  .tipos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tipos,.tipos:has(> :nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tipos button:last-child:nth-child(even){grid-column:1/-1}   /* o primeiro ocupa a linha: com número par, o último também, para não sobrar um vazio ao lado dele */
+  .q.i > .regs,.q.i > .regs:not(:has(> button:nth-child(4))){grid-template-columns:minmax(0,1fr)}
   .tipos button:not(:first-child) .cols > div:not(:first-child,:last-child) .r{visibility:hidden}.tipos .cols .r{white-space:nowrap}
   .tipos .cols > div:first-child .r{margin-right:-12px;text-align:left}.tipos .cols > div:last-child .r{margin-left:-12px;text-align:right}
   .nums{gap:8px 28px}

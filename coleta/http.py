@@ -1,8 +1,10 @@
 """Acesso HTTP com espera e nova tentativa, só com a biblioteca padrão."""
+import collections
 import gzip
 import http.client
 import json
 import os
+import re
 import shutil
 import ssl
 import sys
@@ -25,6 +27,18 @@ def _contexto():
 
 class FalhaDeColeta(Exception):
     pass
+
+
+def porque(erros):
+    """O motivo mais comum entre as falhas de uma fonte lida em muitos pedidos, com o endereço de um deles.
+
+    Vai no fim da mensagem da falha: a Saúde dos dados diz o que houve com o servidor, e não só quantos pedidos ficaram sem resposta.
+    """
+    textos = [e if isinstance(e, str) else str(e) if isinstance(e, FalhaDeColeta) else f"{type(e).__name__}: {e}" for e in erros]
+    if not textos:
+        return "motivo sem registro"
+    comum = collections.Counter(re.sub(r"^https?:\S+: ", "", t) for t in textos).most_common(1)[0][0]
+    return next(t for t in textos if t.endswith(comum))[:300]
 
 
 # Prazo da fonte em coleta: um serviço que para de responder não pode prender a rotina inteira.

@@ -218,6 +218,8 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             # a pirâmide de idades tem de somar a população do Censo de 2022: 203.080.756
             br = con.execute(f"select sum(valor) from {arq} where loc = 'BR' and regexp_matches(chave, '^[hm][0-9]{{2}}$')").fetchone()[0] or 0
             (ok if abs(br - 203080756) < 1000 else erro)(f"pessoas por sexo e idade no país: {br:.0f} (Censo 2022: 203.080.756)")
+            idh_uf = con.execute(f"select count(distinct loc), min(ate) from (select loc, max(ano) as ate from {arq} where chave = 'idhm' and length(loc) = 2 and loc <> 'BR' group by 1)").fetchone()
+            (ok if idh_uf[0] == 27 and idh_uf[1] >= 2021 else erro)(f"IDH de {idh_uf[0]} estados, até {idh_uf[1]}")
             fora = con.execute(f"select count(*) from {arq} where chave like 'idhm%' and (valor <= 0 or valor >= 1)").fetchone()[0]
             (ok if not fora else erro)(f"IDHM fora da faixa de 0 a 1: {fora}")
         elif fonte == "transferencias":
@@ -443,6 +445,8 @@ def validar_municipios(saida, ok, erro, aviso):
         if r and any(abs(sum(b[1][j] for b in r["blocos"]) - r["total"][j]) > 1 for j in range(len(r["total"]))):
             ruins += 1
     (ok if ruins == 0 else erro)(f"fichas da amostra com soma que não fecha: {ruins}")
+    duvidas = [x for uf in sorted(est) for x in ((_ler(saida, f"estado/{uf}.json").get("prog") or {}).get("pac") or {}).get("a_conferir") or []]
+    (ok if len(duvidas) <= 20 else aviso)(f"propostas do Novo PAC com valor a conferir na fonte, fora das somas: {len(duvidas)}")
     c = lista.get("prefeitos")
     if c:
         sem_fonte = sum(1 for x in ls if x[col["cargo"]] and not (x[col["cargo_fontes"]] and x[col["cargo_em"]]))

@@ -34,14 +34,15 @@ window.T = (function () {
   const notaEm = ref => `Portal da Transparência (CGU), notas de empenho até ${data(ref.em.ate)}, emendas dos orçamentos de ${ref.em.anos[0]} a ${ref.em.anos[ref.em.anos.length - 1]}. O arquivo não desconta empenho anulado: antes de citar um valor em aberto, confirme no Transferegov.`;
   const barraPaga = x => `<span class="tr"><i class="e" style="width:100%"></i><i style="width:${x.emp > 0 ? (100 * Math.min(1, x.pago / x.emp)).toFixed(1) : 100}%"></i></span>`;
 
-  // as cidades que mais receberam, no total ou por habitante. l = { t: [[ibge, nome, valor, parte paga?]], h: o mesmo, já na ordem por
-  // habitante }; pop = habitantes de cada cidade
-  const ORDENS = [['total', 'Total'], ['habitante', 'Por habitante']];
-  // l = { t: maiores no total, h: maiores por habitante, s: [soma de todas, quantas receberam, por habitante na do meio] }
-  function cidadesMais(l, pop, k = 15) {
-    const linhas = (x, hab) => x.slice(0, k).map(a => { const d = hab ? pop[a[0]] || 1 : 1; return [Q.lMun(a[0], a[1]), hab ? Q.inteiro(a[2] / d) : R(a[2], 1), a[2] / d, a[3] == null ? null : a[3] / d]; });
-    const s = l.s, juntas = soma(l.t.slice(0, k), 2), nota = o => !s || s[1] <= l.t.length ? '' : `<p class="sub" style="margin-top:12px">${o === 'total' ? `Juntas, ficaram com <b>${pc(100 * juntas / s[0], 0)}</b> do que foi para ${n(s[1])} cidades.` : `Na cidade do meio, foram <b>${Q.inteiro(s[2])}</b> por habitante.`}</p>`;
-    return !l.h || !l.h.length ? Q.fila(linhas(l.t)) : Q.troca('cidades', ORDENS, o => Q.fila(linhas(o === 'total' ? l.t : l.h, o !== 'total')) + nota(o), 'total', 'Valor das emendas e dos repasses de cada cidade');
+  /* as cidades com os maiores valores, no total ou por habitante. l = { t: [[ibge, nome, valor, parte paga?]], h: o mesmo, já na ordem
+     por habitante, s: [soma de todas, quantas têm, por habitante na do meio] }; pop = habitantes de cada cidade; m = a medida:
+     f e fh = como se escreve o total e o valor por habitante, por = para quantos habitantes, rot = o nome do botão, juntas e meio =
+     a frase embaixo de cada lista */
+  const DINHEIRO = { f: v => R(v, 1), fh: Q.inteiro, por: 1, rot: 'Por habitante', juntas: (p, k) => `Juntas, ficaram com ${p} do que foi para ${k} cidades.`, meio: v => `Na cidade do meio, foram ${v} por habitante.` };
+  function cidadesMais(l, pop, m = DINHEIRO, k = 15) {
+    const linhas = (x, hab) => x.slice(0, k).map(a => { const d = hab ? (pop[a[0]] || 1) / m.por : 1; return [Q.lMun(a[0], a[1]), hab ? m.fh(a[2] / d) : m.f(a[2]), a[2] / d, a[3] == null ? null : a[3] / d]; });
+    const s = l.s, juntas = soma(l.t.slice(0, k), 2), nota = o => !s || s[1] <= l.t.length ? '' : `<p class="sub" style="margin-top:12px">${o === 'total' ? m.juntas(`<b>${pc(100 * juntas / s[0], 0)}</b>`, n(s[1])) : m.meio(`<b>${m.fh(s[2])}</b>`)}</p>`;
+    return !l.h || !l.h.length ? Q.fila(linhas(l.t)) : Q.troca('cidades', [['total', 'Total'], ['habitante', m.rot]], o => Q.fila(linhas(o === 'total' ? l.t : l.h, o !== 'total')) + nota(o), 'total', 'Como somar o valor de cada cidade');
   }
 
   /* A tela das emendas, igual na cidade e no estado: um botão por tipo de autor, os gráficos e a lista.
@@ -178,13 +179,30 @@ window.T = (function () {
     const ms = ref.bf.meses, mx = redondo(Math.max(...fam.filter(x => x != null), 4)), r = m => `${MES[m % 100 - 1]}. ${Math.floor(m / 100)}`;
     return Q.linha([{ v: fam, c: 'a' }], { h, mn: 0, mx, eixo: [0, mx / 2, mx], fmt: v => v >= 1e6 ? n(v / 1e6, 1) + ' mi' : v >= 1e4 ? n(v / 1000) + ' mil' : n(v), dica: i => `<b>${r(ms[i]).replace('. ', '. de ')}</b><br>${fam[i] == null ? 'sem dado' : n(fam[i]) + ' famílias'}`, rot: [r(ms[0]), r(ms[ms.length - 1])], alt: `Famílias no Bolsa Família, de ${mesAno(ms[0])} a ${mesAno(ms[ms.length - 1])}` });
   }
+  // "3% a menos que em novembro de 2025"; com poucas famílias a porcentagem não diz nada, e vai a diferença
+  function variaBf(fam, ref) {
+    const ms = ref.bf.meses, u = fam.length - 1, i = ms.indexOf(ms[u] - 100), a = fam[i], b = fam[u];
+    if (i < 0 || a == null || b == null) return '';
+    const d = 100 * (b / a - 1), k = b - a, em = `que em ${mesAno(ms[i])}`;
+    return k === 0 ? `O mesmo número de ${mesAno(ms[i])}` : a < 100 ? `${n(Math.abs(k))} a ${k < 0 ? 'menos' : 'mais'} ${em}` : Math.abs(d) < .5 ? `Quase o mesmo número de ${mesAno(ms[i])}` : `${n(Math.abs(d), 0)}% a ${d < 0 ? 'menos' : 'mais'} ${em}`;
+  }
+  const csvBf = (fam, ref, nome) => Q.csv(`bolsa_familia_${nome}`, [['Mês', x => `${String(x[0] % 100).padStart(2, '0')}/${Math.floor(x[0] / 100)}`], ['Famílias', x => x[1] == null ? '' : x[1]]], ref.bf.meses.map((x, i) => [x, fam[i]]));
+  /* moradias por ano, de 2009, quando o programa começou, ao último ano da fonte, com os anos vazios à vista. l = [[ano, moradias,
+     parte escura, dica]]. São muitas colunas: o número fica só na maior e, quando não cai em cima da vizinha, na última; no
+     espaço estreito, um ano sim, outro não */
+  function porAnos(l, ate, h, alt) {
+    const por = Object.fromEntries(l.map(x => [x[0], x])), a0 = Math.min(2009, l[0][0]), a1 = Math.max(+String(ate).slice(0, 4), l[l.length - 1][0]), mx = Math.max(...l.map(x => x[1])), mil = mx >= 1e4, esc_ = v => mil ? n(v / 1000, v < 1e5 ? 1 : 0) + ' mil' : n(v);
+    const v = a => (por[a] || [0, 0])[1], maior = l.find(x => x[1] === mx)[0], ultima = v(a1) > 0 && v(a1) >= v(a1 - 1) && a1 - maior > 2;
+    const c = Array.from({ length: a1 - a0 + 1 }, (_, i) => { const a = a0 + i, x = por[a] || [a, 0, 0, `<b>${a}</b><br>Nenhuma`]; return [`'${String(a).slice(2)}`, x[1], x[2], x[3], a === maior || (a === a1 && ultima) ? 'dst' : x[1] ? '' : 'nd']; });
+    return Q.cols(c, h, { topo: esc_, c: 'cols--18', alt: `${alt}: ${l.map(x => `${x[0]}, ${n(x[1])}`).join('; ')}` });
+  }
   // moradias financiadas pelo FGTS, por ano: [ano, unidades, financiado, subsídio]
   function fgts(l, ref, nomeCsv) {
-    const mil = Math.max(...l.map(x => x[1])) >= 10000;
-    return Q.cols(l.map(x => [String(x[0]), x[1], x[1], `<b>${x[0]}</b><br>${plural(x[1], 'moradia', 'moradias')}<br>${R(x[2])} financiados`]), 200, { topo: v => mil ? n(v / 1000) + ' mil' : n(v), alt: `Moradias financiadas pelo FGTS por ano: ${l.map(x => `${x[0]}, ${n(x[1])}`).join('; ')}` })
+    const mil = Math.max(...l.map(x => x[1])) >= 10000, dica = x => `<b>${x[0]}</b><br>${plural(x[1], 'moradia', 'moradias')}<br>${R(x[2])} financiados`;
+    return (l.length > 9 ? porAnos(l.map(x => [x[0], x[1], x[1], dica(x)]), ref.mcmv.fgts, 190, 'Moradias financiadas pelo FGTS por ano') : Q.cols(l.map(x => [String(x[0]), x[1], x[1], dica(x)]), 200, { topo: v => mil ? n(v / 1000) + ' mil' : n(v), alt: `Moradias financiadas pelo FGTS por ano: ${l.map(x => `${x[0]}, ${n(x[1])}`).join('; ')}` }))
       + `<div class="pe">${Q.csv(`mcmv_fgts_${nomeCsv}`, [['Ano', x => x[0]], ['Moradias', x => x[1]], ['Financiado', csvVal(2)], ['Subsídio', csvVal(3)]], l)}</div><p class="fonte">Ministério das Cidades, FGTS até ${data(ref.mcmv.fgts)}.</p>`;
   }
   const nomePac = t => P.nomeProprio(String(t)).replace(/^Novo PAC - /i, '').replace(/ - OGU$/, '').replace('Cidades Sustentáveis e Resilientes - ', '').replace('Prevenção a Desastres Naturais: ', '');
 
-  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, cidadesMais, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, porHabitante, quadroAno, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, fgts, nomePac };
+  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, cidadesMais, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, porHabitante, quadroAno, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, variaBf, csvBf, porAnos, fgts, nomePac };
 })();

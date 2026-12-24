@@ -19,7 +19,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor
 
-from .http import AGENTE, _contexto, gravar_json
+from .http import AGENTE, _contexto, gravar_json, porque
 
 RAIZ = "https://data.gdeltproject.org/gdeltv3/gal"
 DIAS_GUARDA = 120
@@ -28,7 +28,8 @@ PREFEITO = re.compile(r"\bprefeit", re.I)
 
 
 def _minuto(quando):
-    """(minuto, bytes lidos, matérias em português, manchetes com prefeito); bytes -1 se o servidor falhou, 0 se não há arquivo."""
+    """(bytes lidos, matérias em português, manchetes com prefeito, motivo da falha); 0 bytes se não há arquivo, -1 se o servidor falhou."""
+    erro = None
     for _ in range(3):
         try:
             req = urllib.request.Request(f"{RAIZ}/{quando}00.gal.json.gz", headers={"User-Agent": AGENTE})
@@ -37,11 +38,12 @@ def _minuto(quando):
             break
         except urllib.error.HTTPError as e:
             if e.code == 404:
-                return quando, 0, 0, []
-        except Exception:
-            continue
+                return 0, 0, [], None
+            erro = f"{req.full_url}: HTTP {e.code}"
+        except Exception as e:
+            erro = f"{RAIZ}/{quando}00.gal.json.gz: {type(e).__name__}: {e}"
     else:
-        return quando, -1, 0, []
+        return -1, 0, [], erro
     portugues, achadas = 0, []
     for linha in gzip.decompress(corpo).split(b"\n"):
         if b'"pt"' not in linha:
@@ -56,7 +58,7 @@ def _minuto(quando):
         titulo = " ".join((x.get("title") or "").split())
         if PREFEITO.search(titulo) and (x.get("url") or "").startswith("http"):
             achadas.append([(x.get("date") or "")[:10], titulo[:300], x["url"], x.get("domain") or ""])
-    return quando, len(corpo), portugues, achadas
+    return len(corpo), portugues, achadas, None
 
 
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
@@ -75,10 +77,11 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         minutos += [f"{quarto + dt.timedelta(minutes=m):%Y%m%d%H%M}" for m in (1, 2, 3)]
         quarto += dt.timedelta(minutes=15)
     por_url = {x[2]: x for x in d["manchetes"]}
-    lidos = falhas = volume = portugues = 0
+    lidos = volume = portugues = 0
+    erros = []
     with ProcessPoolExecutor(min(12, 4 * (os.cpu_count() or 2))) as ex:
-        for _, n, pt, achadas in ex.map(_minuto, minutos, chunksize=8):
-            falhas += n < 0
+        for n, pt, achadas, erro in ex.map(_minuto, minutos, chunksize=8):
+            erros += [erro] if erro else []
             lidos += n > 0
             volume += max(n, 0)
             portugues += pt
@@ -86,12 +89,12 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
                 por_url.setdefault(x[2], x)
     if not lidos and minutos and (fim - ini).total_seconds() > 3 * 3600:
         raise RuntimeError(f"notícias: nenhum arquivo do GDELT entre {ini.isoformat()} e {fim.isoformat()}")
-    if falhas > max(6, 0.1 * len(minutos)):
-        raise RuntimeError(f"notícias: {falhas} de {len(minutos)} arquivos do GDELT sem resposta")
+    if len(erros) > max(6, 0.1 * len(minutos)):
+        raise RuntimeError(f"notícias: {len(erros)} de {len(minutos)} arquivos do GDELT sem resposta; {porque(erros)}")
     corte = (fim.date() - dt.timedelta(days=DIAS_GUARDA)).isoformat()
     manchetes = sorted((x for x in por_url.values() if x[0] >= corte), reverse=True)
     gravar_json(os.path.join(destino, "manchetes.json"), {"ate": fim.isoformat(), "desde": min((x[0] for x in manchetes), default=None), "manchetes": manchetes})
-    resumo = {"manchetes": len(manchetes), "arquivos_lidos": lidos, "sem_resposta": falhas, "materias_em_portugues": portugues, "megabytes": round(volume / 1e6),
+    resumo = {"manchetes": len(manchetes), "arquivos_lidos": lidos, "sem_resposta": len(erros), "materias_em_portugues": portugues, "megabytes": round(volume / 1e6),
               "ate": fim.isoformat(), "consultado_em": (hoje or fim.date()).isoformat(), "avisos": []}
     log(f"  notícias: {lidos} arquivos ({resumo['megabytes']} MB), {portugues} matérias em português; {len(manchetes)} manchetes com prefeito guardadas")
     return resumo

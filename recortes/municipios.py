@@ -39,7 +39,7 @@ from recortes.emendas import grupo, nome_proprio
 from tratamento import acoes
 from tratamento.acentos import Acentos, siglas
 from tratamento.modelo import chave_busca
-from tratamento.municipios import BLOCOS, CAPITAIS, DESTINO_SQL, Municipios, bloco_da_acao, ligar_candidatos, nome_acao, partido
+from tratamento.municipios import BLOCOS, CAPITAIS, DESTINO_SQL, Municipios, bloco_da_acao, ligar_candidatos, nome_acao, partido, visao_novo_pac
 
 CARGOS = {1: "presidente", 3: "governador", 5: "senador", 6: "deputado", 7: "estadual", 8: "estadual"}      # 8 é o deputado distrital
 DEPUTADOS = {6: "fed", 7: "est", 8: "est"}
@@ -53,7 +53,19 @@ N_LISTA = 60            # empreendimentos e propostas de programa na ficha
 N_CIDADES = 15          # cidades que mais receberam, na ficha do estado (pedido do André de 24/12/2026)
 N_PARECIDAS = 25        # com quantas cidades de população próxima uma cidade se compara; a capital se compara com as outras capitais
 SEM_PREFEITURA = {"5300108", mapas.NORONHA}
+# O Novo PAC tem quase 50 programas, muitos com o nome trocado de um ano para o outro: a página do estado os junta pelo tipo de obra.
+# A ordem vale: decide o primeiro trecho que aparece no nome
+TIPOS_PAC = [("samu", "Ambulâncias do SAMU"), ("odontolog", "Dentista em unidade móvel"), ("fnhis", "Moradias"), ("drenagem", "Drenagem e encostas"), ("encosta", "Drenagem e encostas"),
+             ("esgot", "Água e esgoto"), ("abastecimento de agua", "Água e esgoto"), ("favela", "Favelas e regularização fundiária"), ("regularizacao fundiaria", "Favelas e regularização fundiária"),
+             ("escola", "Escolas, creches e transporte escolar"), ("creche", "Escolas, creches e transporte escolar"), ("mobilidade", "Mobilidade urbana"),
+             ("basicas de saude", "Unidades básicas de saúde"), ("teleconsulta", "Unidades básicas de saúde"), ("policlinica", "Policlínicas, maternidades e centros de saúde"),
+             ("maternidade", "Policlínicas, maternidades e centros de saúde"), ("parto normal", "Policlínicas, maternidades e centros de saúde"), ("atencao psicossocial", "Policlínicas, maternidades e centros de saúde"),
+             ("reabilitacao", "Policlínicas, maternidades e centros de saúde"), ("ortopedica", "Policlínicas, maternidades e centros de saúde"), ("residuos", "Lixo e resíduos"),
+             ("esportivo", "Esporte, cultura e convivência"), ("cultura", "Esporte, cultura e convivência"), ("patrimonio historico", "Esporte, cultura e convivência"), ("convive", "Esporte, cultura e convivência")]
 DIAS_HOJE = 7
+# Contrato do Minha Casa, Minha Vida que é de uma região e a fonte registra numa cidade só: conta no estado, não na cidade. As 2.000 moradias
+# para a Zona da Mata mineira (Portaria MCID 264, de 13/03/2026) estão em Açucena, que nem fica na região. Conferido em 24/12/2026
+MCMV_DE_REGIAO = "o.ibge6 = '310050' and o.nome = 'MCMV-FAR- ZONA DA MATA MG'"
 
 
 def _r(x):
@@ -94,6 +106,11 @@ def nome_moradias(nome, modalidade):
     return nome_proprio(s) if s.isupper() else s
 
 
+def tipo_pac(programa):
+    nome = chave_busca(programa)
+    return next((tipo for trecho, tipo in TIPOS_PAC if trecho in nome), "Outras obras")
+
+
 class _Gerador:
     def __init__(self, m, saida, gravar, fonte, emendas, metas):
         self.m, self.saida, self.gravar, self.fonte, self.em, self.metas = m, saida, gravar, fonte, emendas or {}, metas
@@ -110,7 +127,7 @@ class _Gerador:
         self.resumo = {k: (metas.get(k) or {}).get("resumo") or {} for k in self.tem}
         self.ano = m.hoje.year
         self.tem_mapa = False
-        self.nomes = {"rep": _Nomes(), "acoes": _Nomes(), "areas": _Nomes(), "autores": _Nomes()}
+        self.nomes = {"rep": _Nomes(), "acoes": _Nomes(), "areas": _Nomes(), "autores": _Nomes(), "pac": _Nomes()}
         self.uf = {uf: {"uf": uf, "nome": x["nome"], "cand": []} for uf, x in self.T.ufs.items()}
         self.emh = {}                                   # emendas desde EMENDAS_DESDE, por município
 
@@ -220,16 +237,17 @@ class _Gerador:
             u = fechados[-1]
             self.nac["mes"] = {"mes": u, "total": _r(q(f"select sum(valor) from tm where mes = {u}")[0][0]), "fpm": _r(q(f"select sum(valor) from tm where mes = {u} and bloco = 'fpm'")[0][0])}
 
-    def _por_uf(self, valores, resto=lambda i: []):
+    def _por_uf(self, valores, resto=lambda i: [], por=1):
         """{uf: (as cidades com os maiores valores, as com os maiores valores por habitante, resumo)}, cada cidade como [ibge, nome, valor, ...resto].
-        O resumo diz o que as listas não mostram: [soma de todas as cidades, quantas receberam, valor por habitante da cidade do meio]."""
-        por, lista = defaultdict(list), self.T.lista
+        O resumo diz o que as listas não mostram: [soma de todas as cidades, quantas receberam, valor por habitante (ou por mil, ou por 10 mil) da
+        cidade do meio]."""
+        por_estado, lista = defaultdict(list), self.T.lista
         for i, v in valores.items():
-            por[lista[i]["uf"]].append((v, i))
+            por_estado[lista[i]["uf"]].append((v, i))
         linha = lambda v, i: [i, lista[i]["nome"], _i(v), *resto(i)]
         return {uf: ([linha(v, i) for v, i in sorted(ls, key=lambda x: (-x[0], x[1]))[:N_CIDADES]],
                      [linha(v, i) for v, i in sorted((x for x in ls if lista[x[1]]["pop"]), key=lambda x: (-x[0] / lista[x[1]]["pop"], x[1]))[:N_CIDADES]],
-                     [_i(sum(v for v, _ in ls)), len(ls), round(statistics.median([v / lista[i]["pop"] for v, i in ls if lista[i]["pop"]] or [0]), 2)]) for uf, ls in por.items()}
+                     [_i(sum(v for v, _ in ls)), len(ls), round(statistics.median([por * v / lista[i]["pop"] for v, i in ls if lista[i]["pop"]] or [0]), 2)]) for uf, ls in por_estado.items()}
 
     # ------------------------------------------------------------------ emendas por município
     def emendas(self):
@@ -401,22 +419,29 @@ class _Gerador:
             for i, s in ser.items():
                 self.f[i].setdefault("prog", {})["bf"] = s
             for uf, fam, pes, val, cad in q(f"select m.uf, sum(familias)::bigint, sum(pessoas)::bigint, sum(valor), sum(cadunico)::bigint from {arq} b join mun m using (ibge6) where mes = {u} group by 1"):
-                self.e[uf].setdefault("prog", {})["bf"] = {"familias": fam, "pessoas": pes, "valor": _r(val), "cadunico": cad}
+                self.e[uf].setdefault("prog", {})["bf"] = {"fam": [None] * len(meses), "familias": fam, "pessoas": pes, "valor": _r(val), "cadunico": cad}
+            for uf, mes, fam in q(f"select m.uf, mes, sum(familias)::bigint from {arq} b join mun m using (ibge6) group by 1, 2"):
+                if "bf" in (self.e[uf].get("prog") or {}):
+                    self.e[uf]["prog"]["bf"]["fam"][im[mes]] = fam
         if self.tem["mcmv"]:
             ogu, fgts = (f"read_parquet('{self.base}/mcmv/{x}.parquet')" for x in ("ogu", "fgts"))
             campos = "count(*), sum(uh)::bigint, sum(entregues)::bigint, sum(vigentes)::bigint, sum(contratado), sum(desembolsado)"
             chave = lambda r: {"n": r[0], "uh": r[1], "entregues": r[2], "vigentes": r[3], "contratado": _r(r[4]), "desembolsado": _r(r[5])}
-            for i, *r in q(f"select m.ibge, {campos} from {ogu} o join mun m using (ibge6) group by 1"):
+            for i, *r in q(f"select m.ibge, {campos} from {ogu} o join mun m using (ibge6) where not ({MCMV_DE_REGIAO}) group by 1"):
                 self.f[i].setdefault("prog", {}).setdefault("mcmv", {"lista": [], "fgts": []})["ogu"] = chave(r)
-                self.lin[i]["mcmv"] = r[1]
+                self.lin[i]["mcmv"], self.lin[i]["mcmv_ent"] = r[1], r[2]
             for uf, *r in q(f"select m.uf, {campos} from {ogu} o join mun m using (ibge6) group by 1"):
                 self.e[uf].setdefault("prog", {}).setdefault("mcmv", {})["ogu"] = chave(r)
+            # moradias contratadas em cada ano e quantas delas já foram entregues. O programa é de 2009: os poucos contratos anteriores
+            # que ele herdou entram no primeiro ano, para a soma das colunas ser o total
+            for uf, ano, uh, ent in q(f"select m.uf, greatest(year(assinatura), 2009), sum(uh)::bigint, sum(entregues)::bigint from {ogu} o join mun m using (ibge6) where assinatura is not null group by 1, 2 order by 1, 2"):
+                self.e[uf]["prog"]["mcmv"].setdefault("anos", []).append([ano, uh, ent])
             for i, nome, mod, sit, uh, ent, val, ass in q(f"""select m.ibge, nome, modalidade, situacao, uh, entregues, contratado, assinatura from {ogu} o join mun m using (ibge6)
-                    qualify row_number() over (partition by m.ibge order by assinatura desc nulls last, uh desc, nome) <= {N_LISTA} order by 1, assinatura desc nulls last, uh desc"""):
+                    where not ({MCMV_DE_REGIAO}) qualify row_number() over (partition by m.ibge order by assinatura desc nulls last, uh desc, nome) <= {N_LISTA} order by 1, assinatura desc nulls last, uh desc"""):
                 self.f[i]["prog"]["mcmv"]["lista"].append([self.ac.nome(nome_moradias(nome, mod)), mod, (sit or "").capitalize() or None, uh, ent, _r(val), ass.isoformat() if ass else None])
             for i, ano, uh, fin, sub in q(f"select m.ibge, ano, sum(uh)::bigint, sum(financiamento), sum(subsidio) from {fgts} o join mun m using (ibge6) where ano >= 2019 group by 1, 2 order by 1, 2"):
                 self.f[i].setdefault("prog", {}).setdefault("mcmv", {"lista": [], "fgts": []})["fgts"].append([ano, uh, _r(fin), _r(sub)])
-            for uf, ano, uh, fin, sub in q(f"select m.uf, ano, sum(uh)::bigint, sum(financiamento), sum(subsidio) from {fgts} o join mun m using (ibge6) where ano >= 2019 group by 1, 2 order by 1, 2"):
+            for uf, ano, uh, fin, sub in q(f"select m.uf, ano, sum(uh)::bigint, sum(financiamento), sum(subsidio) from {fgts} o join mun m using (ibge6) where ano >= 2009 group by 1, 2 order by 1, 2"):
                 self.e[uf].setdefault("prog", {}).setdefault("mcmv", {}).setdefault("fgts", []).append([ano, uh, _r(fin), _r(sub)])
         if self.tem["mais_medicos"]:
             arq = f"read_parquet('{self.base}/mais_medicos/mais_medicos.parquet')"
@@ -429,19 +454,49 @@ class _Gerador:
         from recortes.gerar import curto, limpo        # aqui dentro: gerar.py também importa este módulo
         self.pac_ok = self.tem["novo_pac"] and bool(self.resumo["novo_pac"].get("completa")) and not self.resumo["novo_pac"].get("proponentes_pendentes")
         if self.pac_ok:
-            arq = f"read_parquet('{self.base}/novo_pac/novo_pac.parquet')"
-            for i, n, v in q(f"select cast(ibge as varchar), count(*), sum(valor) from {arq} where municipal group by 1"):
+            visao_novo_pac(self.con, f"read_parquet('{self.base}/novo_pac/novo_pac.parquet')")       # `vale` é o valor sem as propostas "a conferir", que a fonte traz com zeros a mais
+            for i, n, v in q("select cast(ibge as varchar), count(*), sum(vale) from pac where municipal group by 1"):
                 if i in self.f:
                     self.f[i].setdefault("prog", {})["pac"] = {"n": n, "valor": _r(v), "lista": []}
-                    self.lin[i]["pac"] = n
-            for i, numero, prog, org, obj, v, data in q(f"""select cast(ibge as varchar), numero, programa, orgao, objeto, valor, selecionada from {arq} where municipal
-                    qualify row_number() over (partition by ibge order by valor desc, id) <= {N_LISTA} order by 1, valor desc, id"""):
+                    self.lin[i]["pac"], self.lin[i]["pac_v"] = n, _r(v)
+            for i, numero, prog, org, obj, v, data, duvida in q(f"""select cast(ibge as varchar), numero, programa, orgao, objeto, valor, selecionada, a_conferir from pac
+                    where municipal qualify row_number() over (partition by ibge order by valor desc, id) <= {N_LISTA} order by 1, valor desc, id"""):
                 if i in self.f:
                     obj = curto(unicodedata.normalize("NFC", limpo(obj)), 170)
-                    self.f[i]["prog"]["pac"]["lista"].append([numero, prog, self.ac.nome(nome_proprio(org)), obj, _r(v), data])
-            for uf, mun, n, v in q(f"select uf, municipal, count(*), sum(valor) from {arq} where uf is not null group by 1, 2"):
+                    self.f[i]["prog"]["pac"]["lista"].append([numero, prog, self.ac.nome(nome_proprio(org)), obj, _r(v), data] + [1] * duvida)
+            for uf, mun, n, v in q("select uf, municipal, count(*), sum(vale) from pac where uf is not null group by 1, 2"):
                 if uf in self.e:
                     self.e[uf].setdefault("prog", {}).setdefault("pac", {})["municipios" if mun else "outros"] = [n, _r(v)]
+            # programa a programa, com a parte das prefeituras; o tipo de obra de cada um vai em nomes.json
+            for uf, prog, n, v, nm, vm in q("select uf, programa, count(*), sum(vale), count(*) filter (where municipal), sum(vale) filter (where municipal) from pac where uf is not null group by 1, 2 order by 1, 4 desc, 2"):
+                if uf in self.e:
+                    self.e[uf]["prog"]["pac"].setdefault("programas", []).append([self.nomes["pac"](prog, [prog, tipo_pac(prog)]), n, _r(v), nm, _r(vm or 0)])
+            for uf, i, quem, v in q("select uf, cast(ibge as varchar), proponente, valor from pac where a_conferir and uf is not null order by uf, valor desc, id"):
+                if uf in self.e:
+                    self.e[uf]["prog"]["pac"].setdefault("a_conferir", []).append([i, self.T.lista[i]["nome"] if i in self.T.lista else self.ac.nome(nome_proprio(quem)), _r(v)])
+        # as cidades de cada estado em cada programa: maiores no total e por habitante. O Distrito Federal tem uma só
+        for chave_, campo, resto, por in (("bf", "bf", None, 1000), ("casas", "mcmv", "mcmv_ent", 1000), ("pac", "pac_v", None, 1), ("medicos", "mm", None, 10000)):
+            for uf, ls in self._por_uf({i: x[campo] for i, x in self.lin.items() if x.get(campo)}, (lambda i: [self.lin[i][resto]]) if resto else lambda i: [], por).items():
+                if uf != "DF":
+                    self.e[uf].setdefault("prog", {}).setdefault("cid", {})[chave_] = ls
+
+    def _por_habitante(self, gs, pop):
+        """Os quatro programas em relação à população de um estado ou do país (gs = a parte "prog" de cada estado): famílias do Bolsa Família e moradias
+        do Minha Casa, Minha Vida por mil habitantes, valor do Novo PAC por habitante e médicos do Mais Médicos por 10 mil. E, do Bolsa Família, a parte
+        dos moradores que vive em família atendida e o valor médio por família."""
+        gs, r = [g for g in gs if g], {}
+        if not pop:
+            return r
+        if bf := [g["bf"] for g in gs if g.get("bf")]:
+            fam, pes, val = (sum(x[k] or 0 for x in bf) for k in ("familias", "pessoas", "valor"))
+            r |= {"bf": round(1000 * fam / pop, 1), "pessoas": round(100 * pes / pop, 1), "media": _r(val / fam) if fam else None}
+        if self.tem["mcmv"]:
+            r["casas"] = round(1000 * sum(((g.get("mcmv") or {}).get("ogu") or {}).get("uh") or 0 for g in gs) / pop, 1)
+        if self.pac_ok:
+            r["pac"] = _i(sum((g.get("pac") or {}).get(k, [0, 0])[1] for g in gs for k in ("municipios", "outros")) / pop)
+        if self.tem["mais_medicos"]:
+            r["medicos"] = round(10000 * sum(o for g in gs for _, o in (g.get("mm") or {}).values()) / pop, 1)
+        return r
 
     # ------------------------------------------------------------------ eleições (resultado oficial do TSE)
     def eleicoes(self):
@@ -651,18 +706,19 @@ class _Gerador:
             self.f[i]["ver_sem_foto"] = sem
 
     # ------------------------------------------------------------------ o que as fichas do estado dividem
-    CAMPOS_UF = ["id", "nome", "pop", "pref", "part", "sit", "rep", "em", "bf", "pib", "pres1", "pres", "x", "y", "idh", "idade", "renda", "area", "dens"]
+    CAMPOS_UF = ["id", "nome", "pop", "pref", "part", "sit", "rep", "em", "bf", "pib", "pres1", "pres", "x", "y", "idh", "idade", "renda", "area", "dens", "casas", "pac", "medicos"]
 
     def _linha_uf(self, i):
         """Uma cidade nos mapas, tabelas e réguas: repasses, emendas e PIB por habitante (o que o IBGE publica), Bolsa Família por mil habitantes,
-        IDHM, idade mediana e renda."""
+        IDHM, idade mediana e renda; moradias contratadas por mil habitantes, Novo PAC por habitante e médicos por 10 mil."""
         x, n, pop = self.T.lista[i], self.lin[i], self.T.lista[i]["pop"]
         hab = lambda v, c=0, k=1: None if v is None or not pop else round(k * v / pop, c) if c else _i(k * v / pop)
         sit = (self.f[i].get("no_cargo") or {}).get("situacao")
         # Brasília e Noronha não têm prefeitura: o dinheiro entra pelo governo do Distrito Federal ou do estado, e o número por habitante enganaria
         sem = i in SEM_PREFEITURA
         return [i, x["nome"], pop, n.get("cargo"), n.get("cargo_part"), {"a_confirmar": 0}.get(sit, 1) if sit else None, None if sem else hab(n.get("rep")),
-                None if sem else hab(self.emh.get(i, 0 if self.emh else None)), hab(n.get("bf"), 1, 1000), self.pib_hab.get(i), n.get("pres1"), n.get("pres")] + list(getattr(self, "centro", {}).get(i) or [None, None]) + self._basicos(i, x)
+                None if sem else hab(self.emh.get(i, 0 if self.emh else None)), hab(n.get("bf"), 1, 1000), self.pib_hab.get(i), n.get("pres1"), n.get("pres")] + list(getattr(self, "centro", {}).get(i) or [None, None]) + self._basicos(i, x) \
+            + [hab(n.get("mcmv", 0), 1, 1000) if self.tem["mcmv"] else None, hab(n.get("pac_v", 0)) if self.pac_ok and not sem else None, hab(n.get("mm", 0), 1, 10000) if self.tem["mais_medicos"] else None]
 
     def _basicos(self, k, x):
         """IDHM, idade mediana, renda por pessoa, área e densidade (pela população do Censo) de uma cidade ou de um estado."""
@@ -692,6 +748,7 @@ class _Gerador:
     def _dividido(self):
         linhas = {i: self._linha_uf(i) for i in self.T.lista}
         for uf, x in self.uf.items():
+            x["prog"] = self._por_habitante([self.e[uf].get("prog")], self.e[uf]["pop"])
             x["campos"], x["mun"] = self.CAMPOS_UF, [linhas[i] for i, y in sorted(self.T.lista.items(), key=lambda z: -(z[1]["pop"] or 0)) if y["uf"] == uf]
             self.gravar(self.saida, f"uf/{uf}.json", x)
         est = []
@@ -702,9 +759,9 @@ class _Gerador:
                 rep = sum((e.get(k) or {}).get("total", [0] * (j + 1))[j] for k in ("rep", "rep_mun"))
             em = sum(a[1] for a in e.get("em_anos") or [])
             est.append([uf, e["nome"], pop, _i(rep / pop) if rep and pop else None, _i(em / pop) if em and pop else None, round(1000 * bf / pop, 1) if bf and pop else None, self.pib_hab.get(uf)]
-                       + self._basicos(uf, e))
+                       + self._basicos(uf, e) + [self.uf[uf]["prog"].get(k) for k in ("casas", "pac", "medicos")])
         self.gravar(self.saida, "comparar.json", {"campos": self.CAMPOS_UF, "capitais": [linhas[i] for i in sorted(CAPITAIS) if i in linhas], "estados": est,
-                                                  "campos_estados": ["uf", "nome", "pop", "rep", "em", "bf", "pib", "idh", "idade", "renda", "area", "dens"], "pres": getattr(self, "pres", None)})
+                                                  "campos_estados": ["uf", "nome", "pop", "rep", "em", "bf", "pib", "idh", "idade", "renda", "area", "dens", "casas", "pac", "medicos"], "pres": getattr(self, "pres", None)})
         self.gravar(self.saida, "nomes.json", {k: v.lista for k, v in self.nomes.items()} | {"dia_zero": DIA_ZERO.isoformat(), "emendas_desde": EMENDAS_DESDE})
         for uf, e in self.e.items():
             self.gravar(self.saida, f"estado_emendas/{uf}.json", {"uf": uf, "linhas": e.pop("emd", [])})
@@ -728,6 +785,7 @@ class _Gerador:
             "mcmv": self.tem["mcmv"] and {"ogu": self.resumo["mcmv"].get("referencia_ogu"), "fgts": self.resumo["mcmv"].get("referencia_fgts")},
             "mm": self.tem["mais_medicos"] and {"em": self.resumo["mais_medicos"].get("referencia")},
             "pac": self.pac_ok and {"em": self.resumo["novo_pac"].get("lista_de")},
+            "prog": self._por_habitante([e.get("prog") for e in self.e.values()], sum(e["pop"] or 0 for e in self.e.values())),
             "perfil": self.P and self.P.ref(),
             "fontes": fontes, "ano": self.ano, "fonte_bancada": self.fonte("camara", "senado")}
         self.gravar(self.saida, "municipios_ref.json", ref)
@@ -738,10 +796,13 @@ class _Gerador:
             self.gravar(self.saida, f"estado/{uf}.json", e)
         campos = ["id", "nome", "uf", "pop", "pib", "rep", "rep_ano", "emp_ano", "emp", "bf", "mcmv", "mm", "pac", "pref", "pref_part", "pref_supl"]
         cargo = ["cargo_sit", "cargo", "cargo_part", "cargo_part_atual", "cargo_desde", "cargo_em", "cargo_fontes", "cargo_grau", "cargo_motivo"] if self.cobertura else []
+        # PIB por habitante, IDH, idade mediana, renda e parte dos moradores com esgoto na rede: colorem o mapa do país e entram na lista
+        perfil, basicos = ["pib_hab"] + (["idh", "idade", "renda", "esgoto"] if self.P else []), getattr(self, "numeros_perfil", {})
         linhas = []
         for i, x in self.T.lista.items():
             n = self.lin[i]
-            linhas.append([i, x["nome"], x["uf"], x["pop"], x["pib"]] + [n.get(c) for c in campos[5:-1]] + [1 if n.get("pref_supl") else 0] + [n.get(c) for c in cargo])
+            linhas.append([i, x["nome"], x["uf"], x["pop"], x["pib"]] + [n.get(c) for c in campos[5:-1]] + [1 if n.get("pref_supl") else 0] + [n.get(c) for c in cargo]
+                          + [self.pib_hab.get(i)] + (basicos[i] + [self.P.censo(i, "esg_rede")] if self.P else []))
         est, comp = [], []
         no_cargo = defaultdict(Counter)
         for i, n in self.lin.items():
@@ -762,10 +823,10 @@ class _Gerador:
                     gov = [g[0], g[1], round(100 * g[2] / urna["total"], 1), turno, 1 if e.get("foto") else 0]
             ea = next((a for a in e.get("em_anos") or [] if a[0] == getattr(self, "ano_em", None)), None)
             comp.append([uf, e["nome"], e["regiao"], e["n_municipios"], e["pop"], e["pib"], est[-1][6], est[-1][7], ea[1] if ea else None, ea[2] if ea else None,
-                         est[-1][8], gov, no_cargo[uf].most_common(3), self.pib_hab.get(uf)])
-        self.gravar(self.saida, "estados.json", {"campos": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "em", "em_pago", "bf", "gov", "pref", "pib_hab"], "linhas": comp})
+                         est[-1][8], gov, no_cargo[uf].most_common(3), self.pib_hab.get(uf)] + (basicos[uf] if self.P else []))
+        self.gravar(self.saida, "estados.json", {"campos": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "em", "em_pago", "bf", "gov", "pref", "pib_hab"] + (["idh", "idade", "renda"] if self.P else []), "linhas": comp})
         self.gravar(self.saida, "municipios.json", {
-            "campos": campos + cargo, "linhas": linhas, "estados": est, "prefeitos": self.cobertura,
+            "campos": campos + cargo + perfil, "linhas": linhas, "estados": est, "prefeitos": self.cobertura,
             "campos_estados": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "bf"],
             "sem_municipio": getattr(self, "sem_mun", []), "nacional": self.nac})
         self.gravar(self.saida, "busca_municipios.json", {"itens": [[i, x["nome"], x["uf"]] for i, x in sorted(self.T.lista.items(), key=lambda z: -(z[1]["pop"] or 0))],

@@ -12,13 +12,24 @@ Casos tirados do que aconteceu em 18 e 19/12/2026:
 - Em 22/12/2026, a segunda coleta do dia leu só oito arquivos de notícias e reprovou à toa: o mínimo era o de um dia inteiro.
 - Em 24/12/2026, o servidor do MDS estava fora do ar. A rotina rápida, que não lê o Bolsa Família, apagava a falha da manhã, e a
   página de saúde dizia que tudo estava atualizado. Vale a última leitura de cada fonte, e a rápida tenta de novo a que falhou.
+- Em 24/12/2026, quatro propostas do Novo PAC estavam na fonte com zeros a mais (R$ 2,8 bilhões para 20 moradias em Bernardino de Campos).
+  O valor que passa de dez vezes o das maiores do mesmo programa fica fora das somas; obra grande de verdade não pode sair.
+- No mesmo dia, 91 prefeituras tinham no Tesouro algum ano com a receita muito fora da própria série (Varginha, R$ 12,6 bilhões em 2022).
+  O ano sai do gráfico; cidade que enriqueceu ou empobreceu de verdade, com petróleo ou minério, não pode perder nenhum.
+- Ainda em 24/12, venceu o certificado de segurança do site dos diários municipais, e a falha dizia só "16 de 16 sem resposta". A fonte
+  lida em muitos pedidos leva na mensagem o motivo mais comum, que é o que a página traduz.
 """
 import os
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+import duckdb  # noqa: E402
+
+from coleta.http import FalhaDeColeta, porque  # noqa: E402
 from pipeline import SO_NA_COMPLETA, FONTES, fontes_da_vez, ultima_leitura  # noqa: E402
+from recortes.perfil import Perfil  # noqa: E402
+from tratamento.municipios import visao_novo_pac  # noqa: E402
 from validacao.regras import SEM_EMENTA_MAXIMO, regra_materias, regra_queda_vetos, regra_sem_ementa  # noqa: E402
 
 
@@ -81,6 +92,45 @@ LEITURAS = [
 ]
 
 
+# propostas comuns de cada programa (valor e quantas, como na fonte em 24/12/2026) e os casos que decidem a regra
+PAC_COMUM = [("Moradias", 2.8e6, 3000), ("Moradias", 6.5e6, 920), ("Ambulâncias", 4.1e5, 460), ("Ambulâncias", 5.7e6, 18), ("Mobilidade", 1.3e8, 73)]
+PAC = [
+    ("R$ 2,8 bilhões para 20 moradias", "Moradias", 2.80014e9, True),
+    ("R$ 130 milhões para 50 moradias", "Moradias", 1.3e8, True),
+    ("100 moradias numa cidade maior", "Moradias", 1.95e7, False),
+    ("ambulâncias para um estado inteiro", "Ambulâncias", 3e7, False),
+    ("metrô, em programa com poucas propostas", "Mobilidade", 3.47e9, False),
+]
+
+
+# receita corrente declarada, em milhões de reais, de 2013 a 2025, e os anos que a ficha deixa de fora (fonte lida em 24/12/2026)
+CRESCEU = [1.0, 1.1, 1.16, 1.31, 1.33, 1.44, 1.59, 1.72, 2.01, 2.48, 2.69, 3.1, 3.45]
+CONTAS = [
+    ("Varginha (MG), dois anos seguidos com dezenove vezes o valor", 141000, [260.6, 284.1, 323.7, 351.7, 390.2, 434.8, 530.2, 590.5, 664.3, 12614.8, 12523.9, None, 1228.0], [2022, 2023]),
+    ("Charqueadas (RS), um ano com vinte vezes o valor", 35000, [89.8, 1832.3, 101.8, 109.8, 115.0, 118.4, 126.9, 131.2, 150.3, 180.8, 196.1, 220.4, 240.7], [2014]),
+    ("Água Boa (MG), o último ano com o triplo", 12600, [21.3, 23.8, 24.9, 29.5, 28.4, 30.5, 34.8, 36.3, 44.8, 54.6, 56.2, 70.6, 229.3], [2025]),
+    ("Ilhabela (SP), que enriqueceu com o petróleo", 37000, [167.6, 270.6, 429.0, 412.5, 617.1, 960.3, 960.1, 730.4, 780.3, 1202.5, 1021.2, 939.4, 875.3], []),
+    ("Belo Vale (MG), com o minério", 8600, [29.6, 35.4, 37.0, 46.1, 44.8, 52.2, 72.8, 114.5, 205.2, 147.2, 173.8, 163.3, 141.6], []),
+    ("São Francisco do Conde (BA), que perdeu receita", 39000, [455.8, 489.0, 535.1, 543.1, 557.6, 594.9, 590.1, 651.4, 865.7, 1006.6, 920.8, 629.4, 568.8], []),
+]
+
+
+VENCIDO = "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
+# (descrição, falhas dos pedidos de uma fonte, começo e fim do motivo que vai na mensagem)
+MOTIVOS = [
+    ("certificado vencido em todas", [FalhaDeColeta(f"https://www.diariomunicipal.com.br/{a}/: {VENCIDO}") for a in ("aam", "agm", "ama")], "https://www.diariomunicipal.com.br/aam/", VENCIDO),
+    ("um pedido lento no meio de um servidor com defeito", ["https://a/1: TimeoutError: timed out", "https://a/2: HTTP 503", "https://a/3: HTTP 503"], "https://a/2", "HTTP 503"),
+    ("erro do próprio coletor", [KeyError("dados"), KeyError("dados")], "KeyError", "'dados'"),
+]
+
+
+def anos_fora(pop, receitas):
+    p, anos = Perfil.__new__(Perfil), range(2013, 2026)
+    p.pop, p.a, p.cresceu = {"x": pop}, {"rec": list(anos)}, CRESCEU
+    v = {a: r * 1e6 for a, r in zip(anos, receitas) if r}
+    return p._receita("x", {"rec": v, "rec_imp": {a: r * .1 for a, r in v.items()}, "rec_transf": {a: r * .7 for a, r in v.items()}})[1]
+
+
 def main():
     falhas = 0
     for desc, hist, esperada, lidas in LEITURAS:
@@ -88,6 +138,11 @@ def main():
         certo = msg == esperada and vez == lidas and set(fontes_da_vez(FONTES, False, hist)) == set(FONTES)
         falhas += not certo
         print(f"{'ok ' if certo else 'ERRO'} saúde · {desc}: {'falha à vista' if msg else 'sem falha'}; a rápida lê {len(vez)} fontes" + (", com o Bolsa Família" if "bolsa_familia" in vez else ""))
+    for desc, erros, comeco, fim in MOTIVOS:
+        dito = porque(erros)
+        certo = dito.startswith(comeco) and dito.endswith(fim)
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} motivo · {desc}: {dito[:120]}")
     for desc, novo, esperado in VETOS:
         nivel, msg = regra_queda_vetos(novo, ANTES)
         certo = nivel == esperado
@@ -103,7 +158,21 @@ def main():
         certo = nivel == esperado
         falhas += not certo
         print(f"{'ok ' if certo else 'ERRO'} notícias · {desc}: {nivel} — {msg}")
-    total = len(LEITURAS) + len(VETOS) + len(EMENTA) + len(MATERIAS)
+    con = duckdb.connect()
+    con.execute("create table t(programa varchar, valor double)")
+    con.executemany("insert into t select ?, ? from range(?)", PAC_COMUM + [(p, v, 1) for _, p, v, _ in PAC])
+    visao_novo_pac(con, "t")
+    for desc, prog, valor, duvida in PAC:
+        marca, vale = con.execute("select a_conferir, vale from pac where programa = ? and valor = ?", [prog, valor]).fetchone()
+        certo = marca == duvida and vale == (0 if duvida else valor)
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} Novo PAC · {desc}: {'a conferir, fora da soma' if marca else 'entra na soma'}")
+    for desc, pop, receitas, esperado in CONTAS:
+        fora = anos_fora(pop, receitas)
+        certo = fora == esperado
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} contas da prefeitura · {desc}: {'fora ' + ', '.join(map(str, fora)) if fora else 'nenhum ano fora'}")
+    total = len(LEITURAS) + len(MOTIVOS) + len(VETOS) + len(EMENTA) + len(MATERIAS) + len(PAC) + len(CONTAS)
     print(f"{total - falhas} de {total} casos conferidos")
     sys.exit(1 if falhas else 0)
 

@@ -6,20 +6,23 @@ Grava em dados/base/camara/:
   votacoes.parquet, votos.parquet, orientacoes.parquet, votacoes_proposicoes.parquet
   proposicoes.parquet, autores.parquet
   eventos.json, tramitacoes.json, orgaos_citados.json, votacoes_recentes.json
+  numeros_anteriores.json: os outros números da proposição, de antes de a Câmara renumerar e o do Senado
 
 coletar() é a coleta completa (madrugada); coletar_rapida() refaz só o que muda durante o dia.
 """
 import datetime as dt
 import json
 import os
+import re
 import shutil
 import tempfile
 import urllib.parse
+import xml.etree.ElementTree as ET
 
 import duckdb
 
-from .fontes import CAMARA_API as API, CAMARA_ARQ as ARQ
-from .http import baixar_arquivo, em_paralelo, gravar_json, json_de
+from .fontes import CAMARA_API as API, CAMARA_ARQ as ARQ, CAMARA_WS as WS
+from .http import baixar, baixar_arquivo, em_paralelo, gravar_json, json_de, porque
 
 TIPOS_PROP = ("PL", "PLP", "PEC", "MPV", "PLN", "PDL", "PLV")
 TIPOS_EXECUTIVO = ("PL", "PLP", "PEC", "MPV", "PLN")
@@ -36,7 +39,181 @@ def _paginado(url, itens=100):
     return saida
 
 
-def coletar(destino, cfg, hoje=None, log=print):
+# As colunas dos arquivos anuais que o tratamento lê; a proposição buscada à parte entra com as mesmas.
+COLUNAS_PROP = ("id", "siglaTipo", "numero", "ano", "descricaoTipo", "ementa", "keywords", "dataApresentacao", "urlInteiroTeor",
+                "ultimoStatus_dataHora", "ultimoStatus_uriRelator", "ultimoStatus_siglaOrgao", "ultimoStatus_regime",
+                "ultimoStatus_descricaoTramitacao", "ultimoStatus_descricaoSituacao", "ultimoStatus_despacho",
+                "ultimoStatus_apreciacao", "uriPropPrincipal")
+COLUNAS_AUTOR = ("idProposicao", "idDeputadoAutor", "codTipoAutor", "tipoAutor", "nomeAutor", "siglaPartidoAutor", "siglaUFAutor",
+                 "ordemAssinatura", "proponente")
+# com página no site quando vão a voto: também a representação contra deputado, a sustação de ação penal, a medida cautelar e a mensagem
+TIPOS_VOTADAS = ("PL", "PLP", "PEC", "MPV", "PLN", "PDL", "PDC", "PRC", "REP", "SAP", "CMC", "MSC")
+SITUACOES_FINAIS = ("Transformado em Norma Jurídica", "Transformado em nova proposição", "Arquivada", "Vetado totalmente", "Perdeu a Eficácia",
+                    "Retirado pelo(a) Autor(a)", "Tramitação Finalizada")
+TIPOS_DAS_DUAS = ("PL", "PLP", "PEC", "PDL")   # desde 2019, o mesmo número nas duas Casas
+
+
+def _linha_da_api(d):
+    """A proposição como o serviço devolve, nas colunas do arquivo anual."""
+    s = d.get("statusProposicao") or {}
+    da_api = {"ultimoStatus_dataHora": "dataHora", "ultimoStatus_uriRelator": "uriUltimoRelator", "ultimoStatus_siglaOrgao": "siglaOrgao",
+              "ultimoStatus_regime": "regime", "ultimoStatus_descricaoTramitacao": "descricaoTramitacao", "ultimoStatus_apreciacao": "apreciacao",
+              "ultimoStatus_descricaoSituacao": "descricaoSituacao", "ultimoStatus_despacho": "despacho"}
+    linha = {c: s.get(da_api[c]) if c in da_api else d.get(c) for c in COLUNAS_PROP}
+    return [None if v is None else str(v) for v in linha.values()]
+
+
+def _autor_da_api(pid, a):
+    dep = re.search(r"/deputados/(\d+)", a.get("uri") or "")
+    return [str(pid), dep and dep[1], str(a.get("codTipo") or ""), a.get("tipo"), a.get("nome"), None, None,   # o serviço não diz o partido
+            str(a.get("ordemAssinatura") or ""), "" if a.get("proponente") is None else str(a["proponente"])]
+
+
+def _com_pagina_pelo_congresso(base):
+    """(tipo, número, ano) do que tem página no site pelo que houve fora daqui: voto no Plenário do Senado, prazo, veto, mensagem da
+    Presidência. Lê a última coleta do Senado e a do Congresso."""
+    def le(arquivo):
+        try:
+            with open(os.path.join(base, arquivo), encoding="utf-8") as f:
+                return json.load(f)
+        except OSError:   # na primeira coleta de todas ainda não há
+            return {}
+    nums = [(v.get("sigla"), v.get("numero"), v.get("ano")) for v in le("senado/votacoes.json")]
+    nums += [(i.get("siglaMateria"), i.get("numeroMateria"), i.get("anoMateria")) for mes in le("senado/resultados_plenario.json").values() for s in mes for i in s["itens"]]
+    nums += [k.split("-") for k in le("congresso/processos_citados.json")]
+    nums += [m.groups() for m in (re.match(r"(\w+) (\d+)/(\d{4})", x.get("identificacao") or "") for x in le("congresso/processos_presidencia.json")) if m]
+    return {(t, int(n), int(a)) for t, n, a in nums if t in TIPOS_DAS_DUAS and str(n or "").isdigit() and str(a or "").isdigit()}
+
+
+def _pelo_numero(con, prop, base_anterior, resumo):
+    """Os identificadores daqui do que só tinha o registro do Senado. O serviço aceita vários números do mesmo tipo e ano num pedido só;
+    o que a coleta anterior já achou não é procurado de novo. Em 24/12/2026: 303 sem registro, 212 achadas; as outras têm aqui o número
+    de antes de 2019."""
+    chaves = lambda arq: {(t, int(n), int(a)): i for i, t, n, a in con.execute(f"select id, siglaTipo, numero, ano from read_parquet('{arq}')").fetchall() if n and a}
+    falta = _com_pagina_pelo_congresso(os.path.dirname(base_anterior)) - set(chaves(prop))
+    antes = os.path.join(base_anterior, "proposicoes.parquet")
+    conhecidas = {x: i for x, i in (chaves(antes) if os.path.exists(antes) else {}).items() if x in falta}
+    grupos, sem = {}, 0
+    for t, n, a in sorted(falta - set(conhecidas)):
+        grupos.setdefault((t, a), []).append(str(n))
+    lotes = [(t, a, ns[i:i + 40]) for (t, a), ns in grupos.items() for i in range(0, len(ns), 40)]
+    achadas = set(conhecidas.values())
+    for _x, r in em_paralelo(lambda x: json_de(f"{API}/proposicoes?siglaTipo={x[0]}&ano={x[1]}&numero={','.join(x[2])}&itens=100")["dados"], lotes, 4, desiste=6):
+        if r is None or isinstance(r, Exception):
+            sem += 1
+        else:
+            achadas |= {str(d["id"]) for d in r}
+    if sem:
+        resumo["avisos"].append(f"busca pelo número das proposições votadas no Senado: {sem} de {len(lotes)} consultas sem resposta; a página delas fica só com o registro de lá")
+    return achadas
+
+
+def _votadas_de_antes(p, cfg, base_anterior, resumo, log):
+    """As proposições de antes do ano inicial que têm página no site e que os arquivos anuais, um por ano do número, não trazem.
+
+    São as que foram a voto no Plenário, aqui ou no Senado, e as que esperam prazo ou veto. Sem elas, a votação do PL 2630/2020 ou da
+    PEC 39/2022 não tinha página para abrir: eram 787 em 24/12/2026. Vale também a que a descrição da votação cita, porque a Câmara
+    registra o voto na proposição mais antiga entre as apensadas. Dois pedidos por proposição na primeira vez; depois, um, só das que
+    ainda tramitam. Sem resposta, vale a linha da coleta anterior."""
+    from recortes.leitura import proposicao_citada
+    con, prop, aut = duckdb.connect(), p("proposicoes.parquet"), p("autores.parquet")
+    ids = {}      # (tipo, número, ano) -> identificador, de toda proposição que alguma votação cita
+    for i, t, n, a in con.execute(f"select distinct proposicao_id, proposicao_siglaTipo, proposicao_numero, proposicao_ano from read_parquet('{p('votacoes_proposicoes.parquet')}')").fetchall():
+        if i and t in TIPOS_VOTADAS and n and a:
+            ids[(t, int(n), int(a))] = i
+    alvos = {r[0] for r in con.execute(f"""select distinct proposicao_id from read_parquet('{p('votacoes_proposicoes.parquet')}')
+        where proposicao_siglaTipo in {TIPOS_VOTADAS} and idVotacao in (select id from read_parquet('{p('votacoes.parquet')}') where siglaOrgao = 'PLEN')""").fetchall()}
+    for (desc,) in con.execute(f"select distinct descricao from read_parquet('{p('votacoes.parquet')}') where siglaOrgao = 'PLEN'").fetchall():
+        alvos.add(ids.get(proposicao_citada(desc)))
+    if base_anterior:
+        alvos |= _pelo_numero(con, prop, base_anterior, resumo)
+    alvos -= {r[0] for r in con.execute(f"select id from read_parquet('{prop}')").fetchall()} | {None}
+    antes, autores = {}, {}
+    if base_anterior and all(os.path.exists(os.path.join(base_anterior, n)) for n in ("proposicoes.parquet", "autores.parquet")):
+        con.execute("create temp table alvo (id varchar)")
+        con.executemany("insert into alvo values (?)", [[i] for i in alvos] or [[""]])
+        antes = {r[0]: list(r) for r in con.execute(f"select {', '.join(COLUNAS_PROP)} from read_parquet('{base_anterior}/proposicoes.parquet') where id in (select id from alvo)").fetchall()}
+        for r in con.execute(f"select {', '.join(COLUNAS_AUTOR)} from read_parquet('{base_anterior}/autores.parquet') where idProposicao in (select id from alvo)").fetchall():
+            autores.setdefault(r[0], []).append(list(r))
+    situacao = COLUNAS_PROP.index("ultimoStatus_descricaoSituacao")
+
+    def pergunta(i):
+        quem = autores.get(i) or [_autor_da_api(i, a) for a in json_de(f"{API}/proposicoes/{i}/autores")["dados"]]
+        return _linha_da_api(json_de(f"{API}/proposicoes/{i}")["dados"]), quem
+
+    linhas, falhas = {i: r for i, r in antes.items() if r[situacao] in SITUACOES_FINAIS and autores.get(i)}, 0
+    for i, r in em_paralelo(pergunta, sorted(alvos - set(linhas), key=int), 8, desiste=12):
+        if r is None or isinstance(r, Exception):
+            falhas += 1
+            if i in antes:
+                linhas[i] = antes[i]
+        else:
+            linhas[i], autores[i] = r
+    if falhas:
+        resumo["avisos"].append(f"proposições de antes de {cfg['ano_inicial']} com página no site: {falhas} de {len(alvos)} sem resposta; vale o dado da coleta anterior, se houver")
+    for arq, colunas, novas in ((prop, COLUNAS_PROP, list(linhas.values())), (aut, COLUNAS_AUTOR, [a for i in linhas for a in autores.get(i) or []])):
+        if novas:
+            con.execute(f"create or replace temp table novas ({', '.join(f'{c} varchar' for c in colunas)})")
+            con.executemany(f"insert into novas values ({', '.join('?' for _ in colunas)})", novas)
+            con.execute(f"copy (select * from read_parquet('{arq}') union all by name select * from novas) to '{arq}.novo' (format parquet)")
+            os.replace(f"{arq}.novo", arq)
+    resumo["votadas_de_antes"] = len(linhas)
+    log(f"  câmara: {len(linhas)} proposições de antes de {cfg['ano_inicial']} que têm página no site")
+
+
+def numeros_antigos(numero, nome, origem):
+    """Os outros números da mesma proposição, do mais novo ao mais antigo.
+
+    A Câmara escreve o anterior no nome e, na que veio do Senado, o de lá na origem: "PL 5631/2026 (Nº Anterior: PL 3661/2012)" e
+    "PLS 26/2008". O de lá às vezes chega sem o tipo ("332/2018") ou com o da Câmara ("PL 8/2018"): até 2018, os projetos de lei
+    do Senado, complementares também, eram PLS, e os de decreto legislativo, PDS."""
+    anterior, saida = re.search(r"Nº Anterior: *((?:[A-Z]+ +)?\d+/\d{4})", nome or ""), []
+    for texto, do_senado in ((anterior and anterior[1], False), (origem, True)):
+        m = re.match(r"(?:(PLP|PLS|PLC|PL|PEC|PDL|PDC|PDS) +)?(\d+)/(\d{4})", (texto or "").strip())
+        if m:   # a origem também pode ser um ofício ("OF 50/2026"): aí não há outro número
+            tipo = m[1] or numero.split(" ")[0]
+            if (do_senado or not m[1]) and int(m[3]) <= 2018:
+                tipo = {"PL": "PLS", "PLP": "PLS", "PDL": "PDS"}.get(tipo, tipo)
+            saida.append(f"{tipo} {int(m[2])}/{m[3]}")
+    return [n for n in dict.fromkeys(saida) if n != numero]
+
+
+def _numeros_anteriores(p, base_anterior, resumo, log):
+    """O projeto antigo ganha número novo quando segue para o Senado (o PL 490/2007, do marco temporal, é o PL 2903/2023), e o do
+    Senado, quando chega à Câmara (o PLS 8/2018 é o PL 2142/2025). O arquivo anual só traz o novo.
+
+    Pergunta uma vez por proposição, só das que podem ter mudado: as apresentadas antes do ano do número e as do Senado (565 em
+    24/12/2026). Uma falha aqui não derruba a coleta: sem a resposta, a página fica sem o número antigo até a próxima."""
+    arq, lidos = os.path.join(base_anterior or "", "numeros_anteriores.json"), {}
+    if base_anterior and os.path.exists(arq):
+        with open(arq, encoding="utf-8") as f:
+            lidos = json.load(f)
+    alvos = duckdb.connect().execute(f"""select p.id, p.siglaTipo || ' ' || p.numero || '/' || p.ano, bool_or(coalesce(a.nomeAutor, '') like 'Senado Federal%')
+        from read_parquet('{p('proposicoes.parquet')}') p left join read_parquet('{p('autores.parquet')}') a on a.idProposicao = p.id
+        where p.siglaTipo in ('PL', 'PLP', 'PEC', 'PDL') group by all
+        having substr(any_value(p.dataApresentacao), 1, 4) < any_value(p.ano) or bool_or(a.nomeAutor like 'Senado Federal%')""").fetchall()
+
+    def pergunta(alvo):
+        x = ET.fromstring(baixar(f"{WS}/Proposicoes.asmx/ObterProposicaoPorID?IdProp={alvo[0]}", tentativas=3))
+        nome = re.sub(r"\s+", " ", x.findtext("nomeProposicao") or "").strip()
+        if not nome:
+            raise ValueError("resposta sem o nome da proposição")
+        return {"numero": alvo[1], "antes": numeros_antigos(alvo[1], nome, x.findtext("nomeProposicaoOrigem")), "senado": alvo[2]}
+
+    saida, falhas = {i: lidos[i] for i, n, _s in alvos if (lidos.get(i) or {}).get("numero") == n}, 0
+    for (i, _n, _s), r in em_paralelo(pergunta, [a for a in alvos if a[0] not in saida], 8, desiste=8):
+        if r is None or isinstance(r, Exception):
+            falhas += 1
+        else:
+            saida[i] = r
+    if falhas:
+        resumo["avisos"].append(f"número anterior de {falhas} de {len(alvos)} proposições renumeradas sem resposta: a página delas fica sem ele")
+    gravar_json(p("numeros_anteriores.json"), saida)
+    resumo["renumeradas"] = sum(1 for x in saida.values() if x["antes"])
+    log(f"  câmara: outros números de {resumo['renumeradas']} proposições, entre {len(alvos)} que podiam ter mudado")
+
+
+def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     hoje = hoje or dt.date.today()
     leg = cfg["legislatura_atual"]
     anos = list(range(cfg["ano_inicial"], hoje.year + 1))
@@ -54,16 +231,16 @@ def coletar(destino, cfg, hoje=None, log=print):
 
     ids = sorted({d["id"] for d in da_leg} | {d["id"] for d in atuais})
     res = em_paralelo(lambda i: json_de(f"{API}/deputados/{i}/historico")["dados"], ids, 10)
-    historico, falhas = {}, 0
+    historico, falhas = {}, []
     for i, r in res:
         if isinstance(r, Exception):
-            falhas += 1
+            falhas.append(r)
         else:
             historico[str(i)] = r
-    if falhas > len(ids) * 0.05:
-        raise RuntimeError(f"histórico de deputados: {falhas} falhas em {len(ids)}")
+    if len(falhas) > len(ids) * 0.05:
+        raise RuntimeError(f"histórico de deputados: {len(falhas)} de {len(ids)} sem resposta; {porque(falhas)}")
     if falhas:
-        resumo["avisos"].append(f"histórico indisponível para {falhas} deputados")
+        resumo["avisos"].append(f"histórico indisponível para {len(falhas)} deputados")
     gravar_json(p("historico.json"), historico)
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -104,9 +281,9 @@ def coletar(destino, cfg, hoje=None, log=print):
         res = em_paralelo(lambda t: baixar_arquivo(f"{ARQ}/{t[0]}/csv/{t[0]}-{t[1]}.csv", os.path.join(tmp, f"{t[0]}-{t[1]}.csv"), desiste=(404,)), tarefas, 6)
         # o arquivo do ano novo só nasce com o primeiro registro (em 24/12/2026 os de 2027 davam 404), e janeiro é recesso
         novos = [f"{t[0]}-{t[1]}" for t, r in res if t[1] == hoje.year and hoje.month <= 2 and getattr(r, "code", None) == 404]
-        erros = [f"{t[0]}-{t[1]}" for t, r in res if isinstance(r, Exception) and f"{t[0]}-{t[1]}" not in novos]
+        erros = {f"{t[0]}-{t[1]}": r for t, r in res if isinstance(r, Exception) and f"{t[0]}-{t[1]}" not in novos}
         if erros:
-            raise RuntimeError("arquivos anuais indisponíveis: " + ", ".join(erros))
+            raise RuntimeError(f"arquivos anuais indisponíveis: {', '.join(erros)}; {porque(erros.values())}")
         if novos:
             log("  câmara: arquivos do ano ainda sem registro: " + ", ".join(novos))
         rc = lambda c: f"read_csv('{tmp}/{c}-*.csv', all_varchar=true, header=true, delim=';', quote='\"', union_by_name=true, strict_mode=false, escape='\"', max_line_size=20000000)"
@@ -117,21 +294,15 @@ def coletar(destino, cfg, hoje=None, log=print):
         con.sql(f"copy (select idVotacao, siglaOrgao, siglaBancada, orientacao from {rc('votacoesOrientacoes')}) to '{p('orientacoes.parquet')}' (format parquet)")
         con.sql(f"copy (select * from {rc('votacoesProposicoes')}) to '{p('votacoes_proposicoes.parquet')}' (format parquet)")
         tipos = ",".join(f"'{t}'" for t in TIPOS_PROP)
-        con.sql(f"""copy (select id, siglaTipo, numero, ano, descricaoTipo, ementa, keywords, dataApresentacao, urlInteiroTeor,
-                            ultimoStatus_dataHora, ultimoStatus_uriRelator, ultimoStatus_siglaOrgao, ultimoStatus_regime,
-                            ultimoStatus_descricaoTramitacao, ultimoStatus_descricaoSituacao, ultimoStatus_despacho,
-                            ultimoStatus_apreciacao, uriPropPrincipal
-                     from {rc('proposicoes')} where siglaTipo in ({tipos})) to '{p('proposicoes.parquet')}' (format parquet)""")
-        con.sql(f"""copy (select a.idProposicao, a.idDeputadoAutor, a.codTipoAutor, a.tipoAutor, a.nomeAutor, a.siglaPartidoAutor,
-                            a.siglaUFAutor, a.ordemAssinatura, a.proponente
-                     from {rc('proposicoesAutores')} a
-                     where a.idProposicao in (select id from read_parquet('{p('proposicoes.parquet')}')))
-                     to '{p('autores.parquet')}' (format parquet)""")
+        con.sql(f"copy (select {', '.join(COLUNAS_PROP)} from {rc('proposicoes')} where siglaTipo in ({tipos})) to '{p('proposicoes.parquet')}' (format parquet)")
+        con.sql(f"""copy (select {', '.join(COLUNAS_AUTOR)} from {rc('proposicoesAutores')}
+                     where idProposicao in (select id from read_parquet('{p('proposicoes.parquet')}'))) to '{p('autores.parquet')}' (format parquet)""")
         n = con.execute(f"select count(*) from read_parquet('{p('votacoes.parquet')}')").fetchall()[0][0]
         nv = con.execute(f"select count(*) from read_parquet('{p('votos.parquet')}')").fetchall()[0][0]
         npr = con.execute(f"select count(*) from read_parquet('{p('proposicoes.parquet')}')").fetchall()[0][0]
         resumo.update(votacoes=n, votos=nv, proposicoes=npr)
         log(f"  câmara: arquivos {anos[0]}–{anos[-1]}: {n} votações, {nv} votos, {npr} proposições")
+        _votadas_de_antes(p, cfg, base_anterior, resumo, log)
 
         # 5. Tramitação das proposições do Executivo
         execs = con.execute(f"""select distinct p.id from read_parquet('{p('proposicoes.parquet')}') p
@@ -148,6 +319,7 @@ def coletar(destino, cfg, hoje=None, log=print):
     resumo["executivo"] = len(execs)
     log(f"  câmara: tramitação de {len(tram)} proposições do Executivo")
     _orgaos_citados(p, tram, resumo, log)
+    _numeros_anteriores(p, base_anterior, resumo, log)
 
     # 6 e 7. Eventos e pauta; votações nominais dos últimos dias
     _eventos_e_pauta(p, hoje, resumo, log)

@@ -1,10 +1,10 @@
-/* Estados: o mapa do país em cinco medidas com a ordem dos estados ao lado, quem foi eleito governador, as cinco regiões e os 27 em números */
+/* Estados: o mapa do país em oito medidas com a ordem dos estados ao lado, quem foi eleito governador, as cinco regiões e os 27 em números */
 (function () {
   'use strict';
   const { esc, json, num, lEst, lPart, data, UFS } = P;
   const { R, pc, fx, q, part } = Q;
   const REGIOES = ['Norte', 'Nordeste', 'Sudeste', 'Sul', 'Centro-Oeste'], POSSE = '2027-01-06';   // Emenda Constitucional 111/2021
-  const el = id => document.getElementById(id), soma = (l, f) => l.reduce((a, x) => a + (f(x) || 0), 0), reaisInt = v => 'R$ ' + num(Math.round(v));
+  const el = id => document.getElementById(id), soma = (l, f) => l.reduce((a, x) => a + (f(x) || 0), 0), reaisInt = v => 'R$\u00a0' + num(Math.round(v));
   let E = [], ref, br;
 
   // escolher o estado e depois a cidade: abre a ficha na segunda escolha
@@ -25,25 +25,30 @@
 
   // ---------- mapa e ordem ----------
   const anoEm = () => ref.em.ano || ref.ano;      // o último orçamento com emenda empenhada
-  // cada medida: nome curto, título da ordem, valor do estado, texto do valor, linha de apoio e o que o mapa mostra
+  // cada medida: nome curto, título da ordem, valor do estado, texto do valor, a unidade na dica do mapa e a linha de apoio
   function medidas() {
-    const cheio = ref.rep && ref.rep.ano_cheio, pop = e => num(e.pop) + ' habitantes';
+    const cheio = ref.rep && ref.rep.ano_cheio, p = ref.perfil;
     return Object.fromEntries([
-      ref.rep && ['repasses', { rot: 'Repasses', tit: 'Repasses às prefeituras, por habitante', sub: `Em ${cheio}, o último ano completo. O Distrito Federal não tem prefeituras`, v: e => e.uf === 'DF' ? null : e.rep_mun / e.pop, f: reaisInt, linha: e => `${R(e.rep_mun)} em ${cheio}` }],
-      ref.em && ['emendas', { rot: 'Emendas', tit: `Emendas de ${anoEm()}, por habitante`, sub: `Empenhado até ${data(ref.em.ate)}`, v: e => e.em / e.pop, f: reaisInt, linha: e => `${R(e.em)} empenhados` }],
-      ['pib', { rot: 'PIB', tit: 'PIB por habitante', sub: `Tudo o que se produziu em ${ref.ibge.pib}, dividido pela população`, v: e => e.pib_hab, f: reaisInt, linha: e => `PIB de ${R(e.pib)}` }],
-      ref.bf && ['bolsa', { rot: 'Bolsa Família', tit: 'Famílias no Bolsa Família, por mil habitantes', sub: '', v: e => 1000 * e.bf / e.pop, f: v => num(Math.round(v)), linha: e => `${num(e.bf)} famílias` }],
-      ['populacao', { rot: 'População', tit: 'População', sub: `Estimativa do IBGE de ${ref.ibge.pop}`, v: e => e.pop, f: v => num(v), linha: e => `${num(e.municipios)} ${e.municipios === 1 ? 'município' : 'municípios'}` }],
+      ref.rep && ['repasses', { rot: 'Repasses', tit: 'Repasses às prefeituras, por habitante', sub: `Em ${cheio}, o último ano completo. O Distrito Federal não tem prefeituras`, v: e => e.uf === 'DF' ? null : e.rep_mun / e.pop, f: reaisInt, un: ' por habitante', linha: e => `${R(e.rep_mun)} em ${cheio}` }],
+      ref.em && ['emendas', { rot: 'Emendas', tit: `Emendas de ${anoEm()}, por habitante`, sub: `Empenhado até ${data(ref.em.ate)}`, v: e => e.em / e.pop, f: reaisInt, un: ' por habitante', linha: e => `${R(e.em)} empenhados` }],
+      ['pib', { rot: 'PIB', tit: 'PIB por habitante', sub: `Tudo o que se produziu em ${ref.ibge.pib}, dividido pela população`, v: e => e.pib_hab, f: reaisInt, un: ' por habitante', linha: e => `PIB de ${R(e.pib)}` }],
+      ref.bf && ['bolsa', { rot: 'Bolsa Família', tit: 'Famílias no Bolsa Família, por mil habitantes', sub: '', v: e => 1000 * e.bf / e.pop, f: v => num(Math.round(v)), un: ' famílias por mil habitantes', linha: e => `${num(e.bf)} famílias` }],
+      p && ['idh', { rot: 'IDH', tit: `IDH, ${p.idh_uf[p.idh_uf.length - 1]}`, sub: 'De 0 a 1, junta escola, tempo de vida e renda', v: e => e.idh, f: v => Q.n(v, 3), linha: e => `${num(e.pop)} habitantes` }],
+      p && ['renda', { rot: 'Renda por pessoa', tit: 'Renda por pessoa, por mês', sub: `Rendimento de todos em casa, dividido pelos moradores, em ${p.censo}`, v: e => e.renda, f: reaisInt, un: ' por mês', linha: e => `${num(e.pop)} habitantes` }],
+      p && ['idade', { rot: 'Idade', tit: `Idade mediana, ${p.censo}`, sub: 'Metade dos moradores tem menos que essa idade e metade tem mais', v: e => e.idade, f: v => `${num(v)} anos`, int: 1, linha: e => `${num(e.pop)} habitantes` }],
+      ['populacao', { rot: 'População', tit: 'População', sub: `Estimativa do IBGE de ${ref.ibge.pop}`, v: e => e.pop, f: v => num(v), un: ' habitantes', linha: e => `${num(e.municipios)} ${e.municipios === 1 ? 'município' : 'municípios'}` }],
     ].filter(Boolean));
   }
   function mapa(M, k) {
     const m = M[k], cx = el('mapaPais'), por = Object.fromEntries(E.map(e => [e.uf, e])), porCidade = k === 'repasses', f = br.faixas || [];
-    const vs = br.uf.map(([uf]) => por[uf] ? m.v(por[uf]) : 0), qt = P.quintos(vs, m.f);
-    P.mapa(cx, br.w, br.h, br.uf.filter(([uf]) => por[uf]).map(([uf, d]) => [uf, d, porCidade ? '' : qt.tom(m.v(por[uf])), '/estado?uf=' + uf, por[uf].nome, m.v(por[uf]) == null ? 'Não tem prefeituras' : `${m.f(m.v(por[uf]))}${k === 'populacao' ? ' habitantes' : k === 'bolsa' ? ' famílias por mil habitantes' : ' por habitante'}<br>${m.linha(por[uf])}`]),
+    const vs = br.uf.map(([uf]) => por[uf] ? m.v(por[uf]) : 0), qt = P.quintos(vs, m.f, m.int);
+    P.mapa(cx, br.w, br.h, br.uf.filter(([uf]) => por[uf]).map(([uf, d]) => [uf, d, porCidade ? '' : qt.tom(m.v(por[uf])), '/estado?uf=' + uf, por[uf].nome, m.v(por[uf]) == null ? 'Não tem prefeituras' : `${m.f(m.v(por[uf]))}${m.un || ''}<br>${m.linha(por[uf])}`]),
       `Mapa do Brasil, ${m.tit.toLowerCase()}: cada estado abre a sua página`, porCidade ? 'mapa--pais' : '');
     if (porCidade) {
       const img = document.createElement('img');
       img.src = '/recortes/mapa/repasse.webp'; img.alt = ''; img.width = br.w; img.height = br.h;
+      const [mx, my] = [br.w + 8, br.h + 8];   // o desenho dos estados tem folga de 4 pontos em volta; a imagem não
+      Object.assign(img.style, { left: `${400 / mx}%`, top: `${400 / my}%`, width: `${100 * br.w / mx}%`, height: `${100 * br.h / my}%` });
       cx.querySelector('.mapa__cx').prepend(img);
     }
     const faixa = f.length === 4 ? ['até ' + num(f[0]), ...f.slice(0, 3).map((x, i) => `${num(x)} a ${num(f[i + 1])}`), 'mais de ' + num(f[3])] : [];
@@ -51,6 +56,7 @@
     const ls = E.filter(e => m.v(e) != null).sort((a, b) => m.v(b) - m.v(a)), linha = n => Q.bh(ls.slice(0, n).map(e => [`<span class="com-band">${P.bandeira(e.uf, 'band--fio')}${lEst(e.uf, e.nome)}</span>`, `<span data-d="${esc(m.linha(e))}">${m.f(m.v(e))}</span>`, m.v(e)]));
     el('ordem').innerHTML = `<h2>${m.tit}</h2><p class="sub">${m.sub || 'Do maior para o menor'}</p>${Q.abre(ls.length, 12, linha)}`;
     document.querySelectorAll('[data-med]').forEach(b => b.setAttribute('aria-pressed', b.dataset.med === k));
+    Q.aVista(document);
   }
 
   // ---------- quem governa e regiões ----------
@@ -73,8 +79,10 @@
     const colunas = [{ id: 'nome', rot: 'Estado', html: nome }, { id: 'gov', rot: 'Governador eleito em 2026', v: e => (e.gov || [''])[0], html: quem },
       { id: 'pop', rot: 'População', cls: 'n col-barra', ordem: 'desc', v: e => e.pop, html: e => `${num(e.pop)}<span class="sub"><a href="/municipios?uf=${e.uf}">${num(e.municipios)} ${e.municipios === 1 ? 'município' : 'municípios'}</a></span>${Q.trilho(e.pop, mPop)}` },
       ref.rep && barra(`Repasses da União em ${cheio}`, 'rep', rep, mRep, e => `${reaisInt(rep(e) / e.pop)} por habitante`), ref.em && barra(`Emendas de ${anoEm()}`, 'em', e => e.em || 0, mEm, e => `${pc(100 * (e.em_pago || 0) / (e.em || 1), 0)} pago`, e => e.em_pago || 0),
-      { id: 'pib', rot: 'PIB por habitante', cls: 'n', ordem: 'desc', v: e => e.pib_hab, html: e => reaisInt(e.pib_hab) }].filter(Boolean);
-    const csv = [['Sigla', e => e.uf], ['Estado', e => e.nome], ['Região', e => e.regiao], ['Municípios', e => e.municipios], ['População', e => e.pop], [`PIB de ${ref.ibge.pib}`, e => P.reaisCsv(e.pib)], ['PIB por habitante', e => e.pib_hab], ['Repasses ao governo do estado', e => P.reaisCsv(e.rep)], ['Repasses às prefeituras', e => P.reaisCsv(e.rep_mun)],
+      { id: 'pib', rot: 'PIB por habitante', cls: 'n', ordem: 'desc', v: e => e.pib_hab, html: e => reaisInt(e.pib_hab) },
+      ref.perfil && { id: 'idh', rot: `IDH, ${ref.perfil.idh_uf[ref.perfil.idh_uf.length - 1]}`, cls: 'n', ordem: 'desc', v: e => e.idh, html: e => e.idh == null ? '—' : Q.n(e.idh, 3) }].filter(Boolean);
+    const dec = v => v == null ? '' : String(v).replace('.', ',');
+    const csv = [['Sigla', e => e.uf], ['Estado', e => e.nome], ['Região', e => e.regiao], ['Municípios', e => e.municipios], ['População', e => e.pop], [`PIB de ${ref.ibge.pib}`, e => P.reaisCsv(e.pib)], ['PIB por habitante', e => e.pib_hab], ...(ref.perfil ? [[`IDH ${ref.perfil.idh_uf[ref.perfil.idh_uf.length - 1]}`, e => dec(e.idh)], [`Renda por pessoa ${ref.perfil.censo} (R$ por mês)`, e => e.renda], [`Idade mediana ${ref.perfil.censo}`, e => e.idade]] : []), ['Repasses ao governo do estado', e => P.reaisCsv(e.rep)], ['Repasses às prefeituras', e => P.reaisCsv(e.rep_mun)],
       [`Emendas de ${anoEm()}, empenhado`, e => P.reaisCsv(e.em)], [`Emendas de ${anoEm()}, pago`, e => P.reaisCsv(e.em_pago)], ['Famílias no Bolsa Família', e => e.bf], ['Governador eleito em 2026', e => e.gov && e.gov[0]], ['Partido', e => e.gov && e.gov[1]], ['Votos válidos (%)', e => e.gov && String(e.gov[2]).replace('.', ',')], ['Turno', e => e.gov && e.gov[3]]];
     let tab = null;
     const bts = [...document.querySelectorAll('[data-reg]')];
@@ -96,7 +104,7 @@
     try { [D, ref, br] = await Promise.all([json('estados.json'), json('municipios_ref.json'), json('mapa/BR.json').catch(() => null)]); } catch (e) { P.falha(alvo, e, 'os estados'); return; }
     E = D.linhas.map(l => Object.fromEntries(D.campos.map((c, i) => [c, l[i]])));
     const M = medidas(), faltam = [!ref.rep && 'os repasses', !ref.em && 'as emendas'].filter(Boolean).join(' e '), gov = governadores();
-    alvo.innerHTML = `<div class="fch">${br ? `<section class="fx fx--topo"><div class="q g"><div class="seg" role="group" aria-label="O que o mapa mostra">${Object.entries(M).map(([k, m]) => `<button type="button" data-med="${k}">${m.rot}</button>`).join('')}</div><div class="mapa-pais" id="mapaPais"></div></div><div class="q p" id="ordem"></div></section>` : ''}
+    alvo.innerHTML = `<div class="fch">${br ? `<section class="fx fx--topo"><div class="q g"><div class="seg rola" role="group" aria-label="O que o mapa mostra">${Object.entries(M).map(([k, m]) => `<button type="button" data-med="${k}">${m.rot}</button>`).join('')}</div><div class="mapa-pais" id="mapaPais"></div></div><div class="q p" id="ordem"></div></section>` : ''}
       ${gov ? fx(regioes(), gov) : fx(regioes().replace('q g', 'q i'))}
       <section class="fx" id="os27"><div class="q i"><div class="topo-l"><div><h2>Os 26 estados e o Distrito Federal</h2><p class="sub">${ref.em ? 'Nas emendas, a barra mostra o empenhado e, em tom escuro, o já pago.' : ''}</p></div>
         <div class="seg" role="group" aria-label="Região"><button type="button" data-reg="">Todas</button>${REGIOES.map(r => `<button type="button" data-reg="${r}">${r}</button>`).join('')}</div></div>
@@ -111,6 +119,6 @@
     tabela();
     P.irParaAncora();
   }
-  const fontes = r => { const fs = ['municipios', 'transferencias', 'empenhos', 'eleicoes', 'bolsa_familia'].map(k => r.fontes[k]).filter(Boolean); return !fs.length ? '' : P.fonte({ fontes: [...new Set(fs.flatMap(f => f.fontes))], atualizado_em: fs.map(f => f.atualizado_em).filter(Boolean).sort()[0] }); };
+  const fontes = r => { const fs = ['municipios', 'transferencias', 'empenhos', 'eleicoes', 'bolsa_familia', 'perfil'].map(k => r.fontes[k]).filter(Boolean); return !fs.length ? '' : P.fonte({ fontes: [...new Set(fs.flatMap(f => f.fontes))], atualizado_em: fs.map(f => f.atualizado_em).filter(Boolean).sort()[0] }); };
   document.addEventListener('DOMContentLoaded', iniciar);
 })();

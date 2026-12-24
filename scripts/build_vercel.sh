@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Montagem na Vercel: instala o Python, roda a rotina (coleta, validação, recortes) e monta publico/.
+# Montagem na Vercel: instala o Python, roda a rotina (coleta, validação, recortes) e monta publico/. A prévia coleta só o que o cache
+# não tem, o que está velho e o que teve o coletor alterado (scripts/fontes_da_previa.py): enquanto ela monta, a produção espera na fila.
 # Com PAINEL_DADOS_PRONTOS=1 (rotina do GitHub, que publica a produção), só monta o site com os dados já validados.
 #
 # Dado anterior: o último dado validado fica no cache de montagem da Vercel (node_modules/.cache/painel-dados).
@@ -53,11 +54,23 @@ else
 fi
 
 echo "== rotina"
-# A coleta tem 20 minutos (no máximo 10 por fonte; a fonte que passa disso falha e vale o dado anterior). Eram 25 até 24/12/2026:
-# sem dado no cache e com três servidores do governo lentos ou parados, a prévia passou dos 35 minutos e falhou.
+# Sem dado no cache, a coleta tem 20 minutos (no máximo 10 por fonte; a fonte que passa disso falha e vale o dado anterior). Eram 25 até
+# 24/12/2026: com três servidores do governo lentos ou parados, a prévia passou dos 35 minutos e falhou.
+# Com o Congresso já no cache, 5 minutos: o que faltar entra aos poucos, a cada envio. No mesmo dia, a segunda prévia gastou os 20
+# minutos tentando fontes que quase nunca respondem à Vercel, e a produção esperaria por ela.
 # Uma requisição em curso pode passar alguns minutos do prazo (cada endereço do serviço tem seu tempo de conexão).
 # As fotos entram só por amostra na prévia. O limite de 35 minutos é a última defesa; a Vercel corta a montagem em 45.
-if ! PAINEL_FOTOS_SEGUNDOS=30 PAINEL_FOLHAS_SEGUNDOS=60 PAINEL_CARREIRAS_SEGUNDOS=60 PAINEL_TEMPO_PAC=180 PAINEL_PRAZO_TOTAL=1200 timeout 35m .venv/bin/python pipeline.py; then
+COLETAR=$(.venv/bin/python scripts/fontes_da_previa.py "$CACHE")
+PRAZO=1200
+if [ -f "$CACHE/recortes/meta.json" ]; then PRAZO=300; fi
+if [ -n "$COLETAR" ]; then
+  echo "coleta: $COLETAR"
+  MODO=(--fontes "$COLETAR")
+else
+  echo "coleta: nenhuma; o dado do cache serve"
+  MODO=(--so-recortes)
+fi
+if ! PAINEL_FOTOS_SEGUNDOS=30 PAINEL_FOLHAS_SEGUNDOS=60 PAINEL_CARREIRAS_SEGUNDOS=60 PAINEL_TEMPO_PAC=180 PAINEL_PRAZO_TOTAL=$PRAZO timeout 35m .venv/bin/python pipeline.py "${MODO[@]}"; then
   echo "ERRO: a rotina não deixou recortes válidos; a publicação anterior continua no ar" >&2
   exit 1
 fi
@@ -67,6 +80,7 @@ rm -rf "$CACHE/base" "$CACHE/recortes"
 cp -r dados/base "$CACHE/"
 cp -r dados/recortes "$CACHE/"
 cp dados/historico.json "$CACHE/" 2>/dev/null || true
+.venv/bin/python scripts/fontes_da_previa.py "$CACHE" --guardar
 
 echo "== site"
 .venv/bin/python scripts/montar_site.py

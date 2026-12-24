@@ -143,7 +143,7 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
         elif rapida and fonte == "senado":
             resumo = senado.coletar_rapida(novo, cfg, base, anterior.get("resumo"), hoje, log, base_camara=os.path.join(dados, "base", "camara"))
         elif fonte == "camara":
-            resumo = camara.coletar(novo, cfg, hoje, log)
+            resumo = camara.coletar(novo, cfg, hoje, log, base_anterior=base)
         elif fonte == "senado":
             resumo = senado.coletar(novo, cfg, hoje, log, base_camara=os.path.join(dados, "base", "camara"), base_anterior=base)
         elif fonte in SIMPLES:

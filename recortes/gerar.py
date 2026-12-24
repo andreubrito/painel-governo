@@ -14,11 +14,12 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, desfecho_item,
+from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, apensada_a, desfecho_item,
                               desfecho_item_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, movimento_mandato, nome_bancada, nome_orgao, norma_curta, data_da_norma, prazo_resolvido, sem_repeticao, situacao_da_fase,
                               tipo_votacao, ultima_saida, votos_necessarios)
 from recortes import capa
 from recortes import discursos as disc
+from recortes.trajetoria import com_saida
 from tratamento.modelo import chave_busca, chave_no_texto, rotulo_prop
 
 FERIADOS_FIXOS = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"}
@@ -155,11 +156,14 @@ class Recortes:
             for pid, voto, part, uf in lst:
                 self.votos_por_parl[pid].append((vid, voto, part))
         self.autorias = defaultdict(list)
+        self.apoios = defaultdict(set)      # projeto de outra pessoa que a pessoa assinou em apoio
         self.relatorias = defaultdict(list)
         for k, p in m.props.items():
-            for i, a in enumerate(p.get("autores") or []):
-                if a.get("pid"):
-                    self.autorias[a["pid"]].append((k, i == 0))
+            for i, pid in enumerate(p.get("assinam") or []):
+                if pid:
+                    self.autorias[pid].append((k, i == 0))
+            for pid in p.get("apoiam") or []:
+                self.apoios[pid].add(k)
             rel = (p.get("camara") or {}).get("relator")
             if rel:
                 self.relatorias[rel].append(k)
@@ -255,12 +259,15 @@ class Recortes:
                     pp[part][1] += 1
             base = sum(x[1] for x in pp.values())
             tipo = tipo_votacao(v["casa"], v.get("descricao"), bool(v.get("secreta")))
-            item = {"id": vid, "casa": v["casa"], "data": v["data"], "hora": v.get("hora"), "prop": v.get("prop"),
+            item = {"id": vid, "casa": v["casa"], "data": v["data"], "hora": v.get("hora"),
+                    "prop": v["prop"] if v.get("prop") in m.props else None,   # sem ficha (uma moção, que é requerimento), fica só o rótulo
                     "rot": self._rot_vot(v), "desc": curto(v.get("descricao"), 220), "ementa": curto(v.get("prop_ementa"), 200),
                     "tp": tipo, "min": votos_necessarios(v["casa"], tipo, v.get("prop")),
                     "res": v.get("resultado"), "s": v["placar"]["sim"], "n": v["placar"]["nao"], "o": v["placar"]["outros"],
                     "og": og, "al": v.get("alinhados"), "base": base or None, "gv": v.get("governo_venceu"),
                     "sec": bool(v.get("secreta")), "pp": {k: x for k, x in pp.items()} if og in ("S", "N") else None}
+            if v.get("reg"):   # votada no registro de outra, a que a Câmara apensou: "PEC 287/2016", no caso da PEC 26/2026
+                item["reg"] = rotulo_prop(v["reg"])
             lista.append(item)
             det = dict(item)
             det.pop("pp", None)
@@ -402,21 +409,30 @@ class Recortes:
                 votos.append({"id": vid, "data": v["data"], "rot": self._rot_vot(v), "desc": curto(v.get("descricao"), 110),
                               "voto": voto, "og": v.get("orient_gov"), "mp": self.maioria.get((vid, pid)), "partido": part})
 
-            # proposições de autoria, cada uma com o desfecho; vão para a ficha as mais recentes de cada desfecho
-            todas = {}
+            # proposições de autoria, cada uma com o desfecho; vão para a ficha as mais recentes de cada desfecho. Na emenda à Constituição o
+            # Senado dá como autores todos os que assinam (27, no mínimo), sem dizer quem só apoia: conta quem assinou primeiro
+            todas, apoios = {}, set(self.apoios.get(pid, ()))
+            so_apoia = lambda k, primeiro: p["casa"] == "senado" and k.startswith("PEC-") and not primeiro
             if p["casa"] == "senado":
                 for x in m.autorias_senado.get(p["cod"]) or []:
                     mm = re.match(r"(\w+) (\d+)/(\d{4})", x.get("identificacao") or "")
                     if not mm:
                         continue
                     k = f"{mm.group(1)}-{int(mm.group(2))}-{mm.group(3)}"
-                    todas.setdefault(k, {"chave": k, "ementa": curto(x.get("ementa"), 180), "data": x.get("dataApresentacao"),
-                                         "primeiro": (x.get("autoria") or "").replace("Senadora ", "Senador ").startswith(f"Senador {p['nome']}"),
+                    k = m.mesma.get(k, k)   # o número de hoje: o PLS 8/2018 é o PL 2142/2025
+                    primeiro = (x.get("autoria") or "").replace("Senadora ", "Senador ").startswith(f"Senador {p['nome']}")
+                    if so_apoia(k, primeiro):
+                        apoios.add(k)
+                        continue
+                    todas.setdefault(k, {"chave": k, "ementa": curto(x.get("ementa"), 180), "data": x.get("dataApresentacao"), "primeiro": primeiro,
                                          "situacao": x.get("situacaoAtual"), "desfecho": self._desfecho(k, "senado", x),
                                          "senado_url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None,
                                          "existe": k in m.props})
             for k, primeiro in self.autorias.get(pid, []):
                 if k in todas:
+                    continue
+                if so_apoia(k, primeiro):
+                    apoios.add(k)
                     continue
                 pr = m.props[k]
                 todas[k] = {"chave": k, "ementa": curto(pr.get("ementa"), 180), "data": pr.get("apresentacao"), "primeiro": primeiro,
@@ -452,10 +468,11 @@ class Recortes:
                 a, n = (self.gov_tri.get(pid) or {}).get(t, [0, 0])
                 ba, bn = bancada.get(t, [0, 0])
                 trimestres.append({"t": t, "al": a, "n": n, "taxa": taxa(a, n), "b_n": bn, "b_taxa": taxa(ba, bn)})
-            ficha = dict(p)
+            ficha, traj = dict(p), self.traj.get(pid)
             mandato = [{"data": (e["data"] or "")[:10], "texto": movimento_mandato(e.get("descricao"), p.get("sexo"))} for e in p.get("eventos") or []]
             ficha.update({"eventos": [e for i, e in enumerate(mandato) if e["texto"] and e not in mandato[:i]][-12:], "votos": votos, "n_votos_contra_governo": len(contra_gov), "n_votos_contra_partido": len(contra_part),
                           "autorias": aut, "n_autorias": len(todas), "n_primeiro_autor": sum(1 for a in todas if a["primeiro"]),
+                          "n_apoios": len(apoios - {a["chave"] for a in todas}),
                           "desfecho": dict(desfecho), "relatorias": rel, "relatorias_n": dict(rel_n), "n_comissoes_titular": n_com,
                           "autorias_ano": sorted([a, n, sum(1 for x in todas if x["primeiro"] and (x.get("data") or "")[:4] == a)] for a, n in Counter((x.get("data") or "")[:4] for x in todas).items() if a),
                           "autorias_tipo": Counter(x["chave"].split("-")[0] for x in todas).most_common(),
@@ -464,7 +481,7 @@ class Recortes:
                           "governismo_trimestre": trimestres,
                           "fonte": self._fonte(p["casa"]) if p["casa"] else None,
                           "governismo_partido": self._gov_partido(p["casa"], p["partido"]),
-                          "discursos": self._disc_ficha(pid, p), "trajetoria": self.traj.get(pid),
+                          "discursos": self._disc_ficha(pid, p), "trajetoria": traj and traj | {"k": com_saida(traj["k"], p)},
                           "emendas": self.em.get("parl", {}).get(pid), "municipios": self.mun.get("parl", {}).get(pid)})
             gravar(self.saida, f"parlamentar/{pid}.json", ficha)
         idx.sort(key=lambda x: chave_busca(x["nome"]))
@@ -771,7 +788,8 @@ class Recortes:
             reg["senado"] = {kk: vv for kk, vv in (p.get("senado") or {}).items() if kk != "ids"} or None
             dona = self._dona(p)
             reg["congresso"] = (m.props.get(p.get("mp")) or p).get("congresso")
-            reg["autores"] = (p.get("autores") or [])[:6]
+            # até seis autores por extenso; a emenda à Constituição, que pede 171 assinaturas, mostra os três primeiros e quantos mais
+            reg["autores"] = [{kk: (curto(vv, 140) if kk == "nome" else vv) for kk, vv in a.items() if vv} for a in p["autores"][: 6 if p["n_autores"] <= 6 else 3]]
             if reg.get("camara"):
                 reg["camara"] = {kk: (curto(vv, 300) if kk == "despacho" else vv) for kk, vv in reg["camara"].items() if kk != "url"}
             if reg.get("tramitacao"):
@@ -787,6 +805,8 @@ class Recortes:
             reg["veto"] = vetos.get(dona["chave"])   # o que o Congresso ainda não votou ou, no veto total, como ele terminou
             reg["apelido"], reg["origem"], reg["mp"] = p.get("apelido"), p.get("origem"), p.get("mp")
             reg["outros"], reg["virou"] = [*(p.get("foi") or []), *(p.get("outros") or [])], p.get("virou")
+            junto = apensada_a((p.get("camara") or {}).get("despacho"))
+            reg["junto"] = junto and [junto, self._com_ficha(junto)]
             lei = (dona.get("congresso") or {}).get("norma") or (dona.get("senado") or {}).get("norma")
             reg["norma"], reg["norma_data"] = norma_curta(lei), data_da_norma(lei)
             reg["relator_nome"] = (m.parl.get(rel) or {}).get("nome") if rel else None
@@ -794,7 +814,8 @@ class Recortes:
             reg["fonte"] = self._fonte(*([f for f, x in (("camara", p.get("camara")), ("senado", p.get("senado")), ("congresso", p.get("congresso"))) if x] or ["camara"]))
             reg.pop("fonte", None)
             fatias[p["numero"] % N_FATIAS][k] = {kk: vv for kk, vv in reg.items() if vv not in (None, [], {})}
-            if p.get("executivo") and (p["ano"] >= self.m.cfg["ano_inicial"] or reg["fase"] in EM_ANDAMENTO):
+            # mensagem (MSC) fica fora: é tratado ou acordo, e aqui só há as que foram a voto ou estão na pauta
+            if p.get("executivo") and p["tipo"] != "MSC" and (p["ano"] >= self.m.cfg["ano_inicial"] or reg["fase"] in EM_ANDAMENTO):
                 c = p.get("camara") or {}
                 cn = p.get("congresso") or {}
                 ult = max([x for x in (c.get("data"), (p.get("senado") or {}).get("data"), cn.get("data_situacao"), cn.get("data")) if x] or [""])

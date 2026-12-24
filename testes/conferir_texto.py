@@ -1,7 +1,7 @@
-"""Confere que o texto que vai para a tela não leva marcação da fonte (HTML, entidades, estilos).
+"""Confere que o texto que vai para a tela não leva marcação da fonte (HTML, entidades, estilos) nem CPF.
 
 Uso: python testes/conferir_texto.py [--recortes dados/recortes]
-Sai com código 1 se achar marcação.
+Sai com código 1 se achar marcação ou CPF.
 
 Duas conferências:
 1. As funções de limpeza, com textos reais das fontes: a descrição de eventos da Câmara (serviço /eventos dos Dados Abertos
@@ -30,6 +30,7 @@ NOMES_HTML = (r"(?:"
               r"span|time|bdi|bdo|col|del|dfn|div|img|ins|kbd|map|nav|pre|sub|sup|var|wbr|br|dd|dl|dt|em|h1|h2|h3|h4|h5|h6|hr|li|ol|"
               r"rp|rt|td|th|tr|tt|ul|a|b|i|p|q|s|u"
               r"|[a-z]+:[a-z0-9]+)")
+CPF = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b")
 MARCACAO = re.compile(rf"</?{NOMES_HTML}(?:\s[^<>]*)?/?>|</?{NOMES_HTML}(?:\s[^<>]*)?$|<!--|&(?:[a-zA-Z]+|#\d+);|font-family|style=\"", re.I)
 
 # (texto como a fonte manda, texto esperado na tela)
@@ -61,6 +62,8 @@ DEFEITOS = [
     (ementa_atual, "Quem paga a conta? O contribuinte.", "Quem paga a conta? O contribuinte."),
     (ementa_atual, "Dispõe sobre as custas.\r\n\r\nNOVA EMENTA: ", "Dispõe sobre as custas."),
     (ementa_atual, " ", None),
+    (ementa_atual, "COMUNICO a prisão de FULANO DE TAL (Deputado Federal pelo Rio de Janeiro, CPF no 123.456.789-09), por mim decretada",
+     "COMUNICO a prisão de FULANO DE TAL (Deputado Federal pelo Rio de Janeiro), por mim decretada"),
     (limpo, "O Espírito Santo e Minas Gerais , e dá outras providências..", "O Espírito Santo e Minas Gerais, e dá outras providências."),
     (lambda s: nome_moradias(s, "Rural"), "Construção de unidades no Município de Barra D?Alcântara ?PI.", "Construção de unidades no Município de Barra D'Alcântara - PI"),
     (lambda s: nome_moradias(s, "Rural"), "Provisão habitacional em Acrelândia?AC", "Provisão habitacional em Acrelândia-AC"),
@@ -119,11 +122,11 @@ def main():
                     for caminho, texto in textos(json.load(f)):
                         if caminho.endswith((".url", ".url_api", ".foto", ".pagina", ".documentacao")):
                             continue
-                        if MARCACAO.search(texto) or "[Content_Types]" in texto or caminho.endswith(".ementa") and "NOVA EMENTA:" in texto:
+                        if MARCACAO.search(texto) or CPF.search(texto) or "[Content_Types]" in texto or caminho.endswith(".ementa") and "NOVA EMENTA:" in texto:
                             achados += 1
                             if achados <= 10:
                                 print(f"ERRO marcação em {os.path.relpath(os.path.join(pasta, nome), a.recortes)}{caminho}: {texto[:140]}")
-        print(f"recortes: {arquivos} arquivos lidos, {achados} textos com marcação ou defeito da fonte")
+        print(f"recortes: {arquivos} arquivos lidos, {achados} textos com marcação, CPF ou defeito da fonte")
         falhas += achados
     else:
         print(f"recortes: pasta {a.recortes} ausente, conferência dos arquivos pulada")

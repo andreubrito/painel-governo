@@ -7,9 +7,11 @@ Serviços (documentação lida e serviços testados em 24/12/2026):
       crescimento desde 2010 (4709); PIB por setor (5938)
   servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/<ids>/resultados/<localidades>
       Ideb (Inep), mortalidade infantil (Ministério da Saúde), receitas da prefeitura (Siconfi, Tesouro Nacional), PIB por habitante dos
-      municípios (a pesquisa não traz o dos estados) e gentílico
+      municípios (a pesquisa não traz o dos estados), gentílico e IDHM do Atlas do Desenvolvimento Humano (PNUD, Ipea e Fundação João
+      Pinheiro): municípios em 1991, 2000 e 2010 (pesquisa 10111) e estados até 2021 (pesquisa 37)
   www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='<série>')
-      IDHM do Atlas do Desenvolvimento Humano (PNUD, Ipea e Fundação João Pinheiro): municípios em 1991, 2000 e 2010; estados e Brasil até 2024
+      do mesmo Atlas, o que o IBGE não traz: a escola, o tempo de vida e a renda que formam o IDHM de cada município, e a série dos estados e
+      do Brasil revista em 2026, até 2024. Nos municípios, o IDHM das duas fontes é igual nas 5.564 cidades que o Ipea tem (24/12/2026)
 
 Grava perfil.parquet, uma linha por número (loc, chave, ano, valor), com loc = código do IBGE do município (7 dígitos), do estado (2) ou "BR", e
 gentilico.json. O que a fonte não informa ("..." e "X") não vira linha.
@@ -17,7 +19,11 @@ gentilico.json. O que a fonte não informa ("..." e "X") não vira linha.
 As tabelas do IBGE são pedidas uma de cada vez: com três ao mesmo tempo a proteção do serviço devolveu 403 (24/12/2026). O serviço das
 pesquisas recusa mais de umas centenas de localidades por pedido e responde uma página de erro com o código 200, por isso o lote é de 180.
 
-Quase tudo aqui muda uma vez por ano ou menos: o dado anterior vale por 30 dias (`DIAS_VALIDADE`).
+O Ipeadata nem sempre responde às máquinas do GitHub, que publicam o site: em 24/12/2026, 16 tentativas em quatro horários ficaram sem conexão
+e a das 15h14 leu tudo. Por isso é lido por último, com pouco tempo por tentativa: sem ele, valem o que ele já tinha dado antes e o IDHM do IBGE.
+
+Quase tudo aqui muda uma vez por ano ou menos: o dado anterior vale por 30 dias (`DIAS_VALIDADE`). O que falta do Ipeadata é pedido de novo a
+cada rodada completa.
 """
 import json
 import os
@@ -25,11 +31,12 @@ import os
 import duckdb
 
 from .arquivos import copiar_anterior, dias_desde, resumo_anterior
-from .http import FalhaDeColeta, em_paralelo, json_de, json_do_ibge
+from .http import FalhaDeColeta, em_paralelo, json_de, json_do_ibge, resta_do_prazo
 
 IBGE = "https://servicodados.ibge.gov.br/api"
 IPEA = "https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='{}')?$select=SERCODIGO,VALDATA,VALVALOR,NIVNOME,TERCODIGO"
 DIAS_VALIDADE = 30
+FORMATO = 2   # some 1 ao mudar o que a coleta guarda: o dado anterior deixa de valer, mesmo dentro do prazo
 LOTE = 180
 FAIXAS = [93070, 93084, 93085, 93086, 93087, 93088, 93089, 93090, 93091, 93092, 93093, 93094, 93095, 93096, 93097, 93098, 49108, 49109, 60040, 60041, 6653]
 # (tabela, {variável: chave} ou {(variável, categoria): chave}, classificação pedida)
@@ -48,9 +55,9 @@ TABELAS = [
 SETORES = {513: "pib_agro", 517: "pib_ind", 6575: "pib_serv", 525: "pib_adm", 543: "pib_imp"}       # tabela 5938, em mil reais
 # indicadores das pesquisas do IBGE Cidades: rede municipal (cidade e Brasil) e rede pública (estado e Brasil) no Ideb do ensino fundamental
 PESQUISAS = {78187: "ideb_ai_pub", 78188: "ideb_ai", 78192: "ideb_af_pub", 78193: "ideb_af", 78199: "ideb_em", 30279: "mort", 78159: "nasc", 78160: "obit",
-             28144: "rec", 165603: "rec_imp", 165612: "rec_transf", 60048: "dep", 47001: "pib_pc"}
+             28144: "rec", 165603: "rec_imp", 165612: "rec_transf", 60048: "dep", 47001: "pib_pc", 329756: "idhm", 30255: "idhm"}
 GENTILICO = 60409
-IDHM = {"ADH_IDHM": "idhm", "ADH_IDHM_E": "idhm_e", "ADH_IDHM_L": "idhm_l", "ADH_IDHM_R": "idhm_r"}              # municípios
+IDHM = {"ADH_IDHM_E": "idhm_e", "ADH_IDHM_L": "idhm_l", "ADH_IDHM_R": "idhm_r"}                                  # municípios
 IDHM_UF = {"IDHM": "idhm", "IDHMED": "idhm_e", "IDHMLO": "idhm_l", "IDHMRE": "idhm_r"}                           # estados e Brasil, ano a ano
 
 
@@ -104,7 +111,7 @@ def _censo_e_pib(linhas):
 
 
 def _pesquisas(linhas, municipios):
-    """Ideb, mortalidade infantil, receitas e gentílico, em lotes de localidades. Devolve {ibge: gentílico}."""
+    """Ideb, mortalidade infantil, receitas, IDHM e gentílico, em lotes de localidades. Devolve {ibge: gentílico}."""
     sete = {i[:6]: i for i in municipios} | {"0": "BR"} | {i[:2]: i[:2] for i in municipios}
     locais = sorted(sete)
     ids = "%7C".join(map(str, [*PESQUISAS, GENTILICO]))
@@ -137,42 +144,68 @@ def _pesquisas(linhas, municipios):
     return gent
 
 
-def _idhm(linhas):
-    """Os municípios vêm da série do Atlas (Censos); os estados e o Brasil, da série revista em 2026, que vai até 2024 com a Pnad Contínua."""
-    for series, niveis in ((IDHM, {"Municípios"}), (IDHM_UF, {"Estados", "Brasil"})):
+def _ipeadata():
+    """O que o IBGE não traz do IDHM. A série dos estados e do Brasil é a revista em 2026, que vai até 2024 com a Pnad Contínua."""
+    linhas = []
+    for series, niveis, minimo in ((IDHM_UF, {"Estados", "Brasil"}, 400), (IDHM, {"Municípios"}, 16000)):
         for serie, chave in series.items():
-            n = 0
-            for x in json_de(IPEA.format(serie).replace(" ", "%20"), tempo=180)["value"]:
-                if x["NIVNOME"] in niveis and x["VALVALOR"] is not None:
-                    n += 1
-                    linhas.append(("BR" if x["NIVNOME"] == "Brasil" else x["TERCODIGO"], chave, int(x["VALDATA"][:4]), round(float(x["VALVALOR"]), 3)))
-            if n < (16000 if "Municípios" in niveis else 400):
-                raise FalhaDeColeta(f"Ipeadata, série {serie}: só {n} números")
+            if resta_do_prazo(600) < 120:       # passar do prazo da fonte derrubaria também o que já veio do IBGE
+                raise FalhaDeColeta("Ipeadata: não houve tempo de ler nesta rodada")
+            ls = [("BR" if x["NIVNOME"] == "Brasil" else x["TERCODIGO"], chave, int(x["VALDATA"][:4]), round(float(x["VALVALOR"]), 3))
+                  for x in json_de(IPEA.format(serie).replace(" ", "%20"), tempo=45, tentativas=2)["value"] if x["NIVNOME"] in niveis and x["VALVALOR"] is not None]
+            if len(ls) < minimo:
+                raise FalhaDeColeta(f"Ipeadata, série {serie}: só {len(ls)} números")
+            linhas += ls
+    return linhas
 
 
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     os.makedirs(destino, exist_ok=True)
     ant = resumo_anterior(base_anterior)
-    if ant.get("municipios") and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino, ["perfil.parquet", "gentilico.json"]):
+    if ant.get("municipios"):       # a primeira versão guardava o mesmo, só gravava com o Ipeadata inteiro e não dizia o formato nem a data dele
+        ant = {"formato": 2, "ipeadata": ant.get("consultado_em")} | ant
+    tem = ant.get("municipios") and ant["formato"] == FORMATO and copiar_anterior(base_anterior, destino, ["perfil.parquet", "gentilico.json"])
+    vale = tem and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE
+    if vale and ant.get("ipeadata"):
         log(f"  perfil: lido em {ant['consultado_em']}; o dado vale por {DIAS_VALIDADE} dias")
         return ant | {"sem_mudanca": True}
-    municipios = [str(x["municipio-id"]) for x in json_do_ibge(f"{IBGE}/v1/localidades/municipios?view=nivelado", tempo=180)]
-    linhas = []
-    _censo_e_pib(linhas)
-    _idhm(linhas)
-    gent = _pesquisas(linhas, municipios)
+    parquet, dia = os.path.join(destino, "perfil.parquet"), hoje.isoformat() if hoje else None
     con = duckdb.connect()
-    con.execute("create table p(loc varchar, chave varchar, ano integer, valor double)")
-    con.execute("insert into p select unnest($1::varchar[]), unnest($2::varchar[]), unnest($3::integer[]), unnest($4::double[])", [list(c) for c in zip(*linhas)])
-    con.execute(f"copy (select distinct * from p order by chave, loc, ano) to '{destino}/perfil.parquet' (format parquet, compression zstd)")
-    with open(os.path.join(destino, "gentilico.json"), "w", encoding="utf-8") as f:
-        json.dump(gent, f, ensure_ascii=False)
+    con.execute(f"create table antes as select * from read_parquet('{parquet}')" if tem else "create table antes(loc varchar, chave varchar, ano integer, valor double)")
+    con.execute("create table p as select * from antes" + ("" if vale else " limit 0"))
+    por_linhas = lambda ls: con.execute("insert into p select unnest($1::varchar[]), unnest($2::varchar[]), unnest($3::integer[]), unnest($4::double[])", [list(c) for c in zip(*ls)])
+    if not vale:
+        municipios = [str(x["municipio-id"]) for x in json_do_ibge(f"{IBGE}/v1/localidades/municipios?view=nivelado", tempo=180)]
+        linhas = []
+        _censo_e_pib(linhas)
+        gent = _pesquisas(linhas, municipios)
+        por_linhas(linhas)
+        with open(os.path.join(destino, "gentilico.json"), "w", encoding="utf-8") as f:
+            json.dump(gent, f, ensure_ascii=False)
+    # do Ipeadata vêm as partes do IDHM de cada cidade e toda a série dos estados e do Brasil, que substitui a do IBGE
+    do_ipea, ipeadata, avisos = "(length(loc) = 2 and chave like 'idhm%') or chave like 'idhm\\_%' escape '\\'", dia, []
+    try:
+        linhas = _ipeadata()
+        con.execute(f"delete from p where {do_ipea}")
+        por_linhas(linhas)
+    except (FalhaDeColeta, KeyError, TypeError, ValueError) as e:      # sem resposta ou com resposta que não é a série
+        ipeadata = ant.get("ipeadata") if tem else None
+        if ipeadata:
+            con.execute(f"delete from p where {do_ipea}")
+            con.execute(f"insert into p select * from antes where {do_ipea}")
+        avisos.append(f"O Ipeadata não respondeu nesta coleta: o IDH dos estados e as partes do IDH das cidades são os lidos em {'/'.join(reversed(ipeadata.split('-')))}." if ipeadata
+                      else "O Ipeadata não respondeu: o IDH dos estados é o que o IBGE publica, até 2021, e o das cidades sai sem a divisão entre escola, tempo de vida e renda.")
+        log(f"  perfil: sem o Ipeadata ({str(e)[:160]})")
+    con.execute(f"copy (select distinct * from p order by chave, loc, ano) to '{destino}/novo.parquet' (format parquet, compression zstd)")
+    os.replace(f"{destino}/novo.parquet", parquet)
     anos = dict(con.execute("select chave, max(ano) from p where length(loc) = 7 group by 1").fetchall())
     anos_uf = dict(con.execute("select chave, max(ano) from p where length(loc) = 2 and loc <> 'BR' group by 1").fetchall())
     por = dict(con.execute("select chave, count(distinct loc) from p where length(loc) = 7 group by 1").fetchall())
-    resumo = {"municipios": con.execute("select count(distinct loc) from p where length(loc) = 7 and chave = 'idade'").fetchone()[0], "numeros": len(linhas),
-              "com_idhm": por.get("idhm", 0), "com_ideb": por.get("ideb_ai", 0), "com_receita": por.get("rec", 0), "gentilicos": len(gent),
-              "anos": anos, "anos_uf": {"idhm": anos_uf.get("idhm"), "mort": anos_uf.get("mort")}, "consultado_em": hoje.isoformat() if hoje else None, "avisos": []}
-    log(f"  perfil: {resumo['numeros']} números de {resumo['municipios']} municípios; IDHM de {resumo['com_idhm']}, Ideb de {resumo['com_ideb']} (até {anos.get('ideb_ai')}), "
+    with open(os.path.join(destino, "gentilico.json"), encoding="utf-8") as f:
+        gentilicos = len(json.load(f))
+    resumo = {"municipios": con.execute("select count(distinct loc) from p where length(loc) = 7 and chave = 'idade'").fetchone()[0], "numeros": con.execute("select count(*) from p").fetchone()[0],
+              "com_idhm": por.get("idhm", 0), "com_ideb": por.get("ideb_ai", 0), "com_receita": por.get("rec", 0), "gentilicos": gentilicos,
+              "anos": anos, "anos_uf": {"idhm": anos_uf.get("idhm"), "mort": anos_uf.get("mort")}, "consultado_em": ant["consultado_em"] if vale else dia, "ipeadata": ipeadata, "formato": FORMATO, "avisos": avisos}
+    log(f"  perfil: {resumo['numeros']} números de {resumo['municipios']} municípios; IDHM de {resumo['com_idhm']} (estados até {anos_uf.get('idhm')}), Ideb de {resumo['com_ideb']} (até {anos.get('ideb_ai')}), "
         f"receitas de {resumo['com_receita']} (até {anos.get('rec')})")
     return resumo

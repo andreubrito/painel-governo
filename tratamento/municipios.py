@@ -169,6 +169,20 @@ class Municipios:
         self.con.executemany("insert into cod values (?, ?)", pares)
 
 
+def visao_novo_pac(con, origem):
+    """Cria a visão `pac`: as propostas do Novo PAC (`origem`), com a marca `a_conferir` e o valor que entra nas somas (`vale`).
+
+    Quem digita o valor é quem propõe, e às vezes sobram zeros. Fica "a conferir" o valor que passa de dez vezes o das maiores propostas do
+    mesmo programa (o que 99 em cada 100 não passam), nos programas com cem propostas ou mais. Em 24/12/2026 eram quatro, todas do MCMV FNHIS
+    Sub 50, e o contrato assinado de cada uma mostra o engano: Bernardino de Campos (SP), R$ 2,8 bilhões na proposta e R$ 2,8 milhões no
+    contrato, para 20 moradias; Florestópolis (PR), igual; Porto de Moz (PA), duas de R$ 130 milhões, com contratos de R$ 6,5 milhões. A
+    seguinte passa cinco vezes e está certa (ambulâncias para o estado de Minas Gerais). O valor da fonte não é corrigido: sai das somas.
+    """
+    con.execute(f"""create or replace temp view pac as select *, case when a_conferir then 0 else valor end as vale from (
+        select p.*, coalesce(n >= 100 and valor > 10 * alto, false) as a_conferir
+        from {origem} p left join (select programa, count(*) n, quantile_cont(valor, 0.99) alto from {origem} group by 1) using (programa))""")
+
+
 def ligar_candidatos(con, base, parl):
     """Número do candidato no TSE (2026) → parlamentar do painel.
 
@@ -203,4 +217,4 @@ def ligar_candidatos(con, base, parl):
     return fora
 
 
-__all__ = ["BLOCOS", "CAPITAIS", "DESTINO_SQL", "Municipios", "bloco_da_acao", "ligar_candidatos", "nome_acao", "partido", "sem_acento"]
+__all__ = ["BLOCOS", "CAPITAIS", "DESTINO_SQL", "Municipios", "bloco_da_acao", "ligar_candidatos", "nome_acao", "partido", "sem_acento", "visao_novo_pac"]

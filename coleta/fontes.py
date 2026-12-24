@@ -9,6 +9,7 @@ https://legis.senado.leg.br/dadosabertos/v3/api-docs.
 
 CAMARA_API = "https://dadosabertos.camara.leg.br/api/v2"
 CAMARA_ARQ = "https://dadosabertos.camara.leg.br/arquivos"
+CAMARA_WS = "https://www.camara.leg.br/SitCamaraWS"
 SENADO_API = "https://legis.senado.leg.br/dadosabertos"
 
 TESTADO_EM = "2026-11-26"
@@ -30,9 +31,13 @@ FONTES = {
             ("Nome dos órgãos citados na tramitação", "/api/v2/orgaos?id=, /api/v2/orgaos?sigla=", "2026-12-01"),
             ("Lista oficial das situações de proposição (base da regra de fase)", "/api/v2/referencias/proposicoes/codSituacao", "2026-12-01"),
             ("Proposições com tramitação no período (rotina rápida)", "/api/v2/proposicoes?dataInicio=&dataFim=", "2026-11-30"),
+            ("Proposição de antes dos arquivos anuais que tem página no site, com os autores, e a busca pelo número",
+             "/api/v2/proposicoes/{id}, /api/v2/proposicoes/{id}/autores, /api/v2/proposicoes?siglaTipo=&ano=&numero=", "2026-12-24"),
             ("Votações do dia", "/api/v2/votacoes, /api/v2/votacoes/{id}/votos, /orientacoes", TESTADO_EM),
             ("Arquivos anuais", "/arquivos/{votacoes,votacoesVotos,votacoesOrientacoes,votacoesProposicoes,proposicoes,proposicoesAutores}/csv/{conjunto}-{ano}.csv", TESTADO_EM),
             ("Cadastro de deputados", "/arquivos/deputados/csv/deputados.csv", TESTADO_EM),
+            ("Número anterior da proposição que a Câmara renumerou (dados abertos do Legislativo, documentado em "
+             "www2.camara.leg.br/transparencia/dados-abertos/dados-abertos-legislativo/webservices)", "/SitCamaraWS/Proposicoes.asmx/ObterProposicaoPorID?IdProp=", "2026-12-24"),
         ],
     },
     "senado": {
@@ -51,7 +56,8 @@ FONTES = {
             ("Agenda do Plenário", "/dadosabertos/plenario/agenda/mes/{data}", TESTADO_EM),
             ("Agenda das comissões", "/dadosabertos/comissao/agenda/{inicio}/{fim}", TESTADO_EM),
             ("Processos legislativos", "/dadosabertos/processo?sigla=&numero=&ano=", TESTADO_EM),
-            ("Situação, lei gerada e nome de uso das proposições no Senado, por tipo e ano", "/dadosabertos/processo?sigla={PL, PLP, PEC ou PDL}&ano=", "2026-12-23"),
+            ("Situação, lei gerada e nome de uso das proposições no Senado, por tipo e ano", "/dadosabertos/processo?sigla={PL, PLP, PEC, PDL ou PRS}&ano=", "2026-12-24"),
+            ("Quem apresentou a proposição que veio da outra Casa, e os outros números dela", "/dadosabertos/processo/{idProcesso}", "2026-12-24"),
             ("Autoria de senadores", "/dadosabertos/processo?codigoParlamentarAutor={codigo}&tramitouLegislaturaAtual=S", TESTADO_EM),
             ("Resultado do Plenário e das sessões conjuntas, mês a mês (texto oficial do que se decidiu, com e sem votação nominal)",
              "/dadosabertos/plenario/resultado/mes/{AAAAMMDD}", "2026-12-15"),
@@ -68,6 +74,9 @@ FONTES = {
             ("Projetos de lei da Presidência, com o desfecho", "/dadosabertos/processo?sigla={PL, PLP ou PEC}&autor=Presidência da República", "2026-12-23"),
             ("Prazos vigentes", "/dadosabertos/processo/prazo?dataReferencia=", TESTADO_EM),
             ("Processo por identificador", "/dadosabertos/processo/{idProcesso}", TESTADO_EM),
+            ("Projetos antigos citados por prazo ou veto, com os outros números de cada um e quem apresentou",
+             "/dadosabertos/processo?sigla=&numero=&ano=, /dadosabertos/processo/{idProcesso}", "2026-12-24"),
+            ("Vetos totais de cada ano e como cada um terminou", "/dadosabertos/materia/vetos/{ano}, /dadosabertos/processo?sigla=VET&ano=", "2026-12-24"),
             ("Vetos em tramitação", "/dadosabertos/materia/vetos/aposrcn", TESTADO_EM),
             ("Situação de cada veto que saiu da lista (confirma deliberado ou prejudicado antes de aceitar uma queda grande)",
              "/dadosabertos/processo?sigla=VET&numero=&ano=", "2026-12-20"),
@@ -150,9 +159,11 @@ FONTES = {
             ("PIB por setor (tabela 5938)", "https://servicodados.ibge.gov.br/api/v3/agregados/5938/periodos/{ano}/variaveis/513|517|6575|525|543", "2026-12-24"),
             ("PIB por habitante dos municípios, Ideb (Inep), nascimentos e óbitos infantis (Ministério da Saúde) e receitas das prefeituras (Siconfi, do Tesouro Nacional), como publicados pelo IBGE",
              "https://servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/{indicadores}/resultados/{localidades}", "2026-12-24"),
-            ("IDHM do Atlas do Desenvolvimento Humano (PNUD, Ipea e Fundação João Pinheiro), no Ipeadata", "https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='ADH_IDHM')", "2026-12-24"),
+            ("IDHM do Atlas do Desenvolvimento Humano (PNUD, Ipea e Fundação João Pinheiro), como publicado pelo IBGE: municípios até 2010 e estados até 2021",
+             "https://servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/329756|30255/resultados/{localidades}", "2026-12-24"),
+            ("Partes do IDHM dos municípios e série dos estados e do Brasil até 2024, no Ipeadata", "https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='ADH_IDHM_E')", "2026-12-24"),
         ],
-        "aviso": "O IDH por município só existe para os anos de Censo com cálculo publicado: 1991, 2000 e 2010. Para os estados e o Brasil, a série vai até 2024. O painel consulta de novo a cada 30 dias.",
+        "aviso": "O IDH por município só existe para os anos de Censo com cálculo publicado: 1991, 2000 e 2010. Para os estados, sai todo ano: até 2024 no Ipeadata e até 2021 no IBGE, que vale quando o Ipeadata não responde. O painel consulta de novo a cada 30 dias.",
     },
     "empenhos": {
         "nome": "Portal da Transparência (CGU) — Empenhos e pagamentos de emendas",
