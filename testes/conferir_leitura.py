@@ -70,6 +70,8 @@ CARGOS = [
     # de licença, mas só no cargo mais novo; e cargo de antes do mandato, sem a saída na fonte
     ({"situacao": "Licença", "exercicio": [["2023-02-01", "2025-03-10"]]},
      [["Ministro de Estado", "Ministério da Saúde", "DF", 2025, None], ["Secretário Municipal", "Secretaria Municipal de Saúde", "SP", 2015, None]], [None, 0]),
+    # de licença por outro motivo, com um cargo de vinte anos atrás
+    ({"situacao": "Licença", "exercicio": [["2023-02-01", "2026-08-10"]]}, [["Secretário Municipal de Saúde", "Prefeitura Municipal", "BA", 1999, None]], [0]),
     ({"situacao": "Exercício", "exercicio": [["2023-02-01", None]]}, [["Secretário Municipal de Transportes", "Prefeitura de São Paulo", "SP", 2013, None]], [0]),
     ({"situacao": "Suplência", "exercicio": []}, [["Secretário da Casa Civil", "Governo do Estado do Amapá", "AP", 2025, None]], [0]),
     # o mesmo cargo informado duas vezes, com outras palavras; e o que não é do Executivo

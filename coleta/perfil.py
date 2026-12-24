@@ -186,7 +186,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         linhas = _ipeadata()
         con.execute(f"delete from p where {do_ipea}")
         por_linhas(linhas)
-    except FalhaDeColeta as e:
+    except (FalhaDeColeta, KeyError, TypeError, ValueError) as e:      # sem resposta ou com resposta que não é a série
         ipeadata = ant.get("ipeadata") if tem else None
         if ipeadata:
             con.execute(f"delete from p where {do_ipea}")

@@ -62,14 +62,16 @@ def _cargos(reg):
 def com_saida(cargos, p):
     """Os cargos com o ano da saída, que o deputado quase nunca informa à Câmara. Quem exerce o mandato não está em cargo do Executivo
     (Constituição, art. 56): sem a data, a saída de cargo assumido nesta legislatura é o ano em que a pessoa voltou por mais de um mês, porque
-    ministro reassume por uns dias só para votar. Segue no cargo só quem está de licença, e no mais novo. No resto, a saída vai como 0."""
+    ministro reassume por uns dias só para votar. Segue no cargo só quem está de licença, e no mais novo desta legislatura. No resto, a saída
+    vai como 0."""
     ex, licenca, saida = p.get("exercicio") or [], p.get("situacao") == "Licença", []
+    comeco = int(ex[0][0][:4]) if ex else 0
     voltas = [int(a[:4]) for a, b in ex[1:] if not b or (date.fromisoformat(b) - date.fromisoformat(a)).days > 30]
     for titulo, entidade, uf, ini, fim in cargos:
         if not fim:
-            fim = next((a for a in voltas if a >= ini), None) if ex and ini >= int(ex[0][0][:4]) else None
+            fim = next((a for a in voltas if a >= ini), None) if ini >= comeco else None
             if not fim:
-                fim, licenca = (None if licenca else 0), False
+                fim, licenca = (None if licenca and ini >= comeco else 0), False
         saida.append([titulo, entidade, uf, ini, fim])
     return saida
 
