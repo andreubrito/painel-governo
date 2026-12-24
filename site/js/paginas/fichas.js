@@ -34,8 +34,19 @@ window.T = (function () {
   const notaEm = ref => `Portal da Transparência (CGU), notas de empenho até ${data(ref.em.ate)}, emendas dos orçamentos de ${ref.em.anos[0]} a ${ref.em.anos[ref.em.anos.length - 1]}. O arquivo não desconta empenho anulado: antes de citar um valor em aberto, confirme no Transferegov.`;
   const barraPaga = x => `<span class="tr"><i class="e" style="width:100%"></i><i style="width:${x.emp > 0 ? (100 * Math.min(1, x.pago / x.emp)).toFixed(1) : 100}%"></i></span>`;
 
-  /* A tela das emendas, igual na cidade e no estado: um botão por tipo de autor, dois ou três gráficos e a lista.
-     o = { l: emendas, ref, estado: há cidade em cada linha, cidades: { tipo: [[ibge, nome, emp, pago]] }, csv: nome do arquivo } */
+  // as cidades que mais receberam, no total ou por habitante. l = { t: [[ibge, nome, valor, parte paga?]], h: o mesmo, já na ordem por
+  // habitante }; pop = habitantes de cada cidade
+  const ORDENS = [['total', 'Total'], ['habitante', 'Por habitante']];
+  function cidadesMais(l, pop, k = 15) {
+    const linhas = (x, hab) => x.slice(0, k).map(a => { const d = hab ? pop[a[0]] || 1 : 1; return [Q.lMun(a[0], a[1]), hab ? Q.inteiro(a[2] / d) : R(a[2], 1), a[2] / d, a[3] == null ? null : a[3] / d]; });
+    return !l.h || !l.h.length ? Q.fila(linhas(l.t)) : Q.troca('cidades', ORDENS, o => Q.fila(linhas(o === 'total' ? l.t : l.h, o !== 'total')), 'total', 'Valor das emendas e dos repasses de cada cidade');
+  }
+
+  /* A tela das emendas, igual na cidade e no estado: um botão por tipo de autor, os gráficos e a lista.
+     o = { l: emendas, ref, estado: há cidade em cada linha, cidades e hab: { tipo: [[ibge, nome, emp, pago]] }, popDe: habitantes por
+     cidade, pop: habitantes do lugar, par: o mesmo por habitante na cidade do meio entre as parecidas, por tipo de autor, quais: com
+     quem a cidade se compara, csv: nome do arquivo } */
+  const DESTINO = { m: 'Prefeitura e fundos municipais', e: 'Governo do estado', o: 'Entidades sem fins lucrativos', f: 'Gasto direto do governo federal' };
   const ORD = { v: ['Valor', (a, b) => b.emp - a.emp], f: ['Falta pagar', (a, b) => b.falta - a.falta], r: ['Mais recente', (a, b) => b.dia.localeCompare(a.dia)], t: ['Tipo de autor', (a, b) => 'dsbcr'.indexOf(a.tipo) - 'dsbcr'.indexOf(b.tipo) || b.emp - a.emp] };
   function abaEmendas(o) {
     if (!o.l.length) return Q.fx(Q.q('i', 'Emendas', '', `<p class="sub">Nenhum empenho de emenda dos orçamentos de ${o.ref.em.anos[0]} a ${o.ref.em.anos[o.ref.em.anos.length - 1]}${o.estado ? ' para o estado' : ' com aplicação neste município'}. Emenda sem cidade definida aparece só na página do estado.</p>${fontes(o.ref, ['empenhos'])}`));
@@ -52,12 +63,17 @@ window.T = (function () {
     const pintaTipos = () => { cx.innerHTML = `<div class="tipos" role="group" aria-label="Tipo de autor">${bt('*', 'Todas', o.l)}${tipos.map(k => bt(k, TIPO[k][0], o.l.filter(x => x.tipo === k))).join('')}</div>${Q.leg2(Q.EMP_PAGO)}`; };
     function lista() {
       const l = o.l.filter(x => st.t === '*' || x.tipo === st.t), t = st.t === '*' ? 'Todas as emendas' : TIPO[st.t][2], ord = st.t !== '*' && st.o === 't' ? 'v' : st.o;
-      const areas = k => Q.bh(grupos(l, x => x.area, a => [esc(a.n), R(a.emp, 1), a.emp, a.pago]).slice(0, k));
+      // cada área com o empenhado, a parte paga e as colunas de cada ano
+      const areas = k => { const g = grupos(l, x => x.area, a => a).slice(0, k), topo = Math.max(...g.map(a => a.emp), 1); return Q.tq([['Área'], [`${anos[0]} a ${anos[anos.length - 1]}`, 1], ['Empenhado', 1]], g.map(a => [`${esc(a.n)}${Q.trilho(a.emp, topo, a.pago)}`, Q.mini(anos.map(y => soma(l.filter(x => x.area === a.n && x.ano === y), 'emp')), R, anos, -1), R(a.emp, 1)]), 'tq--a'); };
       const autores = k => `<div class="autx">${Q.bh(grupos(l, x => x.autor, a => [`${pessoa(a.x)} <span class="nada">${a.x.part ? esc(part(a.x.part)) : ''}</span></span></span>`, R(a.emp, 1), a.emp, a.pago]).slice(0, k))}</div>`;
       const acoes = k => Q.bh(grupos(l, x => x.acao, a => [esc(a.n), R(a.emp, 1), a.emp, a.pago]).slice(0, k));
-      const cid = o.estado && ((o.cidades || {})[st.t] || []).slice(0, 8).map(a => [Q.lMun(a[0], a[1]), R(a[2], 1), a[2], a[3]]), so = st.t === 'b';
-      const alto = o.estado ? Q.fx(Q.q(so ? '' : 't', 'Por área', t, areas(8)), so ? '' : Q.q('t', 'Quem mandou', t, autores(8)), cid.length ? Q.q(so ? '' : 't', 'Cidades que mais receberam', t, Q.bh(cid)) : '')
-        : Q.fx(Q.q('', 'Por área', t, areas(7)), Q.q('', so ? 'O que a bancada priorizou' : 'Quem mandou', t, so ? acoes(7) : autores(7)));
+      const cid = o.estado && (o.cidades || {})[st.t] || [], so = st.t === 'b';
+      const recebeu = () => Q.bh(grupos(l, x => x.dest, a => [DESTINO[a.n] || esc(a.n), R(a.emp, 1), a.emp, a.pago]));
+      // por habitante, cada tipo de autor ao lado da cidade do meio entre as parecidas
+      const parecidas = () => { const p = o.par || {}, x = Object.keys(TIPO).map(k => [TIPO[k][0], soma(o.l.filter(y => y.tipo === k), 'emp') / o.pop, p[k]]).filter(y => y[1] > 0 || y[2] > 0); return x.length && o.pop ? Q.q('', 'Por habitante, ao lado das parecidas', `Todas as emendas de ${anos[0]} a ${anos[anos.length - 1]}. O risco marca ${o.quais}.`, H.comRisco(x.map(y => [y[0], `${Q.inteiro(y[1])}${y[2] == null ? '' : `<span class="nada">, a do meio ${Q.inteiro(y[2])}</span>`}`, y[1], y[2]]))) : ''; };
+      const alto = o.estado ? Q.fx(Q.q(so ? '' : 't', 'Por área', t, areas(9)), so ? '' : Q.q('t', 'Quem mandou', t, autores(9)), cid.length ? Q.q(so ? '' : 't', 'Cidades que mais receberam', t, cidadesMais({ t: cid, h: (o.hab || {})[st.t] }, o.popDe)) : '')
+        : Q.fx(Q.q('', 'Por área', t, areas(7)), Q.q('', so ? 'O que a bancada priorizou' : 'Quem mandou', t, so ? acoes(7) : autores(7)))
+          + Q.fx(Q.q('', 'Quem recebeu', t, recebeu()), st.t === '*' ? parecidas() : so ? '' : Q.q('', 'Para quê', t, acoes(6)));
       const cada = {}, todas = l.slice().sort(ORD[ord][1]), vis = todas.filter(x => !o.estado || ord !== 't' || (cada[x.tipo] = (cada[x.tipo] || 0) + 1) <= 10);
       const lugar = x => o.estado ? (x.cidades > 1 ? `, ${n(x.cidades)} cidades` : x.ibge ? `, ${esc(o.nomeDe[x.ibge] || '')}` : ', sem cidade definida') : x.dest === 'm' ? '' : ', para outra entidade na cidade';
       const lin = x => `<tr><td>${esc(o.estado ? x.area : x.acao)}<span class="sub"><a class="liga" href="${F.portalEmenda(x.cod)}" target="_blank" rel="noopener" title="Abrir a emenda ${x.cod} no Portal da Transparência">${x.ano}</a>${ord === 'r' && x.dia ? `, empenho de ${data(x.dia)}` : ''}${lugar(x)}</span></td><td>${pessoa(x)}<span class="sub">${TIPO[x.tipo][1]}</span></span></span></td><td class="n so-desk">${R(x.emp)}</td><td class="n">${x.falta > 1000 ? R(x.falta) : '<span class="nada">Paga</span>'}<span class="sub so-cel">de ${R(x.emp)}</span>${barraPaga(x)}</td></tr>`;
@@ -96,6 +112,28 @@ window.T = (function () {
       + (r.n_acoes > l.length ? `<p class="fonte">${n(l.length)} maiores de ${n(r.n_acoes)} programas.</p>` : '');
   }
 
+  // cada tipo de repasse por habitante, ao lado da cidade do meio entre as parecidas (par = R$ por habitante, por bloco)
+  function porHabitante(r, ref, j, pop, par, k = 6) {
+    const l = r.blocos.map(b => [curto(nomeBloco(ref, b[0])), Math.max(0, b[1][j]) / pop, (par || {})[b[0]]]).filter(x => x[1] > 0 || x[2] > 0).sort((a, b) => Math.max(b[1], b[2] || 0) - Math.max(a[1], a[2] || 0)).slice(0, k);
+    return H.comRisco(l.map(x => [esc(x[0]), `${Q.inteiro(x[1])}${x[2] == null ? '' : `<span class="nada">, a do meio ${Q.inteiro(x[2])}</span>`}`, x[1], x[2]]));
+  }
+  // o ano corrente, até o último mês que a fonte já fechou, contra os mesmos meses do ano anterior; nada em janeiro e depois de dezembro
+  function anoCorrente(ref, ...rs) {
+    const ms = ref.rep.meses, inc = new Set(ref.rep.incompletos), ano = Math.floor(ms[ms.length - 1] / 100), k = ms.filter(m => Math.floor(m / 100) === ano && !inc.has(m)).length;
+    if (!k || k === 12) return null;
+    const conta = a => rs.filter(Boolean).reduce((t, r) => { ms.forEach((m, i) => { if (Math.floor(m / 100) === a && m % 100 <= k && r.meses[i]) { t[0] += r.meses[i][0]; t[1] += r.meses[i][1]; } }); return t; }, [0, 0]);
+    return { ano, mes: F.MES[k - 1], agora: conta(ano), antes: conta(ano - 1) };
+  }
+  function quadroAno(ref, c, ...rs) {
+    const x = anoCorrente(ref, ...rs);
+    if (!x) return '';
+    const a = tot2(x.agora), b = tot2(x.antes), dif = b > 0 ? 100 * (a / b - 1) : 0;
+    const topo = Math.max(...x.agora, ...x.antes, 1), par = i => Q.bh([[String(x.ano), R(x.agora[i]), x.agora[i], null], [String(x.ano - 1), R(x.antes[i]), x.antes[i], null, 'e']], topo);
+    return Q.q(c, `${x.ano} até ${x.mes}: <b>${R(a)}</b>`, b > 0 ? `${Math.abs(dif) < .5 ? 'O mesmo que' : `${n(Math.abs(dif), Math.abs(dif) < 10 ? 1 : 0)}% a ${dif > 0 ? 'mais' : 'menos'} que`} nos mesmos meses de ${x.ano - 1}, sem descontar a inflação` : '',
+      `<div${c === 'i' ? ' class="lado"' : ''}><div><h3 class="h3--1">Repartição de impostos, royalties e Fundeb</h3>${par(0)}</div><div><h3>Saúde, educação, assistência e convênios</h3>${par(1)}</div></div>`);
+  }
+  const tot2 = x => x[0] + x[1];
+
   // ---------- urnas e rankings de 2026 ----------
   // os turnos que a urna do lugar tem; com dois, um botão troca de um para o outro, e abre no segundo (?presidente=1, ?governador=1)
   const turnos = (v, cargo) => ['1', '2'].filter(t => v[cargo + t]);
@@ -116,8 +154,10 @@ window.T = (function () {
   function doisTurnos(comp, lugares) {
     const a = lugares('1'), b = lugares('2'), l = a.map((x, i) => [x[0], x[1], b[i][1], x[2]]).filter(x => x[1] != null && x[2] != null);
     if (!l.length) return '';
-    return Q.linhasDePontos(['', '1º turno', '2º turno', 'Mudança'], l.map(x => [x[3] ? `<b>${esc(x[0])}</b>` : esc(x[0]), [[x[1], 'v1', '1º turno'], [x[2], '', '2º turno']], [pc(x[1]), pc(x[2]), `${x[2] >= x[1] ? '+' : '−'}${n(Math.abs(x[2] - x[1]), 1)}`]]), { c: 'dp--v' })
-      + `${Q.leg2([['l', '1º turno'], ['', '2º turno']])}<p class="fonte">A mudança está em pontos percentuais dos votos válidos.</p>`;
+    // a conta é entre os números como estão escritos, para bater com o que se lê
+    const uma = v => Math.round(v * 10) / 10, muda = (x, y) => { const d = uma(y) - uma(x); return `${d < -.04 ? '−' : '+'}${n(Math.abs(d), 1)}`; };
+    return Q.linhasDePontos(['', '1º turno', '2º turno', 'Mudança'], l.map(x => [x[3] ? `<b>${esc(x[0])}</b>` : esc(x[0]), [[x[1], 'v1', '1º turno'], [x[2], '', '2º turno']], [pc(x[1]), pc(x[2]), muda(x[1], x[2])]]), { c: 'dp--v' })
+      + `${Q.leg2([['v1', '1º turno'], ['v0', '2º turno']])}<p class="fonte">A mudança está em pontos percentuais dos votos válidos.</p>`;
   }
   const csvUrna = (v, nome) => Q.csv(nome, [['Candidato', x => x[0]], ['Partido', x => x[1]], ['Votos', x => x[2]], ['% dos votos em candidatos', x => (100 * x[2] / v.total).toFixed(2).replace('.', ',')], ['Eleito', x => x[4] ? 'sim' : 'não']], v.c);
 
@@ -144,5 +184,5 @@ window.T = (function () {
   }
   const nomePac = t => P.nomeProprio(String(t)).replace(/^Novo PAC - /i, '').replace(/ - OGU$/, '').replace('Cidades Sustentáveis e Resilientes - ', '').replace('Prevenção a Desastres Naturais: ', '');
 
-  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, fgts, nomePac };
+  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, cidadesMais, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, porHabitante, quadroAno, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, fgts, nomePac };
 })();

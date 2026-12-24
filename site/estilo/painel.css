@@ -703,7 +703,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 :is(.fatos,.regs) button:hover :is(strong,.ampl){color:var(--area)}
 .regs__t{font-size:15px;line-height:21px;margin-bottom:14px!important}
 .regs{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
-.regs > :is(div,button){min-width:0;display:block}
+.regs > :is(div,button){min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
 .regs > :is(div,button) > span:first-child{color:var(--sec);font-size:14px;line-height:20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .regs strong{display:block;font-size:28px;line-height:36px;font-weight:300;letter-spacing:-.02em}
 .regs .regua,.regs .sub{margin-top:2px}.regs .fonte{grid-column:1/-1;margin:0}
@@ -853,6 +853,7 @@ html:has(.jan[open]){overflow:hidden}
 .cols .cz .e i{background:var(--neutro)}
 .cols .v{display:block;color:var(--ink);padding-bottom:5px;white-space:nowrap}
 .cols .r{display:block;padding-top:7px;white-space:nowrap}
+.cols--10{gap:8px}
 .cols .ap .e{opacity:.42}.cols .fut .e{visibility:hidden}
 .cols.mm{gap:2px}.cols.mm .e{border-radius:1.5px 1.5px 0 0}.cols.mm .par .e{opacity:.45}
 .anos{display:grid;font-size:13px;line-height:18px;color:var(--sec);padding-top:7px;white-space:nowrap}.anos .fim{justify-self:end}
@@ -894,6 +895,33 @@ html:has(.jan[open]){overflow:hidden}
 .dp__t i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--area)}
 .dp__t .cam{background:var(--camara)}.dp__t .sen{background:var(--senado)}
 .dp__t b{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--ponto)}
+.dp__t .v1{background:var(--area-3)}.dp__t .v2{background:var(--branco);box-shadow:inset 0 0 0 2px var(--neutro)}
+.dp--v > div{grid-template-columns:minmax(0,130px) minmax(0,1fr) repeat(3,58px)}
+.dp--p > div{grid-template-columns:minmax(0,150px) minmax(0,1fr) repeat(var(--k),52px);gap:0 12px}.dp--p > div > span:nth-child(n+4),.dp--v > div:not(.dp__c) > span:nth-child(3){color:var(--sec)}
+:is(.q.t .dp,.q.p .dp--v) > div{grid-template-columns:minmax(0,1fr) repeat(var(--k),52px);gap:0 8px;padding:7px 0 5px}:is(.q.t .dp,.q.p .dp--v) > div > :nth-child(2){grid-column:1/-1;grid-row:2}:is(.q.t .dp,.q.p .dp--v) > div > span:nth-child(3){grid-column-start:2}:is(.q.t,.q.p .dp--v) .dp__t{height:18px;margin:0 7px}
+.q.p .dp--v > div{grid-template-columns:minmax(0,1fr) repeat(3,62px)}
+.lado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:30px}.fch .lado h3{margin-top:0}
+/* ranking de uma linha por lugar (Q.fila): número de ordem, nome, barra e valor */
+.fila{margin-top:12px;display:grid;grid-template-columns:20px minmax(0,11fr) minmax(0,8fr) auto;gap:0 10px}
+.fila li{display:grid;grid-column:1/-1;grid-template-columns:20px minmax(0,11fr) minmax(0,8fr) minmax(64px,auto);grid-template-columns:subgrid;gap:0 10px;align-items:center;min-height:31px;padding:4px 0;font-size:15px;line-height:20px}
+.fila li > :last-child{text-align:right;white-space:nowrap}.fila i:first-child{color:var(--sec);font-size:13px;text-align:right}
+/* a parte de cada idade na população: homens à esquerda, mulheres à direita, e um risco no valor do estado ou do país */
+.pir{margin-top:16px;font-size:13px;color:var(--sec)}
+.pir > div{display:grid;grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr);align-items:center;height:18px;line-height:18px;text-align:center}
+.pir .pir__c{height:26px;align-items:start}.pir__c > :first-child{text-align:right}.pir__c > :last-child{text-align:left}
+.pir :is(.h,.m){position:relative;height:14px}
+.pir :is(.h,.m) i{position:absolute;top:0;bottom:0;background:var(--area-3);border-radius:2px}.pir .h i{right:0}.pir .m i{left:0;background:var(--area)}
+.pir :is(.h,.m) b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}.pir .h b{right:var(--x);margin-right:-1px}.pir .m b{left:var(--x);margin-left:-1px}
+.pir--c > div{height:13px;line-height:13px;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr)}.pir--c :is(.h,.m){height:10px}
+/* barra com um risco no valor de quem serve de comparação */
+.tr--r{overflow:visible}.tr--r b{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
+.leg2 :is(.v0,.v1,.v2){border-radius:50%}.leg2 .v1{background:var(--area-3)}.leg2 .v2{background:none;box-shadow:inset 0 0 0 2px var(--neutro)}
+.q > .regs{margin-top:18px}.q > h3 + .regs{margin-top:10px}.q.p > .regs{grid-template-columns:minmax(0,1fr)}
+.leg2 .r{width:2px;height:14px;border-radius:0;background:var(--ink)}
+.fch h3.h3--1{margin-top:18px}.fch .lado h3.h3--1{margin-top:0}.fch h3.h3--2{margin:44px 0 0;font-size:22px;line-height:29px;font-weight:400}.h3--2 b{font-weight:400;color:var(--area)}
+:is(.q.t,.q.p) :is(.dp--p,.dp--v) .dp__c .dp__e{display:none}
+.tq--p td:not(:first-child),.tq--a .n{font-variant-numeric:tabular-nums}.tq--p td:nth-child(n+3){color:var(--sec)}
+.tq--a :is(td,th){padding-right:16px}.tq--a td:first-child .tr{margin-top:6px}
 /* página de uma votação: placar, votos por partido e quem votou diferente do próprio partido */
 .placar{display:flex;justify-content:space-between;margin-top:16px}.placar > :last-child{text-align:right}
 .placar b{display:block;font-size:46px;line-height:52px;font-weight:300;letter-spacing:-.035em}
@@ -1041,10 +1069,10 @@ html:has(.jan[open]){overflow:hidden}
 .lin{position:relative;margin-top:22px}
 .lin svg{width:100%;overflow:visible}
 .lin path{fill:none;vector-effect:non-scaling-stroke}
-.lin .g{stroke:var(--line)}.lin .b{stroke:var(--neutro);stroke-width:1.75}.lin .a{stroke:var(--area);stroke-width:2;stroke-linejoin:round}
-.lin .y{position:absolute;left:0;font-size:13px;line-height:18px;color:var(--sec);transform:translateY(-50%);background:var(--branco);padding-right:6px}
+.lin .g{stroke:var(--line)}.lin .b{stroke:var(--neutro);stroke-width:1.75}.lin .c{stroke:var(--ponto-2);stroke-width:1.5;stroke-dasharray:2 4}.lin .a{stroke:var(--area);stroke-width:2;stroke-linejoin:round}
+.lin{padding-left:var(--y,0)}.lin .y{position:absolute;left:calc(-1*var(--y,0px));font-size:13px;line-height:18px;color:var(--sec);transform:translateY(-50%)}
 .lin .f{position:absolute;font-size:13px;line-height:18px;color:var(--sec);transform:translateY(-50%);left:100%;padding-left:10px;white-space:nowrap}.lin .f.a{color:var(--ink);font-weight:500}
-.lin .p{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--area);box-shadow:0 0 0 2px var(--branco)}.lin .p.b{background:var(--neutro)}
+.lin .p{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--area);box-shadow:0 0 0 2px var(--branco)}.lin .p.b{background:var(--neutro)}.lin .p.c{background:var(--ponto-2)}
 .lin .x{position:absolute;top:0;bottom:0}
 .lin path.cam{stroke:var(--camara);stroke-width:2}.lin path.sen{stroke:var(--senado);stroke-width:2}.lin .p.cam{background:var(--camara)}.lin .p.sen{background:var(--senado)}
 .lin .f:is(.cam,.sen){color:var(--ink)}
@@ -1091,7 +1119,6 @@ html:has(.jan[open]){overflow:hidden}
   .abas--pg button{min-height:58px;padding:0 10px;font-size:17px}.abas--pg small{display:none}
   .aba-pg .tab th{top:calc(var(--topo-fixo,0px) + 58px)}
   .fatos{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .fch .fatos > :nth-child(4){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+4){border-top:1px solid var(--line)}
   .q.t{grid-column:1/-1}.q.t + .q.t{margin-top:36px}.q.t + .q.t::before{display:none!important}
   .tipos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .portas{grid-template-columns:minmax(0,1fr)}
@@ -1102,6 +1129,7 @@ html:has(.jan[open]){overflow:hidden}
   .porta__fig--mapa{align-items:flex-start}.porta__fig--mapa svg{height:auto;width:100%}
   .agora header,.agora > div{padding:0}
 }
+@media screen and (min-width:861px) and (max-width:1080px){.fch .fatos > :nth-child(4){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+4){border-top:1px solid var(--line)}}
 /* capa entre o celular e o computador: em cada painel, o número e os atalhos de um lado e o desenho do outro */
 @media screen and (min-width:601px) and (max-width:1080px){
   .portas > section{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr auto;gap:0 44px;padding-bottom:22px}
@@ -1207,8 +1235,13 @@ html:has(.jan[open]){overflow:hidden}
   .plen{--rot:0px;padding-top:24px}.plen__l{grid-template-columns:minmax(0,1fr)}.plen__l > span{padding-bottom:4px}.plen__m span{left:auto;right:8px}
   .faixa > span{border-right-width:1px}
   /* no celular a régua do partido desce para a linha de baixo, com a largura toda */
-  .dp > div{grid-template-columns:minmax(0,1fr) repeat(var(--k,1),58px);gap:0 10px;padding:7px 0;font-size:16px}
-  .dp > div > :nth-child(2){grid-column:1/-1;grid-row:2}.dp > div > span:nth-child(3){grid-column-start:2}.dp__t{height:24px;margin:0 7px}
+  .dp > div,:is(.q.t .dp,.q.p .dp--v) > div{grid-template-columns:minmax(0,1fr) repeat(var(--k,1),58px);gap:0 10px;padding:7px 0;font-size:16px}
+  .dp > div > :nth-child(2){grid-column:1/-1;grid-row:2}.dp > div > span:nth-child(3){grid-column-start:2}.dp__t,:is(.q.t,.q.p .dp--v) .dp__t{height:24px;margin:0 7px}
+  .fila li{min-height:44px;font-size:16px}
+  :is(.dp--p,.dp--v) .dp__c .dp__e{display:none!important}
+  .lado{grid-template-columns:minmax(0,1fr)}.fch .lado > div + div h3{margin-top:28px}.fch h3.h3--2{font-size:21px;line-height:28px;margin-top:36px}
+  .pir > div{height:20px;line-height:20px}.pir :is(.h,.m){height:15px}.pir--c > div{height:15px}.pir--c :is(.h,.m){height:11px}
+  .cols--10{gap:5px}.cols--10 .v{font-size:13px;letter-spacing:-.03em}
   .q .andou{display:block}.q .andou::before{content:none}.sv__dia{display:block;margin-left:0}
   .dif,.sv{grid-template-columns:minmax(0,1fr)}
   .sv__b{margin-top:14px}.sems{gap:1px}.sv-nav{gap:8px}.sv-nav .bt{padding:0 13px}
@@ -1232,8 +1265,7 @@ html:has(.jan[open]){overflow:hidden}
   .cel5 :is(.bh,.rk) > li:nth-child(n+6),.cel5 .emt tbody tr:nth-child(n+6){display:none}   /* no celular o ranking mostra cinco; o resto está no atalho "Ver" logo abaixo */
 }
 @media screen and (max-width:600px){
-  .regs{gap:22px 24px}
-  .regs strong{font-size:24px;line-height:32px}
+  .regs{grid-template-columns:minmax(0,1fr);gap:20px}
   .cmp__l{columns:1}
   .abt > div{grid-template-columns:minmax(0,1fr);gap:0}
   .fch .abt button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}

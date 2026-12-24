@@ -8,8 +8,8 @@ window.K = (function () {
   /* As medidas, na ordem dos botões. Cada uma: t = título, c = nome curto, f = como se escreve o valor, e = o mesmo no eixo,
      nota = o que ela é, barra = 0 quando o zero não diz nada (IDH, idade), log = 1 se o eixo pode ir de dez em dez vezes quando
      o maior valor passa de 30 vezes o menor, fonte = a coleta, quem = o nome da fonte quando a coleta junta várias */
-  function medidas(ref, estado) {
-    const r = ref.rep, m = ref.em, p = ref.perfil, a = m && m.anos;
+  function medidas(ref, estado, comp) {
+    const r = ref.rep, m = ref.em, p = ref.perfil, a = m && m.anos, v = comp && comp.pres;
     return Object.fromEntries([
       r && ['rep', { t: `Repasses da União por habitante, ${r.ano_cheio}`, c: 'Repasses', f: inteiro, nota: estado ? 'O que a União pagou no ano ao governo do estado e às prefeituras, dividido pela população.' : 'O que a União pagou no ano à prefeitura e aos fundos municipais, dividido pela população.', log: 1, fonte: 'transferencias' }],
       m && ['em', { t: `Emendas por habitante, ${a[0]} a ${a[a.length - 1]}`, c: 'Emendas', f: inteiro, nota: `Emendas dos orçamentos de ${a[0]} a ${a[a.length - 1]} já empenhadas, divididas pela população.`, fonte: 'empenhos' }],
@@ -21,6 +21,8 @@ window.K = (function () {
       p && ['renda', { t: `Renda por pessoa, ${p.censo}`, c: 'Renda', f: inteiro, nota: 'Rendimento de todos em casa, por mês, dividido pelos moradores: é a média.', fonte: 'perfil', quem: `IBGE, Censo de ${p.censo}` }],
       ['area', { t: 'Área', c: 'Área', f: v => `${n(v)} km²`, log: 1, nota: 'Área do território, em quilômetros quadrados.', fonte: 'municipios' }],
       ['dens', { t: `Habitantes por km², ${ref.ibge.censo}`, c: 'Densidade', f: v => n(v, v < 10 ? 1 : 0), log: 1, nota: 'População do Censo dividida pela área.', fonte: 'municipios' }],
+      // o voto para presidente, turno a turno: resultado oficial do TSE
+      ...(v ? Object.keys(v.turnos).map(t => [+t === v.turno ? 'pres' : 'pres' + t, { t: `Votos em ${v.cands[0][0]} para presidente, ${t}º turno de 2026`, c: `${v.cands[0][0]}, ${t}º turno`, f: x => Q.pc(x), e: x => Q.pc(x, 0), nota: 'Parte dos votos válidos.', fonte: 'eleicoes' }]) : []),
     ].filter(Boolean));
   }
   // Atlas do Desenvolvimento Humano: as cinco faixas do IDH municipal
@@ -131,7 +133,7 @@ window.K = (function () {
   /* o = { ref, estado: é a ficha de um estado?, nome, grupos: { '': grupo das réguas, uf: todas as cidades do estado }, csv }.
      O endereço guarda a medida (?comparar=idh ou ?comparar=idh.uf), para o link abrir a mesma comparação */
   function liga(raiz, o) {
-    const MED = medidas(o.ref, o.estado), tem = (k, g) => o.grupos[g] && MED[k] && o.grupos[g].l.some(x => x.id === o.grupos[g].eu && x[k] != null) && o.grupos[g].l.filter(x => x[k] != null).length > 3;
+    const MED = medidas(o.ref, o.estado, o.comp), tem = (k, g) => o.grupos[g] && MED[k] && o.grupos[g].l.some(x => x.id === o.grupos[g].eu && x[k] != null) && o.grupos[g].l.filter(x => x[k] != null).length > 3;
     const abrir = pedido => {
       let [k, gk = ''] = pedido.split('.');
       if (!tem(k, gk)) { if (tem(k, '')) gk = ''; else return P.params({ comparar: '' }); }

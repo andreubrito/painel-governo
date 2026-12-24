@@ -70,6 +70,8 @@ window.Q = (function () {
   const larg = (v, mx) => (100 * Math.max(0, v) / (mx || 1)).toFixed(2);
   const trilho = (v, mx, cheio, cor) => `<span class="tr">${cheio != null ? `<i class="e" style="width:${larg(v, mx)}%"></i><i style="width:${larg(Math.min(cheio, v), mx)}%"></i>` : `<i class="${cor || ''}" style="width:${larg(v, mx)}%"></i>`}</span>`;
   const bh = (l, mx = Math.max(...l.map(x => x[2]), 1)) => `<ol class="bh">${l.map(x => `<li${x[5] ? ` class="${x[5]}"` : ''}><span>${x[0]}</span><span>${x[1]}</span>${trilho(x[2], mx, x[3], x[4])}</li>`).join('')}</ol>`;
+  // ranking de uma linha por lugar, com o número de ordem: as mesmas colunas de bh
+  const fila = (l, mx = Math.max(...l.map(x => x[2]), 1)) => `<ol class="fila">${l.map((x, i) => `<li${x[5] ? ` class="${x[5]}"` : ''}><i>${i + 1}</i><span>${x[0]}</span>${trilho(x[2], mx, x[3], x[4])}<span>${x[1]}</span></li>`).join('')}</ol>`;
   // ranking: x = { foto (html), nome, part, v, el, nota, url }; txt = o valor já escrito, pago = parte escura da barra, d = dica
   function rank(l, tot, de) {
     const mx = de || Math.max(...l.map(x => x.v), 1);
@@ -114,7 +116,7 @@ window.Q = (function () {
   const linhasDePontos = (cab, l, { fmt = pc, eixo = ['0%', '50%', '100%'], c = '' } = {}) => `<div class="dp ${c}" style="--k:${cab.length - 1}"><div class="dp__c"><span>${cab[0]}</span><span class="dp__e">${eixo.map(x => `<i>${x}</i>`).join('')}</span>${cab.slice(1).map(x => `<span>${x}</span>`).join('')}</div>${l.map(([rot, vs, cs]) => { const xs = vs.map(v => v[0]).filter(v => v != null); return `<div><span>${rot}</span><span class="dp__t">${xs.length > 1 ? `<b style="left:${Math.min(...xs).toFixed(1)}%;width:${(Math.max(...xs) - Math.min(...xs)).toFixed(1)}%"></b>` : ''}${vs.map(([v, k, nome]) => v == null ? '' : `<i class="${k}" style="left:${v.toFixed(1)}%" data-d="${esc(`<b>${nome}</b><br>${rot}: ${fmt(v)}`)}"></i>`).join('')}</span>${cs.map(x => `<span>${x}</span>`).join('')}</div>`; }).join('')}</div>`;
   // tabela pequena, sem ordenação: cab = [[título, à direita?]]
   const tq = (cab, ls, c = '') => `<table class="tq ${c}"><thead><tr>${cab.map(x => { const t = x[0] ? 'th' : 'td'; return `<${t}${x[0] ? ' scope="col"' : ''}${x[1] ? ' class="n"' : ''}>${x[0]}</${t}>`; }).join('')}</tr></thead><tbody>${ls.map(l => `<tr>${l.map((x, i) => `<td${cab[i][1] ? ' class="n"' : ''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const mini = (v, f, anos) => { const mx = Math.max(...v, 1); return `<span class="mini" role="img" aria-label="${esc(v.map((x, i) => `${anos[i]}: ${f(x)}`).join(', '))}">${v.map((x, i) => `<i class="${i === v.length - 2 ? 'u' : ''}" style="height:${(24 * Math.max(x, 0) / mx).toFixed(1)}px" data-d="${anos[i]}: ${f(x)}"></i>`).join('')}</span>`; };
+  const mini = (v, f, anos, forte = v.length - 2) => { const mx = Math.max(...v, 1); return `<span class="mini" role="img" aria-label="${esc(v.map((x, i) => `${anos[i]}: ${f(x)}`).join(', '))}">${v.map((x, i) => `<i class="${i === forte ? 'u' : ''}" style="height:${(24 * Math.max(x, 0) / mx).toFixed(1)}px" data-d="${anos[i]}: ${f(x)}"></i>`).join('')}</span>`; };
   const mudou = (a, b, ano) => { const d = 100 * (b / a - 1); return !(a > 0) ? `<span class="nada">Nada em ${ano}</span>` : Math.abs(d) < .5 ? '0%' : d > 200 ? `<span class="nada">${n(b / a, 0)} vezes</span>` : `${d > 0 ? '+' : '−'}${n(Math.abs(d), 0)}%`; };
   // cadeiras por partido, um ponto para cada uma: [[partido, quantas]]
   function cadeiras(l) {
@@ -149,9 +151,13 @@ window.Q = (function () {
     const u = Math.max(1, ser[0].v.length - 1), X = i => 100 * i / u, Y = v => 100 * (1 - (v - mn) / (mx - mn));
     const t = s => { let novo = 1; return s.v.map((v, i) => { if (v == null) { novo = 1; return ''; } const r = `${novo ? 'M' : 'L'}${X(i).toFixed(2)} ${Y(v).toFixed(2)}`; novo = 0; return r; }).join(''); };
     const ult = s => { let i = s.v.length - 1; while (i > 0 && s.v[i] == null) i--; return i; };
-    let ys = ser.map(s => Y(s.v[ult(s)]) * h / 100);
-    if (ys.length > 1 && Math.abs(ys[0] - ys[1]) < 18) { const m = (ys[0] + ys[1]) / 2, k = ys[0] <= ys[1] ? 1 : -1; ys = [m - 9 * k, m + 9 * k]; }
-    return `<div class="lin${fim ? ' r' : ''}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}><div style="position:relative;height:${h}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="height:100%" aria-hidden="true">${eixo.map(v => `<path class="g" d="M0 ${Y(v)}H100"/>`).join('')}${ser.slice().reverse().map(s => `<path class="${s.c}" d="${t(s)}"/>`).join('')}</svg>${eixo.map(v => `<span class="y" style="top:${Y(v)}%">${fmt(v)}</span>`).join('')}${ser.map((s, i) => `<i class="p ${s.c}" style="left:${X(ult(s)).toFixed(2)}%;top:${Y(s.v[ult(s)])}%"></i>${fim ? `<span class="f ${s.c}" style="top:${ys[i]}px">${esc(s.n)}</span>` : ''}`).join('')}${ser[0].v.map((_, i) => `<span class="x" style="left:${X(i - .5).toFixed(2)}%;width:${(100 / u).toFixed(2)}%" data-d="${esc(dica(i))}"></span>`).join('')}</div>${rot ? `<div class="eixo">${rot.map(x => `<span>${x}</span>`).join('')}</div>` : ''}</div>`;
+    // os nomes no fim da linha não se encostam: os que ficam a menos de 18 pixels se afastam por igual
+    const ys = ser.map(s => Y(s.v[ult(s)]) * h / 100), cima = ys.map((_, i) => i).sort((a, b) => ys[a] - ys[b] || a - b);
+    for (let volta = 0; volta < 24; volta++) cima.slice(1).forEach((i, k) => { const j = cima[k], falta = 18 - (ys[i] - ys[j]); if (falta > .1) { ys[i] += falta / 2; ys[j] -= falta / 2; } });
+    const passa = Math.min(0, ys[cima[0]] - 4) || Math.max(0, ys[cima[cima.length - 1]] - h + 4);   // e não saem do desenho
+    if (ys.length * 18 < h) ys.forEach((y, i) => { ys[i] = y - passa; });
+    const pe = Math.round(Math.max(...eixo.map(v => String(fmt(v)).length)) * 7.4 + 8);   // a coluna dos números do eixo: a linha não passa por trás deles
+    return `<div class="lin${fim ? ' r' : ''}" style="--y:${pe}px"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}><div style="position:relative;height:${h}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="height:100%" aria-hidden="true">${eixo.map(v => `<path class="g" d="M0 ${Y(v)}H100"/>`).join('')}${ser.slice().reverse().map(s => `<path class="${s.c}" d="${t(s)}"/>`).join('')}</svg>${eixo.map(v => `<span class="y" style="top:${Y(v)}%">${fmt(v)}</span>`).join('')}${ser.map((s, i) => `<i class="p ${s.c}" style="left:${X(ult(s)).toFixed(2)}%;top:${Y(s.v[ult(s)])}%"></i>${fim ? `<span class="f ${s.c}" style="top:${ys[i].toFixed(1)}px">${esc(s.n)}</span>` : ''}`).reverse().join('')}${ser[0].v.map((_, i) => `<span class="x" style="left:${X(i - .5).toFixed(2)}%;width:${(100 / u).toFixed(2)}%" data-d="${esc(dica(i))}"></span>`).join('')}</div>${rot ? `<div class="eixo">${rot.map(x => `<span>${x}</span>`).join('')}</div>` : ''}</div>`;
   }
   // nuvem de pontos: um traçado por cor, para ficar leve; PTS guarda o que cada ponto é, para a dica. p = [x, y, texto, endereço]
   const PTS = {};
@@ -311,5 +317,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();
