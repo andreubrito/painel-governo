@@ -134,6 +134,7 @@
     el('fig').innerHTML = '';
     if (aba === 'novos') return novos(f, f.area ? l => ok(l.slice(0, 5).concat([+f.area], l.slice(6))) : ok);
     if (aba === 'municipios') return municipios(ok, anos, rotAno, f);
+    if (!ls.length) { el('cif').innerHTML = Q.nada('Nenhuma emenda com estes filtros.'); el('subCorte').textContent = ''; el('t').innerHTML = ''; return; }
     const filtroLink = (k, v) => { const p = new URLSearchParams(location.search); p.set(k, v); p.set('aba', 'emendas'); return '?' + p.toString(); };
     const nLink = (k, v) => ({ id: 'n', rot: 'Emendas', cls: 'n', ordem: 'desc', html: x => `<a href="${filtroLink(k, v ? v(x) : x.k)}">${num(x.n)}</a>`, csv: x => x.n });
     const pop = aba === 'estados' ? await popUf() : {};
@@ -213,6 +214,7 @@
     const sem = g.get('-') || { emp: 0, pago: 0 };
     g.delete('-');
     const ls = [...g.values()].map(x => { const m = nomes.get(x.k) || [x.k, 'Município ' + x.k, '']; return { id: x.k, nome: m[1], uf: m[2], na: x.autores.size, emp: x.emp, pago: x.pago }; }), com = Q.soma(ls, 'emp');
+    if (!ls.length && !sem.emp) { el('cif').innerHTML = Q.nada('Nenhuma emenda com estes filtros.'); el('subCorte').textContent = ''; alvo.innerHTML = ''; return; }
     el('cif').innerHTML = `<p class="frase"><b>${Rx(com)}</b> com cidade definida, em ${plural(ls.length, 'município', 'municípios')}, e <b>${Rx(sem.emp)}</b> sem município identificado</p>`;
     alvo.innerHTML = `<div id="tMun"></div><p class="fonte">Soma das notas de empenho das emendas de ${rotAno}, emitidas até ${data(ds[ds.length - 1].ate)}, sem descontar as anuladas. O que a fonte não liga a um município fica fora da tabela, sem rateio. <a href="/sobre#municipios">Método</a></p>`;
     if (umaUf) mapaEBarras(ls, f.uf, rotAno);

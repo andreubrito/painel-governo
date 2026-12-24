@@ -76,7 +76,8 @@
       };
       const leis = virou(semFase), and = semFase.filter(x => ANDAMENTO.includes(x.fase)).length, filtrado = f.tipo || f.ano || f.orgao || f.q;
       const mxT = Math.max(1, ...tipos.map(t => porTipo.filter(x => x.tipo === t).length));
-      cif.innerHTML = `<p class="frase" id="total"><b>${num(semFase.length)}</b> ${semFase.length === 1 ? 'proposição' : 'proposições'} do Executivo${filtrado ? ' com estes filtros' : ''}: ${num(and)} em andamento e ${num(semFase.length - and)} com desfecho, ${leis === 1 ? 'das quais 1 virou lei' : `das quais ${num(leis)} viraram lei`}.</p>
+      document.getElementById('t').closest('.fx').hidden = !semFase.length;
+      cif.innerHTML = !semFase.length ? Q.nada('Nenhuma proposição do Executivo com estes filtros.') : `<p class="frase" id="total"><b>${num(semFase.length)}</b> ${semFase.length === 1 ? 'proposição' : 'proposições'} do Executivo${filtrado ? ' com estes filtros' : ''}: ${num(and)} em andamento e ${num(semFase.length - and)} com desfecho, ${leis === 1 ? 'das quais 1 virou lei' : `das quais ${num(leis)} viraram lei`}.</p>
         ${fx(...GRUPOS.map(quadro))}
         ${fx(q('', 'Por ano de apresentação', '', toque(anos.map(a => { const v = porAno.filter(x => String(x.ano) === a), k = virou(v); return { a: `type="button" data-ano="${a}" aria-pressed="${f.ano === a}"`, t: v.length, p: k, rot: a, sub: pl(k, 'lei', 'leis'), dica: `${a}: ${pl(v.length, 'apresentada', 'apresentadas')}, ${pl(k, 'virou lei', 'viraram lei')}` }; }), 'Proposições por ano de apresentação', 'button') + leg2([['l', 'Apresentadas'], ['', 'Viraram lei']])),
           q('', 'Por tipo', '', `<ol class="bh">${tipos.map(t => [t, porTipo.filter(x => x.tipo === t)]).sort((a, b) => b[1].length - a[1].length).map(([t, v]) => `<li>${bt('tipo', t, `<span>${esc(TIPOS[t] || t)}</span><span><b>${num(v.length)}</b> <small>${pl(virou(v), 'lei', 'leis')}</small></span>${trilho(v.length, mxT, virou(v))}`, 'pp')}</li>`).join('')}</ol>`))}`;

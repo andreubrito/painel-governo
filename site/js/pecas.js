@@ -30,6 +30,9 @@ window.Q = (function () {
   document.addEventListener('error', ev => { const i = ev.target, r = i.dataset && i.dataset.reserva; if (!i.matches || !i.matches('img[data-i]')) return; if (r) { delete i.dataset.reserva; i.src = r; } else semFoto(i); }, true);
   const av = (src, nome) => src ? `<img class="av" src="${esc(src)}" alt="" width="36" height="36" loading="lazy" data-i="${iniciais(nome)}">` : `<span class="av" aria-hidden="true">${iniciais(nome)}</span>`;
   const { fotoPar } = P;
+  // filtros que não acham nada: uma frase e o atalho para limpar, no lugar de gráficos zerados
+  const nada = t => `<p class="frase" id="total">${t} <button type="button" class="lnk" data-limpar>Limpar filtros</button></p>`;
+  document.addEventListener('click', ev => { if (ev.target.closest('[data-limpar]')) document.getElementById('limpa').click(); });
   // retrato no alto da ficha; a reserva aparece enquanto a foto grande não chega
   const retrato = (src, alt, nome, { l = 120, reserva = '' } = {}) => src ? `<img class="quem__foto" src="${esc(src)}" alt="${alt} de ${esc(nome)}" width="${l}" height="${l * 4 / 3}" data-i="${iniciais(nome)}"${reserva ? ` data-reserva="${reserva}" style="background-image:url('${reserva}')"` : ''}>` : `<span class="quem__foto" aria-hidden="true">${iniciais(nome)}</span>`;
   // quadradinho de uma folha de fotos: { src, n: quantas fotos a folha tem, sem: posições sem foto }
@@ -265,5 +268,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, LUPA, leg2, EMP_PAGO, cols, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, leg2, EMP_PAGO, cols, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

@@ -23,6 +23,7 @@ sys.path.insert(0, RAIZ)
 from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
                               desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
                               data_da_norma, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase, tipo_votacao, votos_necessarios)
+from recortes.satelite import _folga, meio  # noqa: E402
 from tratamento.modelo import SIM_VENCEU, _resultado_camara  # noqa: E402
 
 # situação do evento como a Casa manda → estado
@@ -285,6 +286,11 @@ def main():
     a = ap.parse_args()
     falhas = []
 
+    # no mapa "Quem governa em volta", o número fica dentro do vizinho, mesmo que ele abrace a cidade
+    for nome, r in (("em L", [(100, 100), (300, 100), (300, 140), (140, 140), (140, 300), (100, 300)]),
+                    ("em C", [(100, 100), (400, 100), (400, 130), (130, 130), (130, 370), (400, 370), (400, 400), (100, 400)])):
+        if _folga(r, *meio(r)) < 14:
+            falhas.append(f"número do vizinho {nome} fora dele ou rente à divisa: {meio(r)}")
     for situacao, esperado in EVENTOS:
         if estado_evento(situacao) != esperado:
             falhas.append(f"evento {situacao!r}: esperado {esperado}, veio {estado_evento(situacao)}")

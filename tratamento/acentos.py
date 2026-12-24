@@ -61,7 +61,8 @@ def siglas(s):
         if b in ROMANOS or (2 <= len(b) <= 5 and b not in ABREVIADAS and not re.search(r"[aeiouyáéíóúâêôãõ]", b)):
             return w.upper()
         return w
-    return re.sub(r"(?<=[/-])([A-Za-z]{2})\b", lambda m: m.group(1).upper() if m.group(1).upper() in UFS else m.group(1), PALAVRA.sub(ajusta, s))
+    uf = lambda m: m.group(0).upper() if m.group(0).strip().upper() in UFS else m.group(0)
+    return re.sub(r"(?<=[/-])[A-Za-z]{2}\b|(?<=[/-]) [A-Za-z]{2}$", uf, PALAVRA.sub(ajusta, s))
 
 
 class Acentos:

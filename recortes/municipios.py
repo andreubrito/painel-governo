@@ -27,6 +27,7 @@ Regras (CLAUDE.md e decisões do André de 22/12/2026):
 import datetime as dt
 import json
 import os
+import re
 import unicodedata
 from collections import Counter, defaultdict
 
@@ -74,6 +75,17 @@ def nome_urna(s):
     """Nome de urna da fonte, em maiúsculas: "PROF. JOÃO DA SAÚDE" → "Prof. João da Saúde"; "JHC" fica como está.
     Acento que falta no registro do TSE não é posto: é o nome da pessoa."""
     return siglas(nome_proprio(s)) if s and s.isupper() else s
+
+
+def nome_moradias(nome, modalidade):
+    """Nome do empreendimento como a fonte escreve, sem o ponto do fim e com o traço que ela perde na gravação ("Santa Cruz ? RN.").
+    As casas compradas prontas não têm nome: vale a modalidade ("FAR - Compra Assistida")."""
+    s = re.sub(r"(?<=\b[Dd])\?\s?(?=\w)", "'", nome or "")
+    s = re.sub(r"(?<=[a-zà-ú])\?(?=[A-Z]{2}\b)", "-", re.sub(r"\s\?\s?(?=\w)", " - ", s))
+    s = re.sub(r"\s+", " ", re.sub(r"_{2,}", " ", s)).strip(" .;,-")
+    if not s:
+        return (modalidade or "").split(" - ")[-1].capitalize() or "Sem nome na fonte"
+    return nome_proprio(s) if s.isupper() else s
 
 
 class _Gerador:
@@ -371,7 +383,7 @@ class _Gerador:
                 self.e[uf].setdefault("prog", {}).setdefault("mcmv", {})["ogu"] = chave(r)
             for i, nome, mod, sit, uh, ent, val, ass in q(f"""select m.ibge, nome, modalidade, situacao, uh, entregues, contratado, assinatura from {ogu} o join mun m using (ibge6)
                     qualify row_number() over (partition by m.ibge order by assinatura desc nulls last, uh desc, nome) <= {N_LISTA} order by 1, assinatura desc nulls last, uh desc"""):
-                self.f[i]["prog"]["mcmv"]["lista"].append([self.ac.nome(nome_proprio(nome) if nome and nome.isupper() else nome), mod, (sit or "").capitalize() or None, uh, ent, _r(val), ass.isoformat() if ass else None])
+                self.f[i]["prog"]["mcmv"]["lista"].append([self.ac.nome(nome_moradias(nome, mod)), mod, (sit or "").capitalize() or None, uh, ent, _r(val), ass.isoformat() if ass else None])
             for i, ano, uh, fin, sub in q(f"select m.ibge, ano, sum(uh)::bigint, sum(financiamento), sum(subsidio) from {fgts} o join mun m using (ibge6) where ano >= 2019 group by 1, 2 order by 1, 2"):
                 self.f[i].setdefault("prog", {}).setdefault("mcmv", {"lista": [], "fgts": []})["fgts"].append([ano, uh, _r(fin), _r(sub)])
             for uf, ano, uh, fin, sub in q(f"select m.uf, ano, sum(uh)::bigint, sum(financiamento), sum(subsidio) from {fgts} o join mun m using (ibge6) where ano >= 2019 group by 1, 2 order by 1, 2"):

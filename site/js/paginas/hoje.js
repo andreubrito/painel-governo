@@ -325,7 +325,7 @@
         if (falhas.length) el('hojeAlerta').innerHTML = `<p class="nota nota--falha"><b>Fonte com falha na última atualização:</b> ${falhas.map(([, f]) => esc(f.nome) + (f.ultimo_sucesso ? ' (vale o dado de ' + dataHora(f.ultimo_sucesso) + ')' : '')).join('; ')}. <a href="/dados">Detalhes</a></p>`;
       }
       resumo(h); prazos(h, meta); novo(h, meta); pauta(h, meta); semana(h); quadro(h, meta);
-    } catch (e) { P.falha('#hojeResumo', e, 'o resumo de hoje'); }
+    } catch (e) { P.falha('#hojeResumo', e, 'o resumo de hoje'); document.querySelectorAll('#conteudo > .fch:not(#lista)').forEach(s => { s.hidden = true; }); }
     await minhaLista();
     P.irParaAncora();
   }

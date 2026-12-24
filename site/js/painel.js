@@ -573,6 +573,7 @@
   // o termo digitado parece a palavra do índice (ou o começo dela)? Termo curto não ganha tolerância: casaria com tudo
   function parecida(termo, palavra) {
     const t = semDobra(termo), p = semDobra(palavra);
+    if (t.length < 3) return false;   // "zzzz" vira "z"
     if (p.startsWith(t)) return true;
     if (termo.length < 4) return false;
     if (quaseIgual(termo, palavra) || quaseIgual(t, p)) return true;
@@ -775,7 +776,7 @@
     const abrirMenu = on => {
       if (!nav || !bt) return;
       nav.classList.toggle('aberta', on); bt.setAttribute('aria-expanded', on ? 'true' : 'false');
-      if (on) abrirBusca(false);
+      if (on) { abrirBusca(false); nav.style.setProperty('--pe-topo', cs.getBoundingClientRect().bottom + 'px'); }   // o menu vai até o pé da tela, também com a faixa de aviso no alto
     };
     // em tela média e estreita o campo de busca fica recolhido atrás do botão Buscar
     const abrirBusca = (on, foco) => {

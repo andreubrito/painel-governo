@@ -30,6 +30,11 @@ def _texto(t):
     return re.sub("[\x80-\x9f]", lambda m: bytes([ord(m.group())]).decode("cp1252", "ignore"), html.unescape(t or ""))
 
 
+def _fala(t):
+    """Começo da fala. O discurso entregue por escrito às vezes chega como o arquivo do Word lido como texto: isso não se mostra."""
+    return None if "[Content_Types].xml" in (t or "") else _texto(t)
+
+
 def item(it, tom):
     """Linha da lista de discursos. O rótulo só vale se a data bate com a do registro oficial."""
     r = tom.get(it["k"])
@@ -38,7 +43,7 @@ def item(it, tom):
     tipo, fase = _tipo(it.get("t")), it.get("f") or ""
     o = {"k": it["k"], "d": it.get("d"), "h": it.get("h"), "t": tipo,
          "f": fase if fase and fase.lower() != tipo.lower() and it["k"].startswith("C") else None,
-         "r": _texto(it.get("r")), "a": None if it.get("r") else _texto(it.get("a")),   # começo da fala só sem resumo
+         "r": _texto(it.get("r")), "a": None if it.get("r") else _fala(it.get("a")),   # começo da fala só sem resumo
          "u": it.get("u"), "v": it.get("v")}
     if r:
         o.update(tom=r["rotulo"], tr=r.get("trecho"), al=r.get("alvo"), nl=r.get("leituras"))

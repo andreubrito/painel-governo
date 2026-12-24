@@ -71,7 +71,8 @@
     let tab;
     const desenha = () => {
       const l = filtra(), casas = CASAS.filter(([c]) => !P.param('casa') || P.param('casa') === c);
-      document.getElementById('painelVot').innerHTML = fx(
+      document.querySelector('#vista > .bloco').hidden = !l.length;
+      document.getElementById('painelVot').innerHTML = !l.length ? Q.nada('Nenhuma votação com estes filtros.') : fx(
         q('p', 'Resultado igual à orientação do Governo', 'Uma marca por votação: para cima, saiu o que o Governo orientou; para baixo, o contrário', resultados(l, casas, d.tipos, d.grupos)),
         q('g', 'Voto com o governo, por partido', 'De todos os votos do partido, quantos seguiram a orientação', porPartido(l, casas)));
       const colunas = [

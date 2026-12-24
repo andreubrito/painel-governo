@@ -55,6 +55,9 @@ _NOMES_HTML = (r"(?:"
                r"span|time|bdi|bdo|col|del|dfn|div|img|ins|kbd|map|nav|pre|sub|sup|var|wbr|br|dd|dl|dt|em|h1|h2|h3|h4|h5|h6|hr|li|ol|"
                r"rp|rt|td|th|tr|tt|ul|a|b|i|p|q|s|u"
                r"|[a-z]+:[a-z0-9]+)")
+# erro de digitação comum na fonte: "Febre Zika.." e "São Paulo , a"
+_DOIS_PONTOS_FINAIS = re.compile(r"(?<!\.)\.\.(?!\.)")
+_ESPACO_ANTES = re.compile(r"(?<=[\w)\]]) +(?=[,;]\s)")
 _FIM_DE_BLOCO = re.compile(r"</(?:p|div|li|h[1-6]|tr|table|ul|ol)\s*>|<br\s*/?>", re.I)
 _MARCA = re.compile(rf"<(?:/?{_NOMES_HTML}(?:\s[^<>]*)?/?|!--.*?--)>", re.I | re.S)
 _MARCA_CORTADA = re.compile(rf"</?{_NOMES_HTML}(?:[\s…][^<>]*)?$", re.I)
@@ -75,7 +78,7 @@ def limpo(s, entre_blocos=" "):
     saida = ""
     for x in partes:
         saida += x if not saida else (" " if saida.endswith(":") else entre_blocos) + x
-    return saida
+    return _ESPACO_ANTES.sub("", _DOIS_PONTOS_FINAIS.sub(".", saida))
 
 
 def curto(s, n=160):
@@ -739,7 +742,7 @@ class Recortes:
                 reg["camara"] = {kk: (curto(vv, 300) if kk == "despacho" else vv) for kk, vv in reg["camara"].items() if kk != "url"}
             if reg.get("tramitacao"):
                 # o despacho da Câmara vem com quebras de linha em HTML ("...<br/>Regime de Tramitação: ...")
-                reg["tramitacao"] = [{kk: (limpo(vv) if kk in ("descricao", "situacao", "despacho") and vv else vv) for kk, vv in t.items()}
+                reg["tramitacao"] = [{kk: (limpo(vv) if kk in ("descricao", "situacao", "despacho") and vv else vv) for kk, vv in t.items() if vv != "<Não Definido>"}
                                      for t in reg["tramitacao"][-80:]]
             reg["votacoes"] = vot
             reg["orgaos"] = self._orgaos([(reg.get("camara") or {}).get("orgao")] + [t.get("orgao") for t in reg.get("tramitacao") or []])

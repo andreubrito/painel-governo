@@ -12,7 +12,7 @@
    números com a mediana da Casa, os gráficos de posição e por trimestre, os filtros de voto, o desfecho das autorias e
    os discursos, com o tom quando lido (apoio igual ao da base, gráfico por trimestre, botões que somam e filtram).
    Em tela estreita (até 860 px), cada rota do painel é medida: nenhum texto abaixo de 13 px, todo controle com pelo
-   menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px. E o acabamento: faixas de cadeiras
+   menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px, nos simuladores aba por aba. E o acabamento: faixas de cadeiras
    com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
    extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico.
 
@@ -37,13 +37,36 @@ const ROTAS_PADRAO = [
   '/', '/congresso', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
   '/congresso/votacoes', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
   '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/parlamentar?id=camara-160541&aba=votos', '/parlamentar?id=camara-160541&aba=discursos',
-  '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
+  '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/parlamentar?id=camara-74784&aba=emendas', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
   '/emendas', '/emendas?casa=senado&ano=todos', '/emendas?aba=autores', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
   '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=5300108', '/municipio?id=2605459',
   '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=DF', '/busca?q=recife',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
+
+// letra abaixo de 13 px e toque abaixo de 44 px (controle) ou 24 px (link fora de frase), no que está à vista
+const letraEToque = () => {
+  const letra = [], toque = [];
+  const nome = el => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : '');
+  const vis = el => { const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('.vis-oculto'); };
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    const el = n.parentElement;
+    if (!n.textContent.trim() || !el || el.closest('script,style,svg') || !vis(el)) continue;
+    const t = parseFloat(getComputedStyle(el).fontSize);
+    if (t < 12.99) letra.push(`${nome(el)} ${t}px “${n.textContent.trim().slice(0, 20)}”`);
+  }
+  // a área que responde ao toque: o elemento ou o pseudoelemento que a aumenta
+  const altura = e => { const r = e.getBoundingClientRect(); let h = r.height; for (const ps of ['::after', '::before']) { const a = getComputedStyle(e, ps); if (a.content !== 'none' && a.position === 'absolute') h = Math.max(h, r.height - (parseFloat(a.top) || 0) - (parseFloat(a.bottom) || 0)); } return Math.round(h); };
+  const emFrase = e => [...e.parentElement.childNodes].some(c => c.nodeType === 3 && c.textContent.trim().length > 1);
+  document.querySelectorAll('a,button,select,summary,input:not([type=hidden])').forEach(e => {
+    if (!vis(e) || e.closest('svg') || (e.tagName === 'INPUT' && e.closest('label') && /checkbox|radio/.test(e.type))) return;   // a caixa de marcar responde pelo rótulo
+    const controle = e.tagName !== 'A' || e.classList.contains('bt'), h = altura(e);
+    if (controle ? h < 44 : !emFrase(e) && h < 24) toque.push(`${nome(e)} ${h}px “${(e.textContent || e.value || e.placeholder || '').trim().slice(0, 20)}”`);
+  });
+  return { letra: [...new Set(letra)].slice(0, 6), toque: [...new Set(toque)].slice(0, 6) };
+};
 
 (async () => {
   const args = process.argv.slice(2);
@@ -113,36 +136,18 @@ const ROTAS_PADRAO = [
           .map(e => `${e.className || e.tagName.toLowerCase()} passa ${e.scrollWidth - e.clientWidth} px “${e.textContent.trim().slice(0, 30)}”`);
         const carregando = [...document.querySelectorAll('.carregando')].filter(e => e.offsetParent !== null).length;
         const falhas = [...document.querySelectorAll(esperada ? '.erro, .nota--falha' : '.erro')].filter(e => e.offsetParent !== null && !e.closest('[data-falha-esperada]')).map(e => e.textContent.slice(0, 120));
-        // letra e toque em tela estreita. Os simuladores têm folha própria e ficam de fora (o cabeçalho deles é o do painel)
-        const letra = [], toque = [];
-        if (larg <= 860 && !/^\/(coalizoes|comissoes)/.test(location.pathname)) {
-          const nome = el => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : '');
-          const vis = el => { const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('.vis-oculto'); };
-          const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-          for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-            const el = n.parentElement;
-            if (!n.textContent.trim() || !el || el.closest('script,style,svg') || !vis(el)) continue;
-            const t = parseFloat(getComputedStyle(el).fontSize);
-            if (t < 12.99) letra.push(`${nome(el)} ${t}px “${n.textContent.trim().slice(0, 20)}”`);
-          }
-          // a área que responde ao toque: o elemento ou o pseudoelemento que a aumenta
-          const altura = e => { const r = e.getBoundingClientRect(); let h = r.height; for (const ps of ['::after', '::before']) { const a = getComputedStyle(e, ps); if (a.content !== 'none' && a.position === 'absolute') h = Math.max(h, r.height - (parseFloat(a.top) || 0) - (parseFloat(a.bottom) || 0)); } return Math.round(h); };
-          const emFrase = e => [...e.parentElement.childNodes].some(c => c.nodeType === 3 && c.textContent.trim().length > 1);
-          document.querySelectorAll('a,button,select,summary,input:not([type=hidden])').forEach(e => {
-            if (!vis(e) || e.closest('svg') || (e.tagName === 'INPUT' && e.closest('label') && /checkbox|radio/.test(e.type))) return;   // a caixa de marcar responde pelo rótulo
-            const controle = e.tagName !== 'A' || e.classList.contains('bt'), h = altura(e);
-            if (controle ? h < 44 : !emFrase(e) && h < 24) toque.push(`${nome(e)} ${h}px “${(e.textContent || e.value || e.placeholder || '').trim().slice(0, 20)}”`);
-          });
-        }
-        return { sobra, fora: fora.slice(0, 5), tabelas, transborda: [...new Set(transborda)].slice(0, 4), carregando, falhas, letra: [...new Set(letra)].slice(0, 6), toque: [...new Set(toque)].slice(0, 6), titulo: document.title };
+        // conta ou nome que não chegou e foi parar na frase (24/12/2026: "concorreu a undefined" em quem disputou a Assembleia)
+        const vazios = [...new Set((document.body.innerText.match(/[^\n]{0,30}(?:undefined|\bNaN\b|\bnull\b|\[object|Infinity)[^\n]{0,20}/g) || []))].slice(0, 3);
+        return { sobra, vazios, fora: fora.slice(0, 5), tabelas, transborda: [...new Set(transborda)].slice(0, 4), carregando, falhas, titulo: document.title };
       }, !!falhaEsperada);
+      Object.assign(med, w <= 860 ? await pg.evaluate(letraEToque) : { letra: [], toque: [] });
       const falhasOk = falhaEsperada
         ? med.falhas.length > 0 && med.falhas.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
         : !med.falhas.length;
-      const ok = !erros.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.transborda.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
+      const ok = !erros.length && !med.vazios.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.transborda.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
       if (!ok) problemas++;
       const falta = falhaEsperada && !med.falhas.length ? ' (a falha esperada não apareceu)' : '';
-      console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, transborda: med.transborda, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
+      console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), vazios: med.vazios, sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, transborda: med.transborda, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
       if (capturas) {
         const nome = (r.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'hoje') + `_${w}.png`;
         await pg.screenshot({ path: `${capturas}/${nome}`, fullPage: true });
@@ -283,11 +288,20 @@ const ROTAS_PADRAO = [
             const larg = document.documentElement.clientWidth, n = document.getElementById('nav'), b = n.getBoundingClientRect(), cs = document.getElementById('cs').getBoundingClientRect();
             const links = [...n.querySelectorAll('a')].map(a => a.getBoundingClientRect());
             const areas = [...n.querySelectorAll('.cs-nav__area')].map(a => a.getBoundingClientRect());
-            return { aberto: document.getElementById('menuBt').getAttribute('aria-expanded'), topo: Math.round(b.top), base: Math.round(cs.bottom), links: links.length, visiveis: links.filter(x => x.width > 60 && x.height >= 44 && x.left >= 0 && x.right <= larg + 1 && x.top >= cs.bottom - 1).length, areas: areas.filter(x => x.top >= cs.bottom - 1 && x.bottom <= innerHeight).length, y: Math.round(scrollY) };
+            return { aberto: document.getElementById('menuBt').getAttribute('aria-expanded'), topo: Math.round(b.top), base: Math.round(cs.bottom), links: links.length, visiveis: links.filter(x => x.width > 60 && x.height >= 44 && x.left >= 16 && x.right <= larg + 1 && x.top >= cs.bottom - 1).length, areas: areas.filter(x => x.top >= cs.bottom - 1 && x.bottom <= innerHeight).length, y: Math.round(scrollY) };
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
           confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 28 && m.visiveis === 28 && m.areas === 4 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as quatro áreas à vista sem rolar e os 28 links, e fecha com Esc`, { ...m, fechou });
+          // no alto da página, com a faixa de aviso acima do cabeçalho, o último link do menu também chega à tela
+          await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(400); await pg.click('#menuBt'); await pg.waitForTimeout(250);
+          const fim = await pg.evaluate(() => { const n = document.getElementById('nav'), ls = n.querySelectorAll('a'); n.scrollTop = 1e5; return { cabecalho: Math.round(document.getElementById('cs').getBoundingClientRect().top), base: Math.round(ls[ls.length - 1].getBoundingClientRect().bottom), tela: innerHeight }; });
+          await pg.keyboard.press('Escape');
+          confere(fim.base <= fim.tela, `${L} no alto da página, o Menu rola até o último link`, fim);
+          // filtros abertos: rótulo comprido não empurra o campo para fora da coluna
+          await pg.click('.filtros__bt'); await pg.waitForTimeout(250);
+          const fora = await pg.evaluate(() => [...document.querySelectorAll('.filtros .campo')].filter(c => c.offsetParent).filter(c => [...c.children].some(e => e.getBoundingClientRect().right > c.getBoundingClientRect().right + 1)).map(c => c.textContent.trim().slice(0, 30)));
+          confere(!fora.length, `${L} Votações: com os filtros abertos, cada campo cabe na sua coluna`, fora);
         }
 
         // 2. busca: sugestões ao digitar, tolerância a erro, apelido de MP, número de proposição, índice pesado só quando preciso
@@ -356,6 +370,11 @@ const ROTAS_PADRAO = [
         const b2 = await pg.evaluate(() => ({ ementas: new URLSearchParams(location.search).get('ementas'), mais: !!document.getElementById('buscaEmentas') }));
         confere(pesado() && b2.ementas === '1' && !b2.mais, `${L} as ementas das proposições entram na busca a pedido, com o filtro no endereço`, { ...b2, pesado: pesado() });
 
+        // texto sem sentido não devolve a lista inteira como parecida
+        await abrir('/busca?q=zzzzzz');
+        const semNada = await pg.evaluate(() => ({ grupos: document.querySelectorAll('#buscaRes .res-grupo').length, frase: (document.querySelector('#buscaRes .vazio') || {}).textContent || '' }));
+        confere(!semNada.grupos && semNada.frase.includes('Nada encontrado'), `${L} busca sem sentido diz que nada foi encontrado`, semNada);
+
         // 3. simuladores: o mesmo cabeçalho, com busca, e a paleta do painel
         for (const rota of ['/coalizoes', '/comissoes']) {
           await abrir(rota);
@@ -369,6 +388,18 @@ const ROTAS_PADRAO = [
               sobra: document.documentElement.scrollWidth - larg };
           });
           confere(s.marca && s.nome && s.selo && s.atual && !s.antigo && s.menu && s.busca && !s.duasMarcas && s.fundo && s.titulo && s.sobra <= 0, `${L} ${rota} tem o cabeçalho do painel (marca, menu em “${s.atual}”, busca) e o título na cor do painel`, s);
+          // cada aba: nada sai da tela, nenhuma lista escondida em caixa com rolagem própria, legenda acima do desenho
+          const abas = [];
+          for (let i = 0, n = await pg.locator('.co-tab').count(); i < n; i++) {
+            await pg.locator('.co-tab').nth(i).click(); await pg.waitForTimeout(500);
+            const m = await pg.evaluate(() => ({ aba: document.querySelector('.co-tab[aria-selected="true"]').textContent.trim(), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+              escondida: [...document.querySelectorAll('.co-wrap *')].filter(e => e.offsetParent !== null && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight - e.clientHeight > 2).map(e => e.id || e.className),
+              legenda: window.echarts ? [...document.querySelectorAll('.co-chart')].filter(e => e.offsetParent !== null).filter(e => { const g = echarts.getInstanceByDom(e); if (!g) return true; const o = g.getOption(), l = o.legend && o.legend[0]; return l && (l.type === 'scroll' || g.getViewOfComponentModel(g.getModel().getComponent('legend')).group.getBoundingRect().height > o.grid[0].top - 8); }).map(e => e.id) : [] }));
+            if (w <= 860) Object.assign(m, await pg.evaluate(letraEToque));
+            abas.push(m);
+          }
+          const ruins = abas.filter(a => a.sobra > 0 || a.escondida.length || a.legenda.length || (a.letra || []).length || (a.toque || []).length);
+          confere(abas.length === 4 && !ruins.length, `${L} ${rota}: as ${abas.length} abas cabem na tela, com listas inteiras e legenda acima do gráfico${w <= 860 ? ', letra de 13 px e toque de 44 px' : ''}`, ruins);
         }
         await digitar(alvo.erro ? alvo.erro.nome.toLowerCase() : 'pt');
         const ss = await sugestoes();
@@ -418,10 +449,15 @@ const ROTAS_PADRAO = [
           return { gritos: gritos.slice(0, 3), comNome: Object.keys(nomes).length, emSigla: ops.filter(o => nomes[o.value] && !o.textContent.includes(nomes[o.value])).map(o => o.value) };
         });
         confere(!ling.gritos.length && !ling.emSigla.length, `${L} Proposições: situação em caixa normal e órgão por extenso (${ling.comNome} órgãos com nome)`, ling);
-        // lista sem resultado: uma frase, sem cabeçalho de colunas, contagem zerada nem botão de baixar
-        await pg.fill('#f [name=q]', 'zzzqqq sem resultado'); await pg.waitForTimeout(500);
-        const vz = await pg.evaluate(() => ({ frase: (document.querySelector('#t .vazio') || {}).textContent || '', resto: document.querySelectorAll('#t table, #t .blocos, #t .tab-barra, #t [data-csv]').length }));
-        confere(vz.frase.length > 10 && !vz.resto, `${L} lista sem resultado vira uma frase, sem tabela vazia`, vz);
+        // filtro que não acha nada: uma frase e o atalho que traz a lista de volta, sem tabela vazia nem conta zerada
+        for (const rota of ['/congresso/proposicoes?', '/municipios?', '/congresso/votacoes?', '/emendas?aba=emendas&', '/emendas?aba=municipios&']) {
+          await abrir(rota + 'q=zzzqqq');
+          const ver = () => pg.evaluate(() => { const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent), f = v('#total, .frase')[0]; return { frase: f ? f.textContent.trim().slice(0, 70) : '', atalho: v('[data-limpar]').length, linhas: v('#conteudo tbody tr, #conteudo .blk, #conteudo .lc, #conteudo .cel').length, zero: v('#conteudo b').filter(b => /^(R\$ )?0$/.test(b.textContent.trim())).length, q: new URLSearchParams(location.search).get('q') }; });
+          const vz = await ver();
+          if (vz.atalho === 1) { await pg.click('[data-limpar]'); await pg.waitForTimeout(700); }
+          const volta = await ver();
+          confere(/^Nenhum/.test(vz.frase) && vz.atalho === 1 && !vz.linhas && !vz.zero && volta.linhas > 5 && !volta.atalho && !volta.q, `${L} ${rota.replace(/[?&]$/, '')}: filtro sem resultado vira uma frase, e “Limpar filtros” traz ${volta.linhas} linhas de volta`, { vz, volta });
+        }
         // faixas de cadeiras: a sigla aparece onde cabe, sem sair do segmento nem encostar na vizinha
         await abrir('/congresso/bancadas');
         const fx = await pg.evaluate(() => [...document.querySelectorAll('.faixa')].map(fa => {

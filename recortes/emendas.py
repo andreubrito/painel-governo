@@ -40,7 +40,7 @@ def nome_proprio(s):
     if not s:
         return s
     out = []
-    for i, p in enumerate(str(s).lower().split()):
+    for i, p in enumerate(re.sub(r"\.{2,}", ".", str(s)).strip(" ,;").lower().split()):      # "PROF.. RAQUEL", "SIRQUEIRA ,": erro de digitação no registro
         partes = p.split("-")
         partes = [x if (x in MINUSCULAS and (i or j)) else x[:1].upper() + x[1:] for j, x in enumerate(partes)]
         out.append("-".join(partes))

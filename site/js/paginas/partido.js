@@ -146,8 +146,8 @@
     const por = i => { const g = {}; ls.forEach(l => { const x = g[l[i]] = g[l[i]] || [l[i], 0, 0]; x[1] += l[6]; x[2] += l[8] + l[9]; }); return Object.values(g).sort((a, b) => b[1] - a[1]); };
     const areas = por(5), ufs = por(3).filter(x => UFS[x[0]]), base = `/emendas?partido=${encodeURIComponent(f.sigla)}`;
     if (!ls.length) return;
-    cx.innerHTML = Q.curto(fx(q('', 'Para quê', `Empenhado por área em ${u}`, Q.bh(areas.slice(0, 8).map(x => [esc(D.funcoes[x[0]]), R(x[1]), x[1], x[2]])) + `<a class="ver" href="${base}&aba=areas">Ver as ${areas.length} áreas</a>`),
-      q('', 'Para onde', `Estado do destino em ${u}`, Q.bh(ufs.slice(0, 8).map(x => [uf(x[0]), R(x[1]), x[1], x[2]])) + `<a class="ver" href="${base}&aba=estados">Ver ${ufs.length === 27 ? 'os 27' : `os ${ufs.length} estados`}</a>`)));
+    cx.innerHTML = Q.curto(fx(q('', 'Para quê', `Empenhado por área em ${u}`, Q.bh(areas.slice(0, 8).map(x => [esc(D.funcoes[x[0]]), R(x[1]), x[1], x[2]])) + `<a class="ver" href="${base}&aba=areas">${areas.length > 8 ? `Ver as ${areas.length} áreas` : 'Abrir em Emendas'}</a>`),
+      q('', 'Para onde', `Estado do destino em ${u}`, Q.bh(ufs.slice(0, 8).map(x => [uf(x[0]), R(x[1]), x[1], x[2]])) + `<a class="ver" href="${base}&aba=estados">${ufs.length > 8 ? `Ver os ${ufs.length}${ufs.length === 27 ? '' : ' estados'}` : 'Abrir em Emendas'}</a>`)));
   }
 
   // ---------- prefeitos: a eleição de 2024 é completa; quem está no cargo hoje é confirmado aos poucos ----------

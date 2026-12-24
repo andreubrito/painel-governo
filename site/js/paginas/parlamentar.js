@@ -78,7 +78,7 @@
     const g = [];
     l.forEach(c => { const u = g[g.length - 1]; if (u && u[0] === c[1]) u[1].push(c); else g.push([c[1], [c]]); });
     const mx = Math.max(...l.map(c => c[6])), RES = { e: vira(p, 'Eleito'), s: 'Suplente', n: `Não ${vira(p, 'eleito')}` }, tem = r => l.some(c => c[5] === r);
-    return `<div class="elei"><h3>Votos em cada eleição, em milhares</h3><div>${g.map(([cargo, xs]) => `<div style="flex-grow:${xs.length}">${Q.cols(xs.map(c => [`’${String(c[0]).slice(2)}`, c[6], c[6], `<b>${c[0]}, ${esc(minusc(vira(p, cargo)))}${c[2] ? ', ' + esc(c[2]) : ''}</b><br>${n(c[6])} votos, ${esc(part(c[4]))}<br>${RES[c[5]]}`, c[5] === 'e' ? '' : 'cz']), 104, { mx, topo: v => n(v / 1000, v < 9950 ? 1 : 0), alt: xs.map(c => `${c[0]}: ${n(c[6])} votos`).join('; ') })}<p class="elei__cargo">${esc(vira(p, cargo))}</p></div>`).join('')}</div>
+    return `<div class="elei"><h3>Votos em cada eleição, em milhares</h3><div>${g.map(([cargo, xs]) => `<div style="flex-grow:${xs.length};max-width:${Math.max(112, xs.length * 92)}px">${Q.cols(xs.map(c => [`’${String(c[0]).slice(2)}`, c[6], c[6], `<b>${c[0]}, ${esc(minusc(vira(p, cargo)))}${c[2] ? ', ' + esc(c[2]) : ''}</b><br>${n(c[6])} votos, ${esc(part(c[4]))}<br>${RES[c[5]]}`, c[5] === 'e' ? '' : 'cz']), 104, { mx, topo: v => n(v / 1000, v < 9950 ? 1 : 0), alt: xs.map(c => `${c[0]}: ${n(c[6])} votos`).join('; ') })}<p class="elei__cargo">${esc(vira(p, cargo))}</p></div>`).join('')}</div>
       ${Q.leg2([tem('e') && ['', RES.e], (tem('n') || tem('s')) && ['n', tem('n') && tem('s') ? `${RES.n} ou suplente` : tem('n') ? RES.n : 'Suplente']].filter(Boolean))}<p class="fonte">TSE, eleições de 1994 a 2026.</p></div>`;
   }
 
@@ -106,7 +106,7 @@
   const subEm = p => `${R(soma(p.emendas.anos, 2))} empenhados em emendas individuais desde ${p.emendas.anos[0][0]}`;
 
   // ---------- cidades: votos de 2026 em tom, emendas em círculo ----------
-  const CARGO_2026 = { deputado: 'deputado federal', senador: 'senador', governador: 'governador', presidente: 'presidente' };
+  const cargo26 = (v, f) => ({ deputado: f ? 'deputada federal' : 'deputado federal', estadual: `${f ? 'deputada' : 'deputado'} ${v.uf === 'DF' ? 'distrital' : 'estadual'}`, senador: f ? 'senadora' : 'senador', governador: f ? 'governadora' : 'governador', presidente: 'presidente' })[v.cargo];
   const FAIXAS = { deputado: [1, 5, 10, 20], outros: [10, 20, 30, 40] };
   let munP = null;
   const dadosMun = p => munP = munP || json(`parlamentar_mun/${p.id}.json`);
@@ -270,7 +270,7 @@
     return (temEm ? `<div id="emendas">${fx(q('p', tituloFalta(p), subEm(p), graficoAnos(p, 210)), q('g', 'Por área', `Emendas de ${e.anos[0][0]} a ${e.anos[e.anos.length - 1][0]}`, areas(p, 9) + Q.leg2(Q.EMP_PAGO) + NOTA_EM(p)))}</div>` : '')
       + (temMapa(p) ? fx(q('i', ...TIT_MAPA(p), '<div id="mapaE" class="mapa-cx"></div>')) : '')
       + (temCidades(p) ? `<section class="bloco" id="municipios"><div class="bloco__top"><h2>Cidade por cidade</h2></div>
-        <p class="bloco__sub">${v ? `Em 2026 concorreu a ${CARGO_2026[v.cargo]}${v.uf !== 'BR' ? ' por ' + P.lEst(v.uf) : ''}${t ? ` e teve ${num(t.votos)} votos${v.t2 ? ' no 1º turno' : ''}` : ''}. ` : 'Não aparece entre os candidatos de 2026 a presidente, governador, senador ou deputado federal. '}Emendas: empenhos de 2023 em diante com aplicação em cada cidade. Uma coluna não explica a outra.</p>
+        <p class="bloco__sub">${v ? `Em 2026 concorreu a ${cargo26(v, p.sexo === 'F')}${v.uf !== 'BR' ? ' por ' + P.lEst(v.uf) : ''}${t ? ` e teve ${num(t.votos)} votos${v.t2 ? ' no 1º turno' : ''}` : ''}. ` : 'Não aparece entre os candidatos de 2026 a presidente, governador, senador ou deputado. '}Emendas: empenhos de 2023 em diante com aplicação em cada cidade. Uma coluna não explica a outra.</p>
         <div id="tMun"><p class="carregando">Carregando as cidades…</p></div><div id="fMun"></div></section>` : '')
       + (temEm ? `<section class="bloco"><div class="bloco__top"><h2>Ano por ano</h2></div><div id="tEmAno"></div>
         <p class="nota"><a href="/emendas?autor=${encodeURIComponent(p.id)}&ano=todos&aba=emendas">Ver cada emenda no painel de emendas</a>. Empenho é a reserva do dinheiro; pagamento é a saída. Nada aqui é comparado com os votos dados em Plenário.</p>${fonte(e.fonte)}</section>` : '');
@@ -303,12 +303,12 @@
   function abaProposicoes({ p, camara }) {
     const todos = p.autorias_ano || [], anos = todos.filter(x => x[0] >= '2023'), antes = todos.filter(x => x[0] < '2023').reduce((s, x) => s + x[1], 0), tipos = p.autorias_tipo || [], ela = p.sexo === 'F', rel = p.relatorias_n || {}, agora = rel.agora || 0;
     const legislatura = camara ? 'PL, PLP, PEC, MPV, PLN, PDL e PLV desde 2023' : 'PL, PLP, PEC e PDL com tramitação nesta legislatura';
-    return fx(q('t', 'Onde estão os projetos', p.n_autorias ? 'Toque numa barra para ver só esses na lista' : '', '<div id="desf"></div>'),
+    return fx(p.n_autorias ? q('t', 'Onde estão os projetos', 'Toque numa barra para ver só esses na lista', '<div id="desf"></div>') : '',
         anos.length ? q('t', 'Apresentados por ano', '', Q.cols(anos.map(([a, t, um]) => [a, t, um, `${a}: ${nq(t, 'projeto', 'projetos')}, ${n(um)} como ${ela ? 'primeira autora' : 'primeiro autor'}`]), 168, { topo: n, alt: `Projetos por ano: ${anos.map(x => `${x[0]}, ${x[1]}`).join('; ')}` }) + Q.leg2([['', ela ? 'Primeira autora' : 'Primeiro autor'], ['l', ela ? 'Coautora' : 'Coautor']]) + (antes ? `<p class="sub">Mais ${n(antes)} de antes de 2023, ${camara ? 'votados' : 'com andamento'} nesta legislatura.</p>` : '')) : '',
         tipos.length ? q('t', 'Por tipo', '', Q.bh(tipos.slice(0, 6).map(([s, k]) => [esc(TIPO_PROP[s] || s), n(k), k]))) : '')
       + `<div id="autorias">${fx(q('i', 'Projetos de autoria', `${legislatura}, inclusive em coautoria`, `<div id="tAut"></div>
-        <p class="fonte">“Aprovados na Casa de origem” são os que seguiram para a outra Casa, para o Congresso ou para a sanção. As barras contam todos os projetos de autoria.</p>${fonte(p.fonte)}`))}</div>`
-      + ((p.relatorias || []).length ? `<div id="relatorias">${blocoRelatorias(p, ela, agora)}</div>` : '');
+        ${p.n_autorias ? '<p class="fonte">“Aprovados na Casa de origem” são os que seguiram para a outra Casa, para o Congresso ou para a sanção. As barras contam todos os projetos de autoria.</p>' : ''}${fonte(p.fonte)}`))}</div>`
+      + ((p.relatorias || []).length ? `<div id="relatorias">${blocoRelatorias(p, ela, agora)}</div>` : '') + (p.n_autorias ? '' : '<div id="desf" hidden></div>');
   }
   function blocoRelatorias(p, ela, agora) {
     const minhas = p.relatorias.filter(x => x.grupo === 'agora'), falta = minhas.filter(x => x.situacao === 'Aguardando Parecer').length, prontos = minhas.length - falta, orgaos = {};
