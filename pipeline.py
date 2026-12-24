@@ -17,6 +17,7 @@ Pastas (fora do git):
   dados/historico.json   execuções anteriores, para a página de saúde
 
 Para simular a queda de uma fonte: PAINEL_DERRUBAR=senado python pipeline.py
+Para ensaiar a rápida sobre uma completa feita antes das 5h (às 3h, por exemplo): PAINEL_HORA_COMPLETA=3 python pipeline.py --rapida
 
 Prazos (para um serviço que para de responder não prender a rotina):
   PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600; os repasses e as candidaturas têm 1500, em PRAZO_PROPRIO); passado o prazo, a fonte falha e vale o dado anterior
@@ -84,8 +85,9 @@ def gravar_json(caminho, obj):
 # Fontes com coleta rápida. O Congresso é leve e sai inteiro também nos horários do dia; o TSE não muda.
 RAPIDAS = ("camara", "senado")
 # A rápida parte da completa da manhã. Se não houve completa desde as 5h (a Câmara refaz os arquivos anuais até
-# ~4h10), a rotina da manhã falhou, atrasou ou não foi disparada, e a fonte é coletada inteira.
-HORA_COMPLETA = 5
+# ~4h10), a rotina da manhã falhou, atrasou ou não foi disparada, e a fonte é coletada inteira. Os testes rodam a
+# qualquer hora e mudam o corte para a hora da completa que acabaram de fazer.
+HORA_COMPLETA = int(os.environ.get("PAINEL_HORA_COMPLETA", "5"))
 
 
 def completa_em_dia(atualizado_em, momento=None):

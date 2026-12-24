@@ -88,6 +88,10 @@ jobs:
       - name: Rotina rápida sobre o dado da completa (horários de 13h07 e 18h07)
         if: steps.rede.outputs.trocar != 'sim'
         run: |
+          # A rápida só vale sobre uma completa feita desde as 5h, e o teste roda a qualquer hora: aqui o corte é a hora da completa que
+          # acabou de rodar. Em 24/12/2026 ela terminou às 4h55 e a rápida, às 5h37, coletou tudo de novo, como manda a regra.
+          PAINEL_HORA_COMPLETA=$(python -c "import json; print(int(min(json.load(open(f'dados/base/{f}/_coleta.json'))['atualizado_em'] for f in ('camara', 'senado'))[11:13]))")
+          export PAINEL_HORA_COMPLETA
           PAINEL_FOTOS_SEGUNDOS=0 PAINEL_FOLHAS_SEGUNDOS=0 PAINEL_SATELITE_SEGUNDOS=0 python pipeline.py --rapida
           python - <<'PY'
           import json
