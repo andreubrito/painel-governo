@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5614-2026",
+ "rotulo": "PL 5614/2026",
+ "dica": "Impede a penhora, em cobrança de dívida fiscal, da aposentadoria ou pensão de quem tem 60 anos ou mais, quando for a principal renda e não houver outros meios de pagar sem comprometer o sustento.",
+ "ficha": "Na execução fiscal, torna impenhoráveis aposentadorias e pensões de quem tem 60 anos ou mais, se forem a principal renda, se não houver outros bens ou rendimentos para pagar sem comprometer o sustento próprio e dos dependentes e sem indícios de fraude. O devedor precisa comprovar as condições, e a Fazenda tem 15 dias para indicar bens ou contestar. A dívida continua exigível, e a proteção cessa se a situação econômica mudar. Segue aplicável a regra do art. 833, § 2º, do Código de Processo Civil.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2648421",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185122"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185122",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-10-20",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

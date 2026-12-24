@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5065-2026",
+ "rotulo": "PL 5065/2026",
+ "dica": "Permite deduzir da base de cálculo do Imposto de Renda da Pessoa Física gastos em benefício de pessoa idosa com atividade física, nutrição, prevenção de quedas, reabilitação, estímulo cognitivo e tecnologias assistivas.",
+ "ficha": "Permite deduzir, na base de cálculo do Imposto de Renda da Pessoa Física, gastos feitos no ano em benefício de pessoa idosa. Entram serviços e programas de atividade física, nutrição, prevenção de quedas, reabilitação funcional e estimulação cognitiva. Entram também tecnologias assistivas voltadas à capacidade funcional, à autonomia e ao envelhecimento saudável.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2643713",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172207"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172207",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-08-13",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

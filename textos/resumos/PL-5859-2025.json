@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5859-2025",
+ "rotulo": "PL 5859/2025",
+ "dica": "Regulamenta a atividade de cuidador de pessoa idosa e cria piso salarial de R$ 3.242,00 por quarenta horas semanais para os empregados no setor privado, inclusive domésticos.",
+ "ficha": "Exige do cuidador de idosos dezoito anos, ensino fundamental e curso de formação; quem já atua tem 2 anos para fazer o curso. Proíbe atos privativos de profissões regulamentadas e procedimentos invasivos incompatíveis com a qualificação. Cria piso mensal de R$ 3.242,00 por quarenta horas semanais para empregados do setor privado, inclusive domésticos, proporcional em tempo parcial e reajustado todo ano pelo INPC. Vale após 180 dias da publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2584956",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212720"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212720",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-21",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "chave": "PL-5808-2026",
+ "rotulo": "PL 5808/2026",
+ "dica": "Muda a tabela de funções de confiança do Tribunal de Contas da União, com valores que produzem efeito financeiro a partir de 1º de janeiro de 2027.",
+ "ficha": "Substitui o anexo do plano de carreira do Tribunal de Contas da União que trata das funções de confiança. A nova tabela traz 913 funções, com valores que vão de R$ 2.176,19 (FC-1) a R$ 12.132,98 (FC-8). Os efeitos financeiros começam em 1º de janeiro de 2027.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2652176",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177154",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8ab1060a-ef9d-44c7-8140-b13a53695cc4"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8ab1060a-ef9d-44c7-8140-b13a53695cc4",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
