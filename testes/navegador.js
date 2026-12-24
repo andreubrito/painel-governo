@@ -1057,8 +1057,9 @@ const letraEToque = () => {
           const vis = (s, min) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width >= min && r.height >= min && r.left >= 0 && r.right <= larg + 1; };
           const foto = document.querySelector('.quem__foto');
           if (foto) await foto.decode().catch(() => {});
+          const cartaNaBase = !!((await (await fetch('/recortes/meta.json')).json()).fontes || {}).carta;   // sem a base do IBGE, o mapa sai só com o contorno e os vizinhos
           const abre = s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : { width: 0 }; }, mapa = abre('.carta svg'), eu = abre('.carta path.eu'), nomes = [...document.querySelectorAll('.carta .nms text')].map(x => x.textContent), br = x => x.toLocaleString('pt-BR');
-          return { h1: document.querySelector('.cabf h1').textContent, bandeira: vis('.cabf .band', 14), mapa: vis('.carta--ok svg', 200), encarte: vis('.carta .enc svg', 40), camara: !!document.querySelector('.pcam'),
+          return { cartaNaBase, h1: document.querySelector('.cabf h1').textContent, bandeira: vis('.cabf .band', 14), mapa: vis('.carta--ok svg', 200), encarte: vis('.carta .enc svg', 40), camara: !!document.querySelector('.pcam'),
             // o contorno da cidade cai dentro do mapa, com os vizinhos em volta e o nome dela escrito
             dentro: eu.width > 20 && eu.left >= mapa.left - 1 && eu.right <= mapa.right + 1 && eu.top >= mapa.top - 1 && eu.bottom <= mapa.bottom + 1, vizinhos: new Set([...document.querySelectorAll('.carta .lug a[data-i]')].map(a => a.dataset.i)).size, nome: nomes[0], nomes: nomes.length, vias: !!document.querySelector('.carta .br[d], .carta .br path'),
             fatos: [...document.querySelectorAll('.fatos strong')].map(x => x.textContent.replace(/\s+/g, ' ')), base: ref.perfil ? [br(m.pop), String((m.perfil.idh[2][0] / 1000).toFixed(3)).replace('.', ','), `${m.perfil.n[0]} anos`, `R$ ${br(Math.round(m.perfil.n[13]))}`] : [br(m.pop)],
@@ -1066,7 +1067,7 @@ const letraEToque = () => {
             naBase: 1 + ['rep', 'em', 'bf'].filter(k => ref[k]).length,   // PIB, repasses, emendas e Bolsa Família: a fonte que nunca foi lida não vira número
             aberto: document.querySelectorAll('.abt button').length };
         });
-        confere(al.h1 === 'Recife' && al.bandeira && al.mapa && al.encarte && al.dentro && al.vizinhos >= 6 && al.nome === 'Recife' && al.nomes >= 4 && al.vias && al.camara && al.foto === al.fotoNaBase && al.abas === al.comPerfil && al.numeros === al.naBase && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o mapa com ${al.nomes} nomes, ${al.numeros} comparações, o que está em andamento e ${al.abas} abas`, al);
+        confere(al.h1 === 'Recife' && al.bandeira && al.mapa && al.encarte && al.dentro && al.vizinhos >= 6 && (!al.cartaNaBase || al.nome === 'Recife' && al.nomes >= 4 && al.vias) && al.camara && al.foto === al.fotoNaBase && al.abas === al.comPerfil && al.numeros === al.naBase && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o mapa com ${al.nomes} nomes, ${al.numeros} comparações, o que está em andamento e ${al.abas} abas`, al);
         confere(al.base.every((v, i) => al.fatos[i] === v) && (al.base.length < 4 || al.fatos.length === 6), `${L} os números básicos do alto são os da base (${al.fatos.join(', ')})`, { tela: al.fatos, base: al.base });
         // cada comparação abre maior: a sigla em cada ponto, sem um em cima do outro, a posição certa e a volta para o botão
         await pg.click('.regs > button[data-cmp="pib"]'); await pg.waitForSelector('dialog[open] .cmpl');
@@ -1080,10 +1081,10 @@ const letraEToque = () => {
         const j2 = await pg.evaluate(() => ({ aberta: !!document.querySelector('dialog[open]'), foco: document.activeElement.dataset.cmp, url: location.search }));
         confere(/comparar=pib/.test(j1.url) && j1.pontos === j1.base && j1.lista === j1.base && j1.siglas === j1.base && !j1.sobre && j1.dito.includes(`${j1.lugar}ª de ${j1.base} capitais`) && +j1.valor === j1.eu && j1.cabe && j1.csv === 1 && !j2.aberta && j2.foco === 'pib' && !/comparar/.test(j2.url), `${L} a comparação abre maior, com as ${j1.pontos} capitais na linha, cada uma com a sigla do estado, e o Recife em ${j1.lugar}º, e o Esc devolve ao botão`, { j1, j2 });
         // o mapa abre maior, com mais nomes, e leva à ficha do vizinho
-        await pg.click('.carta__bt'); await pg.waitForSelector('dialog[open] .carta--ok .nms text');
+        await pg.click('.carta__bt'); await pg.waitForSelector(`dialog[open] .carta--ok ${al.cartaNaBase ? '.nms text' : 'path.eu'}`);
         const mg = await pg.evaluate(() => { const d = document.querySelector('dialog[open]'), s = d.querySelector('.carta svg').getBoundingClientRect(); return { larg: Math.round(s.width), nomes: d.querySelectorAll('.nms text').length, olinda: (d.querySelector('.lug a[data-i="2609600"]') || { getAttribute() {} }).getAttribute('href') }; });
         await pg.click('dialog[open] [data-fecha]');
-        confere(mg.larg >= (w === 390 ? 700 : 900) && mg.nomes > al.nomes && mg.olinda === '/municipio?id=2609600', `${L} o mapa abre maior (${mg.larg} pixels), com ${mg.nomes} nomes, e leva à ficha do vizinho`, mg);
+        confere(mg.larg >= (w === 390 ? 700 : 900) && (!al.cartaNaBase || mg.nomes > al.nomes) && mg.olinda === '/municipio?id=2609600', `${L} o mapa abre maior (${mg.larg} pixels), com ${mg.nomes} nomes, e leva à ficha do vizinho`, mg);
         if (al.comPerfil === 6) {
           await pg.click('#aba-perfil'); await pg.waitForSelector('#painel-perfil .pir');
           const pf = await pg.evaluate(async () => {

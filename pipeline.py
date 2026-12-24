@@ -202,7 +202,7 @@ def gerar_recortes(dados, cfg, hoje, log):
         if c:
             # a lista de arquivos baixados só serve ao coletor; meta.json é lido por toda página e fica pequeno
             meta[f] = {"atualizado_em": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"),
-                       "resumo": {k: v for k, v in (c.get("resumo") or {}).items() if k not in ("arquivos", "lidos")}}
+                       "resumo": {k: v for k, v in (c.get("resumo") or {}).items() if k not in ("arquivos", "lidos") and not (f == "perfil" and k == "anos")}}
     saida_nova = os.path.join(dados, "recortes_novo")
     shutil.rmtree(saida_nova, ignore_errors=True)
     t0 = time.time()
