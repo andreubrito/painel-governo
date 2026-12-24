@@ -445,6 +445,8 @@ def validar_municipios(saida, ok, erro, aviso):
         if r and any(abs(sum(b[1][j] for b in r["blocos"]) - r["total"][j]) > 1 for j in range(len(r["total"]))):
             ruins += 1
     (ok if ruins == 0 else erro)(f"fichas da amostra com soma que não fecha: {ruins}")
+    duvidas = [x for uf in sorted(est) for x in ((_ler(saida, f"estado/{uf}.json").get("prog") or {}).get("pac") or {}).get("a_conferir") or []]
+    (ok if len(duvidas) <= 20 else aviso)(f"propostas do Novo PAC com valor a conferir na fonte, fora das somas: {len(duvidas)}")
     c = lista.get("prefeitos")
     if c:
         sem_fonte = sum(1 for x in ls if x[col["cargo"]] and not (x[col["cargo_fontes"]] and x[col["cargo_em"]]))

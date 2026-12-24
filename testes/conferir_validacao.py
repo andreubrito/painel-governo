@@ -12,13 +12,18 @@ Casos tirados do que aconteceu em 18 e 19/12/2026:
 - Em 22/12/2026, a segunda coleta do dia leu só oito arquivos de notícias e reprovou à toa: o mínimo era o de um dia inteiro.
 - Em 24/12/2026, o servidor do MDS estava fora do ar. A rotina rápida, que não lê o Bolsa Família, apagava a falha da manhã, e a
   página de saúde dizia que tudo estava atualizado. Vale a última leitura de cada fonte, e a rápida tenta de novo a que falhou.
+- Em 24/12/2026, quatro propostas do Novo PAC estavam na fonte com zeros a mais (R$ 2,8 bilhões para 20 moradias em Bernardino de Campos).
+  O valor que passa de dez vezes o das maiores do mesmo programa fica fora das somas; obra grande de verdade não pode sair.
 """
 import os
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+import duckdb  # noqa: E402
+
 from pipeline import SO_NA_COMPLETA, FONTES, fontes_da_vez, ultima_leitura  # noqa: E402
+from tratamento.municipios import visao_novo_pac  # noqa: E402
 from validacao.regras import SEM_EMENTA_MAXIMO, regra_materias, regra_queda_vetos, regra_sem_ementa  # noqa: E402
 
 
@@ -81,6 +86,17 @@ LEITURAS = [
 ]
 
 
+# propostas comuns de cada programa (valor e quantas, como na fonte em 24/12/2026) e os casos que decidem a regra
+PAC_COMUM = [("Moradias", 2.8e6, 3000), ("Moradias", 6.5e6, 920), ("Ambulâncias", 4.1e5, 460), ("Ambulâncias", 5.7e6, 18), ("Mobilidade", 1.3e8, 73)]
+PAC = [
+    ("R$ 2,8 bilhões para 20 moradias", "Moradias", 2.80014e9, True),
+    ("R$ 130 milhões para 50 moradias", "Moradias", 1.3e8, True),
+    ("100 moradias numa cidade maior", "Moradias", 1.95e7, False),
+    ("ambulâncias para um estado inteiro", "Ambulâncias", 3e7, False),
+    ("metrô, em programa com poucas propostas", "Mobilidade", 3.47e9, False),
+]
+
+
 def main():
     falhas = 0
     for desc, hist, esperada, lidas in LEITURAS:
@@ -103,7 +119,16 @@ def main():
         certo = nivel == esperado
         falhas += not certo
         print(f"{'ok ' if certo else 'ERRO'} notícias · {desc}: {nivel} — {msg}")
-    total = len(LEITURAS) + len(VETOS) + len(EMENTA) + len(MATERIAS)
+    con = duckdb.connect()
+    con.execute("create table t(programa varchar, valor double)")
+    con.executemany("insert into t select ?, ? from range(?)", PAC_COMUM + [(p, v, 1) for _, p, v, _ in PAC])
+    visao_novo_pac(con, "t")
+    for desc, prog, valor, duvida in PAC:
+        marca, vale = con.execute("select a_conferir, vale from pac where programa = ? and valor = ?", [prog, valor]).fetchone()
+        certo = marca == duvida and vale == (0 if duvida else valor)
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} Novo PAC · {desc}: {'a conferir, fora da soma' if marca else 'entra na soma'}")
+    total = len(LEITURAS) + len(VETOS) + len(EMENTA) + len(MATERIAS) + len(PAC)
     print(f"{total - falhas} de {total} casos conferidos")
     sys.exit(1 if falhas else 0)
 

@@ -857,6 +857,9 @@ html:has(.jan[open]){overflow:hidden}
 .cols .v{display:block;color:var(--ink);padding-bottom:5px;white-space:nowrap}
 .cols .r{display:block;padding-top:7px;white-space:nowrap}
 .cols--10{gap:8px}
+/* muitos anos lado a lado: o número só na maior coluna e na última */
+.cols--18{gap:5px}.cols--18 > div:not(.dst) .v,.cols--18 .nd .e{visibility:hidden}
+.cols--18 .v{margin:0 -24px}.cols--18 > :first-child .v{margin-left:0;text-align:left}.cols--18 > :last-child .v{margin:0 0 0 -48px;text-align:right}
 .cols .ap .e{opacity:.42}.cols .fut .e{visibility:hidden}
 .cols.mm{gap:2px}.cols.mm .e{border-radius:1.5px 1.5px 0 0}.cols.mm .par .e{opacity:.45}
 .anos{display:grid;font-size:13px;line-height:18px;color:var(--sec);padding-top:7px;white-space:nowrap}.anos .fim{justify-self:end}
@@ -920,6 +923,9 @@ html:has(.jan[open]){overflow:hidden}
 .tr--r{overflow:visible}.tr--r b{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
 .leg2 :is(.v0,.v1,.v2){border-radius:50%}.leg2 .v1{background:var(--area-3)}.leg2 .v2{background:none;box-shadow:inset 0 0 0 2px var(--neutro)}
 .q > .regs{margin-top:18px}.q > h3 + .regs{margin-top:10px}.q.p > .regs{grid-template-columns:minmax(0,1fr)}
+/* as réguas de um quadro de largura inteira ficam na mesma linha, com o título em duas */
+.q.i > .regs{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 36px}.q.i > .regs > button > span:first-child{min-height:40px;align-items:flex-start}.q.i > .regs .fonte{max-width:none}
+.q.i > .regs:not(:has(> button:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
 .leg2 .r{width:2px;height:14px;border-radius:0;background:var(--ink)}
 .fch h3.h3--1{margin-top:18px}.fch .lado h3.h3--1{margin-top:0}.fch h3.h3--2{margin:44px 0 0;font-size:22px;line-height:29px;font-weight:400}.h3--2 b{font-weight:400;color:var(--area)}
 :is(.q.t,.q.p) :is(.dp--p,.dp--v) .dp__c .dp__e{display:none}
@@ -1001,6 +1007,8 @@ html:has(.jan[open]){overflow:hidden}
 .cad .c1{background:var(--area)}.cad .c2{background:var(--area-3)}.cad .c3{background:var(--critica)}
 /* filtro das emendas: cada tipo de autor é um botão com o próprio gráfico */
 .tipos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+/* seis tipos (com o relator-geral): os seis na mesma linha, ou duas de três, para nenhum ficar sozinho */
+.tipos:has(> :nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}
 .fch .tipos button{border:1px solid var(--line-2);border-radius:14px;padding:16px 16px 12px;display:block;width:100%;min-width:0}
 .fch .tipos button:hover{border-color:var(--neutro)}
 .fch .tipos button[aria-pressed="true"]{border-color:var(--area);box-shadow:inset 0 0 0 1px var(--area)}
@@ -1115,7 +1123,7 @@ html:has(.jan[open]){overflow:hidden}
   .tab-barra .bt,.tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.troca,.ampl,.carta__bt,.jan,.folha,.ver,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
   .abas :is(a,button):not([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]),.seg :is(a,button):not([aria-pressed="true"],[aria-current="true"]){display:none}
   .tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}
-  .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3,.abas{break-after:avoid}
+  .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3,h2 + .sub,.abas{break-after:avoid}
   .q.i:not(:has(.grafico)){break-inside:auto}.grafico{break-inside:avoid}details:is(.mais,:has(> summary.lnk)):not([open]){display:none}
   .impresso{display:block}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
 }
@@ -1124,7 +1132,11 @@ html:has(.jan[open]){overflow:hidden}
 @media screen and (min-width:1081px) and (max-width:1180px){.q.t .tq :is(th,td){padding-right:12px}.q.t .tq :is(th,td):last-child{padding-right:0}}
 @media screen and (max-width:1100px){
 }
+@media screen and (max-width:1279px){
+  .tipos:has(> :nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media screen and (max-width:1080px){
+  .q.i > .regs,.q.i > .regs:not(:has(> button:nth-child(4))){grid-template-columns:repeat(2,minmax(0,1fr))}.q.i > .regs > button > span:first-child{min-height:0}
   .abre{grid-template-columns:minmax(0,1fr);gap:36px}
   .ests{grid-template-columns:repeat(4,minmax(0,1fr))}
   .fx{gap:0 48px}
@@ -1274,6 +1286,7 @@ html:has(.jan[open]){overflow:hidden}
   .fch .pp{min-height:44px}
   .fch .liga{display:inline;min-height:0}
   .tipos button:first-child{grid-column:1/-1}
+  .cols--18{gap:3px}.cols--18 > div:nth-child(even) .r{visibility:hidden}
   .cel5 :is(.bh,.rk) > li:nth-child(n+6),.cel5 .emt tbody tr:nth-child(n+6){display:none}   /* no celular o ranking mostra cinco; o resto está no atalho "Ver" logo abaixo */
 }
 @media screen and (max-width:600px){
@@ -1286,7 +1299,9 @@ html:has(.jan[open]){overflow:hidden}
   .abt > div{grid-template-columns:minmax(0,1fr);gap:0}.fch .abt button:last-child{border-bottom:0}
   .fch .abt button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}
   .abt button strong{order:2;font-size:22px;line-height:40px}
-  .tipos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tipos,.tipos:has(> :nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tipos button:last-child:nth-child(even){grid-column:1/-1}   /* o primeiro ocupa a linha: com número par, o último também, para não sobrar um vazio ao lado dele */
+  .q.i > .regs,.q.i > .regs:not(:has(> button:nth-child(4))){grid-template-columns:minmax(0,1fr)}
   .tipos button:not(:first-child) .cols > div:not(:first-child,:last-child) .r{visibility:hidden}.tipos .cols .r{white-space:nowrap}
   .tipos .cols > div:first-child .r{margin-right:-12px;text-align:left}.tipos .cols > div:last-child .r{margin-left:-12px;text-align:right}
   .nums{gap:8px 28px}

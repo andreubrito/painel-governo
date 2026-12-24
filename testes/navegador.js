@@ -1269,6 +1269,33 @@ const letraEToque = () => {
         await pg.click('#aba-repasses'); await pg.waitForTimeout(300);
         const re = await pg.evaluate(() => ({ url: location.search, fpm: /Fundo de Participação dos (Municípios|Estados)/.test(document.getElementById('painel-repasses').textContent) }));
         confere(/aba=repasses/.test(re.url) && re.fpm, `${L} os repasses do estado aparecem por tipo de transferência`, re);
+        // os programas do estado: o mapa e a lista das 15 cidades trocam juntos e ficam na URL, por habitante a ordem é outra, as colunas
+        // somam o total de moradias e os tipos de obra somam o Novo PAC. Sem uma das quatro fontes nesta coleta, vale o que houver
+        await vai('/estado?uf=PE&aba=programas'); await pg.waitForSelector('#progL .fila li, #progL li');
+        const lerProg = () => pg.evaluate(async () => {
+          const [d, ref, nm] = await Promise.all(['estado/PE', 'municipios_ref', 'nomes'].map(async a => (await fetch(`/recortes/${a}.json`)).json())), p = d.prog, k = new URLSearchParams(location.search).get('programa') || 'bolsa', hab = !!document.querySelector('#progL [data-v="habitante"][aria-pressed="true"]');
+          const c = p.cid[k === 'bolsa' ? 'bf' : k], t = document.getElementById('painel-programas'), larg = document.documentElement.clientWidth;
+          return { url: location.search, fontes: ['bf', 'mcmv', 'pac', 'mm'].filter(x => ref[x]).length, reguas: t.querySelectorAll('.regs > button').length, mapa: t.querySelectorAll('#progM svg a').length, tit: t.querySelector('#progL h2').textContent,
+            ids: [...t.querySelectorAll('#progL li a')].filter(a => a.offsetParent).map(a => a.getAttribute('href').split('=')[1]), base: (hab ? c[1] : c[0]).slice(0, 15).map(x => x[0]), hab,
+            anos: ref.mcmv ? p.mcmv.anos.reduce((a, x) => a + x[1], 0) === p.mcmv.ogu.uh : true, colunas: t.querySelectorAll('#mcmv .cols--18 > *').length,
+            pac: ref.pac ? Math.abs(p.pac.programas.reduce((a, x) => a + x[2], 0) - (p.pac.municipios || [0, 0])[1] - (p.pac.outros || [0, 0])[1]) < 1 : true, tipos: ref.pac ? new Set(p.pac.programas.map(x => nm.pac[x[0]][1])).size : 0, linhas: t.querySelectorAll('#novo-pac .bh li').length,
+            csv: t.querySelectorAll('[data-csvq]').length, dentro: [...t.querySelectorAll('.q')].every(q => { const r = q.getBoundingClientRect(); return !r.width || r.left >= 0 && r.right <= larg + 1; }) };
+        });
+        const p1 = await lerProg(), bts = await pg.locator('#painel-programas [data-prog]').count();
+        await pg.locator('#painel-programas [data-prog]').last().click(); await pg.waitForTimeout(250);
+        const p2 = await lerProg();
+        await pg.locator('#progL button', { hasText: /^Por / }).click(); await pg.waitForTimeout(250);
+        const p3 = await lerProg(), igual = x => x.ids.length === 15 && x.ids.join() === x.base.join();
+        confere(p1.fontes === 4 ? p1.reguas === 4 && bts === 4 && p1.anos && p1.colunas >= 18 && p1.pac && p1.linhas === Math.min(8, p1.tipos) && p1.csv >= 4 : p1.reguas === p1.fontes, `${L} os programas do estado: ${p1.reguas} comparações, moradias por ano e ${p1.tipos} tipos de obra que somam o total`, p1);
+        confere(p1.mapa >= 184 && igual(p1) && /programa=/.test(p2.url) && p2.tit !== p1.tit && igual(p2) && p3.hab && igual(p3) && p3.ids.join() !== p2.ids.join() && [p1, p2, p3].every(x => x.dentro), `${L} o mapa e as 15 cidades trocam de programa, com a opção por habitante (${p2.tit})`, { p1: p1.ids, p2, p3: p3.ids });
+        // a cidade ao lado do estado e do país; o valor que a fonte traz com zeros a mais aparece sem número e fora da soma
+        const duvida = await pg.evaluate(async () => { for (const uf of ['PA', 'SP', 'PR']) { const d = await (await fetch(`/recortes/estado/${uf}.json`)).json(), x = ((d.prog || {}).pac || {}).a_conferir; if (x && x.length) return x[0][0]; } return null; });
+        await vai(`/municipio?id=${duvida || '2611606'}&aba=programas`); await pg.waitForSelector('#painel-programas .q');
+        const cd = await pg.evaluate(async id => {
+          const m = await (await fetch(`/recortes/municipio/${id}.json`)).json(), pac = m.prog.pac, t = document.getElementById('painel-programas'), pares = [...t.querySelectorAll('h3')].filter(h => /Parte da população|por mil habitantes|por 10 mil/.test(h.textContent)).map(h => h.nextElementSibling.querySelectorAll('li').length);
+          return { pares, duvidas: pac ? pac.lista.filter(x => x[6]).length : 0, soma: pac ? Math.abs(pac.lista.filter(x => !x[6]).reduce((a, x) => a + x[4], 0) - pac.valor) < 1 : true, tela: [...t.querySelectorAll('#novo-pac .bh li')].filter(l => /valor a conferir/.test(l.textContent)).length, nota: /Fora da soma/.test(t.textContent) };
+        }, duvida || '2611606');
+        confere(cd.pares.length >= 1 && cd.pares.every(x => x === 3) && (!duvida || cd.duvidas > 0) && cd.tela === cd.duvidas && cd.nota === cd.duvidas > 0 && (!cd.duvidas || cd.soma), `${L} os programas da cidade ao lado do estado e do país${cd.duvidas ? `, com ${cd.duvidas} valor(es) a conferir fora da soma` : ''}`, cd);
       } catch (e) { confere(false, `${L} interações`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
