@@ -39,11 +39,33 @@ CORES_JS = [
     ('lin: "#D5D9D4"', 'lin: "{line}"', 1),
     ('backgroundColor: "#101513"', 'backgroundColor: "{ink}"', 1),
     ('color: "#111"', 'color: "{ink}"', 1),
+    # quem vota com o governo: laranja contra, petróleo a favor, nas duas Casas
+    ('casaHist === "camara" ? ["#D9705E", "#EDB5A8", "#F4F5F2", "#A6D0BA", "#4FA27A"] : ["#D9705E", "#EDB5A8", "#F4F5F2", "#A9BDE2", "#5B82C4"]', '["{critica-2}", "{tinta}", "{area-2}"]', 1),
+    ('casaHist === "camara" ? "#0E6B45" : "#1B4B9B"', '"{area}"', 1),
+    ('#0E6B45', '{camara}', 5),
+    ('#1B4B9B', '{senado}', 2),
     ('#101513', '{marca}', 6),
+    ('"700 13px', '"500 13px', 1),
+    ('border-radius:0;box-shadow:none', 'border-radius:8px;box-shadow:none', 1),
 ]
 
 # a letra escrita nos scripts do pacote (gráficos)
 LETRA_JS = [('fontFamily: "Archivo, Arial, sans-serif"', 2), ('px Archivo, Arial', 1)]
+
+# Acertos nos scripts do pacote, com a mesma conferência das cores: o desenho dos gráficos passa por ferramentas/graficos.js,
+# e o nome de partido sai como no resto do painel, sem CAIXA ALTA
+ACERTOS_JS = {
+    "coalizoes.js": [
+        ('CH[id].setOption(opt, true);', 'CO_GRAFICO(CH[id], id, opt, el);', 1),
+        ('"S/PART": "Sem partido" };', '"S/PART": "Sem partido", CIDADANIA: "Cidadania", "sem partido": "Sem partido", outros: "Outros" };', 1),
+        ('data: ps, axisLabel: { color: t.txt }', 'data: ps, axisLabel: { color: t.txt, formatter: nomeP }', 1),
+        ('<b>${ps[p.value[1]]}</b>', '<b>${nomeP(ps[p.value[1]])}</b>', 1),
+        ('</span> ${r[0]}</td>', '</span> ${nomeP(r[0])}</td>', 1),
+        ('${esc(c.partidos)}', '${esc(c.partidos.split(" ").map(nomeP).join(", "))}', 1),
+        ('({ name: p, type: "bar"', '({ name: nomeP(p), type: "bar"', 1),
+    ],
+    "comissoes.js": [('fica verde quando', 'fica em destaque quando', 1)],
+}
 
 
 def le(*p):
@@ -93,6 +115,14 @@ def suaviza(css):
     return css.replace(": 1px", ":1px").replace("#fff", "var(--branco)").replace("#2A322E", "var(--sec)").replace("#8A938D", "var(--ter)").replace("#aab2ad", "var(--ponto)")
 
 
+def acerta(nome):
+    js = le(SITE, nome)
+    for velho, novo, n in ACERTOS_JS[nome]:
+        assert js.count(velho) == n, f"acerto {velho!r}: esperava {n} em {nome}, achei {js.count(velho)}"
+        js = js.replace(velho, novo)
+    return js
+
+
 def cores_js(js, tokens):
     for velho, novo, n in CORES_JS:
         assert js.count(velho) == n, f"cor {velho!r}: esperava {n} no script do pacote, achei {js.count(velho)}"
@@ -100,7 +130,7 @@ def cores_js(js, tokens):
     for velho, n in LETRA_JS:
         assert js.count(velho) == n, f"letra {velho!r}: esperava {n} no script do pacote, achei {js.count(velho)}"
         js = js.replace(velho, velho.replace("Archivo", "Geist"))
-    assert "#101513" not in js and "#55605A" not in js, "sobrou cor do modelo antigo no script do simulador"
+    assert not re.search("#101513|#55605A|#0E6B45|#1B4B9B", js), "sobrou cor do modelo antigo no script do simulador"
     return js
 
 
@@ -161,8 +191,8 @@ def montar(saida, demo):
     arquivos = {
         "coalizoes.css": letras + css_base + "\n" + css_cab + "\n" + le(RAIZ, "ferramentas", "no_site.css"),
         "comissoes.css": css_cm,
-        "coalizoes.js": cores_js(le(SITE, "coalizoes.js"), tokens),
-        "comissoes.js": le(SITE, "comissoes.js"),
+        "coalizoes.js": le(RAIZ, "ferramentas", "graficos.js") + "\n" + cores_js(acerta("coalizoes.js"), tokens),
+        "comissoes.js": acerta("comissoes.js"),
         "coalizoes_dados.js": le(DADOS, "coalizoes_dados.js"),
         "comissoes_dados.js": le(DADOS, "comissoes_dados.js"),
     }
@@ -177,7 +207,7 @@ def montar(saida, demo):
     painel = (f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo, saida), ensure_ascii=False)};</script>\n'
               f'<script src="/js/painel.js?v={h(le(comum))}" defer></script>\n')
     cab = topo.replace("{{NOME}}", esc(cfg["nome"])).replace("{{SELO}}", esc(cfg["selo"]))
-    baixar = lambda chave, rot: (f' <a class="unico" href="/{PASTA}/{UNICOS[chave]}" download>Baixar {rot} em arquivo único</a>, '
+    baixar = lambda chave, rot: (f' <a href="/{PASTA}/{UNICOS[chave]}" download>Baixar {rot} em arquivo único</a>, '
                                  'que abre sem internet.')
 
     # Simulador de coalizões
@@ -186,7 +216,7 @@ def montar(saida, demo):
                  cabeca + f'  <link rel="stylesheet" href="{url("coalizoes.css")}">',
                  cab,
                  painel + f'<script src="/vendor/echarts.min.js"></script>\n<script src="{url("coalizoes_dados.js")}"></script>\n<script src="{url("coalizoes.js")}"></script>',
-                 ' Veja também: <a href="/comissoes" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">Comissões e blocos</a>.'
+                 ' Veja também: <a href="/comissoes">Comissões e blocos</a>.'
                  + baixar("coalizoes", "o simulador"))
     grava(os.path.join(saida, "coalizoes.html"), html)
     unico = monta(tpl, "<style>\n" + letras_unico + css_base + "</style>", "",
@@ -199,7 +229,7 @@ def montar(saida, demo):
                  cabeca + f'  <link rel="stylesheet" href="{url("coalizoes.css")}">\n  <link rel="stylesheet" href="{url("comissoes.css")}">',
                  cab,
                  painel + f'<script src="{url("comissoes_dados.js")}"></script>\n<script src="{url("comissoes.js")}"></script>',
-                 '<span class="cm-irma">Página irmã do <a href="/coalizoes">Simulador de coalizões</a>.' + baixar("comissoes", "esta página") + '</span>')
+                 ' <span class="cm-irma">Página irmã do <a href="/coalizoes">Simulador de coalizões</a>.' + baixar("comissoes", "esta página") + '</span>')
     grava(os.path.join(saida, "comissoes.html"), html)
     unico = monta(tpl, "<style>\n" + letras_unico + css_base + "\n" + css_cm + "</style>", "",
                   "<script>" + fecha(arquivos["comissoes_dados.js"]) + "</script>\n<script>" + fecha(arquivos["comissoes.js"]) + "</script>", "")

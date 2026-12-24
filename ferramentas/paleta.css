@@ -4,9 +4,14 @@
    escreve cor: tudo aponta para os tokens. */
 html,body{background:var(--fundo)!important;color:var(--ink);font-family:var(--txt)}
 body{font-weight:400;font-variant-numeric:tabular-nums}
-.co-wrap,.fixa,.co-tip,.co-toast{--verde:var(--camara);--azul:var(--senado);--okc:var(--ok);--midc:var(--atencao);--badc:var(--ruim)}
+.co-wrap,.fixa,.co-tip,.co-toast{--verde:var(--camara);--azul:var(--senado);--okc:var(--ok);--midc:var(--ink);--badc:var(--atencao)}
 .pg{max-width:var(--larg)}
-.co-wrap h2{font-size:24px;letter-spacing:-.02em}
+.co-wrap h2{font-size:22px;line-height:1.3;font-weight:400;letter-spacing:-.015em}
+/* linha fina no lugar da barra preta, e petróleo no dado em destaque */
+:is(.esp,.ind,.part,.co-card)::before{height:1px;margin-bottom:28px;background:var(--line-2)}
+.co-pr__peso i,.co-mb{border-radius:3px;overflow:hidden}
+.co-pr__peso i b,.co-mb i,.efm__seg,.efm__dot{background:var(--area)}
+.co-dot,.co-pp::before,.co-sujo::before,.co-st b::before{border-radius:50%}
 .co-lead,.cm-frase{font-weight:300!important;letter-spacing:-.025em}
 .co-lead b,.cm-frase b{font-weight:500}
 .selo{border:0;padding:0;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--sec)}
@@ -15,6 +20,9 @@ body{font-weight:400;font-variant-numeric:tabular-nums}
 .co-wrap > .tit{display:block;padding:40px 0 0;margin:0 var(--m)}
 .co-wrap .tit h1{font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.035em}
 .co-wrap .tit__sub{margin-top:10px;max-width:74ch;font-size:16px}
+.co-wrap .cm-irma{display:inline;font-size:inherit}
+.co-wrap :is(.tit__sub,.cm-irma,.co-met,.efm,.co-sub) a{font-weight:400;text-decoration-color:var(--ponto)}
+.co-wrap :is(.tit__sub,.cm-irma,.co-met,.efm,.co-sub) a:hover{color:var(--area);text-decoration-color:currentColor;text-decoration-thickness:1px}
 .co-wrap .abas{flex-wrap:nowrap;gap:28px;margin-top:26px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .co-wrap .abas::-webkit-scrollbar{display:none}
 .co-wrap .co-tab{flex:none;min-height:48px;padding:0;border-bottom:2px solid transparent;font-size:15.5px;font-weight:400;color:var(--sec)}
@@ -22,7 +30,30 @@ body{font-weight:400;font-variant-numeric:tabular-nums}
 .cen{border-top:0}
 .apoio::before{display:none}
 /* campos e botões com o mesmo canto dos do painel */
-.co-btn,.co-sel,.co-inp,.sel--g,.sel--m,.co-chk,.co-menu__pop,.co-form{border-radius:8px}
+.co-btn,.co-sel,.co-inp,.sel--g,.sel--m{height:44px;font-size:15px;font-weight:400}
+.co-btn{padding:0 18px;border-radius:22px}
+.co-sel,.co-inp,.sel--g,.sel--m,.co-menu__pop,.co-form,.co-edit,.co-fml,.co-wrap .co-aviso{border-radius:10px}
+.co-form,.co-edit,.co-fml,.co-wrap .co-aviso{border-left:0}
+.co-chk{border-radius:16px;font-weight:400}
+.co-menu__pop{padding:8px}.co-menu__pop button{border-radius:6px;font-weight:400}
+.co-pr__ed{border-radius:6px}.co-pr__ed:hover,.co-pr.is-ed .co-pr__ed{background:var(--tinta);color:var(--ink)}
+.co-lnk,.co-menu > summary{color:var(--area);font-weight:400;text-decoration:none}
+:is(.co-lnk,.co-menu > summary):hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.co-lnk[aria-expanded="true"]{font-weight:500;text-decoration-thickness:1px}
+.co-lnk--perigo,.co-menu__pop .co-menu__perigo{color:var(--ruim)}
+.co-sujo{color:var(--atencao)}
+.co-wrap .cm-ok{color:var(--area)}
+/* escolha entre dois recortes: o aceso tem o traço em petróleo, como as abas */
+.cm-vista .co-lnk{padding:0 0 3px;border-bottom:2px solid transparent;color:var(--sec);text-decoration:none}
+.cm-vista .co-lnk:hover{color:var(--ink);text-decoration:none}
+:is(.cm-vista .co-lnk,.co-seg button)[aria-pressed="true"]{border-color:var(--area);color:var(--ink);font-weight:500}
+.co-det > summary,.co-wrap .cm-ed summary{font-size:15px;font-weight:400;color:var(--area)}
+#coCompGraf{margin-bottom:22px}
+/* a lista inteira à vista: a caixa com rolagem própria mostrava 6 de 20 partidos sem avisar que havia mais */
+.co-scroll{max-height:none!important}
+#coHL3 .co-tbl td{padding-top:7px;padding-bottom:7px}
+#coH3{height:440px}
+.co-tip{border-radius:8px}.co-toast{border-radius:22px}
 .co-btn--pri{background:var(--area);border-color:var(--area)}
 .co-btn--pri:hover{background:var(--area-escura)}
 .placa{border-radius:10px;color:var(--ink)}
@@ -34,8 +65,26 @@ body{font-weight:400;font-variant-numeric:tabular-nums}
 .co-tbl th,.fixa{background:var(--fundo)}
 .co-hemi .fio--dentro{stroke:var(--fundo)}
 .co-hemi .num{font-weight:300}
+.co-wrap .cm-seg:first-child{border-radius:6px 0 0 6px}.co-wrap .cm-seg:last-child{border-radius:0 6px 6px 0}
+.co-wrap .cm-seg.is-sel{outline-width:2px}
+.co-wrap #cmTab td:first-child{white-space:normal}   /* nome comprido de comissão não empurra a última coluna para fora */
 @media (max-width:860px){
   .co-wrap > .tit{padding-top:26px}
   .co-wrap .co-tab{font-size:16px}
-  .co-wrap h2{font-size:22px}
+  /* letra de 13 px ou mais e toque de 44 px, como no resto do painel; campo em 16 px, para o iPhone não ampliar a página */
+  .co-wrap :is(small,sup,sub,th,em,.co-note,.co-mini,.co-grp__c,.placa__nums dt,.cm-maj,.cm-chave span,.cm-memb,.co-rodape,.co-rodape span,.efm__pt,.efm__mgr,.efm__eixo span,.efm__m2){font-size:13px}
+  .co-wrap .co-tbl tr.grp td em,.co-wrap .co-met__nota{font-size:13px!important}
+  .co-btn,.co-sel,.co-inp,.sel--g,.sel--m,.co-pp select,.co-wrap .cm-ed__it select{font-size:16px}
+  .sel--g,.sel--m{height:46px}
+  .co-pp{height:45px}
+  #coH3{height:320px}
+  /* o ponto da cor não se separa do nome do partido */
+  #coHL3 td:first-child,.co-wrap td:has(> .cm-pt){white-space:nowrap}
+  .co-wrap td:has(> .cm-pt) .co-mini{display:block;margin-left:16px}
+  .co-pr__ed{position:relative;height:44px}.co-pr__ed::after{content:"";position:absolute;inset:0 -9px}
+  .co-lnk,.co-seg button,.cm-vista .co-lnk{display:inline-flex;align-items:center;min-height:44px}
+  .co-seg button,.cm-vista .co-lnk{padding:0}
+  .co-menu__pop button,.co-slider input,.co-wrap .cm-ed__it select{min-height:44px}
+  .co-det > summary,.co-wrap .cm-ed summary{padding:11px 0}
+  .co-tools{gap:0 22px;margin-bottom:10px}.acoes{padding-top:4px}
 }
