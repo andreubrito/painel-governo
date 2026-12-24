@@ -17,7 +17,8 @@
    extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico.
 
    Uso: node testes/navegador.js [endereço-base] [--capturas pasta] [--rotas /,/busca?q=lula] [--falha-esperada regex]
-        [--so-interacoes] (pula as rotas e repete só as interações)
+        [--so-interacoes] (pula as rotas e repete só as interações) [--blocos semana,municipios] (só estes blocos de interações)
+        [--parte 1/3] (um terço das rotas e das interações, para rodar três processos ao mesmo tempo)
    Exemplo: node testes/navegador.js http://localhost:8000 --capturas /tmp/capturas
    Com --falha-esperada (depois de uma queda simulada de fonte), cada rota tem de mostrar ao menos um aviso de falha
    visível, e todos os avisos visíveis têm de casar com a expressão. Sem a opção, qualquer aviso de falha é problema.
@@ -26,8 +27,11 @@
 const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
+// os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'discursos', 'voltar', 'cabecalho', 'dica', 'atalho'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
+const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
 const SELO_RESUMO = /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;   // "texto oficial" ou qual texto foi lido e a data dele
 const ROTAS_PADRAO = [
   '/', '/congresso', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
@@ -47,8 +51,14 @@ const ROTAS_PADRAO = [
   const iCap = args.indexOf('--capturas');
   const capturas = iCap >= 0 ? args[iCap + 1] : null;
   const iRot = args.indexOf('--rotas');
-  const rotas = iRot >= 0 ? args[iRot + 1].split(',') : ROTAS_PADRAO;
-  const larguras = args.includes('--so-interacoes') ? [] : args.includes('--so-celular') ? [390] : LARGURAS;
+  const iPar = args.indexOf('--parte'), [parte, partes] = iPar >= 0 ? args[iPar + 1].split('/').map(Number) : [1, 1];
+  const naParte = (_, i) => i % partes === parte - 1;
+  const rotas = (iRot >= 0 ? args[iRot + 1].split(',') : ROTAS_PADRAO).filter(naParte);
+  const iBlo = args.indexOf('--blocos'), blocos = iBlo >= 0 ? args[iBlo + 1].split(',') : BLOCOS.filter(naParte);
+  const semBloco = blocos.filter(b => !BLOCOS.includes(b));
+  if (semBloco.length) { console.error(`bloco desconhecido: ${semBloco.join(', ')}. Os que existem: ${BLOCOS.join(', ')}`); process.exit(2); }
+  const so = (bloco, ls) => blocos.includes(bloco) ? ls : [];
+  const larguras = args.includes('--so-interacoes') || iBlo >= 0 ? [] : args.includes('--so-celular') ? [390] : LARGURAS;
   const iFal = args.indexOf('--falha-esperada');
   const falhaEsperada = iFal >= 0 ? new RegExp(args[iFal + 1]) : null;
   const extra = process.env.PAINEL_BYPASS ? { 'x-vercel-protection-bypass': process.env.PAINEL_BYPASS } : {};
@@ -144,7 +154,7 @@ const ROTAS_PADRAO = [
   // ---------- interações (só na conferência completa) ----------
   if (iRot < 0 && !falhaEsperada) {
     const confere = (ok, nome, det) => { if (!ok) problemas++; console.log(`${ok ? 'ok ' : 'ERRO'} ${nome}${ok ? '' : '  ' + JSON.stringify(det)}`); };
-    for (const w of [390, 1280]) {
+    for (const w of so('voltar', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       try {
@@ -169,7 +179,7 @@ const ROTAS_PADRAO = [
       await ctx.close();
     }
     // Hoje e Pauta: resumo do dia, ordem por urgência, bloco vazio em uma linha, cancelados e prazos resolvidos fora do alerta
-    for (const w of [390, 1280]) {
+    for (const w of so('hoje', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       const L = String(w).padStart(4);
@@ -230,7 +240,7 @@ const ROTAS_PADRAO = [
       await ctx.close();
     }
     // Navegação e busca (lote 3 de UX): cabeçalho fixo e igual nos simuladores, busca com sugestões e atalhos
-    for (const w of [390, 1280]) {
+    for (const w of so('navegacao', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       const L = String(w).padStart(4);
@@ -427,14 +437,17 @@ const ROTAS_PADRAO = [
         const emDia = await pg.evaluate(() => { const e = document.querySelector('.estado.ok, .cifra__n.ok'); const t = document.createElement('span'); t.style.color = 'var(--ink)'; document.body.appendChild(t); const ink = getComputedStyle(t).color; t.remove(); return { tem: !!e, cor: e && getComputedStyle(e).color, ink }; });
         confere(!emDia.tem || emDia.cor === emDia.ink, `${L} Saúde dos dados: o estado em dia fica na cor do texto`, emDia);
         // a biblioteca de gráficos só é baixada onde há gráfico
-        let n0 = pedidos.length;
+        const n0 = pedidos.length;
         await abrir('/congresso/votacoes');
-        const naLista = pedidos.slice(n0).some(u => u.includes('echarts'));
-        n0 = pedidos.length;
         await ir(() => pg.locator('#tVot a[href*="votacoes?id="]').first().click());
-        await pg.waitForSelector('#gPart svg', { timeout: 15000 }).catch(() => {});
-        const graf = await pg.evaluate(() => ({ svg: !!document.querySelector('#gPart svg'), menor: Math.min(...[...document.querySelectorAll('#gPart svg text')].map(t => parseFloat(getComputedStyle(t).fontSize))) }));
-        confere(!naLista && pedidos.slice(n0).some(u => u.includes('echarts')) && graf.svg && (w > 860 || graf.menor >= 13), `${L} Votações: a biblioteca de gráficos só é baixada na votação aberta, e o gráfico é desenhado`, { naLista, ...graf });
+        await pg.waitForSelector('.placar', { timeout: 15000 }).catch(() => {});
+        const placar = await pg.evaluate(() => { const e = document.querySelector('.placar'); return !!e && e.getBoundingClientRect().height > 30; });
+        await abrir('/emendas');
+        const antes = pedidos.slice(n0).some(u => u.includes('echarts'));
+        await pg.locator('#gSerie').scrollIntoViewIfNeeded();
+        await pg.waitForSelector('#gSerie svg', { timeout: 15000 }).catch(() => {});
+        const graf = await pg.evaluate(() => ({ svg: !!document.querySelector('#gSerie svg'), menor: Math.min(...[...document.querySelectorAll('#gSerie svg text')].map(t => parseFloat(getComputedStyle(t).fontSize))) }));
+        confere(placar && !antes && pedidos.slice(n0).some(u => u.includes('echarts')) && graf.svg && (w > 860 || graf.menor >= 13), `${L} a biblioteca de gráficos só é baixada quando o gráfico está perto de aparecer, e ele é desenhado`, { placar, antes, ...graf });
         // linha do tempo da ficha: a situação aparece no passo em que muda, sem repetir
         const comTram = await pg.evaluate(async () => { const d = await (await fetch('/recortes/proposicoes.json')).json(); const x = d.proposicoes.find(p => p.tipo === 'MPV' && p.ult_tram && p.orgao); return x ? x.chave : null; });
         if (comTram) {
@@ -451,7 +464,7 @@ const ROTAS_PADRAO = [
       } catch (e) { confere(false, `${L} navegação e busca`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
-    {
+    if (blocos.includes('atalho')) {
       const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       try {
@@ -467,7 +480,7 @@ const ROTAS_PADRAO = [
     }
     // resumo das proposições: no computador, a dica abre com o cursor parado e com o foco do teclado; no celular, o
     // botão Resumo abre a folha na base da tela; na ficha, "Em poucas palavras" traz o texto e a fonte
-    for (const w of [1280, 390]) {
+    for (const w of so('resumo', [1280, 390])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       const L = String(w).padStart(4);
@@ -497,7 +510,7 @@ const ROTAS_PADRAO = [
           });
           await a.hover(); await pg.waitForTimeout(800);
           const m1 = await mede();
-          confere(m1.aberta && m1.texto === alvo.dica && SELO_RESUMO.test(m1.selo) && m1.dentro && m1.descrito, `${L} resumo: o cursor parado sobre ${alvo.k} abre a dica com o resumo, a fonte e a data, dentro da tela (${alvo.n} resumos publicados)`, m1);
+          confere(m1.aberta && liso(m1.texto) === liso(alvo.dica) && SELO_RESUMO.test(m1.selo) && m1.dentro && m1.descrito, `${L} resumo: o cursor parado sobre ${alvo.k} abre a dica com o resumo, a fonte e a data, dentro da tela (${alvo.n} resumos publicados)`, m1);
           await pg.mouse.move(2, 400); await pg.waitForTimeout(200);
           const m2 = await mede();
           confere(!m2.aberta, `${L} resumo: a dica fecha quando o cursor sai`, m2);
@@ -505,7 +518,7 @@ const ROTAS_PADRAO = [
           const m3 = await mede();
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const m4 = await mede();
-          confere(m3.aberta && m3.texto === alvo.dica && !m4.aberta, `${L} resumo: o foco do teclado abre a dica e Esc fecha`, { m3, m4 });
+          confere(m3.aberta && liso(m3.texto) === liso(alvo.dica) && !m4.aberta, `${L} resumo: o foco do teclado abre a dica e Esc fecha`, { m3, m4 });
         } else {
           const b = pg.locator('[data-teste-resumo] + .resumo-bt');
           await b.scrollIntoViewIfNeeded();
@@ -517,7 +530,7 @@ const ROTAS_PADRAO = [
             const r = e.getBoundingClientRect(), ab = e.querySelector('a.bt');
             return { aberta: true, texto: e.querySelector('.folha__txt').textContent, selo: (e.querySelector('.dica__selo') || {}).textContent, dentro: r.left >= 0 && r.right <= document.documentElement.clientWidth + 1 && r.bottom <= innerHeight + 1, ficha: ab && ab.getAttribute('href'), alturas: [...e.querySelectorAll('.bt')].map(x => Math.round(x.getBoundingClientRect().height)), letra: Math.min(...[...e.querySelectorAll('p')].map(x => parseFloat(getComputedStyle(x).fontSize))), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
           });
-          confere(bt.dentro && bt.letra >= 13 && f.aberta && f.texto === alvo.dica && SELO_RESUMO.test(f.selo) && f.dentro && f.ficha === '/proposicao?id=' + encodeURIComponent(alvo.k) && f.alturas.length === 2 && f.alturas.every(h => h >= 44) && f.letra >= 13 && f.sobra <= 0, `${L} resumo: o botão Resumo de ${alvo.k} abre a folha com o resumo, a fonte, a data e o caminho da ficha`, { bt, f });
+          confere(bt.dentro && bt.letra >= 13 && f.aberta && liso(f.texto) === liso(alvo.dica) && SELO_RESUMO.test(f.selo) && f.dentro && f.ficha === '/proposicao?id=' + encodeURIComponent(alvo.k) && f.alturas.length === 2 && f.alturas.every(h => h >= 44) && f.letra >= 13 && f.sobra <= 0, `${L} resumo: o botão Resumo de ${alvo.k} abre a folha com o resumo, a fonte, a data e o caminho da ficha`, { bt, f });
           await pg.click('.folha [data-fechar]'); await pg.waitForTimeout(150);
           const g = await pg.evaluate(() => ({ fechada: document.querySelector('.folha').hidden, foco: !!document.activeElement && document.activeElement.classList.contains('resumo-bt') }));
           confere(g.fechada && g.foco, `${L} resumo: Fechar recolhe a folha e devolve o foco ao botão`, g);
@@ -528,7 +541,7 @@ const ROTAS_PADRAO = [
           const fi = await pg.evaluate(async k => {
             const r = (await (await fetch(`/recortes/resumos/${parseInt(k.split('-')[1], 10) % P.CFG.resumos.fatias}.json`)).json())[k];
             const e = document.getElementById('emPoucas'), t = e && e.querySelector('.em-poucas');
-            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent === r.ficha, fonte: !!e && /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
+            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent.replace(/\s+/g, ' ') === r.ficha.replace(/\s+/g, ' '), fonte: !!e && /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
           }, alvo.k);
           confere(fi.visivel && fi.igual && fi.fonte, `${L} resumo: a ficha de ${alvo.k} mostra "Em poucas palavras" com o texto e o link do texto oficial`, fi);
         }
@@ -538,7 +551,7 @@ const ROTAS_PADRAO = [
     // ficha do parlamentar: números do alto com a mediana da Casa (a mesma de parlamentares.json), os dois gráficos
     // desenhados, os filtros de voto (contra o Governo, contra a maioria do partido) só com as linhas do filtro e na URL,
     // e o desfecho das autorias somando o total e filtrando a lista. No celular, os números ficam dois a dois
-    for (const w of [1280, 390]) {
+    for (const w of so('parlamentar', [1280, 390])) {
       const L = String(w);
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -618,7 +631,7 @@ const ROTAS_PADRAO = [
     }
     // discursos na ficha: a contagem bate com a base, a lista abre; com o tom lido, a porcentagem de apoio é a da base,
     // o gráfico por trimestre é desenhado, os botões do tom somam o total e cada um filtra a lista e fica na URL
-    for (const w of [1280, 390]) {
+    for (const w of so('discursos', [1280, 390])) {
       const L = String(w);
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -671,7 +684,7 @@ const ROTAS_PADRAO = [
     }
     // dica do parlamentar: no computador, o cursor parado ou o foco do teclado sobre o nome abre foto, cargo, partido,
     // situação e voto com o governo, com fonte e data; a foto é a miniatura servida pelo próprio site, leve
-    {
+    if (blocos.includes('dica')) {
       const ctx = await nav.newContext({ viewport: { width: 1280, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       try {
@@ -722,7 +735,7 @@ const ROTAS_PADRAO = [
     // semana que ainda não teve sessão) diz isso e mostra a última com decisões. Glossário: o termo abre a dica (cursor
     // e teclado) no computador e a folha no toque; a Sobre tem os termos e as situações com fonte, filtro na URL e âncora;
     // a ficha explica a situação
-    for (const w of [1280, 390]) {
+    for (const w of so('semana', [1280, 390])) {
       const L = String(w).padStart(4);
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, hasTouch: w <= 860, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -866,7 +879,7 @@ const ROTAS_PADRAO = [
       await ctx.close();
     }
     // municípios: busca, lista com filtros, ficha, estado, emendas por município e a volta pela ficha do parlamentar
-    for (const w of [390, 1280]) {
+    for (const w of so('municipios', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       const L = `${w === 390 ? ' ' : ''}${w} municípios:`;
@@ -936,6 +949,7 @@ const ROTAS_PADRAO = [
         confere(cp.as.length === 3 && cp.as.every(a => a.w === cp.as[0].w && a.fig && a.num && a.links >= 3 && a.dentro) && (w < 861 || cp.as.every(a => a.h === cp.as[0].h)) && cp.ufs === 27 && cp.bands === 27 && !cp.imgs && cp.busca === 1 && cp.hoje >= 1 && cp.maioria === cp.naTela, `${L} a capa traz a busca, o dia, os três painéis do mesmo tamanho com figura e número, e os 27 estados com bandeira`, cp);
         await vai('/municipios?uf=PE&porte=5');
         const n1 = await pg.textContent('#total b');
+        if (await pg.isVisible('.filtros__bt')) await pg.click('.filtros__bt');   // no celular os campos ficam atrás do botão
         await pg.selectOption('[name="porte"]', ''); await pg.waitForTimeout(200);
         const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#total b').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href*="aba="])').length }));   // o "a confirmar" também leva à ficha
         confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
@@ -948,11 +962,11 @@ const ROTAS_PADRAO = [
         await vai('/municipios?prefeito=mudou'); await pg.waitForSelector('#t a');
         const mu = await pg.evaluate(() => { const ls = [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent); return { url: location.search, sel: document.querySelector('[name="prefeito"]').value, n: +document.querySelector('#total b').textContent.replace(/\D/g, ''),
           certos: ls.length > 0 && ls.every(t => /eleição suplementar|vice que assumiu|vice em exercício|interino|assumiu depois/i.test(t)) }; });
-        await pg.selectOption('[name="prefeito"]', 'confirmar'); await pg.waitForTimeout(200);
+        if (await pg.isVisible('.filtros__bt')) await pg.click('.filtros__bt'); await pg.selectOption('[name="prefeito"]', 'confirmar'); await pg.waitForTimeout(200);
         const du = await pg.evaluate(() => ({ url: location.search, links: document.querySelectorAll('#t a[href$="aba=politica"]').length }));
         confere(mu.sel === 'mudou' && mu.n > 20 && mu.n < 600 && mu.certos && /prefeito=confirmar/.test(du.url) && du.links > 0, `${L} a lista separa quem mudou desde a eleição e quem está a confirmar`, { ...mu, ...du });
         await vai('/dados');
-        const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.cifra__n')].map(x => x.textContent).concat([...b.querySelectorAll('#tProva tbody tr, #tProva .blk')].map(x => x.textContent)) : []; });
+        const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.regs strong')].map(x => x.textContent).concat([...b.querySelectorAll('#tProva tbody tr, #tProva .blk')].map(x => x.textContent)) : []; });
         confere(co.length === 7 && co.every(x => /\d/.test(x)), `${L} a saúde dos dados mostra quantos prefeitos estão confirmados e com que prova`, co);
         await vai('/emendas?aba=municipios&uf=PE'); await pg.waitForSelector('#tMun a');
         const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('cortes').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
@@ -988,7 +1002,7 @@ const ROTAS_PADRAO = [
       await ctx.close();
     }
     // cabeçalho do computador numa linha só, de 861 a 1.920 pixels, no alto da página e depois de rolar
-    {
+    if (blocos.includes('cabecalho')) {
       const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       const ruins = [];

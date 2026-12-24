@@ -5,6 +5,7 @@ O nome e o selo vêm de config/site.json. Sem AUTH_JWT_SECRET no ambiente, o sit
 """
 import argparse
 import hashlib
+import html
 import json
 import os
 import re
@@ -143,13 +144,20 @@ def gravar_glossario(saida):
     return len(termos)
 
 
+def descricao(meta, corpo):
+    """A descrição da página: a do cabeçalho dela ou o texto fixo logo abaixo do título."""
+    m = re.search(r'<p class="cab__sub"[^>]*>(.*?)</p>', corpo, re.S)
+    return meta.get("descricao") or (html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else "")
+
+
 def montar(dados, saida, demo):
     cfg = json.loads(ler(os.path.join(RAIZ, "config", "site.json")))
     shutil.rmtree(saida, ignore_errors=True)
     os.makedirs(saida)
     for pasta in ("estilo", "js", "vendor", "bandeiras"):
         shutil.copytree(os.path.join(SITE, pasta), os.path.join(saida, pasta))
-    shutil.copy(os.path.join(SITE, "favicon.svg"), os.path.join(saida, "favicon.svg"))
+    for icone in ("favicon.svg", "icone-180.png", "icone-512.png"):
+        shutil.copy(os.path.join(SITE, icone), os.path.join(saida, icone))
     gravar(os.path.join(saida, "robots.txt"), "User-agent: *\nDisallow: /\n")
     versoes = {c: hash_de(os.path.join(saida, c)) for c in ("estilo/painel.css", "js/painel.js")}
     topo = ler(os.path.join(SITE, "parciais", "topo.html"))
@@ -186,14 +194,25 @@ def montar(dados, saida, demo):
                 scripts.append(f'<script src="/js/{js}?v={hash_de(os.path.join(SITE, "js", js))}" defer></script>')
             cab = cabecalho(topo, busca=not (meta.get("simples") or meta.get("sem_busca")), menu=not meta.get("simples"))
             titulo = f"{meta['titulo']} · {cfg['nome']}" if meta.get("titulo") else cfg["nome"]
-            html = f"""<!DOCTYPE html>
+            # o que aparece quando alguém manda o endereço por mensagem: o título, a descrição da página e o ícone
+            sobre = html.escape(sub(descricao(meta, corpo) or cfg["descricao"]), quote=True)
+            pagina = f"""<!DOCTYPE html>
 <html lang="pt-BR" data-area="{area}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{titulo}</title>
+<meta name="description" content="{sobre}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{cfg['nome']}">
+<meta property="og:title" content="{meta.get('titulo') or cfg['nome']}">
+<meta property="og:description" content="{sobre}">
+<meta property="og:image" content="{cfg['endereco']}/icone-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icone-180.png">
 <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo/painel.css?v={versoes['estilo/painel.css']}">
 <script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};</script>
@@ -208,7 +227,7 @@ def montar(dados, saida, demo):
 </body>
 </html>
 """
-            gravar(os.path.join(saida, rel), html)
+            gravar(os.path.join(saida, rel), pagina)
             paginas += 1
     rec = os.path.join(dados, "recortes")
     if os.path.isdir(rec):

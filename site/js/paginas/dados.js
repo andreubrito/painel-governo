@@ -5,10 +5,6 @@
   const { esc, json, num, data, dataHora, rotProp, lProp } = P;
   const { fx, q } = Q;
   const NIVEL = { ok: ['ok', 'Ok'], aviso: ['atencao', 'Aviso'], erro: ['ruim', 'Erro'] };
-  // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras"
-  const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Dinheiro federal', ['emendas', 'empenhos', 'transferencias']],
-    ['Municípios e programas', ['municipios', 'mapas', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac']], ['Eleições', ['tse', 'eleicoes', 'carreiras']],
-    ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']]];
 
   const regras = rs => !rs || !rs.length ? '<p class="nota">Sem regras registradas nesta execução.</p>'
     : `<ul class="rgr">${rs.map(([n, m]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span><span class="estado ${(NIVEL[n] || [''])[0]}">${NIVEL[n] ? NIVEL[n][1] : esc(n)}</span></li>`).join('')}</ul>`;
@@ -49,8 +45,7 @@
         <p class="sub">Última tentativa em ${dataHora(f.ultima_tentativa)}${f.segundos != null ? `, em ${dur(f.segundos)}` : ''}.</p></div></details>`;
   }
   function fontes(fs) {
-    const tem = new Set(TEMAS.flatMap(t => t[1])), temas = TEMAS.concat([['Outras', fs.map(x => x[0]).filter(k => !tem.has(k))]]);
-    return temas.map(([t, ids]) => { const l = ids.map(k => fs.find(x => x[0] === k)).filter(Boolean); return l.length ? `<h3 class="tit3">${t}</h3>${l.map(linhaFonte).join('')}` : ''; }).join('');
+    return Q.porTema(fs.map(x => x[0])).map(([t, ids]) => `<h3 class="tit3">${t}</h3>${ids.map(k => linhaFonte(fs.find(x => x[0] === k))).join('')}`).join('');
   }
 
   // ---------- quem está no cargo de prefeito: quantos confirmados, por quantas fontes, e o resultado da amostra conferida todo mês ----------

@@ -18,8 +18,32 @@
       ]
     },
     {
-      "source": "/recortes/(.*)",
+      "source": "/recortes/((?!fotos/camara-|fotos/senado-|sat/).*)",
       "headers": [{ "key": "Cache-Control", "value": "private, no-cache" }]
+    },
+    {
+      "source": "/recortes/fotos/(camara-.*|senado-.*)",
+      "headers": [{ "key": "Cache-Control", "value": "private, max-age=86400, stale-while-revalidate=604800" }]
+    },
+    {
+      "source": "/recortes/sat/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "private, max-age=86400, stale-while-revalidate=604800" }]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/estilo/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/vendor/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/bandeiras/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
   ]
 }

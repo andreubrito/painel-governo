@@ -189,7 +189,7 @@
     const s = P.param('sigla'), alvo = document.getElementById('ficha');
     if (!s) { alvo.innerHTML = '<p class="vazio">Escolha um partido nas <a href="/congresso/bancadas">bancadas</a>.</p>'; return; }
     let f, gov, todos;
-    try { [f, gov, todos] = await Promise.all([json(`partido/${arq(s)}.json`), json('governismo.json'), json('partidos.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste partido'); return; }
+    try { [f, gov, todos] = await Promise.all([json(`partido/${arq(s)}.json`), json('governismo.json'), json('partidos.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste partido', { registro: 'partido/', titulo: 'Partido não encontrado', procure: 'Escolha um partido nas <a href="/congresso/bancadas">bancadas</a>.' }); return; }
     const T = todos.linhas.map(l => Object.fromEntries(todos.campos.map((c, i) => [c, l[i]]))), nome = part(f.sigla), igual = P.semAcento(nome) === P.semAcento(f.nome);
     document.title = `${nome} · ${P.CFG.nome}`;
     alvo.className = 'fch';

@@ -170,7 +170,7 @@
     const id = P.param('id'), alvo = document.getElementById('ficha');
     if (!id) { alvo.innerHTML = '<p class="vazio">Escolha um parlamentar pela <a href="/busca">busca</a> ou pelas <a href="/congresso/bancadas">bancadas</a>.</p>'; return; }
     let p, gov, idx;
-    try { [p, gov, idx] = await Promise.all([json(`parlamentar/${id}.json`), json('governismo.json'), json('parlamentares.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste parlamentar'); return; }
+    try { [p, gov, idx] = await Promise.all([json(`parlamentar/${id}.json`), json('governismo.json'), json('parlamentares.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste parlamentar', { registro: 'parlamentar/', titulo: 'Parlamentar não encontrado', procure: 'Procure pelo nome na <a href="/busca">busca</a> ou nas <a href="/congresso/bancadas">bancadas</a>.' }); return; }
     document.title = `${p.nome} · ${P.CFG.nome}`;
     const camara = p.casa === 'camara', cargo = camara ? (p.sexo === 'F' ? 'Deputada federal' : 'Deputado federal') : (p.sexo === 'F' ? 'Senadora' : 'Senador');
     const e27 = p.eleito_2027, s27 = p.senado_2027;

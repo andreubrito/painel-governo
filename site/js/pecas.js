@@ -73,6 +73,14 @@ window.Q = (function () {
   }
   // votação nominal: a barra do placar (Sim cheio, Não claro) e a linha com o que foi a voto, o resultado e a orientação do Governo
   const COR_CASA = { camara: 'cam', senado: 'sen' };
+  // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras". Devolve [[assunto, [ids]]]
+  const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Dinheiro federal', ['emendas', 'empenhos', 'transferencias']],
+    ['Municípios e programas', ['municipios', 'mapas', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac']], ['Eleições', ['tse', 'eleicoes', 'carreiras']],
+    ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']]];
+  function porTema(ids) {
+    const tem = new Set(TEMAS.flatMap(t => t[1]));
+    return TEMAS.concat([['Outras', ids.filter(k => !tem.has(k))]]).map(([t, l]) => [t, l.filter(k => ids.includes(k))]).filter(t => t[1].length);
+  }
   const placar = (s, nao, casa) => `<span class="plc ${COR_CASA[casa] || ''}"${s + nao ? ` style="--s:${(100 * s / (s + nao)).toFixed(1)}%"` : ''} aria-hidden="true"></span>`;
   const orientou = v => v.sec ? 'Votação secreta' : v.og === 'S' || v.og === 'N' ? `Governo orientou ${P.VOTOS[v.og]}` : 'Sem orientação do Governo';
   // o resultado concorda com o que foi a voto: "Urgência: Aprovada", "Mudanças feitas pela outra Casa: Rejeitadas"
@@ -254,5 +262,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

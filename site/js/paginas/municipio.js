@@ -45,7 +45,7 @@
     return Q.preside(i >= 0 ? Q.avFolha(folha, i, a.nome) : Q.av('', a.nome), esc(a.nome), a.partido, `Presidente da Câmara Municipal.${prox ? ` ${esc(prox.nome)} (${esc(part(prox.partido))}) assume em ${quando(prox.desde)}.` : ''} <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fonte)}</a>, ${quando(a.em)}`);
   }
 
-  P.param('id') ? abrir(P.param('id')).catch(e => P.falha(document.getElementById('ficha'), e, 'a ficha deste município')) : (location.href = '/municipios');
+  P.param('id') ? abrir(P.param('id')).catch(e => P.falha(document.getElementById('ficha'), e, 'a ficha deste município', { registro: 'municipio/', titulo: 'Município não encontrado', procure: 'Procure a cidade na <a href="/busca">busca</a> ou na <a href="/municipios">lista de municípios</a>.' })) : (location.href = '/municipios');
 
   async function abrir(id) {
     const m = await json(`municipio/${id}.json`);

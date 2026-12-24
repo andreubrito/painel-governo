@@ -29,7 +29,7 @@
     if (!cache[caminho]) {
       cache[caminho] = fetch('/recortes/' + caminho, { credentials: 'same-origin' }).then(r => {
         if (r.status === 401) { location.href = '/login?volta=' + encodeURIComponent(location.pathname + location.search); throw new Error('sessão expirada'); }
-        if (!r.ok) throw new Error(r.status === 404 ? 'não encontrado' : 'erro ' + r.status);
+        if (!r.ok) throw Object.assign(new Error(r.status === 404 ? 'não encontrado' : 'erro ' + r.status), r.status === 404 ? { ausente: caminho } : {});
         return r.json();
       });
       cache[caminho].catch(() => delete cache[caminho]);
@@ -189,7 +189,11 @@
     if (VOLTANDO || location.hash.length < 2) return;
     let alvo = null;
     try { alvo = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* âncora mal formada */ }
-    if (alvo) alvo.scrollIntoView();
+    if (!alvo) return;
+    for (let d = alvo; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;   // o que está recolhido abre antes
+    document.querySelectorAll('.alvo').forEach(e => e.classList.remove('alvo'));   // o item desenhado depois da página não recebe o :target do navegador
+    alvo.classList.add('alvo');
+    alvo.scrollIntoView();
   }
 
   // ---------- tabela com ordenação e CSV ----------
@@ -364,9 +368,16 @@
 
   // ---------- estados da página ----------
   function carregando(el, txt) { (typeof el === 'string' ? document.querySelector(el) : el).innerHTML = `<p class="carregando">${esc(txt || 'Carregando…')}</p>`; }
-  function falha(el, e, o) {
-    const alvo = typeof el === 'string' ? document.querySelector(el) : el;
-    alvo.innerHTML = `<p class="erro">Não foi possível carregar ${esc(o || 'estes dados')} (${esc(e && e.message || e)}). Veja a <a href="/dados">saúde dos dados</a>.</p>`;
+  // op.registro: a pasta da ficha (o arquivo que falta ali é endereço errado, e não falha de serviço), com onde procurar
+  function falha(el, e, o, op) {
+    const alvo = typeof el === 'string' ? document.querySelector(el) : el, motivo = String(e && e.message || e);
+    if (op && e && e.ausente && e.ausente.startsWith(op.registro)) {
+      alvo.innerHTML = `<div class="ausente"><h1>${esc(op.titulo)}</h1><p>O endereço pode ter sido copiado pela metade ou ser de um registro que não está na base do painel. ${op.procure}</p></div>`;
+    } else {
+      const semRede = /failed to fetch|networkerror|load failed/i.test(motivo);
+      alvo.innerHTML = `<p class="erro">Não foi possível carregar ${esc(o || 'estes dados')} (${semRede ? 'sem conexão com o site' : esc(motivo)}). <button type="button" class="lnk" data-recarrega>Tentar de novo</button> ou ver a <a href="/dados">saúde dos dados</a>.</p>`;
+      alvo.querySelector('[data-recarrega]').onclick = () => location.reload();
+    }
     if (window.console) console.warn(e);
   }
 
@@ -419,8 +430,14 @@
     g.setOption(letraDoGrafico(Object.assign({ textStyle: { fontFamily: 'Geist, system-ui, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao)), true);
     folgaDaLegenda(g);
   }
+  // e só quando o gráfico está perto de aparecer: quem não desce até ele não gasta 1 MB. Na impressão, desenha tudo
+  const perto = el => !('IntersectionObserver' in window) || el.getBoundingClientRect().top < innerHeight + 700 ? Promise.resolve() : new Promise(ok => {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); ok(); } }, { rootMargin: '700px 0px' });
+    io.observe(el);
+    window.addEventListener('beforeprint', () => { io.disconnect(); ok(); }, { once: true });
+  });
   function grafico(el, opcao) {
-    return comGrafico().then(ec => {
+    return perto(el).then(comGrafico).then(ec => {
       if (!el.isConnected) return null;
       const g = ec.init(el, null, { renderer: 'svg' });
       desenhar(g, opcao);

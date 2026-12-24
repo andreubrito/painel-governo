@@ -72,7 +72,7 @@
     cols3.forEach(x => { while (x.length < 2 && sobra.length) x.push(sobra.shift()); });
     const dia = new Date(h.hoje + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
     const fim = h.recesso && new Date(h.recesso.fim + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }).replace(/^1 de/, '1º de');
-    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}${recesso ? ` <span class="so-desk">Congresso em recesso até ${fim}</span>` : ''}</h2><a href="/congresso">Ver o dia completo</a></header>`
+    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}${recesso ? ` <span>Congresso em recesso até ${fim}</span>` : ''}</h2><a href="/congresso">Ver o dia completo</a></header>`
       + (cols3.some(x => x.length) ? cols3.map(x => `<div><ul>${x.map(([a, b, ja]) => `<li${ja ? ' class="ja"' : ''}><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div>`).join('') : '<div>Nenhum prazo, sessão ou andamento de peso para hoje.</div>');
   }
 
