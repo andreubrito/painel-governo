@@ -24,7 +24,8 @@ PARTIDOS_NOMES = {
     "CIDADANIA": "CIDADANIA", "S/PARTIDO": "S/PARTIDO", "SEM PARTIDO": "S/PARTIDO", "S.PART.": "S/PARTIDO",
     "PSDB": "PSDB", "MDB": "MDB", "PSD": "PSD", "PT": "PT", "PL": "PL", "PP": "PP", "PSB": "PSB", "PDT": "PDT",
     "PSOL": "PSOL", "PV": "PV", "REDE": "REDE", "AVANTE": "AVANTE", "PRD": "PRD", "PODE": "PODE", "MISSÃO": "MISSÃO",
-    "MISSAO": "MISSÃO", "DC": "DC", "REPUBLIC": "REPUBLICANOS", "SOLIDARI": "SOLIDARIEDADE", "PROGRESS": "PP", "CIDADANI": "CIDADANIA", "AGIR": "AGIR", "MOBILIZA": "MOBILIZA", "PMB": "PMB", "DEMOCRATA": "DEMOCRATA", "PRTB": "PRTB",
+    "MISSAO": "MISSÃO", "DC": "DC", "REPUBLIC": "REPUBLICANOS", "REPUBLICA": "REPUBLICANOS", "SOLIDARI": "SOLIDARIEDADE", "SD": "SOLIDARIEDADE", "PROGRESS": "PP", "CIDADANI": "CIDADANIA",
+    "AGIR": "AGIR", "MOBILIZA": "MOBILIZA", "PMB": "PMB", "DEMOCRATA": "DEMOCRATA", "PRTB": "PRTB",
 }
 
 
@@ -143,6 +144,7 @@ class Modelo:
             self._camara_partidos_orgaos()
             self._camara_proposicoes()
             self._renumeradas()
+            self._numeros_antigos()
             self._camara_votacoes()
         if self.fontes_ok["senado"]:
             self._senado_parlamentares()
@@ -290,7 +292,7 @@ class Modelo:
                 "chave": k, "tipo": p["siglaTipo"], "numero": int(p["numero"]), "ano": int(p["ano"]), "descricao_tipo": p["descricaoTipo"],
                 "ementa": ementa_atual(p["ementa"]), "apresentacao": (p["dataApresentacao"] or "")[:10], "executivo": executivo,
                 "autores": [{"pid": f"camara-{a['id']}" if a.get("tipo") == "10000" and a.get("id") else None, "nome": a["nome"],
-                             "partido": a.get("partido") or None, "uf": a.get("uf") or None} for a in autores[:12]],
+                             "partido": partido(a["partido"]) if a.get("partido") else None, "uf": a.get("uf") or None} for a in autores[:12]],
                 "n_autores": len(autores),
                 "camara": {"id": int(p["id"]), "situacao": p["ultimoStatus_descricaoSituacao"], "orgao": p["ultimoStatus_siglaOrgao"],
                            "data": (p["ultimoStatus_dataHora"] or "")[:16], "tramitacao": p["ultimoStatus_descricaoTramitacao"],
@@ -367,13 +369,39 @@ class Modelo:
                 self.props[velho]["virou"] = novo
                 self.props[novo]["foi"] = sorted({*(self.props[novo].get("foi") or []), velho})
 
+    def _numeros_antigos(self):
+        """Os outros números de cada proposição, antes de ler os votos: a ficha é uma só, no número que a Câmara usa hoje, e o voto e o
+        registro do Senado que trazem o antigo entram nela.
+
+        A Câmara diz o que a proposição tinha antes de ela renumerar (o PL 2903/2023, do marco temporal, era o PL 490/2007) e o Senado,
+        o que ela tinha lá (o PL 2142/2025 era o PLS 8/2018)."""
+        por_id = {str(p["camara"]["id"]): k for k, p in self.props.items()}
+        if existe(self.base, "camara", "numeros_anteriores.json"):
+            for i, x in ler(self.base, "camara", "numeros_anteriores.json").items():
+                if i in por_id:
+                    self._tambem(por_id[i], map(chave_no_texto, x["antes"]))
+        if existe(self.base, "senado", "processos_senado.json"):
+            for x in (x for lst in ler(self.base, "senado", "processos_senado.json").values() for x in lst if x.get("outros")):
+                nums = [chave_no_texto(n) for n in (x.get("identificacao"), *x["outros"])]
+                daqui = [n for n in nums if n in self.props]
+                if daqui:
+                    self._tambem(max(daqui, key=lambda n: int(n.split("-")[2])), nums)
+
+    def _tambem(self, k, numeros):
+        """Anota na ficha k os outros números da proposição que não têm ficha própria, do mais antigo ao mais novo."""
+        p = self.props[k]
+        novos = {n for n in numeros if n and n not in self.props and n.split("-")[0] in self.COM_FICHA}
+        p["outros"] = sorted({*(p.get("outros") or []), *novos}, key=lambda n: (n.split("-")[2], int(n.split("-")[1])))
+        self.mesma.update({n: k for n in novos})
+
     def _camara_votacoes(self):
         b = f"{self.base}/camara"
         q = f"""
             with v as (select * from read_parquet('{b}/votacoes.parquet') where siglaOrgao = 'PLEN'),
                  n as (select idVotacao, count(*) n from read_parquet('{b}/votos.parquet') group by 1),
-                 vp as (select idVotacao, any_value(proposicao_siglaTipo) t, any_value(proposicao_numero) num, any_value(proposicao_ano) a,
-                               any_value(proposicao_ementa) em from read_parquet('{b}/votacoes_proposicoes.parquet') group by 1),
+                 vp as (select idVotacao, proposicao_siglaTipo t, proposicao_numero num, proposicao_ano a, proposicao_ementa em
+                        from read_parquet('{b}/votacoes_proposicoes.parquet')
+                        qualify row_number() over (partition by idVotacao order by proposicao_siglaTipo in ('REQ', 'REC'), try_cast(proposicao_id as bigint)) = 1),
                  g as (select idVotacao, any_value(orientacao) o from read_parquet('{b}/orientacoes.parquet') where siglaBancada = 'Governo' group by 1)
             select v.id, v.data, v.dataHoraRegistro, v.descricao, v.aprovacao, v.votosSim, v.votosNao, v.votosOutros, v.idEvento,
                    v.ultimaApresentacaoProposicao_idProposicao, vp.t, vp.num, vp.a, vp.em, g.o, n.n
@@ -503,6 +531,7 @@ class Modelo:
             if v.get("votacaoSecreta") != "S" and not v.get("votos") and not o:
                 continue   # votação aberta que o Senado publicou ainda sem votos nem placar: entra quando a lista sair (a Saúde dos dados avisa)
             k = chave_prop(v["sigla"], v["numero"], v["ano"]) if v.get("sigla") and v.get("numero") else None
+            k = self.mesma.get(k, k)
             cont = Counter(_voto(x.get("siglaVotoParlamentar")) for x in v.get("votos") or [])
             og = None
             if o:
@@ -560,9 +589,20 @@ class Modelo:
             for x in lst:
                 if chave_no_texto(x.get("identificacao")):
                     self.no_senado[chave_no_texto(x["identificacao"])].append(x)
+        juntos = defaultdict(list)
         for k, lst in self.no_senado.items():
+            juntos[self.mesma.get(k, k)] += lst
+        # a que o Plenário de lá decidiu sem votação nominal também tem ficha: é para ela que a página "O que se votou" leva
+        sessoes = ler(self.base, "senado", "resultados_plenario.json") if existe(self.base, "senado", "resultados_plenario.json") else {}
+        for i in (i for mes in sessoes.values() for s in mes for i in s["itens"] if i.get("siglaMateria") in self.COM_FICHA):
+            k = chave_prop(i["siglaMateria"], i.get("numeroMateria"), i.get("anoMateria"))
+            k = self.mesma.get(k, k)
+            if k not in self.props and juntos.get(k):
+                self.props[k] = self._nova(k, juntos[k], next((x["ementa"] for x in reversed(juntos[k]) if x.get("ementa")), i.get("ementaPapeleta")))
+        for k, lst in juntos.items():
             if k in self.props:
                 self._do_senado(self.props[k], lst)
+                self._tambem(k, (chave_no_texto(n) for x in lst for n in x.get("outros") or []))
 
     @staticmethod
     def _do_senado(p, lst):
@@ -665,7 +705,7 @@ class Modelo:
                 p["mp"] = mp if mp in self.props else None
 
     # os tipos que viram lei ou outra norma têm ficha; um aviso do TCU ou uma mensagem abre a página oficial
-    COM_FICHA = ("PL", "PLP", "PEC", "PDL", "MPV", "PLN", "PLV", "PLS", "PLC", "PDS", "PRS")
+    COM_FICHA = ("PL", "PLP", "PEC", "PDL", "MPV", "PLN", "PLV", "PLS", "PLC", "PDS", "PDC", "PRS", "PRC")
 
     def _citadas(self):
         """A ficha das proposições que um prazo ou um veto do Congresso cita, e como terminou cada veto total.
@@ -712,8 +752,7 @@ class Modelo:
             p = self.props[k]
             if p["tipo"] not in ("MPV", "PLN") and lst:
                 self._do_senado(p, lst)
-            p["outros"] = sorted({*(p.get("outros") or []), *(n for n in nums if n != k and n not in self.props)}, key=lambda n: (n.split("-")[2], int(n.split("-")[1])))
-            self.mesma.update({n: k for n in p["outros"]})
+            self._tambem(k, nums)
         for v in self.vetos:
             v["materia_vetada"] = self.mesma.get(v["materia_vetada"], v["materia_vetada"])
         for x in totais:
@@ -886,6 +925,9 @@ class Modelo:
             reg = next((x for x in ([pref] if pref else []) + ligadas if x.split("-")[0] in principais), None) or pref or (ligadas[0] if ligadas else None)
             cit = proposicao_citada(desc)
             kc = chave_prop(*cit) if cit else None
+            kc = self.mesma.get(kc, kc)
+            if kc and reg and kc.rsplit("-", 1)[0] == reg.rsplit("-", 1)[0]:
+                kc = None   # mesmo número com outro ano é erro de digitação do registro (o PL 4416/2021 citado como de 2023)
             k = reg
             # a descrição cita outra proposição: a urgência registrada em cada proposição apensada, a mensagem que virou
             # decreto legislativo, a PEC votada no registro de outra PEC. Vale a citada, se a base a conhece e se é do
@@ -915,6 +957,16 @@ class Modelo:
                 e["reg"], e["k"] = e["k"], novo
                 if e.get("cita") == novo:
                     e["cita"] = None
+        # A votação nominal acompanha a decisão: vai para a ficha da proposição que foi de fato a voto. A PEC 26/2026, do ajuste
+        # fiscal, foi votada em dezembro no registro da PEC 287/2016, a da Previdência.
+        for e in evs:
+            v = self.votacoes[e["vid"][0]] if e["vid"] else None
+            if v and v["prop"] != e["k"]:
+                if v["prop"] in self.props:
+                    self.props[v["prop"]]["votacoes"] = [x for x in self.props[v["prop"]]["votacoes"] if x != v["id"]]
+                v.update(reg=e["reg"] or v["prop"], prop=e["k"], prop_ementa=(self.conhecidas.get(e["k"]) or {}).get("ementa"))
+                if e["k"] in self.props:
+                    self.props[e["k"]]["votacoes"].append(v["id"])
         # A mesma decisão registrada várias vezes (a urgência pedida para a principal aparece em cada apensada; o mesmo
         # requerimento de interstício, duas ou três vezes): fica uma, a nominal se houver.
         num_req = re.compile(r"Requerimento n[º°o.]*\s*([\d.]+)", re.I)
@@ -950,6 +1002,7 @@ class Modelo:
                     if not sig or sig in ("RQS", "REQ") or not i.get("numeroMateria") or not i.get("anoMateria"):
                         continue   # requerimento avulso (sessão especial, voto de aplauso): não é proposição
                     k = chave_prop(sig, i["numeroMateria"], i["anoMateria"])
+                    k = self.mesma.get(k, k)
                     frase, res, destino = desfecho_senado(i.get("textoResultado"), i.get("indicadorDeliberacao"), casa == "congresso")
                     c = self.conhecidas.setdefault(k, {"ementa": None, "camara_id": None})
                     c["ementa"] = c["ementa"] or ementa_atual(i.get("ementaPapeleta"))

@@ -14,7 +14,7 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, desfecho_item,
+from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, apensada_a, desfecho_item,
                               desfecho_item_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, movimento_mandato, nome_bancada, nome_orgao, norma_curta, data_da_norma, prazo_resolvido, sem_repeticao, situacao_da_fase,
                               tipo_votacao, ultima_saida, votos_necessarios)
 from recortes import capa
@@ -261,6 +261,8 @@ class Recortes:
                     "res": v.get("resultado"), "s": v["placar"]["sim"], "n": v["placar"]["nao"], "o": v["placar"]["outros"],
                     "og": og, "al": v.get("alinhados"), "base": base or None, "gv": v.get("governo_venceu"),
                     "sec": bool(v.get("secreta")), "pp": {k: x for k, x in pp.items()} if og in ("S", "N") else None}
+            if v.get("reg"):   # votada no registro de outra, a que a Câmara apensou: "PEC 287/2016", no caso da PEC 26/2026
+                item["reg"] = rotulo_prop(v["reg"])
             lista.append(item)
             det = dict(item)
             det.pop("pp", None)
@@ -787,6 +789,8 @@ class Recortes:
             reg["veto"] = vetos.get(dona["chave"])   # o que o Congresso ainda não votou ou, no veto total, como ele terminou
             reg["apelido"], reg["origem"], reg["mp"] = p.get("apelido"), p.get("origem"), p.get("mp")
             reg["outros"], reg["virou"] = [*(p.get("foi") or []), *(p.get("outros") or [])], p.get("virou")
+            junto = apensada_a((p.get("camara") or {}).get("despacho"))
+            reg["junto"] = junto and [junto, self._com_ficha(junto)]
             lei = (dona.get("congresso") or {}).get("norma") or (dona.get("senado") or {}).get("norma")
             reg["norma"], reg["norma_data"] = norma_curta(lei), data_da_norma(lei)
             reg["relator_nome"] = (m.parl.get(rel) or {}).get("nome") if rel else None

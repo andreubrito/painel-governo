@@ -64,7 +64,7 @@
       const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, P.param(k, PADRAO[k])])), t = P.semAcento(f.q);
       return d.votacoes.filter(x => (!f.casa || x.casa === f.casa) && (!f.ano || (x.data || '').startsWith(f.ano)) && (!f.tipo || (doGrupo[f.tipo] || new Set()).has(x.tp))
         && (!f.ori || (f.ori === 'com' ? comGov(x) : f.ori === 'sem' ? !comGov(x) : x.og === f.ori))
-        && (!f.res || (f.res === 'contra' ? x.gv === false : x.res === f.res)) && (!t || P.semAcento(`${x.rot} ${x.desc} ${x.ementa}`).includes(t)));
+        && (!f.res || (f.res === 'contra' ? x.gv === false : x.res === f.res)) && (!t || P.semAcento(`${x.rot} ${x.reg || ''} ${x.desc} ${x.ementa}`).includes(t)));
     };
     // no fim da descrição a fonte repete o placar, que aqui tem coluna própria
     const semPlacar = t => String(t || '').replace(/\s*Sim:\s*\d+;[^.]*Total:\s*\d+\.?\s*$/, '');
@@ -134,7 +134,7 @@
     const semPlacar = t => String(t || '').replace(/\s*Sim:\s*\d+;[^.]*Total:\s*\d+\.?\s*$/, '');
     el.className = 'fch';
     el.innerHTML = `<div class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="${esc(volta)}" id="volta">Votações</a><span>${P.CASAS[casa]}, ${data(v.data)}${v.hora ? ' às ' + esc(v.hora) : ''}</span></div>
-        <h1>${esc(v.rot)}</h1><p class="cabf__sub">${v.termo ? P.termo(v.termo, v.tipo) : esc(v.tipo)}. ${esc(semPlacar(v.descricao))}</p></div>
+        <h1>${esc(v.rot)}</h1><p class="cabf__sub">${v.termo ? P.termo(v.termo, v.tipo) : esc(v.tipo)}. ${esc(semPlacar(v.descricao))}</p>${v.reg ? `<p class="sub cabf__de">A Câmara registrou esta votação ${/^(PEC|MPV|MSC)/.test(v.reg) ? 'na' : 'no'} ${esc(v.reg)}. O resultado oficial diz que foi a voto ${/^(PEC|MPV|MSC)/.test(v.prop) ? 'a' : 'o'} ${esc(v.rot)}.</p>` : ''}</div>
       ${fx(q('p', esc(v.res || 'Sem resultado na fonte'), v.provisoria ? 'Registro do dia, ainda sem o arquivo consolidado' : 'Resultado registrado pela Casa', `
           <div class="placar"><div><b>${n(v.s)}</b><span class="sub">Sim</span></div><div><b>${n(v.n)}</b><span class="sub">Não</span></div></div>
           <span class="plc plc--g ${cor}" style="--s:${total ? (100 * v.s / total).toFixed(1) : 0}%" aria-hidden="true"></span>

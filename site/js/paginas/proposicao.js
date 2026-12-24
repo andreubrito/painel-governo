@@ -6,7 +6,7 @@
   const { fx, q } = Q;
   const CASA = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional' };
   const TIPO = { PL: 'Projeto de Lei', PLP: 'Projeto de Lei Complementar', PEC: 'Proposta de Emenda à Constituição', PDL: 'Projeto de Decreto Legislativo', PLN: 'Projeto de Lei do Congresso Nacional',
-    MPV: 'Medida Provisória', PLV: 'Projeto de Lei de Conversão', PLC: 'Projeto de Lei da Câmara', PLS: 'Projeto de Lei do Senado', PRS: 'Projeto de Resolução do Senado', SCD: 'Substitutivo da Câmara', MSF: 'Mensagem ao Senado', OFS: 'Ofício ao Senado', RQS: 'Requerimento no Senado' };
+    MPV: 'Medida Provisória', PLV: 'Projeto de Lei de Conversão', PLC: 'Projeto de Lei da Câmara', PLS: 'Projeto de Lei do Senado', PDC: 'Projeto de Decreto Legislativo', PDS: 'Projeto de Decreto Legislativo do Senado', PRC: 'Projeto de Resolução da Câmara', PRS: 'Projeto de Resolução do Senado', PRN: 'Projeto de Resolução do Congresso Nacional', SCD: 'Substitutivo da Câmara', MSF: 'Mensagem ao Senado', OFS: 'Ofício ao Senado', RQS: 'Requerimento no Senado' };
   const ANDAMENTO = ['Câmara', 'Senado', 'Congresso', 'Em tramitação', 'Sanção'], LEI = ['Norma jurídica', 'Convertida em lei'];
   const PROMULGA = ['PEC', 'PDL', 'PDC', 'PDS', 'PRC', 'PRS', 'PRN'];   // não passam pela sanção do Presidente
   const DUAS_CASAS = ['PL', 'PLP', 'PEC', 'PDL', 'PDC', 'PLC', 'PLS', 'PDS', 'SCD'], SO_VOTO = ['MSF', 'OFS', 'RQS', 'REQ'];
@@ -18,11 +18,8 @@
   const link = (u, t) => u ? `<a class="liga" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
   const dl = l => { const v = l.filter(x => x && x[1]); return v.length ? `<dl>${v.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>` : ''; };
   const sub = t => t ? `<p class="sub">${t}</p>` : '';
-  // proposição apensada: a Câmara escreve no despacho com qual ela tramita
-  function junto(c) {
-    const m = /para [oa] ([A-Z]{2,3} \d+\/\d{4}), [ao]{1,2} qual esta proposição está apensada|Apense-se [àa]\(ao\)s? ([A-Z]{2,3}[ -]\d+\/\d{4})/.exec((c && c.despacho) || ''), r = m && (m[1] || m[2]).replace('-', ' ');
-    return r ? (+r.slice(-4) >= 2023 ? lProp(r.replace(/[ /]/g, '-'), r) : esc(r)) : '';
-  }
+  // proposição apensada: com qual ela tramita, com link quando a outra tem ficha
+  const junto = p => !p.junto ? '' : p.junto[1] ? lProp(p.junto[1]) : esc(p.junto[0]);
 
   // ---------- onde está agora ----------
   // a Casa em que a proposição está, ou a que informa o desfecho
@@ -55,7 +52,7 @@
       const v = p.votacoes[p.votacoes.length - 1];
       return `<p class="onde">${/^(MSF|OFS)$/.test(p.tipo) && v.tp === 'indicacao' ? `Nome ${(v.res || 'votado').toLowerCase()}` : esc(v.res || 'Votada')}</p>${sub(`No Plenário do Senado, em ${data(v.data)}`)}`;
     }
-    const e = p.sit && (P.explicaSituacao(casa, p.sit) || P.explicaSituacao('senado', p.sit) || P.explicaSituacao('congresso', p.sit)), org = dentro && x.orgao ? P.orgao(x.orgao, p.orgaos) : '', com = dentro && junto(p.camara);
+    const e = p.sit && (P.explicaSituacao(casa, p.sit) || P.explicaSituacao('senado', p.sit) || P.explicaSituacao('congresso', p.sit)), org = dentro && x.orgao ? P.orgao(x.orgao, p.orgaos) : '', com = dentro && junto(p);
     const fim = !lei && VETO[fimDoVeto(p)], parou = p.fase === '—' && /san[çc][ãa]o/i.test(p.sit || '');
     if (p.virou) return `<p class="onde">${esc(`Virou o ${rotProp(p.virou)}`)}</p>${sub(`A Câmara deu número novo ao projeto. O andamento está na página do ${lProp(p.virou)}.`)}`;
     const grande = lei ? p.norma || 'Virou norma jurídica' : fim ? fim.grande : vetada(p) ? 'Vetada, à espera do Congresso' : parou ? 'Sem desfecho na fonte' : p.fase === 'Em tramitação' ? 'Em vigor, à espera de votação'
@@ -156,7 +153,7 @@
       history.replaceState(null, '', `/proposicao?id=${encodeURIComponent(k)}`);
       res = await P.resumoCompleto(k);
     }
-    if (!p) { alvo.innerHTML = `<div class="cab"><div><h1>${esc(rotProp(k))}</h1></div></div><p class="vazio">Esta proposição não está na base do painel (PL, PLP, PEC, MPV, PLN, PDL e PLV apresentados desde 2023 na Câmara, votados em Plenário, à espera de sanção, com veto por votar ou de autoria da Presidência em tramitação). <a href="/busca?q=${encodeURIComponent(rotProp(k))}">Buscar</a></p>`; return; }
+    if (!p) { alvo.innerHTML = `<div class="cab"><div><h1>${esc(rotProp(k))}</h1></div></div><p class="vazio">Esta proposição não está na base do painel (PL, PLP, PEC, MPV, PLN, PDL e PLV apresentados na Câmara desde 2023, tudo o que um dos Plenários votou desde então, o que espera sanção ou tem veto por votar e o que a Presidência enviou e ainda tramita). <a href="/busca?q=${encodeURIComponent(rotProp(k))}">Buscar</a></p>`; return; }
     document.title = `${rotProp(k)} · ${P.CFG.nome}`;
     const fontes = [p.camara && 'camara', p.senado && 'senado', (p.congresso || p.sancao || p.veto) && 'congresso'].filter(Boolean);
     if (p.camara) p.camara.url = `https://www.camara.leg.br/propostas-legislativas/${p.camara.id}`;

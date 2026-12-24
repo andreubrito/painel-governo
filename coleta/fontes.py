@@ -9,6 +9,7 @@ https://legis.senado.leg.br/dadosabertos/v3/api-docs.
 
 CAMARA_API = "https://dadosabertos.camara.leg.br/api/v2"
 CAMARA_ARQ = "https://dadosabertos.camara.leg.br/arquivos"
+CAMARA_WS = "https://www.camara.leg.br/SitCamaraWS"
 SENADO_API = "https://legis.senado.leg.br/dadosabertos"
 
 TESTADO_EM = "2026-11-26"
@@ -33,6 +34,8 @@ FONTES = {
             ("Votações do dia", "/api/v2/votacoes, /api/v2/votacoes/{id}/votos, /orientacoes", TESTADO_EM),
             ("Arquivos anuais", "/arquivos/{votacoes,votacoesVotos,votacoesOrientacoes,votacoesProposicoes,proposicoes,proposicoesAutores}/csv/{conjunto}-{ano}.csv", TESTADO_EM),
             ("Cadastro de deputados", "/arquivos/deputados/csv/deputados.csv", TESTADO_EM),
+            ("Número anterior da proposição que a Câmara renumerou (dados abertos do Legislativo, documentado em "
+             "www2.camara.leg.br/transparencia/dados-abertos/dados-abertos-legislativo/webservices)", "/SitCamaraWS/Proposicoes.asmx/ObterProposicaoPorID?IdProp=", "2026-12-24"),
         ],
     },
     "senado": {
@@ -68,6 +71,9 @@ FONTES = {
             ("Projetos de lei da Presidência, com o desfecho", "/dadosabertos/processo?sigla={PL, PLP ou PEC}&autor=Presidência da República", "2026-12-23"),
             ("Prazos vigentes", "/dadosabertos/processo/prazo?dataReferencia=", TESTADO_EM),
             ("Processo por identificador", "/dadosabertos/processo/{idProcesso}", TESTADO_EM),
+            ("Projetos antigos citados por prazo ou veto, com os outros números de cada um e quem apresentou",
+             "/dadosabertos/processo?sigla=&numero=&ano=, /dadosabertos/processo/{idProcesso}", "2026-12-24"),
+            ("Vetos totais de cada ano e como cada um terminou", "/dadosabertos/materia/vetos/{ano}, /dadosabertos/processo?sigla=VET&ano=", "2026-12-24"),
             ("Vetos em tramitação", "/dadosabertos/materia/vetos/aposrcn", TESTADO_EM),
             ("Situação de cada veto que saiu da lista (confirma deliberado ou prejudicado antes de aceitar uma queda grande)",
              "/dadosabertos/processo?sigla=VET&numero=&ano=", "2026-12-20"),

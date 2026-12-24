@@ -584,6 +584,15 @@ _D_CITA = re.compile(r"(" + "|".join(re.escape(n) for n, _ in _D_NOMES) + r")\s+
                      r"|\b(PLP|PLN|PL|PEC|PDL|MPV)\s+(?:n[º°o.]*\s*)?([\d.]+)(?:/|,? de )(\d{4})", re.I)
 
 
+_APENSADA = re.compile(r"para [oa] ([A-Z]{2,3} \d+/\d{4}), [ao]{1,2} qual esta proposição está apensada|Apense-se [àa]\(ao\)s? ([A-Z]{2,3})[ -](\d+/\d{4})")
+
+
+def apensada_a(despacho):
+    """Com qual proposição esta tramita, quando o despacho da Câmara diz: "Apense-se à(ao) PL-1016/2023" → "PL 1016/2023"."""
+    m = _APENSADA.search(despacho or "")
+    return m and (m[1] or f"{m[2]} {m[3]}")
+
+
 def proposicao_citada(descricao):
     """A primeira proposição que a descrição cita pelo nome ("ao Projeto de Lei nº 5.072, de 2026", "para o PL 562/2026",
     "da PEC 26, de 2026"), como (tipo, número, ano), ou None."""

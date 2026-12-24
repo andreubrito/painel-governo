@@ -17,6 +17,7 @@ import re
 
 from .fontes import SENADO_API as API
 from .http import em_paralelo, gravar_json, json_de
+from .processo import CASAS, detalhe, iniciativa, outros_numeros
 
 
 def _lista(x):
@@ -74,7 +75,8 @@ def _executivo(cfg, hoje, base_anterior, resumo):
 
     A Câmara deixa de atualizar o registro dela quando a matéria sai de lá. Um pedido por ano ou por tipo; testado em
     23/12/2026. Uma consulta que falha não derruba os prazos e os vetos: vale, com aviso, o que a coleta anterior trouxe."""
-    pedidos = [f"sigla={s}&ano={a}" for s in ("MPV", "PLN") for a in range(cfg["ano_inicial"], hoje.year + 1)] + [f"sigla={s}&{PRESIDENCIA}" for s in ("PL", "PLP", "PEC")]
+    # as medidas provisórias, desde o ano anterior: as do fim de 2022 foram a voto em 2023
+    pedidos = [f"sigla={s}&ano={a}" for s, de in (("MPV", 1), ("PLN", 0)) for a in range(cfg["ano_inicial"] - de, hoje.year + 1)] + [f"sigla={s}&{PRESIDENCIA}" for s in ("PL", "PLP", "PEC")]
     respostas = [r for _, r in em_paralelo(lambda q: json_de(f"{API}/processo?{q}"), pedidos, 4)]
     lidos = {m["id"]: m for r in respostas if not isinstance(r, Exception) for m in r}
     falhas = sum(isinstance(r, Exception) for r in respostas)
@@ -85,24 +87,6 @@ def _executivo(cfg, hoje, base_anterior, resumo):
                 lidos = {**{m["id"]: m for m in json.load(f)}, **lidos}
         resumo["avisos"].append(f"desfecho das proposições do Executivo: {falhas} de {len(pedidos)} consultas sem resposta; vale a da coleta anterior, se houver")
     return list(lidos.values())
-
-
-def _iniciativa(processo):
-    """Quem apresentou a proposição, como a lista de processos escreve: "Senador Paulo Paim (PT/RS)".
-
-    No registro da segunda Casa, a autoria é só "Câmara dos Deputados"; o nome vem no detalhe do processo."""
-    nomes = []
-    for a in processo.get("autoriaIniciativa") or []:
-        cargo = {"DEPUTADO": ("Deputado", "Deputada"), "SENADOR": ("Senador", "Senadora")}.get(a.get("siglaTipo"))
-        onde = "/".join(x for x in (a.get("siglaPartido"), a.get("uf")) if x)
-        nomes.append(f"{cargo[a.get('sexo') == 'F']} {a.get('autor')}" + (f" ({onde})" if onde else "") if cargo else a.get("autor"))
-    return [n for n in nomes if n]
-
-
-def _outros_numeros(processo):
-    """Os outros números da mesma proposição: "PLS 284/2012" é também o "PL 2269/2026", número que ganhou ao voltar da Câmara."""
-    nums = [f"{x['sigla']} {int(x['numero'])}/{x['ano']}" for x in processo.get("outrosNumeros") or [] if x.get("sigla") and x.get("numero")]
-    return list(dict.fromkeys(nums))
 
 
 NAS_LISTAS = ("PL", "PLP", "PEC", "PDL", "MPV", "PLN")   # pedidas por tipo e ano: aqui, em _executivo; no Senado, em _processos_senado
@@ -132,9 +116,8 @@ def _citados(cfg, proc, vetos, base_anterior, resumo):
         sigla, _, ano = k.split("-")
         lst = [{c: x[c] for c in CAMPOS_CITADA if x.get(c)} for x in json_de(f"{API}/processo?{alvos[k]}")]
         for x in lst:   # desde 2019 o número é o mesmo nas duas Casas; o de antes pode ter sido trocado
-            if x.get("autoria") in ("Câmara dos Deputados", "Senado Federal") or sigla in ("PLS", "PLC") or int(ano) < 2019:
-                d = json_de(f"{API}/processo/{x['id']}")
-                x.update(iniciativa=_iniciativa(d), outros=_outros_numeros(d))
+            if x.get("autoria") in CASAS or sigla in ("PLS", "PLC") or int(ano) < 2019:
+                x.update(detalhe(x["id"]))
         return lst
 
     lidos = {k: antes[k] for k in alvos if any(x.get("normaGerada") for x in antes.get(k) or [])}
@@ -209,7 +192,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
                         "ementa": (r.get("conteudo") or {}).get("ementa"), "casaIniciadora": r.get("siglaCasaIniciadora"),
                         "inicial": r.get("identificacaoProcessoInicial"), "tipo": r.get("descricaoSigla"), "tramitando": r.get("tramitando"),
                         "dataSituacao": r.get("dataSituacaoAtual"), "apresentacao": (r.get("documento") or {}).get("dataApresentacao"),
-                        "iniciativa": _iniciativa(r), "outros": _outros_numeros(r)}
+                        "iniciativa": iniciativa(r), "outros": outros_numeros(r)}
     if len(proc) < len(ids) * 0.9:
         resumo["avisos"].append(f"identificação de processos com prazo: {len(proc)} de {len(ids)}")
     gravar_json(p("processos_prazos.json"), proc)
