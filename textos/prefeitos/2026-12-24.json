@@ -466,6 +466,616 @@
    "fonte": "Jornal Opção",
    "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
    "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "1304104",
+   "municipio": "Tapauá",
+   "uf": "AM",
+   "nome": "GAMALIEL ANDRADE DE ALMEIDA",
+   "partido": "PSD",
+   "fonte": "Koiote",
+   "url": "https://koiote.com.br/gamaliel-andrade-e-o-11o-prefeito-uniao-brasil/",
+   "fonte_data": "2026-07-16"
+  },
+  {
+   "ibge": "1303205",
+   "municipio": "Novo Airão",
+   "uf": "AM",
+   "nome": "OTÁVIO DA CRUZ FARIAS",
+   "partido": "PSD",
+   "fonte": "Koiote",
+   "url": "https://koiote.com.br/gamaliel-andrade-e-o-11o-prefeito-uniao-brasil/",
+   "fonte_data": "2026-07-16"
+  },
+  {
+   "ibge": "1303569",
+   "municipio": "Rio Preto da Eva",
+   "uf": "AM",
+   "nome": "MARIA DO SOCORRO NOGUEIRA FONTINELE",
+   "partido": "PSD",
+   "fonte": "Koiote",
+   "url": "https://koiote.com.br/gamaliel-andrade-e-o-11o-prefeito-uniao-brasil/",
+   "fonte_data": "2026-07-16"
+  },
+  {
+   "ibge": "1303304",
+   "municipio": "Novo Aripuanã",
+   "uf": "AM",
+   "nome": "RAYMUNDO LOPES DE ALBUQUERQUE SOBRINHO",
+   "partido": "PSD",
+   "fonte": "Koiote",
+   "url": "https://koiote.com.br/gamaliel-andrade-e-o-11o-prefeito-uniao-brasil/",
+   "fonte_data": "2026-07-16"
+  },
+  {
+   "ibge": "1301308",
+   "municipio": "Codajás",
+   "uf": "AM",
+   "nome": "ANTÔNIO FERREIRA DOS SANTOS",
+   "partido": "PSD",
+   "fonte": "Koiote",
+   "url": "https://koiote.com.br/gamaliel-andrade-e-o-11o-prefeito-uniao-brasil/",
+   "fonte_data": "2026-07-16"
+  },
+  {
+   "ibge": "1303908",
+   "municipio": "São Paulo de Olivença",
+   "uf": "AM",
+   "nome": "NAZARENO SOUZA MARTINS",
+   "partido": "PSD",
+   "fonte": "Koiote",
+   "url": "https://koiote.com.br/gamaliel-andrade-e-o-11o-prefeito-uniao-brasil/",
+   "fonte_data": "2026-07-16"
+  },
+  {
+   "ibge": "1302801",
+   "municipio": "Maraã",
+   "uf": "AM",
+   "nome": "EDIR COSTA CASTELO BRANCO",
+   "partido": "MDB",
+   "fonte": "Koiote",
+   "url": "https://koiote.com.br/gamaliel-andrade-e-o-11o-prefeito-uniao-brasil/",
+   "fonte_data": "2026-07-16"
+  },
+  {
+   "ibge": "3102407",
+   "municipio": "Alvorada de Minas",
+   "uf": "MG",
+   "nome": "DANILIO CLESSIO FERREIRA",
+   "partido": "PSB",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2025/04/7132149-psb-minas-filia-18-prefeitos-e-comanda-40-municipios-no-estado.html",
+   "fonte_data": "2025-04-30"
+  },
+  {
+   "ibge": "3118106",
+   "municipio": "Congonhas do Norte",
+   "uf": "MG",
+   "nome": "FABRICIO APARECIDO OTONI",
+   "partido": "PSB",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2025/04/7132149-psb-minas-filia-18-prefeitos-e-comanda-40-municipios-no-estado.html",
+   "fonte_data": "2025-04-30"
+  },
+  {
+   "ibge": "3132800",
+   "municipio": "Itambé do Mato Dentro",
+   "uf": "MG",
+   "nome": "CLEIDILENY APARECIDA CHAVES",
+   "partido": "PSB",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2025/04/7132149-psb-minas-filia-18-prefeitos-e-comanda-40-municipios-no-estado.html",
+   "fonte_data": "2025-04-30"
+  },
+  {
+   "ibge": "3134608",
+   "municipio": "Jaboticatubas",
+   "uf": "MG",
+   "nome": "RACLY ARAÚJO ANDRADE",
+   "partido": "PSB",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2025/04/7132149-psb-minas-filia-18-prefeitos-e-comanda-40-municipios-no-estado.html",
+   "fonte_data": "2025-04-30"
+  },
+  {
+   "ibge": "3147501",
+   "municipio": "Passabém",
+   "uf": "MG",
+   "nome": "LUCIANO DE SÁ MADUREIRA",
+   "partido": "PSB",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2025/04/7132149-psb-minas-filia-18-prefeitos-e-comanda-40-municipios-no-estado.html",
+   "fonte_data": "2025-04-30"
+  },
+  {
+   "ibge": "3158003",
+   "municipio": "Santa Maria de Itabira",
+   "uf": "MG",
+   "nome": "ANDRÉ LUCIO TORRES",
+   "partido": "PSB",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2025/04/7132149-psb-minas-filia-18-prefeitos-e-comanda-40-municipios-no-estado.html",
+   "fonte_data": "2025-04-30"
+  },
+  {
+   "ibge": "3160207",
+   "municipio": "Santo Antônio do Itambé",
+   "uf": "MG",
+   "nome": "RONAM WESLEY SALES",
+   "partido": "PSB",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2025/04/7132149-psb-minas-filia-18-prefeitos-e-comanda-40-municipios-no-estado.html",
+   "fonte_data": "2025-04-30"
+  },
+  {
+   "ibge": "3168309",
+   "municipio": "Taquaraçu de Minas",
+   "uf": "MG",
+   "nome": "MARCILIO BEZERRA DA CRUZ",
+   "partido": "PSB",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2025/04/7132149-psb-minas-filia-18-prefeitos-e-comanda-40-municipios-no-estado.html",
+   "fonte_data": "2025-04-30"
+  },
+  {
+   "ibge": "3159001",
+   "municipio": "Santana do Riacho",
+   "uf": "MG",
+   "nome": "FERNANDO RIBEIRO BURGARELLI",
+   "partido": "PSB",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/politica/2025/4/30/psb-filia-18-prefeitos-ultrapassa-pt-e-lidera-centro-esquerda-em-numero-de-prefeituras-em-minas",
+   "fonte_data": "2025-04-30"
+  },
+  {
+   "ibge": "4318606",
+   "municipio": "São José do Ouro",
+   "uf": "RS",
+   "nome": "VILMAR DE BIASI",
+   "partido": "PSD",
+   "fonte": "PSD",
+   "url": "https://psd.org.br/noticias/psd-filia-29-prefeitos-e-mostra-a-sua-forca-no-rs/",
+   "fonte_data": "2025-09-01"
+  },
+  {
+   "ibge": "2412609",
+   "municipio": "São Paulo do Potengi",
+   "uf": "RN",
+   "nome": "EUGENIO PACELLI ARAUJO SOUTO",
+   "partido": "PL",
+   "fonte": "98 FM Natal",
+   "url": "https://98fmnatal.com.br/ultimas/prefeitos-de-sao-paulo-do-potengi-e-pureza-se-filiam-ao-pl-rn/287848/",
+   "fonte_data": "2025-05-04"
+  },
+  {
+   "ibge": "2410405",
+   "municipio": "Pureza",
+   "uf": "RN",
+   "nome": "RICARDO SANTOS DE BRITO",
+   "partido": "PL",
+   "fonte": "98 FM Natal",
+   "url": "https://98fmnatal.com.br/ultimas/prefeitos-de-sao-paulo-do-potengi-e-pureza-se-filiam-ao-pl-rn/287848/",
+   "fonte_data": "2025-05-04"
+  },
+  {
+   "ibge": "2104602",
+   "municipio": "Governador Eugênio Barros",
+   "uf": "MA",
+   "nome": "FRANCISCO CARNEIRO RIBEIRO",
+   "partido": "REPUBLICANOS",
+   "fonte": "Luís Pablo",
+   "url": "https://luispablo.com.br/politica/2025/07/saiba-quem-sao-os-25-prefeitos-do-republicanos-que-estao-com-governo/",
+   "fonte_data": "2025-07-05"
+  },
+  {
+   "ibge": "2105104",
+   "municipio": "Icatu",
+   "uf": "MA",
+   "nome": "WALACE AZEVEDO MENDES",
+   "partido": "REPUBLICANOS",
+   "fonte": "Luís Pablo",
+   "url": "https://luispablo.com.br/politica/2025/07/saiba-quem-sao-os-25-prefeitos-do-republicanos-que-estao-com-governo/",
+   "fonte_data": "2025-07-05"
+  },
+  {
+   "ibge": "4215653",
+   "municipio": "Santa Rosa do Sul",
+   "uf": "SC",
+   "nome": "ALMIDES ROBERG SILVA DA ROSA",
+   "partido": "REPUBLICANOS",
+   "fonte": "Informe Floripa",
+   "url": "https://informefloripa.com/tucanos-e-pessedistas-fortalecem-o-republicanos-que-esta-fechado-com-jorginho/",
+   "fonte_data": "2025-07-07"
+  },
+  {
+   "ibge": "4202073",
+   "municipio": "Balneário Gaivota",
+   "uf": "SC",
+   "nome": "EVERALDO DOS SANTOS",
+   "partido": "REPUBLICANOS",
+   "fonte": "Informe Floripa",
+   "url": "https://informefloripa.com/tucanos-e-pessedistas-fortalecem-o-republicanos-que-esta-fechado-com-jorginho/",
+   "fonte_data": "2025-07-07"
+  },
+  {
+   "ibge": "4208609",
+   "municipio": "Jaborá",
+   "uf": "SC",
+   "nome": "CLEVSON RODRIGO FREITAS",
+   "partido": "REPUBLICANOS",
+   "fonte": "Informe Floripa",
+   "url": "https://informefloripa.com/tucanos-e-pessedistas-fortalecem-o-republicanos-que-esta-fechado-com-jorginho/",
+   "fonte_data": "2025-07-07"
+  },
+  {
+   "ibge": "4210035",
+   "municipio": "Luzerna",
+   "uf": "SC",
+   "nome": "JULIANO SCHNEIDER",
+   "partido": "REPUBLICANOS",
+   "fonte": "Informe Floripa",
+   "url": "https://informefloripa.com/tucanos-e-pessedistas-fortalecem-o-republicanos-que-esta-fechado-com-jorginho/",
+   "fonte_data": "2025-07-07"
+  },
+  {
+   "ibge": "4212650",
+   "municipio": "Pescaria Brava",
+   "uf": "SC",
+   "nome": "LUIZ HENRIQUE CASTRO DE SOUZA",
+   "partido": "PL",
+   "fonte": "Sergio Oliveira",
+   "url": "https://www.comsergiooliveira.com/2026/12/24/pl-de-santa-catarina-quer-ter-metade-dos-prefeitos-do-estado-ate-o-fim-de-2027/",
+   "fonte_data": "2026-12-24"
+  },
+  {
+   "ibge": "4202305",
+   "municipio": "Biguaçu",
+   "uf": "SC",
+   "nome": "ALEXANDRE MARTINS DE SOUZA",
+   "partido": "PL",
+   "fonte": "Sergio Oliveira",
+   "url": "https://www.comsergiooliveira.com/2026/12/24/pl-de-santa-catarina-quer-ter-metade-dos-prefeitos-do-estado-ate-o-fim-de-2027/",
+   "fonte_data": "2026-12-24"
+  },
+  {
+   "ibge": "4211306",
+   "municipio": "Navegantes",
+   "uf": "SC",
+   "nome": "RICARDO MUNIZ VENTURA",
+   "partido": "PL",
+   "fonte": "Sergio Oliveira",
+   "url": "https://www.comsergiooliveira.com/2026/12/24/pl-de-santa-catarina-quer-ter-metade-dos-prefeitos-do-estado-ate-o-fim-de-2027/",
+   "fonte_data": "2026-12-24"
+  },
+  {
+   "ibge": "4218905",
+   "municipio": "Urubici",
+   "uf": "SC",
+   "nome": "LEANDRO DE SOUZA CORRÊA",
+   "partido": "PL",
+   "fonte": "Sergio Oliveira",
+   "url": "https://www.comsergiooliveira.com/2026/12/24/pl-de-santa-catarina-quer-ter-metade-dos-prefeitos-do-estado-ate-o-fim-de-2027/",
+   "fonte_data": "2026-12-24"
+  },
+  {
+   "ibge": "4215679",
+   "municipio": "Santa Terezinha",
+   "uf": "SC",
+   "nome": "VALQUIRIA SCHWARZ",
+   "partido": "PL",
+   "fonte": "Sergio Oliveira",
+   "url": "https://www.comsergiooliveira.com/2026/12/24/pl-de-santa-catarina-quer-ter-metade-dos-prefeitos-do-estado-ate-o-fim-de-2027/",
+   "fonte_data": "2026-12-24"
+  },
+  {
+   "ibge": "4206900",
+   "municipio": "Ibirama",
+   "uf": "SC",
+   "nome": "DUÍLIO GEHRKE",
+   "partido": "PL",
+   "fonte": "Sergio Oliveira",
+   "url": "https://www.comsergiooliveira.com/2026/12/24/pl-de-santa-catarina-quer-ter-metade-dos-prefeitos-do-estado-ate-o-fim-de-2027/",
+   "fonte_data": "2026-12-24"
+  },
+  {
+   "ibge": "4218608",
+   "municipio": "Trombudo Central",
+   "uf": "SC",
+   "nome": "MARLON GOEDE",
+   "partido": "PL",
+   "fonte": "Sergio Oliveira",
+   "url": "https://www.comsergiooliveira.com/2026/12/24/pl-de-santa-catarina-quer-ter-metade-dos-prefeitos-do-estado-ate-o-fim-de-2027/",
+   "fonte_data": "2026-12-24"
+  },
+  {
+   "ibge": "4208906",
+   "municipio": "Jaraguá do Sul",
+   "uf": "SC",
+   "nome": "JOSÉ JAIR FRANZNER",
+   "partido": "PL",
+   "fonte": "Sergio Oliveira",
+   "url": "https://www.comsergiooliveira.com/2026/12/24/pl-de-santa-catarina-quer-ter-metade-dos-prefeitos-do-estado-ate-o-fim-de-2027/",
+   "fonte_data": "2026-12-24"
+  },
+  {
+   "ibge": "4200507",
+   "municipio": "Águas de Chapecó",
+   "uf": "SC",
+   "nome": "OSCAR BARELA",
+   "partido": "PL",
+   "fonte": "Sergio Oliveira",
+   "url": "https://www.comsergiooliveira.com/2026/12/24/pl-de-santa-catarina-quer-ter-metade-dos-prefeitos-do-estado-ate-o-fim-de-2027/",
+   "fonte_data": "2026-12-24"
+  },
+  {
+   "ibge": "4202578",
+   "municipio": "Bom Jesus do Oeste",
+   "uf": "SC",
+   "nome": "MARCIO JOSE STORCK",
+   "partido": "PL",
+   "fonte": "Sergio Oliveira",
+   "url": "https://www.comsergiooliveira.com/2026/12/24/pl-de-santa-catarina-quer-ter-metade-dos-prefeitos-do-estado-ate-o-fim-de-2027/",
+   "fonte_data": "2026-12-24"
+  },
+  {
+   "ibge": "3135209",
+   "municipio": "Januária",
+   "uf": "MG",
+   "nome": "MAURÍCIO ALMEIDA DO NASCIMENTO",
+   "partido": "AVANTE",
+   "fonte": "Avante",
+   "url": "https://avante70.org.br/noticias/ato-de-filiacao-do-avante-reune-prefeitos-e-liderancas-do-norte-de-minas-em-januaria/",
+   "fonte_data": "2025-07-14"
+  },
+  {
+   "ibge": "3149150",
+   "municipio": "Pedras de Maria da Cruz",
+   "uf": "MG",
+   "nome": "HEIDER DA SILVA MENDES",
+   "partido": "AVANTE",
+   "fonte": "Avante",
+   "url": "https://avante70.org.br/noticias/ato-de-filiacao-do-avante-reune-prefeitos-e-liderancas-do-norte-de-minas-em-januaria/",
+   "fonte_data": "2025-07-14"
+  },
+  {
+   "ibge": "4105706",
+   "municipio": "Clevelândia",
+   "uf": "PR",
+   "nome": "RAFAELA MARTINS LOSI",
+   "partido": "DC",
+   "fonte": "Esmael Morais",
+   "url": "https://www.esmaelmorais.com.br/ratinho-perde-prefeitos-moro-parana/",
+   "fonte_data": "2026-07-18"
+  },
+  {
+   "ibge": "4128708",
+   "municipio": "Vitorino",
+   "uf": "PR",
+   "nome": "MARCIANO VOTTRI",
+   "partido": "DC",
+   "fonte": "Esmael Morais",
+   "url": "https://www.esmaelmorais.com.br/ratinho-perde-prefeitos-moro-parana/",
+   "fonte_data": "2026-07-18"
+  },
+  {
+   "ibge": "2929404",
+   "municipio": "São Miguel das Matas",
+   "uf": "BA",
+   "nome": "VALDELINO DE JESUS SANTOS",
+   "partido": "AVANTE",
+   "fonte": "Bahia Notícias",
+   "url": "https://www.bahianoticias.com.br/municipios/noticia/45512-prefeito-de-sao-miguel-das-matas-baleia-filia-se-ao-avante-e-fortalece-base-de-jeronimo",
+   "fonte_data": "2025-06-02"
+  },
+  {
+   "ibge": "4322707",
+   "municipio": "Vera Cruz",
+   "uf": "RS",
+   "nome": "GILSON ADRIANO BECKER",
+   "partido": "PSD",
+   "fonte": "Portal Arauto",
+   "url": "https://portalarauto.com.br/19-03-2026/gilson-becker-se-filia-ao-psd-partido-de-eduardo-leite/",
+   "fonte_data": "2026-03-19"
+  },
+  {
+   "ibge": "4302402",
+   "municipio": "Bom Retiro do Sul",
+   "uf": "RS",
+   "nome": "CELSO PAZUCH",
+   "partido": "PSD",
+   "fonte": "Grupo A Hora",
+   "url": "https://grupoahora.net.br/conteudos/2026/03/21/prefeito-de-bom-retiro-do-sul-se-filia-ao-psd/",
+   "fonte_data": "2026-03-21"
+  },
+  {
+   "ibge": "4310579",
+   "municipio": "Itapuca",
+   "uf": "RS",
+   "nome": "DELAVIR SCORSATTO",
+   "partido": "PL",
+   "fonte": "PL do Rio Grande do Sul",
+   "url": "https://partidoliberal.rs/pl-chega-ao-38o-prefeito-no-rs-com-filiacao-de-delavir-de-itapuca",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "4117909",
+   "municipio": "Palotina",
+   "uf": "PR",
+   "nome": "RODRIGO RIBEIRO",
+   "partido": "PSD",
+   "fonte": "Portal Palotina",
+   "url": "https://portalpalotina.com.br/principais-noticias/politica-rodrigo-ribeiro-se-filia-ao-psd-a-convite-do-governador-ratinho-junior-e-do-deputado-russein-bakri/",
+   "fonte_data": "2025-12-11"
+  },
+  {
+   "ibge": "4103909",
+   "municipio": "Campina da Lagoa",
+   "uf": "PR",
+   "nome": "GIANNY JOSE GRACIOSO BENTO",
+   "partido": "PSD",
+   "fonte": "Portal Corbélia",
+   "url": "https://portalcorbelia.com.br/noticia/54238/prefeitos-da-regiao-se-filiam-ao-psd-e-reforcam-avanco-regional-da-sigla",
+   "fonte_data": "2025-11-18"
+  },
+  {
+   "ibge": "4119905",
+   "municipio": "Ponta Grossa",
+   "uf": "PR",
+   "nome": "ELIZABETH SILVEIRA SCHMIDT",
+   "partido": "PL",
+   "fonte": "Blog do Doc",
+   "url": "https://blogdodoc.com/2026/06/26/em-evento-com-moro-prefeita-elizabeth-filia-se-ao-pl-e-assume-presidencia-do-partido-em-pg",
+   "fonte_data": "2026-06-26"
+  },
+  {
+   "ibge": "3139003",
+   "municipio": "Machado",
+   "uf": "MG",
+   "nome": "MAYCON WILLIAN DA SILVA",
+   "partido": "PODE",
+   "fonte": "Gazeta Machadense",
+   "url": "https://gazetamachadense.com.br/prefeito-maycon-willian-se-filia-ao-podemos-ao-lado-da-esposa-fernanda-de-paula-e-anuncia-novo-projeto-politico-para-machado-e-regiao/",
+   "fonte_data": "2026-03-27"
+  },
+  {
+   "ibge": "5105002",
+   "municipio": "Jauru",
+   "uf": "MT",
+   "nome": "VALDECI JOSÉ DE SOUZA",
+   "partido": "PODE",
+   "fonte": "Olhar Direto",
+   "url": "https://olhardireto.com.br/noticias/com-nomes-de-cidades-estrategicas-podemos-filia-28-prefeitos-e-20-vices-veja-lista",
+   "fonte_data": "2026-03-07"
+  },
+  {
+   "ibge": "5205059",
+   "municipio": "Castelândia",
+   "uf": "GO",
+   "nome": "EDNALDO ANDRADE MIGUEL",
+   "partido": "MDB",
+   "fonte": "Conexão Record",
+   "url": "https://www.conexaorecord.com.br/prefeito-de-castelandia-meinha-se-filia-ao-mdb-e-reforca-base-do-partido-no-sudoeste-goiano/",
+   "fonte_data": "2025-10-17"
+  },
+  {
+   "ibge": "4218004",
+   "municipio": "Tijucas",
+   "uf": "SC",
+   "nome": "MAICKON CAMPOS SGROTT",
+   "partido": "PL",
+   "fonte": "Jornal Razão",
+   "url": "https://jornalrazao.com/politica/prefeito-se-filia-ao-pl-e-garante-apoio-para-construcao-do-contorno-viario-e-molhes-da-praia-de-tijucas/",
+   "fonte_data": "2026-01-06"
+  },
+  {
+   "ibge": "4209409",
+   "municipio": "Laguna",
+   "uf": "SC",
+   "nome": "PETERSON CRIPPA DA SILVA",
+   "partido": "REPUBLICANOS",
+   "fonte": "Agora Laguna",
+   "url": "https://agoralaguna.com.br/2025/10/crippa-filia-ao-republicanos-com-aval-do-governador-jorginho-diz/",
+   "fonte_data": "2025-10-25"
+  },
+  {
+   "ibge": "4206652",
+   "municipio": "Guatambú",
+   "uf": "SC",
+   "nome": "LUIZ ANDRE SPEROTTO",
+   "partido": "PL",
+   "fonte": "Diário do Iguaçu",
+   "url": "https://diregional.com.br/diario-do-iguacu/2026-04-22-prefeito-de-guatambu-luiz-andre-sperotto-troca-o-psd-pelo-pl",
+   "fonte_data": "2026-04-22"
+  },
+  {
+   "ibge": "2503803",
+   "municipio": "Caldas Brandão",
+   "uf": "PB",
+   "nome": "FÁBIO ROLIM PEIXOTO",
+   "partido": "PSB",
+   "fonte": "Portal Continental",
+   "url": "https://www.portalcontinental.com.br/2026/01/prefeito-fabio-rolim-comenta-troca.html",
+   "fonte_data": "2026-01-22"
+  },
+  {
+   "ibge": "2601607",
+   "municipio": "Belém do São Francisco",
+   "uf": "PE",
+   "nome": "CALBY DE CARVALHO CRUZ",
+   "partido": "PSD",
+   "fonte": "Folha de Pernambuco",
+   "url": "https://www.folhape.com.br/colunistas/blogdafolha/prefeito-de-belem-do-sao-francisco-calby-carvalho-se-filia-ao-psd/55061/",
+   "fonte_data": "2026-01-19"
+  },
+  {
+   "ibge": "2800100",
+   "municipio": "Amparo do São Francisco",
+   "uf": "SE",
+   "nome": "MARCOS SANDES",
+   "partido": "PP",
+   "fonte": "Extra Propriá",
+   "url": "https://extrapropria.com.br/marcos-sandes-se-filia-ao-progressistas-e-fortalece-presenca-do-partido-no-baixo-sao-francisco/",
+   "fonte_data": "2025-12-05"
+  },
+  {
+   "ibge": "1600535",
+   "municipio": "Porto Grande",
+   "uf": "AP",
+   "nome": "ELIELSON DA SILVA MORAES",
+   "partido": "UNIÃO",
+   "fonte": "Ney Pantaleão",
+   "url": "https://neypantaleao.com/2026/02/22/prefeito-de-porto-grande-troca-mdb-por-uniao-brasil-e-declara-apoio-a-reeleicao-de-clecio/",
+   "fonte_data": "2026-02-22"
+  },
+  {
+   "ibge": "3530805",
+   "municipio": "Mogi Mirim",
+   "uf": "SP",
+   "nome": "PAULO DE OLIVEIRA E SILVA",
+   "partido": "MDB",
+   "fonte": "Portal da Cidade Mogi Mirim",
+   "url": "https://mogimirim.portaldacidade.com/noticias/politica/paulo-silva-filia-se-ao-mdb-e-assume-presidencia-municipal-do-partido-1317-1317",
+   "fonte_data": "2025-03-15"
+  },
+  {
+   "ibge": "5206602",
+   "municipio": "Cumari",
+   "uf": "GO",
+   "nome": "RAFAEL MEIRELLES DE MELO",
+   "partido": "PDT",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/reportagens/de-olho-em-2028-quem-sao-os-nomes-cotados-para-disputar-as-prefeituras-das-dez-menores-cidades-eleitorais-de-goias-899607/",
+   "fonte_data": "2026-11-28"
+  },
+  {
+   "ibge": "1200203",
+   "municipio": "Cruzeiro do Sul",
+   "uf": "AC",
+   "nome": "JOSÉ DE SOUZA LIMA",
+   "partido": "PP",
+   "fonte": "Ecos da Notícia",
+   "url": "https://ecosdanoticia.net/2026/07/apos-ataques-por-apoio-a-alan-rick-zequinha-lima-pede-afastamento-do-pp-ate-o-fim-do-ano/",
+   "fonte_data": "2026-07-02"
+  },
+  {
+   "ibge": "4218251",
+   "municipio": "Timbó Grande",
+   "uf": "SC",
+   "nome": "ARI JOSÉ GALESKI",
+   "partido": "UNIÃO",
+   "fonte": "Maga Stopassoli",
+   "url": "https://magastopassoli.com.br/na-reta-final-da-campanha-prefeitos-do-mdb-pp-e-uniao-declaram-apoio-a-reeleicao-de-jorginho-mello/",
+   "fonte_data": "2026-09-14"
+  },
+  {
+   "ibge": "2500700",
+   "municipio": "São João do Rio do Peixe",
+   "uf": "PB",
+   "nome": "LUIZ CLAUDINO DE CARVALHO FLORENCIO",
+   "partido": "PSB",
+   "fonte": "Fonte 83",
+   "url": "https://fonte83.com.br/politica/eleicoes-2026/prefeito-de-sao-joao-do-rio-do-peixe-filiado-ao-psb-declara-apoio-a-cicero-lucena-ao-governo-da-paraiba/",
+   "fonte_data": "2026-02-09"
   }
  ],
  "auditoria": []
