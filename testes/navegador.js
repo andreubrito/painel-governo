@@ -791,21 +791,25 @@ const letraEToque = () => {
           titulo: +(document.querySelector('#relatorias h2 b') || { textContent: '0' }).textContent.replace(/\D/g, '') }));
         confere(JSON.stringify(Object.entries(r.barras).sort()) === JSON.stringify(Object.entries(a.rel).sort()) && r.marcada === 'agora' && r.lista === a.rel.agora && r.titulo === a.rel.agora,
           `${L} ficha do parlamentar: ${a.rel.agora} projetos na relatoria agora, separados dos que já saíram dela`, { r, base: a.rel });
-        // carreira comprida: os votos de cada eleição não se partem em fileiras (sem espaço lado a lado, é uma linha por eleição);
+        // carreira comprida: os votos de cada eleição não se partem em fileiras: ou os cargos cabem lado a lado, ou é uma linha por eleição.
+        // Aqui os votos antigos são lidos em partes (PAINEL_CARREIRAS_SEGUNDOS), e o número de eleições muda de uma rodada para outra;
         // e a escala do mapa separa as cidades também de quem teve poucos votos em cada uma
         const longa = await pg.evaluate(async () => { for (const i of ['camara-74784', 'camara-204559', 'camara-204553']) { const r = await fetch(`/recortes/parlamentar/${i}.json`); if (r.ok && ((await r.json()).trajetoria || { c: [] }).c.length > 9) return i; } return null; });
         if (longa) {
           await pg.goto(`${base}/parlamentar?id=${longa}`, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForSelector('.elei', { timeout: 15000 });
           const c = await pg.evaluate(async id => {
             const f = await (await fetch(`/recortes/parlamentar/${id}.json`)).json(), ls = [...document.querySelectorAll('.elei__ls li')].filter(e => e.offsetParent);
-            return { nome: f.nome, eleicoes: f.trajetoria.c.filter(x => x[6]).length, linhas: ls.length, alta: Math.max(0, ...ls.map(e => e.offsetHeight)), colunas: [...document.querySelectorAll('.elei__cols')].some(e => e.offsetParent) };
+            const cargos = [...document.querySelectorAll('.elei__cols > div')].filter(e => e.offsetParent), votos = f.trajetoria.c.filter(x => x[6]);
+            return { nome: f.nome, eleicoes: votos.length, cargos: votos.filter((x, i) => !i || votos[i - 1][1] !== x[1]).length, linhas: ls.length, alta: Math.max(0, ...ls.map(e => e.offsetHeight)),
+              colunas: cargos.reduce((s, e) => s + e.querySelectorAll('.cols > div').length, 0), fileiras: new Set(cargos.map(e => Math.round(e.getBoundingClientRect().top))).size };
           }, longa);
           await pg.click('#aba-emendas'); await pg.waitForSelector('#painel-emendas .mv path', { timeout: 15000 });
           Object.assign(c, await pg.evaluate(() => {
             const tons = {}, ms = [...document.querySelectorAll('#painel-emendas .mv path[class^=v]')]; ms.forEach(m => { tons[m.className.baseVal] = (tons[m.className.baseVal] || 0) + 1; });
             return { tons, maior: Math.max(...Object.values(tons)) / ms.length };
           }));
-          confere(c.linhas === c.eleicoes && c.alta <= 32 && !c.colunas, `${L} ficha do parlamentar: ${c.nome}, com ${c.eleicoes} eleições, tem uma linha para cada uma`, c);
+          confere(c.colunas && c.cargos < 10 ? c.colunas === c.eleicoes && c.fileiras === 1 && !c.linhas : c.linhas === c.eleicoes && c.alta <= 32 && !c.colunas,
+            `${L} ficha do parlamentar: ${c.nome}, com ${c.eleicoes} eleições e ${c.cargos} cargos, ${c.colunas ? 'tem os cargos lado a lado, numa fileira só' : 'tem uma linha para cada uma'}`, c);
           confere(Object.keys(c.tons).length > 1 && c.maior < 0.95, `${L} ficha do parlamentar: o mapa de votos de ${c.nome} separa as cidades em ${Object.keys(c.tons).length} tons`, c);
         }
       } catch (e) { confere(false, `${L} ficha do parlamentar`, { erro: e.message.slice(0, 300) }); }
