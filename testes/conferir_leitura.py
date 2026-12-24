@@ -16,6 +16,7 @@ Duas conferências:
 import argparse
 import json
 import os
+import re
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -371,6 +372,13 @@ def main():
         sem_estado = [e["id"] for e in pauta["eventos"] if e.get("estado") not in ESTADOS]
         if sem_estado:
             falhas.append(f"eventos sem estado: {sem_estado[:5]}")
+        # a sessão conjunta vem na agenda das três Casas: aparece uma vez só, como sessão do Congresso, e o dia segue a ordem da hora
+        repetida = [e["id"] for e in pauta["eventos"] if e["casa"] != "congresso" and e.get("orgao") == "CN"]
+        if repetida:
+            falhas.append(f"sessão conjunta repetida na agenda da Câmara ou do Senado: {repetida[:5]}")
+        hora_torta = [(e["id"], e["hora"]) for e in pauta["eventos"] if e.get("hora") and not re.fullmatch(r"\d\d:\d\d", e["hora"])]
+        if hora_torta:
+            falhas.append(f"hora fora do formato 09:30, que muda a ordem do dia: {hora_torta[:5]}")
         na_pauta = [e["id"] for e in h["pauta_hoje"] + h["pauta_semana"] if fora_da_agenda(e["estado"])]
         if na_pauta:
             falhas.append(f"evento cancelado ou adiado na pauta de hoje ou da semana: {na_pauta[:5]}")

@@ -749,7 +749,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .fch > .casa-tit + .fx{border-top:0;padding-top:28px}
 .fx > .q:not(.i) ~ .q.i{margin-top:44px}
 .fch > .casa-tit ~ div > .fonte:last-child{margin:-18px 0 56px}
-.fch > .casa-tit ~ div > .nota + .fonte:last-child{margin-top:12px}.fch > .casa-tit ~ div > .fx + .nota{margin-top:-18px}
+.fch > .casa-tit ~ div > .nota + .fonte:last-child,.fch > .casa-tit ~ div > .vazio + .fonte:last-child{margin-top:12px}.fch > .casa-tit ~ div > .fx + .nota{margin-top:-18px}
 .fch > .casa-tit + div > .vazio:first-child{border-top:0;padding-top:12px}
 
 /* colunas: a clara é o empenhado, a cheia é o pago */

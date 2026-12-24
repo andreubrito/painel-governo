@@ -13,6 +13,7 @@
   const DA = ['BA', 'PB'], DO = ['AC', 'AP', 'AM', 'CE', 'DF', 'ES', 'MA', 'PA', 'PR', 'PI', 'RJ', 'RN', 'RS', 'TO'];
   const deUf = uf => `${DA.includes(uf) ? 'da' : DO.includes(uf) ? 'do' : 'de'} ${UFS[uf] || uf}`;
   const maiuscula = t => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+  const hora = h => h ? String(h).replace(/^0(?=\d)/, '').replace(/:00$/, 'h').replace(':', 'h') : '';   // 09:30 vira 9h30; 14:00, 14h
   // "MARIA DAS DORES E SILVA" → "Maria das Dores e Silva"; o que já vem com minúsculas fica como está
   const nomeProprio = t => t !== t.toUpperCase() ? t : t.toLowerCase().split(/\s+/).map((p, i) => i && /^(d[aeo]s?|e|d')$/.test(p) ? p : p.split('-').map(maiuscula).join('-')).join(' ');
   const VOTOS = { S: 'Sim', N: 'Não', A: 'Abstenção', O: 'Obstrução', P: 'Presidente', X: 'Não votou', L: 'Liberado' };
@@ -397,8 +398,8 @@
     if (op && e && e.ausente && e.ausente.startsWith(op.registro)) {
       alvo.innerHTML = `<div class="ausente"><h1>${esc(op.titulo)}</h1><p>O endereço pode ter sido copiado pela metade ou ser de um registro que não está na base do painel. ${op.procure}</p></div>`;
     } else {
-      const semRede = /failed to fetch|networkerror|load failed/i.test(motivo);
-      alvo.innerHTML = `<p class="erro">Não foi possível carregar ${esc(o || 'estes dados')} (${semRede ? 'sem conexão com o site' : esc(motivo)}). <button type="button" class="lnk" data-recarrega>Tentar de novo</button> ou ver a <a href="/dados">saúde dos dados</a>.</p>`;
+      const semRede = /failed to fetch|networkerror|load failed/i.test(motivo), daPagina = [TypeError, RangeError, ReferenceError].some(t => e instanceof t);
+      alvo.innerHTML = `<p class="erro">Não foi possível carregar ${esc(o || 'estes dados')} (${semRede ? 'sem conexão com o site' : daPagina ? 'erro desta página' : esc(motivo)}). <button type="button" class="lnk" data-recarrega>Tentar de novo</button> ou ver a <a href="/dados">saúde dos dados</a>.</p>`;
       alvo.querySelector('[data-recarrega]').onclick = () => location.reload();
     }
     if (window.console) console.warn(e);
@@ -1130,6 +1131,6 @@
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, nomeProprio, bandeira, fotoPar, quintos, mapa,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };
 })();

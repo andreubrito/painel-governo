@@ -1008,6 +1008,14 @@ class Recortes:
         # a sessão conjunta vem na agenda do Senado e na do Congresso, com o mesmo código: fica a do Congresso
         conjuntas = {"senado-s" + e["id"].split("-")[1] for e in eventos if e["casa"] == "congresso"}
         eventos = [e for e in eventos if e["id"] not in conjuntas]
+        # e também na da Câmara, como evento do órgão CN, com a hora em que começou de fato: idem. Sem par, ela vale como sessão do Congresso
+        dias_cn, da_camara = {e["data"] for e in eventos if e["casa"] == "congresso"}, lambda e: e["casa"] == "camara" and e["orgao"] == "CN"
+        eventos = [e for e in eventos if not (da_camara(e) and e["data"] in dias_cn)]
+        for e in eventos:
+            if da_camara(e):
+                e.update(casa="congresso", plenario=True, orgao_nome="Congresso Nacional")
+            if e.get("hora"):
+                e["hora"] = e["hora"].zfill(5)      # o Congresso escreve "9:30", que na ordem do dia cairia depois de "14:00"
         self._desfechos_do_senado(eventos)
         for e in eventos:
             e["itens"] = self._sem_repetir(e["itens"])
@@ -1015,7 +1023,7 @@ class Recortes:
         eventos.sort(key=lambda e: (e["data"], e.get("hora") or "", e["casa"]))
         ini = segunda(self.hoje) - dt.timedelta(days=7)
         semanas = sorted({segunda(dt.date.fromisoformat(e["data"])).isoformat() for e in eventos} | {segunda(self.hoje).isoformat()})
-        gravar(self.saida, "pauta.json", {"eventos": eventos, "semanas": semanas, "semana_atual": segunda(self.hoje).isoformat(),
+        gravar(self.saida, "pauta.json", {"eventos": eventos, "semanas": semanas, "semana_atual": segunda(self.hoje).isoformat(), "recesso": m.cfg.get("recesso") or [],
                                          "fonte": self._fonte("camara", "senado", "congresso", rapida=True),
                                          "janela": {"inicio": ini.isoformat()}})
         self.eventos = eventos
@@ -1401,7 +1409,7 @@ def _agenda_cn(d, item_prop):
         ev = s.get("Evento") or {}
         out.append({"id": f"congresso-{s.get('CodigoSessao')}", "casa": "congresso", "data": s["Data"], "hora": s.get("Hora"), "orgao": "CN",
                     "orgao_nome": "Congresso Nacional", "plenario": True, "tipo": (s.get("TipoSessao") or "").strip().capitalize(),
-                    "situacao": s.get("SituacaoSessao"), "titulo": curto(ev.get("DescricaoEvento") or (s.get("NumeroSessao") or "").strip(), 220),
+                    "situacao": s.get("SituacaoSessao"), "titulo": curto(ev.get("DescricaoEvento") or (s.get("NumeroSessao") or "").strip(), 220).rstrip("."),
                     "local": s.get("LocalSessao"), "itens": itens,
                     "url": "https://www.congressonacional.leg.br/sessoes/agenda-do-congresso"})
     return out

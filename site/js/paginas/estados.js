@@ -24,12 +24,13 @@
   }
 
   // ---------- mapa e ordem ----------
+  const anoEm = () => ref.em.ano || ref.ano;      // o último orçamento com emenda empenhada
   // cada medida: nome curto, título da ordem, valor do estado, texto do valor, linha de apoio e o que o mapa mostra
   function medidas() {
     const cheio = ref.rep && ref.rep.ano_cheio, pop = e => num(e.pop) + ' habitantes';
     return Object.fromEntries([
       ref.rep && ['repasses', { rot: 'Repasses', tit: 'Repasses às prefeituras, por habitante', sub: `Em ${cheio}, o último ano completo. O Distrito Federal não tem prefeituras`, v: e => e.uf === 'DF' ? null : e.rep_mun / e.pop, f: reaisInt, linha: e => `${R(e.rep_mun)} em ${cheio}` }],
-      ref.em && ['emendas', { rot: 'Emendas', tit: `Emendas de ${ref.ano}, por habitante`, sub: `Empenhado até ${data(ref.em.ate)}`, v: e => e.em / e.pop, f: reaisInt, linha: e => `${R(e.em)} empenhados` }],
+      ref.em && ['emendas', { rot: 'Emendas', tit: `Emendas de ${anoEm()}, por habitante`, sub: `Empenhado até ${data(ref.em.ate)}`, v: e => e.em / e.pop, f: reaisInt, linha: e => `${R(e.em)} empenhados` }],
       ['pib', { rot: 'PIB', tit: 'PIB por habitante', sub: `PIB de ${ref.ibge.pib}, população de ${ref.ibge.pop}`, v: e => e.pib / e.pop, f: reaisInt, linha: e => `PIB de ${R(e.pib)}` }],
       ref.bf && ['bolsa', { rot: 'Bolsa Família', tit: 'Famílias no Bolsa Família, por mil habitantes', sub: '', v: e => 1000 * e.bf / e.pop, f: v => num(Math.round(v)), linha: e => `${num(e.bf)} famílias` }],
       ['populacao', { rot: 'População', tit: 'População', sub: `Estimativa do IBGE de ${ref.ibge.pop}`, v: e => e.pop, f: v => num(v), linha: e => `${num(e.municipios)} ${e.municipios === 1 ? 'município' : 'municípios'}` }],
@@ -60,7 +61,7 @@
   }
   function regioes() {
     const ls = REGIOES.map(r => { const l = E.filter(e => e.regiao === r), pop = soma(l, e => e.pop); return { r, n: soma(l, e => e.municipios), pop, rep: soma(l, e => e.uf === 'DF' ? 0 : e.rep_mun) / soma(l, e => e.uf === 'DF' ? 0 : e.pop), em: soma(l, e => e.em) / pop, pib: soma(l, e => e.pib) / pop }; }), tot = soma(ls, x => x.pop);
-    const cab = [['Região'], ['Habitantes', 1], ref.rep && ['Repasses<span class="so-desk"> às prefeituras</span>', 1], ref.em && [`Emendas<span class="so-desk"> de ${ref.ano}</span>`, 1], ['PIB', 1]].filter(Boolean);
+    const cab = [['Região'], ['Habitantes', 1], ref.rep && ['Repasses<span class="so-desk"> às prefeituras</span>', 1], ref.em && [`Emendas<span class="so-desk"> de ${anoEm()}</span>`, 1], ['PIB', 1]].filter(Boolean);
     return q('g', 'As cinco regiões', 'Valores por habitante, em reais', Q.tq(cab, ls.map(x => [`<a class="lnk" href="?regiao=${encodeURIComponent(x.r)}#os27">${x.r}</a><span class="sub so-desk">${num(x.n)} municípios</span>`, `${Q.n(x.pop / 1e6, 1)}\u00a0mi<span class="sub">${pc(100 * x.pop / tot, 0)}<span class="so-desk"> do país</span></span>`, ref.rep && num(Math.round(x.rep)), ref.em && num(Math.round(x.em)), num(Math.round(x.pib))].filter(v => v !== false && v != null)), 'tq--reg'));
   }
 
@@ -71,10 +72,10 @@
     const barra = (rot, id, v, m, sub, cheia) => ({ id, rot, cls: 'n col-barra', ordem: 'desc', v, html: e => `${R(v(e))}<span class="sub">${sub(e)}</span>${Q.trilho(v(e), m, cheia ? cheia(e) : null)}`, csv: e => P.reaisCsv(v(e)) });
     const colunas = [{ id: 'nome', rot: 'Estado', html: nome }, { id: 'gov', rot: 'Governador eleito em 2026', v: e => (e.gov || [''])[0], html: quem },
       { id: 'pop', rot: 'População', cls: 'n col-barra', ordem: 'desc', v: e => e.pop, html: e => `${num(e.pop)}<span class="sub"><a href="/municipios?uf=${e.uf}">${num(e.municipios)} ${e.municipios === 1 ? 'município' : 'municípios'}</a></span>${Q.trilho(e.pop, mPop)}` },
-      ref.rep && barra(`Repasses da União em ${cheio}`, 'rep', rep, mRep, e => `${reaisInt(rep(e) / e.pop)} por habitante`), ref.em && barra(`Emendas de ${ref.ano}`, 'em', e => e.em || 0, mEm, e => `${pc(100 * (e.em_pago || 0) / (e.em || 1), 0)} pago`, e => e.em_pago || 0),
+      ref.rep && barra(`Repasses da União em ${cheio}`, 'rep', rep, mRep, e => `${reaisInt(rep(e) / e.pop)} por habitante`), ref.em && barra(`Emendas de ${anoEm()}`, 'em', e => e.em || 0, mEm, e => `${pc(100 * (e.em_pago || 0) / (e.em || 1), 0)} pago`, e => e.em_pago || 0),
       { id: 'pib', rot: 'PIB por habitante', cls: 'n', ordem: 'desc', v: e => e.pib / e.pop, html: e => reaisInt(e.pib / e.pop) }].filter(Boolean);
     const csv = [['Sigla', e => e.uf], ['Estado', e => e.nome], ['Região', e => e.regiao], ['Municípios', e => e.municipios], ['População', e => e.pop], ['PIB', e => P.reaisCsv(e.pib)], ['Repasses ao governo do estado', e => P.reaisCsv(e.rep)], ['Repasses às prefeituras', e => P.reaisCsv(e.rep_mun)],
-      [`Emendas de ${ref.ano}, empenhado`, e => P.reaisCsv(e.em)], [`Emendas de ${ref.ano}, pago`, e => P.reaisCsv(e.em_pago)], ['Famílias no Bolsa Família', e => e.bf], ['Governador eleito em 2026', e => e.gov && e.gov[0]], ['Partido', e => e.gov && e.gov[1]], ['Votos válidos (%)', e => e.gov && String(e.gov[2]).replace('.', ',')], ['Turno', e => e.gov && e.gov[3]]];
+      [`Emendas de ${anoEm()}, empenhado`, e => P.reaisCsv(e.em)], [`Emendas de ${anoEm()}, pago`, e => P.reaisCsv(e.em_pago)], ['Famílias no Bolsa Família', e => e.bf], ['Governador eleito em 2026', e => e.gov && e.gov[0]], ['Partido', e => e.gov && e.gov[1]], ['Votos válidos (%)', e => e.gov && String(e.gov[2]).replace('.', ',')], ['Turno', e => e.gov && e.gov[3]]];
     let tab = null;
     const bts = [...document.querySelectorAll('[data-reg]')];
     const pinta = reg => {
@@ -82,7 +83,7 @@
       const ls = E.filter(e => !reg || e.regiao === reg);
       if (tab) { tab.redesenhar(ls); return; }
       tab = P.tabela('#t', { linhas: ls, nomeCsv: 'estados', ordenar: 'pop', dir: 'desc', limite: 27, contagem: n => `${num(n)} unidades da federação`, colunas, csvColunas: csv.map(([rot, v], i) => ({ id: 'c' + i, rot, csv: v })),
-        celular: e => Q.cel({ nome: nome(e), sub: e.gov ? `${esc(e.gov[0])}, ${esc(part(e.gov[1]))}` : '', v: num(e.pop), vs: 'habitantes', tr: Q.trilho(e.pop, mPop), pe: [ref.rep && `${R(rep(e))} da União em ${cheio}`, ref.em && `${R(e.em || 0)} em emendas de ${ref.ano}`].filter(Boolean).join(', ') }) });
+        celular: e => Q.cel({ nome: nome(e), sub: e.gov ? `${esc(e.gov[0])}, ${esc(part(e.gov[1]))}` : '', v: num(e.pop), vs: 'habitantes', tr: Q.trilho(e.pop, mPop), pe: [ref.rep && `${R(rep(e))} da União em ${cheio}`, ref.em && `${R(e.em || 0)} em emendas de ${anoEm()}`].filter(Boolean).join(', ') }) });
     };
     bts.forEach(b => { b.onclick = () => { P.params({ regiao: b.dataset.reg }); pinta(b.dataset.reg); }; });
     pinta(REGIOES.includes(P.param('regiao')) ? P.param('regiao') : '');

@@ -52,7 +52,7 @@
     const recesso = h.recesso && h.hoje >= h.recesso.inicio && h.hoje < h.recesso.fim, A = [], B = [], C = [];
     const prazo = p => [`${p.dias === 0 ? 'Até hoje' : p.dias === 1 ? 'Até amanhã' : 'Até ' + curta(p.fim)}`, `${p.chave ? lProp(p.chave, p.identificacao || undefined) : esc(p.identificacao || 'Matéria')}, ${p.tipo === 'MP' ? 'fim da validade' : 'sanção ou veto'}`, p.dias <= 1];
     (h.prazos_7 || []).forEach(p => A.push(prazo(p)));
-    (h.pauta_hoje || []).filter(e => e.plenario).forEach(e => A.unshift([esc(e.hora || 'Hoje'), `${esc(e.tipo || 'Sessão')} no ${esc(e.orgao_nome || e.orgao)}`]));
+    (h.pauta_hoje || []).filter(e => e.plenario).forEach(e => A.unshift([esc(P.hora(e.hora) || 'Hoje'), `${esc(e.tipo || 'Sessão')} no ${esc(e.orgao_nome || e.orgao)}`]));
     (h.mpvs_novas || []).forEach(m => A.push([quando(m.data, h.hoje), `${lProp(m.chave)}, medida provisória nova`]));
     // votações de plenário: uma por proposição, a mais nova e, no mesmo dia, a que mais decide (o texto antes do destaque e do requerimento)
     const vistas = new Set(), ordem = ['turno2', 'texto', 'emendas_senado', 'texto_base', 'turno1', 'redacao', 'urgencia', 'destaque', 'emenda'], peso = v => { const i = ordem.indexOf(v.tp); return i < 0 ? 99 : i; };
@@ -68,8 +68,11 @@
       C.push([`Até ${curta(m.ate)}`, `<a href="/emendas?aba=novos">${n(m.n)} empenhos de emenda</a> em sete dias`]);
       if (m.top.length) C.push(['Maior empenho', `${lMun(m.top[0][0], m.top[0][1])} (${m.top[0][2]}), ${R(m.top[0][3])}`]);
     }
-    const sobra = [...A.slice(2), ...B.slice(2), ...C.slice(2)], cols3 = [A, B, C].map(x => x.slice(0, 2));
+    const sobra = [...A.slice(2), ...B.slice(2), ...C.slice(2)];
+    let cols3 = [A, B, C].map(x => x.slice(0, 2));
     cols3.forEach(x => { while (x.length < 2 && sobra.length) x.push(sobra.shift()); });
+    // num dia fraco (o recesso), o que há começa da esquerda, sem coluna vazia no meio
+    if (cols3.some(x => !x.length)) { const t = cols3.flat(), k = t.length > 3 ? 2 : 1; cols3 = [0, 1, 2].map(i => t.slice(i * k, i * k + k)); }
     const dia = new Date(h.hoje + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
     const fim = h.recesso && new Date(h.recesso.fim + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }).replace(/^1 de/, '1º de');
     const nota = [recesso && `Congresso em recesso até ${fim}`, h.coleta && `Dados de ${curta(h.coleta)}`].filter(Boolean).join('. ');

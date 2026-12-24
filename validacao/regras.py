@@ -416,9 +416,8 @@ def validar_municipios(saida, ok, erro, aviso):
         for b in (f.get("v26") or {}).values():
             if sum(c[2] for c in b["c"]) > b["total"]:
                 ruins += 1
-        for a in (f.get("em") or {}).get("anos", []):
-            if a[1] < 0:
-                ruins += 1
+        if abs(sum(e[4] for e in f.get("emd") or []) - (x[col["emp"]] or 0)) > 1 + len(f.get("emd") or []):      # o total da lista é o das emendas uma a uma
+            ruins += 1
         r = f.get("rep")
         if r and any(abs(sum(b[1][j] for b in r["blocos"]) - r["total"][j]) > 1 for j in range(len(r["total"]))):
             ruins += 1

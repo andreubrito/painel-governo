@@ -52,7 +52,7 @@
   }
   function eventoHtml(e) {
     const exec = e.itens.filter(i => i.executivo), c = conta(e);
-    return `<li class="item${e.plenario ? ' item--plen' : ''}"><span class="item__quando">${esc(e.hora || '')}<br>${tagCasa(e.casa)}</span>
+    return `<li class="item${e.plenario ? ' item--plen' : ''}"><span class="item__quando">${esc(P.hora(e.hora))}<br>${tagCasa(e.casa)}</span>
       <div class="item__o"><div class="item__tit">${esc(orgao(e))}${e.plenario || !e.orgao || e.orgao === e.orgao_nome ? '' : ` <small>(${esc(e.orgao)})</small>`}</div>
       <p class="item__txt">${[esc(oque(e)), !e.plenario && e.local ? esc(e.local) : ''].filter(Boolean).join(' · ')}</p>
       ${c ? `<p class="item__txt pau__c">${c}</p>` : e.plenario && !fora(e) && /delibera/i.test(e.tipo || '') && !/n[aã]o delibera/i.test(e.tipo || '') ? '<p class="item__txt">Pauta ainda não publicada.</p>' : ''}
@@ -73,18 +73,19 @@
   function semana(s, dias, mantidos, hoje) {
     const todos = [...new Set([0, 1, 2, 3, 4].map(n => mais(s, n)).concat(dias))].sort();
     const v = todos.map(d => { const l = mantidos.filter(e => e.data === d), it = l.flatMap(e => e.itens); return { d, ev: l.length, t: unicas(it), ap: unicas(it.filter(i => cod(i) === 'aprovado')) }; });
-    const tem = v.some(x => x.ap), rot = d => `${d === hoje ? 'hoje' : diaSemana(d).slice(0, 3)}, ${dia(d)}`;
-    return Q.toque(v.map(x => dias.includes(x.d) ? { a: `href="#dia-${x.d}"`, t: x.t, p: x.ap, rot: rot(x.d), sub: x.ev ? pl(x.ev, 'evento', 'eventos') : 'nenhum mantido',
-      dica: `${P.maiuscula(diaSemana(x.d))}, ${dia(x.d)}: ${pl(x.ev, 'evento', 'eventos')}, ${pl(x.t, 'proposição na pauta', 'proposições na pauta')}${tem ? `, ${pl(x.ap, 'aprovada', 'aprovadas')}` : ''}` } : { rot: rot(x.d), sub: 'sem votação' }), 'Dias desta semana')
-      + leg2(tem ? [['l', 'Na pauta'], ['', 'Aprovadas, no Plenário ou em comissão']] : [['l', 'Proposições na pauta']]);
+    // semana só de solenidades e audiências: sem proposição na pauta, a coluna conta os eventos
+    const soEv = !v.some(x => x.t), tem = v.some(x => x.ap), rot = d => `${d === hoje ? 'hoje' : diaSemana(d).slice(0, 3)}, ${dia(d)}`;
+    return Q.toque(v.map(x => dias.includes(x.d) ? { a: `href="#dia-${x.d}"`, t: soEv ? x.ev : x.t, p: x.ap, rot: rot(x.d), sub: x.ev ? pl(x.ev, 'evento', 'eventos') : 'nenhum mantido',
+      dica: `${P.maiuscula(diaSemana(x.d))}, ${dia(x.d)}: ${pl(x.ev, 'evento', 'eventos')}, ${pl(x.t, 'proposição na pauta', 'proposições na pauta')}${tem ? `, ${pl(x.ap, 'aprovada', 'aprovadas')}` : ''}` } : { rot: rot(x.d), sub: soEv ? 'nada marcado' : 'sem votação' }), 'Dias desta semana')
+      + leg2(tem ? [['l', 'Na pauta'], ['', 'Aprovadas, no Plenário ou em comissão']] : [['l', soEv ? 'Eventos do dia' : 'Proposições na pauta']]);
   }
   function porCasa(evs) {
     const casas = ['camara', 'senado', 'congresso'].filter(c => evs.some(e => e.casa === c));
     const lin = (rot, f) => [rot, ...casas.map(c => num(f(evs.filter(e => e.casa === c))))];
-    const it = l => l.filter(e => !fora(e)).flatMap(e => e.itens);
+    const it = l => l.filter(e => !fora(e)).flatMap(e => e.itens), temItem = it(evs).length > 0;
     return tq([[''], ...casas.map(c => [{ camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' }[c], 1])], [
       lin('Sessões e reuniões', l => l.filter(e => !fora(e)).length), lin('Canceladas ou adiadas', l => l.filter(fora).length),
-      lin('Proposições na pauta', l => unicas(it(l))), lin('Do Executivo', l => unicas(it(l).filter(i => i.executivo))), lin('Aprovadas, no Plenário ou em comissão', l => unicas(it(l).filter(i => cod(i) === 'aprovado')))]);
+      ...(temItem ? [lin('Proposições na pauta', l => unicas(it(l))), lin('Do Executivo', l => unicas(it(l).filter(i => i.executivo))), lin('Aprovadas, no Plenário ou em comissão', l => unicas(it(l).filter(i => cod(i) === 'aprovado')))] : [])]);
   }
 
   // ---------- as do Executivo: uma linha por proposição, com os lugares, os dias e o último desfecho ----------
@@ -133,7 +134,9 @@
       const evs = noFiltro.filter(e => (f.todos.checked || deliberativo(e)) && (!f.exec.checked || e.itens.some(i => i.executivo)));
       const ocultos = noFiltro.filter(e => !deliberativo(e)).length;
       if (!evs.length) {
-        lista.innerHTML = `<p class="vazio">Nenhum evento com estes filtros na semana de ${dia(s)} a ${data(ate)}.${!f.todos.checked && ocultos ? ` Há ${pl(ocultos, 'evento sem deliberação (audiência, seminário ou solenidade)', 'eventos sem deliberação (audiências, seminários e solenidades)')}: marque “Com audiências e solenidades”.` : ''}</p>${navega(s)}`;
+        // semana sem sessão: a frase diz se é recesso e o que vem depois
+        const filtrou = f.casa.value || f.dia.value || f.exec.checked, rec = !filtrou && (d.recesso || []).find(([a, b]) => ate >= a && s < b), prox = !filtrou && d.eventos.find(e => e.data > ate && !fora(e));
+        lista.innerHTML = `<p class="vazio">${filtrou ? 'Nenhum evento com estes filtros' : f.todos.checked ? 'Nenhum evento' : 'Nenhuma sessão ou reunião de votação'} na semana de ${dia(s)} a ${data(ate)}.${!f.todos.checked && ocultos ? ` Há ${pl(ocultos, 'evento sem deliberação (audiência, seminário ou solenidade)', 'eventos sem deliberação (audiências, seminários e solenidades)')}: marque “Com audiências e solenidades”.` : ''}${rec ? ` O Congresso está em ${P.termo('recesso', 'recesso')} de ${data(rec[0])} a ${data(rec[1])}, e o Plenário só se reúne com ${P.termo('convocacao-extraordinaria', 'convocação extraordinária')}.` : ''}${prox ? ` O próximo evento marcado é ${diaSemana(prox.data)}, ${data(prox.data)}${prox.hora ? `, às ${esc(P.hora(prox.hora))}` : ''}: <a href="/congresso/pauta?semana=${semanaDe(prox.data)}${deliberativo(prox) ? '' : '&todos=1'}">${esc(prox.titulo || prox.tipo || 'evento')}</a>.` : ''}</p>${navega(s)}`;
         return;
       }
       const mantidos = evs.filter(e => !fora(e)), diasVis = [...new Set(evs.map(e => e.data))], ex = doExecutivo(mantidos);
@@ -146,7 +149,7 @@
           : '<p class="vazio">Nenhum evento mantido neste dia com estes filtros.</p>'}${foraDoDia(l.filter(fora), f.fora.checked)}</section>`;
       };
       lista.innerHTML = `<div class="fch">${fx(
-        q('g', `De ${dia(s)} a ${dia(ate)}, dia a dia`, 'Proposições na pauta de cada dia. A coluna leva ao dia.', semana(s, diasVis, mantidos, hoje) + navega(s)),
+        q('g', `De ${dia(s)} a ${dia(ate)}, dia a dia`, `${mantidos.some(e => e.itens.length) ? 'Proposições na pauta de cada dia' : 'Eventos de cada dia, nenhum com proposição na pauta'}. A coluna leva ao dia.`, semana(s, diasVis, mantidos, hoje) + navega(s)),
         q('p', 'Em cada Casa', !f.todos.checked && ocultos ? `Sem contar ${pl(ocultos, 'audiência, seminário ou solenidade', 'audiências, seminários e solenidades')}.` : '', porCasa(evs) + `<div class="acoes">${csv('pauta', [['Data', l => l.e.data], ['Hora', l => l.e.hora], ['Casa', l => l.e.casa], ['Órgão', l => orgao(l.e)], ['Tipo', l => oque(l.e)], ['Situação', l => l.e.situacao], ['Proposição', l => l.i.chave && P.rotProp(l.i.chave)], ['Ementa', l => l.i.ementa], ['Do Executivo', l => l.i.chave ? (l.i.executivo ? 'Sim' : 'Não') : ''], ['Relator', l => l.i.relator], ['O que aconteceu', l => (l.i.desf || [])[1]]], linhas)}</div>`))}
         ${ex.length ? fx(q('i', 'Do Executivo na pauta', `${pl(ex.length, 'proposição enviada pelo Executivo', 'proposições enviadas pelo Executivo')} nesta semana, com o último resultado registrado.`, `<div id="tExec"></div><div class="acoes">${csv('pauta_executivo', [['Proposição', x => P.rotProp(x.chave)], ['Ementa', x => x.ementa], ['Onde e quando', x => x.onde], ['O que aconteceu', x => (x.desf || [])[1]], ['Data', x => x.em]], ex)}</div>`)) : ''}</div>`
         + diasVis.map(doDia).join('');

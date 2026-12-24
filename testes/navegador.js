@@ -434,7 +434,11 @@ const letraEToque = () => {
         await pg.click('.atalhos a[href="#senado-blocos"]'); await pg.waitForTimeout(400);
         const a1 = await pg.evaluate(() => ({ t: Math.round(document.getElementById('senado-blocos').getBoundingClientRect().top), fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')), y: Math.round(scrollY), n: document.querySelectorAll('.atalhos a').length }));
         confere(a1.n === 7 && a1.y > 300 && a1.t >= a1.fixo && a1.t <= a1.fixo + 60, `${L} Bancadas: o atalho leva a “Blocos e federações” do Senado, logo abaixo do que fica fixo`, a1);
-        await abrir('/congresso/pauta?todos=1');
+        // a semana mais cheia do arquivo: no recesso, a de hoje não tem sessão nenhuma
+        const cheia = await pg.evaluate(() => fetch('/recortes/pauta.json').then(r => r.json()).then(p => {
+          const n = s => { const fim = new Date(Date.parse(s + 'T12:00:00Z') + 6 * 864e5).toISOString().slice(0, 10); return p.eventos.filter(e => e.data >= s && e.data <= fim).length; };
+          return p.semanas.map(s => [s, n(s)]).sort((a, b) => b[1] - a[1])[0] || ['', 0]; }));
+        await abrir('/congresso/pauta?todos=1&semana=' + cheia[0]);
         const dias = await pg.locator('.dias a').count();
         if (dias) {
           await pg.locator('.dias a').last().click(); await pg.waitForTimeout(400);
@@ -442,7 +446,7 @@ const letraEToque = () => {
             fim: scrollY + innerHeight >= document.documentElement.scrollHeight - 2, alt: innerHeight }; });
           // o último dia pode ser curto: aí a página chega ao fim antes de o título encostar no alto
           confere(dias === a2.secoes && a2.t >= a2.fixo && (a2.t <= a2.fixo + 80 || (a2.fim && a2.t < a2.alt - 60)), `${L} Pauta: uma coluna por dia com sessão (${dias}), e ela leva ao dia`, { dias, ...a2 });
-        } else confere(false, `${L} Pauta: colunas dos dias da semana`, { erro: 'nenhum dia com sessão na semana escolhida' });
+        } else confere(!cheia[1] && await pg.locator('#lista .vazio').count() === 1, `${L} Pauta: nenhuma sessão no arquivo, e a página diz isso`, { cheia });
         await abrir('/congresso/proposicoes');
         const fase = await pg.evaluate(() => { const b = document.querySelector('#cif .pp[data-fase]'); return { fase: b.dataset.fase, n: b.querySelector('b').textContent.trim() }; });
         await pg.click('#cif .pp[data-fase]'); await pg.waitForTimeout(400);

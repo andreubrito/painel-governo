@@ -101,10 +101,14 @@ def coletar(destino, cfg, hoje=None, log=print):
         for ano in anos:
             for c in ("votacoes", "votacoesVotos", "votacoesOrientacoes", "votacoesProposicoes", "proposicoes", "proposicoesAutores"):
                 tarefas.append((c, ano))
-        res = em_paralelo(lambda t: baixar_arquivo(f"{ARQ}/{t[0]}/csv/{t[0]}-{t[1]}.csv", os.path.join(tmp, f"{t[0]}-{t[1]}.csv")), tarefas, 6)
-        erros = [f"{t[0]}-{t[1]}" for t, r in res if isinstance(r, Exception)]
+        res = em_paralelo(lambda t: baixar_arquivo(f"{ARQ}/{t[0]}/csv/{t[0]}-{t[1]}.csv", os.path.join(tmp, f"{t[0]}-{t[1]}.csv"), desiste=(404,)), tarefas, 6)
+        # o arquivo do ano novo só nasce com o primeiro registro (em 24/12/2026 os de 2027 davam 404), e janeiro é recesso
+        novos = [f"{t[0]}-{t[1]}" for t, r in res if t[1] == hoje.year and hoje.month <= 2 and getattr(r, "code", None) == 404]
+        erros = [f"{t[0]}-{t[1]}" for t, r in res if isinstance(r, Exception) and f"{t[0]}-{t[1]}" not in novos]
         if erros:
             raise RuntimeError("arquivos anuais indisponíveis: " + ", ".join(erros))
+        if novos:
+            log("  câmara: arquivos do ano ainda sem registro: " + ", ".join(novos))
         rc = lambda c: f"read_csv('{tmp}/{c}-*.csv', all_varchar=true, header=true, delim=';', quote='\"', union_by_name=true, strict_mode=false, escape='\"', max_line_size=20000000)"
         con = duckdb.connect()
         con.sql(f"copy (select * from {rc('votacoes')}) to '{p('votacoes.parquet')}' (format parquet)")

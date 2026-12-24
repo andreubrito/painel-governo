@@ -187,7 +187,7 @@ class _Gerador:
         for i, ano, v in q("select ibge, ano, sum(valor) from tm group by all"):
             if ano == self.ano_cheio:
                 self.lin[i]["rep"] = _i(v)
-            if ano == self.ano:
+            if ano == self.anos[-1]:                    # o último ano publicado: em janeiro ainda é o que terminou
                 self.lin[i]["rep_ano"] = _i(v)
         self.nac["repasses"] = {"anos": self.anos, "por_destino": [[a, d, _r(v)] for a, d, v in q("select mes // 100, destino, sum(valor) from t group by all order by 1, 2")]}
         # o último mês fechado, para a Hoje
@@ -213,35 +213,24 @@ class _Gerador:
                        from d0 left join mun m on m.ibge = d0.ibge left join ae using (codigo)""")
         ate = q("select max(data) from d")[0][0]
         self.emendas_ate = ate.isoformat()
-        anos = [a for (a,) in q("select distinct ano from d order by 1")]
-        self.anos_em = anos
-        for i, ano, em, pg, n in q("select ibge, ano, sum(empenhado), sum(pago), count(*) filter (fase = 'emp' and empenhado > 0) from d where ibge is not null group by all order by 1, 2"):
-            if ano == self.ano:
+        # o ano é sempre o do orçamento da emenda, na lista, nas fichas e no módulo Emendas: nota deste ano para emenda antiga não conta como deste ano
+        con.execute(f"""create table e23 as select d.*, coalesce(m.uf, d.uf) as ufm, {DESTINO_EM} as dest from d left join mun m on m.ibge = d.ibge
+                        where codigo is not null and ano_emenda >= {EMENDAS_DESDE}""")
+        self.anos_em = [a for (a,) in q("select distinct ano_emenda from e23 order by 1")]
+        self.ano_em = self.anos_em[-1]                  # o último orçamento com emenda empenhada: no começo do ano, ainda o anterior
+        for i, ano, em in q("select ibge, ano_emenda, sum(empenhado) from e23 where ibge is not null group by all order by 1, 2"):
+            if ano == self.ano_em:
                 self.lin[i]["emp_ano"] = _r(em)
             self.lin[i]["emp"] = _r(self.lin[i].get("emp", 0) + float(em or 0))
-        for i, ai, em, pg in q("select ibge, ai, sum(empenhado), sum(pago) from d where ibge is not null and ai is not null group by all"):
+        for i, ai, em, pg in q("select ibge, ai, sum(empenhado), sum(pago) from e23 where ibge is not null and ai is not null group by all"):
             pid = autores[ai]["pid"]
             if pid:
                 y = self.emp_parl[pid][i]
                 y[0] += float(em or 0)
                 y[1] += float(pg or 0)
         self._uma_a_uma(autores)
-        # estados: com e sem município identificado
-        for uf, ano, com, em, pg in q("""select coalesce(m.uf, d.uf) as u, d.ano, d.ibge is not null, sum(empenhado), sum(pago)
-                                         from d left join mun m on m.ibge = d.ibge where coalesce(m.uf, d.uf) is not null group by all order by 1, 2"""):
-            if uf in self.e:
-                x = self.e[uf].setdefault("em", {"anos": {}, "muns": []})["anos"].setdefault(ano, [0.0, 0.0, 0.0, 0.0])
-                x[0 if com else 2] = _r(em)
-                x[1 if com else 3] = _r(pg)
-        for uf, i, em, pg, n in q(f"""select m.uf, d.ibge, sum(empenhado), sum(pago), count(distinct codigo) from d join mun m on m.ibge = d.ibge
-                                      where d.ano = {self.ano} group by 1, 2 having sum(empenhado) > 0
-                                      qualify row_number() over (partition by m.uf order by sum(empenhado) desc) <= 15 order by 1, 3 desc"""):
-            self.e[uf]["em"]["muns"].append([i, self.T.lista[i]["nome"], _r(em), _r(pg), n])
-        for x in self.e.values():
-            if x.get("em"):
-                x["em"]["anos"] = [[a] + v for a, v in sorted(x["em"]["anos"].items())]
         # o que cada parlamentar empenhou sem município identificado
-        for ai, em, pg in q("select ai, sum(empenhado), sum(pago) from d where ibge is null and ai is not null group by 1"):
+        for ai, em, pg in q("select ai, sum(empenhado), sum(pago) from e23 where ibge is null and ai is not null group by 1"):
             if autores[ai]["pid"]:
                 y = self.emp_parl_sem[autores[ai]["pid"]]
                 y[0] += float(em or 0)
@@ -285,8 +274,6 @@ class _Gerador:
             oficial = self.ac.texto(nome_acao(None, nome))
             return n_acao(oficial, [acoes.curta(nome) or oficial, oficial])
         dias = lambda d: (d - DIA_ZERO).days if d else None
-        con.execute(f"""create table e23 as select d.*, coalesce(m.uf, d.uf) as ufm, {DESTINO_EM} as dest from d left join mun m on m.ibge = d.ibge
-                        where codigo is not null and ano_emenda >= {EMENDAS_DESDE}""")
         # a linha de pagamento da fonte não traz a ação ("Múltiplo"): vale a do empenho
         campos = """any_value(ai), any_value(autor), coalesce(arg_max(acao, empenhado) filter (empenhado > 0), any_value(acao)),
                     coalesce(arg_max(funcao, empenhado) filter (empenhado > 0), any_value(funcao), 'Sem informação'), sum(empenhado), sum(pago),
@@ -657,8 +644,8 @@ class _Gerador:
         fontes = {k: self.fonte(k) for k in ids}
         ref = {
             "ibge": self.anos_ibge,
-            "rep": self.tem["transferencias"] and {"anos": self.anos, "meses": self.meses, "incompletos": self.incompletos, "ano_cheio": self.ano_cheio, "blocos": dict(BLOCOS)},
-            "em": bool(getattr(self, "emendas_ate", None)) and {"ate": self.emendas_ate, "anos": self.anos_em},
+            "rep": self.tem["transferencias"] and {"anos": self.anos, "ano": self.anos[-1], "meses": self.meses, "incompletos": self.incompletos, "ano_cheio": self.ano_cheio, "blocos": dict(BLOCOS)},
+            "em": bool(getattr(self, "emendas_ate", None)) and {"ate": self.emendas_ate, "anos": self.anos_em, "ano": self.ano_em},
             "bf": self.tem["bolsa_familia"] and {"meses": self.meses_bf},
             "mcmv": self.tem["mcmv"] and {"ogu": self.resumo["mcmv"].get("referencia_ogu"), "fgts": self.resumo["mcmv"].get("referencia_fgts")},
             "mm": self.tem["mais_medicos"] and {"em": self.resumo["mais_medicos"].get("referencia")},
@@ -686,9 +673,8 @@ class _Gerador:
             rep = e.get("rep") or {}
             rm = e.get("rep_mun") or {}
             j = self.anos.index(self.ano_cheio) if self.tem["transferencias"] else None
-            em = next((a for a in (e.get("em") or {}).get("anos", []) if a[0] == self.ano), None)
             est.append([uf, e["nome"], e["regiao"], e["n_municipios"], e["pop"], e["pib"], rep["total"][j] if rep else None, rm["total"][j] if rm else None,
-                        em[1] if em else None, em[3] if em else None, ((e.get("prog") or {}).get("bf") or {}).get("familias")])
+                        ((e.get("prog") or {}).get("bf") or {}).get("familias")])
             # quem foi eleito governador em 2026: nome, partido, porcentagem dos votos válidos, turno da decisão e se há foto
             v26, gov = e.get("v26") or {}, None
             for turno in (2, 1):
@@ -696,13 +682,13 @@ class _Gerador:
                 g = gov is None and next((c for c in urna.get("c") or [] if c[4]), None)
                 if g:
                     gov = [g[0], g[1], round(100 * g[2] / urna["total"], 1), turno, 1 if e.get("foto") else 0]
-            ea = next((a for a in e.get("em_anos") or [] if a[0] == self.ano), None)
+            ea = next((a for a in e.get("em_anos") or [] if a[0] == getattr(self, "ano_em", None)), None)
             comp.append([uf, e["nome"], e["regiao"], e["n_municipios"], e["pop"], e["pib"], est[-1][6], est[-1][7], ea[1] if ea else None, ea[2] if ea else None,
-                         est[-1][10], gov, no_cargo[uf].most_common(3)])
+                         est[-1][8], gov, no_cargo[uf].most_common(3)])
         self.gravar(self.saida, "estados.json", {"campos": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "em", "em_pago", "bf", "gov", "pref"], "linhas": comp})
         self.gravar(self.saida, "municipios.json", {
             "campos": campos + cargo, "linhas": linhas, "estados": est, "prefeitos": self.cobertura,
-            "campos_estados": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "emp_ano", "emp_ano_sem", "bf"],
+            "campos_estados": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "bf"],
             "sem_municipio": getattr(self, "sem_mun", []), "nacional": self.nac})
         self.gravar(self.saida, "busca_municipios.json", {"itens": [[i, x["nome"], x["uf"]] for i, x in sorted(self.T.lista.items(), key=lambda z: -(z[1]["pop"] or 0))],
                                                           "estados": [[uf, x["nome"]] for uf, x in self.T.ufs.items()]})
