@@ -279,7 +279,7 @@
       }
       caixa.innerHTML = `<div class="tab-caixa${blocos ? ' tab-caixa--blocos' : ''}"><div class="tab-barra"><span class="contagem">${op.contagem ? op.contagem(ls.length) : num(ls.length) + (blocos ? (ls.length === 1 ? ' item' : ' itens') : (ls.length === 1 ? ' linha' : ' linhas'))}</span>${op.semCsv ? '' : '<button class="bt bt--leve" type="button" data-csv>Baixar CSV</button>'}${ordem}</div>
         ${corpo}
-        ${ls.length > st.lim ? `<div class="tab-mais"><button class="bt" type="button" data-mais>Mostrar mais ${num(Math.min(op.passo || 100, ls.length - st.lim))} de ${num(ls.length - st.lim)}</button></div>` : ''}</div>`;
+        ${ls.length > st.lim ? `<div class="tab-mais"><button class="bt" type="button" data-mais>Mostrar mais ${num(Math.min(op.passo || 100, ls.length - st.lim))}${ls.length - st.lim > (op.passo || 100) ? ` de ${num(ls.length - st.lim)}` : ''}</button></div>` : ''}</div>`;
       const ordenarPor = (c, foco) => {
         if (st.col === c) st.dir = st.dir === 'asc' ? 'desc' : 'asc';
         else { st.col = c; const col = op.colunas.find(x => x.id === c); st.dir = col.ordem || 'asc'; }
@@ -369,7 +369,7 @@
   // o que se faz com uma ficha: pôr na lista pessoal e imprimir (ou salvar em PDF, para levar à reunião ou mandar a alguém)
   function acoes(tipo, id, rotulo) {
     const b = document.createElement('button');
-    b.className = 'bt'; b.type = 'button'; b.innerHTML = '<span class="so-desk">Imprimir ou </span>PDF'; b.setAttribute('aria-label', 'Imprimir ou PDF'); b.title = 'Imprime a aba aberta, ou salva em PDF';
+    b.className = 'bt'; b.type = 'button'; b.innerHTML = '<span class="so-desk">Imprimir ou&nbsp;</span>PDF'; b.setAttribute('aria-label', 'Imprimir ou PDF'); b.title = 'Imprime a aba aberta, ou salva em PDF';
     b.onclick = () => window.print();
     document.getElementById('acoes').append(botaoAcompanhar(tipo, id, rotulo), b);
   }

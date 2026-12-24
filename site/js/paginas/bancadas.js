@@ -38,7 +38,7 @@
 
   // ---------- voto com o governo, um círculo por partido, do tamanho da bancada ----------
   function bolhas(c, ps) {
-    const W = cel() ? 350 : 480, k = (cel() ? 7.4 : 9.6) * 10 / Math.sqrt(CASA[c].total), E = cel() ? 16 : 20, D = W - (cel() ? 34 : 46), X = v => E + (D - E) * v / 100, larg = t => t.length * 7.7;
+    const W = cel() ? 350 : 480, k = (cel() ? 7.4 : 9.6) * 10 / Math.sqrt(CASA[c].total), E = cel() ? 16 : 20, D = W - (cel() ? 34 : 46), X = v => E + (D - E) * v / 100, larg = t => [...t].reduce((s, x) => s + (x === x.toLowerCase() ? 7.1 : 9), 0);   // a maiúscula é mais larga
     const l = ps.filter(p => p.atual && p.gov != null).sort((a, b) => b.atual - a.atual).map(p => ({ p, r: Math.max(3.5, k * Math.sqrt(p.atual)), x: X(p.gov), t: P.maiuscula(CURTO[p.sigla] || part(p.sigla)) }));
     l.forEach((b, i) => { for (let d = 0; b.y == null; d += 1) for (const y of d ? [d, -d] : [0]) if (l.slice(0, i).every(o => (o.x - b.x) ** 2 + (o.y - y) ** 2 >= (o.r + b.r + 1.5) ** 2)) { b.y = y; break; } });
     // o nome vai dentro do círculo quando cabe; senão, ao lado, se houver lugar livre

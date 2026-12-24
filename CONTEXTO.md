@@ -13,12 +13,12 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 | Validação | `validacao/regras.py` | Regras por fonte e regras dos recortes; reprovação mantém o dado anterior |
 | Recortes | `recortes/gerar.py` | JSON por página e por entidade, mais o índice de busca |
 | Rotina | `pipeline.py` | Coleta, valida, refaz os recortes, grava histórico e saúde. Com `--rapida`, parte do último dado completo e refaz só agenda, pauta, votações recentes, tramitação do Executivo e prazos (cerca de 1 min 40 s e 90 consultas à Câmara, contra 5 min, 1.600 consultas e 573 MB de arquivos na completa) |
-| Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 14 páginas mais os 2 simuladores |
+| Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 19 páginas mais os 2 simuladores |
 | Simuladores | `ferramentas/montar.py` lê `importados/simuladores_governo_2027/coalizoes/` | `/coalizoes` e `/comissoes`, com os arquivos únicos para baixar |
 | Login | `api/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem |
 | Publicação da produção | `.github/workflows/rotina.yml` | O GitHub coleta, valida, monta e publica na Vercel: completa às 6h07 todo dia, a cada junção na `main` e à mão; rápida às 13h07 e às 18h07 de segunda a quinta (PRs #3 e #4). A publicação vai num pacote só (`--archive=tgz`, PR #2); conferida em 30/11: rodada à mão, sem dado anterior, 4 fontes em cerca de 5 min (a Câmara respondeu com vários 429, recuperados nas novas tentativas) e envio de cerca de 75 MB em 6 min |
 | Prévias | `vercel.json`, `scripts/build_vercel.sh` | A montagem da Vercel roda a rotina inteira nos ramos; a `main` não é montada pela Vercel |
-| Testes | `.github/workflows/testes.yml`, `testes/` | Rotina, queda simulada de fonte, texto sem marcação da fonte, cores nos tokens, navegador em 4 larguras (sem tabela cortada; letra e toque medidos no celular) e interações de voltar, de teclado, de Hoje e da Pauta, de navegação, de busca e de acabamento |
+| Testes | `.github/workflows/testes.yml`, `testes/` | Rotina, queda simulada de fonte, texto sem marcação da fonte, cores nos tokens, navegador em 4 larguras, em três partes ao mesmo tempo (sem tabela cortada; letra e toque medidos no celular) e interações de voltar, de teclado, de Hoje e da Pauta, de navegação, de busca e de acabamento |
 
 ### Rotas
 
@@ -44,6 +44,7 @@ PAINEL_DERRUBAR=senado python pipeline.py --fontes senado   # simula a queda de 
 python scripts/montar_site.py          # monta publico/ (modo demonstração sem AUTH_JWT_SECRET)
 python scripts/servir.py 8000          # serve publico/ em http://localhost:8000 com URLs limpas
 node testes/navegador.js http://localhost:8000              # todas as rotas em 390, 768, 1.280 e 1.920 px, mais as interações
+#   em três partes ao mesmo tempo, cerca de 9 min: --parte 1/3, --parte 2/3 e --parte 3/3; só um bloco: --blocos nome
 python testes/conferir_texto.py        # nenhum texto dos recortes com marcação da fonte (HTML, entidades, estilos)
 python testes/conferir_leitura.py      # regras de leitura de Hoje e da Pauta, com textos reais das fontes e no recorte do dia
 python testes/conferir_cores.py        # cores só nos tokens do estilo e contraste de leitura dos pares de texto e fundo
@@ -243,9 +244,42 @@ Pedido do André em 15/12/2026 (itens 4 e 5 da lista do que mais acrescentar): e
 - **Estado** (`/estado?uf=`): a mesma estrutura, mais a aba Municípios, com mapa (`mapa=`), filtro e lista.
 - **Parlamentar**: histórico de cargos e candidaturas embaixo da foto (`coleta/carreiras.py`, TSE de 1994 a 2026 e API da Câmara), quatro números com a posição entre os colegas, a nuvem de votos com o governo e as abas. Voto para presidente de 2002 e 2010 usa a coluna `SG_UE` como município, e o voto no exterior (`ZZ`) entra na soma. Os votos são lidos da eleição mais nova para a mais velha: o que não couber no tempo fica em `pendente.parquet` e entra na rodada seguinte; os de 2026 saem do que o coletor de eleições já leu.
 - **Fotos** (`recortes/fotos_tse.py`): prefeitos, governadores, vereadores e candidatos de 2026, do registro de candidatura no TSE, lidas em partes do .zip. Vereadores e candidatos vão em folhas de um arquivo só. **Satélite** (`recortes/satelite.py`): EOX de 2016, o único ano com licença livre, com crédito no mapa. Os dois guardam o que já veio em `dados/base/_fotos_*` e `_satelite`; o que passa do prazo (`PAINEL_FOTOS_SEGUNDOS`, `PAINEL_FOLHAS_SEGUNDOS`, `PAINEL_SATELITE_SEGUNDOS`) fica para a rotina seguinte, das cidades maiores para as menores, e a ficha sai com as iniciais no lugar.
-- **Tamanho.** O pacote passou de 57 para cerca de 85 a 90 MB, perto do limite de 100 MB do plano Hobby; a rotina escreve o tamanho no registro. Se crescer, baixe `QUALIDADE` em `satelite.py` ou a das folhas.
+- **Tamanho.** O pacote passou de 57 para 96 MB, perto do limite de 100 MB do plano Hobby; a rotina escreve o tamanho no registro. O que cortar, se crescer, está na seção seguinte.
 - **Presidente da câmara municipal.** Decisão do André: em janeiro, coletar só as 627 cidades com fonte automática (SAPL, do Interlegis); as demais ficam “a confirmar”, sem pesquisa cidade por cidade. A maioria das mesas troca em 01/01/2027.
 - **Conferido em 23/12:** todas as rotas de `testes/navegador.js` nas quatro larguras e as interações das páginas novas (só `/dados` acusou, por três fontes que esta cópia local nunca coletou); 60 de 62 números iguais aos das páginas oficiais, e os 2 diferentes são a troca de um deputado do Avante para o Podemos no mesmo dia; votos para presidente de 2026 iguais ao total do TSE; cores, textos, leitura, validação e prefeitos sem diferença. Não conferido: aparelho real e leitor de tela.
+
+## Avaliação geral e as páginas que faltavam no modelo Ficha (23 e 24/12/2026)
+
+Pedido do André em 23/12 às 18h52: "fazer uma avaliação geral do que pode melhorar no site ja refeito, todos os aspectos. E pode aplicar!". Dois lotes: o PR 67 (erros, no ar em 23/12 às 21h48) e este (as páginas que ainda estavam no desenho antigo, mais dados, leitura no celular, acessibilidade, velocidade e impressão). **Vale mais que as seções antigas de Hoje, Pauta, Prazos, Votações, Bancadas, Proposições, Emendas e Saúde dos dados** no que elas dizem de desenho; as regras de leitura continuam.
+
+**Erros de dado corrigidos** (cada um tem caso em `testes/conferir_leitura.py`)
+- **Fase.** A Câmara e o Senado deixam de atualizar o registro quando a matéria sai de lá. A fase passou a ler também o serviço de processos do Senado: `processos_executivo.json` (coleta do Congresso: MPs, PLNs e projetos do Executivo, com o desfecho e a lei gerada) e `processos_senado.json` (coleta do Senado: tudo o que passou pelo Plenário dele). Antes, a reforma tributária e outras 60 matérias, mais ou menos, já em vigor apareciam "no Senado", 61 MPs convertidas em lei apareciam como "encerradas" e 35 dos 56 projetos à espera de sanção apareciam numa das Casas. Fases novas: "Sanção" (com o prazo que o Congresso conta) e "Revogada". `situacao_da_fase` escolhe a situação da Casa em que a proposição está. Cada proposição leva também `apelido`, `norma`, `norma_data`, `origem` e `veto` (veto que o Congresso ainda não votou).
+- **Líderes.** Vêm das "lideranças vigentes" de cada Casa (`/legislaturas/{id}/lideres` na Câmara, `/composicao/lideranca?vigente=S` no Senado), e não do cadastro do partido, que estava velho em cinco (PL, PT, PCdoB, PV e Rede). Conferidos com a página oficial da Câmara. `bancadas.json` ganhou `liderancas`: governo, maioria, minoria e oposição, nas duas Casas e no Congresso.
+- **Relatorias.** A Câmara guarda o **último** relator, mesmo depois que o projeto muda de comissão ou vira lei. "Relatorias atuais" contava todas; agora só o que espera o parecer ou a votação daquela pessoa (`_relatoria`, `RELATA_AGORA`): de 12.505 registros, 5.874. Os outros aparecem em grupos próprios.
+- **Repasses por habitante.** Brasília fica fora da comparação entre estados: ela recebe como estado e como município.
+
+**Páginas**
+- **Emendas** (`/emendas`): a aba Resumo é nova (`emendas/resumo.json`): empenhado e pago por ano e por tipo de autor, mês a mês, o que foi empenhado até o mesmo dia de cada ano, para quê, de quem, onde. As sete abas têm um gráfico que filtra a lista e os mesmos filtros na URL.
+- **Partido** (`/partido?sigla=`) e **Bancadas**: cadeiras de hoje e de 2027, voto com o governo por parlamentar, líder, blocos e federações, comissões com a presidência. `partidos.json` tem uma linha por partido, para comparar.
+- **Congresso** (`/congresso`): o que o dia pede, prazos por dia nos próximos 30 dias e MPs em vigor (`hoje.json`, campo `quadro`). **Votações**: resultado igual à orientação do Governo, por ano, por tipo de decisão e por partido; o tipo, o resultado e o quórum de cada votação saem de `tipo_votacao`. **O que se votou**, **Pauta** (com o desfecho de cada item, quando a sessão já aconteceu), **Prazos** (quatro partes: MPs, sanção ou veto, vetos e outros; cada uma abre com um gráfico por semana e o passo em que cada item está, com a marca do que é do Executivo) e **Proposições** no mesmo desenho.
+- **Proposição**: em que ponto está, com a linha do caminho, as votações, os vetos por votar e a lei gerada.
+- **Estados** (`estados.json`), **Municípios** e **Prefeitos**: mapas, faixas e nuvens que filtram a lista com um clique.
+- **Parlamentar, aba Projetos**: autorias por ano e por tipo (`autorias_ano`, `autorias_tipo`) e as relatorias por grupo.
+- **Busca**: foto ou bandeira em cada resultado; o apelido da proposição ("reforma tributária") acha a proposição (no índice `busca.json`, tipo `m`; o sexto campo diz se é do Executivo). **Saúde dos dados** e **Fontes, método e glossário** (`/sobre`): uma linha por assunto, que abre; a busca de `/sobre` (`q=`) procura em método, fontes, situações e glossário, e as âncoras (`#g-…`, `#s-…`, `#prefeitos`) abrem a linha certa.
+
+**Uso**
+- **Filtros** com campo de texto cabem numa linha a partir de 1.181 px. **Gráfico de toque** (`Q.toque`): no celular, tocar numa coluna mostra o valor embaixo dela.
+- **PDF**: o botão "Imprimir ou PDF" das fichas (cidade, estado, parlamentar, partido, proposição) abre a impressão do navegador, com folha A4 própria (bloco `@media print` no fim de `painel.css`); no celular, o mesmo botão gera o PDF para mandar por WhatsApp. Os pontos de quebra de tela usam `@media screen`: sem isso, o papel recebia o desenho do celular.
+- **Prévia do link** (WhatsApp e redes): título, descrição e ícone em cada página; endereço e descrição em `config/site.json`.
+- **Endereço que não existe**: a ficha diz o que não achou e leva à lista. `scripts/servir.py` responde 404 como a Vercel.
+- **Velocidade**: roteiros e estilo guardados pelo navegador por um ano (o endereço leva a versão do conteúdo), fotos e satélite por um dia, recortes sempre conferidos (`vercel.json`). O ECharts só é baixado quando o gráfico está perto da tela.
+- **Código que saiu**: 145 regras de estilo e 14 funções do desenho antigo, com 53 endereços comparados antes e depois, no computador e no celular.
+
+**Testes.** `testes/navegador.js` aceita `--blocos nome,nome` (só aquelas interações) e `--parte 1/3` (um terço das rotas e dos blocos); no GitHub as três partes rodam ao mesmo tempo. Uma falha se repete rodando só o bloco dela.
+
+**Tamanho do pacote (medido em 23/12):** 96 MB, com limite de 100 MB por envio no plano Hobby; este lote soma cerca de 0,5 MB. A rotina avisa acima de 97,5 MB. Onde está o peso: municípios 22,5 MB, fotos de 19 a 25, discursos 11,7, parlamentares 6,8, proposições 6,5, satélite de 6 a 9. Se crescer, nesta ordem: `QUALIDADE` do satélite, fotos em AVIF, menos ações por cidade na lista de programas.
+
+**Conferido em 24/12:** `testes/navegador.js` com 404 verificações (todas as rotas nas quatro larguras e todas as interações) sem falha; 81 números iguais aos das páginas oficiais; cores, textos, leitura, validação (20 de 20) e prefeitos (124 de 124) sem diferença; ferramenta automática de acessibilidade (axe) em 45 páginas e abas, só com o tamanho de toque das faixas de votos por resolver, e os mesmos links estão na lista abaixo delas. **Não conferido:** aparelho real, leitor de tela e impressora de papel.
 
 ## Notas datadas
 

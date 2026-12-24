@@ -39,7 +39,7 @@
       pos('Senadores', 'senado', inteiro, p => `${p === 1 ? 'Maior' : `${p}ª maior`} bancada. ${c27.senado ? `Terá ${n(c27.senado)} em 2027` : 'Não terá nenhum em 2027'}`),
       pos('Voto com o governo na Câmara, desde 2023', 'gov_camara', v => pc(v), (p, t) => `${p === 1 ? 'Maior' : `${p}ª maior`} taxa entre ${t} partidos${f.casas.senado.governismo.taxa != null ? `. No Senado, ${pc(f.casas.senado.governismo.taxa)}` : ''}`, () => true)
         || pos('Voto com o governo no Senado, desde 2023', 'gov_senado', v => pc(v), (p, t) => `${p === 1 ? 'Maior' : `${p}ª maior`} taxa entre ${t} partidos`, () => true),
-      pos('Prefeitos eleitos em 2024', 'prefeitos', inteiro, (p, t, eu) => `${p === 1 ? 'Maior' : `${p}º maior`} número. ${P.maiuscula(hab(eu.habitantes))} de habitantes${hoje ? `<br>${n(hoje.n)} no cargo hoje, entre os ${n(hoje.confirmados)} confirmados` : ''}`.replace('mil de habitantes', 'mil habitantes')),
+      pos('Prefeitos eleitos em 2024', 'prefeitos', inteiro, (p, t, eu) => `${p === 1 ? 'Maior' : `${p}º maior`} número. ${P.maiuscula(hab(eu.habitantes))} de habitantes${hoje ? `<br>Hoje, ${n(hoje.n)} dos ${n(hoje.confirmados)} já conferidos` : ''}`.replace('mil de habitantes', 'mil habitantes')),
     ].filter(Boolean), 'Cada ponto é um partido; o risco marca o do meio. A lista de deputados e senadores é a de quem está em exercício.');
   }
 

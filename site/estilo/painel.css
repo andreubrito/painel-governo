@@ -578,6 +578,8 @@ a.termo::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
 button:where(.fch *):where(:not(.bt,.dica)){background:none;border:0;padding:0;text-align:left}
 .fch :where(a){text-decoration:none}
 .fch :where(a):hover{color:var(--area)}
+/* link no meio de uma frase ou de um texto de apoio: sublinhado fino, para se ver que é link */
+.fch :is(p,small,.sub,dd) > a:not([class]){text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}
 .fch{font-size:16px;line-height:24px}
 .frase{font-size:20px;line-height:28px;font-weight:300;margin:30px 0 0}.frase b{font-weight:400;color:var(--area)}
 :has(> .frase) + .sub{margin:4px 0 24px}.frase + .fx{margin-top:26px}
