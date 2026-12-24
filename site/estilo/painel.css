@@ -1133,10 +1133,8 @@ html:has(.jan[open]){overflow:hidden}
 @media screen and (min-width:1081px) and (max-width:1180px){.q.t .tq :is(th,td){padding-right:12px}.q.t .tq :is(th,td):last-child{padding-right:0}}
 @media screen and (max-width:1100px){
 }
-/* a nota embaixo do nome da aba só aparece onde cabe inteira: com sete abas (estado), a partir de 1.200 pixels; com seis (cidade), de 1.180 */
 @media screen and (min-width:1081px){.abas--pg:has(> :nth-child(7)) button{padding:0 10px}}
-@media screen and (min-width:1081px) and (max-width:1199px){html:has(.abas--pg > :nth-child(7)){--abas:58px}.abas--pg:has(> :nth-child(7)) small{display:none}}
-@media screen and (min-width:1081px) and (max-width:1179px){html:has(.abas--pg > :nth-child(6)){--abas:58px}.abas--pg:has(> :nth-child(6)) small{display:none}}
+html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alguma aba não cabe inteira: saem todas (P.abasDaFicha mede) */
 @media screen and (max-width:1279px){
   .tipos:has(> :nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
 }

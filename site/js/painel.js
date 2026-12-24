@@ -519,6 +519,17 @@
       ${ks.map(k => `<div class="aba-pg" role="tabpanel" id="painel-${nome(k)}" aria-labelledby="aba-${nome(k)}" hidden></div>`).join('')}`);
     const barra = alvo.querySelector('.abas--pg'), ini = barra.previousElementSibling, bts = [...barra.children], prontas = {};
     if (abre) document.getElementById('painel-' + nome(ks[0])).append(abre);
+    // a nota embaixo do nome só aparece onde todas cabem inteiras. A conta é feita na tela de quem lê: muda com o tamanho dos números e com a
+    // letra de cada aparelho
+    const cabem = () => {
+      barra.classList.remove('abas--so');
+      barra.classList.toggle('abas--so', bts.some(b => {
+        const s = b.querySelector('small'), e = getComputedStyle(b), texto = document.createRange();
+        if (s) texto.selectNodeContents(s);
+        return s && texto.getBoundingClientRect().width > b.clientWidth - parseFloat(e.paddingLeft) - parseFloat(e.paddingRight) - 1;
+      }));
+    };
+    cabem(); document.fonts.ready.then(cabem); addEventListener('resize', cabem);
     const abrir = k => {
       ks.forEach((x, i) => {
         const b = bts[i], on = x === k;
