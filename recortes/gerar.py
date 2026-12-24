@@ -255,7 +255,8 @@ class Recortes:
                     pp[part][1] += 1
             base = sum(x[1] for x in pp.values())
             tipo = tipo_votacao(v["casa"], v.get("descricao"), bool(v.get("secreta")))
-            item = {"id": vid, "casa": v["casa"], "data": v["data"], "hora": v.get("hora"), "prop": v.get("prop"),
+            item = {"id": vid, "casa": v["casa"], "data": v["data"], "hora": v.get("hora"),
+                    "prop": v["prop"] if v.get("prop") in m.props else None,   # sem ficha (uma moção, que é requerimento), fica só o rótulo
                     "rot": self._rot_vot(v), "desc": curto(v.get("descricao"), 220), "ementa": curto(v.get("prop_ementa"), 200),
                     "tp": tipo, "min": votos_necessarios(v["casa"], tipo, v.get("prop")),
                     "res": v.get("resultado"), "s": v["placar"]["sim"], "n": v["placar"]["nao"], "o": v["placar"]["outros"],
@@ -412,6 +413,7 @@ class Recortes:
                     if not mm:
                         continue
                     k = f"{mm.group(1)}-{int(mm.group(2))}-{mm.group(3)}"
+                    k = m.mesma.get(k, k)   # o número de hoje: o PLS 8/2018 é o PL 2142/2025
                     todas.setdefault(k, {"chave": k, "ementa": curto(x.get("ementa"), 180), "data": x.get("dataApresentacao"),
                                          "primeiro": (x.get("autoria") or "").replace("Senadora ", "Senador ").startswith(f"Senador {p['nome']}"),
                                          "situacao": x.get("situacaoAtual"), "desfecho": self._desfecho(k, "senado", x),
@@ -773,7 +775,8 @@ class Recortes:
             reg["senado"] = {kk: vv for kk, vv in (p.get("senado") or {}).items() if kk != "ids"} or None
             dona = self._dona(p)
             reg["congresso"] = (m.props.get(p.get("mp")) or p).get("congresso")
-            reg["autores"] = (p.get("autores") or [])[:6]
+            # até seis autores por extenso; a emenda à Constituição, que pede 171 assinaturas, mostra os três primeiros e quantos mais
+            reg["autores"] = [{kk: (curto(vv, 140) if kk == "nome" else vv) for kk, vv in a.items() if vv} for a in p["autores"][: 6 if p["n_autores"] <= 6 else 3]]
             if reg.get("camara"):
                 reg["camara"] = {kk: (curto(vv, 300) if kk == "despacho" else vv) for kk, vv in reg["camara"].items() if kk != "url"}
             if reg.get("tramitacao"):

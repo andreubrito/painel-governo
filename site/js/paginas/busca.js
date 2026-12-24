@@ -47,8 +47,8 @@
     if (chave) {
       const p = await P.proposicaoDaBase(chave);
       if (minha !== vez) return;
-      alvo.innerHTML = p ? `<div class="fch">${grupo('r', [p], x => linha(lProp(x.chave), [x.chave !== chave && `Antes, ${rotProp(chave)}`, x.apelido, x.ementa || x.descricao_tipo].filter(Boolean).join('. '), x.executivo))}</div>`
-        : `<p class="vazio"><b>${esc(rotProp(chave))}</b> não está na base do painel. A base reúne PL, PLP, PEC, MPV, PLN, PDL e PLV apresentados a partir de 2023 na Câmara, as votadas em Plenário, as que esperam sanção ou têm veto por votar e as de autoria da Presidência em tramitação. <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada" target="_blank" rel="noopener">Procurar no portal da Câmara</a> ou <a href="https://www25.senado.leg.br/web/atividade/materias" target="_blank" rel="noopener">no do Senado</a>.</p>`;
+      alvo.innerHTML = p ? `<div class="fch">${grupo('r', [p], x => linha(lProp(x.chave), [x.chave !== chave && P.maiuscula(P.outroNumero(x, chave)), x.apelido, x.ementa || x.descricao_tipo].filter(Boolean).join('. '), x.executivo))}</div>`
+        : `<p class="vazio"><b>${esc(rotProp(chave))}</b> não está na base do painel. A base reúne PL, PLP, PEC, MPV, PLN, PDL e PLV apresentados na Câmara desde 2023, tudo o que um dos Plenários votou desde então, o que espera sanção ou tem veto por votar e o que a Presidência enviou e ainda tramita. <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada" target="_blank" rel="noopener">Procurar no portal da Câmara</a> ou <a href="https://www25.senado.leg.br/web/atividade/materias" target="_blank" rel="noopener">no do Senado</a>.</p>`;
       fonte();
       return;
     }

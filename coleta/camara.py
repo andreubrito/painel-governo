@@ -46,8 +46,11 @@ COLUNAS_PROP = ("id", "siglaTipo", "numero", "ano", "descricaoTipo", "ementa", "
                 "ultimoStatus_apreciacao", "uriPropPrincipal")
 COLUNAS_AUTOR = ("idProposicao", "idDeputadoAutor", "codTipoAutor", "tipoAutor", "nomeAutor", "siglaPartidoAutor", "siglaUFAutor",
                  "ordemAssinatura", "proponente")
-TIPOS_VOTADAS = ("PL", "PLP", "PEC", "MPV", "PLN", "PDL", "PDC", "PRC")
-SITUACOES_FINAIS = ("Transformado em Norma Jurídica", "Transformado em nova proposição", "Arquivada", "Vetado totalmente", "Perdeu a Eficácia")
+# com página no site quando vão a voto: também a representação contra deputado, a sustação de ação penal, a medida cautelar e a mensagem
+TIPOS_VOTADAS = ("PL", "PLP", "PEC", "MPV", "PLN", "PDL", "PDC", "PRC", "REP", "SAP", "CMC", "MSC")
+SITUACOES_FINAIS = ("Transformado em Norma Jurídica", "Transformado em nova proposição", "Arquivada", "Vetado totalmente", "Perdeu a Eficácia",
+                    "Retirado pelo(a) Autor(a)", "Tramitação Finalizada")
+TIPOS_DAS_DUAS = ("PL", "PLP", "PEC", "PDL")   # desde 2019, o mesmo número nas duas Casas
 
 
 def _linha_da_api(d):
@@ -66,12 +69,52 @@ def _autor_da_api(pid, a):
             str(a.get("ordemAssinatura") or ""), str(a.get("proponente") or "")]
 
 
-def _votadas_de_antes(p, cfg, base_anterior, resumo, log):
-    """As proposições de antes do ano inicial que foram a voto no Plenário, que os arquivos anuais, um por ano do número, não trazem.
+def _com_pagina_pelo_congresso(base):
+    """(tipo, número, ano) do que tem página no site pelo que houve fora daqui: voto no Plenário do Senado, prazo, veto, mensagem da
+    Presidência. Lê a última coleta do Senado e a do Congresso."""
+    def le(arquivo):
+        try:
+            with open(os.path.join(base, arquivo), encoding="utf-8") as f:
+                return json.load(f)
+        except OSError:   # na primeira coleta de todas ainda não há
+            return {}
+    nums = [(v.get("sigla"), v.get("numero"), v.get("ano")) for v in le("senado/votacoes.json")]
+    nums += [(i.get("siglaMateria"), i.get("numeroMateria"), i.get("anoMateria")) for mes in le("senado/resultados_plenario.json").values() for s in mes for i in s["itens"]]
+    nums += [k.split("-") for k in le("congresso/processos_citados.json")]
+    nums += [m.groups() for m in (re.match(r"(\w+) (\d+)/(\d{4})", x.get("identificacao") or "") for x in le("congresso/processos_presidencia.json")) if m]
+    return {(t, int(n), int(a)) for t, n, a in nums if t in TIPOS_DAS_DUAS and str(n or "").isdigit() and str(a or "").isdigit()}
 
-    Sem elas, a votação do PL 2630/2020 ou da PEC 39/2022 não tinha página para abrir: eram 480 em 24/12/2026. Vale também a que a
-    descrição da votação cita, porque a Câmara registra o voto na proposição mais antiga entre as apensadas. Dois pedidos por
-    proposição na primeira vez; depois, um, só das que ainda tramitam. Sem resposta, vale a linha da coleta anterior."""
+
+def _pelo_numero(con, prop, base_anterior, resumo):
+    """Os identificadores daqui do que só tinha o registro do Senado. O serviço aceita vários números do mesmo tipo e ano num pedido só;
+    o que a coleta anterior já achou não é procurado de novo. Em 24/12/2026: 303 sem registro, 212 achadas; as outras têm aqui o número
+    de antes de 2019."""
+    chaves = lambda arq: {(t, int(n), int(a)): i for i, t, n, a in con.execute(f"select id, siglaTipo, numero, ano from read_parquet('{arq}')").fetchall() if n and a}
+    falta = _com_pagina_pelo_congresso(os.path.dirname(base_anterior)) - set(chaves(prop))
+    antes = os.path.join(base_anterior, "proposicoes.parquet")
+    conhecidas = {x: i for x, i in (chaves(antes) if os.path.exists(antes) else {}).items() if x in falta}
+    grupos, sem = {}, 0
+    for t, n, a in sorted(falta - set(conhecidas)):
+        grupos.setdefault((t, a), []).append(str(n))
+    lotes = [(t, a, ns[i:i + 40]) for (t, a), ns in grupos.items() for i in range(0, len(ns), 40)]
+    achadas = set(conhecidas.values())
+    for _x, r in em_paralelo(lambda x: json_de(f"{API}/proposicoes?siglaTipo={x[0]}&ano={x[1]}&numero={','.join(x[2])}&itens=100")["dados"], lotes, 4, desiste=6):
+        if r is None or isinstance(r, Exception):
+            sem += 1
+        else:
+            achadas |= {str(d["id"]) for d in r}
+    if sem:
+        resumo["avisos"].append(f"busca pelo número das proposições votadas no Senado: {sem} de {len(lotes)} consultas sem resposta; a página delas fica só com o registro de lá")
+    return achadas
+
+
+def _votadas_de_antes(p, cfg, base_anterior, resumo, log):
+    """As proposições de antes do ano inicial que têm página no site e que os arquivos anuais, um por ano do número, não trazem.
+
+    São as que foram a voto no Plenário, aqui ou no Senado, e as que esperam prazo ou veto. Sem elas, a votação do PL 2630/2020 ou da
+    PEC 39/2022 não tinha página para abrir: eram 770 em 24/12/2026. Vale também a que a descrição da votação cita, porque a Câmara
+    registra o voto na proposição mais antiga entre as apensadas. Dois pedidos por proposição na primeira vez; depois, um, só das que
+    ainda tramitam. Sem resposta, vale a linha da coleta anterior."""
     from recortes.leitura import proposicao_citada
     con, prop, aut = duckdb.connect(), p("proposicoes.parquet"), p("autores.parquet")
     ids = {}      # (tipo, número, ano) -> identificador, de toda proposição que alguma votação cita
@@ -82,6 +125,8 @@ def _votadas_de_antes(p, cfg, base_anterior, resumo, log):
         where proposicao_siglaTipo in {TIPOS_VOTADAS} and idVotacao in (select id from read_parquet('{p('votacoes.parquet')}') where siglaOrgao = 'PLEN')""").fetchall()}
     for (desc,) in con.execute(f"select distinct descricao from read_parquet('{p('votacoes.parquet')}') where siglaOrgao = 'PLEN'").fetchall():
         alvos.add(ids.get(proposicao_citada(desc)))
+    if base_anterior:
+        alvos |= _pelo_numero(con, prop, base_anterior, resumo)
     alvos -= {r[0] for r in con.execute(f"select id from read_parquet('{prop}')").fetchall()} | {None}
     antes, autores = {}, {}
     if base_anterior and all(os.path.exists(os.path.join(base_anterior, n)) for n in ("proposicoes.parquet", "autores.parquet")):
@@ -105,7 +150,7 @@ def _votadas_de_antes(p, cfg, base_anterior, resumo, log):
         else:
             linhas[i], autores[i] = r
     if falhas:
-        resumo["avisos"].append(f"proposições de antes de {cfg['ano_inicial']} votadas no Plenário: {falhas} de {len(alvos)} sem resposta; vale o dado da coleta anterior, se houver")
+        resumo["avisos"].append(f"proposições de antes de {cfg['ano_inicial']} com página no site: {falhas} de {len(alvos)} sem resposta; vale o dado da coleta anterior, se houver")
     for arq, colunas, novas in ((prop, COLUNAS_PROP, list(linhas.values())), (aut, COLUNAS_AUTOR, [a for i in linhas for a in autores.get(i) or []])):
         if novas:
             con.execute(f"create or replace temp table novas ({', '.join(f'{c} varchar' for c in colunas)})")
@@ -113,7 +158,7 @@ def _votadas_de_antes(p, cfg, base_anterior, resumo, log):
             con.execute(f"copy (select * from read_parquet('{arq}') union all by name select * from novas) to '{arq}.novo' (format parquet)")
             os.replace(f"{arq}.novo", arq)
     resumo["votadas_de_antes"] = len(linhas)
-    log(f"  câmara: {len(linhas)} proposições de antes de {cfg['ano_inicial']} que foram a voto no Plenário")
+    log(f"  câmara: {len(linhas)} proposições de antes de {cfg['ano_inicial']} que têm página no site")
 
 
 def numeros_antigos(numero, nome, origem):

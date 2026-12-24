@@ -25,8 +25,10 @@ sys.path.insert(0, RAIZ)
 from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
                               desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
                               data_da_norma, movimento_mandato, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, resultado_do_veto, sem_repeticao, situacao_da_fase, tipo_votacao, ultima_saida, votos_necessarios)
+from coleta.camara import numeros_antigos  # noqa: E402
 from recortes.regiao import _folga, meio  # noqa: E402
-from tratamento.modelo import SIM_VENCEU, _resultado_camara, chave_no_texto  # noqa: E402
+from tratamento.autoria import Autoria  # noqa: E402
+from tratamento.modelo import SIM_VENCEU, _resultado_camara, chave_busca, chave_no_texto, partido  # noqa: E402
 
 # situação do evento como a Casa manda → estado
 EVENTOS = [
@@ -152,6 +154,12 @@ PROJETOS = [
     ("PL", _C("Transformado em Norma Jurídica"), _S("TRANSFORMADA EM NORMA JURÍDICA COM VETO PARCIAL", "Não"), None,
      ("Norma jurídica", "TRANSFORMADA EM NORMA JURÍDICA COM VETO PARCIAL")),
     ("PL", _C("Arquivada"), None, None, ("Arquivada", "Arquivada")),
+    # a Câmara arquivou o registro dela, e o projeto segue no Senado; ou o Senado encerrou, e a Câmara ainda espera (lidos em 24/12/2026)
+    ("PL", _C("Arquivada"), _S("REMETIDA À SANÇÃO", "Não"), None, ("Sanção", "REMETIDA À SANÇÃO")),   # PL 1874/2022
+    ("PL", _C("Arquivada"), _S("AGUARDANDO AUDIÊNCIA PÚBLICA"), None, ("Senado", "AGUARDANDO AUDIÊNCIA PÚBLICA")),   # PL 4715/2023
+    ("PL", _C("Arquivada"), _S("REMETIDA À CÂMARA DOS DEPUTADOS", "Não"), None, ("Arquivada", "Arquivada")),   # PL 3814/2020
+    ("PL", _C("Aguardando Apreciação pelo Senado Federal"), _S("ARQUIVADA", "Não"), None, ("Arquivada", "ARQUIVADA")),   # PL 5662/2025
+    ("PL", _C("Aguardando Apreciação pelo Senado Federal"), _S("PREJUDICADA", "Não"), None, ("Encerrada", "PREJUDICADA")),   # PL 2117/2023
     ("PL", _C("Transformado em nova proposição"), None, None, ("Encerrada", "Transformado em nova proposição")),
     ("PL", None, _S("MATÉRIA COM A RELATORIA"), None, ("Senado", "MATÉRIA COM A RELATORIA")),
     ("PL", None, None, None, ("—", None)),
@@ -265,6 +273,40 @@ PROJETOS_VETADOS = [
 ]
 # número como o Senado escreve → a chave da ficha
 NUMEROS = [("PL 1874/2022 (Substitutivo-CD)", "PL-1874-2022"), ("PLS 179/2005", "PLS-179-2005"), ("MPV 1393/2026", "MPV-1393-2026"), ("Mensagem nº 907", None), (None, None)]
+# número na Câmara, nome e origem como o serviço dela escreve → os outros números da proposição (casos reais, lidos em 24/12/2026)
+ANTIGOS = [
+    ("PL 2903/2023", "PL 2903/2023 (Nº Anterior: PL 490/2007)", "", ["PL 490/2007"]),
+    ("PL 5631/2026", "PL 5631/2026 (Nº Anterior: PL 3661/2012)", "PLS 26/2008", ["PL 3661/2012", "PLS 26/2008"]),
+    ("PL 2142/2025", "PL 2142/2025", "PL 8/2018", ["PLS 8/2018"]),   # a origem chega com o tipo da Câmara; até 2018, no Senado, era PLS
+    ("PL 3000/2024", "PL 3000/2024", "332/2018", ["PLS 332/2018"]),   # ou sem o tipo
+    ("PL 4915/2019", "PL 4915/2019", "PL 4915/2019", []),
+    ("PL 6400/2026", "PL 6400/2026", "OF 50/2026", []),
+]
+# quem apresentou, como cada fonte escreve → (ficha, nome, título, partido, UF)
+FICHAS_DE_AUTOR = {
+    "senado-1": {"casa": "senado", "nome": "Romário", "uf": "RJ", "sexo": "M"}, "senado-2": {"casa": "senado", "nome": "Esperidião Amin", "uf": "SC", "sexo": "M"},
+    "senado-3": {"casa": "senado", "nome": "Professora Dorinha Seabra", "uf": "TO", "sexo": "F"}, "senado-4": {"casa": "senado", "nome": "Veneziano Vital do Rêgo", "uf": "PB", "sexo": "M"},
+    "camara-5": {"casa": "camara", "nome": "Afonso Hamm", "uf": "RS", "sexo": "M"},
+}
+AUTORES = [
+    ({"nome": "Senado Federal - Romário", "partido": "PL", "uf": "RJ"}, ("senado-1", "Romário", "senador", "PL", "RJ")),
+    ({"nome": "Senado Federal  - Senador Romário", "partido": "S/Partido", "uf": "RJ"}, ("senado-1", "Romário", "senador", "S/PARTIDO", "RJ")),
+    ({"nome": "Senado Federal - Espiridião Amin"}, ("senado-2", "Esperidião Amin", "senador", None, None)),   # erro de digitação da fonte
+    ({"nome": "Senado Federal - Dorinha Seabra", "partido": "UNIÃO", "uf": "TO"}, ("senado-3", "Professora Dorinha Seabra", "senadora", "UNIÃO", "TO")),
+    ({"nome": "Senador Vital do Rêgo (PMDB/PB)"}, (None, "Vital do Rêgo", "senador", "PMDB", "PB")),   # o irmão do senador de hoje
+    ({"nome": "Senador Blairo Maggi (S/Partido/MT)"}, (None, "Blairo Maggi", "senador", "S/PARTIDO", "MT")),
+    ({"nome": "Senado Federal - Marisa Serrano"}, (None, "Marisa Serrano", None, None, None)),   # a fonte não diz se é senador ou senadora
+    ({"nome": "Deputado Afonso Hamm (PP)"}, ("camara-5", "Afonso Hamm", "deputado", "PP", None)),
+    ({"nome": "Afonso Hamm", "pid": "camara-5", "partido": "PP", "uf": "RS"}, ("camara-5", "Afonso Hamm", "deputado", "PP", "RS")),
+    ({"nome": "Professora Rosa Neide", "pid": "camara-204467"}, (None, "Professora Rosa Neide", "deputada", None, None)),   # saiu antes desta legislatura: sem ficha
+    ({"nome": "Representação Brasileira no Parlamento do Mercosul."}, (None, "Representação Brasileira no Parlamento do Mercosul", None, None, None)),
+    ({"nome": "TRIBUNAL SUPERIOR DO TRABALHO"}, (None, "Tribunal Superior do Trabalho", None, None, None)),
+    ({"nome": "MPF - PGR - Procuradoria Geral da República"}, (None, "Procuradoria-Geral da República", None, None, None)),
+    ({"nome": "comissão Mista da MPV 1162/2023"}, (None, "Comissão Mista da MPV 1162/2023", None, None, None)),
+    ({"nome": "Comissão Mista de Controle das Atividades de Inteligência - CCAI"}, (None, "Comissão Mista de Controle das Atividades de Inteligência", None, None, None)),
+    ({"nome": "Senado Federal - Comissão de Diretitos Humanos e Legislação Participativa"}, (None, "Comissão de Direitos Humanos e Legislação Participativa (Senado Federal)", None, None, None)),
+    ({"nome": "Senado Federal - Comissão Diretora do Senado Federal"}, (None, "Comissão Diretora do Senado Federal", None, None, None)),
+]
 # votação nominal: casa, descrição, secreta, proposição → (o que foi a voto, votos Sim de que precisava)
 VOTACOES = [
     ("camara", "Mantido o texto. Sim: 400; Não: 13; Abstenção: 1; Total: 414.", False, "PLP-226-2025", ("destaque", 257)),
@@ -378,6 +420,16 @@ def main():
     for texto, esperado in NUMEROS:
         if chave_no_texto(texto) != esperado:
             falhas.append(f"número {texto!r}: esperado {esperado}, veio {chave_no_texto(texto)}")
+    for numero, nome, origem, esperado in ANTIGOS:
+        if numeros_antigos(numero, nome, origem) != esperado:
+            falhas.append(f"outros números do {numero}: esperado {esperado}, veio {numeros_antigos(numero, nome, origem)}")
+    quem = Autoria(chave_busca, partido, FICHAS_DE_AUTOR, {204467: "F"}, [{"NomeParlamentar": "Vital do Rêgo", "SexoParlamentar": "Masculino"}],
+                   ["Comissão de Direitos Humanos e Legislação Participativa"])
+    for fonte, esperado in AUTORES:
+        a1 = quem.autor(fonte)
+        veio = tuple(a1.get(x) for x in ("pid", "nome", "titulo", "partido", "uf"))
+        if veio != esperado:
+            falhas.append(f"autor {fonte['nome']!r}: esperado {esperado}, veio {veio}")
     for sits, sit_cn, norma, tram, esperado in MPS:
         if fase_da_mp(sits, sit_cn, norma, tram) != esperado:
             falhas.append(f"fase da MP {sit_cn!r} (tramitando {tram}): esperado {esperado}, veio {fase_da_mp(sits, sit_cn, norma, tram)}")
@@ -462,7 +514,8 @@ def main():
               f"{len(h['prazos_7'])} prazos em alerta e {len(h['prazos_resolvidos_7'])} já resolvidos; "
               f"{len(h['andamentos'])} proposições com andamento ({pesos.count(0)} de peso, {pesos.count(2)} só de protocolo)")
         # quem precisa de 308, 257, 49 ou 41 votos Sim: o resultado publicado tem de bater com a conta em toda votação
-        com_min = [v for v in json.load(open(os.path.join(a.recortes, "votacoes.json"), encoding="utf-8"))["votacoes"] if v.get("min") and v.get("res")]
+        nominais = json.load(open(os.path.join(a.recortes, "votacoes.json"), encoding="utf-8"))["votacoes"]
+        com_min = [v for v in nominais if v.get("min") and v.get("res")]
         torta = [v["id"] for v in com_min if (v["s"] >= v["min"]) != (v["res"] in SIM_VENCEU)]
         if torta:
             falhas.append(f"resultado que não bate com os votos necessários: {torta[:5]}")
@@ -485,6 +538,20 @@ def main():
         vazias = sorted(k for k in citadas if not inteira(k))
         if vazias:
             falhas.append(f"prazo ou veto que leva a uma página vazia: {vazias[:5]}")
+        sem_ficha = [v["id"] for v in nominais if v.get("prop") and not inteira(v["prop"])]
+        if sem_ficha:
+            falhas.append(f"votação que leva a uma página vazia: {sem_ficha[:5]}")
+        # o link de quem apresentou leva a uma ficha que existe
+        autores = {x["pid"] for p in fichas.values() for x in p.get("autores") or [] if x.get("pid")}
+        sem_ficha = sorted(x for x in autores if not os.path.exists(os.path.join(a.recortes, "parlamentar", f"{x}.json")))
+        if sem_ficha or not any(x.startswith("senado-") for x in autores):
+            falhas.append(f"quem apresentou, sem ficha para abrir: {sem_ficha[:5] or 'nenhum senador ligado à ficha dele'}")
+        # a PEC do ajuste fiscal foi votada na Câmara no registro de outra, apensada; a da reforma tributária tem o registro das duas Casas
+        ajuste, tributaria = fichas.get("PEC-26-2026") or {}, fichas.get("PEC-45-2019") or {}
+        if sum(v["casa"] == "camara" for v in ajuste.get("votacoes") or []) < 12:
+            falhas.append("PEC 26/2026: faltam votações da Câmara, registradas na proposição apensada")
+        if not (tributaria.get("camara") and tributaria.get("senado")) or (tributaria.get("autores") or [{}])[0].get("nome") != "Baleia Rossi":
+            falhas.append(f"PEC 45/2019: sem o registro das duas Casas ou sem quem apresentou: {tributaria.get('autores')}")
         soltas = [k for k, p in fichas.items() for x in (p.get("ficha"), p.get("virou"), p.get("mp")) if x and not inteira(x)]
         if soltas:
             falhas.append(f"número que leva a uma página vazia: {soltas[:5]}")
@@ -499,6 +566,7 @@ def main():
         fora_do_veto += [(k, fichas[k]["fase"]) for k in sorted(totais) if inteira(k) and fichas[k]["fase"] != "Congresso"]
         if fora_do_veto:
             falhas.append(f"projeto com veto total fora da situação do veto: {fora_do_veto[:5]}")
+        print(f"votações: {len(nominais)} nominais, {sum(not v.get('prop') for v in nominais)} sem ficha para abrir; {len(autores)} parlamentares ligados ao que apresentaram")
         print(f"fichas: {len(citadas)} proposições citadas por prazo ou veto, todas com página; {sum('ficha' in p for p in fichas.values())} números antigos; "
               f"{len(com_mp)} textos de conversão com a medida provisória; {len(vetadas) + len(totais)} projetos com veto total")
         mps_andando = {x["chave"] for x in carteira if x["tipo"] == "MPV" and x["fase"] == "Em tramitação"}

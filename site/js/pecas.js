@@ -82,7 +82,7 @@ window.Q = (function () {
   const trocou = m => m.evento ? esc(m.evento) : SEM.includes(m.para) ? `Saiu ${esc(doPart(m.de))} e está sem partido` : SEM.includes(m.de) ? `Entrou n${esc(doPart(m.para).slice(1))}` : `Foi ${esc(doPart(m.de))} ${esc(paraPart(m.para))}`;
   // o que a votação decidiu, em palavras e com o link: "aprovou a urgência do PL 1/2026", "manteve um trecho da PEC 2/2025"
   function decidiu(v) {
-    const fem = /^(PEC|MPV|MSF)/.test(v.prop || ''), ap = /^rejeit/i.test(v.res) ? 'rejeitou' : 'aprovou', lig = P.lProp(v.prop, v.rot), o = fem ? 'a' : 'o', d = fem ? 'da' : 'do', a = fem ? 'à' : 'ao';
+    const fem = /^(PEC|MPV|MSF|MSC|REP|SAP|CMC)/.test(v.prop || ''), ap = /^rejeit/i.test(v.res) ? 'rejeitou' : 'aprovou', lig = P.lProp(v.prop, v.rot), o = fem ? 'a' : 'o', d = fem ? 'da' : 'do', a = fem ? 'à' : 'ao';
     const T = { texto_base: 'o texto-base ' + d, urgencia: 'a urgência ' + d, redacao: 'a redação final ' + d, emendas_senado: 'as mudanças da outra Casa n' + o, emenda: 'uma emenda ' + a, preferencia: 'a preferência ' + d, intersticio: 'a dispensa de prazo ' + d, pressupostos: 'a relevância e a urgência ' + d, recurso: 'um recurso sobre ' + o, requerimento: 'um requerimento sobre ' + o, outro: 'uma decisão sobre ' + o };
     if (v.tp === 'destaque') return /^texto/i.test(v.res) ? `${/suprim/i.test(v.res) ? 'retirou' : 'manteve'} um trecho ${d} ${lig}` : `${ap} um destaque ${d} ${lig}`;
     if (v.tp === 'turno1' || v.tp === 'turno2') return `${ap} em ${v.tp === 'turno1' ? 'primeiro' : 'segundo'} turno ${o} ${lig}`;

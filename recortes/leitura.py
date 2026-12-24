@@ -338,8 +338,12 @@ def fase_do_projeto(tipo, camara, senado, congresso, veto=None):
         return "Norma jurídica"
     if veto:
         return VETO_TOTAL[veto][0]
-    if "arquivad" in sit or sc == "enviada ao arquivo":
+    # a Câmara arquiva o registro dela depois que o projeto foi para o Senado: vale o Senado enquanto ele está vivo lá
+    vivo_no_senado = s.get("tramitando") == "Sim" or ss.startswith("remetida à sanção")
+    if "arquivad" in ss + no_cn or (("arquivad" in sc or sc == "enviada ao arquivo") and not vivo_no_senado):
         return "Arquivada"
+    if sc in _NO_SENADO and ss in ("prejudicada", "rejeitada") and s.get("tramitando") == "Não":   # o Senado encerrou, e a Câmara ainda espera
+        return "Encerrada"
     if sc in _RETIRADA:
         return "Retirada"
     if sc in _ENCERRADA_NA_CAMARA or (ss == "vetada" and not c):
@@ -365,7 +369,7 @@ def situacao_da_fase(tipo, fase, camara, senado, congresso):
     c, s, cn = ((x or {}).get("situacao") for x in (camara, senado, congresso))
     if tipo in ("MPV", "PLN") or fase == "Congresso":
         ordem = (cn, c, s)
-    elif fase in ("Senado", "Sanção", "Norma jurídica"):
+    elif fase in ("Senado", "Sanção", "Norma jurídica") or (c or "").strip().lower() in _NO_SENADO:
         ordem = (s, c, cn)
     else:
         ordem = (c, s, cn)

@@ -18,6 +18,8 @@ from collections import Counter, defaultdict
 
 import duckdb
 
+from .autoria import Autoria
+
 PARTIDOS_NOMES = {
     "PROGRESSISTAS": "PP", "PODEMOS": "PODE", "REPUBLICANOS": "REPUBLICANOS", "UNIAO": "UNIÃO", "UNIÃO": "UNIÃO",
     "PCDOB": "PCdoB", "PC DO B": "PCdoB", "SOLIDARIED": "SOLIDARIEDADE", "SOLIDARIEDADE": "SOLIDARIEDADE", "NOVO": "NOVO",
@@ -152,6 +154,7 @@ class Modelo:
             self._senado_votacoes()
         if self.fontes_ok["congresso"]:
             self._congresso()
+        self._autoria()
         if self.fontes_ok["tse"]:
             self._tse()
         self._governismo()
@@ -175,6 +178,7 @@ class Modelo:
             m = re.search(r"/deputados/(\d+)$", row.get("uri") or "")
             if m:
                 cad[int(m.group(1))] = row
+        self.sexo_deputados = {i: x.get("siglaSexo") for i, x in cad.items()}
         for i in sorted(set(leg) | set(atuais)):
             d = atuais.get(i) or leg[i]
             h = sorted(hist.get(str(i), []), key=lambda e: e.get("dataHora") or "")
@@ -292,8 +296,7 @@ class Modelo:
                 "chave": k, "tipo": p["siglaTipo"], "numero": int(p["numero"]), "ano": int(p["ano"]), "descricao_tipo": p["descricaoTipo"],
                 "ementa": ementa_atual(p["ementa"]), "apresentacao": (p["dataApresentacao"] or "")[:10], "executivo": executivo,
                 "autores": [{"pid": f"camara-{a['id']}" if a.get("tipo") == "10000" and a.get("id") else None, "nome": a["nome"],
-                             "partido": partido(a["partido"]) if a.get("partido") else None, "uf": a.get("uf") or None} for a in autores[:12]],
-                "n_autores": len(autores),
+                             "partido": a.get("partido") or None, "uf": a.get("uf") or None} for a in autores],
                 "camara": {"id": int(p["id"]), "situacao": p["ultimoStatus_descricaoSituacao"], "orgao": p["ultimoStatus_siglaOrgao"],
                            "data": (p["ultimoStatus_dataHora"] or "")[:16], "tramitacao": p["ultimoStatus_descricaoTramitacao"],
                            "despacho": p["ultimoStatus_despacho"], "regime": p["ultimoStatus_regime"], "apreciacao": p["ultimoStatus_apreciacao"],
@@ -324,9 +327,6 @@ class Modelo:
                     if m:
                         reg["relator_texto"] = relatoria(m.group(1), m.group(2), x.get("siglaOrgao"))
                         break
-            for a in reg["autores"]:
-                if a["pid"] and a["pid"] in self.parl:
-                    pass
             # A Câmara às vezes publica dois registros com a mesma identificação (em 01/12/2026, o PL 1/2026 do Executivo
             # e um "Teste de Comissão" criado em novembro com o mesmo número). Vale o mais antigo, que é o dono do
             # número; o outro fica de fora e aparece na Saúde dos dados. As linhas vêm em ordem de código, para a escolha
@@ -565,7 +565,7 @@ class Modelo:
                 if p is None:
                     p = self.props[k] = {"chave": k, "tipo": v["sigla"], "numero": int(v["numero"]), "ano": int(v["ano"]),
                                          "descricao_tipo": None, "ementa": ementa_atual(v.get("ementa")), "apresentacao": v.get("dataApresentacao"),
-                                         "executivo": False, "autores": [], "n_autores": 0, "camara": None, "senado": None, "votacoes": []}
+                                         "executivo": False, "autores": [], "camara": None, "senado": None, "votacoes": []}
                 p["votacoes"].append(vid)
                 p.setdefault("senado_ids", set()).add(v.get("idProcesso"))
                 p["senado"] = p.get("senado") or {"id": v.get("idProcesso"), "codigo_materia": v.get("codigoMateria"),
@@ -609,7 +609,8 @@ class Modelo:
         """Preenche a proposição com os registros dela no Senado. A situação é a do último; os outros dizem quem apresentou e onde."""
         lst = sorted(lst, key=lambda x: x.get("dataApresentacao") or "")
         x, inicial = lst[-1], next((y for y in lst if y.get("objetivo") == "Iniciadora"), None)
-        p["origem"], p["apelido"] = "senado" if inicial else "camara", _apelido(x) or _apelido(lst[0]) or p.get("apelido")
+        # o projeto de resolução do Senado só corre lá, e o serviço não diz o objetivo dele
+        p["origem"], p["apelido"] = "senado" if inicial or p["tipo"] == "PRS" else "camara", _apelido(x) or _apelido(lst[0]) or p.get("apelido")
         antes = p.get("senado") or {}
         if not antes.get("situacao") or (x.get("situacaoAtual") and (x.get("dataSituacaoAtual") or "") > (antes.get("data") or "")):
             p["senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"), "data": x.get("dataSituacaoAtual"),
@@ -619,7 +620,7 @@ class Modelo:
         # no registro da segunda Casa a autoria é só "Câmara dos Deputados": quem apresentou vem à parte, quando a coleta leu o detalhe
         quem = next((y["iniciativa"] for y in lst if y.get("iniciativa")), None) or [t.strip() for t in ((inicial or x).get("autoria") or "").split(", ") if t.strip()]
         if quem and (not p["autores"] or (len(p["autores"]) == 1 and p["autores"][0]["nome"] in ("Câmara dos Deputados", "Senado Federal"))):
-            p["autores"], p["n_autores"] = [{"pid": None, "nome": t} for t in quem], len(quem)
+            p["autores"] = [{"pid": None, "nome": t} for t in quem]
 
     # ------------------------------------------------------------------ Congresso
     def _congresso(self):
@@ -650,7 +651,7 @@ class Modelo:
                 if p is None:
                     p = self.props[k] = {"chave": k, "tipo": "MPV", "numero": int(mm.group(2)), "ano": int(mm.group(3)), "descricao_tipo": "Medida Provisória",
                                          "ementa": ementa_atual(m.get("ementa")), "apresentacao": m.get("dataApresentacao"), "executivo": True,
-                                         "autores": [{"pid": None, "nome": "Presidência da República"}], "n_autores": 1, "camara": None, "senado": None, "votacoes": []}
+                                         "autores": [{"pid": None, "nome": "Presidência da República"}], "camara": None, "senado": None, "votacoes": []}
                 p["congresso"] = {k2: reg[k2] for k2 in ("id", "situacao", "data_situacao", "prazo_fim", "prorrogada", "url", "norma")}
         self.vetos = []
         for v in ler(self.base, "congresso", "vetos.json"):
@@ -674,7 +675,7 @@ class Modelo:
             if p is None:
                 p = self.props[k] = {"chave": k, "tipo": mm.group(1), "numero": int(mm.group(2)), "ano": int(mm.group(3)), "descricao_tipo": x.get("tipoDocumento"),
                                      "ementa": ementa_atual(x.get("ementa")), "apresentacao": x.get("dataApresentacao"), "executivo": True,
-                                     "autores": [{"pid": None, "nome": x.get("autoria")}], "n_autores": 1, "camara": None, "senado": None, "votacoes": []}
+                                     "autores": [{"pid": None, "nome": x.get("autoria")}], "camara": None, "senado": None, "votacoes": []}
             p["executivo"] = True
             p["congresso" if mm.group(1) == "PLN" else "senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"),
                                     "data": x.get("dataSituacaoAtual"), "tramitando": x.get("tramitando"),
@@ -773,13 +774,21 @@ class Modelo:
         inicial = next((y for y in lst if y.get("objetivo") == "Iniciadora"), x)
         executivo = tipo in ("MPV", "PLN") or any("Presidência da República" in ((y.get("iniciativa") or [y.get("autoria")])[0] or "") for y in lst)
         p = {"chave": k, "tipo": tipo, "numero": int(numero), "ano": int(ano), "descricao_tipo": None, "ementa": ementa_atual(ementa), "apresentacao": inicial.get("dataApresentacao"),
-             "executivo": executivo, "autores": [{"pid": None, "nome": "Presidência da República"}] if executivo else [], "n_autores": int(executivo),
+             "executivo": executivo, "autores": [{"pid": None, "nome": "Presidência da República"}] if executivo else [],
              "camara": None, "senado": None, "votacoes": []}
         if tipo in ("MPV", "PLN") and x:
             p["apelido"] = _apelido(x)
             p["congresso"] = {"id": x.get("id"), "situacao": x.get("situacaoAtual"), "data_situacao": x.get("dataSituacaoAtual"), "norma": x.get("normaGerada"),
                               "tramitando": x.get("tramitando"), "url": f"https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/{x['codigoMateria']}" if tipo == "MPV" and x.get("codigoMateria") else None}
         return p
+
+    def _autoria(self):
+        """Quem apresentou cada proposição, num jeito só (tratamento/autoria.py). Fica por último: precisa das fichas das duas Casas."""
+        antigos = ler(self.base, "senado", "senadores_legislaturas.json") if existe(self.base, "senado", "senadores_legislaturas.json") else []
+        quem = Autoria(chave_busca, partido, self.parl, getattr(self, "sexo_deputados", {}), [s["IdentificacaoParlamentar"] for s in antigos],
+                       [o["nome"] for o in self.orgaos.values() if o["casa"] == "senado"])
+        for p in self.props.values():
+            p["autores"], p["n_autores"] = [quem.autor(a) for a in p["autores"][:12]], len(p["autores"])
 
     # ------------------------------------------------------------------ TSE
     def _tse(self):

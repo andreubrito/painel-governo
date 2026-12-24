@@ -118,12 +118,14 @@
     return m ? `${esc(m[1])} <small class="sg">${esc(m[2])}</small>` : esc(t);
   }
   function chaveDeTexto(t) {
-    const m = String(t || '').toUpperCase().match(/\b(PLP|PLS|PLC|PEC|MPV|MP|PLN|PDL|PLV|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
+    const m = String(t || '').toUpperCase().match(/\b(PLP|PLS|PLC|PEC|MPV|MP|PLN|PDL|PDC|PDS|PLV|PRS|PRC|MSF|OFS|SCD|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
     if (!m) return null;
     let ano = m[3];
     if (ano.length === 2) ano = (+ano > 50 ? '19' : '20') + ano;
     return `${m[1] === 'MP' ? 'MPV' : m[1]}-${+m[2]}-${ano}`;
   }
+  // outro número da mesma proposição: o que ela tinha antes ou, se é mais novo que o da ficha, o que ganhou no Senado
+  const outroNumero = (p, k) => `${+k.split('-')[2] > p.ano ? 'no Senado' : 'antes'}, ${rotProp(k)}`;
 
   // ---------- links ----------
   function lParl(id, nome) { return id ? `<a href="/parlamentar?id=${encodeURIComponent(id)}">${esc(nome || id)}</a>` : esc(nome || ''); }
@@ -669,7 +671,7 @@
       const chave = chaveDeTexto(q);
       if (chave) {
         const p = await proposicaoDaBase(chave);
-        if (p) return { html: opcao(0, destinoBusca('r', p.chave), rotProp(p.chave) + (p.chave === chave ? '' : `, antes ${rotProp(chave)}`), p.ementa || p.descricao_tipo || '', 'Proposição', ''), n: 1 };
+        if (p) return { html: opcao(0, destinoBusca('r', p.chave), rotProp(p.chave) + (p.chave === chave ? '' : ` (${outroNumero(p, chave)})`), p.ementa || p.descricao_tipo || '', 'Proposição', ''), n: 1 };
         return { html: `<p class="cs__sug-nota">${esc(rotProp(chave))} não está na base do painel.</p>` + todos(0, q, 'Ver o que a base reúne'), n: 0 };
       }
       const r = procurar(await indiceLeve(), q);
@@ -1136,7 +1138,7 @@
   }
 
   window.P = {
-    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
+    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, outroNumero, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,

@@ -9,7 +9,7 @@
     MPV: 'Medida Provisória', PLV: 'Projeto de Lei de Conversão', PLC: 'Projeto de Lei da Câmara', PLS: 'Projeto de Lei do Senado', PDC: 'Projeto de Decreto Legislativo', PDS: 'Projeto de Decreto Legislativo do Senado', PRC: 'Projeto de Resolução da Câmara', PRS: 'Projeto de Resolução do Senado', PRN: 'Projeto de Resolução do Congresso Nacional', SCD: 'Substitutivo da Câmara', MSF: 'Mensagem ao Senado', OFS: 'Ofício ao Senado', RQS: 'Requerimento no Senado' };
   const ANDAMENTO = ['Câmara', 'Senado', 'Congresso', 'Em tramitação', 'Sanção'], LEI = ['Norma jurídica', 'Convertida em lei'];
   const PROMULGA = ['PEC', 'PDL', 'PDC', 'PDS', 'PRC', 'PRS', 'PRN'];   // não passam pela sanção do Presidente
-  const DUAS_CASAS = ['PL', 'PLP', 'PEC', 'PDL', 'PDC', 'PLC', 'PLS', 'PDS', 'SCD'], SO_VOTO = ['MSF', 'OFS', 'RQS', 'REQ'];
+  const DUAS_CASAS = ['PL', 'PLP', 'PEC', 'PDL', 'PDC', 'PLC', 'PLS', 'PDS', 'SCD'], SO_VOTO = ['MSF', 'OFS', 'RQS', 'REQ', 'REP', 'SAP', 'CMC', 'MSC'];
   const quando = x => x && (x.data || x.data_situacao);
   // a data da Câmara é a do último andamento; a do Senado e a do Congresso, a do dia em que a situação começou
   const desde = (casa, x) => quando(x) ? `${casa === 'camara' ? 'último andamento em' : 'desde'} ${data(quando(x))}` : '';
@@ -92,19 +92,19 @@
     const ps = [], dentro = ANDAMENTO.includes(p.fase), lei = LEI.includes(p.fase), autor = (p.autores || [])[0] || {}, sancao = p.fase === 'Sanção';
     const aprovado = lei || sancao || !!fimDoVeto(p) || vetada(p);   // as duas Casas já aprovaram: o registro que parou em cada uma não conta mais
     // na Casa em que está, o que a situação do alto da página não diz; nas outras, o que se decidiu
-    const corpo = (casa, atual) => {
+    const corpo = (casa, atual, texto) => {
       const x = p[casa];
       if (!x) return '';
       const ds = decisoes(p, casa), rel = !atual && casa === 'camara' && (x.relator ? lParl(x.relator, p.relator_nome || 'ver ficha') : esc(Q.comPart(p.relator_texto)));
-      return dl([...ds, !atual && !ds.length && !p.virou && x.situacao && (aprovado || DEPOIS.test(x.situacao) ? ['Texto', 'Aprovado'] : ['Situação', esc(frase(x.situacao))]), ['Relatoria', rel], ...(atual && comRes ? comoTramita(p, casa) : [])]) + sub(link(x.url, `Página ${casa === 'camara' ? 'da Câmara' : casa === 'senado' ? 'do Senado' : 'do Congresso'}`));
+      return dl([...ds, !atual && !ds.length && !p.virou && x.situacao && (texto || aprovado || DEPOIS.test(x.situacao) ? ['Texto', texto || 'Aprovado'] : ['Situação', esc(frase(x.situacao))]), ['Relatoria', rel], ...(atual && comRes ? comoTramita(p, casa) : [])]) + sub(link(x.url, `Página ${casa === 'camara' ? 'da Câmara' : casa === 'senado' ? 'do Senado' : 'do Congresso'}`));
     };
     const passo = (casa, estado, nome) => ps.push([nome || CASA[casa], estado, corpo(casa, estado === 'atual')]);
     if (DUAS_CASAS.includes(p.tipo)) {
-      const senadoAntes = p.origem ? p.origem === 'senado' : /^senado/i.test(autor.pid || '') || /^Senado Federal/.test(autor.nome || ''), [a, b] = senadoAntes ? ['senado', 'camara'] : ['camara', 'senado'];
+      const senadoAntes = p.origem ? p.origem === 'senado' : autor.casa === 'senado' || /Senado Federal/.test(autor.nome || ''), [a, b] = senadoAntes ? ['senado', 'camara'] : ['camara', 'senado'];
       const nomeFase = { camara: 'Câmara', senado: 'Senado' }, voltou = p.fase === nomeFase[a] && p[b] && (p.origem || (p.votacoes || []).some(v => v.casa === b));   // a outra Casa mudou o texto e ele voltou
       if (voltou) {
         ps.push([CASA[a], 'feito', dl(decisoes(p, a).slice(0, 1)) || sub('Aprovou e enviou à outra Casa.')]);
-        passo(b, 'feito');
+        ps.push([CASA[b], 'feito', corpo(b, false, 'Aprovado com mudanças')]);
         passo(a, 'atual', `De volta ${a === 'camara' ? 'à Câmara' : 'ao Senado'}`);
       } else {
         const fase = p.fase === nomeFase[a] ? 0 : p.fase === nomeFase[b] ? 1 : dentro ? 2 : 3;
@@ -157,9 +157,12 @@
     document.title = `${rotProp(k)} · ${P.CFG.nome}`;
     const fontes = [p.camara && 'camara', p.senado && 'senado', (p.congresso || p.sancao || p.veto) && 'congresso'].filter(Boolean);
     if (p.camara) p.camara.url = `https://www.camara.leg.br/propostas-legislativas/${p.camara.id}`;
-    const autores = (p.autores || []).map(a => a.pid ? `${lParl(a.pid, a.nome)}${a.partido ? ` (${esc(P.partido(a.partido))}${a.uf ? '-' + esc(a.uf) : ''})` : ''}`
-      : esc(a.nome.replace(/^Senado Federal ?- (.+)$/, 'Senado Federal ($1)').replace(/^((?:Deputad|Senador).+) \(([^()/]+)(?:\/([A-Z]{2}))?\)$/, (_, nome, s, uf) => `${nome} (${P.partido(s)}${uf ? '-' + uf : ''})`))).map((t, i) => i ? t.replace(/^(Deputad[oa]|Senadora?) /, '') : t), n1 = autores.length && !p.autores[0].pid ? p.autores[0].nome : '';
-    const autoria = p.executivo ? '' : autores.length ? ` ${/^(Senado|Senador |Deputado |Poder|Supremo|Superior|Tribunal|Conselho|Ministério)/.test(n1) ? 'do' : /^(Câmara|Senadora|Deputada|Comissão|Defensoria|Procuradoria|Presidência|Mesa)/.test(n1) ? 'da' : 'de'} ${autores.join(', ')}${p.n_autores > autores.length ? ` e mais ${num(p.n_autores - autores.length)}` : ''}` : '';
+    const quem = p.autores || [], filiacao = a => !a.partido ? '' : ` (${esc(a.partido === 'S/PARTIDO' ? 'sem partido' : P.partido(a.partido))}${a.uf ? '-' + esc(a.uf) : ''})`;
+    const nomes = quem.map(a => a.casa === 'senado' && !a.titulo ? `Senado Federal (${esc(a.nome)})` : (a.pid ? lParl(a.pid, a.nome) : esc(a.nome)) + filiacao(a));
+    const a1 = quem.length ? quem[0].titulo || (quem[0].casa === 'senado' ? 'Senado' : quem[0].nome) : '', mais = p.n_autores - nomes.length;
+    const de = /^(senadora|deputada|Câmara|Comiss|CPI|Defensoria|Mesa|Presidência|Procuradoria|Representação)/.test(a1) ? 'da' : /^(senador|deputado|Conselho|Ministério|Poder|Senado|Superior|Supremo|Tribunal)/.test(a1) ? 'do' : 'de';
+    const autoria = p.executivo || !quem.length ? '' : ` ${de} ${quem[0].titulo ? quem[0].titulo + ' ' : ''}${nomes.join(', ')}${mais > 0 ? ` e mais ${num(mais)}` : ''}`;
+    const outros = quais => { const ls = (p.outros || []).filter(quais); return ls.length ? ` ${P.maiuscula(P.outroNumero(p, ls[0]))}${ls.slice(1).map(k => ' e ' + rotProp(k)).join('')}.` : ''; };
     const vts = (p.votacoes || []).slice().reverse(), apelido = p.apelido || (p.mpv || {}).apelido;
     // a data da fonte é a da chegada: proposição que veio da outra Casa tem data de anos depois do seu número
     const depois = p.apresentacao && +p.apresentacao.slice(0, 4) > p.ano;
@@ -169,7 +172,7 @@
     const cam = caminho(p, !!res), onde = agora(p) + (cam ? '' : fonteDe(fontes, meta)), tramita = !res && ANDAMENTO.includes(p.fase) && dl(comoTramita(p, casaAtual(p)));
     alvo.innerHTML = `<div class="fch"><div class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/proposicoes">Proposições</a></div><span id="acoes">${p.inteiro_teor ? `<a class="bt" href="${esc(p.inteiro_teor)}" target="_blank" rel="noopener">Inteiro teor</a>` : ''}</span>
         <h1>${esc(rotProp(k))}</h1>${apelido ? `<p class="cabf__ap">${esc(apelido)}</p>` : ''}<p class="cabf__sub">${esc((p.ementa || '').replace(/\.\.+$/, '.'))}</p>
-        <p class="sub cabf__de">${esc(TIPO[p.tipo] || p.descricao_tipo || p.tipo)}${autoria}${chegou}.${(p.outros || []).length ? ` Antes, ${p.outros.map(rotProp).join(' e ')}.` : ''}${p.mp ? ` É o texto da ${lProp(p.mp)} com as mudanças do Congresso.` : ''}</p></div>
+        <p class="sub cabf__de">${esc(TIPO[p.tipo] || p.descricao_tipo || p.tipo)}${autoria}${chegou}.${outros(k => +k.split('-')[2] <= p.ano)}${outros(k => +k.split('-')[2] > p.ano)}${p.mp ? ` É o texto da ${lProp(p.mp)} com as mudanças do Congresso.` : ''}</p></div>
       ${res ? fx(`<div class="q g" id="emPoucas"><h2>Em poucas palavras</h2>${resumo}</div>`, q('p', 'Onde está agora', '', onde)) : tramita ? fx(q('', 'Onde está agora', '', onde), q('', 'Como tramita', '', `<div class="tramita">${tramita}</div>`)) : fx(q('i', 'Onde está agora', '', onde))}
       ${cam ? fx(q('i', 'O caminho', '', cam + fonteDe(fontes, meta, '', !!p.executivo))) : ''}
       ${vts.length ? fx(q('i', 'Como o Plenário votou', vts.length === 1 ? 'A única votação nominal desde 2023.' : `As ${num(vts.length)} votações nominais desde 2023, da mais recente para a mais antiga.`,

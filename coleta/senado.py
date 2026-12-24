@@ -16,6 +16,8 @@ import os
 import re
 import shutil
 
+import duckdb
+
 from .fontes import SENADO_API as API
 from .http import em_paralelo, gravar_json, json_de
 from .processo import CASAS, detalhe
@@ -237,6 +239,14 @@ def _numeros_de_la(base_camara):
     return {(t, int(n), int(a)) for t, n, a in nums if t in ("PLS", "PDS", "PEC")}
 
 
+def _na_camara(base_camara):
+    """(tipo, número, ano) do que a coleta da Câmara traz."""
+    arq = os.path.join(base_camara or "", "proposicoes.parquet")
+    if not base_camara or not os.path.exists(arq):
+        return set()
+    return {(t, int(n), int(a)) for t, n, a in duckdb.connect().execute(f"select siglaTipo, numero, ano from read_parquet('{arq}')").fetchall() if n and a}
+
+
 def _processos_senado(p, cfg, hoje, resumo, log, base_camara, base_anterior):
     """Grava processos_senado.json: {"PL-2023": [...], "PLC-29-2017": [...]}, cada lista com os processos no Senado.
 
@@ -244,13 +254,15 @@ def _processos_senado(p, cfg, hoje, resumo, log, base_camara, base_anterior):
     o painel dava a reforma tributária (PEC 45/2019), promulgada em 2023, como parada no Senado.
 
     Da votada no Plenário que veio da outra Casa, a lista só diz "Câmara dos Deputados": quem apresentou está no detalhe do
-    processo, lido uma vez. Só das que os arquivos anuais da Câmara não trazem, as de antes do ano inicial e as de tipo antigo."""
+    processo, lido uma vez. Só das de antes do ano inicial, das de tipo antigo e das que a Câmara guarda com o número de antes de 2019,
+    como o PL 4932/2024, dos celulares na escola, que lá é o PL 104/2015."""
     with open(p("votacoes.json"), encoding="utf-8") as f:
         votadas = {(v["sigla"], v["numero"], v["ano"]) for v in json.load(f) if v.get("numero")}
     with open(p("resultados_plenario.json"), encoding="utf-8") as f:
         votadas |= {(i["siglaMateria"], i["numeroMateria"], i["anoMateria"]) for sessoes in json.load(f).values() for s in sessoes for i in s["itens"]}
     ini = cfg["ano_inicial"]
-    antigas = {(t, int(n), int(a)) for t, n, a in votadas if t in TIPOS_VOTADOS and str(n).isdigit() and str(a).isdigit() and (t not in TIPOS_LISTA or int(a) < ini)}
+    votadas = {(t, int(n), int(a)) for t, n, a in votadas if t in TIPOS_VOTADOS and str(n).isdigit() and str(a).isdigit()}
+    antigas, na_camara = {x for x in votadas if x[0] not in TIPOS_LISTA or x[2] < ini}, _na_camara(base_camara)
     pedidos = {f"{t}-{a}": f"sigla={t}&ano={a}" for t in TIPOS_LISTA for a in range(2019, hoje.year + 1)}
     pedidos |= {f"{t}-{n}-{a}": f"sigla={t}&numero={n}&ano={a}" for t, n, a in sorted(antigas | _numeros_de_la(base_camara)) if t not in TIPOS_LISTA or a < 2019}
     caminho, antes = os.path.join(base_anterior or "", "processos_senado.json"), {}
@@ -269,7 +281,7 @@ def _processos_senado(p, cfg, hoje, resumo, log, base_camara, base_anterior):
         resumo["avisos"].append(f"situação das proposições no Senado: {falhas} de {len(pedidos)} consultas sem resposta; vale a da coleta anterior")
 
     lidos = {x["id"]: {c: x[c] for c in ("iniciativa", "outros")} for lst in antes.values() for x in lst if "iniciativa" in x}
-    faltam, chaves = [], {f"{t} {n}/{a}" for t, n, a in antigas}
+    faltam, chaves = [], {f"{t} {n}/{a}" for t, n, a in antigas | (votadas - na_camara if na_camara else set())}
     for x in (x for lst in proc.values() for x in lst if x.get("autoria") in CASAS and "iniciativa" not in x and (x.get("identificacao") or "").split(" (")[0] in chaves):
         x.update(lidos.get(x["id"], {}))
         if "iniciativa" not in x:
@@ -281,10 +293,10 @@ def _processos_senado(p, cfg, hoje, resumo, log, base_camara, base_anterior):
         else:
             x.update(r)
     if sem:
-        resumo["avisos"].append(f"quem apresentou {sem} de {len(faltam)} proposições antigas votadas no Senado: sem resposta; a página diz só a Casa")
+        resumo["avisos"].append(f"quem apresentou {sem} de {len(faltam)} proposições votadas no Senado: sem resposta; a página diz só a Casa")
     gravar_json(p("processos_senado.json"), proc)
     resumo["processos_senado"] = sum(len(x) for x in proc.values())
-    log(f"  senado: situação de {resumo['processos_senado']} processos de lei e autoria de {len(faltam) - sem} mais antigos")
+    log(f"  senado: situação de {resumo['processos_senado']} processos de lei e autoria de {len(faltam) - sem} que vieram da outra Casa")
 
 
 def coletar_rapida(destino, cfg, base_anterior, resumo_anterior, hoje=None, log=print, base_camara=None):
