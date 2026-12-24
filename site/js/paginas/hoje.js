@@ -207,8 +207,7 @@
   function blocoMudancas(h) {
     const ms = h.mudancas || [];
     if (!ms.length) return { vazio: 'troca de partido, posse ou afastamento' };
-    const oque = m => m.de ? Q.trocou(m) : `${esc(frase(m.evento))}${m.situacao ? ', ' + esc(emFrase(m.situacao)) : ''}`;
-    return { tit: 'Mudanças nas bancadas', html: `<ol class="lid">${ms.map(m => `<li>${pes(av(fotoPar(m.id), m.nome), lParl(m.id, m.nome), oque(m))}<span class="nada">${m.casa === 'camara' ? 'Câmara' : 'Senado'}, ${ddmm(m.data)}</span></li>`).join('')}</ol>${ms.some(m => m.de) ? lk('/congresso/bancadas#trocas', 'Ver as trocas dos últimos 180 dias', 'ver') : ''}` };
+    return { tit: 'Mudanças nas bancadas', html: `${Q.abre(ms.length, 10, k => `<ol class="lid">${ms.slice(0, k).map(m => `<li>${pes(av(fotoPar(m.id), m.nome), lParl(m.id, m.nome), Q.trocou(m))}<span class="nada">${m.casa === 'camara' ? 'Câmara' : 'Senado'}, ${ddmm(m.data)}</span></li>`).join('')}</ol>`, { passo: 40 })}${ms.some(m => m.de) ? lk('/congresso/bancadas#trocas', 'Ver as trocas dos últimos 180 dias', 'ver') : ''}` };
   }
   function novo(h, meta) {
     const and = blocoAndamentos(h), lado = [blocoVotacoes(h), blocoMpvs(h), blocoMudancas(h)];

@@ -77,11 +77,10 @@
   function movimentos(b) {
     const tr = ['camara', 'senado'].flatMap(c => b[c].mudancas.map(m => ({ ...m, casa: c }))).sort((x, y) => (y.data || '').localeCompare(x.data || '')), sai = b.camara.afastamentos;
     const vai = Q.trocou;
-    const motivo = s => String(s || '').split(' - ').pop().replace('Afastamento de Suplente (automático)', 'Suplente: o titular voltou');
     return fx(q('', '<span id="trocas">Trocas de partido</span>', 'Deputados e senadores, nos últimos 180 dias', tr.length ? Q.abre(tr.length, 10, k => Q.tq([['Data'], ['Parlamentar'], ['Movimento']], tr.slice(0, k).map(m => [data(m.data), quem(m, `${m.casa === 'camara' ? 'Câmara' : 'Senado'}, ${esc(m.uf || '')}`), vai(m)]), 'mud mud--3'),
         { pe: Q.csv('trocas_de_partido', [['Data', m => data(m.data)], ['Parlamentar', m => m.nome], ['Casa', m => P.CASAS[m.casa]], ['UF', m => m.uf], ['De', m => m.de], ['Para', m => m.para]], tr) }) : '<p class="sub">Nenhuma troca de partido no período.</p>'),
-      q('', '<span id="saidas">Saídas de exercício</span>', 'Deputados, nos últimos 180 dias', sai.length ? Q.abre(sai.length, 10, k => Q.tq([['Data'], ['Deputado'], ['Motivo']], sai.slice(0, k).map(m => [data(m.data), quem(m, `${esc(part(m.partido))}-${esc(m.uf || '')}`), esc(motivo(m.descricao) || m.situacao)]), 'mud mud--3'),
-        { pe: Q.csv('saidas_de_exercicio_camara', [['Data', m => data(m.data)], ['Deputado', m => m.nome], ['Partido', m => m.partido], ['UF', m => m.uf], ['Situação', m => m.situacao], ['Motivo', m => m.descricao]], sai) }) : '<p class="sub">Nenhuma saída de exercício no período.</p>'))
+      q('', '<span id="saidas">Saídas de exercício</span>', 'Deputados que saíram nos últimos 180 dias e continuam fora', sai.length ? Q.abre(sai.length, 10, k => Q.tq([['Data'], ['Deputado'], ['O que houve']], sai.slice(0, k).map(m => [data(m.data), quem(m, `${esc(part(m.partido))}-${esc(m.uf || '')}`), esc(m.motivo)]), 'mud mud--3'),
+        { pe: Q.csv('saidas_de_exercicio_camara', [['Data', m => data(m.data)], ['Deputado', m => m.nome], ['Partido', m => m.partido], ['UF', m => m.uf], ['O que houve', m => m.motivo], ['Registro da Câmara', m => m.registro]], sai) }) : '<p class="sub">Nenhuma saída de exercício no período.</p>'))
       + fonte({ ...b.camara.fonte, fontes: [...b.camara.fonte.fontes, ...b.senado.fonte.fontes] });
   }
 

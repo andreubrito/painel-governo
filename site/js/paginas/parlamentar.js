@@ -40,10 +40,11 @@
       .replace(/ na CD$/, ' na Câmara').replace(/ no (CN|Congresso Nacional)$/, ' no Congresso').replace(/ no Senado Federal$/, ' no Senado');
     const partes = b.split(', ').map(x => part(x)), bloco = partes.length > 1;
     const de = /^d[oa] /.test(b) ? '' : bloco ? 'do bloco que reúne ' : /^(Federação|Maioria|Minoria|Oposição|Bancada|REDE)/.test(b) ? 'da ' : 'do ';
-    return `${l.cargo.replace(/ do (Senado Federal|Congresso Nacional)$/, '')} ${de}${bloco ? partes.slice(0, -1).join(', ') + ' e ' + partes[partes.length - 1] : partes[0]}`;
+    const cargo = l.cargo.replace(/ do (Senado Federal|Congresso Nacional)$/, '').replace('-Líder', '-líder').replace(' Vice-', ' vice-').replace(' Administrativo', ' administrativo');
+    return `${cargo} ${de}${bloco ? partes.slice(0, -1).join(', ') + ' e ' + partes[partes.length - 1] : partes[0]}`.replace(/\b(PSDB|PSOL) (CIDADANIA|REDE)\b/, (m, a, c) => `${a} ${part(c)}`);
   }
   const minusc = t => t[0].toLowerCase() + t.slice(1);
-  const vira = (p, t) => p.sexo === 'F' ? t.replace(/(Deputad|Prefeit|Eleit|eleit)o/g, '$1a').replace(/^(Senador|Vereador|Governador)/, '$1a').replace(/(Vice-)(prefeit|governador)o?/, (m, a, b) => a + b + 'a').replace(/ federala/, ' federal') : t;
+  const vira = (p, t) => p.sexo === 'F' ? t.replace(/(Deputad|Prefeit|Eleit|eleit|efetivad)o/g, '$1a').replace(/^(Senador|Vereador|Governador)/, '$1a').replace(/(Vice-)(prefeit|governador)o?/, (m, a, b) => a + b + 'a').replace(/ federala/, ' federal') : t;
   function quem({ p, camara, naCasa, ctx2027 }) {
     const l = (p.liderancas || []), i = l.findIndex(x => /^l[íi]der/i.test(x.cargo)), lider = i >= 0 ? l[i] : l[0], outros = l.filter(x => x !== lider), ex = p.exercicio || [], ult = ex[ex.length - 1];
     const SIT = { VACANCIA: 'Deixou o mandato', SUPLENCIA: 'Suplente, fora de exercício', SUSPENSO: 'Mandato suspenso' }, sit = esc(SIT[p.situacao] || P.frase(p.situacao || 'Fora de exercício'));
@@ -141,9 +142,9 @@
   async function cidades(p, id) {
     const cx = document.getElementById(id);
     if (!cx) return;
-    let D;
-    try { D = await dadosMun(p); } catch (e) { P.falha(cx, e, 'as cidades'); return; }
-    const temV = D.linhas.some(l => l[1]), l = D.linhas.slice().sort((a, b) => temV ? (b[1] || 0) - (a[1] || 0) : (b[3] || 0) - (a[3] || 0)).slice(0, 6);
+    let D, M;
+    try { [D, M] = await Promise.all([dadosMun(p), temMapa(p) ? json(`mapa/${ufDoMapa(p)}.json`).catch(() => null) : null]); } catch (e) { P.falha(cx, e, 'as cidades'); return; }
+    const temV = D.linhas.some(l => l[1]), l = D.linhas.slice().sort((a, b) => temV ? (b[1] || 0) - (a[1] || 0) : (b[3] || 0) - (a[3] || 0)).slice(0, Q.aoLado(M));
     cx.innerHTML = Q.tq([['Cidade'], ...(temV ? [['Votos', 1]] : []), ['Emendas', 1]], l.map(x => [Q.lMun(x[0], D.nomes[x[0]][0]), ...(temV ? [`${n(x[1])}<span class="sub">${pc(100 * x[1] / x[2])}</span>`] : []), x[3] ? R(x[3]) : '<span class="nada">Nenhuma</span>']));
   }
   const temCidades = p => p.municipios && (p.municipios.n_votos || p.municipios.n_emendas);
@@ -247,9 +248,9 @@
     const { p, g, camara, naCasa, eu } = F, e = p.emendas, temEm = e && e.anos.length, D = p.discursos, des = p.desfecho || {}, contra = g.votos - g.alinhados, dif = F.gp.taxa != null ? g.taxa - F.gp.taxa : 0;
     const linhas = (xs, cab, k) => Q.abre(xs.length, k, m => Q.tq(cab, xs.slice(0, m)));
     const com = (p.comissoes || []).slice().sort((a, b) => (b.cargo !== 'Suplente') - (a.cargo !== 'Suplente')).map(c => [`<a href="/congresso/bancadas?aba=comissoes&casa=${p.casa}&comissao=${encodeURIComponent(c.oid)}">${esc(c.nome || c.sigla)}</a>`, esc(c.cargo || '')]);
-    const cad = [['Nome civil', esc(P.nomeProprio(p.nome_civil || ''))], ['Nascimento', p.nascimento ? data(p.nascimento) : ''], ['Naturalidade', esc(p.naturalidade || '')], ['Condição', esc(p.condicao || '')], ['Bloco no Senado', esc(p.bloco || '')], ['Mandato até', p.mandato_ate ? data(p.mandato_ate) : ''],
-      ['Exercício na legislatura', (p.exercicio || []).map(([a, b]) => b ? `${data(a)} a ${data(b)}` : `desde ${data(a)}`).join('; ')], ['E-mail institucional', p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '']].filter(x => x[1]);
-    const mov = (p.eventos || []).slice().reverse().map(x => [`${esc(x.situacao || x.descricao || '')}<span class="sub">${esc([x.situacao ? x.descricao : '', x.condicao].filter(Boolean).join(', '))}</span>`, data(x.data)]);
+    const cad = [['Nome civil', esc(P.nomeProprio(p.nome_civil || ''))], ['Nascimento', p.nascimento ? data(p.nascimento) : ''], ['Naturalidade', esc(p.naturalidade || '')], ['Condição', p.condicao === 'EFETIVADO' ? `Suplente ${vira(p, 'efetivado')}` : esc(p.condicao || '')], ['Bloco no Senado', esc(p.bloco || '')], ['Mandato até', p.mandato_ate ? data(p.mandato_ate) : ''],
+      ['Exercício na legislatura', (p.exercicio || []).map(([a, b]) => b ? `${data(a)} a ${data(b)}` : `desde ${data(a)}`).join('; ')], ['E-mail institucional', p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email).replace('@', '<wbr>@')}</a>` : '']].filter(x => x[1]);
+    const mov = (p.eventos || []).slice().reverse().map(x => [esc(x.texto), data(x.data)]);
     const lid = (p.liderancas || []).map(l => [esc(fraseLider(l)), data(l.desde)]), pts = partidos(p);
     return (g.votos ? fx(q('g', `Votou com o governo em <b>${pc(g.taxa)}</b> das votações${F.gp.taxa != null && Math.abs(dif) >= 1 ? `, ${dif > 0 ? 'mais' : 'menos'} que o partido` : ''}`, `Por trimestre, comparado com a bancada ${esc(Q.doPart(p.partido))} ${naCasa}`, linhaGov(p, 200)),
         q('p', `${n(g.alinhados)} votos com o governo, ${n(contra)} contra`, 'Votações com orientação do governo, por trimestre', comContra(p, 168) + vai('votos', 'Ver as votações'))) : '')

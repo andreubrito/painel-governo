@@ -29,7 +29,7 @@
   // ---------- uma proposição na pauta de um evento ----------
   function itemHtml(i) {
     const regime = /^urg[êe]ncia/i.test(i.regime || '') ? i.regime : '';   // "Prioridade", "Ordinário" e "Matéria sobre a Mesa" não ajudam a decidir
-    const linha = [i.executivo ? '<b>Do Executivo</b>' : '', i.relator ? `Relator: ${i.relator_id ? lParl(i.relator_id, i.relator) : esc(i.relator)}` : '', i.relatorio ? esc(i.relatorio) : '',
+    const linha = [i.executivo ? '<b>Do Executivo</b>' : '', i.relator ? `Relatoria: ${i.relator_id ? lParl(i.relator_id, Q.comPart(i.relator)) : esc(Q.comPart(i.relator))}` : '', i.relatorio ? esc(i.relatorio) : '',
       regime ? P.termoDoRotulo(regime.replace(/\s*\(Art\..*$/, '')) : '', i.terminativo ? P.termo('terminativo', 'Terminativo') : '', i.extrapauta ? 'Extrapauta' : ''].filter(Boolean);
     return `<li class="pau"><div class="pau__o"><span class="pau__p">${link(i)}</span> ${i.apelido ? `<b>${esc(i.apelido)}.</b> ` : ''}${esc(i.ementa || '')}${linha.length ? `<span class="sub">${linha.join(' · ')}</span>` : ''}</div>${i.desf ? `<span class="pau__d${cod(i) === 'aprovado' ? ' ok' : ''}">${esc(i.desf[1])}</span>` : ''}</li>`;
   }

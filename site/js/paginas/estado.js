@@ -79,9 +79,9 @@
 
     // ---------- mapa das cidades ----------
     const L = Object.fromEntries(mun.map(m => [m.id, m])), st = { k: MET[P.param('mapa')] ? P.param('mapa') : Object.keys(MET)[0], p: P.param('partido', ''), q: P.param('q', '') };
-    const redondo = x => { const p = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };
-    // cinco faixas com o mesmo número de cidades, em valores redondos
-    const faixas = k => { const s = mun.map(MET[k][1]).filter(x => x > 0).sort((a, b) => a - b); return [1, 2, 3, 4].map(i => redondo(s[Math.floor(i * s.length / 5)] || 1)); };
+    const redondo = (x, c) => { const p = 10 ** Math.max(0, Math.floor(Math.log10(x)) - c); return Math.round(x / p) * p; };
+    // cinco faixas com o mesmo número de cidades, em valores redondos (com um algarismo a mais quando dois limites ficariam iguais)
+    const faixas = k => { const s = mun.map(MET[k][1]).filter(x => x > 0).sort((a, b) => a - b), f = c => [1, 2, 3, 4].map(i => redondo(s[Math.floor(i * s.length / 5)] || 1, c)); return new Set(f(1)).size === 4 ? f(1) : f(2); };
     const tom = (f, x) => x > 0 ? f.filter(y => x >= y).length : 'x';
     function mapaCidades(k, p) {
       if (!d.mapa) return '<p class="sub">O mapa não está disponível nesta atualização.</p>';
@@ -113,7 +113,7 @@
     // ---------- abas ----------
     const CORPO = {
       '': () => (df || !ref.em || !d.mapa ? '' : fx(q('g', 'Quanto cada cidade recebeu em emendas', `Por habitante, de ${anosEm[0]} a ${anosEm[anosEm.length - 1]}. Clique em uma cidade para abrir a ficha.`, mapaCidades('emendas') + legenda('emendas') + vai('municipios', `Ver as ${n(mun.length)} cidades`)),
-          q('p', 'Cidades que mais receberam', `Emendas de ${anosEm[0]} a ${anosEm[anosEm.length - 1]}`, Q.bh(cidadesEm(6)) + Q.leg2(Q.EMP_PAGO))))
+          q('p', 'Cidades que mais receberam', `Emendas de ${anosEm[0]} a ${anosEm[anosEm.length - 1]}`, Q.bh(cidadesEm(Q.aoLado(d.mapa))) + Q.leg2(Q.EMP_PAGO))))
         + (!ref.em || !em.length ? '' : fx(q('g', falta > 0 ? `Falta pagar <b>${Rx(falta)}</b> em emendas já empenhadas para ${oEstado}` : `Emendas para ${oEstado}`, 'O valor é o que falta. A barra mostra o empenhado e, em tom escuro, o que já foi pago.', Q.bh((e.em_destino || []).map(x => [DEST[x[0]], R(Math.max(0, x[1] - x[2])), x[1], x[2]])) + vai('emendas', `Ver as ${n(em.length)} emendas`)),
           q('p', 'Emendas por ano', `${R(vEmp)} empenhados, ${R(vPago)} pagos`, `${Q.cols(anos4, 190, { topo: x => n(x / 1e6, 0), alt: `Emendas empenhadas por ano: ${anos4.map(x => `20${x[0].slice(1)}, ${R(x[1])}`).join('; ')}` })}${Q.leg2([['l', 'Empenhado, em R$ milhões'], ['', 'Já pago']])}<p class="fonte">Portal da Transparência (CGU), até ${data(ref.em.ate)}. Não desconta empenho anulado.</p>`)))
         + fx(df ? '' : q('t', 'Prefeitos por partido', `Quem está no cargo em ${n(soma(pp, 1))} cidades`, prefeitos(7) + vai('municipios', 'Ver no mapa')), fed ? q('t', 'Deputados federais', `Mais votados ${noEstado} em 2026`, T.deputados(fed, u, 5, { eleitos: 1 }) + vai('politica', `Ver os ${fed.l.length} eleitos`)) : '', est ? q('t', nEst, `Mais votados ${noEstado} em 2026`, T.deputados(est, u, 5, { eleitos: 1 }) + vai('politica', `Ver os ${est.l.length} eleitos`)) : '')

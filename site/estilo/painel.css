@@ -976,7 +976,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .mv circle{fill:none;stroke:var(--ink);stroke-width:1.5;pointer-events:none}
 .mv a:hover path,.mv a:focus-visible path{stroke:var(--ink);stroke-width:1.4}.mv a{outline:0}
 .mv.so path{opacity:.22}.mv.so .sim{opacity:1;stroke:var(--ink);stroke-width:1.2}
-.mv,.rg{width:100%;height:auto;margin-top:20px}
+.mv,.rg{width:100%;height:auto;margin-top:20px}.mv{max-height:620px}   /* estado comprido (Tocantins, Espírito Santo) cabe numa tela */
 .rgb{border-radius:16px;overflow:hidden;background:var(--mapa-agua);margin-top:20px}.rgb .rg{margin:0}
 .rg path{fill:var(--mapa-vazio);stroke:var(--mapa-fio);stroke-width:1.4}.rg .fora{fill:var(--mapa-fora)}.rg .alvo{fill:var(--area);stroke:var(--area)}
 .rg text{font-size:16px;fill:var(--ink);stroke:var(--branco);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;pointer-events:none}   /* o contorno branco mantém o número legível por cima da divisa */

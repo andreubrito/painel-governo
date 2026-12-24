@@ -252,6 +252,20 @@ const letraEToque = () => {
         await pg.waitForTimeout(400);
         const p2 = await medePauta();
         confere(p2.marcado && p2.visiveis === p2.recolhidos && p2.sobra <= 0, `${L} Pauta: o filtro da URL abre os cancelados e adiados`, p2);
+        // licença, posse e troca de partido em palavras: quase nunca há as três no dia do teste, por isso entram aqui
+        // (24/12/2026: a licença viraria "Giacobo foi do para o" na capa)
+        await pg.route('**/recortes/hoje.json', async r => {
+          const resp = await r.fetch(), j = await resp.json(), m = (id, nome, x) => ({ id, nome, data: j.desde, casa: 'camara', ...x });
+          await r.fulfill({ response: resp, json: { ...j, votacoes: [], andamentos: [], mudancas: [m('camara-74383', 'Giacobo', { evento: 'Tirou licença para ser secretário de Estado' }),
+            m('camara-226075', 'Priscila Costa', { evento: 'Tomou posse' }), m('camara-160541', 'Arthur Lira', { de: 'PP', para: 'UNIÃO' })] } });
+        });
+        for (const [rota, sel] of [['/', '#capaHoje'], ['/congresso', 'main']]) {
+          await pg.goto(base + rota, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForTimeout(300);
+          const t = await pg.evaluate(s => document.querySelector(s).innerText.replace(/\s+/g, ' '), sel);
+          confere(['Giacobo tirou licença para ser secretário de Estado', 'Priscila Costa tomou posse', 'Arthur Lira foi do PP para o União Brasil'].every(f => t.toLowerCase().includes(f.toLowerCase())) && !/undefined|do para o/.test(t),
+            `${L} ${rota} licença, posse e troca de partido em palavras`, { t: t.slice(0, 400) });
+        }
+        await pg.unroute('**/recortes/hoje.json');
       } catch (e) { confere(false, `${L} Hoje e Pauta`, { erro: e.message.slice(0, 200) }); }
       await ctx.close();
       // depois da meia-noite, antes da rotina da manhã: o dado é o de ontem, mas o dia, os prazos e a pauta são os de hoje
@@ -1082,6 +1096,13 @@ const letraEToque = () => {
         await vai('/parlamentar?id=senado-5008&aba=emendas'); await pg.waitForSelector('#tMun a', { timeout: 15000 });
         const pa = await pg.evaluate(() => ({ links: document.querySelectorAll('#tMun a[href^="/municipio?id="]').length, txt: document.getElementById('municipios').textContent }));
         confere(pa.links === 10 && /sem município identificado/.test(pa.txt) && /Uma coluna não explica a outra/.test(pa.txt), `${L} a ficha do parlamentar traz votos e emendas por município`, { links: pa.links });
+        // mapa de estado comprido: cabe numa tela e a lista ao lado acompanha a altura dele; no Amapá, as faixas da legenda não se repetem
+        await vai('/estado?uf=TO'); await pg.waitForSelector('.mv path', { timeout: 15000 });
+        const alto = await pg.evaluate(() => { const m = document.querySelector('.mv').getBoundingClientRect(), g = document.querySelector('.mv').closest('.q').getBoundingClientRect(), l = document.querySelector('.mv').closest('.q').nextElementSibling, u = l.lastElementChild.getBoundingClientRect(); return { mapa: Math.round(m.height), vazio: Math.round(g.bottom - u.bottom), linhas: l.querySelectorAll('.bh > *').length }; });
+        confere(alto.mapa <= 640 && (w === 390 || alto.vazio < 130), `${L} o mapa do Tocantins cabe na tela (${alto.mapa} px) e a lista ao lado acompanha`, alto);
+        await vai('/estado?uf=AP&aba=municipios&mapa=bolsa'); await pg.waitForSelector('#mapaE svg a', { timeout: 15000 });
+        const lg = await pg.evaluate(() => [...document.querySelectorAll('#mapaE .leg2 span')].map(x => x.textContent.trim()));
+        confere(lg.length >= 5 && new Set(lg).size === lg.length && !lg.some(t => { const m = t.replace(/R\$ /g, '').match(/^(.+) a (.+)$/); return m && m[1] === m[2]; }), `${L} a legenda do mapa do Amapá não repete limite`, { lg });
         await vai('/estado?uf=PE&aba=politica');
         const nBanc = await pg.evaluate(async () => { const d = await (await fetch('/recortes/uf/PE.json')).json(); return { tela: document.querySelectorAll('#bancada a[href^="/parlamentar"]').length, base: d.banc.length }; });
         await pg.click('#aba-municipios'); await pg.waitForSelector('#mapaE svg a'); await pg.click('[data-med="repasses"]'); await pg.waitForTimeout(300);
