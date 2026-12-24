@@ -67,11 +67,11 @@
     const tab = P.tabela('#t', {
       linhas: l, nomeCsv: 'prazos_sancao', ordenar: 'fim', dir: 'asc', limite: 20, contagem: n => pl(n, 'projeto', 'projetos'),
       colunas: [{ id: 'identificacao', rot: 'Projeto', cls: 'nw', html: x => x.chave ? lProp(x.chave, x.identificacao) : esc(x.identificacao || '—') },
-        { id: 'ementa', rot: 'Do que trata', cls: 'larga', html: x => `${x.exec ? EXEC + ' ' : ''}${esc(x.ementa || '')}`, csv: x => x.ementa },
+        { id: 'ementa', rot: 'Do que trata', cls: 'larga', html: x => `${x.exec ? EXEC + ' ' : ''}${x.apelido ? titulo(x.apelido, x.ementa) : esc(x.ementa || '')}`, csv: x => x.ementa },
         { id: 'inicio', rot: 'Recebido em', cls: 'nw', html: x => data(x.inicio) }, { id: 'fim', rot: 'Vence em', cls: 'nw', html: x => data(x.fim) },
         { id: 'dias', rot: 'Faltam', cls: 'n', v: x => x.resolvido ? null : x.dias, html: x => x.resolvido ? `<small>${esc(P.frase(x.situacao || 'já resolvido'))}</small>` : dias(x.dias), bloco: 'dest', htmlBloco: x => x.resolvido ? 'já resolvido' : dias(x.dias, true) },
         { id: 'url', rot: 'Fonte', semOrdem: true, semCsv: true, html: x => ofic(x.url) }],
-      csvColunas: [{ id: 'identificacao', rot: 'Projeto' }, { id: 'ementa', rot: 'Ementa' }, { id: 'exec', rot: 'Do Executivo', v: x => x.exec ? 'Sim' : 'Não' }, { id: 'inicio', rot: 'Recebido em' }, { id: 'fim', rot: 'Prazo final' }, { id: 'dias', rot: 'Dias que faltam', v: x => x.resolvido ? null : x.dias }, { id: 'situacao', rot: 'Situação', v: x => P.frase(x.situacao || '') || null }, { id: 'url', rot: 'Página oficial' }],
+      csvColunas: [{ id: 'identificacao', rot: 'Projeto' }, { id: 'apelido', rot: 'Nome curto' }, { id: 'ementa', rot: 'Ementa' }, { id: 'exec', rot: 'Do Executivo', v: x => x.exec ? 'Sim' : 'Não' }, { id: 'inicio', rot: 'Recebido em' }, { id: 'fim', rot: 'Prazo final' }, { id: 'dias', rot: 'Dias que faltam', v: x => x.resolvido ? null : x.dias }, { id: 'situacao', rot: 'Situação', v: x => P.frase(x.situacao || '') || null }, { id: 'url', rot: 'Página oficial' }],
     });
     let sel = P.param('fim', ''); if (!datas.includes(sel)) sel = '';
     const cx = document.getElementById('porDia');

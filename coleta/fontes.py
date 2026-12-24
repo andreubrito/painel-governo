@@ -51,6 +51,7 @@ FONTES = {
             ("Agenda do Plenário", "/dadosabertos/plenario/agenda/mes/{data}", TESTADO_EM),
             ("Agenda das comissões", "/dadosabertos/comissao/agenda/{inicio}/{fim}", TESTADO_EM),
             ("Processos legislativos", "/dadosabertos/processo?sigla=&numero=&ano=", TESTADO_EM),
+            ("Situação, lei gerada e nome de uso das proposições no Senado, por tipo e ano", "/dadosabertos/processo?sigla={PL, PLP, PEC ou PDL}&ano=", "2026-12-23"),
             ("Autoria de senadores", "/dadosabertos/processo?codigoParlamentarAutor={codigo}&tramitouLegislaturaAtual=S", TESTADO_EM),
             ("Resultado do Plenário e das sessões conjuntas, mês a mês (texto oficial do que se decidiu, com e sem votação nominal)",
              "/dadosabertos/plenario/resultado/mes/{AAAAMMDD}", "2026-12-15"),
@@ -63,6 +64,8 @@ FONTES = {
         "documentacao": "https://legis.senado.leg.br/dadosabertos/v3/api-docs",
         "servicos": [
             ("Medidas provisórias em tramitação", "/dadosabertos/processo?sigla=MPV&tramitando=S", TESTADO_EM),
+            ("Medidas provisórias e projetos de lei do Congresso por ano, com o desfecho", "/dadosabertos/processo?sigla={MPV ou PLN}&ano=", "2026-12-23"),
+            ("Projetos de lei da Presidência, com o desfecho", "/dadosabertos/processo?sigla={PL, PLP ou PEC}&autor=Presidência da República", "2026-12-23"),
             ("Prazos vigentes", "/dadosabertos/processo/prazo?dataReferencia=", TESTADO_EM),
             ("Processo por identificador", "/dadosabertos/processo/{idProcesso}", TESTADO_EM),
             ("Vetos em tramitação", "/dadosabertos/materia/vetos/aposrcn", TESTADO_EM),

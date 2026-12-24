@@ -67,7 +67,7 @@
   function dataHora(s) {
     if (!s) return '—';
     const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
-    return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}h${m[5]}` : data(s);
+    return m && m[4] + m[5] !== '0000' ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}h${m[5]}` : data(s);   // meia-noite exata é data sem hora
   }
   function diaSemana(s) {
     const d = new Date(String(s).slice(0, 10) + 'T12:00:00');
@@ -736,7 +736,7 @@
     bt.type = 'button'; bt.className = 'bt filtros__bt'; bt.setAttribute('aria-expanded', 'false');
     bt.onclick = () => bt.setAttribute('aria-expanded', String(form.classList.toggle('aberto')));
     const conta = () => {
-      const k = cs.filter(c => { const e = c.querySelector('select,input'); return e && (e.type === 'checkbox' ? e.checked : e.value && e !== form.elements.ano && !('fixo' in e.dataset)); }).length;
+      const k = cs.filter(c => { const e = c.querySelector('select,input'); return e && (e.type === 'checkbox' ? e.checked : e.value && !('fixo' in e.dataset) && !(e === form.elements.ano && !e.querySelector('option[value=""]'))); }).length;
       bt.textContent = k ? `Filtros (${k})` : 'Filtros';
       if (limpa) limpa.hidden = !k;
     };

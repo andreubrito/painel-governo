@@ -110,6 +110,14 @@ PRAZOS = [
 # (tipo, registro da Câmara, do Senado, do Congresso) → (fase, situação que acompanha a fase). Casos da carteira de 01/12/2026
 _C, _S = (lambda sit: {"situacao": sit}), (lambda sit, tram="Sim": {"situacao": sit, "tramitando": tram})
 PROJETOS = [
+    # votadas no Plenário do Senado, com o que o serviço de processos informa (casos reais, lidos em 23/12/2026)
+    ("PEC", None, {"situacao": "TRANSFORMADA EM NORMA JURÍDICA", "tramitando": "Não", "norma": "Emenda Constitucional nº 132 de 20/12/2023"}, None,
+     ("Norma jurídica", "TRANSFORMADA EM NORMA JURÍDICA")),
+    ("PLP", None, {"situacao": None, "tramitando": "Não", "norma": "Lei Complementar nº 228 de 19/03/2026"}, None, ("Norma jurídica", None)),
+    ("PLP", None, {"situacao": "VETADA", "tramitando": "Não", "norma": None}, None, ("Encerrada", "VETADA")),
+    ("PLP", {"situacao": "Aguardando Apreciação pelo Senado Federal"}, {"situacao": "REMETIDA À SANÇÃO", "tramitando": "Não"}, None, ("Sanção", "REMETIDA À SANÇÃO")),
+    ("PL", None, {"situacao": "REMETIDA À CÂMARA DOS DEPUTADOS", "tramitando": "Não"}, None, ("Câmara", "REMETIDA À CÂMARA DOS DEPUTADOS")),
+    ("PL", {"situacao": "Vetado totalmente"}, {"situacao": "REMETIDA À SANÇÃO", "tramitando": "Não"}, None, ("Encerrada", "Vetado totalmente")),
     ("PL", _C("Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)"), None, None, ("Câmara", "Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)")),
     ("PL", _C("Tramitando em Conjunto"), None, None, ("Câmara", "Tramitando em Conjunto")),
     ("PL", _C("Retirado pelo(a) Autor(a)"), None, None, ("Retirada", "Retirado pelo(a) Autor(a)")),
@@ -117,6 +125,8 @@ PROJETOS = [
     ("PLN", _C("Enviada ao Congresso Nacional"), None, None, ("Congresso", "Enviada ao Congresso Nacional")),
     ("PLN", _C("Pronta para Pauta"), None, _S("MATÉRIA COM A RELATORIA"), ("Congresso", "MATÉRIA COM A RELATORIA")),
     ("PLN", _C("Transformado em Norma Jurídica"), None, None, ("Norma jurídica", "Transformado em Norma Jurídica")),
+    ("PLN", _C("Enviada ao Congresso Nacional"), None, _S("RETIRADA PELO AUTOR"), ("Retirada", "RETIRADA PELO AUTOR")),
+    ("PLN", _C("Transformado em Norma Jurídica"), None, _S("PREJUDICADA"), ("Encerrada", "PREJUDICADA")),
     ("PL", _C("Aguardando Apreciação pelo Senado Federal"), None, None, ("Senado", "Aguardando Apreciação pelo Senado Federal")),
     ("PL", _C("Aguardando Apreciação pelo Senado Federal"), _S("AGUARDANDO DESPACHO"), None, ("Senado", "AGUARDANDO DESPACHO")),
     ("PEC", _C("Aguardando Apreciação pelo Senado Federal"), _S("APROVADA", "Não"), None, ("Senado", "APROVADA")),
@@ -136,7 +146,9 @@ MPS = [
     ("aguardando encaminhamento remetida à sanção", "REMETIDA À SANÇÃO", None, True, "Sanção"),
     ("aguardando despacho", "AGUARDANDO DESPACHO", None, True, "Em tramitação"),
     ("matéria com a relatoria", "MATÉRIA COM A RELATORIA", None, None, "Em tramitação"),
-    ("aguardando encaminhamento revogada", "REVOGADA", None, False, "Encerrada"),
+    ("aguardando encaminhamento revogada", "REVOGADA", None, False, "Revogada"),
+    ("aguardando encaminhamento transformada em norma jurídica com veto parcial", "TRANSFORMADA EM NORMA JURÍDICA COM VETO PARCIAL", "Lei nº 14.600 de 19/06/2023", False, "Convertida em lei"),
+    ("perdeu a eficácia revogada", "REVOGADA", None, False, "Revogada"),
     ("aguardando encaminhamento", None, None, None, "Encerrada"),
 ]
 
@@ -259,7 +271,7 @@ ITENS_SENADO = [
     ("aprovado", None, ["aprovado", "Aprovado"]), ("nao_concluida", None, ["adiado", "Votação não concluída"]), (None, None, None),
 ]
 
-FASES = EM_ANDAMENTO + ("Norma jurídica", "Convertida em lei", "Perdeu a eficácia", "Rejeitada", "Arquivada", "Retirada", "Encerrada", "—")
+FASES = EM_ANDAMENTO + ("Norma jurídica", "Convertida em lei", "Perdeu a eficácia", "Revogada", "Rejeitada", "Arquivada", "Retirada", "Encerrada", "—")
 
 
 def main():

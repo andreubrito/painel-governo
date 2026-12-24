@@ -70,7 +70,7 @@
     const nMun = uf === 'PE' ? `${n(e.n_municipios - 1)} municípios e Fernando de Noronha` : plural(e.n_municipios, 'município', 'municípios');
     const caminho = br && (br.uf.find(x => x[0] === uf) || [])[1];
     el.className = 'fch';
-    el.innerHTML = `<section class="cabf"><div class="trilha"><a href="/estados">Estados</a><a href="/estados?regiao=${encodeURIComponent(e.regiao)}">${esc(e.regiao)}</a><span id="acoes"></span></div>
+    el.innerHTML = `<section class="cabf"><div class="trilha"><a href="/estados">Estados</a><a href="/estados?regiao=${encodeURIComponent(e.regiao)}">${esc(e.regiao)}</a></div><span id="acoes"></span>
       <h1 class="cabf__nome">${P.bandeira(uf)}${esc(e.nome)}</h1><p class="cabf__sub">${n(e.pop)} habitantes${df ? '. Não se divide em municípios: <a class="liga" href="/municipio?id=5300108">ver a página de Brasília</a>' : ` em ${nMun}`}</p>
       <div class="abre"><div>${governo()}${assembleia()}
         ${Q.satelite(e.sat, e.nome, `Imagem de satélite de ${e.nome} e dos estados em volta`, br && Q.encarte({ w: br.w, h: br.h, d: br.uf.map(x => x[1]).join('') }, caminho, 'No Brasil', 62), ref.satelite)}</div>
@@ -97,7 +97,7 @@
       return Q.abre(l.length, 12, k => Q.tq([['Cidade'], ...(so ? [] : [['Habitantes', 1]]), [esc(M[0]), 1]], l.slice(0, k).map(m => [`${Q.lMun(m.id, m.nome)}<span class="sub">${T.governa(m)}</span>`, ...(so ? [] : [n(m.pop)]), M[1](m) > 0 ? `${M[2](M[1](m))}${Q.trilho(M[1](m), mx)}` : '<span class="nada">Sem registro</span>']), 'tm'), { rotulo: `Mostrar as ${n(l.length)} cidades`, passo: l.length > 200 ? 200 : 0,
         pe: Q.csv(`cidades_${csvN}`, [['Código IBGE', m => m.id], ['Cidade', m => m.nome], ['Prefeito em exercício', m => m.pref || ''], ['Partido', m => m.part || ''], ['Habitantes', m => m.pop], ...Object.entries(MET).filter(([k]) => k !== 'populacao').map(([k, x]) => [x[0], m => x[1](m) == null ? '' : String(x[1](m)).replace('.', ',')]), ['PIB por habitante', m => m.pib == null ? '' : m.pib]], l) });
     }
-    const pintaMapa = () => { document.getElementById('mapaE').innerHTML = `<p class="sub">${MET[st.k][3]}.${st.p ? ` Em destaque, as cidades com prefeito do ${esc(part(st.p))}. <button type="button" class="lim" data-part="${esc(st.p)}">Mostrar todas</button>` : ''}</p>${mapaCidades(st.k, st.p)}${legenda(st.k)}`; };
+    const pintaMapa = () => { document.getElementById('mapaE').innerHTML = `<p class="sub">${MET[st.k][3]}.${st.p ? ` Em destaque, as cidades com prefeito ${esc(Q.doPart(st.p))}. <button type="button" class="lim" data-part="${esc(st.p)}">Mostrar todas</button>` : ''}</p>${mapaCidades(st.k, st.p)}${legenda(st.k)}`; };
     const url = () => P.params({ mapa: st.k === Object.keys(MET)[0] ? '' : st.k, partido: st.p, q: st.q });
 
     // ---------- peças que se repetem ----------

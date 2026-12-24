@@ -86,7 +86,7 @@
 
     const sub = [m.pop && `${m.capital ? `${m.id === BRASILIA ? 'Capital federal' : `Capital ${P.deUf(m.uf)}`}, ` : ''}${n(m.pop)} habitantes`, !m.capital && de > 1 && (pos === 1 ? `a cidade mais populosa ${P.deUf(m.uf)}` : `${n(pos)}ª cidade mais populosa ${P.deUf(m.uf)}`), m.imediata && m.imediata !== m.nome && m.id !== BRASILIA && `região de ${esc(m.imediata)}`].filter(Boolean).join(', ');
     el.className = 'fch';
-    el.innerHTML = `<section class="cabf"><div class="trilha"><a href="/municipios">Municípios</a><a href="/estado?uf=${m.uf}">${P.bandeira(m.uf)}${esc(m.uf_nome)}</a><span id="acoes"></span></div>
+    el.innerHTML = `<section class="cabf"><div class="trilha"><a href="/municipios">Municípios</a><a href="/estado?uf=${m.uf}">${P.bandeira(m.uf)}${esc(m.uf_nome)}</a></div><span id="acoes"></span>
       <h1>${esc(m.nome)}</h1><p class="cabf__sub">${sub}</p>
       <div class="abre"><div>
         <div class="quem">${foto ? `<img class="quem__foto" src="${esc(foto)}" alt="Retrato de ${esc(nome)}" width="120" height="160">` : `<span class="quem__foto" aria-hidden="true">${SEM[m.id] ? P.bandeira(m.uf) : esc(nome === 'A confirmar' ? '?' : nome.split(' ').map(x => x[0]).slice(0, 2).join(''))}</span>`}<div><h2>${esc(nome)}</h2><p>${esc(rot)}${partido ? `, ${lPart(partido).replace(/>[^<]*</, `>${esc(part(partido))}<`)}` : ''}</p><p class="sub">${frase}</p></div></div>

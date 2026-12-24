@@ -31,7 +31,7 @@
     const regime = /^urg[êe]ncia/i.test(i.regime || '') ? i.regime : '';   // "Prioridade", "Ordinário" e "Matéria sobre a Mesa" não ajudam a decidir
     const linha = [i.executivo ? '<b>Do Executivo</b>' : '', i.relator ? `Relator: ${i.relator_id ? lParl(i.relator_id, i.relator) : esc(i.relator)}` : '', i.relatorio ? esc(i.relatorio) : '',
       regime ? P.termoDoRotulo(regime.replace(/\s*\(Art\..*$/, '')) : '', i.terminativo ? P.termo('terminativo', 'Terminativo') : '', i.extrapauta ? 'Extrapauta' : ''].filter(Boolean);
-    return `<li class="pau"><div class="pau__o"><span class="pau__p">${link(i)}</span> ${esc(i.ementa || '')}${linha.length ? `<span class="sub">${linha.join(' · ')}</span>` : ''}</div>${i.desf ? `<span class="pau__d${cod(i) === 'aprovado' ? ' ok' : ''}">${esc(i.desf[1])}</span>` : ''}</li>`;
+    return `<li class="pau"><div class="pau__o"><span class="pau__p">${link(i)}</span> ${i.apelido ? `<b>${esc(i.apelido)}.</b> ` : ''}${esc(i.ementa || '')}${linha.length ? `<span class="sub">${linha.join(' · ')}</span>` : ''}</div>${i.desf ? `<span class="pau__d${cod(i) === 'aprovado' ? ' ok' : ''}">${esc(i.desf[1])}</span>` : ''}</li>`;
   }
   // o que foi decidido vem primeiro; o que não chegou a ser votado fica a um toque
   function itens(e, cheio) {
@@ -95,7 +95,7 @@
       const on = new Map();
       x.ev.forEach(([e]) => { const k = e.plenario ? NOME[e.casa] : `${e.orgao || orgao(e)}, ${{ camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' }[e.casa]}`; on.set(k, [...new Set([...(on.get(k) || []), e.data])]); });
       const ult = [...x.ev].reverse().find(([, i]) => i.desf && cod(i) !== 'nao') || [...x.ev].reverse().find(([, i]) => i.desf);
-      return { chave: x.chave, i: x.i, ementa: x.i.ementa, onde: [...on].map(([k, d]) => `${k} (${enumera(d.map(dia))})`).join('; '), primeira: x.ev[0][0].data, desf: ult && ult[1].desf, em: ult && ult[0].data };
+      return { chave: x.chave, i: x.i, ementa: x.i.ementa, apelido: x.i.apelido, onde: [...on].map(([k, d]) => `${k} (${enumera(d.map(dia))})`).join('; '), primeira: x.ev[0][0].data, desf: ult && ult[1].desf, em: ult && ult[0].data };
     }).sort((a, b) => ['aprovado', 'rejeitado', 'passo', 'adiado', undefined, 'nao'].indexOf((a.desf || [])[0]) - ['aprovado', 'rejeitado', 'passo', 'adiado', undefined, 'nao'].indexOf((b.desf || [])[0]) || a.primeira.localeCompare(b.primeira));
   }
   const res = x => x.desf ? `<span class="${x.desf[0] === 'aprovado' ? 'dest' : 'sec'}">${esc(x.desf[1])}</span> <small class="nw">em ${dia(x.em)}</small>` : '<span class="sec">sem registro</span>';
@@ -150,8 +150,8 @@
         + diasVis.map(doDia).join('');
       if (ex.length) tabela('#tExec', {
         linhas: ex, limite: 8, semCsv: true, contagem: () => '',
-        celular: x => `<div class="blk__l1"><span>${link(x.i)}</span></div><div class="blk__txt blk__txt--sec">${esc(x.ementa || '')}</div><div class="blk__txt">${res(x)}</div><div class="sub">${esc(x.onde)}</div>`,
-        colunas: [{ id: 'chave', rot: 'Proposição', cls: 'nw', semOrdem: true, html: x => link(x.i) }, { id: 'ementa', rot: 'Do que trata', cls: 'larga', semOrdem: true, html: x => esc(x.ementa || '') },
+        celular: x => `<div class="blk__l1"><span>${link(x.i)}</span></div><div class="blk__txt blk__txt--sec">${x.apelido ? `<b>${esc(x.apelido)}.</b> ` : ''}${esc(x.ementa || '')}</div><div class="blk__txt">${res(x)}</div><div class="sub">${esc(x.onde)}</div>`,
+        colunas: [{ id: 'chave', rot: 'Proposição', cls: 'nw', semOrdem: true, html: x => link(x.i) }, { id: 'ementa', rot: 'Do que trata', cls: 'larga', semOrdem: true, html: x => `${x.apelido ? `<b>${esc(x.apelido)}</b><br>` : ''}${esc(x.ementa || '')}` },
           { id: 'onde', rot: 'Onde e quando', semOrdem: true, html: x => esc(x.onde) }, { id: 'desf', rot: 'O que aconteceu', semOrdem: true, html: res }],
       });
     };

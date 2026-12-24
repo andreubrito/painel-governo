@@ -38,6 +38,7 @@
     }
     return [...g.values()].map(s => Object.assign(s, { n: s.cods.size })).sort((a, b) => b.emp - a.emp);
   }
+  const popUf = async () => { const e = await uma('estados.json'), c = e.campos; return Object.fromEntries(e.linhas.map(l => [l[c.indexOf('uf')], l[c.indexOf('pop')]])); };
   const fotoAutor = a => a.t === 'bancada' ? Q.avUf(a.uf) : Q.av(Q.fotoPar(a.pid), a.t === 'comissao' ? a.n.replace(/^Comissão( Mista)?( (de|do|da|sobre))?/, '') : a.n);
   const nomeAutor = a => Q.lPar(a.pid, a.n);
   const quemE = a => a.t === 'parlamentar' ? [a.casa === 'senado' ? 'Senado' : a.casa === 'camara' ? 'Câmara' : '', [part(a.partido), a.uf].filter(Boolean).join('-')].filter(Boolean).join(', ') : { bancada: 'Bancada estadual', comissao: 'Comissão', relator: 'Relator-geral' }[a.t] || '';
@@ -45,7 +46,7 @@
   // ---------- resumo ----------
   async function resumo(f, alvo) {
     const g = grupoDoFiltro(f), ano = f.ano === 'todos' ? 0 : +f.ano || ult, anos = ano ? [ano] : D.anos_detalhe, rotAno = ano || `${D.anos_detalhe[0]} a ${ult}`;
-    const [ar, br, mun, ...ds] = await Promise.all([uma('emendas/resumo.json'), uma('mapa/BR.json'), uma('municipios.json'), ...anos.map(carregaAno)]);
+    const [ar, br, pop, ...ds] = await Promise.all([uma('emendas/resumo.json'), uma('mapa/BR.json'), popUf(), ...anos.map(carregaAno)]);
     RES = ar;
     const ls = ds.flatMap(d => d.linhas).filter(l => g === '*' || grupoDoAutor(D.autores[l[2]]) === g), por = GRUPO[g][1];
     const anosG = [...new Set(D.grupos.map(x => x[1]))].sort(), escolhido = a => ano ? a === ano : a >= D.desde;
@@ -78,7 +79,7 @@
     const quadroCid = (c = 't', k = 8) => cid.length ? q(c, 'Cidades', 'As que mais receberam', Q.bh(cid.slice(0, k).map(x => [`${lMun(x[0], x[1])} <span class="nada">${x[2]}</span>`, R(x[3]), x[3], x[4]])) + liga('municipios', 'Ver todas')) : '';
 
     // para onde foi: mapa por habitante e os maiores valores
-    const ufs = soma(ls, l => l[3] || '-'), semUf = ufs.find(x => x.k === '-'), c = mun.campos_estados, pop = Object.fromEntries(mun.estados.map(l => [l[c.indexOf('uf')], l[c.indexOf('pop')]])), porUf = Object.fromEntries(ufs.map(x => [x.k, x]));
+    const ufs = soma(ls, l => l[3] || '-'), semUf = ufs.find(x => x.k === '-'), porUf = Object.fromEntries(ufs.map(x => [x.k, x]));
     const F0 = v => 'R$ ' + num(Math.round(v)), vs = br.uf.map(([s]) => porUf[s] && pop[s] ? porUf[s].emp / pop[s] : 0), qt = P.quintos(vs, F0);
     const onde = fx(q('t', 'Para onde foi', `Empenhado por habitante, ${rotAno}, em reais`, `<div id="figMapa" class="mapa-em"></div><div class="escala-cx escala-cx--claro">${qt.escala}</div>`),
       q('t', 'Estados', 'Os que mais receberam, no total', barras(ufs.filter(x => x.k !== '-'), x => `<span class="com-band">${P.bandeira(x.k, 'band--fio')}${Q.lk('/estado?uf=' + x.k + '&aba=emendas', UFS[x.k])}</span>`, 10) + liga('estados', 'Ver os 27') + (semUf && semUf.emp > 0 ? `<p class="fonte">Fora do mapa: ${R(semUf.emp)} para programas nacionais, regiões ou o exterior.</p>` : '')), quadroCid('t', 10));
@@ -135,7 +136,7 @@
     if (aba === 'municipios') return municipios(ok, anos, rotAno, f);
     const filtroLink = (k, v) => { const p = new URLSearchParams(location.search); p.set(k, v); p.set('aba', 'emendas'); return '?' + p.toString(); };
     const nLink = (k, v) => ({ id: 'n', rot: 'Emendas', cls: 'n', ordem: 'desc', html: x => `<a href="${filtroLink(k, v ? v(x) : x.k)}">${num(x.n)}</a>`, csv: x => x.n });
-    const pop = aba === 'estados' ? (d => { const c = d.campos_estados; return Object.fromEntries(d.estados.map(l => [l[c.indexOf('uf')], l[c.indexOf('pop')]])); })(await uma('municipios.json')) : {};
+    const pop = aba === 'estados' ? await popUf() : {};
     const T = {
       autores: () => {
         const l = soma(ls, x => x[2]).map(s => Object.assign(s, { a: D.autores[s.k] })), sub = x => esc(quemE(x.a)) + (x.a.ex ? `, herdou emendas de ${esc(x.a.ex)}` : '');
@@ -181,7 +182,7 @@
     try {
       if (uf) { M = await uma(`mapa/${uf}.json`); areas = M.m.map(x => ({ id: x[0], d: x[1], nome: x[2], pop: x[3], href: '/municipio?id=' + x[0] + '&aba=emendas' })); }
       else {
-        const [br, mun] = await Promise.all([uma('mapa/BR.json'), uma('municipios.json')]), c = mun.campos_estados, pop = Object.fromEntries(mun.estados.map(l => [l[c.indexOf('uf')], l[c.indexOf('pop')]]));
+        const [br, pop] = await Promise.all([uma('mapa/BR.json'), popUf()]);
         M = br; areas = br.uf.map(([s, d]) => ({ id: s, d, nome: UFS[s], pop: pop[s], href: '/estado?uf=' + s + '&aba=emendas' }));
       }
     } catch (e) { alvo.innerHTML = ''; return; }

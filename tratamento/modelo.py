@@ -72,6 +72,11 @@ def rotulo_prop(chave):
     return f"{t} {n}/{a}"
 
 
+def _apelido(x):
+    """O nome de uso que o Senado registra ("Reforma tributária"); às vezes são dois, um por linha."""
+    return "; ".join(t for t in (re.sub(r"\s+", " ", t).strip(" .;") for t in (x.get("apelido") or "").splitlines()) if t) or None
+
+
 class Modelo:
     """Tudo que os recortes precisam, montado a partir da base."""
 
@@ -439,7 +444,7 @@ class Modelo:
                 "hora": ((o or {}).get("dataInicioVotacao") or "")[11:16], "descricao": v.get("descricaoVotacao"),
                 "resultado": {"A": "Aprovado", "R": "Rejeitado"}.get(v.get("resultadoVotacao")), "placar": placar,
                 "registrados": sum(cont.get(x, 0) for x in ("S", "N", "A", "O")), "orient_gov": _orient(og), "prop": k,
-                "prop_ementa": v.get("ementa"), "secreta": secreta,
+                "prop_ementa": v.get("ementa"), "secreta": secreta, "ordem": int(v.get("codigoSessao") or 0) * 1000 + int(v.get("sequencialSessao") or 0),
                 "orientacoes": [[x.get("partido"), x.get("voto")] for x in (o or {}).get("orientacoesLideranca") or []],
                 "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{v['codigoMateria']}" if v.get("codigoMateria") else None,
                 "id_processo": v.get("idProcesso"),
@@ -477,6 +482,29 @@ class Modelo:
                 self.props[k]["senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"),
                                            "data": x.get("dataSituacaoAtual"), "norma": x.get("normaGerada"), "tramitando": x.get("tramitando"),
                                            "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
+        # situação oficial no Senado, lei gerada, nome de uso e a Casa em que começou, das que passaram por lá. Quando houve duas
+        # passagens (a da iniciativa e a da volta com o texto da Câmara), vale a última
+        por_chave = defaultdict(list)
+        for lst in (ler(self.base, "senado", "processos_senado.json") if existe(self.base, "senado", "processos_senado.json") else {}).values():
+            for x in lst:
+                mm = re.match(r"([A-Z]+) (\d+)/(\d{4})", x.get("identificacao") or "")
+                if mm:
+                    por_chave[chave_prop(*mm.groups())].append(x)
+        for k, lst in por_chave.items():
+            p = self.props.get(k)
+            if p is None:
+                continue
+            lst.sort(key=lambda x: x.get("dataApresentacao") or "")
+            x, inicial = lst[-1], next((y for y in lst if y.get("objetivo") == "Iniciadora"), None)
+            p["origem"], p["apelido"] = "senado" if inicial else "camara", _apelido(x) or _apelido(lst[0])
+            if not (p.get("senado") or {}).get("situacao"):
+                p["senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"), "data": x.get("dataSituacaoAtual"),
+                               "tramitando": x.get("tramitando"),
+                               "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
+            p["senado"]["norma"] = p["senado"].get("norma") or next((y["normaGerada"] for y in lst if y.get("normaGerada")), None)
+            if not p["autores"]:
+                autores = [t.strip() for t in ((inicial or x).get("autoria") or "").split(", ") if t.strip()]
+                p["autores"], p["n_autores"] = [{"pid": None, "nome": t} for t in autores], len(autores)
 
     # ------------------------------------------------------------------ Congresso
     def _congresso(self):
@@ -536,6 +564,21 @@ class Modelo:
             p["congresso" if mm.group(1) == "PLN" else "senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"),
                                     "data": x.get("dataSituacaoAtual"), "tramitando": x.get("tramitando"),
                                     "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
+        # o que o Executivo mandou: o nome de uso ("Reajuste dos policiais do DF") e, do que já saiu do Congresso, o desfecho e a lei gerada
+        for x in ler(self.base, "congresso", "processos_executivo.json") if existe(self.base, "congresso", "processos_executivo.json") else []:
+            mm = re.match(r"(MPV|PLN|PL|PLP|PEC) (\d+)/(\d{4})$", x.get("identificacao") or "")
+            p = self.props.get(chave_prop(*mm.groups())) if mm else None
+            if p is None:
+                continue
+            p["apelido"] = _apelido(x) or p.get("apelido")
+            if not x.get("situacaoAtual") or x.get("tramitando") != "Não":
+                continue
+            campo, mp = "congresso" if mm.group(1) in ("MPV", "PLN") else "senado", mm.group(1) == "MPV"
+            if not p.get(campo):
+                p[campo] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x["situacaoAtual"], "data_situacao" if mp else "data": x.get("dataSituacaoAtual"),
+                            "tramitando": False if mp else "Não", "url": None if not x.get("codigoMateria") else
+                            (f"https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/{x['codigoMateria']}" if mp else f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}")}
+            p[campo]["norma"] = p[campo].get("norma") or x.get("normaGerada")
 
     # ------------------------------------------------------------------ TSE
     def _tse(self):

@@ -2,6 +2,7 @@
 
 Grava em dados/base/congresso/:
   mpv.json, prazos.json, vetos.json, agenda_cn.json, processos_presidencia.json
+  processos_executivo.json: as medidas provisórias e os projetos do Executivo, com o desfecho e a lei gerada
   vetos_saidos.json: os vetos que estavam na coleta anterior e saíram da lista, com a situação de cada um no
   serviço de processos do Senado (a validação só aceita uma queda grande de vetos quando a fonte confirma que
   os que saíram não tramitam mais: deliberados numa sessão conjunta, prejudicados etc.)
@@ -73,6 +74,12 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     vistos = {m["id"] for m in mpv}
     mpv += [m for m in rec if m["id"] not in vistos]
     gravar_json(p("mpv.json"), mpv)
+    # o que o Executivo mandou desde o ano inicial, com o desfecho (lei gerada, perda da eficácia, retirada): a Câmara deixa
+    # de atualizar o registro dela quando a matéria sai de lá. Um pedido por ano ou por tipo; testado em 23/12/2026
+    presidencia = "autor=Presid%C3%AAncia%20da%20Rep%C3%BAblica"
+    pedidos = [f"sigla={s}&ano={a}" for s in ("MPV", "PLN") for a in range(cfg["ano_inicial"], hoje.year + 1)] + [f"sigla={s}&{presidencia}" for s in ("PL", "PLP", "PEC")]
+    executivo = [m for q in pedidos for m in json_de(f"{API}/processo?{q}")]
+    gravar_json(p("processos_executivo.json"), executivo)
 
     prazos = json_de(f"{API}/processo/prazo?dataReferencia={hoje}")
     gravar_json(p("prazos.json"), prazos)
@@ -108,10 +115,10 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     a = json_de(f"{API}/plenario/agenda/cn/{ini:%Y%m%d}/{fim:%Y%m%d}")
     gravar_json(p("agenda_cn.json"), _lista(((a.get("AgendaPlenarioCN") or {}).get("Sessoes") or {}).get("Sessao")))
 
-    pres = json_de(f"{API}/processo?autor=Presid%C3%AAncia%20da%20Rep%C3%BAblica&tramitando=S")
+    pres = json_de(f"{API}/processo?{presidencia}&tramitando=S")
     gravar_json(p("processos_presidencia.json"), pres)
 
     em_vigor = [m for m in mpv if m.get("tramitando") == "Sim" and "ANTES DA EC 32" not in (m.get("situacaoAtual") or "") and (m.get("situacaoAtual"))]
-    resumo.update(mpv_tramitando=len(em_vigor), prazos=len(prazos), vetos=len(vetos), processos_presidencia=len(pres))
+    resumo.update(mpv_tramitando=len(em_vigor), prazos=len(prazos), vetos=len(vetos), processos_presidencia=len(pres), processos_executivo=len(executivo))
     log(f"  congresso: {len(em_vigor)} MPs em tramitação, {len(vetos)} vetos, {len(prazos)} prazos vigentes")
     return resumo

@@ -109,6 +109,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_anterior=
     # 4 e 5. Agenda; situação no Senado das proposições da Câmara
     _agenda(p, hoje, log)
     _processos_camara(p, resumo, log, base_camara, base_anterior)
+    _processos_senado(p, cfg, hoje, resumo, log, base_anterior)
     # 6. Resultado do Plenário (inclui o que se decidiu sem votação nominal)
     _resultados(p, hoje, log, resumo, base_anterior, cfg["ano_inicial"])
     return resumo
@@ -215,12 +216,49 @@ def _processos_camara(p, resumo, log, base_camara, base_anterior):
         resumo["processos_ligados"] = len(proc)
 
 
+# Situação de cada proposição no Senado, com a lei gerada e o nome de uso. Um pedido por tipo e ano (testado em 23/12/2026:
+# 16 listas, 5 MB) e um por proposição mais antiga, ou de outro tipo, que foi a voto no Plenário.
+TIPOS_LISTA = ("PL", "PLP", "PEC", "PDL")
+TIPOS_VOTADOS = TIPOS_LISTA + ("PLC", "PLS", "PDS", "PRS", "SCD")   # indicação de autoridade e requerimento se decidem no voto
+CAMPOS_PROCESSO = ("id", "codigoMateria", "identificacao", "objetivo", "autoria", "apelido", "dataApresentacao", "situacaoAtual",
+                   "dataSituacaoAtual", "tramitando", "normaGerada")
+
+
+def _processos_senado(p, cfg, hoje, resumo, log, base_anterior):
+    """Grava processos_senado.json: {"PL-2023": [...], "PEC-45-2019": [...]}, cada lista com os processos no Senado.
+
+    Sem isto, a que não é do Executivo só tinha a situação da Câmara, que para no envio ao Senado, ou nem isso: em 23/12/2026
+    o painel dava a reforma tributária (PEC 45/2019), promulgada em 2023, como parada no Senado.
+    """
+    with open(p("votacoes.json"), encoding="utf-8") as f:
+        votadas = {(v["sigla"], int(v["numero"]), int(v["ano"])) for v in json.load(f) if v.get("sigla") in TIPOS_VOTADOS and v.get("numero") and v.get("ano")}
+    ini = cfg["ano_inicial"]
+    pedidos = {f"{t}-{a}": f"sigla={t}&ano={a}" for t in TIPOS_LISTA for a in range(ini, hoje.year + 1)}
+    pedidos |= {f"{t}-{n}-{a}": f"sigla={t}&numero={n}&ano={a}" for t, n, a in sorted(votadas) if a < ini or t not in TIPOS_LISTA}
+    caminho, antes = os.path.join(base_anterior or "", "processos_senado.json"), {}
+    if base_anterior and os.path.exists(caminho):
+        with open(caminho, encoding="utf-8") as f:
+            antes = json.load(f)
+    # a proposição avulsa que já virou lei não é pedida de novo
+    proc = {k: antes[k] for k in pedidos if k.count("-") == 2 and any(x.get("normaGerada") for x in antes.get(k) or [])}
+    falhas = 0
+    for k, r in em_paralelo(lambda k: json_de(f"{API}/processo?{pedidos[k]}", tempo=180), [k for k in pedidos if k not in proc], 6):
+        if isinstance(r, Exception):
+            falhas += 1
+            r = antes.get(k) or []
+        proc[k] = [{c: x[c] for c in CAMPOS_PROCESSO if x.get(c)} for x in r]
+    if falhas:
+        resumo["avisos"].append(f"situação das proposições no Senado: {falhas} de {len(pedidos)} consultas sem resposta; vale a da coleta anterior")
+    gravar_json(p("processos_senado.json"), proc)
+    resumo["processos_senado"] = sum(len(x) for x in proc.values())
+    log(f"  senado: situação de {resumo['processos_senado']} processos de lei")
+
+
 def coletar_rapida(destino, cfg, base_anterior, resumo_anterior, hoje=None, log=print, base_camara=None):
     """Coleta rápida, para os horários do dia: parte do último dado completo e refaz só o que muda durante o dia.
 
     Refaz as votações nominais e as orientações dos últimos sete dias, a agenda do Plenário e das comissões, a
-    situação no Senado das proposições do Executivo vindas da Câmara e o resultado do Plenário do mês. Senadores, blocos, lideranças e comissões
-    ficam como na coleta completa da madrugada.
+    situação das proposições no Senado e o resultado do Plenário do mês. Senadores, blocos, lideranças e comissões ficam como na coleta completa da madrugada.
     """
     hoje = hoje or dt.date.today()
     shutil.copytree(base_anterior, destino, ignore=shutil.ignore_patterns("_coleta.json"))
@@ -240,5 +278,6 @@ def coletar_rapida(destino, cfg, base_anterior, resumo_anterior, hoje=None, log=
     log(f"  senado (rápida): {len(novas)} votações nominais desde {ini}")
     _agenda(p, hoje, log)
     _processos_camara(p, resumo, log, base_camara, base_anterior)
+    _processos_senado(p, cfg, hoje, resumo, log, base_anterior)
     _resultados(p, hoje, log, resumo, None, cfg["ano_inicial"])
     return resumo

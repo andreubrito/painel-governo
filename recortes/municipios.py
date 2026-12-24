@@ -665,7 +665,11 @@ class _Gerador:
         for i, x in self.T.lista.items():
             n = self.lin[i]
             linhas.append([i, x["nome"], x["uf"], x["pop"], x["pib"]] + [n.get(c) for c in campos[5:-1]] + [1 if n.get("pref_supl") else 0] + [n.get(c) for c in cargo])
-        est = []
+        est, comp = [], []
+        no_cargo = defaultdict(Counter)
+        for i, n in self.lin.items():
+            if n.get("cargo_part"):
+                no_cargo[self.T.lista[i]["uf"]][n["cargo_part"]] += 1
         for uf, e in self.e.items():
             rep = e.get("rep") or {}
             rm = e.get("rep_mun") or {}
@@ -673,6 +677,17 @@ class _Gerador:
             em = next((a for a in (e.get("em") or {}).get("anos", []) if a[0] == self.ano), None)
             est.append([uf, e["nome"], e["regiao"], e["n_municipios"], e["pop"], e["pib"], rep["total"][j] if rep else None, rm["total"][j] if rm else None,
                         em[1] if em else None, em[3] if em else None, ((e.get("prog") or {}).get("bf") or {}).get("familias")])
+            # quem foi eleito governador em 2026: nome, partido, porcentagem dos votos válidos, turno da decisão e se há foto
+            v26, gov = e.get("v26") or {}, None
+            for turno in (2, 1):
+                urna = v26.get(f"governador{turno}") or {}
+                g = gov is None and next((c for c in urna.get("c") or [] if c[4]), None)
+                if g:
+                    gov = [g[0], g[1], round(100 * g[2] / urna["total"], 1), turno, 1 if e.get("foto") else 0]
+            ea = next((a for a in e.get("em_anos") or [] if a[0] == self.ano), None)
+            comp.append([uf, e["nome"], e["regiao"], e["n_municipios"], e["pop"], e["pib"], est[-1][6], est[-1][7], ea[1] if ea else None, ea[2] if ea else None,
+                         est[-1][10], gov, no_cargo[uf].most_common(3)])
+        self.gravar(self.saida, "estados.json", {"campos": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "em", "em_pago", "bf", "gov", "pref"], "linhas": comp})
         self.gravar(self.saida, "municipios.json", {
             "campos": campos + cargo, "linhas": linhas, "estados": est, "prefeitos": self.cobertura,
             "campos_estados": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "emp_ano", "emp_ano_sem", "bf"],

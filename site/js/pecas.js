@@ -75,7 +75,10 @@ window.Q = (function () {
   const COR_CASA = { camara: 'cam', senado: 'sen' };
   const placar = (s, nao, casa) => `<span class="plc ${COR_CASA[casa] || ''}"${s + nao ? ` style="--s:${(100 * s / (s + nao)).toFixed(1)}%"` : ''} aria-hidden="true"></span>`;
   const orientou = v => v.sec ? 'Votação secreta' : v.og === 'S' || v.og === 'N' ? `Governo orientou ${P.VOTOS[v.og]}` : 'Sem orientação do Governo';
-  const voto = (v, tipos, quando) => { const og = orientou(v); return `<li class="vt"><span>${P.lVot(v.id, v.rot)} <span class="nada">${esc((tipos && tipos[v.tp]) || '')}</span></span><b>${esc(v.res || 'Sem resultado')}</b>${placar(v.s, v.n, v.casa)}<span class="sub">${quando ? `${quando}, ${/^Gov/.test(og) ? og : og[0].toLowerCase() + og.slice(1)}` : og}</span><span class="sub">${n(v.s)} a ${n(v.n)}</span></li>`; };
+  // o resultado concorda com o que foi a voto: "Urgência: Aprovada", "Mudanças feitas pela outra Casa: Rejeitadas"
+  const FEMININAS = ['urgencia', 'redacao', 'emenda', 'preferencia', 'intersticio', 'indicacao', 'outro'], PLURAIS = ['emendas_senado', 'pressupostos'];
+  const resultado = v => !v.res ? 'Sem resultado' : !/^(Aprovado|Rejeitado)$/.test(v.res) ? v.res : FEMININAS.includes(v.tp) ? v.res.replace(/o$/, 'a') : PLURAIS.includes(v.tp) ? v.res.replace(/o$/, 'as') : v.res;
+  const voto = (v, tipos, quando) => { const og = orientou(v); return `<li class="vt"><span>${P.lVot(v.id, v.rot)} <span class="nada">${esc((tipos && tipos[v.tp]) || '')}</span></span><b>${esc(tipos && tipos[v.tp] ? resultado(v) : v.res || 'Sem resultado')}</b>${placar(v.s, v.n, v.casa)}<span class="sub">${quando ? `${quando}, ${/^Gov/.test(og) ? og : og[0].toLowerCase() + og.slice(1)}` : og}</span><span class="sub">${n(v.s)} a ${n(v.n)}</span></li>`; };
   // uma marca por votação, da mais antiga à mais nova: para cima, o resultado foi o que o Governo orientou; para baixo, não foi
   const marcas = (l, casa, tipos, alt) => `<div class="mks ${COR_CASA[casa] || ''}" role="group" aria-label="${esc(alt)}">${l.map(([id, dia, rot, tp, res, og, gv, s, nao]) => `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}" class="${gv === false ? 'df' : gv ? 'ig' : 'sr'}" aria-label="${esc(rot)}, ${P.data(dia)}" data-d="${esc(`<b>${esc(rot)}</b>${tipos[tp] ? ' · ' + esc(tipos[tp]) : ''}<br>${P.data(dia)}. ${esc(res || 'Sem resultado')}, ${n(s)} a ${n(nao)}<br>Governo orientou ${P.VOTOS[og]}`)}"></a>`).join('')}</div>`;
   // pessoa, bancada ou lugar dentro de uma tabela: foto pequena, nome e uma linha de apoio
@@ -251,5 +254,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, voto, trocou, decidiu, marcas, COR_CASA };
+  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

@@ -193,7 +193,7 @@
     const T = todos.linhas.map(l => Object.fromEntries(todos.campos.map((c, i) => [c, l[i]]))), nome = part(f.sigla), igual = P.semAcento(nome) === P.semAcento(f.nome);
     document.title = `${nome} · ${P.CFG.nome}`;
     alvo.className = 'fch';
-    alvo.innerHTML = `<section class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/bancadas">Partidos</a><span id="acoes"></span></div>
+    alvo.innerHTML = `<section class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/bancadas">Partidos</a></div><span id="acoes"></span>
       <h1 class="cabf__nome">${esc(nome)}</h1>${igual ? '' : `<p class="cabf__sub">${esc(f.nome)}</p>`}
       <div class="abre"><div>${lideres(f) || '<p class="sub">As fontes não registram líder do partido em nenhuma das Casas.</p>'}</div><div>${posicoes(f, T)}</div></div></section>`;
     document.getElementById('acoes').append(P.botaoAcompanhar('partido', f.sigla, f.sigla));

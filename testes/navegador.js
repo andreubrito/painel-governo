@@ -379,9 +379,9 @@ const ROTAS_PADRAO = [
           confere(dias === a2.secoes && a2.t >= a2.fixo && (a2.t <= a2.fixo + 80 || (a2.fim && a2.t < a2.alt - 60)), `${L} Pauta: uma coluna por dia com sessão (${dias}), e ela leva ao dia`, { dias, ...a2 });
         } else confere(false, `${L} Pauta: colunas dos dias da semana`, { erro: 'nenhum dia com sessão na semana escolhida' });
         await abrir('/congresso/proposicoes');
-        const fase = await pg.evaluate(() => { const b = document.querySelector('#cif [data-fase]'); return { fase: b.dataset.fase, n: b.querySelector('.cifra__n').textContent.trim() }; });
-        await pg.click('#cif [data-fase]'); await pg.waitForTimeout(400);
-        const a3 = await pg.evaluate(() => ({ url: new URLSearchParams(location.search).get('fase'), apertado: document.querySelector('#cif [data-fase]').getAttribute('aria-pressed'), contagem: (document.querySelector('#t .contagem') || {}).textContent || '',
+        const fase = await pg.evaluate(() => { const b = document.querySelector('#cif .pp[data-fase]'); return { fase: b.dataset.fase, n: b.querySelector('b').textContent.trim() }; });
+        await pg.click('#cif .pp[data-fase]'); await pg.waitForTimeout(400);
+        const a3 = await pg.evaluate(() => ({ url: new URLSearchParams(location.search).get('fase'), apertado: document.querySelector('#cif .pp[data-fase]').getAttribute('aria-pressed'), contagem: (document.querySelector('#t .contagem') || {}).textContent || '',
           t: Math.round(document.getElementById('t').getBoundingClientRect().top), alt: innerHeight }));
         confere(a3.url === fase.fase && a3.apertado === 'true' && a3.contagem.startsWith(fase.n + ' ') && a3.t < a3.alt, `${L} Proposições: o número da fase “${fase.fase}” filtra a lista (${fase.n}) e a lista fica à vista`, { fase, ...a3 });
 
@@ -389,15 +389,15 @@ const ROTAS_PADRAO = [
         // os números do alto somam: total = grupos, grupo = fases, e o total é o tamanho da lista sem filtro de fase
         await abrir('/congresso/proposicoes');
         const soma = await pg.evaluate(() => {
-          const n = e => +e.querySelector('.cifra__n').textContent.replace(/\D/g, '');
-          return { total: n(document.querySelector('#cif .soma__total')), lista: +(document.querySelector('#t .contagem').textContent.split(' ')[0].replace(/\D/g, '')),
-            grupos: [...document.querySelectorAll('#cif .soma__grupo')].map(g => ({ id: g.querySelector(':scope > .cifra').dataset.fase, n: n(g.querySelector(':scope > .cifra')), partes: [...g.querySelectorAll('.soma__partes .cifra')].map(n) })) };
+          const n = e => +e.textContent.replace(/\D/g, '');
+          return { total: n(document.querySelector('#total b')), lista: +(document.querySelector('#t .contagem').textContent.split(' ')[0].replace(/\D/g, '')),
+            grupos: [...document.querySelectorAll('#cif [data-grupo]')].map(g => ({ id: g.querySelector('.pp-tit').dataset.fase, n: n(g.querySelector('.pp-tit b')), partes: [...g.querySelectorAll('.pp > b')].map(n) })) };
         });
         const mais = (x, y) => x + y;
         confere(soma.grupos.length === 2 && soma.total === soma.lista && soma.total === soma.grupos.map(g => g.n).reduce(mais, 0) && soma.grupos.every(g => g.partes.length && g.n === g.partes.reduce(mais, 0)),
           `${L} Proposições: os números do alto somam (${soma.total} = ${soma.grupos.map(g => g.n).join(' + ')}, e cada grupo é a soma das suas fases)`, soma);
-        await pg.click('#cif .soma__grupo:last-child > .cifra'); await pg.waitForTimeout(400);
-        const desf = await pg.evaluate(() => ({ lista: +(document.querySelector('#t .contagem').textContent.split(' ')[0].replace(/\D/g, '')), total: +document.querySelector('#cif .soma__total .cifra__n').textContent.replace(/\D/g, ''), url: new URLSearchParams(location.search).get('fase') }));
+        await pg.click('#cif [data-grupo="desfecho"] .pp-tit'); await pg.waitForTimeout(400);
+        const desf = await pg.evaluate(() => ({ lista: +(document.querySelector('#t .contagem').textContent.split(' ')[0].replace(/\D/g, '')), total: +document.querySelector('#total b').textContent.replace(/\D/g, ''), url: new URLSearchParams(location.search).get('fase') }));
         confere(desf.lista === soma.grupos[1].n && desf.total === soma.total && desf.url === soma.grupos[1].id, `${L} Proposições: o grupo “com desfecho” filtra a lista (${soma.grupos[1].n}) e o total continua ${soma.total}`, desf);
         // situação em caixa normal e órgão por extenso (quando a coleta trouxe o nome)
         await abrir('/congresso/proposicoes');
@@ -929,12 +929,18 @@ const ROTAS_PADRAO = [
         });
         confere(cp.as.length === 3 && cp.as.every(a => a.w === cp.as[0].w && a.fig && a.num && a.links >= 3 && a.dentro) && (w < 861 || cp.as.every(a => a.h === cp.as[0].h)) && cp.ufs === 27 && cp.bands === 27 && !cp.imgs && cp.busca === 1 && cp.hoje >= 1 && cp.maioria === cp.naTela, `${L} a capa traz a busca, o dia, os três painéis do mesmo tamanho com figura e número, e os 27 estados com bandeira`, cp);
         await vai('/municipios?uf=PE&porte=5');
-        const n1 = await pg.textContent('#cif .cifra__n');
+        const n1 = await pg.textContent('#total b');
         await pg.selectOption('[name="porte"]', ''); await pg.waitForTimeout(200);
-        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#cif .cifra__n').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href*="aba="])').length }));   // o "a confirmar" também leva à ficha
+        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#total b').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href*="aba="])').length }));   // o "a confirmar" também leva à ficha
         confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
+        // os gráficos do alto somam o total e filtram a lista
+        await vai('/municipios');
+        const ba = await pg.evaluate(() => { const k = t => +t.replace(/\D/g, ''), b = [...document.querySelectorAll('#cif [data-f="porte"] > b')].map(x => k(x.textContent)); return { total: k(document.querySelector('#total b').textContent), soma: b.reduce((a, x) => a + x, 0), maiores: b[4], regioes: [...document.querySelectorAll('#cif [data-f="regiao"] > b')].reduce((a, x) => a + k(x.textContent), 0) }; });
+        await pg.click('#cif [data-f="porte"][data-v="5"]'); await pg.waitForTimeout(200);
+        const bb = await pg.evaluate(() => ({ url: location.search, lista: document.querySelector('#t .contagem').textContent, ligado: document.querySelector('#cif [data-f="porte"][data-v="5"]').getAttribute('aria-pressed') }));
+        confere(ba.total > 5500 && ba.total === ba.soma && ba.total === ba.regioes && bb.url === '?porte=5' && bb.lista.startsWith(`${ba.maiores} `) && bb.ligado === 'true', `${L} Municípios: as barras por tamanho e por região somam o total (${ba.total}) e filtram a lista`, { ...ba, ...bb });
         await vai('/municipios?prefeito=mudou'); await pg.waitForSelector('#t a');
-        const mu = await pg.evaluate(() => { const ls = [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent); return { url: location.search, sel: document.querySelector('[name="prefeito"]').value, n: +document.querySelector('#cif .cifra__n').textContent.replace(/\D/g, ''),
+        const mu = await pg.evaluate(() => { const ls = [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent); return { url: location.search, sel: document.querySelector('[name="prefeito"]').value, n: +document.querySelector('#total b').textContent.replace(/\D/g, ''),
           certos: ls.length > 0 && ls.every(t => /eleição suplementar|vice que assumiu|vice em exercício|interino|assumiu depois/i.test(t)) }; });
         await pg.selectOption('[name="prefeito"]', 'confirmar'); await pg.waitForTimeout(200);
         const du = await pg.evaluate(() => ({ url: location.search, links: document.querySelectorAll('#t a[href$="aba=politica"]').length }));

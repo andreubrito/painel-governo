@@ -184,21 +184,39 @@ def fase_da_mp(situacoes, situacao_congresso, norma, tramitando):
 
     situacoes: as situações na Câmara, no Senado e no Congresso, juntas. situacao_congresso: a que o Congresso informa.
     norma: a lei gerada, se houver. tramitando: o que o Congresso diz (verdadeiro ou falso); None quando a MP não
-    está na lista do Congresso, e aí vale a situação que houver.
+    está na lista do Congresso, e aí vale a situação que houver. O desfecho que o Congresso informa vale mais que o da
+    Câmara, que deixa de atualizar o registro quando a medida sai de lá.
     """
-    sit = (situacoes or "").lower()
+    def desfecho(sit):
+        if "convertid" in sit or "lei de convers" in sit or "transformad" in sit:
+            return "Convertida em lei"
+        if "perda de efic" in sit or "perdeu a efic" in sit or "eficácia encerrada" in sit or "sem efic" in sit:
+            return "Perdeu a eficácia"
+        return "Rejeitada" if "rejeitad" in sit else "Revogada" if "revogad" in sit else None
     cn = (situacao_congresso or "").lower()
-    if norma or "convertid" in sit or "lei de convers" in sit or "transformad" in sit:
-        return "Convertida em lei"
-    if "perda de efic" in sit or "perdeu a efic" in sit or "eficácia encerrada" in sit or "sem efic" in sit:
-        return "Perdeu a eficácia"
-    if "rejeitad" in sit:
-        return "Rejeitada"
+    achado = "Convertida em lei" if norma else desfecho(cn) or desfecho((situacoes or "").lower())
+    if achado:
+        return achado
     if "sanção" in cn or "sancao" in cn:
         return "Sanção"
     if tramitando or (tramitando is None and cn):
         return "Em tramitação"
     return "Encerrada"
+
+
+_RE_NORMA = re.compile(r"^(.+?) n[º°o]\s*([\d.]+) de (\d{2})/(\d{2})/(\d{4})$")
+
+
+def norma_curta(nome):
+    """A lei gerada como se cita: "Lei nº 14.600 de 19/06/2023" → "Lei 14.600/2023"."""
+    m = _RE_NORMA.match((nome or "").strip())
+    return f"{m[1]} {m[2]}/{m[5]}" if m else (nome or None)
+
+
+def data_da_norma(nome):
+    """A data da lei gerada: "Lei nº 14.600 de 19/06/2023" → "2023-06-19"."""
+    m = _RE_NORMA.match((nome or "").strip())
+    return f"{m[5]}-{m[4]}-{m[3]}" if m else None
 
 
 # ------------------------------------------------------------------ fase de um projeto (PL, PLP, PEC, PLN, PDL)
@@ -217,18 +235,22 @@ def fase_do_projeto(tipo, camara, senado, congresso):
     andamento são Câmara, Senado, Congresso e Sanção, e as demais são desfechos.
     """
     c, s, cn = camara or {}, senado or {}, congresso or {}
-    sc = (c.get("situacao") or "").strip().lower()
+    sc, ss, no_cn = ((x.get("situacao") or "").strip().lower() for x in (c, s, cn))
     sit = " ".join(x for x in (c.get("situacao"), s.get("situacao"), cn.get("situacao")) if x).lower()
-    if s.get("norma") or "norma jur" in sit:
+    if no_cn in ("prejudicada", "retirada pelo autor"):   # projeto de lei do Congresso: vale o que o Congresso diz
+        return "Encerrada" if no_cn == "prejudicada" else "Retirada"
+    if s.get("norma") or cn.get("norma") or "norma jur" in sit:
         return "Norma jurídica"
     if "arquivad" in sit or sc == "enviada ao arquivo":
         return "Arquivada"
     if sc in _RETIRADA:
         return "Retirada"
+    if sc in _ENCERRADA_NA_CAMARA or (ss == "vetada" and not c):
+        return "Encerrada"
     if "sanção" in sit or "sancao" in sit or sc == "aguardando envio ao executivo":
         return "Sanção"
-    if sc in _ENCERRADA_NA_CAMARA:
-        return "Encerrada"
+    if ss == "remetida à câmara dos deputados":   # a Câmara pode ainda não ter registrado a volta
+        return "Câmara"
     if s.get("tramitando") == "Sim" or sc in _NO_SENADO:
         return "Senado"
     if tipo == "PLN" or sc == "aguardando apreciação do veto":
@@ -244,7 +266,7 @@ EM_ANDAMENTO = ("Câmara", "Senado", "Congresso", "Em tramitação", "Sanção")
 def situacao_da_fase(tipo, fase, camara, senado, congresso):
     """A situação que acompanha a fase na lista: a da Casa em que a proposição está, e não a que parou no envio."""
     c, s, cn = ((x or {}).get("situacao") for x in (camara, senado, congresso))
-    if tipo == "MPV" or fase == "Congresso":
+    if tipo in ("MPV", "PLN") or fase == "Congresso":
         ordem = (cn, c, s)
     elif fase in ("Senado", "Sanção", "Norma jurídica"):
         ordem = (s, c, cn)
