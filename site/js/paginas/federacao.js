@@ -31,7 +31,7 @@ window.F = (function () {
   // as cidades da lista que o mapa não traz: a ilha fica longe da costa e a malha do IBGE é anterior a quem se instalou depois
   function foraDoMapa(ls, noMapa) {
     const l = ls.filter(m => !noMapa.has(m.id));
-    return !l.length || l.length > 5 ? '' : `Fora do desenho: ${lista(l.map(m => `${P.esc(m.nome)}, ${m.id === '2605459' ? 'longe da costa' : 'mais nova que o mapa do IBGE'}`))}.`;
+    return !l.length || l.length > 5 ? '' : `Fora do desenho: ${lista(l.map(m => `${P.esc(m.nome)} (${m.id === '2605459' ? 'longe da costa' : 'mais nova que o mapa do IBGE'})`))}.`;
   }
 
   return { MES, mesAno, val, qtd, portalEmenda, fontes, avisoMeses, foraDoMapa };

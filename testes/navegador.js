@@ -1179,6 +1179,15 @@ const letraEToque = () => {
         await pg.click('[data-pais]'); await pg.waitForSelector('#mapaM a[data-uf]');
         const vo = await pg.evaluate(() => ({ url: location.search, campo: document.querySelector('[name="uf"]').value }));
         confere(/uf=TO/.test(uc.url) && /medida=idh/.test(uc.url) && uc.campo === 'TO' && uc.cidades === 139 && uc.total === '139' && uc.larg > 200 && uc.estado && !/uf=/.test(vo.url) && !vo.campo, `${L} clicar num estado do mapa mostra as ${uc.cidades} cidades dele, e dá para voltar ao país`, { uc, vo });
+        // o mapa de quem governa: a barra do partido troca o desenho, e o que falta confirmar aparece à parte, com os números da base
+        await vai('/municipios?aba=prefeitos'); await pg.waitForFunction(() => { const c = document.querySelector('#mapaM canvas'); return c && c.width > 300; });
+        const g0 = await pg.evaluate(() => ({ tit: document.querySelector('#cif h2').textContent, leg: document.querySelectorAll('#cif .escala-cx .leg2 span').length, p: document.querySelector('#cif [data-f="partido"]').dataset.v }));
+        await pg.click('#cif [data-f="partido"]'); await pg.waitForTimeout(300);
+        const g1 = await pg.evaluate(async p => {
+          const b = await (await fetch('/recortes/municipios.json')).json(), k = Object.fromEntries(b.campos.map((x, i) => [x, i])), ns = [...document.querySelectorAll('#total b')].map(x => +x.textContent.replace(/\D/g, ''));
+          return { url: location.search, tit: document.querySelector('#cif h2').textContent, ns, base: [b.linhas.filter(l => l[k.cargo_part] === p).length, b.linhas.filter(l => l[k.cargo_sit] === 'a_confirmar' && l[k.pref_part] === p).length], leg: document.querySelectorAll('#cif .escala-cx .leg2 span').length };
+        }, g0.p);
+        confere(/prefeito de hoje/.test(g0.tit) && g0.leg === 3 && /partido=/.test(g1.url) && /^Prefeituras d/.test(g1.tit) && g1.ns[0] === g1.base[0] && g1.ns[1] === g1.base[1] && g1.leg === 2, `${L} o mapa dos prefeitos acompanha o partido: ${g1.tit}, ${g1.ns[0]} conferidas e ${g1.ns[1]} a confirmar`, { g0, g1 });
         await vai('/estados?medida=idade'); await pg.waitForSelector('#mapaPais svg a');
         const et = await pg.evaluate(async () => {
           const b = await (await fetch('/recortes/estados.json')).json(), k = Object.fromEntries(b.campos.map((x, i) => [x, i])), l = b.linhas.slice().sort((a, c) => c[k.idade] - a[k.idade] || c[k.pop] - a[k.pop]), s = document.querySelector('.rola [aria-pressed="true"]').getBoundingClientRect();

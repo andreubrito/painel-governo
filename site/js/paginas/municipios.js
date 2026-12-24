@@ -144,18 +144,32 @@
       const v = ls.map(X.v).filter(x => x > 0), poucas = v.length < 25, lim = Q.cinco(poucas ? M.map(X.v) : v, X.casas);
       return { lim, poucas, tom: x => lim.filter(y => x >= y).length };
     }
-    function bloco(ls, tipo = 'g') {
-      const ks = medidas(), k = qual(), X = MED[k], { lim, poucas, tom } = faixas(ls, X);
-      const onde = f.uf ? P.deUf(f.uf) : f.regiao ? `da região ${f.regiao}` : 'do Brasil';
-      const botao = ks.length > 1 ? `<div class="ord rola" role="group" aria-label="O que o mapa mostra">${ks.map(x => `<button type="button" data-med="${x}" aria-pressed="${x === k}">${MED[x].rot}</button>`).join('')}</div>` : '';
-      bloco.pinta = () => B.desenha({ cx: document.getElementById('mapaM'), uf: f.uf, ufs: f.regiao ? Object.keys(UFS).filter(s => regiaoDe[s] === f.regiao) : null, uf_de: i => (PID.get(i) || {}).uf, marca: ls.length <= 40 ? ls.map(m => m.id) : null, rotulo: `Mapa ${onde} por município: ${X.tit}`,
-        tom: i => { const m = PID.get(i), x = m && X.v(m); return !m || !bloco.dentro.has(i) ? null : x == null || (!x && !X.zero) ? 'x' : tom(x); },
-        dica: i => { const m = PID.get(i), x = m && X.v(m); return m && `<b>${esc(m.nome)}</b> ${m.uf}${k === 'populacao' ? '' : `<br>${X.tit}: ${x == null || (!x && !X.zero) ? 'sem registro' : X.f(x)}`}<br>${num(m.pop)} habitantes`; },
+    // o desenho das cidades da lista: tom(m) e dica(m) de cada uma. Quem os filtros deixam de fora perde a cor
+    const desenho = (ls, tit, tom, dica) => () => {
+      const dentro = new Set(ls.map(m => m.id)), onde = f.uf ? P.deUf(f.uf) : f.regiao ? `da região ${f.regiao}` : 'do Brasil';
+      B.desenha({ cx: document.getElementById('mapaM'), uf: f.uf, ufs: f.regiao ? Object.keys(UFS).filter(s => regiaoDe[s] === f.regiao) : null, uf_de: i => (PID.get(i) || {}).uf, marca: ls.length <= 40 ? ls.map(m => m.id) : null, rotulo: `Mapa ${onde} por município: ${tit}`,
+        tom: i => dentro.has(i) ? tom(PID.get(i)) : null, dica: i => { const m = PID.get(i); return m && `<b>${esc(m.nome)}</b> ${m.uf}<br>${dica(m)}${num(m.pop)} habitantes`; },
         endereco: s => { const u = new URLSearchParams(location.search); u.set('uf', s); return '?' + u; }, escolhe: s => { form.elements.uf.value = s; muda(); }, desenhadas: ids => { document.getElementById('mapaFora').textContent = F.foraDoMapa(ls, ids); } });
-      bloco.dentro = new Set(ls.map(m => m.id));
-      return q(tipo, `${X.tit}${f.uf ? `, ${esc(UFS[f.uf])}` : f.regiao ? `, ${esc(f.regiao)}` : ''}`, `${X.nota}.`, `${botao}<div class="mapa-m" id="mapaM"></div>
-        <div class="escala-cx">${Q.legCinco(lim, v => X.f(v).replace(/^R\$\s| anos$/g, ''), { barra: 1, int: X.int })}<p>${X.em || ''}Cada tom tem um quinto dos municípios ${poucas ? 'do país' : 'da lista'}. ${f.uf ? `Clique em uma cidade para abrir a ficha.${f.uf === 'PE' ? ' Fernando de Noronha aparece ampliada e fora de escala.' : ''}` : 'Clique em um estado para ver só as cidades dele.'} <span id="mapaFora"></span></p>
-        ${f.uf ? `<div class="pe"><button type="button" class="ver" data-pais>Ver o país inteiro</button><a class="ver" href="/estado?uf=${f.uf}">Página ${P.deUf(f.uf)}</a></div>` : ''}</div>`);
+    };
+    const lugarMapa = () => f.uf ? `, ${esc(UFS[f.uf])}` : f.regiao ? `, ${esc(f.regiao)}` : '', peDoMapa = () => `${f.uf ? `Clique em uma cidade para abrir a ficha.${f.uf === 'PE' ? ' Fernando de Noronha aparece ampliada e fora de escala.' : ''}` : 'Clique em um estado para ver só as cidades dele.'} <span id="mapaFora"></span></p>
+        ${f.uf ? `<div class="pe"><button type="button" class="ver" data-pais>Ver o país inteiro</button><a class="ver" href="/estado?uf=${f.uf}">Página ${P.deUf(f.uf)}</a></div>` : ''}`;
+    let pinta = null;
+    function bloco(ls, tipo = 'g') {
+      const ks = medidas(), k = qual(), X = MED[k], { lim, poucas, tom } = faixas(ls, X), vazio = x => x == null || (!x && !X.zero);
+      const botao = ks.length > 1 ? `<div class="ord rola" role="group" aria-label="O que o mapa mostra">${ks.map(x => `<button type="button" data-med="${x}" aria-pressed="${x === k}">${MED[x].rot}</button>`).join('')}</div>` : '';
+      pinta = desenho(ls, X.tit, m => vazio(X.v(m)) ? 'x' : tom(X.v(m)), m => k === 'populacao' ? '' : `${X.tit}: ${vazio(X.v(m)) ? 'sem registro' : X.f(X.v(m))}<br>`);
+      return q(tipo, X.tit + lugarMapa(), `${X.nota}.`, `${botao}<div class="mapa-m" id="mapaM"></div>
+        <div class="escala-cx">${Q.legCinco(lim, v => X.f(v).replace(/^R\$\s| anos$/g, ''), { barra: 1, int: X.int })}<p>${X.em || ''}Cada tom tem um quinto dos municípios ${poucas ? 'do país' : 'da lista'}. ${peDoMapa()}</div>`);
+    }
+    // quem governa: sem partido escolhido, a situação de cada prefeitura; com um partido, onde ele governa e, em tom mais claro,
+    // onde ele elegeu o prefeito e ainda não se conferiu quem está no cargo (sem isso, o partido sumiria de estados inteiros)
+    const aConfirmarDe = () => !f.partido || !tem ? [] : sem('partido', 'prova', 'prefeito').filter(m => m.cargo_sit === 'a_confirmar' && m.pref_part === f.partido);
+    function governo(ls) {
+      const p = f.partido, falta = aConfirmarDe(), faltam = new Set(falta), sit = m => tem ? m.cargo_sit : m.pref && 'eleito', cor = [['1', 'A confirmar'], ['3', 'Eleito em 2024, conferido'], ['5', 'Mudou desde a eleição']];
+      pinta = desenho(ls.concat(falta), p ? `prefeituras ${Q.doPart(p)}` : 'o prefeito de hoje', m => !sit(m) ? 'x' : p ? (faltam.has(m) ? 2 : 4) : sit(m) === 'a_confirmar' ? 0 : sit(m) === 'eleito' ? 2 : 4,
+        m => SEM_PREFEITURA.includes(m.id) ? 'Não tem prefeitura<br>' : tem && !m.cargo ? `Prefeito a confirmar${m.pref ? `<br>Eleito em 2024: ${esc(m.pref)}, ${esc(part(m.pref_part))}` : ''}<br>` : `${[esc(tem ? m.cargo : m.pref), esc(part(partidoDe(m))), tem && SITUACAO[m.cargo_sit]].filter(Boolean).join(', ')}<br>`);
+      return q(f.uf ? 'i' : 'g', (p ? `Prefeituras ${esc(Q.doPart(p))}` : 'O prefeito de hoje, cidade por cidade') + lugarMapa(), p ? (tem ? 'O prefeito de hoje, onde já foi conferido, e o eleito em 2024 nas demais' : 'Pelo partido de quem foi eleito') : 'Escolha um partido para ver onde ele governa', `<div class="mapa-m" id="mapaM"></div>
+        <div class="escala-cx"><div class="leg2">${(p ? [['5', tem ? `Prefeito ${esc(Q.doPart(p))}, conferido` : `Eleito ${esc(Q.peloPart(p))}`], tem && ['3', `Eleito ${esc(Q.peloPart(p))} em 2024, a confirmar`]].filter(Boolean) : tem ? cor : [['3', 'Prefeito eleito']]).map(([c, r]) => `<span><i style="background:var(--mapa-${c})"></i>${r}</span>`).join('')}</div><p>${peDoMapa()}</div>`);
     }
     // o mapa e, em volta dele, a mesma medida por região (ou estado), por tamanho de cidade, nos extremos e no total (ou quantas
     // cidades há em cada faixa). O país divide a linha com os gráficos; um estado sozinho ocupa a largura toda, e eles vêm embaixo
@@ -182,10 +196,13 @@
         celular: x => Q.cel({ nome: comUf(x), sub: x.cargo ? [esc(x.cargo), SITUACAO[x.cargo_sit]].filter(Boolean).join(', ') : x.cargo_sit ? aConfirmar(x) : semNome(x), v: partidoDe(x) ? lPart(partidoDe(x), part(partidoDe(x))) : '', pe: x.cargo_em ? `Conferido em ${dia(x.cargo_em)}, ${(PROVA.find(p => p[0] === x.cargo_grau) || [])[2] || ''}` : '' }),
         alto: ls => {
           const k = v => ls.filter(m => NO_CARGO.find(c => c[0] === v)[2](m.cargo_sit)).length, ok = ls.filter(m => m.cargo_sit && m.cargo_sit !== 'a_confirmar').length, semP = sem('prefeito'), semV = sem('prova').filter(m => m.cargo_grau), por = Q.porPartido(sem('partido').filter(m => !tem || m.cargo_sit !== 'a_confirmar').map(partidoDe));
-          return (tem ? frase(`${quantos(ls)}: <b>${num(ok)}</b> com o prefeito de hoje conferido em fonte com data, <b>${num(k('confirmar'))}</b> a confirmar. ${k('mudou') === 1 ? 'Um mudou' : `${num(k('mudou'))} mudaram`} de prefeito desde a eleição de 2024.`) : frase(`${quantos(ls)}, com o nome de quem foi eleito em 2024 ou em eleição suplementar.`))
-            + fx(tem && q('', 'Quem está no cargo', 'Toque para filtrar a lista', barras('prefeito', NO_CARGO.map(([v, rot, t]) => { const c = semP.filter(m => t(m.cargo_sit)).length; return [v, rot, v === 'temporario' ? 'estão entre os que mudaram' : '', num(c), c]; }))
-                + `<h3 class="tit3">Como o nome foi conferido</h3>${barras('prova', PROVA.map(([v, rot]) => { const c = semV.filter(m => m.cargo_grau === v).length; return [v, rot, '', num(c), c]; }))}`),
-              q('', 'Prefeituras por partido', tem ? 'Só as que têm o prefeito conferido' : 'Pelo partido do eleito', Q.abre(por.length, 11, i => barras('partido', por.slice(0, i).map(([p, c]) => [p, esc(part(p)), '', num(c), c])), { rotulo: `Mostrar os ${por.length} partidos` })));
+          const falta = aConfirmarDe().length, um = ls.length === 1;
+          return (tem && f.partido ? frase(`<b>${num(ls.length)}</b> ${um ? 'prefeitura' : 'prefeituras'} ${esc(Q.doPart(f.partido))} com o prefeito de hoje conferido em fonte com data.${falta ? ` Em ${falta === 1 ? 'outra' : `outras <b>${num(falta)}</b>`}, o eleito em 2024 era ${esc(Q.doPart(f.partido))} e o prefeito de hoje está a confirmar.` : ''}`)
+            : tem ? frase(`${quantos(ls)}: <b>${num(ok)}</b> com o prefeito de hoje conferido em fonte com data, <b>${num(k('confirmar'))}</b> a confirmar. ${k('mudou') === 1 ? 'Um mudou' : `${num(k('mudou'))} mudaram`} de prefeito desde a eleição de 2024.`) : frase(`${quantos(ls)}, com o nome de quem foi eleito em 2024 ou em eleição suplementar.`))
+            + (l => f.uf ? fx(governo(ls)) + fx(...l('t')) : fx(governo(ls), l('p')[0]) + (tem ? fx(...l('').slice(1)) : ''))(t => [
+              q(t, 'Prefeituras por partido', tem ? 'Só as que têm o prefeito conferido' : 'Pelo partido do eleito', Q.abre(por.length, 11, i => barras('partido', por.slice(0, i).map(([p, c]) => [p, esc(part(p)), '', num(c), c])), { rotulo: `Mostrar os ${por.length} partidos` })),
+              tem && q(t, 'Quem está no cargo', 'Toque para filtrar a lista', barras('prefeito', NO_CARGO.map(([v, rot, s]) => { const c = semP.filter(m => s(m.cargo_sit)).length; return [v, rot, v === 'temporario' ? 'estão entre os que mudaram' : '', num(c), c]; }))),
+              tem && q(t, 'Como o nome foi conferido', 'Da prova mais forte para a mais fraca', barras('prova', PROVA.map(([v, rot]) => { const c = semV.filter(m => m.cargo_grau === v).length; return [v, rot, '', num(c), c]; })))]);
         },
         nota: tem ? `Não existe cadastro oficial de prefeitos em exercício: o painel compara ato publicado, cadastros federais e notícia, e só afirma o que tem fonte com data. O partido é o atual em ${num(D.prefeitos.partido_atual)} municípios; nos demais, o da eleição. <a href="/sobre#prefeitos">Como é feito</a>`
           : 'O nome é o de quem foi <b>eleito</b> em 2024 ou em eleição suplementar, não de quem está no cargo hoje. <a href="/sobre#municipios">Método</a>', fontes: PREF_IDS },
@@ -219,7 +236,7 @@
       }
       document.getElementById('cif').innerHTML = ls.length ? c.alto(ls) : Q.nada('Nenhum município com estes filtros.');
       if (document.getElementById('mapaM')) {
-        bloco.pinta();
+        pinta();
         Q.aVista(corpo);
       }
       document.getElementById('t').closest('.fx').hidden = !ls.length;

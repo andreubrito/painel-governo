@@ -18,7 +18,7 @@ window.Q = (function () {
   // "Fulano (UNIÃO-MG)", como a Câmara escreve → "Fulano (União Brasil-MG)"
   const comPart = s => String(s || '').replace(/\(([^()/-]+)([-/][A-Z]{2})\)/g, (m, a, b) => `(${part(a)}${b})`);
   // artigo do nome do partido: "do PT", "da Rede"
-  const FEM = ['REDE', 'DEMOCRACIA CRISTÃ', 'DC'], doPart = p => `${FEM.includes(p) ? 'da' : 'do'} ${part(p)}`, paraPart = p => `para ${FEM.includes(p) ? 'a' : 'o'} ${part(p)}`;
+  const FEM = ['REDE', 'DEMOCRACIA CRISTÃ', 'DC'], doPart = p => `${FEM.includes(p) ? 'da' : 'do'} ${part(p)}`, paraPart = p => `para ${FEM.includes(p) ? 'a' : 'o'} ${part(p)}`, peloPart = p => `${FEM.includes(p) ? 'pela' : 'pelo'} ${part(p)}`;
   // "R$ 2,3 mi, 5% a mais que em 2024": variação em palavras
   const variou = (a, b, ano) => { const d = b ? 100 * (a / b - 1) : null; return d == null || !isFinite(d) || Math.abs(d) > 200 ? '' : Math.abs(d) < 0.05 ? `, o mesmo que em ${ano}` : `, ${pc(Math.abs(d))} a ${d > 0 ? 'mais' : 'menos'} que em ${ano}`; };
 
@@ -343,5 +343,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();
