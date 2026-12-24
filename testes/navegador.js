@@ -24,6 +24,7 @@
    visível, e todos os avisos visíveis têm de casar com a expressão. Sem a opção, qualquer aviso de falha é problema.
    Para uma prévia protegida da Vercel, passe o cabeçalho de acesso em PAINEL_BYPASS, ou um link de compartilhamento
    da prévia em PAINEL_COMPARTILHAR (ele grava o cookie de acesso antes das rotas). Nunca no código. */
+const fs = require('fs');
 const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
@@ -418,6 +419,10 @@ const letraEToque = () => {
               sobra: document.documentElement.scrollWidth - larg };
           });
           confere(s.marca && s.nome && s.selo && s.atual && !s.antigo && s.menu && s.busca && !s.duasMarcas && s.fundo && s.titulo && s.sobra <= 0, `${L} ${rota} tem o cabeçalho do painel (marca, menu em “${s.atual}”, busca) e o título na cor do painel`, s);
+          // o arquivo único é o que se manda por WhatsApp: tem de chegar inteiro e com nome de página
+          const [arq] = await Promise.all([pg.waitForEvent('download', { timeout: 20000 }).catch(() => null), pg.locator('a[download]', { hasText: 'em arquivo único' }).click()]);
+          const unico = arq ? { nome: arq.suggestedFilename(), bytes: fs.statSync(await arq.path()).size } : { nome: 'não baixou', bytes: 0 };
+          confere(/^\w+_2027\.html$/.test(unico.nome) && unico.bytes > 1e5, `${L} ${rota}: o arquivo único baixa inteiro, com nome terminado em .html`, unico);
           // cada aba: nada sai da tela, nenhuma lista escondida em caixa com rolagem própria, legenda acima do desenho
           const abas = [];
           for (let i = 0, n = await pg.locator('.co-tab').count(); i < n; i++) {

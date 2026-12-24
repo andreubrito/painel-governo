@@ -30,6 +30,14 @@
       "headers": [{ "key": "Cache-Control", "value": "private, max-age=86400, stale-while-revalidate=604800" }]
     },
     {
+      "source": "/ferramentas/Simulador_de_Coalizoes_2027",
+      "headers": [{ "key": "Content-Disposition", "value": "inline; filename=\"Simulador_de_Coalizoes_2027.html\"" }]
+    },
+    {
+      "source": "/ferramentas/Comissoes_e_Blocos_2027",
+      "headers": [{ "key": "Content-Disposition", "value": "inline; filename=\"Comissoes_e_Blocos_2027.html\"" }]
+    },
+    {
       "source": "/js/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
