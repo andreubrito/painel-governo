@@ -1139,6 +1139,14 @@ const letraEToque = () => {
           });
           confere(pf.tits.length >= 9 && ['Idade dos moradores', 'Condições de vida', 'Renda por pessoa', 'IDH', 'A economia por setor'].every(x => pf.tits.includes(x)) && pf.faixas === 18 && pf.moradores > 1.4e6 && pf.linhaAgua.includes(`${pf.agua}%`) && pf.oficial.length === 2 && pf.oficial[1].includes(pf.brasil.toLocaleString('pt-BR')) && pf.csv >= 4 && pf.linhas >= 4 && !pf.vazios, `${L} a aba Perfil traz ${pf.tits.length} quadros, com o PIB por habitante oficial (${pf.oficial.join(', ')})`, pf);
         }
+        // o estado de nome mais comprido no botão, e o ponto da cidade, que é maior: nada passa da janela nem encosta em outro
+        await vai('/municipio?id=2408003&comparar=pop'); await pg.waitForSelector('dialog[open] .cmpl');
+        const j3 = await pg.evaluate(() => {
+          const d = document.querySelector('dialog[open]'), c = d.querySelector('.jan__c'), ps = [...d.querySelectorAll('.cmpl circle')].map(e => { const b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, b.width / 2]; });
+          return { botoes: d.querySelector('.cmp__eu .troca').textContent, sobra: Math.max(d.scrollWidth - d.clientWidth, c.scrollWidth - c.clientWidth), pontos: ps.length, sobre: ps.reduce((a, x, i) => a + ps.slice(i + 1).filter(y => Math.hypot(x[0] - y[0], x[1] - y[1]) < x[2] + y[2] - .5).length, 0) };
+        });
+        confere(/Todas do Rio Grande do Norte/.test(j3.botoes) && j3.sobra <= 0 && j3.pontos > 5 && !j3.sobre, `${L} a comparação de Mossoró cabe na janela, com as ${j3.pontos} cidades sem um ponto em cima do outro`, j3);
+        await vai('/municipio?id=2611606'); await pg.waitForSelector('#ficha .regs');
         await pg.click('#aba-politica'); await pg.waitForSelector('#prefeitura');
         const f = await pg.evaluate(() => { const p = document.getElementById('prefeitura'), tp = p.textContent, cx = p.closest('.fx').textContent;
           return { aba: new URLSearchParams(location.search).get('aba'), eleito: /Na eleição/.test(cx) && /\d\d\/\d\d\/20\d\d/.test(cx), aviso: /Não existe cadastro público de prefeitos em exercício/.test(cx),

@@ -47,13 +47,13 @@ window.K = (function () {
     for (let v = Math.ceil(mn / passo - 1e-9) * passo; v <= mx + passo * 1e-9; v += passo) r.push(+v.toPrecision(10));
     return r;
   }
-  // cada ponto na altura mais próxima da linha em que não encosta em nenhum outro; o primeiro da lista fica nela
-  function enxame(xs, d) {
+  // cada ponto na altura mais próxima da linha em que não encosta em nenhum outro; o primeiro da lista, que é maior (d0 é a distância até ele), fica nela
+  function enxame(xs, d, d0) {
     const pos = [];
     xs.forEach((x, i) => {
-      const viz = pos.filter(p => Math.abs(p[0] - x) < d - .01), s = i % 2 ? 1 : -1;
-      const alt = [0, ...viz.flatMap(p => { const h = Math.sqrt(d * d - (p[0] - x) ** 2); return [p[1] + h, p[1] - h]; })].sort((a, b) => Math.abs(a) - Math.abs(b) || (a - b) * s);
-      pos.push([x, alt.find(y => viz.every(p => (p[0] - x) ** 2 + (p[1] - y) ** 2 >= d * d - .1))]);
+      const viz = pos.map((p, j) => [...p, j ? d : d0]).filter(p => Math.abs(p[0] - x) < p[2] - .01), s = i % 2 ? 1 : -1;
+      const alt = [0, ...viz.flatMap(p => { const h = Math.sqrt(p[2] ** 2 - (p[0] - x) ** 2); return [p[1] + h, p[1] - h]; })].sort((a, b) => Math.abs(a) - Math.abs(b) || (a - b) * s);
+      pos.push([x, alt.find(y => viz.every(p => (p[0] - x) ** 2 + (p[1] - y) ** 2 >= p[2] ** 2 - .1))]);
     });
     return pos;
   }
@@ -110,10 +110,11 @@ window.K = (function () {
     let r = siglas ? (estreito ? 12 : 16) : l.length <= 60 ? (estreito ? 5 : 6) : l.length <= 260 ? 4.5 : 3.6;
     const ordem = [eu, ...l.filter(x => x !== eu).sort((a, b) => a[k] - b[k])].filter(Boolean), LIM = estreito ? 200 : 230;
     let X, pos;
+    const raioEu = () => siglas ? r : Math.max(r * 1.45, 7);
     for (;;) {
-      const pad = Math.max(r, 9) + 3;
+      const pad = Math.max(r, 9) + 3, vao = r > 5 ? 2 : 1;
       X = v => mx > mn ? pad + (W - 2 * pad) * (e(v) - e(mn)) / (e(mx) - e(mn)) : W / 2;
-      pos = enxame(ordem.map(x => X(x[k])), 2 * r + (r > 5 ? 2 : 1));
+      pos = enxame(ordem.map(x => X(x[k])), 2 * r + vao, (eu ? raioEu() : r) + r + vao);
       if (siglas || r < 1.6 || Math.max(...pos.map(p => p[1])) - Math.min(...pos.map(p => p[1])) <= LIM) break;
       r *= .85;
     }
@@ -127,7 +128,7 @@ window.K = (function () {
     const rotEixo = eixo.map(([x, t]) => { const w = largura(t, 13, 400), a = x - w / 2 < 0 ? 'start' : x + w / 2 > W ? 'end' : 'middle', x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2; if (x0 < ultimo + 12) return ''; ultimo = x0 + w; return `<text class="ex" x="${f1(x)}" y="${f1(baixo + 20)}" text-anchor="${a}">${esc(t)}</text>`; }).join('');
     const tm = `No meio, ${M.f(med)}`, wm = largura(tm, 13, 400), am = xm - wm / 2 < 0 ? 'start' : xm + wm / 2 > W ? 'end' : 'middle';
     const dica = x => esc(`<b>${esc(x.nome)}</b><br>${M.f(x[k])}<br>${lugarDe(l, k, x[k])}${g.um} de ${l.length}`);
-    const ponto = (x, i) => { const c = `<circle cx="${f1(pos[i][0])}" cy="${f1(pos[i][1])}" r="${f1(x === eu && !siglas ? Math.max(r * 1.45, 7) : r)}"/>${siglas ? `<text x="${f1(pos[i][0])}" y="${f1(pos[i][1] + (estreito ? 4.4 : 4.8))}" text-anchor="middle">${x.sigla}</text>` : ''}`; return `<a href="${x.url}" data-i="${x.id}" data-d="${dica(x)}" tabindex="-1" aria-label="${siglas ? `${x.sigla}, ` : ''}${esc(x.nome)}: ${esc(M.f(x[k]))}"${x === eu ? ' class="eu"' : ''}>${c}</a>`; };
+    const ponto = (x, i) => { const c = `<circle cx="${f1(pos[i][0])}" cy="${f1(pos[i][1])}" r="${f1(x === eu ? raioEu() : r)}"/>${siglas ? `<text x="${f1(pos[i][0])}" y="${f1(pos[i][1] + (estreito ? 4.4 : 4.8))}" text-anchor="middle">${x.sigla}</text>` : ''}`; return `<a href="${x.url}" data-i="${x.id}" data-d="${dica(x)}" tabindex="-1" aria-label="${siglas ? `${x.sigla}, ` : ''}${esc(x.nome)}: ${esc(M.f(x[k]))}"${x === eu ? ' class="eu"' : ''}>${c}</a>`; };
     return `<svg class="cmpl${siglas ? ' cmpl--s' : ''}" width="${W}" height="${H}" viewBox="0 ${f1(alto)} ${W} ${H}" role="group" aria-label="${esc(`${M.t}: ${l.length} ${g.nome}, de ${M.f(mn)} a ${M.f(mx)}. ${tm}.`)}">
       <g aria-hidden="true">${eixo.map(([x]) => `<path class="gr" d="M${f1(x)} ${f1(alto + 26)}V${f1(baixo + 4)}"/>`).join('')}<path class="ln" d="M0 0H${W}"/><path class="md" d="M${f1(xm)} ${f1(alto + 22)}V${f1(baixo + 4)}"/>
       <text class="mdt" x="${f1(am === 'start' ? 0 : am === 'end' ? W : xm)}" y="${f1(alto + 14)}" text-anchor="${am}">${esc(tm)}</text>${rotEixo}

@@ -1233,6 +1233,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .cmp__m{flex-wrap:nowrap;margin:16px calc(-1*var(--m)) 0;padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.cmp__m::-webkit-scrollbar{display:none}
   .fch .cmp__m button{flex:none;min-height:44px;border-radius:22px;font-size:16px}
   .cmp__eu{margin-top:18px}.cmp__eu strong{font-size:36px;line-height:44px}
+  .cmp__eu .troca{max-width:100%}.fch .cmp__eu .troca button{min-width:0;padding:4px 13px;white-space:normal}   /* "Todas do Rio Grande do Norte" em duas linhas */
   .cmp__l{columns:2;column-gap:28px}.cmp__l li{padding:9px 0 10px;font-size:16px}
   .fch .troca{border-radius:24px}.fch .troca button{min-height:44px;border-radius:21px;font-size:15px}
   .fch .carta__bt{width:44px;height:44px;padding:0;justify-content:center;border-radius:22px}.carta__bt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
