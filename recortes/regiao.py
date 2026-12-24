@@ -29,7 +29,9 @@ MARGEM = 12                   # quanto o desenho passa da borda do quadro: a pá
 TOL = 1.1                     # menor detalhe que se guarda, em unidades do desenho (meio ponto da tela)
 TOL_DIVISA = 2                # nas divisas, um ponto: são metade do peso dos quadros
 AREA_MIN = {"a": 170, "u": 80, "p": 40}
-Z_ESTADUAIS = 8               # abaixo disso (estado inteiro ou município enorme), só as rodovias federais e as estaduais de pista dupla
+Z_ESTADUAIS = 8               # abaixo disso (estado inteiro ou município enorme), só as rodovias federais e as estaduais compridas
+PAIS_MIN = 9000               # pedaço de outro país que merece o nome, no quadrado do desenho
+KM_TRONCO = 300               # comprida: a partir de quantos quilômetros, somando os trechos pavimentados
 N_SEDES = {5: 60, 6: 40, 7: 40}    # quantas sedes o quadro leva nos níveis em que ele cobre centenas de cidades
 
 
@@ -218,10 +220,15 @@ def contornos(malha, lista):
             Divisas({uf: _continente(a) for uf, a in malha["uf"].items()}))
 
 
-def vistas(municipios, estados):
+def vistas(municipios, estados, paises=()):
     """A janela de cada município e de cada estado, o contorno e quem faz divisa, com o ponto para o número ou a sigla.
 
-    Devolve {ibge: {"v", "d", "div": [[ibge, x, y]]}} e {uf: {"v", "d", "div": [[uf, x, y]]}}."""
+    `paises`: [[nome, polígono]] de coleta/carta.py. Devolve {ibge: {"v", "d", "div": [[ibge, x, y]], "pais": [[nome, x, y]]}} e
+    {uf: {"v", "d", "div": [[uf, x, y]], "pais": ...}}; "pais" só existe onde a janela pega outro país."""
+    fora = []
+    for nome, p in paises:
+        ps = _pontos(p[0])
+        fora.append((nome, ps, (min(x for x, _ in ps), min(y for _, y in ps), max(x for x, _ in ps), max(y for _, y in ps))))
     saida = []
     for divisas, moldura in ((municipios, {}), (estados, {"larg": 0.62, "alt": 0.8, "kmin": 0.5})):
         por = {}
@@ -230,6 +237,14 @@ def vistas(municipios, estados):
             aqui, solto = divisas.nivel(v["z"]), divisas.nivel(max(v["z"] - 3, 4))      # para achar o meio do vizinho basta o contorno mais solto
             pedacos = [(j, tracado(solto[j], v)[1]) for j in (sorted(divisas.vizinhos.get(i, ())) if divisas is municipios else [o for o in sorted(aqui) if o != i])]
             por[i] = {"v": v, "d": tracado(aqui[i], v)[0], "div": [[j, *meio(m[1])] for j, m in pedacos if m]}
+            e = 512 * 2 ** v["z"]
+            x0, y0, x1, y1 = 2 * v["x"] / e, 2 * v["y"] / e, 2 * (v["x"] + LARG / v["k"]) / e, 2 * (v["y"] + ALT / v["k"]) / e
+            maior = {}
+            for nome, ps, c in fora:
+                if c[0] < x1 and c[2] > x0 and c[1] < y1 and c[3] > y0 and (m := tracado([ps], v)[1]) and m[0] > maior.get(nome, (PAIS_MIN,))[0]:
+                    maior[nome] = m
+            if maior:
+                por[i]["pais"] = [[nome, *meio(m[1])] for nome, m in sorted(maior.items())]
         saida.append(por)
     return saida
 
@@ -242,6 +257,11 @@ def ler(base):
         return {"sede": {}, "rod": [], "agua": [], "urb": [], "pais": []}
     with gzip.open(p, "rt", encoding="utf-8") as f:
         return json.load(f)
+
+
+def _km(l):
+    """Comprimento de um traço [x, y, x, y...] em décimos de milésimo de grau."""
+    return sum(math.hypot((x2 - x1) * math.cos(math.radians(y1 / 1e4)), y2 - y1) for x1, y1, x2, y2 in zip(l[0::2], l[1::2], l[2::2], l[3::2])) * 111.2 / 1e4
 
 
 def _pontos(a):
@@ -277,13 +297,16 @@ class Quadros:
 
     def __init__(self, carta, municipios, estados, lista):
         self.lista, self.municipios, self.estados, self.nivel = lista, municipios, estados, {}
-        rod = [(sigla, classe, dupla, _pontos(l)) for classe, dupla, sigla, l in carta["rod"]]
+        rod = [(sigla, classe, _pontos(l)) for classe, sigla, l in carta["rod"]]
+        km = {}
+        for classe, sigla, l in carta["rod"]:
+            km[sigla] = km.get(sigla, 0) + _km(l)
         # traço comprido vai em pedaços, para o quadro não percorrer a rodovia inteira
         pedacos = lambda l: [l[k:k + 41] for k in range(0, len(l) - 1, 40)]
-        self.f = _Camada([(sigla, [p]) for sigla, classe, _, l in rod if classe == 1 for p in pedacos(l)])
-        self.e = _Camada([(sigla, [p]) for sigla, classe, _, l in rod if classe == 2 for p in pedacos(l)])
-        self.dupla = _Camada([(sigla, [p]) for sigla, classe, dupla, l in rod if classe == 1 or dupla for p in pedacos(l)])
-        self.poligono = {k: _Camada([(None, [_pontos(a) for a in p]) for p in carta[n]]) for k, n in (("a", "agua"), ("u", "urb"), ("p", "pais"))}
+        self.f = _Camada([(sigla, [p]) for sigla, classe, l in rod if classe == 1 for p in pedacos(l)])
+        self.e = _Camada([(sigla, [p]) for sigla, classe, l in rod if classe == 2 for p in pedacos(l)])
+        self.tronco = _Camada([(sigla, [p]) for sigla, classe, l in rod if classe == 1 or (sigla and km[sigla] >= KM_TRONCO) for p in pedacos(l)])
+        self.poligono = {k: _Camada([(None, [_pontos(a) for a in p]) for p in ps]) for k, ps in (("a", carta["agua"]), ("u", carta["urb"]), ("p", [x[1] for x in carta["pais"]]))}
         pop = lambda i: lista[i].get("pop") or 0
         self.sedes = sorted(((i, *_mundo(*p)) for i, p in carta["sede"].items() if i in lista), key=lambda x: (-pop(x[0]), x[0]))
 
@@ -322,7 +345,7 @@ class Quadros:
             d = areas(camada, AREA_MIN[k], TOL).get(None)
             if d:
                 q[k] = d
-        for k, camada in (("e", self.e if z >= Z_ESTADUAIS else None), ("f", self.f if z >= Z_ESTADUAIS else self.dupla)):
+        for k, camada in (("e", self.e if z >= Z_ESTADUAIS else None), ("f", self.f if z >= Z_ESTADUAIS else self.tronco)):
             d, placas = self._tracos(camada, moldura, aqui) if camada else ("", [])
             if d:
                 q[k] = d

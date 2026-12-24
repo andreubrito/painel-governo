@@ -52,6 +52,7 @@ DESTINO_EM = "case when modalidade in ('40','41') then 'm' when modalidade in ('
 N_LISTA = 60            # empreendimentos e propostas de programa na ficha
 N_CIDADES = 15          # cidades que mais receberam, na ficha do estado (pedido do André de 24/12/2026)
 N_PARECIDAS = 25        # com quantas cidades de população próxima uma cidade se compara; a capital se compara com as outras capitais
+SEM_PREFEITURA = {"5300108", mapas.NORONHA}
 DIAS_HOJE = 7
 
 
@@ -533,18 +534,18 @@ class _Gerador:
         dois = [sq for (sq,) in q(f"select sq from v26 where cargo = 1 and turno = {turno} group by 1 order by sum(votos) desc limit 2")]
         if len(dois) == 2:
             brasil = dict(q(f"select sq, votos from read_parquet('{self.base}/eleicoes/candidatos_2026.parquet') where cargo = 1 and turno = {turno}"))   # com o exterior
-            parte = lambda sq, onde, grupo: dict(q(f"select {grupo}, round(100.0 * sum(votos) filter (sq = '{sq}') / sum(votos), 2) from v26 where cargo = 1 and turno = {turno} {onde} group by 1"))
+            parte = lambda sq, grupo, t=turno: dict(q(f"select {grupo}, round(100.0 * sum(votos) filter (sq = '{sq}') / sum(votos), 2) from v26 where cargo = 1 and turno = {t} group by 1"))
             self.pres = {"turno": turno, "cands": [cand[(sq, turno)][:2] for sq in dois], "br": [round(100.0 * brasil[sq] / sum(brasil.values()), 2) for sq in dois]}
-            ufs = [parte(sq, "", "uf") for sq in dois]
+            ufs = [parte(sq, "uf") for sq in dois]
             self.pres["uf"] = {uf: [x.get(uf) for x in ufs] for uf in ufs[0]}
-            for i, v in parte(dois[0], "", "ibge").items():
-                self.lin[i]["pres"] = round(v, 1) if v is not None else None
+            for t in range(1, turno + 1):
+                for i, v in parte(dois[0], "ibge", t).items():
+                    self.lin[i]["pres" if t == turno else f"pres{t}"] = round(v, 1) if v is not None else None
             # o mais votado, turno a turno, no país (com o exterior) e em cada estado: é com isso que a cidade se compara
             self.pres["turnos"] = {}
             for t in range(1, turno + 1):
                 pais = dict(q(f"select sq, votos from read_parquet('{self.base}/eleicoes/candidatos_2026.parquet') where cargo = 1 and turno = {t}"))
-                por = dict(q(f"select uf, round(100.0 * sum(votos) filter (sq = '{dois[0]}') / sum(votos), 2) from v26 where cargo = 1 and turno = {t} group by 1"))
-                self.pres["turnos"][t] = {"br": round(100.0 * pais[dois[0]] / sum(pais.values()), 2), "uf": por}
+                self.pres["turnos"][t] = {"br": round(100.0 * pais[dois[0]] / sum(pais.values()), 2), "uf": parte(dois[0], "uf", t)}
         con.execute("create table ps(sq varchar, pid varchar)")
         con.executemany("insert into ps values (?, ?)", list(self.pid_sq.items()))
         self.votos_mun = defaultdict(dict)       # pid → ibge → [votos, total do cargo no município], 1º turno
@@ -620,9 +621,10 @@ class _Gerador:
             self.uf[uf]["contorno"], centros = mapas.encarte(malha, uf, [i for i, x in self.T.lista.items() if x["uf"] == uf])
             self.centro.update(centros)
         # o lugar na região: a janela de cada ficha e os quadros que elas dividem; sem a base cartográfica, só as divisas
+        carta = regiao.ler(self.base)
         municipios, estados = regiao.contornos(malha, self.T.lista)
-        janelas = regiao.vistas(municipios, estados)
-        regiao.gerar(regiao.ler(self.base), municipios, estados, self.T.lista, janelas, self.saida, self.gravar)
+        janelas = regiao.vistas(municipios, estados, carta["pais"])
+        regiao.gerar(carta, municipios, estados, self.T.lista, janelas, self.saida, self.gravar)
         for vista, alvo in zip(janelas, (self.f, self.e)):
             for k, x in vista.items():
                 alvo[k]["mapa"] = {**x, "v": [x["v"][c] for c in ("z", "k", "x", "y")]}
@@ -653,15 +655,17 @@ class _Gerador:
             self.f[i]["ver_sem_foto"] = sem
 
     # ------------------------------------------------------------------ o que as fichas do estado dividem
-    CAMPOS_UF = ["id", "nome", "pop", "pref", "part", "sit", "rep", "em", "bf", "pib", "pres", "x", "y", "idh", "idade", "renda", "area", "dens"]
+    CAMPOS_UF = ["id", "nome", "pop", "pref", "part", "sit", "rep", "em", "bf", "pib", "pres1", "pres", "x", "y", "idh", "idade", "renda", "area", "dens"]
 
     def _linha_uf(self, i):
         """Uma cidade nos mapas, tabelas e réguas: repasses, emendas e PIB por habitante, Bolsa Família por mil habitantes, IDHM, idade mediana e renda."""
         x, n, pop = self.T.lista[i], self.lin[i], self.T.lista[i]["pop"]
         hab = lambda v, c=0, k=1: None if v is None or not pop else round(k * v / pop, c) if c else _i(k * v / pop)
         sit = (self.f[i].get("no_cargo") or {}).get("situacao")
-        return [i, x["nome"], pop, n.get("cargo"), n.get("cargo_part"), {"a_confirmar": 0}.get(sit, 1) if sit else None, hab(n.get("rep")),
-                hab(self.emh.get(i, 0 if self.emh else None)), hab(n.get("bf"), 1, 1000), hab(x["pib"]), n.get("pres")] + list(getattr(self, "centro", {}).get(i) or [None, None]) + self._basicos(i, x)
+        # Brasília e Noronha não têm prefeitura: o dinheiro entra pelo governo do Distrito Federal ou do estado, e o número por habitante enganaria
+        sem = i in SEM_PREFEITURA
+        return [i, x["nome"], pop, n.get("cargo"), n.get("cargo_part"), {"a_confirmar": 0}.get(sit, 1) if sit else None, None if sem else hab(n.get("rep")),
+                None if sem else hab(self.emh.get(i, 0 if self.emh else None)), hab(n.get("bf"), 1, 1000), hab(x["pib"]), n.get("pres1"), n.get("pres")] + list(getattr(self, "centro", {}).get(i) or [None, None]) + self._basicos(i, x)
 
     def _basicos(self, k, x):
         """IDHM, idade mediana, renda por pessoa, área e densidade (pela população do Censo) de uma cidade ou de um estado."""
@@ -680,9 +684,9 @@ class _Gerador:
         em = {i: {t: por[i][0] / x["pop"] for t, por in getattr(self, "emh_tipo", {}).items() if t != "*" and i in por} for i, x in lista.items() if x["pop"]}
         capitais = sorted(CAPITAIS & set(lista))
         for i, x in lista.items():
-            if not x["pop"] or i in (mapas.NORONHA, "5300108"):
+            if not x["pop"] or i in SEM_PREFEITURA:
                 continue
-            grupo = [k for k in capitais if k != i] if i in CAPITAIS else sorted((k for k in por_uf[x["uf"]] if k != i), key=lambda k: abs(math.log(lista[k]["pop"] / x["pop"])))[:N_PARECIDAS]
+            grupo = [k for k in capitais if k != i and k not in SEM_PREFEITURA] if i in CAPITAIS else sorted((k for k in por_uf[x["uf"]] if k != i), key=lambda k: abs(math.log(lista[k]["pop"] / x["pop"])))[:N_PARECIDAS]
             if len(grupo) < 4:
                 continue
             meio = lambda por: {k: v for k in {k for g in grupo for k in por.get(g, {})} | set(por.get(i, {})) if (v := _i(statistics.median(por.get(g, {}).get(k, 0) for g in grupo))) > 0}

@@ -97,14 +97,28 @@ window.T = (function () {
   }
 
   // ---------- urnas e rankings de 2026 ----------
-  const doTurno = (v, c) => v[c + '2'] || v[c + '1'];
-  // presidente: o mesmo candidato no lugar, no estado e no país. lugares = [[nome, percentual, é o da página?]]
+  // os turnos que a urna do lugar tem; com dois, um botão troca de um para o outro, e abre no segundo (?presidente=1, ?governador=1)
+  const turnos = (v, cargo) => ['1', '2'].filter(t => v[cargo + t]);
+  const porTurno = (v, cargo, corpo) => { const l = turnos(v, cargo); return l.length > 1 ? Q.troca(cargo, l.map(t => [t, `${t}º turno`]), corpo, '2', 'Turno da eleição') : l.length ? corpo(l[0]) : ''; };
+  const notaTurno = (v, cargo) => turnos(v, cargo).length === 1 ? ' Decidido no 1º turno.' : '';
+  // o candidato que o painel acompanha em todos os lugares (comp.pres.cands[0]): percentual dele na urna v, em cada turno
+  const pcPres = (v, comp, t = comp.pres.turno) => { const w = v['presidente' + t], c = w && w.c.find(x => x[0] === comp.pres.cands[0][0]); return w ? 100 * (c ? c[2] : 0) / w.total : null; };
+  const nomePres = comp => `${esc(comp.pres.cands[0][0])}`;
+  // votos dele no lugar, no estado e no país. lugares(t) = [[nome, percentual, é o da página?]]
   function presidente(v, comp, lugares) {
-    const k = comp.pres.cands[0], w = v['presidente' + comp.pres.turno], r = w.c.find(c => c[0] !== k[0]);
-    return `<ol class="bh">${lugares.map(x => `<li${x[2] ? ' class="eu"' : ''}><span>${esc(x[0])}</span><span>${pc(x[1])}</span>${Q.trilho(x[1], 100)}</li>`).join('')}</ol>${w.n === 2 && r ? `<p class="sub" style="margin-top:8px">O restante foi para ${esc(r[0])} (${esc(part(r[1]))}).</p>` : ''}`;
+    const k = comp.pres.cands[0];
+    return porTurno(v, 'presidente', t => {
+      const w = v['presidente' + t], o = w.c.filter(c => c[0] !== k[0]), diz = c => `${esc(c[0])} (${esc(part(c[1]))})`;
+      return `<ol class="bh">${lugares(t).filter(x => x[1] != null).map(x => `<li${x[2] ? ' class="eu"' : ''}><span>${esc(x[0])}</span><span>${pc(x[1])}</span>${Q.trilho(x[1], 100)}</li>`).join('')}</ol>${!o.length ? '' : `<p class="sub" style="margin-top:8px">${w.n === 2 ? `O restante foi para ${diz(o[0])}.` : `${o[0][2] > (w.c.find(c => c[0] === k[0]) || [0, 0, 0])[2] ? 'Na frente' : 'Em seguida'}, ${diz(o[0])}, com ${pc(100 * o[0][2] / w.total)}.`}</p>`}`;
+    });
   }
-  const pcPres = (v, comp) => { const w = v['presidente' + comp.pres.turno], c = w && w.c.find(x => x[0] === comp.pres.cands[0][0]); return w ? 100 * (c ? c[2] : 0) / w.total : null; };
-  const tituloPres = comp => [`Presidente, ${comp.pres.turno}º turno`, `Votos em ${esc(comp.pres.cands[0][0])} (${esc(part(comp.pres.cands[0][1]))}), 2026`];
+  // do 1º ao 2º turno, em cada lugar: o ponto claro é o primeiro, o cheio é o segundo
+  function doisTurnos(comp, lugares) {
+    const a = lugares('1'), b = lugares('2'), l = a.map((x, i) => [x[0], x[1], b[i][1], x[2]]).filter(x => x[1] != null && x[2] != null);
+    if (!l.length) return '';
+    return Q.linhasDePontos(['', '1º turno', '2º turno', 'Mudança'], l.map(x => [x[3] ? `<b>${esc(x[0])}</b>` : esc(x[0]), [[x[1], 'v1', '1º turno'], [x[2], '', '2º turno']], [pc(x[1]), pc(x[2]), `${x[2] >= x[1] ? '+' : '−'}${n(Math.abs(x[2] - x[1]), 1)}`]]), { c: 'dp--v' })
+      + `${Q.leg2([['l', '1º turno'], ['', '2º turno']])}<p class="fonte">A mudança está em pontos percentuais dos votos válidos.</p>`;
+  }
   const csvUrna = (v, nome) => Q.csv(nome, [['Candidato', x => x[0]], ['Partido', x => x[1]], ['Votos', x => x[2]], ['% dos votos em candidatos', x => (100 * x[2] / v.total).toFixed(2).replace('.', ',')], ['Eleito', x => x[4] ? 'sim' : 'não']], v.c);
 
   // deputados mais votados: uf = lista de candidatos do estado, v = { total, n, l: [[posição na lista, votos]] }
@@ -130,5 +144,5 @@ window.T = (function () {
   }
   const nomePac = t => P.nomeProprio(String(t)).replace(/^Novo PAC - /i, '').replace(/ - OGU$/, '').replace('Cidades Sustentáveis e Resilientes - ', '').replace('Prevenção a Desastres Naturais: ', '');
 
-  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, doTurno, presidente, pcPres, tituloPres, csvUrna, deputados, linhaBf, fgts, nomePac };
+  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, fgts, nomePac };
 })();

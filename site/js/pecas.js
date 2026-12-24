@@ -45,6 +45,7 @@ window.Q = (function () {
 
   // ---------- desenhos simples ----------
   const LUPA = '<svg class="lupa" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>';
+  const AMPLIA = '<svg class="ampl" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 1.5h4v4M12.5 1.5L8 6M5.5 12.5h-4v-4M1.5 12.5L6 8"/></svg>';
   const leg2 = l => `<div class="leg2">${l.map(x => `<span><i class="${x[0]}"></i>${x[1]}</span>`).join('')}</div>`;
   const EMP_PAGO = [['l', 'Empenhado'], ['', 'Já pago']];
   // colunas: x = [rótulo, total, parte cheia, dica, classe]; h em pixels; topo escreve o valor acima. A altura de cada coluna é
@@ -108,6 +109,9 @@ window.Q = (function () {
   const avUf = uf => P.UFS[uf] ? `<span class="av av--uf" aria-hidden="true">${P.bandeira(uf, 'band--fio')}</span>` : av('', '');
   // linha curta das tabelas no celular: foto e nome, o número principal à direita e a barra embaixo
   const cel = ({ foto, nome, sub, v, vs, tr, pe }) => `<div class="lc${foto ? ' lc--foto' : ''}">${foto || ''}<div class="lc__n">${nome}${sub ? `<span class="sub">${sub}</span>` : ''}</div>${v != null ? `<div class="lc__v">${v}${vs ? `<span class="sub">${vs}</span>` : ''}</div>` : ''}${tr || ''}${pe ? `<div class="lc__p sub">${pe}</div>` : ''}</div>`;
+  /* uma linha por assunto e, nela, um ponto para cada lugar na mesma régua de 0 a 100. cab = [título, ...colunas];
+     l = [[assunto, [[valor, classe do ponto, nome do lugar]], [texto de cada coluna]]] */
+  const linhasDePontos = (cab, l, { fmt = pc, eixo = ['0%', '50%', '100%'], c = '' } = {}) => `<div class="dp ${c}" style="--k:${cab.length - 1}"><div class="dp__c"><span>${cab[0]}</span><span class="dp__e">${eixo.map(x => `<i>${x}</i>`).join('')}</span>${cab.slice(1).map(x => `<span>${x}</span>`).join('')}</div>${l.map(([rot, vs, cs]) => { const xs = vs.map(v => v[0]).filter(v => v != null); return `<div><span>${rot}</span><span class="dp__t">${xs.length > 1 ? `<b style="left:${Math.min(...xs).toFixed(1)}%;width:${(Math.max(...xs) - Math.min(...xs)).toFixed(1)}%"></b>` : ''}${vs.map(([v, k, nome]) => v == null ? '' : `<i class="${k}" style="left:${v.toFixed(1)}%" data-d="${esc(`<b>${nome}</b><br>${rot}: ${fmt(v)}`)}"></i>`).join('')}</span>${cs.map(x => `<span>${x}</span>`).join('')}</div>`; }).join('')}</div>`;
   // tabela pequena, sem ordenação: cab = [[título, à direita?]]
   const tq = (cab, ls, c = '') => `<table class="tq ${c}"><thead><tr>${cab.map(x => { const t = x[0] ? 'th' : 'td'; return `<${t}${x[0] ? ' scope="col"' : ''}${x[1] ? ' class="n"' : ''}>${x[0]}</${t}>`; }).join('')}</tr></thead><tbody>${ls.map(l => `<tr>${l.map((x, i) => `<td${cab[i][1] ? ' class="n"' : ''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const mini = (v, f, anos) => { const mx = Math.max(...v, 1); return `<span class="mini" role="img" aria-label="${esc(v.map((x, i) => `${anos[i]}: ${f(x)}`).join(', '))}">${v.map((x, i) => `<i class="${i === v.length - 2 ? 'u' : ''}" style="height:${(24 * Math.max(x, 0) / mx).toFixed(1)}px" data-d="${anos[i]}: ${f(x)}"></i>`).join('')}</span>`; };
@@ -183,22 +187,14 @@ window.Q = (function () {
   const curto = h => h.replace('<section class="fx', '<section class="fx cel5');
   const q = (c, t, sub, corpo) => `<div class="q ${c}"><h2>${t}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}${corpo}</div>`;
   const vai = (k, t, sec) => `<button type="button" class="ver" data-ir="${k}"${sec ? ` data-sec="${sec}"` : ''}>${t}</button>`;
-  const regs = (l, nota) => l.length ? `<div class="regs">${l.map(x => `<div><span>${x[0]}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span></div>`).join('')}${nota ? `<p class="fonte">${nota}</p>` : ''}</div>` : '';
+  // quadros de número com o desenho embaixo: x = [rótulo, valor, desenho, frase, medida]. Com medida, o quadro inteiro é um botão que
+  // abre a comparação em tamanho grande (paginas/comparar.js)
+  const regs = (l, nota) => l.length ? `<div class="regs">${l.map(x => { const t = `<span>${x[0]}${x[4] ? AMPLIA : ''}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span>`; return x[4] ? `<button type="button" data-cmp="${x[4]}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}${nota ? `<p class="fonte">${nota}</p>` : ''}</div>` : '';
   // o que está em aberto: até três números que levam à aba certa. x = [aba, número, frase]
   const aberto = l => l.length ? `<div class="abt"><h3>Em andamento com a União</h3><div>${l.map(x => `<button type="button" data-ir="${x[0]}"><strong>${x[1]}</strong><span class="sub">${x[2]}</span></button>`).join('')}</div></div>` : '';
   // sem nome ainda, só a frase: o retrato vazio e o título grande anunciavam uma informação que não existe
   const preside = (foto, nome, p, txt) => !nome ? `<div class="pcam pcam--falta"><span class="sub">${txt}</span></div>` : `<div class="pcam">${foto}<div><b>${nome}</b>${p ? ` <span class="nada">${esc(part(p))}</span>` : ''}<span class="sub">${txt}</span></div></div>`;
 
-  // ---------- satélite: a imagem mostra a região, o encarte mostra o lugar no estado ou no país ----------
-  // s = { v: [zoom, escala, x, y], d: contorno, viz: contornos vizinhos }. O contorno vem em meios pontos de uma janela de 392 × 240,
-  // e a escala, em pontos por pixel da imagem: por isso ela dobra aqui, para a imagem cair debaixo do contorno
-  function satelite(s, nome, alt, encarte, credito) {
-    if (!s || !s.v) return '';
-    const [z, pontos, x, y] = s.v, k = 2 * pontos, L = 512, W = 784, H = 480, im = [], sem = new Set(s.sem);   // sem: quadros que a coleta ainda não trouxe
-    for (let c = Math.floor(x / L); (c * L - x) * k < W; c++) for (let l = Math.floor(y / L); (l * L - y) * k < H; l++) if (c >= 0 && l >= 0 && !sem.has(`${c}-${l}`)) im.push(`<image href="/recortes/sat/${z}/${c}-${l}.avif" x="${((c * L - x) * k).toFixed(1)}" y="${((l * L - y) * k).toFixed(1)}" width="${(L * k + .8).toFixed(1)}" height="${(L * k + .8).toFixed(1)}" preserveAspectRatio="none"/>`);
-    const viz = (s.viz || []).map(v => Array.isArray(v) ? v[1] : v).join('');
-    return `<figure class="sat"><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${im.join('')}<path d="${viz}"/><path class="eu" d="${s.d}"/></svg><span class="nm" style="left:16px;top:12px">${esc(nome)}</span>${encarte || ''}</div><figcaption class="sub">Satélite: ${esc(credito || 'Sentinel-2 cloudless, EOX, com dados Copernicus')}</figcaption></figure>`;
-  }
   // encarte: c = {w, h, d}; marca = contorno do estado (texto) ou [x, y] da cidade; largura em pixels, com até 76 de altura
   const encarte = (c, marca, rot, largura, larg = c && Math.round(Math.min(largura, 76 * c.w / c.h))) => !c ? '' : `<div class="enc"><svg viewBox="0 0 ${c.w} ${c.h}" style="width:${larg}px" aria-hidden="true"><path d="${c.d}"/>${Array.isArray(marca) ? `<circle cx="${marca[0]}" cy="${marca[1]}" r="${(5 * c.w / larg).toFixed(1)}" style="stroke-width:${(1.6 * c.w / larg).toFixed(1)}"/>` : marca ? `<path class="eu" d="${marca}"/>` : ''}</svg><span>${rot}</span></div>`;
 
@@ -233,11 +229,47 @@ window.Q = (function () {
     if (l.k >= l.total) b.remove();
   });
 
+  // ---------- janela por cima da página: Esc, o botão ou um clique fora fecham, e o foco volta para onde estava ----------
+  let jan = null, aoFechar = null;
+  const fecho = '<button type="button" class="jan__x" data-fecha aria-label="Fechar"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>';
+  // devolve o corpo da janela, já à vista (dá para medir). fecha() roda quando ela sai da tela
+  function janela(titulo, sub, corpo, classe = '', fecha = null) {
+    if (!jan) {
+      jan = document.createElement('dialog');
+      jan.setAttribute('aria-labelledby', 'janTit');
+      jan.addEventListener('click', ev => { if (ev.target === jan || ev.target.closest('[data-fecha]')) jan.close(); });
+      jan.addEventListener('close', () => { some(); jan.innerHTML = ''; const f = aoFechar; aoFechar = null; if (f) f(); });
+      document.body.append(jan);
+    }
+    jan.className = 'jan ' + classe; aoFechar = fecha;
+    jan.innerHTML = `<div class="jan__c fch"><header class="jan__h"><div><h2 id="janTit">${titulo}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${fecho}</header>${corpo}</div>`;
+    if (!jan.open) jan.showModal();
+    jan.scrollTop = 0;
+    return jan.firstElementChild;
+  }
+
+  // ---------- duas leituras do mesmo quadro, com um botão que troca: "1º turno" e "2º turno", "Total" e "Por habitante" ----------
+  // opcoes = [[valor, rótulo]]; campo = o nome na URL; padrao fica fora dela. Quadros com o mesmo campo trocam juntos
+  function troca(campo, opcoes, corpo, padrao = opcoes[0][0], rotulo = '') {
+    const pedido = P.param(campo, padrao), eu = opcoes.some(o => o[0] === pedido) ? pedido : padrao;
+    return `<div class="troca" role="group"${rotulo ? ` aria-label="${esc(rotulo)}"` : ''}>${opcoes.map(o => `<button type="button" data-troca="${campo}" data-v="${o[0]}" data-pd="${padrao}" aria-pressed="${o[0] === eu}">${o[1]}</button>`).join('')}</div>${opcoes.map(o => `<div data-troca-p="${campo}" data-v="${o[0]}"${o[0] === eu ? '' : ' hidden'}>${corpo(o[0])}</div>`).join('')}`;
+  }
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-troca]');
+    if (!b) return;
+    const { troca: c, v, pd } = b.dataset;
+    P.params({ [c]: v === pd ? '' : v });
+    document.querySelectorAll(`[data-troca="${c}"]`).forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v));
+    document.querySelectorAll(`[data-troca-p="${c}"]`).forEach(x => { x.hidden = x.dataset.v !== v; });
+  });
+
   // ---------- dica curta: do próprio elemento (data-d) ou do ponto mais próximo ----------
   let dica = null, tocado = null;
   const some = () => { if (dica && !dica.hidden) { dica.hidden = true; document.querySelectorAll('.pt .z').forEach(z => { z.style.opacity = 0; }); } };
   function mostra(h, x, y) {
-    if (!dica) { dica = document.createElement('div'); dica.id = 'dicaF'; document.body.append(dica); }
+    if (!dica) { dica = document.createElement('div'); dica.id = 'dicaF'; }
+    const casa = jan && jan.open ? jan : document.body;   // com a janela aberta, só o que está dentro dela fica por cima
+    if (dica.parentNode !== casa) casa.append(dica);
     dica.innerHTML = h; dica.hidden = false;
     const r = dica.getBoundingClientRect();
     dica.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 14)) + 'px';
@@ -271,7 +303,7 @@ window.Q = (function () {
   // no toque, o primeiro abre a dica; no mapa, o segundo toque no mesmo lugar abre a ficha
   document.addEventListener('click', ev => {
     if (!matchMedia('(hover:none)').matches) return;
-    const d = ev.target.closest('[data-d]');
+    const d = ev.target.closest('[data-cmp]') ? null : ev.target.closest('[data-d]');   // a régua inteira é um botão: o dedo abre a comparação
     if (!d) { tocado = null; return ev.target.closest('.pt[data-g]') ? undefined : some(); }
     const a = d.closest('svg a');
     if (a && tocado !== d) ev.preventDefault();
@@ -279,5 +311,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

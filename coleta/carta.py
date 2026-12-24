@@ -3,15 +3,18 @@
 Serviço (documentação lida e serviço testado em 24/12/2026): GeoServer do IBGE, WFS 2.0.0, saída em GeoJSON, sem chave
   geoservicos.ibge.gov.br/geoserver/ows?service=WFS&request=GetFeature&typeNames=CCAR:<camada>&propertyName=...&CQL_FILTER=...
 Camadas da Base Cartográfica Contínua do Brasil na escala 1:250.000, versão 2025 (BC250), e, para os países vizinhos, a de 1:1.000.000 (BCIM):
-  rod_trecho_rodoviario_l            rodovias federais e estaduais pavimentadas (sigla, jurisdição, pista dupla)
+  rod_trecho_rodoviario_l            rodovias federais e estaduais pavimentadas (sigla e jurisdição)
   hid_massa_dagua_a                  rios largos, lagos, represas e mar perto da costa; os rios de um traço só ficam fora
   lml_area_densamente_edificada_a    manchas urbanas
   lml_cidade_p                       sede de cada município
   BCIM_Pais_A                        contorno dos países vizinhos, para a fronteira não parecer costa
 
-Grava carta.json.gz: `sede` {ibge: [x, y]}, `rod` [[1 federal ou 2 estadual, 1 se tem pista dupla, sigla, [x, y, x, y...]]], e `agua`, `urb` e `pais`,
-listas de polígonos (o primeiro anel é o de fora, os outros são furos). As coordenadas vão em décimos de milésimo de grau, como as de coleta/mapas.py,
-já sem os pontos que não mudam o desenho (`TOLERANCIA`). Quem corta e desenha é recortes/regiao.py.
+Grava carta.json.gz: `sede` {ibge: [x, y]}, `rod` [[1 federal ou 2 estadual, sigla, [x, y, x, y...]]], `agua` e `urb`, listas de polígonos (o
+primeiro anel é o de fora, os outros são furos), e `pais` [[nome, polígono]]. As coordenadas vão em décimos de milésimo de grau, como as de
+coleta/mapas.py, já sem os pontos que não mudam o desenho (`TOLERANCIA`). Quem corta e desenha é recortes/regiao.py.
+
+O atributo de pista dupla (canteirodivisorio) não serve para escolher as rodovias principais: no Rio Grande do Sul, em Santa Catarina e no Rio de
+Janeiro, quase toda rodovia estadual vem marcada (conferido em 24/12/2026). O mapa do estado escolhe pelo comprimento.
 
 O IBGE troca essa base uma vez por ano: o dado anterior vale por 60 dias (`DIAS_VALIDADE`).
 """
@@ -27,9 +30,11 @@ WFS = "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&r
 DIAS_VALIDADE = 60
 TOLERANCIA = 5          # décimos de milésimo de grau, uns 55 metros: meio ponto da tela na maior aproximação do mapa
 AREA_MIN = 40           # no quadrado da mesma unidade, uns 0,5 hectare vezes cem: menor que isso não aparece
+PAISES = {"Bolivia": "Bolívia", "Colombia": "Colômbia", "Ecuador": "Equador", "Guyana": "Guiana", "Guyane": "Guiana Francesa", "Paraguay": "Paraguai", "Perú": "Peru",
+          "Uruguay": "Uruguai"}       # o serviço dá o nome na língua de cada país
 # camada: (nome no serviço, atributos, filtro, mínimo de feições que se espera)
 CAMADAS = {
-    "rod": ("BC250_2025_rod_trecho_rodoviario_l", "geom,sigla,jurisdicao,canteirodivisorio", "revestimento='Pavimentado' AND jurisdicao IN ('Federal','Estadual/Distrital')", 30000),
+    "rod": ("BC250_2025_rod_trecho_rodoviario_l", "geom,sigla,jurisdicao", "revestimento='Pavimentado' AND jurisdicao IN ('Federal','Estadual/Distrital')", 30000),
     "urb": ("BC250_2025_lml_area_densamente_edificada_a", "geom", "", 7000),
     "sede": ("BC250_2025_lml_cidade_p", "geom,geocodigo", "", 5500),
     "agua": ("BC250_2025_hid_massa_dagua_a", "geom", "area(geom)>0.00004", 5000),
@@ -118,13 +123,13 @@ def rodovias(feicoes):
     grupos = {}
     for f in feicoes:
         p, g = f["properties"], f["geometry"]
-        chave = (1 if p["jurisdicao"] == "Federal" else 2, 1 if p["canteirodivisorio"] == "Sim" else 0, (p["sigla"] or "").strip())
+        chave = (1 if p["jurisdicao"] == "Federal" else 2, (p["sigla"] or "").strip())
         for linha in [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]:
             ps = _inteiros(linha)
             if len(ps) > 1:
                 grupos.setdefault(chave, []).append(ps)
     saida = []
-    for (classe, dupla, sigla), ls in sorted(grupos.items()):
+    for (classe, sigla), ls in sorted(grupos.items()):
         pontas, livre = {}, [True] * len(ls)
         for i, l in enumerate(ls):
             pontas.setdefault(l[0], []).append(i)
@@ -138,7 +143,7 @@ def rodovias(feicoes):
                     livre[j] = False
                     atual += (ls[j] if ls[j][0] == atual[-1] else ls[j][::-1])[1:]
                 atual.reverse()
-            saida.append([classe, dupla, sigla, _plano(simplifica(atual, TOLERANCIA))])
+            saida.append([classe, sigla, _plano(simplifica(atual, TOLERANCIA))])
     return saida
 
 
@@ -147,7 +152,7 @@ def montar(ler):
     carta = {"sede": {str(f["properties"]["geocodigo"]): [round(v * 1e4) for v in f["geometry"]["coordinates"]] for f in ler("sede")}, "rod": rodovias(ler("rod"))}
     for k in ("agua", "urb"):
         carta[k] = poligonos(ler(k))
-    carta["pais"] = poligonos(ler("pais"), 40, 2000)
+    carta["pais"] = [[PAISES.get(f["properties"]["nome"], f["properties"]["nome"]), p] for f in ler("pais") for p in poligonos([f], 40, 2000)]
     return carta
 
 
@@ -161,7 +166,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     with gzip.open(os.path.join(destino, "carta.json.gz"), "wt", encoding="utf-8") as f:
         json.dump(carta, f, separators=(",", ":"))
     resumo = {"sedes": len(carta["sede"]), "rodovias": len(carta["rod"]), "aguas": len(carta["agua"]), "areas_urbanas": len(carta["urb"]), "paises": len(carta["pais"]),
-              "pontos": sum(len(x[3]) // 2 for x in carta["rod"]) + sum(len(a) // 2 for k in ("agua", "urb", "pais") for p in carta[k] for a in p),
+              "pontos": sum(len(x[2]) // 2 for x in carta["rod"]) + sum(len(a) // 2 for p in carta["agua"] + carta["urb"] + [x[1] for x in carta["pais"]] for a in p),
               "consultado_em": hoje.isoformat() if hoje else None, "avisos": []}
     log(f"  carta: {resumo['sedes']} sedes, {resumo['rodovias']} traços de rodovia, {resumo['aguas']} águas e {resumo['areas_urbanas']} áreas urbanas, {resumo['pontos']} pontos")
     return resumo
