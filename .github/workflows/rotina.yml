@@ -22,6 +22,10 @@
 # (26/11 e 30/11/2026), enquanto o GitHub a alcançou nos mesmos dias. As prévias dos pedidos de revisão continuam
 # montadas pela Vercel.
 #
+# Outra máquina: algumas máquinas do GitHub também não chegam à Câmara ou ao Senado (6 de 60 rotinas entre 16 e 24/12/2026,
+# duas delas a das 6h07). O primeiro passo confere (scripts/alcance.sh); se uma das Casas não responde, a máquina para ali e a
+# rotina recomeça em outra, até duas vezes. A terceira segue com o que responder, e no resto vale o dado anterior.
+#
 # Dado anterior: fica no cache do GitHub (actions/cache). Se uma fonte falhar, vale o dado anterior e a falha aparece
 # em /dados. Se não houver recortes válidos, nada é publicado e a produção anterior continua no ar.
 #
@@ -60,7 +64,9 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     timeout-minutes: 150   # a primeira execução baixa cerca de 71 mil fotos e 5.571 recortes de satélite, em partes; depois, só o que mudou
-    steps:
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: &passos
       - name: Segredo da Vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -70,15 +76,30 @@ jobs:
             exit 1
           fi
       - uses: actions/checkout@v4
+      - name: Esta máquina chega à Câmara e ao Senado?
+        id: rede
+        run: |
+          if bash scripts/alcance.sh; then
+            echo "segue nesta máquina"
+          elif [ "$ULTIMA" = "sim" ]; then
+            echo "::warning::Terceira máquina sem chegar à Câmara ou ao Senado. A rotina segue com o que responder; no resto, vale o dado anterior."
+          else
+            echo "trocar=sim" >> "$GITHUB_OUTPUT"
+            echo "::notice::Esta máquina não chega à Câmara ou ao Senado. A rotina recomeça em outra."
+          fi
       - uses: actions/setup-python@v5
+        if: steps.rede.outputs.trocar != 'sim'
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v4
+        if: steps.rede.outputs.trocar != 'sim'
         with:
           node-version: "22"
       - name: Dependências
+        if: steps.rede.outputs.trocar != 'sim'
         run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Dado anterior
+        if: steps.rede.outputs.trocar != 'sim'
         uses: actions/cache/restore@v4
         with:
           path: |
@@ -88,6 +109,7 @@ jobs:
           key: painel-dados-${{ github.run_id }}
           restore-keys: painel-dados-
       - name: Rotina (coleta, validação, recortes)
+        if: steps.rede.outputs.trocar != 'sim'
         env:
           # Rápida só nos dois horários rápidos (13h07 e 18h07) ou se escolhida à mão; qualquer outro disparo é completa.
           # Mesmo na rápida, a Câmara e o Senado são coletados inteiros se não houve completa desde as 5h (pipeline.py).
@@ -104,6 +126,7 @@ jobs:
             PAINEL_FOLHAS_SEGUNDOS=1200 PAINEL_PRAZO_TOTAL=3600 python pipeline.py
           fi
       - name: Guarda o dado validado
+        if: steps.rede.outputs.trocar != 'sim'
         uses: actions/cache/save@v4
         with:
           path: |
@@ -112,6 +135,7 @@ jobs:
             dados/historico.json
           key: painel-dados-${{ github.run_id }}
       - name: Guarda os repasses para os testes dos pedidos de revisão
+        if: steps.rede.outputs.trocar != 'sim'
         uses: actions/cache/save@v4
         with:
           path: |
@@ -119,6 +143,7 @@ jobs:
             dados/base/_parcial_transferencias
           key: repasses-${{ github.run_id }}
       - name: Monta e publica na Vercel
+        if: steps.rede.outputs.trocar != 'sim'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
@@ -133,3 +158,22 @@ jobs:
           # todos novos a cada rotina (os recortes levam a data da coleta). Sem o pacote, a segunda publicação do dia
           # é recusada (30/11/2026: "Too many requests - try again in 1 day", código api-upload-free).
           vercel deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN"
+
+  # os mesmos passos, em outra máquina
+  segunda_maquina:
+    needs: publicar
+    if: needs.publicar.outputs.trocar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: *passos
+
+  terceira_maquina:
+    needs: segunda_maquina
+    if: needs.segunda_maquina.outputs.trocar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ULTIMA: "sim"
+    steps: *passos

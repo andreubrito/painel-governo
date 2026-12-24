@@ -1,0 +1,72 @@
+name: ensaio-dois
+on:
+  push:
+    branches: [claude/project-thread-pff6k9]
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150   # a primeira execução baixa cerca de 71 mil fotos e 5.571 recortes de satélite, em partes; depois, só o que mudou
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: &passos
+      - uses: actions/checkout@v4
+      - name: Esta máquina chega à Câmara e ao Senado?
+        id: rede
+        run: |
+          case " publicar segunda_maquina terceira_maquina " in *" $GITHUB_JOB "*) export PAINEL_ALCANCE_CAMARA=https://10.255.255.1/;; esac
+          if bash scripts/alcance.sh; then
+            echo "segue nesta máquina"
+          elif [ "$ULTIMA" = "sim" ]; then
+            echo "::warning::Terceira máquina sem chegar à Câmara ou ao Senado. A rotina segue com o que responder; no resto, vale o dado anterior."
+          else
+            echo "trocar=sim" >> "$GITHUB_OUTPUT"
+            echo "::notice::Esta máquina não chega à Câmara ou ao Senado. A rotina recomeça em outra."
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.rede.outputs.trocar != 'sim'
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        if: steps.rede.outputs.trocar != 'sim'
+        with:
+          node-version: "22"
+      - name: Dependências
+        if: steps.rede.outputs.trocar != 'sim'
+        run: echo dependências
+      - name: Dado anterior
+        if: steps.rede.outputs.trocar != 'sim'
+        run: echo dado anterior
+      - name: Rotina (coleta, validação, recortes)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: echo "coletaria em $GITHUB_JOB, última=$ULTIMA"
+      - name: Guarda o dado validado
+        if: steps.rede.outputs.trocar != 'sim'
+        run: echo guarda
+      - name: Guarda os repasses para os testes dos pedidos de revisão
+        if: steps.rede.outputs.trocar != 'sim'
+        run: echo repasses
+      - name: Monta e publica na Vercel
+        if: steps.rede.outputs.trocar != 'sim'
+        run: echo "publicaria em $GITHUB_JOB"
+
+  # os mesmos passos, em outra máquina
+  segunda_maquina:
+    needs: publicar
+    if: needs.publicar.outputs.trocar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: *passos
+
+  terceira_maquina:
+    needs: segunda_maquina
+    if: needs.segunda_maquina.outputs.trocar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ULTIMA: "sim"
+    steps: *passos

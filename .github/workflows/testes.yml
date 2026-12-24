@@ -24,6 +24,12 @@ jobs:
     timeout-minutes: 130   # a coleta das fontes do zero leva de 20 a 35 minutos; os repasses, quando não há cópia, mais 12; o navegador, de 10 a 20
     steps:
       - uses: actions/checkout@v4
+      # em 24/12/2026, numa máquina recusada pelos servidores do governo, o teste passou uma hora esperando antes de reprovar
+      - name: Esta máquina chega à Câmara e ao Senado?
+        run: |
+          bash scripts/alcance.sh && exit 0
+          echo "::error::Esta máquina do GitHub não chega à Câmara ou ao Senado, e sem coleta não há o que testar. Não é falha do pedido: rode de novo, que o teste cai em outra máquina."
+          exit 1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
