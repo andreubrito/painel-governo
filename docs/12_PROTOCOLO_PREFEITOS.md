@@ -83,7 +83,7 @@ Nenhum órgão publica a filiação atual dos prefeitos. O TSE só divulga a rel
 | **registro do TSE** | A pessoa dirige o partido na cidade, no estado ou no país, segundo o TSE |
 | **eleição** | Sigla em que a pessoa concorreu. Pode ter mudado, e a base diz isso |
 
-Quando a notícia só diz que a pessoa saiu do partido, a sigla fica vazia. Um registro do TSE mais novo que a notícia, com uma terceira sigla, passa à frente.
+Quando a notícia só diz que a pessoa saiu do partido, a sigla fica vazia. Um registro do TSE mais novo que a notícia, com uma terceira sigla, passa à frente. Partido que mudou de nome depois da eleição aparece com o nome novo (o PMB é Democrata desde dezembro de 2025).
 
 ## 7. Como o erro é medido
 
