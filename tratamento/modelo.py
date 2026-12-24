@@ -62,6 +62,17 @@ def partido(s):
     return PARTIDOS_NOMES.get(k2) or PARTIDOS_NOMES.get(k) or s.strip()
 
 
+def relatoria(nome, partido_uf, orgao):
+    """O relator que o despacho nomeia, para quando a fonte não traz o código dele: "Dani Cunha (UNIÃO-RJ), na CMO"."""
+    m = re.match(r"(.+)[-/]([A-Z]{2})$", partido_uf.strip())
+    quem = f"{nome.strip()} ({partido(m.group(1))}-{m.group(2)})" if m else f"{nome.strip()} ({partido_uf.strip()})"
+    if not orgao:
+        return quem
+    if orgao == "PLEN":
+        return quem + ", no Plenário"
+    return quem + (", na comissão mista" if re.match(r"MPV\d", orgao) else ", na comissão especial" if re.match(r"[A-Z]+\d{4,}$", orgao) else f", na {orgao}")
+
+
 def lista(x):
     if x is None:
         return []
@@ -184,7 +195,7 @@ class Modelo:
                 "partido": partido(d.get("siglaPartido")), "uf": d.get("siglaUf"), "foto": d.get("urlFoto"),
                 "email": d.get("email"), "em_exercicio": i in atuais, "sexo": c.get("siglaSexo"),
                 "nascimento": c.get("dataNascimento"), "naturalidade": ", ".join(x for x in (c.get("municipioNascimento"), c.get("ufNascimento")) if x),
-                "partidos": partidos, "exercicio": intervalos, "eventos": eventos[-12:],
+                "partidos": partidos, "exercicio": intervalos, "eventos": eventos,
                 "legislaturas": legs, "situacao": (h[-1].get("situacao") if h else None) or ("Exercício" if i in atuais else "Fora de exercício"),
                 "condicao": next((e.get("condicaoEleitoral") for e in reversed(h) if e.get("condicaoEleitoral")), None),
                 "comissoes": [], "liderancas": [],
@@ -297,7 +308,7 @@ class Modelo:
                 for x in reversed(t):
                     m = re.search(r"Designad[oa] Relator[a]?,? Dep\. ([^()]+)\(([^)]+)\)", x.get("despacho") or "")
                     if m:
-                        reg["relator_texto"] = f"Dep. {m.group(1).strip()} ({m.group(2)}) em {x.get('siglaOrgao')}"
+                        reg["relator_texto"] = relatoria(m.group(1), m.group(2), x.get("siglaOrgao"))
                         break
             for a in reg["autores"]:
                 if a["pid"] and a["pid"] in self.parl:

@@ -31,6 +31,71 @@ def fora_da_agenda(estado):
     return estado in ("cancelada", "adiada")
 
 
+# ------------------------------------------------------------------ mandato (histórico de cada deputado na Câmara)
+# Fim da descrição do registro → frase, com o nome da pessoa subentendido. Textos reais do histórico da legislatura 57
+# (serviço /deputados/{id}/historico, 24/12/2026). None: passo interno, que a frase do registro seguinte já conta.
+# {o}: "o" ou "a", conforme o sexo no cadastro. O suplente sai "automaticamente" quando o titular reassume: nas 208 saídas
+# desse tipo da legislatura, sempre há no mesmo estado alguém que reassumiu na véspera, no dia ou no dia seguinte.
+MANDATO = {
+    "Posse na Sessão Preparatória": "Tomou posse",
+    "Posse Individual do Eleito": "Tomou posse",
+    "Posse como Suplente": "Assumiu como suplente",
+    "Posse como Titular": "Assumiu como titular",
+    "Reassunção": "Reassumiu o mandato",
+    "Aguardando Convocação de Suplente": None,
+    "Convocação Eleito ou Suplente": "Foi convocad{o} para assumir a vaga",
+    "Convocado para posse como titular por recontagem de votos": "Foi convocad{o} como titular, por recontagem dos votos",
+    "Impossibilidade de Assumir o Mandato": "Não pôde assumir a vaga",
+    "Efetivação (Ato da Presidência)": "Foi efetivad{o} como titular",
+    "Afastamento de Suplente (automático)": "Deixou a vaga, com a volta do titular",
+    "Ministro de Estado": "Tirou licença para ser ministr{o} de Estado",
+    "Secretário de Estado": "Tirou licença para ser secretári{o} de Estado",
+    "Secretário de Prefeitura de Capital": "Tirou licença para ser secretári{o} em prefeitura de capital",
+    "Licença para Tratamento de Saúde": "Tirou licença para tratamento de saúde",
+    "Afastamento Conjunto Consecutivo": "Tirou licença com prazo determinado",
+    "Deixa a Condição de Licenciado (automático)": "Encerrou a licença",
+    "Suspensão": "Teve o mandato suspenso por prazo determinado",
+    "Suspensão por Decisão Judicial Liminar": "Teve o mandato suspenso por decisão judicial",
+    "Restabelecimento ao mandato na condição de titular": "Voltou ao mandato, como titular",
+    "Torna-se titular por Retotalização": "Passou a titular, por retotalização dos votos",
+    "Torna-se suplente por retotalização": "Passou a suplente, por retotalização dos votos",
+    "Afastamento de titular por Recontagem de Votos": "Deixou a vaga, por recontagem dos votos",
+    "Perda de Mandato por Ato da Mesa": "Perdeu o mandato, por ato da Mesa",
+    "Renúncia": "Renunciou ao mandato",
+    "Falecimento": "Faleceu",
+}
+_MANDATO_OUTRO = {"Entrada": "Entrou em exercício", "Saída": "Saiu do exercício", "DIVERSO": "Mudou de situação"}
+
+
+def movimento_mandato(descricao, sexo=None):
+    """Frase para um registro do histórico do deputado, ou None quando ele não fala do mandato.
+
+    A Câmara escreve "Entrada - Posse de Suplente - Posse como Suplente", "DIVERSO - Convocação Eleito ou Suplente"; no
+    mesmo campo entram a troca de partido, a mudança de nome e recados do setor de registro, que não vão para a tela.
+    Registro que a tabela não conhece sai com o começo traduzido e o fim como a fonte manda.
+    """
+    frases = []
+    for parte in (descricao or "").split(" / "):
+        pedacos = [re.sub(r"\s+", " ", x).strip() for x in parte.split(" - ")]
+        if len(pedacos) < 2 or pedacos[0] not in _MANDATO_OUTRO:
+            continue
+        frase = MANDATO.get(pedacos[-1], f"{_MANDATO_OUTRO[pedacos[0]]} ({pedacos[-1]})")
+        if frase and frase not in frases:
+            frases.append(frase.format(o="a" if sexo == "F" else "o"))
+    return " e ".join([frases[0]] + [x[0].lower() + x[1:] for x in frases[1:]]) if frases else None
+
+
+def ultima_saida(eventos):
+    """O registro em que o deputado deixou o exercício pela última vez; None se está em exercício ou nunca esteve."""
+    dentro, saida = False, None
+    for e in eventos or []:
+        if e.get("situacao") == "Exercício":
+            dentro, saida = True, None
+        elif e.get("situacao") and dentro:
+            dentro, saida = False, e
+    return saida
+
+
 # ------------------------------------------------------------------ andamentos (tramitação da Câmara, situação do Senado)
 # Descrição da tramitação na Câmara → (código, como aparece na tela). São os andamentos que mudam o destino da proposição.
 ALTO = {

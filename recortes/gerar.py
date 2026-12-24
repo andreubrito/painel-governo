@@ -15,8 +15,8 @@ import re
 from collections import Counter, defaultdict
 
 from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, andamento_camara, andamento_senado, desfecho_item,
-                              desfecho_item_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, nome_bancada, nome_orgao, norma_curta, data_da_norma, prazo_resolvido, sem_repeticao, situacao_da_fase,
-                              tipo_votacao, votos_necessarios)
+                              desfecho_item_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, movimento_mandato, nome_bancada, nome_orgao, norma_curta, data_da_norma, prazo_resolvido, sem_repeticao, situacao_da_fase,
+                              tipo_votacao, ultima_saida, votos_necessarios)
 from recortes import capa
 from recortes import discursos as disc
 from tratamento.modelo import chave_busca, rotulo_prop
@@ -452,7 +452,8 @@ class Recortes:
                 ba, bn = bancada.get(t, [0, 0])
                 trimestres.append({"t": t, "al": a, "n": n, "taxa": taxa(a, n), "b_n": bn, "b_taxa": taxa(ba, bn)})
             ficha = dict(p)
-            ficha.update({"votos": votos, "n_votos_contra_governo": len(contra_gov), "n_votos_contra_partido": len(contra_part),
+            mandato = [{"data": (e["data"] or "")[:10], "texto": movimento_mandato(e.get("descricao"), p.get("sexo"))} for e in p.get("eventos") or []]
+            ficha.update({"eventos": [e for i, e in enumerate(mandato) if e["texto"] and e not in mandato[:i]][-12:], "votos": votos, "n_votos_contra_governo": len(contra_gov), "n_votos_contra_partido": len(contra_part),
                           "autorias": aut, "n_autorias": len(todas), "n_primeiro_autor": sum(1 for a in todas if a["primeiro"]),
                           "desfecho": dict(desfecho), "relatorias": rel, "relatorias_n": dict(rel_n), "n_comissoes_titular": n_com,
                           "autorias_ano": sorted([a, n, sum(1 for x in todas if x["primeiro"] and (x.get("data") or "")[:4] == a)] for a, n in Counter((x.get("data") or "")[:4] for x in todas).items() if a),
@@ -670,11 +671,10 @@ class Recortes:
             fora = []
             if casa == "camara":
                 for p in m.parl.values():
-                    if p["casa"] == "camara" and not p.get("em_exercicio") and p.get("eventos"):
-                        ult = p["eventos"][-1]
-                        if (ult.get("data") or "")[:10] >= desde:
-                            fora.append({"id": p["id"], "nome": p["nome"], "partido": p["partido"], "uf": p.get("uf"), "data": ult["data"][:10],
-                                         "situacao": ult.get("situacao"), "descricao": ult.get("descricao")})
+                    ult = ultima_saida(p.get("eventos")) if p["casa"] == "camara" and not p.get("em_exercicio") else None
+                    if ult and (ult.get("data") or "")[:10] >= desde:
+                        fora.append({"id": p["id"], "nome": p["nome"], "partido": p["partido"], "uf": p.get("uf"), "data": ult["data"][:10],
+                                     "motivo": movimento_mandato(ult.get("descricao"), p.get("sexo")) or "Saiu do exercício", "registro": ult.get("descricao")})
                 fora.sort(key=lambda x: x["data"], reverse=True)
             out[casa] = {"total": total, "em_exercicio": sum(atual.values()), "partidos": partidos, "blocos": blocos,
                          "mudancas": mov, "afastamentos": fora[:40], "eleitos_total": sum(eleitos.values()),
@@ -1178,8 +1178,9 @@ class Recortes:
                         mud.append({"id": p["id"], "nome": p["nome"], "de": a["sigla"], "para": b["sigla"], "data": b["desde"], "casa": casa})
                 if casa == "camara":
                     for e in p.get("eventos") or []:
-                        if (e.get("data") or "")[:10] >= desde and e.get("descricao") and "partido" not in (e.get("descricao") or "").lower():
-                            mud.append({"id": p["id"], "nome": p["nome"], "evento": e.get("descricao"), "situacao": e.get("situacao"), "data": e["data"][:10], "casa": casa})
+                        x = {"id": p["id"], "nome": p["nome"], "evento": movimento_mandato(e.get("descricao"), p.get("sexo")), "data": (e.get("data") or "")[:10], "casa": casa}
+                        if x["evento"] and x["data"] >= desde and x not in mud:
+                            mud.append(x)
         mud.sort(key=lambda x: x["data"] or "", reverse=True)
         mpv_novas = [{"chave": x["chave"], "ementa": curto(x["ementa"], 200), "data": x["apresentacao"], "prazo": x["prazo_fim"], "url": x["url"]}
                      for x in getattr(m, "mpvs", []) if (x.get("apresentacao") or "") >= desde]

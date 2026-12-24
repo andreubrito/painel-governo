@@ -15,6 +15,8 @@ window.Q = (function () {
   const soma = (l, k) => l.reduce((a, x) => a + (x[k] || 0), 0);
   const MES = 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
   const part = P.partido;
+  // "Fulano (UNIÃO-MG)", como a Câmara escreve → "Fulano (União Brasil-MG)"
+  const comPart = s => String(s || '').replace(/\(([^()/-]+)([-/][A-Z]{2})\)/g, (m, a, b) => `(${part(a)}${b})`);
   // artigo do nome do partido: "do PT", "da Rede"
   const FEM = ['REDE', 'DEMOCRACIA CRISTÃ', 'DC'], doPart = p => `${FEM.includes(p) ? 'da' : 'do'} ${part(p)}`, paraPart = p => `para ${FEM.includes(p) ? 'a' : 'o'} ${part(p)}`;
   // "R$ 2,3 mi, 5% a mais que em 2024": variação em palavras
@@ -74,7 +76,7 @@ window.Q = (function () {
   }
   // troca de partido em palavras: "Foi do PDT para o Republicanos", "Saiu do PL e está sem partido", "Entrou no Novo"
   const SEM = ['S/PARTIDO', 'S.PART.'];
-  const trocou = m => SEM.includes(m.para) ? `Saiu ${esc(doPart(m.de))} e está sem partido` : SEM.includes(m.de) ? `Entrou n${esc(doPart(m.para).slice(1))}` : `Foi ${esc(doPart(m.de))} ${esc(paraPart(m.para))}`;
+  const trocou = m => m.evento ? esc(m.evento) : SEM.includes(m.para) ? `Saiu ${esc(doPart(m.de))} e está sem partido` : SEM.includes(m.de) ? `Entrou n${esc(doPart(m.para).slice(1))}` : `Foi ${esc(doPart(m.de))} ${esc(paraPart(m.para))}`;
   // o que a votação decidiu, em palavras e com o link: "aprovou a urgência do PL 1/2026", "manteve um trecho da PEC 2/2025"
   function decidiu(v) {
     const fem = /^(PEC|MPV|MSF)/.test(v.prop || ''), ap = /^rejeit/i.test(v.res) ? 'rejeitou' : 'aprovou', lig = P.lProp(v.prop, v.rot), o = fem ? 'a' : 'o', d = fem ? 'da' : 'do', a = fem ? 'à' : 'ao';
@@ -211,6 +213,9 @@ window.Q = (function () {
     P.baixarCsv(nome, colunas.map(([rot, v]) => ({ rot, v })), typeof linhas === 'function' ? linhas() : linhas);
   });
 
+  // quantas linhas de cidade enchem a altura do mapa ao lado (no celular a lista vem embaixo dele)
+  const aoLado = m => m && innerWidth > 860 ? Math.max(6, Math.min(12, Math.round(14 * m.h / m.w))) : 6;
+
   // ---------- lista que abre: mostra k itens e um botão que traz o resto; corpo(k) devolve o HTML dos k primeiros ----------
   const LST = {};
   let lstk = 0;
@@ -274,5 +279,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

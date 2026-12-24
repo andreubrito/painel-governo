@@ -128,7 +128,7 @@ window.T = (function () {
     return Q.cols(l.map(x => [String(x[0]), x[1], x[1], `<b>${x[0]}</b><br>${plural(x[1], 'moradia', 'moradias')}<br>${R(x[2])} financiados`]), 200, { topo: v => mil ? n(v / 1000) + ' mil' : n(v), alt: `Moradias financiadas pelo FGTS por ano: ${l.map(x => `${x[0]}, ${n(x[1])}`).join('; ')}` })
       + `<div class="pe">${Q.csv(`mcmv_fgts_${nomeCsv}`, [['Ano', x => x[0]], ['Moradias', x => x[1]], ['Financiado', csvVal(2)], ['Subsídio', csvVal(3)]], l)}</div><p class="fonte">Ministério das Cidades, FGTS até ${data(ref.mcmv.fgts)}.</p>`;
   }
-  const nomePac = t => String(t).replace(/^Novo PAC - /, '').replace(/ - OGU$/, '').replace('Cidades Sustentáveis e Resilientes - ', '').replace('Prevenção a Desastres Naturais: ', '');
+  const nomePac = t => P.nomeProprio(String(t)).replace(/^Novo PAC - /i, '').replace(/ - OGU$/, '').replace('Cidades Sustentáveis e Resilientes - ', '').replace('Prevenção a Desastres Naturais: ', '');
 
   return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, doTurno, presidente, pcPres, tituloPres, csvUrna, deputados, linhaBf, fgts, nomePac };
 })();

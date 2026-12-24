@@ -14,6 +14,7 @@ Duas conferências:
    fases conhecidas, nenhuma retirada ou encerrada contada como em andamento e toda MP em tramitação na lista de prazos.
 """
 import argparse
+import glob
 import json
 import os
 import re
@@ -23,7 +24,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
                               desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
-                              data_da_norma, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase, tipo_votacao, votos_necessarios)
+                              data_da_norma, movimento_mandato, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase, tipo_votacao, ultima_saida, votos_necessarios)
 from recortes.satelite import _folga, meio  # noqa: E402
 from tratamento.modelo import SIM_VENCEU, _resultado_camara  # noqa: E402
 
@@ -34,6 +35,21 @@ EVENTOS = [
     ("Encerrada", "encerrada"), ("Encerrada (Final)", "encerrada"), ("Encerrada (Termo)", "encerrada"), ("Realizada", "encerrada"),
     ("Adiada", "adiada"),
     ("Cancelada", "cancelada"), ("Sessão não realizada", "cancelada"),
+]
+
+# (registro do histórico do deputado na Câmara, sexo no cadastro) → frase na ficha, nas bancadas e na capa
+MANDATOS = [
+    ("Entrada - Posse de Eleito Titular - Posse na Sessão Preparatória", "M", "Tomou posse"),
+    ("DIVERSO - Convocação Eleito ou Suplente", "F", "Foi convocada para assumir a vaga"),
+    ("DIVERSO - Convocação Eleito ou Suplente - Aguardando Convocação de Suplente", "F", None),
+    ("DIVERSO - Convocação Eleito ou Suplente - Aguardando Convocação de Suplente / DIVERSO - Convocação Eleito ou Suplente", "M", "Foi convocado para assumir a vaga"),
+    ("Entrada - Reassunção / DIVERSO - Alteração na Situação - Efetivação (Ato da Presidência)", "F", "Reassumiu o mandato e foi efetivada como titular"),
+    ("DIVERSO - Decisão da Mesa - Afastamento de titular  por Recontagem de Votos", "M", "Deixou a vaga, por recontagem dos votos"),
+    ("Saída - Afastamento sem prazo determinado - Secretário de Estado", "F", "Tirou licença para ser secretária de Estado"),
+    ("Saída - Afastamento sem prazo determinado - Afastamento de Suplente (automático)", "M", "Deixou a vaga, com a volta do titular"),
+    ("Saída - Afastamento definitivo - Um motivo novo", "M", "Saiu do exercício (Um motivo novo)"),
+    ("Nome no início da legislatura / Partido no início da legislatura", "M", None),
+    ("Alteração de partido", "M", None), ("Of. s/n/2023", "M", None), ("Retirada caixa alta pelo padrão", "M", None), ("", None, None), (None, None, None),
 ]
 
 # despacho real de um ofício anexado à MPV 1357/2026: a leitura separa o tipo do documento e o texto entre aspas
@@ -295,6 +311,13 @@ def main():
     for situacao, esperado in EVENTOS:
         if estado_evento(situacao) != esperado:
             falhas.append(f"evento {situacao!r}: esperado {esperado}, veio {estado_evento(situacao)}")
+    for descricao, sexo, esperado in MANDATOS:
+        if movimento_mandato(descricao, sexo) != esperado:
+            falhas.append(f"mandato {descricao!r}: esperado {esperado!r}, veio {movimento_mandato(descricao, sexo)!r}")
+    ex, conv, sai = {"situacao": "Exercício"}, {"situacao": "CONVOCADO"}, {"situacao": "Licença"}
+    for eventos, esperado in (([ex, sai, conv], sai), ([conv], None), ([ex, sai, ex], None), ([], None), ([{"situacao": None}, ex, {"situacao": None}, sai], sai)):
+        if ultima_saida(eventos) is not esperado:
+            falhas.append(f"última saída de {eventos}: esperado {esperado}")
     for descricao, despacho, primeira, tipo, esperado in CAMARA:
         r = andamento_camara(descricao, despacho, primeira=primeira, tipo=tipo)
         if (r["nivel"], r["codigo"], r["rotulo"]) != esperado:
@@ -361,7 +384,7 @@ def main():
     print(f"pauta: {len(ITENS)} relatos da Câmara e {len(ITENS_SENADO)} resultados do Senado")
     print(f"votações: {len(VOTACOES)} tipos, {len(RESULTADOS)} resultados e {len(BANCADAS)} nomes de bancada")
     print(f"o que se votou: {len(DELIB_CAMARA)} decisões da Câmara, {len(CITADAS)} proposições citadas e {len(DESFECHO_SENADO)} desfechos do Senado e do Congresso")
-    print(f"regras: {len(EVENTOS)} situações de evento, {len(CAMARA)} tramitações, {len(SENADO)} situações do Senado, {len(PRAZOS) + 1} casos de prazo, "
+    print(f"regras: {len(EVENTOS)} situações de evento, {len(MANDATOS)} registros de mandato, {len(CAMARA)} tramitações, {len(SENADO)} situações do Senado, {len(PRAZOS) + 1} casos de prazo, "
           f"{len(PROJETOS) + len(MPS)} fases de proposição e {len(ORGAOS)} nomes de órgão")
 
     hoje = os.path.join(a.recortes, "hoje.json")
@@ -425,6 +448,16 @@ def main():
         com_prazo = {x["chave"] for x in pz["mpvs"]}
         if mps_andando - com_prazo:
             falhas.append(f"MP em tramitação na carteira e fora da lista de prazos: {sorted(mps_andando - com_prazo)[:5]}")
+        # nenhum registro interno da Câmara chega à tela como a fonte manda
+        ban = json.load(open(os.path.join(a.recortes, "bancadas.json"), encoding="utf-8"))
+        frases = [(m["id"], m["evento"]) for m in h["mudancas"] if "evento" in m] + [(m["id"], m["motivo"]) for m in ban["camara"]["afastamentos"]]
+        for f in glob.glob(os.path.join(a.recortes, "parlamentar", "camara-*.json")):
+            frases += [(os.path.basename(f)[:-5], e["texto"]) for e in json.load(open(f, encoding="utf-8")).get("eventos") or []]
+        crus = [x for x in frases if not x[1] or " - " in x[1] or re.search(r"\b[A-ZÇÃÕÊÂ]{5,}\b", x[1])]
+        if crus:
+            falhas.append(f"registro do mandato sem tradução: {crus[:5]}")
+        estranhos = sorted({x[1] for x in frases if "(" in x[1]})
+        print(f"mandatos: {len(frases)} movimentos em frase" + (f"; motivo que a tabela não conhece: {estranhos}" if estranhos else ""))
         em_and = sum(1 for x in carteira if x["fase"] in EM_ANDAMENTO)
         print(f"carteira do Executivo: {len(carteira)} proposições, {em_and} em andamento e {len(carteira) - em_and} com desfecho")
     else:

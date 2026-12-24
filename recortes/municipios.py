@@ -299,7 +299,7 @@ class _Gerador:
         con.executemany("insert into ta values (?, ?)", [(k, self.nomes["autores"].lista[autor(k, None)][2]) for (k,) in q("select distinct ai from e23 where ai is not null")])
         for uf, t, i, em, pg in q("""with s as (select ufm, coalesce(t, 'r') as t, ibge, sum(empenhado) as em, sum(pago) as pg from e23 left join ta using (ai) where ibge is not null group by all),
                                           s2 as (select * from s union all select ufm, '*', ibge, sum(em), sum(pg) from s group by all)
-                                     select * from s2 where em > 0 qualify row_number() over (partition by ufm, t order by em desc, ibge) <= 10 order by 1, 2, em desc"""):
+                                     select * from s2 where em > 0 qualify row_number() over (partition by ufm, t order by em desc, ibge) <= 12 order by 1, 2, em desc"""):
             if uf in self.e:
                 self.e[uf].setdefault("em_cidades", {}).setdefault(t, []).append([i, self.T.lista[i]["nome"], _i(em), _i(pg)])
         self._resumo_emendas()

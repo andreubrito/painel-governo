@@ -216,7 +216,8 @@ def montar(saida, demo):
     painel = (f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo, saida), ensure_ascii=False)};</script>\n'
               f'<script src="/js/painel.js?v={h(le(comum))}" defer></script>\n')
     cab = topo.replace("{{NOME}}", esc(cfg["nome"])).replace("{{SELO}}", esc(cfg["selo"]))
-    baixar = lambda chave, rot: (f' <a href="/{PASTA}/{UNICOS[chave]}" download>Baixar {rot} em arquivo único</a>, '
+    # o nome vai escrito no link: a Vercel desvia o endereço .html para o limpo, e o arquivo chegava sem a extensão (24/12/2026)
+    baixar = lambda chave, rot: (f' <a href="/{PASTA}/{UNICOS[chave]}" download="{UNICOS[chave]}">Baixar {rot} em arquivo único</a>, '
                                  'que abre sem internet.')
 
     # Simulador de coalizões

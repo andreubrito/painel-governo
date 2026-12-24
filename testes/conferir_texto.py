@@ -19,7 +19,7 @@ sys.path.insert(0, RAIZ)
 from recortes.discursos import _fala  # noqa: E402
 from recortes.gerar import curto, limpo, titulo_evento  # noqa: E402
 from recortes.municipios import nome_moradias, nome_urna  # noqa: E402
-from tratamento.modelo import ementa_atual  # noqa: E402
+from tratamento.modelo import ementa_atual, relatoria  # noqa: E402
 
 # Marca de elemento HTML conhecido (a fonte também usa < e > em texto comum, como "<Não Definido>"), entidade ou estilo.
 NOMES_HTML = (r"(?:"
@@ -66,6 +66,9 @@ DEFEITOS = [
     (lambda s: nome_moradias(s, "Rural"), "Provisão habitacional em Acrelândia?AC", "Provisão habitacional em Acrelândia-AC"),
     (lambda s: nome_moradias(s, "FAR - Compra Assistida"), None, "Compra assistida"),
     (nome_urna, "PROF.. RAQUEL ROLL", "Prof. Raquel Roll"),
+    (lambda x: relatoria(*x), ("Gustinho Ribeiro ", "REPUBLIC-SE", "PLEN"), "Gustinho Ribeiro (REPUBLICANOS-SE), no Plenário"),
+    (lambda x: relatoria(*x), ("Dani Cunha ", "UNIÃO/RJ", "CMO"), "Dani Cunha (UNIÃO-RJ), na CMO"),
+    (lambda x: relatoria(*x), ("Aliel Machado", "PV-PR", "PL261424"), "Aliel Machado (PV-PR), na comissão especial"),
     (_fala, "DISCURSO NA ÍNTEGRA (SEM REGISTRO TAQUIGRÁFICO). PK!??lZ [Content_Types].xml ?(????n?0E", None),
 ]
 
