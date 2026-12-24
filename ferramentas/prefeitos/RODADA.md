@@ -10,7 +10,8 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
 
 - `fila`: municípios a ler, na ordem. `por` diz o motivo: `dúvida` (nome a confirmar), `temporário` (vice ou interino em exercício,
   que pode ter acabado), `substituição` (outra pessoa assina no diário há sete dias ou mais), `processo` (cassação ou
-  eleição suplementar no noticiário) e `partido` (notícia de troca de partido). Traz o eleito, o vice e as manchetes.
+  eleição suplementar no noticiário), `partido` (notícia de troca de partido) e `candidatura` (nome confirmado sem candidatura de 2024 no TSE: quase
+  sempre é grafia; corrija o `nome` da leitura para o do registro. Se a pessoa nunca concorreu, não há o que fazer). Traz o eleito, o vice e as manchetes.
 - `auditoria`: 40 municípios confirmados, sorteados no mês (8 do grau de prova A, 12 do B e 20 do C), sem o nome que o painel mostra.
 - `diferentes_do_diario`: cidades em que os cadastros trazem um nome e o diário oficial, outro. O painel já usa o do diário; serve
   para achar a causa do erro.
@@ -55,6 +56,8 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
   a não ser que a decisão mande cumprir de imediato.
 - Eleito em suplementar só entra depois da posse. Antes dela, é o interino.
 - Confira a cidade e o estado: há muitos nomes repetidos (Bom Jesus, Santa Inês, Rio Bonito) e notícia velha que volta a circular.
+- Escreva o nome completo, como no registro do TSE, mesmo que a matéria só traga o apelido: é por ele que a base acha o número da última
+  candidatura, a foto e o nome de urna.
 - Sem certeza, `a_confirmar` com o motivo. Nome errado é pior que dúvida.
 - `url` é o endereço da própria matéria ou do ato, em `https://`, nunca de agregador (news.google.com, bing.com, msn.com).
 - Site que recusa acesso (403, captcha) fica de fora, sem contornar. Procure outra fonte.

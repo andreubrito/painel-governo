@@ -14,9 +14,8 @@ Grava em recortes/:
   fotos/cand/<UF>.avif       folha com os candidatos a deputado de 2026 que alguma ficha do estado mostra, na ordem de uf/<UF>.json
 A folha junta fotos pequenas em linhas de COLUNAS: a página mostra só o quadradinho de cada um, e o navegador baixa um arquivo.
 
-Regra do prefeito: a foto tem de ser da pessoa que a ficha dá como prefeito hoje. Vale a candidatura do município com o mesmo nome
-(prefeito eleito, vice que assumiu, vereador que está de interino). Sem prefeito confirmado, sem candidatura com o nome ou com mais de
-uma possível, a ficha sai sem foto.
+Regra do prefeito: a foto tem de ser da pessoa que a ficha dá como prefeito hoje. Vale a da última candidatura dela, achada em
+tratamento/candidaturas.py. Sem prefeito confirmado ou sem candidatura, a ficha sai sem foto.
 
 A primeira execução baixa cerca de 71 mil fotos, das cidades maiores para as menores; depois, só as de quem mudou. O que passar do
 prazo fica para a próxima. Uma falha aqui só tira a foto.
@@ -39,7 +38,6 @@ import duckdb
 
 from coleta.arquivos import _Remoto, cabecalho
 from coleta.http import AGENTE, _contexto
-from tratamento.nomes import mesma_pessoa
 
 ENDERECO = "https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes{ano}/fotos/foto_cand{ano}_{uf}_div.zip"
 RETRATO = (156, 208)          # a foto do alto da ficha aparece com 120 × 160 pontos
@@ -49,7 +47,6 @@ PRAZO_RETRATOS = int(os.environ.get("PAINEL_FOTOS_SEGUNDOS", "600"))
 PRAZO_FOLHAS = int(os.environ.get("PAINEL_FOLHAS_SEGUNDOS", "1800"))
 TRABALHADORES = 32
 TENTA_DE_NOVO_DIAS = 30       # candidatura sem foto no arquivo do TSE
-CARGOS_DA_SITUACAO = {"eleito": (11,), "suplementar": (11,), "vice": (12,), "vice_exercicio": (12,)}
 
 
 class _Zip:
@@ -110,37 +107,6 @@ def _gravar(im, caminho, qualidade):
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
     im.save(caminho + ".tmp", "AVIF", quality=qualidade, speed=4)
     os.replace(caminho + ".tmp", caminho)
-
-
-def escolher(situacao, nome, chapa):
-    """Número da candidatura de quem está no cargo, ou None. `chapa`: [(cargo, número, nome)] dos eleitos do município."""
-    for cargo in CARGOS_DA_SITUACAO.get(situacao, (11, 12, 13)):
-        iguais = {sq for c, sq, n in chapa if c == cargo and mesma_pessoa(nome, n)}
-        if iguais:
-            return iguais.pop() if len(iguais) == 1 else None
-    return None
-
-
-def candidaturas(base, no_cargo, lista):
-    """{ibge: (número, mulher)}: a candidatura de 2024 de quem está no cargo; `mulher` é o gênero declarado ao TSE.
-
-    `no_cargo`: {ibge: ficha de recortes/prefeitos.py}; `lista`: {ibge: {"uf", "tse", "pop"}}."""
-    eleitos = os.path.join(base, "eleicoes", "eleitos_2024.parquet")
-    con = duckdb.connect()
-    if not os.path.exists(eleitos) or "mulher" not in [c[0] for c in con.execute(f"describe select * from read_parquet('{eleitos}')").fetchall()]:
-        return {}
-    chapas, genero = {}, {}
-    # do mais novo para o mais velho: numa eleição suplementar, o eleito dela vem antes do que saiu
-    for tse, cargo, sq, nome, mulher in con.execute(f"select tse, cargo, sq, nome, mulher from read_parquet('{eleitos}') order by data desc").fetchall():
-        chapas.setdefault(tse, []).append((cargo, sq, nome))
-        genero[sq] = bool(mulher)
-    alvo = {}
-    for i, n in no_cargo.items():
-        if n and n.get("nome_completo") and i in lista:
-            sq = escolher(n["situacao"], n["nome_completo"], chapas.get(lista[i].get("tse"), []))
-            if sq:
-                alvo[i] = (sq, genero[sq])
-    return alvo
 
 
 def _ler_indice(pasta):
