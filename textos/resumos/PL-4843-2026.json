@@ -1,0 +1,22 @@
+{
+ "chave": "PL-4843-2026",
+ "rotulo": "PL 4843/2026",
+ "dica": "Aumenta em um terço as penas de certos crimes contra pessoa idosa, pessoa com deficiência, criança e adolescente cometidos por quem cuida da vítima.",
+ "ficha": "Aumenta em 1/3 as penas de certos crimes previstos nos estatutos. Para crimes contra idosos, o aumento vale se a vítima estiver sob os cuidados ou a responsabilidade do agente. Para crimes contra pessoa com deficiência, criança ou adolescente, vale quando cometidos por cuidador ou cuidador social no exercício da profissão ou função. É cuidador quem presta acompanhamento e assistência, remunerado ou não, em casa ou em instituição.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2641751",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3167660",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215615"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3167660",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

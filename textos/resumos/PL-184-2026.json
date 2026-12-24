@@ -1,0 +1,21 @@
+{
+ "chave": "PL-184-2026",
+ "rotulo": "PL 184/2026",
+ "dica": "Cria um marco nacional da pessoa idosa que divide a velhice em faixas etárias, de 60 a 64, de 65 a 79 e de 80 anos ou mais, para aplicar a proteção de forma progressiva.",
+ "ficha": "Trata como idoso quem tem 60 anos ou mais, com presunção relativa de vulnerabilidade, e cria as categorias Idoso Inicial (60 a 64), Idoso Pleno (65 a 79) e Idoso de Longevidade Avançada (80 ou mais). Assegura a partir dos 60 prioridade em processos e no atendimento, acompanhante na internação, salvo contraindicação médica, e veda discriminação contratual só por idade. Leis federais podem fixar idades específicas para certos direitos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2600450",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077831"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077831",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-02-03",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

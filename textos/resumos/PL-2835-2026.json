@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2835-2026",
+ "rotulo": "PL 2835/2026",
+ "dica": "Declara o Museu do Flamengo, no Rio de Janeiro, bem de interesse cultural e turístico do Brasil e o inclui na Rota do Turismo Nacional.",
+ "ficha": "Declara o Museu do Flamengo, na Lagoa, no Rio de Janeiro, bem de interesse cultural e turístico do Brasil e o inclui na Rota do Turismo Nacional. O reconhecimento tem por finalidade valorizar a memória do esporte nacional, fomentar o turismo cultural e preservar o acervo histórico relacionado ao Clube de Regatas do Flamengo.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2629875",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141567"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141567",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-06-02",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

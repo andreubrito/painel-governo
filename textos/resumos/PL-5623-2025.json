@@ -1,17 +1,17 @@
 {
  "chave": "PL-5623-2025",
  "rotulo": "PL 5623/2025",
- "dica": "Define como continuidade delitiva a manutenção do condenado em atividades de organização criminosa, mesmo durante o cumprimento de pena, quando comprovada por decisão judicial ou procedimento disciplinar da Lei de Execução Penal.",
- "ficha": "Por decisão judicial específica, a continuidade delitiva pode levar a aumento da pena, limitado a 1/6 da pena remanescente por período de 12 meses de participação continuada comprovada, à suspensão ou revogação de benefícios como progressão de regime, livramento condicional ou indulto, e a sanções disciplinares, incluindo regressão de regime. Exige decisão fundamentada, com contraditório e ampla defesa.",
+ "dica": "Comprovado que o condenado mantém atividades de organização criminosa enquanto cumpre pena, permite aumentar a pena do crime praticado nesse período que o evidencie e, por decisão fundamentada do juiz da execução, suspender ou revogar benefícios como progressão de regime e livramento condicional.",
+ "ficha": "Considera em reiteração delitiva o agente que mantém efetivamente atividades de organização criminosa, mesmo cumprindo pena. Comprovada a reiteração, a pena do crime praticado no curso da execução que a evidencie pode subir de 1/6 à metade, só por condenação transitada em julgado em ação penal autônoma. O juiz da execução, por decisão fundamentada, com contraditório e ampla defesa, pode, enquanto não extinta a punibilidade, suspender ou revogar benefícios da Lei de Execução Penal, como progressão de regime e livramento condicional, e interromper o procedimento de indulto. Pode também reconhecer falta grave, com sanções como regressão de regime e regime disciplinar diferenciado.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2581122",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3038852"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3200886"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3038852",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto inicial",
- "texto_lido_data": "2025-11-04",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3200886",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-23",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5226-2026",
+ "rotulo": "PL 5226/2026",
+ "dica": "Inclui atenção integral à saúde do idoso, atenção geriátrica e telessaúde entre as ações consideradas para dar a um município o título Cidade Amiga do Idoso.",
+ "ficha": "Detalha um dos critérios do título Cidade Amiga do Idoso: no apoio comunitário e nos serviços de saúde, passam a ser citadas a atenção integral à saúde da pessoa idosa, a atenção geriátrica e a telessaúde. Entram também unidades e serviços de saúde fluviais, quando compatíveis com o território do município.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2644881",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3175700"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3175700",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-08-31",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

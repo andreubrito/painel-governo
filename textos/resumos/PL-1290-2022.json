@@ -1,0 +1,22 @@
+{
+ "chave": "PL-1290-2022",
+ "rotulo": "PL 1290/2022",
+ "dica": "Fixa novos valores de custas e emolumentos da Justiça do Trabalho, com revisão anual pelo IPCA, e cria o Fundo Especial da Justiça do Trabalho.",
+ "ficha": "Fixa novos valores de custas e emolumentos da Justiça do Trabalho, revistos todo ano pelo IPCA por ato do presidente do Tribunal Superior do Trabalho. No processo de conhecimento, as custas são de 2%, com mínimo de R$ 12,02 e máximo de 4 vezes o limite máximo dos benefícios do Regime Geral de Previdência Social. Cria o Fundo Especial da Justiça do Trabalho, abastecido por essas cobranças e outras receitas, para modernização e manutenção da Justiça do Trabalho. O fundo não pode pagar despesas com pessoal, salvo as de qualificação e treinamento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2323657",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/175953",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c0245385-5410-47d9-9eba-889df30bb076"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c0245385-5410-47d9-9eba-889df30bb076",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-21",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

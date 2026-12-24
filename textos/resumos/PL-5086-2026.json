@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5086-2026",
+ "rotulo": "PL 5086/2026",
+ "dica": "Cria regras para certas associações sem fins lucrativos, anteriores à Lei nº 9.656, de 1998, que mantêm assistência mútua aos associados: cumpridos os requisitos, não são consideradas operadoras de plano de saúde.",
+ "ficha": "Vale só para associações de utilidade pública, sem fins lucrativos, criadas antes da Lei nº 9.656, de 1998, e que já mantinham assistência mútua nessa data. Cumpridos os requisitos, não são consideradas operadoras de planos de saúde. Entre eles: benefícios só para associados e dependentes, ingresso por vínculo de classe, contribuição sem individualização, inclusive por idade, e saúde apenas como parte acessória de um conjunto de benefícios. Fica vedado incluir depois novas modalidades de cobertura que alterem o rol de atendimentos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2643842",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215579"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215579",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2026-12-21",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

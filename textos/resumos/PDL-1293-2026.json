@@ -1,0 +1,21 @@
+{
+ "chave": "PDL-1293-2026",
+ "rotulo": "PDL 1293/2026",
+ "dica": "Suspende os efeitos da portaria do Ibama que abriu consulta pública sobre a lista de espécies silvestres nativas que podem ser criadas como animais de estimação.",
+ "ficha": "Suspende os efeitos da Portaria nº 214, de 12 de novembro de 2026, do Ibama. A portaria submete a consulta pública uma proposta de norma com a lista de espécies silvestres nativas que podem ser criadas como animais de estimação e com padrões mínimos para mantê-las.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2660963",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207957"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207957",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-01",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

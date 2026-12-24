@@ -1,0 +1,22 @@
+{
+ "chave": "PL-4281-2023",
+ "rotulo": "PL 4281/2023",
+ "dica": "Cria o Dia Nacional do Nascituro, em 8 de outubro, e a Semana de Defesa e Promoção da Vida, na semana anterior.",
+ "ficha": "Cria o Dia Nacional do Nascituro, em 8 de outubro, e a Semana de Defesa e Promoção da Vida, na semana anterior. Nesse período, serão feitas atividades como iluminação de prédios públicos com luz azul claro, palestras, eventos e ações educativas, além de campanhas de mídia e distribuição de materiais informativos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2392991",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/159680",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/99896aa0-bfc7-4091-ac0c-d75f78692cfe"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/99896aa0-bfc7-4091-ac0c-d75f78692cfe",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2023-10-02",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

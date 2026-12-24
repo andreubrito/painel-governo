@@ -1,0 +1,22 @@
+{
+ "chave": "PL-2338-2023",
+ "rotulo": "PL 2338/2023",
+ "dica": "Cria o Marco Legal da Inteligência Artificial, com normas gerais para o desenvolvimento e o uso responsável de sistemas de IA no Brasil.",
+ "ficha": "Cria normas gerais para a governança de sistemas de inteligência artificial (IA) no Brasil, com princípios como supervisão humana, transparência, não discriminação e reparação de danos. Não se aplica, entre outros casos, ao uso por pessoa natural para fim exclusivamente particular e não econômico nem a sistemas feitos e usados só para defesa nacional. Prevê regimes simplificados, com obrigações flexibilizadas, em casos como incentivo à pesquisa e projetos de interesse público.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2487262",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-03-17",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

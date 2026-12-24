@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2286-2025",
+ "rotulo": "PL 2286/2025",
+ "dica": "Cria no SUS o Programa de Atenção Domiciliar à Pessoa Idosa (Padi Brasil), para cuidar em casa de idosos restritos ao domicílio ou com limitação funcional.",
+ "ficha": "Cria no SUS, como política permanente, o Programa de Atenção Domiciliar à Pessoa Idosa (Padi Brasil), integrado à atenção primária e voltado também a cuidados paliativos. Podem entrar pessoas com 60 anos ou mais que tenham condição crônica estável com cuidados regulares, comprometimento que dificulte ir à unidade de saúde ou não precisem de internação nem de tecnologia complexa contínua, isolada ou cumulativamente. Prevê orientação ao cuidador familiar ou comunitário. As despesas dependem de disponibilidade orçamentária.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2508501",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206746"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206746",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

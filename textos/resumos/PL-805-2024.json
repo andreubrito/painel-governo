@@ -1,0 +1,22 @@
+{
+ "chave": "PL-805-2024",
+ "rotulo": "PL 805/2024",
+ "dica": "Muda o Código de Defesa do Consumidor para proibir a obsolescência programada e garantir o direito ao reparo, com acesso a peças, ferramentas e manuais.",
+ "ficha": "Proíbe reduzir artificialmente a durabilidade de produtos e recusar reparo só porque houve conserto fora da rede autorizada, salvo dano comprovado e insolúvel à qualidade ou segurança. Fabricantes e importadores devem dar acesso a peças, ferramentas e manuais, com peças e ferramentas ofertadas por ao menos 5 anos, prazo que regulamento pode ampliar até 20. Veda programas de serialização de peças que comprometam o aparelho. Desrespeitar o direito ao reparo gera multa de R$ 10 mil a R$ 50 milhões.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2655687",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162652",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e6c1cc74-4d8f-41ac-9cf6-5b5152f05877"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e6c1cc74-4d8f-41ac-9cf6-5b5152f05877",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-11-16",
+ "escrito_em": "2026-12-23",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

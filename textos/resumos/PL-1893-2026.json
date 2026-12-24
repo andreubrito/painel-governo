@@ -1,18 +1,19 @@
 {
  "chave": "PL-1893-2026",
  "rotulo": "PL 1893/2026",
- "dica": "Estabelece regras para a negociação das relações de trabalho no setor público e para a representação sindical de servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990. Assegura, no mínimo, uma negociação por ano.",
- "ficha": "Vale para a administração direta, autárquica e fundacional dos Poderes Executivo, Legislativo e Judiciário, da União, dos estados, do Distrito Federal e dos municípios, mas não para empregados de empresas estatais, magistrados, membros do Ministério Público e dos Tribunais de Contas, defensores públicos e advogados públicos. Sem regulamento, a negociação anual começa entre janeiro e março. Em impasse persistente, as partes podem escolher, por consenso, um mediador, que não é remunerado.",
+ "dica": "Cria regras para a negociação das relações de trabalho no setor público da União, estados, DF e municípios, com ao menos uma negociação por ano, e trata da representação sindical de servidores e empregados públicos.",
+ "ficha": "Regula a negociação entre a administração pública e entidades de servidores e de empregados públicos concursados, com ao menos uma por ano, e trata da representação sindical. Não vale para empregados de estatais, magistrados, membros do Ministério Público e de Tribunais de Contas, defensores e advogados públicos. Permite mediador, por consenso, em impasse persistente. Associação de classe só participa, junto com sindicato, se tiver ao menos 10 anos na entrada em vigor da lei ou reunir ao menos 25% da carreira, cargo ou órgão que represente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2617268",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/177125",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218452"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218452",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/02b34925-ad56-4145-9261-89ed7dd07e00"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218452",
- "fonte_lida_em": "2026-12-19",
- "texto_lido_desc": "texto final aprovado pela Câmara",
- "texto_lido_data": "2026-12-16",
- "escrito_em": "2026-12-19",
+ "fonte_lida_em": "2026-12-23",
+ "texto_lido_desc": "texto final aprovado pela Câmara com as emendas do Senado",
+ "texto_lido_data": "2026-12-22",
+ "escrito_em": "2026-12-23",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
