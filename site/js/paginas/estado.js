@@ -100,7 +100,8 @@
       return Q.cidades({ ...d.mapa, m: d.mapa.m.filter(x => L[x[0]]) }, { cls: p ? ' so' : '', alt: `Mapa ${P.deUf(uf)} por município: ${M[0]}`, tom: id => tom(f, M[1](L[id])) + (p && L[id].part === p ? ' sim' : ''),
         dica: id => { const m = L[id], x = M[1](m); return `<b>${esc(m.nome)}</b><br>${T.governa(m)}<br>${k === 'populacao' ? '' : `${esc(M[0])}: ${x > 0 ? M[2](x) + (k === 'bolsa' ? ' famílias por mil habitantes' : '') : 'sem registro'}<br>`}${n(m.pop)} habitantes`; } });
     }
-    const legenda = k => Q.legCinco(faixas(k), MET[k][2]) + (d.mapa && d.mapa.ampliada ? '<p class="fonte">Fernando de Noronha aparece ampliada e fora de escala.</p>' : '');
+    const doMapa = [d.mapa && d.mapa.ampliada && 'Fernando de Noronha aparece ampliada e fora de escala.', d.mapa && F.foraDoMapa(mun, new Set(d.mapa.m.map(x => x[0])))].filter(Boolean).join(' ');
+    const legenda = k => Q.legCinco(faixas(k), MET[k][2]) + (doMapa && `<p class="fonte">${doMapa}</p>`);
     const pp = Q.porPartido(mun.map(m => m.part));
     const prefeitos = (k, bot) => { const r = pp.slice(k), mx = (pp[0] || [0, 1])[1]; return `<ol class="bh">${pp.slice(0, k).map(x => { const t = `<span>${esc(part(x[0]))}</span><span>${n(x[1])}</span>${Q.trilho(x[1], mx)}`; return `<li>${bot ? `<button type="button" class="pp" data-part="${esc(x[0])}" aria-pressed="${st.p === x[0]}">${t}</button>` : t}</li>`; }).join('')}</ol>${r.length ? `<p class="sub" style="margin-top:8px">${r.length === 1 ? `${esc(part(r[0][0]))} tem ${n(r[0][1])}.` : `Outros ${r.length} partidos somam ${n(soma(r, 1))}.`}</p>` : ''}`; };
     function tabelaCidades() {

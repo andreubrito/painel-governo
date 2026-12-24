@@ -1141,11 +1141,50 @@ const letraEToque = () => {
         const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#total b').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href*="aba="])').length }));   // o "a confirmar" também leva à ficha
         confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
         // os gráficos do alto somam o total e filtram a lista
-        await vai('/municipios');
+        await vai('/municipios?medida=populacao');
         const ba = await pg.evaluate(() => { const k = t => +t.replace(/\D/g, ''), b = [...document.querySelectorAll('#cif [data-f="porte"] > b')].map(x => k(x.textContent)); return { total: k(document.querySelector('#total b').textContent), soma: b.reduce((a, x) => a + x, 0), maiores: b[4], regioes: [...document.querySelectorAll('#cif [data-f="regiao"] > b')].reduce((a, x) => a + k(x.textContent), 0) }; });
         await pg.click('#cif [data-f="porte"][data-v="5"]'); await pg.waitForTimeout(200);
         const bb = await pg.evaluate(() => ({ url: location.search, lista: document.querySelector('#t .contagem').textContent, ligado: document.querySelector('#cif [data-f="porte"][data-v="5"]').getAttribute('aria-pressed') }));
-        confere(ba.total > 5500 && ba.total === ba.soma && ba.total === ba.regioes && bb.url === '?porte=5' && bb.lista.startsWith(`${ba.maiores} `) && bb.ligado === 'true', `${L} Municípios: as barras por tamanho e por região somam o total (${ba.total}) e filtram a lista`, { ...ba, ...bb });
+        confere(ba.total > 5500 && ba.total === ba.soma && ba.total === ba.regioes && /porte=5/.test(bb.url) && /medida=populacao/.test(bb.url) && bb.lista.startsWith(`${ba.maiores} `) && bb.ligado === 'true', `${L} Municípios: as barras por tamanho e por região somam o total (${ba.total}) e filtram a lista`, { ...ba, ...bb });
+        // o mapa do país por município: a tela pintada nos cinco tons, 27 estados que se clicam, a cidade embaixo do cursor, a medida na
+        // URL, os números por região iguais aos da base e um quadro por estado
+        await vai('/municipios'); await pg.waitForFunction(() => { const c = document.querySelector('#mapaM canvas'); return c && c.width > 300; });
+        const mp = await pg.evaluate(async () => {
+          const c = document.querySelector('#mapaM canvas'), px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, r = document.getElementById('mapaM').getBoundingClientRect();
+          const tons = [1, 2, 3, 4, 5].map(x => P.cor('mapa-' + x).match(/\w\w/g).map(h => parseInt(h, 16))), quantos = [0, 0, 0, 0, 0]; let pintados = 0;   // na tela pequena a borda mistura os tons: vale o mais perto
+          for (let i = 0; i < px.length; i += 4 * 13) if (px[i + 3] > 250) { pintados++; const j = tons.findIndex(t => t.every((v, k) => Math.abs(v - px[i + k]) < 5)); if (j >= 0) quantos[j]++; }
+          const g = await (await fetch('/recortes/mapa/municipios.json')).json(), b = await (await fetch('/recortes/municipios.json')).json(), pos = Object.fromEntries(b.campos.map((k, i) => [k, i]));
+          const fila = document.querySelector('.rola'), f = fila.getBoundingClientRect();
+          return { partes: quantos.map(q => +(100 * q / pintados).toFixed(1)), ufs: document.querySelectorAll('#mapaM a[data-uf]').length, bts: fila.children.length, umaFila: innerWidth > 860 || f.height < 60, legenda: document.querySelectorAll('#cif .escala span').length, larg: Math.round(r.width), desenho: g.m.length, base: b.linhas.length, fora: b.linhas.filter(l => !g.m.some(m => m[0] === l[pos.id])).map(l => l[pos.nome]), aviso: document.getElementById('mapaFora').textContent };
+        });
+        confere(mp.partes.every(x => x >= 2) && mp.ufs === 27 && mp.bts === 9 && mp.umaFila && mp.legenda === 5 && mp.larg > 300 && mp.fora.length <= 3 && mp.desenho + mp.fora.length === mp.base && mp.fora.every(x => mp.aviso.includes(x)), `${L} o mapa do país pinta ${mp.desenho} das ${mp.base} cidades em cinco tons, com nove medidas, e diz quem ficou fora do desenho (${mp.fora.join(', ')})`, mp);
+        if (w > 860) {   // no computador o cursor diz a cidade
+          const q = await pg.evaluate(() => { const c = document.querySelector('#mapaM .mbr'); c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return [r.left + r.width * .42, r.top + r.height * .3]; });
+          await pg.mouse.move(q[0], q[1]); await pg.mouse.move(q[0] + 2, q[1] + 2); await pg.waitForTimeout(250);
+          const dc = await pg.evaluate(() => { const t = document.querySelector('#dicaF:not([hidden])'); return { d: document.querySelector('#mapaM .mbr').dataset.d || '', risco: (document.querySelector('.mbr__m').getAttribute('d') || '').length, vista: !!t && t.getBoundingClientRect().width > 60 && t.textContent }; });
+          confere(/ PA<br>|<\/b> PA/.test(dc.d) && /habitantes/.test(dc.d) && dc.risco > 20 && dc.vista, `${L} o cursor no mapa diz a cidade e o valor dela (${dc.vista})`, dc);
+        }
+        await pg.click('[data-med="idh"]'); await pg.waitForTimeout(250);
+        const lerMed = () => pg.evaluate(async () => {
+          const b = await (await fetch('/recortes/municipios.json')).json(), r = await (await fetch('/recortes/municipios_ref.json')).json(), k = Object.fromEntries(b.campos.map((x, i) => [x, i])), meio = v => { v.sort((a, c) => a - c); const h = v.length >> 1; return v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2; };
+          const nordeste = ['AL', 'BA', 'CE', 'MA', 'PB', 'PE', 'PI', 'RN', 'SE'], ls = b.linhas.filter(l => nordeste.includes(l[k.uf]) && l[k.idh] != null).map(l => l[k.idh]), sel = document.querySelector('.rola [aria-pressed="true"]'), s = sel.getBoundingClientRect();
+          const colunas = [...document.querySelectorAll('.hst [data-d]')].map(x => +x.dataset.d.split('<br>')[1].replace(/\D/g, ''));
+          return { url: location.search, tit: document.querySelector('#cif h2').textContent, sel: sel.textContent, vista: s.left >= 0 && s.right <= innerWidth, tela: document.querySelector('#cif [data-f="regiao"][data-v="Nordeste"] b').textContent, base: meio(ls).toFixed(3).replace('.', ','),
+            soma: colunas.reduce((a, x) => a + x, 0), com: b.linhas.filter(l => l[k.idh] != null).length, faixas: [...document.querySelectorAll('#cif h2')].some(h => h.textContent === 'Quantas cidades em cada faixa'), coluna: [...document.querySelectorAll('#t th')].map(x => x.textContent).join('|') };
+        });
+        const md = await lerMed();
+        confere(/medida=idh/.test(md.url) && /IDH/.test(md.tit) && md.sel === 'IDH' && md.vista && md.tela === md.base && md.soma === md.com && md.faixas && (w < 861 || /IDH, 2010/.test(md.coluna)), `${L} a medida escolhida vai para a URL e troca o mapa, as regiões (Nordeste, ${md.tela}), a distribuição (${md.soma} cidades) e a coluna da lista`, md);
+        await pg.evaluate(() => document.querySelector('#mapaM a[data-uf="TO"]').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))); await pg.waitForSelector('#mapaM svg a[href^="/municipio?id=17"]');
+        const uc = await pg.evaluate(() => ({ url: location.search, campo: document.querySelector('[name="uf"]').value, cidades: document.querySelectorAll('#mapaM svg a[href^="/municipio?id=17"]').length, larg: Math.round(document.querySelector('#mapaM svg').getBoundingClientRect().width), total: document.querySelector('#total b').textContent, estado: !!document.querySelector('#cif a[href="/estado?uf=TO"]') }));
+        await pg.click('[data-pais]'); await pg.waitForSelector('#mapaM a[data-uf]');
+        const vo = await pg.evaluate(() => ({ url: location.search, campo: document.querySelector('[name="uf"]').value }));
+        confere(/uf=TO/.test(uc.url) && /medida=idh/.test(uc.url) && uc.campo === 'TO' && uc.cidades === 139 && uc.total === '139' && uc.larg > 200 && uc.estado && !/uf=/.test(vo.url) && !vo.campo, `${L} clicar num estado do mapa mostra as ${uc.cidades} cidades dele, e dá para voltar ao país`, { uc, vo });
+        await vai('/estados?medida=idade'); await pg.waitForSelector('#mapaPais svg a');
+        const et = await pg.evaluate(async () => {
+          const b = await (await fetch('/recortes/estados.json')).json(), k = Object.fromEntries(b.campos.map((x, i) => [x, i])), l = b.linhas.slice().sort((a, c) => c[k.idade] - a[k.idade] || c[k.pop] - a[k.pop]), s = document.querySelector('.rola [aria-pressed="true"]').getBoundingClientRect();
+          return { tit: document.querySelector('#ordem h2').textContent, li: document.querySelectorAll('#ordem li').length, topo: document.querySelector('#ordem li').textContent, valor: `${l[0][k.idade]} anos`, vista: s.left >= 0 && s.right <= innerWidth, legenda: [...document.querySelectorAll('#mapaPais .escala span')].map(x => x.textContent), tons: new Set([...document.querySelectorAll('#mapaPais svg path')].map(p => getComputedStyle(p).fill)).size, coluna: /IDH, 20\d\d/.test(document.querySelector('#t').textContent) };
+        });
+        confere(/Idade mediana/.test(et.tit) && et.li >= 12 && et.topo.includes(et.valor) && et.vista && et.legenda.length === 5 && new Set(et.legenda).size === 5 && et.tons >= 4 && (w < 861 || et.coluna), `${L} Estados: a idade no mapa e na ordem (primeiro, ${et.topo.replace(/(\d+ anos)$/, ', $1')}), com faixas que não se repetem (${et.legenda.join(' | ')})`, et);
         await vai('/municipios?prefeito=mudou'); await pg.waitForSelector('#t a');
         const mu = await pg.evaluate(() => { const ls = [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent); return { url: location.search, sel: document.querySelector('[name="prefeito"]').value, n: +document.querySelector('#total b').textContent.replace(/\D/g, ''),
           certos: ls.length > 0 && ls.every(t => /eleição suplementar|vice que assumiu|vice em exercício|interino|assumiu depois/i.test(t)) }; });

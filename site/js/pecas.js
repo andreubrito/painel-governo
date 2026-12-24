@@ -141,6 +141,11 @@ window.Q = (function () {
   // a legenda das cinco faixas: em linha, ou numa barra só (barra), como nos mapas do país; com número inteiro (int), uma faixa
   // acaba um antes de a outra começar
   const legCinco = (f, t, { barra, int } = {}) => `<div class="${barra ? 'escala' : 'leg2'}">${[`até ${t(f[0] - (int ? 1 : 0))}`, ...f.slice(0, 3).map((x, i) => { const y = f[i + 1] - (int ? 1 : 0); return x === y ? t(x) : `${t(x)} a ${t(y)}`; }), `${t(f[3])} ou mais`].map((x, i) => `<span><i style="background:var(--mapa-${i + 1})"></i>${x}</span>`).join('')}</div>`;
+  // no celular, a fila de botões .rola corre para o lado: o escolhido fica à vista
+  function aVista(cx) {
+    const b = cx.querySelector('.rola [aria-pressed="true"]'), f = b && b.parentNode;
+    if (f) f.scrollLeft += b.getBoundingClientRect().left - f.getBoundingClientRect().left - (f.clientWidth - b.offsetWidth) / 2;
+  }
   /* como as cidades se distribuem: colunas do menor valor até onde cabem 99 de cada 100, e a última junta as que passam dali.
      t = como se escreve o valor, tom(valor) → 0 a 4, a mesma cor do mapa; com número inteiro, uma coluna para cada um */
   function histo(vs, t, tom, { int, nome = ['cidade', 'cidades'] } = {}) {
@@ -338,5 +343,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, faixas, cinco, legCinco, histo, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

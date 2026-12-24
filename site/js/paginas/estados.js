@@ -56,6 +56,7 @@
     const ls = E.filter(e => m.v(e) != null).sort((a, b) => m.v(b) - m.v(a)), linha = n => Q.bh(ls.slice(0, n).map(e => [`<span class="com-band">${P.bandeira(e.uf, 'band--fio')}${lEst(e.uf, e.nome)}</span>`, `<span data-d="${esc(m.linha(e))}">${m.f(m.v(e))}</span>`, m.v(e)]));
     el('ordem').innerHTML = `<h2>${m.tit}</h2><p class="sub">${m.sub || 'Do maior para o menor'}</p>${Q.abre(ls.length, 12, linha)}`;
     document.querySelectorAll('[data-med]').forEach(b => b.setAttribute('aria-pressed', b.dataset.med === k));
+    Q.aVista(document);
   }
 
   // ---------- quem governa e regiões ----------
@@ -103,7 +104,7 @@
     try { [D, ref, br] = await Promise.all([json('estados.json'), json('municipios_ref.json'), json('mapa/BR.json').catch(() => null)]); } catch (e) { P.falha(alvo, e, 'os estados'); return; }
     E = D.linhas.map(l => Object.fromEntries(D.campos.map((c, i) => [c, l[i]])));
     const M = medidas(), faltam = [!ref.rep && 'os repasses', !ref.em && 'as emendas'].filter(Boolean).join(' e '), gov = governadores();
-    alvo.innerHTML = `<div class="fch">${br ? `<section class="fx fx--topo"><div class="q g"><div class="seg" role="group" aria-label="O que o mapa mostra">${Object.entries(M).map(([k, m]) => `<button type="button" data-med="${k}">${m.rot}</button>`).join('')}</div><div class="mapa-pais" id="mapaPais"></div></div><div class="q p" id="ordem"></div></section>` : ''}
+    alvo.innerHTML = `<div class="fch">${br ? `<section class="fx fx--topo"><div class="q g"><div class="seg rola" role="group" aria-label="O que o mapa mostra">${Object.entries(M).map(([k, m]) => `<button type="button" data-med="${k}">${m.rot}</button>`).join('')}</div><div class="mapa-pais" id="mapaPais"></div></div><div class="q p" id="ordem"></div></section>` : ''}
       ${gov ? fx(regioes(), gov) : fx(regioes().replace('q g', 'q i'))}
       <section class="fx" id="os27"><div class="q i"><div class="topo-l"><div><h2>Os 26 estados e o Distrito Federal</h2><p class="sub">${ref.em ? 'Nas emendas, a barra mostra o empenhado e, em tom escuro, o já pago.' : ''}</p></div>
         <div class="seg" role="group" aria-label="Região"><button type="button" data-reg="">Todas</button>${REGIOES.map(r => `<button type="button" data-reg="${r}">${r}</button>`).join('')}</div></div>

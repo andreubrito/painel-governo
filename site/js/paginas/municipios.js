@@ -147,14 +147,14 @@
     function bloco(ls, tipo = 'g') {
       const ks = medidas(), k = qual(), X = MED[k], { lim, poucas, tom } = faixas(ls, X);
       const onde = f.uf ? P.deUf(f.uf) : f.regiao ? `da região ${f.regiao}` : 'do Brasil';
-      const botao = ks.length > 1 ? `<div class="ord ord--rola" role="group" aria-label="O que o mapa mostra">${ks.map(x => `<button type="button" data-med="${x}" aria-pressed="${x === k}">${MED[x].rot}</button>`).join('')}</div>` : '';
+      const botao = ks.length > 1 ? `<div class="ord rola" role="group" aria-label="O que o mapa mostra">${ks.map(x => `<button type="button" data-med="${x}" aria-pressed="${x === k}">${MED[x].rot}</button>`).join('')}</div>` : '';
       bloco.pinta = () => B.desenha({ cx: document.getElementById('mapaM'), uf: f.uf, ufs: f.regiao ? Object.keys(UFS).filter(s => regiaoDe[s] === f.regiao) : null, uf_de: i => (PID.get(i) || {}).uf, marca: ls.length <= 40 ? ls.map(m => m.id) : null, rotulo: `Mapa ${onde} por município: ${X.tit}`,
         tom: i => { const m = PID.get(i), x = m && X.v(m); return !m || !bloco.dentro.has(i) ? null : x == null || (!x && !X.zero) ? 'x' : tom(x); },
         dica: i => { const m = PID.get(i), x = m && X.v(m); return m && `<b>${esc(m.nome)}</b> ${m.uf}${k === 'populacao' ? '' : `<br>${X.tit}: ${x == null || (!x && !X.zero) ? 'sem registro' : X.f(x)}`}<br>${num(m.pop)} habitantes`; },
-        endereco: s => { const u = new URLSearchParams(location.search); u.set('uf', s); return '?' + u; }, escolhe: s => { form.elements.uf.value = s; muda(); } });
+        endereco: s => { const u = new URLSearchParams(location.search); u.set('uf', s); return '?' + u; }, escolhe: s => { form.elements.uf.value = s; muda(); }, desenhadas: ids => { document.getElementById('mapaFora').textContent = F.foraDoMapa(ls, ids); } });
       bloco.dentro = new Set(ls.map(m => m.id));
       return q(tipo, `${X.tit}${f.uf ? `, ${esc(UFS[f.uf])}` : f.regiao ? `, ${esc(f.regiao)}` : ''}`, `${X.nota}.`, `${botao}<div class="mapa-m" id="mapaM"></div>
-        <div class="escala-cx">${Q.legCinco(lim, v => X.f(v).replace(/^R\$\s| anos$/g, ''), { barra: 1, int: X.int })}<p>${X.em || ''}Cada tom tem um quinto dos municípios ${poucas ? 'do país' : 'da lista'}. ${f.uf ? `Clique em uma cidade para abrir a ficha.${f.uf === 'PE' ? ' Fernando de Noronha aparece ampliada e fora de escala.' : ''}` : 'Clique em um estado para ver só as cidades dele.'}</p>
+        <div class="escala-cx">${Q.legCinco(lim, v => X.f(v).replace(/^R\$\s| anos$/g, ''), { barra: 1, int: X.int })}<p>${X.em || ''}Cada tom tem um quinto dos municípios ${poucas ? 'do país' : 'da lista'}. ${f.uf ? `Clique em uma cidade para abrir a ficha.${f.uf === 'PE' ? ' Fernando de Noronha aparece ampliada e fora de escala.' : ''}` : 'Clique em um estado para ver só as cidades dele.'} <span id="mapaFora"></span></p>
         ${f.uf ? `<div class="pe"><button type="button" class="ver" data-pais>Ver o país inteiro</button><a class="ver" href="/estado?uf=${f.uf}">Página ${P.deUf(f.uf)}</a></div>` : ''}</div>`);
     }
     // o mapa e, em volta dele, a mesma medida por região (ou estado), por tamanho de cidade, nos extremos e no total (ou quantas
@@ -220,8 +220,7 @@
       document.getElementById('cif').innerHTML = ls.length ? c.alto(ls) : Q.nada('Nenhum município com estes filtros.');
       if (document.getElementById('mapaM')) {
         bloco.pinta();
-        const b = corpo.querySelector('.ord--rola [aria-pressed="true"]');   // no celular a fila de medidas rola: a escolhida fica à vista
-        if (b) b.parentNode.scrollLeft = b.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2;
+        Q.aVista(corpo);
       }
       document.getElementById('t').closest('.fx').hidden = !ls.length;
       if (tab) tab.redesenhar(ls);

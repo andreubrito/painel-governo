@@ -21,7 +21,8 @@ window.B = (function () {
   const carrega = () => pais = pais || json('mapa/municipios.json').then(g => ({ w: g.w, h: g.h, uf: g.uf.map(forma), m: g.m.map(forma) })).catch(e => { pais = null; throw e; });
 
   /* o = { cx: onde entra, tom(ibge) → 0 a 4, 'x' (sem o dado) ou null (fora dos filtros), dica(ibge), rotulo,
-     ufs: os estados que enchem o quadro (sem isso, o país) e uf_de(ibge), marca: poucas cidades, para ganharem um anel, endereco(uf), escolhe(uf) } */
+     ufs: os estados que enchem o quadro (sem isso, o país) e uf_de(ibge), marca: poucas cidades, para ganharem um anel, endereco(uf), escolhe(uf),
+     desenhadas(conjunto dos códigos que o desenho traz) } */
   async function brasil(o) {
     const g = await carrega();
     if (!o.cx.isConnected) return;
@@ -52,6 +53,7 @@ window.B = (function () {
       });
     }
     pinta();
+    o.desenhadas(new Set(g.m.map(m => m.i)));
     const olho = new ResizeObserver(() => { if (caixa.isConnected) pinta(); else olho.disconnect(); });
     olho.observe(caixa);
     // a cidade embaixo do cursor: a de cima é a pintada por último
@@ -78,7 +80,9 @@ window.B = (function () {
   // um estado: o mesmo desenho da página dele. o.uf = a sigla
   async function estado(o) {
     const g = await json(`mapa/${o.uf}.json`);
-    if (o.cx.isConnected) o.cx.innerHTML = Q.cidades(g, { tom: i => { const t = o.tom(i); return t == null ? 'f' : t; }, dica: (i, nome) => o.dica(i) || esc(nome), alt: o.rotulo });
+    if (!o.cx.isConnected) return;
+    o.cx.innerHTML = Q.cidades(g, { tom: i => { const t = o.tom(i); return t == null ? 'f' : t; }, dica: (i, nome) => o.dica(i) || esc(nome), alt: o.rotulo });
+    o.desenhadas(new Set(g.m.map(m => m[0])));
   }
 
   const desenha = o => (o.uf ? estado(o) : brasil(o)).catch(() => { if (o.cx.isConnected) o.cx.innerHTML = '<p class="sub">O mapa não está disponível nesta atualização.</p>'; });

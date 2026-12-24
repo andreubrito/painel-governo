@@ -1217,7 +1217,7 @@ html:has(.jan[open]){overflow:hidden}
   .jan,.jan--mapa{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
   .jan__c{padding:14px var(--m) 32px}.jan__h{gap:12px}.jan__h h2{font-size:22px;line-height:29px}.jan__x{margin:-8px -14px 0 0}
   .cmp__m{flex-wrap:nowrap;margin:16px calc(-1*var(--m)) 0;padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.cmp__m::-webkit-scrollbar{display:none}
-  .ord--rola{flex-wrap:nowrap;margin-inline:calc(-1*var(--m));padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.ord--rola::-webkit-scrollbar{display:none}.ord--rola button{flex:none;white-space:nowrap}
+  .rola{flex-wrap:nowrap;margin-inline:calc(-1*var(--m));padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.rola::-webkit-scrollbar{display:none}.rola button{flex:none;white-space:nowrap}
   .fch .cmp__m button{flex:none;min-height:44px;border-radius:22px;font-size:16px}
   .cmp__eu{margin-top:18px}.cmp__eu strong{font-size:36px;line-height:44px}
   .cmp__l{columns:2;column-gap:28px}.cmp__l li{padding:9px 0 10px;font-size:16px}
