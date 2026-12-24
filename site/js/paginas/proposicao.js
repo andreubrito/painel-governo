@@ -35,7 +35,8 @@
   }
   const vetada = p => p.fase === 'Congresso' && /veto/i.test(p.sit || '') && p.tipo !== 'PLN';
   const lVeto = (p, t) => `<a class="liga" href="${esc(p.veto.url)}" target="_blank" rel="noopener">${t} ${esc(p.veto.num)}</a>`;
-  const relator = p => { const c = p.camara || {}; return c.relator ? Q.pes(Q.fotoPar(c.relator), lParl(c.relator, p.relator_nome || 'ver ficha'), 'Relatoria na Câmara') : p.relator_texto ? Q.pes('', esc(p.relator_texto), 'Relatoria na Câmara') : ''; };
+  // a Câmara guarda o último relator mesmo depois que o projeto muda de comissão: só é o atual quando falta o parecer, a pauta ou a votação
+  const relator = p => { const c = p.camara || {}, rot = P.relataAgora(c.situacao) ? 'Relatoria na Câmara' : `Último relator na Câmara${/Designação/.test(c.situacao || '') ? ', falta escolher o próximo' : ''}`; return c.relator ? Q.pes(Q.av(Q.fotoPar(c.relator), p.relator_nome || ''), lParl(c.relator, p.relator_nome || 'ver ficha'), rot) : p.relator_texto ? Q.pes('', esc(p.relator_texto), rot) : ''; };
   // como tramita na Casa em que está: regime, apreciação e o último andamento
   const comoTramita = (p, casa) => { const x = p[casa] || {}; return [x.regime && ['Regime', P.termoDoRotulo(x.regime)], x.apreciacao && ['Apreciação', P.termoDoRotulo(x.apreciacao)], !(p.tramitacao || []).length && x.tramitacao && ['Último andamento', esc(x.tramitacao) + (x.despacho ? `<span class="sub">${esc(x.despacho)}</span>` : '')]]; };
   function agora(p) {

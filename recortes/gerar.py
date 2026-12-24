@@ -364,6 +364,17 @@ class Recortes:
             return "aprovada"
         return "sem" if fase == "—" else "encerrada"
 
+    def _relatoria(self, k):
+        """Em que pé está um projeto que a pessoa relatou na Câmara. A fonte guarda o ÚLTIMO relator, mesmo depois que o
+        projeto muda de comissão, é aprovado ou vira lei: só está com a pessoa ("agora") o que espera o parecer dela ou a
+        votação dele. Os outros grupos dizem o que veio depois: espera (na Câmara, em outra etapa ou à espera de novo
+        relator), aprovada (saiu da Câmara e segue), norma e encerrada."""
+        p = self.m.props[k]
+        grupo = self._desfecho(k, "camara")
+        if grupo in ("tramitacao", "sem") or (grupo == "aprovada" and p["tipo"] in ("MPV", "PLN")):
+            return "agora" if (p.get("camara") or {}).get("situacao") in RELATA_AGORA else "espera"
+        return grupo
+
     def _parlamentares(self):
         m = self.m
         self._medidas()
@@ -414,16 +425,22 @@ class Recortes:
                 levar |= {a["chave"] for a in [x for x in todas if x["desfecho"] == grupo][:AUTORIAS_NA_FICHA]}
             aut = [a for a in todas if a["chave"] in levar]
 
-            rel = [{"chave": k, "ementa": curto(m.props[k].get("ementa"), 160), "situacao": (m.props[k].get("camara") or {}).get("situacao"),
-                    "orgao": (m.props[k].get("camara") or {}).get("orgao"),
-                    "orgao_nome": self.nome_org.get((m.props[k].get("camara") or {}).get("orgao"))} for k in self.relatorias.get(pid, [])][:40]
+            # relatorias na Câmara, do andamento mais recente ao mais antigo; vão para a ficha as mais recentes de cada grupo
+            rel = []
+            for k in self.relatorias.get(pid, []):
+                c = m.props[k].get("camara") or {}
+                rel.append({"chave": k, "ementa": curto(m.props[k].get("ementa"), 160), "grupo": self._relatoria(k), "situacao": c.get("situacao"),
+                            "data": (c.get("data") or "")[:10] or None, "orgao": c.get("orgao"), "orgao_nome": self.nome_org.get(c.get("orgao"))})
+            rel.sort(key=lambda r: r["data"] or "", reverse=True)
+            rel_n = Counter(r["grupo"] for r in rel)
+            rel = [r for grupo in rel_n for r in [x for x in rel if x["grupo"] == grupo][:None if grupo == "agora" else RELATORIAS_NA_FICHA]]
             n_com = sum(1 for c in p.get("comissoes") or [] if (c.get("cargo") or "") != "Suplente")
             meio = taxa(*fid)
 
             idx.append({"id": pid, "nome": p["nome"], "partido": p["partido"], "uf": p.get("uf"), "casa": p["casa"],
                         "ex": bool(p.get("em_exercicio")), "gov": g.get("taxa"), "nv": g.get("votos"), "foto": p.get("foto"),
                         "fid": meio, "nf": fid[1], "par": taxa(*presenca), "np": presenca[1], "na": len(todas),
-                        "nr": len(self.relatorias.get(pid, [])) if p["casa"] == "camara" else None, "nc": n_com,
+                        "nr": rel_n["agora"] if p["casa"] == "camara" else None, "nc": n_com,
                         "tom": (self.disc_resumo.get(pid) or {}).get("apoio"), "tav": (self.disc_resumo.get(pid) or {}).get("avaliam")})
             trimestres = []
             bancada = (self.gov_partidos_tri.get(p["casa"]) or {}).get(p["partido"]) or {}
@@ -434,7 +451,9 @@ class Recortes:
             ficha = dict(p)
             ficha.update({"votos": votos, "n_votos_contra_governo": len(contra_gov), "n_votos_contra_partido": len(contra_part),
                           "autorias": aut, "n_autorias": len(todas), "n_primeiro_autor": sum(1 for a in todas if a["primeiro"]),
-                          "desfecho": dict(desfecho), "relatorias": rel, "n_comissoes_titular": n_com,
+                          "desfecho": dict(desfecho), "relatorias": rel, "relatorias_n": dict(rel_n), "n_comissoes_titular": n_com,
+                          "autorias_ano": sorted([a, n, sum(1 for x in todas if x["primeiro"] and (x.get("data") or "")[:4] == a)] for a, n in Counter((x.get("data") or "")[:4] for x in todas).items() if a),
+                          "autorias_tipo": Counter(x["chave"].split("-")[0] for x in todas).most_common(),
                           "fidelidade": {"iguais": fid[0], "votos": fid[1], "taxa": meio},
                           "participacao": {"votou": presenca[0], "votacoes": presenca[1], "taxa": taxa(*presenca)},
                           "governismo_trimestre": trimestres,
@@ -1214,6 +1233,8 @@ class Recortes:
 REGISTRADOS = ("S", "N", "A", "O")   # votos que contam no voto com o governo e na fidelidade ao partido
 VOTOS_NA_FICHA = 40                  # votos mais recentes na ficha
 VOTOS_POR_FILTRO = 60                # e, para cada filtro da ficha (contra o Governo, contra o partido), os mais recentes dele
+RELATA_AGORA = {"Aguardando Parecer", "Pronta para Pauta", "Aguardando Deliberação"}   # situações da Câmara em que o relator é o que a fonte traz
+RELATORIAS_NA_FICHA = 60             # projetos relatados mais recentes na ficha, em cada grupo; os que estão com a pessoa agora vão todos
 AUTORIAS_NA_FICHA = 80               # proposições de autoria mais recentes na ficha, no total e em cada desfecho
 MINIMO_VOTOS_REGUA = 30              # quem tem menos votos que isso fica fora da mediana da Casa e do gráfico de posição
 

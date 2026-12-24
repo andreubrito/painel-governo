@@ -19,7 +19,7 @@
   const GRUPOS = [{ id: 'andamento', rot: 'em andamento', tem: x => ANDAMENTO.includes(x) }, { id: 'desfecho', rot: 'com desfecho', tem: x => !ANDAMENTO.includes(x) }];
   const rotFase = x => (FASE[x] || [x])[0], ordemFase = x => (ORDEM.indexOf(x) + 1) || 99;
   const LEI = ['Norma jurídica', 'Convertida em lei'], virou = l => l.filter(x => LEI.includes(x.fase)).length;
-  const TIPOS = { MPV: 'Medidas provisórias', PLN: 'Projetos do orçamento (PLN)', PL: 'Projetos de lei', PLP: 'Projetos de lei complementar', PEC: 'Emendas à Constituição' };
+  const TIPOS = { MPV: 'Medidas provisórias', PLN: 'Projetos do orçamento (PLN)', PL: 'Projetos de lei', PLP: 'Projetos de lei complementar', PEC: 'Propostas de emenda à Constituição' };
   const pl = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
   const grupoDe = id => GRUPOS.find(g => g.id === id);
 
@@ -86,16 +86,16 @@
         { id: 'chave', rot: 'Proposição', cls: 'nw', v: x => `${x.tipo} ${String(x.ano)} ${String(P.rotProp(x.chave).split(' ')[1]).padStart(9, '0')}`, html: x => lProp(x.chave) },
         { id: 'ementa', rot: 'Do que trata', cls: 'larga', v: x => x.apelido || x.ementa, html: x => x.apelido ? `<b>${esc(x.apelido)}</b><br><small>${esc(x.ementa)}</small>` : esc(x.ementa) },
         { id: 'fase', rot: 'Fase', v: x => ordemFase(x.fase), html: x => `<b>${esc(rotFase(x.fase))}</b>${detalhe(x) ? `<br><small>${detalhe(x)}</small>` : ''}` },
-        { id: 'relator', rot: 'Relator', v: x => x.relator_nome || x.relator_texto || null, html: x => `${relator(x) || '—'}${x.orgao && ANDAMENTO.includes(x.fase) ? `<br><small>${P.orgao(x.orgao, nomes)}</small>` : ''}` },
+        { id: 'relator', rot: 'Relator na Câmara', v: x => x.relator_nome || x.relator_texto || null, html: x => `${relator(x) || '—'}${relator(x) && x.fase === 'Câmara' && !P.relataAgora(x.sit) ? ' <small>(o último)</small>' : ''}${x.orgao && ANDAMENTO.includes(x.fase) ? `<br><small>${P.orgao(x.orgao, nomes)}</small>` : ''}` },
         { id: 'ult', rot: 'Última mudança', cls: 'nw', ordem: 'desc', v: x => x.ult || null, html: x => data(x.ult) },
         { id: 'apres', rot: 'Apresentação', cls: 'nw', ordem: 'desc', v: x => x.apres || null, html: x => data(x.apres) },
       ];
       const csvColunas = [{ id: 'chave', rot: 'Proposição', v: x => P.rotProp(x.chave) }, { id: 'apelido', rot: 'Assunto' }, { id: 'ementa', rot: 'Ementa' }, { id: 'fase', rot: 'Fase', v: x => rotFase(x.fase) },
-        { id: 'sit', rot: 'Situação', v: x => x.sit ? P.frase(x.sit) : null }, { id: 'norma', rot: 'Lei gerada' }, { id: 'orgao', rot: 'Órgão na Câmara', v: x => x.orgao ? txtOrgao(x.orgao) : null }, { id: 'relator', rot: 'Relator', v: x => x.relator_nome || x.relator_texto || null },
+        { id: 'sit', rot: 'Situação', v: x => x.sit ? P.frase(x.sit) : null }, { id: 'norma', rot: 'Lei gerada' }, { id: 'orgao', rot: 'Órgão na Câmara', v: x => x.orgao ? txtOrgao(x.orgao) : null }, { id: 'relator', rot: 'Último relator na Câmara', v: x => x.relator_nome || x.relator_texto || null },
         { id: 'prazo', rot: 'Prazo da MP' }, { id: 'sancao', rot: 'Prazo de sanção' }, { id: 'ult', rot: 'Última mudança' }, { id: 'apres', rot: 'Apresentação' }, { id: 'nvot', rot: 'Votações nominais' }, { id: 'ult_tram', rot: 'Último andamento na Câmara' }];
       const celular = x => `<div class="blk__l1"><span>${lProp(x.chave)}</span><b class="blk__dest">${esc(rotFase(x.fase))}</b></div>
         ${x.apelido ? `<div class="blk__tit">${esc(x.apelido)}</div>` : `<div class="blk__txt">${esc(x.ementa)}</div>`}
-        ${P.pares([['', detalhe(x)], ['Relator', relator(x)], ['Mudou em', x.ult && data(x.ult)]])}`;
+        ${P.pares([['', detalhe(x)], [x.fase === 'Câmara' && P.relataAgora(x.sit) ? 'Relator' : 'Último relator', relator(x)], ['Mudou em', x.ult && data(x.ult)]])}`;
       if (tab) tab.redesenhar(l);
       else tab = P.tabela('#t', { linhas: l, colunas, csvColunas, celular, contagem: n => pl(n, 'proposição', 'proposições'), nomeCsv: 'proposicoes_executivo', ordenar: f.ordem || 'ult', dir: 'desc', limite: 30, passo: 100 });
     };

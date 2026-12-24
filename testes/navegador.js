@@ -546,7 +546,7 @@ const ROTAS_PADRAO = [
         // um deputado em exercício com muitas autorias, para o desfecho ter mais de um grupo (o primeiro em ordem alfabética)
         await pg.goto(base + '/sobre', { waitUntil: 'networkidle', timeout: 60000 });
         const id = await pg.evaluate(async () => ((await (await fetch('/recortes/parlamentares.json')).json()).parlamentares
-          .find(x => x.casa === 'camara' && x.ex && x.na >= 20 && x.nv >= 100) || {}).id);
+          .find(x => x.casa === 'camara' && x.ex && x.na >= 20 && x.nv >= 100 && x.nr) || {}).id);
         await pg.goto(base + '/parlamentar?id=' + id + '&aba=votos', { waitUntil: 'networkidle', timeout: 60000 });
         await pg.waitForTimeout(500);
         const a = await pg.evaluate(async id => {
@@ -564,7 +564,7 @@ const ROTAS_PADRAO = [
             doisAdois: caixas.length > 1 && Math.abs(caixas[0].top - caixas[1].top) < 2,
             posicao: alt('#gPos svg'), trimestre: alt('#governo .lin svg'), barras: document.querySelectorAll('#governo .cc > div').length, frase: ((document.getElementById('posFrase') || {}).textContent || '').length > 20,
             cargos: document.querySelectorAll('#ficha .traj li').length, naBase: ((f.trajetoria || {}).c || []).length,
-            nContra: f.n_votos_contra_governo, nPartido: f.n_votos_contra_partido, desf: f.desfecho, total: f.n_autorias,
+            nContra: f.n_votos_contra_governo, nPartido: f.n_votos_contra_partido, desf: f.desfecho, total: f.n_autorias, rel: f.relatorias_n,
           };
         }, id);
         confere(a.cifras >= 3 && a.gov && a.fid && a.par && a.dentro && (w > 860 || a.doisAdois),
@@ -589,7 +589,7 @@ const ROTAS_PADRAO = [
         // desfecho das autorias: os números somam o total e cada um filtra a lista
         await pg.click('#aba-proposicoes'); await pg.waitForSelector('#desf [data-aut]', { timeout: 15000 });
         confere(await pg.evaluate(() => new URL(location.href).searchParams.get('aba') === 'proposicoes' && document.getElementById('painel-votos').hidden), `${L} ficha do parlamentar: a aba troca o assunto e fica na URL`, pg.url());
-        const d = await pg.evaluate(() => [...document.querySelectorAll('#desf [data-aut]')].map(b => ({ id: b.dataset.aut, n: +b.querySelector('.cifra__n').textContent.replace(/\D/g, '') })));
+        const d = await pg.evaluate(() => [...document.querySelectorAll('#desf [data-aut]')].map(b => ({ id: b.dataset.aut, n: +b.querySelector('b').textContent.replace(/\D/g, '') })));
         const soma = d.reduce((t, x) => t + x.n, 0);
         confere(d.length > 0 && soma === a.total, `${L} ficha do parlamentar: os desfechos das autorias somam o total (${soma} de ${a.total})`, { d, total: a.total });
         if (d.length) {
@@ -597,9 +597,9 @@ const ROTAS_PADRAO = [
           await pg.click(`#desf [data-aut="${alvo.id}"]`); await pg.waitForTimeout(200);
           const e = await pg.evaluate(id => {
             const ehLista = !!document.querySelector('#tAut .blocos');
-            const iCol = [...document.querySelectorAll('#tAut th')].findIndex(th => th.textContent.trim() === 'Desfecho');
-            const valores = ehLista ? [...document.querySelectorAll('#tAut .blk')].map(b => [...b.querySelectorAll('.blk__par')].map(x => x.textContent).find(t => t.startsWith('Desfecho')) || '')
-              : [...document.querySelectorAll('#tAut tbody tr')].map(tr => tr.children[iCol].textContent.trim());
+            const iCol = [...document.querySelectorAll('#tAut th')].findIndex(th => /^Onde está/.test(th.textContent.trim()));
+            const valores = ehLista ? [...document.querySelectorAll('#tAut .blk__dest')].map(b => b.textContent.trim())
+              : [...document.querySelectorAll('#tAut tbody tr')].map(tr => tr.children[iCol].firstChild.textContent.trim());
             return { url: new URL(location.href).searchParams.get('aut') === id, apertado: document.querySelector(`#desf [data-aut="${id}"]`).getAttribute('aria-pressed') === 'true', valores: [...new Set(valores)] };
           }, alvo.id);
           confere(e.url && e.apertado && e.valores.length === 1, `${L} ficha do parlamentar: o desfecho "${alvo.id}" filtra a lista das autorias e fica na URL`, e);
@@ -607,6 +607,12 @@ const ROTAS_PADRAO = [
           const e2 = await pg.evaluate(() => !new URL(location.href).searchParams.get('aut'));
           confere(e2, `${L} ficha do parlamentar: tocar de novo no desfecho tira o filtro`, e2);
         }
+        // relatorias: a lista abre com os projetos que estão com a pessoa agora, e não com tudo o que ela já relatou
+        const r = await pg.evaluate(() => ({ barras: Object.fromEntries([...document.querySelectorAll('#relB [data-rel]')].map(b => [b.dataset.rel, +b.querySelector('b').textContent.replace(/\D/g, '')])),
+          marcada: (document.querySelector('#relB [aria-pressed="true"]') || { dataset: {} }).dataset.rel, lista: +document.querySelector('#tRel .contagem').textContent.replace(/\D/g, ''),
+          titulo: +(document.querySelector('#relatorias h2 b') || { textContent: '0' }).textContent.replace(/\D/g, '') }));
+        confere(JSON.stringify(Object.entries(r.barras).sort()) === JSON.stringify(Object.entries(a.rel).sort()) && r.marcada === 'agora' && r.lista === a.rel.agora && r.titulo === a.rel.agora,
+          `${L} ficha do parlamentar: ${a.rel.agora} projetos na relatoria agora, separados dos que já saíram dela`, { r, base: a.rel });
       } catch (e) { confere(false, `${L} ficha do parlamentar`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }

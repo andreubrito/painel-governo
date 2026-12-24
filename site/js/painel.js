@@ -1067,6 +1067,8 @@
     return a ? termo(a[1], texto) : esc(texto);
   }
   const chaveSit = (casa, s) => casa + '|' + semAcento(s);
+  // situações da Câmara em que o relator que ela informa é o atual (recortes/gerar.py, RELATA_AGORA); nas outras, é o último que relatou
+  const relataAgora = s => /^(Aguardando Parecer|Pronta para Pauta|Aguardando Deliberação)$/.test(s || '');
   function explicaSituacao(casa, s) {
     if (!G || !s) return null;
     const i = G.indice[chaveSit(casa, s)];
@@ -1109,6 +1111,6 @@
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
     carregando, falha, grafico, desenhar, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, aoTrocarAba, filtros, abasDaFicha, numeros, conversa, deUf, maiuscula, nomeProprio, bandeira, lajes, barras, colunasAno, quintos, mapa,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, numeros, conversa, deUf, maiuscula, nomeProprio, bandeira, lajes, barras, colunasAno, quintos, mapa,
   };
 })();
