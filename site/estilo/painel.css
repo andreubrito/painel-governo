@@ -1217,7 +1217,6 @@ html:has(.jan[open]){overflow:hidden}
   .jan,.jan--mapa{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
   .jan__c{padding:14px var(--m) 32px}.jan__h{gap:12px}.jan__h h2{font-size:22px;line-height:29px}.jan__x{margin:-8px -14px 0 0}
   .cmp__m{flex-wrap:nowrap;margin:16px calc(-1*var(--m)) 0;padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.cmp__m::-webkit-scrollbar{display:none}
-  .rola{flex-wrap:nowrap;margin-inline:calc(-1*var(--m));padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.rola::-webkit-scrollbar{display:none}.rola button{flex:none;white-space:nowrap}
   .fch .cmp__m button{flex:none;min-height:44px;border-radius:22px;font-size:16px}
   .cmp__eu{margin-top:18px}.cmp__eu strong{font-size:36px;line-height:44px}
   .cmp__l{columns:2;column-gap:28px}.cmp__l li{padding:9px 0 10px;font-size:16px}
@@ -1280,6 +1279,8 @@ html:has(.jan[open]){overflow:hidden}
   .cel5 :is(.bh,.rk) > li:nth-child(n+6),.cel5 .emt tbody tr:nth-child(n+6){display:none}   /* no celular o ranking mostra cinco; o resto está no atalho "Ver" logo abaixo */
 }
 @media screen and (max-width:600px){
+  /* só no celular a fila de medidas corre para o lado; dali para cima ela quebra em duas linhas */
+  .rola{flex-wrap:nowrap;margin-inline:calc(-1*var(--m));padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.rola::-webkit-scrollbar{display:none}.rola button{flex:none;white-space:nowrap}
   .regs{gap:22px 24px}.regs strong{font-size:24px;line-height:32px}
   .regs--a{grid-template-columns:minmax(0,1fr);gap:20px}.regs--a strong{font-size:28px;line-height:36px}   /* a comparação que abre maior ocupa a largura toda do celular */
   .cmp__l{columns:1}
