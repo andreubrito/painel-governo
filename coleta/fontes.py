@@ -159,9 +159,11 @@ FONTES = {
             ("PIB por setor (tabela 5938)", "https://servicodados.ibge.gov.br/api/v3/agregados/5938/periodos/{ano}/variaveis/513|517|6575|525|543", "2026-12-24"),
             ("PIB por habitante dos municípios, Ideb (Inep), nascimentos e óbitos infantis (Ministério da Saúde) e receitas das prefeituras (Siconfi, do Tesouro Nacional), como publicados pelo IBGE",
              "https://servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/{indicadores}/resultados/{localidades}", "2026-12-24"),
-            ("IDHM do Atlas do Desenvolvimento Humano (PNUD, Ipea e Fundação João Pinheiro), no Ipeadata", "https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='ADH_IDHM')", "2026-12-24"),
+            ("IDHM do Atlas do Desenvolvimento Humano (PNUD, Ipea e Fundação João Pinheiro), como publicado pelo IBGE: municípios até 2010 e estados até 2021",
+             "https://servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/329756|30255/resultados/{localidades}", "2026-12-24"),
+            ("Partes do IDHM dos municípios e série dos estados e do Brasil até 2024, no Ipeadata", "https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='ADH_IDHM_E')", "2026-12-24"),
         ],
-        "aviso": "O IDH por município só existe para os anos de Censo com cálculo publicado: 1991, 2000 e 2010. Para os estados e o Brasil, a série vai até 2024. O painel consulta de novo a cada 30 dias.",
+        "aviso": "O IDH por município só existe para os anos de Censo com cálculo publicado: 1991, 2000 e 2010. Para os estados, sai todo ano: até 2024 no Ipeadata e até 2021 no IBGE, que vale quando o Ipeadata não responde. O painel consulta de novo a cada 30 dias.",
     },
     "empenhos": {
         "nome": "Portal da Transparência (CGU) — Empenhos e pagamentos de emendas",

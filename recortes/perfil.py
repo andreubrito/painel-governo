@@ -5,7 +5,7 @@ Cada perfil leva só números, na ordem que `ref()` descreve uma vez para o site
   n     indicadores do Censo de 2022, na ordem de CENSO
   pir   moradores por sexo e idade: 21 faixas de homens (0 a 4, 5 a 9, ... 100 ou mais) e 21 de mulheres
   set   valor adicionado por setor e impostos, em mil reais, na ordem de SETORES
-  idh   [IDHM, educação, longevidade, renda] de cada ano, em milésimos
+  idh   [IDHM, educação, longevidade, renda] de cada ano, em milésimos; as três partes só vêm do Ipeadata e podem faltar
   ai, af, em   Ideb de cada edição, em décimos: anos iniciais, anos finais e ensino médio
   rede  "m" se o Ideb do ensino fundamental é o da rede municipal, "p" se é o da rede pública inteira (onde não há rede municipal)
   nv, ob       nascidos vivos e óbitos de menores de um ano, por ano
@@ -76,7 +76,7 @@ class Perfil:
             "n": [_curto(um(k)) for k in CENSO],
             "pir": [round(um(k) or 0) for k in PIRAMIDE] if x.get("h00") else None,
             "set": [_mil(um(k)) for k in SETORES] if x.get("pib_serv") else None,
-            "idh": [list(z) for z in zip(*idh)] if all(idh) else None,
+            "idh": [list(z) for z in zip(*(s or [None] * len(anos_idh) for s in idh))] if idh[0] else None,
             "ai": self._serie(x, "ideb_ai" + sufixo, self.a["ideb"], dez), "af": self._serie(x, "ideb_af" + sufixo, self.a["ideb"], dez), "em": self._serie(x, "ideb_em", self.a["ideb"], dez),
             "rede": "m" if municipal else "p",
             "nv": self._serie(x, "nasc", self.a["saude"], round), "ob": self._serie(x, "obit", self.a["saude"], round),
