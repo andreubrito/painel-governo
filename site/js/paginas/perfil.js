@@ -114,7 +114,7 @@ window.H = (function () {
     // ano que a prefeitura declarou e que não se sustenta: sai do gráfico, e a página diz qual foi
     const fora = o.p.rec_fora || [], semEsse = fora.length ? ` Fora dos gráficos, porque o declarado não fecha com as próprias partes ou destoa demais dos outros anos da cidade: ${F.lista(fora)}.` : '';
     const maior = r.reduce((m, x, i) => x && (m < 0 || x[0] > r[m][0]) ? i : m, -1);
-    const porAno = r.length < 3 ? '' : `<h3>A receita, ano a ano</h3><p class="sub">A parte escura é a das transferências</p>` + Q.cols(anos.map((a, i) => { const x = r[i]; return [`'${String(a).slice(2)}`, x ? x[0] : 0, x ? x[2] : 0,
+    const porAno = r.filter(Boolean).length < 3 ? '' : `<h3>A receita, ano a ano</h3><p class="sub">A parte escura é a das transferências</p>` + Q.cols(anos.map((a, i) => { const x = r[i]; return [`'${String(a).slice(2)}`, x ? x[0] : 0, x ? x[2] : 0,
       `<b>${a}</b><br>${x ? `${R(x[0] * 1000)} de receita<br>${R(x[2] * 1000)} de transferências` : fora.includes(a) ? 'Fora do gráfico: o declarado não fecha' : 'Sem declaração'}`, !x ? 'nd' : i === u || i === maior && u - maior > 2 ? 'dst' : '']; }),
       120, { topo: v => R(v * 1000), c: 'cols--18', alt: `Receita corrente por ano: ${anos.map((a, i) => `${a}, ${r[i] ? R(r[i][0] * 1000) : 'sem dado'}`).join('; ')}` });
     const [t, imp, tr] = r[u], outras = Math.max(0, t - imp - tr), linha = (rot, v, c) => [rot, `${R(v * 1000)}<span class="nada">, ${pc0(100 * v / t)}</span>`, v, null, c];
