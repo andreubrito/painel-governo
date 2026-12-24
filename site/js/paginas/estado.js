@@ -1,5 +1,5 @@
 /* Ficha do estado, na mesma ordem da ficha da cidade (modelo Ficha, 23/12/2026): quem governa, onde fica, como está entre os
-   outros estados e o que há em andamento com a União; abaixo, seis abas (?aba=), com o mapa das cidades no centro.
+   outros estados e o que há em andamento com a União; abaixo, sete abas (?aba=), com o mapa das cidades no centro.
    Emenda paga já está dentro dos repasses: os dois números nunca são somados. */
 (function () {
   'use strict';

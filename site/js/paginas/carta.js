@@ -84,15 +84,20 @@ window.C = (function () {
     const lim = o.tipo === 's' ? (G ? 34 : 7) : G ? 40 : 9;
     let ct = 0;
     for (const p of perto) if (ct < lim && sede(p.x, p.y, p.nome, px, G ? 3 : 2.5, minha(p.id) === 2 ? 'cap' : 'viz')) ct++;
-    // as placas das rodovias federais, onde sobrar lugar
-    const quantas = {}, tam = G || innerWidth <= 860 ? 13 : 12, max = G ? 12 : o.tipo === 's' ? 0 : 3;
+    // as placas das rodovias, onde sobrar lugar: primeiro as que mais andam neste mapa (a federal vale por duas), uma vez cada; no mapa
+    // grande, de novo longe da primeira. No mapa do estado, só dentro dele
+    const tam = G || innerWidth <= 860 ? 13 : 12, max = G ? 14 : o.tipo === 's' ? 0 : 3, rod = {};
     let np = 0;
-    qs.flatMap(q => (q.d.b || []).map(b => [b[0], (q.x + b[1] * k) * e, (q.y + b[2] * k) * e])).sort((a, b) => Math.hypot(a[1] - L / 2, a[2] - A / 2) - Math.hypot(b[1] - L / 2, b[2] - A / 2)).forEach(([t, x, y]) => {
-      const w = largura(t, tam, 400) + 10, h = tam + 6, b = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
-      if (np >= max || (quantas[t] || 0) >= (G ? 2 : 1) || !cabe(b)) return;
-      quantas[t] = (quantas[t] || 0) + 1; np++; ocupa.push([b[0] - 14, b[1] - 6, b[2] + 14, b[3] + 6]);
-      out.push(`<rect class="placa" x="${u(b[0])}" y="${u(b[1])}" width="${u(w)}" height="${u(h)}" rx="${u(4)}"/><text class="placa-t" x="${u(x)}" y="${u(y + tam * .35)}" text-anchor="middle" font-size="${u(tam)}">${t}</text>`);
+    if (max) qs.forEach(q => (q.d.b || []).forEach(([t, anda, ...ps]) => { const r = rod[t] = rod[t] || { t, anda: 0, ps: [] }; r.anda += anda * (t.startsWith('BR') ? 2 : 1); for (let i = 0; i < ps.length; i += 2) r.ps.push([(q.x + ps[i] * k) * e, (q.y + ps[i + 1] * k) * e]); }));
+    const placa = r => r.ps.some(([x, y]) => {
+      const w = largura(r.t, tam, 400) + 10, h = tam + 6, b = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
+      if (np >= max || r.em && Math.hypot(x - r.em[0], y - r.em[1]) < 240 || !cabe(b)) return false;
+      r.em = [x, y]; np++; ocupa.push([b[0] - 14, b[1] - 6, b[2] + 14, b[3] + 6]);
+      return out.push(`<rect class="placa" x="${u(b[0])}" y="${u(b[1])}" width="${u(w)}" height="${u(h)}" rx="${u(4)}"/><text class="placa-t" x="${u(x)}" y="${u(y + tam * .35)}" text-anchor="middle" font-size="${u(tam)}">${r.t}</text>`);
     });
+    const lista = Object.values(rod).map(r => ({ ...r, ps: r.ps.filter(([x, y]) => x > 0 && y > 0 && x < L && y < A && (o.tipo !== 's' || dentro(x, y))).sort((a, b) => Math.hypot(a[0] - L / 2, a[1] - A / 2) - Math.hypot(b[0] - L / 2, b[1] - A / 2)) })).sort((a, b) => b.anda - a.anda);
+    lista.forEach(placa);
+    if (G) lista.filter(r => r.em).forEach(placa);
     return out.join('');
   }
 

@@ -9,7 +9,7 @@ Grava em recortes/:
       s  [[uf, d]]                 estados (quadros usados por fichas de estado)
       p, a, u, e, f                países vizinhos, águas, áreas urbanas, rodovias estaduais e rodovias principais, um traçado cada
       c  [[ibge, nome, x, y, pop]] sedes, da mais para a menos populosa
-      b  [[sigla, x, y]]           onde cabe a placa de cada rodovia federal
+      b  [[sigla, quanto anda no quadro, x, y, x, y...]]   as placas das rodovias, com os lugares em que cabem
 e devolve a janela de cada lugar (`vistas`): "v" {"z", "k", "x", "y"}, "d" (contorno) e "div" (quem faz divisa, com o ponto do número).
 
 Projeção Web Mercator. A janela tem 392 × 240 pontos, e o desenho vai em meio ponto, de 0 a 784 por 0 a 480.
@@ -32,6 +32,8 @@ AREA_MIN = {"a": 170, "u": 80, "p": 40}
 Z_ESTADUAIS = 8               # abaixo disso (estado inteiro ou município enorme), só as rodovias federais e as estaduais compridas
 PAIS_MIN = 9000               # pedaço de outro país que merece o nome, no quadrado do desenho
 KM_TRONCO = 300               # comprida: a partir de quantos quilômetros, somando os trechos pavimentados
+KM_TRACO = 50                 # e com pelo menos um traço seguido deste tamanho: "MG-900" junta 113 acessos espalhados, 979 km ao todo
+PLACAS = {True: (12, 55), False: (4, 120)}   # em quantos pontos do quadro a placa de uma rodovia pode ficar e o vão entre eles: no do estado, mais perto
 Z_SEDES = 7                   # até este nível o quadro cobre centenas de cidades: vão as maiores de cada estado, com um vão entre elas
 N_SEDES, VAO_SEDES = 24, 14   # quantas por estado e a menor distância entre duas, em unidades do desenho
 
@@ -299,14 +301,24 @@ class Quadros:
     def __init__(self, carta, municipios, estados, lista):
         self.lista, self.municipios, self.estados, self.nivel = lista, municipios, estados, {}
         rod = [(sigla, classe, _pontos(l)) for classe, sigla, l in carta["rod"]]
-        km = {}
+        km, maior = {}, {}
         for classe, sigla, l in carta["rod"]:
-            km[sigla] = km.get(sigla, 0) + _km(l)
+            d = _km(l)
+            km[sigla], maior[sigla] = km.get(sigla, 0) + d, max(maior.get(sigla, 0), d)
+        comprida = lambda s: s and km[s] >= KM_TRONCO and maior[s] >= KM_TRACO
+        # o que vai escrito na placa. Trecho com duas siglas ("BR-451/MG-451") é estrada estadual no caminho de uma federal que não saiu do
+        # papel: só leva o nome da BR se ela existe de verdade em outro lugar, como a BR-101 ("BR-101/PE-101")
+        def rotulo(s):
+            br, *outras = s.split("/")
+            if s.startswith("BR-"):
+                return br if all(o.startswith("BR-") for o in outras) or km.get(br, 0) >= KM_TRONCO else None
+            return s if len(s) == 6 and s[2] == "-" and (km[s] < KM_TRONCO or maior[s] >= KM_TRACO) else None
+        self.placa = {s: rotulo(s) for s in km}
         # traço comprido vai em pedaços, para o quadro não percorrer a rodovia inteira
         pedacos = lambda l: [l[k:k + 41] for k in range(0, len(l) - 1, 40)]
         self.f = _Camada([(sigla, [p]) for sigla, classe, l in rod if classe == 1 for p in pedacos(l)])
         self.e = _Camada([(sigla, [p]) for sigla, classe, l in rod if classe == 2 for p in pedacos(l)])
-        self.tronco = _Camada([(sigla, [p]) for sigla, classe, l in rod if classe == 1 or (sigla and km[sigla] >= KM_TRONCO) for p in pedacos(l)])
+        self.tronco = _Camada([(sigla, [p]) for sigla, classe, l in rod if classe == 1 or comprida(sigla) for p in pedacos(l)])
         self.poligono = {k: _Camada([(None, [_pontos(a) for a in p]) for p in ps]) for k, ps in (("a", carta["agua"]), ("u", carta["urb"]), ("p", [x[1] for x in carta["pais"]]))}
         pop = lambda i: lista[i].get("pop") or 0
         self.sedes = sorted(((i, *_mundo(*p)) for i, p in carta["sede"].items() if i in lista), key=lambda x: (-pop(x[0]), x[0]))
@@ -347,11 +359,11 @@ class Quadros:
             if d:
                 q[k] = d
         for k, camada in (("e", self.e if z >= Z_ESTADUAIS else None), ("f", self.f if z >= Z_ESTADUAIS else self.tronco)):
-            d, placas = self._tracos(camada, moldura, aqui) if camada else ("", [])
+            d, placas = self._tracos(camada, moldura, aqui, *PLACAS[z < Z_ESTADUAIS]) if camada else ("", [])
             if d:
                 q[k] = d
-            if placas and k == "f":
-                q["b"] = placas
+            if placas:
+                q["b"] = q.get("b", []) + placas
         sedes, por = [], {}
         for i, x, y in self.sedes:
             x, y = x * e - ox, y * e - oy
@@ -366,9 +378,8 @@ class Quadros:
             q["c"] = sedes
         return q
 
-    @staticmethod
-    def _tracos(camada, moldura, aqui):
-        """As rodovias do quadro e, para cada BR, até três pontos em que a placa pode ficar."""
+    def _tracos(self, camada, moldura, aqui, quantas, vao):
+        """As rodovias do quadro e as placas: [o que vai escrito, quanto a rodovia anda no quadro, x, y, x, y...], com os lugares em que cabe."""
         d, por = "", {}
         for sigla, (l,) in camada.em(*moldura):
             ps, r = aqui(l), []
@@ -381,18 +392,22 @@ class Quadros:
             for t in r:
                 t = simplifica(t, TOL)
                 d += _d(t, False)
-                if sigla.startswith("BR-"):
-                    por.setdefault(sigla.split("/")[0], []).append(t)
+                if self.placa.get(sigla):
+                    por.setdefault(self.placa[sigla], []).append(t)
         placas = []
         for sigla, ls in sorted(por.items()):
-            pontos = [p for l in ls for p in l + [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in zip(l, l[1:])] if 30 < p[0] < 994 and 30 < p[1] < 994]
-            # três lugares espalhados: o do meio do quadro e os dois mais longe dele
-            if pontos:
-                m = min(pontos, key=lambda p: (p[0] - 512) ** 2 + (p[1] - 512) ** 2)
-                g = max(pontos, key=lambda p: (p[0] - m[0]) ** 2 + (p[1] - m[1]) ** 2)
-                h = max(pontos, key=lambda p: min((p[0] - m[0]) ** 2 + (p[1] - m[1]) ** 2, (p[0] - g[0]) ** 2 + (p[1] - g[1]) ** 2))
-                for p in dict.fromkeys((round(x), round(y)) for x, y in (m, g, h)):
-                    placas.append([sigla, *p])
+            pontos = [p for l in ls for p in l + [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in zip(l, l[1:])] if 20 < p[0] < 1004 and 20 < p[1] < 1004]
+            anda = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for l in ls for a, b in zip(l, l[1:]))
+            if not pontos or anda < 60:
+                continue
+            # lugares espalhados: o do meio do quadro e, um a um, o mais longe dos já escolhidos
+            vai = [min(pontos, key=lambda p: (p[0] - 512) ** 2 + (p[1] - 512) ** 2)]
+            while len(vai) < quantas:
+                p = max(pontos, key=lambda p: min((p[0] - a) ** 2 + (p[1] - b) ** 2 for a, b in vai))
+                if min((p[0] - a) ** 2 + (p[1] - b) ** 2 for a, b in vai) < vao ** 2:
+                    break
+                vai.append(p)
+            placas.append([sigla, round(anda), *(round(v) for p in vai for v in p)])
         return d, placas
 
 

@@ -1,6 +1,6 @@
 /* Ficha da cidade, pensada para preparar a conversa com o prefeito (decisão do André de 22/12/2026, modelo Ficha de
    23/12/2026). O alto diz quem governa, onde fica, como a cidade está entre as parecidas e o que há em andamento com a
-   União; abaixo, cinco abas (?aba=): resumo, emendas, repasses, política e programas.
+   União; abaixo, seis abas (?aba=): resumo, perfil, emendas, repasses, política e programas.
    Nenhum texto é gerado por IA. Emenda paga já está dentro dos repasses: os dois números nunca são somados. */
 (function () {
   'use strict';
