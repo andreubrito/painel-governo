@@ -651,6 +651,7 @@ const letraEToque = () => {
             dentro: caixas.every(b => b.left >= 0 && b.right <= innerWidth + 1 && b.width > 0),
             doisAdois: caixas.length > 1 && Math.abs(caixas[0].top - caixas[1].top) < 2,
             posicao: alt('#gPos svg'), trimestre: alt('#governo .lin svg'), barras: document.querySelectorAll('#governo .cc > div').length, frase: ((document.getElementById('posFrase') || {}).textContent || '').length > 20,
+            fileiras: new Set([...document.querySelectorAll('.elei__cols > div')].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().top))).size,
             cargos: document.querySelectorAll('#ficha .traj li').length, naBase: ((f.trajetoria || {}).c || []).length,
             nContra: f.n_votos_contra_governo, nPartido: f.n_votos_contra_partido, desf: f.desfecho, total: f.n_autorias, rel: f.relatorias_n,
           };
@@ -658,6 +659,7 @@ const letraEToque = () => {
         confere(a.cifras >= 3 && a.gov && a.fid && a.par && a.dentro && (w > 860 || a.doisAdois),
           `${L} ficha do parlamentar: voto com o governo, com o partido e participação iguais aos da base, com a posição entre os colegas${w <= 860 ? ', dois a dois' : ''}`, a);
         confere(a.posicao >= 60 && a.trimestre >= 120 && a.barras >= 8 && a.frase, `${L} ficha do parlamentar: a nuvem dos colegas, a linha e as colunas por trimestre desenhadas`, a);
+        confere(a.fileiras <= 1, `${L} ficha do parlamentar: os votos de cada eleição cabem numa fileira só`, a);
         confere(a.naBase ? a.cargos >= 1 : true, `${L} ficha do parlamentar: o histórico de cargos e candidaturas aparece (${a.cargos} cargos, ${a.naBase} candidaturas na base)`, a);
         // filtros de voto: cada um mostra só as linhas dele, com a contagem do total, e fica na URL
         for (const [fil, col, n] of [['governo', 'Com o governo', a.nContra], ['partido', 'Maioria do partido', a.nPartido]]) {
@@ -701,6 +703,19 @@ const letraEToque = () => {
           titulo: +(document.querySelector('#relatorias h2 b') || { textContent: '0' }).textContent.replace(/\D/g, '') }));
         confere(JSON.stringify(Object.entries(r.barras).sort()) === JSON.stringify(Object.entries(a.rel).sort()) && r.marcada === 'agora' && r.lista === a.rel.agora && r.titulo === a.rel.agora,
           `${L} ficha do parlamentar: ${a.rel.agora} projetos na relatoria agora, separados dos que já saíram dela`, { r, base: a.rel });
+        // carreira comprida: os votos de cada eleição não se partem em fileiras (sem espaço lado a lado, é uma linha por eleição);
+        // e a escala do mapa separa as cidades também de quem teve poucos votos em cada uma
+        const longa = await pg.evaluate(async () => { for (const i of ['camara-74784', 'camara-204559', 'camara-204553']) { const r = await fetch(`/recortes/parlamentar/${i}.json`); if (r.ok && ((await r.json()).trajetoria || { c: [] }).c.length > 9) return i; } return null; });
+        if (longa) {
+          await pg.goto(`${base}/parlamentar?id=${longa}&aba=emendas`, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForSelector('.mv path', { timeout: 15000 });
+          const c = await pg.evaluate(async id => {
+            const f = await (await fetch(`/recortes/parlamentar/${id}.json`)).json(), ls = [...document.querySelectorAll('.elei__ls li')].filter(e => e.offsetParent), tons = {};
+            const ms = [...document.querySelectorAll('.mv path[class^=v]')]; ms.forEach(m => { tons[m.className.baseVal] = (tons[m.className.baseVal] || 0) + 1; });
+            return { nome: f.nome, eleicoes: f.trajetoria.c.filter(x => x[6]).length, linhas: ls.length, alta: Math.max(0, ...ls.map(e => e.offsetHeight)), colunas: [...document.querySelectorAll('.elei__cols')].some(e => e.offsetParent), tons, maior: Math.max(...Object.values(tons)) / ms.length };
+          }, longa);
+          confere(c.linhas === c.eleicoes && c.alta <= 32 && !c.colunas, `${L} ficha do parlamentar: ${c.nome}, com ${c.eleicoes} eleições, tem uma linha para cada uma`, c);
+          confere(Object.keys(c.tons).length > 1 && c.maior < 0.95, `${L} ficha do parlamentar: o mapa de votos de ${c.nome} separa as cidades em ${Object.keys(c.tons).length} tons`, c);
+        }
       } catch (e) { confere(false, `${L} ficha do parlamentar`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }

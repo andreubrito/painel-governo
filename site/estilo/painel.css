@@ -709,9 +709,18 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .abt > div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:32px;margin-top:8px}   /* o botão centraliza o conteúdo: sem o "start", o de rótulo curto descia */
 .abt strong{display:block;font-size:28px;line-height:38px;font-weight:300;letter-spacing:-.02em;color:var(--area)}
 .abt button:hover .sub{color:var(--area)}
-.elei > div{display:flex;flex-wrap:wrap;gap:18px 20px}
-.elei > div > div{flex:1 1 0;min-width:62px}
+.elei{container-type:inline-size}
+.elei__cols{display:flex;flex-wrap:wrap;gap:18px 20px}
+.elei__cols > div{flex:1 1 0;min-width:62px}
 .elei .cols{gap:8px;margin-top:8px}
+.elei__ls{display:none;margin:8px 0 2px}
+.elei__ls li{display:grid;grid-template-columns:40px 148px minmax(0,1fr) 80px;gap:0 12px;align-items:center;padding:3px 0;font-size:15px;line-height:21px}
+.elei__ls li > :first-child{color:var(--sec)}
+.elei__ls b{font-weight:400;text-align:right}
+/* carreira comprida: quando os cargos não cabem lado a lado, uma linha por eleição */
+.elei--10 .elei__ls{display:block}.elei--10 :is(.elei__cols,h3 span){display:none}
+@container (max-width:717px){.elei--7 .elei__ls{display:block}.elei--7 :is(.elei__cols,h3 span){display:none}}
+@container (max-width:471px){.elei--5 .elei__ls{display:block}.elei--5 :is(.elei__cols,h3 span){display:none}}
 .elei .elei__cargo{font-size:13px;line-height:18px;text-align:center;margin-top:3px;overflow-wrap:normal}
 
 /* quadros: duas ou três colunas, separadas por linha */
@@ -986,7 +995,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
   .tab-barra .bt,.tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.folha,.ver,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
   .abas :is(a,button):not([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]),.seg :is(a,button):not([aria-pressed="true"],[aria-current="true"]){display:none}
   .tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}
-  .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3{break-after:avoid}
+  .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3,.abas{break-after:avoid}
   .q.i:not(:has(.grafico)){break-inside:auto}.grafico{break-inside:avoid}details:is(.mais,:has(> summary.lnk)):not([open]){display:none}
   .impresso{display:block}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
 }
@@ -1084,7 +1093,8 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
   .num{font-size:38px;line-height:46px}
   .fch .cols{gap:8px}.fch .cols.mm{gap:1px}
   .bh li,.rk .c,.tq,.ord,.traj li,.traj h3,.elei h3,.abt h3{font-size:16px;line-height:22px}
-  .elei > div{gap:18px 12px}
+  .elei__cols{gap:18px 12px}
+  .elei__ls li{grid-template-columns:38px 132px minmax(0,1fr) 74px;gap:0 8px}
   .tq :is(th,td){padding-right:12px}.tq :is(th,td):nth-child(n+2){white-space:normal}
   .ach{grid-template-columns:minmax(0,1fr)}.ach a{font-size:16px}
   .ach--r li{grid-template-columns:minmax(0,1fr);gap:2px 0}

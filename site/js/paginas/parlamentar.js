@@ -78,7 +78,10 @@
     const g = [];
     l.forEach(c => { const u = g[g.length - 1]; if (u && u[0] === c[1]) u[1].push(c); else g.push([c[1], [c]]); });
     const mx = Math.max(...l.map(c => c[6])), RES = { e: vira(p, 'Eleito'), s: 'Suplente', n: `Não ${vira(p, 'eleito')}` }, tem = r => l.some(c => c[5] === r);
-    return `<div class="elei"><h3>Votos em cada eleição, em milhares</h3><div>${g.map(([cargo, xs]) => `<div style="flex-grow:${xs.length};max-width:${Math.max(112, xs.length * 92)}px">${Q.cols(xs.map(c => [`’${String(c[0]).slice(2)}`, c[6], c[6], `<b>${c[0]}, ${esc(minusc(vira(p, cargo)))}${c[2] ? ', ' + esc(c[2]) : ''}</b><br>${n(c[6])} votos, ${esc(part(c[4]))}<br>${RES[c[5]]}`, c[5] === 'e' ? '' : 'cz']), 104, { mx, topo: v => n(v / 1000, v < 9950 ? 1 : 0), alt: xs.map(c => `${c[0]}: ${n(c[6])} votos`).join('; ') })}<p class="elei__cargo">${esc(vira(p, cargo))}</p></div>`).join('')}</div>
+    // cada cargo pede 62 px: quando não cabem lado a lado (o estilo mede a caixa), uma linha por eleição, da mais nova para a mais velha
+    const tam = g.length > 9 ? ' elei--10' : g.length > 6 ? ' elei--7' : g.length > 4 ? ' elei--5' : '';
+    const ls = tam ? `<ol class="elei__ls">${l.slice().reverse().map(c => `<li><span>${c[0]}</span><span>${esc(vira(p, c[1]))}</span>${Q.trilho(c[6], mx, null, c[5] === 'e' ? '' : 'n')}<b>${n(c[6])}</b></li>`).join('')}</ol>` : '';
+    return `<div class="elei${tam}"><h3>Votos em cada eleição<span>, em milhares</span></h3>${ls}<div class="elei__cols">${g.map(([cargo, xs]) => `<div style="flex-grow:${xs.length};max-width:${Math.max(112, xs.length * 92)}px">${Q.cols(xs.map(c => [`’${String(c[0]).slice(2)}`, c[6], c[6], `<b>${c[0]}, ${esc(minusc(vira(p, cargo)))}${c[2] ? ', ' + esc(c[2]) : ''}</b><br>${n(c[6])} votos, ${esc(part(c[4]))}<br>${RES[c[5]]}`, c[5] === 'e' ? '' : 'cz']), 104, { mx, topo: v => n(v / 1000, v < 9950 ? 1 : 0), alt: xs.map(c => `${c[0]}: ${n(c[6])} votos`).join('; ') })}<p class="elei__cargo">${esc(vira(p, cargo))}</p></div>`).join('')}</div>
       ${Q.leg2([tem('e') && ['', RES.e], (tem('n') || tem('s')) && ['n', tem('n') && tem('s') ? `${RES.n} ou suplente` : tem('n') ? RES.n : 'Suplente']].filter(Boolean))}<p class="fonte">TSE, eleições de 1994 a 2026.</p></div>`;
   }
 
@@ -107,7 +110,13 @@
 
   // ---------- cidades: votos de 2026 em tom, emendas em círculo ----------
   const cargo26 = (v, f) => ({ deputado: f ? 'deputada federal' : 'deputado federal', estadual: `${f ? 'deputada' : 'deputado'} ${v.uf === 'DF' ? 'distrital' : 'estadual'}`, senador: f ? 'senadora' : 'senador', governador: f ? 'governadora' : 'governador', presidente: 'presidente' })[v.cargo];
-  const FAIXAS = { deputado: [1, 5, 10, 20], outros: [10, 20, 30, 40] };
+  // Escala do mapa: a usual do cargo, para comparar parlamentares. Quando ela deixa quase todas as cidades no mesmo tom, vale a que mais as separa.
+  const FAIXAS = [[0.1, 0.5, 2, 10], [1, 5, 10, 20], [10, 20, 30, 40], [40, 50, 60, 70]], tom = (f, v) => f.filter(x => v >= x).length, corte = x => pc(x, x < 1 ? 1 : 0);
+  function faixasDe(cargo, vs) {
+    const igual = f => { const c = [0, 0, 0, 0, 0]; vs.forEach(v => { c[tom(f, v)]++; }); return Math.max(...c) / vs.length; };
+    const usual = FAIXAS[cargo === 'deputado' || cargo === 'estadual' ? 1 : 2];
+    return igual(usual) < 0.9 ? usual : FAIXAS.reduce((m, f) => igual(f) < igual(m) ? f : m, usual);
+  }
   let munP = null;
   const dadosMun = p => munP = munP || json(`parlamentar_mun/${p.id}.json`);
   const ufDoMapa = p => { const v = p.municipios && p.municipios.votos; return v && v.uf !== 'BR' ? v.uf : P.UFS[p.uf] ? p.uf : null; };
@@ -116,12 +125,12 @@
     if (!cx) return;
     let M, D;
     try { [M, D] = await Promise.all([json(`mapa/${uf}.json`), dadosMun(p)]); } catch (e) { cx.innerHTML = '<p class="sub">O mapa não está disponível nesta atualização.</p>'; return; }
-    const L = Object.fromEntries(D.linhas.map(l => [l[0], l])), v = D.votos, temV = v && v.uf === uf, f = FAIXAS[v && v.cargo === 'deputado' ? 'deputado' : 'outros'], pv = l => l && l[2] ? 100 * (l[1] || 0) / l[2] : 0;
-    const alvo = M.m.map(m => m[0]), mE = Math.max(1, ...alvo.map(i => L[i] ? L[i][3] || 0 : 0)), nome = i => (D.nomes[i] || [])[0];
+    const L = Object.fromEntries(D.linhas.map(l => [l[0], l])), v = D.votos, temV = v && v.uf === uf, pv = l => l && l[2] ? 100 * (l[1] || 0) / l[2] : 0;
+    const alvo = M.m.map(m => m[0]), f = temV ? faixasDe(v.cargo, alvo.map(i => pv(L[i]))) : [], mE = Math.max(1, ...alvo.map(i => L[i] ? L[i][3] || 0 : 0)), nome = i => (D.nomes[i] || [])[0];
     let nm = {};
     if (alvo.some(i => !nome(i))) try { nm = Object.fromEntries((await json(`uf/${uf}.json`)).mun.map(m => [m[0], m[1]])); } catch (e) { /* a dica sai sem o nome */ }
-    cx.innerHTML = `<svg class="mv" viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="Mapa ${P.deUf(uf)}: tom mais forte onde teve mais votos em 2026, círculo maior onde pôs mais emendas">${M.m.map(([i, d]) => { const l = L[i]; return `<a href="/municipio?id=${i}" tabindex="-1" aria-label="${esc(nome(i) || nm[i] || '')}"><path class="v${temV ? f.filter(x => pv(l) >= x).length : 'x'}" d="${d}" data-m="${i}" data-d="${esc(`<b>${esc(nome(i) || nm[i] || '')}</b><br>${temV ? (l && l[1] ? `${n(l[1])} votos, ${pc(pv(l))} dos válidos<br>` : 'Sem voto<br>') : ''}${l && l[3] ? `${R(l[3])} em emendas desde 2023` : 'Sem emenda empenhada'}`)}"/></a>`; }).join('')}</svg>
-      <div class="leg2">${temV ? [`menos de ${f[0]}% dos votos`, `${f[0]}% a ${f[1]}%`, `${f[1]}% a ${f[2]}%`, `${f[2]}% a ${f[3]}%`, `${f[3]}% ou mais`].map((x, i) => `<span><i style="background:var(--mapa-${i + 1})"></i>${x}</span>`).join('') : ''}<span><i class="o"></i>emendas</span></div>`;
+    cx.innerHTML = `<svg class="mv" viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="Mapa ${P.deUf(uf)}: tom mais forte onde teve mais votos em 2026, círculo maior onde pôs mais emendas">${M.m.map(([i, d]) => { const l = L[i]; return `<a href="/municipio?id=${i}" tabindex="-1" aria-label="${esc(nome(i) || nm[i] || '')}"><path class="v${temV ? tom(f, pv(l)) : 'x'}" d="${d}" data-m="${i}" data-d="${esc(`<b>${esc(nome(i) || nm[i] || '')}</b><br>${temV ? (l && l[1] ? `${n(l[1])} votos, ${pc(pv(l))} dos válidos<br>` : 'Sem voto<br>') : ''}${l && l[3] ? `${R(l[3])} em emendas desde 2023` : 'Sem emenda empenhada'}`)}"/></a>`; }).join('')}</svg>
+      <div class="leg2">${temV ? [`menos de ${corte(f[0])} dos votos`, ...[0, 1, 2].map(i => `${corte(f[i])} a ${corte(f[i + 1])}`), `${corte(f[3])} ou mais`].map((x, i) => `<span><i style="background:var(--mapa-${i + 1})"></i>${x}</span>`).join('') : ''}<span><i class="o"></i>emendas</span></div>`;
     // o centro de cada círculo sai do próprio contorno
     const svg = cx.querySelector('svg'), escala = M.w / 1000;
     [...svg.querySelectorAll('path[data-m]')].filter(x => (L[x.dataset.m] || [])[3] > 0).map(x => [x.getBBox(), L[x.dataset.m][3]]).sort((a, b) => b[1] - a[1]).forEach(([b, e]) => {
