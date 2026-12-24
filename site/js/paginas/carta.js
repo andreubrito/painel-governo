@@ -16,7 +16,7 @@ window.C = (function () {
     if (!o.s || !o.s.v) return '';
     const k = 'carta' + nr++;
     REG[k] = o;
-    return `<figure class="carta${o.grande ? ' carta--g' : ''}" data-carta="${k}"><div><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(o.alt)}"><path class="eu" d="${o.s.d}"/></svg>${o.encarte || ''}${o.amplia ? `<button type="button" class="carta__bt" data-amplia="${k}" aria-haspopup="dialog">${Q.AMPLIA}<span>Ampliar</span></button>` : ''}</div><figcaption class="sub">Mapa: IBGE</figcaption></figure>`;
+    return `<figure class="carta${o.grande ? ' carta--g' : ''}" data-carta="${k}"><div><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(o.alt)}"><path class="eu" d="${o.s.d}"/></svg>${o.encarte || ''}${o.amplia ? `<button type="button" class="carta__bt" data-amplia="${k}" aria-haspopup="dialog" aria-label="Ampliar o mapa">${Q.AMPLIA}<span>Ampliar</span></button>` : ''}</div><figcaption class="sub">Mapa: IBGE</figcaption></figure>`;
   }
 
   function quadros([z, k, x, y]) {
@@ -55,16 +55,19 @@ window.C = (function () {
   let regua = null;
   const largura = (t, px, peso) => { regua = regua || document.createElement('canvas').getContext('2d'); regua.font = `${peso} ${px}px Geist, system-ui, Arial, sans-serif`; return regua.measureText(t).width; };
   function nomes(fig, svg, o, qs) {
-    const cx = svg.getBoundingClientRect(), L = cx.width, e = L / W, A = H * e, G = L > 700, k = o.s.v[1];
+    const cx = svg.getBoundingClientRect(), L = cx.width, e = L / W, A = H * e, G = L > 600, k = o.s.v[1];
     if (!L) return '';
     const ocupa = [...fig.querySelectorAll('.enc, .carta__bt')].map(x => x.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - cx.left - 5, r.top - cx.top - 5, r.right - cx.left + 5, r.bottom - cx.top + 5]);
     const cabe = b => b[0] >= 4 && b[1] >= 3 && b[2] <= L - 4 && b[3] <= A - 3 && !ocupa.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
     const u = v => (v / e).toFixed(1), out = [];
+    // o nome que corta o contorno do lugar fica difícil de ler: só vai ali se não couber em outro lado do ponto
+    const linha = svg.querySelector('path.eu'), dentro = (x, y) => { const q = svg.createSVGPoint(); q.x = x / e; q.y = y / e; return linha.isPointInFill(q); };
+    const corta = b => { const d = dentro(b[0], b[1]); return [0, .25, .5, .75, 1].some(f => { const x = b[0] + (b[2] - b[0]) * f; return dentro(x, b[1]) !== d || dentro(x, b[3]) !== d; }); };
     // o ponto da sede e o nome à direita, à esquerda, em cima ou embaixo dele
     function sede(x, y, t, px, r, c) {
       const w = largura(t, px, c === 'eu-n' ? 500 : 400), h = px * 1.22, f = r + 5;
       if (!cabe([x - r, y - r, x + r, y + r])) return false;
-      const p = [[x + f, y, 'start'], [x - f, y, 'end'], [x, y - r - h / 2 - 1, 'middle'], [x, y + r + h / 2 + 1, 'middle']].map(([a, b, m]) => ({ a, b, m, cx: m === 'start' ? [a, b - h / 2, a + w, b + h / 2] : m === 'end' ? [a - w, b - h / 2, a, b + h / 2] : [a - w / 2, b - h / 2, a + w / 2, b + h / 2] })).find(z => cabe(z.cx));
+      const l = [[x + f, y, 'start'], [x - f, y, 'end'], [x, y - r - h / 2 - 1, 'middle'], [x, y + r + h / 2 + 1, 'middle']].map(([a, b, m]) => ({ a, b, m, cx: m === 'start' ? [a, b - h / 2, a + w, b + h / 2] : m === 'end' ? [a - w, b - h / 2, a, b + h / 2] : [a - w / 2, b - h / 2, a + w / 2, b + h / 2] })).filter(z => cabe(z.cx)), p = c === 'eu-n' ? l[0] : l.find(z => !corta(z.cx)) || l[0];
       if (!p) return false;
       ocupa.push([p.cx[0] - 4, p.cx[1] - 1, p.cx[2] + 4, p.cx[3] + 1], [x - r - 2, y - r - 2, x + r + 2, y + r + 2]);
       out.push(`<circle class="${c}" cx="${u(x)}" cy="${u(y)}" r="${u(r)}"/><text class="${c}" x="${u(p.a)}" y="${u(p.b + px * .35)}" text-anchor="${p.m}" font-size="${u(px)}">${esc(t)}</text>`);
@@ -73,7 +76,7 @@ window.C = (function () {
     const pts = qs.flatMap(q => (q.d.c || []).map(c => ({ id: c[0], nome: c[1], pop: c[4], x: (q.x + c[2] * k) * e, y: (q.y + c[3] * k) * e }))).filter((p, i, l) => l.findIndex(z => z.id === p.id) === i);
     const eu = pts.find(p => p.id === String(o.eu)), px = G ? 14.5 : 13;
     if (o.tipo === 'm') { if (!eu || !sede(eu.x, eu.y, o.nome, G ? 19 : 15.5, G ? 5.5 : 4.5, 'eu-n')) out.push(`<text class="eu-n" x="${u(14)}" y="${u(25)}" font-size="${u(15.5)}">${esc(o.nome)}</text>`); }
-    (o.siglas || []).forEach(([t, x, y]) => { x *= e; y *= e; const w = largura(t, G ? 17 : 14, 500) + 4, b = [x - w / 2, y - 10, x + w / 2, y + 10]; if (cabe(b)) { ocupa.push(b); out.push(`<text class="uf" x="${u(x)}" y="${u(y + 5)}" text-anchor="middle" font-size="${u(G ? 17 : 14)}">${esc(t)}</text>`); } });
+    [...(o.siglas || []), ...(o.s.pais || [])].forEach(([t, x, y]) => { x *= e; y *= e; const w = largura(t, G ? 17 : 14, 500) + 4, b = [x - w / 2, y - 10, x + w / 2, y + 10]; if (cabe(b)) { ocupa.push(b); out.push(`<text class="uf" x="${u(x)}" y="${u(y + 5)}" text-anchor="middle" font-size="${u(G ? 17 : 14)}">${esc(t)}</text>`); } });
     (o.numeros || []).forEach(([x, y, t]) => { out.push(`<text class="num-v" x="${x}" y="${(y + 5 / e).toFixed(1)}" text-anchor="middle" font-size="${u(14)}">${esc(t)}</text>`); ocupa.push([x * e - 10, y * e - 9, x * e + 10, y * e + 9]); });
     if (o.numeros) return out.join('');
     const perto = pts.filter(p => p !== eu && p.x > 0 && p.y > 0 && p.x < L && p.y < A), minha = o.minhas || (() => false);
@@ -82,7 +85,7 @@ window.C = (function () {
     let ct = 0;
     for (const p of perto) if (ct < lim && sede(p.x, p.y, p.nome, px, G ? 3 : 2.5, minha(p.id) === 2 ? 'cap' : 'viz')) ct++;
     // as placas das rodovias federais, onde sobrar lugar
-    const quantas = {}, tam = G ? 13 : 12, max = G ? 12 : o.tipo === 's' ? 0 : 3;
+    const quantas = {}, tam = G || innerWidth <= 860 ? 13 : 12, max = G ? 12 : o.tipo === 's' ? 0 : 3;
     let np = 0;
     qs.flatMap(q => (q.d.b || []).map(b => [b[0], (q.x + b[1] * k) * e, (q.y + b[2] * k) * e])).sort((a, b) => Math.hypot(a[1] - L / 2, a[2] - A / 2) - Math.hypot(b[1] - L / 2, b[2] - A / 2)).forEach(([t, x, y]) => {
       const w = largura(t, tam, 400) + 10, h = tam + 6, b = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
@@ -93,12 +96,15 @@ window.C = (function () {
     return out.join('');
   }
 
-  // o mesmo mapa, do tamanho da tela
+  // o mesmo mapa, do tamanho da tela; no celular ele fica mais largo que ela e abre com o lugar no meio
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-amplia]');
     if (!b) return;
-    const o = REG[b.dataset.amplia];
-    liga(Q.janela(o.amplia, 'Clique em um lugar do mapa para abrir a ficha dele.', figura({ ...o, amplia: '', encarte: '', grande: 1 }), 'jan--mapa'));
+    const o = REG[b.dataset.amplia], cel = innerWidth <= 860;
+    const jan = Q.janela(o.amplia, cel ? 'Arraste o mapa para os lados. Toque em um lugar para abrir a ficha dele.' : 'Clique em um lugar do mapa para abrir a ficha dele.', figura({ ...o, amplia: '', encarte: '', grande: 1 }), 'jan--mapa');
+    const cx = jan.querySelector('.carta > div'), sobra = cx.scrollWidth - cx.clientWidth;
+    if (sobra > 0) { cx.tabIndex = 0; cx.scrollLeft = sobra / 2; }
+    liga(jan);
   });
 
   return { figura, liga };

@@ -11,9 +11,9 @@ window.F = (function () {
   const lista = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' e ' + xs[xs.length - 1];
   const portalEmenda = c => `https://portaldatransparencia.gov.br/emendas/detalhe?codigoEmenda=${encodeURIComponent(c)}`;
 
-  // várias fontes numa linha só, sem repetir nome; a data é a da coleta mais antiga entre elas
+  // várias fontes numa linha só, sem repetir nome; a data é a da coleta mais antiga entre elas. ['perfil', 'Inep'] cita só esses nomes da fonte
   function fontes(ref, ids, extra) {
-    const fs = ids.map(k => ref.fontes[k]).filter(Boolean);
+    const fs = ids.map(k => !Array.isArray(k) ? ref.fontes[k] : ref.fontes[k[0]] && { ...ref.fontes[k[0]], fontes: k.slice(1) }).filter(Boolean);
     return !fs.length ? '' : P.fonte({ fontes: [...new Set(fs.flatMap(f => f.fontes))], atualizado_em: fs.map(f => f.atualizado_em).filter(Boolean).sort()[0] }, extra);
   }
   // "novembro e dezembro de 2026": meses que o Portal ainda não fechou

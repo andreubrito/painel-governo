@@ -76,7 +76,7 @@ window.T = (function () {
           + Q.fx(Q.q('', 'Quem recebeu', t, recebeu()), st.t === '*' ? parecidas() : so ? '' : Q.q('', 'Para quê', t, acoes(6)));
       const cada = {}, todas = l.slice().sort(ORD[ord][1]), vis = todas.filter(x => !o.estado || ord !== 't' || (cada[x.tipo] = (cada[x.tipo] || 0) + 1) <= 10);
       const lugar = x => o.estado ? (x.cidades > 1 ? `, ${n(x.cidades)} cidades` : x.ibge ? `, ${esc(o.nomeDe[x.ibge] || '')}` : ', sem cidade definida') : x.dest === 'm' ? '' : ', para outra entidade na cidade';
-      const lin = x => `<tr><td>${esc(o.estado ? x.area : x.acao)}<span class="sub"><a class="liga" href="${F.portalEmenda(x.cod)}" target="_blank" rel="noopener" title="Abrir a emenda ${x.cod} no Portal da Transparência">${x.ano}</a>${ord === 'r' && x.dia ? `, empenho de ${data(x.dia)}` : ''}${lugar(x)}</span></td><td>${pessoa(x)}<span class="sub">${TIPO[x.tipo][1]}</span></span></span></td><td class="n so-desk">${R(x.emp)}</td><td class="n">${x.falta > 1000 ? R(x.falta) : '<span class="nada">Paga</span>'}<span class="sub so-cel">de ${R(x.emp)}</span>${barraPaga(x)}</td></tr>`;
+      const lin = x => `<tr><td>${esc(o.estado ? x.area : x.acao)}<span class="sub"><a class="liga" href="${F.portalEmenda(x.cod)}" target="_blank" rel="noopener" title="Abrir a emenda ${x.cod} no Portal da Transparência">${x.ano}</a>${ord === 'r' && x.dia ? `, empenho de ${data(x.dia)}` : ''}${lugar(x)}</span></td><td>${pessoa(x)}<span class="sub">${TIPO[x.tipo][1]}</span></span></span></td><td class="n so-desk">${R(x.emp)}</td><td class="n">${x.falta > 1000 ? R(x.falta) : '<span class="nada">Paga</span>'}<span class="sub so-cel">${x.falta > 1000 ? 'por pagar, de ' : ''}${R(x.emp)}</span>${barraPaga(x)}</td></tr>`;
       const corpo = k => { let ant = ''; return `<table class="tq emt"><thead><tr><th scope="col">Emenda</th><th scope="col">Autor</th><th scope="col" class="n so-desk">Empenhado</th><th scope="col" class="n">Falta pagar</th></tr></thead><tbody>${vis.slice(0, k).map(x => { let h = ''; if (ord === 't' && x.tipo !== ant) { ant = x.tipo; const z = l.filter(y => y.tipo === ant); h = `<tr class="grupo"><td colspan="2">${TIPO[ant][0]}, ${plural(z.length, 'emenda', 'emendas')}</td><td class="n so-desk">${R(soma(z, 'emp'), 1)}</td><td class="n so-desk">${R(falta(z), 1)}</td></tr>`; } return h + lin(x); }).join('')}</tbody></table>`; };
       const csv = Q.csv(`emendas_${o.csv}`, [['Código da emenda', x => x.cod], ['Ano', x => x.ano], ['Autor', x => x.autor], ['Tipo de autor', x => TIPO[x.tipo][1]], ['Partido atual', x => x.part || ''], ['Área', x => x.area], ['Ação do orçamento', x => x.oficial], ...(o.estado ? [['Cidades', x => x.cidades || ''], ['Município', x => x.ibge ? o.nomeDe[x.ibge] : '']] : [['Para a prefeitura', x => x.dest === 'm' ? 'sim' : 'não']]), ['Último empenho', x => x.dia ? data(x.dia) : ''], ['Empenhado', csvVal('emp')], ['Pago', csvVal('pago')], ['Falta pagar', csvVal('falta')]], todas);
       const mostra = ord === 't' ? vis.length : 12;
@@ -130,7 +130,7 @@ window.T = (function () {
     const a = tot2(x.agora), b = tot2(x.antes), dif = b > 0 ? 100 * (a / b - 1) : 0;
     const topo = Math.max(...x.agora, ...x.antes, 1), par = i => Q.bh([[String(x.ano), R(x.agora[i]), x.agora[i], null], [String(x.ano - 1), R(x.antes[i]), x.antes[i], null, 'e']], topo);
     return Q.q(c, `${x.ano} até ${x.mes}: <b>${R(a)}</b>`, b > 0 ? `${Math.abs(dif) < .5 ? 'O mesmo que' : `${n(Math.abs(dif), Math.abs(dif) < 10 ? 1 : 0)}% a ${dif > 0 ? 'mais' : 'menos'} que`} nos mesmos meses de ${x.ano - 1}, sem descontar a inflação` : '',
-      `<div${c === 'i' ? ' class="lado"' : ''}><div><h3 class="h3--1">Repartição de impostos, royalties e Fundeb</h3>${par(0)}</div><div><h3>Saúde, educação, assistência e convênios</h3>${par(1)}</div></div>`);
+      `<div class="${c === 'i' ? 'lado' : 'pilha'}"><div><h3 class="h3--1">Repartição de impostos, royalties e Fundeb</h3>${par(0)}</div><div><h3>Saúde, educação, assistência e convênios</h3>${par(1)}</div></div>`);
   }
   const tot2 = x => x[0] + x[1];
 
@@ -138,7 +138,7 @@ window.T = (function () {
   // os turnos que a urna do lugar tem; com dois, um botão troca de um para o outro, e abre no segundo (?presidente=1, ?governador=1)
   const turnos = (v, cargo) => ['1', '2'].filter(t => v[cargo + t]);
   const porTurno = (v, cargo, corpo) => { const l = turnos(v, cargo); return l.length > 1 ? Q.troca(cargo, l.map(t => [t, `${t}º turno`]), corpo, '2', 'Turno da eleição') : l.length ? corpo(l[0]) : ''; };
-  const notaTurno = (v, cargo) => turnos(v, cargo).length === 1 ? ' Decidido no 1º turno.' : '';
+  const notaTurno = (v, cargo) => turnos(v, cargo).length === 1 ? '. Decidido no 1º turno.' : '';
   // o candidato que o painel acompanha em todos os lugares (comp.pres.cands[0]): percentual dele na urna v, em cada turno
   const pcPres = (v, comp, t = comp.pres.turno) => { const w = v['presidente' + t], c = w && w.c.find(x => x[0] === comp.pres.cands[0][0]); return w ? 100 * (c ? c[2] : 0) / w.total : null; };
   const nomePres = comp => `${esc(comp.pres.cands[0][0])}`;

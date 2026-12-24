@@ -699,6 +699,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .fatos__v{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
 .fatos strong{font-size:clamp(24px,2.45vw,31px);line-height:40px;font-weight:300;letter-spacing:-.025em;white-space:nowrap}
 .fatos .sub{font-size:13px;line-height:18px}
+.fch .fatos__n{grid-column:span 4;justify-content:center;max-width:62ch}
 .fatos .ampl,.regs .ampl{color:var(--neutro)}
 :is(.fatos,.regs) button:hover :is(strong,.ampl){color:var(--area)}
 .regs__t{font-size:15px;line-height:21px;margin-bottom:14px!important}
@@ -821,7 +822,7 @@ html:has(.jan[open]){overflow:hidden}
 .tit3{font-size:15px;line-height:22px;margin:28px 0 2px!important}
 .q > h2 + .sub{margin-top:4px}
 .q > h2 ~ div > .filtros:first-child{margin-top:16px}
-.q > h3{margin:32px 0 6px}
+.q > h3,.q > .ext > h3,.fch .pilha > div + div > h3{margin:32px 0 6px}
 .num{font-size:44px;line-height:52px;font-weight:300;letter-spacing:-.03em;display:block}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:8px 44px;margin:14px 0 4px}
 .nums b{display:block;font-size:26px;line-height:34px;font-weight:300;letter-spacing:-.02em}
@@ -897,7 +898,7 @@ html:has(.jan[open]){overflow:hidden}
 .dp__t b{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--ponto)}
 .dp__t .v1{background:var(--area-3)}.dp__t .v2{background:var(--branco);box-shadow:inset 0 0 0 2px var(--neutro)}
 .dp--v > div{grid-template-columns:minmax(0,130px) minmax(0,1fr) repeat(3,58px)}
-.dp--p > div{grid-template-columns:minmax(0,150px) minmax(0,1fr) repeat(var(--k),52px);gap:0 12px}.dp--p > div > span:nth-child(n+4),.dp--v > div:not(.dp__c) > span:nth-child(3){color:var(--sec)}
+.dp--p > div{grid-template-columns:minmax(0,150px) minmax(0,1fr) repeat(var(--k),54px);gap:0 12px}.dp--p > div > span:nth-child(n+4),.dp--v > div:not(.dp__c) > span:nth-child(3){color:var(--sec)}
 :is(.q.t .dp,.q.p .dp--v) > div{grid-template-columns:minmax(0,1fr) repeat(var(--k),52px);gap:0 8px;padding:7px 0 5px}:is(.q.t .dp,.q.p .dp--v) > div > :nth-child(2){grid-column:1/-1;grid-row:2}:is(.q.t .dp,.q.p .dp--v) > div > span:nth-child(3){grid-column-start:2}:is(.q.t,.q.p .dp--v) .dp__t{height:18px;margin:0 7px}
 .q.p .dp--v > div{grid-template-columns:minmax(0,1fr) repeat(3,62px)}
 .lado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:30px}.fch .lado h3{margin-top:0}
@@ -1071,7 +1072,7 @@ html:has(.jan[open]){overflow:hidden}
 .lin path{fill:none;vector-effect:non-scaling-stroke}
 .lin .g{stroke:var(--line)}.lin .b{stroke:var(--neutro);stroke-width:1.75}.lin .c{stroke:var(--ponto-2);stroke-width:1.5;stroke-dasharray:2 4}.lin .a{stroke:var(--area);stroke-width:2;stroke-linejoin:round}
 .lin{padding-left:var(--y,0)}.lin .y{position:absolute;left:calc(-1*var(--y,0px));font-size:13px;line-height:18px;color:var(--sec);transform:translateY(-50%)}
-.lin .f{position:absolute;font-size:13px;line-height:18px;color:var(--sec);transform:translateY(-50%);left:100%;padding-left:10px;white-space:nowrap}.lin .f.a{color:var(--ink);font-weight:500}
+.lin .f{position:absolute;font-size:13px;line-height:18px;color:var(--sec);transform:translateY(-50%);left:100%;padding-left:10px;white-space:nowrap}.lin .f.a{color:var(--ink);font-weight:500}.lin .f--m{padding:0;transform:translate(-50%,-26px);background:var(--branco);border-radius:4px}
 .lin .p{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--area);box-shadow:0 0 0 2px var(--branco)}.lin .p.b{background:var(--neutro)}.lin .p.c{background:var(--ponto-2)}
 .lin .x{position:absolute;top:0;bottom:0}
 .lin path.cam{stroke:var(--camara);stroke-width:2}.lin path.sen{stroke:var(--senado);stroke-width:2}.lin .p.cam{background:var(--camara)}.lin .p.sen{background:var(--senado)}
@@ -1198,7 +1199,7 @@ html:has(.jan[open]){overflow:hidden}
   .abas--pg button{min-height:54px;font-size:18px}.abas--pg small{display:none}
   .abas-ini{scroll-margin-top:-70px}html:has(.abas--pg){scroll-padding-top:calc(var(--topo-fixo) + 70px)}
   .aba-pg .tab th{top:calc(var(--topo-fixo,0px) + 54px)}
-  .fatos{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+  .fatos{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}.fch .fatos__n{grid-column:auto}
   .fch .fatos > *{padding:14px 8px 14px 16px}.fch .fatos > :nth-child(odd){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+3){border-top:1px solid var(--line)}
   .fatos strong{font-size:27px;line-height:36px}.fatos__v .ampl{margin-right:4px}
   /* a janela toma a tela inteira, com os botões de medida numa fila que corre para o lado */
@@ -1210,6 +1211,8 @@ html:has(.jan[open]){overflow:hidden}
   .cmp__l{columns:2;column-gap:28px}.cmp__l li{padding:9px 0 10px;font-size:16px}
   .fch .troca{border-radius:24px}.fch .troca button{min-height:44px;border-radius:21px;font-size:15px}
   .fch .carta__bt{width:44px;height:44px;padding:0;justify-content:center;border-radius:22px}.carta__bt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* o mapa ampliado passa da largura da tela e corre para o lado */
+  .carta--g{margin-inline:calc(-1*var(--m))}.carta--g > div{aspect-ratio:auto;border-radius:0;overflow-x:auto;overflow-y:hidden}.carta--g > div > svg{position:static;display:block;width:760px;max-width:none;height:465px}.carta--g figcaption{padding:0 var(--m)}
   .aba-pg{padding-top:28px}
   .fx{display:block;padding:32px 0 34px}
   .q + .q{margin-top:32px;border-top:1px solid var(--line);padding-top:30px}
@@ -1238,7 +1241,7 @@ html:has(.jan[open]){overflow:hidden}
   .dp > div,:is(.q.t .dp,.q.p .dp--v) > div{grid-template-columns:minmax(0,1fr) repeat(var(--k,1),58px);gap:0 10px;padding:7px 0;font-size:16px}
   .dp > div > :nth-child(2){grid-column:1/-1;grid-row:2}.dp > div > span:nth-child(3){grid-column-start:2}.dp__t,:is(.q.t,.q.p .dp--v) .dp__t{height:24px;margin:0 7px}
   .fila li{min-height:44px;font-size:16px}
-  :is(.dp--p,.dp--v) .dp__c .dp__e{display:none!important}
+  :is(.dp--p,.dp--v) .dp__c .dp__e{display:none!important}:is(.q.t .dp,.q.p .dp--v) > .dp__c{font-size:13px;line-height:18px}
   .lado{grid-template-columns:minmax(0,1fr)}.fch .lado > div + div h3{margin-top:28px}.fch h3.h3--2{font-size:21px;line-height:28px;margin-top:36px}
   .pir > div{height:20px;line-height:20px}.pir :is(.h,.m){height:15px}.pir--c > div{height:15px}.pir--c :is(.h,.m){height:11px}
   .cols--10{gap:5px}.cols--10 .v{font-size:13px;letter-spacing:-.03em}

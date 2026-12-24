@@ -173,16 +173,17 @@ class Recortes:
         """
         nomes = {"camara": "Câmara dos Deputados", "senado": "Senado Federal", "congresso": "Congresso Nacional", "tse": "TSE",
                  "discursos": "Câmara dos Deputados e Senado Federal (discursos)", "emendas": "Portal da Transparência (CGU)",
-                 "municipios": "IBGE", "mapas": "IBGE", "carta": "IBGE", "perfil": "IBGE, Atlas do Desenvolvimento Humano, Inep, Ministério da Saúde e Tesouro Nacional", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE",
+                 "municipios": "IBGE", "mapas": "IBGE", "carta": "IBGE", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE",
                  "bolsa_familia": "Ministério do Desenvolvimento e Assistência Social", "mcmv": "Ministério das Cidades",
                  "carreiras": "TSE e Câmara dos Deputados", "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br",
                  "prefeitos_tse": "TSE", "cadsuas": "CadSUAS (MDS)", "digisus": "DigiSUS (Ministério da Saúde)", "diarios_municipais": "diários oficiais dos municípios",
-                 "noticias_prefeitos": "imprensa (Projeto GDELT)", "sites_prefeituras": "sites das prefeituras"}
+                 "noticias_prefeitos": "imprensa (Projeto GDELT)", "sites_prefeituras": "sites das prefeituras",
+                 "perfil": ("IBGE", "Atlas do Desenvolvimento Humano", "Inep", "Ministério da Saúde", "Tesouro Nacional")}
         def data(f):
             m = self.fontes_meta.get(f, {})
             return max([d for d in (m.get("atualizado_em"), m.get("rapida_em") if rapida else None) if d] or [None])
         datas = [data(f) for f in fontes]
-        return {"fontes": list(dict.fromkeys(nomes[f] for f in fontes)), "atualizado_em": min([d for d in datas if d] or [None]) if any(datas) else None,
+        return {"fontes": list(dict.fromkeys(n for f in fontes for n in ([nomes[f]] if isinstance(nomes[f], str) else nomes[f]))), "atualizado_em": min([d for d in datas if d] or [None]) if any(datas) else None,
                 "ids": list(fontes)}
 
     def _emendas(self):

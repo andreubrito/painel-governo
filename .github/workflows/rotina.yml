@@ -64,7 +64,7 @@ env:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 150   # a primeira execução baixa cerca de 71 mil fotos e 5.571 recortes de satélite, em partes; depois, só o que mudou
+    timeout-minutes: 150   # a primeira execução baixa cerca de 71 mil fotos, em partes; depois, só o que mudou
     outputs:
       trocar: ${{ steps.rede.outputs.trocar }}
     steps: &passos
@@ -122,7 +122,7 @@ jobs:
           echo "disparo: $EVENTO${AGENDA:+ (agenda \"$AGENDA\")}, às $(TZ=America/Sao_Paulo date '+%d/%m %Hh%M') de Brasília"
           echo "rotina $MODO"
           if [ "$MODO" = "rapida" ]; then
-            PAINEL_FOTOS_SEGUNDOS=120 PAINEL_FOLHAS_SEGUNDOS=600 PAINEL_SATELITE_SEGUNDOS=180 PAINEL_PRAZO_TOTAL=1800 python pipeline.py --rapida
+            PAINEL_FOTOS_SEGUNDOS=120 PAINEL_FOLHAS_SEGUNDOS=600 PAINEL_PRAZO_TOTAL=1800 python pipeline.py --rapida
           else
             PAINEL_FOLHAS_SEGUNDOS=1200 PAINEL_PRAZO_TOTAL=3600 python pipeline.py
           fi
@@ -154,7 +154,7 @@ jobs:
           # O pacote tem de ficar abaixo de 100 MB, o limite de envio do plano Hobby: as fotos entram nessa conta.
           BYTES=$(tar czf - .vercel/output | wc -c)
           echo "pacote: $(echo "$BYTES" | numfmt --to=si)B"
-          if [ "$BYTES" -gt 97500000 ]; then echo "::warning::O pacote do site tem $BYTES bytes; o plano Hobby aceita até 100 MB por envio. Reduza fotos, satélite ou recortes antes de somar dado novo."; fi
+          if [ "$BYTES" -gt 97500000 ]; then echo "::warning::O pacote do site tem $BYTES bytes; o plano Hobby aceita até 100 MB por envio. Reduza fotos ou recortes antes de somar dado novo."; fi
           # Um pacote só: o plano Hobby aceita 5.000 envios de arquivo por dia e cada publicação tem cerca de 10 mil arquivos,
           # todos novos a cada rotina (os recortes levam a data da coleta). Sem o pacote, a segunda publicação do dia
           # é recusada (30/11/2026: "Too many requests - try again in 1 day", código api-upload-free).

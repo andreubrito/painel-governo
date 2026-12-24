@@ -100,6 +100,18 @@ def json_de(url, **kw):
     return json.loads(baixar(url, **kw).decode("utf-8-sig"))
 
 
+def json_do_ibge(url, esperas=(20, 60), **kw):
+    """Uma chamada ao IBGE. A proteção dos serviços dele responde 403 a mais de um pedido por vez e, de vez em quando, a um pedido sozinho
+    (24/12/2026), e o serviço das pesquisas troca a resposta por uma página de erro com o código 200: nos dois casos, espera e tenta de novo."""
+    for espera in (*esperas, None):
+        try:
+            return json_de(url, **kw)
+        except (FalhaDeColeta, ValueError) as e:
+            if espera is None or (isinstance(e, FalhaDeColeta) and "HTTP 403" not in str(e)):
+                raise
+            time.sleep(espera)
+
+
 def baixar_arquivo(url, destino, tentativas=4, tempo=300, desiste=(), resposta=None):
     """Baixa um arquivo grande direto para o disco.
 

@@ -211,7 +211,7 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             censo = ("idade", "alfab", "urb", "esg_rede", "agua", "lixo", "internet", "renda", "superior", "cresc", "h00", "m20", "pib_serv")
             falta = [k for k in censo if n.get(k, 0) < 5560]
             (erro if falta else ok)(f"tabelas do IBGE com menos de 5.560 municípios: {', '.join(falta)}" if falta else f"{len(censo)} indicadores do IBGE em {n['idade']} municípios")
-            for k, minimo, nome in (("idhm", 5550, "IDHM"), ("ideb_ai", 5200, "Ideb"), ("rec", 5400, "receitas da prefeitura"), ("mort", 5500, "mortalidade infantil")):
+            for k, minimo, nome in (("idhm", 5550, "IDHM"), ("ideb_ai", 5200, "Ideb"), ("rec", 5400, "receitas da prefeitura"), ("mort", 5500, "mortalidade infantil"), ("pib_pc", 5560, "PIB por habitante")):
                 (ok if n.get(k, 0) >= minimo else erro)(f"{nome} em {n.get(k, 0)} municípios")
             estados = con.execute(f"select count(distinct loc) from {arq} where length(loc) = 2 and loc <> 'BR'").fetchone()[0]
             (ok if estados == 27 else erro)(f"{estados} estados")

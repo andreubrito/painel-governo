@@ -6,7 +6,8 @@ Serviços (documentação lida e serviços testados em 24/12/2026):
       urbana (9923), esgoto (6805), água (6803), lixo (6892), internet (9936), renda por pessoa (10295), ensino superior (10061) e
       crescimento desde 2010 (4709); PIB por setor (5938)
   servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/<ids>/resultados/<localidades>
-      Ideb (Inep), mortalidade infantil (Ministério da Saúde), receitas da prefeitura (Siconfi, Tesouro Nacional) e gentílico
+      Ideb (Inep), mortalidade infantil (Ministério da Saúde), receitas da prefeitura (Siconfi, Tesouro Nacional), PIB por habitante dos
+      municípios (a pesquisa não traz o dos estados) e gentílico
   www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='<série>')
       IDHM do Atlas do Desenvolvimento Humano (PNUD, Ipea e Fundação João Pinheiro): municípios em 1991, 2000 e 2010; estados e Brasil até 2024
 
@@ -20,12 +21,11 @@ Quase tudo aqui muda uma vez por ano ou menos: o dado anterior vale por 30 dias 
 """
 import json
 import os
-import time
 
 import duckdb
 
 from .arquivos import copiar_anterior, dias_desde, resumo_anterior
-from .http import FalhaDeColeta, em_paralelo, json_de
+from .http import FalhaDeColeta, em_paralelo, json_de, json_do_ibge
 
 IBGE = "https://servicodados.ibge.gov.br/api"
 IPEA = "https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='{}')?$select=SERCODIGO,VALDATA,VALVALOR,NIVNOME,TERCODIGO"
@@ -48,21 +48,10 @@ TABELAS = [
 SETORES = {513: "pib_agro", 517: "pib_ind", 6575: "pib_serv", 525: "pib_adm", 543: "pib_imp"}       # tabela 5938, em mil reais
 # indicadores das pesquisas do IBGE Cidades: rede municipal (cidade e Brasil) e rede pública (estado e Brasil) no Ideb do ensino fundamental
 PESQUISAS = {78187: "ideb_ai_pub", 78188: "ideb_ai", 78192: "ideb_af_pub", 78193: "ideb_af", 78199: "ideb_em", 30279: "mort", 78159: "nasc", 78160: "obit",
-             28144: "rec", 165603: "rec_imp", 165612: "rec_transf", 60048: "dep"}
+             28144: "rec", 165603: "rec_imp", 165612: "rec_transf", 60048: "dep", 47001: "pib_pc"}
 GENTILICO = 60409
 IDHM = {"ADH_IDHM": "idhm", "ADH_IDHM_E": "idhm_e", "ADH_IDHM_L": "idhm_l", "ADH_IDHM_R": "idhm_r"}              # municípios
 IDHM_UF = {"IDHM": "idhm", "IDHMED": "idhm_e", "IDHMLO": "idhm_l", "IDHMRE": "idhm_r"}                           # estados e Brasil, ano a ano
-
-
-def _pedir(url):
-    """Uma chamada ao IBGE; se a proteção do serviço responder 403, espera e tenta de novo duas vezes."""
-    for espera in (20, 60, None):
-        try:
-            return json_de(url, tempo=180)
-        except (FalhaDeColeta, ValueError) as e:
-            if espera is None or (isinstance(e, FalhaDeColeta) and "HTTP 403" not in str(e)):
-                raise
-            time.sleep(espera)
 
 
 def _numero(bruto, traco=0.0):
@@ -81,7 +70,7 @@ def _tabela(tabela, variaveis, classificacao="", periodo=-1, locais="N1[all]|N3[
     """[(variável, categorias pedidas, localidade, ano, valor)] do período (-1 é o mais recente)."""
     q = f"&classificacao={classificacao}" if classificacao else ""
     url = f"{IBGE}/v3/agregados/{tabela}/periodos/{periodo}/variaveis/{'|'.join(map(str, variaveis))}?localidades={locais}{q}"
-    for var in _pedir(url.replace("|", "%7C").replace("[", "%5B").replace("]", "%5D")):
+    for var in json_do_ibge(url.replace("|", "%7C").replace("[", "%5B").replace("]", "%5D"), tempo=180):
         for r in var["resultados"]:
             cat = tuple(next(iter(c["categoria"])) for c in r["classificacoes"])
             for s in r["series"]:
@@ -123,7 +112,7 @@ def _pesquisas(linhas, municipios):
     gent = {}
 
     def um(lote):
-        d = _pedir(f"{IBGE}/v1/pesquisas/-/indicadores/{ids}/resultados/{'%7C'.join(lote)}")
+        d = json_do_ibge(f"{IBGE}/v1/pesquisas/-/indicadores/{ids}/resultados/{'%7C'.join(lote)}", tempo=180)
         if not isinstance(d, list) or not d:
             raise FalhaDeColeta(f"pesquisas do IBGE: resposta vazia para {lote[0]} a {lote[-1]}")
         return d
@@ -167,7 +156,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     if ant.get("municipios") and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino, ["perfil.parquet", "gentilico.json"]):
         log(f"  perfil: lido em {ant['consultado_em']}; o dado vale por {DIAS_VALIDADE} dias")
         return ant | {"sem_mudanca": True}
-    municipios = [str(x["municipio-id"]) for x in _pedir(f"{IBGE}/v1/localidades/municipios?view=nivelado")]
+    municipios = [str(x["municipio-id"]) for x in json_do_ibge(f"{IBGE}/v1/localidades/municipios?view=nivelado", tempo=180)]
     linhas = []
     _censo_e_pib(linhas)
     _idhm(linhas)

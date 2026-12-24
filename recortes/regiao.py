@@ -32,7 +32,8 @@ AREA_MIN = {"a": 170, "u": 80, "p": 40}
 Z_ESTADUAIS = 8               # abaixo disso (estado inteiro ou município enorme), só as rodovias federais e as estaduais compridas
 PAIS_MIN = 9000               # pedaço de outro país que merece o nome, no quadrado do desenho
 KM_TRONCO = 300               # comprida: a partir de quantos quilômetros, somando os trechos pavimentados
-N_SEDES = {5: 60, 6: 40, 7: 40}    # quantas sedes o quadro leva nos níveis em que ele cobre centenas de cidades
+Z_SEDES = 7                   # até este nível o quadro cobre centenas de cidades: vão as maiores de cada estado, com um vão entre elas
+N_SEDES, VAO_SEDES = 24, 14   # quantas por estado e a menor distância entre duas, em unidades do desenho
 
 
 def _mundo(x, y):
@@ -351,13 +352,16 @@ class Quadros:
                 q[k] = d
             if placas and k == "f":
                 q["b"] = placas
-        sedes = []
+        sedes, por = [], {}
         for i, x, y in self.sedes:
             x, y = x * e - ox, y * e - oy
             if 0 <= x < 1024 and 0 <= y < 1024:
+                if z <= Z_SEDES:
+                    do_estado = por.setdefault(i[:2], [])
+                    if len(do_estado) >= N_SEDES or any(math.hypot(x - a, y - b) < VAO_SEDES for a, b in do_estado):
+                        continue
+                    do_estado.append((x, y))
                 sedes.append([i, self.lista[i]["nome"], round(x), round(y), self.lista[i].get("pop") or 0])
-                if len(sedes) >= N_SEDES.get(z, 999):
-                    break
         if sedes:
             q["c"] = sedes
         return q

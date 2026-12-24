@@ -72,10 +72,9 @@ jobs:
           PAINEL_NOTICIAS_DIAS: "5"
           PAINEL_DIARIO_SC_DIAS: "3"
           PAINEL_CARREIRAS_SEGUNDOS: "120"   # votos antigos em partes: na produção a leitura termina na próxima rotina
-          # fotos e satélite: só as primeiras cidades, para conferir o caminho; na produção elas vêm todas
+          # fotos: só as primeiras cidades, para conferir o caminho; na produção elas vêm todas
           PAINEL_FOTOS_SEGUNDOS: "30"
           PAINEL_FOLHAS_SEGUNDOS: "45"
-          PAINEL_SATELITE_SEGUNDOS: "45"
         run: python pipeline.py
       - name: Guarda os repasses lidos
         if: steps.rede.outputs.trocar != 'sim'
@@ -92,7 +91,7 @@ jobs:
           # acabou de rodar. Em 24/12/2026 ela terminou às 4h55 e a rápida, às 5h37, coletou tudo de novo, como manda a regra.
           PAINEL_HORA_COMPLETA=$(python -c "import json; print(int(min(json.load(open(f'dados/base/{f}/_coleta.json'))['atualizado_em'] for f in ('camara', 'senado'))[11:13]))")
           export PAINEL_HORA_COMPLETA
-          PAINEL_FOTOS_SEGUNDOS=0 PAINEL_FOLHAS_SEGUNDOS=0 PAINEL_SATELITE_SEGUNDOS=0 python pipeline.py --rapida
+          PAINEL_FOTOS_SEGUNDOS=0 PAINEL_FOLHAS_SEGUNDOS=0 python pipeline.py --rapida
           python - <<'PY'
           import json
           s = json.load(open("dados/recortes/saude.json", encoding="utf-8"))
@@ -176,7 +175,7 @@ jobs:
       - name: Simulação de queda de uma fonte (o dado anterior tem de valer)
         if: steps.rede.outputs.trocar != 'sim'
         run: |
-          PAINEL_FOTOS_SEGUNDOS=0 PAINEL_FOLHAS_SEGUNDOS=0 PAINEL_SATELITE_SEGUNDOS=0 PAINEL_DERRUBAR=senado python pipeline.py --fontes senado
+          PAINEL_FOTOS_SEGUNDOS=0 PAINEL_FOLHAS_SEGUNDOS=0 PAINEL_DERRUBAR=senado python pipeline.py --fontes senado
           python - <<'PY'
           import json, os
           s = json.load(open("dados/recortes/saude.json", encoding="utf-8"))

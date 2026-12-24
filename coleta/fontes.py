@@ -148,7 +148,7 @@ FONTES = {
             ("Censo 2022: idade (tabelas 9514 e 9515), crescimento (4709), alfabetização (9543), ensino superior (10061), renda por pessoa (10295), água (6803), esgoto (6805), lixo (6892), internet (9936) e situação urbana (9923)",
              "https://servicodados.ibge.gov.br/api/v3/agregados/{tabela}/periodos/-1/variaveis/{variáveis}?localidades=N1[all]|N3[all]|N6[all]", "2026-12-24"),
             ("PIB por setor (tabela 5938)", "https://servicodados.ibge.gov.br/api/v3/agregados/5938/periodos/{ano}/variaveis/513|517|6575|525|543", "2026-12-24"),
-            ("Ideb (Inep), nascimentos e óbitos infantis (Ministério da Saúde) e receitas das prefeituras (Siconfi, do Tesouro Nacional), como publicados pelo IBGE",
+            ("PIB por habitante dos municípios, Ideb (Inep), nascimentos e óbitos infantis (Ministério da Saúde) e receitas das prefeituras (Siconfi, do Tesouro Nacional), como publicados pelo IBGE",
              "https://servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/{indicadores}/resultados/{localidades}", "2026-12-24"),
             ("IDHM do Atlas do Desenvolvimento Humano (PNUD, Ipea e Fundação João Pinheiro), no Ipeadata", "https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='ADH_IDHM')", "2026-12-24"),
         ],

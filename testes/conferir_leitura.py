@@ -25,7 +25,7 @@ sys.path.insert(0, RAIZ)
 from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
                               desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
                               data_da_norma, movimento_mandato, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, resultado_do_veto, sem_repeticao, situacao_da_fase, tipo_votacao, ultima_saida, votos_necessarios)
-from recortes.satelite import _folga, meio  # noqa: E402
+from recortes.regiao import _folga, meio  # noqa: E402
 from tratamento.modelo import SIM_VENCEU, _resultado_camara, chave_no_texto  # noqa: E402
 
 # situação do evento como a Casa manda → estado

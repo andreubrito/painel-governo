@@ -29,7 +29,7 @@ window.K = (function () {
   const faixaIdh = v => v >= .8 ? 'Muito alto' : v >= .7 ? 'Alto' : v >= .6 ? 'Médio' : v >= .5 ? 'Baixo' : 'Muito baixo';
 
   // os números básicos, em faixa. l = [[medida, rótulo, valor, apoio, grupo]]; sem medida, não abre nada
-  const fatos = l => `<div class="fatos">${l.filter(Boolean).map(([k, rot, v, sub, g]) => { const t = `<span class="fatos__r">${rot}</span><span class="fatos__v"><strong>${v}</strong>${k ? Q.AMPLIA : ''}</span><span class="sub">${sub}</span>`; return k ? `<button type="button" data-cmp="${k}${g ? '.' + g : ''}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}</div>`;
+  const fatos = (l, falta) => `<div class="fatos">${l.filter(Boolean).map(([k, rot, v, sub, g]) => { const t = `<span class="fatos__r">${rot}</span><span class="fatos__v"><strong>${v}</strong>${k ? Q.AMPLIA : ''}</span><span class="sub">${sub}</span>`; return k ? `<button type="button" data-cmp="${k}${g ? '.' + g : ''}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}${falta ? `<p class="fatos__n sub">${falta}</p>` : ''}</div>`;
 
   // posição de quem está na ficha entre os do grupo, do maior para o menor
   const lugarDe = (l, k, v) => l.filter(x => x[k] > v).length + 1;

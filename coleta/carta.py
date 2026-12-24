@@ -24,7 +24,7 @@ import os
 import urllib.parse
 
 from .arquivos import copiar_anterior, dias_desde, resumo_anterior
-from .http import FalhaDeColeta, json_de
+from .http import FalhaDeColeta, json_do_ibge
 
 WFS = "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application%2Fjson"
 DIAS_VALIDADE = 60
@@ -45,7 +45,7 @@ CAMADAS = {
 def _camada(nome):
     camada, campos, filtro, minimo = CAMADAS[nome]
     url = f"{WFS}&typeNames=CCAR:{camada}&propertyName={campos}" + (f"&CQL_FILTER={urllib.parse.quote(filtro)}" if filtro else "")
-    fs = json_de(url, tentativas=4, espera=5.0, tempo=300)["features"]
+    fs = json_do_ibge(url, tentativas=4, espera=5.0, tempo=300)["features"]
     if len(fs) < minimo:
         raise FalhaDeColeta(f"base cartográfica do IBGE, {camada}: só {len(fs)} feições")
     return fs

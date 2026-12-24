@@ -17,10 +17,9 @@ A divisão territorial muda uma vez por ano: o dado anterior vale por 60 dias (`
 import gzip
 import json
 import os
-import time
 
 from .arquivos import copiar_anterior, dias_desde, resumo_anterior
-from .http import FalhaDeColeta, json_de
+from .http import FalhaDeColeta, json_do_ibge
 
 API = "https://servicodados.ibge.gov.br/api/v3/malhas"
 GEO = "formato=application/vnd.geo%2Bjson"
@@ -28,16 +27,6 @@ DIAS_VALIDADE = 60
 CODIGOS = {"RO": 11, "AC": 12, "AM": 13, "RR": 14, "PA": 15, "AP": 16, "TO": 17, "MA": 21, "PI": 22, "CE": 23, "RN": 24, "PB": 25, "PE": 26, "AL": 27,
            "SE": 28, "BA": 29, "MG": 31, "ES": 32, "RJ": 33, "SP": 35, "PR": 41, "SC": 42, "RS": 43, "MS": 50, "MT": 51, "GO": 52, "DF": 53}
 NOME_QUALIDADE = {"min": "minima", "med": "intermediaria"}
-
-
-def _pedir(url):
-    for espera in (30, 60, None):
-        try:
-            return json_de(url)
-        except FalhaDeColeta as e:
-            if "HTTP 403" not in str(e) or espera is None:
-                raise
-            time.sleep(espera)
 
 
 def _aneis(geometria):
@@ -66,13 +55,13 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
 
     for uf in CODIGOS:
         for q, qualidade in NOME_QUALIDADE.items():
-            for x in _pedir(f"{API}/estados/{CODIGOS[uf]}?{GEO}&intrarregiao=municipio&qualidade={qualidade}")["features"]:
+            for x in json_do_ibge(f"{API}/estados/{CODIGOS[uf]}?{GEO}&intrarregiao=municipio&qualidade={qualidade}")["features"]:
                 aneis = _aneis(x["geometry"])
                 if not aneis:
                     raise FalhaDeColeta(f"malha do município {x['properties']['codarea']} veio sem contorno")
                 malha[q][str(x["properties"]["codarea"])] = aneis
     sigla = {str(c): uf for uf, c in CODIGOS.items()}
-    for x in _pedir(f"{API}/paises/BR?{GEO}&intrarregiao=UF&qualidade=intermediaria")["features"]:
+    for x in json_do_ibge(f"{API}/paises/BR?{GEO}&intrarregiao=UF&qualidade=intermediaria")["features"]:
         malha["uf"][sigla[str(x["properties"]["codarea"])]] = _aneis(x["geometry"])
     with gzip.open(os.path.join(destino, "malha.json.gz"), "wt", encoding="utf-8") as f:
         json.dump(malha, f, separators=(",", ":"))

@@ -96,6 +96,17 @@ class Perfil:
         saida["dep"] = [round(statistics.median(vs), 1) if len(vs) >= 5 else None for vs in por]
         return {k: v for k, v in saida.items() if any(x is not None for x in v)}
 
+    def pib_por_habitante(self, ano, pib):
+        """O PIB por habitante que o IBGE publica para cada município no ano. O dos estados e o do país não vêm no serviço: são o PIB (`pib`:
+        {ibge ou uf: reais}) dividido pela população que o IBGE usou nos municípios. Em 2023, é a do Censo de 2022."""
+        cidade = {i: v for i, x in self.v.items() if len(i) == 7 and (v := (x.get("pib_pc") or {}).get(ano))}
+        pop = {}
+        for i, v in cidade.items():
+            if pib.get(i):
+                pop[i[:2]] = pop.get(i[:2], 0) + pib[i] / v
+        estado = {c: pib[c] / p for c, p in pop.items() if pib.get(c)}
+        return cidade | estado | ({"BR": sum(pib[c] for c in estado) / sum(pop[c] for c in estado)} if len(estado) == 27 else {})
+
     def resumo(self, i):
         """Os números que entram nas réguas e nos mapas: IDHM, idade mediana e renda por pessoa."""
         x = self.v.get(i) or {}
@@ -111,19 +122,3 @@ def ler(con, base, pop):
     if not all(os.path.exists(os.path.join(base, "perfil", a)) for a in ("perfil.parquet", "gentilico.json")):
         return None
     return Perfil(con, base, pop)
-
-
-def postos(valores, grupo):
-    """{id: [posição, quantos]} do maior para o menor dentro do grupo; empate fica na mesma posição. Sem valor, fora da conta."""
-    por, saida = {}, {}
-    for i, v in valores.items():
-        if v is not None:
-            por.setdefault(grupo(i), []).append((v, i))
-    for ls in por.values():
-        ls.sort(key=lambda x: -x[0])
-        pos = 0
-        for k, (v, i) in enumerate(ls):
-            if k == 0 or v != ls[k - 1][0]:
-                pos = k + 1
-            saida[i] = [pos, len(ls)]
-    return saida
