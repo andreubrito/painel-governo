@@ -52,7 +52,7 @@
         <label class="campo"><span>O que foi a voto</span><select class="sel" name="tipo"><option value="">Tudo</option>${d.grupos.map(([k, nome]) => `<option value="${k}">${esc(nome)}</option>`).join('')}</select></label>
         <label class="campo"><span>Orientação do Governo</span><select class="sel" name="ori"><option value="">Todas</option><option value="com">Orientou Sim ou Não</option><option value="S">Orientou Sim</option><option value="N">Orientou Não</option><option value="sem">Sem orientação ou liberou</option></select></label>
         <label class="campo"><span>Resultado</span><select class="sel" name="res"><option value="">Todos</option><option>Aprovado</option><option>Rejeitado</option><option>Texto mantido</option><option>Texto suprimido</option><option value="contra">Diferente do que o Governo orientou</option></select></label>
-        <label class="campo campo--larga"><span>Texto</span><input class="inp" name="q" type="search" placeholder="Proposição ou palavra da descrição"></label>
+        <label class="campo campo--larga"><span>Texto</span><input class="inp" name="q" type="search" placeholder="Proposição ou palavra"></label>
         <button class="lnk" type="button" id="limpa">Limpar filtros</button>
       </form>
       <div class="fch"><div id="painelVot"></div><p class="fonte">${esc(d.definicao)}</p>${fonte(d.fonte)}</div>

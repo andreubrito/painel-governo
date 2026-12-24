@@ -57,7 +57,7 @@
         <label class="campo"><span>${tem ? 'Partido do prefeito' : 'Partido do eleito'}</span><select class="sel" name="partido"><option value="">Todos</option>${partidos.map(p => `<option value="${esc(p)}">${esc(part(p))}</option>`).join('')}</select></label>
         <label class="campo" data-so="prefeitos"><span>Prefeito hoje</span><select class="sel" name="prefeito"><option value="">Todos</option>${NO_CARGO.map(([v, r]) => `<option value="${v}">${r}</option>`).join('')}</select></label>
         <label class="campo" data-so="prefeitos"><span>Como foi conferido</span><select class="sel" name="prova"><option value="">Todos</option>${PROVA.map(([v, r]) => `<option value="${v}">${r}</option>`).join('')}</select></label>
-        <label class="campo campo--larga sempre" style="flex:1 1 200px"><span>Município</span><input class="inp" name="q" type="search" placeholder="Nome do município"></label>
+        <label class="campo campo--larga sempre" style="flex:1 1 200px"><span>Município</span><input class="inp" name="q" type="search" placeholder="Nome da cidade"></label>
         <input type="hidden" name="aba"><button class="lnk" type="button" id="limpa">Limpar filtros</button>
       </form>
       <div id="corpo"></div>`;

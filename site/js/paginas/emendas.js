@@ -273,7 +273,7 @@
         <label class="campo"><span>Partido atual</span><select class="sel" name="partido"><option value="">Todos</option>${partidos.map(p => `<option value="${esc(p)}">${esc(part(p))}</option>`).join('')}</select></label>
         <label class="campo"><span>Estado do destino</span><select class="sel" name="uf"><option value="">Todos</option>${Object.entries(UFS).map(([s, nome]) => `<option value="${s}">${nome}</option>`).join('')}<option value="-">Nacional, região ou exterior</option></select></label>
         <label class="campo"><span>Área</span><select class="sel" name="area"><option value="">Todas</option>${D.funcoes.map((x, i) => `<option value="${i}">${esc(x)}</option>`).join('')}</select></label>
-        <label class="campo campo--larga"><span>Autor ou código</span><input class="inp" name="q" type="search" placeholder="Nome do autor ou código da emenda"></label>
+        <label class="campo campo--larga"><span>Autor ou código</span><input class="inp" name="q" type="search" placeholder="Nome ou código"></label>
         <input type="hidden" name="autor"><input type="hidden" name="aba"><button class="lnk" type="button" id="limpa">Limpar filtros</button>
       </form><div class="sel-autor" id="autorSel" hidden></div><div id="cif"></div><p class="sub" id="subCorte"></p><div id="fig"></div><div id="t"></div><div id="notas">${notas()}</div></div>`;
     form = el('f');

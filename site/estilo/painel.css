@@ -313,7 +313,9 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .sel:focus-visible,.inp:focus-visible{outline-offset:0}
 .sel{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:var(--seta);background-repeat:no-repeat;background-position:right 13px center;cursor:pointer}
 .filtros .sel{max-width:264px;text-overflow:ellipsis}   /* opção de nome longo (órgão por extenso) não empurra os outros filtros para a linha de baixo */
-.inp::placeholder{color:var(--ter);opacity:1}
+/* com campo de texto, a barra cabe numa linha: cada lista encolhe até a largura do próprio nome e o texto leva o que sobra */
+@media screen and (min-width:1181px){.filtros:has(> .campo--larga){flex-wrap:nowrap}.filtros:has(> .campo--larga) > .campo{min-width:min-content}.filtros:has(> .campo--larga) .sel{max-width:210px}.filtros > .campo--larga{flex-basis:170px;min-width:170px!important}.filtros > .lnk{flex:none}}
+.inp{text-overflow:ellipsis}.inp::placeholder{color:var(--ter);opacity:1}
 .chk{display:inline-flex;align-items:center;gap:8px;height:44px;font-size:15px;cursor:pointer;white-space:nowrap}
 .chk input{margin:0;width:17px;height:17px;accent-color:var(--area)}
 .bt{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:22px;background:var(--branco);color:var(--ink);font-size:15px;white-space:nowrap;text-decoration:none}
@@ -933,6 +935,8 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .pt .diag{stroke:var(--neutro);stroke-width:1.2;stroke-dasharray:5 6;stroke-linecap:butt}
 .br .c{stroke:var(--ponto-2)}.nv{fill:var(--area);fill-opacity:.78;stroke:var(--tinta);stroke-width:1.5}
 .eixo{display:flex;justify-content:space-between;font-size:13px;line-height:18px;color:var(--sec);margin-top:8px}
+/* cada rótulo do eixo fica centrado no próprio ponto da escala; o primeiro e o último, encostados na borda */
+:is(.eixo,.dp__e) > *{display:flex;justify-content:center;width:0;white-space:nowrap}:is(.eixo,.dp__e) > :first-child{justify-content:flex-start}:is(.eixo,.dp__e) > :last-child{justify-content:flex-end}
 .regua{display:block;position:relative}
 .regua svg{width:100%;height:28px;overflow:visible;display:block}
 .regua line{stroke:var(--line);stroke-width:1}
