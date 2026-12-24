@@ -18,7 +18,7 @@
   function lideres(f) {
     const l = Object.keys(CASAS).map(c => {
       const x = f.casas[c];
-      return x.lider ? `<div class="quem quem--p"><img class="quem__foto" src="${esc(Q.fotoPar(x.lider))}" alt="Foto oficial de ${esc(x.lider_nome)}" width="72" height="96" onerror="this.style.visibility='hidden'"><div><h2>${Q.lPar(x.lider, x.lider_nome)}</h2><p class="sub">${esc(x.lider_titulo || 'Líder')} ${CASAS[c][1]}${x.lider_uf ? `, ${esc(UFS[x.lider_uf] || x.lider_uf)}` : ''}</p></div></div>` : '';
+      return x.lider ? `<div class="quem quem--p">${Q.retrato(Q.fotoPar(x.lider), 'Foto oficial', x.lider_nome, { l: 72 })}<div><h2>${Q.lPar(x.lider, x.lider_nome)}</h2><p class="sub">${esc(x.lider_titulo || 'Líder')} ${CASAS[c][1]}${x.lider_uf ? `, ${esc(UFS[x.lider_uf] || x.lider_uf)}` : ''}</p></div></div>` : '';
     }).join('');
     // o nome do bloco da Câmara é a lista de quem está nele; o de uma federação é próprio
     const bc = f.casas.camara.bloco || '', bs = f.casas.senado.bloco, lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];

@@ -8,7 +8,7 @@ WebP (de 3 a 5 KB) em dados/base/fotos/, e o site serve a miniatura em /recortes
 
 Chamadas às Casas: a primeira execução baixa todas as fotos (cerca de mil, entre deputados e senadores da
 legislatura); depois disso, só a que falta, a que mudou de endereço e as mais antigas que passam de 30 dias, até 40
-por execução. Falha numa foto não derruba nada: a dica sai sem a foto e a próxima execução tenta de novo.
+por execução. Falha numa foto não derruba nada: o site mostra as iniciais (sem_miniatura) e a próxima execução tenta de novo.
 """
 import datetime as dt
 import io
@@ -23,6 +23,17 @@ VALIDADE_DIAS = 30                # foto mais velha que isso é baixada de novo
 RENOVAR_POR_EXECUCAO = 40         # no máximo tantas renovações por execução (as que faltam não têm limite)
 PRAZO_SEGUNDOS = 240              # tempo máximo do passo inteiro; o que sobrar fica para a próxima execução
 TRABALHADORES = 6
+
+
+def sem_miniatura(recortes):
+    """Ids de parlamentares.json sem arquivo em fotos/. O site recebe a lista em window.PAINEL e mostra as iniciais, em vez de
+    pedir uma foto que não existe (em 24/12/2026, no teste do PR 69, o servidor de fotos do Senado não respondeu)."""
+    try:
+        with open(os.path.join(recortes, "parlamentares.json"), encoding="utf-8") as f:
+            ids = [p["id"] for p in json.load(f)["parlamentares"]]
+    except (OSError, ValueError, KeyError):
+        return []
+    return [i for i in ids if not os.path.exists(os.path.join(recortes, "fotos", f"{i}.webp"))]
 
 
 def miniatura(conteudo):

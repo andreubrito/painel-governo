@@ -130,17 +130,19 @@ def monta(tpl, head, nav, scripts, irma):
             .replace("<!--SCRIPTS-->", scripts).replace("<!--IRMA-->", irma))
 
 
-def config_do_painel(cfg, demo):
+def config_do_painel(cfg, demo, saida):
     """O que o script comum do painel (painel.js) espera em window.PAINEL. Igual ao que scripts/montar_site.py grava."""
-    fatias = 512
+    fatias, sem_foto = 512, []
     try:
         import sys
         sys.path.insert(0, RAIZ)
+        from recortes.fotos import sem_miniatura
+        sem_foto = sem_miniatura(os.path.join(saida, "recortes"))
         from recortes.gerar import N_FATIAS
         fatias = N_FATIAS
     except Exception:
         pass
-    return {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"]}
+    return {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"], "sem_foto": sem_foto}
 
 
 def montar(saida, demo):
@@ -172,7 +174,7 @@ def montar(saida, demo):
     assert os.path.exists(comum), "falta js/painel.js na saída: rode scripts/montar_site.py, que copia o site antes de chamar este script"
     cabeca = ('  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
               '  <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>\n')
-    painel = (f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo), ensure_ascii=False)};</script>\n'
+    painel = (f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo, saida), ensure_ascii=False)};</script>\n'
               f'<script src="/js/painel.js?v={h(le(comum))}" defer></script>\n')
     cab = topo.replace("{{NOME}}", esc(cfg["nome"])).replace("{{SELO}}", esc(cfg["selo"]))
     baixar = lambda chave, rot: (f' <a class="unico" href="/{PASTA}/{UNICOS[chave]}" download>Baixar {rot} em arquivo único</a>, '

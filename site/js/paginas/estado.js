@@ -51,7 +51,7 @@
         nome = eleito[0]; linha = `${hoje >= POSSE ? (df ? 'Governo do Distrito Federal' : 'Governo do estado') : 'Venceu a eleição para o governo'}, ${esc(part(eleito[1]))}`;
         frase = `${hoje >= POSSE ? 'Venceu ' + venceu : P.maiuscula(venceu)}. ${hoje >= POSSE ? `No cargo desde ${data(POSSE)}.` : `Assume em ${data(POSSE)}.`}`;
       } else return '';
-      return `<div class="quem">${foto ? `<img class="quem__foto" src="${esc(foto)}" alt="Retrato de ${esc(nome)}" width="120" height="160">` : `<span class="quem__foto" aria-hidden="true">${esc(nome.split(' ').filter(x => x.length > 2).map(x => x[0]).slice(0, 2).join(''))}</span>`}<div><h2>${esc(nome)}</h2><p>${linha}</p><p class="sub">${frase}</p></div></div>`;
+      return `<div class="quem">${Q.retrato(foto, 'Retrato', nome)}<div><h2>${esc(nome)}</h2><p>${linha}</p><p class="sub">${frase}</p></div></div>`;
     }
     function assembleia() {
       const l = (e.autoridades || {}).assembleia || [], casa = df ? 'Câmara Legislativa' : 'Assembleia Legislativa', a = l.find(x => (!x.desde || x.desde <= hoje) && (!x.ate || hoje <= x.ate)), prox = l.find(x => x.desde > hoje);

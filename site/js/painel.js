@@ -459,6 +459,9 @@
   window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => graficos.forEach(g => { try { g.resize(); folgaDaLegenda(g); } catch (e) { /* removido */ } }), 120); });
 
   // ---------- peças da identidade: bandeira e mapas ----------
+  // miniatura da foto oficial; '' para quem está sem ela (scripts/montar_site.py), e a página mostra as iniciais
+  const SEM_FOTO = new Set(CFG.sem_foto || []);
+  const fotoPar = id => id && !SEM_FOTO.has(id) ? `/recortes/fotos/${encodeURIComponent(id)}.webp` : '';
   const bandeira = (uf, cls) => UFS[uf] ? `<img class="band${cls ? ' ' + cls : ''}" src="/bandeiras/${uf}.webp" alt="" width="42" height="28" loading="lazy">` : '';
   // cinco tons de mapa, com um quinto dos lugares em cada um. texto(v) escreve o limite de cada faixa na escala
   function quintos(vs, texto) {
@@ -635,7 +638,8 @@
     function deItem(it, i) {
       const casa = it.t === 'p' || it.t === 'c' ? it.id.split('-')[0] : it.t === 'm' ? 'congresso' : '';
       const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : ({ g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || (/^MPV/.test(it.id) ? 'MP' : 'Proposição');
-      const foto = it.t === 'p' ? `<img src="/recortes/fotos/${encodeURIComponent(it.id)}.webp" alt="" width="30" height="30">` : it.t === 'u' || it.t === 'e' ? bandeira(it.uf, 'band--fio') : '';
+      const mini = it.t === 'p' && fotoPar(it.id);
+      const foto = it.t === 'p' ? mini ? `<img src="${mini}" alt="" width="30" height="30">` : '<span class="cs__sem"></span>' : it.t === 'u' || it.t === 'e' ? bandeira(it.uf, 'band--fio') : '';
       return opcao(i, destinoBusca(it.t, it.id), it.rot, it.t === 'u' || it.t === 'e' ? it.desc.split(' · ')[1] : it.desc, tipo, casa, foto);
     }
     async function montar(q) {
@@ -898,9 +902,9 @@
     return dicasParl;
   }
   // [nome, casa, sexo, partido, uf, em exercício (1/0), situação, taxa com o governo, votos com orientação,
-  //  taxa da bancada, cargo de destaque, composição de 2027, tem foto (1/0)]: a ordem está em "campos"
+  //  taxa da bancada, cargo de destaque, composição de 2027, tem foto]: a ordem está em "campos"
   function textoDicaParl(id, x, d) {
-    const [nome, casa, sexo, partido, uf, ex, situacao, taxa, nv, taxaBancada, destaque, em2027, foto] = x;
+    const [nome, casa, sexo, partido, uf, ex, situacao, taxa, nv, taxaBancada, destaque, em2027] = x, foto = fotoPar(id);
     const cargo = casa === 'camara' ? (sexo === 'F' ? 'Deputada federal' : 'Deputado federal') : (sexo === 'F' ? 'Senadora' : 'Senador');
     const linhas = [];
     linhas.push(esc(ex ? 'Em exercício' : (situacao || 'Fora de exercício')) + (destaque ? ' · ' + esc(destaque) : ''));
@@ -909,7 +913,7 @@
     if (em2027) linhas.push(esc(em2027));
     const f = d.datas && d.datas[casa];
     const fontes = [FONTES[casa]].concat(em2027 ? [FONTES.tse] : []).join(' e ');
-    return `<div class="dica-p">${foto ? `<img class="dica-p__foto" src="/recortes/fotos/${encodeURIComponent(id)}.webp" alt="" width="54" height="72" onerror="this.remove()">` : ''}`
+    return `<div class="dica-p">${foto ? `<img class="dica-p__foto" src="${foto}" alt="" width="54" height="72" onerror="this.remove()">` : ''}`
       + `<div class="dica-p__txt"><p class="dica__rot dica__rot--${casa === 'camara' ? 'camara' : 'senado'}">${esc(cargo)}${partido ? ' · ' + esc(partido) + (uf ? '-' + esc(uf) : '') : ''}</p>`
       + `<p class="dica-p__nome">${esc(nome)}</p>${linhas.map(l => `<p class="dica-p__lin">${l}</p>`).join('')}</div></div>`
       + `<p class="dica__selo">Fonte: ${esc(fontes)}${f ? ' · dados coletados em ' + esc(data(f)) : ''}</p>`;
@@ -1112,6 +1116,6 @@
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, nomeProprio, bandeira, quintos, mapa,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };
 })();

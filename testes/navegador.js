@@ -693,12 +693,12 @@ const ROTAS_PADRAO = [
         const alvos = await pg.evaluate(async () => {
           const d = await (await fetch('/recortes/parlamentares_dica.json')).json();
           const idDe = a => new URL(a.href).searchParams.get('id');
-          const achar = casa => [...document.querySelectorAll('#conteudo a[href^="/parlamentar?id="]')]
-            .find(x => idDe(x).startsWith(casa) && d.itens[idDe(x)] && d.itens[idDe(x)][12] && x.getBoundingClientRect().width > 0);
-          return ['camara-', 'senado-'].map((casa, i) => { const a = achar(casa); if (!a) return null; a.setAttribute('data-teste-parl', String(i)); return { id: idDe(a), nome: d.itens[idDe(a)][0] }; });
+          const temFoto = a => !PAINEL.sem_foto.includes(idDe(a));   // sem a miniatura, a dica abre só com o texto
+          const achar = casa => { const l = [...document.querySelectorAll('#conteudo a[href^="/parlamentar?id="]')].filter(x => idDe(x).startsWith(casa) && d.itens[idDe(x)] && x.getBoundingClientRect().width > 0); return l.find(temFoto) || l[0]; };
+          return ['camara-', 'senado-'].map((casa, i) => { const a = achar(casa); if (!a) return null; a.setAttribute('data-teste-parl', String(i)); return { id: idDe(a), nome: d.itens[idDe(a)][0], foto: temFoto(a) }; });
         });
         for (const [i, alvo] of alvos.entries()) {
-          if (!alvo) { confere(false, `1280 dica do parlamentar: Bancadas tem nome ${i ? 'de senador' : 'de deputado'} com dica e foto`, alvos); continue; }
+          if (!alvo) { confere(false, `1280 dica do parlamentar: Bancadas tem nome ${i ? 'de senador' : 'de deputado'} com dica`, alvos); continue; }
           const a = pg.locator(`[data-teste-parl="${i}"]`);
           await a.scrollIntoViewIfNeeded();
           const mede = () => pg.evaluate(([id, i]) => {
@@ -707,7 +707,7 @@ const ROTAS_PADRAO = [
             const r = e.getBoundingClientRect(), img = e.querySelector('.dica-p__foto');
             const foto = img && performance.getEntriesByName(img.src)[0];
             return { aberta: true, nome: (e.querySelector('.dica-p__nome') || {}).textContent, linhas: e.querySelectorAll('.dica-p__lin').length,
-              foto: !!img && img.complete && img.naturalWidth > 0 && new URL(img.src).pathname === `/recortes/fotos/${id}.webp`,
+              foto: img && img.complete && img.naturalWidth > 0 && new URL(img.src).pathname === `/recortes/fotos/${id}.webp`,
               kb: foto ? Math.round((foto.encodedBodySize || foto.transferSize || 0) / 102.4) / 10 : null,
               fonte: /^Fonte: .+ · dados coletados em \d{2}\/\d{2}\/\d{4}$/.test((e.querySelector('.dica__selo') || {}).textContent || ''),
               dentro: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight,
@@ -715,8 +715,8 @@ const ROTAS_PADRAO = [
           }, [alvo.id, i]);
           await a.hover(); await pg.waitForTimeout(900);
           const m1 = await mede();
-          confere(m1.aberta && m1.nome === alvo.nome && m1.linhas >= 1 && m1.foto && m1.kb != null && m1.kb <= 8 && m1.fonte && m1.dentro && m1.descrito,
-            `1280 dica do parlamentar: o cursor parado sobre ${alvo.nome} abre foto (${m1.kb} KB), cargo, situação e fonte com data, dentro da tela`, m1);
+          confere(m1.aberta && m1.nome === alvo.nome && m1.linhas >= 1 && (alvo.foto ? m1.foto && m1.kb != null && m1.kb <= 8 : m1.foto === null) && m1.fonte && m1.dentro && m1.descrito,
+            `1280 dica do parlamentar: o cursor parado sobre ${alvo.nome} abre ${alvo.foto ? `foto (${m1.kb} KB)` : 'sem foto, que não baixou'}, cargo, situação e fonte com data, dentro da tela`, m1);
           await pg.mouse.move(2, 400); await pg.waitForTimeout(200);
           const m2 = await mede();
           confere(!m2.aberta, `1280 dica do parlamentar: fecha quando o cursor sai de ${alvo.nome}`, m2);
@@ -971,15 +971,16 @@ const ROTAS_PADRAO = [
         await vai('/emendas?aba=municipios&uf=PE'); await pg.waitForSelector('#tMun a');
         const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('cortes').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
         confere(em.sem && em.links >= 20 && !em.fora, `${L} emendas por município, com o que não tem município à parte`, em);
-        // resumo das emendas: o cartão de quem mandou e o ano trocam a página inteira e ficam na URL; os cartões somam o total
+        // resumo das emendas: o cartão de quem mandou e o ano trocam a página inteira e ficam na URL; os cartões somam o total; cada
+        // autor aparece com a foto, ou com as iniciais quando a foto não baixou (PAINEL.sem_foto)
         await vai('/emendas'); await pg.waitForSelector('#emTipos [data-tipo]');
-        const lerResumo = () => pg.evaluate(() => ({ url: location.search, tit: document.querySelector('#resumo h2').textContent, n: [...document.querySelectorAll('#emTipos .sub')].map(x => +x.textContent.replace(/\D/g, '')), marcado: document.querySelector('#emTipos [aria-pressed="true"]').dataset.tipo, fotos: document.querySelectorAll('#resumo .rk img').length, ufs: document.querySelectorAll('#figMapa svg a').length, novos: document.querySelectorAll('#resumo .emt tbody tr').length }));
+        const lerResumo = () => pg.evaluate(() => ({ url: location.search, tit: document.querySelector('#resumo h2').textContent, n: [...document.querySelectorAll('#emTipos .sub')].map(x => +x.textContent.replace(/\D/g, '')), marcado: document.querySelector('#emTipos [aria-pressed="true"]').dataset.tipo, rostos: document.querySelectorAll('#resumo .rk .av').length, trocados: [...document.querySelectorAll('#resumo .rk li')].filter(li => { const a = li.querySelector('a[href^="/parlamentar?id="]'); return a && !!li.querySelector('img.av') === PAINEL.sem_foto.includes(new URL(a.href).searchParams.get('id')); }).length, ufs: document.querySelectorAll('#figMapa svg a').length, novos: document.querySelectorAll('#resumo .emt tbody tr').length }));
         const r0 = await lerResumo();
         await pg.click('#emTipos [data-tipo="s"]'); await pg.waitForFunction(t => document.querySelector('#resumo h2').textContent !== t, r0.tit, { timeout: 15000 });
         const r1 = await lerResumo();
         await pg.click('#resumo [data-ano="2024"]'); await pg.waitForFunction(t => document.querySelector('#resumo h2').textContent !== t, r1.tit, { timeout: 15000 });
         const r2 = await lerResumo();
-        confere(r0.n[0] === r0.n.slice(1).reduce((a, b) => a + b, 0) && r0.fotos >= 16 && r0.ufs === 27 && r0.novos === 10 && r1.marcado === 's' && /casa=senado/.test(r1.url) && /ano=2024/.test(r2.url) && /casa=senado/.test(r2.url) && /em 2024/.test(r2.tit), `${L} o resumo das emendas troca de autor e de ano, e os tipos somam o total (${r0.n.join(', ')})`, { r0, r1, r2 });
+        confere(r0.n[0] === r0.n.slice(1).reduce((a, b) => a + b, 0) && r0.rostos >= 16 && !r0.trocados && !r1.trocados && r0.ufs === 27 && r0.novos === 10 && r1.marcado === 's' && /casa=senado/.test(r1.url) && /ano=2024/.test(r2.url) && /casa=senado/.test(r2.url) && /em 2024/.test(r2.tit), `${L} o resumo das emendas troca de autor e de ano, e os tipos somam o total (${r0.n.join(', ')})`, { r0, r1, r2 });
         await vai('/emendas?aba=autores'); await pg.waitForSelector('#t .pes, #t .lc');
         const fechado = await pg.evaluate(() => ({ bt: document.querySelector('.filtros__bt').offsetHeight, campo: document.querySelector('#f [name="uf"]').offsetHeight, limpa: document.getElementById('limpa').offsetHeight }));
         if (w === 390) await pg.click('.filtros__bt');

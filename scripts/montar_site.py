@@ -169,8 +169,9 @@ def montar(dados, saida, demo):
     except Exception:
         pass
     resumos = ler_resumos(cfg)
+    from recortes.fotos import sem_miniatura
     painel = {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"],
-              "resumos": {"n": len(resumos), "fatias": FATIAS_RESUMO}}
+              "resumos": {"n": len(resumos), "fatias": FATIAS_RESUMO}, "sem_foto": sem_miniatura(os.path.join(dados, "recortes"))}
     selo_min = cfg["selo"][:1].lower() + cfg["selo"][1:]
     sub = lambda t: t.replace("{{NOME}}", cfg["nome"]).replace("{{SELO}}", cfg["selo"]).replace("{{SELO_MIN}}", selo_min)
     paginas = 0
