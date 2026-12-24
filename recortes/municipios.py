@@ -7,12 +7,13 @@ Grava em recortes/:
   estado_emendas/<UF>.json   as emendas do estado, uma a uma
   uf/<UF>.json               o que as fichas do estado dividem: números de cada cidade, candidatos de 2026 e bancada federal
   nomes.json                 nomes das ações, das áreas e dos autores de emenda, citados por posição nas fichas
-  comparar.json              números das capitais e dos estados, para as réguas, e o segundo turno para presidente
+  comparar.json              números das capitais e dos estados, para as réguas, e os dois turnos para presidente
   emendas/mun-<ano>.json     emendas do ano por município de aplicação, autor, tipo e área
   emendas/resumo.json        empenho mês a mês, cidades que mais receberam e maiores empenhos novos, no total e por quem mandou
   parlamentar_mun/<pid>.json os municípios de cada parlamentar: votos de 2026 e emendas
   busca_municipios.json      municípios e estados do índice de busca
   mapa/                      o desenho de cada estado e do país (recortes/mapas.py)
+  carta/                     os quadros do mapa das fichas, com rodovias, águas e cidades em volta (recortes/regiao.py)
 
 Devolve o que entra na ficha do parlamentar, na do partido e na Hoje.
 
@@ -26,12 +27,14 @@ Regras (CLAUDE.md e decisões do André de 22/12/2026):
 """
 import datetime as dt
 import json
+import math
 import os
 import re
+import statistics
 import unicodedata
 from collections import Counter, defaultdict
 
-from recortes import fotos_tse, mapas, prefeitos, satelite
+from recortes import fotos_tse, mapas, perfil, prefeitos, regiao
 from recortes.emendas import grupo, nome_proprio
 from tratamento import acoes
 from tratamento.acentos import Acentos, siglas
@@ -47,6 +50,9 @@ DIA_ZERO = dt.date(2023, 1, 1)      # as datas da lista de emendas são dias con
 # a quem o dinheiro da emenda foi entregue, pela modalidade de aplicação do orçamento
 DESTINO_EM = "case when modalidade in ('40','41') then 'm' when modalidade in ('30','31','32') then 'e' when modalidade = '50' then 'o' else 'f' end"
 N_LISTA = 60            # empreendimentos e propostas de programa na ficha
+N_CIDADES = 15          # cidades que mais receberam, na ficha do estado (pedido do André de 24/12/2026)
+N_PARECIDAS = 25        # com quantas cidades de população próxima uma cidade se compara; a capital se compara com as outras capitais
+SEM_PREFEITURA = {"5300108", mapas.NORONHA}
 DIAS_HOJE = 7
 
 
@@ -115,17 +121,33 @@ class _Gerador:
         por_uf = defaultdict(list)
         for i, x in self.T.lista.items():
             por_uf[x["uf"]].append((x["pop"] or 0, i))
-        pos = {}
-        for uf, ls in por_uf.items():
-            for n, (_, i) in enumerate(sorted(ls, reverse=True), 1):
-                pos[i] = [n, len(ls)]
         for i, x in self.T.lista.items():
             self.f[i].update({"id": i, "nome": x["nome"], "uf": x["uf"], "uf_nome": x["uf_nome"], "regiao": x["regiao"], "imediata": x["imediata"],
-                              "intermediaria": x["intermediaria"], "capital": i in CAPITAIS, "pop": x["pop"], "censo": x["censo"], "area": x["area"],
-                              "densidade": x["densidade"], "pib": x["pib"], "pib_uf": x["pib_part_uf"], "pos_pop": pos[i]})
+                              "capital": i in CAPITAIS, "pop": x["pop"], "censo": x["censo"], "area": x["area"], "pib": x["pib"], "pib_uf": x["pib_part_uf"]})
         for uf, x in self.T.ufs.items():
             self.e[uf].update({"uf": uf, "nome": x["nome"], "regiao": x["regiao"], "pop": x["pop"], "censo": x.get("censo"), "area": x.get("area"), "pib": x.get("pib"),
                                "n_municipios": len(por_uf[uf])})
+        self._perfil(por_uf)
+
+    def _perfil(self, por_uf):
+        """Idade, IDHM, condições de vida, escola, saúde, receita e PIB por habitante. Sem a fonte, a ficha sai sem a aba, e o PIB por habitante
+        fica o do Censo."""
+        self.pib_hab = {k: _i(x["pib"] / x["censo"]) for k, x in {**self.T.lista, **self.T.ufs}.items() if x.get("pib") and x.get("censo")}
+        pop = {i: x["pop"] for i, x in self.T.lista.items()}
+        self.P = perfil.ler(self.con, self.base, pop)
+        if not self.P:
+            return
+        codigo = {x["uf"]: i[:2] for i, x in self.T.lista.items()}
+        if pib := self.P.pib_por_habitante(self.anos_ibge["pib"], {i: x["pib"] for i, x in self.T.lista.items()} | {codigo[uf]: x.get("pib") for uf, x in self.T.ufs.items()}):
+            self.pib_hab = {k: _i(v) for k, v in pib.items()} | {uf: _i(pib.get(c)) for uf, c in codigo.items()}
+        for i in self.T.lista:
+            if x := self.P.de(i):
+                self.f[i]["perfil"] = x
+        for uf, c in codigo.items():
+            if x := self.P.de(c):
+                self.e[uf]["perfil"] = self.uf[uf]["perfil"] = x
+            self.uf[uf]["medianas"] = self.P.medianas([i for _, i in por_uf[uf]])
+        self.numeros_perfil = {i: self.P.resumo(i) for i in self.T.lista} | {uf: self.P.resumo(c) for uf, c in codigo.items()}
 
     # ------------------------------------------------------------------ repasses
     def repasses(self):
@@ -189,12 +211,25 @@ class _Gerador:
                 self.lin[i]["rep"] = _i(v)
             if ano == self.anos[-1]:                    # o último ano publicado: em janeiro ainda é o que terminou
                 self.lin[i]["rep_ano"] = _i(v)
+        for uf, ls in self._por_uf({i: n["rep"] for i, n in self.lin.items() if n.get("rep", 0) > 0}).items():
+            self.e[uf]["rep_cidades"], self.e[uf]["rep_hab"], self.e[uf]["rep_soma"] = ls
         self.nac["repasses"] = {"anos": self.anos, "por_destino": [[a, d, _r(v)] for a, d, v in q("select mes // 100, destino, sum(valor) from t group by all order by 1, 2")]}
         # o último mês fechado, para a Hoje
         fechados = [x for x in meses if x not in self.incompletos]
         if fechados:
             u = fechados[-1]
             self.nac["mes"] = {"mes": u, "total": _r(q(f"select sum(valor) from tm where mes = {u}")[0][0]), "fpm": _r(q(f"select sum(valor) from tm where mes = {u} and bloco = 'fpm'")[0][0])}
+
+    def _por_uf(self, valores, resto=lambda i: []):
+        """{uf: (as cidades com os maiores valores, as com os maiores valores por habitante, resumo)}, cada cidade como [ibge, nome, valor, ...resto].
+        O resumo diz o que as listas não mostram: [soma de todas as cidades, quantas receberam, valor por habitante da cidade do meio]."""
+        por, lista = defaultdict(list), self.T.lista
+        for i, v in valores.items():
+            por[lista[i]["uf"]].append((v, i))
+        linha = lambda v, i: [i, lista[i]["nome"], _i(v), *resto(i)]
+        return {uf: ([linha(v, i) for v, i in sorted(ls, key=lambda x: (-x[0], x[1]))[:N_CIDADES]],
+                     [linha(v, i) for v, i in sorted((x for x in ls if lista[x[1]]["pop"]), key=lambda x: (-x[0] / lista[x[1]]["pop"], x[1]))[:N_CIDADES]],
+                     [_i(sum(v for v, _ in ls)), len(ls), round(statistics.median([v / lista[i]["pop"] for v, i in ls if lista[i]["pop"]] or [0]), 2)]) for uf, ls in por.items()}
 
     # ------------------------------------------------------------------ emendas por município
     def emendas(self):
@@ -297,11 +332,15 @@ class _Gerador:
         # as cidades que mais receberam, no total e por tipo de autor
         con.execute("create table ta(ai integer, t varchar)")
         con.executemany("insert into ta values (?, ?)", [(k, self.nomes["autores"].lista[autor(k, None)][2]) for (k,) in q("select distinct ai from e23 where ai is not null")])
-        for uf, t, i, em, pg in q("""with s as (select ufm, coalesce(t, 'r') as t, ibge, sum(empenhado) as em, sum(pago) as pg from e23 left join ta using (ai) where ibge is not null group by all),
-                                          s2 as (select * from s union all select ufm, '*', ibge, sum(em), sum(pg) from s group by all)
-                                     select * from s2 where em > 0 qualify row_number() over (partition by ufm, t order by em desc, ibge) <= 12 order by 1, 2, em desc"""):
-            if uf in self.e:
-                self.e[uf].setdefault("em_cidades", {}).setdefault(t, []).append([i, self.T.lista[i]["nome"], _i(em), _i(pg)])
+        self.emh_tipo = defaultdict(dict)            # tipo de autor → cidade → [empenhado, pago]
+        for t, i, em, pg in q("""with s as (select coalesce(t, 'r') as t, ibge, sum(empenhado) as em, sum(pago) as pg from e23 left join ta using (ai) where ibge is not null group by all)
+                                 select * from s union all select '*', ibge, sum(em), sum(pg) from s group by all"""):
+            if em > 0:
+                self.emh_tipo[t][i] = [float(em), float(pg or 0)]
+        for t, por in self.emh_tipo.items():
+            for uf, (total, hab, resumo) in self._por_uf({i: v[0] for i, v in por.items()}, lambda i: [_i(por[i][1])]).items():
+                for campo, x in (("em_cidades", total), ("em_hab", hab), ("em_soma", resumo)):
+                    self.e[uf].setdefault(campo, {})[t] = x
         self._resumo_emendas()
 
     def _resumo_emendas(self):
@@ -491,12 +530,18 @@ class _Gerador:
         dois = [sq for (sq,) in q(f"select sq from v26 where cargo = 1 and turno = {turno} group by 1 order by sum(votos) desc limit 2")]
         if len(dois) == 2:
             brasil = dict(q(f"select sq, votos from read_parquet('{self.base}/eleicoes/candidatos_2026.parquet') where cargo = 1 and turno = {turno}"))   # com o exterior
-            parte = lambda sq, onde, grupo: dict(q(f"select {grupo}, round(100.0 * sum(votos) filter (sq = '{sq}') / sum(votos), 2) from v26 where cargo = 1 and turno = {turno} {onde} group by 1"))
+            parte = lambda sq, grupo, t=turno: dict(q(f"select {grupo}, round(100.0 * sum(votos) filter (sq = '{sq}') / sum(votos), 2) from v26 where cargo = 1 and turno = {t} group by 1"))
             self.pres = {"turno": turno, "cands": [cand[(sq, turno)][:2] for sq in dois], "br": [round(100.0 * brasil[sq] / sum(brasil.values()), 2) for sq in dois]}
-            ufs = [parte(sq, "", "uf") for sq in dois]
+            ufs = [parte(sq, "uf") for sq in dois]
             self.pres["uf"] = {uf: [x.get(uf) for x in ufs] for uf in ufs[0]}
-            for i, v in parte(dois[0], "", "ibge").items():
-                self.lin[i]["pres"] = round(v, 1) if v is not None else None
+            for t in range(1, turno + 1):
+                for i, v in parte(dois[0], "ibge", t).items():
+                    self.lin[i]["pres" if t == turno else f"pres{t}"] = round(v, 1) if v is not None else None
+            # o mais votado, turno a turno, no país (com o exterior) e em cada estado: é com isso que a cidade se compara
+            self.pres["turnos"] = {}
+            for t in range(1, turno + 1):
+                pais = dict(q(f"select sq, votos from read_parquet('{self.base}/eleicoes/candidatos_2026.parquet') where cargo = 1 and turno = {t}"))
+                self.pres["turnos"][t] = {"br": round(100.0 * pais[dois[0]] / sum(pais.values()), 2), "uf": parte(dois[0], "uf", t)}
         con.execute("create table ps(sq varchar, pid varchar)")
         con.executemany("insert into ps values (?, ?)", list(self.pid_sq.items()))
         self.votos_mun = defaultdict(dict)       # pid → ibge → [votos, total do cargo no município], 1º turno
@@ -571,17 +616,14 @@ class _Gerador:
         for uf in self.uf:
             self.uf[uf]["contorno"], centros = mapas.encarte(malha, uf, [i for i, x in self.T.lista.items() if x["uf"] == uf])
             self.centro.update(centros)
-        cidades, ufs = satelite.vistas(malha, self.T.lista)
-        precisa = set().union(*(satelite.quadros(x["v"]) for x in [*cidades.values(), *ufs.values()]))
-        try:
-            tem = satelite.garantir(self.base, self.saida, precisa)
-        except Exception as e:                                    # sem imagem, o contorno aparece sobre fundo liso
-            print(f"  aviso: satélite fora desta rodada: {type(e).__name__}: {e}")
-            tem = set()
-        for vista, alvo in ((cidades, self.f), (ufs, self.e)):
+        # o lugar na região: a janela de cada ficha e os quadros que elas dividem; sem a base cartográfica, só as divisas
+        carta = regiao.ler(self.base)
+        municipios, estados = regiao.contornos(malha, self.T.lista)
+        janelas = regiao.vistas(municipios, estados, carta["pais"])
+        regiao.gerar(carta, municipios, estados, self.T.lista, janelas, self.saida, self.gravar)
+        for vista, alvo in zip(janelas, (self.f, self.e)):
             for k, x in vista.items():
-                sem = sorted(satelite.quadros(x["v"]) - tem)
-                alvo[k]["sat"] = {**x, "v": [x["v"][c] for c in ("z", "k", "x", "y")], **({"sem": [f"{a}-{b}" for _, a, b in sem]} if sem else {})}
+                alvo[k]["mapa"] = {**x, "v": [x["v"][c] for c in ("z", "k", "x", "y")]}
         hab = {i: (self.lin[i]["rep"] / x["pop"] if self.lin[i].get("rep") and x["pop"] else None) for i, x in self.T.lista.items()}
         numeros = {i: [x["pop"], self.lin[i].get("rep"), self.lin[i].get("emp_ano"), self.lin[i].get("bf"), self.lin[i].get("cargo_part")] for i, x in self.T.lista.items()}
         com_contorno = {i: x for i, x in self.T.lista.items() if i in malha["min"]}
@@ -609,15 +651,43 @@ class _Gerador:
             self.f[i]["ver_sem_foto"] = sem
 
     # ------------------------------------------------------------------ o que as fichas do estado dividem
-    CAMPOS_UF = ["id", "nome", "pop", "pref", "part", "sit", "rep", "em", "bf", "pib", "pres", "x", "y"]
+    CAMPOS_UF = ["id", "nome", "pop", "pref", "part", "sit", "rep", "em", "bf", "pib", "pres1", "pres", "x", "y", "idh", "idade", "renda", "area", "dens"]
 
     def _linha_uf(self, i):
-        """Uma cidade nos mapas, tabelas e réguas: repasses, emendas e PIB por habitante, Bolsa Família por mil habitantes."""
+        """Uma cidade nos mapas, tabelas e réguas: repasses, emendas e PIB por habitante (o que o IBGE publica), Bolsa Família por mil habitantes,
+        IDHM, idade mediana e renda."""
         x, n, pop = self.T.lista[i], self.lin[i], self.T.lista[i]["pop"]
         hab = lambda v, c=0, k=1: None if v is None or not pop else round(k * v / pop, c) if c else _i(k * v / pop)
         sit = (self.f[i].get("no_cargo") or {}).get("situacao")
-        return [i, x["nome"], pop, n.get("cargo"), n.get("cargo_part"), {"a_confirmar": 0}.get(sit, 1) if sit else None, hab(n.get("rep")),
-                hab(self.emh.get(i, 0 if self.emh else None)), hab(n.get("bf"), 1, 1000), hab(x["pib"]), n.get("pres")] + list(getattr(self, "centro", {}).get(i) or [None, None])
+        # Brasília e Noronha não têm prefeitura: o dinheiro entra pelo governo do Distrito Federal ou do estado, e o número por habitante enganaria
+        sem = i in SEM_PREFEITURA
+        return [i, x["nome"], pop, n.get("cargo"), n.get("cargo_part"), {"a_confirmar": 0}.get(sit, 1) if sit else None, None if sem else hab(n.get("rep")),
+                None if sem else hab(self.emh.get(i, 0 if self.emh else None)), hab(n.get("bf"), 1, 1000), self.pib_hab.get(i), n.get("pres1"), n.get("pres")] + list(getattr(self, "centro", {}).get(i) or [None, None]) + self._basicos(i, x)
+
+    def _basicos(self, k, x):
+        """IDHM, idade mediana, renda por pessoa, área e densidade (pela população do Censo) de uma cidade ou de um estado."""
+        area, censo = x.get("area"), x.get("censo")
+        return list(getattr(self, "numeros_perfil", {}).get(k) or [None] * 3) + [area and round(area, 1 if area < 100 else None), round(censo / area, 1) if area and censo else None]
+
+    def _parecidas(self):
+        """Quanto recebe por habitante a cidade do meio entre as parecidas: as outras capitais ou as 25 de população mais próxima no estado
+        (as mesmas da régua da ficha, em site/js/paginas/municipio.js)."""
+        lista, por_uf = self.T.lista, defaultdict(list)
+        for i, x in sorted(lista.items(), key=lambda z: -(z[1]["pop"] or 0)):
+            if x["pop"] and i != mapas.NORONHA:
+                por_uf[x["uf"]].append(i)
+        j = self.anos.index(self.ano_cheio) if self.tem["transferencias"] else None
+        rep = {i: {b: v[j] / x["pop"] for b, v in (self.f[i].get("rep") or {}).get("blocos") or []} for i, x in lista.items() if x["pop"]} if j is not None else {}
+        em = {i: {t: por[i][0] / x["pop"] for t, por in getattr(self, "emh_tipo", {}).items() if t != "*" and i in por} for i, x in lista.items() if x["pop"]}
+        capitais = sorted(CAPITAIS & set(lista))
+        for i, x in lista.items():
+            if not x["pop"] or i in SEM_PREFEITURA:
+                continue
+            grupo = [k for k in capitais if k != i and k not in SEM_PREFEITURA] if i in CAPITAIS else sorted((k for k in por_uf[x["uf"]] if k != i), key=lambda k: abs(math.log(lista[k]["pop"] / x["pop"])))[:N_PARECIDAS]
+            if len(grupo) < 4:
+                continue
+            meio = lambda por: {k: v for k in {k for g in grupo for k in por.get(g, {})} | set(por.get(i, {})) if (v := _i(statistics.median(por.get(g, {}).get(k, 0) for g in grupo))) > 0}
+            self.f[i]["parecidas"] = {k: dict(sorted(v.items())) for k, v in (("rep", meio(rep)), ("em", meio(em))) if v}
 
     def _dividido(self):
         linhas = {i: self._linha_uf(i) for i in self.T.lista}
@@ -631,8 +701,10 @@ class _Gerador:
                 j = self.anos.index(self.ano_cheio)
                 rep = sum((e.get(k) or {}).get("total", [0] * (j + 1))[j] for k in ("rep", "rep_mun"))
             em = sum(a[1] for a in e.get("em_anos") or [])
-            est.append([uf, e["nome"], pop, _i(rep / pop) if rep and pop else None, _i(em / pop) if em and pop else None, round(1000 * bf / pop, 1) if bf and pop else None, _i(e["pib"] / pop) if e.get("pib") and pop else None])
-        self.gravar(self.saida, "comparar.json", {"campos": self.CAMPOS_UF, "capitais": [linhas[i] for i in CAPITAIS if i in linhas], "estados": est, "pres": getattr(self, "pres", None)})
+            est.append([uf, e["nome"], pop, _i(rep / pop) if rep and pop else None, _i(em / pop) if em and pop else None, round(1000 * bf / pop, 1) if bf and pop else None, self.pib_hab.get(uf)]
+                       + self._basicos(uf, e))
+        self.gravar(self.saida, "comparar.json", {"campos": self.CAMPOS_UF, "capitais": [linhas[i] for i in sorted(CAPITAIS) if i in linhas], "estados": est,
+                                                  "campos_estados": ["uf", "nome", "pop", "rep", "em", "bf", "pib", "idh", "idade", "renda", "area", "dens"], "pres": getattr(self, "pres", None)})
         self.gravar(self.saida, "nomes.json", {k: v.lista for k, v in self.nomes.items()} | {"dia_zero": DIA_ZERO.isoformat(), "emendas_desde": EMENDAS_DESDE})
         for uf, e in self.e.items():
             self.gravar(self.saida, f"estado_emendas/{uf}.json", {"uf": uf, "linhas": e.pop("emd", [])})
@@ -642,19 +714,21 @@ class _Gerador:
         m = self.m
         self.no_cargo()
         self.desenhos()
+        self._parecidas()
         ids = [k for k in ("municipios", "transferencias", "empenhos", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac") if k == "municipios" or self.tem[k]]
-        ids += ["mapas"] if self.tem_mapa else []
+        ids += ["mapas"] + (["carta"] if self.T.tem("carta") else []) if self.tem_mapa else []
+        ids += ["perfil"] if self.P else []
         ids += [k for k in ("prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras") if os.path.exists(os.path.join(m.base, k, "_coleta.json"))]
         fontes = {k: self.fonte(k) for k in ids}
         ref = {
-            "ibge": self.anos_ibge,
+            "ibge": self.anos_ibge | {"pib_hab": self.pib_hab.get("BR")},
             "rep": self.tem["transferencias"] and {"anos": self.anos, "ano": self.anos[-1], "meses": self.meses, "incompletos": self.incompletos, "ano_cheio": self.ano_cheio, "blocos": dict(BLOCOS)},
             "em": bool(getattr(self, "emendas_ate", None)) and {"ate": self.emendas_ate, "anos": self.anos_em, "ano": self.ano_em},
             "bf": self.tem["bolsa_familia"] and {"meses": self.meses_bf},
             "mcmv": self.tem["mcmv"] and {"ogu": self.resumo["mcmv"].get("referencia_ogu"), "fgts": self.resumo["mcmv"].get("referencia_fgts")},
             "mm": self.tem["mais_medicos"] and {"em": self.resumo["mais_medicos"].get("referencia")},
             "pac": self.pac_ok and {"em": self.resumo["novo_pac"].get("lista_de")},
-            "satelite": self.tem_mapa and "Sentinel-2 cloudless 2016, EOX, com dados Copernicus de 2016 e 2017",
+            "perfil": self.P and self.P.ref(),
             "fontes": fontes, "ano": self.ano, "fonte_bancada": self.fonte("camara", "senado")}
         self.gravar(self.saida, "municipios_ref.json", ref)
         self._dividido()
@@ -688,8 +762,8 @@ class _Gerador:
                     gov = [g[0], g[1], round(100 * g[2] / urna["total"], 1), turno, 1 if e.get("foto") else 0]
             ea = next((a for a in e.get("em_anos") or [] if a[0] == getattr(self, "ano_em", None)), None)
             comp.append([uf, e["nome"], e["regiao"], e["n_municipios"], e["pop"], e["pib"], est[-1][6], est[-1][7], ea[1] if ea else None, ea[2] if ea else None,
-                         est[-1][8], gov, no_cargo[uf].most_common(3)])
-        self.gravar(self.saida, "estados.json", {"campos": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "em", "em_pago", "bf", "gov", "pref"], "linhas": comp})
+                         est[-1][8], gov, no_cargo[uf].most_common(3), self.pib_hab.get(uf)])
+        self.gravar(self.saida, "estados.json", {"campos": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "em", "em_pago", "bf", "gov", "pref", "pib_hab"], "linhas": comp})
         self.gravar(self.saida, "municipios.json", {
             "campos": campos + cargo, "linhas": linhas, "estados": est, "prefeitos": self.cobertura,
             "campos_estados": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "bf"],

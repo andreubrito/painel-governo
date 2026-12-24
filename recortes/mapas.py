@@ -98,7 +98,7 @@ def caminho(quadro, aneis, dx=0, dy=0):
 
 
 def encarte(malha, uf, ids, lado=240):
-    """O estado pequeno, sem as divisas, para o canto do mapa de satélite: ({"w", "h", "d"}, {ibge: (x, y)} com o meio de cada município)."""
+    """O estado pequeno, sem as divisas, para o canto do mapa da ficha: ({"w", "h", "d"}, {ibge: (x, y)} com o meio de cada município)."""
     aneis = _continente(malha["uf"][uf])
     q = Quadro(_caixa(aneis), lado)
     centros = {}

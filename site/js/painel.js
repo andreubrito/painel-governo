@@ -6,7 +6,7 @@
   const CASAS = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' };
   const FONTES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional', tse: 'TSE', discursos: 'Discursos', emendas: 'Portal da Transparência',
     municipios: 'IBGE', empenhos: 'Portal da Transparência (empenhos de emendas)', transferencias: 'Portal da Transparência (repasses)', eleicoes: 'TSE (eleitos e votos por município)', carreiras: 'TSE e Câmara dos Deputados (candidaturas e cargos)',
-    bolsa_familia: 'Ministério do Desenvolvimento e Assistência Social', mcmv: 'Ministério das Cidades', mais_medicos: 'Ministério da Saúde', novo_pac: 'Transferegov.br (Novo PAC)',
+    bolsa_familia: 'Ministério do Desenvolvimento e Assistência Social', mcmv: 'Ministério das Cidades', mais_medicos: 'Ministério da Saúde', novo_pac: 'Transferegov.br (Novo PAC)', carta: 'IBGE (base cartográfica)', perfil: 'IBGE, Atlas do Desenvolvimento Humano, Inep, Ministério da Saúde e Tesouro Nacional',
     prefeitos_tse: 'TSE (prefeitos e dirigentes de partido)', cadsuas: 'CadSUAS (MDS)', digisus: 'DigiSUS (Ministério da Saúde)', diarios_municipais: 'Diários oficiais dos municípios', noticias_prefeitos: 'Imprensa (Projeto GDELT)', sites_prefeituras: 'Sites das prefeituras' };
   const UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
   // "de Pernambuco", "da Bahia", "do Acre"
@@ -501,15 +501,16 @@
     base.addEventListener('pointerleave', () => { dica.hidden = true; });
   }
 
-  // Abas no corpo de uma ficha. abas = { chave: rótulo } (a primeira tem a chave vazia); corpo(chave) devolve o HTML e
-  // depois(chave) desenha tabelas e gráficos, só quando a aba abre pela primeira vez. onde = { âncora: chave }: a seção
-  // continua com endereço próprio; padrao: a aba que abre quando a URL não pede nenhuma. Um botão com data-ir="chave" abre a
-  // aba de qualquer ponto da ficha.
-  function abasDaFicha(alvo, { abas, corpo, depois, onde = {}, padrao = '' }) {
+  // Abas no corpo de uma ficha. abas = { chave: rótulo } (a primeira tem a chave vazia); notas = { chave: o que há nela, em
+  // poucas palavras }, a linha pequena embaixo do rótulo em tela larga; corpo(chave) devolve o HTML e depois(chave) desenha
+  // tabelas e gráficos, só quando a aba abre pela primeira vez. onde = { âncora: chave }: a seção continua com endereço
+  // próprio; padrao: a aba que abre quando a URL não pede nenhuma. Um botão com data-ir="chave" abre a aba de qualquer ponto
+  // da ficha. A barra fica presa embaixo do cabeçalho; .abas-ini marca onde ela começa, para trocar de aba voltar ao alto.
+  function abasDaFicha(alvo, { abas, notas = {}, corpo, depois, onde = {}, padrao = '' }) {
     const ks = Object.keys(abas), nome = k => k || 'resumo';
-    alvo.insertAdjacentHTML('beforeend', `<div class="abas abas--pg" role="tablist" aria-label="Assuntos">${ks.map(k => `<button type="button" role="tab" id="aba-${nome(k)}" data-ab="${k}" aria-controls="painel-${nome(k)}">${abas[k]}</button>`).join('')}</div>
+    alvo.insertAdjacentHTML('beforeend', `<div class="abas-ini"></div><div class="abas abas--pg" role="tablist" aria-label="Assuntos">${ks.map(k => `<button type="button" role="tab" id="aba-${nome(k)}" data-ab="${k}" aria-controls="painel-${nome(k)}"><span>${abas[k]}</span>${notas[k] ? `<small>${notas[k]}</small>` : ''}</button>`).join('')}</div>
       ${ks.map(k => `<div class="aba-pg" role="tabpanel" id="painel-${nome(k)}" aria-labelledby="aba-${nome(k)}" hidden></div>`).join('')}`);
-    const barra = alvo.querySelector('.abas--pg'), bts = [...barra.children], prontas = {};
+    const barra = alvo.querySelector('.abas--pg'), ini = barra.previousElementSibling, bts = [...barra.children], prontas = {};
     const abrir = k => {
       ks.forEach((x, i) => {
         const b = bts[i], on = x === k;
@@ -525,10 +526,10 @@
     const ir = (k, ancora) => {
       params({ aba: k });
       abrir(k);
-      (ancora && document.getElementById(ancora) || barra).scrollIntoView();
+      (ancora && document.getElementById(ancora) || ini).scrollIntoView();
     };
     bts.forEach((b, i) => {
-      b.onclick = () => { params({ aba: ks[i] }); abrir(ks[i]); };
+      b.onclick = () => { const presa = ini.getBoundingClientRect().top < barra.getBoundingClientRect().top - 1; params({ aba: ks[i] }); abrir(ks[i]); if (presa) ini.scrollIntoView(); };
       b.onkeydown = ev => {
         const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
         if (!d) return;

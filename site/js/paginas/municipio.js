@@ -1,6 +1,6 @@
 /* Ficha da cidade, pensada para preparar a conversa com o prefeito (decisão do André de 22/12/2026, modelo Ficha de
    23/12/2026). O alto diz quem governa, onde fica, como a cidade está entre as parecidas e o que há em andamento com a
-   União; abaixo, cinco abas (?aba=): resumo, emendas, repasses, política e programas.
+   União; abaixo, seis abas (?aba=): resumo, perfil, emendas, repasses, política e programas.
    Nenhum texto é gerado por IA. Emenda paga já está dentro dos repasses: os dois números nunca são somados. */
 (function () {
   'use strict';
@@ -49,31 +49,51 @@
 
   async function abrir(id) {
     const m = await json(`municipio/${id}.json`);
-    const vizUf = [...new Set(((m.sat || {}).div || []).map(x => T.UF_DO_CODIGO[x[0].slice(0, 2)]))].filter(u => u !== m.uf);
+    const vizUf = [...new Set(((m.mapa || {}).div || []).map(x => T.UF_DO_CODIGO[x[0].slice(0, 2)]))].filter(u => u !== m.uf);
     const [ref, nomes, comp, uf, ...outras] = await Promise.all([json('municipios_ref.json'), json('nomes.json'), json('comparar.json'), json(`uf/${m.uf}.json`), ...vizUf.map(u => json(`uf/${u}.json`).catch(() => null))]);
     const linha = {};
     [uf, ...outras].filter(Boolean).forEach(u => u.mun.forEach(x => { linha[x[0]] = Object.assign(T.linhaObj(u.campos, x), { uf: u.uf }); }));
     pagina({ m, ref, nomes, comp, uf, linha, eu: linha[m.id] || {} });
   }
 
-  // as cidades com que esta se compara: as capitais, ou as de população mais próxima no mesmo estado
-  function pares({ m, comp, uf, eu }) {
-    const campos = comp.campos || uf.campos;
-    if (m.capital) return { l: comp.capitais.map(x => T.linhaObj(campos, x)).filter(x => x.id !== m.id), nome: 'capitais', nota: 'Cada ponto é uma capital. O risco marca a do meio.' };
-    const l = uf.mun.map(x => T.linhaObj(uf.campos, x)).filter(x => x.id !== m.id && x.pop && x.id !== NORONHA).sort((a, b) => Math.abs(Math.log(a.pop / eu.pop)) - Math.abs(Math.log(b.pop / eu.pop))).slice(0, 25);
-    const ps = l.map(x => x.pop);
-    return { l, nome: 'cidades', nota: `Cada ponto é uma das ${l.length} cidades ${P.deUf(m.uf)} com população mais próxima, de ${n(Math.min(...ps))} a ${n(Math.max(...ps))} habitantes. O risco marca a do meio.` };
+  // com quem a cidade se compara: as capitais, ou as de população mais próxima no mesmo estado; na janela grande, também todas as do estado
+  function grupos({ m, comp, uf, eu }) {
+    const url = x => Object.assign(x, { url: '/municipio?id=' + x.id }), noUf = uf.mun.map(x => url(T.linhaObj(uf.campos, x))), base = { eu: m.id, um: 'ª' }, bt = `Todas ${P.deUf(m.uf)}`;
+    const todas = { ...base, l: noUf, nome: `cidades ${P.deUf(m.uf)}`, bt };
+    if (m.capital) return { '': { ...base, l: comp.capitais.map(x => url(Object.assign(T.linhaObj(comp.campos, x), { sigla: T.UF_DO_CODIGO[x[0].slice(0, 2)] }))), nome: 'capitais', tit: 'Entre as capitais', bt: 'Capitais', cada: 'Cada ponto é uma capital.', maior: 'a sigla do estado de cada uma', nota: 'Cada capital aparece com a sigla do estado dela.' }, uf: todas };
+    const l = noUf.filter(x => x.id !== m.id && x.pop && x.id !== NORONHA).sort((a, b) => Math.abs(Math.log(a.pop / eu.pop)) - Math.abs(Math.log(b.pop / eu.pop))).slice(0, 25), ps = l.map(x => x.pop);
+    const quais = `as ${l.length} cidades ${P.deUf(m.uf)} com população mais próxima, de ${n(Math.min(...ps))} a ${n(Math.max(...ps))} habitantes`;
+    return { '': { ...base, l: [...l, ...noUf.filter(x => x.id === m.id)], nome: 'cidades', tit: 'Entre as cidades do mesmo tamanho', bt: 'Do mesmo tamanho', cada: `Cada ponto é uma d${quais}.`, nota: `Comparação com ${quais}.` }, uf: todas };
   }
-  function posicoes(d) {
-    const { ref, eu, m } = d, c = pares(d), real = v => inteiro(v);
-    const um = (rot, k, fmt) => {
-      const vs = c.l.filter(x => x[k] != null).map(x => [x.nome, x[k]]);
-      if (eu[k] == null || vs.length < 4) return null;
-      const pos = vs.filter(x => x[1] > eu[k]).length + 1, med = Q.mediana(vs.map(x => x[1]).concat(eu[k])), t = `${pos}ª de ${vs.length + 1} ${c.nome}. No meio, ${fmt(med)}`;
-      return [rot, fmt(eu[k]), Q.regua(vs, [m.nome, eu[k]], fmt, `${rot}: ${fmt(eu[k])}. ${t}`), t];
+  function posicoes({ ref, eu, m }, g, med, ks = ['rep', 'em', 'bf', 'pib'], tit = 1) {
+    const um = k => {
+      const M = med[k], vs = M && g.l.filter(x => x.id !== m.id && x[k] != null).map(x => [x.nome, x[k]]);
+      if (!M || eu[k] == null || vs.length < 4) return null;
+      const t = `${vs.filter(x => x[1] > eu[k]).length + 1}ª de ${vs.length + 1} ${g.nome}. No meio, ${M.f(Q.mediana(vs.map(x => x[1]).concat(eu[k])))}`;
+      return [M.t, M.f(eu[k]), Q.regua(vs, [m.nome, eu[k]], M.f, `${M.t}: ${M.f(eu[k])}. ${t}`), t, k];
     };
-    // Brasília e Noronha não têm prefeitura: o dinheiro entra pelo governo do Distrito Federal ou do estado, e a comparação enganaria
-    return Q.regs([ref.rep && !SEM[m.id] && um(`Repasses da União por habitante, ${ref.rep.ano_cheio}`, 'rep', real), ref.em && !SEM[m.id] && um(`Emendas por habitante, ${ref.em.anos[0]} a ${ref.em.anos[ref.em.anos.length - 1]}`, 'em', real), ref.bf && um('Famílias no Bolsa Família por mil habitantes', 'bf', v => n(v)), um(`PIB por habitante, ${ref.ibge.pib}`, 'pib', real)].filter(Boolean), c.nota);
+    const l = ks.map(um).filter(Boolean);
+    return l.length ? `${tit ? `<h3 class="regs__t">${g.tit}</h3>` : ''}${Q.regs(l, `${g.cada} O risco marca a do meio. Clique em um dos quadros para ver maior, com ${g.maior || 'os nomes'}.`)}` : '';
+  }
+  // os números básicos: o lugar é entre as cidades do estado, ou entre as capitais para Brasília
+  function fatos({ m, ref, eu, uf }, gs, med) {
+    const gk = m.id === BRASILIA ? '' : 'uf', g = gs[gk], p = ref.perfil, meu = uf.perfil;
+    const onde = gk ? 'no estado' : 'entre as capitais', lugar = (k, curto) => { const l = g.l.filter(x => x[k] != null); return `${l.filter(x => x[k] > eu[k]).length + 1}ª ${curto ? '' : `de ${n(l.length)} `}${onde}`; };
+    const um = (k, rot, v, sub) => eu[k] == null ? null : [k, rot, v(), sub(), gk];
+    return K.fatos([um('pop', `População, ${ref.ibge.pop}`, () => n(m.pop), () => lugar('pop')),
+      p && um('idh', `IDH, ${p.idh[p.idh.length - 1]}`, () => n(eu.idh, 3), () => `${K.faixaIdh(eu.idh)}, ${lugar('idh', 1)}`),
+      p && um('idade', `Idade mediana, ${p.censo}`, () => `${n(eu.idade)} anos`, () => `${gk && meu ? `${n(meu.n[0])} no estado, ` : ''}${n(p.br.n[0])} no Brasil`),
+      p && um('renda', `Renda por pessoa, ${p.censo}`, () => inteiro(eu.renda), () => `por mês, ${lugar('renda', 1)}`),
+      um('area', 'Área', () => med.area.f(eu.area), () => lugar('area')), um('dens', 'Habitantes por km²', () => med.dens.f(eu.dens), () => lugar('dens'))], m.censo ? '' : `O município é mais novo que o Censo${p ? ` de ${p.censo}` : ''}: IDH, idade, renda e área ainda não foram publicados para ele.`);
+  }
+
+  // o mapa da cidade na região: quem está em volta diz quem governa, ao passar o cursor, e abre a própria ficha
+  function mapa({ m, linha }, extra) {
+    const lugar = (id, sede) => {
+      const l = linha[id], url = '/municipio?id=' + id;
+      return l ? { url, nome: l.nome, dica: `<b>${esc(l.nome)} (${l.uf})</b><br>${T.governa(l)}<br>${n(l.pop)} habitantes` } : sede ? { url, nome: sede[1], dica: `<b>${esc(sede[1])} (${T.UF_DO_CODIGO[id.slice(0, 2)]})</b><br>${n(sede[4])} habitantes` } : { url };
+    };
+    return C.figura({ s: m.mapa, tipo: 'm', eu: m.id, nome: m.nome, alt: `Mapa de ${m.nome} e dos municípios em volta`, lugar, ...extra });
   }
 
   function pagina(d) {
@@ -81,19 +101,25 @@
     const nomeCsv = P.semAcento(`${m.nome}_${m.uf}`).replace(/[^a-z0-9]+/g, '_'), em = T.emendas(m.emd || [], nomes), j = ref.rep ? ref.rep.anos.indexOf(ref.rep.ano_cheio) : -1;
     const [rot, nome, partido, frase] = quemGoverna(m), foto = (m.no_cargo || {}).foto && `/recortes/fotos/pref/${m.id}.avif`, folhaVer = Q.folha(`/recortes/fotos/ver/${m.id}.avif`, (m.vereadores || []).length, m.ver_sem_foto);
     const naPref = em.filter(x => x.dest === 'm'), aberto = naPref.filter(x => x.falta > 1000).sort((a, b) => b.falta - a.falta), vAberto = soma(aberto, 'falta');
-    const [pos, de] = m.pos_pop || [0, 0], og = g.mcmv && g.mcmv.ogu, pac = ref.pac && g.pac, ultBf = ref.bf && ref.bf.meses[ref.bf.meses.length - 1];
+    const og = g.mcmv && g.mcmv.ogu, pac = ref.pac && g.pac, ultBf = ref.bf && ref.bf.meses[ref.bf.meses.length - 1];
     document.title = `${m.nome} (${m.uf}) · ${window.PAINEL.nome}`;
 
-    const sub = [m.pop && `${m.capital ? `${m.id === BRASILIA ? 'Capital federal' : `Capital ${P.deUf(m.uf)}`}, ` : ''}${n(m.pop)} habitantes`, !m.capital && de > 1 && (pos === 1 ? `a cidade mais populosa ${P.deUf(m.uf)}` : `${n(pos)}ª cidade mais populosa ${P.deUf(m.uf)}`), m.imediata && m.imediata !== m.nome && m.id !== BRASILIA && `região de ${esc(m.imediata)}`].filter(Boolean).join(', ');
+    const gs = grupos(d), med = K.medidas(ref, 0, d.comp), gentilico = (m.perfil || {}).g;
+    const sub = [m.id === BRASILIA ? 'Capital federal' : m.capital ? `Capital ${P.deUf(m.uf)}` : m.imediata && m.imediata !== m.nome ? `Na região de ${esc(m.imediata)}` : `Cidade ${P.deUf(m.uf)}`, gentilico && `Quem nasce aqui é ${esc(gentilico)}`].filter(Boolean).join('. ') + '.';
     el.className = 'fch';
     el.innerHTML = `<section class="cabf"><div class="trilha"><a href="/municipios">Municípios</a><a href="/estado?uf=${m.uf}">${P.bandeira(m.uf)}${esc(m.uf_nome)}</a></div><span id="acoes"></span>
-      <h1>${esc(m.nome)}</h1><p class="cabf__sub">${sub}</p>
+      <h1>${esc(m.nome)}</h1><p class="cabf__sub">${sub}</p>${fatos(d, gs, med)}
       <div class="abre"><div>
         <div class="quem">${foto ? `<img class="quem__foto" src="${esc(foto)}" alt="Retrato de ${esc(nome)}" width="120" height="160">` : `<span class="quem__foto" aria-hidden="true">${SEM[m.id] ? P.bandeira(m.uf) : esc(nome === 'A confirmar' ? '?' : nome.split(' ').map(x => x[0]).slice(0, 2).join(''))}</span>`}<div><h2>${esc(nome)}</h2><p>${esc(rot)}${partido ? `, ${lPart(partido).replace(/>[^<]*</, `>${esc(part(partido))}<`)}` : ''}</p><p class="sub">${frase}</p></div></div>
         ${presidenteCamara(m, folhaVer)}
-        ${Q.satelite(m.sat, m.nome, `Imagem de satélite de ${m.nome} e dos municípios em volta`, uf.contorno && d.eu.x != null ? Q.encarte(uf.contorno, [d.eu.x, d.eu.y], m.id === BRASILIA ? 'No Distrito Federal' : `${{ da: 'Na', do: 'No', de: 'Em' }[P.deUf(m.uf).split(' ')[0]]} ${esc(m.uf_nome)}`, uf.contorno.w >= uf.contorno.h ? 124 : 124 * uf.contorno.w / uf.contorno.h) : '', ref.satelite)}</div>
-      <div>${posicoes(d)}${Q.aberto([vAberto > 0 && ['emendas', R(vAberto, vAberto >= 1e6 ? 1 : 0), 'em emendas empenhadas e ainda não pagas à prefeitura'], og && og.vigentes > 0 && ['programas', n(og.vigentes), `${og.vigentes === 1 ? 'moradia' : 'moradias'} do Minha Casa, Minha Vida por entregar`], pac && ['programas', n(pac.n), `${pac.n === 1 ? 'proposta' : 'propostas'} da prefeitura no Novo PAC, ${R(pac.valor)}`]].filter(Boolean))}</div></div></section>`;
+        ${mapa(d, { amplia: `${esc(m.nome)} e a região`, encarte: uf.contorno && d.eu.x != null ? Q.encarte(uf.contorno, [d.eu.x, d.eu.y], m.id === BRASILIA ? 'No Distrito Federal' : `${{ da: 'Na', do: 'No', de: 'Em' }[P.deUf(m.uf).split(' ')[0]]} ${esc(m.uf_nome)}`, uf.contorno.w >= uf.contorno.h ? 124 : 124 * uf.contorno.w / uf.contorno.h) : '' })}</div>
+      <div>${posicoes(d, gs[''], med)}${Q.aberto([vAberto > 0 && ['emendas', R(vAberto, vAberto >= 1e6 ? 1 : 0), 'em emendas empenhadas e ainda não pagas à prefeitura'], og && og.vigentes > 0 && ['programas', n(og.vigentes), `${og.vigentes === 1 ? 'moradia' : 'moradias'} do Minha Casa, Minha Vida por entregar`], pac && ['programas', n(pac.n), `${pac.n === 1 ? 'proposta' : 'propostas'} da prefeitura no Novo PAC, ${R(pac.valor)}`]].filter(Boolean))}</div></div></section>`;
     P.acoes('municipio', m.id, `${m.nome} (${m.uf})`);
+    C.liga(el); K.liga(el, { ref, comp: d.comp, nome: m.nome, grupos: gs, csv: `comparacao_${nomeCsv}` });
+    // o perfil da cidade, com o estado e o país ao lado (Brasília é o próprio Distrito Federal)
+    const nomeUf = m.uf_nome === m.nome ? `Estado ${P.deUf(m.uf)}` : m.uf_nome, br = ref.perfil && ['Brasil', 'Brasil', ref.perfil.br];
+    const quem = { p: ref.perfil && m.perfil, ref, nome: m.nome, col: m.nome.length <= 12 ? m.nome : 'A cidade', uf: m.uf, acima: m.id === BRASILIA || !uf.perfil ? [br] : [[nomeUf, m.uf, uf.perfil], br], med: m.id === BRASILIA ? null : uf.medianas, csv: nomeCsv, pib: [[m.nome, d.eu.pib], m.id !== BRASILIA && [nomeUf, (d.comp.estados.find(x => x[0] === m.uf) || [])[d.comp.campos_estados.indexOf('pib')]], ['Brasil', ref.ibge.pib_hab]].filter(x => x && x[1] > 0), pibTotal: m.pib && `No total, ${R(m.pib)}${m.id !== BRASILIA && m.pib_uf >= .1 ? `, ou ${pc(m.pib_uf)} do PIB ${P.deUf(m.uf)}` : ''}.` }, temPerfil = H.tem(quem);
+    const doMeio = m.capital ? 'a capital do meio' : 'a cidade do meio entre as do mesmo tamanho', par = m.parecidas || {};
 
     // ---------- peças que se repetem nas abas ----------
     const vs = m.vereadores || [], notaVer = { 1: 'Venceu para a Câmara dos Deputados em 2026', 2: `Venceu para a ${m.uf === 'DF' ? 'Câmara Legislativa' : 'Assembleia'} em 2026` };
@@ -101,8 +127,13 @@
     const ordemVer = vs.length > 1 && vs.some(x => x[2]);
     const daCidade = c => c[6] === m.id ? 'Mandato na Câmara Municipal' : '';
     const cad = Q.porPartido(vs.map(x => x[1])), estaduais = m.uf === 'DF' ? 'Deputados distritais' : 'Deputados estaduais';
-    const pres = () => { const l = [[m.nome, T.pcPres(v, d.comp), 1], [m.uf_nome === m.nome ? `Estado ${P.deUf(m.uf)}` : m.uf_nome, (d.comp.pres.uf[m.uf] || [])[0]], ['Brasil', d.comp.pres.br[0]]].filter(x => x[1] != null && !(m.id === BRASILIA && x[0] === m.uf_nome)); return T.presidente(v, d.comp, l); };
-    const temPres = v['presidente' + d.comp.pres.turno], gov = T.doTurno(v, 'governador'), turnoGov = v.governador2 ? ', 2º turno' : '';
+    // o voto para presidente no lugar, no estado e no país, turno a turno (Brasília e o Distrito Federal são o mesmo lugar)
+    const lugares = t => { const x = d.comp.pres.turnos[t]; return [[m.nome, T.pcPres(v, d.comp, t), 1], ...(m.id === BRASILIA ? [] : [[m.uf_nome === m.nome ? `Estado ${P.deUf(m.uf)}` : m.uf_nome, x.uf[m.uf]]]), ['Brasil', x.br]]; };
+    const naCidade = m.id === BRASILIA ? 'no Distrito Federal' : 'na cidade', temPres = d.comp.pres && T.turnos(v, 'presidente').length > 0, temGov = T.turnos(v, 'governador').length > 0, titPres = temPres ? `Votos em ${T.nomePres(d.comp)} para presidente` : '';
+    // as réguas dos dois turnos ficam uma ao lado da outra: o título já diz de quem é o voto
+    const curtas = Object.fromEntries(Object.entries(med).map(([k, x]) => [k, k.startsWith('pres') ? { ...x, t: x.t.match(/\dº turno/)[0] } : x]));
+    const regPres = temPres ? posicoes(d, gs[''], curtas, ['pres1', 'pres'], 0) : '';
+    const urnas = (cargo, k, arq) => T.porTurno(v, cargo, t => Q.urna(v[cargo + t], k) + (arq ? `<div class="pe">${T.csvUrna(v[cargo + t], `${arq}_${t}o_turno_${nomeCsv}`)}</div>` : ''));
     const quadroCam = k => SEM[m.id] ? '' : q('t', 'Câmara Municipal', cad.length > 1 && cad[0][1] === cad[1][1] ? `${esc(part(cad[0][0]))} e ${esc(part(cad[1][0]))} têm ${n(cad[0][1])} das ${n(vs.length)} cadeiras cada um` : cad.length ? `${esc(part(cad[0][0]))} tem ${n(cad[0][1])} das ${n(vs.length)} cadeiras` : '', cad.length ? Q.cadeiras(cad) + Q.tabPartidos(cad, k) : '<p class="sub">Sem vereadores eleitos no arquivo do TSE.</p>');
     const mesesRep = h => T.meses(m.rep.meses, ref, h, ['de impostos, royalties e Fundeb', 'de programas e convênios'], [['', 'Repartição de impostos, royalties e Fundeb'], ['l', 'Saúde, educação, assistência e convênios']]);
     const frRep = m.rep && m.rep.total[j] > 0 ? `A União repassou <b>${Rx(m.rep.total[j])}</b> em ${ref.rep.anos[j]}${Q.variou(m.rep.total[j], m.rep.total[j - 1], ref.rep.anos[j - 1])}` : '';
@@ -120,26 +151,34 @@
         return emd
           + fx(ordemVer ? q('t', 'Vereadores', 'Mais votados em 2024', rkVer(5) + vai('politica', `Ver os ${vs.length}`, 'camara-municipal')) : '', m.fed ? q('t', 'Deputados federais', `Mais votados ${m.id === BRASILIA ? 'no Distrito Federal' : 'na cidade'} em 2026`, T.deputados(m.fed, uf, 5, { nota: daCidade }) + vai('politica', 'Ver os 10', 'camara-municipal')) : '', m.est ? q('t', estaduais, `Mais votados ${m.id === BRASILIA ? 'no Distrito Federal' : 'na cidade'} em 2026`, T.deputados(m.est, uf, 5, { nota: daCidade }) + vai('politica', 'Ver os 10', 'camara-municipal')) : '')
           + (frRep ? fx(q('g', frRep, (m.id === BRASILIA ? 'Pagamentos por mês registrados no município de Brasília; os do governo do Distrito Federal estão na página dele' : 'Pagamentos por mês à prefeitura e aos fundos municipais'), mesesRep(170) + vai('repasses', 'Ver os repasses')), q('p', `De onde veio, em ${ref.rep.anos[j]}`, '', `${T.deOnde(m.rep, ref, j)}<p class="fonte">Portal da Transparência (CGU). As emendas já pagas estão dentro destes valores. ${T.incompletos(ref)}</p>`)) : '')
-          + fx(temPres ? q('t', T.tituloPres(d.comp)[0], T.tituloPres(d.comp)[1], pres()) : '', gov ? q('t', `Governador${turnoGov}`, 'Votos válidos na cidade, 2026', Q.urna(gov, 3)) : '', quadroCam(4))
+          + fx(temPres ? q('t', titPres, 'Votos válidos, 2026', T.presidente(v, d.comp, lugares)) : '', temGov ? q('t', 'Governador', `Votos válidos ${naCidade}, 2026${T.notaTurno(v, 'governador')}`, urnas('governador', 3)) : '', quadroCam(4))
           + fx(bf ? q('t', 'Bolsa Família', `Famílias em ${T.mesAno(ultBf)}`, `<span class="num">${n(g.bf.familias)}</span>${T.linhaBf(g.bf.fam, ref, 110)}`) : '', mc ? q('t', 'Moradias por entregar', `Minha Casa, Minha Vida, ${n(og.uh)} contratadas`, `<span class="num">${n(og.vigentes)}</span>${Q.bh([['Entregues', n(og.entregues), og.entregues, null], ['Ainda não entregues', n(og.vigentes), og.vigentes, null, 'e']])}`) : '', pac ? q('t', 'Novo PAC', pac.n === 1 ? 'Uma proposta da prefeitura selecionada' : `${n(pac.n)} propostas da prefeitura selecionadas`, `<span class="num">${R(pac.valor)}</span>${Q.bh(pac.lista.slice(0, 3).map(x => [esc(T.nomePac(x[1])), R(x[4]), x[4], null]))}`) : ref.mm && g.mm && g.mm[0] ? q('t', 'Mais Médicos', 'Médicos em atividade', `<span class="num">${n(g.mm[1])}</span><p class="sub">De ${plural(g.mm[0], 'vaga ativa', 'vagas ativas')}.</p>`) : '')
-          + `<div class="pe">${vai('programas', 'Ver os programas')}</div>${T.fontes(ref, ['municipios', 'eleicoes', 'transferencias', 'empenhos', 'novo_pac', 'mcmv', 'bolsa_familia', 'mais_medicos', 'mapas'])}`;
+          + H.resumo(quem, vai('perfil', 'Ver o perfil'))
+          + `<div class="pe">${vai('programas', 'Ver os programas')}</div>${T.fontes(ref, ['municipios', ['perfil', 'IBGE', 'Atlas do Desenvolvimento Humano', 'Inep'], 'eleicoes', 'transferencias', 'empenhos', 'novo_pac', 'mcmv', 'bolsa_familia', 'mais_medicos', 'mapas'])}`;
       },
+      perfil: () => H.aba(quem),
       emendas: () => ref.em ? T.abaEmendas({ l: em, ref }) : '',
       repasses: () => !m.rep || j < 0 ? semRep() : fx(q('i', `${m.rep.total[j] > 0 ? `<b>${Rx(m.rep.total[j])}</b> em ${ref.rep.anos[j]}${Q.variou(m.rep.total[j], m.rep.total[j - 1], ref.rep.anos[j - 1])}` : 'Repasses da União'}`, 'Pagamentos da União por mês à prefeitura e aos fundos municipais', `${mesesRep(240)}<p class="fonte">Portal da Transparência (CGU). Sem correção pela inflação. ${T.incompletos(ref)} As emendas já pagas estão dentro destes valores. O Bolsa Família vai direto às famílias e não está aqui.${m.rep_outros && m.rep_outros[j] ? ` Fora da conta: ${R(m.rep_outros[j])} pagos em ${ref.rep.anos[j]} a entidades, universidades e empresas com sede no município, que não são receita da prefeitura.` : ''}${T.negativo(j, m.rep)} <a href="/sobre#municipios">Método</a></p>`))
+        + (m.rep.total[j] > 0 && par.rep ? fx(q('g', `Por habitante, ao lado ${m.capital ? 'das outras capitais' : 'das cidades do mesmo tamanho'}`, `Repasses de ${ref.rep.anos[j]}. O risco marca ${doMeio}.`, T.porHabitante(m.rep, ref, j, m.pop, par.rep)), T.quadroAno(ref, 'p', m.rep)) : fx(T.quadroAno(ref, 'i', m.rep)))
+        + H.contas(quem, m.pop)
         + fx(q('', 'Por tipo', `Colunas de ${ref.rep.anos[0]} a ${ref.rep.anos[ref.rep.anos.length - 1]}; a escura é ${ref.rep.anos[j]}`, T.porTipo(m.rep, ref, j, nomeCsv)), q('', 'Maiores programas', `Colunas de ${ref.rep.anos[0]} a ${ref.rep.anos[ref.rep.anos.length - 1]}; a escura é ${ref.rep.anos[j]}`, T.porAcao(m.rep, ref, j, nomeCsv, nomes)))
-        + T.fontes(ref, ['transferencias']),
-      politica: () => fx(...prefeitura(m, ref)) + `<div id="camara-municipal">${fx(
+        + T.fontes(ref, ['transferencias', ['perfil', 'Tesouro Nacional (Siconfi)']]),
+      politica: () => fx(...prefeitura(m, ref))
+        + `<div id="eleicoes">${fx(temPres ? q('t', 'Presidente', `Votos válidos ${naCidade}, 2026`, urnas('presidente', 5, 'presidente')) : '', temGov ? q('t', 'Governador', `Votos válidos ${naCidade}, 2026${T.notaTurno(v, 'governador')}`, urnas('governador', 5, 'governador')) : '', v.senador ? q('t', 'Senador', `Votos válidos ${naCidade}, 2026. Cada eleitor votou em dois nomes.`, Q.urna(v.senador, 5) + `<div class="pe">${T.csvUrna(v.senador, `senador_${nomeCsv}`)}</div>`) : '')}
+          ${temPres ? fx(q('', `Votos em ${T.nomePres(d.comp)}, do 1º ao 2º turno`, 'Parte dos votos válidos para presidente, 2026', T.doisTurnos(d.comp, lugares)), regPres && q('', `Votos em ${T.nomePres(d.comp)}, ${gs[''].tit.toLowerCase()}`, 'Parte dos votos válidos para presidente, 2026', regPres)) : ''}</div>`
+        + `<div id="camara-municipal">${fx(
           ordemVer ? q('t', 'Vereadores', 'Eleitos em 2024, do mais votado ao menos votado', Q.abre(vs.length, 10, rkVer, { rotulo: `Mostrar os ${vs.length}`, pe: Q.csv(`vereadores_${nomeCsv}`, [['Vereador', x => x[0]], ['Partido', x => x[1]], ['Votos', x => x[2]], ['Eleição de 2026', x => notaVer[x[3]] || '']], vs) })) : quadroCam(12),
           m.fed ? q('t', 'Deputados federais', 'Os 10 mais votados na cidade em 2026', T.deputados(m.fed, uf, 10, { nota: daCidade, csv: `deputados_federais_${nomeCsv}` })) : '',
           m.est ? q('t', estaduais, 'Os 10 mais votados na cidade em 2026', T.deputados(m.est, uf, 10, { nota: daCidade, csv: `deputados_estaduais_${nomeCsv}` }) + Q.leg2([['', 'Eleito'], ['n', 'Suplente ou não eleito']])) : '')}</div>`
-        + `<div id="eleicoes">${fx(temPres ? q('t', T.tituloPres(d.comp)[0], T.tituloPres(d.comp)[1], pres() + `<div class="pe">${T.csvUrna(temPres, `presidente_${nomeCsv}`)}</div>`) : '', gov ? q('t', `Governador${turnoGov}`, 'Votos válidos na cidade, 2026', Q.urna(gov, 4) + `<div class="pe">${T.csvUrna(gov, `governador_${nomeCsv}`)}</div>`) : '', v.senador ? q('t', 'Senador', 'Votos válidos na cidade, 2026. Cada eleitor votou em dois nomes.', Q.urna(v.senador, 5) + `<div class="pe">${T.csvUrna(v.senador, `senador_${nomeCsv}`)}</div>`) : '')}</div>`
         + bancada(d, em, nomeCsv, ordemVer && !SEM[m.id] ? q('p', 'Câmara Municipal', `${n(vs.length)} cadeiras eleitas em 2024`, Q.cadeiras(cad) + Q.tabPartidos(cad, 8)) : '')
         + vizinhos(d) + T.fontes(ref, ['eleicoes', 'empenhos', 'prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'sites_prefeituras', 'noticias_prefeitos', 'mapas']),
       programas: () => programas(d, nomeCsv),
     };
     P.abasDaFicha(el, {
-      abas: { '': 'Resumo', emendas: 'Emendas', repasses: 'Repasses', politica: 'Política', programas: 'Programas' }, corpo: k => CORPO[k](), depois: k => { if (k === 'emendas') T.ligaEmendas({ l: em, ref, csv: nomeCsv }); },
-      onde: { emendas: 'emendas', repasses: 'repasses', prefeitura: 'politica', 'camara-municipal': 'politica', parlamentares: 'politica', eleicoes: 'politica', vizinhos: 'politica', programas: 'programas', 'novo-pac': 'programas', mcmv: 'programas', 'bolsa-familia': 'programas', 'mais-medicos': 'programas' },
+      abas: { '': 'Resumo', ...(temPerfil ? { perfil: 'Perfil' } : {}), emendas: 'Emendas', repasses: 'Repasses', politica: 'Política', programas: 'Programas' },
+      notas: { '': 'O principal de cada parte', perfil: m.censo ? 'Idade, renda, escola, IDH' : 'Escola e nascimentos', emendas: em.length ? `${R(soma(em, 'emp'), soma(em, 'emp') >= 1e8 ? 0 : 1)} desde ${ref.em.anos[0]}` : 'Nenhuma para a cidade', repasses: m.rep && j >= 0 ? `${R(m.rep.total[j])} em ${ref.rep.anos[j]}` : SEM[m.id] ? 'Não há prefeitura' : 'Nenhum registro', politica: SEM[m.id] ? 'Votos e bancada' : 'Prefeitura, votos e bancada', programas: 'Bolsa Família, casas, PAC' },
+      corpo: k => CORPO[k](), depois: k => { if (k === 'emendas') T.ligaEmendas({ l: em, ref, csv: nomeCsv, pop: m.pop, par: par.em, quais: doMeio }); if (k === 'politica') C.liga(document.getElementById('painel-politica')); },
+      onde: { perfil: 'perfil', emendas: 'emendas', repasses: 'repasses', prefeitura: 'politica', 'camara-municipal': 'politica', parlamentares: 'politica', eleicoes: 'politica', vizinhos: 'politica', programas: 'programas', 'novo-pac': 'programas', mcmv: 'programas', 'bolsa-familia': 'programas', 'mais-medicos': 'programas' },
       padrao: P.param('aba') === 'dinheiro' ? 'emendas' : '',
     });
     P.irParaAncora();
@@ -175,12 +214,11 @@
 
   // o mapa mostra onde estão os vizinhos, a tabela diz quem governa cada um
   function vizinhos({ m, linha }) {
-    const s = m.sat;
+    const s = m.mapa;
     if (!s || !(s.div || []).length) return '';
     const viz = s.div.map(([id, x, y]) => Object.assign({}, linha[id], { x, y })).filter(x => x.id).sort((a, b) => (b.pop || 0) - (a.pop || 0)), rot = x => `${esc(x.nome)}${x.uf !== m.uf ? ` <span class="nada">${x.uf}</span>` : ''}`;
     if (!viz.length) return '';
-    const mapa = `<svg class="rg" viewBox="0 0 784 480" role="group" aria-label="${esc(m.nome)} e os municípios vizinhos">${(s.viz || []).map(([id, dd]) => { const l = linha[id], p = `<path class="${l && l.uf === m.uf ? '' : 'fora'}" d="${dd}"${l ? ` data-d="${esc(`<b>${esc(l.nome)} (${l.uf})</b><br>${T.governa(l)}<br>${n(l.pop)} habitantes`)}"` : ''}/>`; return l ? `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(l.nome)}">${p}</a>` : p; }).join('')}<path class="alvo" d="${s.d}"/>${viz.map((x, i) => `<text x="${x.x}" y="${x.y + 7}">${i + 1}</text>`).join('')}</svg>`;
-    return `<div id="vizinhos">${fx(q('', 'Quem governa em volta', 'Os números são os da tabela. Clique para abrir a ficha.', `<div class="rgb">${mapa}</div>`), q('', 'Vizinhos', 'Da cidade maior para a menor', Q.abre(viz.length, 10, k => Q.tq([['Cidade'], ['Quem governa'], ['Habitantes', 1]], viz.slice(0, k).map((x, i) => [`<span class="ord-l"><i>${i + 1}</i><span>${Q.lk('/municipio?id=' + x.id, rot(x))}</span></span>`, T.governa(x), n(x.pop)])))))}</div>`;
+    return `<div id="vizinhos">${fx(q('', 'Quem governa em volta', 'Os números são os da tabela. Clique para abrir a ficha.', mapa({ m, linha }, { numeros: viz.map((x, i) => [x.x, x.y, String(i + 1)]), alt: `${m.nome} e os municípios vizinhos, com o número de cada um na tabela` })), q('', 'Vizinhos', 'Da cidade maior para a menor', Q.abre(viz.length, 10, k => Q.tq([['Cidade'], ['Quem governa'], ['Habitantes', 1]], viz.slice(0, k).map((x, i) => [`<span class="ord-l"><i>${i + 1}</i><span>${Q.lk('/municipio?id=' + x.id, rot(x))}</span></span>`, T.governa(x), n(x.pop)])))))}</div>`;
   }
 
   function programas({ m, ref }, nomeCsv) {
