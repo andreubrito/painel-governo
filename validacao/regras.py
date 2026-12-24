@@ -200,6 +200,26 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if 5565 <= r.get("municipios", 0) <= 5600 and r.get("municipios_min") == r.get("municipios") else erro)(f"contorno de {r.get('municipios')} municípios (esperado: 5.570, a malha de 2022)")
             (ok if r.get("ufs") == 27 else erro)(f"contorno de {r.get('ufs')} estados")
             (ok if r.get("pontos", 0) > 300000 else erro)(f"{r.get('pontos')} pontos no contorno")
+        elif fonte == "carta":
+            r = resumo or {}
+            (ok if 5560 <= r.get("sedes", 0) <= 5620 else erro)(f"sede de {r.get('sedes')} municípios (esperado: 5.571)")
+            for k, minimo, nome in (("rodovias", 5000, "traços de rodovia"), ("aguas", 5000, "massas de água"), ("areas_urbanas", 6000, "áreas urbanas"), ("paises", 10, "contornos de países vizinhos")):
+                (ok if r.get(k, 0) >= minimo else erro)(f"{r.get(k)} {nome}")
+        elif fonte == "perfil":
+            con, arq = duckdb.connect(), f"read_parquet('{d}/perfil.parquet')"
+            n = dict(con.execute(f"select chave, count(distinct loc) from {arq} where length(loc) = 7 group by 1").fetchall())
+            censo = ("idade", "alfab", "urb", "esg_rede", "agua", "lixo", "internet", "renda", "superior", "cresc", "h00", "m20", "pib_serv")
+            falta = [k for k in censo if n.get(k, 0) < 5560]
+            (erro if falta else ok)(f"tabelas do IBGE com menos de 5.560 municípios: {', '.join(falta)}" if falta else f"{len(censo)} indicadores do IBGE em {n['idade']} municípios")
+            for k, minimo, nome in (("idhm", 5550, "IDHM"), ("ideb_ai", 5200, "Ideb"), ("rec", 5400, "receitas da prefeitura"), ("mort", 5500, "mortalidade infantil")):
+                (ok if n.get(k, 0) >= minimo else erro)(f"{nome} em {n.get(k, 0)} municípios")
+            estados = con.execute(f"select count(distinct loc) from {arq} where length(loc) = 2 and loc <> 'BR'").fetchone()[0]
+            (ok if estados == 27 else erro)(f"{estados} estados")
+            # a pirâmide de idades tem de somar a população do Censo de 2022: 203.080.756
+            br = con.execute(f"select sum(valor) from {arq} where loc = 'BR' and regexp_matches(chave, '^[hm][0-9]{{2}}$')").fetchone()[0] or 0
+            (ok if abs(br - 203080756) < 1000 else erro)(f"pessoas por sexo e idade no país: {br:.0f} (Censo 2022: 203.080.756)")
+            fora = con.execute(f"select count(*) from {arq} where chave like 'idhm%' and (valor <= 0 or valor >= 1)").fetchone()[0]
+            (ok if not fora else erro)(f"IDHM fora da faixa de 0 a 1: {fora}")
         elif fonte == "transferencias":
             meses = sorted((resumo or {}).get("arquivos") or {})
             esperado = (hoje.year - int(meses[0][:4])) * 12 + hoje.month - int(meses[0][4:]) if meses else 0

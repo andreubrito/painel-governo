@@ -89,7 +89,7 @@ window.Q = (function () {
   const COR_CASA = { camara: 'cam', senado: 'sen' };
   // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras". Devolve [[assunto, [ids]]]
   const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Dinheiro federal', ['emendas', 'empenhos', 'transferencias']],
-    ['Municípios e programas', ['municipios', 'mapas', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac']], ['Eleições', ['tse', 'eleicoes', 'carreiras']],
+    ['Municípios e programas', ['municipios', 'perfil', 'mapas', 'carta', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac']], ['Eleições', ['tse', 'eleicoes', 'carreiras']],
     ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']]];
   function porTema(ids) {
     const tem = new Set(TEMAS.flatMap(t => t[1]));

@@ -120,15 +120,39 @@ FONTES = {
         "aviso": "O IBGE troca essas tabelas uma vez por ano; o painel consulta de novo a cada sete dias. O PIB sai com cerca de três anos de atraso.",
     },
     "mapas": {
-        "nome": "IBGE — contorno dos municípios e dos estados; EOX — imagem de satélite",
+        "nome": "IBGE — contorno dos municípios e dos estados",
         "pagina": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html",
         "documentacao": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
         "servicos": [
             ("Malha dos municípios de cada estado", "https://servicodados.ibge.gov.br/api/v3/malhas/estados/{código}?intrarregiao=municipio&formato=application/vnd.geo+json", "2026-12-23"),
             ("Malha dos estados", "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?intrarregiao=UF&formato=application/vnd.geo+json", "2026-12-23"),
-            ("Imagem de satélite Sentinel-2 cloudless 2016 (EOX, com dados Copernicus de 2016 e 2017, licença CC BY 4.0)", "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{linha}/{coluna}.jpg", "2026-12-23"),
         ],
         "aviso": "A malha do serviço é a de 2022 e não traz Boa Esperança do Norte (MT), instalado em 2025. Ilhas oceânicas ficam fora do quadro, menos Fernando de Noronha.",
+    },
+    "carta": {
+        "nome": "IBGE — base cartográfica: rodovias, águas, áreas urbanas e sedes dos municípios",
+        "pagina": "https://www.ibge.gov.br/geociencias/cartas-e-mapas/bases-cartograficas-continuas/15759-brasil.html",
+        "documentacao": "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+        "servicos": [
+            ("Base contínua 1:250.000 de 2025: rodovias pavimentadas, massas de água, áreas densamente edificadas e sedes",
+             "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR:BC250_2025_{camada}&outputFormat=application/json", "2026-12-24"),
+            ("Base contínua 1:1.000.000: países vizinhos", "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR:BCIM_Pais_A&outputFormat=application/json", "2026-12-24"),
+        ],
+        "aviso": "Serve só para o mapa das fichas de cidade e de estado. Rio estreito e estrada de terra não aparecem.",
+    },
+    "perfil": {
+        "nome": "IBGE, Atlas do Desenvolvimento Humano, Inep, Ministério da Saúde e Tesouro Nacional — perfil dos municípios e dos estados",
+        "pagina": "https://cidades.ibge.gov.br/",
+        "documentacao": "https://servicodados.ibge.gov.br/api/docs/agregados?versao=3, https://servicodados.ibge.gov.br/api/docs/pesquisas e http://www.ipeadata.gov.br/api/",
+        "servicos": [
+            ("Censo 2022: idade (tabelas 9514 e 9515), crescimento (4709), alfabetização (9543), ensino superior (10061), renda por pessoa (10295), água (6803), esgoto (6805), lixo (6892), internet (9936) e situação urbana (9923)",
+             "https://servicodados.ibge.gov.br/api/v3/agregados/{tabela}/periodos/-1/variaveis/{variáveis}?localidades=N1[all]|N3[all]|N6[all]", "2026-12-24"),
+            ("PIB por setor (tabela 5938)", "https://servicodados.ibge.gov.br/api/v3/agregados/5938/periodos/{ano}/variaveis/513|517|6575|525|543", "2026-12-24"),
+            ("Ideb (Inep), nascimentos e óbitos infantis (Ministério da Saúde) e receitas das prefeituras (Siconfi, do Tesouro Nacional), como publicados pelo IBGE",
+             "https://servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/{indicadores}/resultados/{localidades}", "2026-12-24"),
+            ("IDHM do Atlas do Desenvolvimento Humano (PNUD, Ipea e Fundação João Pinheiro), no Ipeadata", "https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='ADH_IDHM')", "2026-12-24"),
+        ],
+        "aviso": "O IDH por município só existe para os anos de Censo com cálculo publicado: 1991, 2000 e 2010. Para os estados e o Brasil, a série vai até 2024. O painel consulta de novo a cada 30 dias.",
     },
     "empenhos": {
         "nome": "Portal da Transparência (CGU) — Empenhos e pagamentos de emendas",
