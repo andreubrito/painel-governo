@@ -72,7 +72,8 @@
     cols3.forEach(x => { while (x.length < 2 && sobra.length) x.push(sobra.shift()); });
     const dia = new Date(h.hoje + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
     const fim = h.recesso && new Date(h.recesso.fim + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }).replace(/^1 de/, '1º de');
-    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}${recesso ? ` <span>Congresso em recesso até ${fim}</span>` : ''}</h2><a href="/congresso">Ver o dia completo</a></header>`
+    const nota = [recesso && `Congresso em recesso até ${fim}`, h.coleta && `Dados de ${curta(h.coleta)}`].filter(Boolean).join('. ');
+    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}${nota ? ` <span>${nota}</span>` : ''}</h2><a href="/congresso">Ver o dia completo</a></header>`
       + (cols3.some(x => x.length) ? cols3.map(x => `<div><ul>${x.map(([a, b, ja]) => `<li${ja ? ' class="ja"' : ''}><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div>`).join('') : '<div>Nenhum prazo, sessão ou andamento de peso para hoje.</div>');
   }
 
@@ -96,7 +97,7 @@
       const f = await saude;
       el('capaFonte').innerHTML = `${f.length ? `${f.length > 2 ? `${n(f.length)} fontes não responderam` : `Sem resposta de ${f.map(x => esc(x.nome)).join(' e ')}`} na última atualização: vale o último dado bom. <a href="/dados">Ver quais</a><br>` : ''}Fontes: ${esc(fs.join(', '))} e Congresso Nacional (prazos). A data de cada uma está na <a href="/dados">saúde dos dados</a>. Malha municipal do IBGE. Bandeiras: Wikimedia Commons, domínio público.`;
     }).catch(e => P.falha('#capaAviso', e, 'os números da capa'));
-    json('hoje.json').then(hoje).catch(e => P.falha('#capaHoje', e, 'o dia de hoje'));
+    json('hoje.json').then(P.noDia).then(hoje).catch(e => P.falha('#capaHoje', e, 'o dia de hoje'));
   }
   document.addEventListener('DOMContentLoaded', iniciar);
 })();

@@ -318,8 +318,8 @@
 
   async function iniciar() {
     try {
-      const [h, meta, saude] = await Promise.all([json('hoje.json'), json('meta.json'), json('saude.json').catch(() => null)]);
-      el('hojeData').textContent = `${P.maiuscula(diaSemana(h.hoje))}, ${data(h.hoje)}.${h.recesso && h.hoje < h.recesso.inicio ? ` Recesso parlamentar de ${data(h.recesso.inicio)} a ${data(h.recesso.fim)}.` : ''}`;
+      const [h, meta, saude] = await Promise.all([json('hoje.json').then(P.noDia), json('meta.json'), json('saude.json').catch(() => null)]);
+      el('hojeData').textContent = `${P.maiuscula(diaSemana(h.hoje))}, ${data(h.hoje)}.${h.coleta ? ` Dados da atualização de ${data(h.coleta)}.` : ''}${h.recesso && h.hoje < h.recesso.inicio ? ` Recesso parlamentar de ${data(h.recesso.inicio)} a ${data(h.recesso.fim)}.` : ''}`;
       if (saude) {
         const falhas = Object.entries(saude.fontes).filter(([, f]) => !f.ok);
         if (falhas.length) el('hojeAlerta').innerHTML = `<p class="nota nota--falha"><b>Fonte com falha na última atualização:</b> ${falhas.map(([, f]) => esc(f.nome) + (f.ultimo_sucesso ? ' (vale o dado de ' + dataHora(f.ultimo_sucesso) + ')' : '')).join('; ')}. <a href="/dados">Detalhes</a></p>`;

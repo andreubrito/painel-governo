@@ -139,6 +139,7 @@
   }
   document.addEventListener('DOMContentLoaded', async () => {
     try { [d] = await Promise.all([json('prazos.json'), P.glossario()]); } catch (e) { P.falha('#prazos', e, 'os prazos'); return; }
+    [[d.mpvs, 'prazo_fim'], [d.sancao, 'fim'], [d.outros, 'fim']].forEach(([l, k]) => l.forEach(x => { x.dias = P.faltam(x[k]); }));
     const n = { mpv: d.mpvs.length, sancao: d.sancao.length, vetos: d.vetos.length, outros: d.outros.length };
     document.querySelectorAll('[data-aba]').forEach(b => {
       b.insertAdjacentHTML('beforeend', ` <small>${num(n[b.dataset.aba])}</small>`);

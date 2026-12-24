@@ -104,7 +104,9 @@
     const el = document.getElementById('pauta');
     let d;
     try { [d] = await Promise.all([json('pauta.json'), P.glossario()]); } catch (e) { P.falha(el, e, 'a agenda'); return; }
-    const hoje = P.hojeISO(), sem = P.param('semana', P.param('dia') ? semanaDe(P.param('dia')) : d.semana_atual);
+    const hoje = P.hojeISO();
+    if (d.semanas.includes(semanaDe(hoje))) d.semana_atual = semanaDe(hoje);      // na madrugada de segunda, o recorte ainda é o de domingo
+    const sem = P.param('semana', P.param('dia') ? semanaDe(P.param('dia')) : d.semana_atual);
     el.innerHTML = `<form class="filtros" id="f">
       <label class="campo"><span>Semana</span><select class="sel" name="semana" data-fixo>${d.semanas.map(s => `<option value="${s}">${dia(s)} a ${dia(mais(s, 6))}${s === d.semana_atual ? ', esta semana' : ''}</option>`).join('')}</select></label>
       <label class="campo"><span>Casa</span><select class="sel" name="casa"><option value="">Todas</option><option value="camara">Câmara</option><option value="senado">Senado</option><option value="congresso">Congresso</option></select></label>

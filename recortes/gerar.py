@@ -1072,14 +1072,16 @@ class Recortes:
             x["apelido"] = (m.props.get(x["chave"]) or {}).get("apelido")
         gravar(self.saida, "prazos.json", {"mpvs": mpvs, "vetos": vetos, "sancao": sancao, "outros": outros,
                                           "fonte": self._fonte("congresso"), "recesso": m.cfg.get("recesso")})
-        lim = (self.hoje + dt.timedelta(days=7)).isoformat()
+        lim, folga = ((self.hoje + dt.timedelta(days=n)).isoformat() for n in (7, 10))
         da_sancao = lambda x: {"tipo": "Sanção ou veto", "chave": x["chave"], "identificacao": x["identificacao"], "fim": x["fim"],
                                "dias": x["dias"], "ementa": x["ementa"], "url": x["url"]}
-        self.prazos_7 = ([{"tipo": "MP", "chave": x["chave"], "identificacao": None, "fim": x["prazo_fim"], "dias": x["dias"],
-                           "ementa": x["ementa"], "apelido": x["apelido"], "url": x["url"]}
-                          for x in mpvs if x["prazo_fim"] and hoje <= x["prazo_fim"][:10] <= lim] +
-                         [da_sancao(x) for x in sancao if x["fim"] and x["fim"][:10] <= lim and not x["resolvido"]])
-        self.prazos_7.sort(key=lambda x: x["fim"] or "")
+        abertos = ([{"tipo": "MP", "chave": x["chave"], "identificacao": None, "fim": x["prazo_fim"], "dias": x["dias"],
+                     "ementa": x["ementa"], "apelido": x["apelido"], "url": x["url"]}
+                    for x in mpvs if x["prazo_fim"] and hoje <= x["prazo_fim"][:10] <= folga] +
+                   [da_sancao(x) for x in sancao if x["fim"] and x["fim"][:10] <= folga and not x["resolvido"]])
+        abertos.sort(key=lambda x: x["fim"] or "")
+        # a folga serve à página aberta depois da meia-noite, antes da rotina da manhã: a janela de 7 dias já é outra
+        self.prazos_7, self.prazos_folga = [x for x in abertos if x["fim"][:10] <= lim], [x for x in abertos if x["fim"][:10] > lim]
         self.prazos_resolvidos_7 = [da_sancao(x) | {"desfecho": x["situacao"]} for x in sancao if x["fim"] and x["fim"][:10] <= lim and x["resolvido"]]
         self.prazos_lidos = {"mpvs": mpvs, "sancao": sancao, "vetos": vetos, "outros": outros}
         self.cont.update(mpvs=len(mpvs), vetos=len(vetos))
@@ -1177,7 +1179,7 @@ class Recortes:
                         "total": v["total"], "url": v["url"], "materia": v["materia_vetada"]}
                        for v in getattr(m, "vetos", []) if (v.get("publicacao") or v.get("recebimento") or "") >= desde]
         hoje = self.hoje.isoformat()
-        fim_semana = (segunda(self.hoje) + dt.timedelta(days=6)).isoformat()
+        fim_semana = (segunda(self.hoje + dt.timedelta(days=1)) + dt.timedelta(days=6)).isoformat()      # no domingo, a semana que começa
         def resumo_evento(e):
             exe = list(dict.fromkeys(i["chave"] for i in e["itens"] if i["executivo"]))   # a mesma proposição pode estar em dois itens
             return {kk: e[kk] for kk in ("id", "casa", "data", "hora", "orgao", "orgao_nome", "plenario", "tipo", "situacao", "estado", "titulo", "url")} | {
@@ -1197,7 +1199,7 @@ class Recortes:
             "hoje": hoje, "desde": desde, "andamentos": andamentos[:60], "n_andamentos": len(andamentos), "n_registros": n_registros,
             "votacoes": [{kk: vv for kk, vv in v.items() if kk != "pp"} for v in vots], "mudancas": mud[:40],
             "mpvs_novas": mpv_novas, "vetos_novos": vetos_novos, "pauta_hoje": ev_hoje, "fora_hoje": fora_hoje, "pauta_semana": ev_semana,
-            "prazos_7": self.prazos_7, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
+            "prazos_7": self.prazos_7, "prazos_folga": self.prazos_folga, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
             "orgaos": self._orgaos(x.get("orgao") for a in andamentos[:60] for x in [a] + a["outros"]),
             "emendas": self.em.get("hoje"), "municipios": self.mun.get("hoje"), "quadro": self._quadro(),
             "fontes": {"camara": self._fonte("camara"), "senado": self._fonte("senado"), "congresso": self._fonte("congresso")}})

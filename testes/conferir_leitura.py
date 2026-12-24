@@ -388,6 +388,8 @@ def main():
             falhas.append(f"prazo repetido na lista de alerta: {sorted(x for x in set(alerta) if alerta.count(x) > 1)}")
         if any(p["dias"] is None or p["dias"] < 0 or p["dias"] > 7 for p in h["prazos_7"]):
             falhas.append("prazo fora da janela de 7 dias na lista de alerta")
+        if any(not 7 < p["dias"] <= 10 for p in h["prazos_folga"]):
+            falhas.append("prazo fora da folga de 8 a 10 dias, que serve à página aberta depois da meia-noite")
         pesos = [ORDEM_NIVEL[x["nivel"]] for x in h["andamentos"]]
         if pesos != sorted(pesos):
             falhas.append("andamentos fora da ordem de peso (alto, normal, rotina)")

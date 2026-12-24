@@ -89,9 +89,13 @@ const letraEToque = () => {
   // A foto da ficha vem do site de cada Casa. Quando ele não responde (o do Senado, para as máquinas do GitHub, várias vezes
   // em 22/12/2026), a página abre sem a foto, mas o navegador segue esperando e a rota seria reprovada por um serviço de
   // fora. Aqui a foto é uma imagem local; se o endereço de cada foto responde, quem confere é a rotina (recortes/fotos.py).
+  // As páginas contam "hoje" e "faltam 3 dias" pelo relógio de quem abre (P.noDia). O teste roda horas depois da coleta, às vezes
+  // já no dia seguinte: aqui o relógio do navegador fica no dia do dado, e "virada" o adianta para conferir a madrugada.
+  const diaDoDado = await fetch(base + '/recortes/hoje.json', { headers: extra }).then(r => r.json()).then(h => h.hoje).catch(() => null);
   const abrirContexto = nav.newContext.bind(nav);
-  nav.newContext = async opcoes => {
+  nav.newContext = async ({ virada = 0, ...opcoes }) => {
     const ctx = await abrirContexto(opcoes);
+    if (diaDoDado) await ctx.addInitScript(d => { const agora = Date.now.bind(Date); Date.now = () => agora() + d; }, Date.parse(diaDoDado + 'T15:00:00-03:00') + virada * 864e5 - Date.now());
     await ctx.route(FOTO_OFICIAL, r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="114" height="152"/>' }));
     return ctx;
   };
@@ -243,6 +247,26 @@ const letraEToque = () => {
         confere(p2.marcado && p2.visiveis === p2.recolhidos && p2.sobra <= 0, `${L} Pauta: o filtro da URL abre os cancelados e adiados`, p2);
       } catch (e) { confere(false, `${L} Hoje e Pauta`, { erro: e.message.slice(0, 200) }); }
       await ctx.close();
+      // depois da meia-noite, antes da rotina da manhã: o dado é o de ontem, mas o dia, os prazos e a pauta são os de hoje
+      const cv = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, virada: 1 }), pv = await cv.newPage();
+      try {
+        const le = async (rota, f) => { await pv.goto(base + rota, { waitUntil: 'networkidle', timeout: 60000 }); await pv.waitForTimeout(300); return pv.evaluate(f); };
+        const dado = async () => {
+          const [h, z] = await Promise.all(['hoje', 'prazos'].map(x => fetch(`/recortes/${x}.json`).then(r => r.json()))), dia = P.hojeISO(), falta = d => Math.round((Date.parse(d.slice(0, 10)) - Date.parse(dia)) / 864e5);
+          const br = d => d.split('-').reverse().join('/'), ids = l => [...new Set(l.map(a => new URLSearchParams(a.search).get('id')))].sort().join();
+          const esperados = [...h.prazos_7, ...(h.prazos_folga || [])].filter(p => p.chave && falta(p.fim) >= 0 && falta(p.fim) <= 7);
+          return { dia: br(dia), coleta: br(h.hoje), capa: (document.querySelector('#capaHoje') || {}).innerText, data: (document.querySelector('#hojeData') || {}).textContent, hojeVence: esperados.filter(p => falta(p.fim) === 0).length,
+            esperados: [...new Set(esperados.map(p => p.chave))].sort().join(), lista: ids([...document.querySelectorAll('#hojePrazos .q:first-child .itens .item__tit a[href^="/proposicao"]')]),
+            falta: z.mpvs.length ? falta(z.mpvs.map(m => m.prazo_fim).filter(Boolean).sort()[0]) : null, tabela: (document.querySelector('#prazos') || {}).innerText };
+        };
+        const a = await le('/', dado), b = await le('/congresso', dado), c = await le('/congresso/prazos', dado);
+        const dd = Number(a.dia.slice(0, 2)), [cd, cm] = a.coleta.split('/');
+        confere(new RegExp(`Hoje, ${dd}º? de `).test(a.capa) && a.capa.includes(`Dados de ${cd}/${cm}`) && (!a.hojeVence || /Até hoje/.test(a.capa)), `${L} capa depois da meia-noite: o dia é o de hoje e o dado diz que é de ontem`, { dia: a.dia, capa: (a.capa || '').slice(0, 160) });
+        confere(b.data.includes(b.dia) && b.data.includes(b.coleta) && b.lista === b.esperados, `${L} Congresso depois da meia-noite: prazos contados de hoje, sem os que passaram`, { data: b.data, lista: b.lista, esperados: b.esperados });
+        const t = c.falta == null ? '' : c.falta < 0 ? 'venceu há' : c.falta === 0 ? 'vence hoje' : c.falta === 1 ? '1 dia' : `${c.falta} dias`;
+        confere(c.tabela.includes(t), `${L} Prazos depois da meia-noite: "faltam" contado de hoje (${t})`, { falta: c.falta });
+      } catch (e) { confere(false, `${L} depois da meia-noite`, { erro: e.message.slice(0, 200) }); }
+      await cv.close();
     }
     // Navegação e busca (lote 3 de UX): cabeçalho fixo e igual nos simuladores, busca com sugestões e atalhos
     for (const w of so('navegacao', [390, 1280])) {

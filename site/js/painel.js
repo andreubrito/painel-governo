@@ -76,6 +76,19 @@
   function hojeISO() {
     return new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   }
+  // Dias de hoje até a data, no calendário de Brasília. Os recortes contam do dia da coleta, e entre a meia-noite e a rotina da
+  // manhã, ou quando ela atrasa, esse dia já passou.
+  const faltam = d => d ? Math.round((Date.parse(String(d).slice(0, 10)) - Date.parse(hojeISO())) / 864e5) : null;
+  // hoje.json levado ao dia de verdade: "amanhã" vira "hoje", prazo que passou sai e a pauta é a do dia. "coleta" guarda o dia do dado.
+  function noDia(h) {
+    const hoje = hojeISO(), Qd = h.quadro, prox = h.proximo_evento;
+    if (hoje <= h.hoje) return h;
+    const evs = [...(h.pauta_semana || []), ...(prox ? [prox] : [])];
+    return { ...h, hoje, coleta: h.hoje, fora_hoje: [], pauta_hoje: evs.filter(e => e.data === hoje), pauta_semana: (h.pauta_semana || []).filter(e => e.data > hoje),
+      proximo_evento: prox && prox.data > hoje ? prox : null, recesso: h.recesso && hoje < h.recesso.fim ? h.recesso : null,
+      prazos_7: [...(h.prazos_7 || []), ...(h.prazos_folga || [])].map(p => ({ ...p, dias: faltam(p.fim) })).filter(p => p.dias >= 0 && p.dias <= 7),
+      quadro: Qd && { ...Qd, mpvs: (Qd.mpvs || []).map(m => [m[0], m[1], m[2], faltam(m[2]), ...m.slice(4)]).filter(m => m[3] == null || m[3] >= 0) } };
+  }
   function rotProp(k) {
     if (!k) return '';
     const p = String(k).split('-');
@@ -1114,7 +1127,7 @@
   }
 
   window.P = {
-    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
+    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, nomeProprio, bandeira, fotoPar, quintos, mapa,
