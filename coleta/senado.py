@@ -5,6 +5,7 @@ Grava em dados/base/senado/:
   blocos.json, liderancas.json, comissoes.json
   votacoes.json (votos nominais por ano), orientacoes.json
   agenda_plenario.json, agenda_comissoes.json, processos_pl.json
+  processos_senado.json (situação, lei gerada e apelido de cada proposição votada no Plenário do Senado)
   resultados_plenario.json (o que o Plenário do Senado e as sessões conjuntas decidiram, mês a mês, com o texto oficial)
 
 coletar() é a coleta completa (madrugada); coletar_rapida() refaz só o que muda durante o dia.

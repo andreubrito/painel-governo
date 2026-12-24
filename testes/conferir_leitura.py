@@ -22,7 +22,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
                               desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
-                              nome_bancada, nome_orgao, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase, tipo_votacao, votos_necessarios)
+                              data_da_norma, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase, tipo_votacao, votos_necessarios)
 from tratamento.modelo import SIM_VENCEU, _resultado_camara  # noqa: E402
 
 # situação do evento como a Casa manda → estado
@@ -270,6 +270,11 @@ ITENS_SENADO = [
     ("aprovado", "A matéria vai à Câmara dos Deputados.", ["aprovado", "Aprovado, vai à Câmara"]), ("aprovado", "A matéria vai à sanção.", ["aprovado", "Aprovado, vai à sanção"]),
     ("aprovado", None, ["aprovado", "Aprovado"]), ("nao_concluida", None, ["adiado", "Votação não concluída"]), (None, None, None),
 ]
+# nome completo da lei gerada → como se cita e a data dela
+NORMAS = [
+    ("Lei nº 15.190 de 08/08/2025", "Lei 15.190/2025", "2025-08-08"), ("Emenda Constitucional nº 132 de 20/12/2023", "Emenda Constitucional 132/2023", "2023-12-20"),
+    ("Lei Complementar nº 228 de 19/03/2026", "Lei Complementar 228/2026", "2026-03-19"), ("Norma sem número", "Norma sem número", None), (None, None, None),
+]
 
 FASES = EM_ANDAMENTO + ("Norma jurídica", "Convertida em lei", "Perdeu a eficácia", "Revogada", "Rejeitada", "Arquivada", "Retirada", "Encerrada", "—")
 
@@ -343,6 +348,9 @@ def main():
     for res, destino, esperado in ITENS_SENADO:
         if desfecho_item_senado(res, destino) != esperado:
             falhas.append(f"item do Senado {res!r} / {destino!r}: esperado {esperado}, veio {desfecho_item_senado(res, destino)}")
+    for nome, curta, data in NORMAS:
+        if (norma_curta(nome), data_da_norma(nome)) != (curta, data):
+            falhas.append(f"norma {nome!r}: esperado {(curta, data)}, veio {(norma_curta(nome), data_da_norma(nome))}")
     print(f"pauta: {len(ITENS)} relatos da Câmara e {len(ITENS_SENADO)} resultados do Senado")
     print(f"votações: {len(VOTACOES)} tipos, {len(RESULTADOS)} resultados e {len(BANCADAS)} nomes de bancada")
     print(f"o que se votou: {len(DELIB_CAMARA)} decisões da Câmara, {len(CITADAS)} proposições citadas e {len(DESFECHO_SENADO)} desfechos do Senado e do Congresso")
