@@ -369,7 +369,7 @@
   // o que se faz com uma ficha: pôr na lista pessoal e imprimir (ou salvar em PDF, para levar à reunião ou mandar a alguém)
   function acoes(tipo, id, rotulo) {
     const b = document.createElement('button');
-    b.className = 'bt'; b.type = 'button'; b.textContent = 'Imprimir ou PDF'; b.title = 'Imprime a aba aberta, ou salva em PDF';
+    b.className = 'bt'; b.type = 'button'; b.innerHTML = '<span class="so-desk">Imprimir ou </span>PDF'; b.setAttribute('aria-label', 'Imprimir ou PDF'); b.title = 'Imprime a aba aberta, ou salva em PDF';
     b.onclick = () => window.print();
     document.getElementById('acoes').append(botaoAcompanhar(tipo, id, rotulo), b);
   }
@@ -458,30 +458,8 @@
   let tRes;
   window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => graficos.forEach(g => { try { g.resize(); folgaDaLegenda(g); } catch (e) { /* removido */ } }), 120); });
 
-  // ---------- peças da identidade: bandeira, nome grande, azulejos, barras e mapas ----------
+  // ---------- peças da identidade: bandeira e mapas ----------
   const bandeira = (uf, cls) => UFS[uf] ? `<img class="band${cls ? ' ' + cls : ''}" src="/bandeiras/${uf}.webp" alt="" width="42" height="28" loading="lazy">` : '';
-  // as cadeiras de uma Casa: um ponto para cada uma, em colunas, na ordem dada. grupos = [[quantos, classe, nome], ...]
-  function lajes(grupos, o) {
-    o = Object.assign({ linhas: 19 }, o);
-    const L = 10;
-    let i = 0;
-    const svg = grupos.map(([n, cls, nome]) => {
-      let d = '';
-      for (let k = 0; k < n; k++, i++) d += `M${Math.floor(i / o.linhas) * L + 1} ${(i % o.linhas) * L + 5}a3.9 3.9 0 1 0 7.8 0a3.9 3.9 0 1 0-7.8 0`;
-      return `<path class="${cls}" d="${d}">${nome ? `<title>${esc(nome)}</title>` : ''}</path>`;
-    }).join('');
-    return { w: Math.ceil(i / o.linhas) * L, h: o.linhas * L, svg };
-  }
-  // barras na horizontal: [[rótulo (html), valor, texto do valor, classe]]
-  function barras(xs, max) {
-    const mx = max || Math.max(...xs.map(x => x[1]), 1);
-    return `<ol class="barras">${xs.map(([r, v, t, c]) => `<li${c ? ` class="${c}"` : ''}><span>${r}</span><i style="width:${Math.max(0.6, 100 * v / mx).toFixed(2)}%"></i><b>${t == null ? num(v) : t}</b></li>`).join('')}</ol>`;
-  }
-  // colunas por ano: [[ano, total, texto, parte]]; a parte aparece cheia dentro da coluna
-  function colunasAno(xs, alt) {
-    const mx = Math.max(...xs.map(x => x[1]), 1);
-    return `<div class="colunas-ano" role="img" aria-label="${esc(alt)}">${xs.map(([ano, v, t, p]) => `<div><b>${t}</b><span style="height:calc((100% - 52px)*${(Math.max(0, v) / mx).toFixed(4)})">${p == null ? '' : `<i style="height:${(100 * p / v).toFixed(2)}%"></i>`}</span><small>${ano}</small></div>`).join('')}</div>`;
-  }
   // cinco tons de mapa, com um quinto dos lugares em cada um. texto(v) escreve o limite de cada faixa na escala
   function quintos(vs, texto) {
     const ordem = vs.filter(v => v > 0).sort((a, b) => a - b), cortes = [1, 2, 3, 4].map(i => ordem[Math.floor(ordem.length * i / 5)]), t = v => String(texto(v)).replace('R$ ', '');
@@ -549,10 +527,6 @@
     abrir(ancora in onde ? onde[ancora] : pedida && pedida in abas ? pedida : padrao);
     return { ir };
   }
-  // faixa de números logo abaixo do alto da ficha: [[valor, rótulo]]
-  const numeros = xs => `<dl class="numeros${xs.length !== 4 ? ` numeros--${xs.length}` : ''}">${xs.map(([v, r]) => `<div><dt>${r}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-  // lista de assunto e frase, com o caminho para a aba: [[assunto, frase, aba, rótulo da aba]]
-  const conversa = its => `<dl class="conversa">${its.map(([t, f, k, r]) => `<div><dt>${t}</dt><dd>${f}${k ? ` <button type="button" data-ir="${k}">Ver ${r}</button>` : ''}</dd></div>`).join('')}</dl>`;
 
   // ---------- busca: índice leve, sugestões e tolerância a erro de digitação ----------
   // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e proposições com nome de uso (m; o sexto campo
@@ -1136,8 +1110,8 @@
 
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
-    UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar, acoes,
-    carregando, falha, grafico, desenhar, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, numeros, conversa, deUf, maiuscula, nomeProprio, bandeira, lajes, barras, colunasAno, quintos, mapa,
+    UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, acoes,
+    falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, nomeProprio, bandeira, quintos, mapa,
   };
 })();

@@ -125,7 +125,7 @@
           + `<div class="pe">${vai('programas', 'Ver os programas')}</div>${T.fontes(ref, ['municipios', 'eleicoes', 'transferencias', 'empenhos', 'novo_pac', 'mcmv', 'bolsa_familia', 'mais_medicos', 'mapas'])}`;
       },
       emendas: () => ref.em ? T.abaEmendas({ l: em, ref }) : '',
-      repasses: () => !m.rep || j < 0 ? semRep() : fx(q('i', `${m.rep.total[j] > 0 ? `<b>${Rx(m.rep.total[j])}</b> em ${ref.rep.anos[j]}${Q.variou(m.rep.total[j], m.rep.total[j - 1], ref.rep.anos[j - 1])}` : 'Repasses da União'}`, 'Pagamentos da União por mês à prefeitura e aos fundos municipais', `${mesesRep(240)}<p class="fonte">Portal da Transparência (CGU). Sem correção pela inflação. ${T.incompletos(ref)} As emendas já pagas estão dentro destes valores. O Bolsa Família vai direto às famílias e não está aqui.${m.rep_outros && m.rep_outros[j] ? ` Fora da conta: ${R(m.rep_outros[j])} pagos em ${ref.rep.anos[j]} a entidades, universidades e empresas com sede no município, que não são receita da prefeitura.` : ''}${negativo(m.rep) ? ' Valor negativo é estorno ou devolução maior que o pago no período, como está na fonte.' : ''} <a href="/sobre#municipios">Método</a></p>`))
+      repasses: () => !m.rep || j < 0 ? semRep() : fx(q('i', `${m.rep.total[j] > 0 ? `<b>${Rx(m.rep.total[j])}</b> em ${ref.rep.anos[j]}${Q.variou(m.rep.total[j], m.rep.total[j - 1], ref.rep.anos[j - 1])}` : 'Repasses da União'}`, 'Pagamentos da União por mês à prefeitura e aos fundos municipais', `${mesesRep(240)}<p class="fonte">Portal da Transparência (CGU). Sem correção pela inflação. ${T.incompletos(ref)} As emendas já pagas estão dentro destes valores. O Bolsa Família vai direto às famílias e não está aqui.${m.rep_outros && m.rep_outros[j] ? ` Fora da conta: ${R(m.rep_outros[j])} pagos em ${ref.rep.anos[j]} a entidades, universidades e empresas com sede no município, que não são receita da prefeitura.` : ''}${T.negativo(j, m.rep)} <a href="/sobre#municipios">Método</a></p>`))
         + fx(q('', 'Por tipo', `Colunas de ${ref.rep.anos[0]} a ${ref.rep.anos[ref.rep.anos.length - 1]}; a escura é ${ref.rep.anos[j]}`, T.porTipo(m.rep, ref, j, nomeCsv)), q('', 'Maiores programas', `Colunas de ${ref.rep.anos[0]} a ${ref.rep.anos[ref.rep.anos.length - 1]}; a escura é ${ref.rep.anos[j]}`, T.porAcao(m.rep, ref, j, nomeCsv, nomes)))
         + T.fontes(ref, ['transferencias']),
       politica: () => fx(...prefeitura(m, ref)) + `<div id="camara-municipal">${fx(
@@ -144,7 +144,6 @@
     });
     P.irParaAncora();
   }
-  const negativo = r => r.meses.some(x => x[0] < 0 || x[1] < 0) || r.blocos.some(([, vs]) => vs.some(x => x < 0)) || r.acoes.some(([, , vs]) => vs.some(x => x < 0));
 
   // Quem está no cargo hoje, sempre com a fonte e a data; sem confirmação, "a confirmar" com o motivo. O eleito fica ao lado.
   function prefeitura(m, ref) {
