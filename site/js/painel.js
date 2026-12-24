@@ -528,7 +528,8 @@
   const conversa = its => `<dl class="conversa">${its.map(([t, f, k, r]) => `<div><dt>${t}</dt><dd>${f}${k ? ` <button type="button" data-ir="${k}">Ver ${r}</button>` : ''}</dd></div>`).join('')}</dl>`;
 
   // ---------- busca: índice leve, sugestões e tolerância a erro de digitação ----------
-  // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e medidas provisórias com apelido (m).
+  // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e proposições com nome de uso (m; o sexto campo
+  // diz se é do Executivo).
   // busca_municipios.json acrescenta os municípios (u), do mais para o menos populoso, e os estados (e).
   // Cada item: [tipo, id, rótulo, descrição, chave de busca]. As ementas ficam em busca_proposicoes.json, que só a
   // página de resultados carrega, e só quando precisa.
@@ -536,8 +537,10 @@
   function indiceLeve() {
     if (!indLeve) {
       const chave = (...x) => { const k = semAcento(x.join(' ')).replace(/['’-]/g, ' '); return { k, pal: k.split(' ') }; };
+      // "Dep. UNIÃO-PA · fora de exercício" vira "Dep. União Brasil-PA, fora de exercício"
+      const desc = it => it[0] === 'p' ? it[3].replace(/^(Dep\.|Sen\.) (.+)-(\w*)(?: · (.*))?$/, (_, c, s, uf, x) => `${c} ${partido(s)}${uf ? '-' + uf : ''}${x ? ', ' + x : ''}`) : it[3];
       indLeve = Promise.all([json('busca.json'), json('busca_municipios.json').catch(() => null)]).then(([d, f]) => d.itens
-        .map(it => ({ t: it[0], id: it[1], rot: it[2], desc: it[3], k: it[4], pal: it[4].split(' ') }))
+        .map(it => ({ t: it[0], id: it[1], rot: it[0] === 'g' ? partido(it[2]) : it[2], desc: desc(it), k: it[4], pal: it[4].split(' '), exec: it[5] }))
         .concat(f ? f.estados.map(([uf, nome]) => ({ t: 'e', id: uf, uf, rot: nome, desc: `Estado · ${uf}`, ...chave(nome, uf) })) : [])
         .concat(f ? f.itens.map(([id, nome, uf], i) => ({ t: 'u', id, uf, rot: nome, desc: `Município · ${UFS[uf] || uf}`, ordem: 1 - i / f.itens.length, ...chave(nome, uf) })) : []));
       indLeve.catch(() => { indLeve = null; });
@@ -592,7 +595,10 @@
         else if (termos.every(x => it.k.includes(x))) p = it.k.startsWith(nq) ? 18 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 8 : 0.5;
         if (p) p += (it.ordem || 0) * 0.4;
       } else if (it.t !== 'p' && semAcento(it.rot) === nq) p = 1000;
-      else if (termos.every(x => it.k.includes(x))) p = it.k.startsWith(nq) ? 50 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 20 : 1;
+      else if (termos.every(x => it.k.includes(x))) {
+        p = it.k.startsWith(nq) ? 50 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 20 : 1;
+        if (p === 20 && it.t === 'p' && !termos.every(x => semAcento(it.rot).includes(x))) p = 14;   // só pelo nome civil: depois de quem usa o nome
+      }
       if (p) exatos.push([p + ativo, it]);
       else if (!exatos.length && termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([ativo, it]);
     }
@@ -623,12 +629,13 @@
       if (o.offsetTop < cx.scrollTop) cx.scrollTop = o.offsetTop;
       else if (o.offsetTop + o.offsetHeight > cx.scrollTop + cx.clientHeight) cx.scrollTop = o.offsetTop + o.offsetHeight - cx.clientHeight;
     };
-    const opcao = (i, href, rot, desc, tipo, casa) => `<a class="cs__op" role="option" id="csOp${i}" aria-selected="false" href="${href}"><span class="cs__op-rot">${esc(rot)}</span><span class="cs__op-desc">${esc(desc)}</span><span class="cs__op-tipo${casa ? ' cs__op-tipo--' + casa : ''}">${tipo}</span></a>`;
+    const opcao = (i, href, rot, desc, tipo, casa, foto) => `<a class="cs__op${foto ? ' cs__op--foto' : ''}" role="option" id="csOp${i}" aria-selected="false" href="${href}">${foto || ''}<span class="cs__op-rot">${esc(rot)}</span><span class="cs__op-desc">${esc(desc)}</span><span class="cs__op-tipo${casa ? ' cs__op-tipo--' + casa : ''}">${tipo}</span></a>`;
     const todos = (i, q, txt) => `<a class="cs__op cs__op--todos" role="option" id="csOp${i}" aria-selected="false" href="/busca?q=${encodeURIComponent(q)}">${txt}</a>`;
     function deItem(it, i) {
       const casa = it.t === 'p' || it.t === 'c' ? it.id.split('-')[0] : it.t === 'm' ? 'congresso' : '';
-      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : ({ g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || 'MP';
-      return opcao(i, destinoBusca(it.t, it.id), it.rot, it.t === 'u' || it.t === 'e' ? it.desc.split(' · ')[1] : it.desc, tipo, casa);
+      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : ({ g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || (/^MPV/.test(it.id) ? 'MP' : 'Proposição');
+      const foto = it.t === 'p' ? `<img src="/recortes/fotos/${encodeURIComponent(it.id)}.webp" alt="" width="30" height="30">` : it.t === 'u' || it.t === 'e' ? bandeira(it.uf, 'band--fio') : '';
+      return opcao(i, destinoBusca(it.t, it.id), it.rot, it.t === 'u' || it.t === 'e' ? it.desc.split(' · ')[1] : it.desc, tipo, casa, foto);
     }
     async function montar(q) {
       const chave = chaveDeTexto(q);
@@ -652,6 +659,7 @@
       try { m = await montar(q); } catch (e) { return; }   // sem o índice, o Enter ainda leva à página de resultados
       if (minha !== vez) return;
       cx.innerHTML = m.html; listaDe = q;
+      cx.querySelectorAll('img').forEach(im => { im.onerror = () => { im.style.visibility = 'hidden'; }; });   // quem não tem foto fica com o espaço em branco
       cx.hidden = false; cx.scrollTop = 0;
       inp.setAttribute('aria-expanded', 'true');
       ops = [...cx.querySelectorAll('[role="option"]')];

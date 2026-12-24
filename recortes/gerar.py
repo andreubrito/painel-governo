@@ -1201,7 +1201,8 @@ class Recortes:
         for k, apelido in sorted(apelidos.items(), key=lambda x: (-int(x[0].split("-")[2]), -int(x[0].split("-")[1]), x[0])):
             if apelido:
                 tipo, numero, ano = k.split("-")
-                it.append(["m", k, f"{tipo} {numero}/{ano}", curto(apelido, 140), chave_busca(f"{apelido} {tipo} {numero}/{ano}" + (f" mp {numero}" if tipo == "MPV" else ""))])
+                it.append(["m", k, f"{tipo} {numero}/{ano}", curto(apelido, 140), chave_busca(f"{apelido} {tipo} {numero}/{ano}" + (f" mp {numero}" if tipo == "MPV" else "")),
+                           1 if tipo == "MPV" or (m.props.get(k) or {}).get("executivo") else 0])
         props = []
         for k, p in m.props.items():
             props.append([k, curto(p.get("ementa"), 100), 1 if p.get("executivo") else 0])

@@ -1,13 +1,17 @@
-/* Saúde dos dados: estado de cada fonte, regras de validação, histórico e casos sem ligação */
+/* Saúde dos dados: uma linha por fonte, que abre com o que se contou e conferiu; os prefeitos no cargo; a conferência final;
+   o histórico das execuções e as proposições com pendência na fonte. */
 (function () {
   'use strict';
-  const { esc, json, num, dataHora, rotProp, lProp } = P;
+  const { esc, json, num, data, dataHora, rotProp, lProp } = P;
+  const { fx, q } = Q;
   const NIVEL = { ok: ['ok', 'Ok'], aviso: ['atencao', 'Aviso'], erro: ['ruim', 'Erro'] };
+  // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras"
+  const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Dinheiro federal', ['emendas', 'empenhos', 'transferencias']],
+    ['Municípios e programas', ['municipios', 'mapas', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac']], ['Eleições', ['tse', 'eleicoes', 'carreiras']],
+    ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']]];
 
-  function regras(rs) {
-    if (!rs || !rs.length) return '<p class="nota">Sem regras registradas nesta execução.</p>';
-    return `<ul class="itens">${rs.map(([n, m]) => `<li class="item item--sem-quando"><div class="item__o"><p class="item__txt" style="margin:0;color:var(--ink)">${esc(m)}</p></div><span class="item__lado"><span class="estado ${NIVEL[n] ? NIVEL[n][0] : ''}">${NIVEL[n] ? NIVEL[n][1] : esc(n)}</span></span></li>`).join('')}</ul>`;
-  }
+  const regras = rs => !rs || !rs.length ? '<p class="nota">Sem regras registradas nesta execução.</p>'
+    : `<ul class="rgr">${rs.map(([n, m]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span><span class="estado ${(NIVEL[n] || [''])[0]}">${NIVEL[n] ? NIVEL[n][1] : esc(n)}</span></li>`).join('')}</ul>`;
   // o que cada coletor contou, com o nome que se usa na tela (chave sem nome aqui aparece como veio, sem o sublinhado)
   const CONTAGENS = {
     discursos: 'discursos guardados', pendentes: 'parlamentares ainda sem a legislatura inteira',
@@ -28,34 +32,49 @@
     sites_vistos: 'sites já lidos', com_nome: 'com o nome do prefeito', recusam: 'recusam acesso automático', sem_site: 'sem site no endereço padrão', lidos_agora: 'lidos agora', fila: 'por ler',
     emendas: 'linhas de emenda', convenios: 'convênios', parcerias: 'parcerias', favorecidos: 'pagamentos por favorecido', movimentos: 'mudanças entre arquivos', arquivo_bytes: 'tamanho do arquivo (bytes)', bytes: 'tamanho do arquivo (bytes)',
   };
-  function dur(s) { return s == null ? '—' : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`; }
+  const dur = s => s == null ? '' : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
   // atualização rápida dos horários do dia (agenda, pauta, votações recentes, tramitação), quando é mais nova que a completa
-  function rapida(f) { return f.rapida_em && f.rapida_em > (f.ultimo_sucesso || '') ? f.rapida_em : null; }
+  const rapida = f => f.rapida_em && f.rapida_em > (f.ultimo_sucesso || '') ? f.rapida_em : null;
 
-  // quem está no cargo de prefeito: quantos confirmados, por quantas fontes, e o resultado da amostra conferida todo mês
+  // ---------- fontes ----------
+  function linhaFonte([id, f]) {
+    const [nome, ...resto] = f.nome.split(' — '), avisos = (f.regras || []).filter(r => r[0] !== 'ok').map(r => r[1]).concat((f.resumo && f.resumo.avisos) || []);
+    const nums = Object.entries(f.resumo || {}).filter(([, v]) => typeof v === 'number');
+    return `<details class="fnt" id="f-${esc(id)}"${f.ok ? '' : ' open'}><summary><span><b>${esc(nome)}</b>${resto.length ? `<span class="sub">${esc(resto.join(', '))}</span>` : ''}</span>
+        <span class="fnt__d">${f.ultimo_sucesso ? dataHora(f.ultimo_sucesso) : 'sem dado'}${rapida(f) ? `<span class="sub">rápida em ${dataHora(rapida(f))}</span>` : ''}</span>
+        <span class="estado ${f.ok ? avisos.length ? 'atencao' : 'ok' : 'ruim'}">${f.ok ? avisos.length ? `${num(avisos.length)} ${avisos.length === 1 ? 'aviso' : 'avisos'}` : 'Atualizada' : 'Falhou'}</span></summary>
+      <div class="fnt__c">${f.ok ? '' : `<p class="erro">${esc(f.mensagem || 'falha sem mensagem')}. ${f.ultimo_sucesso ? `Vale o dado coletado em ${dataHora(f.ultimo_sucesso)}${rapida(f) ? `, com atualização rápida em ${dataHora(rapida(f))}` : ''}.` : 'Sem dado anterior: os blocos desta fonte ficam vazios.'}</p>`}
+        ${nums.length ? `<dl>${nums.map(([k, v]) => `<div><dt>${esc(CONTAGENS[k] || k.replace(/_/g, ' '))}</dt><dd>${/^(ano_|ultimo_mes)/.test(k) ? v : num(Math.round(v))}</dd></div>`).join('')}</dl>` : ''}
+        <h4>O que se conferiu</h4>${regras(f.regras)}${((f.resumo && f.resumo.avisos) || []).map(a => `<p class="nota atencao">${esc(a)}</p>`).join('')}
+        <p class="sub">Última tentativa em ${dataHora(f.ultima_tentativa)}${f.segundos != null ? `, em ${dur(f.segundos)}` : ''}.</p></div></details>`;
+  }
+  function fontes(fs) {
+    const tem = new Set(TEMAS.flatMap(t => t[1])), temas = TEMAS.concat([['Outras', fs.map(x => x[0]).filter(k => !tem.has(k))]]);
+    return temas.map(([t, ids]) => { const l = ids.map(k => fs.find(x => x[0] === k)).filter(Boolean); return l.length ? `<h3 class="tit3">${t}</h3>${l.map(linhaFonte).join('')}` : ''; }).join('');
+  }
+
+  // ---------- quem está no cargo de prefeito: quantos confirmados, por quantas fontes, e o resultado da amostra conferida todo mês ----------
   const PROVA = { A: 'Ato assinado no diário oficial, ou matéria lida, com a data', B: 'Dois cadastros ou mais com o mesmo nome', C: 'Um cadastro só' };
   function prefeitos(c, mud) {
     if (!c || !c.graus) return '';
-    const cifra = (n, r) => `<div class="cifra"><span class="cifra__n">${n}</span><span class="cifra__r">${r}</span></div>`;
-    return `<section class="bloco" id="prefeitos"><div class="bloco__top"><h2>Prefeitos no cargo</h2><span class="contagem">${num(c.municipios)} municípios, em ${P.data(c.calculado_em)}</span></div>
-      <div class="cifras">${cifra(num(c.confirmados), 'com o prefeito confirmado')}${cifra(`<a href="/municipios?aba=prefeitos&prefeito=confirmar">${num(c.a_confirmar)}</a>`, 'a confirmar')}${cifra(`<a href="/municipios?aba=prefeitos&prefeito=mudou">${num(c.fora_do_eleito)}</a>`, 'trocaram de prefeito desde a eleição de 2024')}${cifra(num(c.partido_atual), 'com o partido atual conhecido')}</div>
-      <p class="nota">${num(c.confirmados_30_dias)} foram conferidos nos últimos 30 dias e ${num(c.duas_fontes)} têm duas fontes ou mais. ${c.auditados ? `Na amostra conferida à mão até ${P.data(c.auditado_em)}, ${num(c.auditados_certos)} de ${num(c.auditados)} nomes estavam certos.` : ''}${c.leitura_em ? ` Última leitura dos casos em dúvida: ${P.data(c.leitura_em)}.` : ''} <a href="/sobre#prefeitos">Como é feito</a></p>
-      <h3 style="margin-top:22px">Que prova sustenta cada nome</h3><div id="tProva"></div>
-      <p class="nota">Acerto: nos municípios em que o prefeito também assinou ato no diário oficial, o painel refaz a conta só com os cadastros e compara o nome com o de quem assinou.</p>
-      <h3 style="margin-top:22px">Trocas registradas na base</h3>${mud.linhas.length ? '<div id="tTrocas"></div>' : `<p class="vazio">Nenhuma troca de prefeito ou de partido desde ${P.data(mud.desde)}, quando o registro começou.</p>`}</section>`;
+    const l = (k, v) => `<a href="/municipios?aba=prefeitos&prefeito=${k}">${num(v)}</a>`;
+    return `<div id="prefeitos">${fx(q('', 'Prefeitos no cargo', `${num(c.municipios)} municípios, em ${data(c.calculado_em)}`, Q.regs([['Com o prefeito confirmado', num(c.confirmados), '', `${num(c.confirmados_30_dias)} nos últimos 30 dias`], ['A confirmar', l('confirmar', c.a_confirmar), '', 'sem fonte com data, ou com fontes que divergem'],
+        ['Trocaram de prefeito', l('mudou', c.fora_do_eleito), '', 'desde a eleição de 2024'], ['Com o partido atual conhecido', num(c.partido_atual), '', 'nos demais vale o da eleição']])
+        + `<p class="fonte">${c.auditados ? `Na amostra conferida à mão até ${data(c.auditado_em)}, ${num(c.auditados_certos)} de ${num(c.auditados)} nomes estavam certos. ` : ''}${c.leitura_em ? `Última leitura dos casos em dúvida: ${data(c.leitura_em)}. ` : ''}<a href="/sobre#prefeitos">Como é feito</a></p>`),
+      q('', 'Que prova sustenta cada nome', '', '<div id="tProva"></div><p class="fonte">Acerto: onde o prefeito também assinou ato no diário oficial, o painel refaz a conta só com os cadastros e compara o nome com o de quem assinou.</p>'))}
+      ${fx(q('i', 'Trocas registradas na base', '', mud.linhas.length ? '<div id="tTrocas"></div>' : `<p class="vazio">Nenhuma troca de prefeito ou de partido desde ${data(mud.desde)}, quando o registro começou.</p>`))}</div>`;
   }
-
   function tabelasPrefeitos(c, mud) {
     const parte = ([certos, total]) => total ? `${num(certos)} de ${num(total)}` : '';
     P.tabela('#tProva', {
-      linhas: ['A', 'B', 'C'].map(g => ({ id: g, grau: g, prova: PROVA[g], n: c.graus[g], diario: c.diarios_graus[g] ? parte(c.diarios_graus[g]) : '', mao: parte(c.auditoria_graus[g]) })), nomeCsv: 'prefeitos_grau_de_prova', semOrdem: true,
-      colunas: [{ id: 'grau', rot: 'Grau', cls: 'nw' }, { id: 'prova', rot: 'O que prova' }, { id: 'n', rot: 'Municípios', cls: 'n', html: x => `<a href="/municipios?aba=prefeitos&prova=${x.grau}">${num(x.n)}</a>` },
-        { id: 'diario', rot: 'Acerto contra o diário', cls: 'n', html: x => x.diario || (x.grau === 'A' ? 'é a própria prova' : '—') }, { id: 'mao', rot: 'Acerto na amostra lida à mão', cls: 'n', html: x => x.mao || '—' }],
+      linhas: ['A', 'B', 'C'].map(g => ({ id: g, grau: g, prova: PROVA[g], n: c.graus[g], diario: c.diarios_graus[g] ? parte(c.diarios_graus[g]) : '', mao: parte(c.auditoria_graus[g]) })), nomeCsv: 'prefeitos_grau_de_prova', semOrdem: true, contagem: () => '',
+      colunas: [{ id: 'prova', rot: 'O que prova' }, { id: 'n', rot: 'Municípios', cls: 'n', html: x => `<a href="/municipios?aba=prefeitos&prova=${x.grau}">${num(x.n)}</a>` },
+        { id: 'diario', rot: 'Acerto contra o diário', cls: 'n', html: x => x.diario || (x.grau === 'A' ? 'é a própria prova' : '—') }].concat(c.auditados ? [{ id: 'mao', rot: 'Acerto na amostra lida à mão', cls: 'n', html: x => x.mao || '—' }] : []),
     });
     if (mud.linhas.length) P.tabela('#tTrocas', {
       linhas: mud.linhas.map(l => Object.fromEntries(['em', 'ibge', 'municipio', 'uf', 'tipo', 'antes', 'depois', 'desde', 'grau', 'fonte', 'url'].map((k, i) => [k, l[i]]))), nomeCsv: 'prefeitos_trocas', limite: 15, ordenar: 'em', dir: 'desc',
-      colunas: [{ id: 'em', rot: 'Registrada em', cls: 'nw', html: x => P.data(x.em), ordem: 'desc' }, { id: 'municipio', rot: 'Município', v: x => `${x.municipio} (${x.uf})`, html: x => `<a href="/municipio?id=${x.ibge}#prefeitura">${esc(x.municipio)}</a> (${x.uf})` },
-        { id: 'tipo', rot: 'O que mudou' }, { id: 'antes', rot: 'Antes' }, { id: 'depois', rot: 'Depois' }, { id: 'desde', rot: 'Desde', cls: 'nw', v: x => !x.desde ? '' : x.desde.length >= 10 ? P.data(x.desde) : x.desde.split('-').reverse().join('/') },
+      colunas: [{ id: 'em', rot: 'Registrada em', cls: 'nw', html: x => data(x.em), ordem: 'desc' }, { id: 'municipio', rot: 'Município', v: x => `${x.municipio} (${x.uf})`, html: x => `<a href="/municipio?id=${x.ibge}#prefeitura">${esc(x.municipio)}</a> (${x.uf})` },
+        { id: 'tipo', rot: 'O que mudou' }, { id: 'antes', rot: 'Antes' }, { id: 'depois', rot: 'Depois' }, { id: 'desde', rot: 'Desde', cls: 'nw', v: x => !x.desde ? '' : x.desde.length >= 10 ? data(x.desde) : x.desde.split('-').reverse().join('/') },
         { id: 'fonte', rot: 'Fonte', html: x => x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.fonte)}</a>` : esc(x.fonte) }],
       csvColunas: [{ id: 'em', rot: 'Registrada em' }, { id: 'ibge', rot: 'Código do IBGE' }, { id: 'municipio', rot: 'Município' }, { id: 'uf', rot: 'UF' }, { id: 'tipo', rot: 'O que mudou' }, { id: 'antes', rot: 'Antes' }, { id: 'depois', rot: 'Depois' },
         { id: 'desde', rot: 'Desde' }, { id: 'grau', rot: 'Grau de prova' }, { id: 'fonte', rot: 'Fonte' }, { id: 'url', rot: 'Endereço' }],
@@ -64,46 +83,29 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     const el = document.getElementById('saude');
-    let s, meta, pref, mud;
-    try { [s, meta, pref, mud] = await Promise.all([json('saude.json'), json('meta.json'), json('prefeitos_cobertura.json').catch(() => null), json('prefeitos_mudancas.json').catch(() => ({ desde: null, linhas: [] }))]); } catch (e) { P.falha(el, e, 'o relatório de saúde'); return; }
-    const fs = Object.entries(s.fontes);
-    const ok = fs.filter(([, f]) => f.ok).length;
-    const rec = s.execucao.recortes || {};
-    el.innerHTML = `<section class="bloco"><div class="cifras cifras--faixa">
-        <div class="cifra"><span class="cifra__n ${ok === fs.length ? 'ok' : 'ruim'}">${ok} de ${fs.length}</span><span class="cifra__r">fontes atualizadas na última execução</span></div>
-        <div class="cifra"><span class="cifra__n">${dataHora(s.execucao.fim)}</span><span class="cifra__r">fim da última execução (horário de Brasília)</span></div>
-        <div class="cifra"><span class="cifra__n ${rec.ok ? 'ok' : 'ruim'}">${rec.ok ? 'Aprovados' : 'Reprovados'}</span><span class="cifra__r">dados do site na conferência final${rec.ok ? '' : ': vale a versão anterior'}</span></div></div></section>
-      <section class="bloco"><div class="bloco__top"><h2>Fontes</h2></div><div id="tFontes"></div></section>
+    let s, pref, mud;
+    try { [s, pref, mud] = await Promise.all([json('saude.json'), json('prefeitos_cobertura.json').catch(() => null), json('prefeitos_mudancas.json').catch(() => ({ desde: null, linhas: [] }))]); } catch (e) { P.falha(el, e, 'o relatório de saúde'); return; }
+    const fs = Object.entries(s.fontes), ruins = fs.filter(([, f]) => !f.ok), rec = s.execucao.recortes || {}, rs = rec.regras || [], fora = rs.filter(r => r[0] !== 'ok');
+    const curto = f => f.nome.split(' — ')[0].replace(/ \(.*\)/, '');
+    el.innerHTML = `<div class="fch"><p class="frase">${ruins.length ? `<b class="ruim">${num(ruins.length)}</b> de ${num(fs.length)} fontes ${ruins.length === 1 ? 'falhou' : 'falharam'} (${ruins.map(([, f]) => esc(curto(f))).join(', ')}): vale o último dado bom.` : `As <b>${num(fs.length)}</b> fontes estão atualizadas.`} A última execução terminou em ${dataHora(s.execucao.fim)}, e os dados do site ${rec.ok ? `passaram na conferência final, com ${num(rs.length)} regras` : 'não passaram na conferência final: o site continua com a versão anterior'}.</p>
+      ${fx(q('i', 'Fontes', 'Toque numa fonte para ver o que ela trouxe e o que se conferiu. A data é a da coleta em uso no site.', fontes(fs) + `<div class="acoes">${Q.csv('saude_fontes', [['Fonte', x => x[1].nome], ['Estado', x => x[1].ok ? 'Atualizada' : 'Falhou'], ['Coleta completa em uso', x => x[1].ultimo_sucesso], ['Atualização rápida', x => rapida(x[1])], ['Última tentativa', x => x[1].ultima_tentativa], ['Duração em segundos', x => x[1].segundos], ['Mensagem', x => x[1].ok ? '' : x[1].mensagem]], fs)}</div>`))}
       ${prefeitos(pref, mud)}
-      ${fs.map(([id, f]) => `<section class="bloco"><div class="bloco__top"><h3>${esc(f.nome)}</h3><span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span></div>
-        ${f.ok ? '' : `<p class="erro">${esc(f.mensagem || 'falha sem mensagem')}${f.ultimo_sucesso ? ` · vale o dado coletado em ${dataHora(f.ultimo_sucesso)}${rapida(f) ? `, com atualização rápida em ${dataHora(rapida(f))}` : ''}` : ' · sem dado anterior: os blocos desta fonte ficam vazios'}</p>`}
-        <details><summary class="lnk">Regras de validação (${(f.regras || []).length})</summary>${regras(f.regras)}</details>
-        ${f.resumo ? `<p class="nota">${Object.entries(f.resumo).filter(([k, v]) => typeof v === 'number').map(([k, v]) => `${esc(CONTAGENS[k] || k.replace(/_/g, ' '))}: <b>${/^(ano_|ultimo_mes)/.test(k) ? v : num(Math.round(v))}</b>`).join(' · ')}</p>` : ''}
-        ${(f.resumo && f.resumo.avisos || []).map(a => `<p class="nota atencao">${esc(a)}</p>`).join('')}</section>`).join('')}
-      <section class="bloco"><div class="bloco__top"><h2>Conferência final dos dados do site</h2></div><p class="bloco__sub">Feita depois de juntar as fontes e antes de publicar. Se uma regra falha, o site fica com a versão anterior.</p>${regras(rec.regras)}</section>
-      <section class="bloco"><div class="bloco__top"><h2>Histórico de execuções</h2><span class="contagem">últimas ${num(s.historico.length)}</span></div><div id="tHist"></div></section>
-      <section class="bloco"><div class="bloco__top"><h2>Proposições com pendência na fonte</h2></div>
-        <p class="bloco__sub">Casos que o painel não resolve sozinho. Proposição do Executivo achada no Senado com o mesmo tipo, número e ano, mas sem indicação de que veio da Câmara: fica fora da ligação até conferência. Número repetido em dois registros da Câmara: vale o mais antigo.</p><div id="tLig"></div></section>`;
+      ${fx(q('', 'Conferência final dos dados do site', 'Feita depois de juntar as fontes e antes de publicar. Se uma regra falha, o site fica com a versão anterior.', `${fora.length ? regras(fora) : ''}<details class="fnt fnt--s"><summary><span>${fora.length ? `As outras ${num(rs.length - fora.length)} regras passaram` : `As ${num(rs.length)} regras passaram`}</span></summary><div class="fnt__c">${regras(rs.filter(r => r[0] === 'ok'))}</div></details>`),
+        q('', 'Últimas execuções', 'Completa todo dia às 6h07; rápida às 13h07 e às 18h07, de segunda a quinta, com agenda, pauta, votações recentes, tramitação do Executivo e prazos', '<div id="tHist"></div>'))}
+      ${fx(q('i', 'Proposições com pendência na fonte', 'Casos que o painel não resolve sozinho: a do Executivo achada no Senado com o mesmo número, mas sem indicação de que veio da Câmara, e o número repetido em dois registros da Câmara, em que vale o mais antigo.', '<div id="tLig"></div>'))}</div>`;
     if (pref && pref.graus) tabelasPrefeitos(pref, mud);
-    P.tabela('#tFontes', {
-      linhas: fs.map(([id, f]) => Object.assign({ id }, f)), nomeCsv: 'saude_fontes', semOrdem: true, limite: 10,
-      colunas: [{ id: 'nome', rot: 'Fonte' }, { id: 'ok', rot: 'Estado', bloco: 'dest', v: f => f.ok ? 'Atualizada' : 'Falhou', html: f => `<span class="estado ${f.ok ? 'ok' : 'ruim'}">${f.ok ? 'Atualizada' : 'Falhou'}</span>` },
-        { id: 'ultimo_sucesso', rot: 'Coleta completa em uso', cls: 'nw', html: f => dataHora(f.ultimo_sucesso) },
-        { id: 'rapida_em', rot: 'Atualização rápida', cls: 'nw', v: f => rapida(f) || '', html: f => rapida(f) ? dataHora(rapida(f)) : '—' }, { id: 'ultima_tentativa', rot: 'Última tentativa', cls: 'nw', html: f => dataHora(f.ultima_tentativa) },
-        { id: 'segundos', rot: 'Duração', cls: 'n', html: f => dur(f.segundos) }],
-    });
     P.tabela('#tHist', {
-      linhas: s.historico.slice().reverse(), nomeCsv: 'historico_execucoes', limite: 15, ordenar: 'inicio', dir: 'desc',
+      linhas: s.historico.slice().reverse(), nomeCsv: 'historico_execucoes', limite: 6, ordenar: 'inicio', dir: 'desc', semOrdem: true, contagem: () => '',
       colunas: [{ id: 'inicio', rot: 'Início', cls: 'nw', html: h => dataHora(h.inicio), ordem: 'desc' },
-        { id: 'modo', rot: 'Tipo', v: h => ({ rapida: 'rápida', recortes: 'só montagem' })[h.modo] || 'completa' },
-        { id: 'fontes', rot: 'Fontes', v: h => Object.entries(h.fontes).map(([f, r]) => `${f}: ${r.ok ? 'ok' : 'falhou'}`).join(', ') || 'sem coleta',
-          html: h => Object.keys(h.fontes).length ? Object.entries(h.fontes).map(([f, r]) => `<span class="${r.ok ? '' : 'ruim'}">${esc(P.FONTES[f] || f)}: ${r.ok ? 'ok' : 'falhou'}</span>`).join('<br>') : '<small>sem coleta: só a montagem dos dados do site</small>' },
-        { id: 'recortes_ok', rot: 'Conferência final', bloco: 'dest', htmlBloco: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">dados ${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>`, v: h => h.recortes_ok ? 'aprovados' : 'reprovados', html: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>` },
-        { id: 'fim', rot: 'Fim', cls: 'nw', html: h => dataHora(h.fim) }],
+        { id: 'fontes', rot: 'O que rodou', v: h => Object.entries(h.fontes).map(([f, r]) => `${f}: ${r.ok ? 'ok' : 'falhou'}`).join(', ') || 'só a montagem',
+          html: h => { const l = Object.entries(h.fontes), r = l.filter(x => !x[1].ok); return !l.length ? 'só a montagem' : `${{ rapida: 'rápida' }[h.modo] || 'completa'}, ${num(l.length)} ${l.length === 1 ? 'fonte' : 'fontes'}${r.length ? `<span class="sub ruim">falhou: ${r.map(x => esc(P.FONTES[x[0]] || x[0])).join(', ')}</span>` : ''}`; } },
+        { id: 'recortes_ok', rot: 'Conferência', bloco: 'dest', htmlBloco: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">dados ${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>`, v: h => h.recortes_ok ? 'aprovados' : 'reprovados', html: h => `<span class="${h.recortes_ok ? 'ok' : 'ruim'}">${h.recortes_ok ? 'aprovados' : 'reprovados'}</span>` }],
+      csvColunas: [{ id: 'inicio', rot: 'Início' }, { id: 'fim', rot: 'Fim' }, { id: 'modo', rot: 'Tipo', v: h => ({ rapida: 'rápida', recortes: 'só montagem' })[h.modo] || 'completa' }, { id: 'fontes', rot: 'Fontes', v: h => Object.entries(h.fontes).map(([f, r]) => `${f}: ${r.ok ? 'ok' : 'falhou'}`).join(', ') }, { id: 'ok', rot: 'Conferência final', v: h => h.recortes_ok ? 'aprovados' : 'reprovados' }],
     });
     P.tabela('#tLig', {
-      linhas: s.sem_ligacao || [], nomeCsv: 'proposicoes_com_pendencia', limite: 20, vazio: 'Nenhum caso pendente.',
+      linhas: s.sem_ligacao || [], nomeCsv: 'proposicoes_com_pendencia', limite: 20, vazio: 'Nenhum caso pendente.', contagem: n => `${num(n)} ${n === 1 ? 'caso' : 'casos'}`,
       colunas: [{ id: 'chave', rot: 'Proposição', v: x => rotProp(x.chave), html: x => lProp(x.chave) }, { id: 'motivo', rot: 'Motivo', cls: 'larga' }],
     });
+    P.irParaAncora();
   });
 })();

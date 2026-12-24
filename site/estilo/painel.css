@@ -93,6 +93,11 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .cs__op-rot{grid-column:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cs__op-desc{grid-column:1;font-size:13.5px;color:var(--sec);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cs__op-tipo{grid-column:2;grid-row:1 / span 2;font-size:13px;color:var(--sec);white-space:nowrap}
+.cs__op--foto{grid-template-columns:32px minmax(0,1fr) auto}
+.cs__op--foto > :is(img,.band){grid-column:1;grid-row:1 / span 2;justify-self:center}
+.cs__op--foto > img:not(.band){width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 15%}
+.cs__op--foto > .band{width:27px;height:19px;border-radius:2px}
+.cs__op--foto > :is(.cs__op-rot,.cs__op-desc){grid-column:2}.cs__op--foto > .cs__op-tipo{grid-column:3}
 .cs__op:hover,.cs__op[aria-selected="true"]{background:var(--tinta);color:var(--ink)}
 .cs__op--todos{display:block;color:var(--area)}
 .cs__op--todos:hover,.cs__op--todos[aria-selected="true"]{color:var(--area)}
@@ -545,8 +550,14 @@ a.placa:hover{text-decoration:underline;text-underline-offset:3px}
 .tempo p{margin:2px 0 0;font-size:15px;color:var(--sec);overflow-wrap:anywhere}
 
 /* busca */
-.res-grupo{margin:30px 0 0}
-.res-grupo h2{font-size:18px}
+/* resultados: pessoas e lugares em colunas, com a foto ou a bandeira; proposições uma por linha */
+.ach{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.ach li{position:relative;padding:11px 0;border-bottom:1px solid var(--line);min-width:0}
+.ach a{color:inherit;text-decoration:none}.ach a::after{content:"";position:absolute;inset:0}.ach li:hover a,.ach a:focus-visible{color:var(--area)}
+.ach .band{width:27px;height:19px;border-radius:2px;flex:none}
+.ach--r{grid-template-columns:minmax(0,1fr)}
+.ach--r li{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:2px 20px;align-items:baseline}
+.ach--r a{color:var(--area)}
 .res-mais{margin:22px 0 0}
 .res-mais .bt{height:auto;min-height:44px;padding:8px 18px;white-space:normal;text-align:left}
 /* saúde dos dados */
@@ -945,6 +956,24 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .passos dl{margin:0}.passos dl > div{margin-top:10px}.passos dt{font-size:13px;line-height:18px;color:var(--sec)}.passos dd{margin:0;font-size:15px;line-height:21px;overflow-wrap:anywhere}
 .passos .sub{margin-top:8px}.passos dd .sub{display:block;margin-top:2px}
 .vts--2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}.vts--2 .vt{align-content:start}.vts > .vt.vt:nth-last-child(-n+1){border-bottom:0}.vt .vt__q{grid-column:1/-1;margin-top:-2px}#tram{margin-top:20px}
+/* Saúde dos dados: uma linha por fonte, que abre com o que se contou e o que se conferiu */
+.fnt{border-bottom:1px solid var(--line)}
+.fnt > summary{display:grid;grid-template-columns:minmax(0,1fr) 170px 116px 14px;gap:4px 24px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}
+.fnt > summary::-webkit-details-marker{display:none}
+.fnt > summary::after{content:"";width:8px;height:8px;border:solid var(--sec);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);justify-self:center}
+.fnt[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
+.fnt > summary:hover b{color:var(--area)}.fnt b{font-weight:400}
+.fnt--s > summary{grid-template-columns:minmax(0,1fr) 14px}
+.fnt__c{padding:6px 0 26px}
+.fnt__c dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px 32px;margin:0}
+.fnt__c dt{font-size:13px;line-height:18px;color:var(--sec)}.fnt__c dd{margin:0;font-size:18px;line-height:24px;font-weight:300}
+.fnt__c h4{font-size:14px;line-height:20px;font-weight:500;margin-top:22px}
+.fnt__c > .sub{margin-top:12px}
+.rgr{list-style:none;margin:6px 0 0;padding:0}
+.rgr li{display:flex;justify-content:space-between;gap:20px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:21px}
+#prefeitos .regs{margin-top:22px}
+.rgr li:last-child{border-bottom:0}.rgr li > span:first-child{min-width:0;overflow-wrap:anywhere}
+
 /* ranking com foto pequena ao lado da barra */
 .rk{margin-top:14px}
 .rk li{display:grid;grid-template-columns:22px 36px minmax(0,1fr);gap:0 12px;align-items:center;padding:7px 0}
@@ -1153,6 +1182,11 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
   .fch .cols{gap:8px}.fch .cols.mm{gap:1px}
   .bh li,.rk .c,.tq,.ord,.traj li,.traj h3,.elei h3,.abt h3{font-size:16px;line-height:22px}
   .tq :is(th,td){padding-right:12px}.tq :is(th,td):nth-child(n+2){white-space:normal}
+  .ach{grid-template-columns:minmax(0,1fr)}.ach a{font-size:16px}
+  .ach--r li{grid-template-columns:minmax(0,1fr);gap:2px 0}
+  .fnt > summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:6px 12px}.fnt > summary > .fnt__d{grid-column:1;grid-row:2;font-size:14px;line-height:20px;color:var(--sec)}
+  .fnt > summary > .fnt__d .sub{display:inline;margin-left:8px}
+  .fnt--s > summary{grid-template-columns:minmax(0,1fr) 14px}.fnt__c dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
   .passos{display:block;margin-top:20px}.passos > li,.passos > li:last-child{padding:0 0 24px 26px;border-top:0;border-left:2px solid var(--line-2);margin-left:6px}
   .passos > .feito{border-color:var(--area)}.passos > li:last-child{border-color:transparent;padding-bottom:0}.passos > li::before{left:-8px;top:4px}
   .passos dl > div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 12px;margin-top:8px}.passos dt{line-height:21px}
