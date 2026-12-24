@@ -37,7 +37,7 @@ from collections import Counter, defaultdict
 from recortes import fotos_tse, mapas, perfil, prefeitos, regiao
 from recortes.emendas import grupo, nome_proprio
 from tratamento import acoes
-from tratamento.acentos import Acentos, siglas
+from tratamento.acentos import Acentos, pontuacao, siglas
 from tratamento.modelo import chave_busca
 from tratamento.municipios import BLOCOS, CAPITAIS, DESTINO_SQL, Municipios, bloco_da_acao, ligar_candidatos, nome_acao, partido, visao_novo_pac
 
@@ -92,7 +92,7 @@ class _Nomes:
 def nome_urna(s):
     """Nome de urna da fonte, em maiúsculas: "PROF. JOÃO DA SAÚDE" → "Prof. João da Saúde"; "JHC" fica como está.
     Acento que falta no registro do TSE não é posto: é o nome da pessoa."""
-    return siglas(nome_proprio(s)) if s and s.isupper() else s
+    return siglas(nome_proprio(pontuacao(s))) if s and s.isupper() else s
 
 
 # as abreviações com que a fonte começa o nome de um empreendimento ("RES, SANTA CRUZ", "COND RESID NOVA VIDA")
@@ -128,6 +128,7 @@ class _Gerador:
         self.q = lambda s: self.con.execute(s).fetchall()
         self.base = m.base
         self.ac = Acentos(m.base)
+        self.cidades = {acoes.sem_acento(x["nome"]): x["nome"] for x in self.T.lista.values()}       # para o nome das obras (acoes.escrita)
         self.f = {i: {} for i in self.T.lista}          # partes de cada ficha de município
         self.e = {uf: {} for uf in self.T.ufs}          # partes de cada ficha de estado
         self.lin = {i: {} for i in self.T.lista}        # números da lista
@@ -175,6 +176,10 @@ class _Gerador:
             self.uf[uf]["medianas"] = self.P.medianas([i for _, i in por_uf[uf]])
         self.numeros_perfil = {i: self.P.resumo(i) for i in self.T.lista} | {uf: self.P.resumo(c) for uf, c in codigo.items()}
 
+    def acao(self, codigo, nome):
+        """O nome da ação do orçamento como vai à página."""
+        return acoes.escrita(self.ac.texto(nome_acao(codigo, nome)), self.cidades)
+
     # ------------------------------------------------------------------ repasses
     def repasses(self):
         if not self.tem["transferencias"]:
@@ -187,7 +192,7 @@ class _Gerador:
             from read_parquet('{arq}/2*.parquet', filename = true) group by all""")
         acoes = {}
         for tipo, acao, funcao, nome, _ in q("select tipo, acao, arg_max(funcao, valor), arg_max(nome_acao, mes), sum(valor) from t group by 1, 2"):
-            acoes[(tipo, acao)] = (bloco_da_acao(tipo, acao, funcao), self.ac.texto(nome_acao(acao, nome)))
+            acoes[(tipo, acao)] = (bloco_da_acao(tipo, acao, funcao), self.acao(acao, nome))
         con.execute("create table ac(tipo varchar, acao varchar, bloco varchar, nome varchar)")
         con.executemany("insert into ac values (?, ?, ?, ?)", [(t, a, b, n) for (t, a), (b, n) in acoes.items()])
         con.execute("""create table tm as select c.ibge, m.uf, t.mes, t.mes // 100 as ano, ac.bloco, ac.nome, t.tipo like 'Constitucionais%' as const, sum(t.valor) as valor
@@ -333,7 +338,7 @@ class _Gerador:
             return n_autor(("a", ai), [a["n"], a["pid"], grupo(a), a["partido"], a["uf"]])
 
         def acao(nome):
-            oficial = self.ac.texto(nome_acao(None, nome))
+            oficial = self.acao(None, nome)
             return n_acao(oficial, [acoes.curta(nome) or oficial, oficial])
         dias = lambda d: (d - DIA_ZERO).days if d else None
         # a linha de pagamento da fonte não traz a ação ("Múltiplo"): vale a do empenho
@@ -405,7 +410,7 @@ class _Gerador:
                 select t, d, codigo, ai, ibge, ufm, acao, em, count(*) over (partition by t), sum(em) over (partition by t)
                 from g qualify row_number() over (partition by t order by em desc, codigo, ibge) <= 10 order by t, em desc"""):
             x = novos.setdefault(t, {"n": n, "v": _i(tot), "l": []})
-            x["l"].append([d.isoformat(), cod, ai, i, lista[i]["nome"] if i else None, uf, acoes.curta(nome_acao(None, ac)) or self.ac.texto(nome_acao(None, ac)), _i(em)])
+            x["l"].append([d.isoformat(), cod, ai, i, lista[i]["nome"] if i else None, uf, acoes.curta(nome_acao(None, ac)) or self.acao(None, ac), _i(em)])
         self.gravar(self.saida, "emendas/resumo.json", {
             "de": de.isoformat(), "ate": self.emendas_ate, "mes": {g: sorted([a, v] for a, v in x.items()) for g, x in mes.items()},
             "ate_dia": ate_dia, "cidades": cidades, "novos": novos, "fonte": self.fonte("empenhos")})

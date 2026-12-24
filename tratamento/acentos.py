@@ -15,6 +15,15 @@ ABREVIADAS = {"dr", "drs", "sr", "srs", "jr", "pr", "prf", "prfª", "st", "sgt",
 # siglas com vogal, que se escrevem inteiras em maiúsculas. As que se leem como palavra ficam como estão: Samu, Apae, Cras
 COM_VOGAL = {"aabb", "acm", "acs", "inss", "oab", "ong", "pac", "pco", "psol", "sos", "sus", "ubs", "upa", "uti"}
 
+# deslizes de digitação da fonte: espaço antes do sinal ("São Paulo , a", "os destaques . Sim: 210") e sinal repetido ("Febre Zika..", "de 2019. . Sim: 461")
+_ANTES_DO_SINAL = re.compile(r"(?<=[\w)\]”\"%]) +(?=[.,;](?:\s+(?![.,;])|\s*$))")
+_REPETIDO = re.compile(r"(?<![.,;])(?<![.,;] )([.,;]) ?\1(?![.,;]| [.,;])")
+
+
+def pontuacao(s):
+    """O texto da fonte sem o espaço antes do ponto e da vírgula e sem o sinal repetido. Reticências ficam."""
+    return _ANTES_DO_SINAL.sub("", _REPETIDO.sub(r"\1", s))
+
 
 def sem_acento(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")

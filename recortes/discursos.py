@@ -11,6 +11,8 @@ import html
 import re
 from collections import Counter, defaultdict
 
+from tratamento.acentos import pontuacao
+
 ROTULOS = ("apoia", "critica", "misto", "cita", "nao_trata")
 AVALIAM = ("apoia", "critica", "misto")
 MINIMO_AVALIAM = 5   # com menos discursos que avaliam o governo, a ficha mostra a contagem, sem a porcentagem
@@ -27,7 +29,7 @@ def _tipo(t):
 
 def _texto(t):
     """Texto da fonte com as entidades trocadas; o travessão do Windows (byte 0x96) chega como caractere de controle."""
-    return re.sub("[\x80-\x9f]", lambda m: bytes([ord(m.group())]).decode("cp1252", "ignore"), html.unescape(t or ""))
+    return pontuacao(re.sub("[\x80-\x9f]", lambda m: bytes([ord(m.group())]).decode("cp1252", "ignore"), html.unescape(t or "")))
 
 
 def _fala(t):

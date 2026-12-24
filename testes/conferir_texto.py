@@ -19,7 +19,11 @@ sys.path.insert(0, RAIZ)
 from recortes.discursos import _fala  # noqa: E402
 from recortes.gerar import curto, limpo, titulo_evento  # noqa: E402
 from recortes.municipios import nome_moradias, nome_urna  # noqa: E402
+from tratamento.acoes import escrita, sem_acento  # noqa: E402
 from tratamento.modelo import ementa_atual, relatoria  # noqa: E402
+
+CIDADES = {sem_acento(x): x for x in ("Florianópolis", "São Miguel do Oeste", "Petrolina", "Natal", "Saúde")}
+acao = lambda s: escrita(s, CIDADES)  # noqa: E731
 
 # Marca de elemento HTML conhecido (a fonte também usa < e > em texto comum, como "<Não Definido>"), entidade ou estilo.
 NOMES_HTML = (r"(?:"
@@ -65,6 +69,13 @@ DEFEITOS = [
     (ementa_atual, "COMUNICO a prisão de FULANO DE TAL (Deputado Federal pelo Rio de Janeiro, CPF no 123.456.789-09), por mim decretada",
      "COMUNICO a prisão de FULANO DE TAL (Deputado Federal pelo Rio de Janeiro), por mim decretada"),
     (limpo, "O Espírito Santo e Minas Gerais , e dá outras providências..", "O Espírito Santo e Minas Gerais, e dá outras providências."),
+    (limpo, "Aprovado o Projeto de Lei nº 3.181, de 2025, ressalvados os destaques . Sim: 210; não: 166 ; total: 376.",
+     "Aprovado o Projeto de Lei nº 3.181, de 2025, ressalvados os destaques. Sim: 210; não: 166; total: 376."),
+    (limpo, "Proposta de Emenda à Constituição n° 221, de 2019. . Sim: 461; Não: 19;", "Proposta de Emenda à Constituição n° 221, de 2019. Sim: 461; Não: 19;"),
+    (ementa_atual, "o art. 17 da Lei Complementar nº 150, de 1º de junho de 2015, , para prever a multa .", "o art. 17 da Lei Complementar nº 150, de 1º de junho de 2015, para prever a multa."),
+    (limpo, "Entendo, data maxima venia . . . que foi uma medida... correta.", "Entendo, data maxima venia . . . que foi uma medida... correta."),
+    (limpo, "Em razão da extinção da Comissão de Viação e Transportes,, esta proposição fica pendente", "Em razão da extinção da Comissão de Viação e Transportes, esta proposição fica pendente"),
+    (nome_urna, "PROF . MARCILENE", "Prof. Marcilene"),
     (lambda s: nome_moradias(s, "Rural"), "Construção de unidades no Município de Barra D?Alcântara ?PI.", "Construção de unidades no Município de Barra D'Alcântara - PI"),
     (lambda s: nome_moradias(s, "Rural"), "Provisão habitacional em Acrelândia?AC", "Provisão habitacional em Acrelândia-AC"),
     (lambda s: nome_moradias(s, "FAR - Compra Assistida"), None, "Compra assistida"),
@@ -74,6 +85,14 @@ DEFEITOS = [
     (nome_urna, "ACM NETO", "ACM Neto"),
     (nome_urna, "DENIS DO SAMU", "Denis do Samu"),
     (nome_urna, "PROF.. RAQUEL ROLL", "Prof. Raquel Roll"),
+    # o nome oficial da ação do orçamento, já com acento, com crase, nome próprio, cidade, sigla e rodovia na forma certa
+    (acao, "Apoio a implantação do cinturao das águas do ceará", "Apoio à implantação do Cinturão das Águas do Ceará"),
+    (acao, "Adequação de trecho rodoviário - florianópolis - são miguel do oeste - na br-282/sc", "Adequação de trecho rodoviário - Florianópolis - São Miguel do Oeste - na BR-282/SC"),
+    (acao, "Adequação da travessia urbana de petrolina nas br?s-407/428/pe", "Adequação da travessia urbana de Petrolina nas BRs 407/428/PE"),
+    (acao, "Representação judicial e extrajudicial da união e SUAS autarquias e fundações federais", "Representação judicial e extrajudicial da União e suas autarquias e fundações federais"),
+    (acao, "Apoio a projetos de infraestrutura turística", "Apoio a projetos de infraestrutura turística"),
+    (acao, "Apoiar a implementação de melhorias sanitárias domiciliares", "Apoiar a implementação de melhorias sanitárias domiciliares"),
+    (acao, "Infraestrutura no Calha Norte", "Infraestrutura no Calha Norte"),
     (lambda x: relatoria(*x), ("Gustinho Ribeiro ", "REPUBLIC-SE", "PLEN"), "Gustinho Ribeiro (REPUBLICANOS-SE), no Plenário"),
     (lambda x: relatoria(*x), ("Dani Cunha ", "UNIÃO/RJ", "CMO"), "Dani Cunha (UNIÃO-RJ), na CMO"),
     (lambda x: relatoria(*x), ("Aliel Machado", "PV-PR", "PL261424"), "Aliel Machado (PV-PR), na comissão especial"),
