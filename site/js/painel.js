@@ -366,6 +366,16 @@
     return b;
   }
 
+  // o que se faz com uma ficha: pôr na lista pessoal e imprimir (ou salvar em PDF, para levar à reunião ou mandar a alguém)
+  function acoes(tipo, id, rotulo) {
+    const b = document.createElement('button');
+    b.className = 'bt'; b.type = 'button'; b.textContent = 'Imprimir ou PDF'; b.title = 'Imprime a aba aberta, ou salva em PDF';
+    b.onclick = () => window.print();
+    document.getElementById('acoes').append(botaoAcompanhar(tipo, id, rotulo), b);
+  }
+  // no papel, o rodapé diz de que endereço saiu e quando
+  window.addEventListener('beforeprint', () => { const e = document.getElementById('impresso'), d = new Date(); if (e) e.textContent = `Impresso em ${d.toLocaleDateString('pt-BR')} às ${d.getHours()}h${String(d.getMinutes()).padStart(2, '0')} de ${location.host}${location.pathname}${location.search}`; });
+
   // ---------- estados da página ----------
   function carregando(el, txt) { (typeof el === 'string' ? document.querySelector(el) : el).innerHTML = `<p class="carregando">${esc(txt || 'Carregando…')}</p>`; }
   // op.registro: a pasta da ficha (o arquivo que falta ali é endereço errado, e não falha de serviço), com onde procurar
@@ -1126,7 +1136,7 @@
 
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
-    UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
+    UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar, acoes,
     carregando, falha, grafico, desenhar, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, numeros, conversa, deUf, maiuscula, nomeProprio, bandeira, lajes, barras, colunasAno, quintos, mapa,
   };

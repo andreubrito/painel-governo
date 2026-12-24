@@ -1,6 +1,6 @@
 <!--{"titulo": "Busca", "js": ["pecas.js", "paginas/busca.js"], "sem_busca": true}-->
 <div class="cab"><div><h1 id="buscaTit">Buscar</h1><p class="cab__sub">Parlamentares, partidos, comissões, cidades, estados e proposições: pelo nome, pela sigla, pelo número (PL 1087/2025) ou por palavras da ementa.</p></div></div>
-<form class="filtros" id="buscaForm" role="search">
+<form class="filtros" id="buscaForm" role="search" aria-label="Refazer a busca">
   <label class="campo" style="flex:1 1 210px"><span>Procurar</span><input class="inp" id="buscaQ" name="q" type="search" autocomplete="off" placeholder="Nome, cidade, sigla ou proposição" autocapitalize="off" spellcheck="false"></label>
   <button class="bt bt--pri" type="submit">Buscar</button>
   <label class="campo"><span>Tipo</span><select class="sel" id="buscaTipo" name="tipo"><option value="">Tudo</option><option value="p">Parlamentares</option><option value="g">Partidos</option><option value="c">Comissões</option><option value="u">Municípios</option><option value="e">Estados</option><option value="r">Proposições</option></select></label>

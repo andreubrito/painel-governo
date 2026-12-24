@@ -28,7 +28,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'discursos', 'voltar', 'cabecalho', 'dica', 'atalho'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -850,7 +850,7 @@ const ROTAS_PADRAO = [
         }
         // a página Sobre: termos e situações com fonte, filtro na URL e âncora
         await pg.goto(base + '/sobre#glossario', { waitUntil: 'networkidle', timeout: 60000 });
-        await pg.waitForSelector('#glos [id^="g-"]', { timeout: 15000 });
+        await pg.waitForSelector('#glos [id^="g-"]', { state: 'attached', timeout: 15000 });   // os grupos começam recolhidos
         const so = await pg.evaluate(async () => {
           const g = await (await fetch('/recortes/glossario.json')).json();
           const termos = [...document.querySelectorAll('#glos [id^="g-"]')];
@@ -1000,6 +1000,24 @@ const ROTAS_PADRAO = [
         confere(/aba=repasses/.test(re.url) && re.fpm, `${L} os repasses do estado aparecem por tipo de transferência`, re);
       } catch (e) { confere(false, `${L} interações`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
+    }
+    // larguras entre os pontos medidos nas rotas: nenhuma tabela, barra ou texto sai do próprio bloco e cobre o vizinho
+    // (24/12/2026: a tabela das cinco regiões passava 43 pixels para cima da coluna ao lado, em 900)
+    for (const r of so('meio', ['/', '/congresso', '/estados', '/emendas', '/municipios?aba=programas', '/parlamentar?id=camara-160541', '/municipio?id=2611606', '/estado?uf=PE', '/partido?sigla=PT', '/congresso/bancadas'])) {
+      const pg = await nav.newPage({ extraHTTPHeaders: extra }), ruins = [];
+      try {
+        await pg.setViewportSize({ width: 1280, height: 900 });
+        await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
+        for (const w of [640, 900, 1000, 1081, 1180]) {
+          await pg.setViewportSize({ width: w, height: 900 }); await pg.waitForTimeout(150);
+          ruins.push(...await pg.evaluate(w => [...document.querySelectorAll('.tq,.q > *,.bh li,.rk li')].filter(e => e.offsetParent !== null).map(e => {
+            const p = e.closest('.q') || e.parentElement, sai = Math.round(e.getBoundingClientRect().right - p.getBoundingClientRect().right);
+            return sai > 1 ? `${w}: ${e.className || e.tagName} passa ${sai} px em “${(p.querySelector('h2') || {}).textContent || ''}”` : null;
+          }).filter(Boolean).slice(0, 4), w));
+        }
+      } catch (e) { ruins.push(e.message.slice(0, 200)); }
+      confere(!ruins.length, `${r}: nada sai do próprio bloco entre 640 e 1.180 pixels`, ruins);
+      await pg.close();
     }
     // cabeçalho do computador numa linha só, de 861 a 1.920 pixels, no alto da página e depois de rolar
     if (blocos.includes('cabecalho')) {

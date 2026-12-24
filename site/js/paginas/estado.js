@@ -75,7 +75,7 @@
       <div class="abre"><div>${governo()}${assembleia()}
         ${Q.satelite(e.sat, e.nome, `Imagem de satélite de ${e.nome} e dos estados em volta`, br && Q.encarte({ w: br.w, h: br.h, d: br.uf.map(x => x[1]).join('') }, caminho, 'No Brasil', 62), ref.satelite)}</div>
       <div>${regs}${Q.aberto([falta > 0 && ['emendas', R(falta), `em emendas empenhadas para ${oEstado} e ainda não pagas`], og && og.vigentes > 0 && ['programas', n(og.vigentes), 'moradias do Minha Casa, Minha Vida por entregar'], pac && ['programas', n(pm[0] + po[0]), `propostas no Novo PAC, ${R(pm[1] + po[1])}`]].filter(Boolean))}</div></div></section>`;
-    document.getElementById('acoes').appendChild(P.botaoAcompanhar('estado', uf, e.nome));
+    P.acoes('estado', uf, e.nome);
 
     // ---------- mapa das cidades ----------
     const L = Object.fromEntries(mun.map(m => [m.id, m])), st = { k: MET[P.param('mapa')] ? P.param('mapa') : Object.keys(MET)[0], p: P.param('partido', ''), q: P.param('q', '') };
@@ -86,7 +86,7 @@
     function mapaCidades(k, p) {
       if (!d.mapa) return '<p class="sub">O mapa não está disponível nesta atualização.</p>';
       const f = faixas(k), M = MET[k];
-      return `<svg class="mv${p ? ' so' : ''}" viewBox="0 0 ${d.mapa.w} ${d.mapa.h}" role="img" aria-label="Mapa ${P.deUf(uf)} por município: ${esc(M[0])}">${d.mapa.m.map(([id, dd]) => { const m = L[id]; if (!m) return ''; const x = M[1](m); return `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(m.nome)}"><path class="v${tom(f, x)}${p && m.part === p ? ' sim' : ''}" d="${dd}" data-d="${esc(`<b>${esc(m.nome)}</b><br>${T.governa(m)}<br>${k === 'populacao' ? '' : `${esc(M[0])}: ${x > 0 ? M[2](x) + (k === 'bolsa' ? ' famílias por mil habitantes' : '') : 'sem registro'}<br>`}${n(m.pop)} habitantes`)}"/></a>`; }).join('')}</svg>`;
+      return `<svg class="mv${p ? ' so' : ''}" viewBox="0 0 ${d.mapa.w} ${d.mapa.h}" role="group" aria-label="Mapa ${P.deUf(uf)} por município: ${esc(M[0])}">${d.mapa.m.map(([id, dd]) => { const m = L[id]; if (!m) return ''; const x = M[1](m); return `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(m.nome)}"><path class="v${tom(f, x)}${p && m.part === p ? ' sim' : ''}" d="${dd}" data-d="${esc(`<b>${esc(m.nome)}</b><br>${T.governa(m)}<br>${k === 'populacao' ? '' : `${esc(M[0])}: ${x > 0 ? M[2](x) + (k === 'bolsa' ? ' famílias por mil habitantes' : '') : 'sem registro'}<br>`}${n(m.pop)} habitantes`)}"/></a>`; }).join('')}</svg>`;
     }
     const legenda = k => { const f = faixas(k), t = MET[k][2]; return `<div class="leg2">${[`até ${t(f[0])}`, ...f.slice(0, 3).map((x, i) => `${t(x)} a ${t(f[i + 1])}`), `${t(f[3])} ou mais`].map((x, i) => `<span><i style="background:var(--mapa-${i + 1})"></i>${x}</span>`).join('')}</div>${d.mapa && d.mapa.ampliada ? '<p class="fonte">Fernando de Noronha aparece ampliada e fora de escala.</p>' : ''}`; };
     const pp = Q.porPartido(mun.map(m => m.part));

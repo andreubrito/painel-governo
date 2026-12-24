@@ -114,15 +114,15 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .cs-nav__area{display:flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 transparent}
 .cs-nav__area:hover{color:var(--area)}
 .cs-nav__area[aria-current]{color:var(--area);font-weight:500}
-@media (max-width:1180px) and (min-width:1081px){.cs__linha{gap:8px 22px}.cs-nav__areas{gap:0 20px}}
-@media (max-width:1080px){
+@media screen and (max-width:1180px) and (min-width:1081px){.cs__linha{gap:8px 22px}.cs-nav__areas{gap:0 20px}}
+@media screen and (max-width:1080px){
   .cs__bt--busca{display:inline-flex;margin-left:auto}
   .cs-nav{margin-left:0}
   .cs__linha{flex-wrap:wrap}
   .cs__busca:not(.cs__busca--capa){display:none;order:9;flex:1 0 100%}
   .cs--busca .cs__busca:not(.cs__busca--capa){display:flex}
 }
-@media (max-width:900px){
+@media screen and (max-width:900px){
   :root{--topo-fixo:60px}
   .cs__linha{gap:8px;min-height:60px;padding:8px var(--m)}
   .cs__marca{margin-right:auto}
@@ -143,7 +143,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs-nav__mais a{display:inline-flex;align-items:center;min-height:44px;margin-right:24px;text-decoration:none}
   .cs-nav li.cs-nav__conta:not([hidden]){display:block;grid-column:1/-1;padding:10px 0;color:var(--sec);font-size:14px}
 }
-@media (max-width:600px){
+@media screen and (max-width:600px){
   .aviso-demo__mais{display:none}
   .cs-nav__areas{grid-template-columns:minmax(0,1fr)}
   .cs-nav__sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
@@ -155,7 +155,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs__busca--capa{height:56px;padding:0 6px 0 18px;gap:10px}
   .cs__busca--capa > button{height:44px;padding:0 18px}
 }
-@media (max-width:380px){
+@media screen and (max-width:380px){
   .cs__nome{font-size:15px}
   .cs__bt{padding:0 11px;font-size:14px}
 }
@@ -615,7 +615,7 @@ a.placa:hover{text-decoration:underline;text-underline-offset:3px}
 .dica-p__nome{margin:0 0 3px;font-size:16px;font-weight:500;line-height:1.3}
 .dica-p__lin{margin:2px 0 0;font-size:14px;line-height:1.45}
 .dica-p__lin b{font-weight:500}
-@media (max-width:860px),(hover:none){.resumo-bt{display:inline-flex}}
+@media screen and (max-width:860px),screen and (hover:none){.resumo-bt{display:inline-flex}}
 /* termo do glossário e situação explicada: sublinhado pontilhado; a definição abre na dica (cursor ou foco) ou na
    folha (toque). A área de toque cresce 6 px para cima e para baixo, sem mexer na linha */
 a.termo{position:relative;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--neutro);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}
@@ -707,14 +707,15 @@ button:where(.fch *):where(:not(.bt,.dica)){background:none;border:0;padding:0;t
 .tit2{font-size:22px;line-height:29px;margin:44px 0 0!important}
 .fch :is(.nota,.msg,.vazio) a{color:var(--area);text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}
 .fch .fonte{line-height:19px;max-width:84ch;margin-top:14px}
+.cabf__sub a.liga{text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:4px}
 .fch .fonte a,.fch .sub a.liga,.glos__fonte a.liga{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ponto)}
 .fch * + .bloco{margin-top:48px}
-.cad-t td + td{overflow-wrap:anywhere;white-space:normal}.cad-t thead{display:none}
+.tq.cad-t td + td{overflow-wrap:anywhere;white-space:normal}.cad-t thead{display:none}
 .sub{color:var(--sec);font-size:14px;line-height:20px;display:block}
 .rot{margin-top:22px;font-size:14px;line-height:20px;color:var(--ink)}.rot + .cols{margin-top:12px}   /* o que o gráfico logo abaixo mostra */
 .nada{color:var(--sec)}
 .av{--s:36px;width:var(--s);height:var(--s);border-radius:50%;object-fit:cover;flex:none;background-color:var(--track)}
-span.av{display:grid;place-items:center;color:var(--sec);font-size:13px;overflow:hidden}
+span.av{display:grid;place-items:center;color:var(--congresso);font-size:13px;overflow:hidden}
 /* um quadradinho da folha de fotos: --k colunas na folha, coluna --c e linha --l */
 .av--folha{background-repeat:no-repeat;background-size:calc(var(--k)*var(--s)) auto;background-position:calc(-1*var(--c)*var(--s)) calc(-1*var(--l)*var(--s))}
 .av--uf{background:none;overflow:visible;border-radius:0}.av--uf .band{width:32px;height:22px;border-radius:3px}
@@ -734,7 +735,7 @@ span.av{display:grid;place-items:center;color:var(--sec);font-size:13px;overflow
 .agora > div{padding:0 28px;min-width:0}
 .agora li{padding:4px 0}
 .agora li > span:first-child{color:var(--sec);margin-right:8px}
-.agora li a{color:var(--area)}.agora a:hover{text-decoration:underline;text-underline-offset:3px}
+.agora li a{color:var(--area);text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}.agora a:hover{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
 .agora .ja > span:first-child{color:var(--atencao);font-weight:500}
 .portas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .portas > section{min-width:0;background:var(--tinta);border-radius:20px;padding:28px 28px 14px;display:grid;grid-template-rows:auto auto auto 1fr auto auto}
@@ -1024,7 +1025,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .tq :is(th,td){padding:10px 20px 10px 0;border-bottom:1px solid var(--line)}
 .tq :is(td,th):last-child{padding-right:0}
 .tq tr:last-child td{border-bottom:0}
-.tq .n{text-align:right;white-space:nowrap}
+.tq .n{text-align:right;white-space:nowrap}.tq thead .n{white-space:normal}   /* rótulo comprido quebra em vez de alargar a tabela */
 .tq .sub{font-size:13px;line-height:18px}
 .tr--reg{margin:11px 0 9px}
 .fch td .tr{height:5px;margin-top:5px;min-width:72px}
@@ -1090,13 +1091,27 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 #dicaF{position:fixed;z-index:77;pointer-events:none;max-width:280px;padding:7px 10px;border-radius:6px;background:var(--ink);color:var(--branco);font:400 13px/18px var(--txt)}
 
 /* ---------- impressão ---------- */
-@media print{.tab-barra .bt,.tab-ordem,.acomp,.abas,.resumo-bt,.dica,.folha{display:none!important}.pg{padding:0}.tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}}
+/* impressão e PDF: folha A4 com o desenho do computador, reduzido. As barras são fundo de caixa: sem o ajuste de cor, sumiriam */
+.impresso{display:none}
+@page{size:A4;margin:11mm 10mm}
+@media print{
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{zoom:.66}
+  .pg{padding:0;max-width:none;min-height:0}
+  .tab-barra .bt,.tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.folha,.ver,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
+  .abas :is(a,button):not([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]),.seg :is(a,button):not([aria-pressed="true"],[aria-current="true"]){display:none}
+  .tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}
+  .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3{break-after:avoid}
+  .q.i:not(:has(.grafico)){break-inside:auto}.grafico{break-inside:avoid}details:is(.mais,:has(> summary.lnk)):not([open]){display:none}
+  .impresso{display:block}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
+}
 
 /* ---------- telas menores ---------- */
-@media (max-width:1100px){
+@media screen and (min-width:1081px) and (max-width:1180px){.q.t .tq :is(th,td){padding-right:12px}.q.t .tq :is(th,td):last-child{padding-right:0}}
+@media screen and (max-width:1100px){
   .casas--3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:1080px){
+@media screen and (max-width:1080px){
   .abre{grid-template-columns:minmax(0,1fr);gap:36px}
   .ests{grid-template-columns:repeat(4,minmax(0,1fr))}
   .fx{gap:0 48px}
@@ -1113,7 +1128,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
   .praca{grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:0 40px}
 }
 /* capa entre o celular e o computador: em cada painel, o número e os atalhos de um lado e o desenho do outro */
-@media (min-width:601px) and (max-width:1080px){
+@media screen and (min-width:601px) and (max-width:1080px){
   .portas > section{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr auto;gap:0 44px;padding-bottom:22px}
   .portas > section > *{grid-column:1}.portas .porta__ir{grid-row:4/6;align-self:end;margin-top:22px}
   .portas .porta__fig{grid-column:2;grid-row:1/5;margin-top:0;max-width:none}.portas .porta__leg{grid-column:2;grid-row:5;margin-bottom:0}
@@ -1121,7 +1136,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 /* Letra e toque em tela estreita: até 860 px a página é lida de perto e tocada com o dedo: nada abaixo de 13 px e todo
    controle com pelo menos 44 px de altura de toque. Link que é título de item de lista ganha área de toque maior sem
    mudar de desenho. testes/navegador.js mede a 390 px. */
-@media (max-width:860px){
+@media screen and (max-width:860px){
   .cab{padding-top:24px;gap:14px 24px;margin-bottom:24px}
   .cab__sub{font-size:16px;margin-top:8px}
   /* as abas passam da largura e correm para o lado, com a escolhida à vista (painel.js) */
@@ -1237,7 +1252,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
   .tipos button:first-child{grid-column:1/-1}
   .cel5 :is(.bh,.rk) > li:nth-child(n+6),.cel5 .emt tbody tr:nth-child(n+6){display:none}   /* no celular o ranking mostra cinco; o resto está no atalho "Ver" logo abaixo */
 }
-@media (max-width:600px){
+@media screen and (max-width:600px){
   .barras li{grid-template-columns:minmax(84px,38%) minmax(0,1fr) auto;gap:10px}
   .regs{gap:22px 24px}
   .regs strong{font-size:24px;line-height:32px}
@@ -1253,7 +1268,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
   .rk li{grid-template-columns:20px 34px minmax(0,1fr);gap:0 10px}
   .lin.r{margin-right:84px}
 }
-@media (max-width:480px){
+@media screen and (max-width:480px){
   .linha-barra{grid-template-columns:122px minmax(0,1fr) 46px;gap:8px}   /* cabe o nome de partido mais longo (Solidariedade, Republicanos) */
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

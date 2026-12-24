@@ -34,7 +34,7 @@
     const g = m.novos.slice().reverse().map(([x, y, v, nome, uf, id]) => `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(nome)}"><circle class="nv" cx="${x}" cy="${y}" r="${(5 + 17 * Math.sqrt(v / mx)).toFixed(1)}" data-d="${esc(`<b>${esc(nome)} (${uf})</b><br>${R(v)} empenhados`)}"/></a>`).join('');
     porta('pCidades', m.novos.length ? `${n(m.municipios)}<small>de ${n(c.municipios)}</small>` : n(c.municipios),
       m.novos.length ? `municípios receberam empenho novo de emenda entre ${curta(m.de)} e ${curta(m.ate)}, ${R(m.com)}.` : 'municípios brasileiros, cada um com a sua página.',
-      `<svg class="pt br" viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Mapa do Brasil em que cada ponto é um município; os destacados receberam empenho novo de emenda"><path class="c" stroke-width="7" d="${d}"/>${g}</svg>`,
+      `<svg class="pt br" viewBox="0 0 ${m.w} ${m.h}" role="group" aria-label="Mapa do Brasil em que cada ponto é um município; os destacados receberam empenho novo de emenda"><path class="c" stroke-width="7" d="${d}"/>${g}</svg>`,
       m.novos.length ? 'Cada ponto é um município. Os coloridos receberam; quanto maior, mais dinheiro.' : 'Cada ponto é um município.');
   }
   function estados(c) {

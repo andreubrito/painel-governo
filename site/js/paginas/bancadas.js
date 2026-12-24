@@ -52,7 +52,7 @@
     });
     const y0 = Math.min(...l.map(b => b.y - b.r), ...caixas.map(x => x[1])) - 4, H = Math.ceil(Math.max(...l.map(b => b.y + b.r), ...caixas.map(x => x[3])) - y0 + 6);
     const f = v => v.toFixed(1);
-    return `<div class="bol"><svg viewBox="0 0 ${W} ${H + 22}" role="img" aria-label="${esc(`Voto com o governo por partido ${CASA[c].em}: ${l.map(b => `${part(b.p.sigla)}, ${pc(b.p.gov)} e ${plural(b.p.atual, 'cadeira', 'cadeiras')}`).join('; ')}`)}">
+    return `<div class="bol"><svg viewBox="0 0 ${W} ${H + 22}" role="group" aria-label="${esc(`Voto com o governo por partido ${CASA[c].em}: ${l.map(b => `${part(b.p.sigla)}, ${pc(b.p.gov)} e ${plural(b.p.atual, 'cadeira', 'cadeiras')}`).join('; ')}`)}">
       ${[0, 25, 50, 75, 100].map(v => `<path class="g" d="M${f(X(v))} 0V${H}"/><text class="ex" x="${f(X(v))}" y="${H + 16}" text-anchor="middle">${v}%</text>`).join('')}
       ${l.map(b => `<a href="/partido?sigla=${encodeURIComponent(b.p.sigla)}" aria-label="${esc(part(b.p.sigla))}"><circle class="${CASA[c].cor}" cx="${f(b.x)}" cy="${f(b.y - y0)}" r="${f(b.r)}" data-d="${esc(`<b>${esc(part(b.p.sigla))}</b><br>${pc(b.p.gov)} de voto com o governo<br>${plural(b.p.atual, 'cadeira', 'cadeiras')} hoje`)}"/></a>`).join('')}
       ${l.filter(b => b.rot).map(b => `<text class="${b.rot[3]}" x="${f(b.rot[0])}" y="${f(b.rot[1] - y0 + 4.5)}" text-anchor="${b.rot[2]}">${esc(b.t)}</text>`).join('')}</svg></div>`;

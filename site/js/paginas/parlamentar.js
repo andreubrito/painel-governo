@@ -120,7 +120,7 @@
     const alvo = M.m.map(m => m[0]), mE = Math.max(1, ...alvo.map(i => L[i] ? L[i][3] || 0 : 0)), nome = i => (D.nomes[i] || [])[0];
     let nm = {};
     if (alvo.some(i => !nome(i))) try { nm = Object.fromEntries((await json(`uf/${uf}.json`)).mun.map(m => [m[0], m[1]])); } catch (e) { /* a dica sai sem o nome */ }
-    cx.innerHTML = `<svg class="mv" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Mapa ${P.deUf(uf)}: tom mais forte onde teve mais votos em 2026, círculo maior onde pôs mais emendas">${M.m.map(([i, d]) => { const l = L[i]; return `<a href="/municipio?id=${i}" tabindex="-1" aria-label="${esc(nome(i) || nm[i] || '')}"><path class="v${temV ? f.filter(x => pv(l) >= x).length : 'x'}" d="${d}" data-m="${i}" data-d="${esc(`<b>${esc(nome(i) || nm[i] || '')}</b><br>${temV ? (l && l[1] ? `${n(l[1])} votos, ${pc(pv(l))} dos válidos<br>` : 'Sem voto<br>') : ''}${l && l[3] ? `${R(l[3])} em emendas desde 2023` : 'Sem emenda empenhada'}`)}"/></a>`; }).join('')}</svg>
+    cx.innerHTML = `<svg class="mv" viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="Mapa ${P.deUf(uf)}: tom mais forte onde teve mais votos em 2026, círculo maior onde pôs mais emendas">${M.m.map(([i, d]) => { const l = L[i]; return `<a href="/municipio?id=${i}" tabindex="-1" aria-label="${esc(nome(i) || nm[i] || '')}"><path class="v${temV ? f.filter(x => pv(l) >= x).length : 'x'}" d="${d}" data-m="${i}" data-d="${esc(`<b>${esc(nome(i) || nm[i] || '')}</b><br>${temV ? (l && l[1] ? `${n(l[1])} votos, ${pc(pv(l))} dos válidos<br>` : 'Sem voto<br>') : ''}${l && l[3] ? `${R(l[3])} em emendas desde 2023` : 'Sem emenda empenhada'}`)}"/></a>`; }).join('')}</svg>
       <div class="leg2">${temV ? [`menos de ${f[0]}% dos votos`, `${f[0]}% a ${f[1]}%`, `${f[1]}% a ${f[2]}%`, `${f[2]}% a ${f[3]}%`, `${f[3]}% ou mais`].map((x, i) => `<span><i style="background:var(--mapa-${i + 1})"></i>${x}</span>`).join('') : ''}<span><i class="o"></i>emendas</span></div>`;
     // o centro de cada círculo sai do próprio contorno
     const svg = cx.querySelector('svg'), escala = M.w / 1000;
@@ -182,7 +182,7 @@
       eu: idx.parlamentares.find(x => x.id === p.id) || {}, daCasa: camara ? 'da Câmara' : 'do Senado', naCasa: camara ? 'na Câmara' : 'no Senado', colegas: camara ? 'deputados' : 'senadores' };
     alvo.className = 'fch';
     alvo.innerHTML = alto(F);
-    document.getElementById('acoes').append(P.botaoAcompanhar('parlamentar', p.id, p.nome));
+    P.acoes('parlamentar', p.id, p.nome);
     const temEm = p.emendas && p.emendas.anos.length, abas = { '': 'Resumo', votos: 'Votos' };
     if (temEm || temCidades(p)) abas.emendas = 'Emendas e cidades';
     abas.proposicoes = 'Projetos';

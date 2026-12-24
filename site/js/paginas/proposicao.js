@@ -146,7 +146,7 @@
       ${vts.length ? fx(q('i', 'Como o Plenário votou', vts.length === 1 ? 'A única votação nominal desde 2023.' : `As ${num(vts.length)} votações nominais desde 2023, da mais recente para a mais antiga.`,
         Q.abre(vts.length, 6, n => `<ul class="vts vts--2">${vts.slice(0, n).map(linhaVoto).join('')}</ul>`, { rotulo: `Mostrar as ${num(vts.length)} votações` }) + fonteDe([...new Set(vts.map(v => v.casa))].sort(), meta))) : ''}
       ${(p.tramitacao || []).length ? fx(q('i', 'Tramitação na Câmara', '', `<div id="tram"></div>${fonteDe(['camara'], meta, 'tramitação oficial', !!p.executivo)}`)) : ''}</div>`;
-    document.getElementById('acoes').append(P.botaoAcompanhar('proposicao', k, rotProp(k)));
+    P.acoes('proposicao', k, rotProp(k));
 
     let sitAnt = null;
     const tram = (p.tramitacao || []).map(t => {

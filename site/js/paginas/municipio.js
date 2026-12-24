@@ -93,7 +93,7 @@
         ${presidenteCamara(m, folhaVer)}
         ${Q.satelite(m.sat, m.nome, `Imagem de satélite de ${m.nome} e dos municípios em volta`, uf.contorno && d.eu.x != null ? Q.encarte(uf.contorno, [d.eu.x, d.eu.y], m.id === BRASILIA ? 'No Distrito Federal' : `${{ da: 'Na', do: 'No', de: 'Em' }[P.deUf(m.uf).split(' ')[0]]} ${esc(m.uf_nome)}`, uf.contorno.w >= uf.contorno.h ? 124 : 124 * uf.contorno.w / uf.contorno.h) : '', ref.satelite)}</div>
       <div>${posicoes(d)}${Q.aberto([vAberto > 0 && ['emendas', R(vAberto, vAberto >= 1e6 ? 1 : 0), 'em emendas empenhadas e ainda não pagas à prefeitura'], og && og.vigentes > 0 && ['programas', n(og.vigentes), `${og.vigentes === 1 ? 'moradia' : 'moradias'} do Minha Casa, Minha Vida por entregar`], pac && ['programas', n(pac.n), `${pac.n === 1 ? 'proposta' : 'propostas'} da prefeitura no Novo PAC, ${R(pac.valor)}`]].filter(Boolean))}</div></div></section>`;
-    document.getElementById('acoes').appendChild(P.botaoAcompanhar('municipio', m.id, `${m.nome} (${m.uf})`));
+    P.acoes('municipio', m.id, `${m.nome} (${m.uf})`);
 
     // ---------- peças que se repetem nas abas ----------
     const vs = m.vereadores || [], notaVer = { 1: 'Venceu para a Câmara dos Deputados em 2026', 2: `Venceu para a ${m.uf === 'DF' ? 'Câmara Legislativa' : 'Assembleia'} em 2026` };
@@ -180,7 +180,7 @@
     if (!s || !(s.div || []).length) return '';
     const viz = s.div.map(([id, x, y]) => Object.assign({}, linha[id], { x, y })).filter(x => x.id).sort((a, b) => (b.pop || 0) - (a.pop || 0)), rot = x => `${esc(x.nome)}${x.uf !== m.uf ? ` <span class="nada">${x.uf}</span>` : ''}`;
     if (!viz.length) return '';
-    const mapa = `<svg class="rg" viewBox="0 0 784 480" role="img" aria-label="${esc(m.nome)} e os municípios vizinhos">${(s.viz || []).map(([id, dd]) => { const l = linha[id], p = `<path class="${l && l.uf === m.uf ? '' : 'fora'}" d="${dd}"${l ? ` data-d="${esc(`<b>${esc(l.nome)} (${l.uf})</b><br>${T.governa(l)}<br>${n(l.pop)} habitantes`)}"` : ''}/>`; return l ? `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(l.nome)}">${p}</a>` : p; }).join('')}<path class="alvo" d="${s.d}"/>${viz.map((x, i) => `<text x="${x.x}" y="${x.y + 7}">${i + 1}</text>`).join('')}</svg>`;
+    const mapa = `<svg class="rg" viewBox="0 0 784 480" role="group" aria-label="${esc(m.nome)} e os municípios vizinhos">${(s.viz || []).map(([id, dd]) => { const l = linha[id], p = `<path class="${l && l.uf === m.uf ? '' : 'fora'}" d="${dd}"${l ? ` data-d="${esc(`<b>${esc(l.nome)} (${l.uf})</b><br>${T.governa(l)}<br>${n(l.pop)} habitantes`)}"` : ''}/>`; return l ? `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(l.nome)}">${p}</a>` : p; }).join('')}<path class="alvo" d="${s.d}"/>${viz.map((x, i) => `<text x="${x.x}" y="${x.y + 7}">${i + 1}</text>`).join('')}</svg>`;
     return `<div id="vizinhos">${fx(q('', 'Quem governa em volta', 'Os números são os da tabela. Clique para abrir a ficha.', `<div class="rgb">${mapa}</div>`), q('', 'Vizinhos', 'Da cidade maior para a menor', Q.abre(viz.length, 10, k => Q.tq([['Cidade'], ['Quem governa'], ['Habitantes', 1]], viz.slice(0, k).map((x, i) => [`<span class="ord-l"><i>${i + 1}</i><span>${Q.lk('/municipio?id=' + x.id, rot(x))}</span></span>`, T.governa(x), n(x.pop)])))))}</div>`;
   }
 
