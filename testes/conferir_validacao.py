@@ -10,12 +10,15 @@ Casos tirados do que aconteceu em 18 e 19/12/2026:
 - A Câmara registrou o PL 6463/2026 com a ementa em branco. Poucas proposições assim publicam com aviso; muitas
   (arquivo mal lido, coluna trocada) reprovam.
 - Em 22/12/2026, a segunda coleta do dia leu só oito arquivos de notícias e reprovou à toa: o mínimo era o de um dia inteiro.
+- Em 24/12/2026, o servidor do MDS estava fora do ar. A rotina rápida, que não lê o Bolsa Família, apagava a falha da manhã, e a
+  página de saúde dizia que tudo estava atualizado. Vale a última leitura de cada fonte, e a rápida tenta de novo a que falhou.
 """
 import os
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+from pipeline import SO_NA_COMPLETA, FONTES, fontes_da_vez, ultima_leitura  # noqa: E402
 from validacao.regras import SEM_EMENTA_MAXIMO, regra_materias, regra_queda_vetos, regra_sem_ementa  # noqa: E402
 
 
@@ -60,8 +63,31 @@ MATERIAS = [
 ]
 
 
+def rodada(fim, **fontes):
+    return {"inicio": fim, "fim": fim, "fontes": {f: {"ok": m is None, "mensagem": m} for f, m in fontes.items()}}
+
+
+CAIU = "FalhaDeColeta: RemoteDisconnected"
+DIA = [f for f in FONTES if f not in SO_NA_COMPLETA]
+MANHA = rodada("06:40", camara=None, bolsa_familia=CAIU, cadsuas=None)
+# (descrição, histórico, falha à vista do Bolsa Família, fontes que a rápida seguinte lê)
+LEITURAS = [
+    ("falhou de manhã", [MANHA], CAIU, DIA + ["bolsa_familia"]),
+    ("falhou de manhã, e a rápida não a leu", [MANHA, rodada("13:20", camara=None)], CAIU, DIA + ["bolsa_familia"]),
+    ("falhou de manhã, só recortes depois", [MANHA, rodada("14:00")], CAIU, DIA + ["bolsa_familia"]),
+    ("falhou de manhã, e a rápida conseguiu ler", [MANHA, rodada("13:20", camara=None, bolsa_familia=None)], None, DIA),
+    ("falhou ontem e passou hoje", [MANHA, rodada("06:41", camara=None, bolsa_familia=None, cadsuas=None)], None, DIA),
+    ("primeira rotina, sem histórico", [], None, DIA),
+]
+
+
 def main():
     falhas = 0
+    for desc, hist, esperada, lidas in LEITURAS:
+        msg, vez = ultima_leitura(hist, "bolsa_familia").get("mensagem"), fontes_da_vez(FONTES, True, hist)
+        certo = msg == esperada and vez == lidas and set(fontes_da_vez(FONTES, False, hist)) == set(FONTES)
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} saúde · {desc}: {'falha à vista' if msg else 'sem falha'}; a rápida lê {len(vez)} fontes" + (", com o Bolsa Família" if "bolsa_familia" in vez else ""))
     for desc, novo, esperado in VETOS:
         nivel, msg = regra_queda_vetos(novo, ANTES)
         certo = nivel == esperado
@@ -77,7 +103,7 @@ def main():
         certo = nivel == esperado
         falhas += not certo
         print(f"{'ok ' if certo else 'ERRO'} notícias · {desc}: {nivel} — {msg}")
-    total = len(VETOS) + len(EMENTA) + len(MATERIAS)
+    total = len(LEITURAS) + len(VETOS) + len(EMENTA) + len(MATERIAS)
     print(f"{total - falhas} de {total} casos conferidos")
     sys.exit(1 if falhas else 0)
 

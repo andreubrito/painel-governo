@@ -100,7 +100,16 @@ jobs:
           for f in ("camara", "senado"):
               assert s["fontes"][f]["modo"] == "rapida" and s["fontes"][f]["rapida_em"], f"{f} não passou pela coleta rápida"
               assert s["fontes"][f]["rapida_em"] > s["fontes"][f]["ultimo_sucesso"], f"{f}: data da rápida não é mais nova que a da completa"
-          assert "tse" not in s["execucao"]["fontes"], "a rotina rápida não coleta o TSE"
+          # a rápida só lê, das outras, as que falharam na completa; e a saúde diz de cada fonte o resultado da última leitura
+          from pipeline import SO_NA_COMPLETA
+          h = json.load(open("dados/historico.json", encoding="utf-8"))
+          completa, rapida = h[-2]["fontes"], h[-1]["fontes"]
+          repetidas, falharam = {f for f in rapida if f in SO_NA_COMPLETA}, {f for f in SO_NA_COMPLETA if not completa[f]["ok"]}
+          print("tentadas de novo na rápida:", ", ".join(sorted(repetidas)) or "nenhuma")
+          assert repetidas == falharam, f"a rápida leu {sorted(repetidas)}, e as que falharam na completa são {sorted(falharam)}"
+          for f, r in s["fontes"].items():
+              ult = rapida.get(f) or completa[f]
+              assert (r["ok"], r["mensagem"]) == (ult["ok"], ult["mensagem"]), f"{f}: a saúde dos dados não diz o resultado da última leitura"
           assert s["execucao"]["recortes"]["ok"], "recortes reprovados depois da rotina rápida"
           PY
       - name: Textos sem marcação da fonte (HTML, entidades, estilos)

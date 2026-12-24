@@ -92,6 +92,10 @@ const letraEToque = () => {
   // As páginas contam "hoje" e "faltam 3 dias" pelo relógio de quem abre (P.noDia). O teste roda horas depois da coleta, às vezes
   // já no dia seguinte: aqui o relógio do navegador fica no dia do dado, e "virada" o adianta para conferir a madrugada.
   const diaDoDado = await fetch(base + '/recortes/hoje.json', { headers: extra }).then(r => r.json()).then(h => h.hoje).catch(() => null);
+  // Servidor do governo fora do ar não é defeito do site (o do MDS, na madrugada de 24/12/2026). Aí a página /dados tem de mostrar
+  // a falha, fonte por fonte, e os blocos dela são conferidos vazios. Falha por outro motivo (código, validação, endereço) reprova.
+  const FORA_DO_AR = /O servidor da fonte (não respondeu a tempo|encerrou a conexão sem responder|respondeu com erro)/;
+  const falharam = await fetch(base + '/recortes/saude.json', { headers: extra }).then(r => r.json()).then(s => Object.values(s.fontes).filter(f => !f.ok).map(f => f.nome)).catch(() => []);
   const abrirContexto = nav.newContext.bind(nav);
   nav.newContext = async ({ virada = 0, ...opcoes }) => {
     const ctx = await abrirContexto(opcoes);
@@ -145,9 +149,11 @@ const letraEToque = () => {
         return { sobra, vazios, fora: fora.slice(0, 5), tabelas, transborda: [...new Set(transborda)].slice(0, 4), carregando, falhas, titulo: document.title };
       }, !!falhaEsperada);
       Object.assign(med, w <= 860 ? await pg.evaluate(letraEToque) : { letra: [], toque: [] });
-      const falhasOk = falhaEsperada
-        ? med.falhas.length > 0 && med.falhas.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
-        : !med.falhas.length;
+      const daSaude = /^\/dados\b/.test(r), sobram = daSaude ? med.falhas.filter(f => !FORA_DO_AR.test(f)) : med.falhas;
+      const falhasOk = (falhaEsperada
+        ? med.falhas.length > 0 && sobram.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
+        : !sobram.length) && (!daSaude || med.falhas.length === falharam.length);
+      if (daSaude && w === larguras[0] && med.falhas.length && !sobram.length) console.log(`::warning::Fora do ar nesta coleta, com a falha à vista em /dados e os blocos conferidos sem o dado: ${falharam.join('; ')}`);
       const ok = !erros.length && !med.vazios.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.transborda.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
       feitas++; if (!ok) problemas++;
       const falta = falhaEsperada && !med.falhas.length ? ' (a falha esperada não apareceu)' : '';

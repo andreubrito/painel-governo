@@ -847,11 +847,11 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .fnt[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
 .fnt > summary:hover b{color:var(--area)}.fnt b{font-weight:400}
 .fnt--s > summary{grid-template-columns:minmax(0,1fr) 14px}
-.fnt__c{padding:6px 0 26px}
+.fnt__c{padding:6px 0 26px}.fnt__c > .erro{margin:4px 0 20px}
 .fnt__c dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px 32px;margin:0}
 .fnt__c dt{font-size:13px;line-height:18px;color:var(--sec)}.fnt__c dd{margin:0;font-size:18px;line-height:24px;font-weight:300}
 .fnt__c h4{font-size:14px;line-height:20px;font-weight:500;margin-top:22px}
-.fnt__c > .sub{margin-top:12px}
+.fnt__c > .sub{margin-top:12px}.fnt__c > .fnt__m{margin-top:4px;overflow-wrap:anywhere}
 /* Fontes, método e glossário: a regra à esquerda, o que ela diz numa frase à direita e o texto inteiro ao abrir */
 .fnt--m > summary{grid-template-columns:minmax(0,5fr) minmax(0,8fr) 14px}
 .fnt--m > summary > span{font-size:14px;line-height:20px;color:var(--sec)}

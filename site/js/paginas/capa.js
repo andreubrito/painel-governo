@@ -92,13 +92,13 @@
   function iniciar() {
     lista();
     document.querySelectorAll('.porta__ir a').forEach(a => a.insertAdjacentHTML('beforeend', SETA));
-    const saude = json('saude.json').then(s => Object.values(s.fontes).filter(x => !x.ok)).catch(() => []);
+    const saude = json('saude.json').then(s => Object.keys(s.fontes).filter(k => !s.fontes[k].ok)).catch(() => []);
     json('capa.json').then(async c => {
       congresso(c.congresso); emendas(c.emendas); estados(c.cidades);
       cidades(c.cidades, await json('mapa/novos.json').catch(() => null));
       const fs = [...new Set(['congresso', 'emendas', 'cidades'].flatMap(k => (c[k] && c[k].fonte && c[k].fonte.fontes) || []))];
       const f = await saude;
-      el('capaFonte').innerHTML = `${f.length ? `${f.length > 2 ? `${n(f.length)} fontes não responderam` : `Sem resposta de ${f.map(x => esc(x.nome)).join(' e ')}`} na última atualização: vale o último dado bom. <a href="/dados">Ver quais</a><br>` : ''}Fontes: ${esc(fs.join(', '))} e Congresso Nacional (prazos). A data de cada uma está na <a href="/dados">saúde dos dados</a>. Malha municipal do IBGE. Bandeiras: Wikimedia Commons, domínio público.`;
+      el('capaFonte').innerHTML = `${f.length ? `${f.length > 2 ? `${n(f.length)} fontes ficaram fora da última atualização` : `Fora da última atualização: ${f.map(k => esc(P.FONTES[k] || k)).join(' e ')}`}. Vale o último dado bom. <a href="/dados">Detalhes</a><br>` : ''}Fontes: ${esc(fs.join(', '))} e Congresso Nacional (prazos). A data de cada uma está na <a href="/dados">saúde dos dados</a>. Malha municipal do IBGE. Bandeiras: Wikimedia Commons, domínio público.`;
     }).catch(e => P.falha('#capaAviso', e, 'os números da capa'));
     json('hoje.json').then(P.noDia).then(hoje).catch(e => P.falha('#capaHoje', e, 'o dia de hoje'));
   }
