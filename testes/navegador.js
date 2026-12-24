@@ -41,8 +41,8 @@ const ROTAS_PADRAO = [
   '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/parlamentar?id=camara-74784&aba=emendas', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
   '/emendas', '/emendas?casa=senado&ano=todos', '/emendas?aba=autores', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
-  '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=5300108', '/municipio?id=2605459',
-  '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=DF', '/busca?q=recife',
+  '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=2611606&aba=perfil', '/municipio?id=5300108', '/municipio?id=2605459',
+  '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=PE&aba=perfil', '/estado?uf=DF', '/busca?q=recife',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
 
