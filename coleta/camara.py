@@ -66,7 +66,7 @@ def _linha_da_api(d):
 def _autor_da_api(pid, a):
     dep = re.search(r"/deputados/(\d+)", a.get("uri") or "")
     return [str(pid), dep and dep[1], str(a.get("codTipo") or ""), a.get("tipo"), a.get("nome"), None, None,   # o serviço não diz o partido
-            str(a.get("ordemAssinatura") or ""), str(a.get("proponente") or "")]
+            str(a.get("ordemAssinatura") or ""), "" if a.get("proponente") is None else str(a["proponente"])]
 
 
 def _com_pagina_pelo_congresso(base):

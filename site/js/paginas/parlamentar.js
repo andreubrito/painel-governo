@@ -313,11 +313,14 @@
   function abaProposicoes({ p, camara }) {
     const todos = p.autorias_ano || [], anos = todos.filter(x => x[0] >= '2023'), antes = todos.filter(x => x[0] < '2023').reduce((s, x) => s + x[1], 0), tipos = p.autorias_tipo || [], ela = p.sexo === 'F', rel = p.relatorias_n || {}, agora = rel.agora || 0;
     const legislatura = camara ? 'PL, PLP, PEC, MPV, PLN, PDL e PLV desde 2023' : 'PL, PLP, PEC e PDL com tramitação nesta legislatura';
+    // quem conta como autor (recortes/gerar.py): a assinatura de apoio, que a emenda à Constituição exige, fica fora da conta e é dita à parte
+    const autor = (camara ? `Conta como autoria o que ${ela ? 'ela propôs, sozinha' : 'ele propôs, sozinho'} ou com outros deputados. A assinatura de apoio, como a que toda PEC exige de 171 deputados, não conta.` : 'Nas PECs, que precisam da assinatura de 27 senadores, conta só quem assinou primeiro: o Senado não separa quem propõe de quem apoia.')
+      + (p.n_apoios ? ` ${ela ? 'Ela' : 'Ele'} assinou em apoio mais ${camara ? nq(p.n_apoios, 'projeto', 'projetos') : nq(p.n_apoios, 'PEC', 'PECs')}.` : '');
     return fx(p.n_autorias ? q('t', 'Onde estão os projetos', 'Toque numa barra para ver só esses na lista', '<div id="desf"></div>') : '',
         anos.length ? q('t', 'Apresentados por ano', '', Q.cols(anos.map(([a, t, um]) => [a, t, um, `${a}: ${nq(t, 'projeto', 'projetos')}, ${n(um)} como ${ela ? 'primeira autora' : 'primeiro autor'}`]), 168, { topo: n, alt: `Projetos por ano: ${anos.map(x => `${x[0]}, ${x[1]}`).join('; ')}` }) + Q.leg2([['', ela ? 'Primeira autora' : 'Primeiro autor'], ['l', ela ? 'Coautora' : 'Coautor']]) + (antes ? `<p class="sub">Mais ${n(antes)} de antes de 2023, ${camara ? 'votados' : 'com andamento'} nesta legislatura.</p>` : '')) : '',
         tipos.length ? q('t', 'Por tipo', '', Q.bh(tipos.slice(0, 6).map(([s, k]) => [esc(TIPO_PROP[s] || s), n(k), k]))) : '')
       + `<div id="autorias">${fx(q('i', 'Projetos de autoria', `${legislatura}, inclusive em coautoria`, `<div id="tAut"></div>
-        ${p.n_autorias ? '<p class="fonte">“Aprovados na Casa de origem” são os que seguiram para a outra Casa, para o Congresso ou para a sanção. As barras contam todos os projetos de autoria.</p>' : ''}${fonte(p.fonte)}`))}</div>`
+        ${p.n_autorias ? '<p class="fonte">“Aprovados na Casa de origem” são os que seguiram para a outra Casa, para o Congresso ou para a sanção. As barras contam todos os projetos de autoria.</p>' : ''}<p class="fonte">${autor}</p>${fonte(p.fonte)}`))}</div>`
       + ((p.relatorias || []).length ? `<div id="relatorias">${blocoRelatorias(p, ela, agora)}</div>` : '') + (p.n_autorias ? '' : '<div id="desf" hidden></div>');
   }
   function blocoRelatorias(p, ela, agora) {

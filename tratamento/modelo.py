@@ -296,12 +296,15 @@ class Modelo:
             k = chave_prop(p["siglaTipo"], p["numero"], p["ano"])
             autores = sorted([a for a in (p["autores"] or []) if a and a.get("nome")], key=lambda a: int(a.get("ordem") or 99))
             executivo = any(a.get("tipo") == "30000" for a in autores)
+            # a emenda à Constituição pede 171 assinaturas, e quem só apoia vem na mesma lista, sem ser proponente: não conta como autor
+            apoiam = [f"camara-{a['id']}" for a in autores if a.get("proponente") == "0" and a.get("id")]
+            autores = [a for a in autores if a.get("proponente") == "1"] or autores
             rel = re.search(r"/deputados/(\d+)", p.get("ultimoStatus_uriRelator") or "")
             reg = {
                 "chave": k, "tipo": p["siglaTipo"], "numero": int(p["numero"]), "ano": int(p["ano"]), "descricao_tipo": p["descricaoTipo"],
                 "ementa": ementa_atual(p["ementa"]), "apresentacao": (p["dataApresentacao"] or "")[:10], "executivo": executivo,
                 "autores": [{"pid": f"camara-{a['id']}" if a.get("tipo") == "10000" and a.get("id") else None, "nome": a["nome"],
-                             "partido": a.get("partido") or None, "uf": a.get("uf") or None} for a in autores],
+                             "partido": a.get("partido") or None, "uf": a.get("uf") or None} for a in autores], "apoiam": apoiam,
                 "camara": {"id": int(p["id"]), "situacao": p["ultimoStatus_descricaoSituacao"], "orgao": p["ultimoStatus_siglaOrgao"],
                            "data": (p["ultimoStatus_dataHora"] or "")[:16], "tramitacao": p["ultimoStatus_descricaoTramitacao"],
                            "despacho": p["ultimoStatus_despacho"], "regime": p["ultimoStatus_regime"], "apreciacao": p["ultimoStatus_apreciacao"],
@@ -793,7 +796,9 @@ class Modelo:
         quem = Autoria(chave_busca, partido, self.parl, getattr(self, "sexo_deputados", {}), [s["IdentificacaoParlamentar"] for s in antigos],
                        [o["nome"] for o in self.orgaos.values() if o["casa"] == "senado"])
         for p in self.props.values():
-            p["autores"], p["n_autores"] = [quem.autor(a) for a in p["autores"][:12]], len(p["autores"])
+            todos = [quem.autor(a) for a in p["autores"]]
+            # a página mostra os primeiros; `assinam` tem todos os que têm ficha, na ordem, e é com ele que se conta a autoria de cada um
+            p["autores"], p["n_autores"], p["assinam"] = todos[:12], len(todos), [a.get("pid") for a in todos]
 
     # ------------------------------------------------------------------ TSE
     def _tse(self):

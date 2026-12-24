@@ -155,11 +155,14 @@ class Recortes:
             for pid, voto, part, uf in lst:
                 self.votos_por_parl[pid].append((vid, voto, part))
         self.autorias = defaultdict(list)
+        self.apoios = defaultdict(set)      # projeto de outra pessoa que a pessoa assinou em apoio
         self.relatorias = defaultdict(list)
         for k, p in m.props.items():
-            for i, a in enumerate(p.get("autores") or []):
-                if a.get("pid"):
-                    self.autorias[a["pid"]].append((k, i == 0))
+            for i, pid in enumerate(p.get("assinam") or []):
+                if pid:
+                    self.autorias[pid].append((k, i == 0))
+            for pid in p.get("apoiam") or []:
+                self.apoios[pid].add(k)
             rel = (p.get("camara") or {}).get("relator")
             if rel:
                 self.relatorias[rel].append(k)
@@ -405,8 +408,10 @@ class Recortes:
                 votos.append({"id": vid, "data": v["data"], "rot": self._rot_vot(v), "desc": curto(v.get("descricao"), 110),
                               "voto": voto, "og": v.get("orient_gov"), "mp": self.maioria.get((vid, pid)), "partido": part})
 
-            # proposições de autoria, cada uma com o desfecho; vão para a ficha as mais recentes de cada desfecho
-            todas = {}
+            # proposições de autoria, cada uma com o desfecho; vão para a ficha as mais recentes de cada desfecho. Na emenda à Constituição o
+            # Senado dá como autores todos os que assinam (27, no mínimo), sem dizer quem só apoia: conta quem assinou primeiro
+            todas, apoios = {}, set(self.apoios.get(pid, ()))
+            so_apoia = lambda k, primeiro: p["casa"] == "senado" and k.startswith("PEC-") and not primeiro
             if p["casa"] == "senado":
                 for x in m.autorias_senado.get(p["cod"]) or []:
                     mm = re.match(r"(\w+) (\d+)/(\d{4})", x.get("identificacao") or "")
@@ -414,13 +419,19 @@ class Recortes:
                         continue
                     k = f"{mm.group(1)}-{int(mm.group(2))}-{mm.group(3)}"
                     k = m.mesma.get(k, k)   # o número de hoje: o PLS 8/2018 é o PL 2142/2025
-                    todas.setdefault(k, {"chave": k, "ementa": curto(x.get("ementa"), 180), "data": x.get("dataApresentacao"),
-                                         "primeiro": (x.get("autoria") or "").replace("Senadora ", "Senador ").startswith(f"Senador {p['nome']}"),
+                    primeiro = (x.get("autoria") or "").replace("Senadora ", "Senador ").startswith(f"Senador {p['nome']}")
+                    if so_apoia(k, primeiro):
+                        apoios.add(k)
+                        continue
+                    todas.setdefault(k, {"chave": k, "ementa": curto(x.get("ementa"), 180), "data": x.get("dataApresentacao"), "primeiro": primeiro,
                                          "situacao": x.get("situacaoAtual"), "desfecho": self._desfecho(k, "senado", x),
                                          "senado_url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None,
                                          "existe": k in m.props})
             for k, primeiro in self.autorias.get(pid, []):
                 if k in todas:
+                    continue
+                if so_apoia(k, primeiro):
+                    apoios.add(k)
                     continue
                 pr = m.props[k]
                 todas[k] = {"chave": k, "ementa": curto(pr.get("ementa"), 180), "data": pr.get("apresentacao"), "primeiro": primeiro,
@@ -460,6 +471,7 @@ class Recortes:
             mandato = [{"data": (e["data"] or "")[:10], "texto": movimento_mandato(e.get("descricao"), p.get("sexo"))} for e in p.get("eventos") or []]
             ficha.update({"eventos": [e for i, e in enumerate(mandato) if e["texto"] and e not in mandato[:i]][-12:], "votos": votos, "n_votos_contra_governo": len(contra_gov), "n_votos_contra_partido": len(contra_part),
                           "autorias": aut, "n_autorias": len(todas), "n_primeiro_autor": sum(1 for a in todas if a["primeiro"]),
+                          "n_apoios": len(apoios - {a["chave"] for a in todas}),
                           "desfecho": dict(desfecho), "relatorias": rel, "relatorias_n": dict(rel_n), "n_comissoes_titular": n_com,
                           "autorias_ano": sorted([a, n, sum(1 for x in todas if x["primeiro"] and (x.get("data") or "")[:4] == a)] for a, n in Counter((x.get("data") or "")[:4] for x in todas).items() if a),
                           "autorias_tipo": Counter(x["chave"].split("-")[0] for x in todas).most_common(),
