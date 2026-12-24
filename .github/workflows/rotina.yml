@@ -23,8 +23,9 @@
 # montadas pela Vercel.
 #
 # Outra máquina: algumas máquinas do GitHub também não chegam à Câmara ou ao Senado (6 de 60 rotinas entre 16 e 24/12/2026,
-# duas delas a das 6h07). O primeiro passo confere (scripts/alcance.sh); se uma das Casas não responde, a máquina para ali e a
-# rotina recomeça em outra, até duas vezes. A terceira segue com o que responder, e no resto vale o dado anterior.
+# duas delas a das 6h07; na madrugada de 24/12, 4 de 8 máquinas). O começo confere (scripts/alcance.sh): se uma das Casas não
+# responde, a máquina para ali, em um minuto, e a rotina recomeça em outra. A quinta segue com o que responder, e no resto
+# vale o dado anterior.
 #
 # Dado anterior: fica no cache do GitHub (actions/cache). Se uma fonte falhar, vale o dado anterior e a falha aparece
 # em /dados. Se não houver recortes válidos, nada é publicado e a produção anterior continua no ar.
@@ -82,7 +83,7 @@ jobs:
           if bash scripts/alcance.sh; then
             echo "segue nesta máquina"
           elif [ "$ULTIMA" = "sim" ]; then
-            echo "::warning::Terceira máquina sem chegar à Câmara ou ao Senado. A rotina segue com o que responder; no resto, vale o dado anterior."
+            echo "::warning::Quinta máquina sem chegar à Câmara ou ao Senado. A rotina segue com o que responder; no resto, vale o dado anterior."
           else
             echo "trocar=sim" >> "$GITHUB_OUTPUT"
             echo "::notice::Esta máquina não chega à Câmara ou ao Senado. A rotina recomeça em outra."
@@ -159,7 +160,7 @@ jobs:
           # é recusada (30/11/2026: "Too many requests - try again in 1 day", código api-upload-free).
           vercel deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN"
 
-  # os mesmos passos, em outra máquina
+  # os mesmos passos, em outra máquina, só se a anterior não chegou à Câmara ou ao Senado
   segunda_maquina:
     needs: publicar
     if: needs.publicar.outputs.trocar == 'sim'
@@ -172,6 +173,24 @@ jobs:
   terceira_maquina:
     needs: segunda_maquina
     if: needs.segunda_maquina.outputs.trocar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: *passos
+
+  quarta_maquina:
+    needs: terceira_maquina
+    if: needs.terceira_maquina.outputs.trocar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: *passos
+
+  quinta_maquina:
+    needs: quarta_maquina
+    if: needs.quarta_maquina.outputs.trocar == 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
