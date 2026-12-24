@@ -96,6 +96,12 @@ def chave_prop(tipo, numero, ano):
     return f"{str(tipo).strip().upper()}-{numero}-{str(ano).strip()}"
 
 
+def chave_no_texto(identificacao):
+    """A chave de um número como o Senado escreve: "PL 1874/2022 (Substitutivo-CD)" → "PL-1874-2022"."""
+    m = re.match(r"([A-Z]+) (\d+)/(\d{4})", identificacao or "")
+    return chave_prop(*m.groups()) if m else None
+
+
 def rotulo_prop(chave):
     t, n, a = chave.split("-", 2)
     return f"{t} {n}/{a}"
@@ -126,6 +132,9 @@ class Modelo:
         self.tom = {}           # chave do discurso -> rótulo do tom (leitura feita fora do site; ver ferramentas/tom)
         self.tom_metodo = None
         self.sem_ligacao = []   # casos sem ligação entre as Casas, para a página de saúde
+        self.no_senado = defaultdict(list)   # chave -> registros do Senado com aquele número
+        self.mesma = {}         # outro número da mesma proposição -> a chave da ficha dela
+        self.vetos_totais = {}  # chave -> o veto total e como ele terminou
 
     # ------------------------------------------------------------------ montagem
     def montar(self):
@@ -133,6 +142,7 @@ class Modelo:
             self._camara_parlamentares()
             self._camara_partidos_orgaos()
             self._camara_proposicoes()
+            self._renumeradas()
             self._camara_votacoes()
         if self.fontes_ok["senado"]:
             self._senado_parlamentares()
@@ -289,6 +299,8 @@ class Modelo:
                            "url": f"https://www.camara.leg.br/propostas-legislativas/{p['id']}"},
                 "senado": None, "votacoes": [], "inteiro_teor": p.get("urlInteiroTeor"),
             }
+            if p["siglaTipo"] == "PLV":
+                reg["principal"] = (p.get("uriPropPrincipal") or "").rsplit("/", 1)[-1]
             if str(p["id"]) in tram:
                 t = sorted(tram[str(p["id"])], key=lambda x: (x.get("dataHora") or "", x.get("sequencia") or 0))
                 reg["tramitacao"] = [{"data": (x.get("dataHora") or "")[:16], "orgao": x.get("siglaOrgao"), "descricao": x.get("descricaoTramitacao"),
@@ -323,6 +335,37 @@ class Modelo:
                 continue
             vistos.add(k)
             self.props[k] = reg
+
+    _RENUMERADA = re.compile(r"\bRenumerad[oa] como? ([A-Z]{2,3}) (?:n\.? ?)?([\d.]+)/(\d{2,4})")
+    _RENUMERE = re.compile(r"Renumere-se o Projeto de Lei n\.? ?([\d.]+)/(\d{4}) como Projeto de Lei Complementar")
+
+    def _renumeradas(self):
+        """O projeto de lei que virou complementar (ou o contrário) ganha registro novo na Câmara, e o antigo para no tempo.
+
+        O despacho diz o número novo ("Renumerado como PLP 281/2025"). Quando só manda renumerar, ou quando o antigo parou em
+        "Aguardando Sanção", o novo é o de mesma ementa, mesmo primeiro autor e registro posterior: nos 16 casos de 24/12/2026 em que o
+        despacho traz o número, essa regra dá o mesmo resultado."""
+        mesma = lambda p: (p["tipo"], re.sub(r"\W+", " ", (p.get("ementa") or "").lower()).strip(), ((p.get("autores") or [{}])[0]).get("nome"))
+        projetos = [p for p in self.props.values() if p["tipo"] in ("PL", "PLP") and p.get("camara")]
+        gemea, outro_tipo = {}, {"PL": "PLP", "PLP": "PL"}
+        for p in projetos:
+            gemea[mesma(p)] = p["chave"]
+        for p in projetos:
+            despacho, k = p["camara"].get("despacho") or "", p["chave"]
+            dito, manda = self._RENUMERADA.search(despacho), self._RENUMERE.search(despacho)
+            par = gemea.get((outro_tipo[p["tipo"]], *mesma(p)[1:]))
+            if dito:
+                ano = int(dito[3]) + (2000 if len(dito[3]) == 2 else 0)
+                velho, novo = k, f"{dito[1]}-{int(dito[2].replace('.', ''))}-{ano}"
+            elif manda and p["tipo"] == "PLP":   # o despacho do projeto antigo, copiado no registro do novo
+                velho, novo = f"PL-{int(manda[1].replace('.', ''))}-{manda[2]}", k
+            elif par and self.props[par]["camara"]["id"] > p["camara"]["id"] and (manda or p["camara"].get("situacao") in ("Transformado em nova proposição", "Aguardando Sanção")):
+                velho, novo = k, par
+            else:
+                continue
+            if velho in self.props and novo in self.props and velho != novo:
+                self.props[velho]["virou"] = novo
+                self.props[novo]["foi"] = sorted({*(self.props[novo].get("foi") or []), velho})
 
     def _camara_votacoes(self):
         b = f"{self.base}/camara"
@@ -513,27 +556,30 @@ class Modelo:
                                            "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
         # situação oficial no Senado, lei gerada, nome de uso e a Casa em que começou, das que passaram por lá. Quando houve duas
         # passagens (a da iniciativa e a da volta com o texto da Câmara), vale a última
-        por_chave = defaultdict(list)
         for lst in (ler(self.base, "senado", "processos_senado.json") if existe(self.base, "senado", "processos_senado.json") else {}).values():
             for x in lst:
-                mm = re.match(r"([A-Z]+) (\d+)/(\d{4})", x.get("identificacao") or "")
-                if mm:
-                    por_chave[chave_prop(*mm.groups())].append(x)
-        for k, lst in por_chave.items():
-            p = self.props.get(k)
-            if p is None:
-                continue
-            lst.sort(key=lambda x: x.get("dataApresentacao") or "")
-            x, inicial = lst[-1], next((y for y in lst if y.get("objetivo") == "Iniciadora"), None)
-            p["origem"], p["apelido"] = "senado" if inicial else "camara", _apelido(x) or _apelido(lst[0])
-            if not (p.get("senado") or {}).get("situacao"):
-                p["senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"), "data": x.get("dataSituacaoAtual"),
-                               "tramitando": x.get("tramitando"),
-                               "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
-            p["senado"]["norma"] = p["senado"].get("norma") or next((y["normaGerada"] for y in lst if y.get("normaGerada")), None)
-            if not p["autores"]:
-                autores = [t.strip() for t in ((inicial or x).get("autoria") or "").split(", ") if t.strip()]
-                p["autores"], p["n_autores"] = [{"pid": None, "nome": t} for t in autores], len(autores)
+                if chave_no_texto(x.get("identificacao")):
+                    self.no_senado[chave_no_texto(x["identificacao"])].append(x)
+        for k, lst in self.no_senado.items():
+            if k in self.props:
+                self._do_senado(self.props[k], lst)
+
+    @staticmethod
+    def _do_senado(p, lst):
+        """Preenche a proposição com os registros dela no Senado. A situação é a do último; os outros dizem quem apresentou e onde."""
+        lst = sorted(lst, key=lambda x: x.get("dataApresentacao") or "")
+        x, inicial = lst[-1], next((y for y in lst if y.get("objetivo") == "Iniciadora"), None)
+        p["origem"], p["apelido"] = "senado" if inicial else "camara", _apelido(x) or _apelido(lst[0]) or p.get("apelido")
+        antes = p.get("senado") or {}
+        if not antes.get("situacao") or (x.get("situacaoAtual") and (x.get("dataSituacaoAtual") or "") > (antes.get("data") or "")):
+            p["senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"), "data": x.get("dataSituacaoAtual"),
+                           "tramitando": x.get("tramitando"),
+                           "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
+        p["senado"]["norma"] = p["senado"].get("norma") or antes.get("norma") or next((y["normaGerada"] for y in lst if y.get("normaGerada")), None)
+        # no registro da segunda Casa a autoria é só "Câmara dos Deputados": quem apresentou vem à parte, quando a coleta leu o detalhe
+        quem = next((y["iniciativa"] for y in lst if y.get("iniciativa")), None) or [t.strip() for t in ((inicial or x).get("autoria") or "").split(", ") if t.strip()]
+        if quem and (not p["autores"] or (len(p["autores"]) == 1 and p["autores"][0]["nome"] in ("Câmara dos Deputados", "Senado Federal"))):
+            p["autores"], p["n_autores"] = [{"pid": None, "nome": t} for t in quem], len(quem)
 
     # ------------------------------------------------------------------ Congresso
     def _congresso(self):
@@ -608,6 +654,93 @@ class Modelo:
                             "tramitando": False if mp else "Não", "url": None if not x.get("codigoMateria") else
                             (f"https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/{x['codigoMateria']}" if mp else f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}")}
             p[campo]["norma"] = p[campo].get("norma") or x.get("normaGerada")
+        self._citadas()
+        # o projeto de lei de conversão é o texto da medida provisória com as mudanças do Congresso, e a Câmara deixa de atualizar o
+        # registro dele: vale o desfecho da MP. As de 2022 não estão nos arquivos dela, e o despacho às vezes as cita pelo número
+        por_id = {str((p.get("camara") or {}).get("id")): k for k, p in self.props.items() if p["tipo"] == "MPV"}
+        for p in self.props.values():
+            if p["tipo"] == "PLV":
+                cit = re.search(r"\bMPV (\d+)/(\d{4})", p["camara"].get("despacho") or "")
+                mp = por_id.get(p.pop("principal", None)) or (f"MPV-{int(cit[1])}-{cit[2]}" if cit else None)
+                p["mp"] = mp if mp in self.props else None
+
+    # os tipos que viram lei ou outra norma têm ficha; um aviso do TCU ou uma mensagem abre a página oficial
+    COM_FICHA = ("PL", "PLP", "PEC", "PDL", "MPV", "PLN", "PLV", "PLS", "PLC", "PDS", "PRS")
+
+    def _citadas(self):
+        """A ficha das proposições que um prazo ou um veto do Congresso cita, e como terminou cada veto total.
+
+        A base tem as apresentadas a partir do ano inicial, as votadas em Plenário e as do Executivo; a que espera sanção pode ser de
+        2005. E um projeto antigo ganha número novo quando passa de uma Casa à outra: o PLS 284/2012 é também o PL 2269/2026, e é por
+        esse que a Câmara e o texto do veto o citam. A ficha fica no número mais novo que a base tem, e os outros levam a ela
+        (self.mesma)."""
+        from recortes.leitura import proposicao_citada, resultado_do_veto
+        def numero_vetado(ementa):   # "Veto total aposto ao Projeto de Lei nº 2.234, de 2023 (nº 49, de 2018, no Senado Federal)"
+            cit = proposicao_citada(ementa)
+            return f"{cit[0]} {cit[1]}/{cit[2]}" if cit and cit[0] != "PLV" else None
+        ler_se = lambda nome, vazio: ler(self.base, "congresso", nome) if existe(self.base, "congresso", nome) else vazio
+        citados, totais = ler_se("processos_citados.json", {}), ler_se("vetos_totais.json", [])
+        grupos = []   # (números da mesma proposição, registros no Senado, ementa)
+        for i, x in self.processos_prazos.items():
+            nums = [x.get("identificacao"), x.get("inicial"), *(x.get("outros") or [])]
+            do_senado = x.get("casaIniciadora") == "SF"
+            grupos.append((nums, [{"id": int(i), "codigoMateria": x.get("codigoMateria"), "objetivo": "Iniciadora" if do_senado and x.get("inicial") in (None, x.get("identificacao")) else None,
+                                   "situacaoAtual": x.get("situacao"), "dataSituacaoAtual": x.get("dataSituacao"), "tramitando": x.get("tramitando"),
+                                   "dataApresentacao": x.get("apresentacao"), "iniciativa": x.get("iniciativa")}], x.get("ementa")))
+        for v in ler(self.base, "congresso", "vetos.json"):
+            m, mv = v.get("Materia") or {}, v.get("MateriaVetada") or {}
+            if mv.get("Sigla") and mv.get("Numero"):
+                grupos.append(([f"{mv['Sigla']} {mv['Numero']}/{mv['Ano']}", numero_vetado(m.get("Ementa"))], [], mv.get("Ementa")))
+        grupos += [([x.get("materia"), numero_vetado(x.get("ementa"))], [], None) for x in totais]
+        for nums, lst, ementa in grupos:
+            com_ficha = lambda ts: [k for k in map(chave_no_texto, ts) if k and k.split("-")[0] in self.COM_FICHA]   # a medida provisória chega numa MSG
+            nums = com_ficha(nums)
+            nums += com_ficha(t for k in nums for x in citados.get(k) or [] for t in x.get("outros") or [])
+            if not nums:
+                continue
+            nums = sorted(dict.fromkeys(nums), key=lambda k: (int(k.split("-")[2]), int(k.split("-")[1])), reverse=True)
+            na_base = [k for k in nums if k in self.props]
+            k = next((k for k in na_base if self.props[k].get("camara")), na_base[0] if na_base else nums[0])
+            juntos = {}   # o mesmo registro pode vir da lista do Senado, da busca pelo número e do prazo: vale o que cada um tem
+            for x in [x for n in nums for x in self.no_senado.get(n, []) + (citados.get(n) or [])] + lst:
+                juntos.setdefault(x["id"], {}).update({c: y for c, y in x.items() if y})
+            lst = list(juntos.values())
+            if k not in self.props:
+                if ementa is None:   # veto já votado: sem prazo nem veto por votar, nenhuma página leva a esta proposição
+                    continue
+                self.props[k] = self._nova(k, lst, ementa)
+            p = self.props[k]
+            if p["tipo"] not in ("MPV", "PLN") and lst:
+                self._do_senado(p, lst)
+            p["outros"] = sorted({*(p.get("outros") or []), *(n for n in nums if n != k and n not in self.props)}, key=lambda n: (n.split("-")[2], int(n.split("-")[1])))
+            self.mesma.update({n: k for n in p["outros"]})
+        for v in self.vetos:
+            v["materia_vetada"] = self.mesma.get(v["materia_vetada"], v["materia_vetada"])
+        for x in totais:
+            k = chave_no_texto(x["materia"])
+            k = self.mesma.get(k, k)
+            if k in self.props:
+                self.vetos_totais[k] = {"num": x["veto"].split(" ")[1], "url": f"https://www.congressonacional.leg.br/materias/vetos/-/veto/detalhe/{x['codigo']}",
+                                        "resultado": resultado_do_veto(x), "data": x.get("data")}
+                if x.get("norma"):   # derrubado o veto, a lei sai no registro dele
+                    self.props[k]["senado"] = {**(self.props[k].get("senado") or {}), "norma": (self.props[k].get("senado") or {}).get("norma") or x["norma"]}
+
+    @staticmethod
+    def _nova(k, lst, ementa):
+        """Uma proposição que nenhuma lista por ano trouxe, com o que o Congresso informa dela."""
+        tipo, numero, ano = k.split("-")
+        lst = sorted(lst, key=lambda x: x.get("dataApresentacao") or "")
+        x = lst[-1] if lst else {}
+        inicial = next((y for y in lst if y.get("objetivo") == "Iniciadora"), x)
+        executivo = tipo in ("MPV", "PLN") or any("Presidência da República" in ((y.get("iniciativa") or [y.get("autoria")])[0] or "") for y in lst)
+        p = {"chave": k, "tipo": tipo, "numero": int(numero), "ano": int(ano), "descricao_tipo": None, "ementa": ementa_atual(ementa), "apresentacao": inicial.get("dataApresentacao"),
+             "executivo": executivo, "autores": [{"pid": None, "nome": "Presidência da República"}] if executivo else [], "n_autores": int(executivo),
+             "camara": None, "senado": None, "votacoes": []}
+        if tipo in ("MPV", "PLN") and x:
+            p["apelido"] = _apelido(x)
+            p["congresso"] = {"id": x.get("id"), "situacao": x.get("situacaoAtual"), "data_situacao": x.get("dataSituacaoAtual"), "norma": x.get("normaGerada"),
+                              "tramitando": x.get("tramitando"), "url": f"https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/{x['codigoMateria']}" if tipo == "MPV" and x.get("codigoMateria") else None}
+        return p
 
     # ------------------------------------------------------------------ TSE
     def _tse(self):

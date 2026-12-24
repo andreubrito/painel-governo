@@ -118,7 +118,7 @@
     return m ? `${esc(m[1])} <small class="sg">${esc(m[2])}</small>` : esc(t);
   }
   function chaveDeTexto(t) {
-    const m = String(t || '').toUpperCase().match(/\b(PLP|PEC|MPV|MP|PLN|PDL|PLV|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
+    const m = String(t || '').toUpperCase().match(/\b(PLP|PLS|PLC|PEC|MPV|MP|PLN|PDL|PLV|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
     if (!m) return null;
     let ano = m[3];
     if (ano.length === 2) ano = (+ano > 50 ? '19' : '20') + ano;
@@ -130,7 +130,9 @@
   // o nome que se lê (Republicanos, União Brasil) no lugar da sigla em maiúsculas da fonte
   const PART = { REPUBLICANOS: 'Republicanos', SOLIDARIEDADE: 'Solidariedade', PODE: 'Podemos', PODEMOS: 'Podemos', AVANTE: 'Avante', 'UNIÃO': 'União Brasil', CIDADANIA: 'Cidadania', SD: 'Solidariedade', PCDOB: 'PCdoB', REDE: 'Rede', NOVO: 'Novo', 'MISSÃO': 'Missão', PATRIOTA: 'Patriota', 'DEMOCRACIA CRISTÃ': 'Democracia Cristã', MOBILIZA: 'Mobiliza', AGIR: 'Agir', 'S/PARTIDO': 'sem partido', 'S.PART.': 'sem partido' };
   const partido = s => PART[s] || s || '';
-  function lPart(s) { return !s ? '' : s === 'S/PARTIDO' ? 'Sem partido' : `<a href="/partido?sigla=${encodeURIComponent(s)}">${esc(partido(s))}</a>`; }
+  // o partido sem deputado nem senador não tem página, e aparece sem link
+  const COM_PAGINA = new Set(CFG.partidos || []);
+  function lPart(s) { return !s ? '' : s === 'S/PARTIDO' ? 'Sem partido' : COM_PAGINA.size && !COM_PAGINA.has(s) ? esc(partido(s)) : `<a href="/partido?sigla=${encodeURIComponent(s)}">${esc(partido(s))}</a>`; }
   function lProp(k, texto) { return k ? `<a href="/proposicao?id=${encodeURIComponent(k)}">${esc(texto || rotProp(k))}</a>` : esc(texto || ''); }
   function lVot(id, texto) { return `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}">${esc(texto)}</a>`; }
   function lMun(ibge, nome) { return ibge ? `<a href="/municipio?id=${encodeURIComponent(ibge)}">${esc(nome || ibge)}</a>` : esc(nome || ''); }
@@ -626,10 +628,14 @@
     lista.sort((a, b) => b[0] - a[0] || ORDEM.indexOf(a[1].t) - ORDEM.indexOf(b[1].t) || a[1].rot.localeCompare(b[1].rot, 'pt-BR'));
     return { itens: lista.map(x => x[1]), aprox: !exatos.length && perto.length > 0 };
   }
-  // a proposição "PL 1087/2025" está na base? Devolve a ficha resumida ou null, lendo só a fatia dela
-  async function proposicaoDaBase(chave) {
-    try { return (await json(`prop/${fatia(chave)}.json`))[chave] || null; } catch (e) { return null; }
+  // a ficha de uma proposição, por qualquer dos números dela, lendo só a fatia dela: um projeto que volta da outra Casa ganha
+  // número novo, e o "PLS 284/2012" leva à ficha do PL 2269/2026
+  async function fichaDaProposicao(chave) {
+    const f = (await json(`prop/${fatia(chave)}.json`))[chave];
+    return f && f.ficha ? (await json(`prop/${fatia(f.ficha)}.json`))[f.ficha] || null : f || null;
   }
+  // a mesma, ou null quando a base não a tem ou não respondeu
+  const proposicaoDaBase = chave => fichaDaProposicao(chave).catch(() => null);
 
   // ---------- cabeçalho: menu, busca com sugestões, conta, rota atual, demonstração ----------
   function iniciarSugestoes(form, inp, cx, aoFechar) {
@@ -661,7 +667,7 @@
       const chave = chaveDeTexto(q);
       if (chave) {
         const p = await proposicaoDaBase(chave);
-        if (p) return { html: opcao(0, destinoBusca('r', chave), rotProp(chave), p.ementa || p.descricao_tipo || '', 'Proposição', ''), n: 1 };
+        if (p) return { html: opcao(0, destinoBusca('r', p.chave), rotProp(p.chave) + (p.chave === chave ? '' : `, antes ${rotProp(chave)}`), p.ementa || p.descricao_tipo || '', 'Proposição', ''), n: 1 };
         return { html: `<p class="cs__sug-nota">${esc(rotProp(chave))} não está na base do painel.</p>` + todos(0, q, 'Ver o que a base reúne'), n: 0 };
       }
       const r = procurar(await indiceLeve(), q);
@@ -1130,7 +1136,7 @@
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, acoes,
-    falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
+    falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };
 })();

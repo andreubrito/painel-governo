@@ -293,11 +293,41 @@ _ENCERRADA_NA_CAMARA = ("devolvida ao(à) autor(a)", "recusado", "vetado totalme
                         "tramitação finalizada", "desmembrada", "inativa sinopse (carga jan/2001)")
 
 
-def fase_do_projeto(tipo, camara, senado, congresso):
+# Veto total: como terminou → (fase do projeto, situação que a acompanha). O registro do projeto para em "VETADA" no Senado e em
+# "Aguardando Sanção" ou "Aguardando Apreciação do Veto" na Câmara: quem diz o que o Congresso fez é o processo do veto.
+VETO_TOTAL = {
+    "pendente": ("Congresso", "Aguardando Apreciação do Veto"),
+    "derrubado": ("Congresso", "Veto derrubado, à espera da promulgação"),
+    "votado": ("Congresso", "Veto já votado pelo Congresso"),      # o resultado ainda não está na fonte
+    "mantido": ("Encerrada", "Veto mantido pelo Congresso"),
+    "prejudicado": ("Encerrada", "Veto prejudicado, sem votação"),
+}
+
+
+def resultado_do_veto(veto):
+    """Como está um veto total, pelo processo dele no Senado (coleta/congresso.py, _vetos_totais).
+
+    Nos primeiros dias depois da sessão o processo diz só "VETO DELIBERADO PELO PLENÁRIO"; o resultado está no registro da sessão,
+    que termina sempre em "vai à promulgação" (rejeitado nas duas Casas) ou em "deixando de ser submetido" à outra (mantido).
+    Conferido em 24/12/2026: igual ao código oficial nos 29 vetos totais desde 2022 que já traziam o resultado."""
+    if veto.get("tramitando") == "Sim":
+        return "pendente"
+    cod = {"REJEITADO_PLENARIO": "derrubado", "MANTIDA_MATE": "mantido", "PREJUDICADO": "prejudicado"}.get(veto.get("deliberacao"))
+    if cod or veto.get("norma"):
+        return cod or "derrubado"
+    if (veto.get("situacao") or "").startswith("PREJUDICADA"):
+        return "prejudicado"
+    sessao = (veto.get("sessao") or "").lower()
+    if "rejeitad" in sessao and "à promulgação" in sessao:
+        return "derrubado"
+    return "mantido" if "mantido" in sessao and "deixando de ser submetido" in sessao else "votado"
+
+
+def fase_do_projeto(tipo, camara, senado, congresso, veto=None):
     """Onde está um projeto que não é medida provisória, pela situação que cada Casa informa.
 
-    camara, senado, congresso: o registro da proposição em cada Casa (ou None). Devolve a fase; as que estão em
-    andamento são Câmara, Senado, Congresso e Sanção, e as demais são desfechos.
+    camara, senado, congresso: o registro da proposição em cada Casa (ou None); veto: como está o veto total, se houve um.
+    Devolve a fase; as que estão em andamento são Câmara, Senado, Congresso e Sanção, e as demais são desfechos.
     """
     c, s, cn = camara or {}, senado or {}, congresso or {}
     sc, ss, no_cn = ((x.get("situacao") or "").strip().lower() for x in (c, s, cn))
@@ -306,6 +336,8 @@ def fase_do_projeto(tipo, camara, senado, congresso):
         return "Encerrada" if no_cn == "prejudicada" else "Retirada"
     if s.get("norma") or cn.get("norma") or "norma jur" in sit:
         return "Norma jurídica"
+    if veto:
+        return VETO_TOTAL[veto][0]
     if "arquivad" in sit or sc == "enviada ao arquivo":
         return "Arquivada"
     if sc in _RETIRADA:

@@ -22,11 +22,11 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
-from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
+from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
                               desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
-                              data_da_norma, movimento_mandato, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase, tipo_votacao, ultima_saida, votos_necessarios)
+                              data_da_norma, movimento_mandato, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, resultado_do_veto, sem_repeticao, situacao_da_fase, tipo_votacao, ultima_saida, votos_necessarios)
 from recortes.satelite import _folga, meio  # noqa: E402
-from tratamento.modelo import SIM_VENCEU, _resultado_camara  # noqa: E402
+from tratamento.modelo import SIM_VENCEU, _resultado_camara, chave_no_texto  # noqa: E402
 
 # situação do evento como a Casa manda → estado
 EVENTOS = [
@@ -243,6 +243,28 @@ DESFECHO_SENADO = [
     ("Resultado da matéria: Aprovado o projeto, com a Emenda nº 1, de redação.\n\nResultado da matéria: Parecer nº 77 , de 2024-PLEN/SF, da Comissão Diretora, com a redação final.\n\nA matéria vai à sanção.\n\n", "S", False,
      ("Aprovado o projeto, com a Emenda nº 1, de redação.", "aprovado", "A matéria vai à sanção.")),
 ]
+# veto total: o que o processo dele informa → como terminou (casos reais, lidos em 24/12/2026)
+_DELIBERADO = {"tramitando": "Não", "situacao": "VETO DELIBERADO PELO PLENÁRIO"}
+VETOS_TOTAIS = [
+    ({"tramitando": "Sim", "situacao": "PRONTO PARA DELIBERAÇÃO DO PLENÁRIO"}, "pendente"),   # VET 23/2024
+    ({"tramitando": "Não", "situacao": None, "deliberacao": "REJEITADO_PLENARIO", "norma": "Lei nº 14.314 de 24/03/2022"}, "derrubado"),   # VET 6/2022
+    ({**_DELIBERADO, "deliberacao": "REJEITADO_PLENARIO"}, "derrubado"),   # VET 1/2026
+    ({**_DELIBERADO, "deliberacao": "MANTIDA_MATE"}, "mantido"),   # VET 21/2022
+    ({"tramitando": "Não", "situacao": "PREJUDICADA"}, "prejudicado"),   # VET 41/2026
+    ({**_DELIBERADO, "sessao": "Apurada a votação na cédula eletrônica, é obtido o seguinte resultado: -Rejeitado na Câmara dos Deputados e no Senado Federal. "
+                               "A matéria rejeitada vai à promulgação Será feita comunicação a Presidência da República."}, "derrubado"),   # VET 24/2024
+    (_DELIBERADO, "votado"),   # a sessão terminou, e a fonte ainda não diz como
+]
+# o projeto com veto total segue o veto, e não o registro que parou em cada Casa: veto, Câmara, Senado → fase
+PROJETOS_VETADOS = [
+    ("pendente", _C("Aguardando Sanção"), _S("VETADA", "Não"), "Congresso"),   # PL 2234/2023
+    ("derrubado", _C("Aguardando Apreciação do Veto"), _S("VETADA", "Não"), "Congresso"),   # PL 715/2023
+    ("prejudicado", _C("Aguardando Apreciação do Veto"), _S("VETADA", "Não"), "Encerrada"),   # PL 3455/2023
+    ("mantido", _C("Vetado totalmente"), _S("VETADA", "Não"), "Encerrada"),
+    ("derrubado", _C("Transformado em Norma Jurídica"), {"situacao": "VETADA", "tramitando": "Não", "norma": "Lei nº 15.402 de 08/05/2026"}, "Norma jurídica"),   # PL 2162/2023
+]
+# número como o Senado escreve → a chave da ficha
+NUMEROS = [("PL 1874/2022 (Substitutivo-CD)", "PL-1874-2022"), ("PLS 179/2005", "PLS-179-2005"), ("MPV 1393/2026", "MPV-1393-2026"), ("Mensagem nº 907", None), (None, None)]
 # votação nominal: casa, descrição, secreta, proposição → (o que foi a voto, votos Sim de que precisava)
 VOTACOES = [
     ("camara", "Mantido o texto. Sim: 400; Não: 13; Abstenção: 1; Total: 414.", False, "PLP-226-2025", ("destaque", 257)),
@@ -347,6 +369,15 @@ def main():
         veio = (fase, situacao_da_fase(tipo, fase, c, sn, cn))
         if veio != esperado:
             falhas.append(f"fase de {tipo} {((c or sn or {}).get('situacao'))!r}: esperado {esperado}, veio {veio}")
+    for veto, esperado in VETOS_TOTAIS:
+        if resultado_do_veto(veto) != esperado:
+            falhas.append(f"veto total {veto}: esperado {esperado}, veio {resultado_do_veto(veto)}")
+    for veto, c, sn, esperado in PROJETOS_VETADOS:
+        if fase_do_projeto("PL", c, sn, None, veto) != esperado:
+            falhas.append(f"projeto com veto {veto}: esperado {esperado}, veio {fase_do_projeto('PL', c, sn, None, veto)}")
+    for texto, esperado in NUMEROS:
+        if chave_no_texto(texto) != esperado:
+            falhas.append(f"número {texto!r}: esperado {esperado}, veio {chave_no_texto(texto)}")
     for sits, sit_cn, norma, tram, esperado in MPS:
         if fase_da_mp(sits, sit_cn, norma, tram) != esperado:
             falhas.append(f"fase da MP {sit_cn!r} (tramitando {tram}): esperado {esperado}, veio {fase_da_mp(sits, sit_cn, norma, tram)}")
@@ -444,6 +475,32 @@ def main():
                   and (x.get("sit") or "").strip().lower() in ("retirado pelo(a) autor(a)", "arquivada", "transformado em norma jurídica", "perdeu a eficácia")]
         if parada:
             falhas.append(f"proposição com desfecho contada como em andamento: {parada[:5]}")
+        # a ficha de cada proposição: todo prazo e todo veto leva a uma, o número antigo leva à do atual, o texto de conversão segue
+        # a medida provisória dele, e o que tem veto total segue o veto
+        fichas = {}
+        for f in glob.glob(os.path.join(a.recortes, "prop", "*.json")):
+            fichas.update(json.load(open(f, encoding="utf-8")))
+        inteira = lambda k: "ficha" not in fichas.get(k, {"ficha": 1})
+        citadas = {x["chave"] for l in ("mpvs", "sancao", "outros") for x in pz[l] if x.get("chave")} | {v["materia_vetada"] for v in pz["vetos"] if v.get("materia_vetada")}
+        vazias = sorted(k for k in citadas if not inteira(k))
+        if vazias:
+            falhas.append(f"prazo ou veto que leva a uma página vazia: {vazias[:5]}")
+        soltas = [k for k, p in fichas.items() for x in (p.get("ficha"), p.get("virou"), p.get("mp")) if x and not inteira(x)]
+        if soltas:
+            falhas.append(f"número que leva a uma página vazia: {soltas[:5]}")
+        fim_mp = {"Convertida em lei": "Norma jurídica"}
+        com_mp = [(k, p["fase"], fichas[p["mp"]]["fase"]) for k, p in fichas.items() if p.get("mp") and inteira(p["mp"])]
+        fora_da_mp = [x for x in com_mp if x[2] != "Em tramitação" and x[1] != fim_mp.get(x[2], x[2])]
+        if fora_da_mp:
+            falhas.append(f"texto de conversão com desfecho diferente do da medida provisória: {fora_da_mp[:5]}")
+        vetadas = [(k, p["fase"], p.get("sit"), p["veto"]["resultado"]) for k, p in fichas.items() if (p.get("veto") or {}).get("resultado") and p["fase"] != "Norma jurídica"]
+        fora_do_veto = [x for x in vetadas if (x[1], x[2]) != VETO_TOTAL[x[3]]]
+        totais = {v["materia_vetada"] for v in pz["vetos"] if v["total"] and v.get("materia_vetada")}
+        fora_do_veto += [(k, fichas[k]["fase"]) for k in sorted(totais) if inteira(k) and fichas[k]["fase"] != "Congresso"]
+        if fora_do_veto:
+            falhas.append(f"projeto com veto total fora da situação do veto: {fora_do_veto[:5]}")
+        print(f"fichas: {len(citadas)} proposições citadas por prazo ou veto, todas com página; {sum('ficha' in p for p in fichas.values())} números antigos; "
+              f"{len(com_mp)} textos de conversão com a medida provisória; {len(vetadas) + len(totais)} projetos com veto total")
         mps_andando = {x["chave"] for x in carteira if x["tipo"] == "MPV" and x["fase"] == "Em tramitação"}
         com_prazo = {x["chave"] for x in pz["mpvs"]}
         if mps_andando - com_prazo:
