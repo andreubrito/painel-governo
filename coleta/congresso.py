@@ -2,6 +2,7 @@
 
 Grava em dados/base/congresso/:
   mpv.json, prazos.json, vetos.json, agenda_cn.json, processos_presidencia.json
+  processos_executivo.json: as medidas provisórias e os projetos do Executivo, com o desfecho e a lei gerada
   vetos_saidos.json: os vetos que estavam na coleta anterior e saíram da lista, com a situação de cada um no
   serviço de processos do Senado (a validação só aceita uma queda grande de vetos quando a fonte confirma que
   os que saíram não tramitam mais: deliberados numa sessão conjunta, prejudicados etc.)
@@ -61,6 +62,27 @@ def _conferir_saidos(vetos, base_anterior, log):
     return lista
 
 
+PRESIDENCIA = "autor=Presid%C3%AAncia%20da%20Rep%C3%BAblica"
+
+
+def _executivo(cfg, hoje, base_anterior, resumo):
+    """O que o Executivo mandou desde o ano inicial, com o desfecho (lei gerada, perda da eficácia, retirada).
+
+    A Câmara deixa de atualizar o registro dela quando a matéria sai de lá. Um pedido por ano ou por tipo; testado em
+    23/12/2026. Uma consulta que falha não derruba os prazos e os vetos: vale, com aviso, o que a coleta anterior trouxe."""
+    pedidos = [f"sigla={s}&ano={a}" for s in ("MPV", "PLN") for a in range(cfg["ano_inicial"], hoje.year + 1)] + [f"sigla={s}&{PRESIDENCIA}" for s in ("PL", "PLP", "PEC")]
+    respostas = [r for _, r in em_paralelo(lambda q: json_de(f"{API}/processo?{q}"), pedidos, 4)]
+    lidos = {m["id"]: m for r in respostas if not isinstance(r, Exception) for m in r}
+    falhas = sum(isinstance(r, Exception) for r in respostas)
+    if falhas:
+        arq = os.path.join(base_anterior or "", "processos_executivo.json")
+        if base_anterior and os.path.exists(arq):
+            with open(arq, encoding="utf-8") as f:
+                lidos = {**{m["id"]: m for m in json.load(f)}, **lidos}
+        resumo["avisos"].append(f"desfecho das proposições do Executivo: {falhas} de {len(pedidos)} consultas sem resposta; vale a da coleta anterior, se houver")
+    return list(lidos.values())
+
+
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     hoje = hoje or dt.date.today()
     os.makedirs(destino, exist_ok=True)
@@ -73,6 +95,8 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     vistos = {m["id"] for m in mpv}
     mpv += [m for m in rec if m["id"] not in vistos]
     gravar_json(p("mpv.json"), mpv)
+    executivo = _executivo(cfg, hoje, base_anterior, resumo)
+    gravar_json(p("processos_executivo.json"), executivo)
 
     prazos = json_de(f"{API}/processo/prazo?dataReferencia={hoje}")
     gravar_json(p("prazos.json"), prazos)
@@ -108,10 +132,10 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     a = json_de(f"{API}/plenario/agenda/cn/{ini:%Y%m%d}/{fim:%Y%m%d}")
     gravar_json(p("agenda_cn.json"), _lista(((a.get("AgendaPlenarioCN") or {}).get("Sessoes") or {}).get("Sessao")))
 
-    pres = json_de(f"{API}/processo?autor=Presid%C3%AAncia%20da%20Rep%C3%BAblica&tramitando=S")
+    pres = json_de(f"{API}/processo?{PRESIDENCIA}&tramitando=S")
     gravar_json(p("processos_presidencia.json"), pres)
 
     em_vigor = [m for m in mpv if m.get("tramitando") == "Sim" and "ANTES DA EC 32" not in (m.get("situacaoAtual") or "") and (m.get("situacaoAtual"))]
-    resumo.update(mpv_tramitando=len(em_vigor), prazos=len(prazos), vetos=len(vetos), processos_presidencia=len(pres))
+    resumo.update(mpv_tramitando=len(em_vigor), prazos=len(prazos), vetos=len(vetos), processos_presidencia=len(pres), processos_executivo=len(executivo))
     log(f"  congresso: {len(em_vigor)} MPs em tramitação, {len(vetos)} vetos, {len(prazos)} prazos vigentes")
     return resumo

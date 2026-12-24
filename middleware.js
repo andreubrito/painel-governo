@@ -11,7 +11,7 @@ export const config = {
   // Roda em tudo, exceto login, rotas de autenticação e arquivos sem dado
   // (estilo, scripts, fontes e ícone) que a própria página de login usa.
   matcher: [
-    "/((?!api/auth|login|estilo|vendor|js|favicon\\.svg|robots\\.txt).*)",
+    "/((?!api/auth|login|estilo|vendor|js|favicon\\.svg|icone-|robots\\.txt).*)",
   ],
 };
 

@@ -39,6 +39,8 @@
     urgencia: ['urgência', 'a'], pressupostos: ['relevância e urgência da medida provisória', 'as'], intersticio: ['dispensa do interstício', 'a'], recurso: ['recurso', 'o'] };
   const placar = v => v.secreta ? 'votação secreta' : `${num(v.s)} a ${num(v.n)}${v.o ? ` (${pl(v.o, 'outro', 'outros')})` : ''}`;
   const placares = vs => (vs || []).map(v => lVot(v.id, placar(v))).join(', ');
+  // o placar da decisão principal, com a barra: Sim na cor da Casa, Não em cinza
+  const barra = (v, casa) => v ? `<span class="sv__pl"><span>${lVot(v.id, placar(v))}</span>${v.secreta ? '' : Q.placar(v.s, v.n, casa)}</span>` : '';
   // resultado de uma decisão, para a lista completa e o CSV
   function resultado(e) {
     if (e.t === 'destaque') return e.r === 'mantido' ? 'texto mantido' : e.r === 'retirado' ? 'trecho suprimido' : (e.r || '');
@@ -73,19 +75,21 @@
       if (nr) extras.push(pl(nr, 'requerimento de procedimento', 'requerimentos de procedimento'));
       const vs = ev.filter(e => e.v).flatMap(e => e.v);
       const pv = (pr.v || [])[0];
-      return `<li class="sv__casa">${tagCasa('camara')} <span>${frase}${pv ? ` · placar ${lVot(pv.id, placar(pv))}` : ''}${extras.length ? ' · ' + extras.join(' · ') : ''}${vs.length > (pv ? 1 : 0) ? ` · ${pl(vs.length, 'votação nominal', 'votações nominais')} ao todo` : ''}</span></li>`;
+      if (vs.length > (pv ? 1 : 0)) extras.push(`${pl(vs.length, 'votação nominal', 'votações nominais')} ao todo`);
+      return `<li class="sv__casa">${tagCasa('camara')} <span>${frase}${extras.length ? `<span class="sub">Também: ${extras.join('; ')}</span>` : ''}</span>${barra(pv, 'camara')}</li>`;
     }
     // Senado e Congresso: o resultado como a Casa escreve, o destino e o placar
     const decisivo = [...ev].reverse().find(e => e.r === 'aprovado' || e.r === 'rejeitado') || ev[ev.length - 1];
     const dest = [...ev].reverse().find(e => e.dest);
     const txt = decisivo.x || resultado(decisivo) || 'Decisão sem texto na fonte';
-    return `<li class="sv__casa">${tagCasa(c.casa)} <span>${esc(txt)}${dest && dest.dest !== txt ? ' ' + esc(dest.dest) : ''}${decisivo.v ? ` · placar ${placares(decisivo.v)}` : ''}${ev.length > 1 ? ` · ${pl(ev.length, 'decisão registrada', 'decisões registradas')}, todas abaixo` : ''}</span></li>`;
+    const vs = decisivo.v || [];
+    return `<li class="sv__casa">${tagCasa(c.casa)} <span>${esc(txt)}${dest && dest.dest !== txt ? ' ' + esc(dest.dest) : ''}${vs.length > 1 ? `<span class="sub">Placares: ${placares(vs)}</span>` : ''}</span>${vs.length === 1 ? barra(vs[0], c.casa) : ''}</li>`;
   }
 
   // todas as decisões, na ordem, com o texto oficial e o placar
   function todas(m, tipos, termos) {
     const linhas = m.casas.flatMap(c => c.ev.map(e => ({ c, e })));
-    return `<details class="mais"><summary>${linhas.length === 1 ? 'A decisão e o texto oficial' : `As ${num(linhas.length)} decisões e o texto oficial`}</summary><ol class="sv__todas">${linhas.map(({ c, e }) => {
+    return `<details class="mais sv__det"><summary>${linhas.length === 1 ? 'A decisão e o texto oficial' : `As ${num(linhas.length)} decisões e o texto oficial`}</summary><ol class="sv__todas">${linhas.map(({ c, e }) => {
       const rot = e.t ? (termos[e.t] ? P.termo(termos[e.t], tipos[e.t]) : esc(tipos[e.t] || '')) : '';
       return `<li><span class="sv__quando">${ddmm(e.d)}${e.h ? ' ' + esc(e.h) : ''}</span> ${tagCasa(c.casa)} ${rot ? `<b>${rot}</b>` : ''}${resultado(e) ? ` · ${esc(resultado(e))}` : ''}${e.v ? ` · placar ${placares(e.v)}` : ''}${e.p ? ` · ${esc(e.p === 'Iniciadora' ? 'Casa iniciadora' : e.p === 'Revisora' ? 'Casa revisora' : e.p)}` : ''}
         ${e.x ? `<p class="sv__of">${esc(e.x)}</p>` : ''}${e.l && e.l.length ? `<ul class="sv__linhas">${e.l.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}</li>`;
@@ -103,9 +107,28 @@
       ? `<p class="item__txt">Situação em ${ddmm(m.sit_data)}: ${P.situacaoHtml(m.sit_casa || 'camara', m.sit)}</p>` : '';
     const reg = m.reg ? `<p class="item__txt sv__nota">Na Câmara, estas votações foram registradas na ${esc(rotProp(m.reg))}; a descrição oficial do resultado cita a ${esc(m.rot)}.</p>` : '';
     const prim = m.casas[0].ev[0].d;
-    return `<li class="item sv" id="m-${esc(m.k)}"><span class="item__quando">${ddmm(prim)}<br><small>${esc(P.diaSemana(prim).replace('-feira', ''))}</small></span>
-      <div class="item__o"><div class="item__tit">${titulo}${m.exec ? ' <span class="tag tag--exec">Executivo</span>' : ''}</div>
-      ${compacto ? '' : explica}<ul class="sv__casas">${m.casas.map(c => passagem(c, sem.tipos)).join('')}</ul>${reg}${sit}${compacto ? '' : todas(m, sem.tipos, sem.termos)}</div><span></span></li>`;
+    return `<li class="sv" id="m-${esc(m.k)}"><div class="sv__a"><div class="item__tit">${titulo}${m.exec ? ' <span class="tag tag--exec">Executivo</span>' : ''}<span class="sv__dia">${esc(P.maiuscula(P.diaSemana(prim).replace('-feira', '')))}, ${ddmm(prim)}</span></div>
+      ${compacto ? '' : explica}</div><div class="sv__b"><ul class="sv__casas">${m.casas.map(c => passagem(c, sem.tipos)).join('')}</ul>${reg}${sit}${compacto ? '' : todas(m, sem.tipos, sem.termos)}</div></li>`;
+  }
+
+  // o ano em colunas, uma por semana, com as proposições decididas; a escolhida em cor cheia. Semana sem coluna não teve decisão
+  function anoHtml(sel, lista) {
+    const ano = +fimDe(sel).slice(0, 4), por = Object.fromEntries(lista.map(x => [x.s, x])), sems = [], meses = [];
+    const d = new Date(ano, 0, 1, 12); d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+    const iso = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+    for (; d.getFullYear() <= ano; d.setDate(d.getDate() + 7)) {
+      const s = iso(d); if (+fimDe(s).slice(0, 4) !== ano && s !== sel) continue;
+      const mes = +fimDe(s).slice(5, 7) - 1;
+      if (!meses.length || meses[meses.length - 1][1] !== mes) meses.push([sems.length, mes]);
+      sems.push(s);
+    }
+    const mx = Math.max(...sems.map(s => (por[s] || {}).d || 0), 1), anos = [...new Set(lista.map(x => fimDe(x.s).slice(0, 4)))].sort();
+    const total = sems.reduce((a, s) => a + ((por[s] || {}).d || 0), 0);
+    const col = s => { const x = por[s]; if (!x) return '<span></span>';
+      const rot = `${curto(s)}: ${pl(x.d, 'proposição decidida', 'proposições decididas')}`;
+      return `<a href="?semana=${s}" data-sem="${s}"${s === sel ? ' aria-current="true"' : ''} aria-label="${rot}" data-d="${esc(`<b>${curto(s)}</b><br>${pl(x.d, 'proposição decidida', 'proposições decididas')}`)}"><i style="height:${(100 * x.d / mx).toFixed(1)}%"></i></a>`; };
+    return { ano, total, html: `<div class="sems" role="group" aria-label="Semanas de ${ano}">${sems.map(col).join('')}</div><div class="sems__m" aria-hidden="true">${meses.map(([i, m]) => `<span style="left:${(100 * i / sems.length).toFixed(1)}%">${Q.MES[m]}</span>`).join('')}</div>
+      <div class="ord" style="margin:18px 0 0"><span>Ano</span>${anos.map(a => { const ult = lista.find(x => fimDe(x.s).startsWith(a)); return `<button type="button" data-sem="${ult.s}" aria-pressed="${+a === ano}">${a}</button>`; }).join('')}</div>` };
   }
 
   async function iniciar() {
@@ -143,21 +166,23 @@
       const grupo = g => mats.filter(m => m.grupo === g);
       const dec = grupo('decidida'), passo = grupo('passo'), outra = grupo('outra');
       const nominais = mats.reduce((a, m) => a + m.casas.reduce((b, c) => b + c.ev.reduce((x, e) => x + (e.v ? e.v.length : 0), 0), 0), 0);
-      const nav = `<div class="sv-nav">${sem.anterior ? `<a class="bt bt--leve" href="?semana=${sem.anterior}" data-sem="${sem.anterior}">← Semana anterior</a>` : ''}${sem.seguinte ? `<a class="bt bt--leve" href="?semana=${sem.seguinte}" data-sem="${sem.seguinte}">Semana seguinte →</a>` : ''}<button class="bt bt--leve" type="button" id="csv"${mats.length ? '' : ' hidden'}>Baixar CSV</button></div>`;
       const dias = sem.dias.map(d => `${P.diaSemana(d).replace('-feira', '')} ${ddmm(d)}`).join(', ');
-      alvo.innerHTML = `<section class="bloco"><div class="cifras cifras--faixa">
-          <div class="cifra"><span class="cifra__n">${num(dec.length)}</span><span class="cifra__r">${dec.length === 1 ? 'proposição decidida' : 'proposições decididas'} (aprovadas ou rejeitadas)</span></div>
-          <div class="cifra"><span class="cifra__n">${num(passo.length)}</span><span class="cifra__r">com passo de tramitação (urgência, adiamento, requerimento)</span></div>
-          <div class="cifra"><span class="cifra__n">${num(nominais)}</span><span class="cifra__r">${P.termo('votacao-nominal', nominais === 1 ? 'votação nominal' : 'votações nominais')}; as demais foram ${P.termo('votacao-simbolica', 'simbólicas')}</span></div></div>
-        <p class="nota">${intervalo(sem.semana)}${dias ? ` · Plenário com decisões em ${esc(dias)}` : ''}</p>${nav}</section>
+      const ano = anoHtml(s, lista), cifra = (n, r) => `<div class="cifra"><span class="cifra__n">${num(n)}</span><span class="cifra__r">${r}</span></div>`;
+      let bt = '<button class="bt" type="button" id="csv">Baixar CSV</button>';   // um só, no alto da primeira lista
+      const csv = () => { const b = bt; bt = ''; return b; };
+      const secao = (tit, sub, l) => l.length ? `<section class="bloco"><div class="bloco__top"><h2>${tit}</h2><div class="sv-csv"><span class="contagem">${pl(l.length, 'proposição', 'proposições')}</span>${csv()}</div></div>${sub ? `<p class="bloco__sub">${sub}</p>` : ''}${Q.abre(l.length, 20, k => `<ul class="itens itens--sv">${l.slice(0, k).map(m => materiaHtml(m, sem, ds)).join('')}</ul>`, { rotulo: `Mostrar as ${num(l.length)} proposições` })}</section>` : '';
+      alvo.innerHTML = `<div class="fch">${Q.fx(
+          Q.q('p', `Semana de ${curto(s)}`, dias ? `Plenário com decisões em ${esc(dias)}` : '', `<div class="cifras">${cifra(dec.length, `${dec.length === 1 ? 'proposição decidida' : 'proposições decididas'} (aprovadas ou rejeitadas)`)}${cifra(passo.length, 'com um passo de tramitação (urgência, adiamento, requerimento)')}${cifra(nominais, `${P.termo('votacao-nominal', nominais === 1 ? 'votação nominal' : 'votações nominais')}; as demais foram ${P.termo('votacao-simbolica', 'simbólicas')}`)}</div>
+            <div class="sv-nav">${sem.anterior ? `<a class="bt bt--leve" href="?semana=${sem.anterior}" data-sem="${sem.anterior}">← Semana anterior</a>` : ''}${sem.seguinte ? `<a class="bt bt--leve" href="?semana=${sem.seguinte}" data-sem="${sem.seguinte}">Semana seguinte →</a>` : ''}</div>`),
+          Q.q('g', `Proposições decididas por semana em ${ano.ano}`, `${num(ano.total)} no ano, nos três Plenários; toque numa coluna para abrir a semana`, ano.html))}</div>
         ${mats.length ? '' : '<section class="bloco"><p class="vazio">Nenhuma decisão do Plenário nesta semana com esses filtros.</p></section>'}
-        ${dec.length ? `<section class="bloco"><div class="bloco__top"><h2>Decididas no Plenário</h2><span class="contagem">${pl(dec.length, 'proposição', 'proposições')}</span></div><ul class="itens">${dec.map(m => materiaHtml(m, sem, ds)).join('')}</ul></section>` : ''}
-        ${passo.length ? `<section class="bloco"><div class="bloco__top"><h2>Passos de tramitação</h2><span class="contagem">${pl(passo.length, 'proposição', 'proposições')}</span></div><p class="bloco__sub">Urgência aprovada, matéria adiada ou retirada de pauta, requerimentos: o texto ainda não foi decidido.</p><ul class="itens">${passo.map(m => materiaHtml(m, sem, ds)).join('')}</ul></section>` : ''}
-        ${outra.length ? `<section class="bloco"><details class="mais mais--bloco"><summary>Outras matérias: ${pl(outra.length, 'decisão interna', 'decisões internas')} das Casas (resoluções, como empréstimos autorizados pelo Senado, e mensagens)</summary><ul class="itens itens--dentro">${outra.map(m => materiaHtml(m, sem, ds, true)).join('')}</ul></details></section>` : ''}
+        ${secao('Decididas no Plenário', '', dec)}
+        ${secao('Passos de tramitação', 'Urgência aprovada, matéria adiada ou retirada de pauta, requerimentos: o texto ainda não foi decidido.', passo)}
+        ${outra.length ? `<section class="bloco">${bt ? `<div class="sv-csv">${csv()}</div>` : ''}<details class="mais mais--bloco"><summary>Outras matérias: ${pl(outra.length, 'decisão interna', 'decisões internas')} das Casas (resoluções, como empréstimos autorizados pelo Senado, e mensagens)</summary><ul class="itens itens--sv">${outra.map(m => materiaHtml(m, sem, ds, true)).join('')}</ul></details></section>` : ''}
         ${P.fonte(sem.fonte, 'resultado oficial de cada sessão; resumos escritos antes a partir do texto oficial, como explica a página <a href="/sobre#resumos">Sobre</a>')}`;
-      alvo.querySelectorAll('[data-sem]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); f.semana.value = a.dataset.sem; desenhar(); window.scrollTo(0, 0); }));
-      const bt = document.getElementById('csv');
-      if (bt) bt.onclick = () => P.baixarCsv(`o_que_se_votou_${s}`, [
+      alvo.querySelectorAll('[data-sem]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); if (a.dataset.sem === s) return; f.semana.value = a.dataset.sem; desenhar(); }));
+      const b = document.getElementById('csv');
+      if (b) b.onclick = () => P.baixarCsv(`o_que_se_votou_${s}`, [
         { rot: 'Data', id: 'd' }, { rot: 'Hora', id: 'h' }, { rot: 'Casa', v: l => NOME[l.casa] }, { rot: 'Proposição', v: l => l.rot },
         { rot: 'Decisão', v: l => l.t ? sem.tipos[l.t] : '' }, { rot: 'Resultado', v: l => resultado(l) }, { rot: 'Texto oficial', v: l => l.x || '' },
         { rot: 'Sim', v: l => l.v ? l.v.map(v => v.s).join(' | ') : '' }, { rot: 'Não', v: l => l.v ? l.v.map(v => v.n).join(' | ') : '' },

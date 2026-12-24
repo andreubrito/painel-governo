@@ -4,7 +4,7 @@ Uso: python testes/conferir_numeros.py [--recortes dados/recortes] [--saida rela
 Sai com código 1 se algum número divergir.
 
 O que confere, e contra quê (endereços lidos nas próprias páginas oficiais e testados em 26/11/2026):
-- Bancadas da Câmara: página "Bancadas Atuais" do portal da Câmara
+- Bancadas da Câmara e quem lidera cada partido, federação, bloco e lado: página "Bancadas Atuais" do portal da Câmara
   https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias/bancadas-atuais
 - Bancadas do Senado: página "Senadores em exercício" do portal do Senado
   https://www25.senado.leg.br/web/senadores/em-exercicio
@@ -76,8 +76,8 @@ def conferir_bancadas(rec, rel):
     nossos = {p["sigla"].upper(): p.get("atual") or 0 for p in b["camara"]["partidos"]}
     url = "https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias/bancadas-atuais"
     rel.secao("Bancadas da Câmara (deputados em exercício)", url)
-    vistos = set()
-    for cel in linhas_de_tabela(baixar(url)):
+    vistos, tabela = set(), list(linhas_de_tabela(baixar(url)))
+    for cel in tabela:
         if len(cel) < 2 or not cel[1].isdigit() or cel[0].startswith(("Bancada ", "Partido")):
             continue
         nome, n = cel[0], int(cel[1])
@@ -86,6 +86,18 @@ def conferir_bancadas(rec, rel):
         vistos.add(nome)
         siglas = [s.upper() for s in re.split(r"[\s,\-]+", nome.replace("Federação", "")) if s]
         rel.item(nome, sum(nossos.get(s, 0) for s in siglas), n)
+    rel.secao("Quem lidera na Câmara", url)
+    por_partido = {p["sigla"].upper(): p.get("lider_nome") for p in b["camara"]["partidos"]}
+    por_bloco = {frozenset(x.upper() for x in bl["partidos"]): (bl.get("lider") or {}).get("nome") for bl in b["camara"]["blocos"]}
+    por_lado = {x["papel"]: x["nome"] for x in b["liderancas"] if x["casa"] == "camara"}
+    vistos = set()
+    for cel in tabela:
+        if len(cel) < 3 or not cel[1].isdigit() or cel[0].startswith("Bancada ") or not cel[2] or cel[0] in vistos:
+            continue
+        vistos.add(cel[0])
+        siglas = [s.upper() for s in re.split(r"[\s,\-]+", re.sub(r"Federação|Bloco", "", cel[0])) if s]
+        lado = re.match(r"(Governo|Maioria|Minoria|Oposição) na Câmara", cel[0])
+        rel.item(cel[0], por_lado.get(lado.group(1)) if lado else por_bloco.get(frozenset(siglas)) if len(siglas) > 1 else por_partido.get(siglas[0]), cel[2])
     url = "https://www25.senado.leg.br/web/senadores/em-exercicio"
     rel.secao("Bancadas do Senado (senadores em exercício)", url)
     nossos = {p["sigla"].upper().replace("S/PARTIDO", "S/PARTIDO"): p.get("atual") or 0 for p in b["senado"]["partidos"]}

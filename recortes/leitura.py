@@ -184,21 +184,39 @@ def fase_da_mp(situacoes, situacao_congresso, norma, tramitando):
 
     situacoes: as situações na Câmara, no Senado e no Congresso, juntas. situacao_congresso: a que o Congresso informa.
     norma: a lei gerada, se houver. tramitando: o que o Congresso diz (verdadeiro ou falso); None quando a MP não
-    está na lista do Congresso, e aí vale a situação que houver.
+    está na lista do Congresso, e aí vale a situação que houver. O desfecho que o Congresso informa vale mais que o da
+    Câmara, que deixa de atualizar o registro quando a medida sai de lá.
     """
-    sit = (situacoes or "").lower()
+    def desfecho(sit):
+        if "convertid" in sit or "lei de convers" in sit or "transformad" in sit:
+            return "Convertida em lei"
+        if "perda de efic" in sit or "perdeu a efic" in sit or "eficácia encerrada" in sit or "sem efic" in sit:
+            return "Perdeu a eficácia"
+        return "Rejeitada" if "rejeitad" in sit else "Revogada" if "revogad" in sit else None
     cn = (situacao_congresso or "").lower()
-    if norma or "convertid" in sit or "lei de convers" in sit or "transformad" in sit:
-        return "Convertida em lei"
-    if "perda de efic" in sit or "perdeu a efic" in sit or "eficácia encerrada" in sit or "sem efic" in sit:
-        return "Perdeu a eficácia"
-    if "rejeitad" in sit:
-        return "Rejeitada"
+    achado = "Convertida em lei" if norma else desfecho(cn) or desfecho((situacoes or "").lower())
+    if achado:
+        return achado
     if "sanção" in cn or "sancao" in cn:
         return "Sanção"
     if tramitando or (tramitando is None and cn):
         return "Em tramitação"
     return "Encerrada"
+
+
+_RE_NORMA = re.compile(r"^(.+?) n[º°o]\s*([\d.]+) de (\d{2})/(\d{2})/(\d{4})$")
+
+
+def norma_curta(nome):
+    """A lei gerada como se cita: "Lei nº 14.600 de 19/06/2023" → "Lei 14.600/2023"."""
+    m = _RE_NORMA.match((nome or "").strip())
+    return f"{m[1]} {m[2]}/{m[5]}" if m else (nome or None)
+
+
+def data_da_norma(nome):
+    """A data da lei gerada: "Lei nº 14.600 de 19/06/2023" → "2023-06-19"."""
+    m = _RE_NORMA.match((nome or "").strip())
+    return f"{m[5]}-{m[4]}-{m[3]}" if m else None
 
 
 # ------------------------------------------------------------------ fase de um projeto (PL, PLP, PEC, PLN, PDL)
@@ -217,18 +235,22 @@ def fase_do_projeto(tipo, camara, senado, congresso):
     andamento são Câmara, Senado, Congresso e Sanção, e as demais são desfechos.
     """
     c, s, cn = camara or {}, senado or {}, congresso or {}
-    sc = (c.get("situacao") or "").strip().lower()
+    sc, ss, no_cn = ((x.get("situacao") or "").strip().lower() for x in (c, s, cn))
     sit = " ".join(x for x in (c.get("situacao"), s.get("situacao"), cn.get("situacao")) if x).lower()
-    if s.get("norma") or "norma jur" in sit:
+    if no_cn in ("prejudicada", "retirada pelo autor"):   # projeto de lei do Congresso: vale o que o Congresso diz
+        return "Encerrada" if no_cn == "prejudicada" else "Retirada"
+    if s.get("norma") or cn.get("norma") or "norma jur" in sit:
         return "Norma jurídica"
     if "arquivad" in sit or sc == "enviada ao arquivo":
         return "Arquivada"
     if sc in _RETIRADA:
         return "Retirada"
+    if sc in _ENCERRADA_NA_CAMARA or (ss == "vetada" and not c):
+        return "Encerrada"
     if "sanção" in sit or "sancao" in sit or sc == "aguardando envio ao executivo":
         return "Sanção"
-    if sc in _ENCERRADA_NA_CAMARA:
-        return "Encerrada"
+    if ss == "remetida à câmara dos deputados":   # a Câmara pode ainda não ter registrado a volta
+        return "Câmara"
     if s.get("tramitando") == "Sim" or sc in _NO_SENADO:
         return "Senado"
     if tipo == "PLN" or sc == "aguardando apreciação do veto":
@@ -244,7 +266,7 @@ EM_ANDAMENTO = ("Câmara", "Senado", "Congresso", "Em tramitação", "Sanção")
 def situacao_da_fase(tipo, fase, camara, senado, congresso):
     """A situação que acompanha a fase na lista: a da Casa em que a proposição está, e não a que parou no envio."""
     c, s, cn = ((x or {}).get("situacao") for x in (camara, senado, congresso))
-    if tipo == "MPV" or fase == "Congresso":
+    if tipo in ("MPV", "PLN") or fase == "Congresso":
         ordem = (cn, c, s)
     elif fase in ("Senado", "Sanção", "Norma jurídica"):
         ordem = (s, c, cn)
@@ -274,6 +296,7 @@ DELIBERACOES = {
     "preferencia": ("Preferência", "preferencia"),
     "recurso": ("Recurso", "recurso"),
     "requerimento": ("Requerimento de procedimento", "requerimento"),
+    "indicacao": ("Escolha de autoridade", None),
     "outro": ("Outra decisão", None),
 }
 _D_REGIME = re.compile(r"^Altera[çc][ãa]o do Regime de Tramita[çc][ãa]o", re.I)
@@ -324,6 +347,136 @@ def deliberacao_camara(descricao, aprovacao=None):
     else:
         res = {1: "aprovado", 0: "rejeitado", "1": "aprovado", "0": "rejeitado"}.get(aprovacao)
     return tipo, res
+
+
+# Votação nominal do Senado: a descrição diz o que foi a voto ("Votação nominal do Projeto de Lei nº 4.675...", "da
+# Mensagem nº 91..."), e o resultado vem em campo próprio. Mensagem, ofício e decreto em votação secreta são escolha de
+# autoridade. Conferido nas 452 votações nominais de 01/02/2023 a 16/12/2026.
+_S_REGRAS = (
+    ("urgencia", re.compile(r"urg[êe]ncia", re.I)),
+    ("requerimento", re.compile(r"^\W*(Vota[çc][ãa]o nominal d[oa]s? )?(Requerimento|decis[ãa]o da Presid)", re.I)),
+    ("destaque", re.compile(r"destacad|^(Vota[çc][ãa]o nominal )?(d[oa]s? )?(Art\.|§|Express[ãa]o|dispositivos|Cap[íi]tulo)", re.I)),
+    ("turno2", re.compile(r"\b(2º|segundo) turno", re.I)),
+    ("turno1", re.compile(r"\b(1º|primeiro) turno", re.I)),
+    ("emendas_senado", re.compile(r"Substitutivo da C[âa]mara", re.I)),
+    ("texto", re.compile(r"\(Substitutivo\)|\b(Projeto|Proposta|Medida Provis[óo]ria|PEC|PLP|PLV|PL)\b", re.I)),
+    ("emenda", re.compile(r"Emendas?|Subemenda", re.I)),
+)
+
+
+def tipo_votacao(casa, descricao, secreta=False):
+    """O que foi a voto numa votação nominal, na mesma lista de DELIBERACOES, para a Câmara e para o Senado."""
+    if casa == "camara":
+        return (deliberacao_camara(descricao) or ("outro",))[0]
+    if secreta:
+        return "indicacao"
+    d = descricao or ""
+    tipo = next((t for t, exp in _S_REGRAS if exp.search(d)), "outro")
+    if tipo == "texto" and re.match(r"\W*(Vota[çc][ãa]o nominal d[ae]s? )?Emendas? n", d, re.I) and not re.search(r"\(Substitutivo\)", d, re.I):
+        tipo = "emenda"
+    return "texto_base" if tipo == "texto" and _D_RESSALVA.search(d) else tipo
+
+
+# Votos Sim de que o texto precisa. Emenda à Constituição: três quintos (art. 60, § 2º); lei complementar: maioria absoluta
+# (art. 69); as demais, a maioria de quem votou. Vale para o texto, os turnos, o trecho destacado, as emendas e a volta da
+# outra Casa, não para requerimento. Conferido nas 367 votações nominais de PEC e de PLP desde 2023: nenhuma foge.
+_QUORUM = {("PEC", "camara"): 308, ("PEC", "senado"): 49, ("PLP", "camara"): 257, ("PLP", "senado"): 41}
+_COM_QUORUM = {"texto", "texto_base", "turno1", "turno2", "destaque", "emendas_senado", "emenda"}
+
+
+def votos_necessarios(casa, tipo, prop):
+    """Quantos votos Sim a proposição precisava ter, ou None quando basta a maioria de quem votou."""
+    return _QUORUM.get(((prop or "").split("-")[0], casa)) if tipo in _COM_QUORUM else None
+
+
+# Nomes curtos que a Câmara e o Senado dão às bancadas nas orientações de voto. O bloco vem com pedaços das siglas
+# ("Bl UniPpPsd..."): cada pedaço conhecido vira o nome do partido, e as reticências viram "e outros". Pedaço
+# desconhecido deixa o nome como veio.
+_BANCADAS = {
+    "Solidaried": "Solidariedade", "Republican": "Republicanos", "Republica": "Republicanos", "Progressistas": "PP",
+    "Banc Fem": "Bancada feminina", "B.Feminina": "Bancada feminina", "UNIÃO": "União", "NOVO": "Novo", "AVANTE": "Avante",
+    "REDE": "Rede", "PODE": "Podemos",
+}
+_PEDACOS = {
+    "Uni": "União", "Pp": "PP", "Psdb": "PSDB", "Psd": "PSD", "Psc": "PSC", "Mdb": "MDB", "Rep": "Republicanos", "Pode": "Podemos",
+    "Avan": "Avante", "Solid": "Solidariedade", "Prd": "PRD", "Pl": "PL", "PT": "PT", "Pt": "PT", "Cid": "Cidadania",
+}
+_RE_PEDACO = re.compile("Fdr(?:Psdb|PT|Pt)(?:Cid)?|" + "|".join(sorted(_PEDACOS, key=len, reverse=True)))
+
+
+def nome_bancada(nome):
+    """O nome da bancada como se lê, a partir do nome curto da fonte (vistos até 23/12/2026: 31 na Câmara e 22 no Senado)."""
+    nome = (nome or "").strip()
+    if nome.startswith("Fdr "):
+        return "Federação " + nome[4:].replace("CIDADANIA", "Cidadania").replace("REDE", "Rede")
+    m = re.fullmatch(r"Bl ([A-Za-z]+)(\.\.\.)?", nome)
+    if not m:
+        return _BANCADAS.get(nome, nome)
+    achados = _RE_PEDACO.findall(m[1])
+    if "".join(achados) != m[1]:
+        return nome
+    partes = ["Federação " + "-".join(_PEDACOS[p] for p in re.findall("Psdb|PT|Pt|Cid", a[3:])) if a.startswith("Fdr") else _PEDACOS[a] for a in achados]
+    if m[2]:
+        partes.append("outros")
+    return "Bloco " + (", ".join(partes[:-1]) + " e " + partes[-1] if len(partes) > 1 else partes[0])
+
+
+# grupos do filtro da lista de votações: o texto da proposição, partes dele, o procedimento e a escolha de autoridades
+GRUPOS_VOTACAO = (
+    ("texto", "Texto da proposição", ("texto", "texto_base", "turno1", "turno2", "emendas_senado", "redacao", "pressupostos")),
+    ("partes", "Destaques e emendas", ("destaque", "emenda")),
+    ("procedimento", "Urgência e requerimentos", ("urgencia", "requerimento", "preferencia", "recurso", "intersticio", "outro")),
+    ("indicacao", "Escolha de autoridade", ("indicacao",)),
+)
+
+
+# ---------- o que aconteceu com cada item da pauta ----------
+# A Câmara escreve no item o relato da sessão, de uma frase ("Retirado de pauta, de ofício.") a três páginas; o Senado e o
+# Congresso dão o resultado à parte, nas decisões do Plenário. O rótulo é curto e sai de regra fixa; a ordem das regras
+# importa, porque o relato conta também os requerimentos e os destaques ("Prejudicado o Requerimento de Retirada de Pauta").
+_I_DESTINO = re.compile(r"\b(vai|vão|retornam?|voltam?) (?:à|a|ao) (senado federal|câmara dos deputados|sanção|promulgação)", re.I)
+_I_PARA = {"senado federal": "ao Senado", "câmara dos deputados": "à Câmara", "sanção": "à sanção", "promulgação": "à promulgação"}
+_I_REGRAS = (
+    (re.compile(r"aprovado,?(?: por unanimidade,)? o requerimento de urgência", re.I), "passo", "Urgência aprovada"),
+    (re.compile(r"rejeitado o requerimento de urgência", re.I), "passo", "Urgência rejeitada"),
+    (re.compile(r"adiada a (?:continuação da )?votação", re.I), "adiado", "Votação não concluída"),
+    (re.compile(r"adiada a discussão", re.I), "adiado", "Discussão adiada"),
+    (re.compile(r"aprovado o parecer", re.I), "aprovado", "Parecer aprovado"),
+    (re.compile(r"rejeitado o parecer", re.I), "rejeitado", "Parecer rejeitado"),
+    (re.compile(r"\bvistas? (?:conjunta |coletiva )?(?:à|ao|aos|às|a) dep", re.I), "adiado", "Pedido de vista"),
+    (re.compile(r"(?<!requerimento de )retirad[oa] de pauta|aprovados? os? requerimentos? de retirada de pauta", re.I), "adiado", "Retirado de pauta"),
+    (re.compile(r"não deliberad[oa]|matéria não apreciada", re.I), "nao", "Não votado"),
+    (re.compile(r"aprovada a redação final", re.I), "aprovado", "Redação final aprovada"),
+    (re.compile(r"^aprovados? os? requerimentos?\.", re.I), "aprovado", "Requerimento aprovado"),
+)
+
+
+def destino_item(texto):
+    """A última frase que diz para onde a matéria vai: "vai ao Senado", "volta à Câmara", "vai à sanção"."""
+    achados = _I_DESTINO.findall(texto or "")
+    if not achados:
+        return None
+    verbo, para = achados[-1]
+    return f"{'vai' if verbo.lower().startswith('v') and not verbo.lower().startswith('volta') else 'volta'} {_I_PARA[para.lower()]}"
+
+
+def desfecho_item(texto):
+    """[código, rótulo] do que aconteceu com o item na sessão, pelo relato da Câmara; None quando o texto não diz.
+    Códigos: aprovado, rejeitado, passo (urgência), adiado (vista, retirada, votação interrompida) e nao (não chegou a ser votado)."""
+    t = re.sub(r"\s+", " ", texto or "").strip()
+    if not t:
+        return None
+    vai = destino_item(t)
+    if vai:   # no Plenário, a matéria só segue adiante depois de aprovada
+        return ["aprovado", "Aprovado e promulgado" if re.search(r"promulgada a resolução", t, re.I) else f"Aprovado, {vai}"]
+    return next(([cod, rot] for r, cod, rot in _I_REGRAS if r.search(t)), None)
+
+
+def desfecho_item_senado(res, destino):
+    """O mesmo rótulo a partir da decisão registrada pelo Senado ou pela sessão conjunta (ver desfecho_senado)."""
+    vai = destino_item(destino)
+    return {"aprovado": ["aprovado", f"Aprovado, {vai}" if vai else "Aprovado"], "rejeitado": ["rejeitado", "Rejeitado"], "retirado": ["adiado", "Retirado de pauta"],
+            "adiado": ["adiado", "Adiado"], "nao_concluida": ["adiado", "Votação não concluída"]}.get(res)
 
 
 # Nome por extenso na descrição → sigla da Câmara. Decreto legislativo e resolução de antes de 2019 têm outra sigla (PDC, PRC).

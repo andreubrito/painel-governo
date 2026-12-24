@@ -1,25 +1,43 @@
-/* Votações nominais e governismo: lista com filtros e detalhe de cada votação (?id=) */
+/* Votações nominais e voto com o governo: a lista com filtros e a página de cada votação (?id=).
+   Quem precisa de quantos votos (308 numa emenda à Constituição, por exemplo) vem do recorte: recortes/leitura.py. */
 (function () {
   'use strict';
-  const { esc, json, num, pct, data, lParl, lPart, lProp, lVot, tagCasa, VOTOS, fonte } = P;
-  const PADRAO = { casa: '', ano: '', ori: '', res: '', q: '' };
+  const { esc, json, num, pct, data, lParl, lPart, lProp, lVot, VOTOS, fonte } = P;
+  const { fx, q, n, pc, plural, part, tq, marcas, placar, orientou, voto, COR_CASA } = Q;
+  const PADRAO = { casa: '', ano: '', tipo: '', ori: '', res: '', q: '' };
+  const CASAS = [['camara', 'Câmara'], ['senado', 'Senado']], NOME = Object.fromEntries(CASAS);
+  const comGov = v => v.og === 'S' || v.og === 'N';
 
-  function filtros(v) {
-    const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, P.param(k, PADRAO[k])]));
-    const q = P.semAcento(f.q);
-    return { f, lista: v.filter(x => (!f.casa || x.casa === f.casa) && (!f.ano || (x.data || '').startsWith(f.ano))
-      && (!f.ori || (f.ori === 'com' ? (x.og === 'S' || x.og === 'N') : f.ori === 'sem' ? !(x.og === 'S' || x.og === 'N') : x.og === f.ori))
-      && (!f.res || x.res === f.res) && (!q || P.semAcento(`${x.rot} ${x.desc} ${x.ementa}`).includes(q))) };
-  }
-
-  function barrasGov(lista, casa) {
+  // ---------- lista ----------
+  // uma linha por partido, um ponto por Casa: quanto dos votos seguiu a orientação do Governo
+  function porPartido(l, casas) {
     const soma = {};
-    lista.filter(x => x.casa === casa && x.pp).forEach(x => Object.entries(x.pp).forEach(([s, [a, n]]) => { const t = soma[s] || (soma[s] = [0, 0]); t[0] += a; t[1] += n; }));
-    const minimo = casa === 'camara' ? 50 : 10;
-    const ps = Object.entries(soma).filter(([, [, n]]) => n >= minimo).map(([s, [a, n]]) => [s, 100 * a / n, n]).sort((a, b) => b[1] - a[1]);
-    if (!ps.length) return '<p class="vazio">Sem votações com orientação do Governo com estes filtros.</p>';
-    return ps.map(([s, t, n]) => `<div class="linha-barra" title="${num(n)} votos"><b>${lPart(s)}</b><span class="barra barra--${casa}"><i style="width:${t.toFixed(1)}%"></i></span><span>${pct(t, 0)}</span></div>`).join('')
-      + `<p class="nota">Partidos com pelo menos ${minimo} votos nas votações filtradas. Partido de cada parlamentar na data da votação.</p>`;
+    l.filter(x => x.pp).forEach(x => Object.entries(x.pp).forEach(([s, [a, t]]) => { const c = (soma[s] || (soma[s] = {}))[x.casa] || (soma[s][x.casa] = [0, 0]); c[0] += a; c[1] += t; }));
+    const MIN = { camara: 50, senado: 10 };
+    const taxa = (s, c) => soma[s][c] && soma[s][c][1] >= MIN[c] ? 100 * soma[s][c][0] / soma[s][c][1] : null;
+    const ls = Object.keys(soma).map(s => [s, ...casas.map(([c]) => taxa(s, c))]).filter(x => x.slice(1).some(v => v != null))
+      .sort((a, b) => (b[1] ?? b[2]) - (a[1] ?? a[2]) || a[0].localeCompare(b[0]));
+    if (!ls.length) return '<p class="vazio">Sem votações com orientação do Governo com estes filtros.</p>';
+    return `<div class="dp" style="--k:${casas.length}"><div class="dp__c"><span>Partido</span><span class="dp__e"><i>0%</i><i>50%</i><i>100%</i></span>${casas.map(([, nome]) => `<span>${nome}</span>`).join('')}</div>${ls.map(([s, ...ts]) => {
+      const vs = ts.filter(v => v != null);
+      return `<div><span>${lPart(s)}</span><span class="dp__t">${vs.length > 1 ? `<b style="left:${Math.min(...vs)}%;width:${Math.abs(vs[0] - vs[1])}%"></b>` : ''}${ts.map((v, i) => v == null ? '' : `<i class="${COR_CASA[casas[i][0]]}" style="left:${v.toFixed(1)}%" data-d="${esc(`<b>${esc(part(s))}</b><br>${casas[i][1]}: ${pc(v)} de ${n(soma[s][casas[i][0]][1])} votos`)}"></i>`).join('')}</span>${ts.map(v => `<span>${v == null ? '<span class="nada">–</span>' : pc(v, 0)}</span>`).join('')}</div>`;
+    }).join('')}</div><p class="sub" style="margin-top:12px">Partidos com pelo menos ${casas.map(([c, nome]) => `${MIN[c]} votos ${c === 'camara' ? 'na' : 'no'} ${nome}`).join(' ou ')} nas votações filtradas. Vale o partido de cada um no dia da votação.</p>`;
+  }
+  function resultados(l, casas, tipos, grupos) {
+    const blocos = casas.map(([c, nome]) => {
+      const com = l.filter(x => x.casa === c && comGov(x)), res = com.filter(x => x.gv != null), ig = res.filter(x => x.gv).length;
+      if (!com.length) return `<h3 class="tit3">${nome}</h3><p class="sub">Nenhuma votação com orientação do Governo com estes filtros.</p>`;
+      const ult = com.slice(0, 40).reverse();
+      return `<h3 class="tit3">${nome}: ${n(ig)} de ${n(res.length)}, ou ${pc(100 * ig / res.length, 0)}</h3>${marcas(ult.map(x => [x.id, x.data, x.rot, x.tp, x.res, x.og, x.gv, x.s, x.n]), c, tipos, `${nome}: em ${ig} de ${res.length} votações o resultado foi igual à orientação do Governo. As marcas são as últimas ${ult.length}`)}<div class="eixo"><span>${data(ult[0].data)}</span><span>${data(ult[ult.length - 1].data)}</span></div>`;
+    }).join('');
+    const anos = [...new Set(l.filter(comGov).map(x => x.data.slice(0, 4)))].sort().reverse();
+    const cel = (a, c) => { const r = l.filter(x => x.casa === c && comGov(x) && x.gv != null && x.data.startsWith(a)), ig = r.filter(x => x.gv).length; return r.length ? `${pc(100 * ig / r.length, 0)}<span class="sub">${n(ig)} de ${n(r.length)}</span>` : '<span class="nada">–</span>'; };
+    // o mesmo resultado, por tipo de votação: texto, partes do texto, urgência e requerimentos
+    const porTipo = grupos.map(([k, nome, ts]) => [nome, ...casas.map(([c]) => { const r = l.filter(x => x.casa === c && comGov(x) && x.gv != null && ts.includes(x.tp)), ig = r.filter(x => x.gv).length; return [r.length, ig]; })]).filter(x => x.slice(1).some(([t]) => t));
+    const cel2 = ([t, ig]) => t ? `${pc(100 * ig / t, 0)}<span class="sub">${n(ig)} de ${n(t)}</span>` : '<span class="nada">–</span>';
+    const cab = p => [[p], ...casas.map(([, nome]) => [nome, 1])];
+    return blocos + (anos.length > 1 ? `<div style="margin-top:26px">${tq(cab('Ano'), anos.map(a => [a, ...casas.map(([c]) => cel(a, c))]))}</div>` : '')
+      + (porTipo.length > 1 ? `<div style="margin-top:26px">${tq(cab('O que foi a voto'), porTipo.map(([nome, ...xs]) => [esc(nome), ...xs.map(cel2)]))}</div>` : '');
   }
 
   async function lista() {
@@ -27,45 +45,51 @@
     let d;
     try { d = await json('votacoes.json'); } catch (e) { P.falha(el, e, 'as votações'); return; }
     const anos = [...new Set(d.votacoes.map(v => (v.data || '').slice(0, 4)))].filter(Boolean).sort().reverse();
+    const doGrupo = Object.fromEntries(d.grupos.map(([k, , ts]) => [k, new Set(ts)]));
     el.innerHTML = `<form class="filtros" id="fVot">
         <label class="campo"><span>Casa</span><select class="sel" name="casa"><option value="">Câmara e Senado</option><option value="camara">Câmara</option><option value="senado">Senado</option></select></label>
         <label class="campo"><span>Ano</span><select class="sel" name="ano"><option value="">Todos</option>${anos.map(a => `<option>${a}</option>`).join('')}</select></label>
+        <label class="campo"><span>O que foi a voto</span><select class="sel" name="tipo"><option value="">Tudo</option>${d.grupos.map(([k, nome]) => `<option value="${k}">${esc(nome)}</option>`).join('')}</select></label>
         <label class="campo"><span>Orientação do Governo</span><select class="sel" name="ori"><option value="">Todas</option><option value="com">Orientou Sim ou Não</option><option value="S">Orientou Sim</option><option value="N">Orientou Não</option><option value="sem">Sem orientação ou liberou</option></select></label>
-        <label class="campo"><span>Resultado</span><select class="sel" name="res"><option value="">Todos</option><option>Aprovado</option><option>Rejeitado</option></select></label>
-        <label class="campo" style="flex:1 1 220px"><span>Texto</span><input class="inp" name="q" type="search" placeholder="Proposição ou palavra da descrição"></label>
+        <label class="campo"><span>Resultado</span><select class="sel" name="res"><option value="">Todos</option><option>Aprovado</option><option>Rejeitado</option><option>Texto mantido</option><option>Texto suprimido</option><option value="contra">Diferente do que o Governo orientou</option></select></label>
+        <label class="campo campo--larga"><span>Texto</span><input class="inp" name="q" type="search" placeholder="Proposição ou palavra"></label>
         <button class="lnk" type="button" id="limpa">Limpar filtros</button>
       </form>
-      <section class="bloco"><div class="cifras cifras--faixa" id="cif"></div></section>
-      <section class="bloco"><div class="bloco__top"><h2>Voto com o governo por partido</h2><span class="contagem">nas votações filtradas</span></div><div class="casas" id="gov"></div><p class="nota">${esc(d.definicao)}</p>${fonte(d.fonte)}</section>
+      <div class="fch"><div id="painelVot"></div><p class="fonte">${esc(d.definicao)}</p>${fonte(d.fonte)}</div>
       <section class="bloco"><div class="bloco__top"><h2>Votações</h2></div><div id="tVot"></div>${fonte(d.fonte)}</section>`;
     const form = document.getElementById('fVot');
     Object.keys(PADRAO).forEach(k => { form.elements[k].value = P.param(k, PADRAO[k]); });
+    const conta = P.filtros(form);
+    const filtra = () => {
+      const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, P.param(k, PADRAO[k])])), t = P.semAcento(f.q);
+      return d.votacoes.filter(x => (!f.casa || x.casa === f.casa) && (!f.ano || (x.data || '').startsWith(f.ano)) && (!f.tipo || (doGrupo[f.tipo] || new Set()).has(x.tp))
+        && (!f.ori || (f.ori === 'com' ? comGov(x) : f.ori === 'sem' ? !comGov(x) : x.og === f.ori))
+        && (!f.res || (f.res === 'contra' ? x.gv === false : x.res === f.res)) && (!t || P.semAcento(`${x.rot} ${x.desc} ${x.ementa}`).includes(t)));
+    };
+    // no fim da descrição a fonte repete o placar, que aqui tem coluna própria
+    const semPlacar = t => String(t || '').replace(/\s*Sim:\s*\d+;[^.]*Total:\s*\d+\.?\s*$/, '');
     let tab;
     const desenha = () => {
-      const { lista: l } = filtros(d.votacoes);
-      const com = l.filter(x => x.og === 'S' || x.og === 'N');
-      const venceu = com.filter(x => x.gv === true).length, comRes = com.filter(x => x.gv != null).length;
-      document.getElementById('cif').innerHTML = `<div class="cifra"><span class="cifra__n">${num(l.length)}</span><span class="cifra__r">votações nominais com os filtros escolhidos</span></div>
-        <div class="cifra"><span class="cifra__n">${num(com.length)}</span><span class="cifra__r">com orientação Sim ou Não do Governo</span></div>
-        <div class="cifra"><span class="cifra__n">${comRes ? pct(100 * venceu / comRes, 0) : '—'}</span><span class="cifra__r">resultado igual à orientação do Governo (${num(venceu)} de ${num(comRes)} com resultado registrado)</span></div>`;
-      const casas = P.param('casa') ? [P.param('casa')] : ['camara', 'senado'];
-      document.getElementById('gov').innerHTML = casas.map(c => `<div class="casa casa--${c}"><p class="casa__nome">${c === 'camara' ? 'Câmara dos Deputados' : 'Senado Federal'}</p>${barrasGov(l, c)}</div>`).join('');
+      const l = filtra(), casas = CASAS.filter(([c]) => !P.param('casa') || P.param('casa') === c);
+      document.getElementById('painelVot').innerHTML = fx(
+        q('p', 'Resultado igual à orientação do Governo', 'Uma marca por votação: para cima, saiu o que o Governo orientou; para baixo, o contrário', resultados(l, casas, d.tipos, d.grupos)),
+        q('g', 'Voto com o governo, por partido', 'De todos os votos do partido, quantos seguiram a orientação', porPartido(l, casas)));
       const colunas = [
-        { id: 'data', rot: 'Data', cls: 'nw', ordem: 'desc', v: x => x.data + ' ' + (x.hora || ''), html: x => `${data(x.data)}<br>${tagCasa(x.casa)}` },
-        { id: 'rot', rot: 'Votação', cls: 'larga', html: x => `${lVot(x.id, x.rot)}${x.prop ? ` <small>· ${lProp(x.prop, 'ficha')}</small>` : ''}<br><small>${esc(x.desc)}</small>` },
+        { id: 'data', rot: 'Data', cls: 'nw', ordem: 'desc', v: x => x.data + ' ' + (x.hora || ''), html: x => `${data(x.data)}<span class="sub">${NOME[x.casa]}${x.hora ? ', ' + esc(x.hora) : ''}</span>` },
+        { id: 'rot', rot: 'Votação', cls: 'larga', html: x => `${lVot(x.id, x.rot)}<span class="sub">${esc(semPlacar(x.desc))}</span>` },
+        { id: 'tp', rot: 'O que foi a voto', v: x => d.tipos[x.tp] },
         { id: 'res', rot: 'Resultado', v: x => x.res || null },
-        { id: 's', rot: 'Sim', cls: 'n', ordem: 'desc' }, { id: 'n', rot: 'Não', cls: 'n', ordem: 'desc' },
-        { id: 'og', rot: 'Governo', v: x => x.sec ? 'Secreta' : (VOTOS[x.og] || 'Sem orientação') },
-        { id: 'tx', rot: 'Com o governo', cls: 'n', ordem: 'desc', v: x => x.base ? Math.round(1000 * x.al / x.base) / 10 : null, html: x => x.base ? pct(100 * x.al / x.base) : '—' },
+        { id: 's', rot: 'Placar', cls: 'n col-barra', ordem: 'desc', html: x => `${n(x.s)} a ${n(x.n)}${placar(x.s, x.n, x.casa)}`, csv: x => x.s },
+        { id: 'og', rot: 'Governo orientou', v: x => x.sec ? 'Votação secreta' : (VOTOS[x.og] || 'Não orientou'), html: x => `${x.sec || !VOTOS[x.og] ? `<span class="nada">${x.sec ? 'Votação secreta' : 'Não orientou'}</span>` : VOTOS[x.og]}${x.gv === false ? '<span class="sub diverge">saiu o contrário</span>' : ''}` },
+        { id: 'tx', rot: 'Seguiram', cls: 'n', ordem: 'desc', v: x => x.base ? Math.round(1000 * x.al / x.base) / 10 : null, html: x => x.base ? pc(100 * x.al / x.base, 0) : '<span class="nada">–</span>' },
       ];
-      // na lista do celular o placar tem linha própria: sai do fim da descrição, onde a fonte o repete
-      const semPlacar = t => String(t || '').replace(/\s*Sim:\s*\d+;[^.]*Total:\s*\d+\.?\s*$/, '');
-      const celular = x => `<div class="blk__l1"><span>${data(x.data)} ${tagCasa(x.casa)}</span>${x.res ? `<b class="blk__dest">${esc(x.res)}</b>` : ''}</div>
-        <div class="blk__tit">${lVot(x.id, x.rot)}${x.prop ? ` <small>· ${lProp(x.prop, 'ficha')}</small>` : ''}</div>
-        ${semPlacar(x.desc) ? `<div class="blk__txt blk__txt--sec">${esc(semPlacar(x.desc))}</div>` : ''}
-        ${P.pares([['Sim', num(x.s)], ['Não', num(x.n)], x.sec ? ['', 'votação secreta'] : VOTOS[x.og] ? ['Governo orientou', esc(VOTOS[x.og])] : ['', 'sem orientação do Governo'], ['Com o governo', x.base ? pct(100 * x.al / x.base) : null]])}`;
-      const contagem = n => `${num(n)} ${n === 1 ? 'votação nominal' : 'votações nominais'}`;
-      if (tab) tab.redesenhar(l); else tab = P.tabela('#tVot', { linhas: l, colunas, celular, contagem, nomeCsv: 'votacoes_nominais', ordenar: 'data', dir: 'desc', limite: 50, passo: 100 });
+      const csvColunas = [{ rot: 'Data', v: x => x.data }, { rot: 'Hora', v: x => x.hora }, { rot: 'Casa', v: x => NOME[x.casa] }, { rot: 'Votação', v: x => x.rot }, { rot: 'O que foi a voto', v: x => d.tipos[x.tp] },
+        { rot: 'Descrição', v: x => x.desc }, { rot: 'Resultado', v: x => x.res }, { rot: 'Sim', v: x => x.s }, { rot: 'Não', v: x => x.n }, { rot: 'Outros', v: x => x.o },
+        { rot: 'Governo orientou', v: x => x.sec ? 'Secreta' : (VOTOS[x.og] || 'Sem orientação') }, { rot: 'Votos com o governo (%)', v: x => x.base ? Math.round(1000 * x.al / x.base) / 10 : null }];
+      const celular = x => `<ul class="vts">${voto(x, d.tipos, `${NOME[x.casa]}, ${x.data.startsWith(anos[0]) ? P.dataCurta(x.data) : data(x.data)}`)}</ul>`;
+      const contagem = k => plural(k, 'votação nominal', 'votações nominais');
+      if (tab) tab.redesenhar(l); else tab = P.tabela('#tVot', { linhas: l, colunas, csvColunas, celular, contagem, nomeCsv: 'votacoes_nominais', ordenar: 'data', dir: 'desc', limite: 50, passo: 100 });
+      conta();
     };
     form.oninput = form.onchange = () => { P.params(Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]))); desenha(); };
     form.onsubmit = ev => ev.preventDefault();
@@ -73,35 +97,57 @@
     desenha();
   }
 
+  // ---------- uma votação ----------
+  // barra de um partido: Sim na cor da Casa, Não em cinza, abstenção e ausência em tons claros; a largura segue o tamanho da bancada
+  const PARTES = [['S', 's', 'Sim'], ['N', 'n', 'Não'], ['A', 'a', 'Abstenção ou obstrução'], ['X', 'x', 'Não votou']];
+  const pilha = (x, mx) => `<span class="pil" style="width:${(100 * x.t / mx).toFixed(1)}%" data-d="${esc(`<b>${esc(part(x.s))}</b><br>${PARTES.filter(([k]) => x[k]).map(([k, , r]) => `${r}: ${x[k]}`).join('<br>')}`)}">${PARTES.map(([k, c]) => x[k] ? `<i class="${c}" style="flex:${x[k]}"></i>` : '').join('')}</span>`;
+
   async function detalhe(id) {
     const el = document.getElementById('vista');
     let v, idx;
     try { [v, idx] = await Promise.all([json(`votacao/${id}.json`), json('parlamentares.json'), P.glossario()]); } catch (e) { P.falha(el, e, 'esta votação'); return; }
-    const pessoas = {};
+    const pessoas = {}, casa = v.casa, cor = COR_CASA[casa];
     idx.parlamentares.forEach(p => { pessoas[p.id] = p; });
-    const votos = v.votos.map(([cod, voto, partido, uf]) => { const pid = `${v.casa}-${cod}`; return { pid, nome: (pessoas[pid] || {}).nome || pid, partido, uf, voto }; });
+    const votos = v.votos.map(([cod, vt, partido, uf]) => { const pid = `${casa}-${cod}`; return { pid, nome: (pessoas[pid] || {}).nome || pid, partido, uf, voto: vt }; });
     document.title = `${v.rot} · ${P.CFG.nome}`;
-    const og = v.og === 'S' || v.og === 'N';
+    const og = comGov(v);
     let volta = '/congresso/votacoes';
     try { volta = sessionStorage.getItem('painel:votacoes') || volta; } catch (e) { /* sem armazenamento */ }
-    // o Plenário em azulejos, um por voto: Sim em branco, Não no tom claro, quem não registrou voto no tom do fundo
-    const conta = k => votos.filter(x => k.includes(x.voto)).length, sim = conta('S'), nao = conta('N'), abst = conta('AO'), sem = votos.length - sim - nao - abst;
-    const l = v.sec || !votos.length ? null : P.lajes([[sim, 'z0', 'Sim'], [nao, 'z1', 'Não'], [abst, 'z4', 'Abstenção ou obstrução'], [sem, 'z2', 'Não votou']], { linhas: v.casa === 'camara' ? 14 : 6 });
-    el.innerHTML = `<div class="praca praca--voto">
-      <div class="praca__alto"><div class="trilha"><a href="/congresso">Congresso</a><a href="${esc(volta)}" id="volta">Votações</a><span>${P.CASAS[v.casa]}, ${data(v.data)}${v.hora ? ' às ' + esc(v.hora) : ''}</span></div><h1>${esc(v.rot)}</h1></div>
-      <div class="praca__quem"><div class="praca__txt"><p class="praca__desc">${esc(v.descricao || '')}</p>${v.ementa_prop ? `<p>Ementa: ${esc(v.ementa_prop)}</p>` : ''}
-        <div class="praca__acoes">${v.prop ? `<a class="bt" href="/proposicao?id=${encodeURIComponent(v.prop)}">Ficha da proposição</a>` : ''}${v.url ? `<a class="bt" href="${esc(v.url)}" target="_blank" rel="noopener">Página oficial</a>` : ''}</div></div></div>
-      <div class="praca__mapa">${l ? `<figure class="bancada"><svg class="lajes" viewBox="0 0 ${l.w} ${l.h}" role="img" aria-label="${num(sim)} votos Sim, ${num(nao)} Não, ${num(abst)} abstenções e obstruções, ${num(sem)} sem voto">${l.svg}</svg>
-        <figcaption class="leg-lajes"><span><i class="z0"></i>Sim</span><span><i class="z1"></i>Não</span>${abst ? '<span><i class="z4"></i>Abstenção ou obstrução</span>' : ''}${sem ? '<span><i class="z2"></i>Não votou</span>' : ''}</figcaption></figure>` : ''}</div></div>
-      ${P.numeros([[esc(v.res || '—'), `resultado${v.provisoria ? '<small>Registro do dia, ainda sem o arquivo consolidado</small>' : ''}`], [`${num(v.s)} a ${num(v.n)}`, `Sim e Não<small>${num(v.o)} ${v.o === 1 ? 'abstenção ou obstrução' : 'abstenções e obstruções'}</small>`],
-        [v.sec ? 'Secreta' : og ? VOTOS[v.og] : 'Sem orientação', 'orientação do Governo'], og && v.base ? [pct(100 * v.al / v.base), `dos votos registrados seguiram o Governo<small>${num(v.al)} de ${num(v.base)}</small>`] : null].filter(Boolean)).replace('class="numeros', 'class="numeros numeros--txt')}
+    const conta = k => votos.filter(x => k.includes(x.voto)).length, sem = votos.length - conta('SNAO');
+    const partidos = Object.entries(v.por_partido).map(([s, c]) => ({ s, S: c.S || 0, N: c.N || 0, A: (c.A || 0) + (c.O || 0), X: (c.X || 0) + (c.P || 0), t: Object.values(c).reduce((a, b) => a + b, 0), gp: v.governismo_partidos && v.governismo_partidos[s] }))
+      .sort((a, b) => b.t - a.t || a.s.localeCompare(b.s));
+    const maior = Math.max(...partidos.map(x => x.t), 1);
+    // orientações: as bancadas agrupadas pelo que orientaram
+    const grupos = {};
+    v.orientacoes.forEach(([b, o]) => { const k = /^sim$/i.test(o) ? 'Sim' : /^n[aã]o$/i.test(o) ? 'Não' : P.frase(o || '') || 'Sem orientação'; (grupos[k] || (grupos[k] = [])).push(b); });
+    const ordem = k => ({ Sim: 0, 'Não': 1 }[k] ?? 2);
+    const ors = Object.entries(grupos).sort((a, b) => ordem(a[0]) - ordem(b[0]) || b[1].length - a[1].length);
+    // quem votou diferente da maioria do próprio partido, entre Sim e Não, nos partidos com pelo menos cinco votos
+    const maioria = {};
+    partidos.forEach(x => { if (x.S + x.N >= 5 && x.S !== x.N) maioria[x.s] = [x.S > x.N ? 'S' : 'N', Math.max(x.S, x.N), x.S + x.N]; });
+    const dif = v.sec ? [] : votos.filter(x => 'SN'.includes(x.voto) && maioria[x.partido] && maioria[x.partido][0] !== x.voto)
+      .sort((a, b) => maioria[b.partido][1] / maioria[b.partido][2] - maioria[a.partido][1] / maioria[a.partido][2] || a.partido.localeCompare(b.partido) || a.nome.localeCompare(b.nome, 'pt-BR'));
+    const pessoa = x => Q.pes(Q.av(Q.fotoPar(x.pid), x.nome), lParl(x.pid, x.nome), `${esc(part(x.partido))}-${x.uf}`);
+    const total = v.s + v.n, casaTxt = `três quintos ${casa === 'camara' ? 'dos deputados' : 'dos senadores'}`;
+    const quorum = v.min ? `Precisava de ${n(v.min)} votos Sim, ${/^PEC/.test(v.prop || '') ? casaTxt : 'a maioria absoluta da Casa'}` : '';
+    const semPlacar = t => String(t || '').replace(/\s*Sim:\s*\d+;[^.]*Total:\s*\d+\.?\s*$/, '');
+    el.className = 'fch';
+    el.innerHTML = `<div class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="${esc(volta)}" id="volta">Votações</a><span>${P.CASAS[casa]}, ${data(v.data)}${v.hora ? ' às ' + esc(v.hora) : ''}</span></div>
+        <h1>${esc(v.rot)}</h1><p class="cabf__sub">${v.termo ? P.termo(v.termo, v.tipo) : esc(v.tipo)}. ${esc(semPlacar(v.descricao))}</p></div>
+      ${fx(q('p', esc(v.res || 'Sem resultado na fonte'), v.provisoria ? 'Registro do dia, ainda sem o arquivo consolidado' : 'Resultado registrado pela Casa', `
+          <div class="placar"><div><b>${n(v.s)}</b><span class="sub">Sim</span></div><div><b>${n(v.n)}</b><span class="sub">Não</span></div></div>
+          <span class="plc plc--g ${cor}" style="--s:${total ? (100 * v.s / total).toFixed(1) : 0}%" aria-hidden="true"></span>
+          <p class="sub" style="margin-top:12px">${[quorum, v.o ? plural(v.o, 'abstenção ou obstrução', 'abstenções e obstruções') : '', !v.sec && sem ? `${n(sem)} não votaram` : ''].filter(Boolean).join('. ')}.</p>
+          ${og ? `<div class="regs" style="margin-top:28px"><div><span>Governo orientou</span><strong>${VOTOS[v.og]}</strong><span class="sub">${v.gv === false ? 'O resultado foi o contrário' : v.gv ? 'O resultado foi o mesmo' : ''}</span></div><div><span>Seguiram a orientação</span><strong>${pc(100 * v.al / v.base)}</strong><span class="sub">${n(v.al)} de ${n(v.base)} votos</span></div></div>` : `<p class="sub" style="margin-top:20px">${v.sec ? 'Votação secreta: a fonte não publica o voto de cada parlamentar.' : 'O Governo não orientou o voto.'}</p>`}
+          ${ors.length ? `<h3 class="tit3">Orientação das bancadas</h3>${tq([['Orientou'], ['Bancadas']], ors.map(([o, bs]) => [`<b>${esc(o)}</b>`, bs.map(esc).join('; ')]), 'ors')}` : ''}
+          ${v.ementa_prop && !v.sec ? `<h3 class="tit3">Do que trata a proposição</h3><p style="font-size:15px;line-height:22px">${esc(v.ementa_prop)}</p>` : ''}
+          <div class="pe" style="margin-top:14px">${v.prop ? `<a class="ver" href="/proposicao?id=${encodeURIComponent(v.prop)}">Ficha da proposição</a>` : ''}${v.url ? `<a class="ver ver--csv" href="${esc(v.url)}" target="_blank" rel="noopener">Página oficial</a>` : ''}</div>`),
+        v.sec ? (v.ementa_prop ? q('g', 'Do que trata', '', `<p style="margin-top:12px">${esc(v.ementa_prop)}</p>`) : '') : q('g', 'Votos por partido', '', `<div class="leg2" style="margin:10px 0 4px">${PARTES.filter(([k]) => partidos.some(x => x[k])).map(([, c, r]) => `<span><i class="pil-${c} ${cor}"></i>${r}</span>`).join('')}</div><div id="tPart" class="${cor}"></div>`))}
+      ${dif.length ? fx(q('i', `Votaram diferente da maioria do próprio partido: ${n(dif.length)}`, 'Nos partidos com pelo menos cinco votos Sim ou Não, dos mais unidos aos mais divididos', Q.abre(dif.length, 12, k => `<ol class="dif">${dif.slice(0, k).map(x => `<li>${pessoa(x)}<span class="sub"><b>${VOTOS[x.voto]}</b><br>${n(maioria[x.partido][1])} de ${n(maioria[x.partido][2])} votaram ${VOTOS[maioria[x.partido][0]]}</span></li>`).join('')}</ol>`))) : ''}
       ${fonte(v.fonte)}
-      ${v.orientacoes.length ? `<section class="bloco"><div class="bloco__top"><h2>${P.termo('orientacao', 'Orientação das bancadas')}</h2></div><p class="faixa-rot">${v.orientacoes.map(([b, o]) => `<span><b>${esc(b)}</b> ${esc(o)}</span>`).join('')}</p>${fonte(v.fonte)}</section>` : ''}
-      ${v.sec ? '<section class="bloco"><p class="vazio">Votação secreta: a fonte não publica o voto de cada parlamentar.</p></section>' : `
-      <section class="bloco"><div class="bloco__top"><h2>Votos por partido</h2></div><div class="colunas colunas--tab"><div id="tPart"></div><div><div class="grafico" id="gPart" role="img" aria-label="Votos por partido"></div></div></div>${fonte(v.fonte)}</section>
-      <section class="bloco"><div class="bloco__top"><h2>Voto de cada parlamentar</h2></div>
-        <div class="filtros"><label class="campo"><span>Partido</span><select class="sel" id="fPart"><option value="">Todos</option>${Object.keys(v.por_partido).sort().map(s => `<option>${esc(s)}</option>`).join('')}</select></label>
-        <label class="campo"><span>Voto</span><select class="sel" id="fVoto"><option value="">Todos</option>${Object.entries(VOTOS).filter(([k]) => votos.some(x => x.voto === k)).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
+      ${v.sec ? '' : `<section class="bloco"><div class="bloco__top"><h2>Voto de cada parlamentar</h2></div>
+        <div class="filtros"><label class="campo"><span>Partido</span><select class="sel" id="fPart"><option value="">Todos</option>${Object.keys(v.por_partido).sort().map(s => `<option value="${esc(s)}">${esc(part(s))}</option>`).join('')}</select></label>
+        <label class="campo"><span>Voto</span><select class="sel" id="fVoto"><option value="">Todos</option>${Object.entries(VOTOS).filter(([k]) => votos.some(x => x.voto === k)).map(([k, r]) => `<option value="${k}">${r}</option>`).join('')}</select></label>
         ${og ? '<label class="chk"><input type="checkbox" id="fDiv"> Só quem votou contra a orientação do Governo</label>' : ''}</div>
         <div id="tVotos"></div>${fonte(v.fonte)}</section>`}`;
     const aVolta = document.getElementById('volta');
@@ -111,29 +157,22 @@
       if (ant === volta && history.length > 1 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) { ev.preventDefault(); history.back(); }
     };
     if (v.sec) return;
-    const partidos = Object.entries(v.por_partido).map(([s, c]) => ({ s, S: c.S || 0, N: c.N || 0, A: (c.A || 0) + (c.O || 0), X: (c.X || 0) + (c.P || 0), t: Object.values(c).reduce((a, b) => a + b, 0), gp: v.governismo_partidos && v.governismo_partidos[s] }));
+    const taxaGp = x => x.gp && x.gp[1] ? Math.round(1000 * x.gp[0] / x.gp[1]) / 10 : null;
     P.tabela('#tPart', {
-      linhas: partidos, nomeCsv: `votos_por_partido_${v.id}`, ordenar: 't', dir: 'desc', limite: 40,
-      colunas: [{ id: 's', rot: 'Partido', html: x => lPart(x.s) }, { id: 'S', rot: 'Sim', cls: 'n', ordem: 'desc' }, { id: 'N', rot: 'Não', cls: 'n', ordem: 'desc' },
-        { id: 'A', rot: 'Abst./obstr.', cls: 'n', ordem: 'desc' }, { id: 'X', rot: 'Ausente ou não votou', cls: 'n', ordem: 'desc' }, { id: 't', rot: 'Total', cls: 'n', ordem: 'desc' },
-        { id: 'gp', rot: 'Com o governo', cls: 'n', ordem: 'desc', v: x => x.gp && x.gp[1] ? Math.round(1000 * x.gp[0] / x.gp[1]) / 10 : null, html: x => x.gp && x.gp[1] ? pct(100 * x.gp[0] / x.gp[1]) : '—' }],
+      linhas: partidos, nomeCsv: `votos_por_partido_${v.id}`, ordenar: 't', dir: 'desc', limite: 40, contagem: k => plural(k, 'partido', 'partidos'),
+      celular: x => `<div class="lc"><div class="lc__n">${lPart(x.s)}</div><div class="lc__v">${n(x.S)} Sim, ${n(x.N)} Não${og ? `<span class="sub">${taxaGp(x) == null ? '' : pc(taxaGp(x), 0) + ' com o governo'}</span>` : ''}</div><div class="lc__p">${pilha(x, maior)}</div></div>`,
+      csvColunas: [{ rot: 'Partido', v: x => x.s }, { rot: 'Sim', v: x => x.S }, { rot: 'Não', v: x => x.N }, { rot: 'Abstenção ou obstrução', v: x => x.A }, { rot: 'Não votou', v: x => x.X }, { rot: 'Total', v: x => x.t }, { rot: 'Com o governo (%)', v: taxaGp }],
+      colunas: [{ id: 's', rot: 'Partido', html: x => lPart(x.s) }, { id: 't', rot: 'Bancada', cls: 'larga', ordem: 'desc', html: x => pilha(x, maior) },
+        { id: 'S', rot: 'Sim', cls: 'n', ordem: 'desc' }, { id: 'N', rot: 'Não', cls: 'n', ordem: 'desc' }, { id: 'X', rot: 'Não votou', cls: 'n', ordem: 'desc' },
+        ...(og ? [{ id: 'gp', rot: 'Com o governo', cls: 'n', ordem: 'desc', v: taxaGp, html: x => taxaGp(x) == null ? '<span class="nada">–</span>' : pc(taxaGp(x), 0) }] : [])],
     });
-    const top = partidos.sort((a, b) => b.t - a.t).slice(0, 16).reverse();
-    const g = document.getElementById('gPart');
-    const [tSim, , tNao, tAbst] = P.tons(v.casa);  // Sim na cor cheia da Casa; Não e abstenção em tons mais claros
-    g.style.height = Math.max(260, top.length * 26 + 60) + 'px';
-    P.grafico(g, {
-      grid: { left: 112, right: 16, top: 30, bottom: 20 }, legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 12 } },
-      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      xAxis: { type: 'value', axisLabel: { fontSize: 11, color: P.cor('sec') }, splitLine: { lineStyle: { color: P.cor('track') } } },
-      yAxis: { type: 'category', data: top.map(x => x.s), axisTick: { show: false }, axisLabel: { fontSize: 12 } },
-      series: [['S', 'Sim', tSim], ['N', 'Não', tNao], ['A', 'Abst./obstr.', tAbst], ['X', 'Não votou', P.cor('track')]].map(([k, n, c]) => ({ name: n, type: 'bar', stack: 't', barMaxWidth: 18, itemStyle: { color: c }, data: top.map(x => x[k]) })),
-    });
+    const segue = x => og && 'SNAO'.includes(x.voto) ? (x.voto === v.og ? 'Sim' : 'Não') : null;
     const tab = P.tabela('#tVotos', {
-      linhas: votos, nomeCsv: `votos_${v.id}`, ordenar: 'nome', dir: 'asc', limite: 60, passo: 600,
-      colunas: [{ id: 'nome', rot: 'Parlamentar', html: x => lParl(x.pid, x.nome) }, { id: 'partido', rot: 'Partido', html: x => lPart(x.partido) }, { id: 'uf', rot: 'UF' },
-        { id: 'voto', rot: 'Voto', bloco: 'dest', v: x => VOTOS[x.voto] || x.voto, html: x => `<b>${esc(VOTOS[x.voto] || x.voto)}</b>` },
-        { id: 'com', rot: 'Com o governo', v: x => og && 'SNAO'.includes(x.voto) ? (x.voto === v.og ? 'Sim' : 'Não') : '—', html: x => og && 'SNAO'.includes(x.voto) ? (x.voto === v.og ? 'Sim' : '<span class="diverge">Não</span>') : '—' }],
+      linhas: votos, nomeCsv: `votos_${v.id}`, ordenar: 'nome', dir: 'asc', limite: 30, passo: 100, contagem: k => plural(k, 'parlamentar', 'parlamentares'),
+      celular: x => Q.cel({ foto: Q.av(Q.fotoPar(x.pid), x.nome), nome: lParl(x.pid, x.nome), sub: `${esc(part(x.partido))}-${x.uf}`, v: esc(VOTOS[x.voto] || x.voto), vs: segue(x) === 'Não' ? '<span class="diverge">contra a orientação</span>' : '' }),
+      colunas: [{ id: 'nome', rot: 'Parlamentar', cls: 'larga', html: x => Q.pes(Q.av(Q.fotoPar(x.pid), x.nome), lParl(x.pid, x.nome)) }, { id: 'partido', rot: 'Partido', html: x => lPart(x.partido) }, { id: 'uf', rot: 'Estado' },
+        { id: 'voto', rot: 'Voto', v: x => VOTOS[x.voto] || x.voto },
+        ...(og ? [{ id: 'com', rot: 'Com o governo', v: segue, html: x => ({ Sim: 'Sim', 'Não': '<span class="diverge">Não</span>' }[segue(x)] || '<span class="nada">–</span>') }] : [])],
     });
     const refiltra = () => {
       const p = document.getElementById('fPart').value, vo = document.getElementById('fVoto').value, dv = document.getElementById('fDiv');

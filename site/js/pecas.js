@@ -14,8 +14,9 @@ window.Q = (function () {
   const plural = (k, s, p) => `${n(k)} ${k === 1 ? s : p}`;
   const soma = (l, k) => l.reduce((a, x) => a + (x[k] || 0), 0);
   const MES = 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
-  const PART = { REPUBLICANOS: 'Republicanos', SOLIDARIEDADE: 'Solidariedade', PODE: 'Podemos', PODEMOS: 'Podemos', AVANTE: 'Avante', 'UNIÃO': 'União Brasil', CIDADANIA: 'Cidadania', SD: 'Solidariedade', PCDOB: 'PCdoB', REDE: 'Rede', NOVO: 'Novo', 'MISSÃO': 'Missão', PATRIOTA: 'Patriota', 'DEMOCRACIA CRISTÃ': 'Democracia Cristã', MOBILIZA: 'Mobiliza', AGIR: 'Agir' };
-  const part = p => PART[p] || p || '';
+  const part = P.partido;
+  // artigo do nome do partido: "do PT", "da Rede"
+  const FEM = ['REDE', 'DEMOCRACIA CRISTÃ', 'DC'], doPart = p => `${FEM.includes(p) ? 'da' : 'do'} ${part(p)}`, paraPart = p => `para ${FEM.includes(p) ? 'a' : 'o'} ${part(p)}`;
   // "R$ 2,3 mi, 5% a mais que em 2024": variação em palavras
   const variou = (a, b, ano) => { const d = b ? 100 * (a / b - 1) : null; return d == null || !isFinite(d) || Math.abs(d) > 200 ? '' : Math.abs(d) < 0.05 ? `, o mesmo que em ${ano}` : `, ${pc(Math.abs(d))} a ${d > 0 ? 'mais' : 'menos'} que em ${ano}`; };
 
@@ -24,10 +25,13 @@ window.Q = (function () {
   const lMun = (id, nome) => lk('/municipio?id=' + id, esc(nome));
   const lPar = (id, nome) => id ? lk('/parlamentar?id=' + encodeURIComponent(id), esc(nome)) : esc(nome);
   const iniciais = nome => esc(String(nome || '').split(/[\s-]+/).filter(x => x.length > 2).map(x => x[0]).slice(0, 2).join('').toUpperCase());
-  const semFoto = (el, nome) => { const s = document.createElement('span'); s.className = 'av'; s.setAttribute('aria-hidden', 'true'); s.textContent = nome; el.replaceWith(s); };
-  document.addEventListener('error', ev => { const i = ev.target; if (i.matches && i.matches('img.av[data-i]')) semFoto(i, i.dataset.i); }, true);
+  // foto que não abre: vale a reserva (a miniatura guardada aqui, no lugar da foto grande do site da Casa) e, sem ela, as iniciais
+  const semFoto = el => { const s = document.createElement('span'); s.className = el.classList[0]; s.setAttribute('aria-hidden', 'true'); s.textContent = el.dataset.i; el.replaceWith(s); };
+  document.addEventListener('error', ev => { const i = ev.target, r = i.dataset && i.dataset.reserva; if (!i.matches || !i.matches('img[data-i]')) return; if (r) { delete i.dataset.reserva; i.src = r; } else semFoto(i); }, true);
   const av = (src, nome) => src ? `<img class="av" src="${esc(src)}" alt="" width="36" height="36" loading="lazy" data-i="${iniciais(nome)}">` : `<span class="av" aria-hidden="true">${iniciais(nome)}</span>`;
-  const fotoPar = id => id ? `/recortes/fotos/${encodeURIComponent(id)}.webp` : '';
+  const { fotoPar } = P;
+  // retrato no alto da ficha; a reserva aparece enquanto a foto grande não chega
+  const retrato = (src, alt, nome, { l = 120, reserva = '' } = {}) => src ? `<img class="quem__foto" src="${esc(src)}" alt="${alt} de ${esc(nome)}" width="${l}" height="${l * 4 / 3}" data-i="${iniciais(nome)}"${reserva ? ` data-reserva="${reserva}" style="background-image:url('${reserva}')"` : ''}>` : `<span class="quem__foto" aria-hidden="true">${iniciais(nome)}</span>`;
   // quadradinho de uma folha de fotos: { src, n: quantas fotos a folha tem, sem: posições sem foto }
   const COLUNAS = 16;
   const avFolha = (f, i, nome) => !f || i >= f.n || f.sem.has(i) ? av('', nome)
@@ -44,17 +48,57 @@ window.Q = (function () {
     mx = mx || Math.max(...l.map(x => x[1]), 1);
     return `<div class="cols ${c}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}>${l.map(x => `<div${x[3] ? ` data-d="${esc(x[3])}"` : ''}${x[4] ? ` class="${x[4]}"` : ''}><div class="h" style="height:${h}px">${topo ? `<span class="v">${topo(x[1])}</span>` : ''}<div class="e" style="height:${topo ? `calc((100% - 24px)*${(Math.max(0, x[1]) / mx).toFixed(4)})` : `${(100 * Math.max(0, x[1]) / mx).toFixed(2)}%`}"><i style="height:${x[1] > 0 ? Math.max(0, Math.min(100, 100 * x[2] / x[1])).toFixed(1) : 0}%"></i></div></div>${rot ? `<span class="r">${x[0]}</span>` : ''}</div>`).join('')}</div>`;
   }
+  // colunas em que se toca: cada uma leva a um dia ou filtra a tabela. x = { a: atributos do link ou do botão (sem eles, a coluna
+  // só diz que não há nada), t: total, p: parte cheia, rot, sub, dica }
+  function toque(l, rotulo, tag = 'a') {
+    const mx = Math.max(1, ...l.map(x => x.t || 0));
+    return `<nav class="dias" aria-label="${esc(rotulo)}" style="--n:${l.length}">${l.map(x => `<${x.a ? `${tag} ${x.a}` : 'span class="dias__vazio"'}${x.dica ? ` data-d="${esc(x.dica)}"` : ''}><span class="dias__h">${x.a ? `<b>${n(x.t)}</b><i style="--v:${(x.t / mx).toFixed(4)}"><i style="height:${x.t ? (100 * (x.p || 0) / x.t).toFixed(1) : 0}%"></i></i>` : ''}</span><span class="dias__r">${x.rot}</span><span class="sub">${x.sub}</span></${x.a ? tag : 'span'}>`).join('')}</nav>`;
+  }
   // barras deitadas: x = [rótulo, texto do valor, total, parte cheia ou null, cor, classe da linha]
   const larg = (v, mx) => (100 * Math.max(0, v) / (mx || 1)).toFixed(2);
   const trilho = (v, mx, cheio, cor) => `<span class="tr">${cheio != null ? `<i class="e" style="width:${larg(v, mx)}%"></i><i style="width:${larg(Math.min(cheio, v), mx)}%"></i>` : `<i class="${cor || ''}" style="width:${larg(v, mx)}%"></i>`}</span>`;
   const bh = (l, mx = Math.max(...l.map(x => x[2]), 1)) => `<ol class="bh">${l.map(x => `<li${x[5] ? ` class="${x[5]}"` : ''}><span>${x[0]}</span><span>${x[1]}</span>${trilho(x[2], mx, x[3], x[4])}</li>`).join('')}</ol>`;
-  // ranking: x = { foto (html), nome, part, v, el, nota, url }
+  // ranking: x = { foto (html), nome, part, v, el, nota, url }; txt = o valor já escrito, pago = parte escura da barra, d = dica
   function rank(l, tot, de) {
-    const mx = de || (l[0] ? l[0].v : 1);
-    return `<ol class="rk">${l.map((x, i) => `<li><span>${i + 1}</span>${x.foto}<div class="c"><span>${x.url ? lk(x.url, esc(x.nome)) : esc(x.nome)}<small>${esc(part(x.part))}</small></span><span${tot ? ` data-d="${pc(100 * x.v / tot)} dos votos válidos"` : ''}>${n(x.v)}</span>${trilho(x.v, mx, null, x.el ? '' : 'n')}${x.nota ? `<em>${x.nota}</em>` : ''}</div></li>`).join('')}</ol>`;
+    const mx = de || Math.max(...l.map(x => x.v), 1);
+    return `<ol class="rk">${l.map((x, i) => { const d = x.d || (tot ? `${pc(100 * x.v / tot)} dos votos válidos` : ''); return `<li><span>${i + 1}</span>${x.foto}<div class="c"><span>${x.url ? lk(x.url, esc(x.nome)) : esc(x.nome)}<small>${esc(part(x.part))}</small></span><span${d ? ` data-d="${esc(d)}"` : ''}>${x.txt || n(x.v)}</span>${trilho(x.v, mx, x.pago == null ? null : x.pago, x.el ? '' : 'n')}${x.nota ? `<em>${x.nota}</em>` : ''}</div></li>`; }).join('')}</ol>`;
   }
+  // troca de partido em palavras: "Foi do PDT para o Republicanos", "Saiu do PL e está sem partido", "Entrou no Novo"
+  const SEM = ['S/PARTIDO', 'S.PART.'];
+  const trocou = m => SEM.includes(m.para) ? `Saiu ${esc(doPart(m.de))} e está sem partido` : SEM.includes(m.de) ? `Entrou n${esc(doPart(m.para).slice(1))}` : `Foi ${esc(doPart(m.de))} ${esc(paraPart(m.para))}`;
+  // o que a votação decidiu, em palavras e com o link: "aprovou a urgência do PL 1/2026", "manteve um trecho da PEC 2/2025"
+  function decidiu(v) {
+    const fem = /^(PEC|MPV|MSF)/.test(v.prop || ''), ap = /^rejeit/i.test(v.res) ? 'rejeitou' : 'aprovou', lig = P.lProp(v.prop, v.rot), o = fem ? 'a' : 'o', d = fem ? 'da' : 'do', a = fem ? 'à' : 'ao';
+    const T = { texto_base: 'o texto-base ' + d, urgencia: 'a urgência ' + d, redacao: 'a redação final ' + d, emendas_senado: 'as mudanças da outra Casa n' + o, emenda: 'uma emenda ' + a, preferencia: 'a preferência ' + d, intersticio: 'a dispensa de prazo ' + d, pressupostos: 'a relevância e a urgência ' + d, recurso: 'um recurso sobre ' + o, requerimento: 'um requerimento sobre ' + o, outro: 'uma decisão sobre ' + o };
+    if (v.tp === 'destaque') return /^texto/i.test(v.res) ? `${/suprim/i.test(v.res) ? 'retirou' : 'manteve'} um trecho ${d} ${lig}` : `${ap} um destaque ${d} ${lig}`;
+    if (v.tp === 'turno1' || v.tp === 'turno2') return `${ap} em ${v.tp === 'turno1' ? 'primeiro' : 'segundo'} turno ${o} ${lig}`;
+    return `${ap} ${T[v.tp] || o} ${lig}`;
+  }
+  // votação nominal: a barra do placar (Sim cheio, Não claro) e a linha com o que foi a voto, o resultado e a orientação do Governo
+  const COR_CASA = { camara: 'cam', senado: 'sen' };
+  // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras". Devolve [[assunto, [ids]]]
+  const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Dinheiro federal', ['emendas', 'empenhos', 'transferencias']],
+    ['Municípios e programas', ['municipios', 'mapas', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac']], ['Eleições', ['tse', 'eleicoes', 'carreiras']],
+    ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']]];
+  function porTema(ids) {
+    const tem = new Set(TEMAS.flatMap(t => t[1]));
+    return TEMAS.concat([['Outras', ids.filter(k => !tem.has(k))]]).map(([t, l]) => [t, l.filter(k => ids.includes(k))]).filter(t => t[1].length);
+  }
+  const placar = (s, nao, casa) => `<span class="plc ${COR_CASA[casa] || ''}"${s + nao ? ` style="--s:${(100 * s / (s + nao)).toFixed(1)}%"` : ''} aria-hidden="true"></span>`;
+  const orientou = v => v.sec ? 'Votação secreta' : v.og === 'S' || v.og === 'N' ? `Governo orientou ${P.VOTOS[v.og]}` : 'Sem orientação do Governo';
+  // o resultado concorda com o que foi a voto: "Urgência: Aprovada", "Mudanças feitas pela outra Casa: Rejeitadas"
+  const FEMININAS = ['urgencia', 'redacao', 'emenda', 'preferencia', 'intersticio', 'indicacao', 'outro'], PLURAIS = ['emendas_senado', 'pressupostos'];
+  const resultado = v => !v.res ? 'Sem resultado' : !/^(Aprovado|Rejeitado)$/.test(v.res) ? v.res : FEMININAS.includes(v.tp) ? v.res.replace(/o$/, 'a') : PLURAIS.includes(v.tp) ? v.res.replace(/o$/, 'as') : v.res;
+  const voto = (v, tipos, quando) => { const og = orientou(v); return `<li class="vt"><span>${P.lVot(v.id, v.rot)} <span class="nada">${esc((tipos && tipos[v.tp]) || '')}</span></span><b>${esc(tipos && tipos[v.tp] ? resultado(v) : v.res || 'Sem resultado')}</b>${placar(v.s, v.n, v.casa)}<span class="sub">${quando ? `${quando}, ${/^Gov/.test(og) ? og : og[0].toLowerCase() + og.slice(1)}` : og}</span><span class="sub">${n(v.s)} a ${n(v.n)}</span></li>`; };
+  // uma marca por votação, da mais antiga à mais nova: para cima, o resultado foi o que o Governo orientou; para baixo, não foi
+  const marcas = (l, casa, tipos, alt) => `<div class="mks ${COR_CASA[casa] || ''}" role="group" aria-label="${esc(alt)}">${l.map(([id, dia, rot, tp, res, og, gv, s, nao]) => `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}" class="${gv === false ? 'df' : gv ? 'ig' : 'sr'}" aria-label="${esc(rot)}, ${P.data(dia)}" data-d="${esc(`<b>${esc(rot)}</b>${tipos[tp] ? ' · ' + esc(tipos[tp]) : ''}<br>${P.data(dia)}. ${esc(res || 'Sem resultado')}, ${n(s)} a ${n(nao)}<br>Governo orientou ${P.VOTOS[og]}`)}"></a>`).join('')}</div>`;
+  // pessoa, bancada ou lugar dentro de uma tabela: foto pequena, nome e uma linha de apoio
+  const pes = (foto, nome, sub) => `<span class="pes">${foto || ''}<span>${nome}${sub ? `<span class="sub">${sub}</span>` : ''}</span></span>`;
+  const avUf = uf => P.UFS[uf] ? `<span class="av av--uf" aria-hidden="true">${P.bandeira(uf, 'band--fio')}</span>` : av('', '');
+  // linha curta das tabelas no celular: foto e nome, o número principal à direita e a barra embaixo
+  const cel = ({ foto, nome, sub, v, vs, tr, pe }) => `<div class="lc${foto ? ' lc--foto' : ''}">${foto || ''}<div class="lc__n">${nome}${sub ? `<span class="sub">${sub}</span>` : ''}</div>${v != null ? `<div class="lc__v">${v}${vs ? `<span class="sub">${vs}</span>` : ''}</div>` : ''}${tr || ''}${pe ? `<div class="lc__p sub">${pe}</div>` : ''}</div>`;
   // tabela pequena, sem ordenação: cab = [[título, à direita?]]
-  const tq = (cab, ls, c = '') => `<table class="tq ${c}"><thead><tr>${cab.map(x => `<th scope="col"${x[1] ? ' class="n"' : ''}>${x[0]}</th>`).join('')}</tr></thead><tbody>${ls.map(l => `<tr>${l.map((x, i) => `<td${cab[i][1] ? ' class="n"' : ''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const tq = (cab, ls, c = '') => `<table class="tq ${c}"><thead><tr>${cab.map(x => { const t = x[0] ? 'th' : 'td'; return `<${t}${x[0] ? ' scope="col"' : ''}${x[1] ? ' class="n"' : ''}>${x[0]}</${t}>`; }).join('')}</tr></thead><tbody>${ls.map(l => `<tr>${l.map((x, i) => `<td${cab[i][1] ? ' class="n"' : ''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const mini = (v, f, anos) => { const mx = Math.max(...v, 1); return `<span class="mini" role="img" aria-label="${esc(v.map((x, i) => `${anos[i]}: ${f(x)}`).join(', '))}">${v.map((x, i) => `<i class="${i === v.length - 2 ? 'u' : ''}" style="height:${(24 * Math.max(x, 0) / mx).toFixed(1)}px" data-d="${anos[i]}: ${f(x)}"></i>`).join('')}</span>`; };
   const mudou = (a, b, ano) => { const d = 100 * (b / a - 1); return !(a > 0) ? `<span class="nada">Nada em ${ano}</span>` : Math.abs(d) < .5 ? '0%' : d > 200 ? `<span class="nada">${n(b / a, 0)} vezes</span>` : `${d > 0 ? '+' : '−'}${n(Math.abs(d), 0)}%`; };
   // cadeiras por partido, um ponto para cada uma: [[partido, quantas]]
@@ -64,6 +108,12 @@ window.Q = (function () {
   }
   const porPartido = ls => Object.entries(ls.reduce((a, p) => (p && (a[p] = (a[p] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
   const tabPartidos = (l, k) => { const r = l.length > k + 1 ? l.slice(k) : []; return tq([['Partido'], ['Cadeiras', 1]], [...(r.length ? l.slice(0, k) : l).map(p => [lk('/partido?sigla=' + encodeURIComponent(p[0]), esc(part(p[0]))), n(p[1])]), ...(r.length ? [[`Outros ${r.length} partidos`, n(soma(r, 1))]] : [])]); };
+  // mapa de contagem: até cinco tons com limites inteiros, sem faixa vazia; com menos faixas, ficam os tons mais fortes
+  function faixas(vs) {
+    const l = vs.filter(v => v > 0).sort((a, b) => a - b), c = [...new Set([0, .3, .55, .75, .9].map(p => l[Math.floor(p * l.length)]))].filter(x => x != null), k = 5 - c.length;
+    const rot = i => i === c.length - 1 ? (c[i] === l[l.length - 1] ? n(c[i]) : `${n(c[i])} ou mais`) : c[i + 1] - c[i] === 1 ? n(c[i]) : `${n(c[i])} a ${n(c[i + 1] - 1)}`;
+    return { tom: v => v > 0 ? 't' + (k + c.filter(x => v >= x).length) : 't0', leg: c.length ? `<div class="leg2 leg2--mapa">${c.map((x, i) => `<span><i style="background:var(--mapa-${k + i + 1})"></i>${rot(i)}</span>`).join('')}</div>` : '' };
+  }
   // urna: v = {total, c:[[nome, partido, votos, pid, eleito]]}
   const urna = (v, k, eleito) => bh(v.c.slice(0, k).map(c => [`${lPar(c[3], c[0])} <span class="nada">${esc(part(c[1]))}${eleito && c[4] ? ', venceu' : ''}</span>`, pc(100 * c[2] / v.total), c[2] / v.total, null, c[4] || !eleito ? '' : 'n']), 1);
 
@@ -118,6 +168,8 @@ window.Q = (function () {
   // dois quadros de um terço viram duas metades, e um sozinho ocupa a linha
   const TERCO = '<div class="q t"';
   const fx = (...q) => { const l = q.filter(Boolean), so = l.length < 3 && l.every(x => x.startsWith(TERCO)); return l.length ? `<section class="fx">${(so ? l.map(x => x.replace(TERCO, l.length === 1 ? '<div class="q i"' : '<div class="q "')) : l).join('')}</section>` : ''; };
+  // faixa que no celular mostra só os cinco primeiros de cada ranking: precisa ter o atalho "Ver" para a lista inteira
+  const curto = h => h.replace('<section class="fx', '<section class="fx cel5');
   const q = (c, t, sub, corpo) => `<div class="q ${c}"><h2>${t}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}${corpo}</div>`;
   const vai = (k, t, sec) => `<button type="button" class="ver" data-ir="${k}"${sec ? ` data-sec="${sec}"` : ''}>${t}</button>`;
   const regs = (l, nota) => l.length ? `<div class="regs">${l.map(x => `<div><span>${x[0]}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span></div>`).join('')}${nota ? `<p class="fonte">${nota}</p>` : ''}</div>` : '';
@@ -213,5 +265,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { n, R, Rx, inteiro, pc, plural, soma, MES, part, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, LUPA, leg2, EMP_PAGO, cols, trilho, bh, rank, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, q, vai, regs, aberto, preside, satelite, encarte, csv, abre };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, LUPA, leg2, EMP_PAGO, cols, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

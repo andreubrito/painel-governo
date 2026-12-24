@@ -51,7 +51,7 @@
         nome = eleito[0]; linha = `${hoje >= POSSE ? (df ? 'Governo do Distrito Federal' : 'Governo do estado') : 'Venceu a eleição para o governo'}, ${esc(part(eleito[1]))}`;
         frase = `${hoje >= POSSE ? 'Venceu ' + venceu : P.maiuscula(venceu)}. ${hoje >= POSSE ? `No cargo desde ${data(POSSE)}.` : `Assume em ${data(POSSE)}.`}`;
       } else return '';
-      return `<div class="quem">${foto ? `<img class="quem__foto" src="${esc(foto)}" alt="Retrato de ${esc(nome)}" width="120" height="160">` : `<span class="quem__foto" aria-hidden="true">${esc(nome.split(' ').filter(x => x.length > 2).map(x => x[0]).slice(0, 2).join(''))}</span>`}<div><h2>${esc(nome)}</h2><p>${linha}</p><p class="sub">${frase}</p></div></div>`;
+      return `<div class="quem">${Q.retrato(foto, 'Retrato', nome)}<div><h2>${esc(nome)}</h2><p>${linha}</p><p class="sub">${frase}</p></div></div>`;
     }
     function assembleia() {
       const l = (e.autoridades || {}).assembleia || [], casa = df ? 'Câmara Legislativa' : 'Assembleia Legislativa', a = l.find(x => (!x.desde || x.desde <= hoje) && (!x.ate || hoje <= x.ate)), prox = l.find(x => x.desde > hoje);
@@ -70,12 +70,12 @@
     const nMun = uf === 'PE' ? `${n(e.n_municipios - 1)} municípios e Fernando de Noronha` : plural(e.n_municipios, 'município', 'municípios');
     const caminho = br && (br.uf.find(x => x[0] === uf) || [])[1];
     el.className = 'fch';
-    el.innerHTML = `<section class="cabf"><div class="trilha"><a href="/estados">Estados</a><a href="/estados?regiao=${encodeURIComponent(e.regiao)}">${esc(e.regiao)}</a><span id="acoes"></span></div>
+    el.innerHTML = `<section class="cabf"><div class="trilha"><a href="/estados">Estados</a><a href="/estados?regiao=${encodeURIComponent(e.regiao)}">${esc(e.regiao)}</a></div><span id="acoes"></span>
       <h1 class="cabf__nome">${P.bandeira(uf)}${esc(e.nome)}</h1><p class="cabf__sub">${n(e.pop)} habitantes${df ? '. Não se divide em municípios: <a class="liga" href="/municipio?id=5300108">ver a página de Brasília</a>' : ` em ${nMun}`}</p>
       <div class="abre"><div>${governo()}${assembleia()}
         ${Q.satelite(e.sat, e.nome, `Imagem de satélite de ${e.nome} e dos estados em volta`, br && Q.encarte({ w: br.w, h: br.h, d: br.uf.map(x => x[1]).join('') }, caminho, 'No Brasil', 62), ref.satelite)}</div>
       <div>${regs}${Q.aberto([falta > 0 && ['emendas', R(falta), `em emendas empenhadas para ${oEstado} e ainda não pagas`], og && og.vigentes > 0 && ['programas', n(og.vigentes), 'moradias do Minha Casa, Minha Vida por entregar'], pac && ['programas', n(pm[0] + po[0]), `propostas no Novo PAC, ${R(pm[1] + po[1])}`]].filter(Boolean))}</div></div></section>`;
-    document.getElementById('acoes').appendChild(P.botaoAcompanhar('estado', uf, e.nome));
+    P.acoes('estado', uf, e.nome);
 
     // ---------- mapa das cidades ----------
     const L = Object.fromEntries(mun.map(m => [m.id, m])), st = { k: MET[P.param('mapa')] ? P.param('mapa') : Object.keys(MET)[0], p: P.param('partido', ''), q: P.param('q', '') };
@@ -86,7 +86,7 @@
     function mapaCidades(k, p) {
       if (!d.mapa) return '<p class="sub">O mapa não está disponível nesta atualização.</p>';
       const f = faixas(k), M = MET[k];
-      return `<svg class="mv${p ? ' so' : ''}" viewBox="0 0 ${d.mapa.w} ${d.mapa.h}" role="img" aria-label="Mapa ${P.deUf(uf)} por município: ${esc(M[0])}">${d.mapa.m.map(([id, dd]) => { const m = L[id]; if (!m) return ''; const x = M[1](m); return `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(m.nome)}"><path class="v${tom(f, x)}${p && m.part === p ? ' sim' : ''}" d="${dd}" data-d="${esc(`<b>${esc(m.nome)}</b><br>${T.governa(m)}<br>${k === 'populacao' ? '' : `${esc(M[0])}: ${x > 0 ? M[2](x) + (k === 'bolsa' ? ' famílias por mil habitantes' : '') : 'sem registro'}<br>`}${n(m.pop)} habitantes`)}"/></a>`; }).join('')}</svg>`;
+      return `<svg class="mv${p ? ' so' : ''}" viewBox="0 0 ${d.mapa.w} ${d.mapa.h}" role="group" aria-label="Mapa ${P.deUf(uf)} por município: ${esc(M[0])}">${d.mapa.m.map(([id, dd]) => { const m = L[id]; if (!m) return ''; const x = M[1](m); return `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(m.nome)}"><path class="v${tom(f, x)}${p && m.part === p ? ' sim' : ''}" d="${dd}" data-d="${esc(`<b>${esc(m.nome)}</b><br>${T.governa(m)}<br>${k === 'populacao' ? '' : `${esc(M[0])}: ${x > 0 ? M[2](x) + (k === 'bolsa' ? ' famílias por mil habitantes' : '') : 'sem registro'}<br>`}${n(m.pop)} habitantes`)}"/></a>`; }).join('')}</svg>`;
     }
     const legenda = k => { const f = faixas(k), t = MET[k][2]; return `<div class="leg2">${[`até ${t(f[0])}`, ...f.slice(0, 3).map((x, i) => `${t(x)} a ${t(f[i + 1])}`), `${t(f[3])} ou mais`].map((x, i) => `<span><i style="background:var(--mapa-${i + 1})"></i>${x}</span>`).join('')}</div>${d.mapa && d.mapa.ampliada ? '<p class="fonte">Fernando de Noronha aparece ampliada e fora de escala.</p>' : ''}`; };
     const pp = Q.porPartido(mun.map(m => m.part));
@@ -97,7 +97,7 @@
       return Q.abre(l.length, 12, k => Q.tq([['Cidade'], ...(so ? [] : [['Habitantes', 1]]), [esc(M[0]), 1]], l.slice(0, k).map(m => [`${Q.lMun(m.id, m.nome)}<span class="sub">${T.governa(m)}</span>`, ...(so ? [] : [n(m.pop)]), M[1](m) > 0 ? `${M[2](M[1](m))}${Q.trilho(M[1](m), mx)}` : '<span class="nada">Sem registro</span>']), 'tm'), { rotulo: `Mostrar as ${n(l.length)} cidades`, passo: l.length > 200 ? 200 : 0,
         pe: Q.csv(`cidades_${csvN}`, [['Código IBGE', m => m.id], ['Cidade', m => m.nome], ['Prefeito em exercício', m => m.pref || ''], ['Partido', m => m.part || ''], ['Habitantes', m => m.pop], ...Object.entries(MET).filter(([k]) => k !== 'populacao').map(([k, x]) => [x[0], m => x[1](m) == null ? '' : String(x[1](m)).replace('.', ',')]), ['PIB por habitante', m => m.pib == null ? '' : m.pib]], l) });
     }
-    const pintaMapa = () => { document.getElementById('mapaE').innerHTML = `<p class="sub">${MET[st.k][3]}.${st.p ? ` Em destaque, as cidades com prefeito do ${esc(part(st.p))}. <button type="button" class="lim" data-part="${esc(st.p)}">Mostrar todas</button>` : ''}</p>${mapaCidades(st.k, st.p)}${legenda(st.k)}`; };
+    const pintaMapa = () => { document.getElementById('mapaE').innerHTML = `<p class="sub">${MET[st.k][3]}.${st.p ? ` Em destaque, as cidades com prefeito ${esc(Q.doPart(st.p))}. <button type="button" class="lim" data-part="${esc(st.p)}">Mostrar todas</button>` : ''}</p>${mapaCidades(st.k, st.p)}${legenda(st.k)}`; };
     const url = () => P.params({ mapa: st.k === Object.keys(MET)[0] ? '' : st.k, partido: st.p, q: st.q });
 
     // ---------- peças que se repetem ----------
@@ -126,7 +126,7 @@
           q('p', 'Prefeitos por partido', 'Clique em um partido para ver só as cidades dele', `<div id="ppE"></div><p class="fonte">Prefeito em exercício, conferido pelo painel. Cidade a confirmar não entra na conta. <a href="/sobre#prefeitos">Como é feito</a></p>`))
         + T.fontes(ref, ['municipios', 'transferencias', 'empenhos', 'bolsa_familia', 'eleicoes', 'mapas']),
       emendas: () => ref.em ? T.abaEmendas({ l: em, ref, estado: 1 }) : '',
-      repasses: () => !frRep ? '' : fx(q('i', frRep[1], df ? 'Pagamentos da União por mês ao governo do Distrito Federal' : 'Pagamentos da União por mês ao governo do estado e às prefeituras', `${meses(240)}<p class="fonte">Portal da Transparência (CGU). Sem correção pela inflação. ${T.incompletos(ref)} As emendas já pagas estão dentro destes valores. O Bolsa Família vai direto às famílias e não está aqui.${df ? ' O governo distrital recebe como estado e como município. O Fundo Constitucional do Distrito Federal, que custeia segurança, saúde e educação, não aparece neste arquivo como repasse ao governo distrital.' : ''} <a href="/sobre#municipios">Método</a></p>`))
+      repasses: () => !frRep ? '' : fx(q('i', frRep[1], df ? 'Pagamentos da União por mês ao governo do Distrito Federal' : 'Pagamentos da União por mês ao governo do estado e às prefeituras', `${meses(240)}<p class="fonte">Portal da Transparência (CGU). Sem correção pela inflação. ${T.incompletos(ref)}${T.negativo(j, e.rep, e.rep_mun)} As emendas já pagas estão dentro destes valores. O Bolsa Família vai direto às famílias e não está aqui.${df ? ' O governo distrital recebe como estado e como município. O Fundo Constitucional do Distrito Federal, que custeia segurança, saúde e educação, não aparece neste arquivo como repasse ao governo distrital.' : ''} <a href="/sobre#municipios">Método</a></p>`))
         + [['rep', nomeRep, 'governo'], ['rep_mun', nomeMun, 'prefeituras']].filter(x => e[x[0]]).map(([k, t, a]) => fx(q('', `${t}, ${R(e[k].total[j])}`, `Colunas de ${ref.rep.anos[0]} a ${ref.rep.anos[ref.rep.anos.length - 1]}; a escura é ${ref.rep.anos[j]}`, T.porTipo(e[k], ref, j, `${csvN}_${a}`)), q('', 'Maiores programas', t, T.porAcao(e[k], ref, j, `${csvN}_${a}`, d.nomes)))).join('')
         + T.fontes(ref, ['transferencias']),
       politica: () => {

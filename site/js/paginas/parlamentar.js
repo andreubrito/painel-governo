@@ -51,7 +51,7 @@
     const h = lider ? esc(frase) : p.em_exercicio ? 'Em exercício' : sit;
     const sub = [membros ? esc(membros) : '', lider ? `Desde ${data(lider.desde)}` : p.em_exercicio ? (ult ? `Desde ${data(ult[0])}` : '') : ult && ult[1] ? `Exerceu até ${data(ult[1])}` : ''].filter(Boolean).join('. ');
     const mais = [lider && !p.em_exercicio ? sit + '.' : '', outros.length ? `Também é ${esc(minusc(fraseLider(outros[0])))}.` : '', ctx2027, `<a href="${esc(p.url_oficial)}" target="_blank" rel="noopener">Página oficial ${naCasa}</a>.`].filter(Boolean).join(' ');
-    return `<div class="quem">${p.foto ? `<img class="quem__foto" src="${esc(p.foto)}" alt="Foto oficial de ${esc(p.nome)}" width="120" height="160" onerror="this.remove()">` : ''}<div><h2>${h}</h2>${sub ? `<p>${sub}</p>` : ''}<p class="sub">${mais}</p></div></div>`;
+    return `<div class="quem">${Q.retrato(p.foto, 'Foto oficial', p.nome, { reserva: Q.fotoPar(p.id) })}<div><h2>${h}</h2>${sub ? `<p>${sub}</p>` : ''}<p class="sub">${mais}</p></div></div>`;
   }
 
   // ---------- cargos e candidaturas: uma linha por cargo disputado e por posto no Executivo, do mais novo ao mais antigo ----------
@@ -89,7 +89,7 @@
     if (!p.governismo || !p.governismo.votos) return semVoto;
     return Q.linha([{ v: v('taxa'), c: 'a', n: p.nome }, { v: v('b_taxa'), c: 'b', n: part(p.partido) }], { h, alt: `Voto com o governo de ${p.nome}, por trimestre: ${TRIS.filter(t => T[t] && T[t].n).map(t => `${rotTri(t)}, ${pc(T[t].taxa)}`).join('; ')}`,
       dica: i => { const x = T[TRIS[i]]; return `<b>${rotTri(TRIS[i])}</b><br>${esc(p.nome)}: ${x && x.n ? `${pc(x.taxa)}, em ${nq(x.n, 'votação', 'votações')}` : 'sem votação com orientação'}<br>${esc(part(p.partido))}: ${x && x.b_n ? pc(x.b_taxa) : 'sem votação'}`; } })
-      + anosTri() + Q.leg2([['', esc(p.nome)], ['n', `Bancada do ${esc(part(p.partido))}`]]);
+      + anosTri() + Q.leg2([['', esc(p.nome)], ['n', `Bancada ${esc(Q.doPart(p.partido))}`]]);
   }
   function comContra(p, h) {
     const T = Object.fromEntries((p.governismo_trimestre || []).map(x => [x.t, x])), mx = Math.max(1, ...TRIS.map(t => T[t] ? T[t].n : 0));
@@ -120,7 +120,7 @@
     const alvo = M.m.map(m => m[0]), mE = Math.max(1, ...alvo.map(i => L[i] ? L[i][3] || 0 : 0)), nome = i => (D.nomes[i] || [])[0];
     let nm = {};
     if (alvo.some(i => !nome(i))) try { nm = Object.fromEntries((await json(`uf/${uf}.json`)).mun.map(m => [m[0], m[1]])); } catch (e) { /* a dica sai sem o nome */ }
-    cx.innerHTML = `<svg class="mv" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Mapa ${P.deUf(uf)}: tom mais forte onde teve mais votos em 2026, círculo maior onde pôs mais emendas">${M.m.map(([i, d]) => { const l = L[i]; return `<a href="/municipio?id=${i}" tabindex="-1" aria-label="${esc(nome(i) || nm[i] || '')}"><path class="v${temV ? f.filter(x => pv(l) >= x).length : 'x'}" d="${d}" data-m="${i}" data-d="${esc(`<b>${esc(nome(i) || nm[i] || '')}</b><br>${temV ? (l && l[1] ? `${n(l[1])} votos, ${pc(pv(l))} dos válidos<br>` : 'Sem voto<br>') : ''}${l && l[3] ? `${R(l[3])} em emendas desde 2023` : 'Sem emenda empenhada'}`)}"/></a>`; }).join('')}</svg>
+    cx.innerHTML = `<svg class="mv" viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="Mapa ${P.deUf(uf)}: tom mais forte onde teve mais votos em 2026, círculo maior onde pôs mais emendas">${M.m.map(([i, d]) => { const l = L[i]; return `<a href="/municipio?id=${i}" tabindex="-1" aria-label="${esc(nome(i) || nm[i] || '')}"><path class="v${temV ? f.filter(x => pv(l) >= x).length : 'x'}" d="${d}" data-m="${i}" data-d="${esc(`<b>${esc(nome(i) || nm[i] || '')}</b><br>${temV ? (l && l[1] ? `${n(l[1])} votos, ${pc(pv(l))} dos válidos<br>` : 'Sem voto<br>') : ''}${l && l[3] ? `${R(l[3])} em emendas desde 2023` : 'Sem emenda empenhada'}`)}"/></a>`; }).join('')}</svg>
       <div class="leg2">${temV ? [`menos de ${f[0]}% dos votos`, `${f[0]}% a ${f[1]}%`, `${f[1]}% a ${f[2]}%`, `${f[2]}% a ${f[3]}%`, `${f[3]}% ou mais`].map((x, i) => `<span><i style="background:var(--mapa-${i + 1})"></i>${x}</span>`).join('') : ''}<span><i class="o"></i>emendas</span></div>`;
     // o centro de cada círculo sai do próprio contorno
     const svg = cx.querySelector('svg'), escala = M.w / 1000;
@@ -170,7 +170,7 @@
     const id = P.param('id'), alvo = document.getElementById('ficha');
     if (!id) { alvo.innerHTML = '<p class="vazio">Escolha um parlamentar pela <a href="/busca">busca</a> ou pelas <a href="/congresso/bancadas">bancadas</a>.</p>'; return; }
     let p, gov, idx;
-    try { [p, gov, idx] = await Promise.all([json(`parlamentar/${id}.json`), json('governismo.json'), json('parlamentares.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste parlamentar'); return; }
+    try { [p, gov, idx] = await Promise.all([json(`parlamentar/${id}.json`), json('governismo.json'), json('parlamentares.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste parlamentar', { registro: 'parlamentar/', titulo: 'Parlamentar não encontrado', procure: 'Procure pelo nome na <a href="/busca">busca</a> ou nas <a href="/congresso/bancadas">bancadas</a>.' }); return; }
     document.title = `${p.nome} · ${P.CFG.nome}`;
     const camara = p.casa === 'camara', cargo = camara ? (p.sexo === 'F' ? 'Deputada federal' : 'Deputado federal') : (p.sexo === 'F' ? 'Senadora' : 'Senador');
     const e27 = p.eleito_2027, s27 = p.senado_2027;
@@ -182,7 +182,7 @@
       eu: idx.parlamentares.find(x => x.id === p.id) || {}, daCasa: camara ? 'da Câmara' : 'do Senado', naCasa: camara ? 'na Câmara' : 'no Senado', colegas: camara ? 'deputados' : 'senadores' };
     alvo.className = 'fch';
     alvo.innerHTML = alto(F);
-    document.getElementById('acoes').append(P.botaoAcompanhar('parlamentar', p.id, p.nome));
+    P.acoes('parlamentar', p.id, p.nome);
     const temEm = p.emendas && p.emendas.anos.length, abas = { '': 'Resumo', votos: 'Votos' };
     if (temEm || temCidades(p)) abas.emendas = 'Emendas e cidades';
     abas.proposicoes = 'Projetos';
@@ -193,11 +193,11 @@
       votos: () => { votos(p); if (F.g.votos) posicao(F); },
       discursos: () => discursos(p),
       emendas: () => { if (temMapa(p)) mapa(p, 'mapaE'); if (temEm) tabelaEmendas(p); municipios(p); },
-      proposicoes: () => { autorias(p, camara); if ((p.relatorias || []).length) relatorias(p); },
+      proposicoes: () => { autorias(p); if ((p.relatorias || []).length) relatorias(p); },
     };
     P.abasDaFicha(alvo, {
       abas, corpo: k => corpo[k](F), depois: k => depois[k](),
-      padrao: P.param('tom') && p.discursos ? 'discursos' : P.param('votos') ? 'votos' : P.param('aut') ? 'proposicoes' : '',
+      padrao: P.param('tom') && p.discursos ? 'discursos' : P.param('votos') ? 'votos' : P.param('aut') || P.param('rel') ? 'proposicoes' : '',
       onde: Object.fromEntries([['governo', 'votos'], ['votos', 'votos'], ['discursos', 'discursos'], ['emendas', 'emendas'], ['municipios', 'emendas'], ['autorias', 'proposicoes'], ['relatorias', 'proposicoes']].filter(x => x[1] in abas)),
     });
     P.irParaAncora();
@@ -212,11 +212,11 @@
       return [rot, pc(v), l.length ? Q.reguaTracos(l.map(x => [x[k], x.partido === p.partido]), v, `${rot}: ${pc(v)}. ${t}`) : '', nv < min ? `Em só ${nq(nv, 'votação', 'votações')}: a comparação vale pouco` : `${t}${extra || ''}`];
     };
     const e = p.emendas, u = e && e.anos[e.anos.length - 1], pg = u && u[4] + u[5];
-    const regs = Q.regs([regua('Votou com o governo', g.taxa, g.votos, 'gov', 'nv', F.gp.taxa != null ? `. A bancada do ${esc(part(p.partido))} votou ${pc(F.gp.taxa)}` : ''),
+    const regs = Q.regs([regua('Votou com o governo', g.taxa, g.votos, 'gov', 'nv', F.gp.taxa != null ? `. A bancada ${esc(Q.doPart(p.partido))} votou ${pc(F.gp.taxa)}` : ''),
       regua('Votou com o próprio partido', fid.taxa, fid.votos, 'fid', 'nf'), regua('Participou das votações', par.taxa, par.votacoes, 'par', 'np'),
       u && [`Emendas empenhadas em ${u[0]}`, R(u[2]), `<span class="tr tr--reg"><i class="e" style="width:100%"></i><i style="width:${u[2] ? Math.min(100, 100 * pg / u[2]).toFixed(1) : 0}%"></i></span>`, `${R(pg)} já foram pagos`]].filter(Boolean),
-      `Cada traço é ${F.camara ? 'um deputado' : 'um senador'} em exercício com ao menos ${n(min)} votos. Os coloridos são do ${esc(part(p.partido))}. <a href="#governo">Como cada número é calculado</a>`);
-    return `<section class="cabf"><div class="trilha"><a href="/congresso/bancadas">${F.camara ? 'Câmara dos Deputados' : 'Senado Federal'}</a>${P.UFS[p.uf] ? `<a href="/estado?uf=${p.uf}">${esc(P.UFS[p.uf])}</a>` : ''}<span id="acoes"></span></div>
+      `Cada traço é ${F.camara ? 'um deputado' : 'um senador'} em exercício com ao menos ${n(min)} votos. Os coloridos são ${esc(Q.doPart(p.partido))}. <a href="#governo">Como cada número é calculado</a>`);
+    return `<section class="cabf"><div class="trilha"><a href="/congresso/bancadas">${F.camara ? 'Câmara dos Deputados' : 'Senado Federal'}</a>${P.UFS[p.uf] ? `<a href="/estado?uf=${p.uf}">${esc(P.UFS[p.uf])}</a>` : ''}</div><span id="acoes"></span>
       <h1 class="cabf__nome">${esc(p.nome)}</h1><p class="cabf__sub">${esc(F.cargo)}, <a class="liga" href="/partido?sigla=${encodeURIComponent(p.partido)}">${esc(part(p.partido))}</a>${P.UFS[p.uf] ? ` ${P.deUf(p.uf)}` : ''}</p>
       <div class="abre"><div>${quem(F)}${trajetoria(p)}</div><div>${regs}${eleicoes(p)}</div></div></section>`;
   }
@@ -242,11 +242,11 @@
       ['Exercício na legislatura', (p.exercicio || []).map(([a, b]) => b ? `${data(a)} a ${data(b)}` : `desde ${data(a)}`).join('; ')], ['E-mail institucional', p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '']].filter(x => x[1]);
     const mov = (p.eventos || []).slice().reverse().map(x => [`${esc(x.situacao || x.descricao || '')}<span class="sub">${esc([x.situacao ? x.descricao : '', x.condicao].filter(Boolean).join(', '))}</span>`, data(x.data)]);
     const lid = (p.liderancas || []).map(l => [esc(fraseLider(l)), data(l.desde)]), pts = partidos(p);
-    return (g.votos ? fx(q('g', `Votou com o governo em <b>${pc(g.taxa)}</b> das votações${F.gp.taxa != null && Math.abs(dif) >= 1 ? `, ${dif > 0 ? 'mais' : 'menos'} que o partido` : ''}`, `Por trimestre, comparado com a bancada do ${esc(part(p.partido))} ${naCasa}`, linhaGov(p, 200)),
+    return (g.votos ? fx(q('g', `Votou com o governo em <b>${pc(g.taxa)}</b> das votações${F.gp.taxa != null && Math.abs(dif) >= 1 ? `, ${dif > 0 ? 'mais' : 'menos'} que o partido` : ''}`, `Por trimestre, comparado com a bancada ${esc(Q.doPart(p.partido))} ${naCasa}`, linhaGov(p, 200)),
         q('p', `${n(g.alinhados)} votos com o governo, ${n(contra)} contra`, 'Votações com orientação do governo, por trimestre', comContra(p, 168) + vai('votos', 'Ver as votações'))) : '')
       + (temEm ? fx(q('p', tituloFalta(p), subEm(p), graficoAnos(p, 190)), q('g', 'Para que áreas foram', `Emendas de ${e.anos[0][0]} a ${e.anos[e.anos.length - 1][0]}`, areas(p, 6) + NOTA_EM(p))) : '')
       + (temCidades(p) ? fx(temMapa(p) ? q('g', ...TIT_MAPA(p), '<div id="mapaR" class="mapa-cx"></div>') : '', q(temMapa(p) ? 'p' : 'i', p.municipios.votos ? 'Cidades com mais votos' : 'Cidades com mais emendas', p.municipios.votos ? 'Votos em 2026 e emendas desde 2023' : 'Emendas desde 2023', `<div id="cidR"></div>${vai('emendas', 'Ver as cidades')}`)) : '')
-      + fx(q('t', 'Projetos', `${nq(p.n_autorias, 'projeto', 'projetos')} de autoria, ${n(p.n_primeiro_autor)} como primeiro autor`, (Object.keys(des).length ? Q.bh(DESFECHOS.filter(d => des[d.id]).map(d => [d.um, n(des[d.id]), des[d.id], null, d.id === 'tramitacao' ? 'e' : d.id === 'norma' || d.id === 'aprovada' ? '' : 'n'])) : '') + (camara && eu.nr ? `<p class="sub" style="margin-top:8px">É relator${p.sexo === 'F' ? 'a' : ''} de ${nq(eu.nr, 'projeto', 'projetos')} no último andamento.</p>` : '') + vai('proposicoes', 'Ver os projetos')),
+      + fx(q('t', 'Projetos', `${nq(p.n_autorias, 'projeto', 'projetos')} de autoria, ${n(p.n_primeiro_autor)} como primeiro autor`, (Object.keys(des).length ? Q.bh(DESFECHOS.filter(d => des[d.id]).map(d => [d.um, n(des[d.id]), des[d.id], null, d.id === 'tramitacao' ? 'e' : d.id === 'norma' || d.id === 'aprovada' ? '' : 'n'])) : '') + (camara && eu.nr ? `<p class="sub" style="margin-top:8px">${p.sexo === 'F' ? 'Relatora' : 'Relator'} de ${nq(eu.nr, 'projeto', 'projetos')} agora.</p>` : '') + vai('proposicoes', 'Ver os projetos')),
         com.length ? q('t', 'Comissões', 'Onde tem vaga hoje', linhas(com, [['Comissão'], ['Vaga', 1]], 6)) : q('t', 'Comissões', '', '<p class="sub">Sem comissão permanente na fonte.</p>'),
         D ? q('t', 'Discursos', `${nq(D.n, 'discurso', 'discursos')}${D.de ? ` desde ${data(D.de)}` : ''}`, (D.rotulados ? barrasTom(D) : '<p class="sub">Ainda não lidos quanto ao tom.</p>') + vai('discursos', 'Ver os discursos')) : '')
       + fx(q('t', 'Cadastro', '', Q.tq([['Dado'], ['', 1]], cad, 'cad-t')), pts.length ? q('t', 'Partidos', `Desde que chegou ${camara ? 'à Câmara' : 'ao Senado'}`, linhas(pts, [['Partido'], ['Período', 1]], 6)) : '', lid.length || mov.length ? q('t', lid.length ? 'Lideranças e cargos' : 'Movimentos na legislatura', '', linhas(lid.length ? lid : mov, [[lid.length ? 'Cargo' : 'Movimento'], [lid.length ? 'Desde' : 'Data', 1]], 6) + (lid.length && mov.length ? `<details class="mais"><summary>Movimentos na legislatura</summary>${Q.tq([['Movimento'], ['Data', 1]], mov)}</details>` : '')) : '')
@@ -255,9 +255,9 @@
 
   function abaVotos(F) {
     const { p, g, gp, gov, camara, naCasa } = F;
-    return `<div id="governo">${g.votos ? fx(q('g', 'Voto com o governo', `Por trimestre, comparado com a bancada atual do ${esc(part(p.partido))} ${naCasa}`, linhaGov(p, 230)), q('p', `${n(g.alinhados)} com o governo, ${n(g.votos - g.alinhados)} contra`, 'Votações com orientação do governo, por trimestre', comContra(p, 200)))
+    return `<div id="governo">${g.votos ? fx(q('g', 'Voto com o governo', `Por trimestre, comparado com a bancada atual ${esc(Q.doPart(p.partido))} ${naCasa}`, linhaGov(p, 230)), q('p', `${n(g.alinhados)} com o governo, ${n(g.votos - g.alinhados)} contra`, 'Votações com orientação do governo, por trimestre', comContra(p, 200)))
         + fx(q('i', 'Entre os colegas', '<span id="posFrase"></span>', '<div id="gPos"></div>')) : fx(q('i', 'Voto com o governo', '', semVoto))}
-      <p class="nota">${esc(gov.definicao)} Partido de cada parlamentar na data da votação; a média geral da bancada do ${esc(part(p.partido))} ${naCasa} no período é ${pct(gp.taxa)}.
+      <p class="nota">${esc(gov.definicao)} Partido de cada parlamentar na data da votação; a média geral da bancada ${esc(Q.doPart(p.partido))} ${naCasa} no período é ${pct(gp.taxa)}.
         Maioria do partido: o voto dado por mais da metade dos colegas do mesmo partido na mesma votação, sem contar o da própria pessoa; entra só a votação em que ao menos dois colegas votaram e houve essa maioria.
         Participação: votações nominais em que registrou voto (inclusive abstenção e obstrução) entre as realizadas enquanto estava em exercício; a ausência pode ter motivo, como licença curta ou missão oficial, que a fonte ${camara ? 'da Câmara não separa' : 'do Senado informa na própria votação'}.</p>${fonte(p.fonte, 'votações nominais e orientação de bancada')}</div>
       <section class="bloco" id="votos"><div class="bloco__top"><h2>Votos em Plenário</h2></div>
@@ -280,19 +280,46 @@
     const D = p.discursos, c = D.cont || {}, pm = D.partido || {}, avaliam = D.avaliam || 0;
     const apoio = D.apoio != null ? `${pc(D.apoio)} de apoio nos ${nq(avaliam, 'discurso que avalia', 'discursos que avaliam')} o governo` : `${avaliam ? `Só ${nq(avaliam, 'avalia', 'avaliam')}` : 'Nenhum avalia'} o governo, menos que o mínimo de ${num(D.minimo)} para calcular a porcentagem de apoio`;
     return `<div id="discursos">${D.rotulados ? fx(q('g', c.nao_trata ? `Dos ${nq(D.lidos, 'discurso lido', 'discursos lidos')}, ${num(c.nao_trata)} não ${c.nao_trata === 1 ? 'trata' : 'tratam'} do governo federal` : `${nq(D.lidos, 'discurso lido', 'discursos lidos')}`, 'Discursos por trimestre, pelo que dizem do governo', trisTom(D, 190)),
-        q('p', 'O que dizem do governo', '', barrasTom(D) + `<p class="fonte">${apoio}.${pm.media != null ? ` Média do ${esc(part(p.partido))} ${naCasa}: ${pc(pm.media)}, entre ${num(pm.n)} parlamentares com ao menos ${num(D.minimo)}.` : ''}</p>`)) : ''}
+        q('p', 'O que dizem do governo', '', barrasTom(D) + `<p class="fonte">${apoio}.${pm.media != null ? ` Média ${esc(Q.doPart(p.partido))} ${naCasa}: ${pc(pm.media)}, entre ${num(pm.n)} parlamentares com ao menos ${num(D.minimo)}.` : ''}</p>`)) : ''}
       <section class="bloco"><div class="bloco__top"><h2>Discurso por discurso</h2><span class="contagem">${nq(D.n, 'discurso', 'discursos')}${D.de ? ` de ${data(D.de)} a ${data(D.ate)}` : ''}</span></div>
         ${D.rotulados ? '' : '<p class="bloco__sub">O tom destes discursos em relação ao governo ainda não foi lido. A lista traz o registro oficial de cada um, com o resumo da Casa quando existe.</p>'}
         <div id="tDisc"><p class="carregando">Carregando os discursos…</p></div>${fonte(D.fonte, 'registro oficial de cada discurso')}</section></div>`;
   }
 
+  // relatorias na Câmara (gerar.py, _relatoria): "agora" é o projeto que está com a pessoa; os outros grupos, o que veio depois
+  const RELATADOS = [
+    { id: 'agora', rot: 'Na relatoria agora', curto: 'Na relatoria' },
+    { id: 'espera', rot: 'Em outra etapa da Câmara', curto: 'Outra etapa' },
+    { id: 'aprovada', rot: 'Aprovados na Câmara', curto: 'Aprovado' },
+    { id: 'norma', rot: 'Viraram lei ou outra norma', curto: 'Virou norma' },
+    { id: 'encerrada', rot: 'Arquivados ou encerrados', curto: 'Encerrado' },
+  ];
+  // barras que filtram a lista ao lado: attr = o data- do botão; grupos com { id, um ou rot }; cont = quantos há em cada um
+  const COR_GRUPO = { tramitacao: 'e', espera: 'e', encerrada: 'n', sem: 'n' };
+  const barrasFiltro = (attr, grupos, cont, marcado, rotulo) => {
+    const mx = Math.max(...grupos.map(d => cont[d.id]), 1);
+    return `<ol class="bh" aria-label="${esc(rotulo)}">${grupos.map(d => `<li><button type="button" class="pp" data-${attr}="${d.id}" aria-pressed="${marcado === d.id}"><span>${esc(d.um || d.rot)}</span><b>${num(cont[d.id])}</b>${Q.trilho(cont[d.id], mx, null, COR_GRUPO[d.id] || '')}</button></li>`).join('')}</ol>`;
+  };
   function abaProposicoes({ p, camara }) {
-    return `<section class="bloco" id="autorias"><div class="bloco__top"><h2>Projetos de autoria</h2><span class="contagem">${camara ? 'PL, PLP, PEC, MPV, PLN, PDL e PLV desde 2023' : 'PL, PLP, PEC e PDL com tramitação nesta legislatura'}, inclusive em coautoria</span></div>
-        <div id="desf"></div><div id="tAut"></div>
-        <p class="nota">Desfecho: onde cada proposição está hoje, pela situação que ${camara ? 'a Câmara e o Senado informam' : 'o Senado informa'}. As aprovadas na Casa de origem seguem na outra Casa, no Congresso ou na sanção. Os números somam todas as proposições de autoria e filtram a lista.</p>
-        ${fonte(p.fonte)}</section>
-      ${(p.relatorias || []).length ? `<section class="bloco" id="relatorias"><div class="bloco__top"><h2>Relatorias atuais</h2><span class="contagem">projetos em que é ${p.sexo === 'F' ? 'a relatora' : 'o relator'} no último andamento</span></div><div id="tRel"></div>${fonte(p.fonte)}</section>` : ''}`;
+    const todos = p.autorias_ano || [], anos = todos.filter(x => x[0] >= '2023'), antes = todos.filter(x => x[0] < '2023').reduce((s, x) => s + x[1], 0), tipos = p.autorias_tipo || [], ela = p.sexo === 'F', rel = p.relatorias_n || {}, agora = rel.agora || 0;
+    const legislatura = camara ? 'PL, PLP, PEC, MPV, PLN, PDL e PLV desde 2023' : 'PL, PLP, PEC e PDL com tramitação nesta legislatura';
+    return fx(q('t', 'Onde estão os projetos', p.n_autorias ? 'Toque numa barra para ver só esses na lista' : '', '<div id="desf"></div>'),
+        anos.length ? q('t', 'Apresentados por ano', '', Q.cols(anos.map(([a, t, um]) => [a, t, um, `${a}: ${nq(t, 'projeto', 'projetos')}, ${n(um)} como ${ela ? 'primeira autora' : 'primeiro autor'}`]), 168, { topo: n, alt: `Projetos por ano: ${anos.map(x => `${x[0]}, ${x[1]}`).join('; ')}` }) + Q.leg2([['', ela ? 'Primeira autora' : 'Primeiro autor'], ['l', ela ? 'Coautora' : 'Coautor']]) + (antes ? `<p class="sub">Mais ${n(antes)} de antes de 2023, ${camara ? 'votados' : 'com andamento'} nesta legislatura.</p>` : '')) : '',
+        tipos.length ? q('t', 'Por tipo', '', Q.bh(tipos.slice(0, 6).map(([s, k]) => [esc(TIPO_PROP[s] || s), n(k), k]))) : '')
+      + `<div id="autorias">${fx(q('i', 'Projetos de autoria', `${legislatura}, inclusive em coautoria`, `<div id="tAut"></div>
+        <p class="fonte">“Aprovados na Casa de origem” são os que seguiram para a outra Casa, para o Congresso ou para a sanção. As barras contam todos os projetos de autoria.</p>${fonte(p.fonte)}`))}</div>`
+      + ((p.relatorias || []).length ? `<div id="relatorias">${blocoRelatorias(p, ela, agora)}</div>` : '');
   }
+  function blocoRelatorias(p, ela, agora) {
+    const minhas = p.relatorias.filter(x => x.grupo === 'agora'), falta = minhas.filter(x => x.situacao === 'Aguardando Parecer').length, prontos = minhas.length - falta, orgaos = {};
+    minhas.forEach(x => { if (x.orgao) (orgaos[x.orgao] = orgaos[x.orgao] || { n: 0, nome: x.orgao_nome }).n++; });
+    const lo = Object.entries(orgaos).sort((a, b) => b[1].n - a[1].n);
+    const sub = !agora ? `Nenhum projeto está com ${ela ? 'a deputada' : 'o deputado'} agora` : [falta && `${n(falta)} ${falta === 1 ? 'espera' : 'esperam'} o parecer`, prontos && `${n(prontos)} ${prontos === 1 ? 'tem' : 'têm'} parecer e ${prontos === 1 ? 'espera' : 'esperam'} votação`].filter(Boolean).join('; ');
+    return fx(q('', agora ? `${ela ? 'Relatora' : 'Relator'} de <b>${n(agora)}</b> ${agora === 1 ? 'projeto' : 'projetos'} agora` : 'Relatorias na Câmara', sub, '<div id="relB"></div>'),
+        lo.length ? q('', 'Onde estão os que relata agora', '', Q.abre(lo.length, 6, m => Q.bh(lo.slice(0, m).map(([s, o]) => [P.orgao(s, { [s]: o.nome }), n(o.n), o.n]), lo[0][1].n))) : '')
+      + fx(q('i', 'Projetos que relatou', '', `<div id="tRel"></div><p class="fonte">A Câmara guarda o último relator de cada projeto, mesmo depois que ele muda de comissão, é aprovado ou vira lei. Só está na relatoria agora o que espera o parecer, a pauta ou a votação.</p>${fonte(p.fonte)}`));
+  }
+  const TIPO_PROP = { PL: 'Projetos de lei', PLP: 'Projetos de lei complementar', PEC: 'Propostas de emenda à Constituição', PDL: 'Decretos legislativos', MPV: 'Medidas provisórias', PLN: 'Projetos de lei do Congresso', PLV: 'Projetos de lei de conversão', PRS: 'Resoluções do Senado', PRN: 'Resoluções do Congresso' };
 
   async function discursos(p) {
     let D;
@@ -305,7 +332,7 @@
   function posicao({ p, idx, g, min, colegas, daCasa }) {
     const l = idx.parlamentares.filter(x => x.casa === p.casa && x.ex && x.gov != null && (x.nv || 0) >= min && x.id !== p.id), dp = l.filter(x => x.partido === p.partido).map(x => x.gov);
     const acima = l.filter(x => x.gov > g.taxa).length, abaixo = l.filter(x => x.gov < g.taxa).length, med = ((idx.reguas || {})[p.casa] || {}).gov;
-    document.getElementById('posFrase').innerHTML = `${n(acima)} ${colegas} votaram mais com o governo e ${n(abaixo)}, menos. A mediana ${daCasa} é ${pc(med)}.${dp.length ? ` ${dp.length > 1 ? `Os outros ${n(dp.length)}` : 'O outro'} do ${esc(part(p.partido))} ${dp.length > 1 ? `vão de ${pc(Math.min(...dp))} a ${pc(Math.max(...dp))}` : `tem ${pc(dp[0])}`}.` : ''}${g.votos < min ? ` ${esc(p.nome)} tem só ${n(g.votos)} votos com orientação: a comparação vale pouco.` : ''}`;
+    document.getElementById('posFrase').innerHTML = `${n(acima)} ${colegas} votaram mais com o governo e ${n(abaixo)}, menos. A mediana ${daCasa} é ${pc(med)}.${dp.length ? ` ${dp.length > 1 ? `Os outros ${n(dp.length)}` : 'O outro'} ${esc(Q.doPart(p.partido))} ${dp.length > 1 ? `vão de ${pc(Math.min(...dp))} a ${pc(Math.max(...dp))}` : `tem ${pc(dp[0])}`}.` : ''}${g.votos < min ? ` ${esc(p.nome)} tem só ${n(g.votos)} votos com orientação: a comparação vale pouco.` : ''}`;
     document.getElementById('gPos').innerHTML = Q.nuvem(l.concat({ ...p, gov: g.taxa, eu: 1 }), { v: x => x.gov, forte: x => x.partido === p.partido, eu: x => x.eu, alt: `Cada ponto é um dos ${n(l.length + 1)} ${colegas} em exercício, da esquerda para a direita conforme a parte das votações em que acompanhou o governo` })
       + Q.leg2([['eu', esc(p.nome)], ['', `Do ${esc(part(p.partido))}`], ['c', `Demais ${colegas}`]]);
   }
@@ -332,11 +359,40 @@
     document.getElementById('fMun').innerHTML = `<p class="nota">${d.sem_municipio[0] > 0 ? `Mais ${P.reais(d.sem_municipio[0], true)} empenhados em emendas sem município identificado na fonte. ` : ''}O percentual é sobre os votos em candidatos ao mesmo cargo no município${v26Senador(d) ? '; para o Senado, cada eleitor votou em dois nomes' : ''}. <a href="/sobre#municipios">Método</a></p>${d.fonte ? fonte(d.fonte, d.ate ? 'empenhos até ' + data(d.ate) : '') : ''}`;
   }
   const v26Senador = d => d.votos && d.votos.cargo === 'senador';
+  // link da proposição: a que só o Senado tem abre na página dele
+  const lAut = a => a.existe === false && a.senado_url ? `<a href="${esc(a.senado_url)}" target="_blank" rel="noopener">${esc(P.rotProp(a.chave))}</a>` : lProp(a.chave);
+  // a linha no celular: número e desfecho, a ementa e os dados curtos
+  const linhaProp = (a, dest, pares) => `<div class="blk__l1"><span>${lAut(a)}</span><span class="blk__dest">${esc(dest)}</span></div><div class="blk__txt">${esc(a.ementa || '')}</div>${P.pares(pares.filter(x => x[1]))}`;
+  // lista com as barras que a filtram: ao tocar, o filtro vai para a URL e o foco volta ao mesmo botão, que foi redesenhado
+  function filtravel(caixa, attr, param, grupos, cont, padrao, aoMudar) {
+    let f = grupos.some(d => d.id === P.param(param)) ? P.param(param) : P.param(param) === 'todos' ? '' : padrao;
+    const pinta = () => { caixa.innerHTML = grupos.length ? barrasFiltro(attr, grupos, cont, f, 'Filtrar a lista') : ''; };
+    pinta();
+    caixa.onclick = ev => {
+      const b = ev.target.closest(`[data-${attr}]`), id = b && b.dataset[attr];
+      if (!b) return;
+      f = f === id ? '' : id;
+      P.params({ [param]: f === padrao ? '' : f || 'todos' });
+      pinta();
+      const novo = caixa.querySelector(`[data-${attr}="${id}"]`);
+      if (novo) novo.focus({ preventScroll: true });
+      aoMudar();
+    };
+    return () => f;
+  }
   function relatorias(p) {
-    P.tabela('#tRel', {
-      linhas: p.relatorias, nomeCsv: `relatorias_${p.id}`, limite: 10,
-      colunas: [{ id: 'chave', rot: 'Proposição', cls: 'nw', v: a => P.rotProp(a.chave), html: a => lProp(a.chave) }, { id: 'ementa', rot: 'Ementa', cls: 'larga' }, { id: 'orgao', rot: 'Órgão', v: a => (a.orgao ? P.orgaoTxt(a.orgao, { [a.orgao]: a.orgao_nome }) : null), html: a => (a.orgao ? P.orgao(a.orgao, { [a.orgao]: a.orgao_nome }) : '—') },
-        { id: 'situacao', rot: 'Situação', v: a => P.frase(a.situacao || '') || null }],
+    const cont = p.relatorias_n || {}, grupos = RELATADOS.filter(d => cont[d.id]), curto = id => (RELATADOS.find(d => d.id === id) || {}).curto || '—';
+    const todos = p.relatorias.slice().sort((a, b) => (b.data || '').localeCompare(a.data || '')), ver = () => { const f = filtro(); return f ? todos.filter(a => a.grupo === f) : todos; };
+    const orgao = a => a.orgao && (a.grupo === 'agora' || a.grupo === 'espera') ? P.orgao(a.orgao, { [a.orgao]: a.orgao_nome }) : '', sit = a => a.grupo === 'norma' ? 'Virou lei ou outra norma' : P.frase(a.situacao || '') || 'Sem situação na fonte';
+    let tab = null;
+    const filtro = filtravel(document.getElementById('relB'), 'rel', 'rel', grupos, cont, cont.agora ? 'agora' : '', () => tab.redesenhar(ver()));
+    tab = P.tabela('#tRel', {
+      linhas: ver(), nomeCsv: `relatorias_${p.id}`, limite: 10, passo: 30, ordenar: 'data', dir: 'desc', vazio: 'Nenhum projeto neste grupo.',
+      contagem: k => { const f = filtro(), total = f ? cont[f] : Object.values(cont).reduce((s, v) => s + v, 0); return total > k ? `${num(k)} mais recentes de ${nq(total, 'projeto', 'projetos')}` : nq(k, 'projeto', 'projetos'); },
+      celular: a => linhaProp(a, a.grupo === 'agora' ? sit(a) : curto(a.grupo), [['Situação', a.grupo === 'agora' || a.grupo === 'norma' ? '' : esc(sit(a))], ['Órgão', orgao(a)], ['Em', a.data && data(a.data)]]),
+      colunas: [{ id: 'chave', rot: 'Projeto', cls: 'nw', v: a => P.rotProp(a.chave), html: a => lProp(a.chave) }, { id: 'ementa', rot: 'Do que trata', cls: 'larga' },
+        { id: 'situacao', rot: 'Situação', v: sit, html: a => `${esc(sit(a))}${orgao(a) ? `<br><small>${orgao(a)}</small>` : ''}` }, { id: 'data', rot: 'Último andamento', cls: 'nw', html: a => a.data ? data(a.data) : '—', ordem: 'desc' }],
+      csvColunas: [{ id: 'chave', rot: 'Projeto', v: a => P.rotProp(a.chave) }, { id: 'ementa', rot: 'Ementa' }, { id: 'grupo', rot: 'Em que pé está', v: a => curto(a.grupo) }, { id: 'situacao', rot: 'Situação', v: sit }, { id: 'orgao', rot: 'Órgão' }, { id: 'orgao_nome', rot: 'Nome do órgão' }, { id: 'data', rot: 'Último andamento' }],
     });
   }
 
@@ -449,50 +505,22 @@
   }
 
   // ---------- proposições de autoria, com o desfecho que filtra a lista ----------
-  function autorias(p, camara) {
-    const caixa = document.getElementById('desf');
-    const cont = p.desfecho || {};
-    const presentes = DESFECHOS.filter(d => cont[d.id]);
-    let fa = presentes.some(d => d.id === P.param('aut')) ? P.param('aut') : '';
-    const linhas = () => (fa ? (p.autorias || []).filter(a => a.desfecho === fa) : (p.autorias || [])).slice(0, NA_FICHA.autorias);
-    const curto = id => (DESFECHOS.find(d => d.id === id) || {}).curto || '—';
-    function pinta() {
-      if (!presentes.length) { caixa.innerHTML = ''; return; }
-      caixa.innerHTML = `<div class="desf" aria-hidden="true">${presentes.map(d => `<span class="desf__s desf--${d.id}" style="flex-grow:${cont[d.id]}"></span>`).join('')}</div>
-        <div class="desf__bts" role="group" aria-label="Desfecho das proposições de autoria">${presentes.map(d => `<button type="button" class="cifra cifra--filtro cifra--parte" data-aut="${d.id}" aria-pressed="${fa === d.id}" title="${fa === d.id ? 'Tirar o filtro' : 'Mostrar só estas na lista'}"><span class="cifra__n"><i class="desf__tom desf--${d.id}"></i>${num(cont[d.id])}</span><span class="cifra__r">${esc(d.rot)}</span></button>`).join('')}</div>`;
-      caixa.className = 'desf-cx';
-    }
-    const contagem = n => {
-      const total = fa ? cont[fa] : p.n_autorias;
-      const nome = fa ? `proposições ${(DESFECHOS.find(d => d.id === fa) || {}).rot}` : 'proposições de autoria';
-      return total > n ? `${num(n)} mais recentes de ${num(total)} ${nome}` : `${num(n)} ${n === 1 ? nome.replace('proposições', 'proposição').replace(/viraram/, 'virou').replace(/(aprovad|arquivad|retirad|prejudicad)as/g, '$1a') : nome}`;
-    };
-    pinta();
-    const tab = P.tabela('#tAut', {
-      linhas: linhas(), nomeCsv: `autorias_${p.id}`, ordenar: 'data', dir: 'desc', limite: 15, passo: 30, contagem,
-      vazio: 'Nenhuma proposição de autoria encontrada nos tipos acompanhados.',
-      colunas: [
-        { id: 'chave', rot: 'Proposição', cls: 'nw', v: a => P.rotProp(a.chave), html: a => a.existe === false && a.senado_url ? `<a href="${esc(a.senado_url)}" target="_blank" rel="noopener">${esc(P.rotProp(a.chave))}</a>` : lProp(a.chave) },
-        { id: 'ementa', rot: 'Ementa', cls: 'larga' },
-        { id: 'data', rot: 'Apresentação', cls: 'nw', html: a => data(a.data), ordem: 'desc' },
-        { id: 'primeiro', rot: 'Autoria', v: a => a.primeiro ? 'Primeiro autor' : 'Coautor' },
-        { id: 'desfecho', rot: 'Desfecho', v: a => curto(a.desfecho) },
-        { id: 'situacao', rot: 'Situação', v: a => P.frase(a.situacao || '') || null },
-      ],
+  function autorias(p) {
+    const cont = p.desfecho || {}, grupos = DESFECHOS.filter(d => cont[d.id]), curto = id => (DESFECHOS.find(d => d.id === id) || {}).curto || '—', autoria = a => a.primeiro ? (p.sexo === 'F' ? 'Primeira autora' : 'Primeiro autor') : p.sexo === 'F' ? 'Coautora' : 'Coautor';
+    const ver = () => { const f = filtro(), l = p.autorias || []; return (f ? l.filter(a => a.desfecho === f) : l).slice(0, NA_FICHA.autorias); };
+    const sit = a => P.frase(a.situacao || '') || '', repete = a => !sit(a) || P.semAcento(sit(a)) === P.semAcento(curto(a.desfecho));
+    let tab = null;
+    const filtro = filtravel(document.getElementById('desf'), 'aut', 'aut', grupos, cont, '', () => tab.redesenhar(ver()));
+    tab = P.tabela('#tAut', {
+      linhas: ver(), nomeCsv: `autorias_${p.id}`, ordenar: 'data', dir: 'desc', limite: 12, passo: 30, vazio: 'Nenhum projeto de autoria encontrado nos tipos acompanhados.',
+      contagem: k => { const f = filtro(), total = f ? cont[f] : p.n_autorias, qual = f ? `, ${(DESFECHOS.find(d => d.id === f) || {}).rot}` : ''; return total > k ? `${num(k)} mais recentes de ${nq(total, 'projeto', 'projetos')}${qual}` : `${nq(k, 'projeto', 'projetos')}${qual}`; },
+      celular: a => linhaProp(a, curto(a.desfecho), [['Situação', repete(a) ? '' : esc(sit(a))], ['Apresentado em', a.data && data(a.data)], ['', a.primeiro ? '' : autoria(a)]]),
+      colunas: [{ id: 'chave', rot: 'Projeto', cls: 'nw', v: a => P.rotProp(a.chave), html: lAut }, { id: 'ementa', rot: 'Do que trata', cls: 'larga' },
+        { id: 'desfecho', rot: 'Onde está', v: a => curto(a.desfecho), html: a => `${esc(curto(a.desfecho))}${repete(a) ? '' : `<br><small>${esc(sit(a))}</small>`}` },
+        { id: 'primeiro', rot: 'Autoria', cls: 'nw', v: autoria }, { id: 'data', rot: 'Apresentação', cls: 'nw', html: a => data(a.data), ordem: 'desc' }],
+      csvColunas: [{ id: 'chave', rot: 'Projeto', v: a => P.rotProp(a.chave) }, { id: 'ementa', rot: 'Ementa' }, { id: 'data', rot: 'Apresentação' }, { id: 'primeiro', rot: 'Autoria', v: autoria }, { id: 'desfecho', rot: 'Onde está', v: a => curto(a.desfecho) }, { id: 'situacao', rot: 'Situação', v: sit }],
     });
-    caixa.onclick = ev => {
-      const b = ev.target.closest('[data-aut]');
-      if (!b) return;
-      fa = fa === b.dataset.aut ? '' : b.dataset.aut;
-      P.params({ aut: fa });
-      pinta();
-      const novo = caixa.querySelector(`[data-aut="${b.dataset.aut}"]`);
-      if (novo) novo.focus({ preventScroll: true });   // os botões são redesenhados: o foco volta ao mesmo
-      tab.redesenhar(linhas());
-    };
   }
-
-  // ---------- posição entre os colegas: um ponto por parlamentar em exercício ----------
 
   document.addEventListener('DOMContentLoaded', iniciar);
 })();

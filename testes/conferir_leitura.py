@@ -7,7 +7,8 @@ Duas conferências:
 1. As regras (também as de "O que se votou": o tipo de cada decisão da Câmara, a proposição citada na descrição e o
    desfecho que o Senado e o Congresso escrevem; textos reais de 2023 a 2026, lidos em 15/12/2026), com textos reais das fontes (agenda e tramitação da Câmara, situação de matérias e prazos do Senado e do
    Congresso; amostra de 01/12/2026).
-   Também a fase de cada proposição (projeto e medida provisória), a situação que acompanha a fase e o nome dos órgãos.
+   Também a fase de cada proposição (projeto e medida provisória), a situação que acompanha a fase e o nome dos órgãos;
+   e, nas votações nominais, o que foi a voto, os votos necessários, o resultado do destaque e o nome das bancadas.
 2. Se a pasta de recortes existir, o resultado no recorte de Hoje: nada cancelado ou adiado na pauta do dia e da semana,
    nenhum prazo resolvido ou repetido na lista de alerta, andamentos em ordem de peso. E, na carteira do Executivo, só
    fases conhecidas, nenhuma retirada ou encerrada contada como em andamento e toda MP em tramitação na lista de prazos.
@@ -20,8 +21,9 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
-                              desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, nome_orgao,
-                              prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase)
+                              desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
+                              data_da_norma, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase, tipo_votacao, votos_necessarios)
+from tratamento.modelo import SIM_VENCEU, _resultado_camara  # noqa: E402
 
 # situação do evento como a Casa manda → estado
 EVENTOS = [
@@ -108,6 +110,14 @@ PRAZOS = [
 # (tipo, registro da Câmara, do Senado, do Congresso) → (fase, situação que acompanha a fase). Casos da carteira de 01/12/2026
 _C, _S = (lambda sit: {"situacao": sit}), (lambda sit, tram="Sim": {"situacao": sit, "tramitando": tram})
 PROJETOS = [
+    # votadas no Plenário do Senado, com o que o serviço de processos informa (casos reais, lidos em 23/12/2026)
+    ("PEC", None, {"situacao": "TRANSFORMADA EM NORMA JURÍDICA", "tramitando": "Não", "norma": "Emenda Constitucional nº 132 de 20/12/2023"}, None,
+     ("Norma jurídica", "TRANSFORMADA EM NORMA JURÍDICA")),
+    ("PLP", None, {"situacao": None, "tramitando": "Não", "norma": "Lei Complementar nº 228 de 19/03/2026"}, None, ("Norma jurídica", None)),
+    ("PLP", None, {"situacao": "VETADA", "tramitando": "Não", "norma": None}, None, ("Encerrada", "VETADA")),
+    ("PLP", {"situacao": "Aguardando Apreciação pelo Senado Federal"}, {"situacao": "REMETIDA À SANÇÃO", "tramitando": "Não"}, None, ("Sanção", "REMETIDA À SANÇÃO")),
+    ("PL", None, {"situacao": "REMETIDA À CÂMARA DOS DEPUTADOS", "tramitando": "Não"}, None, ("Câmara", "REMETIDA À CÂMARA DOS DEPUTADOS")),
+    ("PL", {"situacao": "Vetado totalmente"}, {"situacao": "REMETIDA À SANÇÃO", "tramitando": "Não"}, None, ("Encerrada", "Vetado totalmente")),
     ("PL", _C("Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)"), None, None, ("Câmara", "Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)")),
     ("PL", _C("Tramitando em Conjunto"), None, None, ("Câmara", "Tramitando em Conjunto")),
     ("PL", _C("Retirado pelo(a) Autor(a)"), None, None, ("Retirada", "Retirado pelo(a) Autor(a)")),
@@ -115,6 +125,8 @@ PROJETOS = [
     ("PLN", _C("Enviada ao Congresso Nacional"), None, None, ("Congresso", "Enviada ao Congresso Nacional")),
     ("PLN", _C("Pronta para Pauta"), None, _S("MATÉRIA COM A RELATORIA"), ("Congresso", "MATÉRIA COM A RELATORIA")),
     ("PLN", _C("Transformado em Norma Jurídica"), None, None, ("Norma jurídica", "Transformado em Norma Jurídica")),
+    ("PLN", _C("Enviada ao Congresso Nacional"), None, _S("RETIRADA PELO AUTOR"), ("Retirada", "RETIRADA PELO AUTOR")),
+    ("PLN", _C("Transformado em Norma Jurídica"), None, _S("PREJUDICADA"), ("Encerrada", "PREJUDICADA")),
     ("PL", _C("Aguardando Apreciação pelo Senado Federal"), None, None, ("Senado", "Aguardando Apreciação pelo Senado Federal")),
     ("PL", _C("Aguardando Apreciação pelo Senado Federal"), _S("AGUARDANDO DESPACHO"), None, ("Senado", "AGUARDANDO DESPACHO")),
     ("PEC", _C("Aguardando Apreciação pelo Senado Federal"), _S("APROVADA", "Não"), None, ("Senado", "APROVADA")),
@@ -134,7 +146,9 @@ MPS = [
     ("aguardando encaminhamento remetida à sanção", "REMETIDA À SANÇÃO", None, True, "Sanção"),
     ("aguardando despacho", "AGUARDANDO DESPACHO", None, True, "Em tramitação"),
     ("matéria com a relatoria", "MATÉRIA COM A RELATORIA", None, None, "Em tramitação"),
-    ("aguardando encaminhamento revogada", "REVOGADA", None, False, "Encerrada"),
+    ("aguardando encaminhamento revogada", "REVOGADA", None, False, "Revogada"),
+    ("aguardando encaminhamento transformada em norma jurídica com veto parcial", "TRANSFORMADA EM NORMA JURÍDICA COM VETO PARCIAL", "Lei nº 14.600 de 19/06/2023", False, "Convertida em lei"),
+    ("perdeu a eficácia revogada", "REVOGADA", None, False, "Revogada"),
     ("aguardando encaminhamento", None, None, None, "Encerrada"),
 ]
 
@@ -211,7 +225,58 @@ DESFECHO_SENADO = [
     ("Resultado da matéria: Aprovado o projeto, com a Emenda nº 1, de redação.\n\nResultado da matéria: Parecer nº 77 , de 2024-PLEN/SF, da Comissão Diretora, com a redação final.\n\nA matéria vai à sanção.\n\n", "S", False,
      ("Aprovado o projeto, com a Emenda nº 1, de redação.", "aprovado", "A matéria vai à sanção.")),
 ]
-FASES = EM_ANDAMENTO + ("Norma jurídica", "Convertida em lei", "Perdeu a eficácia", "Rejeitada", "Arquivada", "Retirada", "Encerrada", "—")
+# votação nominal: casa, descrição, secreta, proposição → (o que foi a voto, votos Sim de que precisava)
+VOTACOES = [
+    ("camara", "Mantido o texto. Sim: 400; Não: 13; Abstenção: 1; Total: 414.", False, "PLP-226-2025", ("destaque", 257)),
+    ("camara", "Aprovada, em segundo turno, a Proposta de Emenda à Constituição n° 221, de 2019. . Sim: 461; Não: 19; Total: 480.", False, "PEC-221-2019", ("turno2", 308)),
+    ("camara", "Aprovado o Requerimento de Urgência (Art. 155 do RICD).", False, "PLP-226-2025", ("urgencia", None)),
+    ("camara", "Aprovado o Projeto de Lei nº 6.139, de 2023, ressalvado o destaque. Sim: 340; Não: 108; Total: 448.", False, "PL-6139-2023", ("texto_base", None)),
+    ("senado", "Votação nominal do Projeto de Lei Complementar nº 342, de 2026, nos termos do parecer.", False, "PLP-342-2026", ("texto", 41)),
+    ("senado", "Votação nominal do Projeto de Lei nº 4.675, de 2025, nos termos do parecer, ressalvados os destaques.", False, "PL-4675-2025", ("texto_base", None)),
+    ("senado", "Projeto de Lei Complementar nº 72, de 2024, e Emenda nº 2", False, "PLP-72-2024", ("texto", 41)),
+    ("senado", "Indicação de autoridade para cargo de diretor", True, "MSF-1-2025", ("indicacao", None)),
+]
+# marca da Câmara e descrição → resultado; no destaque a marca vem vazia e o texto diz o que houve
+RESULTADOS = [
+    (1, "Aprovado o Requerimento.", "Aprovado"), (0, "Rejeitada a Emenda nº 71.", "Rejeitado"), ("1", None, "Aprovado"),
+    (None, "Mantido o texto. Sim: 258; Não: 119; Total: 377.", "Texto mantido"), ("", "Suprimido o texto.", "Texto suprimido"), (None, "Encerrada a discussão.", None),
+]
+# nome curto da bancada na fonte → como se lê
+BANCADAS = [
+    ("Bl UniPpPsd...", "Bloco União, PP, PSD e outros"), ("Bl MdbPsdRepPode", "Bloco MDB, PSD, Republicanos e Podemos"),
+    ("Bl UniPpFdrPsdbCid...", "Bloco União, PP, Federação PSDB-Cidadania e outros"), ("Bl PlFdrPTUniPp...", "Bloco PL, Federação PT, União, PP e outros"),
+    ("Fdr PT-PCdoB-PV", "Federação PT-PCdoB-PV"), ("Banc Fem", "Bancada feminina"), ("Republica", "Republicanos"), ("Governo", "Governo"), ("Bl Xyz", "Bl Xyz"),
+]
+
+# relato da Câmara sobre o item da pauta → o que aconteceu (textos reais de dezembro de 2026)
+ITENS = [
+    ("Aprovado o Parecer.", ["aprovado", "Parecer aprovado"]),
+    ("Lido o Parecer pelo Relator, Deputado Paulo Azi. Aprovado o Parecer. Prejudicado o Requerimento de Retirada de Pauta, de autoria do Deputado Rubens Pereira Júnior, em razão da ausência do Autor.", ["aprovado", "Parecer aprovado"]),
+    ("Aprovado o Requerimento de Retirada de Pauta, de autoria do Deputado Rubens Pereira Júnior.", ["adiado", "Retirado de pauta"]),
+    ("Retirado de pauta de ofício.", ["adiado", "Retirado de pauta"]),
+    ("Lido o Parecer do Relator pelo Deputado Danilo Forte. Vista ao Deputado Danilo Forte.", ["adiado", "Pedido de vista"]),
+    ("Não deliberado, por estar cumprindo prazo de vista.", ["nao", "Não votado"]),
+    ("Matéria sobre a Mesa. Aprovado, por unanimidade, o Requerimento de Urgência (Art. 155 do RICD).", ["passo", "Urgência aprovada"]),
+    ("Matéria sobre a Mesa. Rejeitado o Requerimento de Urgência (Art. 155 do RICD).", ["passo", "Urgência rejeitada"]),
+    ("Discussão em turno único. Rejeitado o Requerimento. Encerrada a discussão. Adiada a continuação da votação por acordo dos Srs. Líderes.", ["adiado", "Votação não concluída"]),
+    ("Discussão da Redação Final. Encerrada a discussão. Aprovada a Redação Final nos termos do art. 198, parágrafo 5º do Regimento Interno da Câmara dos Deputados. A Matéria vai ao Senado Federal (PL 464-C/2026).", ["aprovado", "Aprovado, vai ao Senado"]),
+    ("Aprovada a Redação Final. A matéria retorna ao Senado Federal (PL 8.085-B/2014).", ["aprovado", "Aprovado, volta ao Senado"]),
+    ("Votação em turno único. Aprovado o Projeto de Resolução nº 63, de 2026. A matéria vai à promulgação (PRC 63-A/2026). Promulgada a Resolução nº 42, de 2026.", ["aprovado", "Aprovado e promulgado"]),
+    ("Aprovada a Redação Final.", ["aprovado", "Redação final aprovada"]),
+    ("", None),
+]
+# resultado e destino registrados pelo Senado ou pela sessão conjunta → o mesmo rótulo
+ITENS_SENADO = [
+    ("aprovado", "A matéria vai à Câmara dos Deputados.", ["aprovado", "Aprovado, vai à Câmara"]), ("aprovado", "A matéria vai à sanção.", ["aprovado", "Aprovado, vai à sanção"]),
+    ("aprovado", None, ["aprovado", "Aprovado"]), ("nao_concluida", None, ["adiado", "Votação não concluída"]), (None, None, None),
+]
+# nome completo da lei gerada → como se cita e a data dela
+NORMAS = [
+    ("Lei nº 15.190 de 08/08/2025", "Lei 15.190/2025", "2025-08-08"), ("Emenda Constitucional nº 132 de 20/12/2023", "Emenda Constitucional 132/2023", "2023-12-20"),
+    ("Lei Complementar nº 228 de 19/03/2026", "Lei Complementar 228/2026", "2026-03-19"), ("Norma sem número", "Norma sem número", None), (None, None, None),
+]
+
+FASES = EM_ANDAMENTO + ("Norma jurídica", "Convertida em lei", "Perdeu a eficácia", "Revogada", "Rejeitada", "Arquivada", "Retirada", "Encerrada", "—")
 
 
 def main():
@@ -267,6 +332,27 @@ def main():
     for texto, indicador, conjunta, esperado in DESFECHO_SENADO:
         if desfecho_senado(texto, indicador, conjunta) != esperado:
             falhas.append(f"desfecho no Senado {texto[:60]!r}: esperado {esperado}, veio {desfecho_senado(texto, indicador, conjunta)}")
+    for casa, descricao, secreta, prop, esperado in VOTACOES:
+        t = tipo_votacao(casa, descricao, secreta)
+        if (t, votos_necessarios(casa, t, prop)) != esperado:
+            falhas.append(f"votação {descricao[:60]!r}: esperado {esperado}, veio {(t, votos_necessarios(casa, t, prop))}")
+    for aprovacao, descricao, esperado in RESULTADOS:
+        if _resultado_camara(aprovacao, descricao) != esperado:
+            falhas.append(f"resultado {aprovacao!r} / {descricao!r}: esperado {esperado}, veio {_resultado_camara(aprovacao, descricao)}")
+    for nome, esperado in BANCADAS:
+        if nome_bancada(nome) != esperado:
+            falhas.append(f"bancada {nome!r}: esperado {esperado!r}, veio {nome_bancada(nome)!r}")
+    for texto, esperado in ITENS:
+        if desfecho_item(texto) != esperado:
+            falhas.append(f"item da pauta {texto[:60]!r}: esperado {esperado}, veio {desfecho_item(texto)}")
+    for res, destino, esperado in ITENS_SENADO:
+        if desfecho_item_senado(res, destino) != esperado:
+            falhas.append(f"item do Senado {res!r} / {destino!r}: esperado {esperado}, veio {desfecho_item_senado(res, destino)}")
+    for nome, curta, data in NORMAS:
+        if (norma_curta(nome), data_da_norma(nome)) != (curta, data):
+            falhas.append(f"norma {nome!r}: esperado {(curta, data)}, veio {(norma_curta(nome), data_da_norma(nome))}")
+    print(f"pauta: {len(ITENS)} relatos da Câmara e {len(ITENS_SENADO)} resultados do Senado")
+    print(f"votações: {len(VOTACOES)} tipos, {len(RESULTADOS)} resultados e {len(BANCADAS)} nomes de bancada")
     print(f"o que se votou: {len(DELIB_CAMARA)} decisões da Câmara, {len(CITADAS)} proposições citadas e {len(DESFECHO_SENADO)} desfechos do Senado e do Congresso")
     print(f"regras: {len(EVENTOS)} situações de evento, {len(CAMARA)} tramitações, {len(SENADO)} situações do Senado, {len(PRAZOS) + 1} casos de prazo, "
           f"{len(PROJETOS) + len(MPS)} fases de proposição e {len(ORGAOS)} nomes de órgão")
@@ -305,6 +391,12 @@ def main():
         print(f"recorte de {h['hoje']}: {len(h['pauta_hoje'])} eventos mantidos e {len(h['fora_hoje'])} cancelados ou adiados hoje; "
               f"{len(h['prazos_7'])} prazos em alerta e {len(h['prazos_resolvidos_7'])} já resolvidos; "
               f"{len(h['andamentos'])} proposições com andamento ({pesos.count(0)} de peso, {pesos.count(2)} só de protocolo)")
+        # quem precisa de 308, 257, 49 ou 41 votos Sim: o resultado publicado tem de bater com a conta em toda votação
+        com_min = [v for v in json.load(open(os.path.join(a.recortes, "votacoes.json"), encoding="utf-8"))["votacoes"] if v.get("min") and v.get("res")]
+        torta = [v["id"] for v in com_min if (v["s"] >= v["min"]) != (v["res"] in SIM_VENCEU)]
+        if torta:
+            falhas.append(f"resultado que não bate com os votos necessários: {torta[:5]}")
+        print(f"votos necessários: {len(com_min)} votações de PEC e de PLP conferidas")
         carteira = json.load(open(os.path.join(a.recortes, "proposicoes.json"), encoding="utf-8"))["proposicoes"]
         fora = sorted({x["fase"] for x in carteira} - set(FASES))
         if fora:

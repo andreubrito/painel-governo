@@ -34,7 +34,7 @@
     const g = m.novos.slice().reverse().map(([x, y, v, nome, uf, id]) => `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(nome)}"><circle class="nv" cx="${x}" cy="${y}" r="${(5 + 17 * Math.sqrt(v / mx)).toFixed(1)}" data-d="${esc(`<b>${esc(nome)} (${uf})</b><br>${R(v)} empenhados`)}"/></a>`).join('');
     porta('pCidades', m.novos.length ? `${n(m.municipios)}<small>de ${n(c.municipios)}</small>` : n(c.municipios),
       m.novos.length ? `municípios receberam empenho novo de emenda entre ${curta(m.de)} e ${curta(m.ate)}, ${R(m.com)}.` : 'municípios brasileiros, cada um com a sua página.',
-      `<svg class="pt br" viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Mapa do Brasil em que cada ponto é um município; os destacados receberam empenho novo de emenda"><path class="c" stroke-width="7" d="${d}"/>${g}</svg>`,
+      `<svg class="pt br" viewBox="0 0 ${m.w} ${m.h}" role="group" aria-label="Mapa do Brasil em que cada ponto é um município; os destacados receberam empenho novo de emenda"><path class="c" stroke-width="7" d="${d}"/>${g}</svg>`,
       m.novos.length ? 'Cada ponto é um município. Os coloridos receberam; quanto maior, mais dinheiro.' : 'Cada ponto é um município.');
   }
   function estados(c) {
@@ -46,7 +46,7 @@
   const CASA = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' };
   function quando(d, hoje) {
     const k = Math.round((new Date(d + 'T12:00') - new Date(hoje + 'T12:00')) / 864e5);
-    return k === 0 ? 'Hoje' : k === -1 ? 'Ontem' : k === 1 ? 'Amanhã' : k > -7 && k < 7 ? P.frase(diaSemana(d)).replace('-feira', '') : curta(d);
+    return k === 0 ? 'Hoje' : k === -1 ? 'Ontem' : k === 1 ? 'Amanhã' : k > -7 && k < 7 ? P.maiuscula(diaSemana(d)).replace('-feira', '') : curta(d);
   }
   function hoje(h) {
     const recesso = h.recesso && h.hoje >= h.recesso.inicio && h.hoje < h.recesso.fim, A = [], B = [], C = [];
@@ -54,13 +54,13 @@
     (h.prazos_7 || []).forEach(p => A.push(prazo(p)));
     (h.pauta_hoje || []).filter(e => e.plenario).forEach(e => A.unshift([esc(e.hora || 'Hoje'), `${esc(e.tipo || 'Sessão')} no ${esc(e.orgao_nome || e.orgao)}`]));
     (h.mpvs_novas || []).forEach(m => A.push([quando(m.data, h.hoje), `${lProp(m.chave)}, medida provisória nova`]));
-    // votações de plenário: o que foi aprovado ou rejeitado, uma por proposição
-    const vistas = new Set();
-    (h.votacoes || []).filter(v => v.prop && v.res).sort((a, b) => b.data.localeCompare(a.data)).forEach(v => {
+    // votações de plenário: uma por proposição, a mais nova e, no mesmo dia, a que mais decide (o texto antes do destaque e do requerimento)
+    const vistas = new Set(), ordem = ['turno2', 'texto', 'emendas_senado', 'texto_base', 'turno1', 'redacao', 'urgencia', 'destaque', 'emenda'], peso = v => { const i = ordem.indexOf(v.tp); return i < 0 ? 99 : i; };
+    (h.votacoes || []).filter(v => v.prop && v.res).sort((a, b) => b.data.localeCompare(a.data) || peso(a) - peso(b)).forEach(v => {
       if (vistas.has(v.prop)) return; vistas.add(v.prop);
-      B.push([quando(v.data, h.hoje), `${v.casa === 'camara' ? 'Câmara' : CASA[v.casa]} ${/^rejeit/i.test(v.res) ? 'rejeitou' : 'aprovou'} ${lProp(v.prop, v.rot)}`]);
+      B.push([quando(v.data, h.hoje), `${CASA[v.casa]} ${Q.decidiu(v)}`]);
     });
-    (h.mudancas || []).forEach(m => B.push([quando(m.data, h.hoje), `${lPar(m.id, m.nome)} foi ${m.para === 'S.PART.' ? 'para sem partido' : `do ${esc(part(m.de))} ao ${esc(part(m.para))}`}`]));
+    (h.mudancas || []).forEach(m => B.push([quando(m.data, h.hoje), (t => `${lPar(m.id, m.nome)} ${t[0].toLowerCase()}${t.slice(1)}`)(Q.trocou(m))]));
     (h.andamentos || []).filter(a => a.nivel === 'alto').forEach(a => B.push([quando(a.data.slice(0, 10), h.hoje), `${lProp(a.chave)}, ${esc(P.frase(a.rotulo).toLowerCase())}`]));
     const e = h.emendas, m = h.municipios && h.municipios.empenhos;
     if (e && !e.sem_comparacao && (e.d_pago > 0 || e.d_empenhado > 0)) C.push([curta(e.data_arquivo), `<a href="/emendas">${[e.d_pago > 0 ? `${R(e.d_pago)} pagos` : '', e.d_empenhado > 0 ? `${R(e.d_empenhado)} empenhados` : ''].filter(Boolean).join(' e ')}</a> em emendas`]);
@@ -72,7 +72,7 @@
     cols3.forEach(x => { while (x.length < 2 && sobra.length) x.push(sobra.shift()); });
     const dia = new Date(h.hoje + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
     const fim = h.recesso && new Date(h.recesso.fim + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }).replace(/^1 de/, '1º de');
-    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}${recesso ? ` <span class="so-desk">Congresso em recesso até ${fim}</span>` : ''}</h2><a href="/congresso">Ver o dia completo</a></header>`
+    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}${recesso ? ` <span>Congresso em recesso até ${fim}</span>` : ''}</h2><a href="/congresso">Ver o dia completo</a></header>`
       + (cols3.some(x => x.length) ? cols3.map(x => `<div><ul>${x.map(([a, b, ja]) => `<li${ja ? ' class="ja"' : ''}><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div>`).join('') : '<div>Nenhum prazo, sessão ou andamento de peso para hoje.</div>');
   }
 

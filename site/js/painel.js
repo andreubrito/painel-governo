@@ -19,7 +19,7 @@
   const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
   function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/R\$ (?=\d)/g, 'R$\u00a0');   // o valor não se separa do cifrão no fim da linha
   }
   function semAcento(s) {
     return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -29,7 +29,7 @@
     if (!cache[caminho]) {
       cache[caminho] = fetch('/recortes/' + caminho, { credentials: 'same-origin' }).then(r => {
         if (r.status === 401) { location.href = '/login?volta=' + encodeURIComponent(location.pathname + location.search); throw new Error('sessão expirada'); }
-        if (!r.ok) throw new Error(r.status === 404 ? 'não encontrado' : 'erro ' + r.status);
+        if (!r.ok) throw Object.assign(new Error(r.status === 404 ? 'não encontrado' : 'erro ' + r.status), r.status === 404 ? { ausente: caminho } : {});
         return r.json();
       });
       cache[caminho].catch(() => delete cache[caminho]);
@@ -67,7 +67,7 @@
   function dataHora(s) {
     if (!s) return '—';
     const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
-    return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}h${m[5]}` : data(s);
+    return m && m[4] + m[5] !== '0000' ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}h${m[5]}` : data(s);   // meia-noite exata é data sem hora
   }
   function diaSemana(s) {
     const d = new Date(String(s).slice(0, 10) + 'T12:00:00');
@@ -113,7 +113,10 @@
 
   // ---------- links ----------
   function lParl(id, nome) { return id ? `<a href="/parlamentar?id=${encodeURIComponent(id)}">${esc(nome || id)}</a>` : esc(nome || ''); }
-  function lPart(s) { return s ? `<a href="/partido?sigla=${encodeURIComponent(s)}">${esc(s)}</a>` : ''; }
+  // o nome que se lê (Republicanos, União Brasil) no lugar da sigla em maiúsculas da fonte
+  const PART = { REPUBLICANOS: 'Republicanos', SOLIDARIEDADE: 'Solidariedade', PODE: 'Podemos', PODEMOS: 'Podemos', AVANTE: 'Avante', 'UNIÃO': 'União Brasil', CIDADANIA: 'Cidadania', SD: 'Solidariedade', PCDOB: 'PCdoB', REDE: 'Rede', NOVO: 'Novo', 'MISSÃO': 'Missão', PATRIOTA: 'Patriota', 'DEMOCRACIA CRISTÃ': 'Democracia Cristã', MOBILIZA: 'Mobiliza', AGIR: 'Agir', 'S/PARTIDO': 'sem partido', 'S.PART.': 'sem partido' };
+  const partido = s => PART[s] || s || '';
+  function lPart(s) { return !s ? '' : s === 'S/PARTIDO' ? 'Sem partido' : `<a href="/partido?sigla=${encodeURIComponent(s)}">${esc(partido(s))}</a>`; }
   function lProp(k, texto) { return k ? `<a href="/proposicao?id=${encodeURIComponent(k)}">${esc(texto || rotProp(k))}</a>` : esc(texto || ''); }
   function lVot(id, texto) { return `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}">${esc(texto)}</a>`; }
   function lMun(ibge, nome) { return ibge ? `<a href="/municipio?id=${encodeURIComponent(ibge)}">${esc(nome || ibge)}</a>` : esc(nome || ''); }
@@ -186,7 +189,11 @@
     if (VOLTANDO || location.hash.length < 2) return;
     let alvo = null;
     try { alvo = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* âncora mal formada */ }
-    if (alvo) alvo.scrollIntoView();
+    if (!alvo) return;
+    for (let d = alvo; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;   // o que está recolhido abre antes
+    document.querySelectorAll('.alvo').forEach(e => e.classList.remove('alvo'));   // o item desenhado depois da página não recebe o :target do navegador
+    alvo.classList.add('alvo');
+    alvo.scrollIntoView();
   }
 
   // ---------- tabela com ordenação e CSV ----------
@@ -259,8 +266,8 @@
       if (!ls.length) { caixa.innerHTML = `<p class="vazio">${vazio}</p>`; return; }
       const ordenaveis = op.colunas.filter(c => !c.semOrdem);
       const semOrdemEscolhida = !(st.col && ordenaveis.some(c => c.id === st.col));
-      const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label><span>Ordenar por</span> <select class="sel" data-ordem>${semOrdemEscolhida ? '<option value="">ordem da fonte</option>' : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rot)}</option>`).join('')}</select></label>`
-        + `<button class="bt bt--leve" type="button" data-dir aria-label="Inverter a ordem"${semOrdemEscolhida ? ' disabled' : ''}>${st.dir === 'asc' ? '▲ Crescente' : '▼ Decrescente'}</button></span>` : '';
+      const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label class="campo"><span>Ordenar por</span><select class="sel" data-ordem>${semOrdemEscolhida ? '<option value="">ordem da fonte</option>' : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rot)}</option>`).join('')}</select></label>`
+        + `<button class="bt" type="button" data-dir aria-label="Inverter a ordem, agora ${st.dir === 'asc' ? 'crescente' : 'decrescente'}"${semOrdemEscolhida ? ' disabled' : ''}>${st.dir === 'asc' ? '▲' : '▼'}</button></span>` : '';
       let corpo;
       if (blocos) {
         corpo = mostra.length ? `<ul class="blocos" role="list">${mostra.map(l => `<li class="blk">${bloco(l)}</li>`).join('')}</ul>` : `<p class="vazio">${vazio}</p>`;
@@ -272,7 +279,7 @@
       }
       caixa.innerHTML = `<div class="tab-caixa${blocos ? ' tab-caixa--blocos' : ''}"><div class="tab-barra"><span class="contagem">${op.contagem ? op.contagem(ls.length) : num(ls.length) + (blocos ? (ls.length === 1 ? ' item' : ' itens') : (ls.length === 1 ? ' linha' : ' linhas'))}</span>${op.semCsv ? '' : '<button class="bt bt--leve" type="button" data-csv>Baixar CSV</button>'}${ordem}</div>
         ${corpo}
-        ${ls.length > st.lim ? `<div class="tab-mais"><button class="bt" type="button" data-mais>Mostrar mais ${num(Math.min(op.passo || 100, ls.length - st.lim))} de ${num(ls.length - st.lim)}</button></div>` : ''}</div>`;
+        ${ls.length > st.lim ? `<div class="tab-mais"><button class="bt" type="button" data-mais>Mostrar mais ${num(Math.min(op.passo || 100, ls.length - st.lim))}${ls.length - st.lim > (op.passo || 100) ? ` de ${num(ls.length - st.lim)}` : ''}</button></div>` : ''}</div>`;
       const ordenarPor = (c, foco) => {
         if (st.col === c) st.dir = st.dir === 'asc' ? 'desc' : 'asc';
         else { st.col = c; const col = op.colunas.find(x => x.id === c); st.dir = col.ordem || 'asc'; }
@@ -359,11 +366,28 @@
     return b;
   }
 
+  // o que se faz com uma ficha: pôr na lista pessoal e imprimir (ou salvar em PDF, para levar à reunião ou mandar a alguém)
+  function acoes(tipo, id, rotulo) {
+    const b = document.createElement('button');
+    b.className = 'bt'; b.type = 'button'; b.innerHTML = '<span class="so-desk">Imprimir ou&nbsp;</span>PDF'; b.setAttribute('aria-label', 'Imprimir ou PDF'); b.title = 'Imprime a aba aberta, ou salva em PDF';
+    b.onclick = () => window.print();
+    document.getElementById('acoes').append(botaoAcompanhar(tipo, id, rotulo), b);
+  }
+  // no papel, o rodapé diz de que endereço saiu e quando
+  window.addEventListener('beforeprint', () => { const e = document.getElementById('impresso'), d = new Date(); if (e) e.textContent = `Impresso em ${d.toLocaleDateString('pt-BR')} às ${d.getHours()}h${String(d.getMinutes()).padStart(2, '0')} de ${location.host}${location.pathname}${location.search}`; });
+
   // ---------- estados da página ----------
   function carregando(el, txt) { (typeof el === 'string' ? document.querySelector(el) : el).innerHTML = `<p class="carregando">${esc(txt || 'Carregando…')}</p>`; }
-  function falha(el, e, o) {
-    const alvo = typeof el === 'string' ? document.querySelector(el) : el;
-    alvo.innerHTML = `<p class="erro">Não foi possível carregar ${esc(o || 'estes dados')} (${esc(e && e.message || e)}). Veja a <a href="/dados">saúde dos dados</a>.</p>`;
+  // op.registro: a pasta da ficha (o arquivo que falta ali é endereço errado, e não falha de serviço), com onde procurar
+  function falha(el, e, o, op) {
+    const alvo = typeof el === 'string' ? document.querySelector(el) : el, motivo = String(e && e.message || e);
+    if (op && e && e.ausente && e.ausente.startsWith(op.registro)) {
+      alvo.innerHTML = `<div class="ausente"><h1>${esc(op.titulo)}</h1><p>O endereço pode ter sido copiado pela metade ou ser de um registro que não está na base do painel. ${op.procure}</p></div>`;
+    } else {
+      const semRede = /failed to fetch|networkerror|load failed/i.test(motivo);
+      alvo.innerHTML = `<p class="erro">Não foi possível carregar ${esc(o || 'estes dados')} (${semRede ? 'sem conexão com o site' : esc(motivo)}). <button type="button" class="lnk" data-recarrega>Tentar de novo</button> ou ver a <a href="/dados">saúde dos dados</a>.</p>`;
+      alvo.querySelector('[data-recarrega]').onclick = () => location.reload();
+    }
     if (window.console) console.warn(e);
   }
 
@@ -416,8 +440,14 @@
     g.setOption(letraDoGrafico(Object.assign({ textStyle: { fontFamily: 'Geist, system-ui, Arial, sans-serif', color: cor('ink') }, animation: false }, opcao)), true);
     folgaDaLegenda(g);
   }
+  // e só quando o gráfico está perto de aparecer: quem não desce até ele não gasta 1 MB. Na impressão, desenha tudo
+  const perto = el => !('IntersectionObserver' in window) || el.getBoundingClientRect().top < innerHeight + 700 ? Promise.resolve() : new Promise(ok => {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); ok(); } }, { rootMargin: '700px 0px' });
+    io.observe(el);
+    window.addEventListener('beforeprint', () => { io.disconnect(); ok(); }, { once: true });
+  });
   function grafico(el, opcao) {
-    return comGrafico().then(ec => {
+    return perto(el).then(comGrafico).then(ec => {
       if (!el.isConnected) return null;
       const g = ec.init(el, null, { renderer: 'svg' });
       desenhar(g, opcao);
@@ -428,30 +458,11 @@
   let tRes;
   window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => graficos.forEach(g => { try { g.resize(); folgaDaLegenda(g); } catch (e) { /* removido */ } }), 120); });
 
-  // ---------- peças da identidade: bandeira, nome grande, azulejos, barras e mapas ----------
+  // ---------- peças da identidade: bandeira e mapas ----------
+  // miniatura da foto oficial; '' para quem está sem ela (scripts/montar_site.py), e a página mostra as iniciais
+  const SEM_FOTO = new Set(CFG.sem_foto || []);
+  const fotoPar = id => id && !SEM_FOTO.has(id) ? `/recortes/fotos/${encodeURIComponent(id)}.webp` : '';
   const bandeira = (uf, cls) => UFS[uf] ? `<img class="band${cls ? ' ' + cls : ''}" src="/bandeiras/${uf}.webp" alt="" width="42" height="28" loading="lazy">` : '';
-  // as cadeiras de uma Casa: um ponto para cada uma, em colunas, na ordem dada. grupos = [[quantos, classe, nome], ...]
-  function lajes(grupos, o) {
-    o = Object.assign({ linhas: 19 }, o);
-    const L = 10;
-    let i = 0;
-    const svg = grupos.map(([n, cls, nome]) => {
-      let d = '';
-      for (let k = 0; k < n; k++, i++) d += `M${Math.floor(i / o.linhas) * L + 1} ${(i % o.linhas) * L + 5}a3.9 3.9 0 1 0 7.8 0a3.9 3.9 0 1 0-7.8 0`;
-      return `<path class="${cls}" d="${d}">${nome ? `<title>${esc(nome)}</title>` : ''}</path>`;
-    }).join('');
-    return { w: Math.ceil(i / o.linhas) * L, h: o.linhas * L, svg };
-  }
-  // barras na horizontal: [[rótulo (html), valor, texto do valor, classe]]
-  function barras(xs, max) {
-    const mx = max || Math.max(...xs.map(x => x[1]), 1);
-    return `<ol class="barras">${xs.map(([r, v, t, c]) => `<li${c ? ` class="${c}"` : ''}><span>${r}</span><i style="width:${Math.max(0.6, 100 * v / mx).toFixed(2)}%"></i><b>${t == null ? num(v) : t}</b></li>`).join('')}</ol>`;
-  }
-  // colunas por ano: [[ano, total, texto, parte]]; a parte aparece cheia dentro da coluna
-  function colunasAno(xs, alt) {
-    const mx = Math.max(...xs.map(x => x[1]), 1);
-    return `<div class="colunas-ano" role="img" aria-label="${esc(alt)}">${xs.map(([ano, v, t, p]) => `<div><b>${t}</b><span style="height:calc((100% - 52px)*${(Math.max(0, v) / mx).toFixed(4)})">${p == null ? '' : `<i style="height:${(100 * p / v).toFixed(2)}%"></i>`}</span><small>${ano}</small></div>`).join('')}</div>`;
-  }
   // cinco tons de mapa, com um quinto dos lugares em cada um. texto(v) escreve o limite de cada faixa na escala
   function quintos(vs, texto) {
     const ordem = vs.filter(v => v > 0).sort((a, b) => a - b), cortes = [1, 2, 3, 4].map(i => ordem[Math.floor(ordem.length * i / 5)]), t = v => String(texto(v)).replace('R$ ', '');
@@ -519,13 +530,10 @@
     abrir(ancora in onde ? onde[ancora] : pedida && pedida in abas ? pedida : padrao);
     return { ir };
   }
-  // faixa de números logo abaixo do alto da ficha: [[valor, rótulo]]
-  const numeros = xs => `<dl class="numeros${xs.length !== 4 ? ` numeros--${xs.length}` : ''}">${xs.map(([v, r]) => `<div><dt>${r}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-  // lista de assunto e frase, com o caminho para a aba: [[assunto, frase, aba, rótulo da aba]]
-  const conversa = its => `<dl class="conversa">${its.map(([t, f, k, r]) => `<div><dt>${t}</dt><dd>${f}${k ? ` <button type="button" data-ir="${k}">Ver ${r}</button>` : ''}</dd></div>`).join('')}</dl>`;
 
   // ---------- busca: índice leve, sugestões e tolerância a erro de digitação ----------
-  // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e medidas provisórias com apelido (m).
+  // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e proposições com nome de uso (m; o sexto campo
+  // diz se é do Executivo).
   // busca_municipios.json acrescenta os municípios (u), do mais para o menos populoso, e os estados (e).
   // Cada item: [tipo, id, rótulo, descrição, chave de busca]. As ementas ficam em busca_proposicoes.json, que só a
   // página de resultados carrega, e só quando precisa.
@@ -533,8 +541,10 @@
   function indiceLeve() {
     if (!indLeve) {
       const chave = (...x) => { const k = semAcento(x.join(' ')).replace(/['’-]/g, ' '); return { k, pal: k.split(' ') }; };
+      // "Dep. UNIÃO-PA · fora de exercício" vira "Dep. União Brasil-PA, fora de exercício"
+      const desc = it => it[0] === 'p' ? it[3].replace(/^(Dep\.|Sen\.) (.+)-(\w*)(?: · (.*))?$/, (_, c, s, uf, x) => `${c} ${partido(s)}${uf ? '-' + uf : ''}${x ? ', ' + x : ''}`) : it[3];
       indLeve = Promise.all([json('busca.json'), json('busca_municipios.json').catch(() => null)]).then(([d, f]) => d.itens
-        .map(it => ({ t: it[0], id: it[1], rot: it[2], desc: it[3], k: it[4], pal: it[4].split(' ') }))
+        .map(it => ({ t: it[0], id: it[1], rot: it[0] === 'g' ? partido(it[2]) : it[2], desc: desc(it), k: it[4], pal: it[4].split(' '), exec: it[5] }))
         .concat(f ? f.estados.map(([uf, nome]) => ({ t: 'e', id: uf, uf, rot: nome, desc: `Estado · ${uf}`, ...chave(nome, uf) })) : [])
         .concat(f ? f.itens.map(([id, nome, uf], i) => ({ t: 'u', id, uf, rot: nome, desc: `Município · ${UFS[uf] || uf}`, ordem: 1 - i / f.itens.length, ...chave(nome, uf) })) : []));
       indLeve.catch(() => { indLeve = null; });
@@ -589,7 +599,10 @@
         else if (termos.every(x => it.k.includes(x))) p = it.k.startsWith(nq) ? 18 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 8 : 0.5;
         if (p) p += (it.ordem || 0) * 0.4;
       } else if (it.t !== 'p' && semAcento(it.rot) === nq) p = 1000;
-      else if (termos.every(x => it.k.includes(x))) p = it.k.startsWith(nq) ? 50 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 20 : 1;
+      else if (termos.every(x => it.k.includes(x))) {
+        p = it.k.startsWith(nq) ? 50 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 20 : 1;
+        if (p === 20 && it.t === 'p' && !termos.every(x => semAcento(it.rot).includes(x))) p = 14;   // só pelo nome civil: depois de quem usa o nome
+      }
       if (p) exatos.push([p + ativo, it]);
       else if (!exatos.length && termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([ativo, it]);
     }
@@ -620,12 +633,14 @@
       if (o.offsetTop < cx.scrollTop) cx.scrollTop = o.offsetTop;
       else if (o.offsetTop + o.offsetHeight > cx.scrollTop + cx.clientHeight) cx.scrollTop = o.offsetTop + o.offsetHeight - cx.clientHeight;
     };
-    const opcao = (i, href, rot, desc, tipo, casa) => `<a class="cs__op" role="option" id="csOp${i}" aria-selected="false" href="${href}"><span class="cs__op-rot">${esc(rot)}</span><span class="cs__op-desc">${esc(desc)}</span><span class="cs__op-tipo${casa ? ' cs__op-tipo--' + casa : ''}">${tipo}</span></a>`;
+    const opcao = (i, href, rot, desc, tipo, casa, foto) => `<a class="cs__op${foto ? ' cs__op--foto' : ''}" role="option" id="csOp${i}" aria-selected="false" href="${href}">${foto || ''}<span class="cs__op-rot">${esc(rot)}</span><span class="cs__op-desc">${esc(desc)}</span><span class="cs__op-tipo${casa ? ' cs__op-tipo--' + casa : ''}">${tipo}</span></a>`;
     const todos = (i, q, txt) => `<a class="cs__op cs__op--todos" role="option" id="csOp${i}" aria-selected="false" href="/busca?q=${encodeURIComponent(q)}">${txt}</a>`;
     function deItem(it, i) {
       const casa = it.t === 'p' || it.t === 'c' ? it.id.split('-')[0] : it.t === 'm' ? 'congresso' : '';
-      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : ({ g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || 'MP';
-      return opcao(i, destinoBusca(it.t, it.id), it.rot, it.t === 'u' || it.t === 'e' ? it.desc.split(' · ')[1] : it.desc, tipo, casa);
+      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : ({ g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || (/^MPV/.test(it.id) ? 'MP' : 'Proposição');
+      const mini = it.t === 'p' && fotoPar(it.id);
+      const foto = it.t === 'p' ? mini ? `<img src="${mini}" alt="" width="30" height="30">` : '<span class="cs__sem"></span>' : it.t === 'u' || it.t === 'e' ? bandeira(it.uf, 'band--fio') : '';
+      return opcao(i, destinoBusca(it.t, it.id), it.rot, it.t === 'u' || it.t === 'e' ? it.desc.split(' · ')[1] : it.desc, tipo, casa, foto);
     }
     async function montar(q) {
       const chave = chaveDeTexto(q);
@@ -649,6 +664,7 @@
       try { m = await montar(q); } catch (e) { return; }   // sem o índice, o Enter ainda leva à página de resultados
       if (minha !== vez) return;
       cx.innerHTML = m.html; listaDe = q;
+      cx.querySelectorAll('img').forEach(im => { im.onerror = () => { im.style.visibility = 'hidden'; }; });   // quem não tem foto fica com o espaço em branco
       cx.hidden = false; cx.scrollTop = 0;
       inp.setAttribute('aria-expanded', 'true');
       ops = [...cx.querySelectorAll('[role="option"]')];
@@ -725,6 +741,22 @@
       fn(u.searchParams.get('aba') || '');
       marcarAbas();
     }));
+  }
+
+  // filtros de uma lista: "Limpar" só aparece com filtro ligado e, no celular, os campos abrem por um botão que diz quantos estão em uso
+  function filtros(form) {
+    const cs = [...form.querySelectorAll('.campo, .chk')], bt = document.createElement('button'), limpa = form.querySelector('#limpa, [data-limpa]');
+    bt.type = 'button'; bt.className = 'bt filtros__bt'; bt.setAttribute('aria-expanded', 'false');
+    bt.onclick = () => bt.setAttribute('aria-expanded', String(form.classList.toggle('aberto')));
+    const conta = () => {
+      const k = cs.filter(c => { const e = c.querySelector('select,input'); return e && (e.type === 'checkbox' ? e.checked : e.value && !('fixo' in e.dataset) && !(e === form.elements.ano && !e.querySelector('option[value=""]'))); }).length;
+      bt.textContent = k ? `Filtros (${k})` : 'Filtros';
+      if (limpa) limpa.hidden = !k;
+    };
+    if (cs.length > 2) { form.classList.add('filtros--abre'); form.prepend(bt); }
+    ['input', 'change', 'click'].forEach(t => form.addEventListener(t, () => setTimeout(conta)));
+    conta();
+    return conta;
   }
 
   function iniciarTopo() {
@@ -870,9 +902,9 @@
     return dicasParl;
   }
   // [nome, casa, sexo, partido, uf, em exercício (1/0), situação, taxa com o governo, votos com orientação,
-  //  taxa da bancada, cargo de destaque, composição de 2027, tem foto (1/0)]: a ordem está em "campos"
+  //  taxa da bancada, cargo de destaque, composição de 2027, tem foto]: a ordem está em "campos"
   function textoDicaParl(id, x, d) {
-    const [nome, casa, sexo, partido, uf, ex, situacao, taxa, nv, taxaBancada, destaque, em2027, foto] = x;
+    const [nome, casa, sexo, partido, uf, ex, situacao, taxa, nv, taxaBancada, destaque, em2027] = x, foto = fotoPar(id);
     const cargo = casa === 'camara' ? (sexo === 'F' ? 'Deputada federal' : 'Deputado federal') : (sexo === 'F' ? 'Senadora' : 'Senador');
     const linhas = [];
     linhas.push(esc(ex ? 'Em exercício' : (situacao || 'Fora de exercício')) + (destaque ? ' · ' + esc(destaque) : ''));
@@ -881,7 +913,7 @@
     if (em2027) linhas.push(esc(em2027));
     const f = d.datas && d.datas[casa];
     const fontes = [FONTES[casa]].concat(em2027 ? [FONTES.tse] : []).join(' e ');
-    return `<div class="dica-p">${foto ? `<img class="dica-p__foto" src="/recortes/fotos/${encodeURIComponent(id)}.webp" alt="" width="54" height="72" onerror="this.remove()">` : ''}`
+    return `<div class="dica-p">${foto ? `<img class="dica-p__foto" src="${foto}" alt="" width="54" height="72" onerror="this.remove()">` : ''}`
       + `<div class="dica-p__txt"><p class="dica__rot dica__rot--${casa === 'camara' ? 'camara' : 'senado'}">${esc(cargo)}${partido ? ' · ' + esc(partido) + (uf ? '-' + esc(uf) : '') : ''}</p>`
       + `<p class="dica-p__nome">${esc(nome)}</p>${linhas.map(l => `<p class="dica-p__lin">${l}</p>`).join('')}</div></div>`
       + `<p class="dica__selo">Fonte: ${esc(fontes)}${f ? ' · dados coletados em ' + esc(data(f)) : ''}</p>`;
@@ -1040,6 +1072,8 @@
     return a ? termo(a[1], texto) : esc(texto);
   }
   const chaveSit = (casa, s) => casa + '|' + semAcento(s);
+  // situações da Câmara em que o relator que ela informa é o atual (recortes/gerar.py, RELATA_AGORA); nas outras, é o último que relatou
+  const relataAgora = s => /^(Aguardando Parecer|Pronta para Pauta|Aguardando Deliberação)$/.test(s || '');
   function explicaSituacao(casa, s) {
     if (!G || !s) return null;
     const i = G.indice[chaveSit(casa, s)];
@@ -1080,8 +1114,8 @@
 
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
-    UFS, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, botaoAcompanhar,
-    carregando, falha, grafico, desenhar, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, marcarAbas, aoTrocarAba, abasDaFicha, numeros, conversa, deUf, maiuscula, nomeProprio, bandeira, lajes, barras, colunasAno, quintos, mapa,
+    UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, acoes,
+    falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };
 })();

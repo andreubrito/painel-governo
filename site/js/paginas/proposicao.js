@@ -1,89 +1,164 @@
-/* Ficha de proposição. No alto, número, ementa e autoria; a faixa com fase, apresentação e votações; depois, o resumo em poucas
-   palavras, onde está em cada Casa, prazo da medida provisória, votações nominais e tramitação. */
+/* Ficha de proposição: o resumo em poucas palavras ao lado de onde ela está agora, o caminho (cada Casa, a sanção e o desfecho),
+   as votações nominais em Plenário e a tramitação na Câmara. */
 (function () {
   'use strict';
-  const { esc, json, num, pct, data, dataHora, lParl, lPart, lVot, tagCasa, rotProp, VOTOS, fonteDe, frase } = P;
-
-  function situacao(nome, cls, x, extra, nomes) {
-    if (!x) return `<div class="casa casa--${cls}"><p class="casa__nome">${nome}</p><p class="vazio">Sem registro nesta Casa.</p></div>`;
-    // o que a situação quer dizer e o que vem depois (textos/glossario/situacoes.json), logo abaixo dos dados da Casa
-    const e = P.explicaSituacao(cls, x.situacao);
-    const exp = e ? `<p class="sit-exp"><b>O que quer dizer:</b> ${esc(e.quer_dizer)}${e.depois ? ` <b>Depois:</b> ${esc(e.depois)}` : ''} <a href="/sobre#s-${e.n}">Todas as situações</a></p>` : '';
-    return `<div class="casa casa--${cls}"><p class="casa__nome">${nome}</p>
-      <dl class="dados" style="margin-top:4px">${x.situacao ? `<div><dt>Situação</dt><dd>${esc(frase(x.situacao))}</dd></div>` : ''}${x.orgao ? `<div><dt>Órgão</dt><dd>${P.orgao(x.orgao, nomes)}</dd></div>` : ''}
-      ${x.data || x.data_situacao ? `<div><dt>Desde</dt><dd>${dataHora(x.data || x.data_situacao)}</dd></div>` : ''}${x.regime ? `<div><dt>Regime</dt><dd>${P.termoDoRotulo(x.regime)}</dd></div>` : ''}
-      ${x.apreciacao ? `<div><dt>Apreciação</dt><dd>${P.termoDoRotulo(x.apreciacao)}</dd></div>` : ''}${extra || ''}${x.norma ? `<div><dt>Norma gerada</dt><dd>${esc(typeof x.norma === 'string' ? x.norma : (x.norma.descricao || x.norma.NomeNorma || JSON.stringify(x.norma)))}</dd></div>` : ''}</dl>${exp}
-      ${x.tramitacao ? `<p class="item__txt" style="margin-top:10px"><b>Último andamento:</b> ${esc(x.tramitacao)}${x.despacho ? ' · ' + esc(x.despacho) : ''}</p>` : ''}
-      ${x.url ? `<p class="nota"><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver na página oficial</a></p>` : ''}</div>`;
+  const { esc, json, num, data, dataHora, lParl, lVot, lProp, rotProp, fonteDe, frase } = P;
+  const { fx, q } = Q;
+  const CASA = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional' };
+  const TIPO = { PL: 'Projeto de Lei', PLP: 'Projeto de Lei Complementar', PEC: 'Proposta de Emenda à Constituição', PDL: 'Projeto de Decreto Legislativo', PLN: 'Projeto de Lei do Congresso Nacional',
+    MPV: 'Medida Provisória', PLC: 'Projeto de Lei da Câmara', PLS: 'Projeto de Lei do Senado', PRS: 'Projeto de Resolução do Senado', SCD: 'Substitutivo da Câmara', MSF: 'Mensagem ao Senado', OFS: 'Ofício ao Senado', RQS: 'Requerimento no Senado' };
+  const ANDAMENTO = ['Câmara', 'Senado', 'Congresso', 'Em tramitação', 'Sanção'], LEI = ['Norma jurídica', 'Convertida em lei'];
+  const PROMULGA = ['PEC', 'PDL', 'PDC', 'PDS', 'PRC', 'PRS', 'PRN'];   // não passam pela sanção do Presidente
+  const DUAS_CASAS = ['PL', 'PLP', 'PEC', 'PDL', 'PDC', 'PLC', 'PLS', 'PDS', 'SCD'], SO_VOTO = ['MSF', 'OFS', 'RQS', 'REQ'];
+  const quando = x => x && (x.data || x.data_situacao);
+  // a data da Câmara é a do último andamento; a do Senado e a do Congresso, a do dia em que a situação começou
+  const desde = (casa, x) => quando(x) ? `${casa === 'camara' ? 'último andamento em' : 'desde'} ${data(quando(x))}` : '';
+  const link = (u, t) => u ? `<a class="liga" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
+  const dl = l => { const v = l.filter(x => x && x[1]); return v.length ? `<dl>${v.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>` : ''; };
+  const sub = t => t ? `<p class="sub">${t}</p>` : '';
+  // proposição apensada: a Câmara escreve no despacho com qual ela tramita
+  function junto(c) {
+    const m = /para [oa] ([A-Z]{2,3} \d+\/\d{4}), [ao]{1,2} qual esta proposição está apensada|Apense-se [àa]\(ao\)s? ([A-Z]{2,3}[ -]\d+\/\d{4})/.exec((c && c.despacho) || ''), r = m && (m[1] || m[2]).replace('-', ' ');
+    return r ? (+r.slice(-4) >= 2023 ? lProp(r.replace(/[ /]/g, '-'), r) : esc(r)) : '';
   }
 
+  // ---------- onde está agora ----------
+  // a Casa em que a proposição está, ou a que informa o desfecho
+  function casaAtual(p) {
+    const ordem = { 'Câmara': ['camara', 'senado'], 'Senado': ['senado', 'camara'], 'Sanção': ['senado', 'congresso', 'camara'] }[p.fase] || (['MPV', 'PLN'].includes(p.tipo) ? ['congresso', 'camara', 'senado'] : ['senado', 'camara', 'congresso']);
+    return ordem.find(c => p[c] && p[c].situacao && p[c].situacao === p.sit) || ordem.find(c => p[c]) || null;
+  }
+  // o desfecho com lei: "Virou lei em 16/01/2025, com veto parcial"
+  function virouLei(p) {
+    const n = p.norma || '', o = /^Emenda/.test(n) ? 'emenda à Constituição' : /^Decreto/.test(n) ? 'decreto legislativo' : /^Resol/.test(n) ? 'resolução' : 'lei';
+    return `Virou ${o}${p.norma_data ? ` em ${data(p.norma_data)}` : ''}${/veto parcial/i.test([p.sit, (p.senado || {}).situacao, (p.congresso || {}).situacao].join(' ')) ? ', com veto parcial' : ''}`;
+  }
+  const vetada = p => p.fase === 'Congresso' && /veto/i.test(p.sit || '') && p.tipo !== 'PLN';
+  const lVeto = (p, t) => `<a class="liga" href="${esc(p.veto.url)}" target="_blank" rel="noopener">${t} ${esc(p.veto.num)}</a>`;
+  // a Câmara guarda o último relator mesmo depois que o projeto muda de comissão: só é o atual quando falta o parecer, a pauta ou a votação
+  const relator = p => { const c = p.camara || {}, rot = P.relataAgora(c.situacao) ? 'Relatoria na Câmara' : `Último relator na Câmara${/Designação/.test(c.situacao || '') ? ', falta escolher o próximo' : ''}`; return c.relator ? Q.pes(Q.av(Q.fotoPar(c.relator), p.relator_nome || ''), lParl(c.relator, p.relator_nome || 'ver ficha'), rot) : p.relator_texto ? Q.pes('', esc(p.relator_texto), rot) : ''; };
+  // como tramita na Casa em que está: regime, apreciação e o último andamento
+  const comoTramita = (p, casa) => { const x = p[casa] || {}; return [x.regime && ['Regime', P.termoDoRotulo(x.regime)], x.apreciacao && ['Apreciação', P.termoDoRotulo(x.apreciacao)], !(p.tramitacao || []).length && x.tramitacao && ['Último andamento', esc(x.tramitacao) + (x.despacho ? `<span class="sub">${esc(x.despacho)}</span>` : '')]]; };
+  function agora(p) {
+    const casa = casaAtual(p), x = p[casa] || {}, dentro = ANDAMENTO.includes(p.fase), lei = LEI.includes(p.fase);
+    if (SO_VOTO.includes(p.tipo) && (p.votacoes || []).length) {
+      const v = p.votacoes[p.votacoes.length - 1];
+      return `<p class="onde">${/^(MSF|OFS)$/.test(p.tipo) && v.tp === 'indicacao' ? `Nome ${(v.res || 'votado').toLowerCase()}` : esc(v.res || 'Votada')}</p>${sub(`No Plenário do Senado, em ${data(v.data)}`)}`;
+    }
+    const e = p.sit && (P.explicaSituacao(casa, p.sit) || P.explicaSituacao('senado', p.sit) || P.explicaSituacao('congresso', p.sit)), org = dentro && x.orgao ? P.orgao(x.orgao, p.orgaos) : '', com = dentro && junto(p.camara);
+    const grande = lei ? p.norma || 'Virou norma jurídica' : vetada(p) ? 'Vetada, à espera do Congresso' : p.fase === 'Em tramitação' ? 'Em vigor, à espera de votação'
+      : { 'Câmara': 'Na Câmara', 'Senado': 'No Senado', 'Congresso': 'No Congresso', 'Sanção': 'À espera de sanção', '—': 'Sem situação na fonte' }[p.fase] || p.fase;
+    const sit = p.sit && P.semAcento(frase(p.sit)) !== P.semAcento(p.fase) ? esc(frase(p.sit)) : '', linha = [sit, org && `em ${org}`, desde(casa, x)].filter(Boolean).join(', ');
+    return `<p class="onde">${esc(grande)}</p>
+      ${sub(lei && p.norma ? virouLei(p) : linha && linha[0].toUpperCase() + linha.slice(1))}
+      ${com ? `<p class="onde__com">Tramita junto com ${/^(<a[^>]*>)?PEC/.test(com) ? 'a' : 'o'} ${com}, e segue o andamento ${/^(<a[^>]*>)?PEC/.test(com) ? 'dela' : 'dele'}.</p>` : dentro && !p.sit ? sub('A Câmara não informa a situação desta proposição nos dados abertos.') : ''}
+      ${lei && p.veto ? `<p class="onde__com">O Congresso ainda não votou o ${lVeto(p, 'veto parcial')}.</p>` : ''}
+      ${prazo(p)}
+      ${dentro && p.fase === 'Câmara' && !com && relator(p) ? `<div class="onde__rel">${relator(p)}</div>` : ''}
+      ${e && !lei ? `<p class="sit-exp"><b>O que quer dizer:</b> ${esc(e.quer_dizer)}${e.depois && dentro ? ` <b>Depois:</b> ${esc(e.depois)}` : ''} <a class="liga" href="/sobre#s-${e.n}">Todas as situações</a></p>` : ''}`;
+  }
+  // o tempo que corre: a validade da medida provisória ou os 15 dias úteis da sanção
+  function prazo(p) {
+    const z = p.sancao || (ANDAMENTO.includes(p.fase) && p.mpv && p.mpv.prazo_fim ? { inicio: p.apresentacao, fim: p.mpv.prazo_fim, mp: true } : null);
+    if (!z || !z.inicio || !z.fim) return '';
+    const d = s => new Date(s.slice(0, 10) + 'T12:00:00'), dias = (a, b) => Math.round((d(b) - d(a)) / 864e5), hoje = P.hojeISO();
+    const total = dias(z.inicio, z.fim), foi = Math.min(total, Math.max(0, dias(z.inicio, hoje))), falta = dias(hoje, z.fim);
+    return `<div class="corre"><div><b>${falta > 1 ? `Faltam ${num(falta)} dias` : falta === 1 ? 'Falta 1 dia' : falta ? 'Prazo encerrado' : 'Vence hoje'}</b><span class="sub">${z.mp ? 'para o Congresso votar' : 'para o Presidente sancionar ou vetar'}</span></div>
+      ${Q.trilho(total, total, foi)}<div class="corre__p"><span>${data(z.inicio)}</span><span>${data(z.fim)}</span></div></div>`;
+  }
+
+  // ---------- caminho ----------
+  // o que o Plenário da Casa decidiu sobre o texto, com o placar: a última votação do texto e a das mudanças da outra Casa
+  function decisoes(p, casa, rotulo) {
+    const vs = (p.votacoes || []).filter(v => v.casa === casa), ult = (...tps) => vs.filter(v => tps.includes(v.tp)).slice(-1)[0];
+    return [ult('texto', 'texto_base', 'turno2') || ult('turno1'), ult('emendas_senado')].filter(Boolean)
+      .map(v => [rotulo ? `${rotulo}, ${data(v.data)}` : `${v.rot.replace(/, com destaques.*/, '')}, ${data(v.data)}`, `${lVot(v.id, Q.resultado(v))}, ${num(v.s)} a ${num(v.n)}`]);
+  }
+  // cada passo: [nome, estado (feito, atual, falta ou fim), corpo]
+  function caminho(p, comRes) {
+    if (SO_VOTO.includes(p.tipo)) return '';
+    const ps = [], dentro = ANDAMENTO.includes(p.fase), lei = LEI.includes(p.fase), autor = (p.autores || [])[0] || {}, sancao = p.fase === 'Sanção';
+    // na Casa em que está, o que a situação do alto da página não diz; nas outras, o que se decidiu
+    const corpo = (casa, atual) => {
+      const x = p[casa];
+      if (!x) return '';
+      const ds = decisoes(p, casa), rel = !atual && casa === 'camara' && (x.relator ? lParl(x.relator, p.relator_nome || 'ver ficha') : esc(p.relator_texto || ''));
+      return dl([...ds, !atual && !ds.length && x.situacao && ['Situação', esc(frase(x.situacao))], ['Relatoria', rel], ...(atual && comRes ? comoTramita(p, casa) : [])]) + sub(link(x.url, `Página ${casa === 'camara' ? 'da Câmara' : casa === 'senado' ? 'do Senado' : 'do Congresso'}`));
+    };
+    const passo = (casa, estado, nome) => ps.push([nome || CASA[casa], estado, corpo(casa, estado === 'atual')]);
+    if (DUAS_CASAS.includes(p.tipo)) {
+      const senadoAntes = p.origem ? p.origem === 'senado' : /^senado/i.test(autor.pid || '') || /^Senado Federal/.test(autor.nome || ''), [a, b] = senadoAntes ? ['senado', 'camara'] : ['camara', 'senado'];
+      const nomeFase = { camara: 'Câmara', senado: 'Senado' }, voltou = p.fase === nomeFase[a] && p[b] && (p.origem || (p.votacoes || []).some(v => v.casa === b));   // a outra Casa mudou o texto e ele voltou
+      if (voltou) {
+        ps.push([CASA[a], 'feito', dl(decisoes(p, a).slice(0, 1)) || sub('Aprovou e enviou à outra Casa.')]);
+        passo(b, 'feito');
+        passo(a, 'atual', `De volta ${a === 'camara' ? 'à Câmara' : 'ao Senado'}`);
+      } else {
+        const fase = p.fase === nomeFase[a] ? 0 : p.fase === nomeFase[b] ? 1 : dentro ? 2 : 3;
+        if (p[a] || fase < 3 || p.origem || lei) ps.push([CASA[a], fase === 0 ? 'atual' : 'feito', corpo(a, fase === 0) || sub('Onde a proposta começou. Aprovou e enviou à outra Casa.')]);
+        if (p[b] || dentro || lei) passo(b, fase === 1 ? 'atual' : fase === 0 ? 'falta' : 'feito');
+      }
+    } else if (p.tipo === 'MPV' || p.tipo === 'PLN') {
+      ps.push([p.tipo === 'MPV' ? 'Editada pelo Presidente' : 'Enviado pelo Presidente', 'feito', sub(p.apresentacao && data(p.apresentacao))]);
+      const x = p.congresso || {}, c = p.camara || {}, atual = dentro && !sancao, ds = [...decisoes(p, 'camara', 'Câmara'), ...decisoes(p, 'senado', 'Senado')];
+      ps.push([CASA.congresso, atual ? 'atual' : 'feito', dl([...ds, atual && c.situacao && c.situacao !== p.sit && ['Registro da Câmara', esc(frase(c.situacao))], atual && c.orgao && ['Órgão', P.orgao(c.orgao, p.orgaos)], ['Relatoria', c.relator ? lParl(c.relator, p.relator_nome || 'ver ficha') : esc(p.relator_texto || '')]])
+        + sub([link(x.url, 'Página do Congresso'), link(c.url, 'Página da Câmara')].filter(Boolean).join(' &nbsp; '))]);
+    } else passo(p.senado ? 'senado' : 'camara', dentro ? 'atual' : 'feito');
+    const promulga = PROMULGA.includes(p.tipo);
+    if (vetada(p)) {
+      ps.push(['Veto do Presidente', 'feito', p.veto ? dl([['Registro', lVeto(p, 'Veto')], ['Tranca a pauta desde', p.veto.tranca && data(p.veto.tranca)]]) : sub('O texto voltou ao Congresso.')], ['Congresso vota o veto', 'atual', sub('São precisos 257 deputados e 41 senadores para derrubar.')], ['Lei', 'falta', sub('Só se o veto cair.')]);
+    } else if (dentro) {
+      if (!promulga) ps.push(['Sanção ou veto', sancao ? 'atual' : 'falta', p.sancao ? dl([['Recebido em', data(p.sancao.inicio)], ['Prazo', data(p.sancao.fim)]]) : '']);
+      ps.push([promulga ? 'Promulgação' : 'Lei', 'falta', '']);
+    } else {
+      ps.push([lei ? p.norma || 'Norma jurídica' : /vetad/i.test(p.sit || '') ? 'Vetada' : p.fase, 'fim', sub(lei ? virouLei(p) : p.sit && P.semAcento(frase(p.sit)) !== P.semAcento(p.fase) ? esc(frase(p.sit)) : '')]);
+    }
+    return `<ol class="passos" style="--n:${ps.length}">${ps.map(([nome, estado, html]) => `<li class="${estado}"${estado === 'atual' ? ' aria-current="step"' : ''}><h3>${esc(nome)}</h3>${html}</li>`).join('')}</ol>`;
+  }
+
+  // o que se votou, quando o tipo da votação não basta: "Rejeitada a Emenda de Plenário nº 104"
+  const oQue = v => ['destaque', 'emenda', 'requerimento', 'recurso', 'preferencia', 'outro', 'emendas_senado'].includes(v.tp) && v.desc ? v.desc.replace(/\s*(Sim|Total): .*$/i, '').replace(/^Votação nominal d[aoe]s? /i, '').replace(/[.\s]+$/, '').replace(/^(Aprovad|Rejeitad)[oa]s? [oa]s? (Requerimento|Destaque|Emenda|Recurso)$/i, '') : '';
+  const linhaVoto = v => { const o = orientacao(v), d = oQue(v); return `<li class="vt"><span>${lVot(v.id, v.rot)}</span><b>${esc(Q.resultado(v))}</b>${d ? `<span class="sub vt__q">${esc(d[0].toUpperCase() + d.slice(1))}</span>` : ''}${Q.placar(v.s, v.n, v.casa)}<span class="sub">${CASA[v.casa].split(' ')[0]}, ${data(v.data)}, ${o}</span><span class="sub">${num(v.s)} a ${num(v.n)}</span></li>`; };
+  const orientacao = v => { const o = Q.orientou(v); return /^Gov/.test(o) ? o : o[0].toLowerCase() + o.slice(1); };
+
   async function iniciar() {
-    const k = P.param('id');
-    const alvo = document.getElementById('ficha');
+    const k = P.param('id'), alvo = document.getElementById('ficha');
     if (!k) { alvo.innerHTML = '<p class="vazio">Procure uma proposição pela <a href="/busca">busca</a>, por exemplo “PL 1087/2025”.</p>'; return; }
-    let p, meta;
-    try { const [d, m] = await Promise.all([json(`prop/${P.fatia(k)}.json`), json('meta.json'), P.glossario()]); p = d[k]; meta = m; } catch (e) { P.falha(alvo, e, 'esta proposição'); return; }
+    let p, meta, res;
+    try { const [d, m, r] = await Promise.all([json(`prop/${P.fatia(k)}.json`), json('meta.json'), P.resumoCompleto(k), P.glossario()]); p = d[k]; meta = m; res = r; } catch (e) { P.falha(alvo, e, 'esta proposição'); return; }
     if (!p) { alvo.innerHTML = `<div class="cab"><div><h1>${esc(rotProp(k))}</h1></div></div><p class="vazio">Esta proposição não está na base do painel (PL, PLP, PEC, MPV, PLN, PDL e PLV apresentados desde 2023 na Câmara, votados em Plenário ou de autoria da Presidência em tramitação). <a href="/busca?q=${encodeURIComponent(rotProp(k))}">Buscar</a></p>`; return; }
     document.title = `${rotProp(k)} · ${P.CFG.nome}`;
-    const fontes = [p.camara && 'camara', (p.senado || p.congresso) && 'senado', p.congresso && 'congresso'].filter(Boolean);
-    const camara = p.camara ? Object.assign({ url: `https://www.camara.leg.br/propostas-legislativas/${p.camara.id}` }, p.camara) : null;
-    const relCam = camara && camara.relator ? `<div><dt>Relator</dt><dd>${lParl(camara.relator, p.relator_nome || 'ver ficha')}</dd></div>` : (p.relator_texto ? `<div><dt>Relator designado</dt><dd>${esc(p.relator_texto)}</dd></div>` : '');
-    const mpv = p.mpv;
-    const autores = (p.autores || []).map(a => a.pid ? `${lParl(a.pid, a.nome)}${a.partido ? ` (${esc(a.partido)}${a.uf ? '-' + esc(a.uf) : ''})` : ''}` : esc(a.nome));
-    const autoria = autores.length ? `${autores.join(', ')}${p.n_autores > autores.length ? ` e mais ${num(p.n_autores - autores.length)}` : ''}` : '';
-    const vts = p.votacoes || [], ult = vts.reduce((m, v) => !m || v.data > m ? v.data : m, null);
-    alvo.innerHTML = `<div class="praca praca--prop">
-      <div class="praca__alto"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/proposicoes">Proposições</a><span id="acoes">${p.inteiro_teor ? `<a class="bt" href="${esc(p.inteiro_teor)}" target="_blank" rel="noopener">Inteiro teor</a>` : ''}</span></div>
-        <h1>${esc(rotProp(k))}</h1><p class="praca__sub">${esc(p.ementa || '')}</p>
-        <p class="praca__autor">${p.executivo ? '<span class="placa">Autoria do Executivo</span> ' : ''}${esc(p.descricao_tipo || p.tipo)}${autoria && !p.executivo ? `, de ${autoria}` : ''}</p></div></div>
-      ${P.numeros([[esc(p.fase || '—'), 'fase atual'], [data(p.apresentacao), 'apresentação'],
-        mpv && mpv.prazo_fim ? [data(mpv.prazo_fim), `fim do prazo de deliberação${mpv.prorrogada ? ', já prorrogado' : ''}`] : null,
-        [num(vts.length), `${vts.length === 1 ? 'votação nominal' : 'votações nominais'} em Plenário desde 2023${ult ? `<small>A última em ${data(ult)}</small>` : ''}`]].filter(Boolean)).replace('class="numeros', 'class="numeros numeros--txt')}
-      <section class="bloco" id="emPoucas" hidden></section>
-      ${mpv ? `<section class="bloco"><div class="bloco__top"><h2>${mpv.prazo_fim ? 'Prazo da medida provisória' : 'Medida provisória no Congresso'}</h2></div>
-        <div class="cifras">${mpv.prazo_fim ? `<div class="cifra"><span class="cifra__n">${data(mpv.prazo_fim)}</span><span class="cifra__r">fim do prazo de deliberação${mpv.prorrogada ? ', já prorrogado' : ''}</span></div>` : ''}
-        ${mpv.situacao ? `<div class="cifra"><span class="cifra__n cifra__n--txt">${P.situacaoHtml('congresso', mpv.situacao)}</span><span class="cifra__r">situação no Congresso${mpv.data_situacao ? ' em ' + data(mpv.data_situacao) : ''}</span></div>` : ''}</div>
-        ${(mpv.prazos || []).length ? `<ul class="itens" style="margin-top:16px">${mpv.prazos.map(z => `<li class="item"><span class="item__quando">${data(z.fim)}</span><div class="item__o"><div class="item__tit">${esc(z.tipo)}</div><p class="item__txt">de ${data(z.inicio)} a ${data(z.fim)} · ${esc(z.fase || '')}</p></div><span></span></li>`).join('')}</ul>` : ''}
-        ${mpv.url ? `<p class="nota"><a href="${esc(mpv.url)}" target="_blank" rel="noopener">Página da MP no Congresso Nacional</a></p>` : ''}${fonteDe(['congresso'], meta, 'prazos calculados pelo Congresso, já com o recesso')}</section>` : ''}
-      <section class="bloco"><div class="bloco__top"><h2>Onde está</h2></div><div class="casas${p.congresso ? ' casas--3' : ''}">${situacao('Câmara dos Deputados', 'camara', camara, relCam, p.orgaos)}${situacao('Senado Federal', 'senado', p.senado)}${p.congresso ? situacao('Congresso Nacional', 'congresso', p.congresso) : ''}</div>${fonteDe(fontes, meta, '', !!p.executivo)}</section>
-      <section class="bloco"><div class="bloco__top"><h2>Votações nominais em Plenário</h2></div><div id="tVot"></div>${fonteDe(['camara', 'senado'], meta)}</section>
-      <section class="bloco"><div class="bloco__top"><h2>Tramitação na Câmara</h2>${(p.tramitacao || []).length > 12 ? '<button class="lnk" type="button" id="tramTudo">Mostrar todos os andamentos</button>' : ''}</div><div id="tram"></div>${fonteDe(['camara'], meta, 'tramitação oficial', !!p.executivo)}</section>`;
-    document.getElementById('acoes').append(P.botaoAcompanhar('proposicao', k, rotProp(k)));
-    // "Em poucas palavras": resumo escrito antes a partir do texto oficial e conferido (método em /sobre#resumos)
-    P.resumoCompleto(k).then(r => {
-      const el = document.getElementById('emPoucas');
-      if (!r || !el) return;
-      const qual = r.texto_desc || 'texto oficial';
-      const texto = r.texto_lido ? `<a href="${esc(r.texto_lido)}" target="_blank" rel="noopener">${esc(qual)}</a>` : esc(qual);
-      el.innerHTML = `<div class="bloco__top"><h2>Em poucas palavras</h2></div><p class="em-poucas">${esc(r.ficha)}</p>
-        <p class="fonte">Fonte: ${texto}${r.texto_desc && r.texto_data ? ' (' + data(r.texto_data) + ')' : ''}${r.fonte_lida_em ? ', lido em ' + data(r.fonte_lida_em) : ''}.</p>`;
-      el.hidden = false;
-    });
-    P.tabela('#tVot', {
-      linhas: p.votacoes || [], nomeCsv: `votacoes_${k}`, ordenar: 'data', dir: 'desc', limite: 20,
-      vazio: 'Nenhuma votação nominal em Plenário desta proposição desde 2023.',
-      colunas: [
-        { id: 'data', rot: 'Data', cls: 'nw', html: v => `${data(v.data)} ${tagCasa(v.casa)}`, ordem: 'desc' },
-        { id: 'desc', rot: 'Votação', cls: 'larga', bloco: 'tit', html: v => lVot(v.id, v.desc || 'Votação') },
-        { id: 'res', rot: 'Resultado', bloco: 'dest', v: v => v.res || null },
-        { id: 'placar', rot: 'Sim · Não', cls: 'n', v: v => v.s, html: v => `${num(v.s)} · ${num(v.n)}` },
-        { id: 'og', rot: 'Governo orientou', v: v => VOTOS[v.og] || 'Sem orientação' },
-      ],
-    });
+    const fontes = [p.camara && 'camara', p.senado && 'senado', (p.congresso || p.sancao) && 'congresso'].filter(Boolean);
+    if (p.camara) p.camara.url = `https://www.camara.leg.br/propostas-legislativas/${p.camara.id}`;
+    const autores = (p.autores || []).map(a => a.pid ? `${lParl(a.pid, a.nome)}${a.partido ? ` (${esc(a.partido)}${a.uf ? '-' + esc(a.uf) : ''})` : ''}` : esc(a.nome.replace(/^Senado Federal - (.+)$/, 'Senado Federal ($1)'))), n1 = autores.length && !p.autores[0].pid ? p.autores[0].nome : '';
+    const autoria = p.executivo ? '' : autores.length ? ` ${/^(Senado|Senador |Poder|Supremo|Superior|Tribunal|Conselho|Ministério)/.test(n1) ? 'do' : /^(Câmara|Senadora|Comissão|Defensoria|Procuradoria|Presidência|Mesa)/.test(n1) ? 'da' : 'de'} ${autores.join(', ')}${p.n_autores > autores.length ? ` e mais ${num(p.n_autores - autores.length)}` : ''}` : '';
+    const vts = (p.votacoes || []).slice().reverse(), apelido = p.apelido || (p.mpv || {}).apelido;
+    // a data da fonte é a da chegada: proposição que veio da outra Casa tem data de anos depois do seu número
+    const chegou = p.executivo ? ` ${p.tipo === 'MPV' ? 'editada pelo Presidente' : p.tipo === 'PEC' ? 'enviada pelo Poder Executivo' : 'enviado pelo Poder Executivo'}${p.apresentacao ? ' em ' + data(p.apresentacao) : ''}` : !p.apresentacao ? '' : +p.apresentacao.slice(0, 4) > p.ano ? `, que chegou ${p.camara ? 'à Câmara' : 'ao Senado'} em ${data(p.apresentacao)}` : p.camara || p.origem === 'senado' ? `, de ${data(p.apresentacao)}` : `, que chegou ao Senado em ${data(p.apresentacao)}`;
+    const lido = res && (res.texto_desc || 'texto oficial');
+    const resumo = res && `<p class="em-poucas">${esc(res.ficha)}</p><p class="fonte">Fonte: ${res.texto_lido ? `<a href="${esc(res.texto_lido)}" target="_blank" rel="noopener">${esc(lido)}</a>` : esc(lido)}${res.texto_desc && res.texto_data ? ' (' + data(res.texto_data) + ')' : ''}${res.fonte_lida_em ? ', lido em ' + data(res.fonte_lida_em) : ''}.</p>`;
+    const cam = caminho(p, !!res), onde = agora(p) + (cam ? '' : fonteDe(fontes, meta)), tramita = !res && ANDAMENTO.includes(p.fase) && dl(comoTramita(p, casaAtual(p)));
+    alvo.innerHTML = `<div class="fch"><div class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/proposicoes">Proposições</a></div><span id="acoes">${p.inteiro_teor ? `<a class="bt" href="${esc(p.inteiro_teor)}" target="_blank" rel="noopener">Inteiro teor</a>` : ''}</span>
+        <h1>${esc(rotProp(k))}</h1>${apelido ? `<p class="cabf__ap">${esc(apelido)}</p>` : ''}<p class="cabf__sub">${esc((p.ementa || '').replace(/\.\.+$/, '.'))}</p>
+        <p class="sub cabf__de">${esc(TIPO[p.tipo] || p.descricao_tipo || p.tipo)}${autoria}${chegou}.</p></div>
+      ${res ? fx(`<div class="q g" id="emPoucas"><h2>Em poucas palavras</h2>${resumo}</div>`, q('p', 'Onde está agora', '', onde)) : tramita ? fx(q('', 'Onde está agora', '', onde), q('', 'Como tramita', '', `<div class="tramita">${tramita}</div>`)) : fx(q('i', 'Onde está agora', '', onde))}
+      ${cam ? fx(q('i', 'O caminho', '', cam + fonteDe(fontes, meta, '', !!p.executivo))) : ''}
+      ${vts.length ? fx(q('i', 'Como o Plenário votou', vts.length === 1 ? 'A única votação nominal desde 2023.' : `As ${num(vts.length)} votações nominais desde 2023, da mais recente para a mais antiga.`,
+        Q.abre(vts.length, 6, n => `<ul class="vts vts--2">${vts.slice(0, n).map(linhaVoto).join('')}</ul>`, { rotulo: `Mostrar as ${num(vts.length)} votações` }) + fonteDe([...new Set(vts.map(v => v.casa))].sort(), meta))) : ''}
+      ${(p.tramitacao || []).length ? fx(q('i', 'Tramitação na Câmara', '', `<div id="tram"></div>${fonteDe(['camara'], meta, 'tramitação oficial', !!p.executivo)}`)) : ''}</div>`;
+    P.acoes('proposicao', k, rotProp(k));
+
     let sitAnt = null;
     const tram = (p.tramitacao || []).map(t => {
       const mudou = !!t.situacao && t.situacao !== sitAnt;
       if (t.situacao) sitAnt = t.situacao;
       return Object.assign({ mudou }, t);
     }).reverse();
-    const desenhaTram = tudo => {
-      const el = document.getElementById('tram');
-      if (!tram.length) { el.innerHTML = p.camara ? `<p class="vazio">Último andamento: ${esc(p.camara.tramitacao || '—')} em ${dataHora(p.camara.data)}. O histórico completo é guardado para as proposições do Executivo; para as demais, veja a <a href="https://www.camara.leg.br/propostas-legislativas/${p.camara.id}" target="_blank" rel="noopener">página da Câmara</a>.</p>` : '<p class="vazio">Sem tramitação na Câmara.</p>'; return; }
-      el.innerHTML = `<ol class="tempo">${(tudo ? tram : tram.slice(0, 12)).map(t => `<li><time>${dataHora(t.data)}</time>${t.orgao ? ` · <small>${P.orgao(t.orgao, p.orgaos)}</small>` : ''}<b>${esc(t.descricao || '')}</b>${t.despacho ? `<p>${esc(t.despacho)}</p>` : ''}${t.mudou ? `<p class="tempo__sit">A situação passou a ser: <b>${esc(frase(t.situacao))}</b></p>` : ''}</li>`).join('')}</ol>`;
-    };
-    desenhaTram(false);
-    const bt = document.getElementById('tramTudo');
-    if (bt) bt.onclick = () => { desenhaTram(true); bt.remove(); };
+    const el = document.getElementById('tram');
+    if (!el) return;
+    const desenha = n => { el.innerHTML = `<ol class="tempo">${tram.slice(0, n).map(t => `<li><time>${dataHora(t.data)}</time>${t.orgao ? ` · <small>${P.orgao(t.orgao, p.orgaos)}</small>` : ''}<b>${esc(t.descricao || '')}</b>${t.despacho ? `<p>${esc(t.despacho)}</p>` : ''}${t.mudou ? `<p class="tempo__sit">A situação passou a ser: <b>${esc(frase(t.situacao))}</b></p>` : ''}</li>`).join('')}</ol>${n < tram.length ? `<button class="ver" type="button" id="tramTudo">Mostrar os ${num(tram.length)} andamentos</button>` : ''}`; };
+    el.onclick = ev => { if (ev.target.closest('#tramTudo')) desenha(tram.length); };
+    desenha(6);
   }
   document.addEventListener('DOMContentLoaded', iniciar);
 })();

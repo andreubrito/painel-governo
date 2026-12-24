@@ -123,7 +123,7 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if semv == 0 else aviso)(f"votações abertas sem votos registrados: {semv}")
             com = _ler(d, "comissoes.json")
             (ok if len(com) >= 10 else erro)(f"{len(com)} comissões permanentes")
-            for k in ("votacoes", "comissoes"):
+            for k in ("votacoes", "comissoes", "processos_senado"):
                 m = _encolheu(resumo, resumo_anterior, k)
                 (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
         elif fonte == "congresso":
@@ -134,8 +134,9 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             vet = _ler(d, "vetos.json")
             (ok if all((x.get("Materia") or {}).get("Numero") for x in vet) else erro)(f"{len(vet)} vetos com número")
             regras.append(regra_queda_vetos(resumo, resumo_anterior))
-            m = _encolheu(resumo, resumo_anterior, "processos_presidencia")
-            (erro if m else ok)(m or f"processos_presidencia: sem queda relevante ({(resumo or {}).get('processos_presidencia')})")
+            for k in ("processos_presidencia", "processos_executivo"):
+                m = _encolheu(resumo, resumo_anterior, k)
+                (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
         elif fonte == "discursos":
             chaves, futuras, sem_data = set(), 0, 0
             repetidas = 0

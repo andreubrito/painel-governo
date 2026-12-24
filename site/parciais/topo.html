@@ -1,12 +1,12 @@
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div class="aviso-demo" id="faixaDemo" hidden><b>Modo de demonstração.</b> <span class="aviso-demo__mais">O login por e-mail ainda não está ligado: até lá, o endereço principal fica aberto, só com dado público e fora dos buscadores.</span> <a href="/sobre#acesso">Saiba mais</a></div>
+<div class="aviso-demo" id="faixaDemo" role="region" aria-label="Aviso" hidden><b>Modo de demonstração.</b> <span class="aviso-demo__mais">O login por e-mail ainda não está ligado: até lá, o endereço principal fica aberto, só com dado público e fora dos buscadores.</span> <a href="/sobre#acesso">Saiba mais</a></div>
 <header class="cs" id="cs">
   <div class="cs__linha">
-    <a class="cs__marca" href="/" aria-label="{{NOME}}: página inicial"><span class="cs__nome">{{NOME}}</span><span class="cs__selo" title="Ferramenta em validação: números, textos e layout podem mudar">{{SELO}}</span></a>
-    <!--busca--><form class="cs__busca" id="csBusca" action="/busca" method="get" role="search">
+    <a class="cs__marca" href="/"><span class="cs__nome">{{NOME}}</span><span class="cs__selo" title="Ferramenta em validação: números, textos e layout podem mudar">{{SELO}}</span><span class="vis-oculto">, página inicial</span></a>
+    <!--busca--><form class="cs__busca" id="csBusca" action="/busca" method="get" role="search" aria-label="Buscar no painel">
       <label class="vis-oculto" for="buscaTopo">Buscar parlamentar, município, estado, partido, comissão ou proposição</label>
       <svg class="cs__lupa" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
-      <input id="buscaTopo" name="q" type="search" placeholder="Nome, cidade, partido ou projeto" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="csSug">
+      <input id="buscaTopo" name="q" type="search" placeholder="Nome, cidade ou projeto" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="csSug">
       <button type="submit">Buscar</button>
       <div class="cs__sug" id="csSug" role="listbox" aria-label="Sugestões da busca" hidden></div>
       <span class="vis-oculto" id="csSugN" role="status"></span>
@@ -19,7 +19,7 @@
         <li data-ar="congresso"><a class="cs-nav__area" href="/congresso">Congresso</a>
           <ul class="cs-nav__sub"><li><a href="/congresso">Hoje</a></li><li><a href="/congresso/pauta">Pauta</a></li><li><a href="/congresso/prazos">Prazos</a></li><li><a href="/congresso/semana">O que se votou</a></li><li><a href="/congresso/votacoes">Votações</a></li><li><a href="/congresso/proposicoes">Proposições</a></li><li><a href="/congresso/bancadas">Bancadas e comissões</a></li></ul></li>
         <li data-ar="emendas"><a class="cs-nav__area" href="/emendas">Emendas</a>
-          <ul class="cs-nav__sub"><li><a href="/emendas">Por autor</a></li><li><a href="/emendas?aba=partidos">Por partido</a></li><li><a href="/emendas?aba=estados">Por estado</a></li><li><a href="/emendas?aba=municipios">Por município</a></li><li><a href="/emendas?aba=areas">Por área</a></li><li><a href="/emendas?aba=emendas">Uma a uma</a></li><li><a href="/emendas?aba=novos">Empenhos novos</a></li></ul></li>
+          <ul class="cs-nav__sub"><li><a href="/emendas">Resumo</a></li><li><a href="/emendas?aba=autores">Por autor</a></li><li><a href="/emendas?aba=partidos">Por partido</a></li><li><a href="/emendas?aba=estados">Por estado</a></li><li><a href="/emendas?aba=municipios">Por município</a></li><li><a href="/emendas?aba=areas">Por área</a></li><li><a href="/emendas?aba=emendas">Uma a uma</a></li><li><a href="/emendas?aba=novos">Empenhos novos</a></li></ul></li>
         <li data-ar="cidades"><a class="cs-nav__area" href="/estados">Estados e municípios</a>
           <ul class="cs-nav__sub"><li><a href="/estados">Estados</a></li><li><a href="/municipios">Municípios</a></li><li><a href="/municipios?aba=prefeitos">Prefeitos</a></li><li><a href="/municipios?aba=repasses">Repasses da União</a></li><li><a href="/municipios?aba=programas">Programas federais</a></li></ul></li>
         <li data-ar="simuladores"><a class="cs-nav__area" href="/coalizoes">Simuladores</a>

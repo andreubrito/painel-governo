@@ -1,7 +1,8 @@
 """Recortes da área Emendas (arquivo do Portal da Transparência, em dados/base/emendas).
 
 Grava em recortes/emendas/:
-  painel.json        dicionários (tipos, áreas, autores, municípios), série anual de 2014 em diante por tipo,
+  painel.json        dicionários (tipos, áreas, autores, municípios), série anual de 2014 em diante por tipo, série por
+                     quem mandou (deputado, senador, bancada, comissão, relator) de 2020 em diante,
                      resumo dos pagamentos novos e autores sem ligação
   ano-<ano>.json     uma linha por emenda, ação e localidade do orçamento, de 2023 em diante (filtros e cortes da página)
   novos.json         o que mudou de um arquivo do Portal para o seguinte nos últimos 30 dias
@@ -23,7 +24,15 @@ from tratamento.emendas import ESTADOS, TIPOS, UF_IBGE, UF_NOME, Autores, norm, 
 DESDE = 2023                      # detalhe (linhas, fichas, cortes) a partir deste ano; antes, só a série anual
 BANCOS = ("00000000", "00360305")  # Banco do Brasil e Caixa: recebem para repassar (convênios e contratos de repasse)
 DIAS_NOVOS = 30
+GRUPOS_DESDE = 2020                # série por quem mandou; a ligação do autor com a Casa vai até 2019
 MINUSCULAS = {"de", "da", "do", "das", "dos", "e", "d'"}
+
+
+def grupo(a):
+    """Quem mandou a emenda: d deputado, s senador, b bancada estadual, c comissão, r relator-geral e autor sem nome na fonte."""
+    if a["t"] == "parlamentar":
+        return "s" if a["casa"] == "senado" else "d"
+    return {"bancada": "b", "comissao": "c"}.get(a["t"], "r")
 
 
 def nome_proprio(s):
@@ -145,7 +154,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
                 est = re.sub(r"^BANCADA\s+(DO|DA|DE|DOS|DAS)\s+", "", sem_acento(nome or "").upper()).strip()
                 uf = UF_NOME.get(est)
                 idx_autor[k] = len(autores)
-                prep = (re.match(r"^BANCADA\s+(DO|DA|DE|DOS|DAS)\s", sem_acento(nome or "").upper()) or [None, "DE"])[1].lower()
+                prep = "do" if uf == "TO" else (re.match(r"^BANCADA\s+(DO|DA|DE|DOS|DAS)\s", sem_acento(nome or "").upper()) or [None, "DE"])[1].lower()   # o Portal escreve "BANCADA DE TOCANTINS"
                 autores.append({"k": k, "n": f"Bancada {prep} {ESTADOS[uf]}" if uf else titulo(nome or "Bancada"),
                                 "pid": None, "casa": None, "partido": None, "uf": uf, "t": "bancada", "ex": None, "cods": []})
         elif tid == "comissao":
@@ -187,6 +196,15 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
     serie = [[a, tipo_i.get(t, -1), n, nc, _r(em), _r(li), _r(pa), _r(rp)] for a, t, n, nc, em, li, pa, rp in q(
         """select ano, tipo, count(*), count(distinct codigo), sum(empenhado), sum(liquidado), sum(pago), sum(rap_pago)
            from e group by 1, 2 order by 1, 2""")]
+
+    por_grupo = defaultdict(lambda: [0, 0.0, 0.0])
+    for a, cod, nome, t, nc, em, pa in q(f"""select ano, cod_autor, autor, tipo, count(distinct codigo), sum(empenhado), sum(pago) + sum(rap_pago)
+                                             from e where ano >= {GRUPOS_DESDE} group by all"""):
+        x = por_grupo[(grupo(autores[chave_autor[(cod, nome, a, t)]]), a)]
+        x[0] += nc
+        x[1] += float(em or 0)
+        x[2] += float(pa or 0)
+    grupos = [[g, a, v[0], _r(v[1]), _r(v[2])] for (g, a), v in sorted(por_grupo.items())]
 
     # ---------------------------------------------------------------- linhas de 2023 em diante
     mun_ibge = {}
@@ -263,10 +281,10 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
     # ---------------------------------------------------------------- painel.json
     gravar(saida, "emendas/painel.json", {
         "fonte": fonte, "anos": anos, "anos_detalhe": anos_det, "desde": DESDE,
-        "tipos": [[TIPOS[t][0], TIPOS[t][1], t] for t in tipos], "funcoes": funcoes,
+        "tipos": [[TIPOS[t][0], TIPOS[t][1], t] for t in tipos], "funcoes": [AREAS.get(f, f) for f in funcoes],
         "autores": [{k: v for k, v in a.items() if k != "k"} | {"id": a["k"]} for a in autores],
         "mun_ibge": mun_ibge,
-        "serie": serie, "novos": resumo_novos, "sem_ligacao": sem_ligacao,
+        "serie": serie, "grupos": grupos, "novos": resumo_novos, "sem_ligacao": sem_ligacao,
         "arquivo_modificado_em": coleta.get("arquivo_modificado_em")})
 
     # ---------------------------------------------------------------- resumos para fichas, partido e Hoje

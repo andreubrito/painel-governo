@@ -21,7 +21,7 @@ concurrency:
 jobs:
   site:
     runs-on: ubuntu-latest
-    timeout-minutes: 130   # a coleta das fontes do zero leva de 20 a 35 minutos; os repasses, quando não há cópia, mais 12; o navegador, de 25 a 40
+    timeout-minutes: 130   # a coleta das fontes do zero leva de 20 a 35 minutos; os repasses, quando não há cópia, mais 12; o navegador, de 10 a 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -115,11 +115,25 @@ jobs:
           PY
       - name: Montagem do site
         run: python scripts/montar_site.py
+      # as rotas e as interações são repartidas em três processos, que rodam ao mesmo tempo (a máquina tem quatro núcleos)
       - name: Navegador
         run: |
           python scripts/servir.py 8000 &
           sleep 2
-          node testes/navegador.js http://localhost:8000 --capturas capturas
+          for k in 1 2 3; do node testes/navegador.js http://localhost:8000 --parte $k/3 --capturas capturas > parte$k.txt 2>&1 & ps[$k]=$!; done
+          ruim=0
+          for k in 1 2 3; do wait ${ps[$k]} || ruim=1; echo "::group::parte $k de 3"; cat parte$k.txt; echo "::endgroup::"; done
+          grep -hE "^ERRO|com problema" parte?.txt || true
+          exit $ruim
+      # em 24/12/2026 o servidor de fotos do Senado não respondeu e a página de Emendas pediu uma foto que não existia
+      - name: Fotos que não baixaram viram iniciais (sem os senadores e sem metade dos deputados)
+        run: |
+          mkdir -p dados/semfoto && cp -al dados/recortes dados/semfoto/recortes
+          rm dados/semfoto/recortes/fotos/senado-*.webp dados/semfoto/recortes/fotos/camara-*[02468].webp
+          python scripts/montar_site.py --dados dados/semfoto --saida dados/semfoto/site
+          python scripts/servir.py 8002 dados/semfoto/site &
+          sleep 2
+          node testes/navegador.js http://localhost:8002 --rotas "/emendas,/emendas?casa=senado&ano=todos,/congresso/bancadas?casa=senado,/partido?sigla=PT,/parlamentar?id=senado-5672,/busca?q=jaques,/municipio?id=2611606&aba=emendas,/estado?uf=PE&aba=politica"
       - name: Simulação de queda de uma fonte (o dado anterior tem de valer)
         run: |
           PAINEL_FOTOS_SEGUNDOS=0 PAINEL_FOLHAS_SEGUNDOS=0 PAINEL_SATELITE_SEGUNDOS=0 PAINEL_DERRUBAR=senado python pipeline.py --fontes senado

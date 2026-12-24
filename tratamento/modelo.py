@@ -72,6 +72,11 @@ def rotulo_prop(chave):
     return f"{t} {n}/{a}"
 
 
+def _apelido(x):
+    """O nome de uso que o Senado registra ("Reforma tributária"); às vezes são dois, um por linha."""
+    return "; ".join(t for t in (re.sub(r"\s+", " ", t).strip(" .;") for t in (x.get("apelido") or "").splitlines()) if t) or None
+
+
 class Modelo:
     """Tudo que os recortes precisam, montado a partir da base."""
 
@@ -172,12 +177,9 @@ class Modelo:
         for p in ler(self.base, "camara", "partidos.json"):
             s = partido(p["sigla"])
             st = p.get("status") or {}
-            lider = st.get("lider") or {}
-            mid = re.search(r"/deputados/(\d+)", lider.get("uri") or "")
             self.partidos.setdefault(s, {"sigla": s, "nome": p.get("nome"), "camara": {}, "senado": {}})
             self.partidos[s]["nome"] = p.get("nome")
-            self.partidos[s]["camara"] = {"id": p["id"], "lider": f"camara-{mid.group(1)}" if mid else None, "lider_nome": lider.get("nome"),
-                                          "situacao": st.get("situacao"), "logo": p.get("urlLogo")}
+            self.partidos[s]["camara"] = {"id": p["id"], "lider": None, "situacao": st.get("situacao"), "logo": p.get("urlLogo")}
         self.blocos_camara = []
         brutos = ler(self.base, "camara", "blocos.json")
         com_lista = {partido(x.get("sigla")) for b in brutos for x in b.get("partidos", [])}
@@ -202,6 +204,16 @@ class Modelo:
             self.lideres_camara.append(item)
             if pid in self.parl:
                 self.parl[pid]["liderancas"].append({"cargo": l.get("titulo"), "bancada": l["bancada"]["nome"], "casa": "camara", "desde": l.get("dataInicio")})
+        # Quem lidera cada partido vem das lideranças vigentes: o campo "líder" da ficha do partido na API fica parado no
+        # tempo ou traz quem lidera outra coisa (em 23/12/2026, o PL aparecia com quem lidera a Minoria no Congresso).
+        titulos = {"Líder": "Líder", "Líder Administrativo": "Liderança administrativa", "Representante": "Representante"}
+        for s, info in self.partidos.items():
+            if "id" not in info["camara"]:
+                continue
+            do_partido = [(i["pid"], titulos[i["titulo"]]) for i in self.lideres_camara if i["tipo"] == "Partido Político" and partido(i["bancada"]) == s and i["titulo"] in titulos]
+            da_federacao = [(i["pid"], "Líder da federação") for i in self.lideres_camara if i["titulo"] == "Líder" and i["bancada"].startswith("Federação") and "," not in i["bancada"]
+                            and (self.parl.get(i["pid"]) or {}).get("partido") == s]
+            info["camara"]["lider"], info["camara"]["lider_titulo"] = (do_partido + da_federacao + [(None, None)])[0]
         for o in ler(self.base, "camara", "comissoes.json"):
             oid = f"camara-{o['id']}"
             membros = []
@@ -302,7 +314,7 @@ class Modelo:
             vid2 = f"camara-{vid}"
             self.votacoes[vid2] = {
                 "id": vid2, "casa": "camara", "cod": vid, "data": data, "hora": (dh or "")[11:16], "descricao": desc,
-                "resultado": "Aprovado" if aprov == "1" else "Rejeitado" if aprov == "0" else None,
+                "resultado": _resultado_camara(aprov, desc),
                 "placar": {"sim": int(s or 0), "nao": int(n or 0), "outros": int(o or 0)}, "registrados": nv,
                 "orient_gov": _orient(og), "prop": k, "prop_ementa": em, "evento": evento,
                 "url": f"https://www.camara.leg.br/presenca-comissoes/votacao-portal?reuniao={evento}&itemVotacao={vid.split('-')[-1]}" if evento and evento != "0" else None,
@@ -329,7 +341,7 @@ class Modelo:
                 cont = Counter(_voto(x.get("tipoVoto")) for x in v["votos"])
                 og = next((o.get("orientacaoVoto") for o in v.get("orientacoes", []) if o.get("siglaPartidoBloco") == "Governo"), None)
                 self.votacoes[vid2] = {"id": vid2, "casa": "camara", "cod": v["id"], "data": v["data"], "hora": (v.get("dataHoraRegistro") or "")[11:16],
-                                       "descricao": v.get("descricao"), "resultado": "Aprovado" if v.get("aprovacao") == 1 else "Rejeitado" if v.get("aprovacao") == 0 else None,
+                                       "descricao": v.get("descricao"), "resultado": _resultado_camara(v.get("aprovacao"), v.get("descricao")),
                                        "placar": {"sim": cont.get("S", 0), "nao": cont.get("N", 0), "outros": sum(cont.values()) - cont.get("S", 0) - cont.get("N", 0)},
                                        "registrados": len(v["votos"]), "orient_gov": _orient(og), "prop": None, "provisoria": True,
                                        "orientacoes": [[o.get("siglaPartidoBloco"), o.get("orientacaoVoto")] for o in v.get("orientacoes", [])],
@@ -382,7 +394,7 @@ class Modelo:
             pid = f"senado-{l['codigoParlamentar']}" if l.get("casa") in ("SF", "CN") else None
             item = {"pid": pid, "nome": l.get("nomeParlamentar"), "casa": l.get("casa"), "cargo": l.get("descricaoTipoLideranca"),
                     "unidade": l.get("descricaoTipoUnidadeLideranca"), "partido": partido(l.get("siglaPartidoFiliacao")), "desde": l.get("dataDesignacao"),
-                    "sigla_tipo": l.get("siglaTipoLideranca"), "sigla_unidade": l.get("siglaTipoUnidadeLideranca")}
+                    "sigla_tipo": l.get("siglaTipoLideranca"), "sigla_unidade": l.get("siglaTipoUnidadeLideranca"), "bloco": l.get("nomeBloco")}
             self.liderancas.append(item)
             if pid and pid in self.parl:
                 self.parl[pid]["liderancas"].append({"cargo": l.get("descricaoTipoLideranca"), "bancada": l.get("descricaoTipoUnidadeLideranca"), "casa": "senado", "desde": l.get("dataDesignacao")})
@@ -432,7 +444,7 @@ class Modelo:
                 "hora": ((o or {}).get("dataInicioVotacao") or "")[11:16], "descricao": v.get("descricaoVotacao"),
                 "resultado": {"A": "Aprovado", "R": "Rejeitado"}.get(v.get("resultadoVotacao")), "placar": placar,
                 "registrados": sum(cont.get(x, 0) for x in ("S", "N", "A", "O")), "orient_gov": _orient(og), "prop": k,
-                "prop_ementa": v.get("ementa"), "secreta": secreta,
+                "prop_ementa": v.get("ementa"), "secreta": secreta, "ordem": int(v.get("codigoSessao") or 0) * 1000 + int(v.get("sequencialSessao") or 0),
                 "orientacoes": [[x.get("partido"), x.get("voto")] for x in (o or {}).get("orientacoesLideranca") or []],
                 "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{v['codigoMateria']}" if v.get("codigoMateria") else None,
                 "id_processo": v.get("idProcesso"),
@@ -470,6 +482,29 @@ class Modelo:
                 self.props[k]["senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"),
                                            "data": x.get("dataSituacaoAtual"), "norma": x.get("normaGerada"), "tramitando": x.get("tramitando"),
                                            "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
+        # situação oficial no Senado, lei gerada, nome de uso e a Casa em que começou, das que passaram por lá. Quando houve duas
+        # passagens (a da iniciativa e a da volta com o texto da Câmara), vale a última
+        por_chave = defaultdict(list)
+        for lst in (ler(self.base, "senado", "processos_senado.json") if existe(self.base, "senado", "processos_senado.json") else {}).values():
+            for x in lst:
+                mm = re.match(r"([A-Z]+) (\d+)/(\d{4})", x.get("identificacao") or "")
+                if mm:
+                    por_chave[chave_prop(*mm.groups())].append(x)
+        for k, lst in por_chave.items():
+            p = self.props.get(k)
+            if p is None:
+                continue
+            lst.sort(key=lambda x: x.get("dataApresentacao") or "")
+            x, inicial = lst[-1], next((y for y in lst if y.get("objetivo") == "Iniciadora"), None)
+            p["origem"], p["apelido"] = "senado" if inicial else "camara", _apelido(x) or _apelido(lst[0])
+            if not (p.get("senado") or {}).get("situacao"):
+                p["senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"), "data": x.get("dataSituacaoAtual"),
+                               "tramitando": x.get("tramitando"),
+                               "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
+            p["senado"]["norma"] = p["senado"].get("norma") or next((y["normaGerada"] for y in lst if y.get("normaGerada")), None)
+            if not p["autores"]:
+                autores = [t.strip() for t in ((inicial or x).get("autoria") or "").split(", ") if t.strip()]
+                p["autores"], p["n_autores"] = [{"pid": None, "nome": t} for t in autores], len(autores)
 
     # ------------------------------------------------------------------ Congresso
     def _congresso(self):
@@ -529,6 +564,21 @@ class Modelo:
             p["congresso" if mm.group(1) == "PLN" else "senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"),
                                     "data": x.get("dataSituacaoAtual"), "tramitando": x.get("tramitando"),
                                     "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}" if x.get("codigoMateria") else None}
+        # o que o Executivo mandou: o nome de uso ("Reajuste dos policiais do DF") e, do que já saiu do Congresso, o desfecho e a lei gerada
+        for x in ler(self.base, "congresso", "processos_executivo.json") if existe(self.base, "congresso", "processos_executivo.json") else []:
+            mm = re.match(r"(MPV|PLN|PL|PLP|PEC) (\d+)/(\d{4})$", x.get("identificacao") or "")
+            p = self.props.get(chave_prop(*mm.groups())) if mm else None
+            if p is None:
+                continue
+            p["apelido"] = _apelido(x) or p.get("apelido")
+            if not x.get("situacaoAtual") or x.get("tramitando") != "Não":
+                continue
+            campo, mp = "congresso" if mm.group(1) in ("MPV", "PLN") else "senado", mm.group(1) == "MPV"
+            if not p.get(campo):
+                p[campo] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x["situacaoAtual"], "data_situacao" if mp else "data": x.get("dataSituacaoAtual"),
+                            "tramitando": False if mp else "Não", "url": None if not x.get("codigoMateria") else
+                            (f"https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/{x['codigoMateria']}" if mp else f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{x['codigoMateria']}")}
+            p[campo]["norma"] = p[campo].get("norma") or x.get("normaGerada")
 
     # ------------------------------------------------------------------ TSE
     def _tse(self):
@@ -579,7 +629,7 @@ class Modelo:
                     pa[0] += ok
                     pa[1] += 1
             v["alinhados"] = al
-            v["governo_venceu"] = (v.get("resultado") == "Aprovado") == (og == "S") if v.get("resultado") else None
+            v["governo_venceu"] = (v.get("resultado") in SIM_VENCEU) == (og == "S") if v.get("resultado") else None
         for pid, (a, n) in por_parl.items():
             if pid in self.parl:
                 self.parl[pid]["governismo"] = {"alinhados": a, "votos": n, "taxa": round(100 * a / n, 1) if n else None,
@@ -773,6 +823,19 @@ def _voto(v):
     if v.startswith(("art. 17", "artigo 17", "presidente")):
         return "P"
     return "X"  # ausência, licença, missão, não registrou voto etc.
+
+
+SIM_VENCEU = ("Aprovado", "Texto mantido")
+
+
+def _resultado_camara(aprovacao, descricao):
+    """Aprovado ou Rejeitado, como a Câmara marca. Na votação de destaque a marca vem vazia e quem diz o resultado é a
+    descrição: vota-se Sim para manter o trecho no texto ("Mantido o texto") e, sem os votos necessários, ele sai
+    ("Suprimido o texto", às vezes com mais Sim do que Não, porque emenda à Constituição pede 308)."""
+    if str(aprovacao) in ("0", "1"):
+        return "Aprovado" if str(aprovacao) == "1" else "Rejeitado"
+    d = (descricao or "").strip().lower()
+    return "Texto mantido" if d.startswith("mantid") else "Texto suprimido" if d.startswith("suprimid") else None
 
 
 def _orient(o):

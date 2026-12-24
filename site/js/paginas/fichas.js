@@ -2,17 +2,17 @@
    Emenda paga já está dentro dos repasses: os dois números nunca são somados. */
 window.T = (function () {
   'use strict';
-  const { esc, data } = P;
+  const { esc, data } = P, { fontes, mesAno } = F;
   const { n, R, Rx, pc, part, plural, soma, MES } = Q;
   const CAPITAIS_BR = '5300108', NORONHA = '2605459';
   const UF_DO_CODIGO = { 11: 'RO', 12: 'AC', 13: 'AM', 14: 'RR', 15: 'PA', 16: 'AP', 17: 'TO', 21: 'MA', 22: 'PI', 23: 'CE', 24: 'RN', 25: 'PB', 26: 'PE', 27: 'AL', 28: 'SE', 29: 'BA', 31: 'MG', 32: 'ES', 33: 'RJ', 35: 'SP', 41: 'PR', 42: 'SC', 43: 'RS', 50: 'MS', 51: 'MT', 52: 'GO', 53: 'DF' };
   const linhaObj = (campos, l) => Object.fromEntries(campos.map((c, i) => [c, l[i]]));
   const csvVal = k => x => P.reaisCsv(typeof k === 'function' ? k(x) : x[k]);
-  const fontes = (ref, ids, extra) => { const fs = ids.map(k => ref.fontes[k]).filter(Boolean); return !fs.length ? '' : P.fonte({ fontes: [...new Set(fs.flatMap(f => f.fontes))], atualizado_em: fs.map(f => f.atualizado_em).filter(Boolean).sort()[0] }, extra); };
   // "novembro e dezembro de 2026": meses que o Portal ainda não fechou
-  const NOMES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-  const mesAno = m => `${NOMES[m % 100 - 1]} de ${Math.floor(m / 100)}`;
-  const incompletos = ref => { const ms = ref.rep.incompletos || []; return !ms.length ? '' : `${P.maiuscula(ms.map((m, i) => i < ms.length - 1 && Math.floor(m / 100) === Math.floor(ms[i + 1] / 100) ? NOMES[m % 100 - 1] : mesAno(m)).join(' e '))} ${ms.length > 1 ? 'estão incompletos' : 'está incompleto'} na fonte.`; };
+  const incompletos = ref => { const ms = ref.rep.incompletos || []; return !ms.length ? '' : `${P.maiuscula(ms.map((m, i) => i < ms.length - 1 && Math.floor(m / 100) === Math.floor(ms[i + 1] / 100) ? F.MES[m % 100 - 1] : mesAno(m)).join(' e '))} ${ms.length > 1 ? 'estão incompletos' : 'está incompleto'} na fonte.`; };
+
+  // estorno ou devolução maior que o repasse: a página diz o que é o número com sinal de menos (j = o ano que as tabelas mostram)
+  const negativo = (j, ...rs) => rs.some(r => r && (r.meses.some(x => x[0] + x[1] < 0) || r.blocos.some(([, vs]) => vs[j] < 0) || r.acoes.some(([, , vs]) => vs[j] < 0))) ? ' Valor negativo é estorno ou devolução maior que o pago no período, como está na fonte.' : '';
 
   // quem está na prefeitura, em uma linha: "Fulano, PSD"
   const governa = m => m.id === NORONHA ? 'Distrito do estado, sem prefeito' : m.id === CAPITAIS_BR ? 'Governo do Distrito Federal' : m.pref ? `${esc(m.pref)}${m.part ? `, ${esc(part(m.part))}` : ''}` : 'Prefeito a confirmar';
@@ -130,5 +130,5 @@ window.T = (function () {
   }
   const nomePac = t => String(t).replace(/^Novo PAC - /, '').replace(/ - OGU$/, '').replace('Cidades Sustentáveis e Resilientes - ', '').replace('Prevenção a Desastres Naturais: ', '');
 
-  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, governa, TIPO, emendas, porAno, notaEm, barraPaga, abaEmendas, ligaEmendas, meses, nomeBloco, deOnde, porTipo, porAcao, doTurno, presidente, pcPres, tituloPres, csvUrna, deputados, linhaBf, fgts, nomePac };
+  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, doTurno, presidente, pcPres, tituloPres, csvUrna, deputados, linhaBf, fgts, nomePac };
 })();

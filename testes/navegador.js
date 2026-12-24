@@ -17,7 +17,8 @@
    extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico.
 
    Uso: node testes/navegador.js [endereço-base] [--capturas pasta] [--rotas /,/busca?q=lula] [--falha-esperada regex]
-        [--so-interacoes] (pula as rotas e repete só as interações)
+        [--so-interacoes] (pula as rotas e repete só as interações) [--blocos semana,municipios] (só estes blocos de interações)
+        [--parte 1/3] (um terço das rotas e das interações, para rodar três processos ao mesmo tempo)
    Exemplo: node testes/navegador.js http://localhost:8000 --capturas /tmp/capturas
    Com --falha-esperada (depois de uma queda simulada de fonte), cada rota tem de mostrar ao menos um aviso de falha
    visível, e todos os avisos visíveis têm de casar com a expressão. Sem a opção, qualquer aviso de falha é problema.
@@ -26,15 +27,18 @@
 const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
+// os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
+const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
 const SELO_RESUMO = /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;   // "texto oficial" ou qual texto foi lido e a data dele
 const ROTAS_PADRAO = [
   '/', '/congresso', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
   '/congresso/votacoes', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
   '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/parlamentar?id=camara-160541&aba=votos', '/parlamentar?id=camara-160541&aba=discursos',
   '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
-  '/emendas', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
+  '/emendas', '/emendas?casa=senado&ano=todos', '/emendas?aba=autores', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
   '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=5300108', '/municipio?id=2605459',
   '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=DF', '/busca?q=recife',
@@ -47,8 +51,14 @@ const ROTAS_PADRAO = [
   const iCap = args.indexOf('--capturas');
   const capturas = iCap >= 0 ? args[iCap + 1] : null;
   const iRot = args.indexOf('--rotas');
-  const rotas = iRot >= 0 ? args[iRot + 1].split(',') : ROTAS_PADRAO;
-  const larguras = args.includes('--so-interacoes') ? [] : args.includes('--so-celular') ? [390] : LARGURAS;
+  const iPar = args.indexOf('--parte'), [parte, partes] = iPar >= 0 ? args[iPar + 1].split('/').map(Number) : [1, 1];
+  const naParte = (_, i) => i % partes === parte - 1;
+  const rotas = (iRot >= 0 ? args[iRot + 1].split(',') : ROTAS_PADRAO).filter(naParte);
+  const iBlo = args.indexOf('--blocos'), blocos = iBlo >= 0 ? args[iBlo + 1].split(',') : BLOCOS.filter(naParte);
+  const semBloco = blocos.filter(b => !BLOCOS.includes(b));
+  if (semBloco.length) { console.error(`bloco desconhecido: ${semBloco.join(', ')}. Os que existem: ${BLOCOS.join(', ')}`); process.exit(2); }
+  const so = (bloco, ls) => blocos.includes(bloco) ? ls : [];
+  const larguras = args.includes('--so-interacoes') || iBlo >= 0 ? [] : args.includes('--so-celular') ? [390] : LARGURAS;
   const iFal = args.indexOf('--falha-esperada');
   const falhaEsperada = iFal >= 0 ? new RegExp(args[iFal + 1]) : null;
   const extra = process.env.PAINEL_BYPASS ? { 'x-vercel-protection-bypass': process.env.PAINEL_BYPASS } : {};
@@ -144,7 +154,7 @@ const ROTAS_PADRAO = [
   // ---------- interações (só na conferência completa) ----------
   if (iRot < 0 && !falhaEsperada) {
     const confere = (ok, nome, det) => { if (!ok) problemas++; console.log(`${ok ? 'ok ' : 'ERRO'} ${nome}${ok ? '' : '  ' + JSON.stringify(det)}`); };
-    for (const w of [390, 1280]) {
+    for (const w of so('voltar', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       try {
@@ -169,7 +179,7 @@ const ROTAS_PADRAO = [
       await ctx.close();
     }
     // Hoje e Pauta: resumo do dia, ordem por urgência, bloco vazio em uma linha, cancelados e prazos resolvidos fora do alerta
-    for (const w of [390, 1280]) {
+    for (const w of so('hoje', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       const L = String(w).padStart(4);
@@ -188,7 +198,7 @@ const ROTAS_PADRAO = [
             frases: frases.length, visiveis: frases.filter(visivel).length,
             letra: frases.length ? parseFloat(getComputedStyle(frases[0].querySelector('.resumo__txt')).fontSize) : 0,
             alvosSemBloco: [...document.querySelectorAll('#hojeResumo a.resumo__rot')].map(a => a.getAttribute('href')).filter(x => !document.querySelector(x)),
-            ordem: ['hojeResumo', 'vence', 'novo', 'pauta', 'lista', 'semana'].map(topo),
+            ordem: ['hojeResumo', 'vence', 'novo', 'pauta', 'semana', 'quadro', 'lista'].map(topo),
             vazios: ['vence', 'novo', 'pauta', 'semana'].map(id => document.querySelectorAll(`#${id} .vazio`).length),
             abertosForaDaLista: (d.prazos_7 || []).filter(p => p.chave && !naLista.has(p.chave)).map(p => p.chave),
             resolvidosNaLista: (d.prazos_resolvidos_7 || []).filter(p => naLista.has(p.chave)).map(p => p.chave),
@@ -199,7 +209,8 @@ const ROTAS_PADRAO = [
           };
         });
         confere(h.frases >= 1 && h.frases <= 5 && h.visiveis === h.frases && h.letra >= 16 && !h.alvosSemBloco.length, `${L} Hoje abre com o resumo do dia: de 1 a 5 frases visíveis, cada uma com o bloco a que leva`, h);
-        confere(h.ordem.every((y, i) => y >= 0 && (i === 0 || y > h.ordem[i - 1])), `${L} Hoje em ordem de urgência: resumo, prazos, novo, pauta de hoje, sua lista, semana`, h.ordem);
+        // no computador, a pauta de hoje e o resto da semana ficam lado a lado
+        confere(h.ordem.every((y, i) => y >= 0 && (i === 0 || y > h.ordem[i - 1] || (i === 4 && w > 860 && y === h.ordem[3]))), `${L} Hoje em ordem de urgência: resumo, prazos, novo, agenda (hoje e semana), o Governo no Plenário, sua lista`, h.ordem);
         confere(h.vazios.every(n => n <= 1), `${L} bloco sem conteúdo ocupa uma linha só`, h.vazios);
         confere(!h.abertosForaDaLista.length && !h.resolvidosNaLista.length && (!h.resolvidos || h.notaResolvidos), `${L} prazo em aberto na lista de alerta; prazo já resolvido fora dela e citado na nota`, h);
         confere((h.fora ? h.avisoFora : true) && h.naPauta <= h.mantidos && !h.canceladoNaPauta, `${L} cancelamento e adiamento ditos por extenso, fora da pauta de hoje e da semana`, h);
@@ -229,7 +240,7 @@ const ROTAS_PADRAO = [
       await ctx.close();
     }
     // Navegação e busca (lote 3 de UX): cabeçalho fixo e igual nos simuladores, busca com sugestões e atalhos
-    for (const w of [390, 1280]) {
+    for (const w of so('navegacao', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       const L = String(w).padStart(4);
@@ -276,7 +287,7 @@ const ROTAS_PADRAO = [
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 27 && m.visiveis === 27 && m.areas === 4 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as quatro áreas à vista sem rolar e os 27 links, e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 28 && m.visiveis === 28 && m.areas === 4 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as quatro áreas à vista sem rolar e os 28 links, e fecha com Esc`, { ...m, fechou });
         }
 
         // 2. busca: sugestões ao digitar, tolerância a erro, apelido de MP, número de proposição, índice pesado só quando preciso
@@ -367,20 +378,20 @@ const ROTAS_PADRAO = [
         await abrir('/congresso/bancadas');
         await pg.click('.atalhos a[href="#senado-blocos"]'); await pg.waitForTimeout(400);
         const a1 = await pg.evaluate(() => ({ t: Math.round(document.getElementById('senado-blocos').getBoundingClientRect().top), fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')), y: Math.round(scrollY), n: document.querySelectorAll('.atalhos a').length }));
-        confere(a1.n === 9 && a1.y > 300 && a1.t >= a1.fixo && a1.t <= a1.fixo + 60, `${L} Bancadas: o atalho leva a “Blocos e federações” do Senado, logo abaixo do que fica fixo`, a1);
+        confere(a1.n === 7 && a1.y > 300 && a1.t >= a1.fixo && a1.t <= a1.fixo + 60, `${L} Bancadas: o atalho leva a “Blocos e federações” do Senado, logo abaixo do que fica fixo`, a1);
         await abrir('/congresso/pauta?todos=1');
-        const dias = await pg.locator('.atalhos a').count();
+        const dias = await pg.locator('.dias a').count();
         if (dias) {
-          await pg.locator('.atalhos a').last().click(); await pg.waitForTimeout(400);
+          await pg.locator('.dias a').last().click(); await pg.waitForTimeout(400);
           const a2 = await pg.evaluate(() => { const e = document.querySelector(location.hash); return { hash: location.hash, t: e ? Math.round(e.querySelector('h2').getBoundingClientRect().top) : -1, fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')), secoes: document.querySelectorAll('#lista > section.bloco').length,
             fim: scrollY + innerHeight >= document.documentElement.scrollHeight - 2, alt: innerHeight }; });
           // o último dia pode ser curto: aí a página chega ao fim antes de o título encostar no alto
-          confere(dias === a2.secoes && a2.t >= a2.fixo && (a2.t <= a2.fixo + 80 || (a2.fim && a2.t < a2.alt - 60)), `${L} Pauta: um atalho por dia da semana (${dias}), e ele leva ao dia`, { dias, ...a2 });
-        } else console.log(`ok  ${L} Pauta: semana com um dia só, sem linha de atalhos`);
+          confere(dias === a2.secoes && a2.t >= a2.fixo && (a2.t <= a2.fixo + 80 || (a2.fim && a2.t < a2.alt - 60)), `${L} Pauta: uma coluna por dia com sessão (${dias}), e ela leva ao dia`, { dias, ...a2 });
+        } else confere(false, `${L} Pauta: colunas dos dias da semana`, { erro: 'nenhum dia com sessão na semana escolhida' });
         await abrir('/congresso/proposicoes');
-        const fase = await pg.evaluate(() => { const b = document.querySelector('#cif [data-fase]'); return { fase: b.dataset.fase, n: b.querySelector('.cifra__n').textContent.trim() }; });
-        await pg.click('#cif [data-fase]'); await pg.waitForTimeout(400);
-        const a3 = await pg.evaluate(() => ({ url: new URLSearchParams(location.search).get('fase'), apertado: document.querySelector('#cif [data-fase]').getAttribute('aria-pressed'), contagem: (document.querySelector('#t .contagem') || {}).textContent || '',
+        const fase = await pg.evaluate(() => { const b = document.querySelector('#cif .pp[data-fase]'); return { fase: b.dataset.fase, n: b.querySelector('b').textContent.trim() }; });
+        await pg.click('#cif .pp[data-fase]'); await pg.waitForTimeout(400);
+        const a3 = await pg.evaluate(() => ({ url: new URLSearchParams(location.search).get('fase'), apertado: document.querySelector('#cif .pp[data-fase]').getAttribute('aria-pressed'), contagem: (document.querySelector('#t .contagem') || {}).textContent || '',
           t: Math.round(document.getElementById('t').getBoundingClientRect().top), alt: innerHeight }));
         confere(a3.url === fase.fase && a3.apertado === 'true' && a3.contagem.startsWith(fase.n + ' ') && a3.t < a3.alt, `${L} Proposições: o número da fase “${fase.fase}” filtra a lista (${fase.n}) e a lista fica à vista`, { fase, ...a3 });
 
@@ -388,15 +399,15 @@ const ROTAS_PADRAO = [
         // os números do alto somam: total = grupos, grupo = fases, e o total é o tamanho da lista sem filtro de fase
         await abrir('/congresso/proposicoes');
         const soma = await pg.evaluate(() => {
-          const n = e => +e.querySelector('.cifra__n').textContent.replace(/\D/g, '');
-          return { total: n(document.querySelector('#cif .soma__total')), lista: +(document.querySelector('#t .contagem').textContent.split(' ')[0].replace(/\D/g, '')),
-            grupos: [...document.querySelectorAll('#cif .soma__grupo')].map(g => ({ id: g.querySelector(':scope > .cifra').dataset.fase, n: n(g.querySelector(':scope > .cifra')), partes: [...g.querySelectorAll('.soma__partes .cifra')].map(n) })) };
+          const n = e => +e.textContent.replace(/\D/g, '');
+          return { total: n(document.querySelector('#total b')), lista: +(document.querySelector('#t .contagem').textContent.split(' ')[0].replace(/\D/g, '')),
+            grupos: [...document.querySelectorAll('#cif [data-grupo]')].map(g => ({ id: g.querySelector('.pp-tit').dataset.fase, n: n(g.querySelector('.pp-tit b')), partes: [...g.querySelectorAll('.pp > b')].map(n) })) };
         });
         const mais = (x, y) => x + y;
         confere(soma.grupos.length === 2 && soma.total === soma.lista && soma.total === soma.grupos.map(g => g.n).reduce(mais, 0) && soma.grupos.every(g => g.partes.length && g.n === g.partes.reduce(mais, 0)),
           `${L} Proposições: os números do alto somam (${soma.total} = ${soma.grupos.map(g => g.n).join(' + ')}, e cada grupo é a soma das suas fases)`, soma);
-        await pg.click('#cif .soma__grupo:last-child > .cifra'); await pg.waitForTimeout(400);
-        const desf = await pg.evaluate(() => ({ lista: +(document.querySelector('#t .contagem').textContent.split(' ')[0].replace(/\D/g, '')), total: +document.querySelector('#cif .soma__total .cifra__n').textContent.replace(/\D/g, ''), url: new URLSearchParams(location.search).get('fase') }));
+        await pg.click('#cif [data-grupo="desfecho"] .pp-tit'); await pg.waitForTimeout(400);
+        const desf = await pg.evaluate(() => ({ lista: +(document.querySelector('#t .contagem').textContent.split(' ')[0].replace(/\D/g, '')), total: +document.querySelector('#total b').textContent.replace(/\D/g, ''), url: new URLSearchParams(location.search).get('fase') }));
         confere(desf.lista === soma.grupos[1].n && desf.total === soma.total && desf.url === soma.grupos[1].id, `${L} Proposições: o grupo “com desfecho” filtra a lista (${soma.grupos[1].n}) e o total continua ${soma.total}`, desf);
         // situação em caixa normal e órgão por extenso (quando a coleta trouxe o nome)
         await abrir('/congresso/proposicoes');
@@ -417,22 +428,26 @@ const ROTAS_PADRAO = [
           const vis = [...fa.querySelectorAll(':scope > span')].filter(sg => !sg.firstElementChild.hidden);
           const rs = vis.map(sg => ({ r: sg.firstElementChild.getBoundingClientRect(), seg: sg.getBoundingClientRect() }));
           return { partidos: fa.children.length, siglas: vis.length, cabem: rs.every(x => x.r.width > 5 && x.r.right <= x.seg.right + 1), separadas: rs.every((x, k) => !k || x.r.left >= rs[k - 1].r.right),
-            legenda: fa.parentElement.parentElement.querySelectorAll('.faixa-rot__tom').length >= 1 };
+            // o trecho sem nome é de partido que está na tabela logo abaixo e na leitura em voz alta da faixa
+            lida: (fa.getAttribute('aria-label') || '').split(',').length === fa.children.length };
         }));
-        confere(fx.length >= 4 && fx.every(x => x.siglas >= 2 && x.cabem && x.separadas && x.legenda), `${L} Bancadas: faixas de cadeiras com a sigla onde cabe (${fx.map(x => x.siglas + ' de ' + x.partidos).join(', ')}) e legenda com o tom de cada partido`, fx);
+        confere(fx.length >= 4 && fx.every(x => x.siglas >= 2 && x.cabem && x.separadas && x.lida), `${L} Bancadas: faixas de cadeiras com a sigla onde cabe (${fx.map(x => x.siglas + ' de ' + x.partidos).join(', ')}) e todos os partidos na leitura em voz alta`, fx);
         // o que está em dia não tem cor: fica na cor do texto
         await abrir('/dados');
         const emDia = await pg.evaluate(() => { const e = document.querySelector('.estado.ok, .cifra__n.ok'); const t = document.createElement('span'); t.style.color = 'var(--ink)'; document.body.appendChild(t); const ink = getComputedStyle(t).color; t.remove(); return { tem: !!e, cor: e && getComputedStyle(e).color, ink }; });
         confere(!emDia.tem || emDia.cor === emDia.ink, `${L} Saúde dos dados: o estado em dia fica na cor do texto`, emDia);
         // a biblioteca de gráficos só é baixada onde há gráfico
-        let n0 = pedidos.length;
+        const n0 = pedidos.length;
         await abrir('/congresso/votacoes');
-        const naLista = pedidos.slice(n0).some(u => u.includes('echarts'));
-        n0 = pedidos.length;
         await ir(() => pg.locator('#tVot a[href*="votacoes?id="]').first().click());
-        await pg.waitForSelector('#gPart svg', { timeout: 15000 }).catch(() => {});
-        const graf = await pg.evaluate(() => ({ svg: !!document.querySelector('#gPart svg'), menor: Math.min(...[...document.querySelectorAll('#gPart svg text')].map(t => parseFloat(getComputedStyle(t).fontSize))) }));
-        confere(!naLista && pedidos.slice(n0).some(u => u.includes('echarts')) && graf.svg && (w > 860 || graf.menor >= 13), `${L} Votações: a biblioteca de gráficos só é baixada na votação aberta, e o gráfico é desenhado`, { naLista, ...graf });
+        await pg.waitForSelector('.placar', { timeout: 15000 }).catch(() => {});
+        const placar = await pg.evaluate(() => { const e = document.querySelector('.placar'); return !!e && e.getBoundingClientRect().height > 30; });
+        await abrir('/emendas');
+        const antes = pedidos.slice(n0).some(u => u.includes('echarts'));
+        await pg.locator('#gSerie').scrollIntoViewIfNeeded();
+        await pg.waitForSelector('#gSerie svg', { timeout: 15000 }).catch(() => {});
+        const graf = await pg.evaluate(() => ({ svg: !!document.querySelector('#gSerie svg'), menor: Math.min(...[...document.querySelectorAll('#gSerie svg text')].map(t => parseFloat(getComputedStyle(t).fontSize))) }));
+        confere(placar && !antes && pedidos.slice(n0).some(u => u.includes('echarts')) && graf.svg && (w > 860 || graf.menor >= 13), `${L} a biblioteca de gráficos só é baixada quando o gráfico está perto de aparecer, e ele é desenhado`, { placar, antes, ...graf });
         // linha do tempo da ficha: a situação aparece no passo em que muda, sem repetir
         const comTram = await pg.evaluate(async () => { const d = await (await fetch('/recortes/proposicoes.json')).json(); const x = d.proposicoes.find(p => p.tipo === 'MPV' && p.ult_tram && p.orgao); return x ? x.chave : null; });
         if (comTram) {
@@ -449,7 +464,7 @@ const ROTAS_PADRAO = [
       } catch (e) { confere(false, `${L} navegação e busca`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
-    {
+    if (blocos.includes('atalho')) {
       const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       try {
@@ -465,7 +480,7 @@ const ROTAS_PADRAO = [
     }
     // resumo das proposições: no computador, a dica abre com o cursor parado e com o foco do teclado; no celular, o
     // botão Resumo abre a folha na base da tela; na ficha, "Em poucas palavras" traz o texto e a fonte
-    for (const w of [1280, 390]) {
+    for (const w of so('resumo', [1280, 390])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       const L = String(w).padStart(4);
@@ -495,7 +510,7 @@ const ROTAS_PADRAO = [
           });
           await a.hover(); await pg.waitForTimeout(800);
           const m1 = await mede();
-          confere(m1.aberta && m1.texto === alvo.dica && SELO_RESUMO.test(m1.selo) && m1.dentro && m1.descrito, `${L} resumo: o cursor parado sobre ${alvo.k} abre a dica com o resumo, a fonte e a data, dentro da tela (${alvo.n} resumos publicados)`, m1);
+          confere(m1.aberta && liso(m1.texto) === liso(alvo.dica) && SELO_RESUMO.test(m1.selo) && m1.dentro && m1.descrito, `${L} resumo: o cursor parado sobre ${alvo.k} abre a dica com o resumo, a fonte e a data, dentro da tela (${alvo.n} resumos publicados)`, m1);
           await pg.mouse.move(2, 400); await pg.waitForTimeout(200);
           const m2 = await mede();
           confere(!m2.aberta, `${L} resumo: a dica fecha quando o cursor sai`, m2);
@@ -503,7 +518,7 @@ const ROTAS_PADRAO = [
           const m3 = await mede();
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const m4 = await mede();
-          confere(m3.aberta && m3.texto === alvo.dica && !m4.aberta, `${L} resumo: o foco do teclado abre a dica e Esc fecha`, { m3, m4 });
+          confere(m3.aberta && liso(m3.texto) === liso(alvo.dica) && !m4.aberta, `${L} resumo: o foco do teclado abre a dica e Esc fecha`, { m3, m4 });
         } else {
           const b = pg.locator('[data-teste-resumo] + .resumo-bt');
           await b.scrollIntoViewIfNeeded();
@@ -515,7 +530,7 @@ const ROTAS_PADRAO = [
             const r = e.getBoundingClientRect(), ab = e.querySelector('a.bt');
             return { aberta: true, texto: e.querySelector('.folha__txt').textContent, selo: (e.querySelector('.dica__selo') || {}).textContent, dentro: r.left >= 0 && r.right <= document.documentElement.clientWidth + 1 && r.bottom <= innerHeight + 1, ficha: ab && ab.getAttribute('href'), alturas: [...e.querySelectorAll('.bt')].map(x => Math.round(x.getBoundingClientRect().height)), letra: Math.min(...[...e.querySelectorAll('p')].map(x => parseFloat(getComputedStyle(x).fontSize))), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
           });
-          confere(bt.dentro && bt.letra >= 13 && f.aberta && f.texto === alvo.dica && SELO_RESUMO.test(f.selo) && f.dentro && f.ficha === '/proposicao?id=' + encodeURIComponent(alvo.k) && f.alturas.length === 2 && f.alturas.every(h => h >= 44) && f.letra >= 13 && f.sobra <= 0, `${L} resumo: o botão Resumo de ${alvo.k} abre a folha com o resumo, a fonte, a data e o caminho da ficha`, { bt, f });
+          confere(bt.dentro && bt.letra >= 13 && f.aberta && liso(f.texto) === liso(alvo.dica) && SELO_RESUMO.test(f.selo) && f.dentro && f.ficha === '/proposicao?id=' + encodeURIComponent(alvo.k) && f.alturas.length === 2 && f.alturas.every(h => h >= 44) && f.letra >= 13 && f.sobra <= 0, `${L} resumo: o botão Resumo de ${alvo.k} abre a folha com o resumo, a fonte, a data e o caminho da ficha`, { bt, f });
           await pg.click('.folha [data-fechar]'); await pg.waitForTimeout(150);
           const g = await pg.evaluate(() => ({ fechada: document.querySelector('.folha').hidden, foco: !!document.activeElement && document.activeElement.classList.contains('resumo-bt') }));
           confere(g.fechada && g.foco, `${L} resumo: Fechar recolhe a folha e devolve o foco ao botão`, g);
@@ -526,7 +541,7 @@ const ROTAS_PADRAO = [
           const fi = await pg.evaluate(async k => {
             const r = (await (await fetch(`/recortes/resumos/${parseInt(k.split('-')[1], 10) % P.CFG.resumos.fatias}.json`)).json())[k];
             const e = document.getElementById('emPoucas'), t = e && e.querySelector('.em-poucas');
-            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent === r.ficha, fonte: !!e && /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
+            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent.replace(/\s+/g, ' ') === r.ficha.replace(/\s+/g, ' '), fonte: !!e && /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
           }, alvo.k);
           confere(fi.visivel && fi.igual && fi.fonte, `${L} resumo: a ficha de ${alvo.k} mostra "Em poucas palavras" com o texto e o link do texto oficial`, fi);
         }
@@ -536,7 +551,7 @@ const ROTAS_PADRAO = [
     // ficha do parlamentar: números do alto com a mediana da Casa (a mesma de parlamentares.json), os dois gráficos
     // desenhados, os filtros de voto (contra o Governo, contra a maioria do partido) só com as linhas do filtro e na URL,
     // e o desfecho das autorias somando o total e filtrando a lista. No celular, os números ficam dois a dois
-    for (const w of [1280, 390]) {
+    for (const w of so('parlamentar', [1280, 390])) {
       const L = String(w);
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -544,7 +559,7 @@ const ROTAS_PADRAO = [
         // um deputado em exercício com muitas autorias, para o desfecho ter mais de um grupo (o primeiro em ordem alfabética)
         await pg.goto(base + '/sobre', { waitUntil: 'networkidle', timeout: 60000 });
         const id = await pg.evaluate(async () => ((await (await fetch('/recortes/parlamentares.json')).json()).parlamentares
-          .find(x => x.casa === 'camara' && x.ex && x.na >= 20 && x.nv >= 100) || {}).id);
+          .find(x => x.casa === 'camara' && x.ex && x.na >= 20 && x.nv >= 100 && x.nr) || {}).id);
         await pg.goto(base + '/parlamentar?id=' + id + '&aba=votos', { waitUntil: 'networkidle', timeout: 60000 });
         await pg.waitForTimeout(500);
         const a = await pg.evaluate(async id => {
@@ -562,7 +577,7 @@ const ROTAS_PADRAO = [
             doisAdois: caixas.length > 1 && Math.abs(caixas[0].top - caixas[1].top) < 2,
             posicao: alt('#gPos svg'), trimestre: alt('#governo .lin svg'), barras: document.querySelectorAll('#governo .cc > div').length, frase: ((document.getElementById('posFrase') || {}).textContent || '').length > 20,
             cargos: document.querySelectorAll('#ficha .traj li').length, naBase: ((f.trajetoria || {}).c || []).length,
-            nContra: f.n_votos_contra_governo, nPartido: f.n_votos_contra_partido, desf: f.desfecho, total: f.n_autorias,
+            nContra: f.n_votos_contra_governo, nPartido: f.n_votos_contra_partido, desf: f.desfecho, total: f.n_autorias, rel: f.relatorias_n,
           };
         }, id);
         confere(a.cifras >= 3 && a.gov && a.fid && a.par && a.dentro && (w > 860 || a.doisAdois),
@@ -587,7 +602,7 @@ const ROTAS_PADRAO = [
         // desfecho das autorias: os números somam o total e cada um filtra a lista
         await pg.click('#aba-proposicoes'); await pg.waitForSelector('#desf [data-aut]', { timeout: 15000 });
         confere(await pg.evaluate(() => new URL(location.href).searchParams.get('aba') === 'proposicoes' && document.getElementById('painel-votos').hidden), `${L} ficha do parlamentar: a aba troca o assunto e fica na URL`, pg.url());
-        const d = await pg.evaluate(() => [...document.querySelectorAll('#desf [data-aut]')].map(b => ({ id: b.dataset.aut, n: +b.querySelector('.cifra__n').textContent.replace(/\D/g, '') })));
+        const d = await pg.evaluate(() => [...document.querySelectorAll('#desf [data-aut]')].map(b => ({ id: b.dataset.aut, n: +b.querySelector('b').textContent.replace(/\D/g, '') })));
         const soma = d.reduce((t, x) => t + x.n, 0);
         confere(d.length > 0 && soma === a.total, `${L} ficha do parlamentar: os desfechos das autorias somam o total (${soma} de ${a.total})`, { d, total: a.total });
         if (d.length) {
@@ -595,9 +610,9 @@ const ROTAS_PADRAO = [
           await pg.click(`#desf [data-aut="${alvo.id}"]`); await pg.waitForTimeout(200);
           const e = await pg.evaluate(id => {
             const ehLista = !!document.querySelector('#tAut .blocos');
-            const iCol = [...document.querySelectorAll('#tAut th')].findIndex(th => th.textContent.trim() === 'Desfecho');
-            const valores = ehLista ? [...document.querySelectorAll('#tAut .blk')].map(b => [...b.querySelectorAll('.blk__par')].map(x => x.textContent).find(t => t.startsWith('Desfecho')) || '')
-              : [...document.querySelectorAll('#tAut tbody tr')].map(tr => tr.children[iCol].textContent.trim());
+            const iCol = [...document.querySelectorAll('#tAut th')].findIndex(th => /^Onde está/.test(th.textContent.trim()));
+            const valores = ehLista ? [...document.querySelectorAll('#tAut .blk__dest')].map(b => b.textContent.trim())
+              : [...document.querySelectorAll('#tAut tbody tr')].map(tr => tr.children[iCol].firstChild.textContent.trim());
             return { url: new URL(location.href).searchParams.get('aut') === id, apertado: document.querySelector(`#desf [data-aut="${id}"]`).getAttribute('aria-pressed') === 'true', valores: [...new Set(valores)] };
           }, alvo.id);
           confere(e.url && e.apertado && e.valores.length === 1, `${L} ficha do parlamentar: o desfecho "${alvo.id}" filtra a lista das autorias e fica na URL`, e);
@@ -605,12 +620,18 @@ const ROTAS_PADRAO = [
           const e2 = await pg.evaluate(() => !new URL(location.href).searchParams.get('aut'));
           confere(e2, `${L} ficha do parlamentar: tocar de novo no desfecho tira o filtro`, e2);
         }
+        // relatorias: a lista abre com os projetos que estão com a pessoa agora, e não com tudo o que ela já relatou
+        const r = await pg.evaluate(() => ({ barras: Object.fromEntries([...document.querySelectorAll('#relB [data-rel]')].map(b => [b.dataset.rel, +b.querySelector('b').textContent.replace(/\D/g, '')])),
+          marcada: (document.querySelector('#relB [aria-pressed="true"]') || { dataset: {} }).dataset.rel, lista: +document.querySelector('#tRel .contagem').textContent.replace(/\D/g, ''),
+          titulo: +(document.querySelector('#relatorias h2 b') || { textContent: '0' }).textContent.replace(/\D/g, '') }));
+        confere(JSON.stringify(Object.entries(r.barras).sort()) === JSON.stringify(Object.entries(a.rel).sort()) && r.marcada === 'agora' && r.lista === a.rel.agora && r.titulo === a.rel.agora,
+          `${L} ficha do parlamentar: ${a.rel.agora} projetos na relatoria agora, separados dos que já saíram dela`, { r, base: a.rel });
       } catch (e) { confere(false, `${L} ficha do parlamentar`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
     // discursos na ficha: a contagem bate com a base, a lista abre; com o tom lido, a porcentagem de apoio é a da base,
     // o gráfico por trimestre é desenhado, os botões do tom somam o total e cada um filtra a lista e fica na URL
-    for (const w of [1280, 390]) {
+    for (const w of so('discursos', [1280, 390])) {
       const L = String(w);
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -663,7 +684,7 @@ const ROTAS_PADRAO = [
     }
     // dica do parlamentar: no computador, o cursor parado ou o foco do teclado sobre o nome abre foto, cargo, partido,
     // situação e voto com o governo, com fonte e data; a foto é a miniatura servida pelo próprio site, leve
-    {
+    if (blocos.includes('dica')) {
       const ctx = await nav.newContext({ viewport: { width: 1280, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       try {
@@ -672,12 +693,12 @@ const ROTAS_PADRAO = [
         const alvos = await pg.evaluate(async () => {
           const d = await (await fetch('/recortes/parlamentares_dica.json')).json();
           const idDe = a => new URL(a.href).searchParams.get('id');
-          const achar = casa => [...document.querySelectorAll('#conteudo a[href^="/parlamentar?id="]')]
-            .find(x => idDe(x).startsWith(casa) && d.itens[idDe(x)] && d.itens[idDe(x)][12] && x.getBoundingClientRect().width > 0);
-          return ['camara-', 'senado-'].map((casa, i) => { const a = achar(casa); if (!a) return null; a.setAttribute('data-teste-parl', String(i)); return { id: idDe(a), nome: d.itens[idDe(a)][0] }; });
+          const temFoto = a => !PAINEL.sem_foto.includes(idDe(a));   // sem a miniatura, a dica abre só com o texto
+          const achar = casa => { const l = [...document.querySelectorAll('#conteudo a[href^="/parlamentar?id="]')].filter(x => idDe(x).startsWith(casa) && d.itens[idDe(x)] && x.getBoundingClientRect().width > 0); return l.find(temFoto) || l[0]; };
+          return ['camara-', 'senado-'].map((casa, i) => { const a = achar(casa); if (!a) return null; a.setAttribute('data-teste-parl', String(i)); return { id: idDe(a), nome: d.itens[idDe(a)][0], foto: temFoto(a) }; });
         });
         for (const [i, alvo] of alvos.entries()) {
-          if (!alvo) { confere(false, `1280 dica do parlamentar: Bancadas tem nome ${i ? 'de senador' : 'de deputado'} com dica e foto`, alvos); continue; }
+          if (!alvo) { confere(false, `1280 dica do parlamentar: Bancadas tem nome ${i ? 'de senador' : 'de deputado'} com dica`, alvos); continue; }
           const a = pg.locator(`[data-teste-parl="${i}"]`);
           await a.scrollIntoViewIfNeeded();
           const mede = () => pg.evaluate(([id, i]) => {
@@ -686,7 +707,7 @@ const ROTAS_PADRAO = [
             const r = e.getBoundingClientRect(), img = e.querySelector('.dica-p__foto');
             const foto = img && performance.getEntriesByName(img.src)[0];
             return { aberta: true, nome: (e.querySelector('.dica-p__nome') || {}).textContent, linhas: e.querySelectorAll('.dica-p__lin').length,
-              foto: !!img && img.complete && img.naturalWidth > 0 && new URL(img.src).pathname === `/recortes/fotos/${id}.webp`,
+              foto: img && img.complete && img.naturalWidth > 0 && new URL(img.src).pathname === `/recortes/fotos/${id}.webp`,
               kb: foto ? Math.round((foto.encodedBodySize || foto.transferSize || 0) / 102.4) / 10 : null,
               fonte: /^Fonte: .+ · dados coletados em \d{2}\/\d{2}\/\d{4}$/.test((e.querySelector('.dica__selo') || {}).textContent || ''),
               dentro: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight,
@@ -694,8 +715,8 @@ const ROTAS_PADRAO = [
           }, [alvo.id, i]);
           await a.hover(); await pg.waitForTimeout(900);
           const m1 = await mede();
-          confere(m1.aberta && m1.nome === alvo.nome && m1.linhas >= 1 && m1.foto && m1.kb != null && m1.kb <= 8 && m1.fonte && m1.dentro && m1.descrito,
-            `1280 dica do parlamentar: o cursor parado sobre ${alvo.nome} abre foto (${m1.kb} KB), cargo, situação e fonte com data, dentro da tela`, m1);
+          confere(m1.aberta && m1.nome === alvo.nome && m1.linhas >= 1 && (alvo.foto ? m1.foto && m1.kb != null && m1.kb <= 8 : m1.foto === null) && m1.fonte && m1.dentro && m1.descrito,
+            `1280 dica do parlamentar: o cursor parado sobre ${alvo.nome} abre ${alvo.foto ? `foto (${m1.kb} KB)` : 'sem foto, que não baixou'}, cargo, situação e fonte com data, dentro da tela`, m1);
           await pg.mouse.move(2, 400); await pg.waitForTimeout(200);
           const m2 = await mede();
           confere(!m2.aberta, `1280 dica do parlamentar: fecha quando o cursor sai de ${alvo.nome}`, m2);
@@ -714,7 +735,7 @@ const ROTAS_PADRAO = [
     // semana que ainda não teve sessão) diz isso e mostra a última com decisões. Glossário: o termo abre a dica (cursor
     // e teclado) no computador e a folha no toque; a Sobre tem os termos e as situações com fonte, filtro na URL e âncora;
     // a ficha explica a situação
-    for (const w of [1280, 390]) {
+    for (const w of so('semana', [1280, 390])) {
       const L = String(w).padStart(4);
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, hasTouch: w <= 860, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -728,6 +749,8 @@ const ROTAS_PADRAO = [
         if (!sem) throw new Error('nenhuma semana com cinco ou mais proposições decididas e decisões nas duas Casas');
         await pg.goto(base + '/congresso/semana?semana=' + sem, { waitUntil: 'networkidle', timeout: 60000 });
         await pg.waitForSelector('#sv .cifras', { timeout: 15000 });
+        const todas = pg.locator('#sv section.bloco:has(> .bloco__top h2:text-is("Decididas no Plenário")) [data-abre]');
+        if (await todas.count()) await todas.click();   // a lista abre com 20
         const s1 = await pg.evaluate(async sem => {
           const d = await (await fetch(`/recortes/semana/${sem}.json`)).json();
           const dicas = (await (await fetch('/recortes/resumos/dicas.json')).json()).itens;
@@ -735,7 +758,7 @@ const ROTAS_PADRAO = [
           const seloRe = /^Resumo · Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;
           const cif = [...document.querySelectorAll('#sv .cifra__n')].map(n);
           const sec = [...document.querySelectorAll('#sv section.bloco')].find(x => (x.querySelector('h2') || {}).textContent === 'Decididas no Plenário');
-          const itens = sec ? [...sec.querySelectorAll(':scope > .itens > li.sv')] : [];
+          const itens = sec ? [...sec.querySelectorAll('.itens--sv > li.sv')] : [];
           const porK = Object.fromEntries(d.materias.map(m => [m.k, m]));
           const sem_explica = [], resumoDiferente = [];
           let resumos = 0, ementas = 0;
@@ -827,7 +850,7 @@ const ROTAS_PADRAO = [
         }
         // a página Sobre: termos e situações com fonte, filtro na URL e âncora
         await pg.goto(base + '/sobre#glossario', { waitUntil: 'networkidle', timeout: 60000 });
-        await pg.waitForSelector('#glos [id^="g-"]', { timeout: 15000 });
+        await pg.waitForSelector('#glos [id^="g-"]', { state: 'attached', timeout: 15000 });   // os grupos começam recolhidos
         const so = await pg.evaluate(async () => {
           const g = await (await fetch('/recortes/glossario.json')).json();
           const termos = [...document.querySelectorAll('#glos [id^="g-"]')];
@@ -856,7 +879,7 @@ const ROTAS_PADRAO = [
       await ctx.close();
     }
     // municípios: busca, lista com filtros, ficha, estado, emendas por município e a volta pela ficha do parlamentar
-    for (const w of [390, 1280]) {
+    for (const w of so('municipios', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       const L = `${w === 390 ? ' ' : ''}${w} municípios:`;
@@ -925,22 +948,45 @@ const ROTAS_PADRAO = [
         });
         confere(cp.as.length === 3 && cp.as.every(a => a.w === cp.as[0].w && a.fig && a.num && a.links >= 3 && a.dentro) && (w < 861 || cp.as.every(a => a.h === cp.as[0].h)) && cp.ufs === 27 && cp.bands === 27 && !cp.imgs && cp.busca === 1 && cp.hoje >= 1 && cp.maioria === cp.naTela, `${L} a capa traz a busca, o dia, os três painéis do mesmo tamanho com figura e número, e os 27 estados com bandeira`, cp);
         await vai('/municipios?uf=PE&porte=5');
-        const n1 = await pg.textContent('#cif .cifra__n');
+        const n1 = await pg.textContent('#total b');
+        if (await pg.isVisible('.filtros__bt')) await pg.click('.filtros__bt');   // no celular os campos ficam atrás do botão
         await pg.selectOption('[name="porte"]', ''); await pg.waitForTimeout(200);
-        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#cif .cifra__n').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href*="aba="])').length }));   // o "a confirmar" também leva à ficha
+        const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#total b').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href*="aba="])').length }));   // o "a confirmar" também leva à ficha
         confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
+        // os gráficos do alto somam o total e filtram a lista
+        await vai('/municipios');
+        const ba = await pg.evaluate(() => { const k = t => +t.replace(/\D/g, ''), b = [...document.querySelectorAll('#cif [data-f="porte"] > b')].map(x => k(x.textContent)); return { total: k(document.querySelector('#total b').textContent), soma: b.reduce((a, x) => a + x, 0), maiores: b[4], regioes: [...document.querySelectorAll('#cif [data-f="regiao"] > b')].reduce((a, x) => a + k(x.textContent), 0) }; });
+        await pg.click('#cif [data-f="porte"][data-v="5"]'); await pg.waitForTimeout(200);
+        const bb = await pg.evaluate(() => ({ url: location.search, lista: document.querySelector('#t .contagem').textContent, ligado: document.querySelector('#cif [data-f="porte"][data-v="5"]').getAttribute('aria-pressed') }));
+        confere(ba.total > 5500 && ba.total === ba.soma && ba.total === ba.regioes && bb.url === '?porte=5' && bb.lista.startsWith(`${ba.maiores} `) && bb.ligado === 'true', `${L} Municípios: as barras por tamanho e por região somam o total (${ba.total}) e filtram a lista`, { ...ba, ...bb });
         await vai('/municipios?prefeito=mudou'); await pg.waitForSelector('#t a');
-        const mu = await pg.evaluate(() => { const ls = [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent); return { url: location.search, sel: document.querySelector('[name="prefeito"]').value, n: +document.querySelector('#cif .cifra__n').textContent.replace(/\D/g, ''),
+        const mu = await pg.evaluate(() => { const ls = [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent); return { url: location.search, sel: document.querySelector('[name="prefeito"]').value, n: +document.querySelector('#total b').textContent.replace(/\D/g, ''),
           certos: ls.length > 0 && ls.every(t => /eleição suplementar|vice que assumiu|vice em exercício|interino|assumiu depois/i.test(t)) }; });
-        await pg.selectOption('[name="prefeito"]', 'confirmar'); await pg.waitForTimeout(200);
+        if (await pg.isVisible('.filtros__bt')) await pg.click('.filtros__bt'); await pg.selectOption('[name="prefeito"]', 'confirmar'); await pg.waitForTimeout(200);
         const du = await pg.evaluate(() => ({ url: location.search, links: document.querySelectorAll('#t a[href$="aba=politica"]').length }));
         confere(mu.sel === 'mudou' && mu.n > 20 && mu.n < 600 && mu.certos && /prefeito=confirmar/.test(du.url) && du.links > 0, `${L} a lista separa quem mudou desde a eleição e quem está a confirmar`, { ...mu, ...du });
         await vai('/dados');
-        const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.cifra__n')].map(x => x.textContent).concat([...b.querySelectorAll('#tProva tbody tr, #tProva .blk')].map(x => x.textContent)) : []; });
+        const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.regs strong')].map(x => x.textContent).concat([...b.querySelectorAll('#tProva tbody tr, #tProva .blk')].map(x => x.textContent)) : []; });
         confere(co.length === 7 && co.every(x => /\d/.test(x)), `${L} a saúde dos dados mostra quantos prefeitos estão confirmados e com que prova`, co);
         await vai('/emendas?aba=municipios&uf=PE'); await pg.waitForSelector('#tMun a');
-        const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('t').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
+        const em = await pg.evaluate(() => ({ sem: /sem município identificado/.test(document.getElementById('cortes').textContent), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
         confere(em.sem && em.links >= 20 && !em.fora, `${L} emendas por município, com o que não tem município à parte`, em);
+        // resumo das emendas: o cartão de quem mandou e o ano trocam a página inteira e ficam na URL; os cartões somam o total; cada
+        // autor aparece com a foto, ou com as iniciais quando a foto não baixou (PAINEL.sem_foto)
+        await vai('/emendas'); await pg.waitForSelector('#emTipos [data-tipo]');
+        const lerResumo = () => pg.evaluate(() => ({ url: location.search, tit: document.querySelector('#resumo h2').textContent, n: [...document.querySelectorAll('#emTipos .sub')].map(x => +x.textContent.replace(/\D/g, '')), marcado: document.querySelector('#emTipos [aria-pressed="true"]').dataset.tipo, rostos: document.querySelectorAll('#resumo .rk .av').length, trocados: [...document.querySelectorAll('#resumo .rk li')].filter(li => { const a = li.querySelector('a[href^="/parlamentar?id="]'); return a && !!li.querySelector('img.av') === PAINEL.sem_foto.includes(new URL(a.href).searchParams.get('id')); }).length, ufs: document.querySelectorAll('#figMapa svg a').length, novos: document.querySelectorAll('#resumo .emt tbody tr').length }));
+        const r0 = await lerResumo();
+        await pg.click('#emTipos [data-tipo="s"]'); await pg.waitForFunction(t => document.querySelector('#resumo h2').textContent !== t, r0.tit, { timeout: 15000 });
+        const r1 = await lerResumo();
+        await pg.click('#resumo [data-ano="2024"]'); await pg.waitForFunction(t => document.querySelector('#resumo h2').textContent !== t, r1.tit, { timeout: 15000 });
+        const r2 = await lerResumo();
+        confere(r0.n[0] === r0.n.slice(1).reduce((a, b) => a + b, 0) && r0.rostos >= 16 && !r0.trocados && !r1.trocados && r0.ufs === 27 && r0.novos === 10 && r1.marcado === 's' && /casa=senado/.test(r1.url) && /ano=2024/.test(r2.url) && /casa=senado/.test(r2.url) && /em 2024/.test(r2.tit), `${L} o resumo das emendas troca de autor e de ano, e os tipos somam o total (${r0.n.join(', ')})`, { r0, r1, r2 });
+        await vai('/emendas?aba=autores'); await pg.waitForSelector('#t .pes, #t .lc');
+        const fechado = await pg.evaluate(() => ({ bt: document.querySelector('.filtros__bt').offsetHeight, campo: document.querySelector('#f [name="uf"]').offsetHeight, limpa: document.getElementById('limpa').offsetHeight }));
+        if (w === 390) await pg.click('.filtros__bt');
+        await pg.selectOption('#f [name="uf"]', 'PE'); await pg.waitForTimeout(300);
+        const aberto = await pg.evaluate(() => ({ url: location.search, bt: document.querySelector('.filtros__bt').textContent, campo: document.querySelector('#f [name="uf"]').offsetHeight, limpa: document.getElementById('limpa').offsetHeight, linhas: document.querySelectorAll('#t a[href^="/parlamentar"]').length }));
+        confere((w === 390 ? fechado.bt >= 44 && !fechado.campo : !fechado.bt && fechado.campo >= 44) && !fechado.limpa && aberto.limpa > 0 && aberto.campo >= 44 && /uf=PE/.test(aberto.url) && /1/.test(aberto.bt) && aberto.linhas > 5, `${L} os filtros ficam ${w === 390 ? 'atrás de um botão que diz quantos estão em uso' : 'à vista, em linha'}, e "Limpar" só aparece com filtro ligado`, { fechado, aberto });
         await vai('/parlamentar?id=senado-5008&aba=emendas'); await pg.waitForSelector('#tMun a', { timeout: 15000 });
         const pa = await pg.evaluate(() => ({ links: document.querySelectorAll('#tMun a[href^="/municipio?id="]').length, txt: document.getElementById('municipios').textContent }));
         confere(pa.links === 10 && /sem município identificado/.test(pa.txt) && /Uma coluna não explica a outra/.test(pa.txt), `${L} a ficha do parlamentar traz votos e emendas por município`, { links: pa.links });
@@ -956,8 +1002,26 @@ const ROTAS_PADRAO = [
       } catch (e) { confere(false, `${L} interações`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
+    // larguras entre os pontos medidos nas rotas: nenhuma tabela, barra ou texto sai do próprio bloco e cobre o vizinho
+    // (24/12/2026: a tabela das cinco regiões passava 43 pixels para cima da coluna ao lado, em 900)
+    for (const r of so('meio', ['/', '/congresso', '/estados', '/emendas', '/municipios?aba=programas', '/parlamentar?id=camara-160541', '/municipio?id=2611606', '/estado?uf=PE', '/partido?sigla=PT', '/congresso/bancadas'])) {
+      const pg = await nav.newPage({ extraHTTPHeaders: extra }), ruins = [];
+      try {
+        await pg.setViewportSize({ width: 1280, height: 900 });
+        await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
+        for (const w of [640, 900, 1000, 1081, 1180]) {
+          await pg.setViewportSize({ width: w, height: 900 }); await pg.waitForTimeout(150);
+          ruins.push(...await pg.evaluate(w => [...document.querySelectorAll('.tq,.q > *,.bh li,.rk li')].filter(e => e.offsetParent !== null).map(e => {
+            const p = e.closest('.q') || e.parentElement, sai = Math.round(e.getBoundingClientRect().right - p.getBoundingClientRect().right);
+            return sai > 1 ? `${w}: ${e.className || e.tagName} passa ${sai} px em “${(p.querySelector('h2') || {}).textContent || ''}”` : null;
+          }).filter(Boolean).slice(0, 4), w));
+        }
+      } catch (e) { ruins.push(e.message.slice(0, 200)); }
+      confere(!ruins.length, `${r}: nada sai do próprio bloco entre 640 e 1.180 pixels`, ruins);
+      await pg.close();
+    }
     // cabeçalho do computador numa linha só, de 861 a 1.920 pixels, no alto da página e depois de rolar
-    {
+    if (blocos.includes('cabecalho')) {
       const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
       const ruins = [];
