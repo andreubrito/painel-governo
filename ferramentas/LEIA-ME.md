@@ -32,6 +32,7 @@ Os simuladores usam a identidade do painel (Ficha, desde 23/12/2026) sem mudar o
   confere a contagem de cada troca: se o pacote mudar, a montagem para em vez de publicar cor errada. A tabela
   `ACERTOS_JS`, com a mesma conferência, troca nome de partido em caixa alta e passa os gráficos por `graficos.js`;
 - `graficos.js` acerta rótulo, margem e legenda dos gráficos para a largura em que são vistos. Não muda dado nem escala;
+- `acesso.js`, nos dois simuladores: letra preta sobre a cor de partido em que o branco não se lê, e tabela larga que rola pelo teclado;
 - `no_site.css` vale só nas páginas do site: esconde a marca do pacote (o cabeçalho do painel já a mostra) e põe a
   barra fixa do simulador abaixo do menu fixo.
 

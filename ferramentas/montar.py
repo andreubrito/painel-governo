@@ -63,8 +63,13 @@ ACERTOS_JS = {
         ('</span> ${r[0]}</td>', '</span> ${nomeP(r[0])}</td>', 1),
         ('${esc(c.partidos)}', '${esc(c.partidos.split(" ").map(nomeP).join(", "))}', 1),
         ('({ name: p, type: "bar"', '({ name: nomeP(p), type: "bar"', 1),
+        ('(barrar ? "contra, de " : "de ")', '(barrar ? "contra, precisa de " : "precisa de ")', 1),            # "270 de 257" parecia erro
     ],
-    "comissoes.js": [('fica verde quando', 'fica em destaque quando', 1)],
+    "comissoes.js": [
+        ('fica verde quando', 'fica em destaque quando', 1),
+        ('<span class="co-mini">de ${x.maioria}</span>', '<span class="co-mini">maioria ${x.maioria}</span>', 1),   # "15 de 14" parecia erro
+        ('background:${m.cor}" title="${esc(m.curto)}: ${x.u[m.id]}"', 'background:${m.cor};color:${CO_LETRA(m.cor)}" title="${esc(m.curto)}: ${x.u[m.id]}"', 1),
+    ],
 }
 
 
@@ -144,13 +149,16 @@ def adapta(tpl, cfg):
     assert n == 1, "não achei a marca do modelo"
     assert tpl.count('<html lang="pt-BR" data-theme="light">') == 1
     tpl = tpl.replace('<html lang="pt-BR" data-theme="light">', '<html lang="pt-BR" data-area="simuladores">')
+    # para o leitor de tela, a página toda é o conteúdo principal, e o cabeçalho do pacote é só o começo dela
+    for velho, novo in (('<div class="co-wrap pg', '<div role="main" class="co-wrap pg'), ('<header class="topo">', '<div class="topo">'), ('</header>', '</div>')):
+        assert tpl.count(velho) == 1, f"esperava um {velho!r} no modelo"
+        tpl = tpl.replace(velho, novo)
     return tpl
 
 
 def no_site(tpl):
     """Na página do site, o conteúdo do simulador é o alvo do atalho "Pular para o conteúdo" do cabeçalho."""
-    assert tpl.count('<div class="co-wrap pg') == 1
-    return tpl.replace('<div class="co-wrap pg', '<div id="conteudo" tabindex="-1" class="co-wrap pg')
+    return tpl.replace('<div role="main"', '<div role="main" id="conteudo" tabindex="-1"')
 
 
 def monta(tpl, head, nav, scripts, irma):
@@ -188,11 +196,12 @@ def montar(saida, demo):
     css_base = suaviza(le(SITE, "coalizoes.css")) + paleta          # vale para a página do site e para o arquivo único
     css_cm = suaviza(le(SITE, "comissoes.css"))
     ech = le(SITE, "vendor", "echarts.min.js")
+    acesso = le(RAIZ, "ferramentas", "acesso.js") + "\n"
     arquivos = {
         "coalizoes.css": letras + css_base + "\n" + css_cab + "\n" + le(RAIZ, "ferramentas", "no_site.css"),
         "comissoes.css": css_cm,
-        "coalizoes.js": le(RAIZ, "ferramentas", "graficos.js") + "\n" + cores_js(acerta("coalizoes.js"), tokens),
-        "comissoes.js": acerta("comissoes.js"),
+        "coalizoes.js": acesso + le(RAIZ, "ferramentas", "graficos.js") + "\n" + cores_js(acerta("coalizoes.js"), tokens),
+        "comissoes.js": acesso + acerta("comissoes.js"),
         "coalizoes_dados.js": le(DADOS, "coalizoes_dados.js"),
         "comissoes_dados.js": le(DADOS, "comissoes_dados.js"),
     }
