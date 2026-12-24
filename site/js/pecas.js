@@ -51,6 +51,12 @@ window.Q = (function () {
     mx = mx || Math.max(...l.map(x => x[1]), 1);
     return `<div class="cols ${c}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}>${l.map(x => `<div${x[3] ? ` data-d="${esc(x[3])}"` : ''}${x[4] ? ` class="${x[4]}"` : ''}><div class="h" style="height:${h}px">${topo ? `<span class="v">${topo(x[1])}</span>` : ''}<div class="e" style="height:${topo ? `calc((100% - 24px)*${(Math.max(0, x[1]) / mx).toFixed(4)})` : `${(100 * Math.max(0, x[1]) / mx).toFixed(2)}%`}"><i style="height:${x[1] > 0 ? Math.max(0, Math.min(100, 100 * x[2] / x[1])).toFixed(1) : 0}%"></i></div></div>${rot ? `<span class="r">${x[0]}</span>` : ''}</div>`).join('')}</div>`;
   }
+  // os anos embaixo de um gráfico de meses ou de trimestres, [[ano, quantas colunas]]: cada um começa onde começam as suas colunas;
+  // o último, enquanto tem poucas, encosta na direita para o rótulo caber
+  function eixoAnos(l) {
+    const t = l.reduce((a, x) => a + x[1], 0);
+    return `<div class="anos" style="grid-template-columns:${l.map(x => `minmax(0,${x[1]}fr)`).join(' ')}">${l.map((x, i) => `<span${i && i === l.length - 1 && x[1] / t < .09 ? ' class="fim"' : ''}>${x[0]}</span>`).join('')}</div>`;
+  }
   // colunas em que se toca: cada uma leva a um dia ou filtra a tabela. x = { a: atributos do link ou do botão (sem eles, a coluna
   // só diz que não há nada), t: total, p: parte cheia, rot, sub, dica }
   function toque(l, rotulo, tag = 'a') {
@@ -268,5 +274,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, leg2, EMP_PAGO, cols, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

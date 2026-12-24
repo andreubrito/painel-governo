@@ -46,10 +46,10 @@
       let nome, linha, frase, foto = e.foto && `/recortes/fotos/gov/${e.uf}.avif`;
       if (atual) {
         nome = atual.nome; linha = `${esc(atual.cargo)}${atual.partido ? `, ${esc(part(atual.partido))}` : ''}`; if (!mesmo) foto = null;
-        frase = `${atual.nota ? esc(atual.nota) + ' ' : ''}${mesmo ? `${/a$/.test(atual.cargo) ? 'Reeleita' : 'Reeleito'} ${venceu}.` : eleito ? `${esc(eleito[0])} (${esc(part(eleito[1]))}) venceu ${venceu}, e assume em ${data(POSSE)}.` : ''}${fonteA}`;
+        frase = `${atual.nota ? esc(atual.nota) + ' ' : ''}${mesmo ? `${/a$/.test(atual.cargo) ? 'Reeleita' : 'Reeleito'} ${venceu}.` : eleito ? `${esc(eleito[0])} (${esc(part(eleito[1]))}) venceu ${venceu}, e toma posse em ${data(POSSE)}.` : ''}${fonteA}`;
       } else if (eleito) {
         nome = eleito[0]; linha = `${hoje >= POSSE ? (df ? 'Governo do Distrito Federal' : 'Governo do estado') : 'Venceu a eleição para o governo'}, ${esc(part(eleito[1]))}`;
-        frase = `${hoje >= POSSE ? 'Venceu ' + venceu : P.maiuscula(venceu)}. ${hoje >= POSSE ? `No cargo desde ${data(POSSE)}.` : `Assume em ${data(POSSE)}.`}`;
+        frase = `${hoje >= POSSE ? 'Venceu ' + venceu : P.maiuscula(venceu)}. ${hoje >= POSSE ? `Mandato desde ${data(POSSE)}.` : `Toma posse em ${data(POSSE)}.`}`;
       } else return '';
       return `<div class="quem">${Q.retrato(foto, 'Retrato', nome)}<div><h2>${esc(nome)}</h2><p>${linha}</p><p class="sub">${frase}</p></div></div>`;
     }

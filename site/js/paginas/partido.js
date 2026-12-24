@@ -129,17 +129,17 @@
   }
 
   // ---------- emendas: só as individuais de quem hoje está no partido ----------
-  const pago = x => x[4] + x[5];
+  const pago = x => x[4] + x[5], daVez = f => f.emendas.anos.find(x => x[0] === f.emendas.ano) || f.emendas.anos[f.emendas.anos.length - 1];
   function abaEmendas(f) {
-    const a = f.emendas.anos, u = a[a.length - 1], link = `/emendas?aba=autores&partido=${encodeURIComponent(f.sigla)}`, falta = soma(a, 2) - a.reduce((t, x) => t + pago(x), 0);
+    const a = f.emendas.anos, u = daVez(f), link = `/emendas?aba=autores&partido=${encodeURIComponent(f.sigla)}`, falta = soma(a, 2) - a.reduce((t, x) => t + pago(x), 0);
     const autores = f.emendas.autores.slice(0, 8);
     return fx(q('p', `<b>${Rx(u[2])}</b> empenhados em ${u[0]}, ${pc(100 * pago(u) / u[2], 0)} já pagos`, `Emendas individuais de ${plural(f.emendas.n_autores, 'parlamentar que hoje está', 'parlamentares que hoje estão')} no partido`,
-        Q.cols(a.map(x => [String(x[0]), x[2], pago(x), `<b>${x[0]}</b><br>${R(x[2])} empenhados<br>${R(pago(x))} pagos<br>${plural(x[1], 'emenda', 'emendas')}`]), 190, { topo: v => R(v).replace(/^R\$\s/, ''), alt: `Emendas por ano: ${a.map(x => `${x[0]}, ${R(x[2])}`).join('; ')}` }) + Q.leg2(Q.EMP_PAGO) + `<p class="sub">De ${a[0][0]} a ${u[0]}, faltam pagar ${Rx(falta)}.</p><a class="ver" href="${link}">Ver autor por autor</a>`),
+        Q.cols(a.map(x => [String(x[0]), x[2], pago(x), `<b>${x[0]}</b><br>${R(x[2])} empenhados<br>${R(pago(x))} pagos<br>${plural(x[1], 'emenda', 'emendas')}`]), 190, { topo: v => R(v).replace(/^R\$\s/, ''), alt: `Emendas por ano: ${a.map(x => `${x[0]}, ${R(x[2])}`).join('; ')}` }) + Q.leg2(Q.EMP_PAGO) + `<p class="sub">De ${a[0][0]} a ${a[a.length - 1][0]}, faltam pagar ${Rx(falta)}.</p><a class="ver" href="${link}">Ver autor por autor</a>`),
       q('g', 'Quem empenhou mais desde ' + a[0][0], 'Do maior para o menor, com a parte já paga', Q.rank(autores.map(x => ({ foto: Q.av(Q.fotoPar(x.id), x.nome), nome: x.nome, url: '/parlamentar?id=' + x.id + '&aba=emendas', part: x.uf, v: x.empenhado, el: 1, pago: x.pago, txt: R(x.empenhado), d: `${plural(x.n, 'emenda', 'emendas')}. ${R(x.pago)} já pagos` }))) + Q.csv(`emendas_autores_${f.sigla}`, [['Parlamentar', x => x.nome], ['UF', x => x.uf], ['Emendas', x => x.n], ['Empenhado', x => P.reaisCsv(x.empenhado)], ['Pago', x => P.reaisCsv(x.pago)]], f.emendas.autores)))
       + `<div id="emOnde"></div><p class="fonte">Partido atual de cada parlamentar, mesmo que a emenda seja de quando estava em outro. Empenho é a reserva do dinheiro; pagamento inclui os restos a pagar quitados nos anos seguintes.</p>${fonte(f.emendas.fonte)}`;
   }
   async function depoisEmendas(f) {
-    const cx = document.getElementById('emOnde'), u = f.emendas.anos[f.emendas.anos.length - 1][0];
+    const cx = document.getElementById('emOnde'), u = daVez(f)[0];
     let D, A;
     try { [D, A] = await Promise.all([guardado('emendas/painel.json'), guardado(`emendas/ano-${u}.json`)]); } catch (e) { return; }   // o resto da aba não depende deste quadro
     const ls = A.linhas.filter(l => { const a = D.autores[l[2]]; return a.pid && a.partido === f.sigla; });

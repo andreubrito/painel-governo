@@ -99,7 +99,7 @@ const letraEToque = () => {
     await ctx.route(FOTO_OFICIAL, r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="114" height="152"/>' }));
     return ctx;
   };
-  let problemas = 0;
+  let problemas = 0, feitas = 0;
   for (const w of larguras) {
     const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1, extraHTTPHeaders: extra });
     if (process.env.PAINEL_COMPARTILHAR) {
@@ -149,7 +149,7 @@ const letraEToque = () => {
         ? med.falhas.length > 0 && med.falhas.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
         : !med.falhas.length;
       const ok = !erros.length && !med.vazios.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.transborda.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
-      if (!ok) problemas++;
+      feitas++; if (!ok) problemas++;
       const falta = falhaEsperada && !med.falhas.length ? ' (a falha esperada não apareceu)' : '';
       console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), vazios: med.vazios, sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, transborda: med.transborda, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
       if (capturas) {
@@ -162,7 +162,7 @@ const letraEToque = () => {
   }
   // ---------- interações (só na conferência completa) ----------
   if (iRot < 0 && !falhaEsperada) {
-    const confere = (ok, nome, det) => { if (!ok) problemas++; console.log(`${ok ? 'ok ' : 'ERRO'} ${nome}${ok ? '' : '  ' + JSON.stringify(det)}`); };
+    const confere = (ok, nome, det) => { feitas++; if (!ok) problemas++; console.log(`${ok ? 'ok ' : 'ERRO'} ${nome}${ok ? '' : '  ' + JSON.stringify(det)}`); };
     for (const w of so('voltar', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -1109,6 +1109,7 @@ const letraEToque = () => {
     }
   }
   await nav.close();
-  console.log(problemas ? `\n${problemas} verificação(ões) com problema` : '\nTodas as rotas sem erro, sem rolagem horizontal e sem tabela cortada; interações conferidas');
+  if (!feitas) { console.error('Nenhuma verificação foi feita: --rotas confere só rotas e --blocos só interações, um de cada vez.'); process.exit(2); }
+  console.log(problemas ? `\n${problemas} de ${feitas} verificações com problema` : `\n${feitas} verificações: rotas sem erro, sem rolagem horizontal e sem tabela cortada; interações conferidas`);
   process.exit(problemas ? 1 : 0);
 })();

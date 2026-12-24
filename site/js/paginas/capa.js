@@ -20,7 +20,7 @@
   }
   function emendas(e) {
     if (!e || !e.serie.length) return semDado('pEmendas');
-    const [ano, emp, pago] = e.serie[e.serie.length - 1];
+    const [ano, emp, pago] = e.serie.find(x => x[0] === e.ano) || e.serie[e.serie.length - 1];
     porta('pEmendas', R(emp), `empenhados em ${ano}. ${pc(100 * pago / emp, 0)} desse valor já foi pago.`,
       cols(e.serie.map(([a, x, y]) => [a, x, Math.min(x, y), `<b>${a}</b><br>${R(x)} empenhados<br>${R(y)} pagos`]), 226, { topo: v => n(v / 1e9, 0), alt: `Emendas empenhadas por ano, em bilhões de reais: ${e.serie.map(x => `${x[0]}, ${n(x[1] / 1e9, 0)}`).join('; ')}` }),
       `Em bilhões de reais. A parte escura já foi paga. ${esc(e.fonte.fontes[0])}${e.arquivo ? `, arquivo de ${data(e.arquivo)}` : ''}.`);
@@ -50,7 +50,7 @@
   }
   function hoje(h) {
     const recesso = h.recesso && h.hoje >= h.recesso.inicio && h.hoje < h.recesso.fim, A = [], B = [], C = [];
-    const prazo = p => [`${p.dias === 0 ? 'Até hoje' : p.dias === 1 ? 'Até amanhã' : 'Até ' + curta(p.fim)}`, `${p.chave ? lProp(p.chave, p.identificacao || undefined) : esc(p.identificacao || 'Matéria')}, ${p.tipo === 'MP' ? 'fim da validade' : 'sanção ou veto'}`, p.dias <= 1];
+    const prazo = p => [`${p.dias === 0 ? 'Até hoje' : p.dias === 1 ? 'Até amanhã' : 'Até ' + curta(p.fim)}`, `${p.chave ? lProp(p.chave, (p.identificacao || '').replace(/ \(.*$/, '') || undefined) : esc(p.identificacao || 'Matéria')}, ${p.tipo === 'MP' ? 'fim da validade' : 'sanção ou veto'}`, p.dias <= 1];
     (h.prazos_7 || []).forEach(p => A.push(prazo(p)));
     (h.pauta_hoje || []).filter(e => e.plenario).forEach(e => A.unshift([esc(P.hora(e.hora) || 'Hoje'), `${esc(e.tipo || 'Sessão')} no ${esc(e.orgao_nome || e.orgao)}`]));
     (h.mpvs_novas || []).forEach(m => A.push([quando(m.data, h.hoje), `${lProp(m.chave)}, medida provisória nova`]));
@@ -65,8 +65,8 @@
     const e = h.emendas, m = h.municipios && h.municipios.empenhos;
     if (e && !e.sem_comparacao && (e.d_pago > 0 || e.d_empenhado > 0)) C.push([curta(e.data_arquivo), `<a href="/emendas">${[e.d_pago > 0 ? `${R(e.d_pago)} pagos` : '', e.d_empenhado > 0 ? `${R(e.d_empenhado)} empenhados` : ''].filter(Boolean).join(' e ')}</a> em emendas`]);
     if (m && m.n) {
-      C.push([`Até ${curta(m.ate)}`, `<a href="/emendas?aba=novos">${n(m.n)} empenhos de emenda</a> em sete dias`]);
-      if (m.top.length) C.push(['Maior empenho', `${lMun(m.top[0][0], m.top[0][1])} (${m.top[0][2]}), ${R(m.top[0][3])}`]);
+      C.push([`${m.de.slice(0, 7) === m.ate.slice(0, 7) ? +m.de.slice(8, 10) : curta(m.de)} a ${curta(m.ate)}`, `<a href="/emendas?aba=novos">${n(m.n)} empenhos de emenda</a>`]);
+      if (m.top.length) C.push(['O maior', `${lMun(m.top[0][0], m.top[0][1])} (${m.top[0][2]}), ${R(m.top[0][3])}`]);
     }
     const sobra = [...A.slice(2), ...B.slice(2), ...C.slice(2)];
     let cols3 = [A, B, C].map(x => x.slice(0, 2));

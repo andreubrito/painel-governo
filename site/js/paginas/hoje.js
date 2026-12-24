@@ -147,7 +147,7 @@
   }
   // a validade que resta de cada medida provisória, na mesma escala
   function mpvsEmVigor(h) {
-    const l = (h.quadro && h.quadro.mpvs || []).filter(m => m[3] != null);
+    const l = (h.quadro && h.quadro.mpvs || []).filter(m => m[3] != null && m[3] >= 0);
     if (!l.length) return '';
     const mx = Math.max(120, ...l.map(m => m[3])), k = 8, meio = Math.ceil(Math.min(l.length, k) / 2);
     const linhas = l.slice(0, k).map(([ch, nome, fim, dias]) => [`${lProp(ch, nome)} <span class="nada">${esc(rotProp(ch))}</span>`, `<span class="nada">${ddmm(fim)}</span>&ensp;<b class="${dias <= 15 ? 'atencao' : ''}">${plural(dias, 'dia', 'dias')}</b>`, dias, null, dias <= 15 ? 'v' : '']);

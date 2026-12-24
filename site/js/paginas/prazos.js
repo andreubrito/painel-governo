@@ -28,15 +28,17 @@
 
   // ---------- medidas provisórias ----------
   function mpv(el) {
-    const l = d.mpvs, prim = l.find(m => m.dias != null), logo = l.filter(m => m.dias != null && m.dias <= 15).length, pro = l.filter(m => m.prorrogada).length;
+    // a que passou da data final sem que o Congresso a tenha tirado da lista fica na tabela, mas não conta como em vigor
+    const l = d.mpvs, vig = l.filter(m => m.dias == null || m.dias >= 0), venc = l.length - vig.length;
+    const prim = vig.find(m => m.dias != null), logo = vig.filter(m => m.dias != null && m.dias <= 15).length, pro = vig.filter(m => m.prorrogada).length;
     if (!l.length) { el.innerHTML = `<p class="vazio">Nenhuma medida provisória em tramitação.</p>${rodape()}`; return; }
     const sem = [];
-    if (prim) for (let s = semanaDe(prim.prazo_fim); s <= l.reduce((a, m) => m.prazo_fim > a ? m.prazo_fim : a, ''); s = mais(s, 7)) sem.push([s, l.filter(m => m.prazo_fim >= s && m.prazo_fim <= mais(s, 6))]);
-    const passos = conta(l, m => m.situacao || 'Sem registro'), mx = Math.max(120, ...l.map(m => m.dias || 0));
+    if (prim) for (let s = semanaDe(prim.prazo_fim); s <= vig.reduce((a, m) => m.prazo_fim > a ? m.prazo_fim : a, ''); s = mais(s, 7)) sem.push([s, vig.filter(m => m.prazo_fim >= s && m.prazo_fim <= mais(s, 6))]);
+    const passos = conta(vig, m => m.situacao || 'Sem registro'), mx = Math.max(120, ...l.map(m => m.dias || 0));
     el.innerHTML = `<div class="fch">${fx(
-      q('g', `${pl(l.length, 'medida provisória em vigor', 'medidas provisórias em vigor')}`, prim ? `A primeira a perder a validade é a ${lProp(prim.chave)}, em ${data(prim.prazo_fim)}. ${logo ? `${pl(logo, 'vence', 'vencem')} em até 15 dias. ` : ''}${pro ? `${pl(pro, 'já foi prorrogada', 'já foram prorrogadas')}.` : ''}` : '',
-        `<p class="rot">Quantas vencem em cada semana, se o Congresso não votar</p>${cols(sem.map(([s, m]) => [dia(s), m.length, m.length, `${dia(s)} a ${dia(mais(s, 6))}: ${m.length ? m.map(x => P.rotProp(x.chave)).join(', ') : 'nenhuma'}`]), 120, { c: 'cols--data', topo: num, alt: `Medidas provisórias que vencem por semana, de ${data(sem[0][0])} em diante: ${sem.map(([s, m]) => `${dia(s)}, ${m.length}`).join('; ')}` })}`),
-      q('p', 'Em que passo cada uma está', 'Última situação registrada pelo Congresso', bh(passos.map(([s, k]) => [P.situacaoHtml('congresso', s), num(k), k, null, '']), Math.max(...passos.map(x => x[1])))))}
+      q('g', `${pl(vig.length, 'medida provisória em vigor', 'medidas provisórias em vigor')}`, (prim ? `A primeira a perder a validade é a ${lProp(prim.chave)}, em ${data(prim.prazo_fim)}. ${logo ? `${pl(logo, 'vence', 'vencem')} em até 15 dias. ` : ''}${pro ? `${pl(pro, 'já foi prorrogada', 'já foram prorrogadas')}.` : ''}` : '') + (venc ? ` ${venc === 1 ? 'Uma outra passou da data final e ainda está' : `Outras ${num(venc)} passaram da data final e ainda estão`} na lista do Congresso.` : ''),
+        !sem.length ? '' : `<p class="rot">Quantas vencem em cada semana, se o Congresso não votar</p>${cols(sem.map(([s, m]) => [dia(s), m.length, m.length, `${dia(s)} a ${dia(mais(s, 6))}: ${m.length ? m.map(x => P.rotProp(x.chave)).join(', ') : 'nenhuma'}`]), 120, { c: 'cols--data', topo: num, alt: `Medidas provisórias que vencem por semana, de ${data(sem[0][0])} em diante: ${sem.map(([s, m]) => `${dia(s)}, ${m.length}`).join('; ')}` })}`),
+      q('p', 'Em que passo cada uma está', 'Última situação registrada pelo Congresso', bh(passos.map(([s, k]) => [P.situacaoHtml('congresso', s), num(k), k, null, '']), Math.max(1, ...passos.map(x => x[1])))))}
       ${fx(q('i', 'Todas, da que vence primeiro', '', '<div id="t"></div>'))}</div>${rodape()}`;
     P.tabela('#t', {
       linhas: l, nomeCsv: 'medidas_provisorias', ordenar: 'prazo_fim', dir: 'asc', limite: 100, contagem: n => pl(n, 'medida provisória', 'medidas provisórias'),

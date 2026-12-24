@@ -26,6 +26,16 @@ BANCOS = ("00000000", "00360305")  # Banco do Brasil e Caixa: recebem para repas
 DIAS_NOVOS = 30
 GRUPOS_DESDE = 2020                # série por quem mandou; a ligação do autor com a Casa vai até 2019
 MINUSCULAS = {"de", "da", "do", "das", "dos", "e", "d'"}
+MINIMO_DO_ANO = 0.05               # parte do ano anterior que o ano novo precisa ter empenhado para abrir as páginas
+
+
+def ano_da_vez(por_ano):
+    """O orçamento que abre as páginas (capa, Emendas, listas e fichas): o último, desde que já tenha empenho de verdade.
+
+    O de 2026 tinha R$ 11 mil empenhados no fim de janeiro, R$ 9,6 milhões no de fevereiro, R$ 979 milhões no de março e
+    R$ 13 bilhões no de abril. Até chegar a 5% do anterior, vale o que terminou; o ano novo já aparece nos gráficos e no filtro."""
+    a = sorted(por_ano)
+    return a[-2] if len(a) > 1 and por_ano[a[-1]] < MINIMO_DO_ANO * por_ano[a[-2]] else a[-1]
 
 
 def grupo(a):
@@ -196,6 +206,10 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
     serie = [[a, tipo_i.get(t, -1), n, nc, _r(em), _r(li), _r(pa), _r(rp)] for a, t, n, nc, em, li, pa, rp in q(
         """select ano, tipo, count(*), count(distinct codigo), sum(empenhado), sum(liquidado), sum(pago), sum(rap_pago)
            from e group by 1, 2 order by 1, 2""")]
+    somas = Counter()
+    for a, _t, _n, _nc, em, *_ in serie:
+        somas[a] += em
+    da_vez = ano_da_vez(somas)
 
     por_grupo = defaultdict(lambda: [0, 0.0, 0.0])
     for a, cod, nome, t, nc, em, pa in q(f"""select ano, cod_autor, autor, tipo, count(distinct codigo), sum(empenhado), sum(pago) + sum(rap_pago)
@@ -280,7 +294,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
 
     # ---------------------------------------------------------------- painel.json
     gravar(saida, "emendas/painel.json", {
-        "fonte": fonte, "anos": anos, "anos_detalhe": anos_det, "desde": DESDE,
+        "fonte": fonte, "anos": anos, "anos_detalhe": anos_det, "desde": DESDE, "ano": da_vez,
         "tipos": [[TIPOS[t][0], TIPOS[t][1], t] for t in tipos], "funcoes": [AREAS.get(f, f) for f in funcoes],
         "autores": [{k: v for k, v in a.items() if k != "k"} | {"id": a["k"]} for a in autores],
         "mun_ibge": mun_ibge,
@@ -321,7 +335,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
     em_parl = {}
     for pid, anos_p in por_parl.items():
         em_parl[pid] = {"anos": [[a] + [round(x, 2) if isinstance(x, float) else x for x in v] for a, v in sorted(anos_p.items())],
-                        "cods": sorted(cods_parl[pid]),
+                        "ano": da_vez, "cods": sorted(cods_parl[pid]),
                         "areas": [[AREAS.get(a, a), round(v[0]), round(v[1])] for a, v in sorted(areas_parl[pid].items(), key=lambda x: -x[1][0]) if v[0] > 0],
                         "destinos": [municipios[mi] + [round(v, 2)] for mi, v in destinos[pid].most_common(5)],
                         "fonte": fonte}
@@ -331,7 +345,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
         s = p.get("partido")
         if not s:
             continue
-        ep = em_part.setdefault(s, {"anos": defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0]), "autores": [], "fonte": fonte})
+        ep = em_part.setdefault(s, {"anos": defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0]), "autores": [], "ano": da_vez, "fonte": fonte})
         tot = [0, 0.0, 0.0, 0.0, 0.0]
         for a, *v in d["anos"]:
             for i, x in enumerate(v):
@@ -346,7 +360,7 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
         ep["autores"] = ep["autores"][:20]
     return {"parl": em_parl, "partido": em_part, "hoje": (resumo_novos and {**resumo_novos, "fonte": fonte}) or {"fonte": fonte, "sem_comparacao": True},
             "sem_ligacao": sem_ligacao, "n_linhas": sum(len(x) for x in por_ano.values()), "n_autores": len(autores),
-            "municipios": municipios, "autores": autores, "tipo_i": tipo_i, "funcao_i": funcao_i, "anos_detalhe": anos_det,
+            "municipios": municipios, "autores": autores, "tipo_i": tipo_i, "funcao_i": funcao_i, "anos_detalhe": anos_det, "ano": da_vez,
             # emenda → autor, para o corte por município (recortes/municipios.py)
             "autor_da_emenda": {c: chave_autor[(cod, nome, ano, tipo)] for c, cod, nome, ano, tipo in q(
                 "select distinct codigo, cod_autor, autor, ano, tipo from e where ano >= 2019 and codigo is not null")}}

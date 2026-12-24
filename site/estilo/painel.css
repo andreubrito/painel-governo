@@ -281,7 +281,7 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .andou{font-weight:400;color:var(--sec)}
 .andou::before{content:"· "}
 .andou--alto{font-weight:500;color:var(--ink)}
-.item__txt--forte{color:var(--ink)}
+.item__txt--forte{color:var(--ink)}.item__txt--forte a{white-space:nowrap}
 /* abre e fecha */
 .mais{margin-top:6px}
 .mais > summary{display:inline-block;padding:3px 0 3px 15px;text-indent:-15px;font-size:14px;color:var(--area);cursor:pointer;list-style:none}
@@ -747,7 +747,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .q--pilha > h2:not(:first-child){margin-top:38px}
 .fch > .casa-tit + div > .fx:first-child{border-top:0;padding-top:28px}
 .fch > .casa-tit + .fx{border-top:0;padding-top:28px}
-.fx > .q:not(.i) ~ .q.i{margin-top:44px}
+.fx > .q:not(.i) ~ .q.i{margin-top:44px}.fx > .q.i + .q.i{margin-top:30px}
 .fch > .casa-tit ~ div > .fonte:last-child{margin:-18px 0 56px}
 .fch > .casa-tit ~ div > .nota + .fonte:last-child,.fch > .casa-tit ~ div > .vazio + .fonte:last-child{margin-top:12px}.fch > .casa-tit ~ div > .fx + .nota{margin-top:-18px}
 .fch > .casa-tit + div > .vazio:first-child{border-top:0;padding-top:12px}
@@ -767,7 +767,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .cols .r{display:block;padding-top:7px;white-space:nowrap}
 .cols .ap .e{opacity:.42}.cols .fut .e{visibility:hidden}
 .cols.mm{gap:2px}.cols.mm .e{border-radius:1.5px 1.5px 0 0}.cols.mm .par .e{opacity:.45}
-.anos{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;line-height:18px;color:var(--sec);padding-top:7px}
+.anos{display:grid;font-size:13px;line-height:18px;color:var(--sec);padding-top:7px;white-space:nowrap}.anos .fim{justify-self:end}
 .leg2{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;line-height:18px;color:var(--sec);margin-top:14px}
 .leg2--mapa{justify-content:center}.leg2 span{display:flex;align-items:center;gap:7px}.leg2 i{width:12px;height:12px;border-radius:3px;background:var(--area);flex:none}
 .leg2 .l{background:var(--area-3)}.leg2 .n{background:var(--neutro)}.leg2 .k{background:var(--critica)}.leg2 .c{background:var(--ponto)}.leg2 .eu{border-radius:50%;background:var(--ink)}.leg2 .o{border-radius:50%;border:1.5px solid var(--ink);background:none}

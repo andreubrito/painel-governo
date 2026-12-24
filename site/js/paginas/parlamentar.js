@@ -29,9 +29,9 @@
 
   // ---------- trimestres da legislatura, do primeiro de 2023 ao atual ----------
   const triDe = d => `${d.slice(0, 4)}-${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
-  const TRIS = (() => { const out = [], [yb, qb] = triDe(new Date().toISOString()).split('-').map(Number); for (let y = 2023; y <= yb; y++) for (let k = 1; k <= 4; k++) if (y < yb || k <= qb) out.push(`${y}-${k}`); return out; })();
+  const TRIS = (() => { const out = [], [yb, qb] = triDe(P.hojeISO()).split('-').map(Number); for (let y = 2023; y <= yb; y++) for (let k = 1; k <= 4; k++) if (y < yb || k <= qb) out.push(`${y}-${k}`); return out; })();
   const rotTri = t => `${t.slice(5)}º trimestre de ${t.slice(0, 4)}`;
-  const anosTri = () => { const a = [...new Set(TRIS.map(t => t.slice(0, 4)))]; return `<div class="anos" style="grid-template-columns:${a.map(y => TRIS.filter(t => t.startsWith(y)).length + 'fr').join(' ')}">${a.map(y => `<span>${y}</span>`).join('')}</div>`; };
+  const anosTri = () => Q.eixoAnos([...new Set(TRIS.map(t => t.slice(0, 4)))].map(y => [y, TRIS.filter(t => t.startsWith(y)).length]));
 
   // ---------- quem é ----------
   // "Líder" + "Governo na CD" → "Líder do Governo na Câmara"; "Líder do Senado Federal" + "Liderança de Partido no Senado Federal" → "Líder do partido no Senado"
@@ -211,7 +211,7 @@
       const l = casa.filter(x => x[k] != null && (x[kn] || 0) >= min), t = `${1 + l.filter(x => x[k] > v).length}º entre ${n(l.length + 1)} ${colegas}`;
       return [rot, pc(v), l.length ? Q.reguaTracos(l.map(x => [x[k], x.partido === p.partido]), v, `${rot}: ${pc(v)}. ${t}`) : '', nv < min ? `Em só ${nq(nv, 'votação', 'votações')}: a comparação vale pouco` : `${t}${extra || ''}`];
     };
-    const e = p.emendas, u = e && e.anos[e.anos.length - 1], pg = u && u[4] + u[5];
+    const e = p.emendas, u = e && (e.anos.find(x => x[0] === e.ano) || e.anos[e.anos.length - 1]), pg = u && u[4] + u[5];
     const regs = Q.regs([regua('Votou com o governo', g.taxa, g.votos, 'gov', 'nv', F.gp.taxa != null ? `. A bancada ${esc(Q.doPart(p.partido))} votou ${pc(F.gp.taxa)}` : ''),
       regua('Votou com o próprio partido', fid.taxa, fid.votos, 'fid', 'nf'), regua('Participou das votações', par.taxa, par.votacoes, 'par', 'np'),
       u && [`Emendas empenhadas em ${u[0]}`, R(u[2]), `<span class="tr tr--reg"><i class="e" style="width:100%"></i><i style="width:${u[2] ? Math.min(100, 100 * pg / u[2]).toFixed(1) : 0}%"></i></span>`, `${R(pg)} já foram pagos`]].filter(Boolean),

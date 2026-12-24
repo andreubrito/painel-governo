@@ -217,7 +217,7 @@ class _Gerador:
         con.execute(f"""create table e23 as select d.*, coalesce(m.uf, d.uf) as ufm, {DESTINO_EM} as dest from d left join mun m on m.ibge = d.ibge
                         where codigo is not null and ano_emenda >= {EMENDAS_DESDE}""")
         self.anos_em = [a for (a,) in q("select distinct ano_emenda from e23 order by 1")]
-        self.ano_em = self.anos_em[-1]                  # o último orçamento com emenda empenhada: no começo do ano, ainda o anterior
+        self.ano_em = self.em["ano"] if self.em["ano"] in self.anos_em else self.anos_em[-1]      # o orçamento que abre as páginas (ano_da_vez, em recortes/emendas.py)
         for i, ano, em in q("select ibge, ano_emenda, sum(empenhado) from e23 where ibge is not null group by all order by 1, 2"):
             if ano == self.ano_em:
                 self.lin[i]["emp_ano"] = _r(em)
@@ -319,6 +319,10 @@ class _Gerador:
                                              where ano = ano_emenda and strftime(data, '%m-%d') <= '{fim:%m-%d}' group by all)
                                   select t, a, em, pg from s union all select '*', a, sum(em), sum(pg) from s group by a order by 1, 2"""):
             ate_dia[t].append([a, _i(em), _i(pg)])
+        # o ano em que nada tinha saído até esta data também conta: aparece com zero, em vez de sumir da comparação
+        for l in ate_dia.values():
+            l += [[a, 0, 0] for a in range(EMENDAS_DESDE, self.anos_em[-1] + 1) if a not in {x[0] for x in l}]
+            l.sort()
         cidades = defaultdict(lambda: defaultdict(list))
         for t, a, i, em, pg in q("""with s as (select coalesce(t, 'r') as t, ano_emenda as a, ibge, sum(empenhado) as em, sum(pago) as pg
                                                from e23 left join ta using (ai) where ibge is not null group by all),

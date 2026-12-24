@@ -7,7 +7,7 @@ import json
 import os
 import unicodedata
 
-DESDE = 2020        # as colunas de emendas da capa
+ANOS = 7            # quantas colunas de emendas a capa mostra: os anos mais novos
 
 
 def sem_acento(t):
@@ -37,7 +37,7 @@ def gerar(saida, gravar):
             x = anos.setdefault(ano, [0, 0])
             x[0] += emp
             x[1] += pago + rap                      # o que já foi pago das emendas daquele ano, no próprio ano ou depois
-        c["emendas"] = {"serie": [[a, round(v[0]), round(v[1])] for a, v in sorted(anos.items()) if a >= DESDE], "arquivo": e.get("arquivo_modificado_em"), "fonte": e["fonte"]}
+        c["emendas"] = {"serie": [[a, round(v[0]), round(v[1])] for a, v in sorted(anos.items())[-ANOS:]], "ano": e["ano"], "arquivo": e.get("arquivo_modificado_em"), "fonte": e["fonte"]}
     m, ref = _ler(saida, "municipios.json"), _ler(saida, "municipios_ref.json")
     if m and ref:
         j = m["campos_estados"].index("municipios")
