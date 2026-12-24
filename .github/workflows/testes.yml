@@ -18,19 +18,32 @@ concurrency:
   group: testes-${{ github.ref }}
   cancel-in-progress: true
 
+# Se a máquina não chega à Câmara ou ao Senado (scripts/alcance.sh; o porquê está em rotina.yml), o teste recomeça em outra, até
+# a quinta. O resultado que vale é o do trabalho "site", no fim: ele só passa se uma das máquinas fez o teste inteiro.
 jobs:
-  site:
+  maquina_1:
     runs-on: ubuntu-latest
     timeout-minutes: 130   # a coleta das fontes do zero leva de 20 a 35 minutos; os repasses, quando não há cópia, mais 12; o navegador, de 10 a 20
-    steps:
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: &passos
       - uses: actions/checkout@v4
+      - name: Esta máquina chega à Câmara e ao Senado?
+        id: rede
+        run: |
+          bash scripts/alcance.sh && exit 0
+          echo "trocar=sim" >> "$GITHUB_OUTPUT"
+          echo "::notice::Esta máquina não chega à Câmara ou ao Senado, e sem coleta não há o que testar. O teste recomeça em outra."
       - uses: actions/setup-python@v5
+        if: steps.rede.outputs.trocar != 'sim'
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v4
+        if: steps.rede.outputs.trocar != 'sim'
         with:
           node-version: "22"
       - name: Dependências
+        if: steps.rede.outputs.trocar != 'sim'
         run: |
           python -m pip install --disable-pip-version-check -r requirements.txt
           npm install --no-save --no-audit --no-fund playwright@1.63.0
@@ -39,6 +52,7 @@ jobs:
       # de revisão passaria do limite. Aqui vale a última cópia guardada (por estes testes ou pela rotina da main), e o
       # coletor confere no servidor o que mudou, como na produção. Sem cópia, ele baixa tudo no ritmo aceito.
       - name: Repasses já lidos
+        if: steps.rede.outputs.trocar != 'sim'
         uses: actions/cache/restore@v4
         with:
           path: |
@@ -47,6 +61,7 @@ jobs:
           key: repasses-${{ github.run_id }}
           restore-keys: repasses-
       - name: Rotina (coleta, validação, recortes)
+        if: steps.rede.outputs.trocar != 'sim'
         env:
           PAINEL_PRAZO_TOTAL: "3600"
           PAINEL_TEMPO_PAC: "180"   # o Transferegov é lento; aqui basta uma parte da lista, na produção ela termina na próxima rotina
@@ -63,6 +78,7 @@ jobs:
           PAINEL_SATELITE_SEGUNDOS: "45"
         run: python pipeline.py
       - name: Guarda os repasses lidos
+        if: steps.rede.outputs.trocar != 'sim'
         uses: actions/cache/save@v4
         with:
           path: |
@@ -70,7 +86,12 @@ jobs:
             dados/base/_parcial_transferencias
           key: repasses-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Rotina rápida sobre o dado da completa (horários de 13h07 e 18h07)
+        if: steps.rede.outputs.trocar != 'sim'
         run: |
+          # A rápida só vale sobre uma completa feita desde as 5h, e o teste roda a qualquer hora: aqui o corte é a hora da completa que
+          # acabou de rodar. Em 24/12/2026 ela terminou às 4h55 e a rápida, às 5h37, coletou tudo de novo, como manda a regra.
+          PAINEL_HORA_COMPLETA=$(python -c "import json; print(int(min(json.load(open(f'dados/base/{f}/_coleta.json'))['atualizado_em'] for f in ('camara', 'senado'))[11:13]))")
+          export PAINEL_HORA_COMPLETA
           PAINEL_FOTOS_SEGUNDOS=0 PAINEL_FOLHAS_SEGUNDOS=0 PAINEL_SATELITE_SEGUNDOS=0 python pipeline.py --rapida
           python - <<'PY'
           import json
@@ -83,20 +104,35 @@ jobs:
           for f in ("camara", "senado"):
               assert s["fontes"][f]["modo"] == "rapida" and s["fontes"][f]["rapida_em"], f"{f} não passou pela coleta rápida"
               assert s["fontes"][f]["rapida_em"] > s["fontes"][f]["ultimo_sucesso"], f"{f}: data da rápida não é mais nova que a da completa"
-          assert "tse" not in s["execucao"]["fontes"], "a rotina rápida não coleta o TSE"
+          # a rápida só lê, das outras, as que falharam na completa; e a saúde diz de cada fonte o resultado da última leitura
+          from pipeline import SO_NA_COMPLETA
+          h = json.load(open("dados/historico.json", encoding="utf-8"))
+          completa, rapida = h[-2]["fontes"], h[-1]["fontes"]
+          repetidas, falharam = {f for f in rapida if f in SO_NA_COMPLETA}, {f for f in SO_NA_COMPLETA if not completa[f]["ok"]}
+          print("tentadas de novo na rápida:", ", ".join(sorted(repetidas)) or "nenhuma")
+          assert repetidas == falharam, f"a rápida leu {sorted(repetidas)}, e as que falharam na completa são {sorted(falharam)}"
+          for f, r in s["fontes"].items():
+              ult = rapida.get(f) or completa[f]
+              assert (r["ok"], r["mensagem"]) == (ult["ok"], ult["mensagem"]), f"{f}: a saúde dos dados não diz o resultado da última leitura"
           assert s["execucao"]["recortes"]["ok"], "recortes reprovados depois da rotina rápida"
           PY
       - name: Textos sem marcação da fonte (HTML, entidades, estilos)
+        if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_texto.py
       - name: Regras de leitura de Hoje e da Pauta (cancelamento, prazo resolvido, andamento com destaque)
+        if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_leitura.py
       - name: Validação separa caso real de falha da fonte (vetos deliberados em sessão conjunta, proposição sem ementa)
+        if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_validacao.py
       - name: Quem está no cargo de prefeito (nomes, manchetes, assinaturas e a decisão em casos fictícios)
+        if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_prefeitos.py
       - name: Cores nos tokens do estilo e contraste de leitura
+        if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_cores.py
       - name: Rápida sem a completa da manhã vira coleta inteira
+        if: steps.rede.outputs.trocar != 'sim'
         run: |
           python - <<'PY'
           import datetime as dt
@@ -114,9 +150,11 @@ jobs:
           print("regra conferida em", len(casos), "casos")
           PY
       - name: Montagem do site
+        if: steps.rede.outputs.trocar != 'sim'
         run: python scripts/montar_site.py
       # as rotas e as interações são repartidas em três processos, que rodam ao mesmo tempo (a máquina tem quatro núcleos)
       - name: Navegador
+        if: steps.rede.outputs.trocar != 'sim'
         run: |
           python scripts/servir.py 8000 &
           sleep 2
@@ -127,14 +165,16 @@ jobs:
           exit $ruim
       # em 24/12/2026 o servidor de fotos do Senado não respondeu e a página de Emendas pediu uma foto que não existia
       - name: Fotos que não baixaram viram iniciais (sem os senadores e sem metade dos deputados)
+        if: steps.rede.outputs.trocar != 'sim'
         run: |
           mkdir -p dados/semfoto && cp -al dados/recortes dados/semfoto/recortes
-          rm dados/semfoto/recortes/fotos/senado-*.webp dados/semfoto/recortes/fotos/camara-*[02468].webp
+          rm -f dados/semfoto/recortes/fotos/senado-*.webp dados/semfoto/recortes/fotos/camara-*[02468].webp   # -f: o servidor do Senado pode não ter mandado nenhuma
           python scripts/montar_site.py --dados dados/semfoto --saida dados/semfoto/site
           python scripts/servir.py 8002 dados/semfoto/site &
           sleep 2
           node testes/navegador.js http://localhost:8002 --rotas "/emendas,/emendas?casa=senado&ano=todos,/congresso/bancadas?casa=senado,/partido?sigla=PT,/parlamentar?id=senado-5672,/busca?q=jaques,/municipio?id=2611606&aba=emendas,/estado?uf=PE&aba=politica"
       - name: Simulação de queda de uma fonte (o dado anterior tem de valer)
+        if: steps.rede.outputs.trocar != 'sim'
         run: |
           PAINEL_FOTOS_SEGUNDOS=0 PAINEL_FOLHAS_SEGUNDOS=0 PAINEL_SATELITE_SEGUNDOS=0 PAINEL_DERRUBAR=senado python pipeline.py --fontes senado
           python - <<'PY'
@@ -147,16 +187,75 @@ jobs:
           assert s["execucao"]["recortes"]["ok"], "os recortes não foram refeitos com o dado anterior"
           PY
       - name: A queda aparece no site (Congresso e Saúde dos dados)
+        if: steps.rede.outputs.trocar != 'sim'
         run: |
           python scripts/montar_site.py
           python scripts/servir.py 8001 &
           sleep 2
           node testes/navegador.js http://localhost:8001 --rotas /congresso,/dados --falha-esperada "Senado|queda simulada" --capturas capturas/queda
       - name: Capturas de tela
-        if: always()
+        if: always() && steps.rede.outputs.trocar != 'sim'
         uses: actions/upload-artifact@v4
         with:
           name: capturas
           path: capturas/
           if-no-files-found: ignore
           retention-days: 7
+
+  maquina_2:
+    needs: maquina_1
+    if: needs.maquina_1.outputs.trocar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: *passos
+
+  maquina_3:
+    needs: maquina_2
+    if: needs.maquina_2.outputs.trocar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: *passos
+
+  maquina_4:
+    needs: maquina_3
+    if: needs.maquina_3.outputs.trocar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: *passos
+
+  maquina_5:
+    needs: maquina_4
+    if: needs.maquina_4.outputs.trocar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    outputs:
+      trocar: ${{ steps.rede.outputs.trocar }}
+    steps: *passos
+
+  site:
+    needs: [maquina_1, maquina_2, maquina_3, maquina_4, maquina_5]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Uma das máquinas fez o teste inteiro?
+        env:
+          MAQUINAS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          ms = json.loads(os.environ["MAQUINAS"])
+          for nome, m in ms.items():
+              print(nome + ":", "não chega à Câmara ou ao Senado" if m["outputs"].get("trocar") == "sim" else {"success": "passou", "failure": "reprovou", "skipped": "não foi preciso"}.get(m["result"], m["result"]))
+          if any(m["result"] == "success" and m["outputs"].get("trocar") != "sim" for m in ms.values()):
+              sys.exit(0)
+          mudas = all(m["outputs"].get("trocar") == "sim" for m in ms.values())
+          print("::error::" + ("Nenhuma das cinco máquinas chegou à Câmara e ao Senado. Não é falha do pedido: rode de novo mais tarde." if mudas
+                               else "O teste reprovou: veja a máquina que não passou."))
+          sys.exit(1)
+          PY

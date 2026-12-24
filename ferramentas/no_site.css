@@ -4,10 +4,11 @@
 .co-wrap{display:flex;flex-direction:column}
 .co-wrap > *{order:2}
 .co-wrap > .tit{order:1}
-.co-wrap > .topo{padding:14px var(--m) 0}
+.co-wrap > .topo{padding:14px var(--m) 0;border-bottom:0}
+.cen{margin-top:14px}
 .co-wrap > .topo .marca{display:none}
 /* a barra de resultado do simulador desce para baixo do que fica fixo no alto */
 .fixa{top:var(--topo-fixo);visibility:hidden;transition:transform .18s ease,visibility 0s .18s}
 .fixa.on{visibility:visible;transition:transform .18s ease}
 .co-wrap:focus{outline:0}
-.unico{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.aviso-demo a{position:relative}.aviso-demo a::after{content:"";position:absolute;inset:-7px 0}}

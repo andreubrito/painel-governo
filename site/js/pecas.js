@@ -30,6 +30,9 @@ window.Q = (function () {
   document.addEventListener('error', ev => { const i = ev.target, r = i.dataset && i.dataset.reserva; if (!i.matches || !i.matches('img[data-i]')) return; if (r) { delete i.dataset.reserva; i.src = r; } else semFoto(i); }, true);
   const av = (src, nome) => src ? `<img class="av" src="${esc(src)}" alt="" width="36" height="36" loading="lazy" data-i="${iniciais(nome)}">` : `<span class="av" aria-hidden="true">${iniciais(nome)}</span>`;
   const { fotoPar } = P;
+  // filtros que não acham nada: uma frase e o atalho para limpar, no lugar de gráficos zerados
+  const nada = t => `<p class="frase" id="total">${t} <button type="button" class="lnk" data-limpar>Limpar filtros</button></p>`;
+  document.addEventListener('click', ev => { if (ev.target.closest('[data-limpar]')) document.getElementById('limpa').click(); });
   // retrato no alto da ficha; a reserva aparece enquanto a foto grande não chega
   const retrato = (src, alt, nome, { l = 120, reserva = '' } = {}) => src ? `<img class="quem__foto" src="${esc(src)}" alt="${alt} de ${esc(nome)}" width="${l}" height="${l * 4 / 3}" data-i="${iniciais(nome)}"${reserva ? ` data-reserva="${reserva}" style="background-image:url('${reserva}')"` : ''}>` : `<span class="quem__foto" aria-hidden="true">${iniciais(nome)}</span>`;
   // quadradinho de uma folha de fotos: { src, n: quantas fotos a folha tem, sem: posições sem foto }
@@ -47,6 +50,12 @@ window.Q = (function () {
   function cols(l, h, { topo, mx, c = '', rot = 1, alt } = {}) {
     mx = mx || Math.max(...l.map(x => x[1]), 1);
     return `<div class="cols ${c}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}>${l.map(x => `<div${x[3] ? ` data-d="${esc(x[3])}"` : ''}${x[4] ? ` class="${x[4]}"` : ''}><div class="h" style="height:${h}px">${topo ? `<span class="v">${topo(x[1])}</span>` : ''}<div class="e" style="height:${topo ? `calc((100% - 24px)*${(Math.max(0, x[1]) / mx).toFixed(4)})` : `${(100 * Math.max(0, x[1]) / mx).toFixed(2)}%`}"><i style="height:${x[1] > 0 ? Math.max(0, Math.min(100, 100 * x[2] / x[1])).toFixed(1) : 0}%"></i></div></div>${rot ? `<span class="r">${x[0]}</span>` : ''}</div>`).join('')}</div>`;
+  }
+  // os anos embaixo de um gráfico de meses ou de trimestres, [[ano, quantas colunas]]: cada um começa onde começam as suas colunas;
+  // o último, enquanto tem poucas, encosta na direita para o rótulo caber
+  function eixoAnos(l) {
+    const t = l.reduce((a, x) => a + x[1], 0);
+    return `<div class="anos" style="grid-template-columns:${l.map(x => `minmax(0,${x[1]}fr)`).join(' ')}">${l.map((x, i) => `<span${i && i === l.length - 1 && x[1] / t < .09 ? ' class="fim"' : ''}>${x[0]}</span>`).join('')}</div>`;
   }
   // colunas em que se toca: cada uma leva a um dia ou filtra a tabela. x = { a: atributos do link ou do botão (sem eles, a coluna
   // só diz que não há nada), t: total, p: parte cheia, rot, sub, dica }
@@ -265,5 +274,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, LUPA, leg2, EMP_PAGO, cols, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linha, pontos, nuvem, fx, curto, q, vai, regs, aberto, preside, satelite, encarte, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

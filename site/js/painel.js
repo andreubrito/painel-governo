@@ -13,6 +13,7 @@
   const DA = ['BA', 'PB'], DO = ['AC', 'AP', 'AM', 'CE', 'DF', 'ES', 'MA', 'PA', 'PR', 'PI', 'RJ', 'RN', 'RS', 'TO'];
   const deUf = uf => `${DA.includes(uf) ? 'da' : DO.includes(uf) ? 'do' : 'de'} ${UFS[uf] || uf}`;
   const maiuscula = t => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+  const hora = h => h ? String(h).replace(/^0(?=\d)/, '').replace(/:00$/, 'h').replace(':', 'h') : '';   // 09:30 vira 9h30; 14:00, 14h
   // "MARIA DAS DORES E SILVA" → "Maria das Dores e Silva"; o que já vem com minúsculas fica como está
   const nomeProprio = t => t !== t.toUpperCase() ? t : t.toLowerCase().split(/\s+/).map((p, i) => i && /^(d[aeo]s?|e|d')$/.test(p) ? p : p.split('-').map(maiuscula).join('-')).join(' ');
   const VOTOS = { S: 'Sim', N: 'Não', A: 'Abstenção', O: 'Obstrução', P: 'Presidente', X: 'Não votou', L: 'Liberado' };
@@ -75,6 +76,19 @@
   }
   function hojeISO() {
     return new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  }
+  // Dias de hoje até a data, no calendário de Brasília. Os recortes contam do dia da coleta, e entre a meia-noite e a rotina da
+  // manhã, ou quando ela atrasa, esse dia já passou.
+  const faltam = d => d ? Math.round((Date.parse(String(d).slice(0, 10)) - Date.parse(hojeISO())) / 864e5) : null;
+  // hoje.json levado ao dia de verdade: "amanhã" vira "hoje", prazo que passou sai e a pauta é a do dia. "coleta" guarda o dia do dado.
+  function noDia(h) {
+    const hoje = hojeISO(), Qd = h.quadro, prox = h.proximo_evento;
+    if (hoje <= h.hoje) return h;
+    const evs = [...(h.pauta_semana || []), ...(prox ? [prox] : [])];
+    return { ...h, hoje, coleta: h.hoje, fora_hoje: [], pauta_hoje: evs.filter(e => e.data === hoje), pauta_semana: (h.pauta_semana || []).filter(e => e.data > hoje),
+      proximo_evento: prox && prox.data > hoje ? prox : null, recesso: h.recesso && hoje < h.recesso.fim ? h.recesso : null,
+      prazos_7: [...(h.prazos_7 || []), ...(h.prazos_folga || [])].map(p => ({ ...p, dias: faltam(p.fim) })).filter(p => p.dias >= 0 && p.dias <= 7),
+      quadro: Qd && { ...Qd, mpvs: (Qd.mpvs || []).map(m => [m[0], m[1], m[2], faltam(m[2]), ...m.slice(4)]).filter(m => m[3] == null || m[3] >= 0) } };
   }
   function rotProp(k) {
     if (!k) return '';
@@ -384,8 +398,8 @@
     if (op && e && e.ausente && e.ausente.startsWith(op.registro)) {
       alvo.innerHTML = `<div class="ausente"><h1>${esc(op.titulo)}</h1><p>O endereço pode ter sido copiado pela metade ou ser de um registro que não está na base do painel. ${op.procure}</p></div>`;
     } else {
-      const semRede = /failed to fetch|networkerror|load failed/i.test(motivo);
-      alvo.innerHTML = `<p class="erro">Não foi possível carregar ${esc(o || 'estes dados')} (${semRede ? 'sem conexão com o site' : esc(motivo)}). <button type="button" class="lnk" data-recarrega>Tentar de novo</button> ou ver a <a href="/dados">saúde dos dados</a>.</p>`;
+      const semRede = /failed to fetch|networkerror|load failed/i.test(motivo), daPagina = [TypeError, RangeError, ReferenceError].some(t => e instanceof t);
+      alvo.innerHTML = `<p class="erro">Não foi possível carregar ${esc(o || 'estes dados')} (${semRede ? 'sem conexão com o site' : daPagina ? 'erro desta página' : esc(motivo)}). <button type="button" class="lnk" data-recarrega>Tentar de novo</button> ou ver a <a href="/dados">saúde dos dados</a>.</p>`;
       alvo.querySelector('[data-recarrega]').onclick = () => location.reload();
     }
     if (window.console) console.warn(e);
@@ -573,6 +587,7 @@
   // o termo digitado parece a palavra do índice (ou o começo dela)? Termo curto não ganha tolerância: casaria com tudo
   function parecida(termo, palavra) {
     const t = semDobra(termo), p = semDobra(palavra);
+    if (t.length < 3) return false;   // "zzzz" vira "z"
     if (p.startsWith(t)) return true;
     if (termo.length < 4) return false;
     if (quaseIgual(termo, palavra) || quaseIgual(t, p)) return true;
@@ -775,7 +790,7 @@
     const abrirMenu = on => {
       if (!nav || !bt) return;
       nav.classList.toggle('aberta', on); bt.setAttribute('aria-expanded', on ? 'true' : 'false');
-      if (on) abrirBusca(false);
+      if (on) { abrirBusca(false); nav.style.setProperty('--pe-topo', cs.getBoundingClientRect().bottom + 'px'); }   // o menu vai até o pé da tela, também com a faixa de aviso no alto
     };
     // em tela média e estreita o campo de busca fica recolhido atrás do botão Buscar
     const abrirBusca = (on, foco) => {
@@ -1113,9 +1128,9 @@
   }
 
   window.P = {
-    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
+    CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, nomeProprio, bandeira, fotoPar, quintos, mapa,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };
 })();

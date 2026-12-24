@@ -55,6 +55,9 @@ _NOMES_HTML = (r"(?:"
                r"span|time|bdi|bdo|col|del|dfn|div|img|ins|kbd|map|nav|pre|sub|sup|var|wbr|br|dd|dl|dt|em|h1|h2|h3|h4|h5|h6|hr|li|ol|"
                r"rp|rt|td|th|tr|tt|ul|a|b|i|p|q|s|u"
                r"|[a-z]+:[a-z0-9]+)")
+# erro de digitação comum na fonte: "Febre Zika.." e "São Paulo , a"
+_DOIS_PONTOS_FINAIS = re.compile(r"(?<!\.)\.\.(?!\.)")
+_ESPACO_ANTES = re.compile(r"(?<=[\w)\]]) +(?=[,;]\s)")
 _FIM_DE_BLOCO = re.compile(r"</(?:p|div|li|h[1-6]|tr|table|ul|ol)\s*>|<br\s*/?>", re.I)
 _MARCA = re.compile(rf"<(?:/?{_NOMES_HTML}(?:\s[^<>]*)?/?|!--.*?--)>", re.I | re.S)
 _MARCA_CORTADA = re.compile(rf"</?{_NOMES_HTML}(?:[\s…][^<>]*)?$", re.I)
@@ -75,7 +78,7 @@ def limpo(s, entre_blocos=" "):
     saida = ""
     for x in partes:
         saida += x if not saida else (" " if saida.endswith(":") else entre_blocos) + x
-    return saida
+    return _ESPACO_ANTES.sub("", _DOIS_PONTOS_FINAIS.sub(".", saida))
 
 
 def curto(s, n=160):
@@ -739,7 +742,7 @@ class Recortes:
                 reg["camara"] = {kk: (curto(vv, 300) if kk == "despacho" else vv) for kk, vv in reg["camara"].items() if kk != "url"}
             if reg.get("tramitacao"):
                 # o despacho da Câmara vem com quebras de linha em HTML ("...<br/>Regime de Tramitação: ...")
-                reg["tramitacao"] = [{kk: (limpo(vv) if kk in ("descricao", "situacao", "despacho") and vv else vv) for kk, vv in t.items()}
+                reg["tramitacao"] = [{kk: (limpo(vv) if kk in ("descricao", "situacao", "despacho") and vv else vv) for kk, vv in t.items() if vv != "<Não Definido>"}
                                      for t in reg["tramitacao"][-80:]]
             reg["votacoes"] = vot
             reg["orgaos"] = self._orgaos([(reg.get("camara") or {}).get("orgao")] + [t.get("orgao") for t in reg.get("tramitacao") or []])
@@ -1005,6 +1008,14 @@ class Recortes:
         # a sessão conjunta vem na agenda do Senado e na do Congresso, com o mesmo código: fica a do Congresso
         conjuntas = {"senado-s" + e["id"].split("-")[1] for e in eventos if e["casa"] == "congresso"}
         eventos = [e for e in eventos if e["id"] not in conjuntas]
+        # e também na da Câmara, como evento do órgão CN, com a hora em que começou de fato: idem. Sem par, ela vale como sessão do Congresso
+        dias_cn, da_camara = {e["data"] for e in eventos if e["casa"] == "congresso"}, lambda e: e["casa"] == "camara" and e["orgao"] == "CN"
+        eventos = [e for e in eventos if not (da_camara(e) and e["data"] in dias_cn)]
+        for e in eventos:
+            if da_camara(e):
+                e.update(casa="congresso", plenario=True, orgao_nome="Congresso Nacional")
+            if e.get("hora"):
+                e["hora"] = e["hora"].zfill(5)      # o Congresso escreve "9:30", que na ordem do dia cairia depois de "14:00"
         self._desfechos_do_senado(eventos)
         for e in eventos:
             e["itens"] = self._sem_repetir(e["itens"])
@@ -1012,7 +1023,7 @@ class Recortes:
         eventos.sort(key=lambda e: (e["data"], e.get("hora") or "", e["casa"]))
         ini = segunda(self.hoje) - dt.timedelta(days=7)
         semanas = sorted({segunda(dt.date.fromisoformat(e["data"])).isoformat() for e in eventos} | {segunda(self.hoje).isoformat()})
-        gravar(self.saida, "pauta.json", {"eventos": eventos, "semanas": semanas, "semana_atual": segunda(self.hoje).isoformat(),
+        gravar(self.saida, "pauta.json", {"eventos": eventos, "semanas": semanas, "semana_atual": segunda(self.hoje).isoformat(), "recesso": m.cfg.get("recesso") or [],
                                          "fonte": self._fonte("camara", "senado", "congresso", rapida=True),
                                          "janela": {"inicio": ini.isoformat()}})
         self.eventos = eventos
@@ -1069,14 +1080,16 @@ class Recortes:
             x["apelido"] = (m.props.get(x["chave"]) or {}).get("apelido")
         gravar(self.saida, "prazos.json", {"mpvs": mpvs, "vetos": vetos, "sancao": sancao, "outros": outros,
                                           "fonte": self._fonte("congresso"), "recesso": m.cfg.get("recesso")})
-        lim = (self.hoje + dt.timedelta(days=7)).isoformat()
+        lim, folga = ((self.hoje + dt.timedelta(days=n)).isoformat() for n in (7, 10))
         da_sancao = lambda x: {"tipo": "Sanção ou veto", "chave": x["chave"], "identificacao": x["identificacao"], "fim": x["fim"],
                                "dias": x["dias"], "ementa": x["ementa"], "url": x["url"]}
-        self.prazos_7 = ([{"tipo": "MP", "chave": x["chave"], "identificacao": None, "fim": x["prazo_fim"], "dias": x["dias"],
-                           "ementa": x["ementa"], "apelido": x["apelido"], "url": x["url"]}
-                          for x in mpvs if x["prazo_fim"] and hoje <= x["prazo_fim"][:10] <= lim] +
-                         [da_sancao(x) for x in sancao if x["fim"] and x["fim"][:10] <= lim and not x["resolvido"]])
-        self.prazos_7.sort(key=lambda x: x["fim"] or "")
+        abertos = ([{"tipo": "MP", "chave": x["chave"], "identificacao": None, "fim": x["prazo_fim"], "dias": x["dias"],
+                     "ementa": x["ementa"], "apelido": x["apelido"], "url": x["url"]}
+                    for x in mpvs if x["prazo_fim"] and hoje <= x["prazo_fim"][:10] <= folga] +
+                   [da_sancao(x) for x in sancao if x["fim"] and x["fim"][:10] <= folga and not x["resolvido"]])
+        abertos.sort(key=lambda x: x["fim"] or "")
+        # a folga serve à página aberta depois da meia-noite, antes da rotina da manhã: a janela de 7 dias já é outra
+        self.prazos_7, self.prazos_folga = [x for x in abertos if x["fim"][:10] <= lim], [x for x in abertos if x["fim"][:10] > lim]
         self.prazos_resolvidos_7 = [da_sancao(x) | {"desfecho": x["situacao"]} for x in sancao if x["fim"] and x["fim"][:10] <= lim and x["resolvido"]]
         self.prazos_lidos = {"mpvs": mpvs, "sancao": sancao, "vetos": vetos, "outros": outros}
         self.cont.update(mpvs=len(mpvs), vetos=len(vetos))
@@ -1174,7 +1187,7 @@ class Recortes:
                         "total": v["total"], "url": v["url"], "materia": v["materia_vetada"]}
                        for v in getattr(m, "vetos", []) if (v.get("publicacao") or v.get("recebimento") or "") >= desde]
         hoje = self.hoje.isoformat()
-        fim_semana = (segunda(self.hoje) + dt.timedelta(days=6)).isoformat()
+        fim_semana = (segunda(self.hoje + dt.timedelta(days=1)) + dt.timedelta(days=6)).isoformat()      # no domingo, a semana que começa
         def resumo_evento(e):
             exe = list(dict.fromkeys(i["chave"] for i in e["itens"] if i["executivo"]))   # a mesma proposição pode estar em dois itens
             return {kk: e[kk] for kk in ("id", "casa", "data", "hora", "orgao", "orgao_nome", "plenario", "tipo", "situacao", "estado", "titulo", "url")} | {
@@ -1194,7 +1207,7 @@ class Recortes:
             "hoje": hoje, "desde": desde, "andamentos": andamentos[:60], "n_andamentos": len(andamentos), "n_registros": n_registros,
             "votacoes": [{kk: vv for kk, vv in v.items() if kk != "pp"} for v in vots], "mudancas": mud[:40],
             "mpvs_novas": mpv_novas, "vetos_novos": vetos_novos, "pauta_hoje": ev_hoje, "fora_hoje": fora_hoje, "pauta_semana": ev_semana,
-            "prazos_7": self.prazos_7, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
+            "prazos_7": self.prazos_7, "prazos_folga": self.prazos_folga, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
             "orgaos": self._orgaos(x.get("orgao") for a in andamentos[:60] for x in [a] + a["outros"]),
             "emendas": self.em.get("hoje"), "municipios": self.mun.get("hoje"), "quadro": self._quadro(),
             "fontes": {"camara": self._fonte("camara"), "senado": self._fonte("senado"), "congresso": self._fonte("congresso")}})
@@ -1396,7 +1409,7 @@ def _agenda_cn(d, item_prop):
         ev = s.get("Evento") or {}
         out.append({"id": f"congresso-{s.get('CodigoSessao')}", "casa": "congresso", "data": s["Data"], "hora": s.get("Hora"), "orgao": "CN",
                     "orgao_nome": "Congresso Nacional", "plenario": True, "tipo": (s.get("TipoSessao") or "").strip().capitalize(),
-                    "situacao": s.get("SituacaoSessao"), "titulo": curto(ev.get("DescricaoEvento") or (s.get("NumeroSessao") or "").strip(), 220),
+                    "situacao": s.get("SituacaoSessao"), "titulo": curto(ev.get("DescricaoEvento") or (s.get("NumeroSessao") or "").strip(), 220).rstrip("."),
                     "local": s.get("LocalSessao"), "itens": itens,
                     "url": "https://www.congressonacional.leg.br/sessoes/agenda-do-congresso"})
     return out

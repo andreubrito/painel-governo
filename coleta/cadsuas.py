@@ -161,14 +161,14 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         return achados
 
     lidos = falhas = 0
-    for ibge, r in em_paralelo(um, parte, TRABALHADORES):
+    for ibge, r in em_paralelo(um, parte, TRABALHADORES, desiste=8):
         if isinstance(r, Exception):
-            falhas += 1
+            falhas, erro = falhas + 1, r
         elif r is not None:
             lidos += 1
             visto[ibge] = {"em": hoje.isoformat(), "m": r}
-    if parte and falhas > max(10, 0.2 * (lidos + falhas)):
-        raise FalhaDeColeta(f"cadsuas: {falhas} de {lidos + falhas} consultas falharam")
+    if falhas and (not lidos or falhas > max(10, 0.2 * (lidos + falhas))):
+        raise FalhaDeColeta(f"cadsuas: {falhas} de {lidos + falhas} consultas falharam (a última: {str(erro)[:200]})")
     gravar_json(os.path.join(destino, "mandatos.json"), {"lista_em": d["lista_em"], "sem_par": d.get("sem_par") or [], "codigos": codigos, "visto": visto})
     h = hoje.isoformat()
     com = sum(1 for v in visto.values() if any(i <= h and (f or "9") >= h for _, i, f in v["m"]))

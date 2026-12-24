@@ -4,8 +4,8 @@ Uso: python testes/conferir_texto.py [--recortes dados/recortes]
 Sai com código 1 se achar marcação.
 
 Duas conferências:
-1. As funções de limpeza de recortes/gerar.py, com textos reais da descrição de eventos da Câmara
-   (serviço /eventos dos Dados Abertos da Câmara, amostra de 01/12/2026).
+1. As funções de limpeza, com textos reais das fontes: a descrição de eventos da Câmara (serviço /eventos dos Dados Abertos
+   da Câmara, amostra de 01/12/2026) e os nomes e ementas com defeito de gravação (amostra de 24/12/2026).
 2. Se a pasta de recortes existir, todos os textos de todos os recortes.
 """
 import argparse
@@ -16,7 +16,10 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+from recortes.discursos import _fala  # noqa: E402
 from recortes.gerar import curto, limpo, titulo_evento  # noqa: E402
+from recortes.municipios import nome_moradias, nome_urna  # noqa: E402
+from tratamento.modelo import ementa_atual  # noqa: E402
 
 # Marca de elemento HTML conhecido (a fonte também usa < e > em texto comum, como "<Não Definido>"), entidade ou estilo.
 NOMES_HTML = (r"(?:"
@@ -46,6 +49,24 @@ CASOS = [
      "Acesso de mulheres aos cargos de liderança do sistema de justiça: Participantes Convidadas: CÁRMEN LÚCIA ANTUNES ROCHA"),
     ("Impactos econômicos <p>·<span style=\"font-family: &quot;Times New Roman&quot;, serif;\"> NILTO", "Impactos econômicos · NILTO"),
     ("Sem marcação nenhuma, só  espaços\r\n a mais", "Sem marcação nenhuma, só espaços: a mais"),
+]
+
+# (função, o que a fonte manda, o que aparece na tela)
+DEFEITOS = [
+    (ementa_atual, "Dispõe sobre as custas na Justiça Federal.\r\n\r\nNOVA EMENTA: Dispõe sobre as custas judiciais; e revoga a Lei nº 9.289, de 1996.",
+     "Dispõe sobre as custas judiciais; e revoga a Lei nº 9.289, de 1996."),
+    (ementa_atual, "Altera a Lei nº?8.078, de 1990, e o Decreto?Lei nº 2.848", "Altera a Lei nº 8.078, de 1990, e o Decreto-Lei nº 2.848"),
+    (ementa_atual, "dos Cargos em Comissão, das Funções de Con?ança e das Grati?cações", "dos Cargos em Comissão, das Funções de Confiança e das Gratificações"),
+    (ementa_atual, "à Febre de Chikungunya e à Febre Zika..", "à Febre de Chikungunya e à Febre Zika."),
+    (ementa_atual, "Quem paga a conta? O contribuinte.", "Quem paga a conta? O contribuinte."),
+    (ementa_atual, "Dispõe sobre as custas.\r\n\r\nNOVA EMENTA: ", "Dispõe sobre as custas."),
+    (ementa_atual, " ", None),
+    (limpo, "O Espírito Santo e Minas Gerais , e dá outras providências..", "O Espírito Santo e Minas Gerais, e dá outras providências."),
+    (lambda s: nome_moradias(s, "Rural"), "Construção de unidades no Município de Barra D?Alcântara ?PI.", "Construção de unidades no Município de Barra D'Alcântara - PI"),
+    (lambda s: nome_moradias(s, "Rural"), "Provisão habitacional em Acrelândia?AC", "Provisão habitacional em Acrelândia-AC"),
+    (lambda s: nome_moradias(s, "FAR - Compra Assistida"), None, "Compra assistida"),
+    (nome_urna, "PROF.. RAQUEL ROLL", "Prof. Raquel Roll"),
+    (_fala, "DISCURSO NA ÍNTEGRA (SEM REGISTRO TAQUIGRÁFICO). PK!??lZ [Content_Types].xml ?(????n?0E", None),
 ]
 
 
@@ -78,7 +99,12 @@ def main():
     # despacho real da tramitação do PL 5893/2025 na Câmara, que vem com quebras de linha em HTML
     assert limpo("Apense-se à(ao)  PL 5874/2025.<br/>Proposição Sujeita à Apreciação do Plenário.<br/>Regime de Tramitação: Urgência (Art. 64, CF).") == \
         "Apense-se à(ao) PL 5874/2025. Proposição Sujeita à Apreciação do Plenário. Regime de Tramitação: Urgência (Art. 64, CF)."
-    print(f"limpeza: {len(CASOS) - falhas} de {len(CASOS)} casos reais conferidos")
+    for funcao, bruto, esperado in DEFEITOS:
+        if funcao(bruto) != esperado:
+            falhas += 1
+            print(f"ERRO defeito da fonte\n  esperado: {esperado}\n  obtido:   {funcao(bruto)}")
+    n = len(CASOS) + len(DEFEITOS)
+    print(f"limpeza: {n - falhas} de {n} casos reais conferidos")
     if os.path.isdir(a.recortes):
         arquivos = achados = 0
         for pasta, _, nomes in os.walk(a.recortes):
@@ -90,11 +116,11 @@ def main():
                     for caminho, texto in textos(json.load(f)):
                         if caminho.endswith((".url", ".url_api", ".foto", ".pagina", ".documentacao")):
                             continue
-                        if MARCACAO.search(texto):
+                        if MARCACAO.search(texto) or "[Content_Types]" in texto or caminho.endswith(".ementa") and "NOVA EMENTA:" in texto:
                             achados += 1
                             if achados <= 10:
                                 print(f"ERRO marcação em {os.path.relpath(os.path.join(pasta, nome), a.recortes)}{caminho}: {texto[:140]}")
-        print(f"recortes: {arquivos} arquivos lidos, {achados} textos com marcação da fonte")
+        print(f"recortes: {arquivos} arquivos lidos, {achados} textos com marcação ou defeito da fonte")
         falhas += achados
     else:
         print(f"recortes: pasta {a.recortes} ausente, conferência dos arquivos pulada")

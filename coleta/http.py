@@ -137,13 +137,26 @@ def baixar_arquivo(url, destino, tentativas=4, tempo=300, desiste=(), resposta=N
     raise FalhaDeColeta(f"{url}: {ultimo}")
 
 
-def em_paralelo(funcao, itens, trabalhadores=8):
-    """Aplica funcao a cada item; devolve lista de (item, resultado ou exceção)."""
+def em_paralelo(funcao, itens, trabalhadores=8, desiste=None):
+    """Aplica funcao a cada item; devolve lista de (item, resultado ou exceção).
+
+    `desiste`: quantas falhas seguidas dão o serviço como fora do ar. Daí em diante nada mais é pedido e o resultado é None,
+    para uma fonte parada não gastar o tempo das outras (o CadSUAS, na madrugada de 24/12/2026, levava 7 minutos por tentativa).
+    """
+    seguidas = 0
+
     def um(i):
+        nonlocal seguidas
+        if desiste and seguidas >= desiste:
+            return i, None
         try:
-            return i, funcao(i)
+            r = funcao(i)
         except Exception as e:  # registra e segue
+            seguidas += 1
             return i, e
+        if r is not None:
+            seguidas = 0
+        return i, r
     with ThreadPoolExecutor(max_workers=trabalhadores) as ex:
         return list(ex.map(um, itens))
 

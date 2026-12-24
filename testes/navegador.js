@@ -12,7 +12,7 @@
    números com a mediana da Casa, os gráficos de posição e por trimestre, os filtros de voto, o desfecho das autorias e
    os discursos, com o tom quando lido (apoio igual ao da base, gráfico por trimestre, botões que somam e filtram).
    Em tela estreita (até 860 px), cada rota do painel é medida: nenhum texto abaixo de 13 px, todo controle com pelo
-   menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px. E o acabamento: faixas de cadeiras
+   menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px, nos simuladores aba por aba. E o acabamento: faixas de cadeiras
    com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
    extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico.
 
@@ -37,13 +37,36 @@ const ROTAS_PADRAO = [
   '/', '/congresso', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
   '/congresso/votacoes', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
   '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/parlamentar?id=camara-160541&aba=votos', '/parlamentar?id=camara-160541&aba=discursos',
-  '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
+  '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/parlamentar?id=camara-74784&aba=emendas', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
   '/emendas', '/emendas?casa=senado&ano=todos', '/emendas?aba=autores', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
   '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=5300108', '/municipio?id=2605459',
   '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=DF', '/busca?q=recife',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
+
+// letra abaixo de 13 px e toque abaixo de 44 px (controle) ou 24 px (link fora de frase), no que está à vista
+const letraEToque = () => {
+  const letra = [], toque = [];
+  const nome = el => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : '');
+  const vis = el => { const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('.vis-oculto'); };
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    const el = n.parentElement;
+    if (!n.textContent.trim() || !el || el.closest('script,style,svg') || !vis(el)) continue;
+    const t = parseFloat(getComputedStyle(el).fontSize);
+    if (t < 12.99) letra.push(`${nome(el)} ${t}px “${n.textContent.trim().slice(0, 20)}”`);
+  }
+  // a área que responde ao toque: o elemento ou o pseudoelemento que a aumenta
+  const altura = e => { const r = e.getBoundingClientRect(); let h = r.height; for (const ps of ['::after', '::before']) { const a = getComputedStyle(e, ps); if (a.content !== 'none' && a.position === 'absolute') h = Math.max(h, r.height - (parseFloat(a.top) || 0) - (parseFloat(a.bottom) || 0)); } return Math.round(h); };
+  const emFrase = e => [...e.parentElement.childNodes].some(c => c.nodeType === 3 && c.textContent.trim().length > 1);
+  document.querySelectorAll('a,button,select,summary,input:not([type=hidden])').forEach(e => {
+    if (!vis(e) || e.closest('svg') || (e.tagName === 'INPUT' && e.closest('label') && /checkbox|radio/.test(e.type))) return;   // a caixa de marcar responde pelo rótulo
+    const controle = e.tagName !== 'A' || e.classList.contains('bt'), h = altura(e);
+    if (controle ? h < 44 : !emFrase(e) && h < 24) toque.push(`${nome(e)} ${h}px “${(e.textContent || e.value || e.placeholder || '').trim().slice(0, 20)}”`);
+  });
+  return { letra: [...new Set(letra)].slice(0, 6), toque: [...new Set(toque)].slice(0, 6) };
+};
 
 (async () => {
   const args = process.argv.slice(2);
@@ -66,13 +89,21 @@ const ROTAS_PADRAO = [
   // A foto da ficha vem do site de cada Casa. Quando ele não responde (o do Senado, para as máquinas do GitHub, várias vezes
   // em 22/12/2026), a página abre sem a foto, mas o navegador segue esperando e a rota seria reprovada por um serviço de
   // fora. Aqui a foto é uma imagem local; se o endereço de cada foto responde, quem confere é a rotina (recortes/fotos.py).
+  // As páginas contam "hoje" e "faltam 3 dias" pelo relógio de quem abre (P.noDia). O teste roda horas depois da coleta, às vezes
+  // já no dia seguinte: aqui o relógio do navegador fica no dia do dado, e "virada" o adianta para conferir a madrugada.
+  const diaDoDado = await fetch(base + '/recortes/hoje.json', { headers: extra }).then(r => r.json()).then(h => h.hoje).catch(() => null);
+  // Servidor do governo fora do ar não é defeito do site (o do MDS, na madrugada de 24/12/2026). Aí a página /dados tem de mostrar
+  // a falha, fonte por fonte, e os blocos dela são conferidos vazios. Falha por outro motivo (código, validação, endereço) reprova.
+  const FORA_DO_AR = /O servidor da fonte (não respondeu a tempo|encerrou a conexão sem responder|respondeu com erro)/;
+  const falharam = await fetch(base + '/recortes/saude.json', { headers: extra }).then(r => r.json()).then(s => Object.values(s.fontes).filter(f => !f.ok).map(f => f.nome)).catch(() => []);
   const abrirContexto = nav.newContext.bind(nav);
-  nav.newContext = async opcoes => {
+  nav.newContext = async ({ virada = 0, ...opcoes }) => {
     const ctx = await abrirContexto(opcoes);
+    if (diaDoDado) await ctx.addInitScript(d => { const agora = Date.now.bind(Date); Date.now = () => agora() + d; }, Date.parse(diaDoDado + 'T15:00:00-03:00') + virada * 864e5 - Date.now());
     await ctx.route(FOTO_OFICIAL, r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="114" height="152"/>' }));
     return ctx;
   };
-  let problemas = 0;
+  let problemas = 0, feitas = 0;
   for (const w of larguras) {
     const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1, extraHTTPHeaders: extra });
     if (process.env.PAINEL_COMPARTILHAR) {
@@ -113,36 +144,20 @@ const ROTAS_PADRAO = [
           .map(e => `${e.className || e.tagName.toLowerCase()} passa ${e.scrollWidth - e.clientWidth} px “${e.textContent.trim().slice(0, 30)}”`);
         const carregando = [...document.querySelectorAll('.carregando')].filter(e => e.offsetParent !== null).length;
         const falhas = [...document.querySelectorAll(esperada ? '.erro, .nota--falha' : '.erro')].filter(e => e.offsetParent !== null && !e.closest('[data-falha-esperada]')).map(e => e.textContent.slice(0, 120));
-        // letra e toque em tela estreita. Os simuladores têm folha própria e ficam de fora (o cabeçalho deles é o do painel)
-        const letra = [], toque = [];
-        if (larg <= 860 && !/^\/(coalizoes|comissoes)/.test(location.pathname)) {
-          const nome = el => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : '');
-          const vis = el => { const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('.vis-oculto'); };
-          const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-          for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-            const el = n.parentElement;
-            if (!n.textContent.trim() || !el || el.closest('script,style,svg') || !vis(el)) continue;
-            const t = parseFloat(getComputedStyle(el).fontSize);
-            if (t < 12.99) letra.push(`${nome(el)} ${t}px “${n.textContent.trim().slice(0, 20)}”`);
-          }
-          // a área que responde ao toque: o elemento ou o pseudoelemento que a aumenta
-          const altura = e => { const r = e.getBoundingClientRect(); let h = r.height; for (const ps of ['::after', '::before']) { const a = getComputedStyle(e, ps); if (a.content !== 'none' && a.position === 'absolute') h = Math.max(h, r.height - (parseFloat(a.top) || 0) - (parseFloat(a.bottom) || 0)); } return Math.round(h); };
-          const emFrase = e => [...e.parentElement.childNodes].some(c => c.nodeType === 3 && c.textContent.trim().length > 1);
-          document.querySelectorAll('a,button,select,summary,input:not([type=hidden])').forEach(e => {
-            if (!vis(e) || e.closest('svg') || (e.tagName === 'INPUT' && e.closest('label') && /checkbox|radio/.test(e.type))) return;   // a caixa de marcar responde pelo rótulo
-            const controle = e.tagName !== 'A' || e.classList.contains('bt'), h = altura(e);
-            if (controle ? h < 44 : !emFrase(e) && h < 24) toque.push(`${nome(e)} ${h}px “${(e.textContent || e.value || e.placeholder || '').trim().slice(0, 20)}”`);
-          });
-        }
-        return { sobra, fora: fora.slice(0, 5), tabelas, transborda: [...new Set(transborda)].slice(0, 4), carregando, falhas, letra: [...new Set(letra)].slice(0, 6), toque: [...new Set(toque)].slice(0, 6), titulo: document.title };
+        // conta ou nome que não chegou e foi parar na frase (24/12/2026: "concorreu a undefined" em quem disputou a Assembleia)
+        const vazios = [...new Set((document.body.innerText.match(/[^\n]{0,30}(?:undefined|\bNaN\b|\bnull\b|\[object|Infinity)[^\n]{0,20}/g) || []))].slice(0, 3);
+        return { sobra, vazios, fora: fora.slice(0, 5), tabelas, transborda: [...new Set(transborda)].slice(0, 4), carregando, falhas, titulo: document.title };
       }, !!falhaEsperada);
-      const falhasOk = falhaEsperada
-        ? med.falhas.length > 0 && med.falhas.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
-        : !med.falhas.length;
-      const ok = !erros.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.transborda.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
-      if (!ok) problemas++;
+      Object.assign(med, w <= 860 ? await pg.evaluate(letraEToque) : { letra: [], toque: [] });
+      const daSaude = /^\/dados\b/.test(r), sobram = daSaude ? med.falhas.filter(f => !FORA_DO_AR.test(f)) : med.falhas;
+      const falhasOk = (falhaEsperada
+        ? med.falhas.length > 0 && sobram.every(f => falhaEsperada.test(f))  // a queda simulada tem de aparecer, e só ela
+        : !sobram.length) && (!daSaude || med.falhas.length === falharam.length);
+      if (daSaude && w === larguras[0] && med.falhas.length && !sobram.length) console.log(`::warning::Fora do ar nesta coleta, com a falha à vista em /dados e os blocos conferidos sem o dado: ${falharam.join('; ')}`);
+      const ok = !erros.length && !med.vazios.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.transborda.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
+      feitas++; if (!ok) problemas++;
       const falta = falhaEsperada && !med.falhas.length ? ' (a falha esperada não apareceu)' : '';
-      console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, transborda: med.transborda, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
+      console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), vazios: med.vazios, sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, transborda: med.transborda, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
       if (capturas) {
         const nome = (r.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'hoje') + `_${w}.png`;
         await pg.screenshot({ path: `${capturas}/${nome}`, fullPage: true });
@@ -153,7 +168,7 @@ const ROTAS_PADRAO = [
   }
   // ---------- interações (só na conferência completa) ----------
   if (iRot < 0 && !falhaEsperada) {
-    const confere = (ok, nome, det) => { if (!ok) problemas++; console.log(`${ok ? 'ok ' : 'ERRO'} ${nome}${ok ? '' : '  ' + JSON.stringify(det)}`); };
+    const confere = (ok, nome, det) => { feitas++; if (!ok) problemas++; console.log(`${ok ? 'ok ' : 'ERRO'} ${nome}${ok ? '' : '  ' + JSON.stringify(det)}`); };
     for (const w of so('voltar', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -238,6 +253,26 @@ const ROTAS_PADRAO = [
         confere(p2.marcado && p2.visiveis === p2.recolhidos && p2.sobra <= 0, `${L} Pauta: o filtro da URL abre os cancelados e adiados`, p2);
       } catch (e) { confere(false, `${L} Hoje e Pauta`, { erro: e.message.slice(0, 200) }); }
       await ctx.close();
+      // depois da meia-noite, antes da rotina da manhã: o dado é o de ontem, mas o dia, os prazos e a pauta são os de hoje
+      const cv = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, virada: 1 }), pv = await cv.newPage();
+      try {
+        const le = async (rota, f) => { await pv.goto(base + rota, { waitUntil: 'networkidle', timeout: 60000 }); await pv.waitForTimeout(300); return pv.evaluate(f); };
+        const dado = async () => {
+          const [h, z] = await Promise.all(['hoje', 'prazos'].map(x => fetch(`/recortes/${x}.json`).then(r => r.json()))), dia = P.hojeISO(), falta = d => Math.round((Date.parse(d.slice(0, 10)) - Date.parse(dia)) / 864e5);
+          const br = d => d.split('-').reverse().join('/'), ids = l => [...new Set(l.map(a => new URLSearchParams(a.search).get('id')))].sort().join();
+          const esperados = [...h.prazos_7, ...(h.prazos_folga || [])].filter(p => p.chave && falta(p.fim) >= 0 && falta(p.fim) <= 7);
+          return { dia: br(dia), coleta: br(h.hoje), capa: (document.querySelector('#capaHoje') || {}).innerText, data: (document.querySelector('#hojeData') || {}).textContent, hojeVence: esperados.filter(p => falta(p.fim) === 0).length,
+            esperados: [...new Set(esperados.map(p => p.chave))].sort().join(), lista: ids([...document.querySelectorAll('#hojePrazos .q:first-child .itens .item__tit a[href^="/proposicao"]')]),
+            falta: z.mpvs.length ? falta(z.mpvs.map(m => m.prazo_fim).filter(Boolean).sort()[0]) : null, tabela: (document.querySelector('#prazos') || {}).innerText };
+        };
+        const a = await le('/', dado), b = await le('/congresso', dado), c = await le('/congresso/prazos', dado);
+        const dd = Number(a.dia.slice(0, 2)), [cd, cm] = a.coleta.split('/');
+        confere(new RegExp(`Hoje, ${dd}º? de `).test(a.capa) && a.capa.includes(`Dados de ${cd}/${cm}`) && (!a.hojeVence || /Até hoje/.test(a.capa)), `${L} capa depois da meia-noite: o dia é o de hoje e o dado diz que é de ontem`, { dia: a.dia, capa: (a.capa || '').slice(0, 160) });
+        confere(b.data.includes(b.dia) && b.data.includes(b.coleta) && b.lista === b.esperados, `${L} Congresso depois da meia-noite: prazos contados de hoje, sem os que passaram`, { data: b.data, lista: b.lista, esperados: b.esperados });
+        const t = c.falta == null ? '' : c.falta < 0 ? 'venceu há' : c.falta === 0 ? 'vence hoje' : c.falta === 1 ? '1 dia' : `${c.falta} dias`;
+        confere(c.tabela.includes(t), `${L} Prazos depois da meia-noite: "faltam" contado de hoje (${t})`, { falta: c.falta });
+      } catch (e) { confere(false, `${L} depois da meia-noite`, { erro: e.message.slice(0, 200) }); }
+      await cv.close();
     }
     // Navegação e busca (lote 3 de UX): cabeçalho fixo e igual nos simuladores, busca com sugestões e atalhos
     for (const w of so('navegacao', [390, 1280])) {
@@ -283,11 +318,20 @@ const ROTAS_PADRAO = [
             const larg = document.documentElement.clientWidth, n = document.getElementById('nav'), b = n.getBoundingClientRect(), cs = document.getElementById('cs').getBoundingClientRect();
             const links = [...n.querySelectorAll('a')].map(a => a.getBoundingClientRect());
             const areas = [...n.querySelectorAll('.cs-nav__area')].map(a => a.getBoundingClientRect());
-            return { aberto: document.getElementById('menuBt').getAttribute('aria-expanded'), topo: Math.round(b.top), base: Math.round(cs.bottom), links: links.length, visiveis: links.filter(x => x.width > 60 && x.height >= 44 && x.left >= 0 && x.right <= larg + 1 && x.top >= cs.bottom - 1).length, areas: areas.filter(x => x.top >= cs.bottom - 1 && x.bottom <= innerHeight).length, y: Math.round(scrollY) };
+            return { aberto: document.getElementById('menuBt').getAttribute('aria-expanded'), topo: Math.round(b.top), base: Math.round(cs.bottom), links: links.length, visiveis: links.filter(x => x.width > 60 && x.height >= 44 && x.left >= 16 && x.right <= larg + 1 && x.top >= cs.bottom - 1).length, areas: areas.filter(x => x.top >= cs.bottom - 1 && x.bottom <= innerHeight).length, y: Math.round(scrollY) };
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
           confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 28 && m.visiveis === 28 && m.areas === 4 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as quatro áreas à vista sem rolar e os 28 links, e fecha com Esc`, { ...m, fechou });
+          // no alto da página, com a faixa de aviso acima do cabeçalho, o último link do menu também chega à tela
+          await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(400); await pg.click('#menuBt'); await pg.waitForTimeout(250);
+          const fim = await pg.evaluate(() => { const n = document.getElementById('nav'), ls = n.querySelectorAll('a'); n.scrollTop = 1e5; return { cabecalho: Math.round(document.getElementById('cs').getBoundingClientRect().top), base: Math.round(ls[ls.length - 1].getBoundingClientRect().bottom), tela: innerHeight }; });
+          await pg.keyboard.press('Escape');
+          confere(fim.base <= fim.tela, `${L} no alto da página, o Menu rola até o último link`, fim);
+          // filtros abertos: rótulo comprido não empurra o campo para fora da coluna
+          await pg.click('.filtros__bt'); await pg.waitForTimeout(250);
+          const fora = await pg.evaluate(() => [...document.querySelectorAll('.filtros .campo')].filter(c => c.offsetParent).filter(c => [...c.children].some(e => e.getBoundingClientRect().right > c.getBoundingClientRect().right + 1)).map(c => c.textContent.trim().slice(0, 30)));
+          confere(!fora.length, `${L} Votações: com os filtros abertos, cada campo cabe na sua coluna`, fora);
         }
 
         // 2. busca: sugestões ao digitar, tolerância a erro, apelido de MP, número de proposição, índice pesado só quando preciso
@@ -356,6 +400,11 @@ const ROTAS_PADRAO = [
         const b2 = await pg.evaluate(() => ({ ementas: new URLSearchParams(location.search).get('ementas'), mais: !!document.getElementById('buscaEmentas') }));
         confere(pesado() && b2.ementas === '1' && !b2.mais, `${L} as ementas das proposições entram na busca a pedido, com o filtro no endereço`, { ...b2, pesado: pesado() });
 
+        // texto sem sentido não devolve a lista inteira como parecida
+        await abrir('/busca?q=zzzzzz');
+        const semNada = await pg.evaluate(() => ({ grupos: document.querySelectorAll('#buscaRes .res-grupo').length, frase: (document.querySelector('#buscaRes .vazio') || {}).textContent || '' }));
+        confere(!semNada.grupos && semNada.frase.includes('Nada encontrado'), `${L} busca sem sentido diz que nada foi encontrado`, semNada);
+
         // 3. simuladores: o mesmo cabeçalho, com busca, e a paleta do painel
         for (const rota of ['/coalizoes', '/comissoes']) {
           await abrir(rota);
@@ -369,6 +418,18 @@ const ROTAS_PADRAO = [
               sobra: document.documentElement.scrollWidth - larg };
           });
           confere(s.marca && s.nome && s.selo && s.atual && !s.antigo && s.menu && s.busca && !s.duasMarcas && s.fundo && s.titulo && s.sobra <= 0, `${L} ${rota} tem o cabeçalho do painel (marca, menu em “${s.atual}”, busca) e o título na cor do painel`, s);
+          // cada aba: nada sai da tela, nenhuma lista escondida em caixa com rolagem própria, legenda acima do desenho
+          const abas = [];
+          for (let i = 0, n = await pg.locator('.co-tab').count(); i < n; i++) {
+            await pg.locator('.co-tab').nth(i).click(); await pg.waitForTimeout(500);
+            const m = await pg.evaluate(() => ({ aba: document.querySelector('.co-tab[aria-selected="true"]').textContent.trim(), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+              escondida: [...document.querySelectorAll('.co-wrap *')].filter(e => e.offsetParent !== null && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight - e.clientHeight > 2).map(e => e.id || e.className),
+              legenda: window.echarts ? [...document.querySelectorAll('.co-chart')].filter(e => e.offsetParent !== null).filter(e => { const g = echarts.getInstanceByDom(e); if (!g) return true; const o = g.getOption(), l = o.legend && o.legend[0]; return l && (l.type === 'scroll' || g.getViewOfComponentModel(g.getModel().getComponent('legend')).group.getBoundingRect().height > o.grid[0].top - 8); }).map(e => e.id) : [] }));
+            if (w <= 860) Object.assign(m, await pg.evaluate(letraEToque));
+            abas.push(m);
+          }
+          const ruins = abas.filter(a => a.sobra > 0 || a.escondida.length || a.legenda.length || (a.letra || []).length || (a.toque || []).length);
+          confere(abas.length === 4 && !ruins.length, `${L} ${rota}: as ${abas.length} abas cabem na tela, com listas inteiras e legenda acima do gráfico${w <= 860 ? ', letra de 13 px e toque de 44 px' : ''}`, ruins);
         }
         await digitar(alvo.erro ? alvo.erro.nome.toLowerCase() : 'pt');
         const ss = await sugestoes();
@@ -379,7 +440,11 @@ const ROTAS_PADRAO = [
         await pg.click('.atalhos a[href="#senado-blocos"]'); await pg.waitForTimeout(400);
         const a1 = await pg.evaluate(() => ({ t: Math.round(document.getElementById('senado-blocos').getBoundingClientRect().top), fixo: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')), y: Math.round(scrollY), n: document.querySelectorAll('.atalhos a').length }));
         confere(a1.n === 7 && a1.y > 300 && a1.t >= a1.fixo && a1.t <= a1.fixo + 60, `${L} Bancadas: o atalho leva a “Blocos e federações” do Senado, logo abaixo do que fica fixo`, a1);
-        await abrir('/congresso/pauta?todos=1');
+        // a semana mais cheia do arquivo: no recesso, a de hoje não tem sessão nenhuma
+        const cheia = await pg.evaluate(() => fetch('/recortes/pauta.json').then(r => r.json()).then(p => {
+          const n = s => { const fim = new Date(Date.parse(s + 'T12:00:00Z') + 6 * 864e5).toISOString().slice(0, 10); return p.eventos.filter(e => e.data >= s && e.data <= fim).length; };
+          return p.semanas.map(s => [s, n(s)]).sort((a, b) => b[1] - a[1])[0] || ['', 0]; }));
+        await abrir('/congresso/pauta?todos=1&semana=' + cheia[0]);
         const dias = await pg.locator('.dias a').count();
         if (dias) {
           await pg.locator('.dias a').last().click(); await pg.waitForTimeout(400);
@@ -387,7 +452,7 @@ const ROTAS_PADRAO = [
             fim: scrollY + innerHeight >= document.documentElement.scrollHeight - 2, alt: innerHeight }; });
           // o último dia pode ser curto: aí a página chega ao fim antes de o título encostar no alto
           confere(dias === a2.secoes && a2.t >= a2.fixo && (a2.t <= a2.fixo + 80 || (a2.fim && a2.t < a2.alt - 60)), `${L} Pauta: uma coluna por dia com sessão (${dias}), e ela leva ao dia`, { dias, ...a2 });
-        } else confere(false, `${L} Pauta: colunas dos dias da semana`, { erro: 'nenhum dia com sessão na semana escolhida' });
+        } else confere(!cheia[1] && await pg.locator('#lista .vazio').count() === 1, `${L} Pauta: nenhuma sessão no arquivo, e a página diz isso`, { cheia });
         await abrir('/congresso/proposicoes');
         const fase = await pg.evaluate(() => { const b = document.querySelector('#cif .pp[data-fase]'); return { fase: b.dataset.fase, n: b.querySelector('b').textContent.trim() }; });
         await pg.click('#cif .pp[data-fase]'); await pg.waitForTimeout(400);
@@ -418,10 +483,15 @@ const ROTAS_PADRAO = [
           return { gritos: gritos.slice(0, 3), comNome: Object.keys(nomes).length, emSigla: ops.filter(o => nomes[o.value] && !o.textContent.includes(nomes[o.value])).map(o => o.value) };
         });
         confere(!ling.gritos.length && !ling.emSigla.length, `${L} Proposições: situação em caixa normal e órgão por extenso (${ling.comNome} órgãos com nome)`, ling);
-        // lista sem resultado: uma frase, sem cabeçalho de colunas, contagem zerada nem botão de baixar
-        await pg.fill('#f [name=q]', 'zzzqqq sem resultado'); await pg.waitForTimeout(500);
-        const vz = await pg.evaluate(() => ({ frase: (document.querySelector('#t .vazio') || {}).textContent || '', resto: document.querySelectorAll('#t table, #t .blocos, #t .tab-barra, #t [data-csv]').length }));
-        confere(vz.frase.length > 10 && !vz.resto, `${L} lista sem resultado vira uma frase, sem tabela vazia`, vz);
+        // filtro que não acha nada: uma frase e o atalho que traz a lista de volta, sem tabela vazia nem conta zerada
+        for (const rota of ['/congresso/proposicoes?', '/municipios?', '/congresso/votacoes?', '/emendas?aba=emendas&', '/emendas?aba=municipios&']) {
+          await abrir(rota + 'q=zzzqqq');
+          const ver = () => pg.evaluate(() => { const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent), f = v('#total, .frase')[0]; return { frase: f ? f.textContent.trim().slice(0, 70) : '', atalho: v('[data-limpar]').length, linhas: v('#conteudo tbody tr, #conteudo .blk, #conteudo .lc, #conteudo .cel').length, zero: v('#conteudo b').filter(b => /^(R\$ )?0$/.test(b.textContent.trim())).length, q: new URLSearchParams(location.search).get('q') }; });
+          const vz = await ver();
+          if (vz.atalho === 1) { await pg.click('[data-limpar]'); await pg.waitForTimeout(700); }
+          const volta = await ver();
+          confere(/^Nenhum/.test(vz.frase) && vz.atalho === 1 && !vz.linhas && !vz.zero && volta.linhas > 5 && !volta.atalho && !volta.q, `${L} ${rota.replace(/[?&]$/, '')}: filtro sem resultado vira uma frase, e “Limpar filtros” traz ${volta.linhas} linhas de volta`, { vz, volta });
+        }
         // faixas de cadeiras: a sigla aparece onde cabe, sem sair do segmento nem encostar na vizinha
         await abrir('/congresso/bancadas');
         const fx = await pg.evaluate(() => [...document.querySelectorAll('.faixa')].map(fa => {
@@ -892,10 +962,10 @@ const ROTAS_PADRAO = [
         const sug = await pg.textContent('#csSug [role="option"]');
         await Promise.all([pg.waitForURL(/municipio|busca/, { timeout: 15000 }), pg.press('#buscaTopo', 'Enter')]); await pg.waitForLoadState('networkidle');
         confere(/Recife/.test(sug) && /Município/.test(sug) && /\/municipio\?id=2611606/.test(pg.url()), `${L} a busca sugere o município e abre a ficha`, { sug, url: pg.url() });
-        // abre no resumo: quem governa com foto, o satélite, quatro números entre as capitais, o que está em andamento e cinco abas
+        // abre no resumo: quem governa com foto, o satélite, os números entre as capitais (quatro, com todas as fontes lidas), o que está em andamento e cinco abas
         await pg.waitForSelector('#ficha .regs', { timeout: 15000 });
         const al = await pg.evaluate(async () => {
-          const larg = document.documentElement.clientWidth, m = await (await fetch('/recortes/municipio/2611606.json')).json();
+          const larg = document.documentElement.clientWidth, [m, ref] = await Promise.all(['municipio/2611606', 'municipios_ref'].map(async a => (await fetch(`/recortes/${a}.json`)).json()));
           const vis = (s, min) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width >= min && r.height >= min && r.left >= 0 && r.right <= larg + 1; };
           const foto = document.querySelector('.quem__foto');
           if (foto) await foto.decode().catch(() => {});
@@ -904,9 +974,11 @@ const ROTAS_PADRAO = [
           return { h1: document.querySelector('.cabf h1').textContent, bandeira: vis('.cabf .band', 14), satelite: vis('.sat svg', 100),
             // cada quadro tem 512 pixels do mosaico e o desenho vai em meios pontos: fora dessa escala, o contorno cai no lugar errado
             escala: !m.sat || [...document.querySelectorAll('.sat image')].every(x => Math.abs(x.width.baseVal.value - 1024 * m.sat.v[1]) < 2), quadros: quadros.length, quadrosNoAr: noAr.every(Boolean), semQuadro: ((m.sat || {}).sem || []).length, satNaBase: !!m.sat, camara: !!document.querySelector('.pcam'),
-            fotoNaBase: !!(m.no_cargo && m.no_cargo.foto), foto: !!foto && foto.complete && foto.naturalWidth > 0, abas: document.querySelectorAll('.abas--pg [role="tab"]').length, numeros: document.querySelectorAll('.regs > div').length, aberto: document.querySelectorAll('.abt button').length };
+            fotoNaBase: !!(m.no_cargo && m.no_cargo.foto), foto: !!foto && foto.complete && foto.naturalWidth > 0, abas: document.querySelectorAll('.abas--pg [role="tab"]').length, numeros: document.querySelectorAll('.regs > div').length,
+            naBase: 1 + ['rep', 'em', 'bf'].filter(k => ref[k]).length,   // PIB, repasses, emendas e Bolsa Família: a fonte que nunca foi lida não vira número
+            aberto: document.querySelectorAll('.abt button').length };
         });
-        confere(al.h1 === 'Recife' && al.bandeira && al.satelite === al.satNaBase && (!al.satNaBase || al.quadros + al.semQuadro >= 1) && al.quadrosNoAr && al.escala && al.camara && al.foto === al.fotoNaBase && al.abas === 5 && al.numeros === 4 && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o satélite, quatro números, o que está em andamento e cinco abas`, al);
+        confere(al.h1 === 'Recife' && al.bandeira && al.satelite === al.satNaBase && (!al.satNaBase || al.quadros + al.semQuadro >= 1) && al.quadrosNoAr && al.escala && al.camara && al.foto === al.fotoNaBase && al.abas === 5 && al.numeros === al.naBase && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o satélite, ${al.numeros} números, o que está em andamento e cinco abas`, al);
         await pg.click('#aba-politica'); await pg.waitForSelector('#prefeitura');
         const f = await pg.evaluate(() => { const p = document.getElementById('prefeitura'), tp = p.textContent, cx = p.closest('.fx').textContent;
           return { aba: new URLSearchParams(location.search).get('aba'), eleito: /Na eleição/.test(cx) && /\d\d\/\d\d\/20\d\d/.test(cx), aviso: /Não existe cadastro público de prefeitos em exercício/.test(cx),
@@ -1045,6 +1117,7 @@ const ROTAS_PADRAO = [
     }
   }
   await nav.close();
-  console.log(problemas ? `\n${problemas} verificação(ões) com problema` : '\nTodas as rotas sem erro, sem rolagem horizontal e sem tabela cortada; interações conferidas');
+  if (!feitas) { console.error('Nenhuma verificação foi feita: --rotas confere só rotas e --blocos só interações, um de cada vez.'); process.exit(2); }
+  console.log(problemas ? `\n${problemas} de ${feitas} verificações com problema` : `\n${feitas} verificações: rotas sem erro, sem rolagem horizontal e sem tabela cortada; interações conferidas`);
   process.exit(problemas ? 1 : 0);
 })();

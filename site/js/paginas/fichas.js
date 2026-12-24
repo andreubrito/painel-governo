@@ -76,7 +76,7 @@ window.T = (function () {
   // meses = [[parte escura, parte clara]]
   function meses(l, ref, h, rot, leg) {
     const inc = new Set(ref.rep.incompletos), ms = ref.rep.meses;
-    return `${Q.cols(l.map((x, i) => ['', x[0] + x[1], x[0], `<b>${MES[ms[i] % 100 - 1]}. de ${Math.floor(ms[i] / 100)}</b><br>${R(x[0])} ${rot[0]}<br>${R(x[1])} ${rot[1]}${inc.has(ms[i]) ? '<br>Mês incompleto' : ''}`, inc.has(ms[i]) ? 'par' : '']), h, { c: 'mm', rot: 0, alt: `Repasses por mês, de ${mesAno(ms[0])} a ${mesAno(ms[ms.length - 1])}` })}<div class="anos">${ref.rep.anos.map(a => `<span>${a}</span>`).join('')}</div>${Q.leg2(leg)}`;
+    return `${Q.cols(l.map((x, i) => ['', x[0] + x[1], x[0], `<b>${MES[ms[i] % 100 - 1]}. de ${Math.floor(ms[i] / 100)}</b><br>${R(x[0])} ${rot[0]}<br>${R(x[1])} ${rot[1]}${inc.has(ms[i]) ? '<br>Mês incompleto' : ''}`, inc.has(ms[i]) ? 'par' : '']), h, { c: 'mm', rot: 0, alt: `Repasses por mês, de ${mesAno(ms[0])} a ${mesAno(ms[ms.length - 1])}` })}${Q.eixoAnos(ref.rep.anos.map(a => [a, ms.filter(m => Math.floor(m / 100) === a).length]))}${Q.leg2(leg)}`;
   }
   const nomeBloco = (ref, k) => ref.rep.blocos[k] || k;
   const curto = t => t.replace('Fundo de Participação dos Municípios (FPM)', 'Fundo de Participação (FPM)').replace('Fundo de Participação dos Estados (FPE)', 'Fundo de Participação (FPE)');

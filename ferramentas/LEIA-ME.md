@@ -26,23 +26,31 @@ Os simuladores usam a identidade do painel (Ficha, desde 23/12/2026) sem mudar o
 
 - `montar.py` lê o bloco `:root` de `site/estilo/painel.css` e o põe na folha dos simuladores;
 - `paleta.css` liga as variáveis do pacote (`--ink`, `--verde`, `--azul` e as de estado) aos tokens do painel e
-  acerta cantos, abas e títulos; `suaviza`, em `montar.py`, troca o peso da letra e os fios pretos da folha do pacote;
+  acerta cantos, botões, abas, títulos e o celular (letra de 13 px, toque de 44 px); `suaviza`, em `montar.py`, troca o
+  peso da letra e os fios pretos da folha do pacote;
 - as poucas cores escritas no JavaScript do pacote (gráficos) são trocadas pela tabela `CORES_JS` de `montar.py`, que
-  confere a contagem de cada troca: se o pacote mudar, a montagem para em vez de publicar cor errada;
+  confere a contagem de cada troca: se o pacote mudar, a montagem para em vez de publicar cor errada. A tabela
+  `ACERTOS_JS`, com a mesma conferência, troca nome de partido em caixa alta e passa os gráficos por `graficos.js`;
+- `graficos.js` acerta rótulo, margem e legenda dos gráficos para a largura em que são vistos. Não muda dado nem escala;
+- `acesso.js`, nos dois simuladores: letra preta sobre a cor de partido em que o branco não se lê, e tabela larga que rola pelo teclado;
 - `no_site.css` vale só nas páginas do site: esconde a marca do pacote (o cabeçalho do painel já a mostra) e põe a
   barra fixa do simulador abaixo do menu fixo.
 
 Os dois arquivos únicos são refeitos a cada montagem, com o nome do painel no título e a paleta, sem o cabeçalho do
 site. O conteúdo é o mesmo do pacote.
 
-## Estado sem cor (lote 4 de UX, 01/12/2026)
+## Chance e maioria (regra de cor do modelo Ficha, 24/12/2026)
 
-No painel, o estado bom deixou de ter cor: `--ok` é a cor do texto, e o verde fica só para a Câmara. Os simuladores
-leem o mesmo token (`--okc` em `paleta.css`), então a chance alta de aprovar (75% ou mais) sai em tinta, na frase do
-resultado e na tabela de cenários, e só a chance incerta (âmbar) e a baixa (vermelho) têm cor. A barra fixa do pacote já funcionava assim.
+Chance alta ou média de aprovar sai em tinta; a baixa, em laranja, a cor do voto contra. Vermelho é só para falha e
+para excluir um cenário. Em Comissões e blocos, a coalizão com maioria sai em petróleo; verde é da Câmara.
 
-Conferido em 01/12/2026: os dois arquivos únicos refeitos diferem dos anteriores só nesse token (comparação byte a
-byte), e os testes originais do pacote, na mesma cópia com a expectativa de paleta, dão "tudo certo" nos dois.
+## Conferência feita em 24/12/2026 (modelo Ficha completo)
+
+- Testes originais do pacote rodados numa cópia, sobre os arquivos únicos gerados aqui: "tudo certo" nos dois, com 132
+  números comparados e nenhuma diferença. Mudaram só as expectativas de aparência: letra Geist e botão `#0A6B7E`.
+- `node testes/navegador.js --blocos navegacao` percorre as quatro abas de cada simulador em 390 e 1.280 px: nada sai da
+  tela, nenhuma lista fica escondida em caixa com rolagem própria (a de governismo mostrava 6 de 20 partidos), a legenda
+  não cobre o gráfico e, no celular, a letra tem 13 px e o toque, 44 px. As mesmas conferências reprovam a versão anterior.
 
 ## Conferência feita em 01/12/2026 (cabeçalho e paleta)
 

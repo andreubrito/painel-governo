@@ -20,7 +20,7 @@
   }
   function emendas(e) {
     if (!e || !e.serie.length) return semDado('pEmendas');
-    const [ano, emp, pago] = e.serie[e.serie.length - 1];
+    const [ano, emp, pago] = e.serie.find(x => x[0] === e.ano) || e.serie[e.serie.length - 1];
     porta('pEmendas', R(emp), `empenhados em ${ano}. ${pc(100 * pago / emp, 0)} desse valor já foi pago.`,
       cols(e.serie.map(([a, x, y]) => [a, x, Math.min(x, y), `<b>${a}</b><br>${R(x)} empenhados<br>${R(y)} pagos`]), 226, { topo: v => n(v / 1e9, 0), alt: `Emendas empenhadas por ano, em bilhões de reais: ${e.serie.map(x => `${x[0]}, ${n(x[1] / 1e9, 0)}`).join('; ')}` }),
       `Em bilhões de reais. A parte escura já foi paga. ${esc(e.fonte.fontes[0])}${e.arquivo ? `, arquivo de ${data(e.arquivo)}` : ''}.`);
@@ -50,9 +50,9 @@
   }
   function hoje(h) {
     const recesso = h.recesso && h.hoje >= h.recesso.inicio && h.hoje < h.recesso.fim, A = [], B = [], C = [];
-    const prazo = p => [`${p.dias === 0 ? 'Até hoje' : p.dias === 1 ? 'Até amanhã' : 'Até ' + curta(p.fim)}`, `${p.chave ? lProp(p.chave, p.identificacao || undefined) : esc(p.identificacao || 'Matéria')}, ${p.tipo === 'MP' ? 'fim da validade' : 'sanção ou veto'}`, p.dias <= 1];
+    const prazo = p => [`${p.dias === 0 ? 'Até hoje' : p.dias === 1 ? 'Até amanhã' : 'Até ' + curta(p.fim)}`, `${p.chave ? lProp(p.chave, (p.identificacao || '').replace(/ \(.*$/, '') || undefined) : esc(p.identificacao || 'Matéria')}, ${p.tipo === 'MP' ? 'fim da validade' : 'sanção ou veto'}`, p.dias <= 1];
     (h.prazos_7 || []).forEach(p => A.push(prazo(p)));
-    (h.pauta_hoje || []).filter(e => e.plenario).forEach(e => A.unshift([esc(e.hora || 'Hoje'), `${esc(e.tipo || 'Sessão')} no ${esc(e.orgao_nome || e.orgao)}`]));
+    (h.pauta_hoje || []).filter(e => e.plenario).forEach(e => A.unshift([esc(P.hora(e.hora) || 'Hoje'), `${esc(e.tipo || 'Sessão')} no ${esc(e.orgao_nome || e.orgao)}`]));
     (h.mpvs_novas || []).forEach(m => A.push([quando(m.data, h.hoje), `${lProp(m.chave)}, medida provisória nova`]));
     // votações de plenário: uma por proposição, a mais nova e, no mesmo dia, a que mais decide (o texto antes do destaque e do requerimento)
     const vistas = new Set(), ordem = ['turno2', 'texto', 'emendas_senado', 'texto_base', 'turno1', 'redacao', 'urgencia', 'destaque', 'emenda'], peso = v => { const i = ordem.indexOf(v.tp); return i < 0 ? 99 : i; };
@@ -65,14 +65,18 @@
     const e = h.emendas, m = h.municipios && h.municipios.empenhos;
     if (e && !e.sem_comparacao && (e.d_pago > 0 || e.d_empenhado > 0)) C.push([curta(e.data_arquivo), `<a href="/emendas">${[e.d_pago > 0 ? `${R(e.d_pago)} pagos` : '', e.d_empenhado > 0 ? `${R(e.d_empenhado)} empenhados` : ''].filter(Boolean).join(' e ')}</a> em emendas`]);
     if (m && m.n) {
-      C.push([`Até ${curta(m.ate)}`, `<a href="/emendas?aba=novos">${n(m.n)} empenhos de emenda</a> em sete dias`]);
-      if (m.top.length) C.push(['Maior empenho', `${lMun(m.top[0][0], m.top[0][1])} (${m.top[0][2]}), ${R(m.top[0][3])}`]);
+      C.push([`${m.de.slice(0, 7) === m.ate.slice(0, 7) ? +m.de.slice(8, 10) : curta(m.de)} a ${curta(m.ate)}`, `<a href="/emendas?aba=novos">${n(m.n)} empenhos de emenda</a>`]);
+      if (m.top.length) C.push(['O maior', `${lMun(m.top[0][0], m.top[0][1])} (${m.top[0][2]}), ${R(m.top[0][3])}`]);
     }
-    const sobra = [...A.slice(2), ...B.slice(2), ...C.slice(2)], cols3 = [A, B, C].map(x => x.slice(0, 2));
+    const sobra = [...A.slice(2), ...B.slice(2), ...C.slice(2)];
+    let cols3 = [A, B, C].map(x => x.slice(0, 2));
     cols3.forEach(x => { while (x.length < 2 && sobra.length) x.push(sobra.shift()); });
+    // num dia fraco (o recesso), o que há começa da esquerda, sem coluna vazia no meio
+    if (cols3.some(x => !x.length)) { const t = cols3.flat(), k = t.length > 3 ? 2 : 1; cols3 = [0, 1, 2].map(i => t.slice(i * k, i * k + k)); }
     const dia = new Date(h.hoje + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
     const fim = h.recesso && new Date(h.recesso.fim + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }).replace(/^1 de/, '1º de');
-    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}${recesso ? ` <span>Congresso em recesso até ${fim}</span>` : ''}</h2><a href="/congresso">Ver o dia completo</a></header>`
+    const nota = [recesso && `Congresso em recesso até ${fim}`, h.coleta && `Dados de ${curta(h.coleta)}`].filter(Boolean).join('. ');
+    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}${nota ? ` <span>${nota}</span>` : ''}</h2><a href="/congresso">Ver o dia completo</a></header>`
       + (cols3.some(x => x.length) ? cols3.map(x => `<div><ul>${x.map(([a, b, ja]) => `<li${ja ? ' class="ja"' : ''}><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div>`).join('') : '<div>Nenhum prazo, sessão ou andamento de peso para hoje.</div>');
   }
 
@@ -88,15 +92,15 @@
   function iniciar() {
     lista();
     document.querySelectorAll('.porta__ir a').forEach(a => a.insertAdjacentHTML('beforeend', SETA));
-    const saude = json('saude.json').then(s => Object.values(s.fontes).filter(x => !x.ok)).catch(() => []);
+    const saude = json('saude.json').then(s => Object.keys(s.fontes).filter(k => !s.fontes[k].ok)).catch(() => []);
     json('capa.json').then(async c => {
       congresso(c.congresso); emendas(c.emendas); estados(c.cidades);
       cidades(c.cidades, await json('mapa/novos.json').catch(() => null));
       const fs = [...new Set(['congresso', 'emendas', 'cidades'].flatMap(k => (c[k] && c[k].fonte && c[k].fonte.fontes) || []))];
       const f = await saude;
-      el('capaFonte').innerHTML = `${f.length ? `${f.length > 2 ? `${n(f.length)} fontes não responderam` : `Sem resposta de ${f.map(x => esc(x.nome)).join(' e ')}`} na última atualização: vale o último dado bom. <a href="/dados">Ver quais</a><br>` : ''}Fontes: ${esc(fs.join(', '))} e Congresso Nacional (prazos). A data de cada uma está na <a href="/dados">saúde dos dados</a>. Malha municipal do IBGE. Bandeiras: Wikimedia Commons, domínio público.`;
+      el('capaFonte').innerHTML = `${f.length ? `${f.length > 2 ? `${n(f.length)} fontes ficaram fora da última atualização` : `Fora da última atualização: ${f.map(k => esc(P.FONTES[k] || k)).join(' e ')}`}. Vale o último dado bom. <a href="/dados">Detalhes</a><br>` : ''}Fontes: ${esc(fs.join(', '))} e Congresso Nacional (prazos). A data de cada uma está na <a href="/dados">saúde dos dados</a>. Malha municipal do IBGE. Bandeiras: Wikimedia Commons, domínio público.`;
     }).catch(e => P.falha('#capaAviso', e, 'os números da capa'));
-    json('hoje.json').then(hoje).catch(e => P.falha('#capaHoje', e, 'o dia de hoje'));
+    json('hoje.json').then(P.noDia).then(hoje).catch(e => P.falha('#capaHoje', e, 'o dia de hoje'));
   }
   document.addEventListener('DOMContentLoaded', iniciar);
 })();

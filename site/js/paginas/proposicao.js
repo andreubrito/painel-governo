@@ -13,6 +13,8 @@
   const quando = x => x && (x.data || x.data_situacao);
   // a data da Câmara é a do último andamento; a do Senado e a do Congresso, a do dia em que a situação começou
   const desde = (casa, x) => quando(x) ? `${casa === 'camara' ? 'último andamento em' : 'desde'} ${data(quando(x))}` : '';
+  // a MP perde a validade no último dia do prazo, e o Congresso registra no dia útil seguinte
+  const registro = x => quando(x) ? `registro de ${data(quando(x))}` : '';
   const link = (u, t) => u ? `<a class="liga" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
   const dl = l => { const v = l.filter(x => x && x[1]); return v.length ? `<dl>${v.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>` : ''; };
   const sub = t => t ? `<p class="sub">${t}</p>` : '';
@@ -48,7 +50,7 @@
     const e = p.sit && (P.explicaSituacao(casa, p.sit) || P.explicaSituacao('senado', p.sit) || P.explicaSituacao('congresso', p.sit)), org = dentro && x.orgao ? P.orgao(x.orgao, p.orgaos) : '', com = dentro && junto(p.camara);
     const grande = lei ? p.norma || 'Virou norma jurídica' : vetada(p) ? 'Vetada, à espera do Congresso' : p.fase === 'Em tramitação' ? 'Em vigor, à espera de votação'
       : { 'Câmara': 'Na Câmara', 'Senado': 'No Senado', 'Congresso': 'No Congresso', 'Sanção': 'À espera de sanção', '—': 'Sem situação na fonte' }[p.fase] || p.fase;
-    const sit = p.sit && P.semAcento(frase(p.sit)) !== P.semAcento(p.fase) ? esc(frase(p.sit)) : '', linha = [sit, org && `em ${org}`, desde(casa, x)].filter(Boolean).join(', ');
+    const sit = p.sit && P.semAcento(frase(p.sit)) !== P.semAcento(p.fase) ? esc(frase(p.sit)) : '', linha = [sit, org && `em ${org}`, p.fase === 'Perdeu a eficácia' ? registro(x) : desde(casa, x)].filter(Boolean).join(', ');
     return `<p class="onde">${esc(grande)}</p>
       ${sub(lei && p.norma ? virouLei(p) : linha && linha[0].toUpperCase() + linha.slice(1))}
       ${com ? `<p class="onde__com">Tramita junto com ${/^(<a[^>]*>)?PEC/.test(com) ? 'a' : 'o'} ${com}, e segue o andamento ${/^(<a[^>]*>)?PEC/.test(com) ? 'dela' : 'dele'}.</p>` : dentro && !p.sit ? sub('A Câmara não informa a situação desta proposição nos dados abertos.') : ''}
@@ -111,7 +113,7 @@
       if (!promulga) ps.push(['Sanção ou veto', sancao ? 'atual' : 'falta', p.sancao ? dl([['Recebido em', data(p.sancao.inicio)], ['Prazo', data(p.sancao.fim)]]) : '']);
       ps.push([promulga ? 'Promulgação' : 'Lei', 'falta', '']);
     } else {
-      ps.push([lei ? p.norma || 'Norma jurídica' : /vetad/i.test(p.sit || '') ? 'Vetada' : p.fase, 'fim', sub(lei ? virouLei(p) : p.sit && P.semAcento(frase(p.sit)) !== P.semAcento(p.fase) ? esc(frase(p.sit)) : '')]);
+      ps.push([lei ? p.norma || 'Norma jurídica' : /vetad/i.test(p.sit || '') ? 'Vetada' : p.fase, 'fim', sub(lei ? virouLei(p) : p.fase === 'Perdeu a eficácia' && quando(p.congresso) ? `R${registro(p.congresso).slice(1)}` : p.sit && P.semAcento(frase(p.sit)) !== P.semAcento(p.fase) ? esc(frase(p.sit)) : '')]);
     }
     return `<ol class="passos" style="--n:${ps.length}">${ps.map(([nome, estado, html]) => `<li class="${estado}"${estado === 'atual' ? ' aria-current="step"' : ''}><h3>${esc(nome)}</h3>${html}</li>`).join('')}</ol>`;
   }

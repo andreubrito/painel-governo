@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const { esc, json, num, reaisCsv, lPart, lMun, fonte, UFS } = P;
-  const { val, qtd } = F, { R, n, pc, fx, q, trilho, part } = Q;
+  const { val, qtd } = F, { R, n, pc, fx, q, trilho, part, plural } = Q;
   const PADRAO = { uf: '', regiao: '', porte: '', partido: '', prefeito: '', prova: '', q: '', aba: '' };
   const PORTES = [['1', 'Até 10 mil', 0, 1e4], ['2', '10 mil a 50 mil', 1e4, 5e4], ['3', '50 mil a 100 mil', 5e4, 1e5], ['4', '100 mil a 500 mil', 1e5, 5e5], ['5', 'Mais de 500 mil', 5e5, Infinity]];
   // situação de quem está no cargo (recortes/prefeitos.py); a lista usa a forma curta
@@ -47,7 +47,9 @@
     const tem = !!D.prefeitos;          // sem a conferência de quem está no cargo, a lista mostra só o eleito
     const partidoDe = m => tem ? m.cargo_part : m.pref_part;
     const partidos = [...new Set(M.map(partidoDe).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    const cheio = ref.rep ? ref.rep.ano_cheio : ref.ano - 1, desdeEm = ref.em ? ref.em.anos[0] : 2023;
+    // os anos vêm do dado publicado, não do calendário: em janeiro, o último ano com repasse e com emenda ainda é o que terminou
+    const cheio = ref.rep ? ref.rep.ano_cheio : ref.ano - 1, anoRep = (ref.rep && ref.rep.ano) || ref.ano, parcial = anoRep > cheio;
+    const anoEm = (ref.em && ref.em.ano) || ref.ano, desdeEm = ref.em ? ref.em.anos[0] : 2023;
     const faltam = [!ref.rep && 'os repasses', !ref.em && 'as emendas'].filter(Boolean).join(' e ');
     const aviso = faltam ? `<b>Nesta atualização faltam ${faltam}</b>: a fonte não respondeu. Veja a <a href="/dados">saúde dos dados</a>. ` : '';
     el.innerHTML = `<form class="filtros" id="f">
@@ -71,14 +73,16 @@
     const nome = { id: 'nome', rot: 'Município', html: comUf };
     const aConfirmar = x => `<a href="/municipio?id=${x.id}&aba=politica">A confirmar</a>${x.pref ? `<span class="sub">eleito: ${esc(x.pref)}</span>` : ''}`;
     const semPref = x => SEM_PREFEITURA.includes(x.id) ? '<span class="nada">Não tem prefeitura</span>' : '—';
+    // na lista do celular, sem traço solto: quem está no cargo, quem foi eleito ou o que falta saber
+    const semNome = x => SEM_PREFEITURA.includes(x.id) ? 'não tem prefeitura' : x.pref ? `eleito: ${esc(x.pref)}` : tem ? 'prefeito a confirmar' : '';
     const quem = tem ? { id: 'cargo', rot: 'Prefeito hoje', v: x => x.cargo, html: x => !x.cargo_sit ? semPref(x) : x.cargo ? `${esc(x.cargo)}<span class="sub">${[x.cargo_part ? lPart(x.cargo_part, part(x.cargo_part)) : '', SITUACAO[x.cargo_sit]].filter(Boolean).join(', ')}</span>` : aConfirmar(x) }
       : { id: 'pref', rot: 'Eleito para a prefeitura', v: x => x.pref, html: x => x.pref ? `${esc(x.pref)}<span class="sub">${lPart(x.pref_part, part(x.pref_part))}</span>` : '—' };
     // valor em cima e a mesma conta por habitante embaixo
     const comHab = (rot, id) => ({ id, rot, cls: 'n', ordem: 'desc', v: x => x[id], html: x => `${R(x[id])}${x[id] && x.pop && !(id === 'rep' && x.id === BRASILIA) ? `<span class="sub">${reais0(x[id] / x.pop)} por habitante</span>` : ''}` });
     const taxa = (rot, id, por, txt) => ({ id, rot, cls: 'n', ordem: 'desc', v: x => x[id], html: x => `${num(x[id])}${x[id] && x.pop ? `<span class="sub">${n(por * x[id] / x.pop, por * x[id] / x.pop < 10 ? 1 : 0)} ${txt}</span>` : ''}` });
     const CSV = [{ id: 'id', rot: 'Código IBGE' }, { id: 'nome', rot: 'Município' }, { id: 'uf', rot: 'UF' }, { id: 'pop', rot: `População ${ref.ibge.pop}` }, { id: 'pib', rot: `PIB ${ref.ibge.pib} (R$)` },
-      val(`Repasses ${cheio} (R$)`, 'rep'), val(`Repasses ${ref.ano} até agora (R$)`, 'rep_ano'), val(`Emendas empenhadas em ${ref.ano} (R$)`, 'emp_ano'), val(`Emendas empenhadas desde ${desdeEm} (R$)`, 'emp'),
-      { id: 'bf', rot: 'Famílias no Bolsa Família' }, { id: 'mcmv', rot: 'Moradias subsidiadas' }, { id: 'mm', rot: 'Mais Médicos ocupadas' }].concat(ref.pac ? [{ id: 'pac', rot: 'Propostas no Novo PAC' }] : [], tem ? [{ id: 'cargo', rot: 'Prefeito hoje' }, { id: 'cargo_part', rot: 'Partido do prefeito' }, { id: 'cargo_part_atual', rot: 'De onde vem o partido', v: x => !x.cargo_part ? '' : ['partido na eleição; pode ter mudado', 'notícia ou ato de filiação', 'registro do TSE'][x.cargo_part_atual] },
+      val(`Repasses ${cheio} (R$)`, 'rep'), parcial && val(`Repasses ${anoRep} até agora (R$)`, 'rep_ano'), val(`Emendas de ${anoEm}, empenhado (R$)`, 'emp_ano'), val(`Emendas desde ${desdeEm}, empenhado (R$)`, 'emp'),
+      { id: 'bf', rot: 'Famílias no Bolsa Família' }, { id: 'mcmv', rot: 'Moradias subsidiadas' }, { id: 'mm', rot: 'Mais Médicos ocupadas' }].filter(Boolean).concat(ref.pac ? [{ id: 'pac', rot: 'Propostas no Novo PAC' }] : [], tem ? [{ id: 'cargo', rot: 'Prefeito hoje' }, { id: 'cargo_part', rot: 'Partido do prefeito' }, { id: 'cargo_part_atual', rot: 'De onde vem o partido', v: x => !x.cargo_part ? '' : ['partido na eleição; pode ter mudado', 'notícia ou ato de filiação', 'registro do TSE'][x.cargo_part_atual] },
       { id: 'cargo_sit', rot: 'Situação', v: x => x.cargo_sit === 'eleito' ? 'eleito em 2024' : SITUACAO[x.cargo_sit] || '' }, { id: 'cargo_desde', rot: 'Desde', v: x => dia(x.cargo_desde) }, { id: 'cargo_em', rot: 'Conferido em', v: x => dia(x.cargo_em) },
       { id: 'cargo_grau', rot: 'Como foi conferido', v: x => (PROVA.find(p => p[0] === x.cargo_grau) || [])[1] || '' }, { id: 'cargo_fontes', rot: 'Fontes' }, { id: 'cargo_motivo', rot: 'Por que está a confirmar' }] : [], [{ id: 'pref', rot: 'Eleito para a prefeitura' }, { id: 'pref_part', rot: 'Partido do eleito' }, { id: 'pref_supl', rot: 'Eleição suplementar', v: x => x.pref_supl ? 'sim' : 'não' }]);
 
@@ -112,15 +116,15 @@
     const quantos = ls => `<b>${num(ls.length)}</b> ${ls.length === 1 ? 'município' : 'municípios'}${comFiltro() ? ' com estes filtros' : ''}`;
     // cada corte: a frase com os totais, os gráficos, a lista (no computador e no celular), a nota e as fontes
     const CORTES = {
-      '': { h2: 'Todos, um a um', cols: [nome, qtd('População', 'pop'), ref.rep && comHab(`Repasses de ${cheio}`, 'rep'), ref.em && comHab(`Emendas de ${ref.ano}`, 'emp_ano'), ref.em && { id: 'emp', rot: `Emendas desde ${desdeEm}`, cls: 'n', ordem: 'desc', html: x => R(x.emp) }, quem].filter(Boolean),
-        celular: x => Q.cel({ nome: comUf(x), sub: x.cargo ? `${esc(x.cargo)}${x.cargo_part ? `, ${esc(part(x.cargo_part))}` : ''}` : x.pref ? `eleito: ${esc(x.pref)}` : '', v: num(x.pop), vs: 'habitantes', pe: [x.rep && `${R(x.rep)} em repasses de ${cheio}`, x.emp_ano && `${R(x.emp_ano)} em emendas de ${ref.ano}`].filter(Boolean).join(', ') }),
-        alto: ls => frase(`${quantos(ls)}, ${ls.length === 1 ? 'com' : 'onde vivem'} ${curto(soma(ls, 'pop'))} de pessoas.${ref.rep ? ` A União repassou <b>${R(soma(ls, 'rep'))}</b> às prefeituras em ${cheio}, ${reais0(hab(ls, 'rep'))} por habitante` : ''}${ref.em ? `${ref.rep ? ', e' : ''} <b>${R(soma(ls, 'emp_ano'))}</b> em emendas foram empenhados em ${ref.ano}` : ''}.`)
+      '': { h2: 'Todos, um a um', cols: [nome, qtd('População', 'pop'), ref.rep && comHab(`Repasses de ${cheio}`, 'rep'), ref.em && comHab(`Emendas de ${anoEm}`, 'emp_ano'), ref.em && { id: 'emp', rot: `Emendas desde ${desdeEm}`, cls: 'n', ordem: 'desc', html: x => R(x.emp) }, quem].filter(Boolean),
+        celular: x => Q.cel({ nome: comUf(x), sub: x.cargo ? `${esc(x.cargo)}${x.cargo_part ? `, ${esc(part(x.cargo_part))}` : ''}` : semNome(x), v: num(x.pop), vs: 'habitantes', pe: [x.rep && `${R(x.rep)} em repasses de ${cheio}`, x.emp_ano && `${R(x.emp_ano)} em emendas de ${anoEm}`].filter(Boolean).join(', ') }),
+        alto: ls => frase(`${quantos(ls)}, ${ls.length === 1 ? 'com' : 'onde vivem'} ${curto(soma(ls, 'pop'))} de pessoas.${ref.rep ? ` A União repassou <b>${R(soma(ls, 'rep'))}</b> às prefeituras em ${cheio}, ${reais0(hab(ls, 'rep'))} por habitante` : ''}${ref.em ? `${ref.rep ? ', e' : ''} <b>${R(soma(ls, 'emp_ano'))}</b> foram empenhados em emendas de ${anoEm}` : ''}.`)
           + fx(q('', 'Por tamanho', 'Municípios em cada faixa de habitantes. Toque para filtrar a lista.', porPorte(QTD)), q('', titLugar(), 'Municípios e a parte dos habitantes', porLugar(QTD)))
-          + fx(ref.em && primeiros(ls, `Mais emendas em ${ref.ano}`, 'Empenhado, com destino no município', m => m.emp_ano, R), ref.em && primeiros(ls, 'Mais emendas por habitante', `Empenhado em ${ref.ano}`, m => m.ehab, reais0), ref.rep && primeiros(ls, 'Mais repasses por habitante', `Pago à prefeitura em ${cheio}`, m => m.hab, reais0)),
+          + fx(ref.em && primeiros(ls, `Mais emendas de ${anoEm}`, 'Empenhado, com destino no município', m => m.emp_ano, R), ref.em && primeiros(ls, 'Mais emendas por habitante', `Emendas de ${anoEm}, empenhado`, m => m.ehab, reais0), ref.rep && primeiros(ls, 'Mais repasses por habitante', `Pago à prefeitura em ${cheio}`, m => m.hab, reais0)),
         nota: `${aviso}Repasses: o que a União pagou à prefeitura e aos fundos municipais em ${cheio}, o último ano completo. Emendas: empenhos com aplicação no município${ref.em ? ` até ${P.data(ref.em.ate)}` : ''}. As emendas pagas já estão dentro dos repasses: as duas colunas não se somam. <a href="/sobre#municipios">Método</a>`, fontes: ['transferencias', 'empenhos'].concat(PREF_IDS) },
       prefeitos: { h2: 'Prefeitura por prefeitura', cols: tem ? [nome, qtd('População', 'pop'), { id: 'cargo', rot: 'Prefeito hoje', v: x => x.cargo, html: x => x.cargo ? `${esc(x.cargo)}${SITUACAO[x.cargo_sit] ? `<span class="sub">${SITUACAO[x.cargo_sit]}${x.cargo_desde ? ` em ${dia(x.cargo_desde)}` : ''}</span>` : ''}` : x.cargo_sit ? aConfirmar(x) : semPref(x) },
           { id: 'cargo_part', rot: 'Partido', html: x => x.cargo_part ? `${lPart(x.cargo_part, part(x.cargo_part))}${x.cargo_part_atual ? '' : '<span class="sub">na eleição</span>'}` : '—' }, { id: 'cargo_em', rot: 'Conferido em', cls: 'nw', ordem: 'desc', html: x => x.cargo_em ? `${dia(x.cargo_em)}<span class="sub">${(PROVA.find(p => p[0] === x.cargo_grau) || [])[2] || ''}</span>` : '—' }] : [nome, qtd('População', 'pop'), quem],
-        celular: x => Q.cel({ nome: comUf(x), sub: x.cargo ? [esc(x.cargo), SITUACAO[x.cargo_sit]].filter(Boolean).join(', ') : x.cargo_sit ? aConfirmar(x) : x.pref ? esc(x.pref) : '', v: partidoDe(x) ? lPart(partidoDe(x), part(partidoDe(x))) : '', pe: x.cargo_em ? `Conferido em ${dia(x.cargo_em)}, ${(PROVA.find(p => p[0] === x.cargo_grau) || [])[2] || ''}` : '' }),
+        celular: x => Q.cel({ nome: comUf(x), sub: x.cargo ? [esc(x.cargo), SITUACAO[x.cargo_sit]].filter(Boolean).join(', ') : x.cargo_sit ? aConfirmar(x) : semNome(x), v: partidoDe(x) ? lPart(partidoDe(x), part(partidoDe(x))) : '', pe: x.cargo_em ? `Conferido em ${dia(x.cargo_em)}, ${(PROVA.find(p => p[0] === x.cargo_grau) || [])[2] || ''}` : '' }),
         alto: ls => {
           const k = v => ls.filter(m => NO_CARGO.find(c => c[0] === v)[2](m.cargo_sit)).length, ok = ls.filter(m => m.cargo_sit && m.cargo_sit !== 'a_confirmar').length, semP = sem('prefeito'), semV = sem('prova').filter(m => m.cargo_grau), por = Q.porPartido(sem('partido').filter(m => !tem || m.cargo_sit !== 'a_confirmar').map(partidoDe));
           return (tem ? frase(`${quantos(ls)}: <b>${num(ok)}</b> com o prefeito de hoje conferido em fonte com data, <b>${num(k('confirmar'))}</b> a confirmar. ${k('mudou') === 1 ? 'Um mudou' : `${num(k('mudou'))} mudaram`} de prefeito desde a eleição de 2024.`) : frase(`${quantos(ls)}, com o nome de quem foi eleito em 2024 ou em eleição suplementar.`))
@@ -131,14 +135,14 @@
         nota: tem ? `Não existe cadastro oficial de prefeitos em exercício: o painel compara ato publicado, cadastros federais e notícia, e só afirma o que tem fonte com data. O partido é o atual em ${num(D.prefeitos.partido_atual)} municípios; nos demais, o da eleição. <a href="/sobre#prefeitos">Como é feito</a>`
           : 'O nome é o de quem foi <b>eleito</b> em 2024 ou em eleição suplementar, não de quem está no cargo hoje. <a href="/sobre#municipios">Método</a>', fontes: PREF_IDS },
       repasses: { h2: 'Município por município', cols: [nome, qtd('População', 'pop'), { id: 'rep', rot: `Repasses de ${cheio}`, cls: 'n', ordem: 'desc', html: x => R(x.rep) }, { id: 'hab', rot: 'Por habitante', cls: 'n col-barra', ordem: 'desc', html: x => x.hab == null ? '—' : `${reais0(x.hab)}${trilho(x.hab, teto)}` },
-          { id: 'rep_ano', rot: `Repasses de ${ref.ano} até agora`, cls: 'n', ordem: 'desc', html: x => R(x.rep_ano) }, { id: 'emp_ano', rot: `Emendas de ${ref.ano}`, cls: 'n', ordem: 'desc', html: x => R(x.emp_ano) }],
-        celular: x => Q.cel({ nome: comUf(x), sub: `${num(x.pop)} habitantes`, v: R(x.rep), vs: x.hab == null ? '' : `${reais0(x.hab)} por hab.`, tr: x.hab == null ? '' : trilho(x.hab, teto), pe: `${R(x.rep_ano)} em ${ref.ano} até agora` }),
-        alto: ls => !ref.rep ? frase(`${quantos(ls)}. ${aviso}`) : frase(`<b>${R(soma(ls, 'rep'))}</b> da União para ${ls.length === 1 ? 'a prefeitura' : `as prefeituras de ${cidades(ls.length)}`} em ${cheio}: ${reais0(hab(ls, 'rep'))} por habitante. Em ${ref.ano}, até agora, <b>${R(soma(ls, 'rep_ano'))}</b>.`)
+          parcial && { id: 'rep_ano', rot: `Repasses de ${anoRep} até agora`, cls: 'n', ordem: 'desc', html: x => R(x.rep_ano) }, ref.em && { id: 'emp_ano', rot: `Emendas de ${anoEm}`, cls: 'n', ordem: 'desc', html: x => R(x.emp_ano) }].filter(Boolean),
+        celular: x => Q.cel({ nome: comUf(x), sub: `${num(x.pop)} habitantes`, v: x.rep == null ? undefined : R(x.rep), vs: x.hab == null ? '' : `${reais0(x.hab)} por hab.`, tr: x.hab == null ? '' : trilho(x.hab, teto), pe: parcial && x.rep_ano != null ? `${R(x.rep_ano)} em ${anoRep} até agora` : SEM_PREFEITURA.includes(x.id) ? 'não tem prefeitura' : parcial ? `sem repasse registrado em ${anoRep}` : '' }),
+        alto: ls => !ref.rep ? frase(`${quantos(ls)}. ${aviso}`) : frase(`<b>${R(soma(ls, 'rep'))}</b> da União para ${ls.length === 1 ? 'a prefeitura' : `as prefeituras de ${cidades(ls.length)}`} em ${cheio}: ${reais0(hab(ls, 'rep'))} por habitante.${parcial ? ` Em ${anoRep}, até agora, <b>${R(soma(ls, 'rep_ano'))}</b>.` : ''}`)
           + fx(q('', 'Por habitante, em cada tamanho de cidade', `Repasses de ${cheio}, em reais. Toque para filtrar a lista.`, porPorte(HAB)), q('', titLugar('Por habitante, por região'), `Repasses de ${cheio}, em reais`, porLugar(HAB)))
           + fx(primeiros(ls, 'Os que mais recebem', `Total de ${cheio}`, m => m.rep, R), primeiros(ls, 'Mais por habitante', `Em ${cheio}`, m => m.hab, reais0), primeiros(ls, 'Menos por habitante', `Em ${cheio}`, m => m.hab, reais0, true)),
         nota: `${aviso}O que a União pagou à prefeitura e aos fundos municipais. ${cheio} é o último ano completo. ${F.avisoMeses(ref).replace('* ', '')} As emendas pagas já estão dentro dos repasses: as colunas não se somam. Brasília não tem prefeitura e fica fora da conta por habitante: ali o dinheiro vai para o Governo do Distrito Federal. <a href="/sobre#municipios">Método</a>`, fontes: ['transferencias', 'empenhos', 'municipios'], pais: true },
       programas: { h2: 'Município por município', cols: [nome, qtd('População', 'pop'), ref.bf && taxa('Famílias no Bolsa Família', 'bf', 1e3, 'por mil hab.'), ref.mcmv && taxa('Moradias subsidiadas', 'mcmv', 1e3, 'por mil hab.'), ref.mm && taxa('Médicos do Mais Médicos', 'mm', 1e5, 'por 100 mil hab.'), ref.pac && qtd('Propostas no Novo PAC', 'pac')].filter(Boolean),
-        celular: x => Q.cel({ nome: comUf(x), sub: `${num(x.pop)} habitantes`, v: num(x.bf), vs: 'famílias no Bolsa Família', pe: [ref.mcmv && `${num(x.mcmv)} moradias`, ref.mm && `${num(x.mm)} médicos`, ref.pac && `${num(x.pac)} propostas no Novo PAC`].filter(Boolean).join(', ') }),
+        celular: x => Q.cel({ nome: comUf(x), sub: `${num(x.pop)} habitantes`, v: num(x.bf), vs: 'famílias no Bolsa Família', pe: [x.mcmv && plural(x.mcmv, 'moradia subsidiada', 'moradias subsidiadas'), x.mm && plural(x.mm, 'vaga no Mais Médicos', 'vagas no Mais Médicos'), x.pac && plural(x.pac, 'proposta no Novo PAC', 'propostas no Novo PAC')].filter(Boolean).join(', ') }),
         alto: ls => {
           const G = (k, por, d = 1) => ({ txt: l => l.length ? n(por * hab(l, k), d) : '—', v: l => por * hab(l, k), peq: l => curto(soma(l, k)) });
           const PAC = { txt: l => l.length ? n(soma(l, 'pac') / l.length, 1) : '—', v: l => l.length ? soma(l, 'pac') / l.length : 0, peq: l => curto(soma(l, 'pac')) };
@@ -158,7 +162,8 @@
         corpo.innerHTML = `<div class="fch"><div id="cif"></div>${fx(q('i', c.h2, '', '<div id="t"></div>'))}</div><p class="nota">${c.nota}</p>${F.fontes(ref, c.fontes)}${c.pais ? pais() : ''}`;
         tab = null;
       }
-      document.getElementById('cif').innerHTML = c.alto(ls);
+      document.getElementById('cif').innerHTML = ls.length ? c.alto(ls) : Q.nada('Nenhum município com estes filtros.');
+      document.getElementById('t').closest('.fx').hidden = !ls.length;
       if (tab) tab.redesenhar(ls);
       else {
         tab = P.tabela('#t', { linhas: ls, colunas: c.cols, csvColunas: CSV, celular: c.celular, nomeCsv: 'municipios' + (f.aba ? '_' + f.aba : ''), ordenar: 'pop', dir: 'desc', limite: 50, passo: 200, vazio: 'Nenhum município com estes filtros.', contagem: cidades });

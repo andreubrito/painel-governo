@@ -19,7 +19,6 @@
   // texto da fonte para o meio de uma frase: "TRANSFORMADA EM NORMA JURÍDICA" → "transformada em norma jurídica"
   const emFrase = s => { const t = frase(s || ''); return /^[A-ZÀ-Ý][a-zà-ÿ]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; };
   const faltam = d => d === 0 ? 'vence hoje' : d === 1 ? 'falta 1 dia' : `faltam ${d} dias`;
-  const horaFrase = h => h ? String(h).replace(/:00$/, 'h').replace(':', 'h') : '';
   // "30/11 12h18"; andamento que a fonte registra só com a data fica "30/11"
   const quando = s => /T00:00/.test(s || '') || !/T/.test(s || '') ? ddmm(s) : dataHora(s).replace(/\/\d{4}/, '');
   const nomePrazo = p => p.chave ? lProp(p.chave, p.identificacao || undefined) : esc(p.identificacao || 'matéria');
@@ -88,7 +87,7 @@
     const hoje = h.pauta_hoje || [], fora = h.fora_hoje || [];
     const sessoes = hoje.filter(e => e.plenario && deliberativa(e));
     if (sessoes.length) {
-      poe(90, 7, 'Pauta', 'pauta', `<b>Em pauta hoje</b>: ${enumera(sessoes.map(e => `${esc(nomeEvento(e))}${e.hora ? ', às ' + esc(horaFrase(e.hora)) : ''}${e.n_itens ? `, com ${itensDe(e)}${comExecutivo(e) ? ` (${num(e.n_exec || e.executivo.length)} do Executivo)` : ''}` : ''}`), 3)}.`);
+      poe(90, 7, 'Pauta', 'pauta', `<b>Em pauta hoje</b>: ${enumera(sessoes.map(e => `${esc(nomeEvento(e))}${e.hora ? ', às ' + esc(P.hora(e.hora)) : ''}${e.n_itens ? `, com ${itensDe(e)}${comExecutivo(e) ? ` (${num(e.n_exec || e.executivo.length)} do Executivo)` : ''}` : ''}`), 3)}.`);
     }
     if (fora.length) {
       const sessao = fora.find(e => e.plenario && deliberativa(e));
@@ -141,13 +140,14 @@
     if (!Qd || !Qd.dias.length) return '';
     for (let d = new Date(h.hoje + 'T12:00:00Z'); d.toISOString().slice(0, 10) <= Qd.ate; d = new Date(+d + 864e5)) dias.push(d.toISOString().slice(0, 10));
     const cont = dias.map(d => { const l = Qd.dias.filter(x => x[0] === d), k = t => l.filter(x => x[1] === t).length; return [d, l.length, k('mp') + k('sancao'), ['mp', 'sancao', 'outro'].filter(k).map(t => plural(k(t), ...TIPO_PRAZO[t])).join(', ')]; });
-    const maior = cont.reduce((a, x) => x[1] > a[1] ? x : a), outros = cont.some(x => x[1] > x[2]);
+    const maior = cont.reduce((a, x) => x[1] > a[1] ? x : a, ['', 0]), outros = cont.some(x => x[1] > x[2]);
+    if (!maior[1]) return '';
     const grafico = cols(cont.map(([d, t, c, txt]) => ['', t, c, `${ddmm(d)}: ${txt || 'nenhum prazo'}`]), 132, { c: 'mm', rot: 0, alt: `Prazos por dia, de ${data(h.hoje)} a ${data(Qd.ate)}. O dia com mais prazos é ${data(maior[0])}: ${maior[3]}` });
     return q('', `Prazos por dia até ${ddmm(Qd.ate)}`, `O dia mais cheio é ${ddmm(maior[0])}: ${maior[3]}`, `${grafico}<div class="eixo"><span>${ddmm(dias[0])}</span><span>${ddmm(dias[15])}</span><span>${ddmm(dias[dias.length - 1])}</span></div>${outros ? Q.leg2([['', 'Medida provisória, sanção ou veto'], ['l', 'Outros prazos']]) : ''}`);
   }
   // a validade que resta de cada medida provisória, na mesma escala
   function mpvsEmVigor(h) {
-    const l = (h.quadro && h.quadro.mpvs || []).filter(m => m[3] != null);
+    const l = (h.quadro && h.quadro.mpvs || []).filter(m => m[3] != null && m[3] >= 0);
     if (!l.length) return '';
     const mx = Math.max(120, ...l.map(m => m[3])), k = 8, meio = Math.ceil(Math.min(l.length, k) / 2);
     const linhas = l.slice(0, k).map(([ch, nome, fim, dias]) => [`${lProp(ch, nome)} <span class="nada">${esc(rotProp(ch))}</span>`, `<span class="nada">${ddmm(fim)}</span>&ensp;<b class="${dias <= 15 ? 'atencao' : ''}">${plural(dias, 'dia', 'dias')}</b>`, dias, null, dias <= 15 ? 'v' : '']);
@@ -253,7 +253,7 @@
     // o título da sessão costuma repetir o tipo ("Sessão Deliberativa Extraordinária"): fica o mais completo dos dois
     const tipo = String(e.tipo || ''), tit = String(e.titulo || '').trim().replace(/SESSÃO/g, 'sessão').replace(/\.$/, '');
     const oque = !tit || /^Discussão e votação de propostas legislativas$/i.test(tit) ? tipo : P.semAcento(tit).startsWith(P.semAcento(tipo)) ? tit : `${tipo}. ${tit}`;
-    return `<li class="item"><span class="item__quando">${comData ? ddmm(e.data) + ' ' : ''}${esc(e.hora || '')}<br>${tagCasa(e.casa)}${e.situacao ? `<span class="item__org">${esc(e.situacao)}</span>` : ''}</span>
+    return `<li class="item"><span class="item__quando">${comData ? ddmm(e.data) + ' ' : ''}${esc(P.hora(e.hora))}<br>${tagCasa(e.casa)}${e.situacao ? `<span class="item__org">${esc(e.situacao)}</span>` : ''}</span>
       <div class="item__o"><div class="item__tit">${esc(e.orgao_nome || e.orgao)}${e.plenario ? '' : ' <small>(' + esc(e.orgao) + ')</small>'}</div>
       <p class="item__txt">${esc(oque)}</p>${exec}</div>
       <span class="item__lado">${[e.n_itens ? pl(e.n_itens, 'item', 'itens') : '', oficial(e.url)].filter(Boolean).join(' · ')}</span></li>`;
@@ -273,7 +273,7 @@
     if (fora.length) {
       const nomeados = fora.filter(e => e.plenario || e.n_itens > 0).slice(0, 3), mais = fora.length - nomeados.length;
       const como = e => e.estado === 'adiada' ? 'adiada' : /n[aã]o realizad/i.test(e.situacao || '') ? 'não realizada' : 'cancelada';
-      const nomes = nomeados.map(e => `<b>${esc(nomeEvento(e))}</b> (${[como(e), horaFrase(e.hora), itensDe(e)].filter(Boolean).map(esc).join(', ')})`);
+      const nomes = nomeados.map(e => `<b>${esc(nomeEvento(e))}</b> (${[como(e), P.hora(e.hora), itensDe(e)].filter(Boolean).map(esc).join(', ')})`);
       const lista = nomes.length ? enumera(nomes.concat(mais ? [`${mais === 1 ? 'outro evento' : `outros ${num(mais)} eventos`}`] : [])) : pl(fora.length, 'evento', 'eventos');
       canc = `<p class="msg">Cancelados ou adiados hoje: ${lista}. <a href="/congresso/pauta?dia=${h.hoje}&todos=1&fora=1">Ver na pauta</a></p>`;
     }
@@ -286,7 +286,7 @@
     const frente = evs.filter(e => (e.plenario && deliberativa(e)) || comExecutivo(e)), demais = evs.filter(e => !frente.includes(e));
     const porDia = lista => [...new Set(lista.map(e => e.data))].map(d => `<h3 class="dia">${esc(P.maiuscula(diaSemana(d)))}, ${data(d)}</h3><ul class="itens">${lista.filter(e => e.data === d).map(e => evento(e)).join('')}</ul>`).join('');
     const resto = demais.length ? `<details class="mais mais--bloco"><summary>Ver ${demais.length === 1 ? 'a outra reunião' : `as outras ${num(demais.length)} reuniões e sessões`} com pauta na semana</summary>${porDia(demais)}</details>` : '';
-    el('hojeSemana').innerHTML = (frente.length ? porDia(frente) : `<p class="vazio">${proximo ? `Nada marcado até o fim da semana. O próximo evento conhecido é ${diaSemana(proximo.data)}, ${data(proximo.data)}${proximo.hora ? ' às ' + esc(horaFrase(proximo.hora)) : ''}: <b>${esc(proximo.titulo || proximo.tipo || nomeEvento(proximo))}</b>, ${proximo.orgao === 'CN' ? 'no Congresso Nacional' : esc(nomeEvento(proximo))}.` : 'Nenhuma sessão deliberativa de Plenário nem reunião com proposição do Executivo marcada até o fim desta semana.'}</p>`) + resto;
+    el('hojeSemana').innerHTML = (frente.length ? porDia(frente) : `<p class="vazio">${proximo ? `Nada marcado até o fim da semana. O próximo evento conhecido é ${diaSemana(proximo.data)}, ${data(proximo.data)}${proximo.hora ? ' às ' + esc(P.hora(proximo.hora)) : ''}: <b>${esc(proximo.titulo || proximo.tipo || nomeEvento(proximo))}</b>, ${proximo.orgao === 'CN' ? 'no Congresso Nacional' : esc(nomeEvento(proximo))}.` : 'Nenhuma sessão deliberativa de Plenário nem reunião com proposição do Executivo marcada até o fim desta semana.'}</p>`) + resto;
   }
 
   // ---------- sua lista ----------
@@ -318,14 +318,14 @@
 
   async function iniciar() {
     try {
-      const [h, meta, saude] = await Promise.all([json('hoje.json'), json('meta.json'), json('saude.json').catch(() => null)]);
-      el('hojeData').textContent = `${P.maiuscula(diaSemana(h.hoje))}, ${data(h.hoje)}.${h.recesso && h.hoje < h.recesso.inicio ? ` Recesso parlamentar de ${data(h.recesso.inicio)} a ${data(h.recesso.fim)}.` : ''}`;
+      const [h, meta, saude] = await Promise.all([json('hoje.json').then(P.noDia), json('meta.json'), json('saude.json').catch(() => null)]);
+      el('hojeData').textContent = `${P.maiuscula(diaSemana(h.hoje))}, ${data(h.hoje)}.${h.coleta ? ` Dados da atualização de ${data(h.coleta)}.` : ''}${h.recesso && h.hoje < h.recesso.inicio ? ` Recesso parlamentar de ${data(h.recesso.inicio)} a ${data(h.recesso.fim)}.` : ''}`;
       if (saude) {
-        const falhas = Object.entries(saude.fontes).filter(([, f]) => !f.ok);
+        const falhas = Object.entries(saude.fontes).filter(([id, f]) => !f.ok && P.CASAS[id]);   // só as desta página: Câmara, Senado e Congresso
         if (falhas.length) el('hojeAlerta').innerHTML = `<p class="nota nota--falha"><b>Fonte com falha na última atualização:</b> ${falhas.map(([, f]) => esc(f.nome) + (f.ultimo_sucesso ? ' (vale o dado de ' + dataHora(f.ultimo_sucesso) + ')' : '')).join('; ')}. <a href="/dados">Detalhes</a></p>`;
       }
       resumo(h); prazos(h, meta); novo(h, meta); pauta(h, meta); semana(h); quadro(h, meta);
-    } catch (e) { P.falha('#hojeResumo', e, 'o resumo de hoje'); }
+    } catch (e) { P.falha('#hojeResumo', e, 'o resumo de hoje'); document.querySelectorAll('#conteudo > .fch:not(#lista)').forEach(s => { s.hidden = true; }); }
     await minhaLista();
     P.irParaAncora();
   }

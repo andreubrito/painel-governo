@@ -36,6 +36,24 @@ def chave_busca(s):
     return re.sub(r"\s+", " ", sem_acento(s).lower()).strip()
 
 
+# A Câmara guarda a ementa do projeto apresentado e, quando o texto muda, escreve a nova no mesmo campo, depois de "NOVA EMENTA:".
+_NOVA_EMENTA = re.compile(r"\bNOVA EMENTA:\s*")
+# O que o sistema de lá devolve como "?": o espaço depois de "nº", o "fi" de uma letra só, o "çã" e o hífen que não quebra linha
+# ("nº?8.078", "Grati?cações", "integra?o", "Decreto?Lei").
+_PERDIDOS = [(re.compile(x), y) for x, y in ((r"(?<=[ºo°.])\?(?=\d)", " "), (r"(?<=on)\?(?=an[çc])|(?<=rati)\?(?=ca)", "fi"),
+                                             (r"(?<=integra)\?(?=o\b)", "çã"), (r"(?<=Nh)\?(?=nore\b)", "ĩ"), (r"(?<=[^\W\d_])\?(?=[^\W\d_])", "-"))]
+
+
+def ementa_atual(s):
+    """A ementa que vale hoje, num parágrafo só: a nova, quando a Câmara guarda as duas, e sem os caracteres perdidos na gravação."""
+    textos = [t for t in (re.sub(r"\s+", " ", t).strip() for t in _NOVA_EMENTA.split(s or "")) if t]
+    s = textos[-1] if textos else ""
+    if "?" in s:
+        for de, para in _PERDIDOS:
+            s = de.sub(para, s)
+    return re.sub(r"(?<!\.)\.\.(?!\.)", ".", s) or None
+
+
 def partido(s):
     if not s:
         return "S/PARTIDO"
@@ -249,7 +267,7 @@ class Modelo:
             rel = re.search(r"/deputados/(\d+)", p.get("ultimoStatus_uriRelator") or "")
             reg = {
                 "chave": k, "tipo": p["siglaTipo"], "numero": int(p["numero"]), "ano": int(p["ano"]), "descricao_tipo": p["descricaoTipo"],
-                "ementa": p["ementa"], "apresentacao": (p["dataApresentacao"] or "")[:10], "executivo": executivo,
+                "ementa": ementa_atual(p["ementa"]), "apresentacao": (p["dataApresentacao"] or "")[:10], "executivo": executivo,
                 "autores": [{"pid": f"camara-{a['id']}" if a.get("tipo") == "10000" and a.get("id") else None, "nome": a["nome"],
                              "partido": a.get("partido") or None, "uf": a.get("uf") or None} for a in autores[:12]],
                 "n_autores": len(autores),
@@ -316,7 +334,7 @@ class Modelo:
                 "id": vid2, "casa": "camara", "cod": vid, "data": data, "hora": (dh or "")[11:16], "descricao": desc,
                 "resultado": _resultado_camara(aprov, desc),
                 "placar": {"sim": int(s or 0), "nao": int(n or 0), "outros": int(o or 0)}, "registrados": nv,
-                "orient_gov": _orient(og), "prop": k, "prop_ementa": em, "evento": evento,
+                "orient_gov": _orient(og), "prop": k, "prop_ementa": ementa_atual(em), "evento": evento,
                 "url": f"https://www.camara.leg.br/presenca-comissoes/votacao-portal?reuniao={evento}&itemVotacao={vid.split('-')[-1]}" if evento and evento != "0" else None,
                 "url_api": f"https://dadosabertos.camara.leg.br/api/v2/votacoes/{vid}",
             }
@@ -444,7 +462,7 @@ class Modelo:
                 "hora": ((o or {}).get("dataInicioVotacao") or "")[11:16], "descricao": v.get("descricaoVotacao"),
                 "resultado": {"A": "Aprovado", "R": "Rejeitado"}.get(v.get("resultadoVotacao")), "placar": placar,
                 "registrados": sum(cont.get(x, 0) for x in ("S", "N", "A", "O")), "orient_gov": _orient(og), "prop": k,
-                "prop_ementa": v.get("ementa"), "secreta": secreta, "ordem": int(v.get("codigoSessao") or 0) * 1000 + int(v.get("sequencialSessao") or 0),
+                "prop_ementa": ementa_atual(v.get("ementa")), "secreta": secreta, "ordem": int(v.get("codigoSessao") or 0) * 1000 + int(v.get("sequencialSessao") or 0),
                 "orientacoes": [[x.get("partido"), x.get("voto")] for x in (o or {}).get("orientacoesLideranca") or []],
                 "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{v['codigoMateria']}" if v.get("codigoMateria") else None,
                 "id_processo": v.get("idProcesso"),
@@ -463,7 +481,7 @@ class Modelo:
                 p = self.props.get(k)
                 if p is None:
                     p = self.props[k] = {"chave": k, "tipo": v["sigla"], "numero": int(v["numero"]), "ano": int(v["ano"]),
-                                         "descricao_tipo": None, "ementa": v.get("ementa"), "apresentacao": v.get("dataApresentacao"),
+                                         "descricao_tipo": None, "ementa": ementa_atual(v.get("ementa")), "apresentacao": v.get("dataApresentacao"),
                                          "executivo": False, "autores": [], "n_autores": 0, "camara": None, "senado": None, "votacoes": []}
                 p["votacoes"].append(vid)
                 p.setdefault("senado_ids", set()).add(v.get("idProcesso"))
@@ -523,7 +541,7 @@ class Modelo:
             k = chave_prop(*mm.groups()) if mm else None
             pz = [x for x in por_proc.get(str(m["id"]), []) if "Medida Provis" in (x.get("tipoPrazo") or "")]
             fim = max((x["fimPrazo"] for x in pz), default=None)
-            reg = {"chave": k, "id": m["id"], "codigo_materia": m.get("codigoMateria"), "ementa": m.get("ementa"), "situacao": m.get("situacaoAtual"),
+            reg = {"chave": k, "id": m["id"], "codigo_materia": m.get("codigoMateria"), "ementa": ementa_atual(m.get("ementa")), "situacao": m.get("situacaoAtual"),
                    "data_situacao": m.get("dataSituacaoAtual"), "apresentacao": m.get("dataApresentacao"), "tramitando": m.get("tramitando") == "Sim",
                    "prazo_fim": fim, "prorrogada": any(x.get("prorrogado") == "Sim" for x in pz), "prazos": [{"tipo": x.get("tipoPrazo"), "inicio": x.get("inicioPrazo"),
                    "fim": x.get("fimPrazo"), "fase": x.get("descricaoTipoFase")} for x in por_proc.get(str(m["id"]), [])],
@@ -534,7 +552,7 @@ class Modelo:
                 p = self.props.get(k)
                 if p is None:
                     p = self.props[k] = {"chave": k, "tipo": "MPV", "numero": int(mm.group(2)), "ano": int(mm.group(3)), "descricao_tipo": "Medida Provisória",
-                                         "ementa": m.get("ementa"), "apresentacao": m.get("dataApresentacao"), "executivo": True,
+                                         "ementa": ementa_atual(m.get("ementa")), "apresentacao": m.get("dataApresentacao"), "executivo": True,
                                          "autores": [{"pid": None, "nome": "Presidência da República"}], "n_autores": 1, "camara": None, "senado": None, "votacoes": []}
                 p["congresso"] = {k2: reg[k2] for k2 in ("id", "situacao", "data_situacao", "prazo_fim", "prorrogada", "url", "norma")}
         self.vetos = []
@@ -542,7 +560,7 @@ class Modelo:
             m, mv = v.get("Materia") or {}, v.get("MateriaVetada") or {}
             kv = chave_prop(mv["Sigla"], mv["Numero"], mv["Ano"]) if mv.get("Sigla") and mv.get("Numero") else None
             self.vetos.append({"chave": chave_prop("VET", m.get("Numero"), m.get("Ano")), "codigo": m.get("Codigo"), "numero": m.get("Numero"), "ano": m.get("Ano"),
-                               "assunto": v.get("Assunto"), "ementa": m.get("Ementa"), "total": v.get("Total") == "Sim",
+                               "assunto": v.get("Assunto"), "ementa": ementa_atual(m.get("Ementa")), "total": v.get("Total") == "Sim",
                                "dispositivos": int(v.get("QuantidadeDispositivos") or 0), "publicacao": v.get("DataPublicacao"),
                                "recebimento": v.get("DataRecebimentoCongresso"), "sobrestamento": v.get("DataSobrestacaoPauta"),
                                "sobrestando": v.get("SobrestandoPauta") == "Sim", "materia_vetada": kv,
@@ -558,7 +576,7 @@ class Modelo:
             p = self.props.get(k)
             if p is None:
                 p = self.props[k] = {"chave": k, "tipo": mm.group(1), "numero": int(mm.group(2)), "ano": int(mm.group(3)), "descricao_tipo": x.get("tipoDocumento"),
-                                     "ementa": x.get("ementa"), "apresentacao": x.get("dataApresentacao"), "executivo": True,
+                                     "ementa": ementa_atual(x.get("ementa")), "apresentacao": x.get("dataApresentacao"), "executivo": True,
                                      "autores": [{"pid": None, "nome": x.get("autoria")}], "n_autores": 1, "camara": None, "senado": None, "votacoes": []}
             p["executivo"] = True
             p["congresso" if mm.group(1) == "PLN" else "senado"] = {"id": x.get("id"), "codigo_materia": x.get("codigoMateria"), "situacao": x.get("situacaoAtual"),
@@ -702,7 +720,7 @@ class Modelo:
             k = chave_prop(t, n, a)
             vp[vid].append(k)
             c = self.conhecidas.setdefault(k, {"ementa": None, "camara_id": None})
-            c["ementa"] = c["ementa"] or em
+            c["ementa"] = c["ementa"] or ementa_atual(em)
             c["camara_id"] = c["camara_id"] or (str(pid) if pid else None)
         por_id = {c["camara_id"]: k for k, c in self.conhecidas.items() if c.get("camara_id")}
         inicio = f"{self.cfg['ano_inicial']}-02-01"
@@ -790,7 +808,7 @@ class Modelo:
                     k = chave_prop(sig, i["numeroMateria"], i["anoMateria"])
                     frase, res, destino = desfecho_senado(i.get("textoResultado"), i.get("indicadorDeliberacao"), casa == "congresso")
                     c = self.conhecidas.setdefault(k, {"ementa": None, "camara_id": None})
-                    c["ementa"] = c["ementa"] or (i.get("ementaPapeleta") or "").strip() or None
+                    c["ementa"] = c["ementa"] or ementa_atual(i.get("ementaPapeleta"))
                     self.deliberacoes.append({
                         "casa": casa, "id": f"{s.get('codigoSessao')}-{i.get('sequencialItem')}", "data": data, "hora": s.get("horaSessao"),
                         "k": k, "tipo": None, "res": res, "texto": frase, "linhas": linhas_resultado(i.get("textoResultado")),

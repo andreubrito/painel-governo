@@ -16,6 +16,7 @@ Duas conferências:
 import argparse
 import json
 import os
+import re
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,6 +24,7 @@ sys.path.insert(0, RAIZ)
 from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
                               desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
                               data_da_norma, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase, tipo_votacao, votos_necessarios)
+from recortes.satelite import _folga, meio  # noqa: E402
 from tratamento.modelo import SIM_VENCEU, _resultado_camara  # noqa: E402
 
 # situação do evento como a Casa manda → estado
@@ -285,6 +287,11 @@ def main():
     a = ap.parse_args()
     falhas = []
 
+    # no mapa "Quem governa em volta", o número fica dentro do vizinho, mesmo que ele abrace a cidade
+    for nome, r in (("em L", [(100, 100), (300, 100), (300, 140), (140, 140), (140, 300), (100, 300)]),
+                    ("em C", [(100, 100), (400, 100), (400, 130), (130, 130), (130, 370), (400, 370), (400, 400), (100, 400)])):
+        if _folga(r, *meio(r)) < 14:
+            falhas.append(f"número do vizinho {nome} fora dele ou rente à divisa: {meio(r)}")
     for situacao, esperado in EVENTOS:
         if estado_evento(situacao) != esperado:
             falhas.append(f"evento {situacao!r}: esperado {esperado}, veio {estado_evento(situacao)}")
@@ -365,6 +372,13 @@ def main():
         sem_estado = [e["id"] for e in pauta["eventos"] if e.get("estado") not in ESTADOS]
         if sem_estado:
             falhas.append(f"eventos sem estado: {sem_estado[:5]}")
+        # a sessão conjunta vem na agenda das três Casas: aparece uma vez só, como sessão do Congresso, e o dia segue a ordem da hora
+        repetida = [e["id"] for e in pauta["eventos"] if e["casa"] != "congresso" and e.get("orgao") == "CN"]
+        if repetida:
+            falhas.append(f"sessão conjunta repetida na agenda da Câmara ou do Senado: {repetida[:5]}")
+        hora_torta = [(e["id"], e["hora"]) for e in pauta["eventos"] if e.get("hora") and not re.fullmatch(r"\d\d:\d\d", e["hora"])]
+        if hora_torta:
+            falhas.append(f"hora fora do formato 09:30, que muda a ordem do dia: {hora_torta[:5]}")
         na_pauta = [e["id"] for e in h["pauta_hoje"] + h["pauta_semana"] if fora_da_agenda(e["estado"])]
         if na_pauta:
             falhas.append(f"evento cancelado ou adiado na pauta de hoje ou da semana: {na_pauta[:5]}")
@@ -382,6 +396,8 @@ def main():
             falhas.append(f"prazo repetido na lista de alerta: {sorted(x for x in set(alerta) if alerta.count(x) > 1)}")
         if any(p["dias"] is None or p["dias"] < 0 or p["dias"] > 7 for p in h["prazos_7"]):
             falhas.append("prazo fora da janela de 7 dias na lista de alerta")
+        if any(not 7 < p["dias"] <= 10 for p in h["prazos_folga"]):
+            falhas.append("prazo fora da folga de 8 a 10 dias, que serve à página aberta depois da meia-noite")
         pesos = [ORDEM_NIVEL[x["nivel"]] for x in h["andamentos"]]
         if pesos != sorted(pesos):
             falhas.append("andamentos fora da ordem de peso (alto, normal, rotina)")

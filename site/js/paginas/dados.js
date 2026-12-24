@@ -6,8 +6,15 @@
   const { fx, q } = Q;
   const NIVEL = { ok: ['ok', 'Ok'], aviso: ['atencao', 'Aviso'], erro: ['ruim', 'Erro'] };
 
+  // a conferência sai da coleta com o nome interno do campo e o número cru; aqui vira português
+  const CAMPO = { camara: 'Câmara', senado: 'Senado', siglaTipo: 'tipo', numero: 'número', id: 'identificador' };
+  function legivel(m) {
+    let t = String(m).replace(/(^|; )(\w+)(?=: )/g, (_, a, k) => a + (CAMPO[k] || CONTAGENS[k] || k)).replace(/ sem (siglaTipo|numero|id)(?=:)/, (_, k) => ` sem ${CAMPO[k]}`);
+    if (/meses, de|último mês/.test(t)) t = t.replace(/\b(20\d\d)(0[1-9]|1[0-2])\b/g, '$2/$1');
+    return P.maiuscula(t.replace(/(\d)\.(\d+)(?=%| bilh)/g, '$1,$2').replace(/(^|[^\d./,-])(\d{4,})(?![\d/]|[.,]\d)/g, (_, a, x) => a + (/^20\d\d$/.test(x) ? x : num(+x))).replace(/(^|\D)1 dias\b/, (_, a) => a + '1 dia'));
+  }
   const regras = rs => !rs || !rs.length ? '<p class="nota">Sem regras registradas nesta execução.</p>'
-    : `<ul class="rgr">${rs.map(([n, m]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span><span class="estado ${(NIVEL[n] || [''])[0]}">${NIVEL[n] ? NIVEL[n][1] : esc(n)}</span></li>`).join('')}</ul>`;
+    : `<ul class="rgr">${rs.map(([n, m]) => `<li><span>${esc(legivel(m))}</span><span class="estado ${(NIVEL[n] || [''])[0]}">${NIVEL[n] ? NIVEL[n][1] : esc(n)}</span></li>`).join('')}</ul>`;
   // o que cada coletor contou, com o nome que se usa na tela (chave sem nome aqui aparece como veio, sem o sublinhado)
   const CONTAGENS = {
     discursos: 'discursos guardados', pendentes: 'parlamentares ainda sem a legislatura inteira',
@@ -30,21 +37,33 @@
     emendas: 'linhas de emenda', convenios: 'convênios', parcerias: 'parcerias', favorecidos: 'pagamentos por favorecido', movimentos: 'mudanças entre arquivos', arquivo_bytes: 'tamanho do arquivo', bytes: 'tamanho do arquivo',
   };
   const contagem = (k, v) => /^ano_/.test(k) ? v : /^ultimo_mes/.test(k) ? `${String(v).slice(4)}/${String(v).slice(0, 4)}` : /^(arquivo_)?bytes$/.test(k) ? `${Q.n(v / 1e6, 1)} MB` : num(Math.round(v));
-  const dur = s => s == null ? '' : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
+  const dur = s => s == null ? '' : (s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`).replace(/ /g, '\u00a0');
   // atualização rápida dos horários do dia (agenda, pauta, votações recentes, tramitação), quando é mais nova que a completa
   const rapida = f => f.rapida_em && f.rapida_em > (f.ultimo_sucesso || '') ? f.rapida_em : null;
+
+  // por que a fonte falhou, em português: [padrão do registro, frase]; o registro técnico, com o endereço, vai embaixo, menor
+  const MOTIVOS = [[/validação: (.+)/s, m => `O dado veio, mas não passou na conferência: ${legivel(m[1])}`, true], [/sem tempo para coletar/, () => 'Não houve tempo de ler esta fonte nesta atualização', true],
+    [/HTTP (?:Error )?(4\d\d)/, m => `O servidor da fonte recusou o pedido (erro ${m[1]})`], [/HTTP (?:Error )?(5\d\d)/, m => `O servidor da fonte respondeu com erro (${m[1]})`],
+    [/timed out|esgotado/, () => 'O servidor da fonte não respondeu a tempo'], [/RemoteDisconnected|Connection (?:reset|refused|aborted)|IncompleteRead/, () => 'O servidor da fonte encerrou a conexão sem responder'],
+    [/download incompleto/, () => 'O arquivo da fonte chegou incompleto'], [/https?:.*(?:URLError|OSError|ConnectionError)/, () => 'O painel não conseguiu abrir a conexão com a fonte'],
+    [/^(?:RuntimeError|FalhaDeColeta): (?!https?:)(.+)/s, m => `A leitura parou: ${m[1]}`, true], [/^ainda não foi lida$/, () => 'Esta fonte ainda não foi lida', true], [/^/, () => 'O painel não conseguiu ler o que a fonte enviou']];
+  function motivo(m) {
+    const t = String(m || 'sem registro'), [re, frase, basta] = MOTIVOS.find(([r]) => r.test(t));
+    return [`${esc(frase(t.match(re)))}.`, basta ? '' : `<p class="sub fnt__m">Registro técnico: ${esc(t.replace(/(https?:[^\s?]+)\?\S*?(?=:?\s|$)/g, '$1').slice(0, 400))}</p>`];
+  }
 
   // ---------- fontes ----------
   function linhaFonte([id, f]) {
     const [nome, ...resto] = f.nome.split(' — '), avisos = (f.regras || []).filter(r => r[0] !== 'ok').map(r => r[1]).concat((f.resumo && f.resumo.avisos) || []);
+    const [porque, tecnico] = f.ok ? ['', ''] : motivo(f.mensagem);
     const nums = Object.entries(f.resumo || {}).filter(([k, v]) => typeof v === 'number' && !/^formato_/.test(k));   // formato_: versão do arquivo guardado, uso interno
     return `<details class="fnt" id="f-${esc(id)}"${f.ok ? '' : ' open'}><summary><span><b>${esc(nome)}</b>${resto.length ? `<span class="sub">${esc(resto.join(', '))}</span>` : ''}</span>
         <span class="fnt__d">${f.ultimo_sucesso ? dataHora(f.ultimo_sucesso) : 'sem dado'}${rapida(f) ? `<span class="sub">rápida em ${dataHora(rapida(f))}</span>` : ''}</span>
         <span class="estado ${f.ok ? avisos.length ? 'atencao' : 'ok' : 'ruim'}">${f.ok ? avisos.length ? `${num(avisos.length)} ${avisos.length === 1 ? 'aviso' : 'avisos'}` : 'Atualizada' : 'Falhou'}</span></summary>
-      <div class="fnt__c">${f.ok ? '' : `<p class="erro">${esc(f.mensagem || 'falha sem mensagem')}. ${f.ultimo_sucesso ? `Vale o dado coletado em ${dataHora(f.ultimo_sucesso)}${rapida(f) ? `, com atualização rápida em ${dataHora(rapida(f))}` : ''}.` : 'Sem dado anterior: os blocos desta fonte ficam vazios.'}</p>`}
+      <div class="fnt__c">${f.ok ? '' : `<p class="erro">${porque} ${f.ultimo_sucesso ? `Vale o dado coletado em ${dataHora(f.ultimo_sucesso)}${rapida(f) ? `, com atualização rápida em ${dataHora(rapida(f))}` : ''}.` : 'Sem dado anterior: os blocos desta fonte ficam vazios.'}</p>`}
         ${nums.length ? `<dl>${nums.map(([k, v]) => `<div><dt>${esc(CONTAGENS[k] || k.replace(/_/g, ' '))}</dt><dd>${contagem(k, v)}</dd></div>`).join('')}</dl>` : ''}
         <h4>O que se conferiu</h4>${regras(f.regras)}${((f.resumo && f.resumo.avisos) || []).map(a => `<p class="nota atencao">${esc(a)}</p>`).join('')}
-        <p class="sub">Última tentativa em ${dataHora(f.ultima_tentativa)}${f.segundos != null ? `, em ${dur(f.segundos)}` : ''}.</p></div></details>`;
+        <p class="sub">Última tentativa em ${dataHora(f.ultima_tentativa)}${f.segundos != null ? `, em ${dur(f.segundos)}` : ''}.</p>${tecnico}</div></details>`;
   }
   function fontes(fs) {
     return Q.porTema(fs.map(x => x[0])).map(([t, ids]) => `<h3 class="tit3">${t}</h3>${ids.map(k => linhaFonte(fs.find(x => x[0] === k))).join('')}`).join('');
@@ -88,7 +107,7 @@
       ${fx(q('i', 'Fontes', 'Toque numa fonte para ver o que ela trouxe e o que se conferiu. A data é a da coleta em uso no site.', fontes(fs) + `<div class="acoes">${Q.csv('saude_fontes', [['Fonte', x => x[1].nome], ['Estado', x => x[1].ok ? 'Atualizada' : 'Falhou'], ['Coleta completa em uso', x => x[1].ultimo_sucesso], ['Atualização rápida', x => rapida(x[1])], ['Última tentativa', x => x[1].ultima_tentativa], ['Duração em segundos', x => x[1].segundos], ['Mensagem', x => x[1].ok ? '' : x[1].mensagem]], fs)}</div>`))}
       ${prefeitos(pref, mud)}
       ${fx(q('', 'Conferência final dos dados do site', 'Feita depois de juntar as fontes e antes de publicar. Se uma regra falha, o site fica com a versão anterior.', `${fora.length ? regras(fora) : ''}<details class="fnt fnt--s"><summary><span>${fora.length ? `As outras ${num(rs.length - fora.length)} regras passaram` : `As ${num(rs.length)} regras passaram`}</span></summary><div class="fnt__c">${regras(rs.filter(r => r[0] === 'ok'))}</div></details>`),
-        q('', 'Últimas execuções', 'Completa todo dia às 6h07; rápida às 13h07 e às 18h07, de segunda a quinta, com agenda, pauta, votações recentes, tramitação do Executivo e prazos', '<div id="tHist"></div>'))}
+        q('', 'Últimas execuções', 'Completa todo dia às 6h07; rápida às 13h07 e às 18h07, de segunda a quinta, com agenda, pauta, votações recentes, tramitação do Executivo, prazos e as fontes que falharam na última leitura', '<div id="tHist"></div>'))}
       ${fx(q('i', 'Proposições com pendência na fonte', 'Casos que o painel não resolve sozinho: a do Executivo achada no Senado com o mesmo número, mas sem indicação de que veio da Câmara, e o número repetido em dois registros da Câmara, em que vale o mais antigo.', '<div id="tLig"></div>'))}</div>`;
     if (pref && pref.graus) tabelasPrefeitos(pref, mud);
     P.tabela('#tHist', {

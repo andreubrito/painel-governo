@@ -5,7 +5,8 @@ Uso:
   python pipeline.py --so-recortes       # só refaz os recortes a partir de dados/base
   python pipeline.py --fontes senado     # coleta só as fontes indicadas
   python pipeline.py --rapida            # rotina rápida dos horários do dia: parte do último dado completo e refaz
-                                         # só agenda, pauta, votações recentes, tramitação do dia e prazos
+                                         # só agenda, pauta, votações recentes, tramitação do dia e prazos, mais
+                                         # as fontes que falharam na última leitura
 
 Pastas (fora do git):
   dados/base/<fonte>/    último dado validado de cada fonte (vale o anterior se a coleta falhar)
@@ -16,11 +17,12 @@ Pastas (fora do git):
   dados/historico.json   execuções anteriores, para a página de saúde
 
 Para simular a queda de uma fonte: PAINEL_DERRUBAR=senado python pipeline.py
+Para ensaiar a rápida sobre uma completa feita antes das 5h (às 3h, por exemplo): PAINEL_HORA_COMPLETA=3 python pipeline.py --rapida
 
 Prazos (para um serviço que para de responder não prender a rotina):
   PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600; os repasses e as candidaturas têm 1500, em PRAZO_PROPRIO); passado o prazo, a fonte falha e vale o dado anterior
   PAINEL_CARREIRAS_SEGUNDOS   segundos para os votos das eleições antigas (padrão 900), da mais nova para a mais velha; o que faltar entra na próxima rodada
-  PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 1500); a segunda tentativa
+  PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 1200); a segunda tentativa
                        só acontece se ainda houver tempo
 """
 import argparse
@@ -83,8 +85,9 @@ def gravar_json(caminho, obj):
 # Fontes com coleta rápida. O Congresso é leve e sai inteiro também nos horários do dia; o TSE não muda.
 RAPIDAS = ("camara", "senado")
 # A rápida parte da completa da manhã. Se não houve completa desde as 5h (a Câmara refaz os arquivos anuais até
-# ~4h10), a rotina da manhã falhou, atrasou ou não foi disparada, e a fonte é coletada inteira.
-HORA_COMPLETA = 5
+# ~4h10), a rotina da manhã falhou, atrasou ou não foi disparada, e a fonte é coletada inteira. Os testes rodam a
+# qualquer hora e mudam o corte para a hora da completa que acabaram de fazer.
+HORA_COMPLETA = int(os.environ.get("PAINEL_HORA_COMPLETA", "5"))
 
 
 def completa_em_dia(atualizado_em, momento=None):
@@ -97,6 +100,23 @@ def completa_em_dia(atualizado_em, momento=None):
         return dt.datetime.fromisoformat(atualizado_em) >= corte
     except (TypeError, ValueError):
         return False
+
+
+def ultima_leitura(hist, fonte):
+    """O resultado da última vez que a rotina leu esta fonte. A rápida não passa por todas, e a falha da manhã tem de continuar à vista."""
+    for h in reversed(hist):
+        if fonte in h["fontes"]:
+            return h["fontes"][fonte] | {"fim": h["fim"]}
+    return {}
+
+
+def fontes_da_vez(pedidas, rapida, hist):
+    """As fontes desta execução. A rápida deixa de fora as que mudam uma vez por dia ou menos, salvo a que falhou na última
+    leitura: essa é tentada de novo, no fim, para não tomar o tempo das outras."""
+    lista = [f for f in ORDEM if f in pedidas]
+    if not rapida:
+        return lista
+    return [f for f in lista if f not in SO_NA_COMPLETA] + [f for f in lista if f in SO_NA_COMPLETA and ultima_leitura(hist, f).get("ok") is False]
 
 
 def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
@@ -213,6 +233,7 @@ def principal():
     hoje = dt.date.fromisoformat(a.hoje) if a.hoje else dt.datetime.now(FUSO).date()
     dados = os.path.abspath(a.dados)
     log = lambda s: print(s, flush=True)
+    hist = ler_json(os.path.join(dados, "historico.json"), [])
     execucao = {"inicio": agora(), "fontes": {}, "hoje": hoje.isoformat(), "modo": "recortes" if a.so_recortes else "rapida" if a.rapida else "completa"}
     if not a.so_recortes:
         t_ini = time.time()
@@ -223,8 +244,8 @@ def principal():
             da_fonte = max(prazo_fonte, PRAZO_PROPRIO.get(f, 0))
             return da_fonte if not total else min(da_fonte, float(total) - (time.time() - t_ini))
 
-        for f in [x for x in ORDEM if x in a.fontes.split(",") and not (a.rapida and x in SO_NA_COMPLETA)]:
-            log(f"— {f}")
+        for f in fontes_da_vez(a.fontes.split(","), a.rapida, hist):
+            log(f"— {f}" + (" (falhou na última leitura)" if a.rapida and f in SO_NA_COMPLETA else ""))
             execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(f), a.rapida)
         # Segunda tentativa, um minuto depois, para as fontes que falharam (os serviços às vezes cortam uma resposta)
         repetir = [f for f, r in execucao["fontes"].items() if not r["ok"] and f not in (os.environ.get("PAINEL_DERRUBAR") or "").split(",")]
@@ -254,7 +275,6 @@ def principal():
         guardar_registro(os.path.join(dados, "base"))
         log("✓ recortes validados e publicados")
     execucao["fim"] = agora()
-    hist = ler_json(os.path.join(dados, "historico.json"), [])
     hist.append({"inicio": execucao["inicio"], "fim": execucao["fim"], "recortes_ok": not erros, "modo": execucao["modo"],
                  "fontes": {f: {"ok": r["ok"], "mensagem": r["mensagem"], "segundos": r.get("segundos"), "modo": r.get("modo")}
                             for f, r in execucao["fontes"].items()}})
@@ -265,12 +285,13 @@ def principal():
     saude = {"gerado_em": execucao["fim"], "execucao": execucao, "historico": hist, "fontes": {}}
     for f in FONTES:
         c = ler_json(os.path.join(dados, "base", f, "_coleta.json"), {})
-        ult = execucao["fontes"].get(f)
+        ult = execucao["fontes"].get(f) or ultima_leitura(hist, f)
+        uso = ult if ult.get("ok") is False else c or ult   # a falha é da última leitura; o resto, da coleta em uso
         saude["fontes"][f] = {"nome": fontes.FONTES[f]["nome"], "ultimo_sucesso": c.get("atualizado_em"), "rapida_em": c.get("rapida_em"),
-                              "modo": (ult or c).get("modo"), "resumo": {k: v for k, v in (c.get("resumo") or {}).items() if k != "arquivos"},
-                              "regras": (ult or c).get("regras"), "ultima_tentativa": (ult or c).get("fim"),
-                              "ok": (ult["ok"] if ult else bool(c.get("ok"))), "mensagem": (ult or {}).get("mensagem"),
-                              "vale_anterior": (ult or {}).get("vale_anterior"), "segundos": (ult or c).get("segundos")}
+                              "modo": uso.get("modo"), "resumo": {k: v for k, v in (c.get("resumo") or {}).items() if k != "arquivos"},
+                              "regras": uso.get("regras", c.get("regras")), "ultima_tentativa": uso.get("fim"),
+                              "ok": uso.get("ok", False), "mensagem": uso.get("mensagem") if uso else "ainda não foi lida",
+                              "vale_anterior": bool(c.get("ok")) if uso is ult else None, "segundos": uso.get("segundos")}
     saude["sem_ligacao"] = m.sem_ligacao[:200] if m else []
     gravar_json(os.path.join(publicado, "saude.json"), saude)
     gravar_json(os.path.join(publicado, "fontes.json"), {"fontes": fontes.FONTES, "testado_em": fontes.TESTADO_EM})

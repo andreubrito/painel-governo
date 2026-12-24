@@ -20,7 +20,7 @@
   /* estado: em dia fica na cor do texto; atenção e ruim têm cor */
   --ok:#17191C;--atencao:#95500F;--atencao-lav:#FCF1E4;--ruim:#B3261E;--ruim-lav:#FCEEEC;
   /* voto e discurso em relação ao governo: só em barra e marca, nunca em texto */
-  --apoia:#0A6B7E;--critica:#C4691C;--misto:#9AA3AB;--cita:#A9CBD2;
+  --apoia:#0A6B7E;--critica:#C4691C;--critica-2:#DF9C66;--misto:#9AA3AB;--cita:#A9CBD2;
   /* mapas: do menor para o maior valor (recortes/mapas.py lê estes cinco), sem dado, fundo da vizinhança e contorno */
   --mapa-1:#ECEFF1;--mapa-2:#D3E2E5;--mapa-3:#A3C6CD;--mapa-4:#5B9CAA;--mapa-5:#0A6B7E;--mapa-vazio:#FFFFFF;--mapa-agua:#EEF4F6;--mapa-fora:#F7F9FA;--mapa-fio:#C3CED3;
   /* sobre a imagem de satélite */
@@ -29,6 +29,7 @@
   --m:clamp(20px,3.2vw,32px);--larg:1264px;
   --txt:'Geist',system-ui,Arial,sans-serif;--tit:'Geist',system-ui,Arial,sans-serif;
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23666D75' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --xis:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 1.5l9 9m0-9l-9 9' fill='none' stroke='%23666D75' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -108,7 +109,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .cs__bt[aria-expanded="true"]{background:var(--ink);color:var(--branco)}
 /* as áreas; no computador, só a linha de cima: as páginas de cada uma ficam nas abas da própria página (.abas) */
 .cs-nav{flex:none;margin-left:auto}
-.cs-nav ul{list-style:none;margin:0;padding:0}
+:where(.cs-nav) ul{list-style:none;margin:0;padding:0}   /* com peso baixo: a margem do menu do celular (.cs-nav__areas) vale mais */
 .cs-nav__areas{display:flex;align-items:center;gap:0 28px}
 .cs-nav__sub,.cs-nav__mais,.cs-nav li.cs-nav__conta{display:none}
 .cs-nav__area{display:flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 transparent}
@@ -131,7 +132,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs__bt{display:inline-flex}
   .cs__busca input,.cs__busca--capa input{font-size:16px}  /* abaixo de 16 pixels o iPhone amplia a página ao focar o campo */
   .cs-nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--branco);border-top:1px solid var(--line);border-bottom:1px solid var(--line-2);box-shadow:0 18px 32px var(--sombra)}
-  .cs-nav.aberta{display:block;max-height:calc(100vh - var(--topo-fixo));max-height:calc(100dvh - var(--topo-fixo));overflow-y:auto;overscroll-behavior:contain}
+  .cs-nav.aberta{display:block;max-height:calc(100vh - var(--pe-topo));max-height:calc(100dvh - var(--pe-topo));overflow-y:auto;overscroll-behavior:contain}
   .cs-nav__areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 28px;padding:10px var(--m) 18px}
   .cs-nav__areas > li{padding:8px 0 12px}
   .cs-nav__area{font-size:20px;color:var(--ink)}
@@ -280,7 +281,7 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .andou{font-weight:400;color:var(--sec)}
 .andou::before{content:"· "}
 .andou--alto{font-weight:500;color:var(--ink)}
-.item__txt--forte{color:var(--ink)}
+.item__txt--forte{color:var(--ink)}.item__txt--forte a{white-space:nowrap}
 /* abre e fecha */
 .mais{margin-top:6px}
 .mais > summary{display:inline-block;padding:3px 0 3px 15px;text-indent:-15px;font-size:14px;color:var(--area);cursor:pointer;list-style:none}
@@ -311,6 +312,7 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .sel,.inp{height:44px;max-width:100%;min-width:0;padding:0 14px;border:1px solid var(--line-2);border-radius:10px;background-color:var(--branco);font-size:15px}
 .sel:hover,.inp:hover{border-color:var(--neutro)}
 .sel:focus-visible,.inp:focus-visible{outline-offset:0}
+input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-right:-8px;background:var(--xis) center no-repeat;cursor:pointer}   /* o × do navegador é azul */
 .sel{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:var(--seta);background-repeat:no-repeat;background-position:right 13px center;cursor:pointer}
 .filtros .sel{max-width:264px;text-overflow:ellipsis}   /* opção de nome longo (órgão por extenso) não empurra os outros filtros para a linha de baixo */
 /* com campo de texto, a barra cabe numa linha: cada lista encolhe até a largura do próprio nome e o texto leva o que sobra */
@@ -374,15 +376,15 @@ div.blk__tit{margin-top:2px}
 .blk__tit small{font-weight:400}
 .blk__txt{margin-top:3px;font-size:15px}
 .blk__txt--sec{color:var(--sec)}
-.blk__meta{margin-top:5px;font-size:15px}
+.blk__meta{margin:5px 0 0 -1em;font-size:15px;clip-path:inset(-8px -4px -8px calc(1em - 4px))}   /* o ponto que cairia no começo da linha fica fora do recorte */
 .blk__l1 > span:not(.blk__tit) a{color:var(--ink);font-size:15px}
-.blk__par{display:inline-block;max-width:100%}
+.blk__par{position:relative;display:inline-block;max-width:100%;padding-left:1em}
 .blk__meta--grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px}
 .blk__meta--tres{grid-template-columns:repeat(3,minmax(0,1fr))}
-.blk__meta--grade .blk__par::after{content:none!important}
+.blk__meta--grade{margin-left:0;clip-path:none}.blk__meta--grade .blk__par{padding-left:0}
 .blk__meta--grade .blk__par > span:first-child{display:block;font-size:13px;line-height:1.4}
 .blk__par > span:first-child{color:var(--sec)}
-.blk__par:not(:last-child)::after{content:" ·";color:var(--sec)}
+.blk__meta:not(.blk__meta--grade) .blk__par::before{content:"·";position:absolute;left:.2em;color:var(--sec)}
 .blk small{color:var(--sec);font-size:13px}
 
 /* o plenário em faixa: um trecho por partido, na cor da Casa, com a linha da maioria absoluta atravessando hoje e 2027.
@@ -704,13 +706,13 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .traj li > div::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--area);box-shadow:0 0 0 2px var(--branco)}
 .traj li:last-child > div{border-color:transparent}
 .abt,.elei{margin-top:34px;border-top:1px solid var(--line);padding-top:24px}
-.abt > div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:8px}
+.abt > div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:32px;margin-top:8px}   /* o botão centraliza o conteúdo: sem o "start", o de rótulo curto descia */
 .abt strong{display:block;font-size:28px;line-height:38px;font-weight:300;letter-spacing:-.02em;color:var(--area)}
 .abt button:hover .sub{color:var(--area)}
 .elei > div{display:flex;flex-wrap:wrap;gap:18px 20px}
-.elei > div > div{flex:1 1 0;min-width:56px}
+.elei > div > div{flex:1 1 0;min-width:62px}
 .elei .cols{gap:8px;margin-top:8px}
-.elei .elei__cargo{font-size:13px;line-height:18px;text-align:center;margin-top:3px}
+.elei .elei__cargo{font-size:13px;line-height:18px;text-align:center;margin-top:3px;overflow-wrap:normal}
 
 /* quadros: duas ou três colunas, separadas por linha */
 .fx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 64px;border-top:1px solid var(--line);padding:44px 0 48px}
@@ -745,9 +747,9 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .q--pilha > h2:not(:first-child){margin-top:38px}
 .fch > .casa-tit + div > .fx:first-child{border-top:0;padding-top:28px}
 .fch > .casa-tit + .fx{border-top:0;padding-top:28px}
-.fx > .q:not(.i) ~ .q.i{margin-top:44px}
+.fx > .q:not(.i) ~ .q.i{margin-top:44px}.fx > .q.i + .q.i{margin-top:30px}
 .fch > .casa-tit ~ div > .fonte:last-child{margin:-18px 0 56px}
-.fch > .casa-tit ~ div > .nota + .fonte:last-child{margin-top:12px}.fch > .casa-tit ~ div > .fx + .nota{margin-top:-18px}
+.fch > .casa-tit ~ div > .nota + .fonte:last-child,.fch > .casa-tit ~ div > .vazio + .fonte:last-child{margin-top:12px}.fch > .casa-tit ~ div > .fx + .nota{margin-top:-18px}
 .fch > .casa-tit + div > .vazio:first-child{border-top:0;padding-top:12px}
 
 /* colunas: a clara é o empenhado, a cheia é o pago */
@@ -765,7 +767,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .cols .r{display:block;padding-top:7px;white-space:nowrap}
 .cols .ap .e{opacity:.42}.cols .fut .e{visibility:hidden}
 .cols.mm{gap:2px}.cols.mm .e{border-radius:1.5px 1.5px 0 0}.cols.mm .par .e{opacity:.45}
-.anos{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;line-height:18px;color:var(--sec);padding-top:7px}
+.anos{display:grid;font-size:13px;line-height:18px;color:var(--sec);padding-top:7px;white-space:nowrap}.anos .fim{justify-self:end}
 .leg2{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;line-height:18px;color:var(--sec);margin-top:14px}
 .leg2--mapa{justify-content:center}.leg2 span{display:flex;align-items:center;gap:7px}.leg2 i{width:12px;height:12px;border-radius:3px;background:var(--area);flex:none}
 .leg2 .l{background:var(--area-3)}.leg2 .n{background:var(--neutro)}.leg2 .k{background:var(--critica)}.leg2 .c{background:var(--ponto)}.leg2 .eu{border-radius:50%;background:var(--ink)}.leg2 .o{border-radius:50%;border:1.5px solid var(--ink);background:none}
@@ -845,11 +847,11 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .fnt[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
 .fnt > summary:hover b{color:var(--area)}.fnt b{font-weight:400}
 .fnt--s > summary{grid-template-columns:minmax(0,1fr) 14px}
-.fnt__c{padding:6px 0 26px}
+.fnt__c{padding:6px 0 26px}.fnt__c > .erro{margin:4px 0 20px}
 .fnt__c dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px 32px;margin:0}
 .fnt__c dt{font-size:13px;line-height:18px;color:var(--sec)}.fnt__c dd{margin:0;font-size:18px;line-height:24px;font-weight:300}
 .fnt__c h4{font-size:14px;line-height:20px;font-weight:500;margin-top:22px}
-.fnt__c > .sub{margin-top:12px}
+.fnt__c > .sub{margin-top:12px}.fnt__c > .fnt__m{margin-top:4px;overflow-wrap:anywhere}
 /* Fontes, método e glossário: a regra à esquerda, o que ela diz numa frase à direita e o texto inteiro ao abrir */
 .fnt--m > summary{grid-template-columns:minmax(0,5fr) minmax(0,8fr) 14px}
 .fnt--m > summary > span{font-size:14px;line-height:20px;color:var(--sec)}
@@ -968,7 +970,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .mv,.rg{width:100%;height:auto;margin-top:20px}
 .rgb{border-radius:16px;overflow:hidden;background:var(--mapa-agua);margin-top:20px}.rgb .rg{margin:0}
 .rg path{fill:var(--mapa-vazio);stroke:var(--mapa-fio);stroke-width:1.4}.rg .fora{fill:var(--mapa-fora)}.rg .alvo{fill:var(--area);stroke:var(--area)}
-.rg text{font-size:16px;fill:var(--ink);text-anchor:middle;pointer-events:none}.rg .eu{font-weight:500;fill:var(--branco)}
+.rg text{font-size:16px;fill:var(--ink);stroke:var(--branco);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;pointer-events:none}   /* o contorno branco mantém o número legível por cima da divisa */
 .ord-l{display:grid;grid-template-columns:26px minmax(0,1fr)}.ord-l i{color:var(--sec)}
 /* a dica curta de barra, ponto e município */
 #dicaF{position:fixed;z-index:77;pointer-events:none;max-width:280px;padding:7px 10px;border-radius:6px;background:var(--ink);color:var(--branco);font:400 13px/18px var(--txt)}
@@ -1048,6 +1050,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
   /* toque */
   .sel,.inp,.fil input{height:44px;font-size:16px}   /* abaixo de 16 px o iPhone amplia a página ao focar o campo */
   .campo > :is(.sel,.inp){height:56px;padding-top:22px}
+  .campo{grid-template-columns:minmax(0,1fr)}.campo > span{padding-right:15px;overflow:hidden;text-overflow:ellipsis}   /* rótulo comprido não alarga a coluna */
   .chk input{width:20px;height:20px}
   .lnk,.liga{display:inline-flex;align-items:center;min-height:44px}
   summary.lnk{display:list-item;min-height:0;padding:11px 0}   /* o abre e fecha mantém a seta */
@@ -1081,6 +1084,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
   .num{font-size:38px;line-height:46px}
   .fch .cols{gap:8px}.fch .cols.mm{gap:1px}
   .bh li,.rk .c,.tq,.ord,.traj li,.traj h3,.elei h3,.abt h3{font-size:16px;line-height:22px}
+  .elei > div{gap:18px 12px}
   .tq :is(th,td){padding-right:12px}.tq :is(th,td):nth-child(n+2){white-space:normal}
   .ach{grid-template-columns:minmax(0,1fr)}.ach a{font-size:16px}
   .ach--r li{grid-template-columns:minmax(0,1fr);gap:2px 0}

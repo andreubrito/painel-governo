@@ -100,10 +100,40 @@ def _n(v, primeiro=False):
     return str(v) if v < 0 or primeiro else " " + str(v)
 
 
+def _folga(r, x, y):
+    """Distância do ponto à divisa ou à borda da janela, a que for menor; negativa quando ele cai fora do pedaço."""
+    fora, perto = True, 1e12
+    for (x1, y1), (x2, y2) in zip(r[-1:] + r[:-1], r):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            fora = not fora
+        dx, dy = x2 - x1, y2 - y1
+        t = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy))) if dx or dy else 0
+        perto = min(perto, (x - x1 - t * dx) ** 2 + (y - y1 - t * dy) ** 2)
+    perto = min(math.sqrt(perto), x, y, 2 * LARG - x, 2 * ALT - y)
+    return -perto if fora else perto
+
+
 def meio(r):
-    """Ponto para o rótulo: o centro da caixa do pedaço que aparece."""
-    dentro = [(min(max(x, 0), 2 * LARG), min(max(y, 0), 2 * ALT)) for x, y in r]
-    return round((min(p[0] for p in dentro) + max(p[0] for p in dentro)) / 2), round((min(p[1] for p in dentro) + max(p[1] for p in dentro)) / 2)
+    """Ponto para o número do vizinho: o centro da caixa do pedaço que aparece ou, se ele cai fora do município ou rente à divisa,
+    o ponto de dentro mais longe dela (em 24/12/2026, um em cada três municípios tinha um número por cima da cidade errada)."""
+    xs, ys = [min(max(x, 0), 2 * LARG) for x, _ in r], [min(max(y, 0), 2 * ALT) for _, y in r]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    nota = lambda x, y: (round(_folga(r, x, y)), -abs(x - cx) - abs(y - cy), x, y)      # no empate, o mais perto do centro
+    melhor = nota(cx, cy)
+    if melhor[0] < 14:
+        # em linhas que cortam o pedaço, o meio de cada trecho de dentro; depois, passos cada vez menores em volta do melhor
+        for k in range(1, 12):
+            y = y0 + (y1 - y0) * k / 12
+            cortes = sorted((b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0] for a, b in zip(r[-1:] + r[:-1], r) if (a[1] > y) != (b[1] > y))
+            for a, b in zip(cortes[0::2], cortes[1::2]):
+                melhor = max(melhor, nota((max(a, 0) + min(b, 2 * LARG)) / 2, y))
+        passo = max(x1 - x0, y1 - y0) / 16
+        while passo > 1:
+            x, y = melhor[2:]
+            melhor = max(melhor, *(nota(x + dx * passo, y + dy * passo) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+            passo /= 2
+    return round(melhor[2]), round(melhor[3])
 
 
 def quadros(v):

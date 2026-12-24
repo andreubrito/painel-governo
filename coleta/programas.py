@@ -50,7 +50,7 @@ def bolsa_familia(destino, cfg, hoje=None, log=print, base_anterior=None):
         with open(os.path.join(tmp, f"{a}.csv"), "wb") as f:
             f.write(corpo)
     for a, r in em_paralelo(ano, range(cfg["ano_inicial"], hoje.year + 1), 2):
-        if isinstance(r, Exception):
+        if isinstance(r, Exception) and not (a == hoje.year and hoje.month <= 2 and "resposta inesperada" in str(r)):     # em janeiro o ano novo ainda não tem mês
             raise r
     con = duckdb.connect()
     con.execute(f"""create table t as select codigo_ibge as ibge6, cast(anomes_s as integer) as mes,
