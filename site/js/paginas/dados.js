@@ -11,23 +11,25 @@
   // o que cada coletor contou, com o nome que se usa na tela (chave sem nome aqui aparece como veio, sem o sublinhado)
   const CONTAGENS = {
     discursos: 'discursos guardados', pendentes: 'parlamentares ainda sem a legislatura inteira',
-    deputados_em_exercicio: 'deputados em exercício', senadores_em_exercicio: 'senadores em exercício', partidos: 'partidos', comissoes: 'comissões',
+    deputados_em_exercicio: 'deputados em exercício', senadores_em_exercicio: 'senadores em exercício', senadores_legislaturas: 'senadores das três últimas legislaturas', resultados_plenario: 'itens apreciados no Plenário do Senado', partidos: 'partidos', comissoes: 'comissões',
     votacoes: 'votações', votos: 'votos individuais', proposicoes: 'proposições', executivo: 'proposições do Executivo', orgaos_citados: 'órgãos com nome por extenso',
     eventos: 'eventos da agenda', votacoes_recentes: 'votações recentes', tramitacoes_atualizadas: 'tramitações atualizadas', orientacoes: 'orientações de bancada',
     processos_ligados: 'proposições da Câmara achadas no Senado', mpv_tramitando: 'medidas provisórias em tramitação', prazos: 'prazos', vetos: 'vetos',
     processos_presidencia: 'matérias de autoria da Presidência', deputados_2027: 'deputados eleitos para 2027', senadores_2027: 'senadores na composição de 2027',
     municipios: 'municípios', ufs: 'estados', ano_populacao: 'ano da população', ano_censo: 'ano do Censo', ano_pib: 'ano do PIB', populacao: 'habitantes', sem_pib: 'municípios sem PIB na fonte',
+    municipios_min: 'municípios no mapa do país', pontos: 'pontos dos contornos', candidaturas: 'candidaturas', parlamentares: 'pessoas com histórico', procurados: 'pessoas procuradas', cargos: 'deputados com os cargos lidos',
     empenhos: 'notas de empenho', baixados: 'arquivos baixados agora', codigos: 'códigos diferentes', plano_te: 'planos de trabalho de transferência especial', linhas: 'pagamentos lidos', municipios_com_prefeito_eleito: 'municípios com prefeito eleito',
-    vereadores_2024: 'vereadores eleitos em 2024', suplementares: 'eleições suplementares', linhas_votos: 'somas de voto por candidato e município', municipios_2026: 'municípios com votos de 2026', votos_presidente_1t: 'votos para presidente no 1º turno',
-    meses: 'meses', ultimo_mes: 'último mês (ano e mês)', familias: 'famílias no Bolsa Família', valor: 'valor (R$)', empreendimentos: 'empreendimentos', uh_ogu: 'moradias subsidiadas', uh_entregues: 'moradias entregues', linhas_fgts: 'linhas do FGTS', uh_fgts: 'moradias financiadas pelo FGTS',
+    vereadores_2024: 'vereadores eleitos em 2024', vereadores_com_votos: 'vereadores com os votos lidos', suplementares: 'eleições suplementares', linhas_votos: 'somas de voto por candidato e município', municipios_2026: 'municípios com votos de 2026', votos_presidente_1t: 'votos para presidente no 1º turno',
+    meses: 'meses', ultimo_mes: 'último mês', familias: 'famílias no Bolsa Família', valor: 'valor (R$)', empreendimentos: 'empreendimentos', uh_ogu: 'moradias subsidiadas', uh_entregues: 'moradias entregues', linhas_fgts: 'linhas do FGTS', uh_fgts: 'moradias financiadas pelo FGTS',
     vagas: 'vagas ativas', ocupadas: 'vagas ocupadas', propostas: 'propostas selecionadas lidas', propostas_na_fonte: 'propostas na fonte', de_prefeituras: 'propostas de prefeituras', programas: 'programas', proponentes_pendentes: 'cadastros sem resposta',
     concorreram_2026: 'prefeitos candidatos a outro cargo em 2026', dirigentes: 'prefeitos e vices que dirigem partido', linhas_orgaos: 'dirigentes de partido lidos',
     prefeituras: 'prefeituras no cadastro', vistas: 'prefeituras já lidas', com_mandato: 'com prefeito informado', lidas_agora: 'lidas agora', sem_par: 'sem município correspondente',
     associacoes: 'diários de associações', com_edicao_recente: 'com edição recente', paginas_lidas: 'páginas lidas agora', atos_sc: 'atos de Santa Catarina lidos', assinaturas: 'assinaturas de prefeito guardadas',
     manchetes: 'manchetes guardadas', arquivos_lidos: 'arquivos lidos', sem_resposta: 'arquivos sem resposta', materias_em_portugues: 'matérias em português', megabytes: 'megabytes lidos',
-    sites_vistos: 'sites já lidos', com_nome: 'com o nome do prefeito', recusam: 'recusam acesso automático', sem_site: 'sem site no endereço padrão', lidos_agora: 'lidos agora', fila: 'por ler',
-    emendas: 'linhas de emenda', convenios: 'convênios', parcerias: 'parcerias', favorecidos: 'pagamentos por favorecido', movimentos: 'mudanças entre arquivos', arquivo_bytes: 'tamanho do arquivo (bytes)', bytes: 'tamanho do arquivo (bytes)',
+    vistos: 'municípios já lidos', relatorios_novos: 'relatórios novos', sites_vistos: 'sites já lidos', com_nome: 'com o nome do prefeito', recusam: 'recusam acesso automático', sem_site: 'sem site no endereço padrão', lidos_agora: 'lidos agora', fila: 'por ler',
+    emendas: 'linhas de emenda', convenios: 'convênios', parcerias: 'parcerias', favorecidos: 'pagamentos por favorecido', movimentos: 'mudanças entre arquivos', arquivo_bytes: 'tamanho do arquivo', bytes: 'tamanho do arquivo',
   };
+  const contagem = (k, v) => /^ano_/.test(k) ? v : /^ultimo_mes/.test(k) ? `${String(v).slice(4)}/${String(v).slice(0, 4)}` : /^(arquivo_)?bytes$/.test(k) ? `${Q.n(v / 1e6, 1)} MB` : num(Math.round(v));
   const dur = s => s == null ? '' : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
   // atualização rápida dos horários do dia (agenda, pauta, votações recentes, tramitação), quando é mais nova que a completa
   const rapida = f => f.rapida_em && f.rapida_em > (f.ultimo_sucesso || '') ? f.rapida_em : null;
@@ -35,12 +37,12 @@
   // ---------- fontes ----------
   function linhaFonte([id, f]) {
     const [nome, ...resto] = f.nome.split(' — '), avisos = (f.regras || []).filter(r => r[0] !== 'ok').map(r => r[1]).concat((f.resumo && f.resumo.avisos) || []);
-    const nums = Object.entries(f.resumo || {}).filter(([, v]) => typeof v === 'number');
+    const nums = Object.entries(f.resumo || {}).filter(([k, v]) => typeof v === 'number' && !/^formato_/.test(k));   // formato_: versão do arquivo guardado, uso interno
     return `<details class="fnt" id="f-${esc(id)}"${f.ok ? '' : ' open'}><summary><span><b>${esc(nome)}</b>${resto.length ? `<span class="sub">${esc(resto.join(', '))}</span>` : ''}</span>
         <span class="fnt__d">${f.ultimo_sucesso ? dataHora(f.ultimo_sucesso) : 'sem dado'}${rapida(f) ? `<span class="sub">rápida em ${dataHora(rapida(f))}</span>` : ''}</span>
         <span class="estado ${f.ok ? avisos.length ? 'atencao' : 'ok' : 'ruim'}">${f.ok ? avisos.length ? `${num(avisos.length)} ${avisos.length === 1 ? 'aviso' : 'avisos'}` : 'Atualizada' : 'Falhou'}</span></summary>
       <div class="fnt__c">${f.ok ? '' : `<p class="erro">${esc(f.mensagem || 'falha sem mensagem')}. ${f.ultimo_sucesso ? `Vale o dado coletado em ${dataHora(f.ultimo_sucesso)}${rapida(f) ? `, com atualização rápida em ${dataHora(rapida(f))}` : ''}.` : 'Sem dado anterior: os blocos desta fonte ficam vazios.'}</p>`}
-        ${nums.length ? `<dl>${nums.map(([k, v]) => `<div><dt>${esc(CONTAGENS[k] || k.replace(/_/g, ' '))}</dt><dd>${/^(ano_|ultimo_mes)/.test(k) ? v : num(Math.round(v))}</dd></div>`).join('')}</dl>` : ''}
+        ${nums.length ? `<dl>${nums.map(([k, v]) => `<div><dt>${esc(CONTAGENS[k] || k.replace(/_/g, ' '))}</dt><dd>${contagem(k, v)}</dd></div>`).join('')}</dl>` : ''}
         <h4>O que se conferiu</h4>${regras(f.regras)}${((f.resumo && f.resumo.avisos) || []).map(a => `<p class="nota atencao">${esc(a)}</p>`).join('')}
         <p class="sub">Última tentativa em ${dataHora(f.ultima_tentativa)}${f.segundos != null ? `, em ${dur(f.segundos)}` : ''}.</p></div></details>`;
   }
