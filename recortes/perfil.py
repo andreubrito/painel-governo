@@ -114,6 +114,11 @@ class Perfil:
         idh, idade, renda = ult("idhm"), ult("idade"), ult("renda")
         return [None if idh is None else round(idh, 3), None if idade is None else round(idade), None if renda is None else round(renda)]
 
+    def censo(self, i, chave):
+        """Um indicador do Censo, com uma casa: a lista de municípios leva só os que colorem o mapa do país."""
+        v = next(iter((self.v.get(i, {}).get(chave) or {}).values()), None)
+        return None if v is None else _curto(round(v, 1))
+
     def ref(self):
         return {**self.a, "indicadores": CENSO, "br": self.de("BR")}
 

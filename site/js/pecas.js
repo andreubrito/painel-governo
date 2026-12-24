@@ -131,6 +131,27 @@ window.Q = (function () {
     const rot = i => i === c.length - 1 ? (c[i] === l[l.length - 1] ? n(c[i]) : `${n(c[i])} ou mais`) : c[i + 1] - c[i] === 1 ? n(c[i]) : `${n(c[i])} a ${n(c[i + 1] - 1)}`;
     return { tom: v => v > 0 ? 't' + (k + c.filter(x => v >= x).length) : 't0', leg: c.length ? `<div class="leg2 leg2--mapa">${c.map((x, i) => `<span><i style="background:var(--mapa-${k + i + 1})"></i>${rot(i)}</span>`).join('')}</div>` : '' };
   }
+  // mapa de valor: cinco faixas com o mesmo número de lugares, em números redondos (com um algarismo a mais quando dois limites
+  // ficariam iguais). casas = a menor casa do arredondamento, em potência de dez (IDH: -3)
+  const redondo = (x, c, casas = 0) => { const p = 10 ** Math.max(casas, Math.floor(Math.log10(x)) - c); return +(Math.round(x / p) * p).toFixed(6); };
+  function cinco(vs, casas) {
+    const s = vs.filter(x => x > 0).sort((a, b) => a - b), f = c => [1, 2, 3, 4].map(i => redondo(s[Math.floor(i * s.length / 5)] || 1, c, casas));
+    return new Set(f(1)).size === 4 ? f(1) : f(2);
+  }
+  // a legenda das cinco faixas: em linha, ou numa barra só (barra), como nos mapas do país; com número inteiro (int), uma faixa
+  // acaba um antes de a outra começar
+  const legCinco = (f, t, { barra, int } = {}) => `<div class="${barra ? 'escala' : 'leg2'}">${[`até ${t(f[0] - (int ? 1 : 0))}`, ...f.slice(0, 3).map((x, i) => { const y = f[i + 1] - (int ? 1 : 0); return x === y ? t(x) : `${t(x)} a ${t(y)}`; }), `${t(f[3])} ou mais`].map((x, i) => `<span><i style="background:var(--mapa-${i + 1})"></i>${x}</span>`).join('')}</div>`;
+  /* como as cidades se distribuem: colunas do menor valor até onde cabem 99 de cada 100, e a última junta as que passam dali.
+     t = como se escreve o valor, tom(valor) → 0 a 4, a mesma cor do mapa; com número inteiro, uma coluna para cada um */
+  function histo(vs, t, tom, { int, nome = ['cidade', 'cidades'] } = {}) {
+    const s = vs.slice().sort((a, b) => a - b), lo = s[0], hi = s[Math.floor(.99 * (s.length - 1))], k = int ? hi - lo + 1 : 32, passo = int ? 1 : (hi - lo) / k || 1, c = Array(k).fill(0), md = mediana(s);
+    s.forEach(v => { c[Math.min(k - 1, Math.floor((v - lo) / passo))]++; });
+    const mx = Math.max(...c), dica = (q, i) => { const a = lo + i * passo; return `${i === k - 1 ? `${t(a)} ou mais` : int ? t(a) : `De ${t(a)} a ${t(a + passo)}`}<br>${plural(q, ...nome)}`; };
+    return `<div class="hst" role="img" aria-label="${esc(`${n(s.length)} ${nome[1]}, de ${t(lo)} a ${t(s[s.length - 1])}; a do meio, ${t(md)}`)}"><div>${c.map((q, i) => `<span data-d="${esc(dica(q, i))}"><i class="m${1 + tom(lo + (i + (int ? 0 : .5)) * passo)}" style="height:${(100 * q / mx).toFixed(1)}%"></i></span>`).join('')}<b style="left:${(100 * (md - lo + (int ? .5 : 0)) / (k * passo)).toFixed(1)}%"></b></div><p><span>${t(lo)}</span><span>${t(lo + (k - 1) * passo)} ou mais</span></p></div>`;
+  }
+  // as cidades de um estado: g = recortes/mapa/<UF>.json; tom(id) → 0 a 4, 'x' (sem o dado) ou 'f' (fora do filtro), com o que mais
+  // a classe levar; dica(id, nome) → HTML. Cada contorno abre a ficha
+  const cidades = (g, { tom, dica, alt, cls = '' }) => `<svg class="mv${cls}" viewBox="0 0 ${g.w} ${g.h}" role="group" aria-label="${esc(alt)}">${g.m.map(([id, d, nome]) => `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(nome)}"><path class="v${tom(id)}" d="${d}" data-d="${esc(dica(id, nome))}"/></a>`).join('')}</svg>`;
   // urna: v = {total, c:[[nome, partido, votos, pid, eleito]]}
   const urna = (v, k, eleito) => bh(v.c.slice(0, k).map(c => [`${lPar(c[3], c[0])} <span class="nada">${esc(part(c[1]))}${eleito && c[4] ? ', venceu' : ''}</span>`, pc(100 * c[2] / v.total), c[2] / v.total, null, c[4] || !eleito ? '' : 'n']), 1);
 
@@ -317,5 +338,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, faixas, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, faixas, cinco, legCinco, histo, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

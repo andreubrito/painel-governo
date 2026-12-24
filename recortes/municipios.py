@@ -738,10 +738,13 @@ class _Gerador:
             self.gravar(self.saida, f"estado/{uf}.json", e)
         campos = ["id", "nome", "uf", "pop", "pib", "rep", "rep_ano", "emp_ano", "emp", "bf", "mcmv", "mm", "pac", "pref", "pref_part", "pref_supl"]
         cargo = ["cargo_sit", "cargo", "cargo_part", "cargo_part_atual", "cargo_desde", "cargo_em", "cargo_fontes", "cargo_grau", "cargo_motivo"] if self.cobertura else []
+        # PIB por habitante, IDH, idade mediana, renda e parte dos moradores com esgoto na rede: colorem o mapa do país e entram na lista
+        perfil, basicos = ["pib_hab"] + (["idh", "idade", "renda", "esgoto"] if self.P else []), getattr(self, "numeros_perfil", {})
         linhas = []
         for i, x in self.T.lista.items():
             n = self.lin[i]
-            linhas.append([i, x["nome"], x["uf"], x["pop"], x["pib"]] + [n.get(c) for c in campos[5:-1]] + [1 if n.get("pref_supl") else 0] + [n.get(c) for c in cargo])
+            linhas.append([i, x["nome"], x["uf"], x["pop"], x["pib"]] + [n.get(c) for c in campos[5:-1]] + [1 if n.get("pref_supl") else 0] + [n.get(c) for c in cargo]
+                          + [self.pib_hab.get(i)] + (basicos[i] + [self.P.censo(i, "esg_rede")] if self.P else []))
         est, comp = [], []
         no_cargo = defaultdict(Counter)
         for i, n in self.lin.items():
@@ -762,10 +765,10 @@ class _Gerador:
                     gov = [g[0], g[1], round(100 * g[2] / urna["total"], 1), turno, 1 if e.get("foto") else 0]
             ea = next((a for a in e.get("em_anos") or [] if a[0] == getattr(self, "ano_em", None)), None)
             comp.append([uf, e["nome"], e["regiao"], e["n_municipios"], e["pop"], e["pib"], est[-1][6], est[-1][7], ea[1] if ea else None, ea[2] if ea else None,
-                         est[-1][8], gov, no_cargo[uf].most_common(3), self.pib_hab.get(uf)])
-        self.gravar(self.saida, "estados.json", {"campos": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "em", "em_pago", "bf", "gov", "pref", "pib_hab"], "linhas": comp})
+                         est[-1][8], gov, no_cargo[uf].most_common(3), self.pib_hab.get(uf)] + (basicos[uf] if self.P else []))
+        self.gravar(self.saida, "estados.json", {"campos": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "em", "em_pago", "bf", "gov", "pref", "pib_hab"] + (["idh", "idade", "renda"] if self.P else []), "linhas": comp})
         self.gravar(self.saida, "municipios.json", {
-            "campos": campos + cargo, "linhas": linhas, "estados": est, "prefeitos": self.cobertura,
+            "campos": campos + cargo + perfil, "linhas": linhas, "estados": est, "prefeitos": self.cobertura,
             "campos_estados": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "bf"],
             "sem_municipio": getattr(self, "sem_mun", []), "nacional": self.nac})
         self.gravar(self.saida, "busca_municipios.json", {"itens": [[i, x["nome"], x["uf"]] for i, x in sorted(self.T.lista.items(), key=lambda z: -(z[1]["pop"] or 0))],

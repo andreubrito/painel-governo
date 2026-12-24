@@ -204,16 +204,16 @@ html:has(.abas--pg){scroll-padding-top:calc(var(--topo-fixo) + 92px)}
 .mapa-pais{margin-top:22px}
 .mapa-pais .mapa__cx{width:min(100%,580px);margin:0 auto}
 .mapa-pais .mapa__cx > :is(img,svg){display:block;width:100%;height:auto}
-.mapa-pais .mapa__cx > img{position:absolute;inset:0;height:100%}
+.mapa-pais .mapa__cx > img{position:absolute}
 .mapa-pais .mapa__cx > svg{position:relative}
 .escala + p{margin-top:8px}
 .escala-cx{max-width:540px;margin:14px auto 0;font-size:13px;line-height:1.45;color:var(--sec)}
-.escala-cx p{margin:0}
+.escala-cx p{margin:8px 0 0}
 .escala{display:flex;flex-wrap:wrap;gap:8px 0;align-items:flex-end;margin-top:12px;font-size:13px;color:var(--sec)}
 .escala span{display:block;min-width:74px}
 .escala i{display:block;height:8px;margin-bottom:6px}
 .escala span:first-child i{border-radius:4px 0 0 4px}.escala span:last-child i{border-radius:0 4px 4px 0}
-.escala .m1{background:var(--mapa-1)}.escala .m2{background:var(--mapa-2)}.escala .m3{background:var(--mapa-3)}.escala .m4{background:var(--mapa-4)}.escala .m5{background:var(--mapa-5)}
+:is(.escala,.hst) .m1{background:var(--mapa-1)}:is(.escala,.hst) .m2{background:var(--mapa-2)}:is(.escala,.hst) .m3{background:var(--mapa-3)}:is(.escala,.hst) .m4{background:var(--mapa-4)}:is(.escala,.hst) .m5{background:var(--mapa-5)}
 .escala-cx .escala{display:grid;align-items:start;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
 .escala-cx .escala span{min-width:0}
 .mapa-em{max-width:520px;margin:14px auto 0}
@@ -1012,6 +1012,19 @@ html:has(.jan[open]){overflow:hidden}
 .fch .ord button:hover{border-color:var(--neutro)}
 .fch .ord button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--branco)}
 .ord .bt{margin-left:auto}
+/* o país por município: a tela pinta as cidades, e por cima ficam os contornos dos estados, que são links */
+.mapa-m{margin-top:20px}.mapa-m:empty,.mbr{aspect-ratio:.974;max-width:600px;margin-inline:auto}
+.mbr{position:relative}.mbr > *{position:absolute;inset:0;width:100%;height:100%}
+.mbr path{fill:transparent;stroke:var(--branco);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mbr a{outline:0}.mbr a:hover path,.mbr a:focus-visible path{stroke:var(--neutro)}
+.mbr .mbr__m{stroke:var(--ink);stroke-width:1.5;pointer-events:none}
+.mbr circle{fill:none;stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
+/* como as cidades se distribuem, com as cores do mapa ao lado */
+.hst{margin-top:18px}.hst > div{position:relative;display:flex;align-items:flex-end;gap:2px;height:92px;border-bottom:1px solid var(--line-2)}
+.hst span[data-d]{flex:1;height:100%;display:flex;align-items:flex-end}.hst i{width:100%;min-height:1px;border-radius:2px 2px 0 0}.hst span:hover i{outline:1px solid var(--ink)}
+.hst b{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);pointer-events:none}
+.hst p{display:flex;justify-content:space-between;margin:6px 0 0;font-size:13px;line-height:18px;color:var(--sec)}
+.mapa-m .mv{margin-top:0}.mapa-m + .leg2{margin-top:16px}
 .fil{display:flex;align-items:center;gap:10px;height:44px;border-radius:22px;background:var(--tinta);padding:0 16px;margin:16px 0 6px;max-width:380px}
 .fil:focus-within{box-shadow:0 0 0 2px var(--area)}
 .fil input{flex:1;min-width:0;border:0;background:none;outline:0;height:100%}
@@ -1081,7 +1094,7 @@ html:has(.jan[open]){overflow:hidden}
 .lin.r{margin-right:104px}
 .mv path{stroke:var(--branco);stroke-width:.8}
 .mv .v0{fill:var(--mapa-1)}.mv .v1{fill:var(--mapa-2)}.mv .v2{fill:var(--mapa-3)}.mv .v3{fill:var(--mapa-4)}.mv .v4{fill:var(--mapa-5)}
-.mv .vx{fill:var(--mapa-vazio);stroke:var(--ponto)}
+.mv .vx{fill:var(--mapa-vazio);stroke:var(--ponto)}.mv .vf{fill:var(--mapa-fora);stroke:var(--line)}
 .mv circle{fill:none;stroke:var(--ink);stroke-width:1.5;pointer-events:none}
 .mv a:hover path,.mv a:focus-visible path{stroke:var(--ink);stroke-width:1.4}.mv a{outline:0}
 .mv.so path{opacity:.22}.mv.so .sim{opacity:1;stroke:var(--ink);stroke-width:1.2}
@@ -1204,6 +1217,7 @@ html:has(.jan[open]){overflow:hidden}
   .jan,.jan--mapa{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
   .jan__c{padding:14px var(--m) 32px}.jan__h{gap:12px}.jan__h h2{font-size:22px;line-height:29px}.jan__x{margin:-8px -14px 0 0}
   .cmp__m{flex-wrap:nowrap;margin:16px calc(-1*var(--m)) 0;padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.cmp__m::-webkit-scrollbar{display:none}
+  .ord--rola{flex-wrap:nowrap;margin-inline:calc(-1*var(--m));padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.ord--rola::-webkit-scrollbar{display:none}.ord--rola button{flex:none;white-space:nowrap}
   .fch .cmp__m button{flex:none;min-height:44px;border-radius:22px;font-size:16px}
   .cmp__eu{margin-top:18px}.cmp__eu strong{font-size:36px;line-height:44px}
   .cmp__l{columns:2;column-gap:28px}.cmp__l li{padding:9px 0 10px;font-size:16px}

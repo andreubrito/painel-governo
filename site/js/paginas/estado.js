@@ -93,16 +93,14 @@
 
     // ---------- mapa das cidades ----------
     const L = Object.fromEntries(mun.map(m => [m.id, m])), st = { k: MET[P.param('mapa')] ? P.param('mapa') : Object.keys(MET)[0], p: P.param('partido', ''), q: P.param('q', '') };
-    const redondo = (x, c, casas = 0) => { const p = 10 ** Math.max(casas, Math.floor(Math.log10(x)) - c); return +(Math.round(x / p) * p).toFixed(6); };
-    // cinco faixas com o mesmo número de cidades, em valores redondos (com um algarismo a mais quando dois limites ficariam iguais)
-    const faixas = k => { const s = mun.map(MET[k][1]).filter(x => x > 0).sort((a, b) => a - b), f = c => [1, 2, 3, 4].map(i => redondo(s[Math.floor(i * s.length / 5)] || 1, c, MET[k][4])); return new Set(f(1)).size === 4 ? f(1) : f(2); };
-    const tom = (f, x) => x > 0 ? f.filter(y => x >= y).length : 'x';
+    const faixas = k => Q.cinco(mun.map(MET[k][1]), MET[k][4]), tom = (f, x) => x > 0 ? f.filter(y => x >= y).length : 'x';
     function mapaCidades(k, p) {
       if (!d.mapa) return '<p class="sub">O mapa não está disponível nesta atualização.</p>';
       const f = faixas(k), M = MET[k];
-      return `<svg class="mv${p ? ' so' : ''}" viewBox="0 0 ${d.mapa.w} ${d.mapa.h}" role="group" aria-label="Mapa ${P.deUf(uf)} por município: ${esc(M[0])}">${d.mapa.m.map(([id, dd]) => { const m = L[id]; if (!m) return ''; const x = M[1](m); return `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(m.nome)}"><path class="v${tom(f, x)}${p && m.part === p ? ' sim' : ''}" d="${dd}" data-d="${esc(`<b>${esc(m.nome)}</b><br>${T.governa(m)}<br>${k === 'populacao' ? '' : `${esc(M[0])}: ${x > 0 ? M[2](x) + (k === 'bolsa' ? ' famílias por mil habitantes' : '') : 'sem registro'}<br>`}${n(m.pop)} habitantes`)}"/></a>`; }).join('')}</svg>`;
+      return Q.cidades({ ...d.mapa, m: d.mapa.m.filter(x => L[x[0]]) }, { cls: p ? ' so' : '', alt: `Mapa ${P.deUf(uf)} por município: ${M[0]}`, tom: id => tom(f, M[1](L[id])) + (p && L[id].part === p ? ' sim' : ''),
+        dica: id => { const m = L[id], x = M[1](m); return `<b>${esc(m.nome)}</b><br>${T.governa(m)}<br>${k === 'populacao' ? '' : `${esc(M[0])}: ${x > 0 ? M[2](x) + (k === 'bolsa' ? ' famílias por mil habitantes' : '') : 'sem registro'}<br>`}${n(m.pop)} habitantes`; } });
     }
-    const legenda = k => { const f = faixas(k), t = MET[k][2]; return `<div class="leg2">${[`até ${t(f[0])}`, ...f.slice(0, 3).map((x, i) => `${t(x)} a ${t(f[i + 1])}`), `${t(f[3])} ou mais`].map((x, i) => `<span><i style="background:var(--mapa-${i + 1})"></i>${x}</span>`).join('')}</div>${d.mapa && d.mapa.ampliada ? '<p class="fonte">Fernando de Noronha aparece ampliada e fora de escala.</p>' : ''}`; };
+    const legenda = k => Q.legCinco(faixas(k), MET[k][2]) + (d.mapa && d.mapa.ampliada ? '<p class="fonte">Fernando de Noronha aparece ampliada e fora de escala.</p>' : '');
     const pp = Q.porPartido(mun.map(m => m.part));
     const prefeitos = (k, bot) => { const r = pp.slice(k), mx = (pp[0] || [0, 1])[1]; return `<ol class="bh">${pp.slice(0, k).map(x => { const t = `<span>${esc(part(x[0]))}</span><span>${n(x[1])}</span>${Q.trilho(x[1], mx)}`; return `<li>${bot ? `<button type="button" class="pp" data-part="${esc(x[0])}" aria-pressed="${st.p === x[0]}">${t}</button>` : t}</li>`; }).join('')}</ol>${r.length ? `<p class="sub" style="margin-top:8px">${r.length === 1 ? `${esc(part(r[0][0]))} tem ${n(r[0][1])}.` : `Outros ${r.length} partidos somam ${n(soma(r, 1))}.`}</p>` : ''}`; };
     function tabelaCidades() {

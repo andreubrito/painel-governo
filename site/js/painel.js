@@ -480,9 +480,10 @@
   const fotoPar = id => id && !SEM_FOTO.has(id) ? `/recortes/fotos/${encodeURIComponent(id)}.webp` : '';
   const bandeira = (uf, cls) => UFS[uf] ? `<img class="band${cls ? ' ' + cls : ''}" src="/bandeiras/${uf}.webp" alt="" width="42" height="28" loading="lazy">` : '';
   // cinco tons de mapa, com um quinto dos lugares em cada um. texto(v) escreve o limite de cada faixa na escala
-  function quintos(vs, texto) {
-    const ordem = vs.filter(v => v > 0).sort((a, b) => a - b), cortes = [1, 2, 3, 4].map(i => ordem[Math.floor(ordem.length * i / 5)]), t = v => String(texto(v)).replace('R$ ', '');
-    const faixas = ordem.length < 5 ? [] : ['menos de ' + t(cortes[0]), ...cortes.slice(0, 3).map((c, i) => `${t(c)} a ${t(cortes[i + 1])}`), t(cortes[3]) + ' ou mais'];
+  // com número inteiro (int), uma faixa acaba um antes de a outra começar
+  function quintos(vs, texto, int) {
+    const ordem = vs.filter(v => v > 0).sort((a, b) => a - b), cortes = [1, 2, 3, 4].map(i => ordem[Math.floor(ordem.length * i / 5)]), t = v => String(texto(v)).replace(/^R\$\s| anos$/g, '');
+    const faixas = ordem.length < 5 ? [] : ['menos de ' + t(cortes[0]), ...cortes.slice(0, 3).map((c, i) => int && cortes[i + 1] - c === 1 ? t(c) : `${t(c)} a ${t(cortes[i + 1] - (int ? 1 : 0))}`), t(cortes[3]) + ' ou mais'];
     return { tom: v => v > 0 ? 't' + (1 + cortes.filter(c => v >= c).length) : 't0', escala: `<div class="escala">${faixas.map((f, i) => `<span><i class="m${i + 1}"></i>${f}</span>`).join('')}</div>` };
   }
   // mapa clicável com a dica que acompanha o cursor. areas = [[id, caminho, classe, endereço, nome, linha de baixo]]
