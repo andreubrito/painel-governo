@@ -1,5 +1,5 @@
-/* Ficha de partido, no modelo Ficha: quem lidera em cada Casa e a posição do partido entre os outros; abaixo, cinco abas (?aba=):
-   bancada (cadeiras, de onde vem, quem é e quem trocou de partido), votos e discursos, emendas, prefeitos e proposições. */
+/* Ficha de partido, no modelo Ficha: cinco abas embaixo do nome (?aba=): bancada (quem lidera
+   em cada Casa, a posição do partido entre os outros, cadeiras, de onde vem, quem é e quem trocou de partido), votos e discursos, emendas, prefeitos e proposições. */
 (function () {
   'use strict';
   const { esc, json, num, data, lProp, fonte, UFS } = P;
@@ -207,7 +207,10 @@
     }
     const corpo = { '': abaBancada, governo: abaGoverno, emendas: abaEmendas, prefeitos: abaPrefeitos, proposicoes: abaProposicoes };
     const depois = { '': depoisBancada, governo: depoisGoverno, emendas: depoisEmendas, prefeitos: depoisPrefeitos, proposicoes: depoisProposicoes };
-    P.abasDaFicha(alvo, { abas, corpo: k => corpo[k](f, gov), depois: k => depois[k](f), onde: Object.fromEntries([['tom', 'governo'], ['emendas', 'emendas'], ['prefeitos', 'prefeitos']].filter(x => x[1] in abas)) });
+    const nCam = f.casas.camara.membros.length, nSen = f.casas.senado.membros.length, gv = (f.casas.camara.governismo.taxa != null ? f.casas.camara : f.casas.senado).governismo.taxa;
+    const notas = sem ? {} : { '': [nCam && plural(nCam, 'deputado', 'deputados'), nSen && plural(nSen, 'senador', 'senadores')].filter(Boolean).join(' e '), governo: gv != null ? `${pc(gv)} com o governo` : 'Como a bancada vota',
+      emendas: f.emendas && f.emendas.anos.length ? `${R(soma(f.emendas.anos, 2))} desde ${f.emendas.anos[0][0]}` : '', prefeitos: f.prefeitos ? `${n(f.prefeitos.n)} eleitos em 2024` : '', proposicoes: `${n(f.n_proposicoes)} em 12 meses` };
+    P.abasDaFicha(alvo, { abas, notas, corpo: k => corpo[k](f, gov), depois: k => depois[k](f), onde: Object.fromEntries([['tom', 'governo'], ['emendas', 'emendas'], ['prefeitos', 'prefeitos']].filter(x => x[1] in abas)) });
     P.irParaAncora();
   }
   document.addEventListener('DOMContentLoaded', iniciar);

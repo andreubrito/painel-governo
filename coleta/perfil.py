@@ -19,8 +19,8 @@ gentilico.json. O que a fonte não informa ("..." e "X") não vira linha.
 As tabelas do IBGE são pedidas uma de cada vez: com três ao mesmo tempo a proteção do serviço devolveu 403 (24/12/2026). O serviço das
 pesquisas recusa mais de umas centenas de localidades por pedido e responde uma página de erro com o código 200, por isso o lote é de 180.
 
-O Ipeadata não respondeu a nenhuma das 16 tentativas feitas das máquinas do GitHub, que publicam o site, em 24/12/2026, e responde do resto da
-nuvem. Por isso é lido por último, com pouco tempo por tentativa: sem ele, valem o que ele já tinha dado antes e o IDHM do IBGE.
+O Ipeadata nem sempre responde às máquinas do GitHub, que publicam o site: em 24/12/2026, 16 tentativas em quatro horários ficaram sem conexão
+e a das 15h14 leu tudo. Por isso é lido por último, com pouco tempo por tentativa: sem ele, valem o que ele já tinha dado antes e o IDHM do IBGE.
 
 Quase tudo aqui muda uma vez por ano ou menos: o dado anterior vale por 30 dias (`DIAS_VALIDADE`). O que falta do Ipeadata é pedido de novo a
 cada rodada completa.
@@ -162,7 +162,9 @@ def _ipeadata():
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     os.makedirs(destino, exist_ok=True)
     ant = resumo_anterior(base_anterior)
-    tem = ant.get("municipios") and ant.get("formato", 1) == FORMATO and copiar_anterior(base_anterior, destino, ["perfil.parquet", "gentilico.json"])
+    if ant.get("municipios"):       # a primeira versão guardava o mesmo, só gravava com o Ipeadata inteiro e não dizia o formato nem a data dele
+        ant = {"formato": 2, "ipeadata": ant.get("consultado_em")} | ant
+    tem = ant.get("municipios") and ant["formato"] == FORMATO and copiar_anterior(base_anterior, destino, ["perfil.parquet", "gentilico.json"])
     vale = tem and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE
     if vale and ant.get("ipeadata"):
         log(f"  perfil: lido em {ant['consultado_em']}; o dado vale por {DIAS_VALIDADE} dias")

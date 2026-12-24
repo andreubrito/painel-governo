@@ -508,12 +508,14 @@
   // poucas palavras }, a linha pequena embaixo do rótulo em tela larga; corpo(chave) devolve o HTML e depois(chave) desenha
   // tabelas e gráficos, só quando a aba abre pela primeira vez. onde = { âncora: chave }: a seção continua com endereço
   // próprio; padrao: a aba que abre quando a URL não pede nenhuma. Um botão com data-ir="chave" abre a aba de qualquer ponto
-  // da ficha. A barra fica presa embaixo do cabeçalho; .abas-ini marca onde ela começa, para trocar de aba voltar ao alto.
+  // da ficha. A barra vem logo abaixo do nome e dos números básicos, à vista quando a página abre: o retrato, o mapa e as posições
+  // (.abre) são o começo da primeira aba. Fica presa embaixo do cabeçalho; .abas-ini marca onde ela começa, para trocar de aba voltar ao alto.
   function abasDaFicha(alvo, { abas, notas = {}, corpo, depois, onde = {}, padrao = '' }) {
-    const ks = Object.keys(abas), nome = k => k || 'resumo';
+    const ks = Object.keys(abas), nome = k => k || 'resumo', abre = alvo.querySelector('.abre');
     alvo.insertAdjacentHTML('beforeend', `<div class="abas-ini"></div><div class="abas abas--pg" role="tablist" aria-label="Assuntos">${ks.map(k => `<button type="button" role="tab" id="aba-${nome(k)}" data-ab="${k}" aria-controls="painel-${nome(k)}"><span>${abas[k]}</span>${notas[k] ? `<small>${notas[k]}</small>` : ''}</button>`).join('')}</div>
       ${ks.map(k => `<div class="aba-pg" role="tabpanel" id="painel-${nome(k)}" aria-labelledby="aba-${nome(k)}" hidden></div>`).join('')}`);
     const barra = alvo.querySelector('.abas--pg'), ini = barra.previousElementSibling, bts = [...barra.children], prontas = {};
+    if (abre) document.getElementById('painel-' + nome(ks[0])).append(abre);
     const abrir = k => {
       ks.forEach((x, i) => {
         const b = bts[i], on = x === k;
@@ -523,7 +525,7 @@
       });
       if (prontas[k]) return;
       prontas[k] = true;
-      document.getElementById('painel-' + nome(k)).innerHTML = corpo(k) || '<p class="vazio">Fonte indisponível nesta atualização. Veja a <a href="/dados">saúde dos dados</a>.</p>';
+      document.getElementById('painel-' + nome(k)).insertAdjacentHTML('beforeend', corpo(k) || '<p class="vazio">Fonte indisponível nesta atualização. Veja a <a href="/dados">saúde dos dados</a>.</p>');
       if (depois) depois(k);
     };
     const ir = (k, ancora) => {

@@ -187,16 +187,17 @@ h3{margin:0;font-size:16px;line-height:1.4;font-weight:500}
 .abas :is([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]){color:var(--ink);border-color:var(--area)}
 .abas :focus-visible{outline:0;color:var(--area);background:var(--tinta);border-radius:6px 6px 0 0}
 .cab .abas{flex:1 0 100%;min-width:0;margin-top:8px}
-/* a barra que troca de assunto no corpo da ficha: letra maior, o que há em cada parte embaixo do nome, e presa sob o cabeçalho enquanto se lê */
-.abas--pg{position:sticky;top:var(--topo-fixo);z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin-top:40px;background:var(--branco);border-bottom-color:var(--line-2)}
-.abas--pg button{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-width:0;min-height:74px;padding:0 14px;border-bottom-width:3px;color:var(--ink);font-size:19px;line-height:26px}
+/* a barra que troca de assunto no corpo da ficha: letra maior, o que há em cada parte embaixo do nome, e presa sob o cabeçalho enquanto se lê.
+   A altura dela é --abas: a tabela prende o cabeçalho logo abaixo, e a rolagem até uma seção desconta as duas */
+html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(--abas) + 18px)}
+.abas--pg{position:sticky;top:var(--topo-fixo);z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;background:var(--branco);border-bottom-color:var(--line-2)}
+.abas--pg button{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-width:0;min-height:var(--abas);padding:0 14px;border-bottom-width:3px;color:var(--ink);font-size:19px;line-height:26px}
 .abas--pg button:hover{color:var(--area)}
 .abas--pg button[aria-selected="true"]{color:var(--area);font-weight:500;background:var(--area-lav)}
 .abas--pg button :is(span,small){max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .abas--pg small{font-size:13.5px;line-height:19px;font-weight:400;color:var(--sec)}
-.abas-ini{scroll-margin-top:-92px}
-html:has(.abas--pg){scroll-padding-top:calc(var(--topo-fixo) + 92px)}
-.aba-pg .tab th{top:calc(var(--topo-fixo,0px) + 74px)}
+.abas-ini{margin-top:32px;scroll-margin-top:calc(-1*var(--abas) - 18px)}
+.aba-pg .tab th{top:calc(var(--topo-fixo,0px) + var(--abas))}
 
 /* cabeça com a escolha da cidade à direita (/estados) */
 .cab__acha{flex:1 0 100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:0 56px;align-items:end}
@@ -656,7 +657,7 @@ span.av{display:grid;place-items:center;color:var(--congresso);font-size:13px;ov
 .cabf__sub{color:var(--sec);font-size:17px;margin-top:4px}
 .cabf__nome{display:flex;align-items:center;gap:18px}
 .cabf__nome .band{width:54px;height:38px;border-radius:4px;margin-top:6px}
-.abre{display:grid;grid-template-columns:392px minmax(0,1fr);gap:72px;margin-top:34px;align-items:start}
+.abre{display:grid;grid-template-columns:392px minmax(0,1fr);gap:72px;margin-bottom:44px;align-items:start}
 .abre > div{min-width:0}
 .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}
 .quem__foto{width:120px;height:160px;object-fit:cover;border-radius:12px;background:var(--track) center/cover}
@@ -1128,8 +1129,7 @@ html:has(.jan[open]){overflow:hidden}
   .ests{grid-template-columns:repeat(4,minmax(0,1fr))}
   .fx{gap:0 48px}
   .q + .q:not(.i)::before{left:-24px}
-  .abas--pg button{min-height:58px;padding:0 10px;font-size:17px}.abas--pg small{display:none}
-  .aba-pg .tab th{top:calc(var(--topo-fixo,0px) + 58px)}
+  html:has(.abas--pg){--abas:58px}.abas--pg button{padding:0 10px;font-size:17px}.abas--pg small{display:none}
   .fatos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .q.t{grid-column:1/-1}.q.t + .q.t{margin-top:36px}.q.t + .q.t::before{display:none!important}
   .tipos{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1178,7 +1178,7 @@ html:has(.jan[open]){overflow:hidden}
   .filtros .sel{max-width:none}
   small{font-size:max(13px,.86em)}
   .glos{grid-template-columns:minmax(0,1fr)}
-  .cabf > .trilha:not(:last-child){grid-column:1/-1}.cabf > #acoes{grid-column:1/-1;grid-row:auto;order:1;margin-top:16px}.cabf > .abre{order:2}
+  .cabf > .trilha:not(:last-child){grid-column:1/-1}.cabf > #acoes{grid-column:1/-1;grid-row:auto;order:1;margin-top:16px}
   /* toque */
   .sel,.inp,.fil input{height:44px;font-size:16px}   /* abaixo de 16 px o iPhone amplia a página ao focar o campo */
   .campo > :is(.sel,.inp){height:56px;padding-top:22px}
@@ -1206,10 +1206,8 @@ html:has(.jan[open]){overflow:hidden}
   .estados{padding-top:48px}.ests{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cabf{padding-top:14px}.cabf h1{font-size:38px;line-height:44px}
   .cabf__nome{gap:14px}
-  .abas--pg{display:flex;gap:0;margin-top:28px;padding:0 calc(var(--m) - 14px)}
-  .abas--pg button{min-height:54px;font-size:18px}.abas--pg small{display:none}
-  .abas-ini{scroll-margin-top:-70px}html:has(.abas--pg){scroll-padding-top:calc(var(--topo-fixo) + 70px)}
-  .aba-pg .tab th{top:calc(var(--topo-fixo,0px) + 54px)}
+  .abas-ini{margin-top:28px}.abas--pg{display:flex;gap:0;padding:0 calc(var(--m) - 14px)}
+  html:has(.abas--pg){--abas:54px}.abas--pg button{font-size:18px}
   .fatos{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}.fch .fatos__n{grid-column:auto}
   .fch .fatos > *{padding:14px 8px 14px 16px}.fch .fatos > :nth-child(odd){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+3){border-top:1px solid var(--line)}
   .fatos strong{font-size:27px;line-height:36px}.fatos .lg{font-size:23px}.fatos__v .ampl{margin-right:4px}
@@ -1284,7 +1282,8 @@ html:has(.jan[open]){overflow:hidden}
   .regs{gap:22px 24px}.regs strong{font-size:24px;line-height:32px}
   .regs--a{grid-template-columns:minmax(0,1fr);gap:20px}.regs--a strong{font-size:28px;line-height:36px}   /* a comparação que abre maior ocupa a largura toda do celular */
   .cmp__l{columns:1}
-  .abt > div{grid-template-columns:minmax(0,1fr);gap:0}
+  .abre{margin-bottom:26px}
+  .abt > div{grid-template-columns:minmax(0,1fr);gap:0}.fch .abt button:last-child{border-bottom:0}
   .fch .abt button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}
   .abt button strong{order:2;font-size:22px;line-height:40px}
   .tipos{grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -718,9 +718,10 @@ const letraEToque = () => {
         await pg.goto(base + '/sobre', { waitUntil: 'networkidle', timeout: 60000 });
         const id = await pg.evaluate(async () => ((await (await fetch('/recortes/parlamentares.json')).json()).parlamentares
           .find(x => x.casa === 'camara' && x.ex && x.na >= 20 && x.nv >= 100 && x.nr) || {}).id);
-        await pg.goto(base + '/parlamentar?id=' + id + '&aba=votos', { waitUntil: 'networkidle', timeout: 60000 });
+        // as posições e o histórico abrem o Resumo; a nuvem dos colegas e os trimestres ficam na aba Votos
+        await pg.goto(base + '/parlamentar?id=' + id, { waitUntil: 'networkidle', timeout: 60000 });
         await pg.waitForTimeout(500);
-        const a = await pg.evaluate(async id => {
+        const alto = await pg.evaluate(async id => {
           const [f, idx] = await Promise.all([fetch(`/recortes/parlamentar/${id}.json`).then(r => r.json()), fetch('/recortes/parlamentares.json').then(r => r.json())]);
           const fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%', min = idx.minimo_votos;
           const cif = [...document.querySelectorAll('#ficha .regs > div')], caixas = cif.map(c => c.getBoundingClientRect());
@@ -728,17 +729,21 @@ const letraEToque = () => {
           const colegas = idx.parlamentares.filter(x => x.casa === f.casa && x.ex && x.id !== id);
           const pos = (k, kn, v) => { const l = colegas.filter(x => x[k] != null && (x[kn] || 0) >= min); return `${1 + l.filter(x => x[k] > v).length}º entre ${l.length + 1} deputados`; };
           const bate = (c, v, k, kn) => !!c && c.querySelector('strong').textContent === fmt(v) && c.querySelector('.sub').textContent.startsWith(pos(k, kn, v)) && !!c.querySelector('svg, i');
-          const alt = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().height) : 0; };
           return {
             cifras: cif.length, gov: bate(cif[0], f.governismo.taxa, 'gov', 'nv'), fid: bate(cif[1], f.fidelidade.taxa, 'fid', 'nf'), par: bate(cif[2], f.participacao.taxa, 'par', 'np'),
             dentro: caixas.every(b => b.left >= 0 && b.right <= innerWidth + 1 && b.width > 0),
             doisAdois: caixas.length > 1 && Math.abs(caixas[0].top - caixas[1].top) < 2,
-            posicao: alt('#gPos svg'), trimestre: alt('#governo .lin svg'), barras: document.querySelectorAll('#governo .cc > div').length, frase: ((document.getElementById('posFrase') || {}).textContent || '').length > 20,
             fileiras: new Set([...document.querySelectorAll('.elei__cols > div')].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().top))).size,
             cargos: document.querySelectorAll('#ficha .traj li').length, naBase: ((f.trajetoria || {}).c || []).length,
             nContra: f.n_votos_contra_governo, nPartido: f.n_votos_contra_partido, desf: f.desfecho, total: f.n_autorias, rel: f.relatorias_n,
           };
         }, id);
+        await pg.goto(base + '/parlamentar?id=' + id + '&aba=votos', { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForTimeout(500);
+        const a = Object.assign(alto, await pg.evaluate(() => {
+          const alt = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().height) : 0; };
+          return { posicao: alt('#gPos svg'), trimestre: alt('#governo .lin svg'), barras: document.querySelectorAll('#governo .cc > div').length, frase: ((document.getElementById('posFrase') || {}).textContent || '').length > 20 };
+        }));
         confere(a.cifras >= 3 && a.gov && a.fid && a.par && a.dentro && (w > 860 || a.doisAdois),
           `${L} ficha do parlamentar: voto com o governo, com o partido e participação iguais aos da base, com a posição entre os colegas${w <= 860 ? ', dois a dois' : ''}`, a);
         confere(a.posicao >= 60 && a.trimestre >= 120 && a.barras >= 8 && a.frase, `${L} ficha do parlamentar: a nuvem dos colegas, a linha e as colunas por trimestre desenhadas`, a);
@@ -790,12 +795,16 @@ const letraEToque = () => {
         // e a escala do mapa separa as cidades também de quem teve poucos votos em cada uma
         const longa = await pg.evaluate(async () => { for (const i of ['camara-74784', 'camara-204559', 'camara-204553']) { const r = await fetch(`/recortes/parlamentar/${i}.json`); if (r.ok && ((await r.json()).trajetoria || { c: [] }).c.length > 9) return i; } return null; });
         if (longa) {
-          await pg.goto(`${base}/parlamentar?id=${longa}&aba=emendas`, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForSelector('.mv path', { timeout: 15000 });
+          await pg.goto(`${base}/parlamentar?id=${longa}`, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForSelector('.elei', { timeout: 15000 });
           const c = await pg.evaluate(async id => {
-            const f = await (await fetch(`/recortes/parlamentar/${id}.json`)).json(), ls = [...document.querySelectorAll('.elei__ls li')].filter(e => e.offsetParent), tons = {};
-            const ms = [...document.querySelectorAll('.mv path[class^=v]')]; ms.forEach(m => { tons[m.className.baseVal] = (tons[m.className.baseVal] || 0) + 1; });
-            return { nome: f.nome, eleicoes: f.trajetoria.c.filter(x => x[6]).length, linhas: ls.length, alta: Math.max(0, ...ls.map(e => e.offsetHeight)), colunas: [...document.querySelectorAll('.elei__cols')].some(e => e.offsetParent), tons, maior: Math.max(...Object.values(tons)) / ms.length };
+            const f = await (await fetch(`/recortes/parlamentar/${id}.json`)).json(), ls = [...document.querySelectorAll('.elei__ls li')].filter(e => e.offsetParent);
+            return { nome: f.nome, eleicoes: f.trajetoria.c.filter(x => x[6]).length, linhas: ls.length, alta: Math.max(0, ...ls.map(e => e.offsetHeight)), colunas: [...document.querySelectorAll('.elei__cols')].some(e => e.offsetParent) };
           }, longa);
+          await pg.click('#aba-emendas'); await pg.waitForSelector('#painel-emendas .mv path', { timeout: 15000 });
+          Object.assign(c, await pg.evaluate(() => {
+            const tons = {}, ms = [...document.querySelectorAll('#painel-emendas .mv path[class^=v]')]; ms.forEach(m => { tons[m.className.baseVal] = (tons[m.className.baseVal] || 0) + 1; });
+            return { tons, maior: Math.max(...Object.values(tons)) / ms.length };
+          }));
           confere(c.linhas === c.eleicoes && c.alta <= 32 && !c.colunas, `${L} ficha do parlamentar: ${c.nome}, com ${c.eleicoes} eleições, tem uma linha para cada uma`, c);
           confere(Object.keys(c.tons).length > 1 && c.maior < 0.95, `${L} ficha do parlamentar: o mapa de votos de ${c.nome} separa as cidades em ${Object.keys(c.tons).length} tons`, c);
         }
@@ -1299,6 +1308,30 @@ const letraEToque = () => {
       } catch (e) { ruins.push({ erro: e.message.slice(0, 200) }); }
       confere(!ruins.length, 'cabeçalho do computador numa linha só, com as quatro áreas (ou o botão Menu, nas telas menores) e a busca, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
       await ctx.close();
+      // as abas das fichas aparecem assim que a página abre, no computador pequeno e no celular, e o endereço com uma aba já mostra o conteúdo
+      // dela; o retrato, o mapa e as posições são o começo da primeira aba
+      const fora = [];
+      for (const [w, h] of [[1366, 768], [390, 844]]) {
+        const cx = await nav.newContext({ viewport: { width: w, height: h }, extraHTTPHeaders: extra }), dep = (await (await cx.request.get(base + '/recortes/parlamentares.json')).json()).parlamentares.find(x => x.casa === 'camara' && x.ex && x.nv > 100);
+        await Promise.all(['/municipio?id=2611606', '/estado?uf=PE', '/parlamentar?id=' + dep.id, '/partido?sigla=PT'].map(async rota => {
+          const pf = await cx.newPage();
+          const ler = () => pf.evaluate(() => {
+            const b = document.querySelector('.abas--pg').getBoundingClientRect(), on = document.querySelector('.abas--pg [aria-selected="true"]'), painel = document.getElementById(on.getAttribute('aria-controls')), a = document.querySelector('.abre');
+            return { y: scrollY, aba: on.dataset.ab, barra: b.top >= 0 && b.bottom <= innerHeight, conteudo: painel.firstElementChild.getBoundingClientRect().top < innerHeight, abre: a.offsetHeight > 100 && painel.contains(a) };
+          });
+          try {
+            await pf.goto(base + rota, { waitUntil: 'networkidle', timeout: 60000 }); await pf.waitForSelector('.abas--pg', { timeout: 15000 });
+            const [um, k] = [await ler(), await pf.evaluate(() => document.querySelectorAll('.abas--pg [role="tab"]')[2].dataset.ab)];
+            await pf.goto(`${base}${rota}&aba=${k}`, { waitUntil: 'networkidle', timeout: 60000 }); await pf.waitForSelector('.abas--pg', { timeout: 15000 });
+            const dois = await ler();
+            await pf.locator('.abas--pg [role="tab"]').first().click(); await pf.waitForTimeout(150);
+            const tres = await ler();
+            if (![um, dois, tres].every(x => x.y === 0 && x.barra && x.conteudo) || !um.abre || dois.aba !== k || dois.abre || tres.aba || !tres.abre) fora.push({ w, rota, um, dois, tres });
+          } catch (e) { fora.push({ w, rota, erro: e.message.slice(0, 200) }); }
+        }));
+        await cx.close();
+      }
+      confere(!fora.length, 'as abas da cidade, do estado, do parlamentar e do partido aparecem assim que a página abre, no computador e no celular, e o endereço com uma aba mostra o conteúdo dela', fora);
     }
   }
   await nav.close();

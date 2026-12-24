@@ -1,5 +1,5 @@
-/* Ficha de parlamentar (modelo Ficha, 23/12/2026). No alto, quem é, o histórico de cargos e candidaturas embaixo da foto, a posição
-   entre os colegas da Casa e os votos em cada eleição; abaixo, cinco abas: resumo, votos, emendas e cidades, projetos e discursos.
+/* Ficha de parlamentar (modelo Ficha, 23/12/2026). Cinco abas embaixo do nome: resumo, que abre com quem é, o histórico
+   de cargos e candidaturas embaixo da foto, a posição entre os colegas da Casa e os votos em cada eleição; votos, emendas e cidades, projetos e discursos.
    Na URL: aba= e os filtros tom=, votos= e aut=, que abrem a aba deles. Votos e emendas saem lado a lado, sem conta que junte os dois. */
 (function () {
   'use strict';
@@ -208,6 +208,8 @@
     };
     P.abasDaFicha(alvo, {
       abas, corpo: k => corpo[k](F), depois: k => depois[k](),
+      notas: { '': 'O principal de cada parte', votos: F.g.votos >= F.min ? `${pc(F.g.taxa)} com o governo` : 'Como votou', emendas: temEm ? `${R(soma(p.emendas.anos, 2))} desde ${p.emendas.anos[0][0]}` : 'Onde teve votos',
+        proposicoes: p.n_autorias ? `${n(p.n_autorias)} de autoria` : 'Autoria e relatorias', discursos: p.discursos && p.discursos.n ? `${n(p.discursos.n)} desde ${p.discursos.de.slice(0, 4)}` : '' },
       padrao: P.param('tom') && p.discursos ? 'discursos' : P.param('votos') ? 'votos' : P.param('aut') || P.param('rel') ? 'proposicoes' : '',
       onde: Object.fromEntries([['governo', 'votos'], ['votos', 'votos'], ['discursos', 'discursos'], ['emendas', 'emendas'], ['municipios', 'emendas'], ['autorias', 'proposicoes'], ['relatorias', 'proposicoes']].filter(x => x[1] in abas)),
     });
