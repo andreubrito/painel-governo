@@ -570,7 +570,8 @@ const letraEToque = () => {
       await ctx.close();
     }
     // a página de um projeto: a que espera sanção abre inteira; o número antigo leva à do atual, no endereço e na busca; o veto total
-    // diz como está. Os desfechos do veto e a troca de número são conferidos sobre a mesma ficha, com o dado trocado na resposta
+    // diz como está; quem apresentou leva à ficha do senador; e o que só a Câmara decide abre sem o caminho entre as Casas. Os desfechos
+    // do veto e a troca de número são conferidos sobre a mesma ficha, com o dado trocado na resposta
     for (const w of so('projeto', [1280, 390])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -584,12 +585,18 @@ const letraEToque = () => {
             const p = k && await P.fichaDaProposicao(k), o = p && (p.outros || [])[0];
             if (o) { antiga = [o, p.chave, P.rotProp(o), P.rotProp(p.chave)]; break; }
           }
-          return { sancao: aberta && aberta.chave, total: total && total.materia_vetada, antiga, fatia: total && P.fatia(total.materia_vetada) };
+          const votadas = [...new Set((await P.json('votacoes.json')).votacoes.map(v => v.prop).filter(Boolean))];
+          let senador = null;
+          for (const k of votadas.slice(0, 120)) {
+            const a = ((await P.fichaDaProposicao(k) || {}).autores || [])[0] || {};
+            if (/^senado-/.test(a.pid || '')) { senador = [k, a.pid, a.nome]; break; }
+          }
+          return { sancao: aberta && aberta.chave, total: total && total.materia_vetada, antiga, fatia: total && P.fatia(total.materia_vetada), senador, daCamara: votadas.find(k => /^(REP|SAP|CMC|MSC)-/.test(k)) };
         });
         const le = async id => {
           await pg.goto(base + '/proposicao?id=' + id, { waitUntil: 'networkidle', timeout: 60000 });
           return pg.evaluate(() => { const t = s => ((document.querySelector(s) || {}).textContent || '').trim();
-            return { id: new URLSearchParams(location.search).get('id'), h1: t('h1'), de: t('.cabf__de'), onde: t('.onde'), atual: t('.passos [aria-current] h3'), passos: [...document.querySelectorAll('.passos h3')].map(e => e.textContent), vazia: !!document.querySelector('#ficha > .vazio') }; });
+            return { id: new URLSearchParams(location.search).get('id'), h1: t('h1'), de: t('.cabf__de'), autor: (document.querySelector('.cabf__de a[href^="/parlamentar"]') || { search: '' }).search, onde: t('.onde'), atual: t('.passos [aria-current] h3'), passos: [...document.querySelectorAll('.passos h3')].map(e => e.textContent), vazia: !!document.querySelector('#ficha > .vazio') }; });
         };
         if (D.sancao) {
           const s = await le(D.sancao);
@@ -600,7 +607,15 @@ const letraEToque = () => {
           if (!(await pg.locator('#buscaTopo').isVisible())) await pg.click('#buscaBt');
           await pg.click('#buscaTopo'); await pg.keyboard.type(rotVelho, { delay: 5 });
           const op = await pg.waitForSelector('#csOp0', { timeout: 15000 }).then(e => e.getAttribute('href')).catch(() => null);
-          confere(a.id === novo && a.h1 === rotNovo && a.de.includes(`Antes, ${rotVelho}`) && op === '/proposicao?id=' + novo, `${L} número antigo (${rotVelho}) leva ao atual (${rotNovo}), no endereço e na busca`, { a, op });
+          confere(a.id === novo && a.h1 === rotNovo && (a.de.includes(`Antes, ${rotVelho}`) || a.de.includes(`No Senado, ${rotVelho}`)) && op === '/proposicao?id=' + novo, `${L} número antigo (${rotVelho}) leva ao atual (${rotNovo}), no endereço e na busca`, { a, op });
+        }
+        if (D.senador) {
+          const s = await le(D.senador[0]);
+          confere(s.autor === '?id=' + D.senador[1] && new RegExp(`d(o senador|a senadora) ${D.senador[2]}`).test(s.de), `${L} projeto de senador (${D.senador[0]}): quem apresentou leva à ficha dele`, s);
+        }
+        if (D.daCamara) {
+          const c = await le(D.daCamara);
+          confere(!c.vazia && c.onde && !c.passos.length && !/Senado/.test(c.onde), `${L} o que só a Câmara decide (${D.daCamara}) abre com a situação e sem o caminho entre as Casas`, c);
         }
         if (D.total) {
           const v = await le(D.total);

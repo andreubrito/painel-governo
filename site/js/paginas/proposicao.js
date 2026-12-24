@@ -9,7 +9,8 @@
     MPV: 'Medida Provisória', PLV: 'Projeto de Lei de Conversão', PLC: 'Projeto de Lei da Câmara', PLS: 'Projeto de Lei do Senado', PDC: 'Projeto de Decreto Legislativo', PDS: 'Projeto de Decreto Legislativo do Senado', PRC: 'Projeto de Resolução da Câmara', PRS: 'Projeto de Resolução do Senado', PRN: 'Projeto de Resolução do Congresso Nacional', SCD: 'Substitutivo da Câmara', MSF: 'Mensagem ao Senado', OFS: 'Ofício ao Senado', RQS: 'Requerimento no Senado' };
   const ANDAMENTO = ['Câmara', 'Senado', 'Congresso', 'Em tramitação', 'Sanção'], LEI = ['Norma jurídica', 'Convertida em lei'];
   const PROMULGA = ['PEC', 'PDL', 'PDC', 'PDS', 'PRC', 'PRS', 'PRN'];   // não passam pela sanção do Presidente
-  const DUAS_CASAS = ['PL', 'PLP', 'PEC', 'PDL', 'PDC', 'PLC', 'PLS', 'PDS', 'SCD'], SO_VOTO = ['MSF', 'OFS', 'RQS', 'REQ', 'REP', 'SAP', 'CMC', 'MSC'];
+  const DUAS_CASAS = ['PL', 'PLP', 'PEC', 'PDL', 'PDC', 'PLC', 'PLS', 'PDS', 'SCD'], SO_VOTO = ['MSF', 'OFS', 'RQS', 'REQ'];
+  const SO_CAMARA = ['REP', 'SAP', 'CMC', 'MSC'];   // a Câmara decide sozinha (a mensagem de tratado segue ao Senado como PDL): sem caminho entre as Casas
   const quando = x => x && (x.data || x.data_situacao);
   // a data da Câmara é a do último andamento; a do Senado e a do Congresso, a do dia em que a situação começou
   const desde = (casa, x) => quando(x) ? `${casa === 'camara' ? 'último andamento em' : 'desde'} ${data(quando(x))}` : '';
@@ -19,6 +20,7 @@
   const dl = l => { const v = l.filter(x => x && x[1]); return v.length ? `<dl>${v.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>` : ''; };
   const sub = t => t ? `<p class="sub">${t}</p>` : '';
   // proposição apensada: com qual ela tramita, com link quando a outra tem ficha
+  const noOrgao = o => `${/^(Centro|Congresso|Conselho|Departamento|Grupo|Núcleo|Plenário|Senado|Serviço)/.test(o) ? 'no' : 'na'} ${o}`;   // na Comissão, na Mesa, no Plenário
   const junto = p => !p.junto ? '' : p.junto[1] ? lProp(p.junto[1]) : esc(p.junto[0]);
 
   // ---------- onde está agora ----------
@@ -55,9 +57,10 @@
     const e = p.sit && (P.explicaSituacao(casa, p.sit) || P.explicaSituacao('senado', p.sit) || P.explicaSituacao('congresso', p.sit)), org = dentro && x.orgao ? P.orgao(x.orgao, p.orgaos) : '', com = dentro && junto(p);
     const fim = !lei && VETO[fimDoVeto(p)], parou = p.fase === '—' && /san[çc][ãa]o/i.test(p.sit || '');
     if (p.virou) return `<p class="onde">${esc(`Virou o ${rotProp(p.virou)}`)}</p>${sub(`A Câmara deu número novo ao projeto. O andamento está na página do ${lProp(p.virou)}.`)}`;
-    const grande = lei ? p.norma || 'Virou norma jurídica' : fim ? fim.grande : vetada(p) ? 'Vetada, à espera do Congresso' : parou ? 'Sem desfecho na fonte' : p.fase === 'Em tramitação' ? 'Em vigor, à espera de votação'
+    const daCasa = lei && !p.norma && SO_CAMARA.includes(p.tipo);
+    const grande = daCasa ? 'Virou resolução da Câmara' : lei ? p.norma || 'Virou norma jurídica' : fim ? fim.grande : vetada(p) ? 'Vetada, à espera do Congresso' : parou ? 'Sem desfecho na fonte' : p.fase === 'Em tramitação' ? 'Em vigor, à espera de votação'
       : { 'Câmara': 'Na Câmara', 'Senado': 'No Senado', 'Congresso': 'No Congresso', 'Sanção': 'À espera de sanção', '—': 'Sem situação na fonte' }[p.fase] || p.fase;
-    const sit = p.sit && P.semAcento(frase(p.sit)) !== P.semAcento(p.fase) ? esc(frase(p.sit)) : '', linha = [sit, org && `em ${org}`, p.fase === 'Perdeu a eficácia' ? registro(x) : desde(casa, x)].filter(Boolean).join(', ');
+    const sit = !daCasa && p.sit && P.semAcento(frase(p.sit)) !== P.semAcento(p.fase) ? esc(frase(p.sit)) : '', linha = [sit, org && noOrgao(org), p.fase === 'Perdeu a eficácia' ? registro(x) : desde(casa, x)].filter(Boolean).join(', ');
     return `<p class="onde">${esc(grande)}</p>
       ${sub(lei && p.norma ? virouLei(p) : fim ? `${fim.sub(data(p.veto.data))} ${lVeto(p, 'Veto')}` : linha && linha[0].toUpperCase() + linha.slice(1))}
       ${parou ? '<p class="onde__com">O prazo de sanção já passou, e a Câmara não registrou o que veio depois.</p>' : ''}
@@ -88,7 +91,7 @@
   // cada passo: [nome, estado (feito, atual, falta ou fim), corpo]
   const DEPOIS = /san[çc][ãa]o|\bvet(o|ad[ao])\b|norma jur[íi]dica/i;   // situação de quem já aprovou: o que ela conta é do passo seguinte
   function caminho(p, comRes) {
-    if (SO_VOTO.includes(p.tipo)) return '';
+    if (SO_VOTO.includes(p.tipo) || SO_CAMARA.includes(p.tipo)) return '';
     const ps = [], dentro = ANDAMENTO.includes(p.fase), lei = LEI.includes(p.fase), autor = (p.autores || [])[0] || {}, sancao = p.fase === 'Sanção';
     const aprovado = lei || sancao || !!fimDoVeto(p) || vetada(p);   // as duas Casas já aprovaram: o registro que parou em cada uma não conta mais
     // na Casa em que está, o que a situação do alto da página não diz; nas outras, o que se decidiu
@@ -160,13 +163,13 @@
     const quem = p.autores || [], filiacao = a => !a.partido ? '' : ` (${esc(a.partido === 'S/PARTIDO' ? 'sem partido' : P.partido(a.partido))}${a.uf ? '-' + esc(a.uf) : ''})`;
     const nomes = quem.map(a => a.casa === 'senado' && !a.titulo ? `Senado Federal (${esc(a.nome)})` : (a.pid ? lParl(a.pid, a.nome) : esc(a.nome)) + filiacao(a));
     const a1 = quem.length ? quem[0].titulo || (quem[0].casa === 'senado' ? 'Senado' : quem[0].nome) : '', mais = p.n_autores - nomes.length;
-    const de = /^(senadora|deputada|Câmara|Comiss|CPI|Defensoria|Mesa|Presidência|Procuradoria|Representação)/.test(a1) ? 'da' : /^(senador|deputado|Conselho|Ministério|Poder|Senado|Superior|Supremo|Tribunal)/.test(a1) ? 'do' : 'de';
+    const de = /^(senadora|deputada|Câmara|Comiss|CPI|Defensoria|Mesa|Presidência|Procuradoria|Representação)/.test(a1) ? 'da' : /^(senador|deputado|Conselho|Ministério|Novo|Partido|Poder|Senado|Superior|Supremo|Tribunal)/.test(a1) ? 'do' : 'de';
     const autoria = p.executivo || !quem.length ? '' : ` ${de} ${quem[0].titulo ? quem[0].titulo + ' ' : ''}${nomes.join(', ')}${mais > 0 ? ` e mais ${num(mais)}` : ''}`;
     const outros = quais => { const ls = (p.outros || []).filter(quais); return ls.length ? ` ${P.maiuscula(P.outroNumero(p, ls[0]))}${ls.slice(1).map(k => ' e ' + rotProp(k)).join('')}.` : ''; };
     const vts = (p.votacoes || []).slice().reverse(), apelido = p.apelido || (p.mpv || {}).apelido;
     // a data da fonte é a da chegada: proposição que veio da outra Casa tem data de anos depois do seu número
     const depois = p.apresentacao && +p.apresentacao.slice(0, 4) > p.ano;
-    const chegou = p.executivo ? ` ${p.tipo === 'MPV' ? 'editada pelo Presidente' : p.tipo === 'PEC' ? 'enviada pelo Poder Executivo' : 'enviado pelo Poder Executivo'}${!p.apresentacao ? '' : depois && !p.camara ? ` em ${p.ano}, que chegou ao Senado em ${data(p.apresentacao)}` : ' em ' + data(p.apresentacao)}` : !p.apresentacao ? '' : depois ? `, que chegou ${p.camara ? 'à Câmara' : 'ao Senado'} em ${data(p.apresentacao)}` : p.camara || p.origem === 'senado' ? `, de ${data(p.apresentacao)}` : `, que chegou ao Senado em ${data(p.apresentacao)}`;
+    const chegou = p.executivo ? ` ${p.tipo === 'MPV' ? 'editada pelo Presidente' : /^(PEC|MSC)$/.test(p.tipo) ? 'enviada pelo Poder Executivo' : 'enviado pelo Poder Executivo'}${!p.apresentacao ? '' : depois && !p.camara ? ` em ${p.ano}, que chegou ao Senado em ${data(p.apresentacao)}` : ' em ' + data(p.apresentacao)}` : !p.apresentacao ? '' : depois ? `, que chegou ${p.camara ? 'à Câmara' : 'ao Senado'} em ${data(p.apresentacao)}` : p.camara || p.origem === 'senado' ? `, de ${data(p.apresentacao)}` : `, que chegou ao Senado em ${data(p.apresentacao)}`;
     const lido = res && (res.texto_desc || 'texto oficial');
     const resumo = res && `<p class="em-poucas">${esc(res.ficha)}</p><p class="fonte">Fonte: ${res.texto_lido ? `<a href="${esc(res.texto_lido)}" target="_blank" rel="noopener">${esc(lido)}</a>` : esc(lido)}${res.texto_desc && res.texto_data ? ' (' + data(res.texto_data) + ')' : ''}${res.fonte_lida_em ? ', lido em ' + data(res.fonte_lida_em) : ''}.</p>`;
     const cam = caminho(p, !!res), onde = agora(p) + (cam ? '' : fonteDe(fontes, meta)), tramita = !res && ANDAMENTO.includes(p.fase) && dl(comoTramita(p, casaAtual(p)));

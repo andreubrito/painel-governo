@@ -118,7 +118,7 @@
     return m ? `${esc(m[1])} <small class="sg">${esc(m[2])}</small>` : esc(t);
   }
   function chaveDeTexto(t) {
-    const m = String(t || '').toUpperCase().match(/\b(PLP|PLS|PLC|PEC|MPV|MP|PLN|PDL|PDC|PDS|PLV|PRS|PRC|MSF|OFS|SCD|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
+    const m = String(t || '').toUpperCase().match(/\b(PLP|PLS|PLC|PEC|MPV|MP|PLN|PDL|PDC|PDS|PLV|PRS|PRC|MSF|OFS|SCD|MSC|REP|SAP|CMC|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
     if (!m) return null;
     let ano = m[3];
     if (ano.length === 2) ano = (+ano > 50 ? '19' : '20') + ano;

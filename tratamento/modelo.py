@@ -47,10 +47,15 @@ _PERDIDOS = [(re.compile(x), y) for x, y in ((r"(?<=[ºo°.])\?(?=\d)", " "), (r
                                              (r"(?<=integra)\?(?=o\b)", "çã"), (r"(?<=Nh)\?(?=nore\b)", "ĩ"), (r"(?<=[^\W\d_])\?(?=[^\W\d_])", "-"))]
 
 
+_CPF = re.compile(r",?\s*(?:inscrit[oa] no )?CPF\s*(?:n?[ºo°.]*\s*)\d{3}\.\d{3}\.\d{3}-\d{2}", re.I)   # há comunicação do Supremo com o CPF do deputado
+
+
 def ementa_atual(s):
-    """A ementa que vale hoje, num parágrafo só: a nova, quando a Câmara guarda as duas, e sem os caracteres perdidos na gravação."""
+    """A ementa que vale hoje, num parágrafo só: a nova, quando a Câmara guarda as duas, e sem CPF nem os caracteres perdidos na gravação."""
     textos = [t for t in (re.sub(r"\s+", " ", t).strip() for t in _NOVA_EMENTA.split(s or "")) if t]
     s = textos[-1] if textos else ""
+    if "CPF" in s:
+        s = _CPF.sub("", s)
     if "?" in s:
         for de, para in _PERDIDOS:
             s = de.sub(para, s)

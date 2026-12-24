@@ -801,7 +801,8 @@ class Recortes:
             reg["fonte"] = self._fonte(*([f for f, x in (("camara", p.get("camara")), ("senado", p.get("senado")), ("congresso", p.get("congresso"))) if x] or ["camara"]))
             reg.pop("fonte", None)
             fatias[p["numero"] % N_FATIAS][k] = {kk: vv for kk, vv in reg.items() if vv not in (None, [], {})}
-            if p.get("executivo") and (p["ano"] >= self.m.cfg["ano_inicial"] or reg["fase"] in EM_ANDAMENTO):
+            # mensagem (MSC) fica fora: é tratado ou acordo, e aqui só há as que foram a voto ou estão na pauta
+            if p.get("executivo") and p["tipo"] != "MSC" and (p["ano"] >= self.m.cfg["ano_inicial"] or reg["fase"] in EM_ANDAMENTO):
                 c = p.get("camara") or {}
                 cn = p.get("congresso") or {}
                 ult = max([x for x in (c.get("data"), (p.get("senado") or {}).get("data"), cn.get("data_situacao"), cn.get("data")) if x] or [""])
