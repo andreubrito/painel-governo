@@ -31,7 +31,7 @@ import duckdb
 
 from .arquivos import copiar_anterior, dias_desde, extrair_do_zip, resumo_anterior
 from .eleicoes import RAIZ, _ler
-from .http import em_paralelo, gravar_json, json_de, resta_do_prazo
+from .http import em_paralelo, gravar_json, json_de, porque, resta_do_prazo
 
 ANOS = range(1994, 2027, 2)
 CAMARA = "https://dadosabertos.camara.leg.br/api/v2/deputados"
@@ -221,15 +221,15 @@ def _cargos(gente, anterior, hoje, log):
         return {"em": hoje.isoformat(),
                 "mandatos": [[limpa(x.get("cargo")), limpa(x.get("municipio")), x.get("siglaUf"), limpa(x.get("anoInicio")), limpa(x.get("anoFim")), limpa(x.get("siglaPartidoEleicao"))] for x in m if x.get("cargo")],
                 "ocupacoes": [[limpa(x.get("titulo")), limpa(x.get("entidade")), limpa(x.get("entidadeUF")), x.get("anoInicio"), x.get("anoFim")] for x in o if x.get("titulo")]}
-    falhas = 0
+    falhas = []
     for pid, r in em_paralelo(um, novos + velhos, 6):
         if isinstance(r, Exception):
-            falhas += 1
+            falhas.append(r)
         else:
             guardado[pid] = r
-    if falhas and falhas > len(novos + velhos) / 2:
-        raise RuntimeError(f"cargos: {falhas} de {len(novos + velhos)} consultas à Câmara falharam")
-    log(f"  carreiras: cargos de {len(guardado)} deputados, {len(novos + velhos) - falhas} consultados agora" + (f", {falhas} falhas" if falhas else ""))
+    if len(falhas) > len(novos + velhos) / 2:
+        raise RuntimeError(f"cargos: {len(falhas)} de {len(novos + velhos)} consultas à Câmara falharam; {porque(falhas)}")
+    log(f"  carreiras: cargos de {len(guardado)} deputados, {len(novos + velhos) - len(falhas)} consultados agora" + (f", {len(falhas)} falhas" if falhas else ""))
     return guardado
 
 

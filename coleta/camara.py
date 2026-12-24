@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 import duckdb
 
 from .fontes import CAMARA_API as API, CAMARA_ARQ as ARQ, CAMARA_WS as WS
-from .http import baixar, baixar_arquivo, em_paralelo, gravar_json, json_de
+from .http import baixar, baixar_arquivo, em_paralelo, gravar_json, json_de, porque
 
 TIPOS_PROP = ("PL", "PLP", "PEC", "MPV", "PLN", "PDL", "PLV")
 TIPOS_EXECUTIVO = ("PL", "PLP", "PEC", "MPV", "PLN")
@@ -231,16 +231,16 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
 
     ids = sorted({d["id"] for d in da_leg} | {d["id"] for d in atuais})
     res = em_paralelo(lambda i: json_de(f"{API}/deputados/{i}/historico")["dados"], ids, 10)
-    historico, falhas = {}, 0
+    historico, falhas = {}, []
     for i, r in res:
         if isinstance(r, Exception):
-            falhas += 1
+            falhas.append(r)
         else:
             historico[str(i)] = r
-    if falhas > len(ids) * 0.05:
-        raise RuntimeError(f"histórico de deputados: {falhas} falhas em {len(ids)}")
+    if len(falhas) > len(ids) * 0.05:
+        raise RuntimeError(f"histórico de deputados: {len(falhas)} de {len(ids)} sem resposta; {porque(falhas)}")
     if falhas:
-        resumo["avisos"].append(f"histórico indisponível para {falhas} deputados")
+        resumo["avisos"].append(f"histórico indisponível para {len(falhas)} deputados")
     gravar_json(p("historico.json"), historico)
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -281,9 +281,9 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         res = em_paralelo(lambda t: baixar_arquivo(f"{ARQ}/{t[0]}/csv/{t[0]}-{t[1]}.csv", os.path.join(tmp, f"{t[0]}-{t[1]}.csv"), desiste=(404,)), tarefas, 6)
         # o arquivo do ano novo só nasce com o primeiro registro (em 24/12/2026 os de 2027 davam 404), e janeiro é recesso
         novos = [f"{t[0]}-{t[1]}" for t, r in res if t[1] == hoje.year and hoje.month <= 2 and getattr(r, "code", None) == 404]
-        erros = [f"{t[0]}-{t[1]}" for t, r in res if isinstance(r, Exception) and f"{t[0]}-{t[1]}" not in novos]
+        erros = {f"{t[0]}-{t[1]}": r for t, r in res if isinstance(r, Exception) and f"{t[0]}-{t[1]}" not in novos}
         if erros:
-            raise RuntimeError("arquivos anuais indisponíveis: " + ", ".join(erros))
+            raise RuntimeError(f"arquivos anuais indisponíveis: {', '.join(erros)}; {porque(erros.values())}")
         if novos:
             log("  câmara: arquivos do ano ainda sem registro: " + ", ".join(novos))
         rc = lambda c: f"read_csv('{tmp}/{c}-*.csv', all_varchar=true, header=true, delim=';', quote='\"', union_by_name=true, strict_mode=false, escape='\"', max_line_size=20000000)"

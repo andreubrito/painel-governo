@@ -45,7 +45,7 @@
   const MOTIVOS = [[/validação: (.+)/s, m => `O dado veio, mas não passou na conferência: ${legivel(m[1])}`, true], [/sem tempo para coletar/, () => 'Não houve tempo de ler esta fonte nesta atualização', true],
     [/HTTP (?:Error )?(4\d\d)/, m => `O servidor da fonte recusou o pedido (erro ${m[1]})`], [/HTTP (?:Error )?(5\d\d)/, m => `O servidor da fonte respondeu com erro (${m[1]})`],
     [/timed out|esgotado/, () => 'O servidor da fonte não respondeu a tempo'], [/RemoteDisconnected|Connection (?:reset|refused|aborted)|IncompleteRead/, () => 'O servidor da fonte encerrou a conexão sem responder'],
-    [/download incompleto/, () => 'O arquivo da fonte chegou incompleto'], [/https?:.*(?:URLError|OSError|ConnectionError)/, () => 'O painel não conseguiu abrir a conexão com a fonte'],
+    [/CERTIFICATE_VERIFY_FAILED.*expired/, () => 'O certificado de segurança do servidor da fonte está vencido'], [/download incompleto/, () => 'O arquivo da fonte chegou incompleto'], [/https?:.*(?:URLError|OSError|ConnectionError)/, () => 'O painel não conseguiu abrir a conexão com a fonte'],
     [/^(?:RuntimeError|FalhaDeColeta): (?!https?:)(.+)/s, m => `A leitura parou: ${m[1]}`, true], [/^ainda não foi lida$/, () => 'Esta fonte ainda não foi lida', true], [/^/, () => 'O painel não conseguiu ler o que a fonte enviou']];
   function motivo(m) {
     const t = String(m || 'sem registro'), [re, frase, basta] = MOTIVOS.find(([r]) => r.test(t));

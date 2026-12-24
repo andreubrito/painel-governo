@@ -16,6 +16,8 @@ Casos tirados do que aconteceu em 18 e 19/12/2026:
   O valor que passa de dez vezes o das maiores do mesmo programa fica fora das somas; obra grande de verdade não pode sair.
 - No mesmo dia, 91 prefeituras tinham no Tesouro algum ano com a receita muito fora da própria série (Varginha, R$ 12,6 bilhões em 2022).
   O ano sai do gráfico; cidade que enriqueceu ou empobreceu de verdade, com petróleo ou minério, não pode perder nenhum.
+- Ainda em 24/12, venceu o certificado de segurança do site dos diários municipais, e a falha dizia só "16 de 16 sem resposta". A fonte
+  lida em muitos pedidos leva na mensagem o motivo mais comum, que é o que a página traduz.
 """
 import os
 import sys
@@ -24,6 +26,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 import duckdb  # noqa: E402
 
+from coleta.http import FalhaDeColeta, porque  # noqa: E402
 from pipeline import SO_NA_COMPLETA, FONTES, fontes_da_vez, ultima_leitura  # noqa: E402
 from recortes.perfil import Perfil  # noqa: E402
 from tratamento.municipios import visao_novo_pac  # noqa: E402
@@ -112,6 +115,15 @@ CONTAS = [
 ]
 
 
+VENCIDO = "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
+# (descrição, falhas dos pedidos de uma fonte, começo e fim do motivo que vai na mensagem)
+MOTIVOS = [
+    ("certificado vencido em todas", [FalhaDeColeta(f"https://www.diariomunicipal.com.br/{a}/: {VENCIDO}") for a in ("aam", "agm", "ama")], "https://www.diariomunicipal.com.br/aam/", VENCIDO),
+    ("um pedido lento no meio de um servidor com defeito", ["https://a/1: TimeoutError: timed out", "https://a/2: HTTP 503", "https://a/3: HTTP 503"], "https://a/2", "HTTP 503"),
+    ("erro do próprio coletor", [KeyError("dados"), KeyError("dados")], "KeyError", "'dados'"),
+]
+
+
 def anos_fora(pop, receitas):
     p, anos = Perfil.__new__(Perfil), range(2013, 2026)
     p.pop, p.a, p.cresceu = {"x": pop}, {"rec": list(anos)}, CRESCEU
@@ -126,6 +138,11 @@ def main():
         certo = msg == esperada and vez == lidas and set(fontes_da_vez(FONTES, False, hist)) == set(FONTES)
         falhas += not certo
         print(f"{'ok ' if certo else 'ERRO'} saúde · {desc}: {'falha à vista' if msg else 'sem falha'}; a rápida lê {len(vez)} fontes" + (", com o Bolsa Família" if "bolsa_familia" in vez else ""))
+    for desc, erros, comeco, fim in MOTIVOS:
+        dito = porque(erros)
+        certo = dito.startswith(comeco) and dito.endswith(fim)
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} motivo · {desc}: {dito[:120]}")
     for desc, novo, esperado in VETOS:
         nivel, msg = regra_queda_vetos(novo, ANTES)
         certo = nivel == esperado
@@ -155,7 +172,7 @@ def main():
         certo = fora == esperado
         falhas += not certo
         print(f"{'ok ' if certo else 'ERRO'} contas da prefeitura · {desc}: {'fora ' + ', '.join(map(str, fora)) if fora else 'nenhum ano fora'}")
-    total = len(LEITURAS) + len(VETOS) + len(EMENTA) + len(MATERIAS) + len(PAC) + len(CONTAS)
+    total = len(LEITURAS) + len(MOTIVOS) + len(VETOS) + len(EMENTA) + len(MATERIAS) + len(PAC) + len(CONTAS)
     print(f"{total - falhas} de {total} casos conferidos")
     sys.exit(1 if falhas else 0)
 

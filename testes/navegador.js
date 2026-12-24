@@ -95,7 +95,7 @@ const letraEToque = () => {
   const diaDoDado = await fetch(base + '/recortes/hoje.json', { headers: extra }).then(r => r.json()).then(h => h.hoje).catch(() => null);
   // Servidor do governo fora do ar não é defeito do site (o do MDS, na madrugada de 24/12/2026). Aí a página /dados tem de mostrar
   // a falha, fonte por fonte, e os blocos dela são conferidos vazios. Falha por outro motivo (código, validação, endereço) reprova.
-  const FORA_DO_AR = /O servidor da fonte (não respondeu a tempo|encerrou a conexão sem responder|respondeu com erro)/;
+  const FORA_DO_AR = /O servidor da fonte (não respondeu a tempo|encerrou a conexão sem responder|respondeu com erro)|O certificado de segurança do servidor da fonte está vencido/;
   const falharam = await fetch(base + '/recortes/saude.json', { headers: extra }).then(r => r.json()).then(s => Object.values(s.fontes).filter(f => !f.ok).map(f => f.nome)).catch(() => []);
   const abrirContexto = nav.newContext.bind(nav);
   nav.newContext = async ({ virada = 0, ...opcoes }) => {
@@ -527,6 +527,18 @@ const letraEToque = () => {
         await abrir('/dados');
         const emDia = await pg.evaluate(() => { const e = document.querySelector('.estado.ok, .cifra__n.ok'); const t = document.createElement('span'); t.style.color = 'var(--ink)'; document.body.appendChild(t); const ink = getComputedStyle(t).color; t.remove(); return { tem: !!e, cor: e && getComputedStyle(e).color, ink }; });
         confere(!emDia.tem || emDia.cor === emDia.ink, `${L} Saúde dos dados: o estado em dia fica na cor do texto`, emDia);
+        // a falha diz o que houve com o servidor da fonte, também quando ela é lida em muitos pedidos (mensagens de verdade, de dezembro de 2026)
+        const MOTIVOS = [['RuntimeError: diários: 16 de 17 sem resposta (aam, aemerj); https://www.diariomunicipal.com.br/aam/: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>', 'O certificado de segurança do servidor da fonte está vencido.'],
+          ['RuntimeError: notícias: 90 de 288 arquivos do GDELT sem resposta; https://data.gdeltproject.org/gdeltv3/gal/20261224150100.gal.json.gz: TimeoutError: timed out', 'O servidor da fonte não respondeu a tempo.'],
+          ['FalhaDeColeta: https://aplicacoes.mds.gov.br/sagi/servicos/misocial: RemoteDisconnected: Remote end closed connection without response', 'O servidor da fonte encerrou a conexão sem responder.'],
+          ["KeyError: 'dados'", 'O painel não conseguiu ler o que a fonte enviou.']], ditos = [];
+        for (const [mensagem] of MOTIVOS) {
+          await pg.route('**/recortes/saude.json', async r => { const resp = await r.fetch(), d = await resp.json(); Object.assign(d.fontes.diarios_municipais, { ok: false, mensagem }); await r.fulfill({ response: resp, json: d }); });
+          await abrir('/dados');
+          ditos.push(await pg.evaluate(() => { const e = document.querySelector('#f-diarios_municipais .erro'); return e && e.offsetParent ? e.textContent.trim() : ''; }));
+          await pg.unroute('**/recortes/saude.json');
+        }
+        confere(MOTIVOS.every(([, frase], i) => ditos[i].startsWith(frase)), `${L} Saúde dos dados: a falha de uma fonte diz o motivo em português, do certificado vencido ao formato que mudou`, ditos);
         // a biblioteca de gráficos só é baixada onde há gráfico
         const n0 = pedidos.length;
         await abrir('/congresso/votacoes');

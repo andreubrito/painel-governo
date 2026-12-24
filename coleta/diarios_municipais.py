@@ -22,7 +22,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 from tratamento.nomes import simples
 
-from .http import baixar, baixar_arquivo, em_paralelo, gravar_json, json_de
+from .http import baixar, baixar_arquivo, em_paralelo, gravar_json, json_de, porque
 
 RAIZ = "https://www.diariomunicipal.com.br"
 ASSOCIACOES = {"aam": "AM", "aemerj": "RJ", "agm": "GO", "ama": "AL", "amm-mg": "MG", "amp": "PR", "amr": "RR", "amupe": "PE", "apm": "SP", "aprece": "CE",
@@ -130,7 +130,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         return data, url, arq
 
     baixadas = em_paralelo(baixa, ASSOCIACOES, 6)
-    falhas = [a for a, r in baixadas if isinstance(r, Exception)]
+    erros = {a: r for a, r in baixadas if isinstance(r, Exception)}
     novas = [(a, *r) for a, r in baixadas if not isinstance(r, Exception) and r[2]]
     guarda = {(x["uf"], x["nome"], x["subst"]): x for x in d["assinaturas"] if (hoje - dt.date.fromisoformat(x["data"])).days <= DIAS_GUARDA}
     paginas = atos = 0
@@ -140,7 +140,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
             try:
                 n, achadas = futuro.result()
             except Exception as e:
-                falhas.append(a)
+                erros[a] = e
                 log(f"  diários: {a} não pôde ser lido ({type(e).__name__}: {e})")
                 continue
             paginas += n
@@ -171,17 +171,17 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
                         v = guarda[k] = {"uf": "SC", "nome": nome, "subst": subst, "data": data, "vezes": vezes, "assoc": "sc", "municipio": municipio}
                     v["primeira"] = primeira
     except Exception as e:
-        falhas.append("sc")
+        erros["sc"] = e
         log(f"  diários: Santa Catarina sem resposta ({type(e).__name__}: {e})")
     d["lidos_sc"] = lidos_sc[-400:]
     shutil.rmtree(tmp, ignore_errors=True)
-    if len(falhas) > len(ASSOCIACOES) / 2:
-        raise RuntimeError(f"diários: {len(falhas)} de {len(ASSOCIACOES)} associações sem resposta ({', '.join(sorted(falhas))})")
+    if len(erros) > len(ASSOCIACOES) / 2:
+        raise RuntimeError(f"diários: {len(erros)} de {len(ASSOCIACOES) + 1} sem resposta ({', '.join(sorted(erros))}); {porque(erros.values())}")
     d["assinaturas"] = sorted(guarda.values(), key=lambda x: (x["uf"], x["nome"], x["subst"]))
     gravar_json(os.path.join(destino, "assinaturas.json"), d)
     recentes = [a for a, (data, _) in d["edicoes"].items() if (hoje - dt.date.fromisoformat(data)).days <= 10]
     resumo = {"associacoes": len(d["edicoes"]), "com_edicao_recente": len(recentes), "paginas_lidas": paginas, "atos_sc": atos, "assinaturas": len(d["assinaturas"]),
-              "falhas": sorted(set(falhas)), "ultima_edicao": max((x[0] for x in d["edicoes"].values()), default=None), "consultado_em": hoje.isoformat(),
+              "falhas": sorted(erros), "ultima_edicao": max((x[0] for x in d["edicoes"].values()), default=None), "consultado_em": hoje.isoformat(),
               "avisos": []}
     log(f"  diários municipais: {len(novas)} edições novas, {paginas} páginas e {atos} atos de Santa Catarina; {resumo['assinaturas']} assinaturas de prefeito guardadas; sem resposta: {len(resumo['falhas'])}")
     return resumo

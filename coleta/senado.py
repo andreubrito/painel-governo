@@ -19,7 +19,7 @@ import shutil
 import duckdb
 
 from .fontes import SENADO_API as API
-from .http import em_paralelo, gravar_json, json_de
+from .http import em_paralelo, gravar_json, json_de, porque
 from .processo import CASAS, detalhe
 
 
@@ -57,16 +57,16 @@ def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_anterior=
                            | {"autoria": (x.get("autoria") or "")[:160]}
                            for x in aut if (x.get("identificacao") or "").split(" ")[0] in TIPOS_AUTORIA]
         return out
-    detalhes, falhas = {}, 0
+    detalhes, falhas = {}, []
     for c, r in em_paralelo(det, codigos, 8):
         if isinstance(r, Exception):
-            falhas += 1
+            falhas.append(r)
         else:
             detalhes[c] = r
-    if falhas > 4:
-        raise RuntimeError(f"detalhes de senadores: {falhas} falhas")
+    if len(falhas) > 4:
+        raise RuntimeError(f"detalhes de {len(falhas)} senadores sem resposta; {porque(falhas)}")
     if falhas:
-        resumo["avisos"].append(f"detalhes indisponíveis para {falhas} senadores")
+        resumo["avisos"].append(f"detalhes indisponíveis para {len(falhas)} senadores")
     gravar_json(p("detalhes.json"), detalhes)
     log(f"  senado: {len(sen)} senadores em exercício")
 
