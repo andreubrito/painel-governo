@@ -19,6 +19,7 @@ from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_
                               tipo_votacao, ultima_saida, votos_necessarios)
 from recortes import capa
 from recortes import discursos as disc
+from recortes.trajetoria import com_saida
 from tratamento.modelo import chave_busca, chave_no_texto, rotulo_prop
 
 FERIADOS_FIXOS = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"}
@@ -467,7 +468,7 @@ class Recortes:
                 a, n = (self.gov_tri.get(pid) or {}).get(t, [0, 0])
                 ba, bn = bancada.get(t, [0, 0])
                 trimestres.append({"t": t, "al": a, "n": n, "taxa": taxa(a, n), "b_n": bn, "b_taxa": taxa(ba, bn)})
-            ficha = dict(p)
+            ficha, traj = dict(p), self.traj.get(pid)
             mandato = [{"data": (e["data"] or "")[:10], "texto": movimento_mandato(e.get("descricao"), p.get("sexo"))} for e in p.get("eventos") or []]
             ficha.update({"eventos": [e for i, e in enumerate(mandato) if e["texto"] and e not in mandato[:i]][-12:], "votos": votos, "n_votos_contra_governo": len(contra_gov), "n_votos_contra_partido": len(contra_part),
                           "autorias": aut, "n_autorias": len(todas), "n_primeiro_autor": sum(1 for a in todas if a["primeiro"]),
@@ -480,7 +481,7 @@ class Recortes:
                           "governismo_trimestre": trimestres,
                           "fonte": self._fonte(p["casa"]) if p["casa"] else None,
                           "governismo_partido": self._gov_partido(p["casa"], p["partido"]),
-                          "discursos": self._disc_ficha(pid, p), "trajetoria": self.traj.get(pid),
+                          "discursos": self._disc_ficha(pid, p), "trajetoria": traj and traj | {"k": com_saida(traj["k"], p)},
                           "emendas": self.em.get("parl", {}).get(pid), "municipios": self.mun.get("parl", {}).get(pid)})
             gravar(self.saida, f"parlamentar/{pid}.json", ficha)
         idx.sort(key=lambda x: chave_busca(x["nome"]))

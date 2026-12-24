@@ -18,6 +18,13 @@ _INSTITUICAO = re.compile(r"Comiss|CPI|Mesa ", re.I)
 _SIGLAS = {"CPITRAFI": "CPI do Tráfico de Animais e Plantas"}   # órgão 5560 da Câmara (/orgaos?sigla=CPITRAFI), lido em 24/12/2026
 
 
+def separa_apoio(assinaturas):
+    """Quem propõe e quem só apoia, na ordem em que assinou. A Câmara manda todos na mesma lista: a emenda à Constituição, por exemplo, pede
+    171 assinaturas, e quem só apoia vem com `proponente` "0". Registro antigo sem essa marca conta todos como autores."""
+    propoem = [a for a in assinaturas if a.get("proponente") == "1"] or assinaturas
+    return propoem, [a for a in assinaturas if a.get("proponente") == "0"]
+
+
 class Autoria:
     def __init__(self, busca, partido, parl, sexo_deputados, senadores, comissoes):
         """busca e partido: as funções do modelo que normalizam nome e sigla. senadores: os de outras legislaturas, que não têm ficha.

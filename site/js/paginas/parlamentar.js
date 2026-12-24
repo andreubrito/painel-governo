@@ -55,7 +55,8 @@
     return `<div class="quem">${Q.retrato(p.foto, 'Foto oficial', p.nome, { reserva: Q.fotoPar(p.id) })}<div><h2>${h}</h2>${sub ? `<p>${sub}</p>` : ''}<p class="sub">${mais}</p></div></div>`;
   }
 
-  // ---------- cargos e candidaturas: uma linha por cargo disputado e por posto no Executivo, do mais novo ao mais antigo ----------
+  // ---------- cargos e candidaturas: uma linha por cargo disputado e por posto no Executivo, do mais novo ao mais antigo. A candidatura leva só
+  // o ano da última ("2006 a 2026, senadora" se lê como um mandato de vinte anos); o texto dá todos ----------
   const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : String(a[0]);
   function trajetoria(p) {
     const t = p.trajetoria;
@@ -64,10 +65,10 @@
     t.c.forEach(c => { const k = c[1] + '|' + (c[2] || ''); (g[k] = g[k] || []).push(c); });
     const RES = { e: vira(p, 'Eleito'), s: 'Suplente', n: `Não ${vira(p, 'eleito')}` };
     const ls = Object.values(g).map(l => {
-      const a = l.map(x => x[0]), ini = Math.min(...a), fim = Math.max(...a), por = r => l.filter(x => x[5] === r).map(x => x[0] + (x[7] ? ' (suplementar)' : ''));
+      const a = l.map(x => x[0]), fim = Math.max(...a), por = r => l.filter(x => x[5] === r).map(x => x[0] + (x[7] ? ' (suplementar)' : ''));
       const foraUf = !l[0][2] && l[0][3] !== 'BR' && l[0][3] !== p.uf ? P.UFS[l[0][3]] : '';
-      return { fim, ini, quando: ini === fim ? ini : `${ini} a ${fim}`, tit: esc(vira(p, l[0][1])), sub: [l[0][2] ? esc(l[0][2]) : foraUf, ['e', 's', 'n'].map(r => [r, por(r)]).filter(x => x[1].length).map(([r, xs]) => `${RES[r]} em ${lista(xs)}`).join('. ')].filter(Boolean).join('. ') + '.' };
-    }).concat(t.k.map(k => ({ fim: +(k[4] || k[3]), ini: +k[3], quando: k[4] && k[4] !== k[3] ? `${k[3]} a ${k[4]}` : k[4] ? k[3] : `Desde ${k[3]}`, tit: esc(k[0]), sub: esc([k[1], k[2] && P.UFS[k[2]] && !(k[1] || '').includes(P.UFS[k[2]]) ? k[2] : ''].filter(Boolean).join(', ')) })))
+      return { fim, ini: Math.min(...a), quando: fim, tit: esc(vira(p, l[0][1])), sub: [l[0][2] ? esc(l[0][2]) : foraUf, ['e', 's', 'n'].map(r => [r, por(r)]).filter(x => x[1].length).map(([r, xs]) => `${RES[r]} em ${lista(xs)}`).join('. ')].filter(Boolean).join('. ') + '.' };
+    }).concat(t.k.map(k => ({ fim: +(k[4] || k[3]), ini: +k[3], quando: k[4] && k[4] !== k[3] ? `${k[3]} a ${k[4]}` : k[4] == null ? `Desde ${k[3]}` : k[3], tit: esc(k[0]), sub: esc([k[1], k[2] && P.UFS[k[2]] && !(k[1] || '').includes(P.UFS[k[2]]) ? k[2] : ''].filter(Boolean).join(', ') + (k[4] === 0 ? '. A Câmara não informa a saída.' : '')) })))
       .sort((a, b) => b.fim - a.fim || b.ini - a.ini);
     const corpo = k => `<ol>${ls.slice(0, k).map(x => `<li><span>${x.quando}</span><div>${x.tit}<span class="sub">${x.sub}</span></div></li>`).join('')}</ol>`;
     return `<div class="traj"><h3>Cargos e candidaturas</h3>${Q.abre(ls.length, 5, corpo, { rotulo: `Mostrar os ${ls.length}` })}</div>`;
@@ -312,7 +313,7 @@
   };
   function abaProposicoes({ p, camara }) {
     const todos = p.autorias_ano || [], anos = todos.filter(x => x[0] >= '2023'), antes = todos.filter(x => x[0] < '2023').reduce((s, x) => s + x[1], 0), tipos = p.autorias_tipo || [], ela = p.sexo === 'F', rel = p.relatorias_n || {}, agora = rel.agora || 0;
-    const legislatura = camara ? 'PL, PLP, PEC, MPV, PLN, PDL e PLV desde 2023' : 'PL, PLP, PEC e PDL com tramitação nesta legislatura';
+    const legislatura = camara ? 'Projetos de lei, propostas de emenda à Constituição e decretos legislativos desde 2023' : 'Projetos, propostas de emenda à Constituição, decretos e resoluções com tramitação nesta legislatura';
     // quem conta como autor (recortes/gerar.py): a assinatura de apoio, que a emenda à Constituição exige, fica fora da conta e é dita à parte
     const autor = (camara ? `Conta como autoria o que ${ela ? 'ela propôs, sozinha' : 'ele propôs, sozinho'} ou com outros deputados. A assinatura de apoio, como a que toda PEC exige de 171 deputados, não conta.` : 'Nas PECs, que precisam da assinatura de 27 senadores, conta só quem assinou primeiro: o Senado não separa quem propõe de quem apoia.')
       + (p.n_apoios ? ` ${ela ? 'Ela' : 'Ele'} assinou em apoio mais ${camara ? nq(p.n_apoios, 'projeto', 'projetos') : nq(p.n_apoios, 'PEC', 'PECs')}.` : '');
@@ -332,7 +333,7 @@
         lo.length ? q('', 'Onde estão os que relata agora', '', Q.abre(lo.length, 6, m => Q.bh(lo.slice(0, m).map(([s, o]) => [P.orgao(s, { [s]: o.nome }), n(o.n), o.n]), lo[0][1].n))) : '')
       + fx(q('i', 'Projetos que relatou', '', `<div id="tRel"></div><p class="fonte">A Câmara guarda o último relator de cada projeto, mesmo depois que ele muda de comissão, é aprovado ou vira lei. Só está na relatoria agora o que espera o parecer, a pauta ou a votação.</p>${fonte(p.fonte)}`));
   }
-  const TIPO_PROP = { PL: 'Projetos de lei', PLP: 'Projetos de lei complementar', PEC: 'Propostas de emenda à Constituição', PDL: 'Decretos legislativos', MPV: 'Medidas provisórias', PLN: 'Projetos de lei do Congresso', PLV: 'Projetos de lei de conversão', PRS: 'Resoluções do Senado', PRN: 'Resoluções do Congresso' };
+  const TIPO_PROP = { PL: 'Projetos de lei', PLP: 'Projetos de lei complementar', PEC: 'Propostas de emenda à Constituição', PDL: 'Decretos legislativos', MPV: 'Medidas provisórias', PLN: 'Projetos de lei do Congresso', PLV: 'Projetos de lei de conversão', PRS: 'Resoluções do Senado', PRC: 'Resoluções da Câmara', PRN: 'Resoluções do Congresso', PLS: 'Projetos de lei do Senado', PLC: 'Projetos de lei da Câmara' };
 
   async function discursos(p) {
     let D;

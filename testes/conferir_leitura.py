@@ -9,9 +9,11 @@ Duas conferências:
    Congresso; amostra de 01/12/2026).
    Também a fase de cada proposição (projeto e medida provisória), a situação que acompanha a fase e o nome dos órgãos;
    e, nas votações nominais, o que foi a voto, os votos necessários, o resultado do destaque e o nome das bancadas.
+   No histórico do parlamentar, o cargo que já acabou e o informado duas vezes; na autoria, quem propõe e quem só apoia.
 2. Se a pasta de recortes existir, o resultado no recorte de Hoje: nada cancelado ou adiado na pauta do dia e da semana,
    nenhum prazo resolvido ou repetido na lista de alerta, andamentos em ordem de peso. E, na carteira do Executivo, só
    fases conhecidas, nenhuma retirada ou encerrada contada como em andamento e toda MP em tramitação na lista de prazos.
+   Em cada ficha de parlamentar, o histórico sem cargo atual para quem exerce o mandato e sem duas candidaturas no mesmo ano.
 """
 import argparse
 import glob
@@ -27,7 +29,8 @@ from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, VETO_TOTAL, an
                               data_da_norma, movimento_mandato, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, resultado_do_veto, sem_repeticao, situacao_da_fase, tipo_votacao, ultima_saida, votos_necessarios)
 from coleta.camara import numeros_antigos  # noqa: E402
 from recortes.regiao import _folga, meio  # noqa: E402
-from tratamento.autoria import Autoria  # noqa: E402
+from recortes.trajetoria import _cargos, com_saida  # noqa: E402
+from tratamento.autoria import Autoria, separa_apoio  # noqa: E402
 from tratamento.modelo import SIM_VENCEU, _resultado_camara, chave_busca, chave_no_texto, partido  # noqa: E402
 
 # situação do evento como a Casa manda → estado
@@ -53,6 +56,30 @@ MANDATOS = [
     ("Nome no início da legislatura / Partido no início da legislatura", "M", None),
     ("Alteração de partido", "M", None), ("Of. s/n/2023", "M", None), ("Retirada caixa alta pelo padrão", "M", None), ("", None, None), (None, None, None),
 ]
+
+# (situação e períodos em exercício, cargos que o deputado informou à Câmara) → o que a ficha mostra; o fim é None para quem segue no cargo e
+# 0 quando não se sabe (registros de 24/12/2026)
+CARGOS = [
+    # voltou à Câmara em abril de 2026: o cargo acabou aí, embora a Câmara não informe a saída
+    ({"situacao": "Exercício", "exercicio": [["2023-02-01", "2025-03-10"], ["2026-04-06", None]]},
+     [["Ministra de Estado", "Secretaria das Relações Institucionais", "DF", 2025, None], ["Ministra Chefe da Casa Civil", "Presidência da República", "DF", 2011, 2011]], [2026, 2011]),
+    # reassumiu por dois dias para votar e voltou ao ministério
+    ({"situacao": "Exercício", "exercicio": [["2023-02-01", "2023-09-13"], ["2024-02-01", "2024-02-02"], ["2026-04-01", None]]},
+     [["Ministro de Estado", "Ministério do Esporte", "DF", 2023, None]], [2026]),
+    ({"situacao": "Licença", "exercicio": [["2023-02-01", "2025-10-29"]]}, [["Ministro de Estado", "Secretaria-Geral da Presidência da República", "DF", 2025, None]], [None]),
+    # de licença, mas só no cargo mais novo; e cargo de antes do mandato, sem a saída na fonte
+    ({"situacao": "Licença", "exercicio": [["2023-02-01", "2025-03-10"]]},
+     [["Ministro de Estado", "Ministério da Saúde", "DF", 2025, None], ["Secretário Municipal", "Secretaria Municipal de Saúde", "SP", 2015, None]], [None, 0]),
+    ({"situacao": "Exercício", "exercicio": [["2023-02-01", None]]}, [["Secretário Municipal de Transportes", "Prefeitura de São Paulo", "SP", 2013, None]], [0]),
+    ({"situacao": "Suplência", "exercicio": []}, [["Secretário da Casa Civil", "Governo do Estado do Amapá", "AP", 2025, None]], [0]),
+    # o mesmo cargo informado duas vezes, com outras palavras; e o que não é do Executivo
+    ({"situacao": "Exercício", "exercicio": [["2023-02-01", None]]},
+     [["Secretário Municipal", "Secretaria Municipal do Planejamento Urbano", "RS", 2004, 2006], ["Secretário do Planejamento Urbano", "Prefeitura de Canoas", "RS", 2004, 2006],
+      ["Secretário Administrativo", "Assembleia Legislativa do Rio Grande do Norte", "RN", 1995, 1996]], [2006]),
+]
+
+# as assinaturas de um projeto na Câmara, com a marca de proponente → quantos propõem e quantos só apoiam
+ASSINATURAS = [(["1", "1", "0", "0", "0"], (2, 3)), (["1"] * 15, (15, 0)), (["", ""], (2, 0)), ([], (0, 0))]
 
 # despacho real de um ofício anexado à MPV 1357/2026: a leitura separa o tipo do documento e o texto entre aspas
 OFICIO = ("Apresentação do DOC n. 2014/2026 (Ofício do Congresso Nacional), pelo CN , que \"OFCN 189/2026, que comunica o "
@@ -430,6 +457,14 @@ def main():
         veio = tuple(a1.get(x) for x in ("pid", "nome", "titulo", "partido", "uf"))
         if veio != esperado:
             falhas.append(f"autor {fonte['nome']!r}: esperado {esperado}, veio {veio}")
+    for p, informados, esperado in CARGOS:
+        veio = [k[4] for k in com_saida(_cargos({"ocupacoes": informados}), p)]
+        if veio != esperado:
+            falhas.append(f"saída dos cargos de {informados[0][:2]}: esperado {esperado}, veio {veio}")
+    for marcas, esperado in ASSINATURAS:
+        veio = tuple(len(x) for x in separa_apoio([{"proponente": m} for m in marcas]))
+        if veio != esperado:
+            falhas.append(f"assinaturas {marcas}: esperado {esperado} (propõem e apoiam), veio {veio}")
     for sits, sit_cn, norma, tram, esperado in MPS:
         if fase_da_mp(sits, sit_cn, norma, tram) != esperado:
             falhas.append(f"fase da MP {sit_cn!r} (tramitando {tram}): esperado {esperado}, veio {fase_da_mp(sits, sit_cn, norma, tram)}")
@@ -576,11 +611,28 @@ def main():
         # nenhum registro interno da Câmara chega à tela como a fonte manda
         ban = json.load(open(os.path.join(a.recortes, "bancadas.json"), encoding="utf-8"))
         frases = [(m["id"], m["evento"]) for m in h["mudancas"] if "evento" in m] + [(m["id"], m["motivo"]) for m in ban["camara"]["afastamentos"]]
-        for f in glob.glob(os.path.join(a.recortes, "parlamentar", "camara-*.json")):
-            frases += [(os.path.basename(f)[:-5], e["texto"]) for e in json.load(open(f, encoding="utf-8")).get("eventos") or []]
+        pessoas = {os.path.basename(f)[:-5]: json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(a.recortes, "parlamentar", "*.json"))}
+        for pid, p in pessoas.items():
+            frases += [(pid, e["texto"]) for e in p.get("eventos") or []] if pid.startswith("camara-") else []
         crus = [x for x in frases if not x[1] or " - " in x[1] or re.search(r"\b[A-ZÇÃÕÊÂ]{5,}\b", x[1])]
         if crus:
             falhas.append(f"registro do mandato sem tradução: {crus[:5]}")
+        # o histórico embaixo da foto: cargo atual só para quem está de licença, e uma candidatura por ano (a suplementar é outra eleição)
+        historicos = {pid: p["trajetoria"] for pid, p in pessoas.items() if p.get("trajetoria")}
+        atuais = [(pid, k[:2]) for pid, t in historicos.items() for k in t["k"] if k[4] is None and pessoas[pid].get("situacao") != "Licença"]
+        if atuais:
+            falhas.append(f"cargo do Executivo como atual para quem não está de licença: {atuais[:5]}")
+        duas = [(pid, c[0]) for pid, t in historicos.items() for i, c in enumerate(t["c"]) if any(c[0] == x[0] and not c[7] and not x[7] for x in t["c"][:i])]
+        if duas:
+            falhas.append(f"duas candidaturas da mesma pessoa no mesmo ano: {duas[:5]}")
+        sem_historico = sorted(set(pessoas) - {pid for pid, t in historicos.items() if t["c"]})
+        if historicos and len(sem_historico) > len(pessoas) * 0.02:
+            falhas.append(f"{len(sem_historico)} fichas sem candidatura no histórico, como {sem_historico[:5]}")
+        # no Senado, a PEC conta para quem assinou primeiro: as outras 26 assinaturas exigidas não dizem quem propõe
+        pecs = [(pid, x["chave"]) for pid, p in pessoas.items() if pid.startswith("senado-") for x in p.get("autorias") or [] if x["chave"].startswith("PEC-") and not x["primeiro"]]
+        if pecs:
+            falhas.append(f"PEC contada como autoria de senador que só assinou: {pecs[:5]}")
+        print(f"fichas: {len(pessoas)} parlamentares, {len(pessoas) - len(sem_historico)} com candidaturas no histórico e {sum(len(t['k']) for t in historicos.values())} cargos no Executivo")
         estranhos = sorted({x[1] for x in frases if "(" in x[1]})
         print(f"mandatos: {len(frases)} movimentos em frase" + (f"; motivo que a tabela não conhece: {estranhos}" if estranhos else ""))
         em_and = sum(1 for x in carteira if x["fase"] in EM_ANDAMENTO)

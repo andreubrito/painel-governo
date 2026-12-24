@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 
 import duckdb
 
-from .autoria import Autoria
+from .autoria import Autoria, separa_apoio
 
 PARTIDOS_NOMES = {
     "PROGRESSISTAS": "PP", "PODEMOS": "PODE", "REPUBLICANOS": "REPUBLICANOS", "UNIAO": "UNIÃO", "UNIÃO": "UNIÃO",
@@ -296,15 +296,13 @@ class Modelo:
             k = chave_prop(p["siglaTipo"], p["numero"], p["ano"])
             autores = sorted([a for a in (p["autores"] or []) if a and a.get("nome")], key=lambda a: int(a.get("ordem") or 99))
             executivo = any(a.get("tipo") == "30000" for a in autores)
-            # a emenda à Constituição pede 171 assinaturas, e quem só apoia vem na mesma lista, sem ser proponente: não conta como autor
-            apoiam = [f"camara-{a['id']}" for a in autores if a.get("proponente") == "0" and a.get("id")]
-            autores = [a for a in autores if a.get("proponente") == "1"] or autores
+            autores, apoiam = separa_apoio(autores)
             rel = re.search(r"/deputados/(\d+)", p.get("ultimoStatus_uriRelator") or "")
             reg = {
                 "chave": k, "tipo": p["siglaTipo"], "numero": int(p["numero"]), "ano": int(p["ano"]), "descricao_tipo": p["descricaoTipo"],
                 "ementa": ementa_atual(p["ementa"]), "apresentacao": (p["dataApresentacao"] or "")[:10], "executivo": executivo,
                 "autores": [{"pid": f"camara-{a['id']}" if a.get("tipo") == "10000" and a.get("id") else None, "nome": a["nome"],
-                             "partido": a.get("partido") or None, "uf": a.get("uf") or None} for a in autores], "apoiam": apoiam,
+                             "partido": a.get("partido") or None, "uf": a.get("uf") or None} for a in autores], "apoiam": [f"camara-{a['id']}" for a in apoiam if a.get("id")],
                 "camara": {"id": int(p["id"]), "situacao": p["ultimoStatus_descricaoSituacao"], "orgao": p["ultimoStatus_siglaOrgao"],
                            "data": (p["ultimoStatus_dataHora"] or "")[:16], "tramitacao": p["ultimoStatus_descricaoTramitacao"],
                            "despacho": p["ultimoStatus_despacho"], "regime": p["ultimoStatus_regime"], "apreciacao": p["ultimoStatus_apreciacao"],
