@@ -38,10 +38,11 @@ window.Q = (function () {
   const LUPA = '<svg class="lupa" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>';
   const leg2 = l => `<div class="leg2">${l.map(x => `<span><i class="${x[0]}"></i>${x[1]}</span>`).join('')}</div>`;
   const EMP_PAGO = [['l', 'Empenhado'], ['', 'Já pago']];
-  // colunas: x = [rótulo, total, parte cheia, dica, classe]; h em pixels; topo escreve o valor acima
+  // colunas: x = [rótulo, total, parte cheia, dica, classe]; h em pixels; topo escreve o valor acima. A altura de cada coluna é
+  // proporção da caixa, para o desenho continuar certo quando o estilo muda a altura (a capa no celular)
   function cols(l, h, { topo, mx, c = '', rot = 1, alt } = {}) {
     mx = mx || Math.max(...l.map(x => x[1]), 1);
-    return `<div class="cols ${c}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}>${l.map(x => `<div${x[3] ? ` data-d="${esc(x[3])}"` : ''}${x[4] ? ` class="${x[4]}"` : ''}><div class="h" style="height:${h}px">${topo ? `<span class="v">${topo(x[1])}</span>` : ''}<div class="e" style="height:${(Math.max(0, x[1]) / mx * (topo ? h - 24 : h)).toFixed(1)}px"><i style="height:${x[1] > 0 ? Math.max(0, Math.min(100, 100 * x[2] / x[1])).toFixed(1) : 0}%"></i></div></div>${rot ? `<span class="r">${x[0]}</span>` : ''}</div>`).join('')}</div>`;
+    return `<div class="cols ${c}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}>${l.map(x => `<div${x[3] ? ` data-d="${esc(x[3])}"` : ''}${x[4] ? ` class="${x[4]}"` : ''}><div class="h" style="height:${h}px">${topo ? `<span class="v">${topo(x[1])}</span>` : ''}<div class="e" style="height:${topo ? `calc((100% - 24px)*${(Math.max(0, x[1]) / mx).toFixed(4)})` : `${(100 * Math.max(0, x[1]) / mx).toFixed(2)}%`}"><i style="height:${x[1] > 0 ? Math.max(0, Math.min(100, 100 * x[2] / x[1])).toFixed(1) : 0}%"></i></div></div>${rot ? `<span class="r">${x[0]}</span>` : ''}</div>`).join('')}</div>`;
   }
   // barras deitadas: x = [rótulo, texto do valor, total, parte cheia ou null, cor, classe da linha]
   const larg = (v, mx) => (100 * Math.max(0, v) / (mx || 1)).toFixed(2);
@@ -64,7 +65,7 @@ window.Q = (function () {
   const porPartido = ls => Object.entries(ls.reduce((a, p) => (p && (a[p] = (a[p] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
   const tabPartidos = (l, k) => { const r = l.length > k + 1 ? l.slice(k) : []; return tq([['Partido'], ['Cadeiras', 1]], [...(r.length ? l.slice(0, k) : l).map(p => [lk('/partido?sigla=' + encodeURIComponent(p[0]), esc(part(p[0]))), n(p[1])]), ...(r.length ? [[`Outros ${r.length} partidos`, n(soma(r, 1))]] : [])]); };
   // urna: v = {total, c:[[nome, partido, votos, pid, eleito]]}
-  const urna = (v, k, eleito) => bh(v.c.slice(0, k).map(c => [`${lPar(c[3], c[0])} <span class="nada">${esc(part(c[1]))}${eleito && c[4] ? ', eleito' : ''}</span>`, pc(100 * c[2] / v.total), c[2] / v.total, null, c[4] || !eleito ? '' : 'n']), 1);
+  const urna = (v, k, eleito) => bh(v.c.slice(0, k).map(c => [`${lPar(c[3], c[0])} <span class="nada">${esc(part(c[1]))}${eleito && c[4] ? ', venceu' : ''}</span>`, pc(100 * c[2] / v.total), c[2] / v.total, null, c[4] || !eleito ? '' : 'n']), 1);
 
   // régua: onde o lugar está entre os seus pares. vs = [[nome, valor]], o de fora vem em eu
   const mediana = v => { const s = v.slice().sort((a, b) => a - b), k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; };
@@ -122,19 +123,21 @@ window.Q = (function () {
   const regs = (l, nota) => l.length ? `<div class="regs">${l.map(x => `<div><span>${x[0]}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span></div>`).join('')}${nota ? `<p class="fonte">${nota}</p>` : ''}</div>` : '';
   // o que está em aberto: até três números que levam à aba certa. x = [aba, número, frase]
   const aberto = l => l.length ? `<div class="abt"><h3>Em andamento com a União</h3><div>${l.map(x => `<button type="button" data-ir="${x[0]}"><strong>${x[1]}</strong><span class="sub">${x[2]}</span></button>`).join('')}</div></div>` : '';
-  const preside = (foto, nome, p, txt) => `<div class="pcam">${foto}<div><b>${nome}</b>${p ? ` <span class="nada">${esc(part(p))}</span>` : ''}<span class="sub">${txt}</span></div></div>`;
+  // sem nome ainda, só a frase: o retrato vazio e o título grande anunciavam uma informação que não existe
+  const preside = (foto, nome, p, txt) => !nome ? `<div class="pcam pcam--falta"><span class="sub">${txt}</span></div>` : `<div class="pcam">${foto}<div><b>${nome}</b>${p ? ` <span class="nada">${esc(part(p))}</span>` : ''}<span class="sub">${txt}</span></div></div>`;
 
   // ---------- satélite: a imagem mostra a região, o encarte mostra o lugar no estado ou no país ----------
-  // s = { v: [zoom, escala, x, y], d: contorno, viz: contornos vizinhos }, em meios pontos de uma janela de 392 × 240
+  // s = { v: [zoom, escala, x, y], d: contorno, viz: contornos vizinhos }. O contorno vem em meios pontos de uma janela de 392 × 240,
+  // e a escala, em pontos por pixel da imagem: por isso ela dobra aqui, para a imagem cair debaixo do contorno
   function satelite(s, nome, alt, encarte, credito) {
     if (!s || !s.v) return '';
-    const [z, k, x, y] = s.v, L = 512, W = 784, H = 480, im = [], sem = new Set(s.sem);   // sem: quadros que a coleta ainda não trouxe
+    const [z, pontos, x, y] = s.v, k = 2 * pontos, L = 512, W = 784, H = 480, im = [], sem = new Set(s.sem);   // sem: quadros que a coleta ainda não trouxe
     for (let c = Math.floor(x / L); (c * L - x) * k < W; c++) for (let l = Math.floor(y / L); (l * L - y) * k < H; l++) if (c >= 0 && l >= 0 && !sem.has(`${c}-${l}`)) im.push(`<image href="/recortes/sat/${z}/${c}-${l}.avif" x="${((c * L - x) * k).toFixed(1)}" y="${((l * L - y) * k).toFixed(1)}" width="${(L * k + .8).toFixed(1)}" height="${(L * k + .8).toFixed(1)}" preserveAspectRatio="none"/>`);
     const viz = (s.viz || []).map(v => Array.isArray(v) ? v[1] : v).join('');
     return `<figure class="sat"><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${im.join('')}<path d="${viz}"/><path class="eu" d="${s.d}"/></svg><span class="nm" style="left:16px;top:12px">${esc(nome)}</span>${encarte || ''}</div><figcaption class="sub">Satélite: ${esc(credito || 'Sentinel-2 cloudless, EOX, com dados Copernicus')}</figcaption></figure>`;
   }
-  // encarte: c = {w, h, d}; marca = contorno do estado (texto) ou [x, y] da cidade; larg em pixels
-  const encarte = (c, marca, rot, larg) => !c ? '' : `<div class="enc"><svg viewBox="0 0 ${c.w} ${c.h}" style="width:${larg}px" aria-hidden="true"><path d="${c.d}"/>${Array.isArray(marca) ? `<circle cx="${marca[0]}" cy="${marca[1]}" r="${(5 * c.w / larg).toFixed(1)}" style="stroke-width:${(1.6 * c.w / larg).toFixed(1)}"/>` : marca ? `<path class="eu" d="${marca}"/>` : ''}</svg><span>${rot}</span></div>`;
+  // encarte: c = {w, h, d}; marca = contorno do estado (texto) ou [x, y] da cidade; largura em pixels, com até 76 de altura
+  const encarte = (c, marca, rot, largura, larg = c && Math.round(Math.min(largura, 76 * c.w / c.h))) => !c ? '' : `<div class="enc"><svg viewBox="0 0 ${c.w} ${c.h}" style="width:${larg}px" aria-hidden="true"><path d="${c.d}"/>${Array.isArray(marca) ? `<circle cx="${marca[0]}" cy="${marca[1]}" r="${(5 * c.w / larg).toFixed(1)}" style="stroke-width:${(1.6 * c.w / larg).toFixed(1)}"/>` : marca ? `<path class="eu" d="${marca}"/>` : ''}</svg><span>${rot}</span></div>`;
 
   // ---------- "Baixar CSV" fora das tabelas ordenáveis: cols = [[rótulo, linha => valor]] ----------
   const CSV = {};

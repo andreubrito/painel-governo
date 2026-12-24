@@ -174,7 +174,9 @@
     document.title = `${p.nome} · ${P.CFG.nome}`;
     const camara = p.casa === 'camara', cargo = camara ? (p.sexo === 'F' ? 'Deputada federal' : 'Deputado federal') : (p.sexo === 'F' ? 'Senadora' : 'Senador');
     const e27 = p.eleito_2027, s27 = p.senado_2027;
-    const ctx2027 = e27 ? `${p.sexo === 'F' ? 'Eleita' : 'Eleito'} em 2026 para a Câmara de 2027${e27.partido && e27.partido !== p.partido ? `, pelo ${esc(part(e27.partido))}` : ''}${e27.votos ? `, com ${n(e27.votos)} votos` : ''}.`
+    const v26 = ((p.trajetoria || {}).c || []).find(c => c[0] === 2026 && c[5] === 'e'), venceu26 = !e27 && v26 && !(s27 && v26[1] === 'Senador')
+      ? `${vira(p, 'Eleito')} ${esc(minusc(vira(p, v26[1])))} em 2026${v26[6] ? `, com ${n(v26[6])} votos` : ''}.` : '';
+    const ctx2027 = venceu26 ? venceu26 + (s27 && /^mandato até/.test(s27.origem || '') ? ` Tem ${esc(s27.origem)} no Senado.` : '') : e27 ? `${p.sexo === 'F' ? 'Eleita' : 'Eleito'} em 2026 para a Câmara de 2027${e27.partido && e27.partido !== p.partido ? `, pelo ${esc(part(e27.partido))}` : ''}${e27.votos ? `, com ${n(e27.votos)} votos` : ''}.`
       : s27 ? `No Senado de 2027: ${esc(minusc(s27.origem || ''))}.` : camara && p.em_exercicio ? 'Fora da Câmara eleita para 2027.' : p.mandato_ate ? `Mandato até ${data(p.mandato_ate)}.` : '';
     const F = { p, idx, gov, camara, cargo, ctx2027, g: p.governismo || {}, gp: p.governismo_partido || {}, fid: p.fidelidade || {}, par: p.participacao || {}, min: idx.minimo_votos || 30,
       eu: idx.parlamentares.find(x => x.id === p.id) || {}, daCasa: camara ? 'da Câmara' : 'do Senado', naCasa: camara ? 'na Câmara' : 'no Senado', colegas: camara ? 'deputados' : 'senadores' };

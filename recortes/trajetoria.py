@@ -9,10 +9,11 @@ Candidatura sem resultado na fonte (renúncia, registro negado, substituição) 
 import json
 import os
 import re
+from collections import defaultdict
 
 import duckdb
 
-from tratamento.emendas import UF_NOME, sem_acento
+from tratamento.emendas import sem_acento
 
 from .emendas import nome_proprio
 
@@ -39,20 +40,38 @@ def _cargos(reg):
     return sorted(saida, key=lambda x: (-(x[4] or x[3]), -x[3]))[:6]
 
 
-def trajetorias(base, acentos=None):
+def _cidades(base):
+    """Devolve a função que troca o nome da cidade como o TSE escreve pelo nome do IBGE. Os arquivos antigos do TSE trazem
+    "MACEIO", "JI PARANA" e "JABOATAO": vale a cidade de mesmo nome no estado ou, sem ela, a única que começa por ele."""
+    arq = os.path.join(base, "municipios", "municipios.parquet")
+    chave = lambda s: re.sub(r"[^A-Z]+", " ", sem_acento(s or "").upper()).strip()
+    ibge = defaultdict(dict)
+    if os.path.exists(arq):
+        for n, uf in duckdb.connect().execute(f"select nome, uf from read_parquet('{arq}')").fetchall():
+            ibge[uf][chave(n)] = n
+
+    def nome(lugar, uf):
+        k, l = chave(lugar), ibge[uf]
+        perto = [n for c, n in l.items() if c.startswith(k + " ")] if k not in l else []
+        return l.get(k) or (perto[0] if len(perto) == 1 else nome_proprio(lugar))
+    return nome
+
+
+def trajetorias(base):
     arq = os.path.join(base, "carreiras", "candidaturas.parquet")
     if not os.path.exists(arq):
         return {}
     with open(os.path.join(base, "carreiras", "cargos.json"), encoding="utf-8") as f:
         cargos = json.load(f)
-    saida = {}
+    saida, cidade = {}, _cidades(base)
     for pid, ano, cargo, lugar, uf, partido, sit, votos, sup in duckdb.connect().execute(
             f"select pid, ano, cargo, lugar, uf, partido, situacao, votos, suplementar from read_parquet('{arq}') order by pid, ano, suplementar, turno").fetchall():
         cargo = CARGOS.get((cargo or "").strip(), nome_proprio(cargo))
         res = "e" if sit in ELEITO else "s" if sit == "SUPLENTE" else "n" if sit == "NÃO ELEITO" else None
         if res is None:
             continue
-        lugar = UF_NOME.get(sem_acento(lugar or "").upper()) and None or (nome_proprio(lugar) if cargo in ("Prefeito", "Vice-prefeito", "Vereador") else None)
+        # só a disputa municipal leva o nome da cidade; nas outras, basta o estado
+        lugar = cidade(lugar, uf) if cargo in ("Prefeito", "Vice-prefeito", "Vereador") else None
         # a votação é da chapa: vice e suplente não têm voto próprio
         saida.setdefault(pid, {"c": [], "k": []})["c"].append([ano, cargo, lugar, uf, partido, res, votos if votos and not cargo.startswith(("Vice", "Suplente")) else None, bool(sup)])
     for pid, reg in cargos.items():

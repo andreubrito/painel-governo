@@ -50,8 +50,10 @@
     const ev = c.ev;
     if (c.casa === 'camara') {
       const pr = ev[c.principal || 0];
-      const frase = `${VERBO[pr.r] || 'votou'} ${objeto(pr.t)}`;
-      const resto = ev.filter(e => e !== pr);
+      // a Câmara vota as emendas do Senado em blocos: com um aprovado e outro rejeitado, o que passou foi uma parte
+      const partes = pr.t === 'emendas_senado' && new Set(ev.filter(e => e.t === pr.t).map(e => e.r)).size > 1;
+      const frase = partes ? `aprovou parte ${objeto(pr.t).replace('as mudanças', 'das mudanças')}` : `${VERBO[pr.r] || 'votou'} ${objeto(pr.t)}`;
+      const resto = ev.filter(e => e !== pr && !(partes && e.t === pr.t));
       const conta = (t, f) => resto.filter(e => e.t === t && (!f || f(e))).length;
       const extras = [];
       const nd = conta('destaque');

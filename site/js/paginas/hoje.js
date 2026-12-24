@@ -263,6 +263,8 @@
     const caixa = el('hojeLista');
     const l = P.lista();
     if (!l.length) { caixa.innerHTML = '<p class="vazio">Sua lista está vazia. Nas fichas, use o botão “Acompanhar”.</p>'; return; }
+    // as linhas de emenda da cidade guardam o número do autor e o dia contado de uma data zero: nomes.json traz os dois
+    const nomes = l.some(x => x.tipo === 'municipio') ? await json('nomes.json').catch(() => null) : null;
     const linhas = await Promise.all(l.map(async x => {
       if (x.tipo === 'proposicao') {
         try { const d = await json(`prop/${P.fatia(x.id)}.json`); const p = d[x.id] || {}; const ult = (p.tramitacao || []).slice(-1)[0];
@@ -270,17 +272,17 @@
           return { x, txt: `${esc(p.fase || '')}${sit ? ' · ' + esc(frase(sit)) : ''}${ult ? ' · última tramitação em ' + data(ult.data) : ''}` }; } catch (e) { return { x, txt: '' }; }
       }
       if (x.tipo === 'municipio') {
-        try { const m = await json(`municipio/${x.id}.json`), u = m.em && m.em.ult[0];
-          return { x, txt: u ? `Último empenho de emenda em ${data(u[0])}: ${P.reais(u[7], true)}, ${esc(m.em.autores[u[1]][0])}` : 'Sem empenho de emenda desde 2023' }; } catch (e) { return { x, txt: '' }; }
+        try { const m = await json(`municipio/${x.id}.json`), u = nomes && (m.emd || []).filter(e => e[6] != null).sort((a, b) => b[6] - a[6])[0];
+          return { x, txt: u ? `Empenho de emenda mais novo em ${data(new Date(Date.parse(nomes.dia_zero + 'T00:00:00Z') + u[6] * 864e5).toISOString().slice(0, 10))}: ${esc(nomes.autores[u[3]][0])}, ${P.reais(u[4], true)} empenhados na cidade` : nomes ? 'Sem empenho de emenda desde 2023' : '' }; } catch (e) { return { x, txt: '' }; }
       }
       return { x, txt: '' };
     }));
     const link = x => x.tipo === 'parlamentar' ? lParl(x.id, x.rotulo) : x.tipo === 'partido' ? lPart(x.id) : x.tipo === 'municipio' ? P.lMun(x.id, x.rotulo) : x.tipo === 'estado' ? P.lEst(x.id, x.rotulo) : lProp(x.id, x.rotulo);
     caixa.innerHTML = `<ul class="itens">${linhas.map(({ x, txt }) => `<li class="item"><span class="item__quando">${esc({ parlamentar: 'Parlamentar', partido: 'Partido', municipio: 'Município', estado: 'Estado', proposicao: 'Proposição' }[x.tipo] || '')}</span><div class="item__o"><div class="item__tit">${link(x)}</div>${txt ? `<p class="item__txt">${txt}</p>` : ''}</div><span class="item__lado"><button class="lnk" type="button" data-tira="${esc(x.tipo + '|' + x.id)}">Tirar</button></span></li>`).join('')}</ul>
-      <p class="nota"><button class="lnk" type="button" id="listaExp">Exportar a lista</button> · <label class="lnk" style="cursor:pointer">Importar lista<input type="file" id="listaImp" accept=".json,application/json" hidden></label></p>`;
+      <p class="nota"><button class="lnk" type="button" id="listaExp">Exportar a lista</button> · <label class="lnk" style="cursor:pointer">Importar lista<input type="file" id="listaImp" accept=".json,application/json" hidden></label> <span id="listaMsg" role="status"></span></p>`;
     caixa.querySelectorAll('[data-tira]').forEach(b => b.onclick = () => { const [t, i] = b.dataset.tira.split('|'); P.salvarLista(P.lista().filter(x => !(x.tipo === t && x.id === i))); minhaLista(); });
     el('listaExp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(P.lista(), null, 1)], { type: 'application/json' })); a.download = 'minha_lista_painel.json'; a.click(); };
-    el('listaImp').onchange = ev => { const f = ev.target.files[0]; if (!f) return; f.text().then(t => { try { const n = JSON.parse(t); if (Array.isArray(n)) { const atual = P.lista(); n.forEach(i => { if (i && i.tipo && i.id && !atual.some(a => a.tipo === i.tipo && a.id === i.id)) atual.push(i); }); P.salvarLista(atual); minhaLista(); } } catch (e) { alert('Arquivo inválido'); } }); };
+    el('listaImp').onchange = ev => { const f = ev.target.files[0]; if (!f) return; f.text().then(t => { try { const n = JSON.parse(t); if (Array.isArray(n)) { const atual = P.lista(); n.forEach(i => { if (i && i.tipo && i.id && !atual.some(a => a.tipo === i.tipo && a.id === i.id)) atual.push(i); }); P.salvarLista(atual); minhaLista(); } else throw new Error('formato'); } catch (e) { el('listaMsg').textContent = 'Este arquivo não é uma lista exportada daqui.'; } }); };
   }
 
   async function iniciar() {

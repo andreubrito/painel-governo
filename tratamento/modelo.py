@@ -537,7 +537,18 @@ class Modelo:
                 return list(csv.DictReader(f))
         self.eleitos_camara = le("camara_2027.csv")
         self.eleitos_senado = le("senado_2027.csv")
+        # o pacote liga pelo nome civil; quem concorreu só com o nome social, ou mudou o registro, fica sem código:
+        # vale então o nome de urna, no mesmo estado, desde que seja de um deputado só
+        nomes = defaultdict(list)
+        for pid, p in self.parl.items():
+            if p["casa"] == "camara":
+                nomes[(chave_busca(p["nome"]), p.get("uf"))].append(pid)
+        ligados = {e["dep_id"] for e in self.eleitos_camara if e.get("dep_id")}
         for e in self.eleitos_camara:
+            if not e.get("dep_id"):
+                c = nomes.get((chave_busca(e.get("nome_urna")), e.get("uf"))) or []
+                if len(c) == 1 and c[0].split("-")[1] not in ligados:
+                    e["dep_id"] = c[0].split("-")[1]
             if e.get("dep_id"):
                 pid = f"camara-{e['dep_id']}"
                 if pid in self.parl:
@@ -673,7 +684,12 @@ class Modelo:
             if not k:
                 continue
             vid2 = f"camara-{vid}"
-            evs.append({"casa": "camara", "id": vid, "data": data[:10], "hora": (dh or "")[11:16] or None, "k": k, "tipo": tipo, "res": res,
+            # a sessão que passa da meia-noite guarda a data em que começou, e só o registro traz o dia certo: sem ele,
+            # a votação da 0h10 apareceria antes da votação das 20h da véspera
+            dia = data[:10]
+            if dh and dh[11:13] < "06" and dh[:10] == (dt.date.fromisoformat(dia) + dt.timedelta(days=1)).isoformat():
+                dia = dh[:10]
+            evs.append({"casa": "camara", "id": vid, "data": dia, "hora": (dh or "")[11:16] or None, "k": k, "tipo": tipo, "res": res,
                         "texto": sem_placar(desc), "vid": [vid2] if vid2 in self.votacoes else [],
                         "reg": reg if reg and reg != k else None, "cita": kc if kc and kc != k and cit[0] != "PLV" else None})
         # O texto votado no registro de outra proposição leva junto as demais decisões daquele registro na mesma semana

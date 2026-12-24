@@ -38,7 +38,7 @@
     document.title = `${e.nome} · ${window.PAINEL.nome}`;
 
     // ---------- o alto ----------
-    const vg = [v.governador2, v.governador1].find(b => b && b.c.some(x => x[4])), eleito = vg && vg.c.find(x => x[4]), turno = vg === v.governador2 ? 2 : 1, hoje = new Date().toISOString().slice(0, 10);
+    const vg = [v.governador2, v.governador1].find(b => b && b.c.some(x => x[4])), eleito = vg && vg.c.find(x => x[4]), turno = vg === v.governador2 ? 2 : 1, hoje = P.hojeISO();
     const venceu = eleito && `no ${turno}º turno de 2026, com ${pc(100 * eleito[2] / vg.total)} dos votos válidos`;
     function governo() {
       const a = (e.autoridades || {}).governo, atual = a && (!a.ate || hoje <= a.ate) ? a : null, mesmo = atual && eleito && P.semAcento(atual.nome) === P.semAcento(eleito[0]);
@@ -48,14 +48,14 @@
         nome = atual.nome; linha = `${esc(atual.cargo)}${atual.partido ? `, ${esc(part(atual.partido))}` : ''}`; if (!mesmo) foto = null;
         frase = `${atual.nota ? esc(atual.nota) + ' ' : ''}${mesmo ? `${/a$/.test(atual.cargo) ? 'Reeleita' : 'Reeleito'} ${venceu}.` : eleito ? `${esc(eleito[0])} (${esc(part(eleito[1]))}) venceu ${venceu}, e assume em ${data(POSSE)}.` : ''}${fonteA}`;
       } else if (eleito) {
-        nome = eleito[0]; linha = `${hoje >= POSSE ? (df ? 'Governo do Distrito Federal' : 'Governo do estado') : 'Eleição para o governo'}, ${esc(part(eleito[1]))}`;
-        frase = `Venceu ${venceu}. ${hoje >= POSSE ? `No cargo desde ${data(POSSE)}.` : `Assume em ${data(POSSE)}.`}`;
+        nome = eleito[0]; linha = `${hoje >= POSSE ? (df ? 'Governo do Distrito Federal' : 'Governo do estado') : 'Venceu a eleição para o governo'}, ${esc(part(eleito[1]))}`;
+        frase = `${hoje >= POSSE ? 'Venceu ' + venceu : P.maiuscula(venceu)}. ${hoje >= POSSE ? `No cargo desde ${data(POSSE)}.` : `Assume em ${data(POSSE)}.`}`;
       } else return '';
       return `<div class="quem">${foto ? `<img class="quem__foto" src="${esc(foto)}" alt="Retrato de ${esc(nome)}" width="120" height="160">` : `<span class="quem__foto" aria-hidden="true">${esc(nome.split(' ').filter(x => x.length > 2).map(x => x[0]).slice(0, 2).join(''))}</span>`}<div><h2>${esc(nome)}</h2><p>${linha}</p><p class="sub">${frase}</p></div></div>`;
     }
     function assembleia() {
       const l = (e.autoridades || {}).assembleia || [], casa = df ? 'Câmara Legislativa' : 'Assembleia Legislativa', a = l.find(x => (!x.desde || x.desde <= hoje) && (!x.ate || hoje <= x.ate)), prox = l.find(x => x.desde > hoje);
-      return !a ? Q.preside(Q.av('', ''), 'A confirmar', null, `Presidente da ${casa}. O nome entra com a fonte, depois da eleição da nova Mesa.`)
+      return !a ? Q.preside('', '', null, `Presidente da ${casa}: a confirmar. O nome entra com a fonte, depois da eleição da nova Mesa.`)
         : Q.preside(Q.av('', a.nome), esc(a.nome), a.partido, `Presidente da ${casa}.${prox ? ` ${esc(prox.nome)} (${esc(part(prox.partido))}) assume em ${data(prox.desde)}.` : ''} <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fonte)}</a>, ${data(a.em)}`);
     }
     const E = comp.estados.map(x => ({ uf: x[0], nome: x[1], rep: x[3], em: x[4], bf: x[5], pib: x[6] })), eu = E.find(x => x.uf === uf), pares = E.filter(x => x.uf !== uf);
