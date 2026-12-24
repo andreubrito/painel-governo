@@ -14,6 +14,8 @@ Casos tirados do que aconteceu em 18 e 19/12/2026:
   página de saúde dizia que tudo estava atualizado. Vale a última leitura de cada fonte, e a rápida tenta de novo a que falhou.
 - Em 24/12/2026, quatro propostas do Novo PAC estavam na fonte com zeros a mais (R$ 2,8 bilhões para 20 moradias em Bernardino de Campos).
   O valor que passa de dez vezes o das maiores do mesmo programa fica fora das somas; obra grande de verdade não pode sair.
+- No mesmo dia, 91 prefeituras tinham no Tesouro algum ano com a receita muito fora da própria série (Varginha, R$ 12,6 bilhões em 2022).
+  O ano sai do gráfico; cidade que enriqueceu ou empobreceu de verdade, com petróleo ou minério, não pode perder nenhum.
 """
 import os
 import sys
@@ -23,6 +25,7 @@ sys.path.insert(0, RAIZ)
 import duckdb  # noqa: E402
 
 from pipeline import SO_NA_COMPLETA, FONTES, fontes_da_vez, ultima_leitura  # noqa: E402
+from recortes.perfil import Perfil  # noqa: E402
 from tratamento.municipios import visao_novo_pac  # noqa: E402
 from validacao.regras import SEM_EMENTA_MAXIMO, regra_materias, regra_queda_vetos, regra_sem_ementa  # noqa: E402
 
@@ -97,6 +100,25 @@ PAC = [
 ]
 
 
+# receita corrente declarada, em milhões de reais, de 2013 a 2025, e os anos que a ficha deixa de fora (fonte lida em 24/12/2026)
+CRESCEU = [1.0, 1.1, 1.16, 1.31, 1.33, 1.44, 1.59, 1.72, 2.01, 2.48, 2.69, 3.1, 3.45]
+CONTAS = [
+    ("Varginha (MG), dois anos seguidos com dezenove vezes o valor", 141000, [260.6, 284.1, 323.7, 351.7, 390.2, 434.8, 530.2, 590.5, 664.3, 12614.8, 12523.9, None, 1228.0], [2022, 2023]),
+    ("Charqueadas (RS), um ano com vinte vezes o valor", 35000, [89.8, 1832.3, 101.8, 109.8, 115.0, 118.4, 126.9, 131.2, 150.3, 180.8, 196.1, 220.4, 240.7], [2014]),
+    ("Água Boa (MG), o último ano com o triplo", 12600, [21.3, 23.8, 24.9, 29.5, 28.4, 30.5, 34.8, 36.3, 44.8, 54.6, 56.2, 70.6, 229.3], [2025]),
+    ("Ilhabela (SP), que enriqueceu com o petróleo", 37000, [167.6, 270.6, 429.0, 412.5, 617.1, 960.3, 960.1, 730.4, 780.3, 1202.5, 1021.2, 939.4, 875.3], []),
+    ("Belo Vale (MG), com o minério", 8600, [29.6, 35.4, 37.0, 46.1, 44.8, 52.2, 72.8, 114.5, 205.2, 147.2, 173.8, 163.3, 141.6], []),
+    ("São Francisco do Conde (BA), que perdeu receita", 39000, [455.8, 489.0, 535.1, 543.1, 557.6, 594.9, 590.1, 651.4, 865.7, 1006.6, 920.8, 629.4, 568.8], []),
+]
+
+
+def anos_fora(pop, receitas):
+    p, anos = Perfil.__new__(Perfil), range(2013, 2026)
+    p.pop, p.a, p.cresceu = {"x": pop}, {"rec": list(anos)}, CRESCEU
+    v = {a: r * 1e6 for a, r in zip(anos, receitas) if r}
+    return p._receita("x", {"rec": v, "rec_imp": {a: r * .1 for a, r in v.items()}, "rec_transf": {a: r * .7 for a, r in v.items()}})[1]
+
+
 def main():
     falhas = 0
     for desc, hist, esperada, lidas in LEITURAS:
@@ -128,7 +150,12 @@ def main():
         certo = marca == duvida and vale == (0 if duvida else valor)
         falhas += not certo
         print(f"{'ok ' if certo else 'ERRO'} Novo PAC · {desc}: {'a conferir, fora da soma' if marca else 'entra na soma'}")
-    total = len(LEITURAS) + len(VETOS) + len(EMENTA) + len(MATERIAS) + len(PAC)
+    for desc, pop, receitas, esperado in CONTAS:
+        fora = anos_fora(pop, receitas)
+        certo = fora == esperado
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} contas da prefeitura · {desc}: {'fora ' + ', '.join(map(str, fora)) if fora else 'nenhum ano fora'}")
+    total = len(LEITURAS) + len(VETOS) + len(EMENTA) + len(MATERIAS) + len(PAC) + len(CONTAS)
     print(f"{total - falhas} de {total} casos conferidos")
     sys.exit(1 if falhas else 0)
 

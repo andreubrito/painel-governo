@@ -10,7 +10,9 @@ Cada perfil leva só números, na ordem que `ref()` descreve uma vez para o site
   rede  "m" se o Ideb do ensino fundamental é o da rede municipal, "p" se é o da rede pública inteira (onde não há rede municipal)
   nv, ob       nascidos vivos e óbitos de menores de um ano, por ano
   rec   [receita, impostos e taxas próprios, transferências] de cada ano, em mil reais
-Número que a fonte não traz, ou que não se sustenta (receita de um real, transferência maior que a receita), vai como nulo.
+  rec_fora   anos que a prefeitura declarou e que ficaram de fora por não se sustentar
+Número que a fonte não traz, ou que não se sustenta (receita de um real, transferência maior que a receita, total muito longe
+do dos outros anos da própria cidade), vai como nulo.
 """
 import json
 import os
@@ -20,6 +22,7 @@ CENSO = ["idade", "envelhecimento", "razao_sexo", "cresc", "urb", "alfab", "supe
 SETORES = ["pib_agro", "pib_ind", "pib_serv", "pib_adm", "pib_imp"]
 N_ANOS_SAUDE = 10
 RECEITA_HAB = (500, 100000)          # reais por habitante no ano; fora disso, a declaração da prefeitura ao Tesouro tem erro
+DESTOA, VIZINHOS = 2.5, 4            # quantas vezes o ano pode passar, ou ficar abaixo, do que indicam os outros até 4 anos antes e depois
 PIRAMIDE = [f"{s}{k:02d}" for s in "hm" for k in range(21)]
 
 
@@ -46,20 +49,40 @@ class Perfil:
         cidade, estado = (lambda i: len(i) == 7), (lambda i: len(i) == 2 and i != "BR")
         self.a = {"censo": anos("idade", cidade)[-1], "setores": anos("pib_serv", cidade)[-1], "idh": anos("idhm", cidade), "idh_uf": anos("idhm", estado),
                   "ideb": anos("ideb_ai", cidade), "saude": anos("nasc", cidade)[-N_ANOS_SAUDE:], "rec": anos("rec", cidade)}
+        # quanto a receita da cidade do meio cresceu desde o primeiro ano: é o que permite comparar um ano com o outro na mesma cidade
+        self.cresceu = [1.0]
+        for antes, a in zip(self.a["rec"], self.a["rec"][1:]):
+            passos = [r[a] / r[antes] for i, x in self.v.items() if cidade(i) and (r := x.get("rec")) and r.get(antes) and r.get(a)]
+            self.cresceu.append(self.cresceu[-1] * (statistics.median(passos) if passos else 1))
 
     def _serie(self, x, chave, anos, conta=None):
         d = x.get(chave) or {}
         ls = [None if d.get(a) is None else conta(d[a]) if conta else d[a] for a in anos]
         return ls if any(v is not None for v in ls) else None
 
+    def _destoa(self, v, k):
+        """Quantas vezes a receita do ano `k` está acima ou abaixo do que indicam os anos vizinhos da mesma cidade."""
+        perto = [y[0] / self.cresceu[j] for j, y in enumerate(v) if y and j != k and abs(j - k) <= VIZINHOS]
+        if len(perto) < 3:
+            return 1
+        vezes = v[k][0] / self.cresceu[k] / statistics.median(perto)
+        return max(vezes, 1 / vezes)
+
     def _receita(self, i, x):
-        """A receita só entra quando se sustenta: por habitante dentro do possível e com as partes menores que o todo."""
-        pop, saida = self.pop.get(i) or 0, []
+        """As contas de cada ano e os anos declarados que ficaram de fora. O ano só entra quando se sustenta: valor por habitante
+        dentro do possível, partes menores que o todo e total parecido com o dos outros anos da própria cidade."""
+        pop, v = self.pop.get(i) or 0, []
         for a in self.a["rec"]:
             t, imp, tr = ((x.get(k) or {}).get(a) for k in ("rec", "rec_imp", "rec_transf"))
             certo = t and pop and RECEITA_HAB[0] <= t / pop <= RECEITA_HAB[1] and tr is not None and 0 < tr <= t and (imp is None or 0 <= imp <= t - tr + 1)
-            saida.append([_mil(t), _mil(imp), _mil(tr)] if certo else None)
-        return saida if any(saida) else None
+            v.append((t, imp, tr) if certo else None)
+        while any(v):                      # o pior sai primeiro, para não fazer o vizinho certo parecer errado
+            vezes, k = max((self._destoa(v, k), k) for k, y in enumerate(v) if y)
+            if vezes <= DESTOA:
+                break
+            v[k] = None
+        fora = [a for a, y in zip(self.a["rec"], v) if not y and (x.get("rec") or {}).get(a)]
+        return ([y and [_mil(z) for z in y] for y in v] if any(v) else None), fora
 
     def de(self, i):
         x = self.v.get(i)
@@ -71,6 +94,7 @@ class Perfil:
         idh = [self._serie(x, k, anos_idh, mil) for k in ("idhm", "idhm_e", "idhm_l", "idhm_r")]
         municipal = not estado and self._serie(x, "ideb_ai", self.a["ideb"]) or i == "BR"
         sufixo = "" if municipal else "_pub"
+        contas, fora = (None, None) if estado else self._receita(i, x)
         p = {
             "g": self.gentilico.get(i),
             "n": [_curto(um(k)) for k in CENSO],
@@ -80,7 +104,7 @@ class Perfil:
             "ai": self._serie(x, "ideb_ai" + sufixo, self.a["ideb"], dez), "af": self._serie(x, "ideb_af" + sufixo, self.a["ideb"], dez), "em": self._serie(x, "ideb_em", self.a["ideb"], dez),
             "rede": "m" if municipal else "p",
             "nv": self._serie(x, "nasc", self.a["saude"], round), "ob": self._serie(x, "obit", self.a["saude"], round),
-            "rec": self._receita(i, x) if not estado else None}
+            "rec": contas, "rec_fora": fora if contas and fora else None}
         if i == "BR":                      # o país serve de comparação para a cidade (rede municipal) e para o estado (rede pública)
             p |= {"ai_p": self._serie(x, "ideb_ai_pub", self.a["ideb"], dez), "af_p": self._serie(x, "ideb_af_pub", self.a["ideb"], dez)}
         return {k: v for k, v in p.items() if v is not None}
@@ -91,7 +115,7 @@ class Perfil:
         for k, chave in (("ai", "ideb_ai"), ("af", "ideb_af")):
             por = [[v for i in ids if (v := (self.v.get(i, {}).get(chave) or {}).get(a)) is not None] for a in self.a["ideb"]]
             saida[k] = [round(statistics.median(vs) * 10) if len(vs) >= 5 else None for vs in por]
-        rec = [self._receita(i, self.v.get(i, {})) or [] for i in ids]
+        rec = [self._receita(i, self.v.get(i, {}))[0] or [] for i in ids]
         por = [[100 * r[k][2] / r[k][0] for r in rec if r and r[k]] for k in range(len(self.a["rec"]))]
         saida["dep"] = [round(statistics.median(vs), 1) if len(vs) >= 5 else None for vs in por]
         return {k: v for k, v in saida.items() if any(x is not None for x in v)}

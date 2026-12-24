@@ -34,5 +34,5 @@ window.F = (function () {
     return !l.length || l.length > 5 ? '' : `Fora do desenho: ${lista(l.map(m => `${P.esc(m.nome)} (${m.id === '2605459' ? 'longe da costa' : 'mais nova que o mapa do IBGE'})`))}.`;
   }
 
-  return { MES, mesAno, val, qtd, portalEmenda, fontes, avisoMeses, foraDoMapa };
+  return { MES, lista, mesAno, val, qtd, portalEmenda, fontes, avisoMeses, foraDoMapa };
 })();

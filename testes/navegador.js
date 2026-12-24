@@ -1296,6 +1296,13 @@ const letraEToque = () => {
           return { pares, duvidas: pac ? pac.lista.filter(x => x[6]).length : 0, soma: pac ? Math.abs(pac.lista.filter(x => !x[6]).reduce((a, x) => a + x[4], 0) - pac.valor) < 1 : true, tela: [...t.querySelectorAll('#novo-pac .bh li')].filter(l => /valor a conferir/.test(l.textContent)).length, nota: /Fora da soma/.test(t.textContent) };
         }, duvida || '2611606');
         confere(cd.pares.length >= 1 && cd.pares.every(x => x === 3) && (!duvida || cd.duvidas > 0) && cd.tela === cd.duvidas && cd.nota === cd.duvidas > 0 && (!cd.duvidas || cd.soma), `${L} os programas da cidade ao lado do estado e do país${cd.duvidas ? `, com ${cd.duvidas} valor(es) a conferir fora da soma` : ''}`, cd);
+        // as contas da prefeitura: uma coluna por ano declarado, e o ano que não se sustenta sai do desenho com a página dizendo qual foi
+        await vai('/municipio?id=3170701&aba=repasses'); await pg.waitForSelector('#painel-repasses .q');
+        const ct = await pg.evaluate(async () => {
+          const p = (await (await fetch('/recortes/municipio/3170701.json')).json()).perfil || {}, t = document.getElementById('painel-repasses'), h = [...t.querySelectorAll('h3')].find(x => /receita, ano a ano/.test(x.textContent));
+          return { anos: (p.rec || []).filter(Boolean).length, fora: p.rec_fora || [], colunas: h ? [...h.parentElement.querySelectorAll('.cols--18 .e')].filter(e => getComputedStyle(e).visibility === 'visible' && e.getBoundingClientRect().height >= 2).length : 0, nota: (t.textContent.match(/Fora dos gráficos[^.]*/) || [''])[0] };
+        });
+        confere(ct.colunas === ct.anos && !!ct.nota === ct.fora.length > 0 && ct.fora.every(a => ct.nota.includes(a)), `${L} a receita da prefeitura em ${ct.colunas} anos${ct.fora.length ? `, e a página diz por que ${ct.fora.join(' e ')} ${ct.fora.length > 1 ? 'saíram' : 'saiu'}` : ''}`, ct);
       } catch (e) { confere(false, `${L} interações`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
