@@ -21,7 +21,7 @@ Para simular a queda de uma fonte: PAINEL_DERRUBAR=senado python pipeline.py
 Prazos (para um serviço que para de responder não prender a rotina):
   PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600; os repasses e as candidaturas têm 1500, em PRAZO_PROPRIO); passado o prazo, a fonte falha e vale o dado anterior
   PAINEL_CARREIRAS_SEGUNDOS   segundos para os votos das eleições antigas (padrão 900), da mais nova para a mais velha; o que faltar entra na próxima rodada
-  PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 1500); a segunda tentativa
+  PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 1200); a segunda tentativa
                        só acontece se ainda houver tempo
 """
 import argparse

@@ -164,7 +164,7 @@ jobs:
         if: steps.rede.outputs.trocar != 'sim'
         run: |
           mkdir -p dados/semfoto && cp -al dados/recortes dados/semfoto/recortes
-          rm dados/semfoto/recortes/fotos/senado-*.webp dados/semfoto/recortes/fotos/camara-*[02468].webp
+          rm -f dados/semfoto/recortes/fotos/senado-*.webp dados/semfoto/recortes/fotos/camara-*[02468].webp   # -f: o servidor do Senado pode não ter mandado nenhuma
           python scripts/montar_site.py --dados dados/semfoto --saida dados/semfoto/site
           python scripts/servir.py 8002 dados/semfoto/site &
           sleep 2
