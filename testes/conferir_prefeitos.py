@@ -25,7 +25,7 @@ from coleta.diarios_municipais import assinaturas  # noqa: E402
 from coleta.digisus import prefeito, relatorios  # noqa: E402
 from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
 from tratamento.nomes import citada, consertar, mesma_pessoa, simples  # noqa: E402
-from tratamento.prefeitos import Lugares, Prefeitos, ler_leituras, ler_partidos, quem_entra, tipo_manchete  # noqa: E402
+from tratamento.prefeitos import Lugares, Prefeitos, ler_leituras, ler_partidos, quem_entra, sigla, tipo_manchete  # noqa: E402
 
 HOJE = dt.date(2026, 12, 22)
 dia = lambda n: (HOJE - dt.timedelta(days=n)).isoformat()
@@ -63,6 +63,8 @@ MANCHETES = [
     ("Câmara rejeita pedido de cassação do prefeito de Serra Alta", None),
     ("Vice-prefeito de Serra Alta morre em acidente", None),
     ("Prefeito de Serra Alta entrega novas moradias", None),
+    ("Polícia prende segundo investigado pela execução do prefeito de Serra Alta", None),
+    ("Polícia investiga execução do prefeito de Serra Alta", "sai"),
 ]
 
 ATO = """DECRETO Nº 10, DE 21 DE DEZEMBRO DE 2026
@@ -228,6 +230,13 @@ def principal():
         confere("filiação lida muda o partido e não vira prova do cargo", (partido(filia("PSD", "2025-09-01")), partido({})[1]), ((("PSD", "segundo Jornal"), 1), 1))
         confere("registro velho do TSE não desfaz a filiação", partido(filia("PSD", "2025-09-01"), [["2025-10-01", "MDB"]])[0][0], "PSD")
         confere("registro mais novo com terceira sigla vale", partido(filia("PSD", "2025-09-01"), [["2026-11-06", "PL"]])[0][0], "PL")
+        confere("registro velho do TSE com a sigla da eleição não desfaz a filiação", partido(filia("PSD", "2025-09-01"), [["2026-11-06", "MDB"]])[0][0], "PSD")
+        def da_eleicao(sigla_2024, direcao=()):
+            q = Prefeitos(pasta, HOJE, (leituras, []), partidos={}).montar()
+            q.municipios[ibge]["eleito"].update(partido=sigla_2024, direcao=list(direcao))
+            return q._partido(ibge, "eleito", E, None)[:2]
+        confere("partido que mudou de nome sai com o nome novo", da_eleicao("PMB"), ("DEMOCRATA", "partido na eleição de 2024, quando se chamava PMB"))
+        confere("a mesma sigla escrita de dois jeitos vira uma só", (sigla("PC do B"), sigla("PCDOB"), sigla("PODE"), sigla(None)), ("PCdoB", "PCdoB", "PODE", None))
         confere("saiu do partido sem destino conhecido", partido(filia(None, "2026-04-06", deixou="MDB"))[0], (None, "deixou o MDB, segundo Jornal"))
         na_fila = {x["ibge"] for x in p.fila}
         confere("toda dúvida vai para a leitura do mês", {k for k, n in p.no_cargo.items() if n["situacao"] == "a_confirmar"} <= na_fila, True)

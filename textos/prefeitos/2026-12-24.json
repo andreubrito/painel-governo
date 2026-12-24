@@ -1,0 +1,472 @@
+{
+ "lido_em": "2026-12-24",
+ "leituras": [
+  {
+   "ibge": "3304300",
+   "municipio": "Rio Bonito",
+   "uf": "RJ",
+   "situacao": "vice",
+   "nome": "CARLOS MAGNO ALBINO PEREIRA",
+   "desde": "2026-12-10",
+   "partido": "PRD",
+   "fonte": "NC News",
+   "url": "https://ncnews.com.br/2026/12/13/quem-e-pastor-carlos-magno-vice-que-assumira-a-prefeitura-de-rio-bonito/",
+   "fonte_data": "2026-12-13",
+   "obs": "Tomou posse em 10/12/2026, um dia depois do assassinato do prefeito Marcos Abrahão."
+  }
+ ],
+ "partidos": [
+  {
+   "ibge": "2102556",
+   "municipio": "Campestre do Maranhão",
+   "uf": "MA",
+   "nome": "FERNANDO OLIVEIRA DA SILVA",
+   "partido": "REPUBLICANOS",
+   "fonte": "Imirante",
+   "url": "https://m.imirante.com/noticias/campestre-do-maranhao/2026/08/11/ipolitica-bermuda-diz-que-saiu-do-psb-em-2025-antes-de-expulsao",
+   "fonte_data": "2026-08-11"
+  },
+  {
+   "ibge": "2510808",
+   "municipio": "Patos",
+   "uf": "PB",
+   "nome": "JACOB SILVA SOUTO",
+   "partido": "REPUBLICANOS",
+   "fonte": "Jornal da Paraíba",
+   "url": "https://jornaldaparaiba.com.br/_/219640",
+   "fonte_data": "2026-07-18"
+  },
+  {
+   "ibge": "2600401",
+   "municipio": "Água Preta",
+   "uf": "PE",
+   "nome": "ANTONIO MANOEL DA SILVA",
+   "partido": "PP",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/bastidores-da-politica/2025/05/02/prefeito-e-vice-de-agua-preta-se-filiam-ao-uniao-progressista-de-eduardo-da-fonte-e-deixam-psb.html",
+   "fonte_data": "2025-05-02"
+  },
+  {
+   "ibge": "2606408",
+   "municipio": "Gravatá",
+   "uf": "PE",
+   "nome": "JOSELITO GOMES DA SILVA",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2026/02/07/raquel-lyra-fortalece-psd-no-agreste-com-filiacao-do-prefeito-padre-joselito-e-viviane-facundes.html",
+   "fonte_data": "2026-02-07"
+  },
+  {
+   "ibge": "2607000",
+   "municipio": "Inajá",
+   "uf": "PE",
+   "nome": "MARCELO MACHADO FREIRE",
+   "partido": "PSD",
+   "fonte": "Movimento Econômico",
+   "url": "https://movimentoeconomico.com.br/politica/2025/04/17/psd-prefeitos/",
+   "fonte_data": "2025-04-17"
+  },
+  {
+   "ibge": "2607901",
+   "municipio": "Jaboatão dos Guararapes",
+   "uf": "PE",
+   "nome": "LUIZ JOSÉ INOJOSA DE MEDEIROS",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2025/12/22/raquel-lyra-filia-prefeitos-de-jaboatao-e-camaragibe-ao-psd-nesta-segunda-22.html",
+   "fonte_data": "2025-12-22"
+  },
+  {
+   "ibge": "2608057",
+   "municipio": "Jatobá",
+   "uf": "PE",
+   "nome": "ROGÉRIO FERREIRA GOMES DA SILVA",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2025/03/27/prefeitos-de-jatoba-e-vertente-do-lerio-sao-os-mais-recentes-filiados-ao-psd-de-raquel-lyra.html",
+   "fonte_data": "2025-03-27"
+  },
+  {
+   "ibge": "2608503",
+   "municipio": "Lagoa de Itaenga",
+   "uf": "PE",
+   "nome": "DIMAS CAETANO DE SOUSA",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/bastidores-da-politica/2025/05/06/prefeito-de-lagoa-de-itaenga-se-torna-o-terceiro-gestor-a-deixar-republicanos-para-integrar-o-psd.html",
+   "fonte_data": "2025-05-06"
+  },
+  {
+   "ibge": "2609907",
+   "municipio": "Ouricuri",
+   "uf": "PE",
+   "nome": "FRANCISCO VICTOR RAMOS COELHO",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/bastidores-da-politica/2026/04/10/prefeito-de-ouricuri-deixa-republicanos-e-se-filia-ao-psd-ampliando-base-da-governadora-no-sertao.html",
+   "fonte_data": "2026-04-10"
+  },
+  {
+   "ibge": "2611200",
+   "municipio": "Poção",
+   "uf": "PE",
+   "nome": "JOAO GUILHERME VASCONCELOS DE SOUSA",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/bastidores-da-politica/2025/06/06/prefeito-de-pocao-guilherme-vasconcelos-deixa-o-mdb-e-se-filia-ao-psd-partido-de-raquel-lyra.html",
+   "fonte_data": "2025-06-06"
+  },
+  {
+   "ibge": "2611309",
+   "municipio": "Pombos",
+   "uf": "PE",
+   "nome": "ELIAS BATISTA DE LIMA",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2025/05/28/prefeito-de-pombos-elias-meu-fii-deixa-o-mdb-e-se-filia-ao-psd-reforcando-a-base-de-raquel-lyra.html",
+   "fonte_data": "2025-05-28"
+  },
+  {
+   "ibge": "2612208",
+   "municipio": "Salgueiro",
+   "uf": "PE",
+   "nome": "FÁBIO LISANDRO DE LIMA BARROS",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/2025/05/27/prefeito-de-salgueiro-fabinho-lisandro-se-filia-ao-psd-e-reforca-base-de-raquel-lyra.html",
+   "fonte_data": "2025-05-27"
+  },
+  {
+   "ibge": "2612471",
+   "municipio": "Santa Cruz da Baixa Verde",
+   "uf": "PE",
+   "nome": "ISMAEL QUINTINO LEITE DE SOUSA",
+   "partido": "PSD",
+   "fonte": "Diario de Pernambuco",
+   "url": "https://www.diariodepernambuco.com.br/politica/2025/12/11703519-tres-prefeitos-se-filiam-ao-psd-e-reforcam-base-de-raquel-lyra.html",
+   "fonte_data": "2025-12-22"
+  },
+  {
+   "ibge": "2614808",
+   "municipio": "Tacaratu",
+   "uf": "PE",
+   "nome": "WASHINGTON ANGELO DE ARAÚJO",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/bastidores-da-politica/2025/05/30/prefeito-de-tacaratu-washington-deixa-o-mdb-e-se-filia-ao-psd-de-raquel-lyra.html",
+   "fonte_data": "2025-05-30"
+  },
+  {
+   "ibge": "2615607",
+   "municipio": "Trindade",
+   "uf": "PE",
+   "nome": "HELBE DA SILVA RODRIGUES NASCIMENTO",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/bastidores-da-politica/2025/05/08/prefeita-de-trindade-se-filia-ao-psd-e-fortalece-base-politica-da-governadora-raquel-lyra.html",
+   "fonte_data": "2025-05-08"
+  },
+  {
+   "ibge": "3300258",
+   "municipio": "Arraial do Cabo",
+   "uf": "RJ",
+   "nome": "MARCELO MAGNO FELIX DOS SANTOS",
+   "partido": "PSD",
+   "fonte": "Diário do Rio",
+   "url": "https://diariodorio.com/prefeito-de-arraial-do-cabo-deixa-o-pl-e-entra-no-psd-de-eduardo-paes/",
+   "fonte_data": "2026-06-15"
+  },
+  {
+   "ibge": "3303708",
+   "municipio": "Paraíba do Sul",
+   "uf": "RJ",
+   "nome": "JULIO DE SOUZA BERNARDES",
+   "partido": "PSD",
+   "fonte": "Correio da Manhã",
+   "url": "https://www.correiodamanha.com.br/serrano/2026/11/338001-canelinha-fala-de-projeto-para-construcao-de-viaduto-na-br-393.html",
+   "fonte_data": "2026-11-26"
+  },
+  {
+   "ibge": "3547809",
+   "municipio": "Santo André",
+   "uf": "SP",
+   "nome": "GILVAN FERREIRA DE SOUZA JUNIOR",
+   "partido": "CIDADANIA",
+   "fonte": "Diário do Grande ABC",
+   "url": "https://www.dgabc.com.br/Noticia/4291319/gilvan-deixa-o-psdb-e-assina-ficha-de-filiacao-ao-cidadania-com-aceno-a-tarcisio",
+   "fonte_data": "2026-03-22"
+  },
+  {
+   "ibge": "3548807",
+   "municipio": "São Caetano do Sul",
+   "uf": "SP",
+   "nome": "ANACLETO CAMPANELLA JUNIOR",
+   "partido": "REPUBLICANOS",
+   "fonte": "ABC do ABC",
+   "url": "https://abcdoabc.com.br/tite-filiacao-republicanos-expulsao-pl/",
+   "fonte_data": "2026-05-14"
+  },
+  {
+   "ibge": "4100905",
+   "municipio": "Amaporã",
+   "uf": "PR",
+   "nome": "MARCOS MARIN",
+   "partido": "PSD",
+   "fonte": "Bem Paraná",
+   "url": "https://www.bemparana.com.br/publicacao/blogs/martha-feldens/psd-comemora-filiacao-de-27-prefeitos-nos-ultimos-dias-e-chega-a-191-em-todo-o-estado/",
+   "fonte_data": "2025-11-28"
+  },
+  {
+   "ibge": "4106308",
+   "municipio": "Corbélia",
+   "uf": "PR",
+   "nome": "THIAGO DAROSS STEFANELLO",
+   "partido": "PSD",
+   "fonte": "Bem Paraná",
+   "url": "https://www.bemparana.com.br/publicacao/blogs/martha-feldens/psd-comemora-filiacao-de-27-prefeitos-nos-ultimos-dias-e-chega-a-191-em-todo-o-estado/",
+   "fonte_data": "2025-11-28"
+  },
+  {
+   "ibge": "4115507",
+   "municipio": "Marumbi",
+   "uf": "PR",
+   "nome": "ELAINE MARIA FERREIRA COSTA",
+   "partido": null,
+   "fonte": "Revista Oeste",
+   "url": "https://revistaoeste.com/politica/7-prefeitos-deixam-o-pl-no-parana-depois-da-chegada-de-moro/",
+   "fonte_data": "2026-04-04",
+   "deixou": "PL"
+  },
+  {
+   "ibge": "4117305",
+   "municipio": "Ortigueira",
+   "uf": "PR",
+   "nome": "ARY DE OLIVEIRA MATTOS",
+   "partido": "PSD",
+   "fonte": "Bem Paraná",
+   "url": "https://www.bemparana.com.br/publicacao/blogs/martha-feldens/psd-comemora-filiacao-de-27-prefeitos-nos-ultimos-dias-e-chega-a-191-em-todo-o-estado/",
+   "fonte_data": "2025-11-28"
+  },
+  {
+   "ibge": "4124020",
+   "municipio": "Santa Tereza do Oeste",
+   "uf": "PR",
+   "nome": "AMARILDO RIGOLIN",
+   "partido": "PSD",
+   "fonte": "Bem Paraná",
+   "url": "https://www.bemparana.com.br/publicacao/blogs/martha-feldens/psd-comemora-filiacao-de-27-prefeitos-nos-ultimos-dias-e-chega-a-191-em-todo-o-estado/",
+   "fonte_data": "2025-11-28"
+  },
+  {
+   "ibge": "4205407",
+   "municipio": "Florianópolis",
+   "uf": "SC",
+   "nome": "TOPAZIO SILVEIRA NETO",
+   "partido": "PODE",
+   "fonte": "NSC Total",
+   "url": "https://www.nsctotal.com.br/?p=7979721",
+   "fonte_data": "2026-07-21"
+  },
+  {
+   "ibge": "5001102",
+   "municipio": "Aquidauana",
+   "uf": "MS",
+   "nome": "MAURO LUIZ BATISTA",
+   "partido": "PL",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/politica/filiacao-de-azambuja-ao-pl-marca-compromisso-de-fortalecer-a-direita/454733/",
+   "fonte_data": "2025-09-21"
+  },
+  {
+   "ibge": "5006309",
+   "municipio": "Paranaíba",
+   "uf": "MS",
+   "nome": "MAYCOL HENRIQUE QUEIROZ ANDRADE",
+   "partido": "PP",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/politica/prefeito-de-paranaiba-maycol-doido-declara-apoio-a-vander-no-senado/472222/",
+   "fonte_data": "2026-09-04"
+  },
+  {
+   "ibge": "5200829",
+   "municipio": "Amaralina",
+   "uf": "GO",
+   "nome": "DÁSIO MARQUES FERREIRA",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "5203104",
+   "municipio": "Baliza",
+   "uf": "GO",
+   "nome": "ILSON PEREIRA DE CARVALHO",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "5203500",
+   "municipio": "Bom Jesus de Goiás",
+   "uf": "GO",
+   "nome": "DANIEL VIEIRA RAMOS JUNIOR",
+   "partido": "UNIÃO",
+   "fonte": "O Hoje",
+   "url": "https://ohoje.com/2025/10/29/fortalecimento-do-mdb-e-ub-em-goias/",
+   "fonte_data": "2025-10-29"
+  },
+  {
+   "ibge": "5204003",
+   "municipio": "Cabeceiras",
+   "uf": "GO",
+   "nome": "JACO ISIDORO ROTTA",
+   "partido": "UNIÃO",
+   "fonte": "O Hoje",
+   "url": "https://ohoje.com/2025/10/29/fortalecimento-do-mdb-e-ub-em-goias/",
+   "fonte_data": "2025-10-29"
+  },
+  {
+   "ibge": "5204607",
+   "municipio": "Campestre de Goiás",
+   "uf": "GO",
+   "nome": "ESMERALDO CORREIA GUIMARÂES",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "5205406",
+   "municipio": "Ceres",
+   "uf": "GO",
+   "nome": "EDMARIO DE CASTRO BARBOSA",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "5208004",
+   "municipio": "Formosa",
+   "uf": "GO",
+   "nome": "SIMONE DIAS RIBEIRO DE MELO",
+   "partido": "UNIÃO",
+   "fonte": "O Hoje",
+   "url": "https://ohoje.com/2025/10/29/fortalecimento-do-mdb-e-ub-em-goias/",
+   "fonte_data": "2025-10-29"
+  },
+  {
+   "ibge": "5208152",
+   "municipio": "Gameleira de Goiás",
+   "uf": "GO",
+   "nome": "WIVVIANE DE CARVALHO DUARTE TELES",
+   "partido": "UNIÃO",
+   "fonte": "O Hoje",
+   "url": "https://ohoje.com/2025/10/29/fortalecimento-do-mdb-e-ub-em-goias/",
+   "fonte_data": "2025-10-29"
+  },
+  {
+   "ibge": "5209952",
+   "municipio": "Indiara",
+   "uf": "GO",
+   "nome": "MARCONI MACIEL DE MELO MATIAS",
+   "partido": "UNIÃO",
+   "fonte": "O Hoje",
+   "url": "https://ohoje.com/2025/10/29/fortalecimento-do-mdb-e-ub-em-goias/",
+   "fonte_data": "2025-10-29"
+  },
+  {
+   "ibge": "5210604",
+   "municipio": "Itaguaru",
+   "uf": "GO",
+   "nome": "JOAQUIM FERNANDO MOREIRA ARAÚJO",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "5213400",
+   "municipio": "Moiporá",
+   "uf": "GO",
+   "nome": "WILSON JOSÉ FERREIRA",
+   "partido": "MDB",
+   "fonte": "O Hoje",
+   "url": "https://ohoje.com/2025/10/29/fortalecimento-do-mdb-e-ub-em-goias/",
+   "fonte_data": "2025-10-29"
+  },
+  {
+   "ibge": "5214606",
+   "municipio": "Niquelândia",
+   "uf": "GO",
+   "nome": "CARLOS EDUARDO MOREIRA",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "5214879",
+   "municipio": "Nova Iguaçu de Goiás",
+   "uf": "GO",
+   "nome": "JOSE RIBEIRO DE ARAUJO",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "5215405",
+   "municipio": "Ouro Verde de Goiás",
+   "uf": "GO",
+   "nome": "RODRIGO PEREIRA FONSECA",
+   "partido": "MDB",
+   "fonte": "O Hoje",
+   "url": "https://ohoje.com/2025/10/29/fortalecimento-do-mdb-e-ub-em-goias/",
+   "fonte_data": "2025-10-29"
+  },
+  {
+   "ibge": "5219100",
+   "municipio": "Santa Bárbara de Goiás",
+   "uf": "GO",
+   "nome": "JOB MARTINS DE DEUS",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "5219258",
+   "municipio": "Santa Fé de Goiás",
+   "uf": "GO",
+   "nome": "VICTOR FERREIRA PARENTE",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "5219506",
+   "municipio": "Santa Rosa de Goiás",
+   "uf": "GO",
+   "nome": "ULISSES ALVES DE BRITO",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  },
+  {
+   "ibge": "5221007",
+   "municipio": "Taquaral de Goiás",
+   "uf": "GO",
+   "nome": "LORENA MACHADO NERI",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/mdb-filia-11-prefeitos-13-vices-e-projeta-eleger-ate-11-deputados-estaduais-827181/",
+   "fonte_data": "2026-05-18"
+  }
+ ],
+ "auditoria": []
+}

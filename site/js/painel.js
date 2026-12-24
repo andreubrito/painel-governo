@@ -128,7 +128,7 @@
   // ---------- links ----------
   function lParl(id, nome) { return id ? `<a href="/parlamentar?id=${encodeURIComponent(id)}">${esc(nome || id)}</a>` : esc(nome || ''); }
   // o nome que se lê (Republicanos, União Brasil) no lugar da sigla em maiúsculas da fonte
-  const PART = { REPUBLICANOS: 'Republicanos', SOLIDARIEDADE: 'Solidariedade', PODE: 'Podemos', PODEMOS: 'Podemos', AVANTE: 'Avante', 'UNIÃO': 'União Brasil', CIDADANIA: 'Cidadania', SD: 'Solidariedade', PCDOB: 'PCdoB', REDE: 'Rede', NOVO: 'Novo', 'MISSÃO': 'Missão', PATRIOTA: 'Patriota', 'DEMOCRACIA CRISTÃ': 'Democracia Cristã', MOBILIZA: 'Mobiliza', AGIR: 'Agir', 'S/PARTIDO': 'sem partido', 'S.PART.': 'sem partido' };
+  const PART = { REPUBLICANOS: 'Republicanos', SOLIDARIEDADE: 'Solidariedade', PODE: 'Podemos', PODEMOS: 'Podemos', AVANTE: 'Avante', 'UNIÃO': 'União Brasil', CIDADANIA: 'Cidadania', SD: 'Solidariedade', PCDOB: 'PCdoB', REDE: 'Rede', NOVO: 'Novo', 'MISSÃO': 'Missão', PATRIOTA: 'Patriota', 'DEMOCRACIA CRISTÃ': 'Democracia Cristã', MOBILIZA: 'Mobiliza', AGIR: 'Agir', DEMOCRATA: 'Democrata', 'S/PARTIDO': 'sem partido', 'S.PART.': 'sem partido' };
   const partido = s => PART[s] || s || '';
   // o partido sem deputado nem senador não tem página, e aparece sem link
   const COM_PAGINA = new Set(CFG.partidos || []);

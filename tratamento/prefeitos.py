@@ -27,6 +27,7 @@ import re
 
 import duckdb
 
+from .modelo import partido as sigla_do_partido
 from .nomes import citada, consertar, mesma_pessoa, partes, simples
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,6 +40,8 @@ DIAS_SUBSTITUICAO = {"vice": 21, "outro": 7}      # substituto assinando há mai
 DIAS_POSSE = 35             # entre a eleição suplementar e a posse passam de três a cinco semanas
 MANDATO_CURTO = 100         # mandato de semanas no CadSUAS é férias ou licença do titular
 RENUNCIA_2026 = "2026-04-04"   # seis meses antes do primeiro turno de 04/10/2026
+# Partido que mudou de nome depois da eleição de 2024: o mandato segue nele, com o nome novo
+NOME_NOVO = {"PMB": "DEMOCRATA"}      # TSE, sessão de 02/12/2025; é a sigla do registro de candidaturas de 2026
 
 NOME_FONTE = {"leitura": "Leitura de notícia ou ato", "diario": "Diário oficial dos municípios", "cadsuas": "CadSUAS (MDS)",
               "saude": "Relatório de gestão da saúde (DigiSUS)", "site": "Site da prefeitura"}
@@ -71,7 +74,9 @@ SAI = [re.compile(x) for x in (
 PROCESSO = [re.compile(x) for x in (
     r"\b(CASSA|CASSAM|CASSOU|CASSACAO D[EOA])\b.{0,30}\b(MANDATOS?|DIPLOMAS?|PREFEIT[OA]|CHAPA)\b", r"\bPREFEIT[OA]\b[^,:]{0,45}\bCASSAD[OA]\b",
     r"\bELEICA?O(ES)? SUPLEMENTAR(ES)?\b", r"\bE? ?ELEIT[OA] PREFEIT[OA]\b")]
-NAO_TROCA = re.compile(r"\b(EX (VICE )?PREFEIT|SUSPEIT|FILH[OA] D|NET[OA] D|ESPOSA|MARIDO D|MAE D|PAI D|CARRO (D|COM)|CONTRA (O |A )?(CARRO|PREFEIT)|(SOBRINH|IRM|ENTEAD|CUNHAD|PRIM|AV)(O|A|AO) D[EOA] PREFEIT|HOMENAGEIA|NOVA YORK|FERIAS|VIAGEM|VIAJA|"
+# a investigação de um crime continua depois de o vice já ter assumido: "Polícia prende segundo suspeito pela execução do prefeito"
+_CRIME = r"\b(PRENDE|PRENDEM|PRES[OA]S?|INVESTIGAD[OA]S?|ACUSAD[OA]S?|CONFESSA|DENUNCIAD[OA]S?|INDICIAD[OA]S?|CONDENAD[OA]S?|MANDANTES?|INQUERITO)\b.{0,60}\b(EXECUCAO|ASSASSINATO|MORTE|HOMICIDIO) D[OA] PREFEIT"
+NAO_TROCA = re.compile(_CRIME + r"|\b(EX (VICE )?PREFEIT|SUSPEIT|FILH[OA] D|NET[OA] D|ESPOSA|MARIDO D|MAE D|PAI D|CARRO (D|COM)|CONTRA (O |A )?(CARRO|PREFEIT)|(SOBRINH|IRM|ENTEAD|CUNHAD|PRIM|AV)(O|A|AO) D[EOA] PREFEIT|HOMENAGEIA|NOVA YORK|FERIAS|VIAGEM|VIAJA|"
                        r"DURANTE|AUSENCIA|CANDIDAT|HA \d+ ANOS|(19\d\d|20[01]\d|202[0-4])\b|SECRETARI[AO]|DIRETORIA|COORDENADORIA|RESPONSABILIDADE|"
                        r"VICE PREFEIT[OA]( D[EOA]S? [A-Z ]{3,30})? (E|FOI|SE|RENUNCIA|MORRE|PEDE)\b|(AFASTAMENTO|CASSACAO|RENUNCIA|MORTE|PRISAO) D[OA] VICE|"
                        r"(MANTEM|REJEITA|NEGA|ARQUIVA|ARQUIVAD[OA]|DERRUBA|REVERTE|ANULA|SUSPENDE|ENCERRA|PEDE|PEDEM|PEDIDOS? DE|TENTA)\b.{0,40}\b(CASSACAO|AFASTAMENTO|CASSAR|"
@@ -80,6 +85,11 @@ _SIGLAS = "PL|PT|PSD|PP|MDB|UNIAO|PSB|PSDB|PDT|REPUBLICANOS|PODEMOS|AVANTE|SOLID
 PARTIDO = [re.compile(x) for x in (
     rf"(?<!VICE )\bPREFEIT[OA]\b.{{0,60}}\b(SE FILIA|FILIA SE|FILIOU SE|SE FILIOU|TROCA|TROCOU|DEIXA|DEIXOU|MIGRA|MIGROU|ANUNCIA (FILIACAO|SAIDA|IDA))( D?AO?| D?O| PARA O| PELO)? (PARTIDO|{_SIGLAS})\b",
     r"\bFILIACAO D[OA] PREFEIT[OA]\b")]
+
+
+def sigla(s):
+    """A sigla num jeito só: o TSE escreve "PC do B" na eleição e "PCDOB" no cadastro de dirigentes."""
+    return sigla_do_partido(s) if s else s
 
 
 def quem_entra(titulo, pessoas, municipio):
@@ -191,7 +201,7 @@ def ler_partidos(pasta=LEITURAS):
     for a in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
         if re.fullmatch(r"\d{4}-\d\d-\d\d(-\d{4})?\.json", a):
             for x in _ler(os.path.join(pasta, a)).get("partidos") or []:
-                por[x["ibge"]].append(x)
+                por[x["ibge"]].append(x | {"partido": sigla(x["partido"])})
     return {k: sorted(v, key=lambda x: x["fonte_data"], reverse=True) for k, v in por.items()}
 
 
@@ -231,15 +241,20 @@ class Prefeitos:
             if ibge == "2605459":      # Fernando de Noronha é distrito estadual e não elege prefeito
                 continue
             e = tse.get(cod or "") or {}
+            for p in filter(None, (e.get("prefeito"), e.get("vice"))):
+                p["partido"] = sigla(p["partido"])
+                p["direcao"] = [[d[0], NOME_NOVO.get(sigla(d[1]), sigla(d[1])), *d[2:]] for d in p.get("direcao") or []]
+                if p.get("cand_2026"):
+                    p["cand_2026"]["partido"] = sigla(p["cand_2026"]["partido"])
             if (self.leituras.get(ibge) or {}).get("situacao") in ("interino", "outro"):     # quase sempre o presidente da Câmara
                 interinos[cod] = ibge
             self.municipios[ibge] = {"nome": nome, "uf": uf, "pop": pop, "eleito": e.get("prefeito"), "vice": e.get("vice"),
-                                     "candidatos": candidatos.get(cod or "") or []}
+                                     "candidatos": [[c[0], c[1], sigla(c[2]), c[3]] for c in candidatos.get(cod or "") or []]}
         vereadores = os.path.join(self.base, "eleicoes", "eleitos_2024.parquet")
         if interinos and os.path.exists(vereadores):
             for cod, *c in con.execute(f"select tse, nome, urna, partido, cast(data as varchar) from read_parquet('{vereadores}') where cargo = 13 and list_contains(?, tse)",
                                        [list(interinos)]).fetchall():
-                self.municipios[interinos[cod]]["candidatos"].append(c)
+                self.municipios[interinos[cod]]["candidatos"].append([c[0], c[1], sigla(c[2]), c[3]])
 
     def quem(self, ibge, nome):
         """"eleito", "vice" ou "outro": de quem é este nome no município."""
@@ -337,12 +352,13 @@ class Prefeitos:
     def _partido(self, ibge, papel, nome, leitura):
         """(sigla, de onde veio, data, endereço da matéria) do partido atual, ou o da eleição, dito como tal."""
         p = self.municipios[ibge].get(papel) or {}
-        direcao = [d for d in p.get("direcao") or [] if d[0] and (d[0] >= "2025" or simples(d[1]) == simples(p["partido"]))]
+        da_eleicao = NOME_NOVO.get(p.get("partido"), p.get("partido"))
+        direcao = [d for d in p.get("direcao") or [] if d[0] and (d[0] >= "2025" or simples(d[1]) == simples(da_eleicao))]
         lidas = [x for x in self.partidos.get(ibge) or [] if mesma_pessoa(nome, x["nome"])] + ([leitura] if leitura and leitura.get("partido") else [])
         if lidas:
             x = max(lidas, key=lambda x: x["fonte_data"])
             # o registro do TSE costuma guardar a sigla velha; só vale mais que a matéria quando é mais novo e traz uma terceira
-            outra = direcao and direcao[0][0] > x["fonte_data"] and simples(direcao[0][1]) not in (simples(x["partido"]), simples(p.get("partido")))
+            outra = direcao and direcao[0][0] > x["fonte_data"] and simples(direcao[0][1]) not in (simples(x["partido"]), simples(da_eleicao))
             if not outra:
                 return x["partido"], f"segundo {x['fonte']}" if x["partido"] else f"deixou o {x['deixou']}, segundo {x['fonte']}", x["fonte_data"], x["url"]
         cand = p.get("cand_2026")
@@ -351,7 +367,8 @@ class Prefeitos:
         if cand:
             return cand["partido"], "partido na eleição de 2026", "2026-10-04", None
         if p.get("partido"):
-            return p["partido"], "partido na eleição suplementar" if p.get("suplementar") else "partido na eleição de 2024", p["data"], None
+            return da_eleicao, ("partido na eleição suplementar" if p.get("suplementar") else "partido na eleição de 2024") + (
+                f", quando se chamava {p['partido']}" if da_eleicao != p["partido"] else ""), p["data"], None
         for c in self.municipios[ibge].get("candidatos") or []:   # interino, ou município sem eleito no arquivo do TSE: o partido em que a pessoa concorreu
             if mesma_pessoa(nome, c[0]) or simples(nome) == simples(c[1]):
                 return c[2], "partido na eleição de 2024", c[3], None
@@ -530,7 +547,7 @@ class Prefeitos:
                 "confirmados_30_dias": sum(bool(x["conferido_em"]) and len(x["conferido_em"]) >= 10 and self._dias(x["conferido_em"]) <= 30 for x in conf),
                 "partido_atual": sum(bool(x["partido"]) and not x["partido_fonte"].startswith("partido na eleição") for x in conf),
                 "partido_mudou": sum(1 for k, x in self.no_cargo.items() if x["papel"] in ("eleito", "vice") and x["partido"] and self.municipios[k][x["papel"]]
-                                     and simples(x["partido"]) != simples(self.municipios[k][x["papel"]]["partido"])),
+                                     and simples(x["partido"]) != simples(NOME_NOVO.get(self.municipios[k][x["papel"]]["partido"], self.municipios[k][x["papel"]]["partido"]))),
                 "auditados": len(aud), "auditados_certos": sum(a["resultado"] == "certo" for a in aud), "auditado_em": max((a["lido_em"] for a in aud), default=None),
                 "auditoria_ultima": [sum(a["resultado"] == "certo" for a in ultima), len(ultima)]}
 

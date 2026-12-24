@@ -31,6 +31,7 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
    "prefeitos deixam PARTIDO", e as páginas de notícias dos próprios partidos. Compare cada nome com o do painel antes de gravar.
    Anúncio de debandada costuma encolher: no Paraná, em março de 2026, falaram em 50 saídas e 6 se confirmaram. Convite, promessa e
    "deve se filiar" não contam. O registro de dirigentes do TSE atrasa e pode manter no comando quem já saiu.
+   Presença em reunião ou "prefeitos parceiros" também não prova filiação. Da matéria que traz lista, leia a lista inteira.
 4. Faça a auditoria: ache o nome de cada município da amostra por uma fonte sua, com data dos últimos 60 dias.
    Só depois de anotar os 40, abra `https://painel-governo.vercel.app/recortes/municipios.json` e compare. Diferença de
    grafia não é erro; pessoa diferente é. Erro achado vira também uma leitura, com `corrige: true`. Com dois erros ou mais, ache a
