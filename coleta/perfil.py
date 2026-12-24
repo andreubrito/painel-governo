@@ -30,6 +30,7 @@ from .http import FalhaDeColeta, em_paralelo, json_de, json_do_ibge
 IBGE = "https://servicodados.ibge.gov.br/api"
 IPEA = "https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='{}')?$select=SERCODIGO,VALDATA,VALVALOR,NIVNOME,TERCODIGO"
 DIAS_VALIDADE = 30
+FORMATO = 1   # some 1 ao mudar o que a coleta guarda: o dado anterior deixa de valer, mesmo dentro do prazo
 LOTE = 180
 FAIXAS = [93070, 93084, 93085, 93086, 93087, 93088, 93089, 93090, 93091, 93092, 93093, 93094, 93095, 93096, 93097, 93098, 49108, 49109, 60040, 60041, 6653]
 # (tabela, {variável: chave} ou {(variável, categoria): chave}, classificação pedida)
@@ -153,7 +154,7 @@ def _idhm(linhas):
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     os.makedirs(destino, exist_ok=True)
     ant = resumo_anterior(base_anterior)
-    if ant.get("municipios") and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino, ["perfil.parquet", "gentilico.json"]):
+    if ant.get("municipios") and ant.get("formato", 1) == FORMATO and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino, ["perfil.parquet", "gentilico.json"]):
         log(f"  perfil: lido em {ant['consultado_em']}; o dado vale por {DIAS_VALIDADE} dias")
         return ant | {"sem_mudanca": True}
     municipios = [str(x["municipio-id"]) for x in json_do_ibge(f"{IBGE}/v1/localidades/municipios?view=nivelado", tempo=180)]
@@ -172,7 +173,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     por = dict(con.execute("select chave, count(distinct loc) from p where length(loc) = 7 group by 1").fetchall())
     resumo = {"municipios": con.execute("select count(distinct loc) from p where length(loc) = 7 and chave = 'idade'").fetchone()[0], "numeros": len(linhas),
               "com_idhm": por.get("idhm", 0), "com_ideb": por.get("ideb_ai", 0), "com_receita": por.get("rec", 0), "gentilicos": len(gent),
-              "anos": anos, "anos_uf": {"idhm": anos_uf.get("idhm"), "mort": anos_uf.get("mort")}, "consultado_em": hoje.isoformat() if hoje else None, "avisos": []}
+              "anos": anos, "anos_uf": {"idhm": anos_uf.get("idhm"), "mort": anos_uf.get("mort")}, "consultado_em": hoje.isoformat() if hoje else None, "formato": FORMATO, "avisos": []}
     log(f"  perfil: {resumo['numeros']} números de {resumo['municipios']} municípios; IDHM de {resumo['com_idhm']}, Ideb de {resumo['com_ideb']} (até {anos.get('ideb_ai')}), "
         f"receitas de {resumo['com_receita']} (até {anos.get('rec')})")
     return resumo

@@ -28,6 +28,7 @@ from .http import FalhaDeColeta, json_do_ibge
 
 WFS = "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application%2Fjson"
 DIAS_VALIDADE = 60
+FORMATO = 1   # some 1 ao mudar o que a coleta guarda: o dado anterior deixa de valer, mesmo dentro do prazo
 TOLERANCIA = 5          # décimos de milésimo de grau, uns 55 metros: meio ponto da tela na maior aproximação do mapa
 AREA_MIN = 40           # no quadrado da mesma unidade, uns 0,5 hectare vezes cem: menor que isso não aparece
 PAISES = {"Bolivia": "Bolívia", "Colombia": "Colômbia", "Ecuador": "Equador", "Guyana": "Guiana", "Guyane": "Guiana Francesa", "Paraguay": "Paraguai", "Perú": "Peru",
@@ -159,7 +160,7 @@ def montar(ler):
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     os.makedirs(destino, exist_ok=True)
     ant = resumo_anterior(base_anterior)
-    if ant.get("sedes") and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino, ["carta.json.gz"]):
+    if ant.get("sedes") and ant.get("formato", 1) == FORMATO and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino, ["carta.json.gz"]):
         log(f"  carta: base cartográfica do IBGE lida em {ant['consultado_em']}; o dado vale por {DIAS_VALIDADE} dias")
         return ant | {"sem_mudanca": True}
     carta = montar(_camada)
@@ -167,6 +168,6 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         json.dump(carta, f, separators=(",", ":"))
     resumo = {"sedes": len(carta["sede"]), "rodovias": len(carta["rod"]), "aguas": len(carta["agua"]), "areas_urbanas": len(carta["urb"]), "paises": len(carta["pais"]),
               "pontos": sum(len(x[2]) // 2 for x in carta["rod"]) + sum(len(a) // 2 for p in carta["agua"] + carta["urb"] + [x[1] for x in carta["pais"]] for a in p),
-              "consultado_em": hoje.isoformat() if hoje else None, "avisos": []}
+              "consultado_em": hoje.isoformat() if hoje else None, "formato": FORMATO, "avisos": []}
     log(f"  carta: {resumo['sedes']} sedes, {resumo['rodovias']} traços de rodovia, {resumo['aguas']} águas e {resumo['areas_urbanas']} áreas urbanas, {resumo['pontos']} pontos")
     return resumo

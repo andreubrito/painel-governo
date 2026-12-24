@@ -112,7 +112,7 @@ def _votadas_de_antes(p, cfg, base_anterior, resumo, log):
     """As proposições de antes do ano inicial que têm página no site e que os arquivos anuais, um por ano do número, não trazem.
 
     São as que foram a voto no Plenário, aqui ou no Senado, e as que esperam prazo ou veto. Sem elas, a votação do PL 2630/2020 ou da
-    PEC 39/2022 não tinha página para abrir: eram 770 em 24/12/2026. Vale também a que a descrição da votação cita, porque a Câmara
+    PEC 39/2022 não tinha página para abrir: eram 787 em 24/12/2026. Vale também a que a descrição da votação cita, porque a Câmara
     registra o voto na proposição mais antiga entre as apensadas. Dois pedidos por proposição na primeira vez; depois, um, só das que
     ainda tramitam. Sem resposta, vale a linha da coleta anterior."""
     from recortes.leitura import proposicao_citada
