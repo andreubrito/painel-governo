@@ -9,7 +9,11 @@ Prefeito que concorre a outro cargo renuncia até seis meses antes da eleição 
 candidato a outro cargo em 2026 deixou a prefeitura. O partido atual sai do cargo de direção: o TSE não publica mais a lista
 de filiados com nome, mas publica os dirigentes, e boa parte dos prefeitos dirige o partido na própria cidade.
 
-As três listas se ligam pelo título de eleitor, que fica só na memória: nada além de nome, partido e datas é gravado.
+As três listas se ligam pelo título de eleitor, que não sai da coleta: ficam gravados nome, partido, datas e o número público de cada
+candidatura (SQ_CANDIDATO), que não identifica documento nenhum e é a chave dos outros arquivos do TSE (votos, bens, foto).
+
+Grava também candidaturas.parquet: cada candidato a prefeito, vice e vereador de 2024 e, quando ele concorreu de novo depois (suplementar ou
+2026), a última candidatura. Quem procura a de cada prefeito em exercício é tratamento/candidaturas.py.
 O dado anterior vale por uma semana (`DIAS_VALIDADE`), porque o arquivo de dirigentes é refeito aos domingos.
 """
 import csv
@@ -20,6 +24,8 @@ import shutil
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
 
+import duckdb
+
 from .arquivos import cabecalho, copiar_anterior, dias_desde, resumo_anterior
 from .http import baixar_arquivo, gravar_json
 
@@ -28,6 +34,7 @@ CAND_2024 = f"{RAIZ}/consulta_cand/consulta_cand_2024.zip"
 CAND_2026 = f"{RAIZ}/consulta_cand/consulta_cand_2026.zip"
 ORGAOS = f"{RAIZ}/orgao_partidario/orgao_partidario.zip"
 DIAS_VALIDADE = 7
+FORMATO = 2           # muda quando o que se guarda muda: o dado anterior no formato velho não serve (2: candidaturas.parquet)
 # Cargos de 2026 que obrigam o prefeito a renunciar (todos os outros cargos em disputa)
 SEM_TITULO = ("", "-1", "-4", "#NULO", "#NULO#", "#NE", "#NE#")
 
@@ -77,6 +84,28 @@ def eleitos(linhas):
     return por, {k: v for k, v in disputa.items() if "prefeito" not in por.get(k, {})}
 
 
+def candidaturas(arquivos, destino):
+    """Grava em `destino` os candidatos municipais de 2024 com a última candidatura de cada um (colunas u_*, vazias quando é a própria).
+
+    `arquivos`: os .csv de candidatos. O ano é o do arquivo do TSE: eleição suplementar feita em 2025 ou 2026 está no de 2024.
+    Na mesma data vale a que elegeu; sem ela, a que não foi anulada (quem trocou de cargo antes da eleição tem dois registros)."""
+    con = duckdb.connect()
+    con.execute(f"""create table c as select distinct cast(ANO_ELEICAO as integer) as ano, lpad(SG_UE, 5, '0') as tse, cast(CD_CARGO as integer) as cargo,
+            SQ_CANDIDATO as sq, trim(NM_CANDIDATO) as nome, trim(NM_URNA_CANDIDATO) as urna, strptime(DT_ELEICAO, '%d/%m/%Y')::date as data,
+            DS_SIT_TOT_TURNO like 'ELEITO%' as eleito, DS_SIT_TOT_TURNO like '#%' as nula, CD_GENERO = '4' as mulher,
+            case when regexp_full_match(trim(NR_TITULO_ELEITORAL_CANDIDATO), '[0-9]{{8,}}') then lpad(trim(NR_TITULO_ELEITORAL_CANDIDATO), 12, '0') end as titulo
+        from read_csv({arquivos!r}, delim=';', header=true, all_varchar=true, quote='"', encoding='latin-1', union_by_name=true)""")
+    con.execute(f"""copy (
+        with u as (select * from c where titulo is not null qualify row_number() over (partition by titulo order by data desc, eleito desc, nula, sq desc) = 1)
+        select c.tse, c.cargo, c.eleito, c.nome, c.urna, c.mulher, c.ano, c.sq, c.data,
+               case when u.sq <> c.sq then u.sq end as u_sq, case when u.sq <> c.sq then u.ano end as u_ano, case when u.sq <> c.sq then u.cargo end as u_cargo,
+               case when u.sq <> c.sq then u.data end as u_data, case when u.sq <> c.sq then u.nome end as u_nome
+        from c left join u using (titulo) where c.cargo in (11, 12, 13)
+        qualify row_number() over (partition by c.sq order by c.data desc, c.eleito desc) = 1
+        order by c.tse, c.cargo, c.nome, c.sq) to '{destino}' (format parquet, compression zstd)""")
+    return con.execute(f"select count(*) from read_parquet('{destino}')").fetchone()[0]
+
+
 def _dirigentes(args):
     """Dirigentes em exercício, de órgãos em vigor, cujo título está na lista. Telefone, e-mail e endereço nem são lidos."""
     zipf, nome, procurados = args
@@ -98,7 +127,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     os.makedirs(destino, exist_ok=True)
     hoje = hoje or dt.date.today()
     ant = resumo_anterior(base_anterior)
-    if ant.get("municipios") and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino):
+    if ant.get("municipios") and ant.get("formato") == FORMATO and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino):
         log(f"  prefeitos no TSE: arquivos lidos em {ant['consultado_em']}; o dado vale por {DIAS_VALIDADE} dias")
         return ant | {"sem_mudanca": True}
     tmp = os.path.join(destino, "_arquivo")
@@ -115,6 +144,14 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         if p is not None:
             p["cand_2026"] = {"cargo": r["DS_CARGO"].strip().capitalize(), "uf": r["SG_UF"], "partido": r["SG_PARTIDO"].strip(),
                               "situacao": r["DS_SIT_TOT_TURNO"].strip().capitalize()}
+
+    csvs = []
+    for zipf in (z24, z26):
+        with zipfile.ZipFile(zipf) as z:
+            csvs.append(z.extract(_nacional(zipf), tmp))
+    candidatos = candidaturas(csvs, os.path.join(destino, "candidaturas.parquet"))
+    for c in csvs:
+        os.remove(c)
 
     with zipfile.ZipFile(zorg) as z:
         csvs = sorted((i for i in z.infolist() if i.filename.endswith(".csv") and "BRASIL" not in i.filename), key=lambda i: -i.file_size)
@@ -138,7 +175,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     prefeitos = [m["prefeito"] for m in por.values() if "prefeito" in m]
     resumo = {"municipios": len(prefeitos), "suplementares": sum(p["suplementar"] for p in prefeitos),
               "concorreram_2026": sum("cand_2026" in p for p in prefeitos), "dirigentes": sum("direcao" in p for p in prefeitos),
-              "linhas_orgaos": lidas, "arquivo_orgaos_em": cabecalho(ORGAOS)[0], "consultado_em": hoje.isoformat(), "avisos": []}
+              "candidaturas": candidatos, "formato": FORMATO, "linhas_orgaos": lidas, "arquivo_orgaos_em": cabecalho(ORGAOS)[0], "consultado_em": hoje.isoformat(), "avisos": []}
     shutil.rmtree(tmp, ignore_errors=True)
     log(f"  prefeitos no TSE: {resumo['municipios']} eleitos ({resumo['suplementares']} em suplementar); {resumo['concorreram_2026']} concorreram em 2026; "
         f"{resumo['dirigentes']} dirigem partido hoje")

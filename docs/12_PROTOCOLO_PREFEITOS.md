@@ -1,6 +1,6 @@
 # Protocolo da base de prefeitos em exercício
 
-Versão 1, de 22/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque ele pretende abri-la ao público. **Ela ainda não está aberta.** Lugar, data, nome e canal de contato são decisão dele (seção 12).
+Versão 2, de 24/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque ele pretende abri-la ao público. **Ela ainda não está aberta.** Lugar, data, nome e canal de contato são decisão dele (seção 12).
 
 No Brasil não há cadastro público, permanente e com data que diga quem é o prefeito hoje. O TSE publica quem foi eleito. As listas de prefeitos encontradas até aqui repetem a eleição de 2024 ou não dizem como tratam as trocas. Esta base responde a outra pergunta: **quem está no cargo na data do retrato, e que prova sustenta isso**.
 
@@ -10,6 +10,7 @@ No Brasil não há cadastro público, permanente e com data que diga quem é o p
 - Cada nome traz grau de prova, fonte, endereço e data.
 - Sem prova suficiente, a linha sai **a confirmar**, sem nome e com o motivo. Nome errado é pior que dúvida.
 - O partido é informação separada, com prova própria. A certeza do nome não passa para o partido.
+- Cada nome traz também o número da última candidatura da pessoa no TSE (`SQ_CANDIDATO`), com o ano do arquivo, o cargo e a data da eleição. Vale a mais nova, a qualquer cargo e com qualquer resultado, em eleição comum ou suplementar. Ele liga a base aos votos, aos bens e à foto publicados pelo TSE. Fica vazio só para quem nunca concorreu ou quando o nome está a confirmar; nome sem número entra na fila do mês, porque quase sempre é grafia.
 - A base não traz telefone, e-mail, documento, endereço de pessoa, avaliação política nem apoio a governo.
 
 ## 2. Quem conta como prefeito em exercício
@@ -103,6 +104,7 @@ Segunda conferência, no mesmo dia, nos graus B e C: 3.825 dessas cidades têm r
 - dois erros ou mais na amostra de 40;
 - troca de prefeito em mais de 3% das cidades num mês, sinal de fonte com defeito;
 - qualquer nome sem fonte, data, endereço ou grau;
+- mais de 1% dos nomes sem o número da candidatura, ou o mesmo número em duas cidades;
 - qualquer CPF, telefone ou e-mail na planilha.
 
 `ferramentas/prefeitos/edicao.py` confere tudo isso e não grava a edição se algo falhar.
@@ -138,7 +140,7 @@ Crédito mínimo de quem usar a base: nome da base, edição, data do retrato e 
 
 ## 11. Dados pessoais
 
-- A base trata de agentes públicos no exercício do cargo e só guarda nome, nome de urna, cargo, partido e datas, todos já públicos.
+- A base trata de agentes públicos no exercício do cargo e só guarda nome, nome de urna, cargo, partido, número da candidatura e datas, todos já públicos. O título de eleitor, que liga a candidatura de 2024 à seguinte, é lido durante a coleta e não é gravado.
 - **Partido é dado pessoal sensível** na Lei Geral de Proteção de Dados (Lei 13.709/2018, art. 5º, II). A mesma lei dispensa o consentimento quando a própria pessoa tornou o dado público, sem afastar os direitos dela (art. 7º, § 4º), e manda respeitar a finalidade e a boa-fé de quem publicou (art. 7º, § 3º). Por isso a base só usa filiação publicada, diz de onde veio e atende a correção.
 - A base nunca usa relação de filiados obtida de outra forma.
 - Diários e sites trazem CPF, telefone e e-mail. Eles não são copiados, nem para rascunho, e a edição é varrida antes de sair.
@@ -164,3 +166,4 @@ Condições técnicas:
 | Versão | Data | O que mudou |
 |---|---|---|
 | 1 | 22/12/2026 | Primeira versão |
+| 2 | 24/12/2026 | Entra o número da última candidatura no TSE, a pedido do André |

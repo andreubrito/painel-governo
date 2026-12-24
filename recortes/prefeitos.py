@@ -15,6 +15,7 @@ import os
 import random
 
 from coleta.http import gravar_json
+from tratamento.candidaturas import CARGO, de_quem_governa
 from tratamento.nomes import mesma_pessoa, simples
 from tratamento.prefeitos import SITUACAO, Prefeitos, conferir_com_diarios
 
@@ -22,15 +23,17 @@ from tratamento.prefeitos import SITUACAO, Prefeitos, conferir_com_diarios
 AUDITORIA = {"A": 8, "B": 12, "C": 20}
 REGISTRO = "_prefeitos_registro"
 CAMPOS = ["ibge", "municipio", "uf", "populacao", "prefeito", "nome_de_urna", "situacao", "desde", "grau_de_prova", "conferido_em", "fontes", "motivo_da_duvida",
-          "partido", "partido_prova", "partido_fonte", "partido_data", "partido_endereco", "eleito", "partido_do_eleito", "eleito_em", "vice_da_chapa", "partido_do_vice"]
+          "partido", "partido_prova", "partido_fonte", "partido_data", "partido_endereco", "eleito", "partido_do_eleito", "eleito_em", "vice_da_chapa", "partido_do_vice",
+          "sq_candidato", "candidatura_ano", "candidatura_cargo", "candidatura_data"]
 
 
 def _linha(ibge, m, n, nome_proprio):
-    e, v = m["eleito"] or {}, m["vice"] or {}
+    e, v, c = m["eleito"] or {}, m["vice"] or {}, n["candidatura"] or {}
     prova = None if not n["partido"] else "eleição" if not n["partido_atual"] else "notícia ou ato" if n["partido_url"] else "registro do TSE"
     return [ibge, m["nome"], m["uf"], m["pop"], n["nome_completo"], n["nome"], n["rotulo"], n["desde"], n["grau"], n["conferido_em"],
             [[f["nome"], f["data"], f["url"]] for f in n["fontes"]], n["motivo"], n["partido"], prova, n["partido_fonte"], n["partido_data"], n["partido_url"],
-            nome_proprio(e["nome"]) if e.get("nome") else None, e.get("partido"), e.get("data"), nome_proprio(v["nome"]) if v.get("nome") else None, v.get("partido")]
+            nome_proprio(e["nome"]) if e.get("nome") else None, e.get("partido"), e.get("data"), nome_proprio(v["nome"]) if v.get("nome") else None, v.get("partido"),
+            c.get("sq"), c.get("ano"), CARGO.get(c.get("cargo")), c.get("data")]
 
 
 def registrar(base, hoje, p, fichas):
@@ -92,8 +95,18 @@ def gerar(base, hoje, saida, gravar, nome_urna, nome_proprio):
             "motivo": n["motivo"], "obs": n["obs"],
             "substituto": n["substituto"] and {k: n["substituto"][k] for k in ("nome", "desde", "data", "url")} if confirmado else None,
             "processo": n["processo"] and {k: n["processo"][k] for k in ("titulo", "data", "url")} if confirmado else None}
+    confirmados = {k: (n["situacao"], p.no_cargo[k]["nome"]) for k, n in fichas.items() if n["situacao"] != "a_confirmar"}
+    ultimas = de_quem_governa(base, confirmados)
+    for ibge, n in fichas.items():
+        n["candidatura"] = c = ultimas.get(ibge)
+        if c and not p.no_cargo[ibge]["urna"]:        # interino e quem o arquivo do TSE não traz como eleito
+            n["nome"] = nome_urna(c["urna"]) or n["nome"]
+    if ultimas:         # quase todo prefeito em exercício concorreu em 2024: sem número, ou o nome está escrito de outro jeito ou a pessoa nunca concorreu
+        p.fila += [{"ibge": k, "municipio": p.municipios[k]["nome"], "uf": p.municipios[k]["uf"], "pop": p.municipios[k]["pop"], "por": "candidatura", "nome": nome,
+                    "motivo": "Nome sem candidatura em 2024 no TSE.", "eleito": (p.municipios[k]["eleito"] or {}).get("nome"),
+                    "vice": (p.municipios[k]["vice"] or {}).get("nome"), "manchetes": []} for k, (_, nome) in confirmados.items() if k not in ultimas]
     diarios, diferentes = conferir_com_diarios(p)
-    cobertura = p.cobertura() | {"diarios_graus": diarios, "calculado_em": hoje.isoformat(), "leitura_em": max((x["lido_em"] for x in p.leituras.values()), default=None)}
+    cobertura = p.cobertura() | {"com_candidatura": len(ultimas), "diarios_graus": diarios, "calculado_em": hoje.isoformat(), "leitura_em": max((x["lido_em"] for x in p.leituras.values()), default=None)}
     gravar(saida, "prefeitos_cobertura.json", cobertura)
     gravar(saida, "prefeitos_base.json", {"calculado_em": hoje.isoformat(), "campos": CAMPOS, "linhas": [_linha(k, p.municipios[k], fichas[k], nome_proprio) for k in sorted(fichas)]})
     gravar(saida, "prefeitos_mudancas.json", registrar(base, hoje, p, fichas))

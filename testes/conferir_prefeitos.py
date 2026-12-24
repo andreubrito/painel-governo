@@ -23,7 +23,9 @@ sys.path.insert(0, RAIZ)
 from coleta.cadsuas import mandatos  # noqa: E402
 from coleta.diarios_municipais import assinaturas  # noqa: E402
 from coleta.digisus import prefeito, relatorios  # noqa: E402
+from coleta.prefeitos_tse import candidaturas  # noqa: E402
 from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
+from tratamento.candidaturas import escolher  # noqa: E402
 from tratamento.nomes import citada, consertar, mesma_pessoa, simples  # noqa: E402
 from tratamento.prefeitos import Lugares, Prefeitos, ler_leituras, ler_partidos, quem_entra, sigla, tipo_manchete  # noqa: E402
 
@@ -132,6 +134,29 @@ GRAUS = {"Confirmado pelo cadastro": "C", "Cadastro e relatório da saúde repet
          "Cadastro e diário trocam": "A", "Sem nenhuma fonte": None, "Relatório da saúde traz o vice": None}
 
 
+def ultimas_candidaturas(pasta):
+    """Grava dois arquivos no formato do TSE (2024 e 2026) e devolve a chapa do município 00001, como a coleta a deixa."""
+    campos = ["ANO_ELEICAO", "SG_UE", "CD_CARGO", "SQ_CANDIDATO", "NM_CANDIDATO", "NM_URNA_CANDIDATO", "DT_ELEICAO", "DS_SIT_TOT_TURNO", "CD_GENERO", "NR_TITULO_ELEITORAL_CANDIDATO"]
+    v24 = [("11", "100", "ANA PEREIRA LIMA", "ANA", "06/10/2024", "ELEITO", "4", "000000000101"), ("12", "101", "BRUNO COSTA REIS", "BRUNO", "06/10/2024", "ELEITO", "2", "000000000102"),
+           ("13", "102", "CARLA DIAS MELO", "CARLINHA", "06/10/2024", "ELEITO POR QP", "4", "000000000103"), ("13", "103", "CARLOS DIAS MELO", "CARLOS", "06/10/2024", "SUPLENTE", "2", "000000000104"),
+           ("13", "104", "DAVI NUNES ROCHA", "DAVI", "06/10/2024", "#NULO", "2", "000000000105"), ("12", "105", "DAVI NUNES ROCHA", "DAVI", "06/10/2024", "NÃO ELEITO", "2", "000000000105"),
+           ("11", "106", "EVA SOUZA PINTO", "EVA", "06/10/2024", "NÃO ELEITO", "4", "000000000106"), ("11", "107", "EVA SOUZA PINTO", "EVA", "25/10/2026", "ELEITO", "4", "000000000106"),
+           ("13", "108", "JOSE SILVA", "ZE DO POSTO", "06/10/2024", "ELEITO POR MÉDIA", "2", "000000000107"), ("13", "109", "JOSE SILVA", "ZE DA FEIRA", "06/10/2024", "ELEITO POR QP", "2", "000000000108"),
+           ("13", "110", "RUI BARROS LEAL", "RUI", "06/10/2024", "ELEITO POR QP", "2", "#NULO"), ("13", "111", "FABIO GOMES SA", "FABIO", "06/10/2024", "ELEITO POR QP", "2", "000000000109")]
+    v26 = [("7", "900", "CARLA DIAS MELO", "CARLINHA", "04/10/2026", "NÃO ELEITO", "4", "000000000103"), ("6", "901", "MARTA VIEIRA LOPES", "MARTA", "04/10/2026", "SUPLENTE", "4", "000000000109"),
+           ("6", "902", "EVA SOUZA PINTO", "EVA", "04/10/2026", "#NULO", "4", "000000000106")]
+    arqs = []
+    for ano, ue, linhas in (("2024", "00001", v24), ("2026", "PE", v26)):
+        arqs.append(os.path.join(pasta, f"c{ano}.csv"))
+        with open(arqs[-1], "w", encoding="latin-1") as f:
+            f.write("\n".join(";".join(f'"{v}"' for v in x) for x in [campos] + [(ano, ue, *y) for y in linhas]) + "\n")
+    destino = os.path.join(pasta, "candidaturas.parquet")
+    candidaturas(arqs, destino)
+    r = duckdb.execute("select * replace (cast(data as varchar) as data, cast(u_data as varchar) as u_data) from read_parquet(?) where tse = '00001'", [destino])
+    nomes = [d[0] for d in r.description]
+    return [dict(zip(nomes, x)) for x in r.fetchall()]
+
+
 def montar_base(pasta):
     linhas, tse, visto, diarios, sites, manchetes, leituras, saude = [], {}, {}, [], {}, [], {}, {}
     for i, (_, f, _, _) in enumerate(CASOS):
@@ -208,6 +233,23 @@ def principal():
     pag = texto("<div>Prefeita</div><h2>Zenaide Coutinho</h2><p>Vice-Prefeito</p><h2>Otacílio Moura</h2>")
     confere("site mostra a prefeita", list(mostrados(pag, gente, "Serra Alta")), ["eleito"])
     confere("página do vice", [pagina_do_vice("https://x.gov.br/governo/vice-prefeito/"), pagina_do_vice("https://x.gov.br/prefeito-e-vice/")], [True, False])
+
+    with tempfile.TemporaryDirectory() as pasta:
+        chapa = ultimas_candidaturas(pasta)
+        def ultima(situacao, nome):
+            x = escolher(situacao, nome, chapa)
+            return x and (x["sq"], x["ano"], x["cargo"], x["data"])
+        confere("candidatura do prefeito eleito", ultima("eleito", "Ana P. Lima"), ("100", 2024, 11, "2024-10-06"))
+        confere("candidatura do vice que assumiu", ultima("vice", "BRUNO COSTA REIS"), ("101", 2024, 12, "2024-10-06"))
+        confere("vereadora interina que concorreu de novo em 2026", ultima("interino", "CARLA DIAS MELO"), ("900", 2026, 7, "2026-10-04"))
+        confere("suplente só com o nome igual, e não a irmã eleita", ultima("interino", "CARLOS DIAS MELO"), ("103", 2024, 13, "2024-10-06"))
+        confere("dois registros na mesma eleição: vale o que não foi anulado", ultima("outro", "DAVI NUNES ROCHA"), ("105", 2024, 12, "2024-10-06"))
+        confere("eleita em suplementar depois de outubro de 2026", ultima("suplementar", "EVA SOUZA PINTO"), ("107", 2024, 11, "2026-10-25"))
+        confere("dois vereadores com o mesmo nome: sem número", ultima("interino", "JOSE SILVA"), None)
+        confere("sem título no registro: vale a própria candidatura", ultima("interino", "RUI BARROS LEAL"), ("110", 2024, 13, "2024-10-06"))
+        confere("título repetido em outra pessoa não liga as duas", ultima("interino", "FABIO GOMES SA"), ("111", 2024, 13, "2024-10-06"))
+        confere("quem nunca concorreu fica sem número", ultima("outro", "GIL TORRES PAZ"), None)
+        confere("vice não é procurado entre os vereadores", ultima("vice", "CARLA DIAS MELO"), None)
 
     with tempfile.TemporaryDirectory() as pasta:
         leituras = montar_base(pasta)

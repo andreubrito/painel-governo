@@ -276,6 +276,7 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if 0 < r.get("suplementares", 0) < 300 else erro)(f"{r.get('suplementares')} eleitos em eleição suplementar")
             (ok if 0 < r.get("concorreram_2026", 0) < 600 else erro)(f"{r.get('concorreram_2026')} prefeitos eleitos aparecem como candidatos em 2026")
             (ok if r.get("dirigentes", 0) >= 1000 else erro)(f"{r.get('dirigentes')} prefeitos dirigem partido hoje, segundo o TSE")
+            (ok if r.get("candidaturas", 0) >= 450_000 else erro)(f"{r.get('candidaturas')} candidatos municipais de 2024 com o número da última candidatura")
             m = _encolheu(resumo, resumo_anterior, "dirigentes")
             (aviso if m else ok)(m or "prefeitos que dirigem partido: sem queda relevante")
         elif fonte == "cadsuas":

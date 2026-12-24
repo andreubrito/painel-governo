@@ -591,18 +591,18 @@ class _Gerador:
         self.tem_mapa = True
 
     def _fotos(self):
-        tse = dict(self.q("select ibge, tse from mun"))
-        no_cargo = {i: f.get("no_cargo") for i, f in self.f.items()}
-        lista = {i: {"uf": x["uf"], "pop": x["pop"], "tse": tse.get(i)} for i, x in self.T.lista.items()}
-        quem = fotos_tse.candidaturas(self.base, no_cargo, lista)
-        for i, (_, mulher) in quem.items():
-            self.f[i]["no_cargo"]["mulher"] = mulher          # só para escrever "prefeita", "eleita"; sem candidatura achada, o texto fica neutro
-        uf_de, maiores = (lambda i: lista[i]["uf"]), (lambda i: -(lista[i]["pop"] or 0))
-        arg = (self.m.hoje,)
+        uf_de, maiores = (lambda i: self.T.lista[i]["uf"]), (lambda i: -(self.T.lista[i]["pop"] or 0))
+        arg, por_ano = (self.m.hoje,), {}
+        for i, f in self.f.items():
+            c = f["no_cargo"].pop("candidatura", None) if f.get("no_cargo") else None
+            if c:
+                f["no_cargo"]["mulher"] = c["mulher"]         # só para escrever "prefeita", "eleita"; sem candidatura achada, o texto fica neutro
+                por_ano.setdefault(c["ano"], {})[i] = c["sq"]
         for uf in fotos_tse.governadores(self.base, self.saida, *arg):
             self.e[uf]["foto"] = 1
-        for i in fotos_tse.retratos(self.base, self.saida, "pref", 2024, {i: sq for i, (sq, _) in quem.items()}, uf_de, maiores, *arg):
-            self.f[i]["no_cargo"]["foto"] = 1
+        for ano, alvo in sorted(por_ano.items()):
+            for i in fotos_tse.retratos(self.base, self.saida, "pref", ano, alvo, uf_de, maiores, *arg):
+                self.f[i]["no_cargo"]["foto"] = 1
         for uf, sem in fotos_tse.folhas(self.base, self.saida, "cand", 2026, getattr(self, "cand_sq", {}), lambda uf: uf, lambda uf: uf, *arg).items():
             self.uf[uf]["cand_sem_foto"] = sem
         for i, sem in fotos_tse.folhas(self.base, self.saida, "ver", 2024, getattr(self, "ver_sq", {}), uf_de, maiores, *arg).items():

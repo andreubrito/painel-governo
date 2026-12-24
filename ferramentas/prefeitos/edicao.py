@@ -61,9 +61,14 @@ COLUNAS = [
     ("eleito_em", "Data da eleição."),
     ("vice_da_chapa", "Vice eleito na mesma chapa."),
     ("partido_do_vice", "Partido do vice na data da eleição."),
+    ("sq_candidato", "Número (SQ_CANDIDATO) da última candidatura de quem está no cargo, no registro do TSE, a qualquer cargo e com qualquer resultado. É a chave dos arquivos do TSE (votos, bens, foto). Leia como texto. Vazio quando a pessoa não concorreu ou o nome está a confirmar."),
+    ("candidatura_ano", "Ano do arquivo de candidatos do TSE em que o número está; o número só é único junto com o ano. Eleição suplementar feita depois de 2024 fica no arquivo de 2024."),
+    ("candidatura_cargo", "Cargo que a pessoa disputou nessa candidatura."),
+    ("candidatura_data", "Data dessa eleição."),
 ]
+SEM_CANDIDATURA = 0.01       # confirmados sem candidatura achada: hoje são raros; mais que isso é nome mal ligado ao TSE, e não prefeito que nunca concorreu
 CREDITOS = [
-    ("Tribunal Superior Eleitoral, dados abertos", "eleitos, suplementares, candidatos e dirigentes de partido", "Livre com crédito (Creative Commons Atribuição; Portaria TSE 93/2021)"),
+    ("Tribunal Superior Eleitoral, dados abertos", "eleitos, suplementares, candidatos, número da candidatura e dirigentes de partido", "Livre com crédito (Creative Commons Atribuição; Portaria TSE 93/2021)"),
     ("CadSUAS, Ministério do Desenvolvimento e Assistência Social", "prefeito informado pela prefeitura", "Livre (Decreto 8.777/2016)"),
     ("DigiSUS Gestor, Ministério da Saúde", "prefeito nos relatórios de gestão da saúde", "Livre (Decreto 8.777/2016)"),
     ("Diários oficiais dos municípios (associações estaduais e DOM/SC)", "quem assina os atos", "Ato oficial não tem direito autoral (Lei 9.610/1998, art. 8º, IV)"),
@@ -103,6 +108,11 @@ def conferir(linhas, cobertura, mudancas, tem_anterior):
     r.append((not soltos, f"dúvida sai sem nome e com motivo; fora disso: {len(soltos)} {soltos[:5] or ''}".strip()))
     sigla = [x["ibge"] for x in certos if bool(x["partido"]) != bool(x["partido_prova"]) or x["partido_prova"] == "notícia ou ato" and not x["partido_endereco"].startswith("http")]
     r.append((not sigla, f"toda sigla diz de onde veio; sem isso: {len(sigla)} {sigla[:5] or ''}".strip()))
+    sem = [x["ibge"] for x in certos if not x["sq_candidato"]]
+    r.append((len(sem) <= SEM_CANDIDATURA * len(certos), f"{len(certos) - len(sem)} de {len(certos)} nomes com o número da última candidatura; sem ele: {len(sem)} {sem[:5] or ''}".strip()))
+    torto = [x["ibge"] for x in linhas if len({bool(x[c]) for c in ("sq_candidato", "candidatura_ano", "candidatura_cargo", "candidatura_data")}) > 1 or x["sq_candidato"] and not x["prefeito"]]
+    pares = [(x["candidatura_ano"], x["sq_candidato"]) for x in certos if x["sq_candidato"]]
+    r.append((not torto and len(set(pares)) == len(pares), f"número da candidatura sempre com ano, cargo e data, e nunca em duas cidades; fora disso: {len(torto) + len(pares) - len(set(pares))}"))
     pessoal = [x["ibge"] for x in linhas if any(PESSOAL.search(v) for v in x.values())]
     r.append((not pessoal, f"sem CPF, telefone ou e-mail; achados: {len(pessoal)} {pessoal[:5] or ''}".strip()))
     contagem = {g: sum(x["grau_de_prova"] == g for x in linhas) for g in "ABC"}
