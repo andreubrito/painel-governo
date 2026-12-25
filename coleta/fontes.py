@@ -252,15 +252,16 @@ FONTES = {
         "aviso": "Só o Novo PAC Seleções, em que a prefeitura ou o estado inscreve a proposta. As obras escolhidas direto pelo governo federal não têm lista aberta por município e não entram. A lista é relida uma vez por semana.",
     },
     "prefeitos_tse": {
-        "nome": "Tribunal Superior Eleitoral — prefeitos eleitos, suplementares e dirigentes de partido",
+        "nome": "Tribunal Superior Eleitoral — prefeitos eleitos, suplementares e registros de partido",
         "pagina": "https://dadosabertos.tse.jus.br/",
         "documentacao": "https://dadosabertos.tse.jus.br/dataset/candidatos-2024",
         "servicos": [
             ("Prefeitos e vices eleitos, com as eleições suplementares", "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip", "2026-12-22"),
             ("Prefeitos que concorreram a outro cargo em 2026", "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2026.zip", "2026-12-22"),
-            ("Dirigentes dos partidos (partido atual do prefeito)", "https://cdn.tse.jus.br/estatistica/sead/odsele/orgao_partidario/orgao_partidario.zip", "2026-12-22"),
+            ("Dirigentes dos partidos, com os postos já encerrados (partido atual do prefeito)", "https://cdn.tse.jus.br/estatistica/sead/odsele/orgao_partidario/orgao_partidario.zip", "2026-12-24"),
+            ("Contas anuais dos partidos: contribuições de filiados (partido atual do prefeito)", "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas_anual_partidaria/prestacao_contas_anual_partidaria_2026.zip", "2026-12-24"),
         ],
-        "aviso": "O TSE diz quem foi eleito, não quem está no cargo. O partido atual só é conhecido quando o prefeito dirige o partido ou concorreu em 2026.",
+        "aviso": "O TSE diz quem foi eleito, não quem está no cargo. O partido atual só aparece quando o prefeito assumiu posto de direção no partido, contribuiu como filiado ou concorreu em 2026. A lista de filiados só é publicada durante o período eleitoral.",
     },
     "cadsuas": {
         "nome": "CadSUAS (MDS) — prefeito informado por cada prefeitura",

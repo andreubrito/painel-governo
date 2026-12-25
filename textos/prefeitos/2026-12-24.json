@@ -325,7 +325,8 @@
    "partido": "UNIÃO",
    "fonte": "O Hoje",
    "url": "https://ohoje.com/2025/10/29/fortalecimento-do-mdb-e-ub-em-goias/",
-   "fonte_data": "2025-10-29"
+   "fonte_data": "2025-10-29",
+   "conferido_em": "2026-12-24"
   },
   {
    "ibge": "5204607",
@@ -418,16 +419,6 @@
    "fonte_data": "2026-05-18"
   },
   {
-   "ibge": "5215405",
-   "municipio": "Ouro Verde de Goiás",
-   "uf": "GO",
-   "nome": "RODRIGO PEREIRA FONSECA",
-   "partido": "MDB",
-   "fonte": "O Hoje",
-   "url": "https://ohoje.com/2025/10/29/fortalecimento-do-mdb-e-ub-em-goias/",
-   "fonte_data": "2025-10-29"
-  },
-  {
    "ibge": "5219100",
    "municipio": "Santa Bárbara de Goiás",
    "uf": "GO",
@@ -475,7 +466,8 @@
    "partido": "PSD",
    "fonte": "Koiote",
    "url": "https://koiote.com.br/gamaliel-andrade-e-o-11o-prefeito-uniao-brasil/",
-   "fonte_data": "2026-07-16"
+   "fonte_data": "2026-07-16",
+   "conferido_em": "2026-12-24"
   },
   {
    "ibge": "1303205",
@@ -858,16 +850,6 @@
    "fonte_data": "2026-07-18"
   },
   {
-   "ibge": "2929404",
-   "municipio": "São Miguel das Matas",
-   "uf": "BA",
-   "nome": "VALDELINO DE JESUS SANTOS",
-   "partido": "AVANTE",
-   "fonte": "Bahia Notícias",
-   "url": "https://www.bahianoticias.com.br/municipios/noticia/45512-prefeito-de-sao-miguel-das-matas-baleia-filia-se-ao-avante-e-fortalece-base-de-jeronimo",
-   "fonte_data": "2025-06-02"
-  },
-  {
    "ibge": "4322707",
    "municipio": "Vera Cruz",
    "uf": "RS",
@@ -1076,6 +1058,166 @@
    "fonte": "Fonte 83",
    "url": "https://fonte83.com.br/politica/eleicoes-2026/prefeito-de-sao-joao-do-rio-do-peixe-filiado-ao-psb-declara-apoio-a-cicero-lucena-ao-governo-da-paraiba/",
    "fonte_data": "2026-02-09"
+  },
+  {
+   "ibge": "2603454",
+   "municipio": "Camaragibe",
+   "uf": "PE",
+   "nome": "DIEGO DA ROCHA CABRAL",
+   "partido": "PSD",
+   "fonte": "Portal de Prefeitura",
+   "url": "https://portaldeprefeitura.com.br/pernambuco/raquel-lyra-filia-prefeitos-de-jaboatao-e-camaragibe-ao-psd/611296/",
+   "fonte_data": "2025-12-22"
+  },
+  {
+   "ibge": "2611804",
+   "municipio": "Ribeirão",
+   "uf": "PE",
+   "nome": "ANA CAROLINA COELHO JORDÃO",
+   "partido": "PSD",
+   "fonte": "Diario de Pernambuco",
+   "url": "https://www.diariodepernambuco.com.br/politica/2026/06/11715887-carol-brito-prefeita-de-ribeirao-deixa-psb-e-se-filia-ao-psd-de-raquel-lyra.html",
+   "fonte_data": "2026-06-05"
+  },
+  {
+   "ibge": "2611002",
+   "municipio": "Petrolândia",
+   "uf": "PE",
+   "nome": "FABIANO JAQUES MARQUES",
+   "partido": "CIDADANIA",
+   "fonte": "Blog do Finfa",
+   "url": "https://blogdofinfa.com.br/2026/08/fabiano-marques-prefeito-de-petrolandia-assume-presidencia-estadual-do-cidadania-em-pernambuco.html",
+   "fonte_data": "2026-08-01"
+  },
+  {
+   "ibge": "2607307",
+   "municipio": "Ipubi",
+   "uf": "PE",
+   "nome": "JOÃO MARCOS SIQUEIRA TORRES",
+   "partido": "PSB",
+   "fonte": "Folha de Pernambuco",
+   "url": "https://www.folhape.com.br/colunistas/blogdafolha/prefeito-que-apoiava-raquel-e-presidia-o-psd-em-ipubi-anuncia-apoio-a-joao-e-filia-se-ao-psb/56582/",
+   "fonte_data": "2026-04-08"
+  },
+  {
+   "ibge": "2408003",
+   "municipio": "Mossoró",
+   "uf": "RN",
+   "nome": "MARCOS ANTONIO BEZERRA DE MEDEIROS",
+   "partido": "REPUBLICANOS",
+   "fonte": "Agora RN",
+   "url": "https://agorarn.com.br/politica/marcos-medeiros-reforma-secretariado-mossoro/",
+   "fonte_data": "2026-11-12"
+  },
+  {
+   "ibge": "4306056",
+   "municipio": "Cristal",
+   "uf": "RS",
+   "nome": "MARCELO LUIS KROLOW",
+   "partido": "PL",
+   "fonte": "Acústica FM",
+   "url": "https://acusticafm.com.br/prefeito-cristal-rompe-psdb-e-alianca-com-o-pl/",
+   "fonte_data": "2026-10-23"
+  },
+  {
+   "ibge": "5215405",
+   "municipio": "Ouro Verde de Goiás",
+   "uf": "GO",
+   "nome": "RODRIGO PEREIRA FONSECA",
+   "partido": "MDB",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/politica/prefeito-de-ouro-verde-sai-do-pl-se-filia-ao-mdb-e-com-vereadores-do-pl-apoia-projeto-de-daniel-vilela-801467/",
+   "fonte_data": "2026-03-06"
+  },
+  {
+   "ibge": "5219001",
+   "municipio": "Sanclerlândia",
+   "uf": "GO",
+   "nome": "JOSÉ LAGARES DA CRUZ",
+   "partido": "MDB",
+   "fonte": "Mais Goiás",
+   "url": "https://www.maisgoias.com.br/politica/prefeito-de-sanclerlandia-deixa-psdb-filia-se-ao-mdb-e-reforca-apoio-a-daniel-vilela/",
+   "fonte_data": "2026-08-14"
+  },
+  {
+   "ibge": "2106607",
+   "municipio": "Matões",
+   "uf": "MA",
+   "nome": "RAIMUNDO NONATO MEDEIROS CARVALHO",
+   "partido": "PSDB",
+   "fonte": "Café Quente Notícias",
+   "url": "https://cafequentenoticias.com.br/noticias/sete-prefeitos-se-filiam-ao-psdb-durante-convencao-partidaria-realizada-em-sao-luis/",
+   "fonte_data": "2026-08-05"
+  },
+  {
+   "ibge": "2111953",
+   "municipio": "Sucupira do Riachão",
+   "uf": "MA",
+   "nome": "WALTERLINS RODRIGUES DE AZEVEDO",
+   "partido": "PSDB",
+   "fonte": "Café Quente Notícias",
+   "url": "https://cafequentenoticias.com.br/noticias/sete-prefeitos-se-filiam-ao-psdb-durante-convencao-partidaria-realizada-em-sao-luis/",
+   "fonte_data": "2026-08-05"
+  },
+  {
+   "ibge": "2105005",
+   "municipio": "Humberto de Campos",
+   "uf": "MA",
+   "nome": "LUIS FERNANDO SILVA DOS SANTOS",
+   "partido": "PSDB",
+   "fonte": "Café Quente Notícias",
+   "url": "https://cafequentenoticias.com.br/noticias/sete-prefeitos-se-filiam-ao-psdb-durante-convencao-partidaria-realizada-em-sao-luis/",
+   "fonte_data": "2026-08-05"
+  },
+  {
+   "ibge": "2106003",
+   "municipio": "Lima Campos",
+   "uf": "MA",
+   "nome": "JAILSON FAUSTO ALVES",
+   "partido": "PSDB",
+   "fonte": "Café Quente Notícias",
+   "url": "https://cafequentenoticias.com.br/noticias/sete-prefeitos-se-filiam-ao-psdb-durante-convencao-partidaria-realizada-em-sao-luis/",
+   "fonte_data": "2026-08-05"
+  },
+  {
+   "ibge": "2111706",
+   "municipio": "São Vicente Ferrer",
+   "uf": "MA",
+   "nome": "ADRIANO MACHADO DE FREITAS",
+   "partido": "PSDB",
+   "fonte": "Café Quente Notícias",
+   "url": "https://cafequentenoticias.com.br/noticias/sete-prefeitos-se-filiam-ao-psdb-durante-convencao-partidaria-realizada-em-sao-luis/",
+   "fonte_data": "2026-08-05"
+  },
+  {
+   "ibge": "2109106",
+   "municipio": "Presidente Dutra",
+   "uf": "MA",
+   "nome": "RAIMUNDO ALVES CARVALHO",
+   "partido": "PSDB",
+   "fonte": "Café Quente Notícias",
+   "url": "https://cafequentenoticias.com.br/noticias/sete-prefeitos-se-filiam-ao-psdb-durante-convencao-partidaria-realizada-em-sao-luis/",
+   "fonte_data": "2026-08-05"
+  },
+  {
+   "ibge": "2104701",
+   "municipio": "Graça Aranha",
+   "uf": "MA",
+   "nome": "UBIRAJARA RAYOL SOARES",
+   "partido": "PSDB",
+   "fonte": "Café Quente Notícias",
+   "url": "https://cafequentenoticias.com.br/noticias/sete-prefeitos-se-filiam-ao-psdb-durante-convencao-partidaria-realizada-em-sao-luis/",
+   "fonte_data": "2026-08-05"
+  },
+  {
+   "ibge": "2929404",
+   "municipio": "São Miguel das Matas",
+   "uf": "BA",
+   "nome": "VALDELINO DE JESUS SANTOS",
+   "partido": "AVANTE",
+   "fonte": "Bahia Notícias",
+   "url": "https://www.bahianoticias.com.br/municipios/noticia/45512-prefeito-de-sao-miguel-das-matas-baleia-filia-se-ao-avante-e-fortalece-base-de-jeronimo",
+   "fonte_data": "2025-06-02"
   }
  ],
  "auditoria": []

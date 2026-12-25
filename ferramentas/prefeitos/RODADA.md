@@ -10,7 +10,7 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
 
 - `fila`: municípios a ler, na ordem. `por` diz o motivo: `dúvida` (nome a confirmar), `temporário` (vice ou interino em exercício,
   que pode ter acabado), `substituição` (outra pessoa assina no diário há sete dias ou mais), `processo` (cassação ou
-  eleição suplementar no noticiário), `partido` (notícia de troca de partido) e `candidatura` (nome confirmado sem candidatura de 2024 no TSE: quase
+  eleição suplementar no noticiário), `partido` (notícia de troca de partido, ou duas fontes com siglas diferentes para a mesma pessoa) e `candidatura` (nome confirmado sem candidatura de 2024 no TSE: quase
   sempre é grafia; corrija o `nome` da leitura para o do registro. Se a pessoa nunca concorreu, não há o que fazer). Traz o eleito, o vice e as manchetes.
 - `auditoria`: 40 municípios confirmados, sorteados no mês (8 do grau de prova A, 12 do B e 20 do C), sem o nome que o painel mostra.
 - `diferentes_do_diario`: cidades em que os cadastros trazem um nome e o diário oficial, outro. O painel já usa o do diário; serve
@@ -32,11 +32,16 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
    "prefeitos deixam PARTIDO", e as páginas de notícias dos próprios partidos. Compare cada nome com o do painel antes de gravar.
    Anúncio de debandada costuma encolher: no Paraná, em março de 2026, falaram em 50 saídas e 6 se confirmaram. Convite, promessa e
    "deve se filiar" não contam. O registro de dirigentes do TSE atrasa e pode manter no comando quem já saiu.
-   Presença em reunião ou "prefeitos parceiros" também não prova filiação. Da matéria que traz lista, leia a lista inteira.
+   Presença em reunião ou "prefeitos parceiros" também não prova filiação. Da matéria que traz lista, leia a lista inteira. Lista de
+   balanço ("mais de dez prefeitos deixam o PSB") mistura quem se filiou com quem só apoia: para cada nome, ache a matéria da filiação.
+   Lista divulgada pelo próprio partido se confere numa segunda matéria: em 16/12/2026 o PSD do Piauí anunciou sete prefeitos, e dois não foram ao ato.
+   Nos casos em que a matéria e o TSE discordam (`partido_duvida` na base), procure a notícia seguinte. Se ela confirma a matéria, repita a
+   entrada em `partidos` com `conferido_em`; se confirma o TSE, escreva a sigla nova com essa fonte; sem prova, não mexa, e o aviso continua.
 4. Faça a auditoria: ache o nome de cada município da amostra por uma fonte sua, com data dos últimos 60 dias.
    Só depois de anotar os 40, abra `https://painel-governo.vercel.app/recortes/municipios.json` e compare. Diferença de
    grafia não é erro; pessoa diferente é. Erro achado vira também uma leitura, com `corrige: true`. Com dois erros ou mais, ache a
-   causa e corrija a regra ou a fonte antes da edição do mês.
+   causa e corrija a regra ou a fonte antes da edição do mês. Na mesma pesquisa, anote também o partido (`partido_lido` e
+   `partido_resultado`: `certo`, `errado` ou `sem_fonte`), só com fonte publicada depois da eleição: é assim que se mede o erro da sigla.
 5. Grave `textos/prefeitos/DIA.json` com `lido_em`, `leituras`, `partidos` e `auditoria` (campos em `textos/prefeitos/LEIA-ME.md`).
 6. Rode `python3 testes/conferir_prefeitos.py` e corrija até passar.
 7. Publique: commit só de `textos/prefeitos/` (prefixo `data:`), pedido de revisão e, com os testes verdes, merge (squash). Confira

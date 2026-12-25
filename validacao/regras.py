@@ -301,6 +301,10 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if r.get("candidaturas", 0) >= 450_000 else erro)(f"{r.get('candidaturas')} candidatos municipais de 2024 com o número da última candidatura")
             m = _encolheu(resumo, resumo_anterior, "dirigentes")
             (aviso if m else ok)(m or "prefeitos que dirigem partido: sem queda relevante")
+            (ok if r.get("com_registro", 0) >= 1500 else erro)(f"{r.get('com_registro')} municípios com registro de partido no TSE depois da eleição")
+            (ok if r.get("anos_contas") else aviso)(f"contas anuais dos partidos lidas: {', '.join(map(str, r.get('anos_contas') or [])) or 'nenhuma'}")
+            m = _encolheu(resumo, resumo_anterior, "com_registro")
+            (aviso if m else ok)(m or "registros de partido depois da eleição: sem queda relevante")
         elif fonte == "cadsuas":
             r = resumo or {}
             (ok if r.get("prefeituras", 0) >= 5450 else erro)(f"{r.get('prefeituras')} prefeituras na lista do CadSUAS (esperado: 5.569)")

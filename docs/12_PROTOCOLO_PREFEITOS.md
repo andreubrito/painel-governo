@@ -76,15 +76,25 @@ O grau aparece em toda linha e em toda ficha. Quem usa a base escolhe o corte: p
 
 ## 6. Partido
 
-Nenhum órgão publica a filiação atual dos prefeitos. O TSE só divulga a relação de filiados entre o começo das convenções e o fim do prazo para contestar candidaturas, e a certidão de filiação é restrita à própria pessoa (Resolução TSE 23.596/2019, art. 26, com a redação da Resolução 23.655/2021). A base usa três níveis, sempre à vista:
+Nenhum órgão publica a filiação atual dos prefeitos. O TSE só divulga a relação de filiados entre o começo das convenções e o fim do prazo para contestar candidaturas, e a certidão de filiação é restrita à própria pessoa (Resolução TSE 23.596/2019, art. 26, com a redação da Resolução 23.655/2021). Fora desse período, o serviço público de consulta à relação de filiados não responde (testado em 24/12/2026). A base usa três níveis, sempre à vista:
 
 | Prova do partido | O que é |
 |---|---|
 | **notícia ou ato** | Filiação publicada por imprensa, partido ou órgão público, com data e endereço. Convite, promessa e "deve se filiar" não contam |
-| **registro do TSE** | A pessoa dirige o partido na cidade, no estado ou no país, segundo o TSE |
+| **registro do TSE** | Depois da eleição, a pessoa assumiu posto de direção no partido (em vigor ou já encerrado), contribuiu como filiada ou concorreu em 2026. Ou dirige, desde antes da eleição, o partido por que se elegeu |
 | **eleição** | Sigla em que a pessoa concorreu. Pode ter mudado, e a base diz isso |
 
-Quando a notícia só diz que a pessoa saiu do partido, a sigla fica vazia. Um registro do TSE mais novo que a notícia, com uma terceira sigla, passa à frente. Partido que mudou de nome depois da eleição aparece com o nome novo (o PMB é Democrata desde dezembro de 2025).
+As contribuições vêm das contas anuais que os partidos entregam ao TSE, na linha "contribuições de filiados", que a lei distingue das doações de quem não é filiado. Valem com três travas: só pagamento feito depois da eleição, só com dois pagamentos ou mais, e só quando o CPF do contribuinte é o do candidato registrado no TSE. Sem CPF para comparar, o nome tem de ser igual e a conta, a do diretório da própria cidade. Doação comum não prova filiação e não é usada.
+
+Quando as fontes discordam:
+
+1. A notícia lida vale mais que o registro do TSE anterior a ela.
+2. Registro do TSE mais novo que a notícia, com uma terceira sigla, passa à frente.
+3. Registro mais novo com a sigla da eleição não passa: os partidos demoram a atualizar os diretórios. A notícia fica, e a coluna `partido_duvida` avisa.
+4. Entre dois postos, vale o que está em vigor. Se a pessoa aparece em dois partidos, vale o mais novo, com o aviso.
+5. Todo caso com aviso entra na fila da leitura mensal. O aviso só sai quando alguém acha a notícia que resolve.
+
+Quando a notícia só diz que a pessoa saiu do partido, a sigla fica vazia. Partido que mudou de nome depois da eleição aparece com o nome novo (o PMB é Democrata desde dezembro de 2025).
 
 ## 7. Como o erro é medido
 
@@ -140,7 +150,7 @@ Crédito mínimo de quem usar a base: nome da base, edição, data do retrato e 
 
 ## 11. Dados pessoais
 
-- A base trata de agentes públicos no exercício do cargo e só guarda nome, nome de urna, cargo, partido, número da candidatura e datas, todos já públicos. O título de eleitor, que liga a candidatura de 2024 à seguinte, é lido durante a coleta e não é gravado.
+- A base trata de agentes públicos no exercício do cargo e só guarda nome, nome de urna, cargo, partido, número da candidatura e datas, todos já públicos. O título de eleitor, que liga a candidatura de 2024 à seguinte, e o CPF, que liga a candidatura à contribuição de filiado, são públicos nos arquivos do TSE, são lidos durante a coleta e não são gravados nem publicados.
 - **Partido é dado pessoal sensível** na Lei Geral de Proteção de Dados (Lei 13.709/2018, art. 5º, II). A mesma lei dispensa o consentimento quando a própria pessoa tornou o dado público, sem afastar os direitos dela (art. 7º, § 4º), e manda respeitar a finalidade e a boa-fé de quem publicou (art. 7º, § 3º). Por isso a base só usa filiação publicada, diz de onde veio e atende a correção.
 - A base nunca usa relação de filiados obtida de outra forma.
 - Diários e sites trazem CPF, telefone e e-mail. Eles não são copiados, nem para rascunho, e a edição é varrida antes de sair.
