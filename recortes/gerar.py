@@ -1187,8 +1187,12 @@ class Recortes:
             if x["fase"] in EM_ANDAMENTO:
                 fases[x["fase"]][x["tipo"]] += 1
         # projetos de lei e emendas à Constituição do Executivo ainda em andamento, do último registro mais antigo ao mais novo
-        parados = sorted((x for x in self.carteira if x["fase"] in ("Câmara", "Senado") and x["ult"]), key=lambda x: (x["ult"], x["chave"]))[:5]
-        return {"parados": [[x["chave"], curto(x["ementa"], 110), x["fase"], x["ult"], x["sit"], self._apelidos().get(x["chave"])] for x in parados],
+        casas = sorted((x for x in self.carteira if x["fase"] in ("Câmara", "Senado") and x["ult"]), key=lambda x: (x["ult"], x["chave"]))
+        parados = casas[:5]
+        # quantos deles estão sem registro novo há até 30 dias, 90, 180, um ano e mais de um ano
+        dias_sem = [(self.hoje - dt.date.fromisoformat(x["ult"][:10])).days for x in casas]
+        sem_registro = [sum(1 for d in dias_sem if a < d <= b) for a, b in ((-10 ** 6, 30), (30, 90), (90, 180), (180, 365), (365, 10 ** 6))]
+        return {"parados": [[x["chave"], curto(x["ementa"], 110), x["fase"], x["ult"], x["sit"], self._apelidos().get(x["chave"])] for x in parados], "sem_registro": sem_registro,
                 "ate": ate, "dias": sorted(dias, key=lambda x: (x[0], x[1])),
                 "mpvs": [[x["chave"], x["apelido"] or curto(x["ementa"], 90), x["prazo_fim"], x["dias"], x["prorrogada"], x["situacao"]] for x in pz["mpvs"]],
                 "vetos": [len(pz["vetos"]), sum(1 for v in pz["vetos"] if v["sobrestando"])],

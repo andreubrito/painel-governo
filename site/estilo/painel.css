@@ -201,6 +201,7 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .abas--area{gap:0;border-bottom-color:var(--line-2)}
 .abas--area a{flex:1 1 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:58px;padding:0 14px;border-bottom-width:3px;color:var(--ink);font-size:18px;line-height:26px}
 .abas--area:has(small) a{min-height:74px}
+.abas--area:not(:has(> :nth-child(4))) a{flex:none;padding-right:32px}   /* com duas ou três abas, cada uma fica do tamanho do nome */
 .abas--area a:hover{color:var(--area)}
 .abas--area a[aria-current="page"]{color:var(--area);font-weight:500;background:var(--area-lav)}
 .abas--area small{font-size:13.5px;line-height:19px;font-weight:400;color:var(--sec)}
@@ -292,7 +293,7 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .tres > .carregando{grid-column:1/-1}
 .tres > section{display:flex;flex-direction:column;min-width:0;padding:26px 28px 8px;border-radius:20px;background:var(--tinta)}
 .tres h2{font-size:20px;line-height:28px;font-weight:400}
-.tres__f{font-size:19px;line-height:26px}
+.tres__f{font-size:19px;line-height:26px;text-wrap:pretty}
 .tres__f strong{display:block;margin:8px 0 2px -.03em;font-size:68px;line-height:72px;font-weight:300;letter-spacing:-.05em;white-space:nowrap}
 .tres__f .pal{font-size:46px;letter-spacing:-.035em}
 .tres ul{margin-top:18px}
@@ -300,7 +301,7 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .tres__i{display:flex;justify-content:space-between;align-items:baseline;gap:2px 14px}
 .tres__i > span{flex:none;font-size:14px;color:var(--sec)}
 .tres__x{display:block;margin-top:1px;font-size:15px;line-height:21px;color:var(--sec)}
-.tres__x--2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tres__x--2,.tres__x--3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tres__x--3{-webkit-line-clamp:3}
 .tres__r{padding:11px 0;border-top:1px solid var(--line-2);font-size:15px;line-height:21px;color:var(--sec)}
 .tres__f + .tres__r{margin-top:18px}
 .fch .tres__ir{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-top:auto;border-top:1px solid var(--line-2)}
@@ -315,11 +316,12 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .banda--cinza::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--tinta)}
 .banda__tit{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 40px}
 .banda__tit h2{font-size:36px;line-height:44px;font-weight:400;letter-spacing:-.025em}
-.banda__tit p{margin-top:6px;font-size:18px;line-height:26px;max-width:76ch;color:var(--sec)}
+.banda__tit p{margin-top:6px;font-size:18px;line-height:26px;max-width:76ch;color:var(--sec);text-wrap:pretty}
 .banda__tit .bt{flex:none}
 .banda > .fx,.banda > div > .fx:first-child{border-top:0;padding-top:34px}
 .banda .fx{padding-bottom:20px}
 .banda .fonte{margin-top:18px}
+.banda--cinza :is(.msg,.tag:not(.tag--camara,.tag--senado)){background:var(--branco)}
 /* quatro números que levam cada um à sua tabela */
 .quatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border:solid var(--line);border-width:1px 0}
 .quatro a{min-width:0;padding:18px 16px 18px 24px;border-left:1px solid var(--line)}
@@ -1184,6 +1186,10 @@ html:has(.jan[open]){overflow:hidden}
   .tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}
   .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3,h2 + .sub,.abas{break-after:avoid}
   .q.i:not(:has(.grafico)){break-inside:auto}.grafico{break-inside:avoid}details:is(.mais,:has(> summary.lnk)):not([open]){display:none}
+  /* Hoje no Congresso: no papel, os quadros e as faixas viram contorno e fio, sem fundo */
+  .tres{margin-bottom:26px}.tres > section{padding:18px 20px 10px;border:1px solid var(--line-2);border-radius:14px;background:none}.tres .cheio{border:2px solid var(--area);background:none;color:inherit}
+  .tres .cheio :is(.tres__i > span,.tres__x,.tres__r){color:var(--sec)}.tres .cheio :is(li,.tres__r){border-color:var(--line-2)}.fch .tres__ir,.banda__tit .bt,.cal ~ .nota a{display:none}
+  .banda{padding:24px 0 12px;border-top:1px solid var(--line-2)}.banda--cinza::before{display:none}.banda__tit{break-after:avoid}.cal,.quatro,.tres > section{break-inside:avoid}.cal td{border:1px solid var(--line-2)}.cal td:empty{border:0}
   .impresso,.so-papel{display:block}.so-papel{margin:12px 0 0;font-size:13px;color:var(--sec)}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
 }
 
@@ -1193,6 +1199,7 @@ html:has(.jan[open]){overflow:hidden}
 }
 @media screen and (min-width:1081px){.abas--pg:has(> :nth-child(7)) button{padding:0 10px}}
 html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alguma aba não cabe inteira: saem todas (P.abasDaFicha mede) */
+@media screen and (max-width:1180px){.abas--area:has(small) a{min-height:58px}.abas--area small{display:none}}   /* as notas das sete abas do Congresso não cabem em linha */
 @media screen and (max-width:1279px){
   .tipos:has(> :nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -1214,7 +1221,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .porta__fig{max-width:440px}
   .porta__fig--mapa{align-items:flex-start}.porta__fig--mapa svg{height:auto;width:100%}
   .agora header,.agora > div{padding:0}
-  .abas--area a,.abas--area:has(small) a{min-height:58px;padding:0 12px;font-size:17px}.abas--area small{display:none}
+  .abas--area a{padding:0 clamp(6px,1.4vw - 5.4px,12px);font-size:17px}
   .tres{gap:14px}.tres > section{padding:22px 20px 6px}.tres__f strong{font-size:54px;line-height:60px}.tres__f .pal{font-size:36px}
 }
 @media screen and (min-width:861px) and (max-width:1080px){.fch .fatos > :nth-child(4){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+4){border-top:1px solid var(--line)}}
@@ -1235,7 +1242,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .cab .abas{flex-basis:calc(100% + 2*var(--m));margin-left:calc(-1*var(--m));margin-right:calc(-1*var(--m))}
   .bloco + .bloco,.fonte + .bloco,.fch + .bloco{margin-top:36px;padding-top:28px}
   .cab__acha{grid-template-columns:minmax(0,1fr);gap:28px 0}
-  .abas--area{gap:0;padding:0 calc(var(--m) - 14px)}.abas--area a{flex:none;padding:0 14px;font-size:18px}
+  .abas--area{gap:0;padding:0 calc(var(--m) - 12px)}.abas--area a,.abas--area:not(:has(> :nth-child(4))) a{flex:none;padding:0 12px}
   .tres{grid-template-columns:minmax(0,1fr);margin-bottom:40px}.tres__f strong{font-size:60px;line-height:64px}.tres__f .pal{font-size:44px}
   .banda{padding:36px 0 32px}.banda__tit{flex-direction:column;align-items:flex-start}.banda__tit h2{font-size:29px;line-height:36px}.banda__tit p{font-size:17px;line-height:25px}
   .quatro{grid-template-columns:repeat(2,minmax(0,1fr))}.quatro a{padding:14px 8px 14px 16px}.quatro a:nth-child(odd){border-left:0;padding-left:0}.quatro a:nth-child(n+3){border-top:1px solid var(--line)}
@@ -1338,7 +1345,8 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .sv__b{margin-top:14px}.sems{gap:1px}.sv-nav{gap:8px}.sv-nav .bt{padding:0 13px}
   .dias{gap:0 8px}.dias > *{font-size:14px;line-height:20px}.dias__h{height:120px}.dias .sub{font-size:13px;line-height:17px}
   .pau{grid-template-columns:minmax(0,1fr);font-size:16px;line-height:23px}.pau__d{text-align:left}
-  .casa-tit h2{font-size:27px;line-height:34px}.duas{grid-template-columns:minmax(0,1fr)}
+  .casa-tit h2{font-size:27px;line-height:34px}.duas{grid-template-columns:minmax(0,1fr)}.duas--mps > :nth-child(2){display:none}
+  #hojeCarteira td:first-child .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
   .mud :is(th,td){padding-right:8px}.mud td{font-size:15px}
   .mud--3 thead{display:none}.mud--3 tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.mud--3 td{border:0!important;padding:0!important}
   .mud--3 td:first-child{order:2;color:var(--sec);font-size:14px}.mud--3 td:nth-child(3){order:3;grid-column:1/-1;padding-left:44px!important;color:var(--sec);font-size:14px}
@@ -1360,6 +1368,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   /* só no celular a fila de medidas corre para o lado; dali para cima ela quebra em duas linhas */
   .rola{flex-wrap:nowrap;margin-inline:calc(-1*var(--m));padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.rola::-webkit-scrollbar{display:none}.rola button{flex:none;white-space:nowrap}
   .regs{gap:22px 24px}.regs strong{font-size:24px;line-height:32px}
+  .cal th,.cal__d,.cal button b{padding-left:5px}.cal__d{letter-spacing:-.02em}
   .regs--a{grid-template-columns:minmax(0,1fr);gap:20px}.regs--a strong{font-size:28px;line-height:36px}   /* a comparação que abre maior ocupa a largura toda do celular */
   .cmp__l{columns:1}
   .abre{margin-bottom:26px}

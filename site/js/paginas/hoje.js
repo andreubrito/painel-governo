@@ -54,23 +54,22 @@
      destaque), t (o que ele conta), l (até três linhas: [título, à direita, texto]) e r (o resto, numa frase). A regra é a mesma
      todo dia e está descrita em /sobre#leitura. */
   function quadroPrazos(h) {
-    const ab = h.prazos_7 || [], urg = ab.filter(p => p.dias <= 1), l = urg.length ? urg : ab, resto = urg.length ? ab.length - urg.length : 0;
-    const qual = p => p.tipo === 'MP' ? 'fim da validade' : 'sanção ou veto';
+    const por = prazosPorData(h), ab = h.prazos_7 || [], urg = ab.filter(p => p.dias <= 1), l = urg.length ? urg : ab, dias = new Set(l.map(p => p.fim.slice(0, 10)));
+    const qual = p => p.tipo === 'MP' || p.tipo === 'mp' ? 'fim da validade' : 'sanção ou veto';
+    // uma linha por dia: "Segunda-feira, 11/01 · faltam 18 dias · 29 projetos à espera de sanção ou veto, entre eles…"
+    const porDia = ([d, g]) => {
+      const nomes = g.filter(p => p.apelido).slice(0, 2).map(p => esc(p.apelido)), so = g.length === nomes.length ? ': ' : g.every(p => p.tipo === 'mp') ? ', entre elas ' : ', entre eles ';
+      return [`<a href="/congresso?dia=${d}#vence" data-dia="${d}">${P.maiuscula(diaSemana(d))}, ${ddmm(d)}</a>`, faltam(g[0].dias), enumera(porTipo(g)) + (nomes.length ? so + enumera(nomes) : '')];
+    };
+    // até três prazos, um por linha, e os dias seguintes até completar três linhas; mais do que isso, uma linha por dia
+    const linhas = (itens, lado, vistos) => itens.length > 3 ? por.slice(0, 3).map(porDia) : itens.map(p => [nomePrazo(p), lado(p), nomeOuResumo(p)]).concat(por.filter(x => !vistos.has(x[0])).slice(0, 3 - itens.length).map(porDia));
     if (l.length) {
-      const dias = [...new Set(l.map(p => p.fim.slice(0, 10)))], verbo = l.length === 1 ? 'prazo vence' : 'prazos vencem';
-      const t = !urg.length ? `${verbo} nos próximos 7 dias` : `${verbo} ${dias.length > 1 ? 'entre hoje e amanhã' : l[0].dias ? 'amanhã' : 'hoje'}`;
-      const fim = ab[ab.length - 1].fim;
-      return {
-        peso: urg.length ? 100 : 60, n: num(l.length), t,
-        // até três prazos, um por linha; mais do que isso, uma linha por dia
-        l: l.length <= 3 ? l.map(p => [nomePrazo(p), urg.length ? qual(p) : ddmm(p.fim), nomeOuResumo(p)])
-          : dias.slice(0, 3).map(d => { const g = l.filter(p => p.fim.slice(0, 10) === d); return [lk(`/congresso?dia=${d}#vence`, `${P.maiuscula(diaSemana(d))}, ${ddmm(d)}`), num(g.length), enumera(g.map(p => esc(p.identificacao || rotProp(p.chave))), 3)]; }),
-        r: resto ? `${resto === 1 ? 'Outro vence' : `Outros ${num(resto)} vencem`} até ${ddmm(fim)}.` : '',
-      };
+      const t = `${l.length === 1 ? 'prazo vence' : 'prazos vencem'} ${!urg.length ? 'nos próximos 7 dias' : dias.size > 1 ? 'entre hoje e amanhã' : l[0].dias ? 'amanhã' : 'hoje'}`;
+      return { peso: urg.length ? 100 : 60, n: num(l.length), t, l: linhas(l, p => urg.length ? qual(p) : ddmm(p.fim), dias), r: '' };
     }
-    const [dia, g] = prazosPorData(h)[0] || [];
-    return dia ? { peso: 10, n: ddmm(dia), t: `é o próximo dia com prazo, daqui a ${pl(g[0].dias, 'dia', 'dias')}`, l: g.slice(0, g.length > 3 ? 2 : 3).map(p => [nomePrazo(p), '', nomeOuResumo(p)]), r: g.length > 3 ? `E mais ${num(g.length - 2)} no mesmo dia.` : '' }
-      : { peso: 0, n: 'Sem prazo', t: `até ${ddmm((h.quadro || {}).ate || h.hoje)}`, l: [], r: '' };
+    const [dia, g] = por[0] || [];
+    return dia ? { peso: 10, n: ddmm(dia), t: `próxima data, daqui a ${pl(g[0].dias, 'dia', 'dias')}`, l: g.length > 3 ? por.slice(0, 3).map(porDia) : linhas(g, qual, new Set([dia])), r: '' }
+      : { peso: 0, n: 'Sem prazo', t: `até ${ddmm((h.quadro || {}).ate || h.hoje)}`, l: [], r: 'Nenhuma medida provisória perde a validade e nenhum projeto espera sanção nesse período.' };
   }
   function quadroNovo(h) {
     const and = andamentosDe(h), perdas = and.filter(a => tem(a, 'perdeu_eficacia')), altos = and.filter(a => a.nivel === 'alto' && !tem(a, 'perdeu_eficacia'));
@@ -84,28 +83,32 @@
       [30, mud, 'mudança nas bancadas', 'mudanças nas bancadas', m => [lParl(m.id, m.nome), ddmm(m.data), Q.trocou(m)]],
       [20, outros, 'proposição do Executivo andou', 'proposições do Executivo andaram', a => [lProp(a.chave), ddmm(a.data), nomeOuResumo(a)]],
     ].filter(x => x[1].length);
-    if (!partes.length) return { peso: 0, n: 'Nada novo', t: `desde ${diaSemana(h.desde)}, ${ddmm(h.desde)}`, l: [], r: 'Sem votação nominal, medida provisória, veto ou andamento de proposição do Executivo.' };
-    const [peso, l, um, varios, linhaDe] = partes[0], resto = partes.slice(1).map(x => pl(x[1].length, x[2], x[3]));
-    return { peso, n: num(l.length), t: l.length === 1 ? um : varios, l: l.slice(0, 3).map(linhaDe), r: (l.length > 3 ? `E mais ${num(l.length - 3)}. ` : '') + (resto.length ? `Também: ${enumera(resto)}.` : '') };
+    if (!partes.length) {
+      const ult = [['camara', 'na Câmara'], ['senado', 'no Senado']].map(([c, em]) => [(((h.quadro || {}).ultimas || {})[c] || []).slice(-1)[0], em]).filter(x => x[0]).sort((a, b) => b[0][1].localeCompare(a[0][1]))
+        .map(([v, em]) => [P.lVot(v[0], v[2]), ddmm(v[1]), `Última votação ${em} com orientação do Governo: ${v[4] ? esc(emFrase(v[4])) + ', ' : ''}${num(v[7])} a ${num(v[8])}`]);
+      return { peso: 0, n: 'Nada novo', t: `desde ${diaSemana(h.desde)}, ${ddmm(h.desde)}`, l: ult, r: 'Sem votação nominal, medida provisória, veto ou andamento de proposição do Executivo.' };
+    }
+    const [peso, l, um, varios, linhaDe] = partes[0], resto = partes.slice(1, 3).map(x => pl(x[1].length, x[2], x[3]));
+    return { peso, n: num(l.length), t: l.length === 1 ? um : varios, l: l.slice(0, 3).map(linhaDe), r: resto.length ? `Também: ${enumera(resto)}.` : '' };
   }
   function quadroAgenda(h) {
     const hoje = h.pauta_hoje || [], fora = h.fora_hoje || [], sess = hoje.filter(e => e.plenario && deliberativa(e)), reun = hoje.filter(e => !e.plenario && deliberativa(e)), caiu = fora.find(e => e.plenario && deliberativa(e));
     const comPauta = e => [e.n_itens ? itensDe(e) + (comExecutivo(e) ? `, ${num(e.n_exec || e.executivo.length)} do Executivo` : '') : '', e.situacao ? esc(frase(e.situacao)) : ''].filter(Boolean).join('. ');
-    const reunioes = reun.length ? pl(reun.length, 'reunião deliberativa de comissão', 'reuniões deliberativas de comissão') : '';
-    const cancelados = (k, mais = '') => k ? mais + pl(k, 'evento cancelado ou adiado', 'eventos cancelados ou adiados') : '';
-    const resto = (...x) => { const t = P.maiuscula(x.filter(Boolean).join('; ')); return t && t + '.'; };
-    const casa = e => esc(PLENARIO[e.casa] || e.orgao_nome);
-    if (sess.length > 1) return { peso: 90, n: num(sess.length), t: 'sessões deliberativas de Plenário hoje', l: sess.slice(0, 3).map(e => [casa(e), P.hora(e.hora), comPauta(e)]), r: resto(reunioes, cancelados(fora.length)) };
-    if (sess.length) return { peso: 90, n: P.hora(sess[0].hora) || 'Hoje', t: esc(nomeEvento(sess[0])), l: comPauta(sess[0]) ? [['Na pauta', '', comPauta(sess[0])]] : [], r: resto(reunioes, cancelados(fora.length)) };
-    if (caiu) return { peso: 85, n: P.maiuscula(comoCaiu(caiu)), t: esc(nomeEvento(caiu)), l: [], r: resto([caiu.hora ? `estava marcada para ${P.hora(caiu.hora)}` : '', itensDe(caiu)].filter(Boolean).join(', com '), reunioes, cancelados(fora.length - 1, 'mais ')) };
+    const cancelados = (k, mais = '') => k ? `${P.maiuscula(mais + pl(k, 'evento cancelado ou adiado', 'eventos cancelados ou adiados'))} hoje.` : '';
+    const casa = e => esc(PLENARIO[e.casa] || e.orgao_nome), exec = reun.filter(comExecutivo).length, cedo = reun.map(e => e.hora || '').filter(Boolean).sort()[0];
+    const comissoes = reun.length ? [[lk('/congresso/pauta?dia=' + h.hoje, 'Comissões'), cedo ? `a partir das ${P.hora(cedo)}` : '', pl(reun.length, 'reunião deliberativa', 'reuniões deliberativas') + (exec ? `, ${num(exec)} com proposição do Executivo` : '')]] : [];
+    if (sess.length > 1) return { peso: 90, n: num(sess.length), t: 'sessões deliberativas de Plenário hoje', l: sess.slice(0, 3).map(e => [casa(e), P.hora(e.hora), comPauta(e)]).concat(comissoes), r: cancelados(fora.length) };
+    if (sess.length) return { peso: 90, n: P.hora(sess[0].hora) || 'Hoje', t: esc(nomeEvento(sess[0])), l: (comPauta(sess[0]) ? [['Na pauta', '', comPauta(sess[0])]] : []).concat(comissoes), r: cancelados(fora.length) };
+    if (caiu) return { peso: 85, n: P.maiuscula(comoCaiu(caiu)), t: esc(nomeEvento(caiu)), l: [['Estava marcada', caiu.hora ? `para ${P.hora(caiu.hora)}` : 'para hoje', itensDe(caiu)], ...comissoes], r: cancelados(fora.length - 1, 'mais ') };
     if (reun.length) {
       const ord = reun.slice().sort((a, b) => comExecutivo(b) - comExecutivo(a));
-      return { peso: 55, n: num(reun.length), t: `${reun.length === 1 ? 'reunião deliberativa' : 'reuniões deliberativas'} de comissão hoje`, l: ord.slice(0, 3).map(e => [esc(e.orgao_nome || e.orgao), P.hora(e.hora), comPauta(e)]), r: resto(cancelados(fora.length)) };
+      return { peso: 55, n: num(reun.length), t: `${reun.length === 1 ? 'reunião deliberativa' : 'reuniões deliberativas'} de comissão hoje`, l: ord.slice(0, 3).map(e => [esc(e.orgao_nome || e.orgao), P.hora(e.hora), comPauta(e)]), r: cancelados(fora.length) };
     }
     // sem sessão nem reunião hoje: o que vem a seguir
-    const prox = [...(h.pauta_semana || []).filter(deliberativa), ...(h.proximo_evento ? [h.proximo_evento] : [])].slice(0, 2).map(e => [`${P.maiuscula(diaSemana(e.data))}, ${ddmm(e.data)}`, P.hora(e.hora), esc(e.titulo || nomeEvento(e))]);
-    if (emRecesso(h)) return { peso: 50, n: 'Recesso', t: `parlamentar até ${data(h.recesso.fim)}`, l: prox, r: 'Sessões só com convocação extraordinária.' };
-    return { peso: 20, n: 'Sem sessão', t: `nem reunião deliberativa ${fora.length ? 'mantida' : 'marcada'} hoje`, l: prox, r: resto(cancelados(fora.length)) };
+    const quandoE = d => `${P.maiuscula(diaSemana(d))}, ${ddmm(d)}`;
+    const prox = [...(h.pauta_semana || []).filter(deliberativa), ...(h.proximo_evento ? [h.proximo_evento] : [])].slice(0, 2).map(e => [quandoE(e.data), P.hora(e.hora), esc(e.titulo || nomeEvento(e))]);
+    if (emRecesso(h)) return { peso: 50, n: 'Recesso', t: `parlamentar até ${data(h.recesso.fim)}`, l: prox.concat([[quandoE(h.recesso.fim), '', 'Câmara e Senado voltam a trabalhar']]), r: 'Sessões só com convocação extraordinária.' };
+    return { peso: 20, n: 'Sem sessão', t: `nem reunião deliberativa ${fora.length ? 'mantida' : 'marcada'} hoje`, l: prox, r: cancelados(fora.length) };
   }
   const SETA = '<svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>';
   function quadros(h) {
@@ -113,7 +116,7 @@
     const maior = Math.max(...tres.map(x => x[3].peso)), cheio = maior >= 60 ? tres.findIndex(x => x[3].peso === maior) : -1;
     el('hojeResumo').innerHTML = tres.map(([tit, alvo, ir, x], i) => `<section${i === cheio ? ' class="cheio"' : ''} aria-labelledby="q-${alvo}"><h2 id="q-${alvo}">${tit}</h2>
       <p class="tres__f"><strong${/^[\d.\/h]+$/.test(x.n) ? '' : ' class="pal"'}>${x.n}</strong> ${x.t}</p>
-      ${x.l.length ? `<ul>${x.l.map(([a, lado, txt]) => `<li><span class="tres__i"><b>${a}</b>${lado ? `<span>${lado}</span>` : ''}</span>${txt ? `<span class="tres__x${x.l.length > 1 ? ' tres__x--2' : ''}">${txt}</span>` : ''}</li>`).join('')}</ul>` : ''}
+      ${x.l.length ? `<ul>${x.l.map(([a, lado, txt]) => `<li><span class="tres__i"><b>${a}</b>${lado ? `<span>${lado}</span>` : ''}</span>${txt ? `<span class="tres__x${x.l.length > 1 ? ` tres__x--${x.l.length > 2 ? 2 : 3}` : ''}">${txt}</span>` : ''}</li>`).join('')}</ul>` : ''}
       ${x.r ? `<p class="tres__r">${x.r}</p>` : ''}<a class="tres__ir" href="#${alvo}">${ir}${SETA}</a></section>`).join('');
   }
 
@@ -121,8 +124,8 @@
   const corPrazo = d => d <= 3 ? 'atencao' : '';
   const quandoVence = (fim, dias) => `<span class="item__quando">${ddmm(fim)}<br><b class="${corPrazo(dias)}">${faltam(dias)}</b></span>`;
   const oficial = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">oficial</a>` : '';
-  const linhaPrazo = (p, semQuando) => `<li class="item${semQuando ? ' item--sem-quando' : ''}">${semQuando ? '' : quandoVence(p.fim, p.dias)}
-      <div class="item__o"><div class="item__tit">${nomePrazo(p)} <span class="andou">${p.tipo === 'mp' ? 'Fim da validade' : 'Sanção ou veto'}</span></div>${apelido(p)}<p class="item__txt">${resumoOuEmenta(p.chave, p.ementa)}</p></div>
+  const linhaPrazo = (p, semQuando, semTipo) => `<li class="item${semQuando ? ' item--sem-quando' : ''}">${semQuando ? '' : quandoVence(p.fim, p.dias)}
+      <div class="item__o"><div class="item__tit">${nomePrazo(p)}${semTipo ? '' : ` <span class="andou">${p.tipo === 'mp' ? 'Fim da validade' : 'Sanção ou veto'}</span>`}</div>${apelido(p)}<p class="item__txt">${resumoOuEmenta(p.chave, p.ementa)}</p></div>
       <span class="item__lado">${oficial(p.url)}</span></li>`;
   // três ou mais prazos na mesma data viram uma linha só: os que têm nome conhecido vêm escritos, e o botão abre a lista do dia
   function grupoPrazo(d, g) {
@@ -147,8 +150,8 @@
   // a lista ao lado do calendário: os próximos a vencer ou o dia em que se clicou
   function listaPrazos(h, por, dia) {
     if (dia) {
-      const l = por.find(x => x[0] === dia)[1], aba = l.some(p => p.tipo === 'sancao') ? '?aba=sancao&fim=' + dia : '';
-      return `<h2>${P.maiuscula(diaSemana(dia))}, ${data(dia)}</h2><p class="sub">${P.maiuscula(enumera(porTipo(l)))}</p>${Q.abre(l.length, 4, k => `<ul class="itens">${l.slice(0, k).map(p => linhaPrazo(p, true)).join('')}</ul>`, { rotulo: `Mostrar os ${num(l.length)}`, pe: `${lk('/congresso/prazos' + aba, 'Abrir na tabela', 'ver')}<button type="button" class="ver" data-dia="">Voltar aos próximos</button>` })}`;
+      const l = por.find(x => x[0] === dia)[1], um = porTipo(l).length === 1, aba = l.some(p => p.tipo === 'sancao') ? '?aba=sancao&fim=' + dia : '';
+      return `<h2>${P.maiuscula(diaSemana(dia))}, ${data(dia)}</h2><p class="sub">${P.maiuscula(enumera(porTipo(l)))}</p>${Q.abre(l.length, 4, k => `<ul class="itens">${l.slice(0, k).map(p => linhaPrazo(p, true, um)).join('')}</ul>`, { rotulo: `Mostrar os ${num(l.length)}`, pe: `${lk('/congresso/prazos' + aba, 'Abrir na tabela', 'ver')}<button type="button" class="ver" data-dia="">Voltar aos próximos</button>` })}`;
     }
     const res = h.prazos_resolvidos_7 || [], perto = por.filter(([, g], i) => g[0].dias <= 7 || i < 4);   // a janela de 7 dias inteira e, até quatro datas, as seguintes
     const nota = res.length ? `<p class="nota">${pl(res.length, 'prazo dos próximos 7 dias já teve desfecho e saiu', 'prazos dos próximos 7 dias já tiveram desfecho e saíram')} do alerta: ${enumera(res.map(p => `${nomePrazo(p)} (${esc(emFrase(p.desfecho))})`), 6)}.</p>` : '';
@@ -160,7 +163,7 @@
     if (!l.length) return '';
     const mx = Math.max(120, ...l.map(m => m[3])), k = 8, meio = Math.ceil(Math.min(l.length, k) / 2);
     const linhas = l.slice(0, k).map(([ch, nome, fim, dias]) => [`${lProp(ch, nome)} <span class="nada">${esc(rotProp(ch))}</span>`, `<span class="nada">${ddmm(fim)}</span>&ensp;<b class="${dias <= 15 ? 'atencao' : ''}">${plural(dias, 'dia', 'dias')}</b>`, dias, null, dias <= 15 ? 'v' : '']);
-    return q('i', 'Medidas provisórias em vigor', 'Dias que faltam para perder a validade se o Congresso não votar', `<div class="duas">${bh(linhas.slice(0, meio), mx)}${linhas.length > meio ? bh(linhas.slice(meio), mx) : ''}</div>${l.length > k ? lk('/congresso/prazos', `Ver as ${n(l.length)} medidas provisórias`, 'ver') : ''}`);
+    return q('i', 'Medidas provisórias em vigor', 'Dias que faltam para perder a validade se o Congresso não votar', `<div class="duas duas--mps">${bh(linhas.slice(0, meio), mx)}${linhas.length > meio ? bh(linhas.slice(meio), mx) : ''}</div>${l.length > k ? lk('/congresso/prazos', `Ver as ${n(l.length)} medidas provisórias`, 'ver') : ''}`);
   }
   function prazos(h, meta) {
     const Qd = h.quadro, ate = Qd && Qd.ate, por = prazosPorData(h), maior = por.reduce((a, x) => x[1].length > a[1].length ? x : a, ['', []]);
@@ -183,6 +186,16 @@
       const antes = P.param('dia', ''), dia = mostra(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.dia);
       P.params({ dia });
       if (!b.isConnected) cx.querySelector(`.cal [data-dia="${dia || antes}"]`).focus({ preventScroll: true });   // o botão era da lista, que foi trocada
+      // no celular a lista fica embaixo do calendário: se não estiver à vista, a página desce até ela
+      const topo = el('prazosDia').getBoundingClientRect().top;
+      if (dia && (topo < 0 || topo > innerHeight - 180)) el('prazosDia').scrollIntoView({ block: 'start' });
+    });
+    el('hojeResumo').addEventListener('click', ev => {
+      const a = ev.target.closest('a[data-dia]');
+      if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      ev.preventDefault();
+      P.params({ dia: mostra(a.dataset.dia) });
+      el('prazosDia').scrollIntoView({ block: 'start' });
     });
     mostra(P.param('dia', ''));
   }
@@ -282,10 +295,14 @@
     if (!Qd) return;
     const soma = x => Object.values(x).reduce((a, b) => a + b, 0), fases = Object.entries(Qd.fases), total = fases.reduce((t, [, x]) => t + soma(x), 0), par = Qd.parados || [];
     const ROT = { 'Em tramitação': 'Medidas provisórias em tramitação', Congresso: 'Congresso, em sessão conjunta', 'Sanção': 'À espera de sanção' };
-    el('hojeCarteiraTxt').textContent = `${pl(total, 'está em andamento', 'estão em andamento')}.${par.length ? ` A que não anda há mais tempo é ${/^(PEC|MPV)/.test(par[0][0]) ? 'a' : 'o'} ${rotProp(par[0][0])}, sem registro novo desde ${data(par[0][3])}.` : ''}`;
+    // há quanto tempo cada projeto da Câmara e do Senado está sem registro novo; o recorte de antes de 25/12/2026 não traz a conta
+    const sem = Qd.sem_registro || [], nSem = sem.reduce((a, b) => a + b, 0), ano = sem[4] || 0;
+    el('hojeCarteiraTxt').textContent = `${pl(total, 'está em andamento', 'estão em andamento')}.${nSem ? ` Dos ${num(nSem)} projetos na Câmara e no Senado, ${ano ? `${num(ano)} ${ano === 1 ? 'está' : 'estão'} há mais de um ano sem registro novo` : 'nenhum está há mais de um ano sem registro novo'}.` : ''}`;
+    const onde = `<h2>Onde cada uma está agora</h2>${bh(fases.map(([f, x]) => [lk('/congresso/proposicoes?fase=' + encodeURIComponent(f), esc(ROT[f] || f)), `<span class="nada">${Object.entries(x).map(([k, v]) => `${n(v)} ${k}`).join(', ')}</span>&ensp;${n(soma(x))}`, soma(x)]))}`;
+    const tempo = nSem ? `<h2>Há quanto tempo sem registro novo</h2><p class="sub">Os ${num(nSem)} projetos que estão na Câmara ou no Senado</p>${bh(['Até 30 dias', 'De 31 a 90 dias', 'De 91 a 180 dias', 'De 181 dias a um ano', 'Mais de um ano'].map((t, i) => [t, n(sem[i]), sem[i], null, i === 4 ? '' : 'e']))}` : '';
     el('hojeCarteira').innerHTML = fx(
-      q('', 'Onde cada uma está agora', '', bh(fases.map(([f, x]) => [lk('/congresso/proposicoes?fase=' + encodeURIComponent(f), esc(ROT[f] || f)), `<span class="nada">${Object.entries(x).map(([k, v]) => `${n(v)} ${k}`).join(', ')}</span>&ensp;${n(soma(x))}`, soma(x)]))),
-      par.length ? q('', 'Sem andamento há mais tempo', 'Projetos do Executivo na Câmara ou no Senado, pela data do último registro', Q.tq([['Projeto'], ['Último registro', 1]], par.map(([ch, em, f, ult, , ap]) => [`${lProp(ch)}<span class="sub">${esc(ap || '') || resumoOuEmenta(ch, em)}</span>`, `${data(ult)}<span class="sub">${esc(f)}</span>`]))) : '',
+      `<div class="q q--pilha">${onde}${tempo}</div>`,
+      par.length ? q('', 'Sem registro novo há mais tempo', 'Projetos do Executivo na Câmara ou no Senado, pela data do último registro', Q.tq([['Projeto'], ['Último registro', 1]], par.map(([ch, em, f, ult, , ap]) => [`${lProp(ch)}<span class="sub">${esc(ap || '') || resumoOuEmenta(ch, em)}</span>`, `${data(ult)}<span class="sub">${esc(f)}</span>`]))) : '',
     ) + P.fonteDe(['camara', 'senado', 'congresso'], meta, 'tramitação oficial de cada Casa', true);
   }
 
@@ -339,7 +356,9 @@
   async function minhaLista() {
     const caixa = el('hojeLista');
     const l = P.lista();
-    if (!l.length) { caixa.innerHTML = '<p class="vazio">Sua lista está vazia. Use “Acompanhar” nas fichas de parlamentares, partidos, proposições, municípios e estados: ela fica guardada neste navegador.</p>'; return; }
+    el('hojeListaTxt').textContent = l.length ? 'O que você marcou em “Acompanhar”, guardado neste navegador.' : 'Sua lista está vazia. Use “Acompanhar” nas fichas de parlamentares, partidos, proposições, municípios e estados: o que você marcar aparece aqui, guardado neste navegador.';
+    el('lista').classList.toggle('so-tela', !l.length);   // lista vazia não vai para o papel
+    if (!l.length) { caixa.innerHTML = ''; return; }
     // as linhas de emenda da cidade guardam o número do autor e o dia contado de uma data zero: nomes.json traz os dois
     const nomes = l.some(x => x.tipo === 'municipio') ? await json('nomes.json').catch(() => null) : null;
     const linhas = await Promise.all(l.map(async x => {

@@ -55,6 +55,9 @@ PARES = [
     ("ink", "area-lav", "opção marcada, texto"),
     ("sec", "area-lav", "opção marcada, segunda linha"),
     ("atencao", "tinta", "prazo próximo em faixa cinza"),
+    ("area-lav", "area", "texto de apoio no quadro pintado da Hoje"),
+    ("ink", "area-4", "calendário de prazos, dia com até três"),
+    ("ink", "area-3", "calendário de prazos, dia com quatro a nove"),
 ]
 def luminancia(cor):
     cor = cor.lstrip("#")
