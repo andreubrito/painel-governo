@@ -349,6 +349,7 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .item__nome{line-height:1.45}
 .item__hora{font-weight:400;font-size:17px;color:var(--ink)}
 .lid--gente{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 48px}
+.lid.lid--gente li{border-top:1px solid var(--line);border-bottom:0}
 .bloco .msg{margin:0 0 12px;max-width:120ch;line-height:1.5}
 /* andamento: a leitura direta ao lado da proposição; o despacho da fonte fica a um toque */
 .andou{font-weight:400;color:var(--sec)}

@@ -232,7 +232,7 @@ const letraEToque = () => {
             canceladoNaPauta: [...document.querySelectorAll('#hojePauta .itens .item__lado, #hojeSemana .itens .item__lado')].filter(e => /cancelad|adiad|não realizada/i.test(e.textContent)).length,
           };
         });
-        confere(h.quadros === 3 && h.visiveis === 3 && h.cheios <= 1 && h.letra >= 16 && !h.semNumero && !h.cortados.length && h.alvos === 3 && !h.alvosSemBloco.length, `${L} Hoje abre com três quadros (prazos, novo e agenda), cada um com o número do dia e o caminho para o bloco`, h);
+        confere(h.quadros === 3 && h.visiveis === 3 && h.cheios === 1 && h.letra >= 16 && !h.semNumero && !h.cortados.length && h.alvos === 3 && !h.alvosSemBloco.length, `${L} Hoje abre com três quadros (prazos, novo e agenda), cada um com o número do dia e o caminho para o bloco`, h);
         // no computador, a pauta de hoje e o resto da semana ficam lado a lado
         confere(h.ordem.every((y, i) => y >= 0 && (i === 0 || y > h.ordem[i - 1])) && (w > 860 ? h.agenda[0] === h.agenda[1] : h.agenda[0] < h.agenda[1]) && h.faixas === 6 && !h.iguais.length,
           `${L} uma faixa por assunto, com o fundo alternado: prazos, novo, agenda (hoje e semana), o Governo no Plenário, proposições do Executivo, sua lista`, h);
