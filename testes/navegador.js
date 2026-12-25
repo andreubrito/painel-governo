@@ -196,7 +196,7 @@ const letraEToque = () => {
       } catch (e) { confere(false, `${String(w).padStart(4)} voltar do detalhe`, { erro: e.message.slice(0, 200) }); }
       await ctx.close();
     }
-    // Hoje e Pauta: resumo do dia, ordem por urgência, bloco vazio em uma linha, cancelados e prazos resolvidos fora do alerta
+    // Hoje e Pauta: os três quadros do dia, uma faixa por assunto, bloco vazio em uma linha, cancelados e prazos resolvidos fora do alerta
     for (const w of so('hoje', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -208,17 +208,23 @@ const letraEToque = () => {
           const d = await (await fetch('/recortes/hoje.json')).json();
           const larg = document.documentElement.clientWidth;
           const visivel = e => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 10 && r.left >= 0 && r.right <= larg + 1; };
-          const frases = [...document.querySelectorAll('#hojeResumo .resumo__l')];
+          const quadros = [...document.querySelectorAll('#hojeResumo > section')], faixas = [...document.querySelectorAll('#conteudo > .banda, main > .banda')];
           const topo = id => { const e = document.getElementById(id); return e ? Math.round(e.getBoundingClientRect().top + scrollY) : -1; };
           const naLista = new Set([...document.querySelectorAll('#hojePrazos .itens a[href^="/proposicao"]')].map(a => new URLSearchParams(a.search).get('id')));
           const msg = document.querySelector('#hojePauta .msg');
+          // três ou mais prazos no mesmo dia viram uma linha com o botão que abre a lista dele; o calendário conta todos
+          const abertos = P.noDia(d).prazos_7 || [], grupos = new Set([...document.querySelectorAll('#prazosDia .itens [data-dia]')].map(b => b.dataset.dia));
+          const noDia = f => abertos.filter(p => p.fim.slice(0, 10) === f).length, cal = f => { const b = document.querySelector(`#hojePrazos .cal [data-dia="${f}"] b`); return b ? +b.textContent.replace(/\D/g, '') : 0; };
           return {
-            frases: frases.length, visiveis: frases.filter(visivel).length,
-            letra: frases.length ? parseFloat(getComputedStyle(frases[0].querySelector('.resumo__txt')).fontSize) : 0,
-            alvosSemBloco: [...document.querySelectorAll('#hojeResumo a.resumo__rot')].map(a => a.getAttribute('href')).filter(x => !document.querySelector(x)),
-            ordem: ['hojeResumo', 'vence', 'novo', 'pauta', 'semana', 'quadro', 'lista'].map(topo),
+            quadros: quadros.length, visiveis: quadros.filter(visivel).length, cheios: quadros.filter(q => q.classList.contains('cheio')).length,
+            letra: Math.min(...quadros.map(q => parseFloat(getComputedStyle(q.querySelector('.tres__f')).fontSize))), semNumero: quadros.filter(q => !q.querySelector('.tres__f strong').textContent.trim()).length,
+            cortados: [...document.querySelectorAll('#hojeResumo :is(.tres__f,.tres__f strong,.tres__i)')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.textContent.trim().slice(0, 40)),
+            alvosSemBloco: [...document.querySelectorAll('#hojeResumo a.tres__ir')].map(a => a.getAttribute('href')).filter(x => !document.querySelector(x)), alvos: document.querySelectorAll('#hojeResumo a.tres__ir').length,
+            ordem: ['hojeResumo', 'vence', 'novo', 'agenda', 'quadro', 'carteira', 'lista'].map(topo), agenda: ['pauta', 'semana'].map(topo),
+            iguais: faixas.filter((f, i) => i && f.classList.contains('banda--cinza') === faixas[i - 1].classList.contains('banda--cinza')).map(f => f.id), faixas: faixas.length,
             vazios: ['vence', 'novo', 'pauta', 'semana'].map(id => document.querySelectorAll(`#${id} .vazio`).length),
-            abertosForaDaLista: (d.prazos_7 || []).filter(p => p.chave && !naLista.has(p.chave)).map(p => p.chave),
+            abertosForaDaLista: abertos.filter(p => p.chave && !naLista.has(p.chave) && !grupos.has(p.fim.slice(0, 10))).map(p => p.chave),
+            calendarioErrado: [...new Set(abertos.map(p => p.fim.slice(0, 10)))].filter(f => cal(f) !== noDia(f)),
             resolvidosNaLista: (d.prazos_resolvidos_7 || []).filter(p => naLista.has(p.chave)).map(p => p.chave),
             resolvidos: (d.prazos_resolvidos_7 || []).length, notaResolvidos: /saiu do alerta|saíram do alerta/.test((document.querySelector('#hojePrazos .nota') || {}).textContent || ''),
             fora: (d.fora_hoje || []).length, avisoFora: !!msg && visivel(msg) && /Cancelados ou adiados hoje/.test(msg.textContent),
@@ -226,12 +232,28 @@ const letraEToque = () => {
             canceladoNaPauta: [...document.querySelectorAll('#hojePauta .itens .item__lado, #hojeSemana .itens .item__lado')].filter(e => /cancelad|adiad|não realizada/i.test(e.textContent)).length,
           };
         });
-        confere(h.frases >= 1 && h.frases <= 5 && h.visiveis === h.frases && h.letra >= 16 && !h.alvosSemBloco.length, `${L} Hoje abre com o resumo do dia: de 1 a 5 frases visíveis, cada uma com o bloco a que leva`, h);
+        confere(h.quadros === 3 && h.visiveis === 3 && h.cheios <= 1 && h.letra >= 16 && !h.semNumero && !h.cortados.length && h.alvos === 3 && !h.alvosSemBloco.length, `${L} Hoje abre com três quadros (prazos, novo e agenda), cada um com o número do dia e o caminho para o bloco`, h);
         // no computador, a pauta de hoje e o resto da semana ficam lado a lado
-        confere(h.ordem.every((y, i) => y >= 0 && (i === 0 || y > h.ordem[i - 1] || (i === 4 && w > 860 && y === h.ordem[3]))), `${L} Hoje em ordem de urgência: resumo, prazos, novo, agenda (hoje e semana), o Governo no Plenário, sua lista`, h.ordem);
+        confere(h.ordem.every((y, i) => y >= 0 && (i === 0 || y > h.ordem[i - 1])) && (w > 860 ? h.agenda[0] === h.agenda[1] : h.agenda[0] < h.agenda[1]) && h.faixas === 6 && !h.iguais.length,
+          `${L} uma faixa por assunto, com o fundo alternado: prazos, novo, agenda (hoje e semana), o Governo no Plenário, proposições do Executivo, sua lista`, h);
         confere(h.vazios.every(n => n <= 1), `${L} bloco sem conteúdo ocupa uma linha só`, h.vazios);
-        confere(!h.abertosForaDaLista.length && !h.resolvidosNaLista.length && (!h.resolvidos || h.notaResolvidos), `${L} prazo em aberto na lista de alerta; prazo já resolvido fora dela e citado na nota`, h);
+        confere(!h.abertosForaDaLista.length && !h.calendarioErrado.length && !h.resolvidosNaLista.length && (!h.resolvidos || h.notaResolvidos), `${L} prazo em aberto na lista de alerta e contado no calendário; prazo já resolvido fora dos dois e citado na nota`, h);
         confere((h.fora ? h.avisoFora : true) && h.naPauta <= h.mantidos && !h.canceladoNaPauta, `${L} cancelamento e adiamento ditos por extenso, fora da pauta de hoje e da semana`, h);
+        // o calendário: o dia mais cheio abre a lista dele, inteira, fica no endereço e volta aos próximos
+        const cheio = await pg.evaluate(() => { const l = [...document.querySelectorAll('#hojePrazos .cal [data-dia]')].map(b => [b.dataset.dia, +b.querySelector('b').textContent.replace(/\D/g, '')]); return l.sort((a, b) => b[1] - a[1])[0] || null; });
+        if (cheio) {
+          const lista = () => pg.evaluate(() => { const l = document.getElementById('prazosDia'), r = l.getBoundingClientRect(); return { url: location.search, tit: l.querySelector('h2').textContent, itens: l.querySelectorAll('.itens > .item').length, topo: Math.round(r.top), alt: innerHeight, marcado: [...document.querySelectorAll('.cal [aria-pressed="true"]')].map(b => b.dataset.dia).join(), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+          await pg.click(`.cal [data-dia="${cheio[0]}"]`); await pg.waitForTimeout(300);
+          const d1 = await lista(), mais = pg.locator('#prazosDia button', { hasText: /^Mostrar/ });
+          if (await mais.count()) { await mais.first().click(); await pg.waitForTimeout(200); }
+          const d2 = await lista(), br = cheio[0].split('-').reverse().join('/');
+          confere(d1.url === `?dia=${cheio[0]}` && d1.marcado === cheio[0] && d1.tit.includes(br) && d1.topo >= 0 && d1.topo < d1.alt - 100 && d2.itens === cheio[1] && d2.sobra <= 0, `${L} calendário: o dia mais cheio (${br}) abre a lista com os ${cheio[1]} prazos dele, à vista`, { cheio, d1, d2 });
+          await pg.goto(base + `/congresso?dia=${cheio[0]}`, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForTimeout(300);
+          const d3 = await lista();
+          await pg.click('#prazosDia button[data-dia=""]'); await pg.waitForTimeout(200);
+          const d4 = await lista();
+          confere(d3.marcado === cheio[0] && d3.tit.includes(br) && d4.url === '' && !d4.marcado && /próximos/.test(d4.tit), `${L} calendário: o dia fica no endereço, e “Voltar aos próximos” o tira`, { d3, d4 });
+        }
         // o despacho da fonte fica a um toque do andamento
         const sum = pg.locator('#hojeNovo details.mais > summary').first();
         if (await sum.count()) {
@@ -256,9 +278,11 @@ const letraEToque = () => {
         confere(p2.marcado && p2.visiveis === p2.recolhidos && p2.sobra <= 0, `${L} Pauta: o filtro da URL abre os cancelados e adiados`, p2);
         // licença, posse e troca de partido em palavras: quase nunca há as três no dia do teste, por isso entram aqui
         // (24/12/2026: a licença viraria "Giacobo foi do para o" na capa)
+        // o resto do dia sai: com prazo e sessão, a faixa da capa só mostra duas das três
+        const so3 = Object.fromEntries(['votacoes', 'andamentos', 'mpvs_novas', 'vetos_novos', 'prazos_7', 'prazos_folga', 'pauta_hoje', 'pauta_semana', 'fora_hoje'].map(k => [k, []]).concat([['proximo_evento', null]]));
         await pg.route('**/recortes/hoje.json', async r => {
           const resp = await r.fetch(), j = await resp.json(), m = (id, nome, x) => ({ id, nome, data: j.desde, casa: 'camara', ...x });
-          await r.fulfill({ response: resp, json: { ...j, votacoes: [], andamentos: [], mudancas: [m('camara-74383', 'Giacobo', { evento: 'Tirou licença para ser secretário de Estado' }),
+          await r.fulfill({ response: resp, json: { ...j, ...so3, mudancas: [m('camara-74383', 'Giacobo', { evento: 'Tirou licença para ser secretário de Estado' }),
             m('camara-226075', 'Priscila Costa', { evento: 'Tomou posse' }), m('camara-160541', 'Arthur Lira', { de: 'PP', para: 'UNIÃO' })] } });
         });
         for (const [rota, sel] of [['/', '#capaHoje'], ['/congresso', 'main']]) {
@@ -277,15 +301,17 @@ const letraEToque = () => {
         const dado = async () => {
           const [h, z] = await Promise.all(['hoje', 'prazos'].map(x => fetch(`/recortes/${x}.json`).then(r => r.json()))), dia = P.hojeISO(), falta = d => Math.round((Date.parse(d.slice(0, 10)) - Date.parse(dia)) / 864e5);
           const br = d => d.split('-').reverse().join('/'), ids = l => [...new Set(l.map(a => new URLSearchParams(a.search).get('id')))].sort().join();
-          const esperados = [...h.prazos_7, ...(h.prazos_folga || [])].filter(p => p.chave && falta(p.fim) >= 0 && falta(p.fim) <= 7);
+          const esperados = [...h.prazos_7, ...(h.prazos_folga || [])].filter(p => falta(p.fim) >= 0 && falta(p.fim) <= 7), cont = l => l.reduce((o, d) => ({ ...o, [d]: (o[d] || 0) + 1 }), {});
           return { dia: br(dia), coleta: br(h.hoje), capa: (document.querySelector('#capaHoje') || {}).innerText, data: (document.querySelector('#hojeData') || {}).textContent, hojeVence: esperados.filter(p => falta(p.fim) === 0).length,
-            esperados: [...new Set(esperados.map(p => p.chave))].sort().join(), lista: ids([...document.querySelectorAll('#hojePrazos .q:first-child .itens .item__tit a[href^="/proposicao"]')]),
+            // os prazos de hoje a daqui a sete dias, por data, e o que o calendário mostra; na lista, nenhum que já passou
+            esperados: JSON.stringify(Object.entries(cont(esperados.map(p => p.fim.slice(0, 10)))).sort()), calendario: JSON.stringify([...document.querySelectorAll('.cal [data-dia]')].map(b => [b.dataset.dia, +b.querySelector('b').textContent.replace(/\D/g, '')]).filter(x => falta(x[0]) <= 7).sort()),
+            passados: [...h.prazos_7].filter(p => p.chave && falta(p.fim) < 0 && ids([...document.querySelectorAll('#prazosDia .item__tit a[href^="/proposicao"]')]).split(',').includes(p.chave)).map(p => p.chave), primeiro: (c => c && `${c.dateTime} ${c.textContent}`)(document.querySelector('.cal .hoje .cal__d')),
             falta: z.mpvs.length ? falta(z.mpvs.map(m => m.prazo_fim).filter(Boolean).sort()[0]) : null, tabela: (document.querySelector('#prazos') || {}).innerText };
         };
         const a = await le('/', dado), b = await le('/congresso', dado), c = await le('/congresso/prazos', dado);
         const dd = Number(a.dia.slice(0, 2)), [cd, cm] = a.coleta.split('/');
         confere(new RegExp(`Hoje, ${dd}º? de `).test(a.capa) && a.capa.includes(`Dados de ${cd}/${cm}`) && (!a.hojeVence || /Até hoje/.test(a.capa)), `${L} capa depois da meia-noite: o dia é o de hoje e o dado diz que é de ontem`, { dia: a.dia, capa: (a.capa || '').slice(0, 160) });
-        confere(b.data.includes(b.dia) && b.data.includes(b.coleta) && b.lista === b.esperados, `${L} Congresso depois da meia-noite: prazos contados de hoje, sem os que passaram`, { data: b.data, lista: b.lista, esperados: b.esperados });
+        confere(b.data.includes(b.dia) && b.data.includes(b.coleta) && b.calendario === b.esperados && !b.passados.length && b.primeiro === `${b.dia.split('/').reverse().join('-')} hoje`, `${L} Congresso depois da meia-noite: calendário e prazos contados de hoje, sem os que passaram`, { data: b.data, calendario: b.calendario, esperados: b.esperados, passados: b.passados, primeiro: b.primeiro });
         const t = c.falta == null ? '' : c.falta < 0 ? 'venceu há' : c.falta === 0 ? 'vence hoje' : c.falta === 1 ? '1 dia' : `${c.falta} dias`;
         confere(c.tabela.includes(t), `${L} Prazos depois da meia-noite: "faltam" contado de hoje (${t})`, { falta: c.falta });
       } catch (e) { confere(false, `${L} depois da meia-noite`, { erro: e.message.slice(0, 200) }); }

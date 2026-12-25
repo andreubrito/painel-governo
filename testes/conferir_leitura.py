@@ -558,6 +558,19 @@ def main():
             falhas.append(f"resultado que não bate com os votos necessários: {torta[:5]}")
         print(f"votos necessários: {len(com_min)} votações de PEC e de PLP conferidas")
         carteira = json.load(open(os.path.join(a.recortes, "proposicoes.json"), encoding="utf-8"))["proposicoes"]
+        # o calendário da Hoje: em cada data, o mesmo número de prazos do alerta; e a conta por tempo sem registro novo fecha com a carteira
+        quadro, por_data, em_alerta = h["quadro"], {}, {}
+        for x in quadro["dias"]:
+            if x[1] != "outro":
+                por_data[x[0]] = por_data.get(x[0], 0) + 1
+        for p in h["prazos_7"]:
+            em_alerta[p["fim"][:10]] = em_alerta.get(p["fim"][:10], 0) + 1
+        torta = {d: (n, por_data.get(d, 0)) for d, n in em_alerta.items() if por_data.get(d, 0) != n}
+        if torta or any(len(x) != 8 or x[0] > quadro["ate"] for x in quadro["dias"]):
+            falhas.append(f"calendário de prazos diferente do alerta (data: alerta, calendário) ou fora do formato: {torta}")
+        nas_casas = sum(1 for x in carteira if x["fase"] in ("Câmara", "Senado") and x["ult"])
+        if sum(quadro["sem_registro"]) != nas_casas:
+            falhas.append(f"projetos por tempo sem registro novo: soma {sum(quadro['sem_registro'])}, e a carteira tem {nas_casas} na Câmara e no Senado")
         fora = sorted({x["fase"] for x in carteira} - set(FASES))
         if fora:
             falhas.append(f"fase desconhecida na carteira: {fora}")

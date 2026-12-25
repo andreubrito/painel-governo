@@ -197,6 +197,14 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .abas--pg button :is(span,small){max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .abas--pg small{font-size:13.5px;line-height:19px;font-weight:400;color:var(--sec)}
 .abas-ini{margin-top:32px;scroll-margin-top:calc(-1*var(--abas) - 18px)}
+/* as páginas de uma área: o mesmo desenho, sem prender no alto (são links, e as tabelas têm o cabeçalho preso ali) */
+.abas--area{gap:0;border-bottom-color:var(--line-2)}
+.abas--area a{flex:1 1 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:58px;padding:0 14px;border-bottom-width:3px;color:var(--ink);font-size:18px;line-height:26px}
+.abas--area:has(small) a{min-height:74px}
+.abas--area:not(:has(> :nth-child(4))) a{flex:none;padding-right:32px}   /* com duas ou três abas, cada uma fica do tamanho do nome */
+.abas--area a:hover{color:var(--area)}
+.abas--area a[aria-current="page"]{color:var(--area);font-weight:500;background:var(--area-lav)}
+.abas--area small{font-size:13.5px;line-height:19px;font-weight:400;color:var(--sec)}
 .aba-pg .tab th{top:calc(var(--topo-fixo,0px) + var(--abas))}
 
 /* cabeça com a escolha da cidade à direita (/estados) */
@@ -230,7 +238,7 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 /* partes da página: linha fina e respiro */
 .bloco{padding:0}
 .fch:has(+ .bloco) > .fx:last-child{padding-bottom:0}
-.bloco + .bloco,.resumo + .bloco,.fonte + .bloco,.fch + .bloco{margin-top:48px;padding-top:36px;border-top:1px solid var(--line)}
+.bloco + .bloco,.fonte + .bloco,.fch + .bloco{margin-top:48px;padding-top:36px;border-top:1px solid var(--line)}
 .bloco__top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 24px;margin:0 0 16px}
 .bloco:first-child > .cifras:first-child,.filtros + .bloco > .cifras:first-child{margin-top:26px}
 .contagem + .bloco{margin-top:28px}
@@ -260,6 +268,7 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .cifra__r{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:var(--sec);max-width:26ch}
 .cifra__n small{font-size:.6em;color:var(--sec)}
 .sg{font-size:inherit;color:var(--sec);white-space:nowrap}
+:is(span,small).nw{white-space:nowrap}
 /* atalhos para as partes de uma página longa */
 .atalhos{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 28px;padding:12px 18px;border-radius:14px;background:var(--tinta);font-size:15px;line-height:1.5}
 .atalhos__rot{font-size:14px;color:var(--sec)}
@@ -280,13 +289,66 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .item--sem-quando{grid-template-columns:minmax(0,1fr) auto}
 
 /* ---------- tela Hoje e Pauta ---------- */
-/* resumo do dia: de uma a cinco frases montadas por regra fixa, com o rótulo do bloco a que cada uma leva */
-.resumo__lista{list-style:none;margin:0;padding:0}
-.resumo__l{display:grid;grid-template-columns:140px minmax(0,1fr);gap:2px 24px;padding:13px 0;border-top:1px solid var(--line);align-items:baseline}
-.resumo__l:first-child{border-top:0}
-.resumo__rot{font-size:16px;color:var(--sec)}
-.resumo__txt{margin:0;font-size:17px;line-height:1.5;max-width:96ch}
-.resumo__txt a{white-space:nowrap}
+/* abertura do Congresso: três quadros com o número do dia. O assunto mais pesado vai no quadro cheio, na cor da área */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:48px}
+.tres > .carregando{grid-column:1/-1}
+#hojeAlerta .nota{margin-bottom:18px}
+.tres > section{display:flex;flex-direction:column;min-width:0;padding:26px 28px 8px;border-radius:20px;background:var(--tinta)}
+.tres h2{font-size:20px;line-height:28px;font-weight:400}
+.tres__f{font-size:19px;line-height:26px;text-wrap:pretty}
+.tres__f strong{display:block;margin:8px 0 2px -.03em;font-size:68px;line-height:72px;font-weight:300;letter-spacing:-.05em;white-space:nowrap}
+.tres__f .pal{font-size:46px;letter-spacing:-.035em}
+.tres ul{margin-top:18px}
+.tres li{padding:11px 0;border-top:1px solid var(--line-2)}
+.tres__i{display:flex;justify-content:space-between;align-items:baseline;gap:2px 14px}
+.tres__i > span{flex:none;font-size:14px;color:var(--sec)}
+.tres__x{display:block;margin-top:1px;font-size:15px;line-height:21px;color:var(--sec)}
+.tres__x--2,.tres__x--3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tres__x--3{-webkit-line-clamp:3}
+.tres__r{padding:11px 0;border-top:1px solid var(--line-2);font-size:15px;line-height:21px;color:var(--sec)}
+.tres__f + .tres__r{margin-top:18px}
+.fch .tres__ir{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-top:auto;border-top:1px solid var(--line-2)}
+.tres__ir svg{width:7px;height:12px;fill:none;stroke:var(--sec);stroke-width:1.5}
+.tres .cheio{background:var(--area);color:var(--branco)}
+.tres .cheio :is(.tres__i > span,.tres__x,.tres__r){color:var(--area-lav)}
+.tres .cheio :is(li,.tres__r,.tres__ir){border-color:var(--area-2)}
+.tres .cheio .tres__ir svg{stroke:var(--branco)}
+.fch.tres .cheio a:hover{color:var(--branco);text-decoration:underline;text-underline-offset:3px}
+/* cada assunto numa faixa de ponta a ponta da tela, branca e cinza alternadas, com o título, a frase do dia e o botão da página dele */
+.banda{position:relative;isolation:isolate;padding:52px 0 44px}
+.banda--cinza::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--tinta)}
+.banda__tit{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 40px}
+.banda__tit h2{font-size:36px;line-height:44px;font-weight:400;letter-spacing:-.025em}
+.banda__tit p{margin-top:6px;font-size:18px;line-height:26px;max-width:76ch;color:var(--sec);text-wrap:pretty}
+.banda__tit .bt{flex:none}
+.banda > .fx,.banda > div > .fx:first-child{border-top:0;padding-top:34px}
+.banda .fx{padding-bottom:20px}
+.banda .fonte{margin-top:18px}
+.banda--cinza :is(.msg,.tag:not(.tag--camara,.tag--senado)){background:var(--branco)}
+/* quatro números que levam cada um à sua tabela */
+.quatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border:solid var(--line);border-width:1px 0}
+.quatro a{min-width:0;padding:18px 16px 18px 24px;border-left:1px solid var(--line)}
+.quatro a:first-child{border-left:0;padding-left:0}
+.quatro strong{display:block;font-size:40px;line-height:46px;font-weight:300;letter-spacing:-.035em;color:var(--area)}
+.quatro .sub{font-size:15px;line-height:20px}
+.quatro a:hover .sub{color:var(--area)}
+.quatro + .fx{border-top:0;padding-top:38px}
+/* calendário de prazos: o dia que tem prazo é um botão */
+.cal{width:calc(100% + 8px);margin:14px -4px 0;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.cal th{padding:0 0 4px 8px;font-size:13px;line-height:18px;font-weight:400;text-align:left;color:var(--sec)}
+.cal td{height:58px;padding:0;border-radius:8px;background:var(--branco);vertical-align:top}
+.cal td:empty{background:none}
+.cal__d{display:block;padding:6px 0 0 8px;font-size:13px;line-height:18px;color:var(--sec);white-space:nowrap}
+.fch .cal button{display:block;width:100%;height:58px;border-radius:8px;color:var(--ink)}
+.cal button b{display:block;padding-left:8px;font-size:22px;line-height:26px;font-weight:400;letter-spacing:-.02em}
+.cal button .cal__d{color:inherit}
+.cal .c1{background:var(--area-4)}.cal .c2{background:var(--area-3)}.cal .c3{background:var(--area);color:var(--branco)}
+.fch .cal .c3{color:var(--branco)}
+.cal button:hover{box-shadow:inset 0 0 0 2px var(--area-2)}
+.cal button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.cal .hoje .cal__d{font-weight:500;color:var(--ink)}.cal .hoje .c3 .cal__d{color:inherit}
+.item__nome{line-height:1.45}
+.item__hora{font-weight:400;font-size:17px;color:var(--ink)}
+.lid--gente{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 48px}
 .bloco .msg{margin:0 0 12px;max-width:120ch;line-height:1.5}
 /* andamento: a leitura direta ao lado da proposição; o despacho da fonte fica a um toque */
 .andou{font-weight:400;color:var(--sec)}
@@ -831,7 +893,7 @@ html:has(.jan[open]){overflow:hidden}
 .nums a b{color:var(--area)}.nums a:hover .sub{color:var(--area)}
 /* listas de linhas dentro de um quadro: a data é mais estreita e a primeira linha não repete o fio do título */
 .q .itens{margin-top:10px;border-top:0}
-.q .item{grid-template-columns:92px minmax(0,1fr) auto}.q .item--sem-quando{grid-template-columns:minmax(0,1fr) auto}
+.q .item{grid-template-columns:104px minmax(0,1fr) auto}.q .item--sem-quando{grid-template-columns:minmax(0,1fr) auto}
 .q .vazio{border-top:0;padding:12px 0 0}
 .q > div > .msg:first-child{margin-top:14px}.q > div > .dia:first-child{margin-top:14px}
 .bh .nada{white-space:nowrap}
@@ -1126,6 +1188,10 @@ html:has(.jan[open]){overflow:hidden}
   .tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}
   .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3,h2 + .sub,.abas{break-after:avoid}
   .q.i:not(:has(.grafico)){break-inside:auto}.grafico{break-inside:avoid}details:is(.mais,:has(> summary.lnk)):not([open]){display:none}
+  /* Hoje no Congresso: no papel, os quadros e as faixas viram contorno e fio, sem fundo */
+  .tres{margin-bottom:26px}.tres > section{padding:18px 20px 10px;border:1px solid var(--line-2);border-radius:14px;background:none}.tres .cheio{border:2px solid var(--area);background:none;color:inherit}
+  .tres .cheio :is(.tres__i > span,.tres__x,.tres__r){color:var(--sec)}.tres .cheio :is(li,.tres__r){border-color:var(--line-2)}.fch .tres__ir,.banda__tit .bt,.cal__w ~ .nota a,.fch #prazosDia button{display:none}
+  .banda{padding:24px 0 12px;border-top:1px solid var(--line-2)}.banda--cinza::before{display:none}.banda__tit{break-after:avoid}.cal,.quatro,.tres > section,.banda:is(#agenda,#quadro,#carteira){break-inside:avoid}.cal td{border:1px solid var(--line-2)}.cal td:empty{border:0}
   .impresso,.so-papel{display:block}.so-papel{margin:12px 0 0;font-size:13px;color:var(--sec)}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
 }
 
@@ -1135,6 +1201,7 @@ html:has(.jan[open]){overflow:hidden}
 }
 @media screen and (min-width:1081px){.abas--pg:has(> :nth-child(7)) button{padding:0 10px}}
 html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alguma aba não cabe inteira: saem todas (P.abasDaFicha mede) */
+@media screen and (max-width:1180px){.abas--area:has(small) a{min-height:58px}.abas--area small{display:none}}   /* as notas das sete abas do Congresso não cabem em linha */
 @media screen and (max-width:1279px){
   .tipos:has(> :nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -1156,6 +1223,8 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .porta__fig{max-width:440px}
   .porta__fig--mapa{align-items:flex-start}.porta__fig--mapa svg{height:auto;width:100%}
   .agora header,.agora > div{padding:0}
+  .abas--area a{padding:0 clamp(6px,1.4vw - 5.4px,12px);font-size:17px}
+  .tres{gap:14px}.tres > section{padding:22px 20px 6px}.tres__f strong{font-size:54px;line-height:60px}.tres__f .pal{font-size:36px}
 }
 @media screen and (min-width:861px) and (max-width:1080px){.fch .fatos > :nth-child(4){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+4){border-top:1px solid var(--line)}}
 /* capa entre o celular e o computador: em cada painel, o número e os atalhos de um lado e o desenho do outro */
@@ -1173,15 +1242,17 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   /* as abas passam da largura e correm para o lado, com a escolhida à vista (painel.js) */
   .abas{gap:0 24px;margin-left:calc(-1*var(--m));margin-right:calc(-1*var(--m));padding:0 var(--m)}
   .cab .abas{flex-basis:calc(100% + 2*var(--m));margin-left:calc(-1*var(--m));margin-right:calc(-1*var(--m))}
-  .bloco + .bloco,.resumo + .bloco,.fonte + .bloco,.fch + .bloco{margin-top:36px;padding-top:28px}
+  .bloco + .bloco,.fonte + .bloco,.fch + .bloco{margin-top:36px;padding-top:28px}
   .cab__acha{grid-template-columns:minmax(0,1fr);gap:28px 0}
+  .abas--area{gap:0;padding:0 calc(var(--m) - 12px)}.abas--area a,.abas--area:not(:has(> :nth-child(4))) a{flex:none;padding:0 12px}
+  .tres{grid-template-columns:minmax(0,1fr);margin-bottom:40px}.tres__f strong{font-size:60px;line-height:64px}.tres__f .pal{font-size:44px}
+  .banda{padding:36px 0 32px}.banda__tit{flex-direction:column;align-items:flex-start}.banda__tit h2{font-size:29px;line-height:36px}.banda__tit p{font-size:17px;line-height:25px}
+  .quatro{grid-template-columns:repeat(2,minmax(0,1fr))}.quatro a{padding:14px 8px 14px 16px}.quatro a:nth-child(odd){border-left:0;padding-left:0}.quatro a:nth-child(n+3){border-top:1px solid var(--line)}
   .item{grid-template-columns:minmax(0,1fr);gap:2px}
   .item__lado{text-align:left;white-space:normal}
   .item:has(> .item__quando){grid-template-columns:minmax(0,1fr) auto}
   .item__quando{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.item__quando br{display:none}
   .item__quando ~ .item__o{grid-column:1/-1;grid-row:2}.item__quando ~ .item__lado{text-align:right}
-  .resumo__l{grid-template-columns:minmax(0,1fr)}
-  .resumo__rot:empty{display:none}
   .q :is(.item,.item--sem-quando){grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
   .cifra__n{font-size:min(28px,7.2vw);line-height:36px}
   .cifras{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 20px}
@@ -1214,7 +1285,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .pg a,.rodape a,.aviso-demo a{position:relative}
   .pg a::after,.rodape a::after,.aviso-demo a::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
   .item__lado a::after,.bloco__top a::after,.blk__par a::after,.rodape a::after,.aviso-demo a::after,.agora li a::after{top:-7px;bottom:-7px}
-  .item__tit a::after,.blk__tit a::after,.blk__l1 a::after,a.resumo__rot::after,.atalhos a::after,.trilha a::after{top:-15px;bottom:-15px}
+  .item__tit a::after,.blk__tit a::after,.blk__l1 a::after,.atalhos a::after,.trilha a::after{top:-15px;bottom:-15px}
   /* capa e fichas */
   .heroi{padding:40px 0 32px}.heroi h1{font-size:34px;line-height:40px}
   .agora{grid-template-columns:minmax(0,1fr);gap:2px;font-size:16px;line-height:23px;padding-bottom:28px}.agora h2 span{display:block;font-size:14px;line-height:20px}.agora li{padding:7px 0}.agora h2{font-size:16px}
@@ -1276,7 +1347,8 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .sv__b{margin-top:14px}.sems{gap:1px}.sv-nav{gap:8px}.sv-nav .bt{padding:0 13px}
   .dias{gap:0 8px}.dias > *{font-size:14px;line-height:20px}.dias__h{height:120px}.dias .sub{font-size:13px;line-height:17px}
   .pau{grid-template-columns:minmax(0,1fr);font-size:16px;line-height:23px}.pau__d{text-align:left}
-  .casa-tit h2{font-size:27px;line-height:34px}.duas{grid-template-columns:minmax(0,1fr)}
+  .casa-tit h2{font-size:27px;line-height:34px}.duas{grid-template-columns:minmax(0,1fr)}.duas--mps > :nth-child(2){display:none}
+  #hojeCarteira td:first-child .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
   .mud :is(th,td){padding-right:8px}.mud td{font-size:15px}
   .mud--3 thead{display:none}.mud--3 tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.mud--3 td{border:0!important;padding:0!important}
   .mud--3 td:first-child{order:2;color:var(--sec);font-size:14px}.mud--3 td:nth-child(3){order:3;grid-column:1/-1;padding-left:44px!important;color:var(--sec);font-size:14px}
@@ -1298,6 +1370,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   /* só no celular a fila de medidas corre para o lado; dali para cima ela quebra em duas linhas */
   .rola{flex-wrap:nowrap;margin-inline:calc(-1*var(--m));padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.rola::-webkit-scrollbar{display:none}.rola button{flex:none;white-space:nowrap}
   .regs{gap:22px 24px}.regs strong{font-size:24px;line-height:32px}
+  .cal th,.cal__d,.cal button b{padding-left:5px}.cal__d{letter-spacing:-.02em}
   .regs--a{grid-template-columns:minmax(0,1fr);gap:20px}.regs--a strong{font-size:28px;line-height:36px}   /* a comparação que abre maior ocupa a largura toda do celular */
   .cmp__l{columns:1}
   .abre{margin-bottom:26px}

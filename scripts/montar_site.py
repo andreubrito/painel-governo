@@ -45,6 +45,10 @@ def cabecalho(topo, busca=True, menu=True):
 # área da página: o item marcado no menu e as abas do alto
 AREAS = {"congresso", "emendas", "cidades", "simuladores", "geral"}
 ABAS_GERAL = '<li><a href="/sobre">Fontes e método</a></li><li><a href="/dados">Saúde dos dados</a></li>'
+# o que há em cada página, em poucas palavras: a linha pequena embaixo do nome da aba, em tela larga
+NOTAS_ABAS = {"/congresso": "O resumo do dia", "/congresso/pauta": "Sessões e reuniões", "/congresso/prazos": "MPs, sanção e vetos",
+              "/congresso/semana": "Semana a semana", "/congresso/votacoes": "Quem votou como", "/congresso/proposicoes": "Projetos do Executivo",
+              "/congresso/bancadas": "Partidos e cadeiras"}
 
 
 def abas(topo, area):
@@ -54,8 +58,10 @@ def abas(topo, area):
     else:
         m = re.search(rf'<li data-ar="{area}"><a [^>]*>(.*?)</a>\s*<ul class="cs-nav__sub">(.*?)</ul>', topo, re.S)
         nome, itens = m.group(1), m.group(2)
-    links = re.sub(r"</?li>", "", itens)
-    return f'<nav class="abas" aria-label="{nome}">{links}</nav>'
+    links = re.findall(r'<a href="([^"]+)">(.*?)</a>', itens)
+    notas = all(u in NOTAS_ABAS for u, _ in links)   # ou todas as abas da área têm a linha pequena, ou nenhuma
+    return (f'<nav class="abas abas--area" aria-label="{nome}">'
+            + "".join(f'<a href="{u}"><span>{t}</span>' + (f"<small>{NOTAS_ABAS[u]}</small>" if notas else "") + "</a>" for u, t in links) + "</nav>")
 
 
 FATIAS_RESUMO = 64   # recortes/resumos/<número % 64>.json: a ficha baixa só a fatia da proposição
@@ -99,6 +105,13 @@ def gravar_resumos(saida, itens):
     dicas = {k: [r["dica"], r["fonte_lida_em"]] + ([r["texto_desc"], r["texto_data"]] if r.get("texto_desc") else [])
              for k, r in itens.items()}
     gravar(os.path.join(pasta, "dicas.json"), json.dumps({"itens": dicas}, ensure_ascii=False, separators=(",", ":")))
+    # hoje.json: só as proposições que a abertura do Congresso cita (prazos, andamentos, medidas provisórias), escritas na própria página
+    citadas = set()
+    for arq in ("hoje.json", "prazos.json"):
+        caminho = os.path.join(saida, "recortes", arq)
+        if os.path.exists(caminho):
+            citadas |= set(re.findall(r'"([A-Z]+-\d+-\d{4})"', ler(caminho)))
+    gravar(os.path.join(pasta, "hoje.json"), json.dumps({k: dicas[k] for k in sorted(citadas & dicas.keys())}, ensure_ascii=False, separators=(",", ":")))
     fatias = {}
     for k, r in itens.items():
         fatias.setdefault(int(k.split("-")[1]) % FATIAS_RESUMO, {})[k] = r
