@@ -29,7 +29,7 @@
     vereadores_2024: 'vereadores eleitos em 2024', vereadores_com_votos: 'vereadores com os votos lidos', suplementares: 'eleições suplementares', linhas_votos: 'somas de voto por candidato e município', municipios_2026: 'municípios com votos de 2026', votos_presidente_1t: 'votos para presidente no 1º turno',
     meses: 'meses', ultimo_mes: 'último mês', familias: 'famílias no Bolsa Família', valor: 'valor (R$)', empreendimentos: 'empreendimentos', uh_ogu: 'moradias subsidiadas', uh_entregues: 'moradias entregues', linhas_fgts: 'linhas do FGTS', uh_fgts: 'moradias financiadas pelo FGTS',
     vagas: 'vagas ativas', ocupadas: 'vagas ocupadas', propostas: 'propostas selecionadas lidas', propostas_na_fonte: 'propostas na fonte', de_prefeituras: 'propostas de prefeituras', programas: 'programas', proponentes_pendentes: 'cadastros sem resposta',
-    concorreram_2026: 'prefeitos candidatos a outro cargo em 2026', dirigentes: 'prefeitos e vices que dirigem partido', linhas_orgaos: 'dirigentes de partido lidos',
+    concorreram_2026: 'prefeitos candidatos a outro cargo em 2026', dirigentes: 'prefeitos e vices que dirigem partido', com_registro: 'municípios com registro de partido depois da eleição', linhas_orgaos: 'dirigentes de partido lidos',
     prefeituras: 'prefeituras no cadastro', vistas: 'prefeituras já lidas', com_mandato: 'com prefeito informado', lidas_agora: 'lidas agora', sem_par: 'sem município correspondente',
     associacoes: 'diários de associações', com_edicao_recente: 'com edição recente', paginas_lidas: 'páginas lidas agora', atos_sc: 'atos de Santa Catarina lidos', assinaturas: 'assinaturas de prefeito guardadas',
     manchetes: 'manchetes guardadas', arquivos_lidos: 'arquivos lidos', sem_resposta: 'arquivos sem resposta', materias_em_portugues: 'matérias em português', megabytes: 'megabytes lidos',
@@ -74,9 +74,10 @@
   function prefeitos(c, mud) {
     if (!c || !c.graus) return '';
     const l = (k, v) => `<a href="/municipios?aba=prefeitos&prefeito=${k}">${num(v)}</a>`;
+    const sig = (c.auditoria_partido || []).reduce((t, x) => t + x, 0);
     return `<div id="prefeitos">${fx(q('', 'Prefeitos no cargo', `${num(c.municipios)} municípios, em ${data(c.calculado_em)}`, Q.regs([['Com o prefeito confirmado', num(c.confirmados), '', `${num(c.confirmados_30_dias)} nos últimos 30 dias`], ['A confirmar', l('confirmar', c.a_confirmar), '', 'sem fonte com data, ou com fontes que divergem'],
         ['Trocaram de prefeito', l('mudou', c.fora_do_eleito), '', 'desde a eleição de 2024'], ['Com o partido atual conhecido', num(c.partido_atual), '', 'nos demais vale o da eleição']])
-        + `<p class="fonte">${c.auditados ? `Na amostra conferida à mão até ${data(c.auditado_em)}, ${num(c.auditados_certos)} de ${num(c.auditados)} nomes estavam certos. ` : ''}${c.leitura_em ? `Última leitura dos casos em dúvida: ${data(c.leitura_em)}. ` : ''}<a href="/sobre#prefeitos">Como é feito</a></p>`),
+        + `<p class="fonte">${c.auditados ? `Na amostra conferida à mão até ${data(c.auditado_em)}, ${num(c.auditados_certos)} de ${num(c.auditados)} nomes estavam certos${sig ? `, e ${num(c.auditoria_partido[0])} de ${num(sig)} siglas de partido` : ''}. ` : ''}${c.leitura_em ? `Última leitura dos casos em dúvida: ${data(c.leitura_em)}. ` : ''}<a href="/sobre#prefeitos">Como é feito</a></p>`),
       q('', 'Que prova sustenta cada nome', '', '<div id="tProva"></div><p class="fonte">Acerto: onde o prefeito também assinou ato no diário oficial, o painel refaz a conta só com os cadastros e compara o nome com o de quem assinou.</p>'))}
       ${fx(q('i', 'Trocas registradas na base', '', mud.linhas.length ? '<div id="tTrocas"></div>' : `<p class="vazio">Nenhuma troca de prefeito ou de partido desde ${data(mud.desde)}, quando o registro começou.</p>`))}</div>`;
   }

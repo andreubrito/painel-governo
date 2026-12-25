@@ -18,6 +18,17 @@ grau de prova (docs/12_PROTOCOLO_PREFEITOS.md):
   A   prova datada: ato assinado no diário oficial, ou notícia ou ato lido, com endereço
   B   dois ou mais registros públicos independentes trazem o mesmo nome (CadSUAS e site da prefeitura; o relatório da saúde, nas trocas)
   C   um registro só
+
+O partido sai da prova mais nova com data, nesta ordem de força (`_partido`):
+
+  notícia ou ato     filiação publicada, com endereço
+  registro do TSE    posto de direção no partido, em vigor ou já vencido, ou contribuição lançada como de filiado (coleta/prefeitos_tse.py)
+  eleição            sigla em que concorreu, quando não há nada mais novo
+
+Quando o TSE registra a sigla antiga depois da matéria, a matéria segue valendo, com o aviso à vista (`partido_duvida`) e o caso na
+fila de leitura: o cadastro do partido costuma demorar a sair do lugar, mas também pode ser a matéria que não se confirmou.
+Posto que só repete um de antes da eleição ("posto antigo") confirma a sigla em que a pessoa concorreu, mas não prova que ela trocou:
+a lei exigia estar no partido da candidatura desde abril de 2024, e a lista do outro partido já estava velha ali.
 """
 import collections
 import datetime as dt
@@ -39,9 +50,16 @@ DIAS_ALERTA = 45
 DIAS_SUBSTITUICAO = {"vice": 21, "outro": 7}      # substituto assinando há mais que isso, sem o titular, é quem está no cargo
 DIAS_POSSE = 35             # entre a eleição suplementar e a posse passam de três a cinco semanas
 MANDATO_CURTO = 100         # mandato de semanas no CadSUAS é férias ou licença do titular
+ELEICAO_2024 = "2024-10-06"
 RENUNCIA_2026 = "2026-04-04"   # seis meses antes do primeiro turno de 04/10/2026
 # Partido que mudou de nome depois da eleição de 2024: o mandato segue nele, com o nome novo
 NOME_NOVO = {"PMB": "DEMOCRATA"}      # TSE, sessão de 02/12/2025; é a sigla do registro de candidaturas de 2026
+
+# Como cada registro do TSE aparece na ficha: (em vigor, vencido)
+REGISTRO_TSE = {"direção": ("dirige o partido, segundo o TSE", "assumiu posto de direção no partido, segundo o TSE"),
+                "posto antigo": ("dirige o partido, segundo o TSE", "assumiu posto de direção no partido, segundo o TSE"),
+                "contribuição": ("contribui como filiado, segundo as contas do partido no TSE",) * 2}
+DESDE_ANTES = "dirige o partido desde antes da eleição, segundo o TSE"
 
 NOME_FONTE = {"leitura": "Leitura de notícia ou ato", "diario": "Diário oficial dos municípios", "cadsuas": "CadSUAS (MDS)",
               "saude": "Relatório de gestão da saúde (DigiSUS)", "site": "Site da prefeitura"}
@@ -56,35 +74,53 @@ SITUACAO = {
 _POSSE = r"(ASSUME|ASSUMIU|ASSUMIRA|VAI ASSUMIR|TOMA POSSE|TOMOU POSSE|E EMPOSSAD[OA]|EMPOSSAD[OA])"
 # "Justiça autoriza volta do prefeito", "TJ determina retorno de Fulano à Prefeitura": quem volta é o titular
 _VOLTA = (r"\b(AUTORIZA|DETERMINA|MANDA|GARANTE|CONSEGUE|OBTEM|ORDENA|DECIDE)\b.{0,40}\b(RETORNO|VOLTA|RECONDUCAO|VOLTAR|RETORNAR)\b.{0,50}\bPREFEIT(O|A|URA)\b|"
-          r"\bSUSPENDE (O )?AFASTAMENTO D[EOA] PREFEIT[OA]\b|\bPREFEIT[OA]\b.{0,60}\bCONSEGUE .{0,30}\b(VOLTAR|RETORNAR) AO CARGO\b")
+          r"\bSUSPENDE (O )?AFASTAMENTO D[EOA] PREFEIT[OA]\b|\bPREFEIT[OA]\b.{0,60}\bCONSEGUE .{0,30}\b(VOLTAR|RETORNAR) AO CARGO\b|"
+          # "TSE suspende cassação e reconduz prefeito", "garante direito de reassumir a prefeitura"
+          r"\bSUSPENDE (A )?CASSACAO\b.{0,60}\bPREFEIT[OA]\b.{0,40}\b(DEVE RETORNAR|DEVE VOLTAR|RETORNA|VOLTA|REASSUME)\b|\bRECONDUZ (O |A )?PREFEIT[OA]\b|"
+          r"\bDIREITO DE (REASSUMIR|VOLTAR|RETORNAR)\b.{0,20}\bPREFEITURA\b")
 VOLTA = re.compile(_VOLTA + r"|\bPREFEIT[OA]\b.{0,60}\b(REASSUME|(RETORNAR?|VOLTAR?) AO CARGO|RECONDUZID[OA])\b")
 ENTRA = [re.compile(x) for x in (
-    rf"\b(VICE|PRESIDENTE D[AEO] CAMARA|VEREADORA?)\b.{{0,70}}\b{_POSSE}\b.{{0,50}}\b(PREFEIT(O|A|URA)|EXECUTIVO|COMANDO|CARGO)\b",
+    rf"\b(VICE|PRESIDENTE D[AEO] CAMARA|VEREADORA?)\b.{{0,70}}\b{_POSSE}\b.{{0,50}}\b(PREFEIT(O|A|URA)|EXECUTIVO|COMANDO|CARGO|INTERIN[OA])\b",
+    # "Prefeito de Campo Limpo Paulista tem mandato cassado; vice assume": o fim da frase já diz quem entrou
+    rf"\bPREFEIT[OA]\b.{{0,90}}\b(CASSAD[OA]|AFASTAD[OA]|PRES[OA]|MORRE|MORREU|RENUNCIA|RENUNCIOU)\b.{{0,40}}\bVICE (PREFEIT[OA] )?{_POSSE}\b",
     rf"\b{_POSSE} (INTERINAMENTE |OFICIALMENTE |DEFINITIVAMENTE )?(A |O )?(COMANDO D[AEO] |CARGO D[EOA] |COMO |GESTAO D[AE] )?(NOV[OA] )?PREFEIT(O|A|URA)\b",
     r"\bNOV[OA] PREFEIT[OA]\b", r"\bPREFEIT[OA] (EM EXERCICIO|INTERIN[OA])\b",
     r"\bPREFEIT[OA]\b.{0,60}\b(REASSUME|(RETORNAR?|VOLTAR?) AO CARGO|RECONDUZID[OA])\b", _VOLTA)]
 SAI = [re.compile(x) for x in (
     r"\bPREFEIT[OA]\b[^,:]{0,45}\b(E|FOI|SAO|SERA) (NOVAMENTE )?(AFASTAD[OA]|PRES[OA]|DESTITUID[OA]|MORT[OA]|ASSASSINAD[OA])\b",
-    r"\bPREFEIT[OA]\b[^,:]{0,45}\b(RENUNCIA|RENUNCIOU|MORRE|MORREU|FALECE|FALECEU|SE LICENCIA|SE AFASTA|PEDE LICENCA)\b",
+    r"\bPREFEIT[OA]\b[^,:]{0,45}\b(RENUNCIA|RENUNCIOU|MORRE|MORREU|FALECE|FALECEU|SE LICENCIA|SE AFASTA|DEVE SE AFASTAR|PEDE LICENCA)\b",
     r"\b(AFASTA|AFASTOU|AFASTAMENTO (IMEDIATO |CAUTELAR )?D[EOA]|DESTITUI)\b.{0,20}\bPREFEIT[OA]\b", r"\bCOM PREFEIT[OA] (PRES[OA]|AFASTAD[OA])\b",
     # cassação pela Câmara vale na hora (Decreto-Lei 201/1967, art. 5º); a da Justiça Eleitoral costuma esperar recurso
+    r"\bCAMARA\b.{0,40}\bAPROVA (A )?CASSACAO D[EOA]\b.{0,20}\bPREFEIT[OA]\b", r"(?<!VICE )\bPREFEIT[OA]\b[^,:]{0,45}\bAFASTAD[OA] (PELA|PELO|POR|DO CARGO|APOS|EM)\b",
     r"\b(CAMARA|VEREADORES)\b.{0,30}\b(CASSA|CASSAM|CASSOU|CASSARAM)\b.{0,30}\bPREFEIT[OA]\b", r"\bPREFEIT[OA]\b.{0,60}\bCASSAD[OA] (PELA CAMARA|PELOS VEREADORES)\b",
     r"\b(MORRE|MORREU|FALECE|RENUNCIA D[EOA])\b (O |A )?PREFEIT[OA]\b", r"\b(MORTE|EXECUCAO|ASSASSINATO) D[OA] PREFEIT[OA]\b")]
 # Cassação costuma ter recurso, e eleito em suplementar ainda toma posse: entra na fila de leitura, sem pôr o nome em dúvida
 PROCESSO = [re.compile(x) for x in (
     r"\b(CASSA|CASSAM|CASSOU|CASSACAO D[EOA])\b.{0,30}\b(MANDATOS?|DIPLOMAS?|PREFEIT[OA]|CHAPA)\b", r"\bPREFEIT[OA]\b[^,:]{0,45}\bCASSAD[OA]\b",
     r"\bELEICA?O(ES)? SUPLEMENTAR(ES)?\b", r"\bE? ?ELEIT[OA] PREFEIT[OA]\b")]
+# a decisão que suspende ou derruba a saída não diz, no título, se o prefeito já tinha deixado o cargo: também vai para a leitura
+SUSPENSA = re.compile(r"\b(TSE|TRE|STF|STJ|TJ|JUSTICA|LIMINAR|DESEMBARGADORA?|MINISTR[OA]|JUIZA?)\b.{0,60}\b(SUSPENDE|DERRUBA|REVERTE|ANULA)\b.{0,30}\b(CASSACAO|AFASTAMENTO)\b(?! D[OA] VICE)")
 # a investigação de um crime continua depois de o vice já ter assumido: "Polícia prende segundo suspeito pela execução do prefeito"
 _CRIME = r"\b(PRENDE|PRENDEM|PRES[OA]S?|INVESTIGAD[OA]S?|ACUSAD[OA]S?|CONFESSA|DENUNCIAD[OA]S?|INDICIAD[OA]S?|CONDENAD[OA]S?|MANDANTES?|INQUERITO)\b.{0,60}\b(EXECUCAO|ASSASSINATO|MORTE|HOMICIDIO) D[OA] PREFEIT"
-NAO_TROCA = re.compile(_CRIME + r"|\b(EX (VICE )?PREFEIT|SUSPEIT|FILH[OA] D|NET[OA] D|ESPOSA|MARIDO D|MAE D|PAI D|CARRO (D|COM)|CONTRA (O |A )?(CARRO|PREFEIT)|(SOBRINH|IRM|ENTEAD|CUNHAD|PRIM|AV)(O|A|AO) D[EOA] PREFEIT|HOMENAGEIA|NOVA YORK|FERIAS|VIAGEM|VIAJA|"
+NAO_TROCA = re.compile(_CRIME + r"|\b(EX (VICE )?PREFEIT|SUSPEIT|ENVOLVID[OA]S? (NA|NO|EM)|FILH[OA] D|NET[OA] D|ESPOSA|MARIDO D|MAE D|PAI D|CARRO (D|COM)|CONTRA (O |A )?(CARRO|PREFEIT)|(SOBRINH|IRM|ENTEAD|CUNHAD|PRIM|AV)(O|A|AO) D[EOA] PREFEIT|HOMENAGEIA|NOVA YORK|FERIAS|VIAGEM|VIAJA|"
                        r"DURANTE|AUSENCIA|CANDIDAT|HA \d+ ANOS|(19\d\d|20[01]\d|202[0-4])\b|SECRETARI[AO]|DIRETORIA|COORDENADORIA|RESPONSABILIDADE|"
                        r"VICE PREFEIT[OA]( D[EOA]S? [A-Z ]{3,30})? (E|FOI|SE|RENUNCIA|MORRE|PEDE)\b|(AFASTAMENTO|CASSACAO|RENUNCIA|MORTE|PRISAO) D[OA] VICE|"
                        r"(MANTEM|REJEITA|NEGA|ARQUIVA|ARQUIVAD[OA]|DERRUBA|REVERTE|ANULA|SUSPENDE|ENCERRA|PEDE|PEDEM|PEDIDOS? DE|TENTA)\b.{0,40}\b(CASSACAO|AFASTAMENTO|CASSAR|"
                        r"AFASTAR|PRES[OA]|PRISAO)|CASSACAO .{0,40}\b(E |FOI )?(ARQUIVAD|SUSPENS|REJEITAD|ANULAD)A)")
 _SIGLAS = "PL|PT|PSD|PP|MDB|UNIAO|PSB|PSDB|PDT|REPUBLICANOS|PODEMOS|AVANTE|SOLIDARIEDADE|PCDOB|PV|CIDADANIA|NOVO|PRD|MOBILIZA|DC|AGIR|PSOL|REDE|MISSAO"
 PARTIDO = [re.compile(x) for x in (
-    rf"(?<!VICE )\bPREFEIT[OA]\b.{{0,60}}\b(SE FILIA|FILIA SE|FILIOU SE|SE FILIOU|TROCA|TROCOU|DEIXA|DEIXOU|MIGRA|MIGROU|ANUNCIA (FILIACAO|SAIDA|IDA))( D?AO?| D?O| PARA O| PELO)? (PARTIDO|{_SIGLAS})\b",
+    rf"(?<!VICE )(?<!EX )\bPREFEIT[OA]\b.{{0,60}}\b(SE FILIA|FILIA SE|FILIOU SE|SE FILIOU|TROCA|TROCOU|DEIXA|DEIXOU|MIGRA|MIGROU|ANUNCIA (FILIACAO|SAIDA|IDA))( D?AO?| D?O| PARA O| PELO)? (PARTIDO|{_SIGLAS})\b",
     r"\bFILIACAO D[OA] PREFEIT[OA]\b")]
+# O jeito largo de falar de filiação, com ou sem o nome da cidade: "PSD filia cinco prefeitos no Piauí", "Leo Bezerra se filia ao PSDB na Paraíba",
+# "PT comunica desfiliação do prefeito". Só põe na fila de leitura. Na leitura de 24/12/2026, a regra estreita via 3 das manchetes de quatro meses
+_MUITAS = _SIGLAS + "|UNIAO BRASIL|UB|PC DO B|PROGRESSISTAS|PODE|DEMOCRATA"
+_COMUNS = r"(?!NOVO|REDE)"        # "deixa o novo hospital" e "sai da rede" não são de partido
+FILIACAO = re.compile(rf"\b(DES|RE)?FILI(A|AM|AR|OU|AD[OA]S?|ACAO|ACOES)\b|\b(TROCA|TROCAM|TROCOU|MUDA|MUDAM|MUDOU|MUDANCA)\b.{{0,40}}\b{_COMUNS}(PARTIDO|SIGLA|LEGENDA|{_MUITAS})\b|"
+                      rf"\b(DEIXA|DEIXAM|DEIXOU|SAI|SAIU|SAEM|ABANDONA|MIGRA|MIGROU|MIGRAM|INGRESSA|INGRESSOU|SAIDA|DEBANDADA)\b.{{0,14}}\b{_COMUNS}(PARTIDO|SIGLA|LEGENDA|{_MUITAS})\b|"
+                      rf"\bNOV[OA] (PARTIDO|SIGLA|LEGENDA)\b|\bASSUME\b.{{0,40}}\b(PRESIDENCIA|COMANDO|DIRETORIO|DIRECAO)\b.{{0,30}}\b{_COMUNS}({_MUITAS})\b|"
+                      rf"\b{_COMUNS}({_MUITAS})\b.{{0,20}}\b(GANHA|ATRAI|RECEBE|CONQUISTA|PERDE)\b.{{0,30}}\bPREFEIT[OA]S?\b")
+OUTRO_CARGO = re.compile(r"\b(EX|VICE) PREFEIT|\bCANDIDAT[OA]S? A PREFEIT|\b(FILH[OA]|ESPOSA|MARIDO|IRMAO?|MAE|PAI|SOBRINH[OA]) D[OA] PREFEIT")
+NO_CARGO = re.compile(r"\bPREFEIT[OA]S?\b")
 
 
 def sigla(s):
@@ -109,11 +145,22 @@ def tipo_manchete(titulo):
     t = simples(titulo)
     if any(r.search(t) for r in PARTIDO):
         return "partido"
+    return _tipo_no_cargo(t) or ("partido" if fala_de_filiacao(t) and NO_CARGO.search(t) else None)
+
+
+def fala_de_filiacao(t):
+    """`t` já sem acento. Título de filiação que pode ser de prefeito em exercício, não de vice, de ex-prefeito ou de parente."""
+    return bool(FILIACAO.search(t)) and not OUTRO_CARGO.search(t)
+
+
+def _tipo_no_cargo(t):
     if VOLTA.search(t) and not re.search(r"\b(NEGA|BARRA|IMPEDE|PEDE|TENTA|EX PREFEIT[OA]|VICE|FERIAS|VIAGEM|(19\d\d|20[01]\d|202[0-4]))\b", t):
         return "entra"
+    if SUSPENSA.search(t) and not re.search(r"\bEX (VICE )?PREFEIT", t):
+        return "processo"
     if NAO_TROCA.search(t):
         return None
-    for tipo, regras in (("entra", ENTRA[:1]), ("sai", SAI), ("entra", ENTRA), ("processo", PROCESSO)):
+    for tipo, regras in (("entra", ENTRA[:2]), ("sai", SAI), ("entra", ENTRA), ("processo", PROCESSO)):
         if any(r.search(t) for r in regras):
             return tipo
     return None
@@ -205,15 +252,27 @@ def ler_partidos(pasta=LEITURAS):
     return {k: sorted(v, key=lambda x: x["fonte_data"], reverse=True) for k, v in por.items()}
 
 
+def ler_migracoes(pasta=LEITURAS):
+    """Idas em grupo de um partido a outro, num estado, em que a imprensa deu o número e não os nomes. Não mudam a sigla de ninguém: só avisam."""
+    por = {}
+    for a in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+        if re.fullmatch(r"\d{4}-\d\d-\d\d(-\d{4})?\.json", a):
+            for x in _ler(os.path.join(pasta, a)).get("migracoes") or []:
+                por[(x["uf"], x["de"], x["para"])] = x        # a leitura mais nova da mesma ida substitui a anterior; `encerrada` tira o aviso
+    return [x for x in por.values() if not x.get("encerrada")]
+
+
 class Prefeitos:
-    def __init__(self, base, hoje=None, leituras=None, nomear=str.title, partidos=None, sem_diario=False):
+    def __init__(self, base, hoje=None, leituras=None, nomear=str.title, partidos=None, sem_diario=False, migracoes=None):
         self.base, self.nomear, self.sem_diario = base, nomear, sem_diario
+        self.migracoes = migracoes if migracoes is not None else ler_migracoes() if leituras is None else []
         self.hoje = hoje or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
         self.leituras, self.auditoria = ler_leituras() if leituras is None else leituras
         self.partidos = partidos if partidos is not None else ler_partidos() if leituras is None else {}
         self.municipios, self.no_cargo, self.fila = {}, {}, []
         self.provas = collections.defaultdict(list)       # ibge -> provas de quem está no cargo
         self.alertas = collections.defaultdict(list)      # ibge -> manchetes de troca ou de partido
+        self.sem_cidade = []         # manchetes de filiação de prefeito em que não deu para saber qual: "PSD filia cinco prefeitos no Piauí"
 
     def _dias(self, iso):
         return (self.hoje - dt.date.fromisoformat(iso[:10])).days
@@ -235,6 +294,7 @@ class Prefeitos:
     def _eleitos(self):
         tse = _ler(os.path.join(self.base, "prefeitos_tse", "eleitos.json"), {})
         candidatos = _ler(os.path.join(self.base, "prefeitos_tse", "candidatos.json"), {})
+        filiacoes = _ler(os.path.join(self.base, "prefeitos_tse", "filiacoes.json"), {})
         con, interinos = duckdb.connect(), {}
         for ibge, cod, nome, uf, pop in con.execute(
                 f"select ibge, tse, nome, uf, pop from read_parquet('{self.base}/municipios/municipios.parquet') where uf <> 'DF'").fetchall():
@@ -249,7 +309,8 @@ class Prefeitos:
             if (self.leituras.get(ibge) or {}).get("situacao") in ("interino", "outro"):     # quase sempre o presidente da Câmara
                 interinos[cod] = ibge
             self.municipios[ibge] = {"nome": nome, "uf": uf, "pop": pop, "eleito": e.get("prefeito"), "vice": e.get("vice"),
-                                     "candidatos": [[c[0], c[1], sigla(c[2]), c[3]] for c in candidatos.get(cod or "") or []]}
+                                     "candidatos": [[c[0], c[1], sigla(c[2]), c[3]] for c in candidatos.get(cod or "") or []],
+                                     "filiacoes": [[n, [[r[0], NOME_NOVO.get(sigla(r[1]), sigla(r[1])), r[2], r[3]] for r in rs]] for n, rs in filiacoes.get(cod or "") or []]}
         vereadores = os.path.join(self.base, "eleicoes", "eleitos_2024.parquet")
         if interinos and os.path.exists(vereadores):
             for cod, *c in con.execute(f"select tse, nome, urna, partido, cast(data as varchar) from read_parquet('{vereadores}') where cargo = 13 and list_contains(?, tse)",
@@ -325,22 +386,43 @@ class Prefeitos:
                 if papel != "outro" and m[papel]:
                     self._prova(ibge, "site", m[papel]["nome"], v["em"], papel=papel, url=url, sozinho=len(v["visto"]) == 1)
 
-    def _manchetes(self):
-        d = _ler(os.path.join(self.base, "noticias_prefeitos", "manchetes.json"), {"manchetes": []})
+    def _manchetes(self, d=None, dias=DIAS_ALERTA):
+        d = d or _ler(os.path.join(self.base, "noticias_prefeitos", "manchetes.json"), {"manchetes": []})
         lugares = Lugares(self.municipios)
+        nomes = None
         for data, titulo, url, veiculo in d["manchetes"]:
-            tipo = tipo_manchete(titulo) if self._dias(data) <= DIAS_ALERTA else None
+            if self._dias(data) > dias:
+                continue
+            t = simples(titulo)
+            tipo = tipo_manchete(titulo) or ("partido" if fala_de_filiacao(t) else None)
             if not tipo:
                 continue
-            ks = lugares.achar(titulo, url)
+            ks = lugares.achar(titulo, url) if NO_CARGO.search(t) or tipo != "partido" else []
             if len(ks) > 1:     # cidades de mesmo nome: o nome do prefeito no título desempata
-                t = simples(titulo).split()
-                ks = [k for k in ks if any(self.municipios[k][p] and citada(t, self.municipios[k][p]["nome"], self.municipios[k][p]["urna"], self.municipios[k]["nome"])
+                ks = [k for k in ks if any(self.municipios[k][p] and citada(t.split(), self.municipios[k][p]["nome"], self.municipios[k][p]["urna"], self.municipios[k]["nome"])
                                            for p in ("eleito", "vice"))]
-            if len(ks) == 1:
+            if tipo == "partido" and not ks:        # "Leo Bezerra se filia ao PSDB": sem a cidade, vale o nome, quando é de uma pessoa só
+                nomes = nomes or self._nomes_de_urna()
+                achados = {x for w in set(t.split()) for x in nomes.get(w, ()) if f" {x[0]} " in f" {t} "}
+                if len({x[1] for x in achados}) == 1:
+                    ibge = next(iter(achados))[1]
+                    self.alertas[ibge].append({"tipo": tipo, "data": data, "titulo": titulo, "url": url, "veiculo": veiculo, "cita": sorted({x[2] for x in achados})})
+                elif NO_CARGO.search(t):
+                    self.sem_cidade.append([data, titulo, url])
+            elif len(ks) == 1:
                 m = self.municipios[ks[0]]
                 cita = quem_entra(titulo, {p: (m[p]["nome"], m[p]["urna"]) for p in ("eleito", "vice") if m[p]}, m["nome"])
                 self.alertas[ks[0]].append({"tipo": tipo, "data": data, "titulo": titulo, "url": url, "veiculo": veiculo, "cita": cita})
+
+    def _nomes_de_urna(self):
+        """{primeira palavra: [(nome de urna de duas palavras ou mais, ibge, papel)]} dos eleitos e vices; nome repetido no país fica para quem chama decidir."""
+        por = collections.defaultdict(set)
+        for ibge, m in self.municipios.items():
+            for p in ("eleito", "vice"):
+                for n in {simples(m[p]["urna"] or ""), simples(m[p]["nome"])} if m[p] else ():
+                    if len(n.split()) > 1 and len(n) >= 9:
+                        por[n.split()[0]].add((n, ibge, p))
+        return por
 
     # ------------------------------------------------------------ decisão
     def _pessoa(self, ibge, papel, nome=None):
@@ -349,30 +431,63 @@ class Prefeitos:
             return p
         return {"nome": nome, "urna": None, "partido": None}
 
+    def _registros_tse(self, ibge, papel, nome):
+        """O que o TSE registra da filiação da pessoa depois que ela foi eleita, do mais novo para o mais velho: [data, sigla, tipo, em vigor]."""
+        m = self.municipios[ibge]
+        p, gente = m.get(papel) or {}, m.get("filiacoes") or []
+        iguais = [rs for n, rs in gente if simples(n) in (simples(nome), simples(p.get("nome") or ""))]
+        if not iguais:          # nome com folga de grafia só vale quando é de uma pessoa só: sobrenome de família se repete na cidade
+            iguais = [rs for n, rs in gente if mesma_pessoa(nome, n)]
+        corte = max(ELEICAO_2024, p.get("data") or "")
+        return sorted((r for r in iguais[0] if r[0] > corte), key=lambda r: (r[0], r[3]), reverse=True) if len(iguais) == 1 else []
+
     def _partido(self, ibge, papel, nome, leitura):
-        """(sigla, de onde veio, data, endereço da matéria) do partido atual, ou o da eleição, dito como tal."""
+        """(sigla, de onde veio, data, endereço da matéria, dúvida) do partido atual, ou o da eleição, dito como tal."""
         p = self.municipios[ibge].get(papel) or {}
         da_eleicao = NOME_NOVO.get(p.get("partido"), p.get("partido"))
-        direcao = [d for d in p.get("direcao") or [] if d[0] and (d[0] >= "2025" or simples(d[1]) == simples(da_eleicao))]
+        mesma = lambda a, b: simples(a) == simples(b)
+        tse = self._registros_tse(ibge, papel, nome)
+        concorreu = da_eleicao or next((c[2] for c in self.municipios[ibge].get("candidatos") or [] if mesma_pessoa(nome, c[0])), None)
+        velho = next((r for r in tse if r[2] == "posto antigo" and concorreu and not mesma(r[1], concorreu)), None)
+        tse = [r for r in tse if r[2] != "posto antigo" or concorreu and mesma(r[1], concorreu)]
+        repete = velho and f"O TSE registra a pessoa em posto do {velho[1]} desde antes da candidatura pelo {concorreu}. O partido renovou a lista, e isso não prova troca."
+        novo = tse[0] if tse else None
+        if novo and novo[2] != "contribuição" and not novo[3]:       # posto já vencido num partido e outro em vigor: vale o que está em vigor
+            novo = next((r for r in tse if r[3]), novo)
         lidas = [x for x in self.partidos.get(ibge) or [] if mesma_pessoa(nome, x["nome"])] + ([leitura] if leitura and leitura.get("partido") else [])
         if lidas:
             x = max(lidas, key=lambda x: x["fonte_data"])
+            depois = novo and novo[0] > x["fonte_data"] and not mesma(novo[1], x["partido"])
             # o registro do TSE costuma guardar a sigla velha; só vale mais que a matéria quando é mais novo e traz uma terceira
-            outra = direcao and direcao[0][0] > x["fonte_data"] and simples(direcao[0][1]) not in (simples(x["partido"]), simples(da_eleicao))
-            if not outra:
-                return x["partido"], f"segundo {x['fonte']}" if x["partido"] else f"deixou o {x['deixou']}, segundo {x['fonte']}", x["fonte_data"], x["url"]
+            if not depois or mesma(novo[1], da_eleicao):
+                visto = depois and novo[0] <= (x.get("conferido_em") or "")        # quem leu o caso já comparou a matéria com este registro
+                duvida = f"Depois da matéria, em {_br(novo[0])}, o TSE ainda registra a pessoa em posto do {novo[1]}." if depois and x["partido"] and not visto else None
+                return x["partido"], f"segundo {x['fonte']}" if x["partido"] else f"deixou o {x['deixou']}, segundo {x['fonte']}", x["fonte_data"], x["url"], duvida
         cand = p.get("cand_2026")
-        if direcao and not (cand and direcao[0][0] < "2026-04" and simples(cand["partido"]) != simples(direcao[0][1])):
-            return direcao[0][1], "dirige o partido, segundo o TSE", direcao[0][0], None
+        if novo and not (cand and novo[0] < RENUNCIA_2026 and not mesma(cand["partido"], novo[1])):
+            outra = next((r for r in tse if not mesma(r[1], novo[1]) and (r[3] or r[0] > novo[0])), None)      # em posto de outro partido, ou mais novo que este
+            duvida = outra and (f"O TSE também registra a pessoa em posto do {outra[1]}, desde {_br(outra[0])}." if outra[3] else
+                                f"O TSE também registra a pessoa no {outra[1]} em {_br(outra[0])}.")
+            return novo[1], REGISTRO_TSE[novo[2]][not novo[3]], novo[0], None, duvida
         if cand:
-            return cand["partido"], "partido na eleição de 2026", "2026-10-04", None
+            return cand["partido"], "partido na eleição de 2026", "2026-10-04", None, None
+        antiga = next((d for d in p.get("direcao") or [] if d[0] and mesma(d[1], da_eleicao)), None)
+        if antiga:
+            return antiga[1], DESDE_ANTES, antiga[0], None, repete
         if p.get("partido"):
             return da_eleicao, ("partido na eleição suplementar" if p.get("suplementar") else "partido na eleição de 2024") + (
-                f", quando se chamava {p['partido']}" if da_eleicao != p["partido"] else ""), p["data"], None
+                f", quando se chamava {p['partido']}" if da_eleicao != p["partido"] else ""), p["data"], None, repete
         for c in self.municipios[ibge].get("candidatos") or []:   # interino, ou município sem eleito no arquivo do TSE: o partido em que a pessoa concorreu
             if mesma_pessoa(nome, c[0]) or simples(nome) == simples(c[1]):
-                return c[2], "partido na eleição de 2024", c[3], None
-        return None, None, None, None
+                return c[2], "partido na eleição de 2024", c[3], None, repete
+        return (None,) * 5
+
+    def _migracao(self, ibge, partido, data):
+        """Aviso de que a sigla pode ter mudado numa ida em grupo noticiada sem os nomes, para quem não tem prova mais nova que a notícia."""
+        for x in self.migracoes:
+            if partido and x["uf"] == self.municipios[ibge]["uf"] and simples(x["de"]) == simples(partido) and (data or "") < x["fonte_data"]:
+                return f"{x['aviso']} ({x['fonte']}, {_br(x['fonte_data'])})."
+        return None
 
     def _decidir(self, ibge):
         m, L = self.municipios[ibge], self.leituras.get(ibge)
@@ -505,14 +620,16 @@ class Prefeitos:
             motivo = "Nenhuma fonte além da eleição confirmou o nome nos últimos meses." if not renunciou else \
                      "O eleito concorreu em 2026 e deixou o cargo; falta uma fonte que confirme a posse do vice."
 
-        partido, partido_fonte, partido_data, partido_url = self._partido(ibge, papel, nome, L if nome and L and L.get("nome") and mesma_pessoa(nome, L["nome"]) else None) if nome else (None,) * 4
-        troca_partido = next((a for a in recentes if a["tipo"] == "partido"), None)
+        partido, partido_fonte, partido_data, partido_url, partido_duvida = self._partido(ibge, papel, nome, L if nome and L and L.get("nome") and mesma_pessoa(nome, L["nome"]) else None) if nome else (None,) * 5
+        em_grupo = None if partido_duvida else self._migracao(ibge, partido, partido_data)
+        partido_duvida = partido_duvida or em_grupo
+        troca_partido = next((a for a in recentes if a["tipo"] == "partido" and (not a["cita"] or papel in a["cita"]) and a["data"] > (partido_data or "")), None)      # mais nova que a prova do partido
         processo = next((a for a in recentes if a["tipo"] == "processo" and a["data"] > max(prova_datada, (L or {}).get("lido_em") or "")), None)
         pessoa = self._pessoa(ibge, papel, nome) if nome else {}
         registros = {p["fonte"] for p in a_favor} - {"diario"}
         grau = None if motivo else "A" if lido or posse or any(p["fonte"] == "diario" for p in a_favor) else "B" if len(registros) >= 2 else "C"
         return {"nome": nome, "urna": pessoa.get("urna"), "papel": papel, "situacao": "a_confirmar" if motivo else sit, "sit_provavel": sit, "desde": desde,
-                "partido": partido, "partido_fonte": partido_fonte, "partido_data": partido_data, "partido_url": partido_url, "confirmado_por": unicos,
+                "partido": partido, "partido_fonte": partido_fonte, "partido_data": partido_data, "partido_url": partido_url, "partido_duvida": partido_duvida, "partido_em_grupo": bool(em_grupo), "confirmado_por": unicos,
                 "conferido_em": max((c[1] for c in unicos if c[1]), default=None), "grau": grau, "motivo": motivo, "aviso": aviso, "aviso_partido": troca_partido, "processo": processo,
                 "substituto": substituto, "obs": nota or ((L.get("obs") or None) if L and L["situacao"] != "a_confirmar" else None)}
 
@@ -526,9 +643,9 @@ class Prefeitos:
         for ibge, n in self.no_cargo.items():
             m = self.municipios[ibge]
             por = "dúvida" if n["situacao"] == "a_confirmar" else "temporário" if n["situacao"] in ("vice_exercicio", "interino") else \
-                  "substituição" if n["substituto"] and n["substituto"]["dias"] >= 7 else "processo" if n["processo"] else "partido" if n["aviso_partido"] else None
+                  "substituição" if n["substituto"] and n["substituto"]["dias"] >= 7 else "processo" if n["processo"] else "partido" if n["aviso_partido"] or n["partido_duvida"] and not n["partido_em_grupo"] else None
             if por:
-                self.fila.append({"ibge": ibge, "municipio": m["nome"], "uf": m["uf"], "pop": m["pop"], "por": por, "motivo": n["motivo"], "nome": n["nome"],
+                self.fila.append({"ibge": ibge, "municipio": m["nome"], "uf": m["uf"], "pop": m["pop"], "por": por, "motivo": n["motivo"] or (por == "partido" and n["partido_duvida"]) or None, "nome": n["nome"],
                                   "eleito": (m["eleito"] or {}).get("nome"), "vice": (m["vice"] or {}).get("nome"),
                                   "manchetes": [[a["data"], a["titulo"], a["url"]] for a in self.alertas[ibge][:4]]})
         ordem = {"dúvida": 0, "temporário": 1, "substituição": 2, "processo": 3, "partido": 4}
@@ -546,10 +663,13 @@ class Prefeitos:
                 "duas_fontes": sum(len(x["confirmado_por"]) >= 2 for x in conf), "fora_do_eleito": sum(x["situacao"] != "eleito" for x in conf),
                 "confirmados_30_dias": sum(bool(x["conferido_em"]) and len(x["conferido_em"]) >= 10 and self._dias(x["conferido_em"]) <= 30 for x in conf),
                 "partido_atual": sum(bool(x["partido"]) and not x["partido_fonte"].startswith("partido na eleição") for x in conf),
+                "partido_depois_da_eleicao": sum(bool(x["partido"]) and (x["partido_data"] or "") > ELEICAO_2024 for x in conf),
+                "partido_em_duvida": sum(bool(x["partido_duvida"]) for x in conf), "partido_em_grupo": sum(x["partido_em_grupo"] for x in conf),
                 "partido_mudou": sum(1 for k, x in self.no_cargo.items() if x["papel"] in ("eleito", "vice") and x["partido"] and self.municipios[k][x["papel"]]
                                      and simples(x["partido"]) != simples(NOME_NOVO.get(self.municipios[k][x["papel"]]["partido"], self.municipios[k][x["papel"]]["partido"]))),
                 "auditados": len(aud), "auditados_certos": sum(a["resultado"] == "certo" for a in aud), "auditado_em": max((a["lido_em"] for a in aud), default=None),
-                "auditoria_ultima": [sum(a["resultado"] == "certo" for a in ultima), len(ultima)]}
+                "auditoria_ultima": [sum(a["resultado"] == "certo" for a in ultima), len(ultima)],
+                "auditoria_partido": [sum(a.get("partido_resultado") == r for a in self.auditoria) for r in ("certo", "errado")]}
 
 
 def conferir_com_diarios(p):

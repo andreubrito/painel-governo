@@ -24,17 +24,31 @@ cadastro atualizado, eleição suplementar) passa por cima dela.
 ## Campos de `partidos`
 
 Filiação de um prefeito publicada em matéria com data. Muda só o partido que aparece no site e não serve de prova de quem está no cargo,
-por isso pode ser antiga. Vale enquanto a pessoa no cargo for a mesma. Um registro mais novo do TSE com uma terceira sigla passa por cima.
+por isso pode ser antiga. Vale enquanto a pessoa no cargo for a mesma. Um registro mais novo do TSE com uma terceira sigla passa por cima;
+um registro mais novo com a sigla da eleição não passa, mas deixa um aviso na ficha e na planilha.
 
 - `ibge`, `municipio`, `uf`, `nome`: o município e a pessoa, como no registro do TSE.
 - `partido`: a sigla nova. Vazio quando a matéria só diz que a pessoa saiu; nesse caso, `deixou` traz a sigla antiga.
 - `fonte`, `url`, `fonte_data`: quem publicou, o endereço da matéria e a data dela. Convite, promessa ou "deve se filiar" não entra.
+- `conferido_em`: só quando o caso estava em conflito com o TSE e quem leu procurou a notícia seguinte e confirmou a sigla. Tira o aviso até
+  aparecer um registro do TSE mais novo que essa data. Sem confirmação, deixe em branco: o aviso é a resposta honesta.
+
+## Campos de `migracoes`
+
+Ida em grupo contada pela imprensa sem os nomes ("40 prefeitos de Goiás no PSD, a maioria vinda do União"). Não muda sigla nenhuma: avisa,
+na ficha e na planilha, os municípios do estado com a sigla de saída e prova mais antiga que a notícia. Só entra ida que já aconteceu.
+
+- `uf`, `de`, `para`: o estado, a sigla de saída e a de chegada.
+- `aviso`: a frase que aparece no site, sem ponto final; a fonte e a data entram sozinhas.
+- `fonte`, `url`, `fonte_data`: quem publicou, o endereço e a data.
+- `encerrada`: `true` numa rodada seguinte, com os mesmos `uf`, `de` e `para`, quando os nomes já foram todos achados. Tira o aviso.
 
 ## Campos de `auditoria`
 
 Amostra sorteada a cada mês entre os municípios confirmados, para medir o erro do painel. Quem lê procura o nome sem ver
 a resposta do painel e só depois compara: `ibge`, `municipio`, `uf`, `grau` (o da fila), `nome_lido`, `resultado` (`certo`, `errado` ou
-`sem_fonte`), `fonte`, `url` e `fonte_data`. A conta aparece na página Saúde dos dados.
+`sem_fonte`), `fonte`, `url` e `fonte_data`. Para medir a sigla, `partido_lido`, `partido_resultado`, `partido_fonte`, `partido_url` e
+`partido_fonte_data`, só com matéria de depois da eleição. A conta aparece na página Saúde dos dados.
 
 As leituras são feitas fora do site, por inteligência artificial, com a fonte à vista em cada caso, pelo método de
 `ferramentas/prefeitos/RODADA.md`. Só entra nome, cargo, partido e data; telefone, e-mail e documento não entram.

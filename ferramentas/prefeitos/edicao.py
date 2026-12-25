@@ -29,7 +29,7 @@ sys.path.insert(0, RAIZ)
 from tratamento.nomes import mesma_pessoa, simples  # noqa: E402
 
 SITE = "https://painel-governo.vercel.app/recortes"
-AVISO = "Edição de teste, para conferência. Ainda não foi aberta ao público."
+AVISO = "Edição conferida, ainda sem divulgação. Leia o grau de prova e a data de cada linha antes de usar."
 MUNICIPIOS = 5569            # todos menos Brasília e Fernando de Noronha, que não elegem prefeito
 ACERTO_MINIMO = 0.98         # contra quem assinou no diário oficial, por grau de prova
 ERROS_NA_AMOSTRA = 1         # erros aceitos nos 40 da amostra do mês; com dois ou mais, a edição espera a causa ser corrigida
@@ -52,9 +52,9 @@ COLUNAS = [
     ("enderecos", "Endereço de cada fonte, na mesma ordem."),
     ("motivo_da_duvida", "Por que o nome está a confirmar."),
     ("partido", "Sigla mais recente encontrada para quem está no cargo. Leia sempre com a coluna seguinte."),
-    ("partido_prova", "De onde vem a sigla. \"notícia ou ato\": filiação publicada, com endereço. \"registro do TSE\": a pessoa dirige o partido na cidade, no estado ou no país. \"eleição\": sigla em que concorreu, que pode ter mudado."),
+    ("partido_prova", "De onde vem a sigla. \"notícia ou ato\": filiação publicada, com endereço. \"registro do TSE\": depois da eleição, a pessoa assumiu posto de direção no partido, contribuiu como filiada (contas do partido) ou concorreu em 2026. \"eleição\": sigla em que concorreu, que pode ter mudado."),
     ("partido_fonte", "Quem informou a sigla."),
-    ("partido_data", "Data da fonte da sigla."),
+    ("partido_data", "Data da fonte da sigla: publicação da notícia, posse no posto, última contribuição ou eleição."),
     ("partido_endereco", "Endereço da notícia ou do ato de filiação."),
     ("eleito", "Quem venceu a última eleição para prefeito, segundo o TSE."),
     ("partido_do_eleito", "Partido do eleito na data da eleição."),
@@ -65,10 +65,11 @@ COLUNAS = [
     ("candidatura_ano", "Ano do arquivo de candidatos do TSE em que o número está; o número só é único junto com o ano. Eleição suplementar feita depois de 2024 fica no arquivo de 2024."),
     ("candidatura_cargo", "Cargo que a pessoa disputou nessa candidatura."),
     ("candidatura_data", "Data dessa eleição."),
+    ("partido_duvida", "Aviso de que a sigla pode ser outra: duas fontes discordam, ou a imprensa contou uma mudança em grupo no estado sem dizer os nomes. Traz a fonte e a data. Vazia nos demais casos."),
 ]
 SEM_CANDIDATURA = 0.01       # confirmados sem candidatura achada: hoje são raros; mais que isso é nome mal ligado ao TSE, e não prefeito que nunca concorreu
 CREDITOS = [
-    ("Tribunal Superior Eleitoral, dados abertos", "eleitos, suplementares, candidatos, número da candidatura e dirigentes de partido", "Livre com crédito (Creative Commons Atribuição; Portaria TSE 93/2021)"),
+    ("Tribunal Superior Eleitoral, dados abertos", "eleitos, suplementares, candidatos, número da candidatura, dirigentes de partido e contribuições de filiados", "Livre com crédito (Creative Commons Atribuição; Portaria TSE 93/2021)"),
     ("CadSUAS, Ministério do Desenvolvimento e Assistência Social", "prefeito informado pela prefeitura", "Livre (Decreto 8.777/2016)"),
     ("DigiSUS Gestor, Ministério da Saúde", "prefeito nos relatórios de gestão da saúde", "Livre (Decreto 8.777/2016)"),
     ("Diários oficiais dos municípios (associações estaduais e DOM/SC)", "quem assina os atos", "Ato oficial não tem direito autoral (Lei 9.610/1998, art. 8º, IV)"),
@@ -108,6 +109,8 @@ def conferir(linhas, cobertura, mudancas, tem_anterior):
     r.append((not soltos, f"dúvida sai sem nome e com motivo; fora disso: {len(soltos)} {soltos[:5] or ''}".strip()))
     sigla = [x["ibge"] for x in certos if bool(x["partido"]) != bool(x["partido_prova"]) or x["partido_prova"] == "notícia ou ato" and not x["partido_endereco"].startswith("http")]
     r.append((not sigla, f"toda sigla diz de onde veio; sem isso: {len(sigla)} {sigla[:5] or ''}".strip()))
+    partidos = [x["ibge"] for x in linhas if x["partido_prova"] and not re.fullmatch(r"\d{4}-\d\d-\d\d", x["partido_data"]) or x["partido_duvida"] and not x["prefeito"]]
+    r.append((not partidos, f"toda sigla tem a data da fonte; sem isso: {len(partidos)} {partidos[:5] or ''}".strip()))
     sem = [x["ibge"] for x in certos if not x["sq_candidato"]]
     r.append((len(sem) <= SEM_CANDIDATURA * len(certos), f"{len(certos) - len(sem)} de {len(certos)} nomes com o número da última candidatura; sem ele: {len(sem)} {sem[:5] or ''}".strip()))
     torto = [x["ibge"] for x in linhas if len({bool(x[c]) for c in ("sq_candidato", "candidatura_ano", "candidatura_cargo", "candidatura_data")}) > 1 or x["sq_candidato"] and not x["prefeito"]]
@@ -174,8 +177,11 @@ def leia_me(nome, data, c, conferencias, mudancas, anterior):
     for g in "ABC":
         t.append(f"| {g} | {prova[g]} | {mil(c['graus'][g])} | {parte(c['diarios_graus'].get(g)) if g != 'A' else 'é a própria prova'} | {parte(c['auditoria_graus'].get(g))} |")
     p = c["partidos_por"]
+    siglas = c.get("auditoria_partido") or [0, 0]
     t += ["", f"Partido: {mil(p.get('lido', 0))} por notícia ou ato, {mil(p.get('tse', 0))} por registro do TSE, {mil(p.get('eleicao', 0))} só com a sigla da eleição e {mil(p.get('nenhum', 0))} sem sigla encontrada. "
-          "Nenhum órgão publica a filiação atual dos prefeitos. A sigla da eleição pode ter mudado.", "",
+          f"Em {mil(c.get('partido_em_duvida', 0))} cidades há aviso de que a sigla pode ser outra: duas fontes discordam, ou a imprensa contou uma mudança em grupo no estado sem dizer os nomes. A coluna `partido_duvida` diz qual é o caso. "
+          "Nenhum órgão publica a filiação atual dos prefeitos. A sigla da eleição pode ter mudado."
+          + (f" Na amostra lida à mão, {siglas[0]} de {sum(siglas)} siglas conferidas com matéria publicada depois da eleição estavam certas." if sum(siglas) else ""), "",
           "## Cuidados", "", "- É um retrato do dia. Cassação e afastamento se revertem com frequência, e uma troca das últimas semanas pode não aparecer, sobretudo no grau C.",
           "- Férias, viagem e licença curta não mudam o nome.", "- Linha \"a confirmar\" não traz nome. Não a complete com o eleito.", "- Datas no formato AAAA-MM-DD. Separador: ponto e vírgula. Texto em UTF-8.", "",
           "## Colunas", ""] + [f"- `{a}`: {b}" for a, b in COLUNAS]
