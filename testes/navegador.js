@@ -1309,6 +1309,14 @@ const letraEToque = () => {
         await pg.selectOption('#f [name="uf"]', 'PE'); await pg.waitForSelector('#fig .mapa-em svg a', { timeout: 15000 });
         const emPe = [await lerFig()]; await pg.click('#fig [data-abre]'); emPe.push(await lerFig());
         confere(emPe.every(x => x.areas === 185 && x.mapa[0] > 300 && x.mapa[1] > 90 && x.ordem) && emPe[0].linhas === 10 && emPe[1].linhas > 100 && !emPe[1].falta, `${L} e com um estado escolhido, o mapa dele, com a lista de todas as cidades (${emPe[1].linhas})`, emPe);
+        // as listas por estado da página do partido também abrem inteiras: a soma é a bancada da Câmara e o total de eleitos
+        const doPartido = [];
+        for (const [ab, tit] of [['bancada', 'Estados com mais deputados'], ['prefeitos', 'Estados com mais prefeitos']]) {
+          await vai('/partido?sigla=PT&aba=' + ab);
+          const q = pg.locator('.q:visible', { has: pg.locator(`h2:text-is("${tit}")`) }); await q.locator('[data-abre]').click();
+          doPartido.push(await q.evaluate((q, ab) => { const v = e => +e.textContent.replace(/ de .*/, '').replace(/\D/g, ''); return { linhas: q.querySelectorAll('.bh li').length, soma: [...q.querySelectorAll('.bh li')].reduce((t, li) => t + v(li.children[1]), 0), total: v(ab === 'bancada' ? q.closest('.fx').querySelector('.bh li').children[1] : q.closest('.fx').querySelector('h2 b')), falta: q.querySelectorAll('[data-abre]').length }; }, ab));
+        }
+        confere(doPartido.every(x => x.linhas > 9 && x.soma === x.total && !x.falta), `${L} no partido, as listas por estado abrem inteiras e somam o total (${doPartido.map(x => x.soma).join(' e ')})`, doPartido);
         await vai('/emendas?aba=autores'); await pg.waitForSelector('#t .pes, #t .lc');
         const fechado = await pg.evaluate(() => ({ bt: document.querySelector('.filtros__bt').offsetHeight, campo: document.querySelector('#f [name="uf"]').offsetHeight, limpa: document.getElementById('limpa').offsetHeight }));
         if (w === 390) await pg.click('.filtros__bt');
