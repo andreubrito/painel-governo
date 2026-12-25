@@ -12,6 +12,7 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
   que pode ter acabado), `substituição` (outra pessoa assina no diário há sete dias ou mais), `processo` (cassação ou
   eleição suplementar no noticiário), `partido` (notícia de troca de partido, ou duas fontes com siglas diferentes para a mesma pessoa) e `candidatura` (nome confirmado sem candidatura de 2024 no TSE: quase
   sempre é grafia; corrija o `nome` da leitura para o do registro. Se a pessoa nunca concorreu, não há o que fazer). Traz o eleito, o vice e as manchetes.
+- `filiacoes_sem_cidade`: manchetes de filiação de prefeito que não dizem a cidade ("PSD filia cinco prefeitos no Piauí"). Abra cada uma: quase sempre é uma lista.
 - `auditoria`: 40 municípios confirmados, sorteados no mês (8 do grau de prova A, 12 do B e 20 do C), sem o nome que o painel mostra.
 - `diferentes_do_diario`: cidades em que os cadastros trazem um nome e o diário oficial, outro. O painel já usa o do diário; serve
   para achar a causa do erro.
@@ -39,6 +40,11 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
    Presença em reunião ou "prefeitos parceiros" também não prova filiação. Da matéria que traz lista, leia a lista inteira. Lista de
    balanço ("mais de dez prefeitos deixam o PSB") mistura quem se filiou com quem só apoia: para cada nome, ache a matéria da filiação.
    Lista divulgada pelo próprio partido se confere numa segunda matéria: em 16/12/2026 o PSD do Piauí anunciou sete prefeitos, e dois não foram ao ato.
+   As trocas antigas, de antes de o alarme existir, foram procuradas em 24/12/2026 com `ferramentas/prefeitos/retrospectiva.py`, que relê as
+   manchetes desde a eleição de 2024. Só precisa rodar de novo se a regra do alarme mudar ou se a rotina ficar parada por mais de 45 dias.
+   Sigla de passagem ("o prefeito Fulano (PP) visitou...") não é prova. Página do partido com a lista de prefeitos (PSD de Minas: `psd-mg.org.br/prefeitos`;
+   União de São Paulo: `spuniaobrasil.org.br/prefeitos`) serve para comparar: nome que está lá e tem outra sigla na base é caso a ler, não troca a gravar.
+   Saída anunciada pode ser desfeita (Cajueiro da Praia/PI, dezembro de 2025): procure a notícia seguinte.
    Nos casos em que a matéria e o TSE discordam (`partido_duvida` na base), procure a notícia seguinte. Se ela confirma a matéria, repita a
    entrada em `partidos` com `conferido_em`; se confirma o TSE, escreva a sigla nova com essa fonte; sem prova, não mexa, e o aviso continua.
 4. Faça a auditoria: ache o nome de cada município da amostra por uma fonte sua, com data dos últimos 60 dias.

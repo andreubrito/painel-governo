@@ -40,7 +40,7 @@ Casos que costumam gerar erro:
 | CadSUAS (Ministério do Desenvolvimento Social) | Prefeito e mandato informados pela prefeitura | O país em sete dias | 45 dias | Demora a registrar troca recente |
 | Site da prefeitura | Nome do prefeito na página oficial | O país em rodízio | 75 dias | Parte dos sites recusa acesso automático e fica de fora |
 | DigiSUS (Ministério da Saúde) | Prefeito no relatório quadrimestral de gestão da saúde | O país em duas semanas | 150 dias | Perde metade das trocas. **Só entra quando mostra alguém diferente do eleito em 2024** |
-| Lista de notícias do GDELT | Manchete de posse, saída ou troca de partido | Diária | Aviso, não prova | Manchete não conta o fim da história |
+| Lista de notícias do GDELT | Manchete de posse, de saída ou de filiação a partido | Diária | Aviso, não prova | Manchete não conta o fim da história |
 | TSE, contas anuais dos partidos | Contribuição de filiado, que mostra o partido depois da eleição | Semanal | Prova de partido, não de cargo | As contas de um ano só saem no ano seguinte |
 | Leitura caso a caso | Ato, decisão ou matéria com data e endereço | Mensal | 60 dias | Depende de haver publicação |
 
@@ -94,6 +94,21 @@ Quando as fontes discordam:
 3. Registro mais novo com a sigla da eleição não passa: os partidos demoram a atualizar os diretórios. A notícia fica, e a coluna `partido_duvida` avisa.
 4. Entre dois postos, vale o que está em vigor. Se a pessoa aparece em dois partidos, vale o mais novo, com o aviso.
 5. Todo caso com aviso entra na fila da leitura mensal. O aviso só sai quando alguém acha a notícia que resolve.
+
+**Como a troca de partido é percebida.** Três coletas correm por conta própria e apontam o que ler:
+
+- todo dia, as manchetes de filiação, saída ou troca de partido, na imprensa que o Projeto GDELT acompanha. O alarme reconhece a cidade no título e, quando ela não aparece, o nome de urna do prefeito ("Leo Bezerra se filia ao PSDB"), se for de uma pessoa só no país;
+- toda semana, os postos de direção e as contribuições de filiado publicados pelo TSE;
+- todo mês, na rodada de leitura, as listas de atos de filiação por estado, os casos em que as fontes discordam e as manchetes que falam de prefeitos sem dizer quais.
+
+Aviso nenhum muda a sigla. Ela só muda com a matéria que afirma a filiação ou a saída já feita, com data e endereço, ou com registro do próprio TSE.
+
+**O que não prova partido**, mesmo publicado:
+
+- sigla entre parênteses numa matéria sobre outro assunto. Em 21/11/2026, um jornal de Goiás citou dez prefeitos com a sigla, e duas estavam velhas;
+- lista de prefeitos no site de um partido, para dizer quem continua nele. Ela prova que a pessoa entrou, mas demora a tirar quem saiu: em dezembro de 2026, a página de um partido em São Paulo trazia 34 prefeitos, e um deles já dirigia outra sigla na cidade. A lista serve de comparação, e a diferença vira caso a ler;
+- presença em ato de filiação alheia, apoio a candidato e reunião de "prefeitos parceiros";
+- anúncio de saída, enquanto não houver sinal de que ela aconteceu. Em dezembro de 2025, um prefeito do Piauí anunciou que deixaria o partido e nove dias depois refez o acordo.
 
 Quando a notícia só diz que a pessoa saiu do partido, a sigla fica vazia. Partido que mudou de nome depois da eleição aparece com o nome novo (o PMB é Democrata desde dezembro de 2025).
 
