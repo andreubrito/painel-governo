@@ -44,9 +44,10 @@
   const quemE = a => a.t === 'parlamentar' ? [a.casa === 'senado' ? 'Senado' : a.casa === 'camara' ? 'Câmara' : '', [part(a.partido), a.uf].filter(Boolean).join('-')].filter(Boolean).join(', ') : { bancada: 'Bancada estadual', comissao: 'Comissão', relator: 'Relator-geral' }[a.t] || '';
 
   // ---------- resumo ----------
-  async function resumo(f, alvo) {
+  async function resumo(f, alvo, vale) {
     const g = grupoDoFiltro(f), ano = f.ano === 'todos' ? 0 : +f.ano || vez, anos = ano ? [ano] : D.anos_detalhe, rotAno = ano || `${D.anos_detalhe[0]} a ${ult}`;
     const [ar, br, pop, ...ds] = await Promise.all([uma('emendas/resumo.json'), uma('mapa/BR.json'), popUf(), ...anos.map(carregaAno)]);
+    if (!vale()) return;
     RES = ar;
     const ls = ds.flatMap(d => d.linhas).filter(l => g === '*' || grupoDoAutor(D.autores[l[2]]) === g), por = GRUPO[g][1];
     const anosG = [...new Set(D.grupos.map(x => x[1]))].sort(), escolhido = a => ano ? a === ano : a >= D.desde;
@@ -83,7 +84,7 @@
     // para onde foi: mapa por habitante e os maiores valores
     const ufs = soma(ls, l => l[3] || '-'), semUf = ufs.find(x => x.k === '-'), porUf = Object.fromEntries(ufs.map(x => [x.k, x]));
     const F0 = v => 'R$ ' + num(Math.round(v)), vs = br.uf.map(([s]) => porUf[s] && pop[s] ? porUf[s].emp / pop[s] : 0), qt = P.quintos(vs, F0);
-    const onde = fx(q('t', 'Para onde foi', `Empenhado por habitante, ${rotAno}, em reais`, `<div id="figMapa" class="mapa-em"></div><div class="escala-cx escala-cx--claro">${qt.escala}</div>`),
+    const onde = fx(q('t', 'Para onde foi', `Empenhado por habitante, ${rotAno}, em reais`, `<div class="mapa-em"></div><div class="escala-cx escala-cx--claro">${qt.escala}</div>`),
       q('t', 'Estados', 'Os que mais receberam, no total', barras(ufs.filter(x => x.k !== '-'), x => `<span class="com-band">${P.bandeira(x.k, 'band--fio')}${Q.lk('/estado?uf=' + x.k + '&aba=emendas', UFS[x.k])}</span>`, 10) + liga('estados', 'Ver os 27') + (semUf && semUf.emp > 0 ? `<p class="fonte">Fora do mapa: ${R(semUf.emp)} para programas nacionais, regiões ou o exterior.</p>` : '')), quadroCid('t', 10));
     const quem = (...qs) => `<section class="fx cel5"><div class="q i"><div class="topo-l"><div><h2>De quem são</h2><p class="sub">Todo deputado tem o mesmo limite de emendas individuais por ano, e todo senador também: o que muda é quanto já foi pago. Bancadas e comissões têm valores diferentes.</p></div>
       <div class="ord" role="group" aria-label="Ordem dos rankings"><button type="button" data-ordem="" aria-pressed="${!ordem}">Falta pagar</button><button type="button" data-ordem="valor" aria-pressed="${!!ordem}">Empenhado</button></div></div></div>${qs.filter(Boolean).join('')}</section>`;
@@ -93,7 +94,7 @@
     alvo.innerHTML = alto + fx(ritmo, !tot[1] ? q('p', 'Nada empenhado ainda', `As ${g === '*' ? 'emendas' : por} do orçamento de ${ano} não tiveram empenho até ${data(RES.ate)}.`, '') : q('p', 'Para quê', `Empenhado por área, ${rotAno}`, barras(areas, x => Q.lk('?' + new URLSearchParams(Object.fromEntries(Object.entries({ ano: f.ano, ...GRUPO[g][2], area: String(x.k), aba: 'autores' }).filter(y => y[1]))).toString(), esc(D.funcoes[x.k])), 7) + liga('areas', areas.length === 1 ? 'Ver a área' : `Ver as ${areas.length} áreas`)))
       + (!tot[1] ? '' : (g === '*' ? quem(...fila()) : quem(quadroRank(g, 12, quadroPart() ? '' : 'i'), quadroPart('', 12))) + Q.curto(onde))
       + Q.curto(novos) + serie + notas();
-    if (tot[1]) P.mapa(el('figMapa'), br.w, br.h, br.uf.map(([s, d], i) => { const x = porUf[s]; return [s, d, qt.tom(vs[i]), '/estado?uf=' + s + '&aba=emendas', UFS[s], x ? `${R(x.emp)} empenhados<br>${F0(vs[i])} por habitante` : 'sem registro']; }), 'Mapa do Brasil: cada estado abre a sua página', 'mapa--claro');
+    if (tot[1]) P.mapa(alvo.querySelector('.mapa-em'), br.w, br.h, br.uf.map(([s, d], i) => { const x = porUf[s]; return [s, d, qt.tom(vs[i]), '/estado?uf=' + s + '&aba=emendas', UFS[s], x ? `${R(x.emp)} empenhados<br>${F0(vs[i])} por habitante` : 'sem registro']; }), 'Mapa do Brasil: cada estado abre a sua página', 'mapa--claro');
     if (g === '*') serieAnual();
   }
   // quanto já tinha saído na mesma data de cada ano: compara o ano em curso com os que já fecharam
@@ -117,9 +118,10 @@
   const CSV_VALORES = [['Empenhado', 'emp'], ['Liquidado', 'liq'], ['Pago no ano', 'pago'], ['Restos a pagar pagos depois', 'rap']].map(([rot, id]) => ({ id, rot, csv: x => reaisCsv(x[id]) }));
   const celular = (nome, sub, foto) => { let mx = 0; return (x, ls) => { mx = mx || Math.max(...ls.map(y => y.emp), 1); return Q.cel({ foto: foto && foto(x), nome: nome(x), sub: sub(x), v: R(x.emp), vs: `${pcPago(x)} pago`, tr: barra(x, mx) }); }; };
 
-  async function tabelas(f, aba, alvo) {
+  async function tabelas(f, aba, alvo, vale) {
     const anos = f.ano === 'todos' ? D.anos_detalhe : [+f.ano || vez], rotAno = f.ano === 'todos' ? `${D.anos_detalhe[0]} a ${ult}` : String(anos[0]);
-    const linhas = (await Promise.all(anos.map(carregaAno))).flatMap(x => x.linhas), arq = t => `emendas_${t}_${rotAno.replace(/ /g, '_')}`;
+    const linhas = (await Promise.all(anos.map(carregaAno))).flatMap(x => x.linhas), pop = aba === 'estados' ? await popUf() : {}, arq = t => `emendas_${t}_${rotAno.replace(/ /g, '_')}`;
+    if (!vale()) return;
     const busca = P.semAcento(f.q).trim(), cod = /^\d{8,12}$/.test(f.q) ? f.q : null;
     const ok = l => {
       const a = D.autores[l[2]] || {}, tid = (D.tipos[l[1]] || [])[0];
@@ -133,12 +135,11 @@
     if (sel) { el('autorSel').innerHTML = `${Q.pes(fotoAutor(sel), nomeAutor(sel), `${esc(quemE(sel))}${sel.ex ? `, com as emendas herdadas de ${esc(sel.ex)}` : ''}`)}<button class="lnk" type="button" id="tiraAutor">Ver todos os autores</button>`; el('tiraAutor').onclick = () => { form.elements.autor.value = ''; muda(); }; }
     el('cif').innerHTML = t.n ? `<p class="frase"><b>${Rx(t.emp)}</b> empenhados em ${plural(t.n, 'emenda', 'emendas')} de ${rotAno}, <b>${pcPago(t) || '0%'}</b> já pagos</p>` : '';
     el('fig').innerHTML = '';
-    if (aba === 'novos') return novos(f, f.area ? l => ok(l.slice(0, 5).concat([+f.area], l.slice(6))) : ok);
-    if (aba === 'municipios') return municipios(ok, anos, rotAno, f);
+    if (aba === 'novos') return novos(f, f.area ? l => ok(l.slice(0, 5).concat([+f.area], l.slice(6))) : ok, vale);
+    if (aba === 'municipios') return municipios(ok, anos, rotAno, f, vale);
     if (!ls.length) { el('cif').innerHTML = Q.nada('Nenhuma emenda com estes filtros.'); el('subCorte').textContent = ''; el('t').innerHTML = ''; return; }
     const filtroLink = (k, v) => { const p = new URLSearchParams(location.search); p.set(k, v); p.set('aba', 'emendas'); return '?' + p.toString(); };
     const nLink = (k, v) => ({ id: 'n', rot: 'Emendas', cls: 'n', ordem: 'desc', html: x => `<a href="${filtroLink(k, v ? v(x) : x.k)}">${num(x.n)}</a>`, csv: x => x.n });
-    const pop = aba === 'estados' ? await popUf() : {};
     const T = {
       autores: () => {
         const l = soma(ls, x => x[2]).map(s => Object.assign(s, { a: D.autores[s.k] })), sub = x => esc(quemE(x.a)) + (x.a.ex ? `, herdou emendas de ${esc(x.a.ex)}` : '');
@@ -172,14 +173,15 @@
       },
     }[aba]();
     el('subCorte').textContent = T.sub + ' Na barra, a parte escura já foi paga.';
-    if (aba === 'estados' && !f.uf) mapaEBarras(T.l, '', rotAno);
+    if (aba === 'estados' && !f.uf) mapaEBarras(T.l, '', rotAno, vale);
     P.tabela('#t', { linhas: T.l, colunas: T.cols.concat(valores(T.l)), csvColunas: T.csv.concat(CSV_VALORES), nomeCsv: arq(T.nome), ordenar: 'emp', dir: 'desc', limite: T.limite || 20, passo: 100, celular: x => T.cel(x, T.l), contagem: T.contagem });
   }
 
-  // mapa do país (por estado) ou de um estado (por município), por habitante, ao lado de quem lidera por habitante: o total em reais já é a tabela de baixo
-  let desenhados = null;
-  async function mapaEBarras(ls, uf, rotAno) {
-    const alvo = el('fig'), vez = desenhados = {}, porId = new Map(ls.map(x => [x.k || x.id, x]));
+  // mapa do país (por estado) ou de um estado (por município), por habitante, ao lado da lista inteira por habitante: o total em reais já é a
+  // tabela de baixo. O mapa é procurado dentro do bloco (.mapa-em), nunca por id: o Resumo fica na página, escondido, com um mapa igual, e
+  // com o id repetido o desenho caía nele (André viu em 25/12/2026). Estado comprido (Tocantins) cabe na janela; largo (Pernambuco), usa a coluna
+  async function mapaEBarras(ls, uf, rotAno, vale) {
+    const alvo = el('fig'), porId = new Map(ls.map(x => [x.k || x.id, x]));
     let areas, M;
     try {
       if (uf) { M = await uma(`mapa/${uf}.json`); areas = M.m.map(x => ({ id: x[0], d: x[1], nome: x[2], pop: x[3], href: '/municipio?id=' + x[0] + '&aba=emendas' })); }
@@ -187,23 +189,24 @@
         const [br, pop] = await Promise.all([uma('mapa/BR.json'), popUf()]);
         M = br; areas = br.uf.map(([s, d]) => ({ id: s, d, nome: UFS[s], pop: pop[s], href: '/estado?uf=' + s + '&aba=emendas' }));
       }
-    } catch (e) { alvo.innerHTML = ''; return; }
-    if (vez !== desenhados) return;
+    } catch (e) { return; }
+    if (!vale()) return;
     const vs = areas.map(a => { const x = porId.get(a.id); return x && a.pop ? x.emp / a.pop : 0; }), F0 = v => 'R$ ' + num(Math.round(v)), qt = P.quintos(vs, F0);
-    const maiores = areas.map((a, i) => ({ a, v: vs[i] })).filter(x => x.v > 0).sort((x, y) => y.v - x.v).slice(0, 10), hab = p => p >= 1e6 ? `${n(p / 1e6, 1)} mi` : p >= 1000 ? `${n(Math.round(p / 1000))} mil` : n(p);
-    if (!maiores.length) { alvo.innerHTML = ''; return; }
-    alvo.innerHTML = fx(q('g', 'Por habitante', `Empenhado nas emendas de ${rotAno} por habitante, em reais. Cada tom tem um quinto ${uf ? 'das cidades' : 'dos estados'}${vs.some(v => !(v > 0)) ? '; em cinza, sem registro' : ''}.${M.ampliada ? ' Fernando de Noronha aparece ampliada.' : ''}`, `<div id="figMapa" class="mapa-em"></div><div class="escala-cx escala-cx--claro">${qt.escala}</div>`),
-      q('p', 'Mais por habitante', uf ? 'As dez cidades do alto da lista, com a população de cada uma' : 'Os dez estados do alto da lista, com a população de cada um', Q.bh(maiores.map(({ a, v }) => [`${uf ? lMun(a.id, a.nome) : `<span class="com-band">${P.bandeira(a.id, 'band--fio')}${P.lEst(a.id, a.nome)}</span>`} <span class="nada">${hab(a.pop)}</span>`, F0(v), v, null]))));
-    P.mapa(el('figMapa'), M.w, M.h, areas.map((a, i) => { const x = porId.get(a.id); return [a.id, a.d, areas.length > 4 ? qt.tom(vs[i]) : 't5', a.href, a.nome, x ? `${R(x.emp)} empenhados<br>${F0(vs[i])} por habitante` : 'sem registro']; }), uf ? `Mapa ${P.deUf(uf)}: cada município abre a sua página` : 'Mapa do Brasil: cada estado abre a sua página', 'mapa--claro');
+    const l = areas.map((a, i) => ({ a, v: vs[i] })).filter(x => x.v > 0).sort((x, y) => y.v - x.v), hab = p => p >= 1e6 ? `${n(p / 1e6, 1)} mi` : p >= 1000 ? `${n(Math.round(p / 1000))} mil` : n(p);
+    if (!l.length) return;
+    alvo.innerHTML = fx(q('g fixa', 'Por habitante', `Empenhado nas emendas de ${rotAno} por habitante, em reais. Cada tom tem um quinto ${uf ? 'das cidades' : 'dos estados'}${vs.some(v => !(v > 0)) ? '; em cinza, sem registro' : ''}.${M.ampliada ? ' Fernando de Noronha aparece ampliada.' : ''}`, `<div class="mapa-em" style="max-width:${Math.min(680, Math.round(560 * M.w / M.h))}px"></div><div class="escala-cx escala-cx--claro">${qt.escala}</div>`),
+      q('p', 'Mais por habitante', `Do maior valor para o menor, com a população de cada ${uf ? 'cidade' : 'estado'}`, Q.abre(l.length, 10, k => Q.bh(l.slice(0, k).map(({ a, v }) => [`${uf ? lMun(a.id, a.nome) : `<span class="com-band">${P.bandeira(a.id, 'band--fio')}${P.lEst(a.id, a.nome)}</span>`} <span class="nada">${hab(a.pop)}</span>`, F0(v), v, null]), l[0].v), { rotulo: uf ? `Mostrar as ${n(l.length)} cidades` : `Mostrar os ${l.length}`,
+        pe: Q.csv(`emendas_por_habitante_${uf ? uf + '_' : ''}${rotAno.replace(/ /g, '_')}`, [...(uf ? [['Código IBGE', x => x.a.id], ['Município', x => x.a.nome]] : [['UF', x => x.a.id], ['Estado', x => x.a.nome]]), ['População', x => x.a.pop], ['Empenhado (R$)', x => reaisCsv(porId.get(x.a.id).emp)], ['Por habitante (R$)', x => reaisCsv(x.v)]], l) })));
+    P.mapa(alvo.querySelector('.mapa-em'), M.w, M.h, areas.map((a, i) => { const x = porId.get(a.id); return [a.id, a.d, areas.length > 4 ? qt.tom(vs[i]) : 't5', a.href, a.nome, x ? `${R(x.emp)} empenhados<br>${F0(vs[i])} por habitante` : 'sem registro']; }), uf ? `Mapa ${P.deUf(uf)}: cada município abre a sua página` : 'Mapa do Brasil: cada estado abre a sua página', 'mapa--claro');
   }
 
   // por município de aplicação: vem das notas de empenho, não do arquivo de emendas, que só traz o município em parte das linhas
-  async function municipios(ok, anos, rotAno, f) {
-    const alvo = el('t'), vez = municipios.vez = (municipios.vez || 0) + 1, umaUf = UFS[f.uf];
+  async function municipios(ok, anos, rotAno, f, vale) {
+    const alvo = el('t'), umaUf = UFS[f.uf];
     el('subCorte').textContent = 'Cidade onde o dinheiro é aplicado, segundo as notas de empenho.' + (umaUf ? '' : ' Escolha um estado para ver o mapa das cidades.') + ' Na barra, a parte escura já foi paga.';
     alvo.innerHTML = '<p class="carregando">Carregando os municípios…</p>';
     const [bm, ...ds] = await Promise.all([uma('busca_municipios.json'), ...anos.map(a => uma(`emendas/mun-${a}.json`))]), nomes = new Map(bm.itens.map(x => [x[0], x]));
-    if (vez !== municipios.vez || form.elements.aba.value !== 'municipios') return;   // o filtro mudou enquanto carregava
+    if (!vale()) return;
     const g = new Map();
     for (const l of ds.flatMap(d => d.linhas)) {
       if (!ok([l[5], l[2], l[1], l[4], '', l[3]])) continue;
@@ -218,7 +221,7 @@
     if (!ls.length && !sem.emp) { el('cif').innerHTML = Q.nada('Nenhuma emenda com estes filtros.'); el('subCorte').textContent = ''; alvo.innerHTML = ''; return; }
     el('cif').innerHTML = `<p class="frase"><b>${Rx(com)}</b> com cidade definida, em ${plural(ls.length, 'município', 'municípios')}, e <b>${Rx(sem.emp)}</b> sem município identificado</p>`;
     alvo.innerHTML = `<div id="tMun"></div><p class="fonte">Soma das notas de empenho das emendas de ${rotAno}, emitidas até ${data(ds[ds.length - 1].ate)}, sem descontar as anuladas. O que a fonte não liga a um município fica fora da tabela, sem rateio. <a href="/sobre#municipios">Método</a></p>`;
-    if (umaUf) mapaEBarras(ls, f.uf, rotAno);
+    if (umaUf) mapaEBarras(ls, f.uf, rotAno, vale);
     const cel = celular(x => `${lMun(x.id, x.nome)} <span class="nada">${x.uf}</span>`, x => plural(x.na, 'autor', 'autores'));
     P.tabela('#tMun', { linhas: ls, nomeCsv: 'emendas_por_municipio_' + rotAno.replace(/ /g, '_'), ordenar: 'emp', dir: 'desc', limite: 20, passo: 200, vazio: 'Nenhum município com estes filtros.', contagem: k => plural(k, 'município', 'municípios'), celular: x => cel(x, ls),
       colunas: [{ id: 'nome', rot: 'Município', html: x => `${lMun(x.id, x.nome)} <span class="nada">${x.uf}</span>` }, { id: 'na', rot: 'Autores', cls: 'n', ordem: 'desc' }].concat(valores(ls)),
@@ -226,8 +229,9 @@
   }
 
   // empenhos e pagamentos novos: o que mudou de um arquivo diário do Portal para o seguinte
-  async function novos(f, ok) {
+  async function novos(f, ok, vale) {
     const alvo = el('t'), [nv, r] = await Promise.all([uma('emendas/novos.json'), uma('emendas/resumo.json')]);
+    if (!vale()) return;
     el('subCorte').textContent = ''; el('cif').innerHTML = '';
     const g = grupoDoFiltro(f), s = !f.partido && !f.uf && !f.area && !f.q && !f.autor && r.novos[g];
     el('fig').innerHTML = s ? fx(q('i', `<b>${Rx(s.v)}</b> em empenhos novos, de ${data(r.de).slice(0, 5)} a ${data(r.ate).slice(0, 5)}`, `Os maiores entre ${plural(s.n, 'empenho', 'empenhos')} da última semana do arquivo`, tabelaNovos(s.l))) : '';
@@ -254,11 +258,12 @@
   }
 
   // ---------- montagem ----------
+  // cada troca de aba ou de filtro ganha um número: o que ainda carregava para a anterior não desenha por cima da nova
   let vezTela = 0;
   async function desenha() {
-    const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()])), vez = ++vezTela, res = !f.aba;
+    const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()])), vez = ++vezTela, vale = () => vez === vezTela, res = !f.aba;
     el('resumo').hidden = !res; el('cortes').hidden = res;
-    try { await (res ? resumo(f, el('resumo')) : tabelas(f, f.aba, el('t'))); } catch (e) { if (vez === vezTela) P.falha(el(res ? 'resumo' : 't'), e, 'as emendas'); }
+    try { await (res ? resumo(f, el('resumo'), vale) : tabelas(f, f.aba, el('t'), vale)); } catch (e) { if (vale()) P.falha(el(res ? 'resumo' : 't'), e, 'as emendas'); }
   }
   const muda = () => { P.params(Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]))); desenha(); };
 

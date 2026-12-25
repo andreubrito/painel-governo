@@ -29,7 +29,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -1288,13 +1288,35 @@ const letraEToque = () => {
         // resumo das emendas: o cartão de quem mandou e o ano trocam a página inteira e ficam na URL; os cartões somam o total; cada
         // autor aparece com a foto, ou com as iniciais quando a foto não baixou (PAINEL.sem_foto)
         await vai('/emendas'); await pg.waitForSelector('#emTipos [data-tipo]');
-        const lerResumo = () => pg.evaluate(() => ({ url: location.search, tit: document.querySelector('#resumo h2').textContent, n: [...document.querySelectorAll('#emTipos .sub')].map(x => +x.textContent.replace(/\D/g, '')), marcado: document.querySelector('#emTipos [aria-pressed="true"]').dataset.tipo, rostos: document.querySelectorAll('#resumo .rk .av').length, trocados: [...document.querySelectorAll('#resumo .rk li')].filter(li => { const a = li.querySelector('a[href^="/parlamentar?id="]'); return a && !!li.querySelector('img.av') === PAINEL.sem_foto.includes(new URL(a.href).searchParams.get('id')); }).length, ufs: document.querySelectorAll('#figMapa svg a').length, novos: document.querySelectorAll('#resumo .emt tbody tr').length }));
+        const lerResumo = () => pg.evaluate(() => ({ url: location.search, tit: document.querySelector('#resumo h2').textContent, n: [...document.querySelectorAll('#emTipos .sub')].map(x => +x.textContent.replace(/\D/g, '')), marcado: document.querySelector('#emTipos [aria-pressed="true"]').dataset.tipo, rostos: document.querySelectorAll('#resumo .rk .av').length, trocados: [...document.querySelectorAll('#resumo .rk li')].filter(li => { const a = li.querySelector('a[href^="/parlamentar?id="]'); return a && !!li.querySelector('img.av') === PAINEL.sem_foto.includes(new URL(a.href).searchParams.get('id')); }).length, ufs: document.querySelectorAll('#resumo .mapa-em svg a').length, novos: document.querySelectorAll('#resumo .emt tbody tr').length }));
         const r0 = await lerResumo();
         await pg.click('#emTipos [data-tipo="s"]'); await pg.waitForFunction(t => document.querySelector('#resumo h2').textContent !== t, r0.tit, { timeout: 15000 });
         const r1 = await lerResumo();
         await pg.click('#resumo [data-ano="2024"]'); await pg.waitForFunction(t => document.querySelector('#resumo h2').textContent !== t, r1.tit, { timeout: 15000 });
         const r2 = await lerResumo();
         confere(r0.n[0] === r0.n.slice(1).reduce((a, b) => a + b, 0) && r0.rostos >= 16 && !r0.trocados && !r1.trocados && r0.ufs === 27 && r0.novos === 10 && r1.marcado === 's' && /casa=senado/.test(r1.url) && /ano=2024/.test(r2.url) && /casa=senado/.test(r2.url) && /em 2024/.test(r2.tit), `${L} o resumo das emendas troca de autor e de ano, e os tipos somam o total (${r0.n.join(', ')})`, { r0, r1, r2 });
+        // do Resumo para as outras abas, sem recarregar: o mapa aparece na aba, e a lista por habitante abre inteira, com os mesmos valores da tabela
+        // (André, 25/12/2026: o mapa saía em branco, desenhado no Resumo escondido, e a lista parava nos dez primeiros). 2025 é ano com os 27
+        await vai('/emendas?ano=2025'); await pg.waitForSelector('#resumo .mapa-em svg a');
+        const irPara = k => pg.evaluate(k => [...document.querySelectorAll('.cab .abas a')].find(a => new URL(a.href).searchParams.get('aba') === k).click(), k);
+        const lerFig = () => pg.evaluate(() => { const fig = document.getElementById('fig'), m = fig.querySelector('.mapa-em').getBoundingClientRect(), v = [...fig.querySelectorAll('.bh li')].map(li => li.children[1].textContent), num = v.map(t => +t.replace(/\D/g, '')), tab = document.getElementById('t').textContent;
+          return { areas: fig.querySelectorAll('.mapa-em svg a').length, mapa: [Math.round(m.width), Math.round(m.height)], linhas: v.length, ordem: num.every((x, i) => !i || x <= num[i - 1]), naTabela: v.filter(t => tab.includes(t)).length, falta: fig.querySelectorAll('[data-abre]').length, csv: fig.querySelectorAll('[data-csvq]').length }; });
+        await irPara('estados'); await pg.waitForSelector('#fig .mapa-em svg a', { timeout: 15000 });
+        const emUf = [await lerFig()]; await pg.click('#fig [data-abre]'); emUf.push(await lerFig());
+        confere(emUf.every(x => x.areas === 27 && x.mapa[0] > 300 && x.mapa[1] > 300 && x.ordem && x.csv === 1 && x.naTabela === x.linhas) && emUf[0].linhas === 10 && emUf[0].falta === 1 && emUf[1].linhas === 27 && !emUf[1].falta, `${L} do Resumo para "Por estado", o mapa aparece, e a lista por habitante abre com os 27`, emUf);
+        await irPara('municipios'); await pg.waitForSelector('#tMun a');
+        if (w === 390) await pg.click('.filtros__bt');
+        await pg.selectOption('#f [name="uf"]', 'PE'); await pg.waitForSelector('#fig .mapa-em svg a', { timeout: 15000 });
+        const emPe = [await lerFig()]; await pg.click('#fig [data-abre]'); emPe.push(await lerFig());
+        confere(emPe.every(x => x.areas === 185 && x.mapa[0] > 300 && x.mapa[1] > 90 && x.ordem) && emPe[0].linhas === 10 && emPe[1].linhas > 100 && !emPe[1].falta, `${L} e com um estado escolhido, o mapa dele, com a lista de todas as cidades (${emPe[1].linhas})`, emPe);
+        // as listas por estado da página do partido também abrem inteiras: a soma é a bancada da Câmara e o total de eleitos
+        const doPartido = [];
+        for (const [ab, tit] of [['bancada', 'Estados com mais deputados'], ['prefeitos', 'Estados com mais prefeitos']]) {
+          await vai('/partido?sigla=PT&aba=' + ab);
+          const q = pg.locator('.q:visible', { has: pg.locator(`h2:text-is("${tit}")`) }); await q.locator('[data-abre]').click();
+          doPartido.push(await q.evaluate((q, ab) => { const v = e => +e.textContent.replace(/ de .*/, '').replace(/\D/g, ''); return { linhas: q.querySelectorAll('.bh li').length, soma: [...q.querySelectorAll('.bh li')].reduce((t, li) => t + v(li.children[1]), 0), total: v(ab === 'bancada' ? q.closest('.fx').querySelector('.bh li').children[1] : q.closest('.fx').querySelector('h2 b')), falta: q.querySelectorAll('[data-abre]').length }; }, ab));
+        }
+        confere(doPartido.every(x => x.linhas > 9 && x.soma === x.total && !x.falta), `${L} no partido, as listas por estado abrem inteiras e somam o total (${doPartido.map(x => x.soma).join(' e ')})`, doPartido);
         await vai('/emendas?aba=autores'); await pg.waitForSelector('#t .pes, #t .lc');
         const fechado = await pg.evaluate(() => ({ bt: document.querySelector('.filtros__bt').offsetHeight, campo: document.querySelector('#f [name="uf"]').offsetHeight, limpa: document.getElementById('limpa').offsetHeight }));
         if (w === 390) await pg.click('.filtros__bt');
@@ -1389,6 +1411,38 @@ const letraEToque = () => {
       } catch (e) { ruins.push(e.message.slice(0, 200)); }
       confere(!ruins.length, `${r}: nada sai do próprio bloco nem é cortado na aba entre 640 e 1.366 pixels`, ruins);
       await pg.close();
+    }
+    // as abas trocam sem recarregar, e o endereço direto, que as rotas conferem, não mostra o que uma aba deixa para a outra: aqui se passa por todas e
+    // se volta às duas primeiras, e nenhuma pode ter id repetido nem desenho em branco à vista (25/12/2026: o mapa das emendas)
+    if (blocos.includes('abas')) {
+      const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: extra }), ruins = [], vistas = [];
+      await Promise.all(['/emendas', '/municipios', '/municipio?id=2611606', '/estado?uf=PE', '/parlamentar?id=camara-160541', '/partido?sigla=PT'].map(async rota => {
+        const pg = await ctx.newPage();
+        const passo = i => pg.evaluate(i => {
+          const l = [...document.querySelectorAll('.cab .abas a, .abas--pg [role="tab"]')].filter(a => a.offsetParent && (a.tagName === 'BUTTON' || new URL(a.href).pathname === location.pathname));
+          if (i !== null) l[i % l.length].click();
+          return l.length;
+        }, i);
+        try {
+          await pg.goto(base + rota, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForTimeout(400);
+          const n = await passo(null);
+          for (let i = 0; i < n + 2; i++) {
+            await passo(i); await pg.waitForLoadState('networkidle'); await pg.waitForTimeout(500);
+            const r = await pg.evaluate(async () => {
+              for (let y = 0; y < document.documentElement.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(z => setTimeout(z, 30)); }
+              await new Promise(z => setTimeout(z, 250));
+              const ids = [...document.querySelectorAll('[id]')].map(e => e.id), cxs = [...document.querySelectorAll('.mapa-em, .mapa-pais, .mapa-m, .mapa__cx, .grafico, .carta')].filter(e => e.offsetParent !== null);
+              const pintado = e => [...e.querySelectorAll('svg, canvas, img')].some(d => { const b = d.getBoundingClientRect(); return b.width >= 30 && b.height >= 30 && (d.tagName !== 'svg' || d.querySelector('path, circle, rect')); });
+              return { aba: document.querySelector('.cab .abas [aria-current], .abas--pg [aria-selected="true"]').textContent.trim().slice(0, 30), desenhos: cxs.length, repetidos: [...new Set(ids.filter((x, i) => ids.indexOf(x) !== i))], brancos: cxs.filter(e => !pintado(e)).map(e => e.id || e.className) };
+            });
+            vistas.push(r.desenhos);
+            if (r.repetidos.length || r.brancos.length) ruins.push({ rota, ...r });
+          }
+        } catch (e) { ruins.push({ rota, erro: e.message.slice(0, 200) }); }
+        await pg.close();
+      }));
+      confere(!ruins.length && vistas.length > 30 && vistas.reduce((a, b) => a + b, 0) >= 10, `de aba em aba, sem recarregar, em seis páginas: nenhum desenho em branco nem nome repetido (${vistas.reduce((a, b) => a + b, 0)} desenhos em ${vistas.length} trocas)`, ruins);
+      await ctx.close();
     }
     // cabeçalho do computador numa linha só, de 861 a 1.920 pixels, no alto da página e depois de rolar
     if (blocos.includes('cabecalho')) {

@@ -226,6 +226,8 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .escala-cx .escala{display:grid;align-items:start;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
 .escala-cx .escala span{min-width:0}
 .mapa-em{max-width:520px;margin:14px auto 0}
+/* mapa ao lado de uma lista que abre inteira: acompanha a rolagem, se couber na janela */
+@media screen and (min-width:861px) and (min-height:760px){.q.fixa{position:sticky;top:calc(var(--topo-fixo) + var(--abas,0px) + 20px);align-self:start}}
 .acha{display:flex;flex-wrap:wrap;gap:14px;max-width:560px}
 .acha .campo{flex:1 1 180px}
 .acha .campo--larga{flex:1.6 1 230px}

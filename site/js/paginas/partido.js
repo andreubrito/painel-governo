@@ -49,7 +49,7 @@
     const deps = f.casas.camara.membros, ufs = Object.entries(deps.reduce((a, m) => (a[m.uf] = (a[m.uf] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1] || UFS[a[0]].localeCompare(UFS[b[0]], 'pt-BR'));
     const alto = fx(q('t', 'Cadeiras hoje e em 2027', 'A barra inteira é a Casa', Q.bh(cad.map(([rot, v, tot, c]) => [rot, `${n(v)} <span class="nada">de ${tot}</span>`, v / tot, null, c === 'camara' ? 'cam' : 'sen']), 1) + `<p class="fonte">2027: resultado oficial do TSE; no Senado, somam-se os mandatos que vão até 2031.</p>`),
       ufs.length ? q('t', 'De onde são os deputados', `Deputados em exercício, por estado`, `<div id="mapaDep" class="mapa-em"></div>`) : '',
-      ufs.length ? q('t', 'Estados com mais deputados', `${plural(ufs.length, 'estado tem', 'estados têm')} deputado do partido`, Q.bh(ufs.slice(0, 8).map(([s, v]) => [uf(s), n(v), v]))) : '');
+      ufs.length ? q('t', 'Estados com mais deputados', `${plural(ufs.length, 'estado tem', 'estados têm')} deputado do partido`, Q.abre(ufs.length, 8, k => Q.bh(ufs.slice(0, k).map(([s, v]) => [uf(s), n(v), v]), ufs[0][1]), { pe: Q.csv(`deputados_por_estado_${f.sigla}`, [['UF', x => x[0]], ['Estado', x => UFS[x[0]]], ['Deputados em exercício', x => x[1]]], ufs) })) : '');
     const casas = Object.keys(CASAS).filter(c => f.casas[c].bancada);
     const lista = casas.length ? fx(...casas.map(c => q('', `${P.maiuscula(CASAS[c][3])} em exercício`, 'Voto com o governo nas votações de Plenário em que ele orientou, desde 2023', `<div id="m-${c}"></div>`))) : '';
     const mov = f.movimentos, ent = mov.filter(m => m.para === f.sigla).length;
@@ -152,10 +152,10 @@
 
   // ---------- prefeitos: a eleição de 2024 é completa; quem está no cargo hoje é confirmado aos poucos ----------
   function abaPrefeitos(f) {
-    const p = f.prefeitos, h = p.hoje, l = p.ufs.map(([s, el, pop, hj, popHj]) => ({ s, el, pop, hj, popHj })).sort((a, b) => b.el - a.el || b.pop - a.pop), lista = s => `/municipios?aba=prefeitos&partido=${encodeURIComponent(f.sigla)}&uf=${s}`;
+    const p = f.prefeitos, h = p.hoje, l = p.ufs.map(([s, el, pop, hj, popHj]) => ({ s, el, pop, hj, popHj })).sort((a, b) => b.el - a.el || b.pop - a.pop), le = l.filter(x => x.el), lista = s => `/municipios?aba=prefeitos&partido=${encodeURIComponent(f.sigla)}&uf=${s}`;
     const csv = Q.csv(`prefeitos_${f.sigla}`, [['UF', x => x.s], ['Eleitos pelo partido', x => x.el], ['Habitantes', x => x.pop]].concat(h ? [['No cargo hoje, confirmados', x => x.hj], ['Habitantes (no cargo hoje)', x => x.popHj]] : []), l);
-    return `<div id="prefeitos">${fx(q('t', `<b>${n(p.n)}</b> prefeitos eleitos em 2024`, `Eleitos em cada estado, com as eleições suplementares`, '<div id="mapaPref" class="mapa-em"></div>'),
-      q('t', 'Estados com mais prefeitos', 'O número abre a lista das cidades', Q.bh(l.filter(x => x.el).slice(0, 9).map(x => [uf(x.s), `<a href="${lista(x.s)}">${n(x.el)}</a>`, x.el])) + `<div class="pe">${csv}</div>`),
+    return `<div id="prefeitos">${fx(q('t fixa', `<b>${n(p.n)}</b> prefeitos eleitos em 2024`, `Eleitos em cada estado, com as eleições suplementares`, '<div id="mapaPref" class="mapa-em"></div>'),
+      q('t', 'Estados com mais prefeitos', 'O número abre a lista das cidades', Q.abre(le.length, 9, k => Q.bh(le.slice(0, k).map(x => [uf(x.s), `<a href="${lista(x.s)}">${n(x.el)}</a>`, x.el])), { pe: csv })),
       q('t', 'Maiores cidades', h ? 'Prefeito no cargo hoje, quando confirmado, ou eleito em 2024' : 'Eleito em 2024 ou em eleição suplementar', '<div id="tCid"><p class="sub">Carregando as cidades…</p></div>'))}
       <p class="fonte">${h ? `No cargo hoje: ${n(h.n)} prefeitos do partido entre os ${n(h.confirmados)} municípios com o nome confirmado por fonte com data. O partido é o mais recente que as fontes públicas mostram; em ${n(h.sem_partido_atual)} deles, só se conhece o da eleição, que pode ter mudado. <a class="liga" href="/sobre#prefeitos">Como é feito</a>` : 'Partido pelo qual cada um foi eleito, não o atual, e não quem está no cargo hoje.'}</p>${fonte(p.fonte)}</div>`;
   }
