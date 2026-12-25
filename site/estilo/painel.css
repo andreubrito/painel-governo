@@ -291,6 +291,7 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 /* abertura do Congresso: três quadros com o número do dia. O assunto mais pesado vai no quadro cheio, na cor da área */
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:48px}
 .tres > .carregando{grid-column:1/-1}
+#hojeAlerta .nota{margin-bottom:18px}
 .tres > section{display:flex;flex-direction:column;min-width:0;padding:26px 28px 8px;border-radius:20px;background:var(--tinta)}
 .tres h2{font-size:20px;line-height:28px;font-weight:400}
 .tres__f{font-size:19px;line-height:26px;text-wrap:pretty}
@@ -1188,8 +1189,8 @@ html:has(.jan[open]){overflow:hidden}
   .q.i:not(:has(.grafico)){break-inside:auto}.grafico{break-inside:avoid}details:is(.mais,:has(> summary.lnk)):not([open]){display:none}
   /* Hoje no Congresso: no papel, os quadros e as faixas viram contorno e fio, sem fundo */
   .tres{margin-bottom:26px}.tres > section{padding:18px 20px 10px;border:1px solid var(--line-2);border-radius:14px;background:none}.tres .cheio{border:2px solid var(--area);background:none;color:inherit}
-  .tres .cheio :is(.tres__i > span,.tres__x,.tres__r){color:var(--sec)}.tres .cheio :is(li,.tres__r){border-color:var(--line-2)}.fch .tres__ir,.banda__tit .bt,.cal ~ .nota a{display:none}
-  .banda{padding:24px 0 12px;border-top:1px solid var(--line-2)}.banda--cinza::before{display:none}.banda__tit{break-after:avoid}.cal,.quatro,.tres > section{break-inside:avoid}.cal td{border:1px solid var(--line-2)}.cal td:empty{border:0}
+  .tres .cheio :is(.tres__i > span,.tres__x,.tres__r){color:var(--sec)}.tres .cheio :is(li,.tres__r){border-color:var(--line-2)}.fch .tres__ir,.banda__tit .bt,.cal__w ~ .nota a,.fch #prazosDia button{display:none}
+  .banda{padding:24px 0 12px;border-top:1px solid var(--line-2)}.banda--cinza::before{display:none}.banda__tit{break-after:avoid}.cal,.quatro,.tres > section,.banda:is(#agenda,#quadro,#carteira){break-inside:avoid}.cal td{border:1px solid var(--line-2)}.cal td:empty{border:0}
   .impresso,.so-papel{display:block}.so-papel{margin:12px 0 0;font-size:13px;color:var(--sec)}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
 }
 

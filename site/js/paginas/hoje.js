@@ -114,7 +114,7 @@
   function quadros(h) {
     const tres = [['Prazos', 'vence', 'Ver os prazos', quadroPrazos(h)], ['Novo', 'novo', 'Ver o que é novo', quadroNovo(h)], ['Agenda', 'agenda', 'Ver a agenda', quadroAgenda(h)]];
     const maior = Math.max(...tres.map(x => x[3].peso)), cheio = maior >= 60 ? tres.findIndex(x => x[3].peso === maior) : -1;
-    el('hojeResumo').innerHTML = tres.map(([tit, alvo, ir, x], i) => `<section${i === cheio ? ' class="cheio"' : ''} aria-labelledby="q-${alvo}"><h2 id="q-${alvo}">${tit}</h2>
+    el('hojeResumo').innerHTML = tres.map(([tit, alvo, ir, x], i) => `<section${i === cheio ? ' class="cheio"' : ''}><h2>${tit}</h2>
       <p class="tres__f"><strong${/^[\d.\/h]+$/.test(x.n) ? '' : ' class="pal"'}>${x.n}</strong> ${x.t}</p>
       ${x.l.length ? `<ul>${x.l.map(([a, lado, txt]) => `<li><span class="tres__i"><b>${a}</b>${lado ? `<span>${lado}</span>` : ''}</span>${txt ? `<span class="tres__x${x.l.length > 1 ? ` tres__x--${x.l.length > 2 ? 2 : 3}` : ''}">${txt}</span>` : ''}</li>`).join('')}</ul>` : ''}
       ${x.r ? `<p class="tres__r">${x.r}</p>` : ''}<a class="tres__ir" href="#${alvo}">${ir}${SETA}</a></section>`).join('');
@@ -143,9 +143,9 @@
       if (d < ini || d > fim) return '<td></td>';
       const k = iso(d), l = (por.find(x => x[0] === k) || [])[1] || [], hoje = k === h.hoje, rot = `<span class="cal__d">${d.getUTCDate()}${d.getUTCDate() === 1 || hoje ? ' ' + Q.MES[d.getUTCMonth()] : ''}</span>`;
       if (!l.length) return `<td${hoje ? ' class="hoje"' : ''}>${rot}</td>`;
-      return `<td${hoje ? ' class="hoje"' : ''}><button type="button" data-dia="${k}" aria-pressed="false" class="${l.length > 9 ? 'c3' : l.length > 3 ? 'c2' : 'c1'}" aria-label="${P.maiuscula(diaSemana(k))}, ${data(k)}: ${porTipo(l).join(', ')}">${rot}<b>${num(l.length)}</b></button></td>`;
+      return `<td${hoje ? ' class="hoje"' : ''}><button type="button" data-dia="${k}" aria-pressed="false" class="${l.length > 9 ? 'c3' : l.length > 3 ? 'c2' : 'c1'}">${rot}<b>${num(l.length)}</b><span class="vis-oculto">${diaSemana(k)}, ${data(k)}: ${porTipo(l).join(', ')}</span></button></td>`;
     };
-    return `<table class="cal"><caption class="vis-oculto">Prazos por dia, de ${data(h.hoje)} a ${data(ate)}</caption><thead><tr>${['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${sems.map(s => `<tr>${s.map(cel).join('')}</tr>`).join('')}</tbody></table>`;
+    return `<div class="cal__w"><table class="cal"><caption class="vis-oculto">Prazos por dia, de ${data(h.hoje)} a ${data(ate)}</caption><thead><tr>${['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${sems.map(s => `<tr>${s.map(cel).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
   // a lista ao lado do calendário: os próximos a vencer ou o dia em que se clicou
   function listaPrazos(h, por, dia) {
