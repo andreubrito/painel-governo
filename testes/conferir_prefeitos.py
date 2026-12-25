@@ -10,6 +10,7 @@ Sai com código 1 se alguma regra der resposta diferente da esperada.
 5. Se a pasta de recortes existir: todo nome mostrado tem fonte com data, e nenhum caso "a confirmar" mostra nome.
 """
 import argparse
+import collections
 import datetime as dt
 import json
 import os
@@ -79,6 +80,14 @@ MANCHETES = [
     ("TJ-SP suspende afastamento de prefeita de Serra Alta", "entra"),
     ("Segundo envolvido na morte do prefeito de Serra Alta é preso", None),
     ("Vice-prefeito de Serra Alta ficará afastado do cargo por duas semanas", None),
+    ("PT comunica desfiliação do prefeito de Serra Alta", "partido"),
+    ("PSD filia cinco prefeitos no Piauí e chega a 70 gestores", "partido"),
+    ("Prefeito que deixou o PL critica a direção da sigla", "partido"),
+    ("Prefeita de Serra Alta anuncia saída do União Brasil", "partido"),
+    ("Ex-prefeito de Serra Alta se filia ao PL", None),
+    ("Vice-prefeita de Serra Alta se filia ao PL", None),
+    ("Prefeito de Serra Alta sai da rede pública e anuncia o novo hospital", None),
+    ("Prefeito de Serra Alta é preso e PL perde comando da cidade", "sai"),
 ]
 
 ATO = """DECRETO Nº 10, DE 21 DE DEZEMBRO DE 2026
@@ -313,6 +322,16 @@ def principal():
                   conta_de("RUI SÁ", "8", "05/03/2025", "PDT", esfera="Nacional"), conta_de("RUI SÁ", "8", "05/04/2025", "PDT", esfera="Nacional")]      # e não no diretório nacional
         confere("contribuições: só de filiado, repetida e depois da eleição", contribuicoes(linhas, {"1": "t1"}, {("00123", "RUI SA"): "t2"}),
                 {"t1": [["2025-04-05", "PT", 2]], "t2": [["2025-04-05", "MDB", 2]]})
+        q = Prefeitos(pasta, HOJE, (leituras, []), partidos={}).montar()
+        q.municipios[ibge]["eleito"]["urna"], q.alertas, q.sem_cidade = "LEO DA SERRA", collections.defaultdict(list), []
+        with open(os.path.join(pasta, "noticias_prefeitos", "manchetes.json"), "w", encoding="utf-8") as g:
+            json.dump({"manchetes": [[dia(4), "Leo da Serra se filia ao PSDB em ato com a direção nacional", "https://exemplo.com.br/1", "exemplo.com.br"],
+                                     [dia(4), "PSD filia cinco prefeitos no Piauí", "https://exemplo.com.br/2", "exemplo.com.br"],
+                                     [dia(4), "Fulano de Tal se filia ao PL", "https://exemplo.com.br/3", "exemplo.com.br"]]}, g)
+        q._manchetes()
+        confere("filiação sem a cidade no título: acha pelo nome de urna", {k: [(a["tipo"], a["cita"]) for a in v] for k, v in q.alertas.items()}, {ibge: [("partido", ["eleito"])]})
+        confere("filiação de prefeitos sem cidade nem nome: vai para a lista da rodada", [x[1] for x in q.sem_cidade], ["PSD filia cinco prefeitos no Piauí"])
+        confere("filiação noticiada depois da prova do partido põe a cidade na fila", bool(q._decidir(ibge)["aviso_partido"]), True)
         confere("saiu do partido sem destino conhecido", partido(filia(None, "2026-04-06", deixou="MDB"))[0][:2], (None, "deixou o MDB, segundo Jornal"))
         na_fila = {x["ibge"] for x in p.fila}
         confere("toda dúvida vai para a leitura do mês", {k for k, n in p.no_cargo.items() if n["situacao"] == "a_confirmar"} <= na_fila, True)
