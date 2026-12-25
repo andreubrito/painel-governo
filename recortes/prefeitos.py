@@ -24,7 +24,7 @@ AUDITORIA = {"A": 8, "B": 12, "C": 20}
 REGISTRO = "_prefeitos_registro"
 CAMPOS = ["ibge", "municipio", "uf", "populacao", "prefeito", "nome_de_urna", "situacao", "desde", "grau_de_prova", "conferido_em", "fontes", "motivo_da_duvida",
           "partido", "partido_prova", "partido_fonte", "partido_data", "partido_endereco", "eleito", "partido_do_eleito", "eleito_em", "vice_da_chapa", "partido_do_vice",
-          "sq_candidato", "candidatura_ano", "candidatura_cargo", "candidatura_data"]
+          "sq_candidato", "candidatura_ano", "candidatura_cargo", "candidatura_data", "partido_duvida"]
 
 
 def _linha(ibge, m, n, nome_proprio):
@@ -33,7 +33,7 @@ def _linha(ibge, m, n, nome_proprio):
     return [ibge, m["nome"], m["uf"], m["pop"], n["nome_completo"], n["nome"], n["rotulo"], n["desde"], n["grau"], n["conferido_em"],
             [[f["nome"], f["data"], f["url"]] for f in n["fontes"]], n["motivo"], n["partido"], prova, n["partido_fonte"], n["partido_data"], n["partido_url"],
             nome_proprio(e["nome"]) if e.get("nome") else None, e.get("partido"), e.get("data"), nome_proprio(v["nome"]) if v.get("nome") else None, v.get("partido"),
-            c.get("sq"), c.get("ano"), CARGO.get(c.get("cargo")), c.get("data")]
+            c.get("sq"), c.get("ano"), CARGO.get(c.get("cargo")), c.get("data"), n["partido_duvida"]]
 
 
 def registrar(base, hoje, p, fichas):
@@ -86,7 +86,7 @@ def gerar(base, hoje, saida, gravar, nome_urna, nome_proprio):
             "nome": (nome_urna(n["urna"]) or nome) if confirmado else None, "nome_completo": nome if confirmado else None,
             "desde": n["desde"] if confirmado else None, "partido": n["partido"] if confirmado else None,
             "partido_fonte": n["partido_fonte"] if confirmado else None, "partido_data": n["partido_data"] if confirmado else None,
-            "partido_url": n["partido_url"] if confirmado else None,
+            "partido_url": n["partido_url"] if confirmado else None, "partido_duvida": n["partido_duvida"] if confirmado else None, "partido_em_grupo": bool(confirmado and n["partido_em_grupo"]),
             "partido_atual": bool(confirmado and n["partido"] and n["partido_fonte"] and not n["partido_fonte"].startswith("partido na eleição")),
             "mudou": confirmado and n["papel"] != "eleito",       # não é quem a última eleição elegeu
             "fontes": [_fonte(c) for c in n["confirmado_por"]] if confirmado else [],
@@ -115,6 +115,6 @@ def gerar(base, hoje, saida, gravar, nome_urna, nome_proprio):
         do_grau = sorted(k for k, n in p.no_cargo.items() if n["grau"] == grau)
         amostra += [{"ibge": k, "municipio": p.municipios[k]["nome"], "uf": p.municipios[k]["uf"], "grau": grau} for k in sorted(sorteio.sample(do_grau, min(quantos, len(do_grau))))]
     gravar(saida, "prefeitos_fila.json", {
-        "gerado_em": hoje.isoformat(), "fila": p.fila, "auditoria": amostra,
+        "gerado_em": hoje.isoformat(), "fila": p.fila, "auditoria": amostra, "filiacoes_sem_cidade": p.sem_cidade, "migracoes": p.migracoes,
         "diferentes_do_diario": [dict(zip(("ibge", "grau", "nome_nos_registros", "nome_no_diario", "situacao", "desde"), x)) for x in diferentes]})
     return fichas, cobertura

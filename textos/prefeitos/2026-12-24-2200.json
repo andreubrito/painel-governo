@@ -1,0 +1,299 @@
+{
+ "lido_em": "2026-12-24",
+ "leituras": [],
+ "partidos": [
+  {
+   "ibge": "2507507",
+   "municipio": "João Pessoa",
+   "uf": "PB",
+   "nome": "LEOPOLDO DE ARAUJO BEZERRA CAVALCANTI",
+   "partido": "PSDB",
+   "fonte": "Jornal da Paraíba",
+   "url": "https://jornaldaparaiba.com.br/politica/aecio-neves-confirma-filiacao-de-leo-bezerra-ao-psdb-nesta-sexta-feira",
+   "fonte_data": "2026-08-07"
+  },
+  {
+   "ibge": "2303105",
+   "municipio": "Cariré",
+   "uf": "CE",
+   "nome": "ANTONIO RUFINO MARTINS",
+   "partido": "PSB",
+   "fonte": "O Povo",
+   "url": "https://www.opovo.com.br/noticias/politica/eleicoes/2026/03/30/prefeito-antonio-martins-se-filia-ao-psb-com-apoio-de-cid.html",
+   "fonte_data": "2026-03-30"
+  },
+  {
+   "ibge": "4303103",
+   "municipio": "Cachoeirinha",
+   "uf": "RS",
+   "nome": "JUSSÁRA MARIA DA SILVA",
+   "partido": "PSD",
+   "fonte": "Correio do Povo",
+   "url": "https://www.correiodopovo.com.br/not%C3%ADcias/pol%C3%ADtica/jussara-cacapava-deixa-avante-e-oficializa-filiacao-ao-psd-1.1772096",
+   "fonte_data": "2026-12-10"
+  },
+  {
+   "ibge": "2932705",
+   "municipio": "Uruçuca",
+   "uf": "BA",
+   "nome": "MAGNOLIA ANDRADE BARRETO",
+   "partido": null,
+   "fonte": "Bahia Notícias",
+   "url": "https://www.bahianoticias.com.br/municipios/noticia/52363-prefeita-de-urucuca-deixa-uniao-brasil-e-se-aproxima-de-governador",
+   "fonte_data": "2026-09-02",
+   "deixou": "UNIÃO"
+  },
+  {
+   "ibge": "5102637",
+   "municipio": "Campo Novo do Parecis",
+   "uf": "MT",
+   "nome": "EDILSON ANTONIO PIAIA",
+   "partido": null,
+   "fonte": "MidiaNews",
+   "url": "https://www.midianews.com.br/politica/ananias-esta-acabando-com-a-sigla-diz-prefeito-que-deixou-pl/528532",
+   "fonte_data": "2026-09-05",
+   "deixou": "PL"
+  },
+  {
+   "ibge": "4109401",
+   "municipio": "Guarapuava",
+   "uf": "PR",
+   "nome": "DENILSON BAITALA",
+   "partido": null,
+   "fonte": "Paraná Central",
+   "url": "https://paranacentral.com.br/baitala-assume-direcao-na-campanha-de-flavio-bolsonaro",
+   "fonte_data": "2026-10-06",
+   "deixou": "PL"
+  },
+  {
+   "ibge": "2606309",
+   "municipio": "Granito",
+   "uf": "PE",
+   "nome": "GEORGE WASHINGTON PEREIRA ALENCAR",
+   "partido": null,
+   "fonte": "Brasil de Fato",
+   "url": "https://www.brasildefato.com.br/2026/09/02/pt-desfilia-prefeito-acusado-de-violencia-domestica-no-sertao-de-pernambuco/",
+   "fonte_data": "2026-09-02",
+   "deixou": "PT"
+  },
+  {
+   "ibge": "2611606",
+   "municipio": "Recife",
+   "uf": "PE",
+   "nome": "VICTOR MARQUES ALVES",
+   "partido": "PCdoB",
+   "fonte": "Vermelho",
+   "url": "https://vermelho.org.br/2026/12/15/prefeito-do-recife-pelo-pcdob-victor-marques-tem-555-de-aprovacao/",
+   "fonte_data": "2026-12-15"
+  },
+  {
+   "ibge": "4108304",
+   "municipio": "Foz do Iguaçu",
+   "uf": "PR",
+   "nome": "JOAQUIM SILVA E LUNA",
+   "partido": "PL",
+   "fonte": "Paraná Portal",
+   "url": "https://www.paranaportal.com/destaque/silva-e-luna-afirma-que-permanece-no-pl/",
+   "fonte_data": "2026-03-27"
+  },
+  {
+   "ibge": "5201108",
+   "municipio": "Anápolis",
+   "uf": "GO",
+   "nome": "MARCIO AURELIO CORREA",
+   "partido": "PL",
+   "fonte": "Diário de Goiás",
+   "url": "https://diariodegoias.com.br/marcio-correa-nega-saida-do-pl-e-chama-deputado-de-ladrao/523320/",
+   "fonte_data": "2026-02-27"
+  },
+  {
+   "ibge": "2111300",
+   "municipio": "São Luís",
+   "uf": "MA",
+   "nome": "ESMÊNIA MIRANDA FERREIRA DA SILVA",
+   "partido": "PSD",
+   "fonte": "A Tarde",
+   "url": "https://atarde.com.br/politica/atlasintel-divulga-pesquisa-com-aprovacao-dos-prefeitos-das-capitais-1413399",
+   "fonte_data": "2026-12-21"
+  },
+  {
+   "ibge": "3205309",
+   "municipio": "Vitória",
+   "uf": "ES",
+   "nome": "CRISTHINE SAMORINI",
+   "partido": "PP",
+   "fonte": "A Tarde",
+   "url": "https://atarde.com.br/politica/atlasintel-divulga-pesquisa-com-aprovacao-dos-prefeitos-das-capitais-1413399",
+   "fonte_data": "2026-12-21"
+  },
+  {
+   "ibge": "3550308",
+   "municipio": "São Paulo",
+   "uf": "SP",
+   "nome": "RICARDO LUIS REIS NUNES",
+   "partido": "MDB",
+   "fonte": "A Tarde",
+   "url": "https://atarde.com.br/politica/atlasintel-divulga-pesquisa-com-aprovacao-dos-prefeitos-das-capitais-1413399",
+   "fonte_data": "2026-12-21"
+  },
+  {
+   "ibge": "1600303",
+   "municipio": "Macapá",
+   "uf": "AP",
+   "nome": "PEDRO DOS SANTOS MARTINS",
+   "partido": "UNIÃO",
+   "fonte": "A Tarde",
+   "url": "https://atarde.com.br/politica/atlasintel-divulga-pesquisa-com-aprovacao-dos-prefeitos-das-capitais-1413399",
+   "fonte_data": "2026-12-21"
+  },
+  {
+   "ibge": "2413201",
+   "municipio": "Senador Georgino Avelino",
+   "uf": "RN",
+   "nome": "ANTONIO MARCOS FREIRE",
+   "partido": "PL",
+   "fonte": "Blog Saulo Vale",
+   "url": "https://saulovale.com.br/prefeito-e-vice-de-trocam-mdb-e-psb-pelo-pl/",
+   "fonte_data": "2025-07-14"
+  },
+  {
+   "ibge": "2605004",
+   "municipio": "Cupira",
+   "uf": "PE",
+   "nome": "EDUARDO DA FONSECA LIRA",
+   "partido": "PSDB",
+   "fonte": "Blog Cenário",
+   "url": "https://blogcenario.com.br/2025/12/07/alvaro-e-gabriel-porto-celebram-chegada-de-eduardo-lira-ao-psdb",
+   "fonte_data": "2025-12-07"
+  },
+  {
+   "ibge": "4120804",
+   "municipio": "Quatro Barras",
+   "uf": "PR",
+   "nome": "LORENO BERNARDO TOLARDO",
+   "partido": null,
+   "deixou": "PSD",
+   "fonte": "Tribuna do Paraná",
+   "url": "https://www.tribunapr.com.br/colunas/joao-zisman/prefeito-da-rmc-vira-a-casaca-e-troca-sandro-alex-por-sergio-moro/",
+   "fonte_data": "2026-09-28"
+  },
+  {
+   "ibge": "2804805",
+   "municipio": "Nossa Senhora do Socorro",
+   "uf": "SE",
+   "nome": "SAMUEL CARVALHO DOS SANTOS JÚNIOR",
+   "partido": "MDB",
+   "fonte": "Senador Alessandro Vieira, presidente do MDB em Sergipe",
+   "url": "https://senadoralessandrovieira.com.br/samuel-se-filia-ao-mdb-e-destaca-lideranca-de-alessandro-e-o-senador-que-mais-coloca-recursos-em-sergipe/",
+   "fonte_data": "2025-03-21"
+  },
+  {
+   "ibge": "1303536",
+   "municipio": "Presidente Figueiredo",
+   "uf": "AM",
+   "nome": "ANTONIO FERNANDO FONTES VIEIRA",
+   "partido": null,
+   "deixou": "PL",
+   "fonte": "De Amazônia",
+   "url": "https://deamazonia.com/2025/09/23/prefeito-de-presidente-figueiredo-fernandao-vieira-se-desfilia-do-pl/",
+   "fonte_data": "2025-09-23"
+  },
+  {
+   "ibge": "2912004",
+   "municipio": "Ibiassucê",
+   "uf": "BA",
+   "nome": "TADEU PRADO REBOUÇAS PRATES",
+   "partido": null,
+   "deixou": "UNIÃO",
+   "fonte": "A Tarde",
+   "url": "https://atarde.com.br/eleicoes/ub-diz-que-prefeito-pediu-desfiliacao-antes-de-evento-com-jeronimo-1400188",
+   "fonte_data": "2026-08-29"
+  },
+  {
+   "ibge": "2931350",
+   "municipio": "Teixeira de Freitas",
+   "uf": "BA",
+   "nome": "MARCELO GUSMÃO PONTES BELITARDO",
+   "partido": "PSD",
+   "fonte": "Encontra Teixeira de Freitas",
+   "url": "https://www.encontrateixeiradefreitas.com.br/marcelo-belitardo-se-filia-ao-psd-apos-deixar-uniao-brasil/",
+   "fonte_data": "2026-11-26"
+  },
+  {
+   "ibge": "3204955",
+   "municipio": "São Roque do Canaã",
+   "uf": "ES",
+   "nome": "MARCOS GERALDO GUERRA",
+   "partido": null,
+   "deixou": "PSDB",
+   "fonte": "ES Brasil",
+   "url": "https://esbrasil.com.br/psdb-sem-prefeitos-espirito-santo-desfiliacoes/",
+   "fonte_data": "2025-12-09"
+  },
+  {
+   "ibge": "3204609",
+   "municipio": "Santa Teresa",
+   "uf": "ES",
+   "nome": "KLEBER MEDICI DA COSTA",
+   "partido": null,
+   "deixou": "PSDB",
+   "fonte": "ES Brasil",
+   "url": "https://esbrasil.com.br/psdb-sem-prefeitos-espirito-santo-desfiliacoes/",
+   "fonte_data": "2025-12-09"
+  },
+  {
+   "ibge": "3203163",
+   "municipio": "Laranja da Terra",
+   "uf": "ES",
+   "nome": "JOADIR LOURENÇO MARQUES",
+   "partido": null,
+   "deixou": "PSDB",
+   "fonte": "ES Brasil",
+   "url": "https://esbrasil.com.br/psdb-sem-prefeitos-espirito-santo-desfiliacoes/",
+   "fonte_data": "2025-12-09"
+  },
+  {
+   "ibge": "3203304",
+   "municipio": "Mantenópolis",
+   "uf": "ES",
+   "nome": "LUCIO MARQUES DE MORAIS",
+   "partido": null,
+   "deixou": "PSDB",
+   "fonte": "ES Brasil",
+   "url": "https://esbrasil.com.br/psdb-sem-prefeitos-espirito-santo-desfiliacoes/",
+   "fonte_data": "2025-12-09"
+  },
+  {
+   "ibge": "2509404",
+   "municipio": "Mogeiro",
+   "uf": "PB",
+   "nome": "ANTONIO JOSE FERREIRA",
+   "partido": "MDB",
+   "fonte": "Página PB",
+   "url": "https://www.paginapb.com.br/2026/03/prefeito-antonio-ferreira-adere-cicero.html",
+   "fonte_data": "2026-03-16"
+  },
+  {
+   "ibge": "2502805",
+   "municipio": "Brejo do Cruz",
+   "uf": "PB",
+   "nome": "TALES TORRICELLI DE SOUSA COSTA E SILVA",
+   "partido": "REPUBLICANOS",
+   "fonte": "Clinton Medeiros",
+   "url": "https://clintonmedeiros.com.br/2026/03/hugo-motta-elogia-tales-de-brejo-do-cruz-tem-posicao/",
+   "fonte_data": "2026-03-25"
+  }
+ ],
+ "auditoria": [],
+ "migracoes": [
+  {
+   "uf": "GO",
+   "de": "UNIÃO",
+   "para": "PSD",
+   "aviso": "A imprensa contou 40 prefeitos de Goiás no PSD, a maioria vinda do União, e publicou poucos nomes: a sigla pode ter mudado",
+   "fonte": "Diário de Goiás",
+   "url": "https://diariodegoias.com.br/com-caiado-psd-chega-a-40-prefeitos-filiados-em-goias/553021/",
+   "fonte_data": "2026-11-02"
+  }
+ ]
+}

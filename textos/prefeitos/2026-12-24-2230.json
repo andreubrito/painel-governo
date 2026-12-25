@@ -1,0 +1,697 @@
+{
+ "lido_em": "2026-12-24",
+ "leituras": [],
+ "partidos": [
+  {
+   "ibge": "3100104",
+   "municipio": "Abadia dos Dourados",
+   "uf": "MG",
+   "nome": "CIRO LUIZ DA SILVA JUNIOR",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3102803",
+   "municipio": "Andrelândia",
+   "uf": "MG",
+   "nome": "FRANCISCO REGINALDO NOGUEIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3103009",
+   "municipio": "Antônio Dias",
+   "uf": "MG",
+   "nome": "ELCIO DE ALMEIDA ATAIDE",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3103108",
+   "municipio": "Antônio Prado de Minas",
+   "uf": "MG",
+   "nome": "FERDINANDO CALIAN PEREIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3103751",
+   "municipio": "Araporã",
+   "uf": "MG",
+   "nome": "WILSON ROBERTO RIBEIRO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3103405",
+   "municipio": "Araçuaí",
+   "uf": "MG",
+   "nome": "TADEU BARBOSA DE OLIVEIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3104601",
+   "municipio": "Astolfo Dutra",
+   "uf": "MG",
+   "nome": "WESLEY CORDEIRO DE SOUZA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3104809",
+   "municipio": "Augusto de Lima",
+   "uf": "MG",
+   "nome": "FABIANO HENRIQUE DOS PASSOS",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3105608",
+   "municipio": "Barbacena",
+   "uf": "MG",
+   "nome": "CARLOS AUGUSTO SOARES DO NASCIMENTO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3105400",
+   "municipio": "Barão de Cocais",
+   "uf": "MG",
+   "nome": "GERALDO ABADE DAS DORES",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3106002",
+   "municipio": "Bela Vista de Minas",
+   "uf": "MG",
+   "nome": "SAMANTHA APARECIDA DE AVILA COSTA MAGALHAES",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3106101",
+   "municipio": "Belmiro Braga",
+   "uf": "MG",
+   "nome": "JOSÉ PAULO DE OLIVEIRA FRANCO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3109907",
+   "municipio": "Caetanópolis",
+   "uf": "MG",
+   "nome": "JOAO PROCOPIO DE ALMEIDA FILHO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3110202",
+   "municipio": "Cajuri",
+   "uf": "MG",
+   "nome": "LUCAS LADEIRA CARDOSO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3112059",
+   "municipio": "Cantagalo",
+   "uf": "MG",
+   "nome": "ROBERTO DE OLIVEIRA QUEIROZ COSTA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3111804",
+   "municipio": "Canápolis",
+   "uf": "MG",
+   "nome": "ENIVANDER ALVES DE MORAIS",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3112109",
+   "municipio": "Caparaó",
+   "uf": "MG",
+   "nome": "DIOGENIS DA SILVA MIRANDA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3113305",
+   "municipio": "Carangola",
+   "uf": "MG",
+   "nome": "SILAS VIEIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3113701",
+   "municipio": "Carlos Chagas",
+   "uf": "MG",
+   "nome": "JOSE AMADEU NANAYOSKI TAVARES",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3116100",
+   "municipio": "Chapada do Norte",
+   "uf": "MG",
+   "nome": "LEANDRO EVANGELISTA DO SOCORRO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3118601",
+   "municipio": "Contagem",
+   "uf": "MG",
+   "nome": "RICARDO ROCHA DE FARIA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3118700",
+   "municipio": "Coqueiral",
+   "uf": "MG",
+   "nome": "RENATO OLIVEIRA MARQUES",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3119500",
+   "municipio": "Coronel Murta",
+   "uf": "MG",
+   "nome": "JOSE AILTON FREIRE JARDIM",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3122405",
+   "municipio": "Divisa Nova",
+   "uf": "MG",
+   "nome": "JOSÉ LUIZ DE FIGUEIREDO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3123205",
+   "municipio": "Dores do Indaiá",
+   "uf": "MG",
+   "nome": "ALEXANDRO COÊLHO FERREIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3124401",
+   "municipio": "Espírito Santo do Dourado",
+   "uf": "MG",
+   "nome": "HÉRICA ALVARENGA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3124807",
+   "municipio": "Estrela do Sul",
+   "uf": "MG",
+   "nome": "SEBASTIÃO DA SILVEIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3124906",
+   "municipio": "Eugenópolis",
+   "uf": "MG",
+   "nome": "JUAREZ LUIZ BREIJÃO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3125002",
+   "municipio": "Ewbank da Câmara",
+   "uf": "MG",
+   "nome": "CARLOS MARIANO FERREIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3127388",
+   "municipio": "Goianá",
+   "uf": "MG",
+   "nome": "PAULO ROBERTO DE ASSIS",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3128600",
+   "municipio": "Guarda-Mor",
+   "uf": "MG",
+   "nome": "JOSÉ DIAS DE OLIVEIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3128808",
+   "municipio": "Guidoval",
+   "uf": "MG",
+   "nome": "LUCIANA RODRIGUES PALMEIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3129004",
+   "municipio": "Guiricema",
+   "uf": "MG",
+   "nome": "JOSÉ OSCAR FERRAZ",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3133006",
+   "municipio": "Itamonte",
+   "uf": "MG",
+   "nome": "JOÃO PEDRO FONSECA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3134004",
+   "municipio": "Itinga",
+   "uf": "MG",
+   "nome": "JOÃO BOSCO VERSIANI GUSMÃO CORDEIRO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3134905",
+   "municipio": "Jacutinga",
+   "uf": "MG",
+   "nome": "RICARDO CUNHA PAIVA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3136405",
+   "municipio": "Joaquim Felício",
+   "uf": "MG",
+   "nome": "MIGUEL FELIPE FERREIRA DE OLIVEIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3138658",
+   "municipio": "Lontra",
+   "uf": "MG",
+   "nome": "WESLEY ALVES DE SOUZA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3138708",
+   "municipio": "Luminárias",
+   "uf": "MG",
+   "nome": "ÉCIO CARVALHO REZENDE",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3142809",
+   "municipio": "Monte Alegre de Minas",
+   "uf": "MG",
+   "nome": "RODRIGO DE ALVIM MENDONÇA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3143609",
+   "municipio": "Morro da Garça",
+   "uf": "MG",
+   "nome": "MÁRCIO TÚLIO LEITE ROCHA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3144656",
+   "municipio": "Ninheira",
+   "uf": "MG",
+   "nome": "NODECIR PEREIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3144672",
+   "municipio": "Nova Belém",
+   "uf": "MG",
+   "nome": "VALDECI DORNELAS",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3136603",
+   "municipio": "Nova União",
+   "uf": "MG",
+   "nome": "WALDIR JOSE DOS SANTOS",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3145372",
+   "municipio": "Novorizonte",
+   "uf": "MG",
+   "nome": "CLEBER NASCIMENTO DE PINHO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3146206",
+   "municipio": "Ouro Verde de Minas",
+   "uf": "MG",
+   "nome": "MARCELO ADRIANO XAVIER DE VASCONCELOS",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3147006",
+   "municipio": "Paracatu",
+   "uf": "MG",
+   "nome": "PEDRO AGUIAR ADJUTO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3147907",
+   "municipio": "Passos",
+   "uf": "MG",
+   "nome": "MAURÍCIO ANTÔNIO DA SILVA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2026-04-13"
+  },
+  {
+   "ibge": "3148905",
+   "municipio": "Pedra do Indaiá",
+   "uf": "MG",
+   "nome": "MATEUS MARCIANO DOS SANTOS",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3149507",
+   "municipio": "Pequeri",
+   "uf": "MG",
+   "nome": "GLAUCO BRAGA FAVERO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3150570",
+   "municipio": "Pintópolis",
+   "uf": "MG",
+   "nome": "ELTON CARLOS JOSE DE SOUZA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3151305",
+   "municipio": "Piraúba",
+   "uf": "MG",
+   "nome": "ANDRE LUIS SALGADO XAVIER",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3151503",
+   "municipio": "Piumhi",
+   "uf": "MG",
+   "nome": "PAULO CÉSAR VAZ",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3158300",
+   "municipio": "Santana da Vargem",
+   "uf": "MG",
+   "nome": "ARGEMIRO RODRIGUES GALVÃO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3158409",
+   "municipio": "Santana de Cataguases",
+   "uf": "MG",
+   "nome": "MARCOS ANTONIO FERREIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3158607",
+   "municipio": "Santana do Deserto",
+   "uf": "MG",
+   "nome": "RICARDO VIANA DE LIMA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3158904",
+   "municipio": "Santana do Manhuaçu",
+   "uf": "MG",
+   "nome": "FRANCISCO DE PAULO FREITAS",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3160306",
+   "municipio": "Santo Antônio do Jacinto",
+   "uf": "MG",
+   "nome": "EDEMARK PINHEIRO DE ALMEIDA RUAS",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3160405",
+   "municipio": "Santo Antônio do Monte",
+   "uf": "MG",
+   "nome": "LEONARDO LACERDA CAMILO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3165560",
+   "municipio": "Sem-Peixe",
+   "uf": "MG",
+   "nome": "EDER ELÓI ALVES PENA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3165602",
+   "municipio": "Senador Cortes",
+   "uf": "MG",
+   "nome": "JOAO LUCIO DUTRA FERREIRA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3167400",
+   "municipio": "Silvianópolis",
+   "uf": "MG",
+   "nome": "LÚCIO TADEU ANDRADE PEIXOTO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3167707",
+   "municipio": "Sobrália",
+   "uf": "MG",
+   "nome": "ROBERTO MOREIRA RODRIGUES JUNIOR",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3162104",
+   "municipio": "São Gotardo",
+   "uf": "MG",
+   "nome": "MAKOTO EDISON SEKITA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3164803",
+   "municipio": "São Sebastião do Rio Preto",
+   "uf": "MG",
+   "nome": "ANDREA APARECIDA OTONE DE SOUZA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3164902",
+   "municipio": "São Sebastião do Rio Verde",
+   "uf": "MG",
+   "nome": "PAULO HENRIQUE DE SOUZA PINTO",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3169703",
+   "municipio": "Turmalina",
+   "uf": "MG",
+   "nome": "ZILMAR PINHEIRO LOPES",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3170701",
+   "municipio": "Varginha",
+   "uf": "MG",
+   "nome": "LEONARDO VINHAS CIACCI",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  },
+  {
+   "ibge": "3171402",
+   "municipio": "Vieiras",
+   "uf": "MG",
+   "nome": "RICARDO CELLES MAIA",
+   "partido": "PSD",
+   "fonte": "PSD de Minas Gerais",
+   "url": "https://psd-mg.org.br/prefeitos/",
+   "fonte_data": "2025-03-19"
+  }
+ ],
+ "auditoria": []
+}

@@ -1,6 +1,6 @@
 # Protocolo da base de prefeitos em exercício
 
-Versão 2, de 24/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque ele pretende abri-la ao público. **Ela ainda não está aberta.** Lugar, data, nome e canal de contato são decisão dele (seção 12).
+Versão 4, de 24/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque será pública. Em 24/12/2026 ele autorizou a abertura, ainda sem divulgação, e pediu prioridade para a precisão e para o partido atual (seção 12).
 
 No Brasil não há cadastro público, permanente e com data que diga quem é o prefeito hoje. O TSE publica quem foi eleito. As listas de prefeitos encontradas até aqui repetem a eleição de 2024 ou não dizem como tratam as trocas. Esta base responde a outra pergunta: **quem está no cargo na data do retrato, e que prova sustenta isso**.
 
@@ -40,7 +40,8 @@ Casos que costumam gerar erro:
 | CadSUAS (Ministério do Desenvolvimento Social) | Prefeito e mandato informados pela prefeitura | O país em sete dias | 45 dias | Demora a registrar troca recente |
 | Site da prefeitura | Nome do prefeito na página oficial | O país em rodízio | 75 dias | Parte dos sites recusa acesso automático e fica de fora |
 | DigiSUS (Ministério da Saúde) | Prefeito no relatório quadrimestral de gestão da saúde | O país em duas semanas | 150 dias | Perde metade das trocas. **Só entra quando mostra alguém diferente do eleito em 2024** |
-| Lista de notícias do GDELT | Manchete de posse, saída ou troca de partido | Diária | Aviso, não prova | Manchete não conta o fim da história |
+| Lista de notícias do GDELT | Manchete de posse, de saída ou de filiação a partido | Diária | Aviso, não prova | Manchete não conta o fim da história |
+| TSE, contas anuais dos partidos | Contribuição de filiado, que mostra o partido depois da eleição | Semanal | Prova de partido, não de cargo | As contas de um ano só saem no ano seguinte |
 | Leitura caso a caso | Ato, decisão ou matéria com data e endereço | Mensal | 60 dias | Depende de haver publicação |
 
 Quanto cada cadastro acerta quando houve troca, medido em 22/12/2026 nas 172 cidades em que o prefeito não era mais o eleito em 2024:
@@ -71,20 +72,49 @@ O grau aparece em toda linha e em toda ficha. Quem usa a base escolhe o corte: p
 2. Duas fontes diferentes com a mesma pessoa trocam. Uma leitura com ato ou notícia também.
 3. Ato assinado vale mais que cadastro mais velho que ele.
 4. Notícia de posse ou de saída mais nova que a última prova com data deixa o município a confirmar, até a leitura.
-5. Toda dúvida entra na fila da leitura mensal, das maiores cidades para as menores.
+5. Toda dúvida entra na fila da leitura mensal, das maiores cidades para as menores. Entra também a cidade em que a Justiça suspendeu uma cassação ou um afastamento, porque o título da notícia não diz se o prefeito já tinha saído.
 6. Toda troca fica no registro, com o nome anterior, o novo, a data, o grau e a fonte. O registro não é apagado.
 
 ## 6. Partido
 
-Nenhum órgão publica a filiação atual dos prefeitos. O TSE só divulga a relação de filiados entre o começo das convenções e o fim do prazo para contestar candidaturas, e a certidão de filiação é restrita à própria pessoa (Resolução TSE 23.596/2019, art. 26, com a redação da Resolução 23.655/2021). A base usa três níveis, sempre à vista:
+Nenhum órgão publica a filiação atual dos prefeitos. O TSE só divulga a relação de filiados entre o começo das convenções e o fim do prazo para contestar candidaturas, e a certidão de filiação é restrita à própria pessoa (Resolução TSE 23.596/2019, art. 26, com a redação da Resolução 23.655/2021). Fora desse período, o serviço público de consulta à relação de filiados não responde (testado em 24/12/2026). A base usa três níveis, sempre à vista:
 
 | Prova do partido | O que é |
 |---|---|
 | **notícia ou ato** | Filiação publicada por imprensa, partido ou órgão público, com data e endereço. Convite, promessa e "deve se filiar" não contam |
-| **registro do TSE** | A pessoa dirige o partido na cidade, no estado ou no país, segundo o TSE |
+| **registro do TSE** | Depois da eleição, a pessoa assumiu posto de direção no partido (em vigor ou já encerrado), contribuiu como filiada ou concorreu em 2026. Ou dirige, desde antes da eleição, o partido por que se elegeu |
 | **eleição** | Sigla em que a pessoa concorreu. Pode ter mudado, e a base diz isso |
 
-Quando a notícia só diz que a pessoa saiu do partido, a sigla fica vazia. Um registro do TSE mais novo que a notícia, com uma terceira sigla, passa à frente. Partido que mudou de nome depois da eleição aparece com o nome novo (o PMB é Democrata desde dezembro de 2025).
+**Posto renovado não prova troca.** Quando uma comissão vence, o partido costuma registrar de novo no TSE a mesma lista, com quem já saiu dele. Se o posto tomado depois da eleição repete um que a pessoa já tinha no mesmo partido (o mesmo cargo, ou outro logo em seguida) e ela concorreu por outra sigla, o registro não vale como prova de troca. A base fica com a sigla da candidatura e avisa. São 26 cidades em 24/12/2026.
+
+As contribuições vêm das contas anuais que os partidos entregam ao TSE, na linha "contribuições de filiados", que a lei distingue das doações de quem não é filiado. Valem com três travas: só pagamento feito depois da eleição, só com dois pagamentos ou mais, e só quando o CPF do contribuinte é o do candidato registrado no TSE. Sem CPF para comparar, o nome tem de ser igual e a conta, a do diretório da própria cidade. Doação comum não prova filiação e não é usada.
+
+Quando as fontes discordam:
+
+1. A notícia lida vale mais que o registro do TSE anterior a ela.
+2. Registro do TSE mais novo que a notícia, com uma terceira sigla, passa à frente.
+3. Registro mais novo com a sigla da eleição não passa: os partidos demoram a atualizar os diretórios. A notícia fica, e a coluna `partido_duvida` avisa.
+4. Entre dois postos, vale o que está em vigor. Se a pessoa aparece em dois partidos, vale o mais novo, com o aviso.
+5. Todo caso com aviso entra na fila da leitura mensal. O aviso só sai quando alguém acha a notícia que resolve.
+
+**Como a troca de partido é percebida.** Três coletas correm por conta própria e apontam o que ler:
+
+- todo dia, as manchetes de filiação, saída ou troca de partido, na imprensa que o Projeto GDELT acompanha. O alarme reconhece a cidade no título e, quando ela não aparece, o nome de urna do prefeito ("Leo Bezerra se filia ao PSDB"), se for de uma pessoa só no país;
+- toda semana, os postos de direção e as contribuições de filiado publicados pelo TSE;
+- todo mês, na rodada de leitura, as listas de atos de filiação por estado, os casos em que as fontes discordam e as manchetes que falam de prefeitos sem dizer quais.
+
+Aviso nenhum muda a sigla. Ela só muda com a matéria que afirma a filiação ou a saída já feita, com data e endereço, ou com registro do próprio TSE.
+
+**O que não prova partido**, mesmo publicado:
+
+- sigla entre parênteses numa matéria sobre outro assunto. Em 21/11/2026, um jornal de Goiás citou dez prefeitos com a sigla, e duas estavam velhas;
+- lista de prefeitos no site de um partido, para dizer quem continua nele. Ela prova que a pessoa entrou, mas demora a tirar quem saiu: em dezembro de 2026, a página de um partido em São Paulo trazia 34 prefeitos, e um deles já dirigia outra sigla na cidade. A lista serve de comparação, e a diferença vira caso a ler;
+- presença em ato de filiação alheia, apoio a candidato e reunião de "prefeitos parceiros";
+- anúncio de saída, enquanto não houver sinal de que ela aconteceu. Em dezembro de 2025, um prefeito do Piauí anunciou que deixaria o partido e nove dias depois refez o acordo.
+
+**Mudança em grupo sem os nomes.** Às vezes a imprensa conta quantos prefeitos trocaram de partido num estado e não publica quem são. Em 02/11/2026, um jornal contou 40 prefeitos de Goiás no PSD, a maioria vinda do União, e citou três. A base não adivinha: a sigla fica, e a coluna `partido_duvida` avisa, em todas as cidades do estado com aquela sigla e prova mais antiga que a notícia, que ela pode ter mudado. O aviso sai de cada cidade quando aparece prova mais nova. Mudança só anunciada para o futuro não gera aviso.
+
+Quando a notícia só diz que a pessoa saiu do partido, a sigla fica vazia. Partido que mudou de nome depois da eleição aparece com o nome novo (o PMB é Democrata desde dezembro de 2025).
 
 ## 7. Como o erro é medido
 
@@ -97,6 +127,38 @@ O erro é medido de três formas, e o resultado é público junto com a base.
 Resultado em 22/12/2026: 817 de 821 nomes dos graus B e C iguais aos de quem assinou no diário, ou 99,5% (intervalo de 95%: 98,8% a 99,8%). As quatro diferenças eram afastamentos temporários ou trocas recentes: Envira (AM), Antonina (PR), Rio dos Cedros (SC) e Sangão (SC), já corrigidas pela prova de grau A. Projetado para as cidades sem ato assinado, isso indica cerca de 22 nomes errados no país (entre 9 e 57).
 
 Segunda conferência, no mesmo dia, nos graus B e C: 3.825 dessas cidades têm relatório de gestão da saúde com o nome do prefeito, fonte que não entrou na conta. O nome é o mesmo em 3.740. Nas outras 85, quem estava velho era o relatório: 78 ainda traziam o prefeito de um mandato anterior, e sete, alguém que já não está no cargo. Nenhum nome errado foi achado na base. Em Governador Valadares (MG) e em Sorocaba (SP), por exemplo, ele mostra o vice, que governou enquanto o eleito esteve afastado, até o Supremo devolver o cargo. Como essa fonte percebe metade das trocas, ela não garante erro zero, mas indica que o risco está nas trocas recentes, e não nas antigas.
+
+Primeira amostra de 40 cidades, lida em 24/12/2026 sem ver a resposta da base:
+
+| O que se conferiu | Certos | Errados | Sem fonte que sirva |
+|---|---|---|---|
+| Nome, com fonte dos últimos 60 dias | 13 | 0 | 27 |
+| Partido, com matéria publicada depois da eleição | 12 | 0 | 28 |
+
+Em 25 das 27 cidades sem fonte recente, o nome achado em fonte mais velha ou sem data também era o da base. Nas outras duas, Americano do Brasil (GO) e Oliveira de Fátima (TO), nenhuma fonte de fora traz o nome. A amostra é pequena e tem mais resposta onde há imprensa: ela afasta um erro grande, e não mede um pequeno.
+
+**Varredura de trocas recentes.** No mesmo dia, buscas nacionais por tipo de acontecimento (cassação, afastamento, morte, renúncia, licença, posse) foram comparadas com a base. Mais de vinte casos já estavam certos. Dois nomes estavam errados, os dois no grau C, e uma dúvida pôde ser resolvida:
+
+- Campo Limpo Paulista (SP): a Câmara cassou o prefeito em 23/12, um dia antes. O alarme de notícias leu o título como processo sem efeito imediato.
+- Angical do Piauí (PI): o vice governa desde 03/11, com o prefeito em licença de saúde por cerca de três meses. O alarme não reconhecia "ficará três meses afastado".
+- Riacho dos Cavalos (PB): o TSE suspendeu a cassação e mandou manter ou reconduzir o prefeito.
+
+As regras do alarme foram corrigidas, testadas nesses títulos e refeitas sobre 10.200 manchetes guardadas. A varredura virou passo fixo da rodada mensal, porque acha o que a amostra sorteada não acha.
+
+**Partido contra listas publicadas.** Em 24/12/2026, quatro listas de prefeitos com sigla, publicadas por terceiros e que a base ainda não usava, foram comparadas nome a nome com ela:
+
+| Lista | Prefeitos | Mesma sigla | A base tinha notícia mais nova | A base estava velha |
+|---|---|---|---|---|
+| PSD de Minas Gerais, página do partido | 150 | 141 | 3 | 6 |
+| União Brasil de São Paulo, página do partido | 34 | 33 | 1 | 0 |
+| Progressistas do Piauí, imprensa, maio de 2026 | 27 | 23 | 4 | 0 |
+| Prefeitos das capitais, imprensa, dezembro de 2026 | 26 | 25 | 0 | 1 |
+| Prefeitos da Paraíba, imprensa, outubro de 2026 | 223 | 218 | 1 | 4 |
+| **Total** | **460** | **440** | **9** | **11** |
+
+A base estava certa em 449 dos 460 casos (98%), e os 11 foram corrigidos. A comparação da Paraíba foi feita depois das outras correções. A conta não vale para o país inteiro: cada lista é de um partido num estado, da Paraíba ou das capitais, e em parte elas repetem a sigla da eleição.
+
+Na direção contrária, seis prefeitos que a base punha no PSD de Minas não estavam na página do partido. Os seis tinham só posto renovado no TSE, e daí veio a regra da seção 6. Partido continua sendo a informação menos segura da base.
 
 **Limites que param a edição do mês:**
 
@@ -140,26 +202,29 @@ Crédito mínimo de quem usar a base: nome da base, edição, data do retrato e 
 
 ## 11. Dados pessoais
 
-- A base trata de agentes públicos no exercício do cargo e só guarda nome, nome de urna, cargo, partido, número da candidatura e datas, todos já públicos. O título de eleitor, que liga a candidatura de 2024 à seguinte, é lido durante a coleta e não é gravado.
+- A base trata de agentes públicos no exercício do cargo e só guarda nome, nome de urna, cargo, partido, número da candidatura e datas, todos já públicos. O título de eleitor, que liga a candidatura de 2024 à seguinte, e o CPF, que liga a candidatura à contribuição de filiado, são públicos nos arquivos do TSE, são lidos durante a coleta e não são gravados nem publicados.
 - **Partido é dado pessoal sensível** na Lei Geral de Proteção de Dados (Lei 13.709/2018, art. 5º, II). A mesma lei dispensa o consentimento quando a própria pessoa tornou o dado público, sem afastar os direitos dela (art. 7º, § 4º), e manda respeitar a finalidade e a boa-fé de quem publicou (art. 7º, § 3º). Por isso a base só usa filiação publicada, diz de onde veio e atende a correção.
 - A base nunca usa relação de filiados obtida de outra forma.
 - Diários e sites trazem CPF, telefone e e-mail. Eles não são copiados, nem para rascunho, e a edição é varrida antes de sair.
-- Esta leitura da lei foi feita sem advogado. Uma revisão jurídica é condição para abrir a base (seção 12).
+- Esta leitura da lei foi feita sem advogado. A revisão jurídica continua recomendada antes da divulgação (seção 12).
 
-## 12. O que falta para abrir ao público
+## 12. Abertura ao público
 
-Decisões do André:
+O André autorizou a abertura em 24/12/2026, para uso acadêmico e de divulgação, sem anúncio por enquanto. A base fica no repositório `andreubrito/prefeitos-em-exercicio`, com página própria no GitHub Pages.
 
-- onde a base fica, com que nome e em que data;
-- a licença da própria base (sugestão: Creative Commons Atribuição 4.0, que exige crédito e permite qualquer uso);
-- quem assina e responde por ela, e o endereço para receber correções;
-- a revisão jurídica da parte de partidos e de dados pessoais.
+| Item | Situação em 24/12/2026 |
+|---|---|
+| Lugar, nome e responsável | Repositório próprio, "Prefeitos em exercício no Brasil", André Brito |
+| Licença | Creative Commons Atribuição 4.0 |
+| Correções | Pelas Issues do repositório, com cidade, nome certo e prova com data. Sem e-mail pessoal à vista |
+| País inteiro coletado pela rotina | Cumprido em 24/12/2026 |
+| Amostra de 40 dentro do limite | Cumprido: nenhum erro (seção 7) |
+| Duas edições seguidas aprovadas pela conferência automática | Cumprido: `2026-12` e `2026-12-r1` |
+| Primeira rodada mensal completa, feita pela tarefa agendada | Falta: 05/01/2027 |
+| Revisão jurídica de partidos e de dados pessoais | Falta. Recomendada antes de divulgar |
+| Registro com DOI no Zenodo | Falta. Depende da conta do André |
 
-Condições técnicas:
-
-- o país inteiro coletado pela rotina, sem lacuna;
-- uma rodada mensal completa, com a amostra de 40 dentro do limite;
-- duas edições seguidas aprovadas pela conferência automática.
+Até a divulgação, a página traz o pedido para não ser indexada por buscadores.
 
 ## 13. Versões deste protocolo
 
@@ -167,3 +232,5 @@ Condições técnicas:
 |---|---|---|
 | 1 | 22/12/2026 | Primeira versão |
 | 2 | 24/12/2026 | Entra o número da última candidatura no TSE, a pedido do André |
+| 3 | 24/12/2026 | Partido por registro do TSE posterior à eleição (postos já encerrados e contribuições de filiado), com aviso quando as fontes discordam; partido medido na amostra; varredura de trocas recentes; alarme de notícias corrigido; abertura autorizada pelo André |
+| 4 | 24/12/2026 | Alarme de filiação também pelo nome do prefeito, releitura das manchetes desde a eleição de 2024, lista do que não prova partido, aviso de mudança em grupo, posto renovado que não prova troca e comparação com listas publicadas |
