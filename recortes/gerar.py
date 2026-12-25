@@ -116,7 +116,7 @@ class Recortes:
         # sigla do órgão da Câmara → nome por extenso (vazio quando a base ainda não tem os nomes: a tela mostra a sigla)
         self.nome_org = {s: n for s, n in ((s, nome_orgao(o)) for s, o in getattr(m, "orgaos_citados", {}).items()) if n}
         self.mpv_por_chave = {x["chave"]: x for x in getattr(m, "mpvs", []) if x.get("chave")}
-        self._prazos_do_congresso = self._sancao_por_chave = None   # lidos na primeira vez que alguém pede
+        self._prazos_do_congresso = self._sancao_por_chave = self._nomes_de_uso = None   # lidos na primeira vez que alguém pede
 
     def _orgaos(self, siglas):
         """Nomes das siglas pedidas, para ir junto do recorte que as mostra."""
@@ -1137,7 +1137,7 @@ class Recortes:
                                           "fonte": self._fonte("congresso"), "recesso": m.cfg.get("recesso")})
         lim, folga = ((self.hoje + dt.timedelta(days=n)).isoformat() for n in (7, 10))
         da_sancao = lambda x: {"tipo": "Sanção ou veto", "chave": x["chave"], "identificacao": x["identificacao"], "fim": x["fim"],
-                               "dias": x["dias"], "ementa": x["ementa"], "url": x["url"]}
+                               "dias": x["dias"], "ementa": x["ementa"], "apelido": self._apelidos().get(x["chave"]), "url": x["url"]}
         abertos = ([{"tipo": "MP", "chave": x["chave"], "identificacao": None, "fim": x["prazo_fim"], "dias": x["dias"],
                      "ementa": x["ementa"], "apelido": x["apelido"], "url": x["url"]}
                     for x in mpvs if x["prazo_fim"] and hoje <= x["prazo_fim"][:10] <= folga] +
@@ -1149,16 +1149,31 @@ class Recortes:
         self.prazos_lidos = {"mpvs": mpvs, "sancao": sancao, "vetos": vetos, "outros": outros}
         self.cont.update(mpvs=len(mpvs), vetos=len(vetos))
 
+    def _apelidos(self):
+        """O nome de uso que o Congresso e o Senado registram ("Desenrola Brasil 3.0"), pela chave da proposição. Nos créditos do
+        Orçamento (PLN) esse campo é a lista dos órgãos beneficiados, e não um nome: ficam só os da LDO, da LOA e do PPA."""
+        if self._nomes_de_uso is None:
+            m = self.m
+            nomes = {x["chave"]: (x.get("apelido") or "").strip() for x in getattr(m, "mpvs", []) if x.get("chave")}
+            nomes |= {k: p["apelido"].strip() for k, p in m.props.items() if p.get("apelido") and (p["tipo"] != "PLN" or re.match(r"PL(DO|OA|PPA)\b", p["apelido"]))}
+            self._nomes_de_uso = {k: v for k, v in nomes.items() if v}
+        return self._nomes_de_uso
+
     # ------------------------------------------------------------------ Hoje
     def _quadro(self):
         """Os gráficos fixos da abertura do Congresso: prazos por dia nos próximos 30 dias, medidas provisórias em vigor,
         últimas votações com orientação do Governo, voto com o governo por ano e proposições do Executivo em andamento."""
         pz = getattr(self, "prazos_lidos", None) or {"mpvs": [], "sancao": [], "vetos": [], "outros": []}
         ate = (self.hoje + dt.timedelta(days=30)).isoformat()
-        nome = lambda x: x.get("identificacao") or (rotulo_prop(x["chave"]) if x.get("chave") else None)
-        dias = ([[x["prazo_fim"][:10], "mp", nome(x)] for x in pz["mpvs"] if x["prazo_fim"] and x["prazo_fim"][:10] <= ate]
-                + [[x["fim"][:10], "sancao", nome(x)] for x in pz["sancao"] if x["fim"] and x["fim"][:10] <= ate and not x["resolvido"]]
-                + [[x["fim"][:10], "outro", nome(x)] for x in pz["outros"] if x["fim"] and x["fim"][:10] <= ate])
+        # [data, tipo, número, chave, nome de uso, ementa curta, página oficial (só sem ficha no painel), qual prazo (só nos outros)]:
+        # o bastante para o calendário e para a lista de cada dia, sem baixar o prazos.json
+        def prazo(x, fim, tipo):
+            k = x.get("chave")
+            return [x[fim][:10], tipo, x.get("identificacao") or (rotulo_prop(k) if k else None), k, self._apelidos().get(k), curto(x["ementa"], 160),
+                    None if k else x.get("url"), x["tipo"] if tipo == "outro" else None]
+        dias = ([prazo(x, "prazo_fim", "mp") for x in pz["mpvs"] if x["prazo_fim"] and x["prazo_fim"][:10] <= ate]
+                + [prazo(x, "fim", "sancao") for x in pz["sancao"] if x["fim"] and x["fim"][:10] <= ate and not x["resolvido"]]
+                + [prazo(x, "fim", "outro") for x in pz["outros"] if x["fim"] and x["fim"][:10] <= ate])
         com = [v for v in self.lista_votacoes if v["og"] in ("S", "N")]
         ultimas = {casa: [[v[k] for k in ("id", "data", "rot", "tp", "res", "og", "gv", "s", "n")] for v in com if v["casa"] == casa][:30][::-1]
                    for casa in ("camara", "senado")}
@@ -1173,7 +1188,7 @@ class Recortes:
                 fases[x["fase"]][x["tipo"]] += 1
         # projetos de lei e emendas à Constituição do Executivo ainda em andamento, do último registro mais antigo ao mais novo
         parados = sorted((x for x in self.carteira if x["fase"] in ("Câmara", "Senado") and x["ult"]), key=lambda x: (x["ult"], x["chave"]))[:5]
-        return {"parados": [[x["chave"], curto(x["ementa"], 110), x["fase"], x["ult"], x["sit"]] for x in parados],
+        return {"parados": [[x["chave"], curto(x["ementa"], 110), x["fase"], x["ult"], x["sit"], self._apelidos().get(x["chave"])] for x in parados],
                 "ate": ate, "dias": sorted(dias, key=lambda x: (x[0], x[1])),
                 "mpvs": [[x["chave"], x["apelido"] or curto(x["ementa"], 90), x["prazo_fim"], x["dias"], x["prorrogada"], x["situacao"]] for x in pz["mpvs"]],
                 "vetos": [len(pz["vetos"]), sum(1 for v in pz["vetos"] if v["sobrestando"])],
@@ -1216,7 +1231,7 @@ class Recortes:
                 vistos.add(x["codigo"])
                 unicas.append(x)
             n_registros += len(unicas)
-            andamentos.append({"chave": k, "ementa": curto(p.get("ementa"), 140), **unicas[0], "outros": unicas[1:40], "n_outros": len(unicas) - 1})
+            andamentos.append({"chave": k, "apelido": self._apelidos().get(k), "ementa": curto(p.get("ementa"), 140), **unicas[0], "outros": unicas[1:40], "n_outros": len(unicas) - 1})
         andamentos.sort(key=lambda x: x["data"], reverse=True)
         andamentos.sort(key=lambda x: ORDEM_NIVEL[x["nivel"]])
         vots = [v for v in self.lista_votacoes if (v["data"] or "") >= desde]
@@ -1237,7 +1252,7 @@ class Recortes:
                         if x["evento"] and x["data"] >= desde and x not in mud:
                             mud.append(x)
         mud.sort(key=lambda x: x["data"] or "", reverse=True)
-        mpv_novas = [{"chave": x["chave"], "ementa": curto(x["ementa"], 200), "data": x["apresentacao"], "prazo": x["prazo_fim"], "url": x["url"]}
+        mpv_novas = [{"chave": x["chave"], "apelido": self._apelidos().get(x["chave"]), "ementa": curto(x["ementa"], 200), "data": x["apresentacao"], "prazo": x["prazo_fim"], "url": x["url"]}
                      for x in getattr(m, "mpvs", []) if (x.get("apresentacao") or "") >= desde]
         vetos_novos = [{"chave": v["chave"], "assunto": v["assunto"], "ementa": curto(v["ementa"], 200), "data": v["publicacao"] or v["recebimento"],
                         "total": v["total"], "url": v["url"], "materia": v["materia_vetada"]}
@@ -1283,14 +1298,10 @@ class Recortes:
                        chave_busca(f"{o['sigla']} {o['nome']} {o.get('apelido') or ''}")])
         # Proposições pelo nome de uso que o Congresso e o Senado registram ("Desenrola Brasil 3.0", "Reforma tributária"). A
         # ementa quase nunca traz esse nome, então sem isto "desenrola" ou "escala 6x1" não acham nada. A mais nova vem antes.
-        apelidos = {x["chave"]: (x.get("apelido") or "").strip() for x in getattr(m, "mpvs", []) if x.get("chave")}
-        # nos créditos do Orçamento (PLN) o "nome" é a lista dos órgãos beneficiados e encheria a busca: ficam só os da LDO e da LOA
-        apelidos |= {k: p["apelido"] for k, p in m.props.items() if p.get("apelido") and (p["tipo"] != "PLN" or re.match(r"PL(DO|OA|PPA)\b", p["apelido"]))}
-        for k, apelido in sorted(apelidos.items(), key=lambda x: (-int(x[0].split("-")[2]), -int(x[0].split("-")[1]), x[0])):
-            if apelido:
-                tipo, numero, ano = k.split("-")
-                it.append(["m", k, f"{tipo} {numero}/{ano}", curto(apelido, 140), chave_busca(f"{apelido} {tipo} {numero}/{ano}" + (f" mp {numero}" if tipo == "MPV" else "")),
-                           1 if tipo == "MPV" or (m.props.get(k) or {}).get("executivo") else 0])
+        for k, apelido in sorted(self._apelidos().items(), key=lambda x: (-int(x[0].split("-")[2]), -int(x[0].split("-")[1]), x[0])):
+            tipo, numero, ano = k.split("-")
+            it.append(["m", k, f"{tipo} {numero}/{ano}", curto(apelido, 140), chave_busca(f"{apelido} {tipo} {numero}/{ano}" + (f" mp {numero}" if tipo == "MPV" else "")),
+                       1 if tipo == "MPV" or (m.props.get(k) or {}).get("executivo") else 0])
         props = []
         for k, p in m.props.items():
             props.append([k, curto(p.get("ementa"), 100), 1 if p.get("executivo") else 0])

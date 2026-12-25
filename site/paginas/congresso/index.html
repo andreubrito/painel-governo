@@ -1,14 +1,41 @@
-<!--{"titulo": "Hoje no Congresso", "area": "congresso", "js": ["pecas.js", "paginas/hoje.js"]}-->
+<!--{"titulo": "Hoje no Congresso", "area": "congresso", "descricao": "O que vence, o que é novo e o que está marcado hoje na Câmara, no Senado e no Congresso Nacional", "js": ["pecas.js", "paginas/hoje.js"]}-->
 <div class="cab">
   <div><h1>Hoje no Congresso</h1><p class="cab__sub"><span id="hojeData"></span></p></div>
   <!--abas-->
 </div>
 <div id="hojeAlerta"></div>
-<section class="resumo" aria-labelledby="tResumo"><h2 id="tResumo" class="vis-oculto">Resumo do dia</h2><div id="hojeResumo"><p class="carregando">Montando o resumo do dia…</p></div></section>
-<section class="fch" id="vence" aria-labelledby="tPrazos"><div class="casa-tit"><h2 id="tPrazos">Vence primeiro</h2></div><div id="hojePrazos"></div></section>
-<section class="fch" id="novo" aria-labelledby="tDesde"><div class="casa-tit"><h2 id="tDesde">Novo desde o último dia útil</h2><p class="sub" id="hojeDesde"></p></div><div id="hojeNovo"></div></section>
-<section class="fch" id="agenda" aria-label="Agenda"><div class="casa-tit"><h2>Agenda</h2></div><div class="fx">
-  <div class="q" id="pauta"><h2>Em pauta hoje</h2><div id="hojePauta"></div></div>
-  <div class="q" id="semana"><h2>Até o fim da semana</h2><div id="hojeSemana"></div></div></div><div id="hojeAgendaFonte"></div></section>
-<section class="fch" id="quadro" aria-labelledby="tQuadro"><div class="casa-tit"><h2 id="tQuadro">O Governo no Plenário</h2><p class="sub">Votações nominais em que o Governo orientou Sim ou Não.</p></div><div id="hojeQuadro"></div></section>
-<section class="fch" id="lista" aria-labelledby="tLista"><div class="casa-tit"><h2 id="tLista">Sua lista</h2></div><div id="hojeLista"></div></section>
+<div class="fch tres" id="hojeResumo" role="region" aria-label="Resumo do dia"><p class="carregando">Montando o resumo do dia…</p></div>
+
+<section class="fch banda banda--cinza" id="vence" aria-labelledby="tPrazos">
+  <div class="banda__tit"><div><h2 id="tPrazos">Prazos</h2><p id="hojePrazosTxt"></p></div><a class="bt" href="/congresso/prazos">Ver todos os prazos</a></div>
+  <div id="hojePrazos"></div>
+</section>
+
+<section class="fch banda" id="novo" aria-labelledby="tDesde">
+  <div class="banda__tit"><div><h2 id="tDesde">Novo desde o último dia útil</h2><p id="hojeDesde"></p></div><a class="bt" href="/congresso/semana">Ver o que se votou</a></div>
+  <div id="hojeNovo"></div>
+</section>
+
+<section class="fch banda banda--cinza" id="agenda" aria-labelledby="tAgenda">
+  <div class="banda__tit"><div><h2 id="tAgenda">Agenda</h2><p id="hojeAgendaTxt"></p></div><a class="bt" href="/congresso/pauta">Abrir a pauta</a></div>
+  <div class="fx">
+    <div class="q" id="pauta"><h2>Hoje</h2><div id="hojePauta"></div></div>
+    <div class="q" id="semana"><h2 id="tSemana">Até o fim da semana</h2><div id="hojeSemana"></div></div>
+  </div>
+  <div id="hojeAgendaFonte"></div>
+</section>
+
+<section class="fch banda" id="quadro" aria-labelledby="tQuadro">
+  <div class="banda__tit"><div><h2 id="tQuadro">O Governo no Plenário</h2><p id="hojeQuadroTxt"></p></div><a class="bt" href="/congresso/votacoes">Ver as votações</a></div>
+  <div id="hojeQuadro"></div>
+</section>
+
+<section class="fch banda banda--cinza" id="carteira" aria-labelledby="tCarteira">
+  <div class="banda__tit"><div><h2 id="tCarteira">Proposições do Executivo</h2><p id="hojeCarteiraTxt"></p></div><a class="bt" href="/congresso/proposicoes">Ver todas as proposições</a></div>
+  <div id="hojeCarteira"></div>
+</section>
+
+<section class="fch banda" id="lista" aria-labelledby="tLista">
+  <div class="banda__tit"><div><h2 id="tLista">Sua lista</h2><p>O que você marca em “Acompanhar” fica aqui, guardado neste navegador.</p></div></div>
+  <div id="hojeLista"></div>
+</section>
