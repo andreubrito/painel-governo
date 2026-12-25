@@ -1,10 +1,11 @@
 """Edição mensal da base de prefeitos em exercício (docs/12_PROTOCOLO_PREFEITOS.md, seção 9).
 
 Uso, a partir da raiz do repositório:
-  python3 ferramentas/prefeitos/edicao.py --saida PASTA [--anterior PASTA_DA_EDICAO_ANTERIOR] [--de RECORTES] [--mes AAAA-MM] [--revisao N]
+  python3 ferramentas/prefeitos/edicao.py --saida PASTA [--anterior PASTA_DA_EDICAO_ANTERIOR] [--de RECORTES] [--mes AAAA-MM] [--revisao N] [--dia]
 
   --de         pasta ou endereço dos recortes do painel (padrão: o site publicado)
   --anterior   pasta da edição anterior, para a lista do que mudou
+  --dia        retrato entre duas edições: a pasta leva a data do retrato no nome
 
 Grava em PASTA/AAAA-MM (ou AAAA-MM-rN, quando corrige uma edição já entregue):
   prefeitos-em-exercicio-AAAA-MM.csv    uma linha por município
@@ -27,7 +28,6 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, RAIZ)
 
 from tratamento.nomes import mesma_pessoa, simples  # noqa: E402
-from tratamento.prefeitos import ler_filiados  # noqa: E402
 
 SITE = "https://painel-governo.vercel.app/recortes"
 AVISO = "Edição conferida, ainda sem divulgação. Leia o grau de prova e a data de cada linha antes de usar."
@@ -55,7 +55,7 @@ COLUNAS = [
     ("partido", "Sigla mais recente encontrada para quem está no cargo. Leia sempre com a coluna seguinte."),
     ("partido_prova", "De onde vem a sigla. \"notícia ou ato\": filiação publicada, com endereço. \"registro do TSE\": a pessoa está na lista de filiados do TSE ou, depois da eleição, assumiu posto de direção no partido, contribuiu como filiada (contas do partido) ou concorreu em 2026; `partido_fonte` diz qual e `partido_data`, de quando é a prova. \"eleição\": sigla em que concorreu, que pode ter mudado."),
     ("partido_fonte", "Quem informou a sigla."),
-    ("partido_data", "Data da fonte da sigla: publicação da notícia, posse no posto, última contribuição ou eleição."),
+    ("partido_data", "Data da fonte da sigla: publicação da notícia, cópia da lista de filiados, posse no posto, última contribuição ou eleição."),
     ("partido_endereco", "Endereço da notícia ou do ato de filiação."),
     ("eleito", "Quem venceu a última eleição para prefeito, segundo o TSE."),
     ("partido_do_eleito", "Partido do eleito na data da eleição."),
@@ -71,6 +71,7 @@ COLUNAS = [
 SEM_CANDIDATURA = 0.01       # confirmados sem candidatura achada: hoje são raros; mais que isso é nome mal ligado ao TSE, e não prefeito que nunca concorreu
 CREDITOS = [
     ("Tribunal Superior Eleitoral, dados abertos", "eleitos, suplementares, candidatos, número da candidatura, dirigentes de partido e contribuições de filiados", "Livre com crédito (Creative Commons Atribuição; Portaria TSE 93/2021)"),
+    ("Base dos Dados (https://basedosdados.org/)", "cópia da lista de filiados do TSE: partido e data de filiação de quem está no cargo", "Livre com crédito; os dados são do TSE"),
     ("CadSUAS, Ministério do Desenvolvimento e Assistência Social", "prefeito informado pela prefeitura", "Livre (Decreto 8.777/2016)"),
     ("DigiSUS Gestor, Ministério da Saúde", "prefeito nos relatórios de gestão da saúde", "Livre (Decreto 8.777/2016)"),
     ("Diários oficiais dos municípios (associações estaduais e DOM/SC)", "quem assina os atos", "Ato oficial não tem direito autoral (Lei 9.610/1998, art. 8º, IV)"),
@@ -139,13 +140,15 @@ def comparar(antes, agora):
         v = velho.get(x["ibge"])
         if not v:
             continue
-        anota = lambda o_que, a, b: saida.append({"ibge": x["ibge"], "municipio": x["municipio"], "uf": x["uf"], "o_que_mudou": o_que, "antes": a, "depois": b, "desde": x["desde"],
-                                                  "grau_de_prova": x["grau_de_prova"], "fontes": x["fontes"], "enderecos": x["enderecos"]})
+        prova = {c: x[c] for c in ("desde", "grau_de_prova", "fontes", "enderecos")}
+        anota = lambda o_que, a, b: saida.append({"ibge": x["ibge"], "municipio": x["municipio"], "uf": x["uf"], "o_que_mudou": o_que, "antes": a, "depois": b, **prova})
         if v["prefeito"] and x["prefeito"] and not mesma_pessoa(v["prefeito"], x["prefeito"]):
             anota("prefeito", v["prefeito"], x["prefeito"])
         elif bool(v["prefeito"]) != bool(x["prefeito"]):
             anota("passou a confirmado" if x["prefeito"] else "passou a dúvida", v["prefeito"], x["prefeito"])
         elif v["partido"] and x["partido"] and simples(v["partido"]) != simples(x["partido"]):
+            # Quem prova o nome não prova a sigla: na mudança de partido entram a fonte e o endereço do partido.
+            prova = {"desde": "", "grau_de_prova": "", "fontes": f"{x['partido_prova']}: {x['partido_fonte']} ({x['partido_data']})", "enderecos": x["partido_endereco"]}
             anota("partido", v["partido"], x["partido"])
         elif v["situacao"] != x["situacao"]:
             anota("situação", v["situacao"], x["situacao"])
@@ -168,11 +171,6 @@ def mil(n):
     return f"{n:,}".replace(",", ".")
 
 
-def data_da_lista():
-    """Data da lista de filiados do TSE em uso, como se escreve no texto da edição."""
-    return br(max(x["lista_em"] for x in ler_filiados().values()))
-
-
 def leia_me(nome, data, c, conferencias, mudancas, anterior):
     parte = lambda x: f"{mil(x[0])} de {mil(x[1])}" if x and x[1] else "sem comparação"
     prova = {"A": "Ato assinado no diário oficial, ou notícia ou ato lido, com data", "B": "Dois cadastros públicos ou mais com o mesmo nome", "C": "Um cadastro público só"}
@@ -186,7 +184,7 @@ def leia_me(nome, data, c, conferencias, mudancas, anterior):
     siglas = c.get("auditoria_partido") or [0, 0]
     t += ["", f"Partido: {mil(p.get('lido', 0))} por notícia ou ato, {mil(p.get('tse', 0))} por registro do TSE, {mil(p.get('eleicao', 0))} só com a sigla da eleição e {mil(p.get('nenhum', 0))} sem sigla encontrada. "
           f"Em {mil(c.get('partido_em_duvida', 0))} cidades há aviso de que a sigla pode ser outra: duas fontes discordam, ou a imprensa contou uma mudança em grupo no estado sem dizer os nomes. A coluna `partido_duvida` diz qual é o caso. "
-          f"A lista de filiados do TSE usada é a de {data_da_lista()}: troca feita depois dela só aparece por notícia ou por outro registro. A sigla da eleição pode ter mudado."
+          f"A lista de filiados do TSE usada é a de {br(c['lista_filiados'])}: troca feita depois dela só aparece por notícia ou por outro registro. A sigla da eleição pode ter mudado."
           + (f" Na amostra lida à mão, {siglas[0]} de {sum(siglas)} siglas conferidas com matéria publicada depois da eleição estavam certas." if sum(siglas) else ""), "",
           "## Cuidados", "", "- É um retrato do dia. Cassação e afastamento se revertem com frequência, e uma troca das últimas semanas pode não aparecer, sobretudo no grau C.",
           "- Férias, viagem e licença curta não mudam o nome.", "- Linha \"a confirmar\" não traz nome. Não a complete com o eleito.", "- Datas no formato AAAA-MM-DD. Separador: ponto e vírgula. Texto em UTF-8.", "",
@@ -204,15 +202,18 @@ def main():
     a.add_argument("--anterior")
     a.add_argument("--mes")
     a.add_argument("--revisao", type=int, default=0)
+    a.add_argument("--dia", action="store_true", help="retrato entre duas edições, com a data no nome")
     a = a.parse_args()
     base, cobertura = ler(a.de, "prefeitos_base.json"), ler(a.de, "prefeitos_cobertura.json")
-    nome = (a.mes or base["calculado_em"][:7]) + (f"-r{a.revisao}" if a.revisao else "")
+    nome = base["calculado_em"][:10] if a.dia else (a.mes or base["calculado_em"][:7]) + (f"-r{a.revisao}" if a.revisao else "")
     linhas, antes, anterior = montar(base), [], None
     if a.anterior:
         with open(os.path.join(a.anterior, "edicao.json"), encoding="utf-8") as f:
             anterior = json.load(f)["edicao"]
-        with open(os.path.join(a.anterior, f"prefeitos-em-exercicio-{anterior}.csv"), encoding="utf-8-sig", newline="") as f:
-            antes = list(csv.DictReader(f, delimiter=";"))
+        interna = os.path.join(a.anterior, f"prefeitos-em-exercicio-{anterior}.csv")
+        publica = os.path.join(a.anterior, f"prefeitos-{anterior}.csv")        # como está no repositório da base, com vírgula
+        with open(interna if os.path.exists(interna) else publica, encoding="utf-8-sig", newline="") as f:
+            antes = list(csv.DictReader(f, delimiter=";" if os.path.exists(interna) else ","))
     mudancas = comparar(antes, linhas)
     conferencias = conferir(linhas, cobertura, mudancas, bool(antes))
     for ok, texto in conferencias:

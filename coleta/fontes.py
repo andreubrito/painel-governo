@@ -261,7 +261,7 @@ FONTES = {
             ("Dirigentes dos partidos, com os postos já encerrados (partido atual do prefeito)", "https://cdn.tse.jus.br/estatistica/sead/odsele/orgao_partidario/orgao_partidario.zip", "2026-12-24"),
             ("Contas anuais dos partidos: contribuições de filiados (partido atual do prefeito)", "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas_anual_partidaria/prestacao_contas_anual_partidaria_2026.zip", "2026-12-24"),
         ],
-        "aviso": "O TSE diz quem foi eleito, não quem está no cargo. O partido atual vem da lista de filiados de 01/04/2026, copiada pela Base dos Dados, e, depois dela, de posto de direção no partido, contribuição de filiado ou candidatura em 2026.",
+        "aviso": "O TSE diz quem foi eleito, não quem está no cargo. O partido atual vem da lista de filiados, na cópia livre mais nova da Base dos Dados, e, depois dela, de posto de direção no partido, contribuição de filiado ou candidatura em 2026.",
     },
     "cadsuas": {
         "nome": "CadSUAS (MDS) — prefeito informado por cada prefeitura",

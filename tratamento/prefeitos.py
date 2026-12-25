@@ -255,11 +255,17 @@ def ler_partidos(pasta=LEITURAS):
     return {k: sorted(v, key=lambda x: x["fonte_data"], reverse=True) for k, v in por.items()}
 
 
-def ler_filiados(pasta=os.path.join(LEITURAS, "filiados")):
-    """{ibge: {nome, partido, filiado_em, lista_em}} da lista de filiados mais nova. Partido vazio: a pessoa não estava em nenhum na data da lista."""
-    listas = sorted(a for a in (os.listdir(pasta) if os.path.isdir(pasta) else []) if re.fullmatch(r"\d{4}-\d\d-\d\d\.json", a))
-    d = _ler(os.path.join(pasta, listas[-1])) if listas else {"linhas": []}
-    return {x[0]: {"nome": x[1], "partido": NOME_NOVO.get(sigla(x[2]), sigla(x[2])), "filiado_em": x[3], "lista_em": d["lista_em"]} for x in d["linhas"]}
+def ler_filiados(base=None, pasta=os.path.join(LEITURAS, "filiados")):
+    """{ibge: [{nome, partido, filiado_em, lista_em}]} da lista de filiados mais nova: a guardada no repositório ou a que a rotina buscou (coleta/filiados.py).
+
+    A do repositório traz quem estava no cargo; a da rotina, o prefeito e o vice eleitos. Partido vazio: a pessoa não estava em nenhum na data da lista."""
+    listas = [_ler(os.path.join(pasta, a)) for a in (os.listdir(pasta) if os.path.isdir(pasta) else []) if re.fullmatch(r"\d{4}-\d\d-\d\d\.json", a)]
+    buscada = _ler(os.path.join(base, "prefeitos_tse", "filiados.json")) if base else None
+    d = max(listas + ([buscada] if buscada else []), key=lambda x: x["lista_em"], default={"linhas": []})
+    por = collections.defaultdict(list)
+    for ibge, nome, partido, filiado_em in d["linhas"]:
+        por[ibge].append({"nome": nome, "partido": NOME_NOVO.get(sigla(partido), sigla(partido)), "filiado_em": filiado_em, "lista_em": d["lista_em"]})
+    return dict(por)
 
 
 def ler_migracoes(pasta=LEITURAS):
@@ -279,7 +285,7 @@ class Prefeitos:
         self.hoje = hoje or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
         self.leituras, self.auditoria = ler_leituras() if leituras is None else leituras
         self.partidos = partidos if partidos is not None else ler_partidos() if leituras is None else {}
-        self.filiados = filiados if filiados is not None else ler_filiados() if leituras is None else {}
+        self.filiados = filiados if filiados is not None else ler_filiados(base) if leituras is None else {}
         self.municipios, self.no_cargo, self.fila = {}, {}, []
         self.provas = collections.defaultdict(list)       # ibge -> provas de quem está no cargo
         self.alertas = collections.defaultdict(list)      # ibge -> manchetes de troca ou de partido
@@ -466,8 +472,8 @@ class Prefeitos:
         if novo and novo[2] != "contribuição" and not novo[3]:       # posto já vencido num partido e outro em vigor: vale o que está em vigor
             novo = next((r for r in tse if r[3]), novo)
         lidas = [x for x in self.partidos.get(ibge) or [] if mesma_pessoa(nome, x["nome"])] + ([leitura] if leitura and leitura.get("partido") else [])
-        lista = self.filiados.get(ibge)
-        if lista and (not mesma_pessoa(nome, lista["nome"]) or (p.get("data") or "") > lista["lista_em"]):       # outra pessoa, ou eleita depois da lista
+        lista = next((x for x in self.filiados.get(ibge) or [] if mesma_pessoa(nome, x["nome"])), None)
+        if lista and (p.get("data") or "") > lista["lista_em"]:       # eleita depois da lista
             lista = None
         if lista and lista["partido"] and concorreu and not mesma(lista["partido"], concorreu) and lista["filiado_em"] <= ELEICAO_2024:
             # filiação de antes da eleição em partido que não é o da candidatura: registro que ficou para trás, não prova troca
@@ -710,6 +716,7 @@ class Prefeitos:
                                      and simples(x["partido"]) != simples(NOME_NOVO.get(self.municipios[k][x["papel"]]["partido"], self.municipios[k][x["papel"]]["partido"]))),
                 "auditados": len(aud), "auditados_certos": sum(a["resultado"] == "certo" for a in aud), "auditado_em": max((a["lido_em"] for a in aud), default=None),
                 "auditoria_ultima": [sum(a["resultado"] == "certo" for a in ultima), len(ultima)],
+                "lista_filiados": max((x["lista_em"] for xs in self.filiados.values() for x in xs), default=None),
                 "auditoria_partido": [sum(a.get("partido_resultado") == r for a in self.auditoria) for r in ("certo", "errado")]}
 
 
