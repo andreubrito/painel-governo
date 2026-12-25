@@ -305,13 +305,13 @@ const letraEToque = () => {
           return { dia: br(dia), coleta: br(h.hoje), capa: (document.querySelector('#capaHoje') || {}).innerText, data: (document.querySelector('#hojeData') || {}).textContent, hojeVence: esperados.filter(p => falta(p.fim) === 0).length,
             // os prazos de hoje a daqui a sete dias, por data, e o que o calendário mostra; na lista, nenhum que já passou
             esperados: JSON.stringify(Object.entries(cont(esperados.map(p => p.fim.slice(0, 10)))).sort()), calendario: JSON.stringify([...document.querySelectorAll('.cal [data-dia]')].map(b => [b.dataset.dia, +b.querySelector('b').textContent.replace(/\D/g, '')]).filter(x => falta(x[0]) <= 7).sort()),
-            passados: [...h.prazos_7].filter(p => p.chave && falta(p.fim) < 0 && ids([...document.querySelectorAll('#prazosDia .item__tit a[href^="/proposicao"]')]).split(',').includes(p.chave)).map(p => p.chave), primeiro: (document.querySelector('.cal .hoje .cal__d') || {}).textContent,
+            passados: [...h.prazos_7].filter(p => p.chave && falta(p.fim) < 0 && ids([...document.querySelectorAll('#prazosDia .item__tit a[href^="/proposicao"]')]).split(',').includes(p.chave)).map(p => p.chave), primeiro: (c => c && `${c.dateTime} ${c.textContent}`)(document.querySelector('.cal .hoje .cal__d')),
             falta: z.mpvs.length ? falta(z.mpvs.map(m => m.prazo_fim).filter(Boolean).sort()[0]) : null, tabela: (document.querySelector('#prazos') || {}).innerText };
         };
         const a = await le('/', dado), b = await le('/congresso', dado), c = await le('/congresso/prazos', dado);
         const dd = Number(a.dia.slice(0, 2)), [cd, cm] = a.coleta.split('/');
         confere(new RegExp(`Hoje, ${dd}º? de `).test(a.capa) && a.capa.includes(`Dados de ${cd}/${cm}`) && (!a.hojeVence || /Até hoje/.test(a.capa)), `${L} capa depois da meia-noite: o dia é o de hoje e o dado diz que é de ontem`, { dia: a.dia, capa: (a.capa || '').slice(0, 160) });
-        confere(b.data.includes(b.dia) && b.data.includes(b.coleta) && b.calendario === b.esperados && !b.passados.length && parseInt(b.primeiro, 10) === dd, `${L} Congresso depois da meia-noite: calendário e prazos contados de hoje, sem os que passaram`, { data: b.data, calendario: b.calendario, esperados: b.esperados, passados: b.passados, primeiro: b.primeiro });
+        confere(b.data.includes(b.dia) && b.data.includes(b.coleta) && b.calendario === b.esperados && !b.passados.length && b.primeiro === `${b.dia.split('/').reverse().join('-')} hoje`, `${L} Congresso depois da meia-noite: calendário e prazos contados de hoje, sem os que passaram`, { data: b.data, calendario: b.calendario, esperados: b.esperados, passados: b.passados, primeiro: b.primeiro });
         const t = c.falta == null ? '' : c.falta < 0 ? 'venceu há' : c.falta === 0 ? 'vence hoje' : c.falta === 1 ? '1 dia' : `${c.falta} dias`;
         confere(c.tabela.includes(t), `${L} Prazos depois da meia-noite: "faltam" contado de hoje (${t})`, { falta: c.falta });
       } catch (e) { confere(false, `${L} depois da meia-noite`, { erro: e.message.slice(0, 200) }); }

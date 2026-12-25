@@ -893,7 +893,7 @@ html:has(.jan[open]){overflow:hidden}
 .nums a b{color:var(--area)}.nums a:hover .sub{color:var(--area)}
 /* listas de linhas dentro de um quadro: a data é mais estreita e a primeira linha não repete o fio do título */
 .q .itens{margin-top:10px;border-top:0}
-.q .item{grid-template-columns:92px minmax(0,1fr) auto}.q .item--sem-quando{grid-template-columns:minmax(0,1fr) auto}
+.q .item{grid-template-columns:104px minmax(0,1fr) auto}.q .item--sem-quando{grid-template-columns:minmax(0,1fr) auto}
 .q .vazio{border-top:0;padding:12px 0 0}
 .q > div > .msg:first-child{margin-top:14px}.q > div > .dia:first-child{margin-top:14px}
 .bh .nada{white-space:nowrap}

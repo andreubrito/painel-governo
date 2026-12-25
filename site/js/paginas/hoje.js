@@ -141,7 +141,7 @@
     for (let s = soma(ini, -((ini.getUTCDay() + 6) % 7)); s <= fim; s = soma(s, 7)) sems.push([0, 1, 2, 3, 4, 5, 6].map(k => soma(s, k)));
     const cel = d => {
       if (d < ini || d > fim) return '<td></td>';
-      const k = iso(d), l = (por.find(x => x[0] === k) || [])[1] || [], hoje = k === h.hoje, rot = `<span class="cal__d">${d.getUTCDate()}${d.getUTCDate() === 1 || hoje ? ' ' + Q.MES[d.getUTCMonth()] : ''}</span>`;
+      const k = iso(d), l = (por.find(x => x[0] === k) || [])[1] || [], hoje = k === h.hoje, rot = `<time class="cal__d" datetime="${k}">${hoje ? 'hoje' : d.getUTCDate() + (d.getUTCDate() === 1 ? ' ' + Q.MES[d.getUTCMonth()] : '')}</time>`;
       if (!l.length) return `<td${hoje ? ' class="hoje"' : ''}>${rot}</td>`;
       return `<td${hoje ? ' class="hoje"' : ''}><button type="button" data-dia="${k}" aria-pressed="false" class="${l.length > 9 ? 'c3' : l.length > 3 ? 'c2' : 'c1'}">${rot}<b>${num(l.length)}</b><span class="vis-oculto">${diaSemana(k)}, ${data(k)}: ${porTipo(l).join(', ')}</span></button></td>`;
     };
