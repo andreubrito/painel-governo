@@ -184,7 +184,7 @@ window.Q = (function () {
     const passa = cima.length ? Math.min(0, ys[cima[0]] - 4) || Math.max(0, ys[cima[cima.length - 1]] - h + 4) : 0;   // e não saem do desenho
     if (cima.length * 18 < h) cima.forEach(i => { ys[i] -= passa; });
     const pe = Math.round(Math.max(...eixo.map(v => String(fmt(v)).length)) * 7.4 + 8);   // a coluna dos números do eixo: a linha não passa por trás deles
-    return `<div class="lin${fim ? ' r' : ''}" style="--y:${pe}px"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}><div style="position:relative;height:${h}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="height:100%" aria-hidden="true">${eixo.map(v => `<path class="g" d="M0 ${Y(v)}H100"/>`).join('')}${ser.slice().reverse().map(s => `<path class="${s.c}" d="${t(s)}"/>`).join('')}</svg>${eixo.map(v => `<span class="y" style="top:${Y(v)}%">${fmt(v)}</span>`).join('')}${ser.map((s, i) => `<i class="p ${s.c}" style="left:${X(ult(s)).toFixed(2)}%;top:${Y(s.v[ult(s)])}%"></i>${fim ? `<span class="f ${s.c}${antes[i] ? ' f--m' : ''}" style="top:${ys[i].toFixed(1)}px${antes[i] ? `;left:${X(ult(s)).toFixed(2)}%` : ''}">${esc(s.n)}</span>` : ''}`).reverse().join('')}${ser[0].v.map((_, i) => `<span class="x" style="left:${X(i - .5).toFixed(2)}%;width:${(100 / u).toFixed(2)}%" data-d="${esc(dica(i))}"></span>`).join('')}</div>${rot ? `<div class="eixo">${rot.map(x => `<span>${x}</span>`).join('')}</div>` : ''}</div>`;
+    return `<div class="lin${fim ? ' r' : ''}" style="--y:${pe}px"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}><div style="position:relative;height:${h}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="height:100%" aria-hidden="true">${eixo.map(v => `<path class="g" d="M0 ${Y(v)}H100"/>`).join('')}${ser.slice().reverse().map(s => `<path class="${s.c}" d="${t(s)}"/>`).join('')}</svg>${eixo.map(v => `<span class="y" style="top:${Y(v)}%">${fmt(v)}</span>`).join('')}${ser.map((s, i) => `<i class="p ${s.c}" style="left:${X(ult(s)).toFixed(2)}%;top:${Y(s.v[ult(s)])}%"></i>${fim ? `<span class="f ${s.c}${antes[i] ? ' f--m' : ''}" style="top:${ys[i].toFixed(1)}px${antes[i] ? `;left:${X(ult(s)).toFixed(2)}%` : ''}">${esc(s.n)}</span>` : ''}`).reverse().join('')}${ser[0].v.map((_, i) => { const a = Math.max(0, X(i - .5)); return `<span class="x" style="left:${a.toFixed(2)}%;width:${(Math.min(100, X(i + .5)) - a).toFixed(2)}%" data-d="${esc(dica(i))}"></span>`; }).join('')}</div>${rot ? `<div class="eixo">${rot.map(x => `<span>${x}</span>`).join('')}</div>` : ''}</div>`;
   }
   // nuvem de pontos: um traçado por cor, para ficar leve; PTS guarda o que cada ponto é, para a dica. p = [x, y, texto, endereço]
   const PTS = {};
@@ -218,11 +218,13 @@ window.Q = (function () {
   const fx = (...q) => { const l = q.filter(Boolean), so = l.length < 3 && l.every(x => x.startsWith(TERCO)); return l.length ? `<section class="fx">${(so ? l.map(x => x.replace(TERCO, l.length === 1 ? '<div class="q i"' : '<div class="q "')) : l).join('')}</section>` : ''; };
   // faixa que no celular mostra só os cinco primeiros de cada ranking: precisa ter o atalho "Ver" para a lista inteira
   const curto = h => h.replace('<section class="fx', '<section class="fx cel5');
-  const q = (c, t, sub, corpo) => `<div class="q ${c}"><h2>${t}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}${corpo}</div>`;
+  // "Clique em…", "Toque para…": instrução que só vale na tela e some na folha impressa
+  const naTela = t => String(t).replace(/(^|[.:] )((?:Clique|Toque) [^.]*\.?)/, '$1<span class="so-tela">$2</span>');
+  const q = (c, t, sub, corpo) => `<div class="q ${c}"><h2>${t}</h2>${sub ? `<p class="sub">${naTela(sub)}</p>` : ''}${corpo}</div>`;
   const vai = (k, t, sec) => `<button type="button" class="ver" data-ir="${k}"${sec ? ` data-sec="${sec}"` : ''}>${t}</button>`;
   // quadros de número com o desenho embaixo: x = [rótulo, valor, desenho, frase, medida]. Com medida, o quadro inteiro é um botão que
   // abre a comparação em tamanho grande (paginas/comparar.js)
-  const regs = (l, nota) => l.length ? `<div class="regs${l.some(x => x[4]) ? ' regs--a' : ''}">${l.map(x => { const t = `<span>${x[0]}${x[4] ? AMPLIA : ''}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span>`; return x[4] ? `<button type="button" data-cmp="${x[4]}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}${nota ? `<p class="fonte">${nota}</p>` : ''}</div>` : '';
+  const regs = (l, nota) => l.length ? `<div class="regs${l.some(x => x[4]) ? ' regs--a' : ''}">${l.map(x => { const t = `<span>${x[0]}${x[4] ? AMPLIA : ''}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span>`; return x[4] ? `<button type="button" data-cmp="${x[4]}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}${nota ? `<p class="fonte">${naTela(nota)}</p>` : ''}</div>` : '';
   // o que está em aberto: até três números que levam à aba certa. x = [aba, número, frase]
   const aberto = l => l.length ? `<div class="abt"><h3>Em andamento com a União</h3><div>${l.map(x => `<button type="button" data-ir="${x[0]}"><strong>${x[1]}</strong><span class="sub">${x[2]}</span></button>`).join('')}</div></div>` : '';
   // sem nome ainda, só a frase: o retrato vazio e o título grande anunciavam uma informação que não existe
@@ -251,7 +253,7 @@ window.Q = (function () {
   function abre(total, k, corpo, { rotulo, passo, pe = '' } = {}) {
     const id = 'l' + lstk++, vis = Math.min(k, total);
     LST[id] = { total, corpo, passo, k: vis };
-    return `<div data-lst="${id}"><div>${corpo(vis)}</div>${total > vis || pe ? `<div class="pe">${total > vis ? `<button type="button" class="ver" data-abre>${rotulo || `Mostrar os ${n(total)}`}</button>` : ''}${pe}</div>` : ''}</div>`;
+    return `<div data-lst="${id}"><div>${corpo(vis)}</div>${P.naFolha(vis, total)}${total > vis || pe ? `<div class="pe">${total > vis ? `<button type="button" class="ver" data-abre>${rotulo || `Mostrar os ${n(total)}`}</button>` : ''}${pe}</div>` : ''}</div>`;
   }
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-abre]');
@@ -259,6 +261,7 @@ window.Q = (function () {
     const cx = b.closest('[data-lst]'), l = LST[cx.dataset.lst];
     l.k = Math.min(l.total, l.passo ? l.k + l.passo : l.total);
     cx.firstElementChild.innerHTML = l.corpo(l.k);
+    cx.children[1].outerHTML = P.naFolha(l.k, l.total);
     if (l.k >= l.total) b.remove();
   });
 
@@ -344,5 +347,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

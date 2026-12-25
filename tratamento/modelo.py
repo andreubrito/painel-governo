@@ -18,6 +18,7 @@ from collections import Counter, defaultdict
 
 import duckdb
 
+from .acentos import pontuacao
 from .autoria import Autoria, separa_apoio
 
 PARTIDOS_NOMES = {
@@ -59,7 +60,7 @@ def ementa_atual(s):
     if "?" in s:
         for de, para in _PERDIDOS:
             s = de.sub(para, s)
-    return re.sub(r"(?<!\.)\.\.(?!\.)", ".", s) or None
+    return pontuacao(s) or None
 
 
 def partido(s):

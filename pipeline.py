@@ -22,17 +22,20 @@ Para ensaiar a rápida sobre uma completa feita antes das 5h (às 3h, por exempl
 Prazos (para um serviço que para de responder não prender a rotina):
   PAINEL_PRAZO_FONTE   segundos para coletar cada fonte (padrão 600; os repasses e as candidaturas têm 1500, em PRAZO_PROPRIO); passado o prazo, a fonte falha e vale o dado anterior
   PAINEL_CARREIRAS_SEGUNDOS   segundos para os votos das eleições antigas (padrão 900), da mais nova para a mais velha; o que faltar entra na próxima rodada
-  PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 1200); a segunda tentativa
+  PAINEL_PRAZO_TOTAL   segundos para toda a coleta (sem padrão; a montagem da Vercel usa 300); a segunda tentativa
                        só acontece se ainda houver tempo
+  PAINEL_TRILHAS       quantas fontes são lidas ao mesmo tempo (padrão 5; com 1, uma depois da outra)
 """
 import argparse
 import datetime as dt
 import json
+import multiprocessing
 import os
 import shutil
 import sys
 import time
 import traceback
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RAIZ)
@@ -50,6 +53,14 @@ FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas", "munic
 # As carreiras fecham a fila: a primeira leitura é a mais longa, e o que faltar dos votos antigos entra na próxima.
 ORDEM = [f for f in FONTES if f not in ("transferencias", "carreiras")] + ["transferencias", "carreiras"]
 PRAZO_PROPRIO = {"transferencias": 1500, "carreiras": 1500}   # carreiras: a primeira leitura soma uns 2 GB; depois, só com parlamentar novo
+# Fontes de servidores diferentes são lidas ao mesmo tempo; do mesmo servidor, uma de cada vez, porque quase todos limitam os pedidos por
+# endereço. Fonte que não está aqui tem servidor só dela
+SERVIDORES = {"camara": "camara", "senado": "senado", "congresso": "senado", "discursos": "camara senado", "carreiras": "tse camara", "tse": "tse", "eleicoes": "tse", "prefeitos_tse": "tse",
+              "municipios": "ibge tse", "perfil": "ibge", "mapas": "ibge", "carta": "ibge", "emendas": "cgu", "empenhos": "cgu", "transferencias": "cgu", "bolsa_familia": "mds", "cadsuas": "mds"}
+# De quem cada fonte lê o dado. Além de vir depois, ela não pode ler no instante em que o dado da outra é trocado: por isso o Congresso espera a
+# Câmara, que consulta a leitura anterior dele
+PRECISA = {"senado": ("camara",), "congresso": ("camara",), "discursos": ("camara", "senado"), "carreiras": ("camara", "senado", "eleicoes"), "cadsuas": ("municipios",), "digisus": ("municipios",),
+           "sites_prefeituras": ("municipios", "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos")}
 # Mudam uma vez por dia, por semana ou por mês: só a rotina completa consulta
 SO_NA_COMPLETA = ("tse", "discursos", "municipios", "perfil", "mapas", "carta", "transferencias", "eleicoes", "carreiras", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
                  "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras")
@@ -173,22 +184,79 @@ def coletar_fonte(fonte, dados, cfg, hoje, log, prazo=None, rapida=False):
         os.replace(novo, base)
         log(f"✓ {fonte}: coletado e validado em {reg['segundos']} s" + (" (coleta rápida)" if rapida else ""))
     except Exception as e:
-        reg["fim"] = agora()
-        reg["segundos"] = round(time.time() - t0)
-        reg["mensagem"] = f"{type(e).__name__}: {e}"
-        if http.prazo_esgotado() and "esgotado antes do fim" not in reg["mensagem"]:
-            reg["mensagem"] = f"prazo de {round(prazo)} s esgotado antes do fim da coleta ({reg['mensagem']})"
-        reg["vale_anterior"] = bool(anterior.get("ok"))
-        reg["anterior_em"] = anterior.get("atualizado_em")
-        reg["anterior_rapida_em"] = anterior.get("rapida_em")
-        log(f"✗ {fonte}: {reg['mensagem']}" + (f" — vale o dado de {anterior.get('atualizado_em')}" if anterior.get("ok") else " — sem dado anterior")
-            + (f", com atualização rápida em {anterior['rapida_em']}" if anterior.get("ok") and anterior.get("rapida_em") else ""))
+        mensagem = f"{type(e).__name__}: {e}"
+        if http.prazo_esgotado() and "esgotado antes do fim" not in mensagem:
+            mensagem = f"prazo de {round(prazo)} s esgotado antes do fim da coleta ({mensagem})"
+        falhou(reg, mensagem, anterior, novo, t0, log)
         if os.environ.get("PAINEL_DEBUG"):
             traceback.print_exc()
-        shutil.rmtree(novo, ignore_errors=True)
     finally:
         http.definir_prazo(None)
     return reg
+
+
+def falhou(reg, mensagem, anterior, novo, t0, log):
+    """Registra a falha da fonte: vale o dado anterior, e o que foi lido pela metade sai do disco."""
+    reg |= {"ok": False, "fim": agora(), "segundos": round(time.time() - t0), "mensagem": mensagem, "vale_anterior": bool(anterior.get("ok")),
+            "anterior_em": anterior.get("atualizado_em"), "anterior_rapida_em": anterior.get("rapida_em")}
+    log(f"✗ {reg['fonte']}: {mensagem}" + (f" — vale o dado de {anterior.get('atualizado_em')}" if anterior.get("ok") else " — sem dado anterior")
+        + (f", com atualização rápida em {anterior['rapida_em']}" if anterior.get("ok") and anterior.get("rapida_em") else ""))
+    shutil.rmtree(novo, ignore_errors=True)
+    return reg
+
+
+def registrar(s):
+    sys.stdout.write(s + "\n")      # a linha inteira numa escrita só: várias fontes escrevem ao mesmo tempo
+    sys.stdout.flush()
+
+
+FOLGA = 120     # segundos além do prazo da fonte: o próprio coletor para de pedir no prazo, e o resto é para tratar e conferir o que leu
+
+
+def _num_processo(canal, *args):
+    canal.send(coletar_fonte(*args))
+
+
+def coletar_num_processo(fonte, dados, cfg, hoje, prazo, rapida):
+    """`coletar_fonte` num processo só dela: o prazo e a memória não se misturam com os das outras, e uma que trava ou cai não leva as demais."""
+    t0, ctx = time.time(), multiprocessing.get_context("spawn")
+    meu, dele = ctx.Pipe(duplex=False)
+    p = ctx.Process(target=_num_processo, args=(dele, fonte, dados, cfg, hoje, registrar, prazo, rapida))
+    p.start()
+    dele.close()
+    reg = None
+    try:
+        terminou = meu.poll(max(prazo, 0) + FOLGA)
+        reg = meu.recv() if terminou else None
+    except EOFError:      # o processo acabou sem mandar o resultado
+        pass
+    p.join(10 if terminou else 0)
+    if p.is_alive():
+        p.kill()
+        p.join()
+    meu.close()
+    if reg:
+        return reg
+    mensagem = f"o processo da leitura caiu (código {p.exitcode})" if terminou else f"a leitura não terminou {round(time.time() - t0)} s depois de começar"
+    reg = {"fonte": fonte, "inicio": dt.datetime.fromtimestamp(t0, FUSO).isoformat(timespec="seconds"), "regras": [], "modo": "rapida" if rapida and fonte in RAPIDAS else "completa"}
+    return falhou(reg, mensagem, ler_json(os.path.join(dados, "base", fonte, "_coleta.json"), {}), os.path.join(dados, "novo", fonte), t0, registrar)
+
+
+def ao_mesmo_tempo(lista, ler, trilhas):
+    """{fonte: ler(fonte)}, com até `trilhas` leituras de uma vez. Cada fonte espera as de que precisa (PRECISA) e a que estiver no servidor dela
+    (SERVIDORES); no resto, vale a ordem da lista."""
+    servidores = lambda f: set(SERVIDORES.get(f, f).split())
+    espera, correndo, saida = list(lista), {}, {}
+    with ThreadPoolExecutor(trilhas) as ex:
+        while espera or correndo:
+            for f in list(espera):
+                andando = correndo.values()
+                if len(correndo) < trilhas and not any(g in espera or g in andando for g in PRECISA.get(f, ())) and not any(servidores(f) & servidores(g) for g in andando):
+                    espera.remove(f)
+                    correndo[ex.submit(ler, f)] = f
+            for tarefa in wait(correndo, return_when=FIRST_COMPLETED).done:
+                saida[correndo.pop(tarefa)] = tarefa.result()
+    return {f: saida[f] for f in lista}
 
 
 def gerar_recortes(dados, cfg, hoje, log):
@@ -234,7 +302,7 @@ def principal():
         cfg = json.load(f)
     hoje = dt.date.fromisoformat(a.hoje) if a.hoje else dt.datetime.now(FUSO).date()
     dados = os.path.abspath(a.dados)
-    log = lambda s: print(s, flush=True)
+    log = registrar
     hist = ler_json(os.path.join(dados, "historico.json"), [])
     execucao = {"inicio": agora(), "fontes": {}, "hoje": hoje.isoformat(), "modo": "recortes" if a.so_recortes else "rapida" if a.rapida else "completa"}
     if not a.so_recortes:
@@ -246,17 +314,19 @@ def principal():
             da_fonte = max(prazo_fonte, PRAZO_PROPRIO.get(f, 0))
             return da_fonte if not total else min(da_fonte, float(total) - (time.time() - t_ini))
 
-        for f in fontes_da_vez(a.fontes.split(","), a.rapida, hist):
-            log(f"— {f}" + (" (falhou na última leitura)" if a.rapida and f in SO_NA_COMPLETA else ""))
-            execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(f), a.rapida)
+        def ler(f, nota=""):
+            log(f"— {f}{nota}")
+            return coletar_num_processo(f, dados, cfg, hoje, prazo(f), a.rapida)
+
+        trilhas = max(1, int(os.environ.get("PAINEL_TRILHAS", "5")))
+        execucao["fontes"] = ao_mesmo_tempo(fontes_da_vez(a.fontes.split(","), a.rapida, hist),
+                                            lambda f: ler(f, " (falhou na última leitura)" if a.rapida and f in SO_NA_COMPLETA else ""), trilhas)
         # Segunda tentativa, um minuto depois, para as fontes que falharam (os serviços às vezes cortam uma resposta)
         repetir = [f for f, r in execucao["fontes"].items() if not r["ok"] and f not in (os.environ.get("PAINEL_DERRUBAR") or "").split(",")]
         espera = int(os.environ.get("PAINEL_ESPERA_REPETICAO", "60"))
         if repetir and prazo() - espera >= 120:
             time.sleep(espera)
-            for f in repetir:
-                log(f"— {f} (segunda tentativa)")
-                execucao["fontes"][f] = coletar_fonte(f, dados, cfg, hoje, log, prazo(f), a.rapida)
+            execucao["fontes"] |= ao_mesmo_tempo(repetir, lambda f: ler(f, " (segunda tentativa)"), trilhas)
         elif repetir:
             log(f"  sem tempo para a segunda tentativa ({', '.join(repetir)}); vale o dado anterior")
     try:

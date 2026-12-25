@@ -20,6 +20,7 @@ from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_
 from recortes import capa
 from recortes import discursos as disc
 from recortes.trajetoria import com_saida
+from tratamento.acentos import pontuacao
 from tratamento.modelo import chave_busca, chave_no_texto, rotulo_prop
 
 FERIADOS_FIXOS = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"}
@@ -56,9 +57,6 @@ _NOMES_HTML = (r"(?:"
                r"span|time|bdi|bdo|col|del|dfn|div|img|ins|kbd|map|nav|pre|sub|sup|var|wbr|br|dd|dl|dt|em|h1|h2|h3|h4|h5|h6|hr|li|ol|"
                r"rp|rt|td|th|tr|tt|ul|a|b|i|p|q|s|u"
                r"|[a-z]+:[a-z0-9]+)")
-# erro de digitação comum na fonte: "Febre Zika.." e "São Paulo , a"
-_DOIS_PONTOS_FINAIS = re.compile(r"(?<!\.)\.\.(?!\.)")
-_ESPACO_ANTES = re.compile(r"(?<=[\w)\]]) +(?=[,;]\s)")
 _FIM_DE_BLOCO = re.compile(r"</(?:p|div|li|h[1-6]|tr|table|ul|ol)\s*>|<br\s*/?>", re.I)
 _MARCA = re.compile(rf"<(?:/?{_NOMES_HTML}(?:\s[^<>]*)?/?|!--.*?--)>", re.I | re.S)
 _MARCA_CORTADA = re.compile(rf"</?{_NOMES_HTML}(?:[\s…][^<>]*)?$", re.I)
@@ -79,7 +77,7 @@ def limpo(s, entre_blocos=" "):
     saida = ""
     for x in partes:
         saida += x if not saida else (" " if saida.endswith(":") else entre_blocos) + x
-    return _ESPACO_ANTES.sub("", _DOIS_PONTOS_FINAIS.sub(".", saida))
+    return pontuacao(saida)
 
 
 def curto(s, n=160):
@@ -271,7 +269,7 @@ class Recortes:
             lista.append(item)
             det = dict(item)
             det.pop("pp", None)
-            det.update({"descricao": v.get("descricao"), "ementa_prop": v.get("prop_ementa"), "url": v.get("url"), "url_api": v.get("url_api"),
+            det.update({"descricao": limpo(v.get("descricao")) or None, "ementa_prop": v.get("prop_ementa"), "url": v.get("url"), "url_api": v.get("url_api"),
                         "orientacoes": [[nome_bancada(b), o] for b, o in v.get("orientacoes") or []], "provisoria": v.get("provisoria", False),
                         "votos": [[pid.split("-", 1)[1], voto, part, uf] for pid, voto, part, uf in vs],
                         "por_partido": {k: dict(c) for k, c in sorted(cont_p.items(), key=lambda x: -sum(x[1].values()))},
@@ -899,10 +897,10 @@ class Recortes:
                     if atual is None or atual["casa"] != e["casa"]:
                         atual = {"casa": e["casa"], "ev": []}
                         casas.append(atual)
-                    x = {"d": e["data"], "h": e.get("hora"), "t": e.get("tipo"), "r": e.get("res"), "x": e.get("texto"), "v": placar(e.get("vid") or [])}
+                    x = {"d": e["data"], "h": e.get("hora"), "t": e.get("tipo"), "r": e.get("res"), "x": limpo(e.get("texto")), "v": placar(e.get("vid") or [])}
                     for a, b in (("reg", "reg"), ("cita", "cita"), ("linhas", "l"), ("destino", "dest"), ("sessao", "s"), ("papel", "p")):
                         if e.get(a):
-                            x[b] = e[a]
+                            x[b] = [limpo(y) for y in e[a]] if a == "linhas" else e[a]
                     atual["ev"].append({kk: vv for kk, vv in x.items() if vv not in (None, [], "")})
                 for c in casas:
                     if c["casa"] == "camara":

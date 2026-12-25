@@ -23,7 +23,7 @@ concurrency:
 jobs:
   maquina_1:
     runs-on: ubuntu-latest
-    timeout-minutes: 130   # a coleta das fontes do zero leva de 20 a 35 minutos; os repasses, quando não há cópia, mais 12; o navegador, de 10 a 20
+    timeout-minutes: 130   # folga larga: com um servidor do governo lento, só a coleta do zero já passou de uma hora
     outputs:
       trocar: ${{ steps.rede.outputs.trocar }}
     steps: &passos
@@ -130,24 +130,9 @@ jobs:
       - name: Cores nos tokens do estilo e contraste de leitura
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_cores.py
-      - name: Rápida sem a completa da manhã vira coleta inteira
+      - name: Ordem de leitura das fontes (um servidor de cada vez, a rápida depois da completa, leitura que cai)
         if: steps.rede.outputs.trocar != 'sim'
-        run: |
-          python - <<'PY'
-          import datetime as dt
-          from pipeline import completa_em_dia
-          t = dt.datetime.fromisoformat
-          casos = [  # última completa, momento da rápida, a rápida vale?
-              ("2026-12-01T06:12:00-03:00", "2026-12-01T13:07:00-03:00", True),
-              ("2026-11-30T17:22:06-03:00", "2026-12-01T06:51:00-03:00", False),  # 01/12: rápida às 6h51 sem completa do dia
-              ("2026-11-30T06:12:00-03:00", "2026-12-01T02:30:00-03:00", True),   # 18h07 atrasada até a madrugada
-              ("2026-12-01T04:59:00-03:00", "2026-12-01T13:07:00-03:00", False),  # completa antes das 5h não conta
-              (None, "2026-12-01T13:07:00-03:00", False),
-          ]
-          for ultima, momento, esperado in casos:
-              assert completa_em_dia(ultima, t(momento)) is esperado, (ultima, momento)
-          print("regra conferida em", len(casos), "casos")
-          PY
+        run: python testes/conferir_rotina.py
       - name: Montagem do site
         if: steps.rede.outputs.trocar != 'sim'
         run: python scripts/montar_site.py

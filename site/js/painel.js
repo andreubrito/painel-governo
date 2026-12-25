@@ -214,6 +214,9 @@
     alvo.scrollIntoView();
   }
 
+  // no papel não há botão que traga o resto: a lista cortada diz quantos itens foram para a folha
+  const naFolha = (k, total) => `<p class="so-papel">${k < total ? `${num(k)} de ${num(total)} nesta folha. A lista inteira está no site.` : ''}</p>`;
+
   // ---------- tabela com ordenação e CSV ----------
   // colunas: [{id, rot, v: linha=>valor (para ordenar e CSV), html: linha=>html, cls, ordem:'asc'|'desc',
   //            bloco: 'tit'|'sobre'|'dest'|'txt'|'fora' (papel da coluna quando a tabela vira lista),
@@ -297,7 +300,7 @@
       }
       caixa.innerHTML = `<div class="tab-caixa${blocos ? ' tab-caixa--blocos' : ''}"><div class="tab-barra"><span class="contagem">${op.contagem ? op.contagem(ls.length) : num(ls.length) + (blocos ? (ls.length === 1 ? ' item' : ' itens') : (ls.length === 1 ? ' linha' : ' linhas'))}</span>${op.semCsv ? '' : '<button class="bt bt--leve" type="button" data-csv>Baixar CSV</button>'}${ordem}</div>
         ${corpo}
-        ${ls.length > st.lim ? `<div class="tab-mais"><button class="bt" type="button" data-mais>Mostrar mais ${num(Math.min(op.passo || 100, ls.length - st.lim))}${ls.length - st.lim > (op.passo || 100) ? ` de ${num(ls.length - st.lim)}` : ''}</button></div>` : ''}</div>`;
+        ${naFolha(mostra.length, ls.length)}${ls.length > st.lim ? `<div class="tab-mais"><button class="bt" type="button" data-mais>Mostrar mais ${num(Math.min(op.passo || 100, ls.length - st.lim))}${ls.length - st.lim > (op.passo || 100) ? ` de ${num(ls.length - st.lim)}` : ''}</button></div>` : ''}</div>`;
       const ordenarPor = (c, foco) => {
         if (st.col === c) st.dir = st.dir === 'asc' ? 'desc' : 'asc';
         else { st.col = c; const col = op.colunas.find(x => x.id === c); st.dir = col.ordem || 'asc'; }
@@ -516,6 +519,17 @@
       ${ks.map(k => `<div class="aba-pg" role="tabpanel" id="painel-${nome(k)}" aria-labelledby="aba-${nome(k)}" hidden></div>`).join('')}`);
     const barra = alvo.querySelector('.abas--pg'), ini = barra.previousElementSibling, bts = [...barra.children], prontas = {};
     if (abre) document.getElementById('painel-' + nome(ks[0])).append(abre);
+    // a nota embaixo do nome só aparece onde todas cabem inteiras. A conta é feita na tela de quem lê: muda com o tamanho dos números e com a
+    // letra de cada aparelho
+    const cabem = () => {
+      barra.classList.remove('abas--so');
+      barra.classList.toggle('abas--so', bts.some(b => {
+        const s = b.querySelector('small'), e = getComputedStyle(b), texto = document.createRange();
+        if (s) texto.selectNodeContents(s);
+        return s && texto.getBoundingClientRect().width > b.clientWidth - parseFloat(e.paddingLeft) - parseFloat(e.paddingRight) - 1;
+      }));
+    };
+    cabem(); document.fonts.ready.then(cabem); addEventListener('resize', cabem);
     const abrir = k => {
       ks.forEach((x, i) => {
         const b = bts[i], on = x === k;
@@ -1141,7 +1155,7 @@
 
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, outroNumero, frase, orgao, orgaoTxt, pares,
-    UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, baixarCsv, lista, salvarLista, acoes,
+    UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, naFolha, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };
