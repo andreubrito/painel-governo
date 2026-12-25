@@ -194,7 +194,8 @@ Na direção contrária, seis prefeitos que a base punha no PSD de Minas não es
 
 ## 9. Edições e histórico
 
-- **Edição mensal**, depois da leitura do dia 5, com o nome `AAAA-MM`. É a versão para citar e baixar. O painel, atualizado todo dia, mostra o estado mais novo.
+- **Edição mensal**, depois da leitura do dia 5, com o nome `AAAA-MM`. É a versão para citar: depois de publicada, não muda.
+- **Retrato do dia**, entre uma edição e outra, decidido pelo André em 25/12/2026. O repositório público lê os recortes deste painel todo dia, às 8h43, e refaz `dados/atual` e a página quando muda um prefeito, um partido ou uma dúvida, ou quando se passa uma semana. As conferências são as da edição; se uma falha, vale o retrato anterior.
 - Cada edição tem quatro arquivos: a planilha, a lista do que mudou desde a anterior, um leia-me com o dicionário das colunas e um arquivo com as contagens, o acerto medido e o resumo SHA-256 de cada arquivo, que permite saber se alguém alterou a cópia.
 - As edições antigas ficam disponíveis. O código e as leituras ficam no histórico do repositório.
 - Mudança de regra neste protocolo ganha versão nova, com data e motivo, na seção 13.
@@ -232,6 +233,7 @@ O André autorizou a abertura em 24/12/2026, para uso acadêmico e de divulgaç�
 | País inteiro coletado pela rotina | Cumprido em 24/12/2026 |
 | Amostra de 40 dentro do limite | Cumprido: nenhum erro (seção 7) |
 | Duas edições seguidas aprovadas pela conferência automática | Cumprido: `2026-12` e `2026-12-r1` |
+| Atualização entre as edições | Cumprido em 25/12/2026: fluxo `diario` do repositório público |
 | Primeira rodada mensal completa, feita pela tarefa agendada | Falta: 05/01/2027 |
 | Revisão jurídica de partidos e de dados pessoais | Falta. Recomendada antes de divulgar |
 | Registro com DOI no Zenodo | Falta. Depende da conta do André |
