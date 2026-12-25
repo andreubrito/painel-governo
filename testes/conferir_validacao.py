@@ -16,6 +16,8 @@ Casos tirados do que aconteceu em 18 e 19/12/2026:
   O valor que passa de dez vezes o das maiores do mesmo programa fica fora das somas; obra grande de verdade não pode sair.
 - No mesmo dia, 91 prefeituras tinham no Tesouro algum ano com a receita muito fora da própria série (Varginha, R$ 12,6 bilhões em 2022).
   O ano sai do gráfico; cidade que enriqueceu ou empobreceu de verdade, com petróleo ou minério, não pode perder nenhum.
+- Também em 24/12, com os 5.569 sites de prefeitura já vistos no prazo, a coleta não tinha nenhum para visitar, e a página de saúde
+  dizia, desde as 10h05, que a fonte tinha falhado. Falha é ter site por ler e não ler nenhum.
 - Ainda em 24/12, venceu o certificado de segurança do site dos diários municipais, e a falha dizia só "16 de 16 sem resposta". A fonte
   lida em muitos pedidos leva na mensagem o motivo mais comum, que é o que a página traduz.
 """
@@ -30,7 +32,7 @@ from coleta.http import FalhaDeColeta, porque  # noqa: E402
 from pipeline import SO_NA_COMPLETA, FONTES, fontes_da_vez, ultima_leitura  # noqa: E402
 from recortes.perfil import Perfil  # noqa: E402
 from tratamento.municipios import visao_novo_pac  # noqa: E402
-from validacao.regras import SEM_EMENTA_MAXIMO, regra_materias, regra_queda_vetos, regra_sem_ementa  # noqa: E402
+from validacao.regras import SEM_EMENTA_MAXIMO, regra_materias, regra_queda_vetos, regra_sem_ementa, regra_sites  # noqa: E402
 
 
 def saidos(total, sem_tramitacao, ainda=(), sem_resposta=()):
@@ -71,6 +73,13 @@ MATERIAS = [
     ("coleta logo depois da outra, sem arquivo novo", 0, 0, "ok"),
     ("arquivos lidos e nenhuma matéria em português: o formato mudou", 0, 8, "erro"),
     ("um dia inteiro com poucas matérias", 600, 280, "erro"),
+]
+
+# (descrição, sites lidos, sites por ler, nível esperado)
+SITES = [
+    ("coleta comum, que deu conta da fila", 71, 0, "ok"),
+    ("todos vistos dentro do prazo: nada a visitar", 0, 0, "ok"),
+    ("fila de 300 sites e nenhum respondeu", 0, 300, "erro"),
 ]
 
 
@@ -158,6 +167,11 @@ def main():
         certo = nivel == esperado
         falhas += not certo
         print(f"{'ok ' if certo else 'ERRO'} notícias · {desc}: {nivel} — {msg}")
+    for desc, lidos, fila, esperado in SITES:
+        nivel, msg = regra_sites(lidos, fila)
+        certo = nivel == esperado
+        falhas += not certo
+        print(f"{'ok ' if certo else 'ERRO'} sites das prefeituras · {desc}: {nivel} — {msg}")
     con = duckdb.connect()
     con.execute("create table t(programa varchar, valor double)")
     con.executemany("insert into t select ?, ? from range(?)", PAC_COMUM + [(p, v, 1) for _, p, v, _ in PAC])
@@ -172,7 +186,7 @@ def main():
         certo = fora == esperado
         falhas += not certo
         print(f"{'ok ' if certo else 'ERRO'} contas da prefeitura · {desc}: {'fora ' + ', '.join(map(str, fora)) if fora else 'nenhum ano fora'}")
-    total = len(LEITURAS) + len(MOTIVOS) + len(VETOS) + len(EMENTA) + len(MATERIAS) + len(PAC) + len(CONTAS)
+    total = len(LEITURAS) + len(MOTIVOS) + len(VETOS) + len(EMENTA) + len(MATERIAS) + len(SITES) + len(PAC) + len(CONTAS)
     print(f"{total - falhas} de {total} casos conferidos")
     sys.exit(1 if falhas else 0)
 
