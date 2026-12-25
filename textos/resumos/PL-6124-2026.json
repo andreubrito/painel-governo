@@ -1,0 +1,22 @@
+{
+ "chave": "PL-6124-2026",
+ "rotulo": "PL 6124/2026",
+ "dica": "Autoriza tratores agrícolas a usar, quando necessário, parte das faixas e do acostamento em rodovias, muda as regras de emissão da carteira de motorista e exclui leilões só pela internet das atividades privativas de leiloeiros, ressalvada lei específica.",
+ "ficha": "Permite que tratores e aparelhos agrícolas usem, quando necessário, parte das faixas e do acostamento em rodovias, sem invadir o sentido contrário, conforme regras do Contran, e que os maiores que o limite circulem segundo norma do órgão. A carteira de motorista passa a ter o mesmo tamanho e material da carteira de identidade, além da versão digital. Ressalvada lei específica, deixam de ser privativos de leiloeiros os leilões feitos só pela internet e atividades acessórias, como guarda de bens, divulgação e pagamentos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2155928",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176739",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218914"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218914",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

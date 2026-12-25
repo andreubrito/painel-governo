@@ -1,0 +1,22 @@
+{
+ "chave": "PL-5987-2026",
+ "rotulo": "PL 5987/2026",
+ "dica": "Cria no Tribunal Regional do Trabalho da 7ª Região, no Ceará, 5 cargos de juiz substituto e 46 cargos efetivos de analista e técnico judiciário.",
+ "ficha": "Cria no Tribunal Regional do Trabalho da 7ª Região, com sede em Fortaleza, 5 cargos de Juiz do Trabalho Substituto. Cria também 46 cargos efetivos, sendo 31 de Analista Judiciário e 15 de Técnico Judiciário. As despesas saem do orçamento destinado ao próprio tribunal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/866002",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176611",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/da91ee12-c156-43db-b80e-f20c4ee78ccc"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/da91ee12-c156-43db-b80e-f20c4ee78ccc",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

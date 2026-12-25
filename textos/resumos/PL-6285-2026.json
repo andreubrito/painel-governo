@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6285-2026",
+ "rotulo": "PL 6285/2026",
+ "dica": "Obriga sistemas de informação de saúde, públicos e privados, a trocar dados em padrão comum com a rede nacional do SUS, de forma progressiva, e proíbe vender dados pessoais compartilhados por essa rede.",
+ "ficha": "Torna obrigatória a troca padronizada de dados entre os sistemas de informação usados por entes públicos e privados em serviços, gestão ou regulação da saúde. A exigência será implantada aos poucos, com regulamentação em até 2 anos, e admite prazos diferenciados e tratamento simplificado para pequenos municípios, pequenas empresas, autônomos e pequenos estabelecimentos de saúde. Fica proibido comercializar dados pessoais compartilhados pela Rede Nacional de Dados em Saúde, mas serviços técnicos sobre eles, como processamento e integração, podem ser cobrados.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176994",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/81ef7e4d-bfea-418a-94e5-a2dfc8acdb64"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/81ef7e4d-bfea-418a-94e5-a2dfc8acdb64",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

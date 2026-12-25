@@ -1,0 +1,22 @@
+{
+ "chave": "PL-5989-2026",
+ "rotulo": "PL 5989/2026",
+ "dica": "Cria no Tribunal Regional do Trabalho da 4ª Região 16 cargos de juiz substituto, 7 cargos em comissão e 165 funções comissionadas, e transforma 48 cargos de chefe de gabinete em cargos de assessor.",
+ "ficha": "Cria no Tribunal Regional do Trabalho da 4ª Região 16 cargos de Juiz do Trabalho Substituto, 7 cargos em comissão de nível CJ-3 e 165 funções comissionadas FC-5. Transforma 48 cargos de Chefe de Gabinete (CJ-2), ligados aos gabinetes dos desembargadores, em 48 cargos de Assessor (CJ-3). As despesas saem do orçamento destinado ao próprio tribunal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/1194323",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176612",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d0c0828e-ad92-4bf0-9ed4-66c213d924e8"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d0c0828e-ad92-4bf0-9ed4-66c213d924e8",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

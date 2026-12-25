@@ -1,0 +1,22 @@
+{
+ "chave": "PL-2231-2022",
+ "rotulo": "PL 2231/2022",
+ "dica": "Permite defesa falada (sustentação oral) no julgamento de habeas corpus e no recurso contra decisão de um só magistrado que extinga o habeas corpus ou lhe negue seguimento.",
+ "ficha": "Muda o Código de Processo Penal sobre a sustentação oral, que é a defesa falada no julgamento. Quem apresentar habeas corpus e pedir isso no próprio pedido será avisado da data do julgamento e terá a sustentação oral assegurada. Ela também cabe no recurso (agravo interno) contra decisão de um só magistrado que extinga o habeas corpus ou lhe negue seguimento. Nesses julgamentos, aplica-se ainda o artigo 937 do Código de Processo Civil.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/556672",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/154396",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/498dda11-76bf-4358-8893-9a27a1d43301"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/498dda11-76bf-4358-8893-9a27a1d43301",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

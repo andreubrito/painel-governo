@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2234-2023",
+ "rotulo": "PL 2234/2023",
+ "dica": "Destina 5% do valor arrecadado com multas de trânsito ao Fundo Nacional de Segurança Pública e permite que o fundo apoie a segurança viária e os agentes de trânsito.",
+ "ficha": "Manda depositar todo mês, na conta do Fundo Nacional de Segurança Pública, 5% do valor arrecadado com multas de trânsito. Inclui entre os usos apoiados pelo fundo as instalações de órgãos e entidades de trânsito, a compra de materiais, equipamentos e veículos imprescindíveis à segurança viária e a capacitação de agentes de trânsito.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/1198010",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117619"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117619",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-04-28",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

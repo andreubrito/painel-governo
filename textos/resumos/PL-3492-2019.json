@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3492-2019",
+ "rotulo": "PL 3492/2019",
+ "dica": "Aumenta para 50 anos o limite de cumprimento de pena de prisão, torna qualificado o homicídio contra criança ou adolescente e triplica a pena da lesão corporal contra eles.",
+ "ficha": "Muda o Código Penal para que o tempo de cumprimento das penas de prisão possa chegar a 50 anos. Matar criança ou adolescente passa a ser homicídio qualificado, e a pena indicada para o homicídio qualificado é de reclusão de trinta a cinquenta anos. A pena por lesão corporal contra criança ou adolescente é triplicada. O homicídio qualificado contra criança ou adolescente entra na lista dos crimes hediondos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2207768",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2017436"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2017436",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2021-05-31",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,17 +1,17 @@
 {
  "chave": "PL-1682-2025",
  "rotulo": "PL 1682/2025",
- "dica": "Obriga clínicas geriátricas e instituições de longa permanência, públicas ou privadas, a cuidar da saúde bucal dos idosos residentes, com avaliação na admissão e plano individual.",
- "ficha": "Obriga clínicas geriátricas, instituições de longa permanência e outros locais de assistência residencial a idosos, públicos ou privados, a fazer avaliação odontológica na admissão e elaborar plano individual de cuidado bucal. Devem registrar as condições de saúde bucal em prontuário e assegurar, em articulação com o SUS, assistência odontológica quando necessário. O descumprimento sujeita às sanções da legislação sanitária. Vale após 90 dias da publicação.",
+ "dica": "Obriga clínicas geriátricas e instituições de longa permanência, públicas ou privadas, a fazer avaliação odontológica na admissão do idoso, ter plano de cuidado bucal para ele e assegurar acesso ao dentista em articulação com o SUS.",
+ "ficha": "Cria diretrizes de saúde bucal para pessoas idosas em clínicas geriátricas e instituições de longa permanência, públicas ou privadas. Elas e os demais estabelecimentos de assistência residencial a pessoas com 60 anos ou mais terão de avaliar a boca do residente na admissão, elaborar plano individual de cuidado e registrar a evolução em prontuário. Também terão de assegurar acesso à assistência odontológica, em articulação com o SUS. O descumprimento sujeita às punições da legislação sanitária, e as regras valem 90 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2497597",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3173559"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3173559",
- "fonte_lida_em": "2026-12-23",
+ "fonte_lida_em": "2026-12-24",
  "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
  "texto_lido_data": "2026-10-28",
- "escrito_em": "2026-12-23",
+ "escrito_em": "2026-12-24",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

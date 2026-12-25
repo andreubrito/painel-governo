@@ -1,0 +1,22 @@
+{
+ "chave": "PL-3543-2025",
+ "rotulo": "PL 3543/2025",
+ "dica": "Cria o Alerta Pri: o desaparecimento de criança, adolescente, pessoa idosa ou pessoa com deficiência passa a ser repassado às operadoras de celular, que enviarão alerta imediato e gratuito aos usuários da região.",
+ "ficha": "Cria o Alerta Pri, pelo qual operadoras de celular enviam alerta imediato e gratuito aos usuários da região onde desapareceu criança, adolescente, pessoa idosa ou pessoa com deficiência. A investigação do desaparecimento de idoso ou de pessoa com deficiência deverá começar imediatamente após a notificação, com aviso a portos, aeroportos, Polícia Rodoviária e empresas de transporte interestadual e internacional. O poder público buscará convênios com emissoras de rádio e televisão, operadoras e provedores de internet, como redes sociais, e uma autoridade definida pelo Executivo coordenará os alertas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2166236",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/169660",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5e795e45-fe77-4331-9545-68ee5ae032d3"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5e795e45-fe77-4331-9545-68ee5ae032d3",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

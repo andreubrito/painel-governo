@@ -1,0 +1,21 @@
+{
+ "chave": "PL-8085-2014",
+ "rotulo": "PL 8085/2014",
+ "dica": "Muda o Código de Trânsito: permite avançar sinal vermelho das 23h às 5h a até 30 km/h, observadas outras regras do código, define onde circulam os equipamentos de mobilidade autopropelidos e exige que cada modelo seja homologado antes da venda.",
+ "ficha": "Permite avançar o sinal vermelho das 23h às 5h, a até 30 km/h e observadas outras regras do código. Exige capacete para circular com equipamentos de mobilidade autopropelidos, salvo patinetes, bicicletas e triciclos e quadriciclos de cabine fechada, e define onde esses equipamentos podem circular. Fabricantes e importadores terão de homologar cada modelo ou versão antes de vender. Altera a lei da profissão de instrutor de trânsito e cria um programa emergencial de apoio financeiro às escolas de trânsito.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/749470",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218213"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218213",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4293-2025",
+ "rotulo": "PL 4293/2025",
+ "dica": "Permite ao SUS autorizar ajuda de custo com transporte, alimentação e pernoite a quem precisa se tratar em outro município, quando esgotados os meios onde mora. Não vale para menos de 50 km nem dentro da mesma região metropolitana.",
+ "ficha": "Permite ao SUS autorizar ajuda de custo para transporte, alimentação e pernoite de paciente tratado fora do município onde mora e, se solicitado, de um acompanhante. Exige indicação de médico do SUS, autorização do gestor municipal ou estadual, atendimento garantido no destino e esgotamento dos meios de tratamento no município de origem. Não há pagamento para menos de 50 km ou na mesma região metropolitana, e a concessão depende de orçamento do Estado ou município. A regra vale após 1 ano da publicação.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170124",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/43204521-aa6b-4f12-afbb-c322eaae5c36"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/43204521-aa6b-4f12-afbb-c322eaae5c36",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-03-27",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
