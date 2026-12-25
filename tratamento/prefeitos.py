@@ -71,27 +71,35 @@ SITUACAO = {
 _POSSE = r"(ASSUME|ASSUMIU|ASSUMIRA|VAI ASSUMIR|TOMA POSSE|TOMOU POSSE|E EMPOSSAD[OA]|EMPOSSAD[OA])"
 # "Justiça autoriza volta do prefeito", "TJ determina retorno de Fulano à Prefeitura": quem volta é o titular
 _VOLTA = (r"\b(AUTORIZA|DETERMINA|MANDA|GARANTE|CONSEGUE|OBTEM|ORDENA|DECIDE)\b.{0,40}\b(RETORNO|VOLTA|RECONDUCAO|VOLTAR|RETORNAR)\b.{0,50}\bPREFEIT(O|A|URA)\b|"
-          r"\bSUSPENDE (O )?AFASTAMENTO D[EOA] PREFEIT[OA]\b|\bPREFEIT[OA]\b.{0,60}\bCONSEGUE .{0,30}\b(VOLTAR|RETORNAR) AO CARGO\b")
+          r"\bSUSPENDE (O )?AFASTAMENTO D[EOA] PREFEIT[OA]\b|\bPREFEIT[OA]\b.{0,60}\bCONSEGUE .{0,30}\b(VOLTAR|RETORNAR) AO CARGO\b|"
+          # "TSE suspende cassação e reconduz prefeito", "garante direito de reassumir a prefeitura"
+          r"\bSUSPENDE (A )?CASSACAO\b.{0,60}\bPREFEIT[OA]\b.{0,40}\b(DEVE RETORNAR|DEVE VOLTAR|RETORNA|VOLTA|REASSUME)\b|\bRECONDUZ (O |A )?PREFEIT[OA]\b|"
+          r"\bDIREITO DE (REASSUMIR|VOLTAR|RETORNAR)\b.{0,20}\bPREFEITURA\b")
 VOLTA = re.compile(_VOLTA + r"|\bPREFEIT[OA]\b.{0,60}\b(REASSUME|(RETORNAR?|VOLTAR?) AO CARGO|RECONDUZID[OA])\b")
 ENTRA = [re.compile(x) for x in (
-    rf"\b(VICE|PRESIDENTE D[AEO] CAMARA|VEREADORA?)\b.{{0,70}}\b{_POSSE}\b.{{0,50}}\b(PREFEIT(O|A|URA)|EXECUTIVO|COMANDO|CARGO)\b",
+    rf"\b(VICE|PRESIDENTE D[AEO] CAMARA|VEREADORA?)\b.{{0,70}}\b{_POSSE}\b.{{0,50}}\b(PREFEIT(O|A|URA)|EXECUTIVO|COMANDO|CARGO|INTERIN[OA])\b",
+    # "Prefeito de Campo Limpo Paulista tem mandato cassado; vice assume": o fim da frase já diz quem entrou
+    rf"\bPREFEIT[OA]\b.{{0,90}}\b(CASSAD[OA]|AFASTAD[OA]|PRES[OA]|MORRE|MORREU|RENUNCIA|RENUNCIOU)\b.{{0,40}}\bVICE (PREFEIT[OA] )?{_POSSE}\b",
     rf"\b{_POSSE} (INTERINAMENTE |OFICIALMENTE |DEFINITIVAMENTE )?(A |O )?(COMANDO D[AEO] |CARGO D[EOA] |COMO |GESTAO D[AE] )?(NOV[OA] )?PREFEIT(O|A|URA)\b",
     r"\bNOV[OA] PREFEIT[OA]\b", r"\bPREFEIT[OA] (EM EXERCICIO|INTERIN[OA])\b",
     r"\bPREFEIT[OA]\b.{0,60}\b(REASSUME|(RETORNAR?|VOLTAR?) AO CARGO|RECONDUZID[OA])\b", _VOLTA)]
 SAI = [re.compile(x) for x in (
     r"\bPREFEIT[OA]\b[^,:]{0,45}\b(E|FOI|SAO|SERA) (NOVAMENTE )?(AFASTAD[OA]|PRES[OA]|DESTITUID[OA]|MORT[OA]|ASSASSINAD[OA])\b",
-    r"\bPREFEIT[OA]\b[^,:]{0,45}\b(RENUNCIA|RENUNCIOU|MORRE|MORREU|FALECE|FALECEU|SE LICENCIA|SE AFASTA|PEDE LICENCA)\b",
+    r"\bPREFEIT[OA]\b[^,:]{0,45}\b(RENUNCIA|RENUNCIOU|MORRE|MORREU|FALECE|FALECEU|SE LICENCIA|SE AFASTA|DEVE SE AFASTAR|PEDE LICENCA)\b",
     r"\b(AFASTA|AFASTOU|AFASTAMENTO (IMEDIATO |CAUTELAR )?D[EOA]|DESTITUI)\b.{0,20}\bPREFEIT[OA]\b", r"\bCOM PREFEIT[OA] (PRES[OA]|AFASTAD[OA])\b",
     # cassação pela Câmara vale na hora (Decreto-Lei 201/1967, art. 5º); a da Justiça Eleitoral costuma esperar recurso
+    r"\bCAMARA\b.{0,40}\bAPROVA (A )?CASSACAO D[EOA]\b.{0,20}\bPREFEIT[OA]\b", r"(?<!VICE )\bPREFEIT[OA]\b[^,:]{0,45}\bAFASTAD[OA] (PELA|PELO|POR|DO CARGO|APOS|EM)\b",
     r"\b(CAMARA|VEREADORES)\b.{0,30}\b(CASSA|CASSAM|CASSOU|CASSARAM)\b.{0,30}\bPREFEIT[OA]\b", r"\bPREFEIT[OA]\b.{0,60}\bCASSAD[OA] (PELA CAMARA|PELOS VEREADORES)\b",
     r"\b(MORRE|MORREU|FALECE|RENUNCIA D[EOA])\b (O |A )?PREFEIT[OA]\b", r"\b(MORTE|EXECUCAO|ASSASSINATO) D[OA] PREFEIT[OA]\b")]
 # Cassação costuma ter recurso, e eleito em suplementar ainda toma posse: entra na fila de leitura, sem pôr o nome em dúvida
 PROCESSO = [re.compile(x) for x in (
     r"\b(CASSA|CASSAM|CASSOU|CASSACAO D[EOA])\b.{0,30}\b(MANDATOS?|DIPLOMAS?|PREFEIT[OA]|CHAPA)\b", r"\bPREFEIT[OA]\b[^,:]{0,45}\bCASSAD[OA]\b",
     r"\bELEICA?O(ES)? SUPLEMENTAR(ES)?\b", r"\bE? ?ELEIT[OA] PREFEIT[OA]\b")]
+# a decisão que suspende ou derruba a saída não diz, no título, se o prefeito já tinha deixado o cargo: também vai para a leitura
+SUSPENSA = re.compile(r"\b(TSE|TRE|STF|STJ|TJ|JUSTICA|LIMINAR|DESEMBARGADORA?|MINISTR[OA]|JUIZA?)\b.{0,60}\b(SUSPENDE|DERRUBA|REVERTE|ANULA)\b.{0,30}\b(CASSACAO|AFASTAMENTO)\b(?! D[OA] VICE)")
 # a investigação de um crime continua depois de o vice já ter assumido: "Polícia prende segundo suspeito pela execução do prefeito"
 _CRIME = r"\b(PRENDE|PRENDEM|PRES[OA]S?|INVESTIGAD[OA]S?|ACUSAD[OA]S?|CONFESSA|DENUNCIAD[OA]S?|INDICIAD[OA]S?|CONDENAD[OA]S?|MANDANTES?|INQUERITO)\b.{0,60}\b(EXECUCAO|ASSASSINATO|MORTE|HOMICIDIO) D[OA] PREFEIT"
-NAO_TROCA = re.compile(_CRIME + r"|\b(EX (VICE )?PREFEIT|SUSPEIT|FILH[OA] D|NET[OA] D|ESPOSA|MARIDO D|MAE D|PAI D|CARRO (D|COM)|CONTRA (O |A )?(CARRO|PREFEIT)|(SOBRINH|IRM|ENTEAD|CUNHAD|PRIM|AV)(O|A|AO) D[EOA] PREFEIT|HOMENAGEIA|NOVA YORK|FERIAS|VIAGEM|VIAJA|"
+NAO_TROCA = re.compile(_CRIME + r"|\b(EX (VICE )?PREFEIT|SUSPEIT|ENVOLVID[OA]S? (NA|NO|EM)|FILH[OA] D|NET[OA] D|ESPOSA|MARIDO D|MAE D|PAI D|CARRO (D|COM)|CONTRA (O |A )?(CARRO|PREFEIT)|(SOBRINH|IRM|ENTEAD|CUNHAD|PRIM|AV)(O|A|AO) D[EOA] PREFEIT|HOMENAGEIA|NOVA YORK|FERIAS|VIAGEM|VIAJA|"
                        r"DURANTE|AUSENCIA|CANDIDAT|HA \d+ ANOS|(19\d\d|20[01]\d|202[0-4])\b|SECRETARI[AO]|DIRETORIA|COORDENADORIA|RESPONSABILIDADE|"
                        r"VICE PREFEIT[OA]( D[EOA]S? [A-Z ]{3,30})? (E|FOI|SE|RENUNCIA|MORRE|PEDE)\b|(AFASTAMENTO|CASSACAO|RENUNCIA|MORTE|PRISAO) D[OA] VICE|"
                        r"(MANTEM|REJEITA|NEGA|ARQUIVA|ARQUIVAD[OA]|DERRUBA|REVERTE|ANULA|SUSPENDE|ENCERRA|PEDE|PEDEM|PEDIDOS? DE|TENTA)\b.{0,40}\b(CASSACAO|AFASTAMENTO|CASSAR|"
@@ -126,9 +134,11 @@ def tipo_manchete(titulo):
         return "partido"
     if VOLTA.search(t) and not re.search(r"\b(NEGA|BARRA|IMPEDE|PEDE|TENTA|EX PREFEIT[OA]|VICE|FERIAS|VIAGEM|(19\d\d|20[01]\d|202[0-4]))\b", t):
         return "entra"
+    if SUSPENSA.search(t) and not re.search(r"\bEX (VICE )?PREFEIT", t):
+        return "processo"
     if NAO_TROCA.search(t):
         return None
-    for tipo, regras in (("entra", ENTRA[:1]), ("sai", SAI), ("entra", ENTRA), ("processo", PROCESSO)):
+    for tipo, regras in (("entra", ENTRA[:2]), ("sai", SAI), ("entra", ENTRA), ("processo", PROCESSO)):
         if any(r.search(t) for r in regras):
             return tipo
     return None
@@ -590,7 +600,8 @@ class Prefeitos:
                 "partido_mudou": sum(1 for k, x in self.no_cargo.items() if x["papel"] in ("eleito", "vice") and x["partido"] and self.municipios[k][x["papel"]]
                                      and simples(x["partido"]) != simples(NOME_NOVO.get(self.municipios[k][x["papel"]]["partido"], self.municipios[k][x["papel"]]["partido"]))),
                 "auditados": len(aud), "auditados_certos": sum(a["resultado"] == "certo" for a in aud), "auditado_em": max((a["lido_em"] for a in aud), default=None),
-                "auditoria_ultima": [sum(a["resultado"] == "certo" for a in ultima), len(ultima)]}
+                "auditoria_ultima": [sum(a["resultado"] == "certo" for a in ultima), len(ultima)],
+                "auditoria_partido": [sum(a.get("partido_resultado") == r for a in self.auditoria) for r in ("certo", "errado")]}
 
 
 def conferir_com_diarios(p):

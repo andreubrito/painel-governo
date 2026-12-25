@@ -67,6 +67,18 @@ MANCHETES = [
     ("Prefeito de Serra Alta entrega novas moradias", None),
     ("Polícia prende segundo investigado pela execução do prefeito de Serra Alta", None),
     ("Polícia investiga execução do prefeito de Serra Alta", "sai"),
+    ("Prefeito de Serra Alta tem mandato cassado; vice assume", "entra"),
+    ("Câmara de Serra Alta aprova cassação do prefeito Zeca Amaral", "sai"),
+    ("Vice-prefeita de Serra Alta toma posse como interina", "entra"),
+    ("Prefeito de Serra Alta deve se afastar por 30 dias; vice assume", "sai"),
+    ("Prefeito de Serra Alta afastado pela Justiça recorre", "sai"),
+    ("Liminar do TSE suspende cassação e prefeito Zeca Amaral deve retornar ao comando da Prefeitura de Serra Alta", "entra"),
+    ("TSE suspende cassação e reconduz prefeito de Serra Alta ao cargo", "entra"),
+    ("Zeca Amaral obtém liminar no TSE e garante direito de reassumir Prefeitura de Serra Alta", "entra"),
+    ("TSE suspende cassação do prefeito de Serra Alta", "processo"),
+    ("TJ-SP suspende afastamento de prefeita de Serra Alta", "entra"),
+    ("Segundo envolvido na morte do prefeito de Serra Alta é preso", None),
+    ("Vice-prefeito de Serra Alta ficará afastado do cargo por duas semanas", None),
 ]
 
 ATO = """DECRETO Nº 10, DE 21 DE DEZEMBRO DE 2026

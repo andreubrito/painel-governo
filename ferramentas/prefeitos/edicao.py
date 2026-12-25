@@ -177,9 +177,11 @@ def leia_me(nome, data, c, conferencias, mudancas, anterior):
     for g in "ABC":
         t.append(f"| {g} | {prova[g]} | {mil(c['graus'][g])} | {parte(c['diarios_graus'].get(g)) if g != 'A' else 'é a própria prova'} | {parte(c['auditoria_graus'].get(g))} |")
     p = c["partidos_por"]
+    siglas = c.get("auditoria_partido") or [0, 0]
     t += ["", f"Partido: {mil(p.get('lido', 0))} por notícia ou ato, {mil(p.get('tse', 0))} por registro do TSE, {mil(p.get('eleicao', 0))} só com a sigla da eleição e {mil(p.get('nenhum', 0))} sem sigla encontrada. "
           f"Em {mil(c.get('partido_em_duvida', 0))} cidades duas fontes discordam, e a coluna `partido_duvida` diz como. "
-          "Nenhum órgão publica a filiação atual dos prefeitos. A sigla da eleição pode ter mudado.", "",
+          "Nenhum órgão publica a filiação atual dos prefeitos. A sigla da eleição pode ter mudado."
+          + (f" Na amostra lida à mão, {siglas[0]} de {sum(siglas)} siglas conferidas com matéria publicada depois da eleição estavam certas." if sum(siglas) else ""), "",
           "## Cuidados", "", "- É um retrato do dia. Cassação e afastamento se revertem com frequência, e uma troca das últimas semanas pode não aparecer, sobretudo no grau C.",
           "- Férias, viagem e licença curta não mudam o nome.", "- Linha \"a confirmar\" não traz nome. Não a complete com o eleito.", "- Datas no formato AAAA-MM-DD. Separador: ponto e vírgula. Texto em UTF-8.", "",
           "## Colunas", ""] + [f"- `{a}`: {b}" for a, b in COLUNAS]
