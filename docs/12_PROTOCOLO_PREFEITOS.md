@@ -1,6 +1,6 @@
 # Protocolo da base de prefeitos em exercício
 
-Versão 2, de 24/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque ele pretende abri-la ao público. **Ela ainda não está aberta.** Lugar, data, nome e canal de contato são decisão dele (seção 12).
+Versão 3, de 24/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque será pública. Em 24/12/2026 ele autorizou a abertura, ainda sem divulgação, e pediu prioridade para a precisão e para o partido atual (seção 12).
 
 No Brasil não há cadastro público, permanente e com data que diga quem é o prefeito hoje. O TSE publica quem foi eleito. As listas de prefeitos encontradas até aqui repetem a eleição de 2024 ou não dizem como tratam as trocas. Esta base responde a outra pergunta: **quem está no cargo na data do retrato, e que prova sustenta isso**.
 
@@ -41,6 +41,7 @@ Casos que costumam gerar erro:
 | Site da prefeitura | Nome do prefeito na página oficial | O país em rodízio | 75 dias | Parte dos sites recusa acesso automático e fica de fora |
 | DigiSUS (Ministério da Saúde) | Prefeito no relatório quadrimestral de gestão da saúde | O país em duas semanas | 150 dias | Perde metade das trocas. **Só entra quando mostra alguém diferente do eleito em 2024** |
 | Lista de notícias do GDELT | Manchete de posse, saída ou troca de partido | Diária | Aviso, não prova | Manchete não conta o fim da história |
+| TSE, contas anuais dos partidos | Contribuição de filiado, que mostra o partido depois da eleição | Semanal | Prova de partido, não de cargo | As contas de um ano só saem no ano seguinte |
 | Leitura caso a caso | Ato, decisão ou matéria com data e endereço | Mensal | 60 dias | Depende de haver publicação |
 
 Quanto cada cadastro acerta quando houve troca, medido em 22/12/2026 nas 172 cidades em que o prefeito não era mais o eleito em 2024:
@@ -71,7 +72,7 @@ O grau aparece em toda linha e em toda ficha. Quem usa a base escolhe o corte: p
 2. Duas fontes diferentes com a mesma pessoa trocam. Uma leitura com ato ou notícia também.
 3. Ato assinado vale mais que cadastro mais velho que ele.
 4. Notícia de posse ou de saída mais nova que a última prova com data deixa o município a confirmar, até a leitura.
-5. Toda dúvida entra na fila da leitura mensal, das maiores cidades para as menores.
+5. Toda dúvida entra na fila da leitura mensal, das maiores cidades para as menores. Entra também a cidade em que a Justiça suspendeu uma cassação ou um afastamento, porque o título da notícia não diz se o prefeito já tinha saído.
 6. Toda troca fica no registro, com o nome anterior, o novo, a data, o grau e a fonte. O registro não é apagado.
 
 ## 6. Partido
@@ -107,6 +108,23 @@ O erro é medido de três formas, e o resultado é público junto com a base.
 Resultado em 22/12/2026: 817 de 821 nomes dos graus B e C iguais aos de quem assinou no diário, ou 99,5% (intervalo de 95%: 98,8% a 99,8%). As quatro diferenças eram afastamentos temporários ou trocas recentes: Envira (AM), Antonina (PR), Rio dos Cedros (SC) e Sangão (SC), já corrigidas pela prova de grau A. Projetado para as cidades sem ato assinado, isso indica cerca de 22 nomes errados no país (entre 9 e 57).
 
 Segunda conferência, no mesmo dia, nos graus B e C: 3.825 dessas cidades têm relatório de gestão da saúde com o nome do prefeito, fonte que não entrou na conta. O nome é o mesmo em 3.740. Nas outras 85, quem estava velho era o relatório: 78 ainda traziam o prefeito de um mandato anterior, e sete, alguém que já não está no cargo. Nenhum nome errado foi achado na base. Em Governador Valadares (MG) e em Sorocaba (SP), por exemplo, ele mostra o vice, que governou enquanto o eleito esteve afastado, até o Supremo devolver o cargo. Como essa fonte percebe metade das trocas, ela não garante erro zero, mas indica que o risco está nas trocas recentes, e não nas antigas.
+
+Primeira amostra de 40 cidades, lida em 24/12/2026 sem ver a resposta da base:
+
+| O que se conferiu | Certos | Errados | Sem fonte que sirva |
+|---|---|---|---|
+| Nome, com fonte dos últimos 60 dias | 13 | 0 | 27 |
+| Partido, com matéria publicada depois da eleição | 12 | 0 | 28 |
+
+Em 25 das 27 cidades sem fonte recente, o nome achado em fonte mais velha ou sem data também era o da base. Nas outras duas, Americano do Brasil (GO) e Oliveira de Fátima (TO), nenhuma fonte de fora traz o nome. A amostra é pequena e tem mais resposta onde há imprensa: ela afasta um erro grande, e não mede um pequeno.
+
+**Varredura de trocas recentes.** No mesmo dia, buscas nacionais por tipo de acontecimento (cassação, afastamento, morte, renúncia, licença, posse) foram comparadas com a base. Mais de vinte casos já estavam certos. Dois nomes estavam errados, os dois no grau C, e uma dúvida pôde ser resolvida:
+
+- Campo Limpo Paulista (SP): a Câmara cassou o prefeito em 23/12, um dia antes. O alarme de notícias leu o título como processo sem efeito imediato.
+- Angical do Piauí (PI): o vice governa desde 03/11, com o prefeito em licença de saúde por cerca de três meses. O alarme não reconhecia "ficará três meses afastado".
+- Riacho dos Cavalos (PB): o TSE suspendeu a cassação e mandou manter ou reconduzir o prefeito.
+
+As regras do alarme foram corrigidas, testadas nesses títulos e refeitas sobre 10.200 manchetes guardadas. A varredura virou passo fixo da rodada mensal, porque acha o que a amostra sorteada não acha.
 
 **Limites que param a edição do mês:**
 
@@ -154,22 +172,25 @@ Crédito mínimo de quem usar a base: nome da base, edição, data do retrato e 
 - **Partido é dado pessoal sensível** na Lei Geral de Proteção de Dados (Lei 13.709/2018, art. 5º, II). A mesma lei dispensa o consentimento quando a própria pessoa tornou o dado público, sem afastar os direitos dela (art. 7º, § 4º), e manda respeitar a finalidade e a boa-fé de quem publicou (art. 7º, § 3º). Por isso a base só usa filiação publicada, diz de onde veio e atende a correção.
 - A base nunca usa relação de filiados obtida de outra forma.
 - Diários e sites trazem CPF, telefone e e-mail. Eles não são copiados, nem para rascunho, e a edição é varrida antes de sair.
-- Esta leitura da lei foi feita sem advogado. Uma revisão jurídica é condição para abrir a base (seção 12).
+- Esta leitura da lei foi feita sem advogado. A revisão jurídica continua recomendada antes da divulgação (seção 12).
 
-## 12. O que falta para abrir ao público
+## 12. Abertura ao público
 
-Decisões do André:
+O André autorizou a abertura em 24/12/2026, para uso acadêmico e de divulgação, sem anúncio por enquanto. A base fica no repositório `andreubrito/prefeitos-em-exercicio`, com página própria no GitHub Pages.
 
-- onde a base fica, com que nome e em que data;
-- a licença da própria base (sugestão: Creative Commons Atribuição 4.0, que exige crédito e permite qualquer uso);
-- quem assina e responde por ela, e o endereço para receber correções;
-- a revisão jurídica da parte de partidos e de dados pessoais.
+| Item | Situação em 24/12/2026 |
+|---|---|
+| Lugar, nome e responsável | Repositório próprio, "Prefeitos em exercício no Brasil", André Brito |
+| Licença | Creative Commons Atribuição 4.0 |
+| Correções | Pelas Issues do repositório, com cidade, nome certo e prova com data. Sem e-mail pessoal à vista |
+| País inteiro coletado pela rotina | Cumprido em 24/12/2026 |
+| Amostra de 40 dentro do limite | Cumprido: nenhum erro (seção 7) |
+| Duas edições seguidas aprovadas pela conferência automática | Cumprido: `2026-12` e `2026-12-r1` |
+| Primeira rodada mensal completa, feita pela tarefa agendada | Falta: 05/01/2027 |
+| Revisão jurídica de partidos e de dados pessoais | Falta. Recomendada antes de divulgar |
+| Registro com DOI no Zenodo | Falta. Depende da conta do André |
 
-Condições técnicas:
-
-- o país inteiro coletado pela rotina, sem lacuna;
-- uma rodada mensal completa, com a amostra de 40 dentro do limite;
-- duas edições seguidas aprovadas pela conferência automática.
+Até a divulgação, a página traz o pedido para não ser indexada por buscadores.
 
 ## 13. Versões deste protocolo
 
@@ -177,3 +198,4 @@ Condições técnicas:
 |---|---|---|
 | 1 | 22/12/2026 | Primeira versão |
 | 2 | 24/12/2026 | Entra o número da última candidatura no TSE, a pedido do André |
+| 3 | 24/12/2026 | Partido por registro do TSE posterior à eleição (postos já encerrados e contribuições de filiado), com aviso quando as fontes discordam; partido medido na amostra; varredura de trocas recentes; alarme de notícias corrigido; abertura autorizada pelo André |

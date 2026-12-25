@@ -29,7 +29,7 @@ sys.path.insert(0, RAIZ)
 from tratamento.nomes import mesma_pessoa, simples  # noqa: E402
 
 SITE = "https://painel-governo.vercel.app/recortes"
-AVISO = "Edição de teste, para conferência. Ainda não foi aberta ao público."
+AVISO = "Edição conferida, ainda sem divulgação. Leia o grau de prova e a data de cada linha antes de usar."
 MUNICIPIOS = 5569            # todos menos Brasília e Fernando de Noronha, que não elegem prefeito
 ACERTO_MINIMO = 0.98         # contra quem assinou no diário oficial, por grau de prova
 ERROS_NA_AMOSTRA = 1         # erros aceitos nos 40 da amostra do mês; com dois ou mais, a edição espera a causa ser corrigida

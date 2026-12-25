@@ -37,7 +37,8 @@ um registro mais novo com a sigla da eleição não passa, mas deixa um aviso na
 
 Amostra sorteada a cada mês entre os municípios confirmados, para medir o erro do painel. Quem lê procura o nome sem ver
 a resposta do painel e só depois compara: `ibge`, `municipio`, `uf`, `grau` (o da fila), `nome_lido`, `resultado` (`certo`, `errado` ou
-`sem_fonte`), `fonte`, `url` e `fonte_data`. A conta aparece na página Saúde dos dados.
+`sem_fonte`), `fonte`, `url` e `fonte_data`. Para medir a sigla, `partido_lido`, `partido_resultado`, `partido_fonte`, `partido_url` e
+`partido_fonte_data`, só com matéria de depois da eleição. A conta aparece na página Saúde dos dados.
 
 As leituras são feitas fora do site, por inteligência artificial, com a fonte à vista em cada caso, pelo método de
 `ferramentas/prefeitos/RODADA.md`. Só entra nome, cargo, partido e data; telefone, e-mail e documento não entram.
