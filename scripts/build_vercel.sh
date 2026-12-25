@@ -70,7 +70,7 @@ else
   echo "coleta: nenhuma; o dado do cache serve"
   MODO=(--so-recortes)
 fi
-if ! PAINEL_FOTOS_SEGUNDOS=30 PAINEL_FOLHAS_SEGUNDOS=60 PAINEL_CARREIRAS_SEGUNDOS=60 PAINEL_TEMPO_PAC=180 PAINEL_PRAZO_TOTAL=$PRAZO timeout 35m .venv/bin/python pipeline.py "${MODO[@]}"; then
+if ! PAINEL_FOTOS_SEGUNDOS=30 PAINEL_FOLHAS_SEGUNDOS=60 PAINEL_CARREIRAS_SEGUNDOS=60 PAINEL_TEMPO_PAC=180 PAINEL_TRILHAS=3 PAINEL_PRAZO_TOTAL=$PRAZO timeout 35m .venv/bin/python pipeline.py "${MODO[@]}"; then
   echo "ERRO: a rotina não deixou recortes válidos; a publicação anterior continua no ar" >&2
   exit 1
 fi

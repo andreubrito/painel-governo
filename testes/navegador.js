@@ -41,8 +41,8 @@ const ROTAS_PADRAO = [
   '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/parlamentar?id=camara-74784&aba=emendas', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
   '/emendas', '/emendas?casa=senado&ano=todos', '/emendas?aba=autores', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
-  '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=5300108', '/municipio?id=2605459',
-  '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=DF', '/busca?q=recife',
+  '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=2611606&aba=perfil', '/municipio?id=5300108', '/municipio?id=2605459',
+  '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=PE&aba=perfil', '/estado?uf=DF', '/busca?q=recife',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
 
@@ -1109,6 +1109,11 @@ const letraEToque = () => {
         });
         confere(al.h1 === 'Recife' && al.bandeira && al.mapa && al.encarte && al.dentro && al.vizinhos >= 6 && (!al.cartaNaBase || al.nome === 'Recife' && al.nomes >= 4 && al.vias) && al.camara && al.foto === al.fotoNaBase && al.abas === al.comPerfil && al.numeros === al.naBase && al.aberto >= 1, `${L} a cidade abre com quem governa${al.fotoNaBase ? ' e a foto' : ''}, o mapa com ${al.nomes} nomes, ${al.numeros} comparações, o que está em andamento e ${al.abas} abas`, al);
         confere(al.base.every((v, i) => al.fatos[i] === v) && (al.base.length < 4 || al.fatos.length === 6), `${L} os números básicos do alto são os da base (${al.fatos.join(', ')})`, { tela: al.fatos, base: al.base });
+        // na folha impressa, que no celular é o PDF, as notas ficam e a instrução de clique some
+        await pg.emulateMedia({ media: 'print' });
+        const papel = await pg.evaluate(() => { const t = [...document.querySelectorAll('.pg p')].map(e => e.innerText); return { nota: t.some(x => /O risco marca a do meio/.test(x)), clique: t.filter(x => /(^|\. )(Clique|Toque) /.test(x)) }; });
+        await pg.emulateMedia({ media: null });
+        confere((papel.nota || al.numeros < 1) && !papel.clique.length, `${L} a folha impressa traz as notas, sem instrução de clique`, papel);
         // cada comparação abre maior: a sigla em cada ponto, sem um em cima do outro, a posição certa e a volta para o botão
         await pg.click('.regs > button[data-cmp="pib"]'); await pg.waitForSelector('dialog[open] .cmpl');
         const lerJanela = () => pg.evaluate(async () => {
@@ -1134,6 +1139,14 @@ const letraEToque = () => {
           });
           confere(pf.tits.length >= 9 && ['Idade dos moradores', 'Condições de vida', 'Renda por pessoa', 'IDH', 'A economia por setor'].every(x => pf.tits.includes(x)) && pf.faixas === 18 && pf.moradores > 1.4e6 && pf.linhaAgua.includes(`${pf.agua}%`) && pf.oficial.length === 2 && pf.oficial[1].includes(pf.brasil.toLocaleString('pt-BR')) && pf.csv >= 4 && pf.linhas >= 4 && !pf.vazios, `${L} a aba Perfil traz ${pf.tits.length} quadros, com o PIB por habitante oficial (${pf.oficial.join(', ')})`, pf);
         }
+        // o estado de nome mais comprido no botão, e o ponto da cidade, que é maior: nada passa da janela nem encosta em outro
+        await vai('/municipio?id=2408003&comparar=pop'); await pg.waitForSelector('dialog[open] .cmpl');
+        const j3 = await pg.evaluate(() => {
+          const d = document.querySelector('dialog[open]'), c = d.querySelector('.jan__c'), ps = [...d.querySelectorAll('.cmpl circle')].map(e => { const b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, b.width / 2]; });
+          return { botoes: d.querySelector('.cmp__eu .troca').textContent, sobra: Math.max(d.scrollWidth - d.clientWidth, c.scrollWidth - c.clientWidth), pontos: ps.length, sobre: ps.reduce((a, x, i) => a + ps.slice(i + 1).filter(y => Math.hypot(x[0] - y[0], x[1] - y[1]) < x[2] + y[2] - .5).length, 0) };
+        });
+        confere(/Todas do Rio Grande do Norte/.test(j3.botoes) && j3.sobra <= 0 && j3.pontos > 5 && !j3.sobre, `${L} a comparação de Mossoró cabe na janela, com as ${j3.pontos} cidades sem um ponto em cima do outro`, j3);
+        await vai('/municipio?id=2611606'); await pg.waitForSelector('#ficha .regs');
         await pg.click('#aba-politica'); await pg.waitForSelector('#prefeitura');
         const f = await pg.evaluate(() => { const p = document.getElementById('prefeitura'), tp = p.textContent, cx = p.closest('.fx').textContent;
           return { aba: new URLSearchParams(location.search).get('aba'), eleito: /Na eleição/.test(cx) && /\d\d\/\d\d\/20\d\d/.test(cx), aviso: /Não existe cadastro público de prefeitos em exercício/.test(cx),
@@ -1274,6 +1287,12 @@ const letraEToque = () => {
         confere(lg.length >= 5 && new Set(lg).size === lg.length && !lg.some(t => { const m = t.replace(/R\$ /g, '').match(/^(.+) a (.+)$/); return m && m[1] === m[2]; }), `${L} a legenda do mapa do Amapá não repete limite`, { lg });
         await vai('/estado?uf=PE&aba=politica');
         const nBanc = await pg.evaluate(async () => { const d = await (await fetch('/recortes/uf/PE.json')).json(); return { tela: document.querySelectorAll('#bancada a[href^="/parlamentar"]').length, base: d.banc.length }; });
+        if (nBanc.base > 12) {   // no papel, a lista cortada diz de quantos; aberta, a nota some
+          const nota = async () => { await pg.emulateMedia({ media: 'print' }); const x = await pg.evaluate(() => { const e = document.querySelector('#bancada .so-papel'); return e && e.getClientRects().length ? e.innerText : ''; }); await pg.emulateMedia({ media: null }); return x; }, cortada = await nota();
+          await pg.click('#bancada [data-abre]');
+          const inteira = await nota();
+          confere(cortada.startsWith(`${nBanc.tela} de ${nBanc.base} nesta folha`) && !inteira, `${L} na folha impressa, a lista cortada diz quantos foram (${cortada.split('.')[0]})`, { cortada, inteira });
+        }
         await pg.click('#aba-municipios'); await pg.waitForSelector('#mapaE svg a'); await pg.click('[data-med="repasses"]'); await pg.waitForTimeout(300);
         await pg.fill('#qCidade', 'olinda'); await pg.waitForTimeout(400);
         const es = await pg.evaluate(() => ({ url: location.search, cidades: document.querySelectorAll('#mapaE svg a').length, linhas: [...document.querySelectorAll('#tCidades tbody tr')].map(t => t.textContent) }));
@@ -1308,6 +1327,15 @@ const letraEToque = () => {
           return { pares, duvidas: pac ? pac.lista.filter(x => x[6]).length : 0, soma: pac ? Math.abs(pac.lista.filter(x => !x[6]).reduce((a, x) => a + x[4], 0) - pac.valor) < 1 : true, tela: [...t.querySelectorAll('#novo-pac .bh li')].filter(l => /valor a conferir/.test(l.textContent)).length, nota: /Fora da soma/.test(t.textContent) };
         }, duvida || '2611606');
         confere(cd.pares.length >= 1 && cd.pares.every(x => x === 3) && (!duvida || cd.duvidas > 0) && cd.tela === cd.duvidas && cd.nota === cd.duvidas > 0 && (!cd.duvidas || cd.soma), `${L} os programas da cidade ao lado do estado e do país${cd.duvidas ? `, com ${cd.duvidas} valor(es) a conferir fora da soma` : ''}`, cd);
+        // moradias: entregues e por entregar somam as contratadas; as de contrato desfeito ficam fora da conta, e a página diz quantas são
+        for (const [rota, arq] of [['/municipio?id=3304557', 'municipio/3304557'], ['/estado?uf=PA', 'estado/PA']]) {
+          await vai(`${rota}&aba=programas`); await pg.waitForSelector('#painel-programas .q');
+          const mo = await pg.evaluate(async arq => {
+            const x = ((await (await fetch(`/recortes/${arq}.json`)).json()).prog || {}).mcmv, o = x && x.ogu, c = document.getElementById('mcmv'), fmt = v => v.toLocaleString('pt-BR');
+            return !o || !c ? null : { soma: o.entregues + o.vigentes === o.uh, tit: c.querySelector('h2').textContent, certo: `${fmt(o.entregues)} de ${fmt(o.uh)}`, desfeitas: o.desfeitas || 0, aviso: (c.textContent.match(/Fora da conta, ([\d.]+) moradia/) || [0, '0'])[1], quer: fmt(o.desfeitas || 0) };
+          }, arq);
+          if (mo) confere(mo.soma && mo.tit.includes(mo.certo) && mo.aviso === mo.quer, `${L} ${rota}: ${mo.certo} moradias entregues${mo.desfeitas ? `, com ${mo.quer} de contrato desfeito fora da conta` : ''}`, mo);
+        }
         // as contas da prefeitura: uma coluna por ano declarado, e o ano que não se sustenta sai do desenho com a página dizendo qual foi
         await vai('/municipio?id=3170701&aba=repasses'); await pg.waitForSelector('#painel-repasses .q');
         const ct = await pg.evaluate(async () => {
@@ -1320,20 +1348,20 @@ const letraEToque = () => {
     }
     // larguras entre os pontos medidos nas rotas: nenhuma tabela, barra ou texto sai do próprio bloco e cobre o vizinho
     // (24/12/2026: a tabela das cinco regiões passava 43 pixels para cima da coluna ao lado, em 900)
-    for (const r of so('meio', ['/', '/congresso', '/estados', '/emendas', '/municipios?aba=programas', '/parlamentar?id=camara-160541', '/municipio?id=2611606', '/estado?uf=PE', '/partido?sigla=PT', '/congresso/bancadas'])) {
+    for (const r of so('meio', ['/', '/congresso', '/estados', '/emendas', '/municipios?aba=programas', '/parlamentar?id=camara-160541', '/municipio?id=2611606', '/estado?uf=SP', '/partido?sigla=PT', '/congresso/bancadas'])) {
       const pg = await nav.newPage({ extraHTTPHeaders: extra }), ruins = [];
       try {
         await pg.setViewportSize({ width: 1280, height: 900 });
         await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
-        for (const w of [640, 900, 1000, 1081, 1180]) {
+        for (const w of [640, 900, 1000, 1081, 1180, 1200, 1366]) {
           await pg.setViewportSize({ width: w, height: 900 }); await pg.waitForTimeout(150);
           ruins.push(...await pg.evaluate(w => [...document.querySelectorAll('.tq,.q > *,.bh li,.rk li')].filter(e => e.offsetParent !== null).map(e => {
             const p = e.closest('.q') || e.parentElement, sai = Math.round(e.getBoundingClientRect().right - p.getBoundingClientRect().right);
             return sai > 1 ? `${w}: ${e.className || e.tagName} passa ${sai} px em “${(p.querySelector('h2') || {}).textContent || ''}”` : null;
-          }).filter(Boolean).slice(0, 4), w));
+          }).filter(Boolean).slice(0, 4).concat([...document.querySelectorAll('.abas--pg :is(span,small)')].filter(e => e.offsetParent !== null && e.scrollWidth > e.clientWidth).map(e => `${w}: “${e.textContent}” cortado na aba`)), w));
         }
       } catch (e) { ruins.push(e.message.slice(0, 200)); }
-      confere(!ruins.length, `${r}: nada sai do próprio bloco entre 640 e 1.180 pixels`, ruins);
+      confere(!ruins.length, `${r}: nada sai do próprio bloco nem é cortado na aba entre 640 e 1.366 pixels`, ruins);
       await pg.close();
     }
     // cabeçalho do computador numa linha só, de 861 a 1.920 pixels, no alto da página e depois de rolar

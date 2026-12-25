@@ -926,6 +926,7 @@ html:has(.jan[open]){overflow:hidden}
 /* as réguas de um quadro de largura inteira ficam na mesma linha, com o título em duas */
 .q.i > .regs{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 36px}.q.i > .regs > button > span:first-child{min-height:40px;align-items:flex-start}.q.i > .regs .fonte{max-width:none}
 .q.i > .regs:not(:has(> button:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
+.q.i > .regs:not(:has(> button:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
 .leg2 .r{width:2px;height:14px;border-radius:0;background:var(--ink)}
 .fch h3.h3--1{margin-top:18px}.fch .lado h3.h3--1{margin-top:0}.fch h3.h3--2{margin:44px 0 0;font-size:22px;line-height:29px;font-weight:400}.h3--2 b{font-weight:400;color:var(--area)}
 :is(.q.t,.q.p) :is(.dp--p,.dp--v) .dp__c .dp__e{display:none}
@@ -1114,24 +1115,26 @@ html:has(.jan[open]){overflow:hidden}
 
 /* ---------- impressão ---------- */
 /* impressão e PDF: folha A4 com o desenho do computador, reduzido. As barras são fundo de caixa: sem o ajuste de cor, sumiriam */
-.impresso{display:none}
+.impresso,.so-papel{display:none}
 @page{size:A4;margin:11mm 10mm}
 @media print{
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{zoom:.66}
   .pg{padding:0;max-width:none;min-height:0}
-  .tab-barra .bt,.tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.troca,.ampl,.carta__bt,.jan,.folha,.ver,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
+  .tab-barra .bt,.tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.troca,.ampl,.carta__bt,.jan,.folha,.ver,.so-tela,.tab-mais,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
   .abas :is(a,button):not([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]),.seg :is(a,button):not([aria-pressed="true"],[aria-current="true"]){display:none}
   .tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}
   .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3,h2 + .sub,.abas{break-after:avoid}
   .q.i:not(:has(.grafico)){break-inside:auto}.grafico{break-inside:avoid}details:is(.mais,:has(> summary.lnk)):not([open]){display:none}
-  .impresso{display:block}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
+  .impresso,.so-papel{display:block}.so-papel{margin:12px 0 0;font-size:13px;color:var(--sec)}.rodape{margin-top:28px}.rodape,.cs__linha{padding-left:0;padding-right:0}
 }
 
 /* ---------- telas menores ---------- */
 @media screen and (min-width:1081px) and (max-width:1180px){.q.t .tq :is(th,td){padding-right:12px}.q.t .tq :is(th,td):last-child{padding-right:0}}
 @media screen and (max-width:1100px){
 }
+@media screen and (min-width:1081px){.abas--pg:has(> :nth-child(7)) button{padding:0 10px}}
+html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alguma aba não cabe inteira: saem todas (P.abasDaFicha mede) */
 @media screen and (max-width:1279px){
   .tipos:has(> :nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -1141,7 +1144,8 @@ html:has(.jan[open]){overflow:hidden}
   .ests{grid-template-columns:repeat(4,minmax(0,1fr))}
   .fx{gap:0 48px}
   .q + .q:not(.i)::before{left:-24px}
-  html:has(.abas--pg){--abas:58px}.abas--pg button{padding:0 10px;font-size:17px}.abas--pg small{display:none}
+  /* o nome comprido (“Emendas e cidades”) fica inteiro e toma a largura dos curtos */
+  html:has(.abas--pg){--abas:58px}.abas--pg{grid-auto-columns:minmax(min-content,1fr)}.abas--pg button{padding:0 10px;font-size:17px}.abas--pg small{display:none}
   .fatos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .q.t{grid-column:1/-1}.q.t + .q.t{margin-top:36px}.q.t + .q.t::before{display:none!important}
   .tipos{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1229,6 +1233,7 @@ html:has(.jan[open]){overflow:hidden}
   .cmp__m{flex-wrap:nowrap;margin:16px calc(-1*var(--m)) 0;padding:0 var(--m);overflow-x:auto;scrollbar-width:none}.cmp__m::-webkit-scrollbar{display:none}
   .fch .cmp__m button{flex:none;min-height:44px;border-radius:22px;font-size:16px}
   .cmp__eu{margin-top:18px}.cmp__eu strong{font-size:36px;line-height:44px}
+  .cmp__eu .troca{max-width:100%}.fch .cmp__eu .troca button{min-width:0;padding:4px 13px;white-space:normal}   /* "Todas do Rio Grande do Norte" em duas linhas */
   .cmp__l{columns:2;column-gap:28px}.cmp__l li{padding:9px 0 10px;font-size:16px}
   .fch .troca{border-radius:24px}.fch .troca button{min-height:44px;border-radius:21px;font-size:15px}
   .fch .carta__bt{width:44px;height:44px;padding:0;justify-content:center;border-radius:22px}.carta__bt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
