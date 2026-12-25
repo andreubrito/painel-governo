@@ -85,6 +85,8 @@ Nenhum órgão publica a filiação atual dos prefeitos. O TSE só divulga a rel
 | **registro do TSE** | Depois da eleição, a pessoa assumiu posto de direção no partido (em vigor ou já encerrado), contribuiu como filiada ou concorreu em 2026. Ou dirige, desde antes da eleição, o partido por que se elegeu |
 | **eleição** | Sigla em que a pessoa concorreu. Pode ter mudado, e a base diz isso |
 
+**Posto renovado não prova troca.** Quando uma comissão vence, o partido costuma registrar de novo no TSE a mesma lista, com quem já saiu dele. Se o posto tomado depois da eleição repete um que a pessoa já tinha no mesmo partido (o mesmo cargo, ou outro logo em seguida) e ela concorreu por outra sigla, o registro não vale como prova de troca. A base fica com a sigla da candidatura e avisa. São 26 cidades em 24/12/2026.
+
 As contribuições vêm das contas anuais que os partidos entregam ao TSE, na linha "contribuições de filiados", que a lei distingue das doações de quem não é filiado. Valem com três travas: só pagamento feito depois da eleição, só com dois pagamentos ou mais, e só quando o CPF do contribuinte é o do candidato registrado no TSE. Sem CPF para comparar, o nome tem de ser igual e a conta, a do diretório da própria cidade. Doação comum não prova filiação e não é usada.
 
 Quando as fontes discordam:
@@ -151,9 +153,12 @@ As regras do alarme foram corrigidas, testadas nesses títulos e refeitas sobre 
 | União Brasil de São Paulo, página do partido | 34 | 33 | 1 | 0 |
 | Progressistas do Piauí, imprensa, maio de 2026 | 27 | 23 | 4 | 0 |
 | Prefeitos das capitais, imprensa, dezembro de 2026 | 26 | 25 | 0 | 1 |
-| **Total** | **237** | **222** | **8** | **7** |
+| Prefeitos da Paraíba, imprensa, outubro de 2026 | 223 | 218 | 1 | 4 |
+| **Total** | **460** | **440** | **9** | **11** |
 
-A base estava certa em 230 dos 237 casos (97%), e os sete foram corrigidos. A conta não vale para o país inteiro: as listas são de dois partidos grandes, de um estado e das capitais. Partido continua sendo a informação menos segura da base.
+A base estava certa em 449 dos 460 casos (98%), e os 11 foram corrigidos. A comparação da Paraíba foi feita depois das outras correções. A conta não vale para o país inteiro: cada lista é de um partido num estado, da Paraíba ou das capitais, e em parte elas repetem a sigla da eleição.
+
+Na direção contrária, seis prefeitos que a base punha no PSD de Minas não estavam na página do partido. Os seis tinham só posto renovado no TSE, e daí veio a regra da seção 6. Partido continua sendo a informação menos segura da base.
 
 **Limites que param a edição do mês:**
 
@@ -228,4 +233,4 @@ Até a divulgação, a página traz o pedido para não ser indexada por buscador
 | 1 | 22/12/2026 | Primeira versão |
 | 2 | 24/12/2026 | Entra o número da última candidatura no TSE, a pedido do André |
 | 3 | 24/12/2026 | Partido por registro do TSE posterior à eleição (postos já encerrados e contribuições de filiado), com aviso quando as fontes discordam; partido medido na amostra; varredura de trocas recentes; alarme de notícias corrigido; abertura autorizada pelo André |
-| 4 | 24/12/2026 | Alarme de filiação também pelo nome do prefeito, releitura das manchetes desde a eleição de 2024, lista do que não prova partido, aviso de mudança em grupo e comparação com listas publicadas |
+| 4 | 24/12/2026 | Alarme de filiação também pelo nome do prefeito, releitura das manchetes desde a eleição de 2024, lista do que não prova partido, aviso de mudança em grupo, posto renovado que não prova troca e comparação com listas publicadas |

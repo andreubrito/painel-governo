@@ -262,6 +262,26 @@
    "fonte": "ES Brasil",
    "url": "https://esbrasil.com.br/psdb-sem-prefeitos-espirito-santo-desfiliacoes/",
    "fonte_data": "2025-12-09"
+  },
+  {
+   "ibge": "2509404",
+   "municipio": "Mogeiro",
+   "uf": "PB",
+   "nome": "ANTONIO JOSE FERREIRA",
+   "partido": "MDB",
+   "fonte": "Página PB",
+   "url": "https://www.paginapb.com.br/2026/03/prefeito-antonio-ferreira-adere-cicero.html",
+   "fonte_data": "2026-03-16"
+  },
+  {
+   "ibge": "2502805",
+   "municipio": "Brejo do Cruz",
+   "uf": "PB",
+   "nome": "TALES TORRICELLI DE SOUSA COSTA E SILVA",
+   "partido": "REPUBLICANOS",
+   "fonte": "Clinton Medeiros",
+   "url": "https://clintonmedeiros.com.br/2026/03/hugo-motta-elogia-tales-de-brejo-do-cruz-tem-posicao/",
+   "fonte_data": "2026-03-25"
   }
  ],
  "auditoria": [],
