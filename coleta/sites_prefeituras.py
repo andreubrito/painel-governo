@@ -182,6 +182,8 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         with open(os.path.join(base_anterior, "sites.json"), encoding="utf-8") as f:
             d = json.load(f)
     alvos = _alvos(os.path.dirname(os.path.abspath(base_anterior or destino)))
+    if not alvos:
+        raise RuntimeError("sites das prefeituras: nenhum prefeito eleito na base do TSE para procurar")
     idade = lambda k: (hoje - dt.date.fromisoformat(d[k]["em"])).days if k in d else 999
     # quem não tem outra confirmação volta a cada 10 dias; os demais, a cada 45
     fila = sorted((a for a in alvos if idade(a[0]) >= (10 if a[4] else 45)), key=lambda a: (not a[4], -idade(a[0]), a[0]))

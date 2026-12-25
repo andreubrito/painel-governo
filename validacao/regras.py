@@ -42,6 +42,17 @@ def regra_materias(materias, arquivos):
     return ("ok" if materias >= minimo else "erro"), f"{materias} matérias em português em {arquivos} arquivos do GDELT (mínimo: {minimo})"
 
 
+def regra_sites(lidos, fila):
+    """Sites de prefeitura visitados nesta coleta. Devolve (nivel, mensagem).
+
+    Cada site volta a ser visto em 10 ou 45 dias (coleta/sites_prefeituras.py). Com todos no prazo, a coleta não visita nenhum, e isso
+    não é falha. Falha é ter site por visitar e não conseguir ler nenhum.
+    """
+    if not lidos and not fila:
+        return "ok", "nenhum site de prefeitura por visitar: todos foram vistos dentro do prazo"
+    return ("ok" if lidos else "erro"), f"{lidos} sites de prefeitura lidos nesta coleta" + (f"; {fila} por ler" if fila else "")
+
+
 def _nome_prop(t, n, a):
     return f"{t} {n}/{a}"
 
@@ -334,7 +345,7 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if sem <= 0.1 * (lidos + sem) else aviso)(f"arquivos do GDELT sem resposta: {sem} de {lidos + sem}")
         elif fonte == "sites_prefeituras":
             r = resumo or {}
-            (ok if r.get("lidos_agora", 0) else erro)(f"{r.get('lidos_agora')} sites de prefeitura lidos nesta coleta")
+            regras.append(regra_sites(r.get("lidos_agora") or 0, r.get("fila") or 0))
             (ok if r.get("com_nome", 0) else erro)(f"{r.get('com_nome')} sites mostram o nome de quem está no cargo, em {r.get('sites_vistos')} visitados nos últimos meses")
         elif fonte == "tse":
             import csv
