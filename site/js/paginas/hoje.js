@@ -14,7 +14,7 @@
   // "A, B e C"; passando do limite, "A, B, C e mais 4"
   function enumera(itens, limite) {
     const mostra = itens.slice(0, limite || itens.length), resto = itens.length - mostra.length;
-    if (resto) return `${mostra.join(', ')} e mais ${num(resto)}`;
+    if (resto) return `${mostra.join(', ')} e mais\u00a0${num(resto)}`;
     return mostra.length > 1 ? `${mostra.slice(0, -1).join(', ')} e ${mostra[mostra.length - 1]}` : (mostra[0] || '');
   }
   // texto da fonte para o meio de uma frase: "TRANSFORMADA EM NORMA JURÍDICA" → "transformada em norma jurídica"
@@ -131,7 +131,7 @@
   function grupoPrazo(d, g) {
     const nomes = g.filter(p => p.apelido).map(p => esc(p.apelido)), k = Math.min(3, nomes.length);
     return `<li class="item">${quandoVence(d, g[0].dias)}
-      <div class="item__o"><div class="item__tit">${P.maiuscula(enumera(porTipo(g)))}</div>${k ? `<p class="item__txt">${g.length > k ? `${nomes.slice(0, k).join(', ')} e mais ${num(g.length - k)}` : enumera(nomes)}</p>` : ''}
+      <div class="item__o"><div class="item__tit">${P.maiuscula(enumera(porTipo(g)))}</div>${k ? `<p class="item__txt">${g.length > k ? `${nomes.slice(0, k).join(', ')} e mais\u00a0${num(g.length - k)}` : enumera(nomes)}</p>` : ''}
       <button type="button" class="lnk" data-dia="${d}">Ver ${g.length > 9 ? 'a lista' : `os ${num(g.length)}`}</button></div><span></span></li>`;
   }
   // o calendário: as semanas inteiras de hoje até o fim da janela de 30 dias; o dia com prazo é um botão, e quanto mais prazos, mais escuro
@@ -254,7 +254,7 @@
   function novo(h, meta) {
     const and = blocoAndamentos(h), mpvs = blocoMpvs(h), vots = blocoVotacoes(h), mud = blocoMudancas(h), todos = [and, mpvs, vots, mud];
     const cheios = todos.filter(b => b.html), vazios = todos.filter(b => !b.html);
-    el('tDesde').textContent = `Novo desde ${diaSemana(h.desde)}, ${ddmm(h.desde)}`;
+    el('tDesde').innerHTML = `Novo desde <span class="nw">${diaSemana(h.desde)}, ${ddmm(h.desde)}</span>`;
     // o que entrou, contado; o que não teve registro, dito na mesma linha
     el('hojeDesde').textContent = `${cheios.length ? P.maiuscula(enumera(cheios.map(b => b.conta))) + '. ' : ''}${vazios.length ? `Sem ${enumera(vazios.map(b => b.vazio)).replace(/ e (?!.* e )/, ' nem ')}.` : ''}`;
     const bloco = b => `<h2>${b.tit}</h2>${b.sub ? `<p class="sub">${b.sub}</p>` : ''}${b.html}`;
@@ -309,7 +309,7 @@
   // ---------- agenda: hoje e o que vem depois ----------
   function evento(e) {
     const sobra = (e.n_exec || 0) - (e.executivo || []).length;
-    const exec = comExecutivo(e) ? `<p class="item__txt">Do Executivo: ${e.executivo.map(k => `<span class="nw">${lProp(k)}</span>`).join(', ')}${sobra > 0 ? ` e mais ${num(sobra)}` : ''}</p>` : '';
+    const exec = comExecutivo(e) ? `<p class="item__txt">Do Executivo: ${e.executivo.map(k => `<span class="nw">${lProp(k)}</span>`).join(', ')}${sobra > 0 ? ` e mais\u00a0${num(sobra)}` : ''}</p>` : '';
     // o título da sessão costuma repetir o tipo ("Sessão Deliberativa Extraordinária"): fica o mais completo dos dois
     const tipo = String(e.tipo || ''), tit = String(e.titulo || '').trim().replace(/SESSÃO/g, 'sessão').replace(/\.$/, '');
     const oque = !tit || /^Discussão e votação de propostas legislativas$/i.test(tit) ? tipo : P.semAcento(tit).startsWith(P.semAcento(tipo)) ? tit : `${tipo}. ${tit}`;
