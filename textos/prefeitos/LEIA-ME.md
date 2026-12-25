@@ -1,6 +1,6 @@
 # Prefeitos em exercício: casos lidos
 
-Não existe no Brasil um cadastro público que diga quem é o prefeito hoje. O painel cruza as fontes por programa
+Os cadastros públicos que trazem o nome do prefeito demoram a registrar as trocas ou não dizem a data. O painel cruza as fontes por programa
 (`tratamento/prefeitos.py`), e o que elas não resolvem é lido caso a caso, uma vez por mês. O resultado da leitura
 fica aqui, um arquivo por rodada (`AAAA-MM-DD.json`, a data em que os casos foram lidos).
 
@@ -32,6 +32,12 @@ um registro mais novo com a sigla da eleição não passa, mas deixa um aviso na
 - `fonte`, `url`, `fonte_data`: quem publicou, o endereço da matéria e a data dela. Convite, promessa ou "deve se filiar" não entra.
 - `conferido_em`: só quando o caso estava em conflito com o TSE e quem leu procurou a notícia seguinte e confirmou a sigla. Tira o aviso até
   aparecer um registro do TSE mais novo que essa data. Sem confirmação, deixe em branco: o aviso é a resposta honesta.
+
+## Pasta `filiados`
+
+Um arquivo por extração da lista de filiados do TSE (`AAAA-MM-DD.json`, a data da lista), feito por `ferramentas/prefeitos/filiados.py`. Traz só quem está no
+cargo: município, nome, sigla e data da filiação. Sigla vazia: a pessoa não estava em partido nenhum naquela data. Vale a lista mais nova. Quando sai outra,
+apague a anterior.
 
 ## Campos de `migracoes`
 

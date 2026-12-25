@@ -10,8 +10,10 @@ Serviços (cdn.tse.jus.br/estatistica/sead/odsele, testados em 22/12/2026):
 Prefeito que concorre a outro cargo renuncia até seis meses antes da eleição (Constituição, art. 14, § 6º): quem aparece
 candidato a outro cargo em 2026 deixou a prefeitura.
 
-Partido atual: o TSE não publica a lista de filiados com nome fora do período de registro de candidatura (o serviço
-filia-consulta.tse.jus.br responde 503 em 24/12/2026), mas publica dois registros que só um filiado tem, com data:
+Partido atual: o TSE só divulga a relação de filiados em período eleitoral (Resolução 23.596/2019, art. 26); fora dele, a página
+filia2-consulta.tse.jus.br oferece só a certidão da própria pessoa (visto no navegador em 25/12/2026) e recusa a nuvem (403).
+A lista entra pela cópia da Base dos Dados (ferramentas/prefeitos/filiados.py), com a data dela. Aqui saem dois
+registros que só um filiado tem, também com data, e que mostram trocas feitas depois da lista:
   posto de direção     quem dirige o partido na cidade, no estado ou no país. Vale o posto em vigor e também o já vencido, porque comissão
                        provisória vence em poucos meses: tomar posse nela em 2026 prova o partido em 2026. Quando o partido só registrou de
                        novo a lista de antes da eleição (`renovado`), o posto sai como "posto antigo" e não prova troca de sigla

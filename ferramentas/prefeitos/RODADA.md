@@ -47,6 +47,8 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
    Saída anunciada pode ser desfeita (Cajueiro da Praia/PI, dezembro de 2025): procure a notícia seguinte.
    Nos casos em que a matéria e o TSE discordam (`partido_duvida` na base), procure a notícia seguinte. Se ela confirma a matéria, repita a
    entrada em `partidos` com `conferido_em`; se confirma o TSE, escreva a sigla nova com essa fonte; sem prova, não mexa, e o aviso continua.
+   **Lista de filiados do TSE.** Vale a extração em `textos/prefeitos/filiados/`. Extração nova de acesso livre depende de uma consulta no BigQuery, numa
+   conta Google: `python3 -m ferramentas.prefeitos.filiados --consulta` mostra a consulta. Peça ao André só quando houver extração mais nova que a da pasta.
 4. Faça a auditoria: ache o nome de cada município da amostra por uma fonte sua, com data dos últimos 60 dias.
    Só depois de anotar os 40, abra `https://painel-governo.vercel.app/recortes/municipios.json` e compare. Diferença de
    grafia não é erro; pessoa diferente é. Erro achado vira também uma leitura, com `corrige: true`. Com dois erros ou mais, ache a
