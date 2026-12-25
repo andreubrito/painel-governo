@@ -52,7 +52,9 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
    grafia não é erro; pessoa diferente é. Erro achado vira também uma leitura, com `corrige: true`. Com dois erros ou mais, ache a
    causa e corrija a regra ou a fonte antes da edição do mês. Na mesma pesquisa, anote também o partido (`partido_lido` e
    `partido_resultado`: `certo`, `errado` ou `sem_fonte`), só com fonte publicada depois da eleição: é assim que se mede o erro da sigla.
-5. Grave `textos/prefeitos/DIA.json` com `lido_em`, `leituras`, `partidos` e `auditoria` (campos em `textos/prefeitos/LEIA-ME.md`).
+   Ida em grupo sem os nomes vai em `migracoes`, e a fila (`prefeitos_fila.json`) traz as que estão abertas: procure primeiro os nomes delas, cidade por cidade.
+   A busca que mais acha é a do estado com o partido e o nome de quem comanda a sigla lá ("prefeito se filia PSD Bahia Otto Alencar").
+5. Grave `textos/prefeitos/DIA.json` com `lido_em`, `leituras`, `partidos`, `migracoes` e `auditoria` (campos em `textos/prefeitos/LEIA-ME.md`).
 6. Rode `python3 testes/conferir_prefeitos.py` e corrija até passar.
 7. Publique: commit só de `textos/prefeitos/` (prefixo `data:`), pedido de revisão e, com os testes verdes, merge (squash). Confira
    que a rotina depois do merge terminou e que dois ou três casos lidos aparecem certos no site.

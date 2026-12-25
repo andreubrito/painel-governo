@@ -249,9 +249,20 @@ def ler_partidos(pasta=LEITURAS):
     return {k: sorted(v, key=lambda x: x["fonte_data"], reverse=True) for k, v in por.items()}
 
 
+def ler_migracoes(pasta=LEITURAS):
+    """Idas em grupo de um partido a outro, num estado, em que a imprensa deu o número e não os nomes. Não mudam a sigla de ninguém: só avisam."""
+    por = {}
+    for a in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+        if re.fullmatch(r"\d{4}-\d\d-\d\d(-\d{4})?\.json", a):
+            for x in _ler(os.path.join(pasta, a)).get("migracoes") or []:
+                por[(x["uf"], x["de"], x["para"])] = x        # a leitura mais nova da mesma ida substitui a anterior; `encerrada` tira o aviso
+    return [x for x in por.values() if not x.get("encerrada")]
+
+
 class Prefeitos:
-    def __init__(self, base, hoje=None, leituras=None, nomear=str.title, partidos=None, sem_diario=False):
+    def __init__(self, base, hoje=None, leituras=None, nomear=str.title, partidos=None, sem_diario=False, migracoes=None):
         self.base, self.nomear, self.sem_diario = base, nomear, sem_diario
+        self.migracoes = migracoes if migracoes is not None else ler_migracoes() if leituras is None else []
         self.hoje = hoje or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
         self.leituras, self.auditoria = ler_leituras() if leituras is None else leituras
         self.partidos = partidos if partidos is not None else ler_partidos() if leituras is None else {}
@@ -464,6 +475,13 @@ class Prefeitos:
                 return c[2], "partido na eleição de 2024", c[3], None, None
         return (None,) * 5
 
+    def _migracao(self, ibge, partido, data):
+        """Aviso de que a sigla pode ter mudado numa ida em grupo noticiada sem os nomes, para quem não tem prova mais nova que a notícia."""
+        for x in self.migracoes:
+            if partido and x["uf"] == self.municipios[ibge]["uf"] and simples(x["de"]) == simples(partido) and (data or "") < x["fonte_data"]:
+                return f"{x['aviso']} ({x['fonte']}, {_br(x['fonte_data'])})."
+        return None
+
     def _decidir(self, ibge):
         m, L = self.municipios[ibge], self.leituras.get(ibge)
         provas = sorted(self.provas[ibge], key=lambda p: p["data"], reverse=True)
@@ -596,13 +614,15 @@ class Prefeitos:
                      "O eleito concorreu em 2026 e deixou o cargo; falta uma fonte que confirme a posse do vice."
 
         partido, partido_fonte, partido_data, partido_url, partido_duvida = self._partido(ibge, papel, nome, L if nome and L and L.get("nome") and mesma_pessoa(nome, L["nome"]) else None) if nome else (None,) * 5
+        em_grupo = None if partido_duvida else self._migracao(ibge, partido, partido_data)
+        partido_duvida = partido_duvida or em_grupo
         troca_partido = next((a for a in recentes if a["tipo"] == "partido" and (not a["cita"] or papel in a["cita"]) and a["data"] > (partido_data or "")), None)      # mais nova que a prova do partido
         processo = next((a for a in recentes if a["tipo"] == "processo" and a["data"] > max(prova_datada, (L or {}).get("lido_em") or "")), None)
         pessoa = self._pessoa(ibge, papel, nome) if nome else {}
         registros = {p["fonte"] for p in a_favor} - {"diario"}
         grau = None if motivo else "A" if lido or posse or any(p["fonte"] == "diario" for p in a_favor) else "B" if len(registros) >= 2 else "C"
         return {"nome": nome, "urna": pessoa.get("urna"), "papel": papel, "situacao": "a_confirmar" if motivo else sit, "sit_provavel": sit, "desde": desde,
-                "partido": partido, "partido_fonte": partido_fonte, "partido_data": partido_data, "partido_url": partido_url, "partido_duvida": partido_duvida, "confirmado_por": unicos,
+                "partido": partido, "partido_fonte": partido_fonte, "partido_data": partido_data, "partido_url": partido_url, "partido_duvida": partido_duvida, "partido_em_grupo": bool(em_grupo), "confirmado_por": unicos,
                 "conferido_em": max((c[1] for c in unicos if c[1]), default=None), "grau": grau, "motivo": motivo, "aviso": aviso, "aviso_partido": troca_partido, "processo": processo,
                 "substituto": substituto, "obs": nota or ((L.get("obs") or None) if L and L["situacao"] != "a_confirmar" else None)}
 
@@ -616,7 +636,7 @@ class Prefeitos:
         for ibge, n in self.no_cargo.items():
             m = self.municipios[ibge]
             por = "dúvida" if n["situacao"] == "a_confirmar" else "temporário" if n["situacao"] in ("vice_exercicio", "interino") else \
-                  "substituição" if n["substituto"] and n["substituto"]["dias"] >= 7 else "processo" if n["processo"] else "partido" if n["aviso_partido"] or n["partido_duvida"] else None
+                  "substituição" if n["substituto"] and n["substituto"]["dias"] >= 7 else "processo" if n["processo"] else "partido" if n["aviso_partido"] or n["partido_duvida"] and not n["partido_em_grupo"] else None
             if por:
                 self.fila.append({"ibge": ibge, "municipio": m["nome"], "uf": m["uf"], "pop": m["pop"], "por": por, "motivo": n["motivo"] or (por == "partido" and n["partido_duvida"]) or None, "nome": n["nome"],
                                   "eleito": (m["eleito"] or {}).get("nome"), "vice": (m["vice"] or {}).get("nome"),
@@ -637,7 +657,7 @@ class Prefeitos:
                 "confirmados_30_dias": sum(bool(x["conferido_em"]) and len(x["conferido_em"]) >= 10 and self._dias(x["conferido_em"]) <= 30 for x in conf),
                 "partido_atual": sum(bool(x["partido"]) and not x["partido_fonte"].startswith("partido na eleição") for x in conf),
                 "partido_depois_da_eleicao": sum(bool(x["partido"]) and (x["partido_data"] or "") > ELEICAO_2024 for x in conf),
-                "partido_em_duvida": sum(bool(x["partido_duvida"]) for x in conf),
+                "partido_em_duvida": sum(bool(x["partido_duvida"]) for x in conf), "partido_em_grupo": sum(x["partido_em_grupo"] for x in conf),
                 "partido_mudou": sum(1 for k, x in self.no_cargo.items() if x["papel"] in ("eleito", "vice") and x["partido"] and self.municipios[k][x["papel"]]
                                      and simples(x["partido"]) != simples(NOME_NOVO.get(self.municipios[k][x["papel"]]["partido"], self.municipios[k][x["papel"]]["partido"]))),
                 "auditados": len(aud), "auditados_certos": sum(a["resultado"] == "certo" for a in aud), "auditado_em": max((a["lido_em"] for a in aud), default=None),

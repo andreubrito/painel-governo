@@ -1,6 +1,6 @@
 # Protocolo da base de prefeitos em exercício
 
-Versão 3, de 24/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque será pública. Em 24/12/2026 ele autorizou a abertura, ainda sem divulgação, e pediu prioridade para a precisão e para o partido atual (seção 12).
+Versão 4, de 24/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque será pública. Em 24/12/2026 ele autorizou a abertura, ainda sem divulgação, e pediu prioridade para a precisão e para o partido atual (seção 12).
 
 No Brasil não há cadastro público, permanente e com data que diga quem é o prefeito hoje. O TSE publica quem foi eleito. As listas de prefeitos encontradas até aqui repetem a eleição de 2024 ou não dizem como tratam as trocas. Esta base responde a outra pergunta: **quem está no cargo na data do retrato, e que prova sustenta isso**.
 
@@ -110,6 +110,8 @@ Aviso nenhum muda a sigla. Ela só muda com a matéria que afirma a filiação o
 - presença em ato de filiação alheia, apoio a candidato e reunião de "prefeitos parceiros";
 - anúncio de saída, enquanto não houver sinal de que ela aconteceu. Em dezembro de 2025, um prefeito do Piauí anunciou que deixaria o partido e nove dias depois refez o acordo.
 
+**Mudança em grupo sem os nomes.** Às vezes a imprensa conta quantos prefeitos trocaram de partido num estado e não publica quem são. Em 02/11/2026, um jornal contou 40 prefeitos de Goiás no PSD, a maioria vinda do União, e citou três. A base não adivinha: a sigla fica, e a coluna `partido_duvida` avisa, em todas as cidades do estado com aquela sigla e prova mais antiga que a notícia, que ela pode ter mudado. O aviso sai de cada cidade quando aparece prova mais nova. Mudança só anunciada para o futuro não gera aviso.
+
 Quando a notícia só diz que a pessoa saiu do partido, a sigla fica vazia. Partido que mudou de nome depois da eleição aparece com o nome novo (o PMB é Democrata desde dezembro de 2025).
 
 ## 7. Como o erro é medido
@@ -140,6 +142,18 @@ Em 25 das 27 cidades sem fonte recente, o nome achado em fonte mais velha ou sem
 - Riacho dos Cavalos (PB): o TSE suspendeu a cassação e mandou manter ou reconduzir o prefeito.
 
 As regras do alarme foram corrigidas, testadas nesses títulos e refeitas sobre 10.200 manchetes guardadas. A varredura virou passo fixo da rodada mensal, porque acha o que a amostra sorteada não acha.
+
+**Partido contra listas publicadas.** Em 24/12/2026, quatro listas de prefeitos com sigla, publicadas por terceiros e que a base ainda não usava, foram comparadas nome a nome com ela:
+
+| Lista | Prefeitos | Mesma sigla | A base tinha notícia mais nova | A base estava velha |
+|---|---|---|---|---|
+| PSD de Minas Gerais, página do partido | 150 | 141 | 3 | 6 |
+| União Brasil de São Paulo, página do partido | 34 | 33 | 1 | 0 |
+| Progressistas do Piauí, imprensa, maio de 2026 | 27 | 23 | 4 | 0 |
+| Prefeitos das capitais, imprensa, dezembro de 2026 | 26 | 25 | 0 | 1 |
+| **Total** | **237** | **222** | **8** | **7** |
+
+A base estava certa em 230 dos 237 casos (97%), e os sete foram corrigidos. A conta não vale para o país inteiro: as listas são de dois partidos grandes, de um estado e das capitais. Partido continua sendo a informação menos segura da base.
 
 **Limites que param a edição do mês:**
 
@@ -214,3 +228,4 @@ Até a divulgação, a página traz o pedido para não ser indexada por buscador
 | 1 | 22/12/2026 | Primeira versão |
 | 2 | 24/12/2026 | Entra o número da última candidatura no TSE, a pedido do André |
 | 3 | 24/12/2026 | Partido por registro do TSE posterior à eleição (postos já encerrados e contribuições de filiado), com aviso quando as fontes discordam; partido medido na amostra; varredura de trocas recentes; alarme de notícias corrigido; abertura autorizada pelo André |
+| 4 | 24/12/2026 | Alarme de filiação também pelo nome do prefeito, releitura das manchetes desde a eleição de 2024, lista do que não prova partido e comparação com listas publicadas |

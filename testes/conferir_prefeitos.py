@@ -28,7 +28,7 @@ from coleta.prefeitos_tse import candidaturas, contribuicoes  # noqa: E402
 from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
 from tratamento.candidaturas import escolher  # noqa: E402
 from tratamento.nomes import citada, consertar, mesma_pessoa, simples  # noqa: E402
-from tratamento.prefeitos import Lugares, Prefeitos, ler_leituras, ler_partidos, quem_entra, sigla, tipo_manchete  # noqa: E402
+from tratamento.prefeitos import Lugares, Prefeitos, ler_leituras, ler_migracoes, ler_partidos, quem_entra, sigla, tipo_manchete  # noqa: E402
 
 HOJE = dt.date(2026, 12, 22)
 dia = lambda n: (HOJE - dt.timedelta(days=n)).isoformat()
@@ -333,6 +333,16 @@ def principal():
         confere("filiação de prefeitos sem cidade nem nome: vai para a lista da rodada", [x[1] for x in q.sem_cidade], ["PSD filia cinco prefeitos no Piauí"])
         confere("filiação noticiada depois da prova do partido põe a cidade na fila", bool(q._decidir(ibge)["aviso_partido"]), True)
         confere("saiu do partido sem destino conhecido", partido(filia(None, "2026-04-06", deixou="MDB"))[0][:2], (None, "deixou o MDB, segundo Jornal"))
+        ida = {"uf": q.municipios[ibge]["uf"], "de": "MDB", "para": "PSD", "aviso": "A imprensa contou 40 prefeitos do estado que trocaram o MDB pelo PSD, sem os nomes", "fonte": "Jornal", "fonte_data": "2026-11-07"}
+        def em_grupo(lidas, **mais):
+            q = Prefeitos(pasta, HOJE, (leituras, []), partidos=lidas, migracoes=[ida | mais])
+            q.municipios, q.alertas = p.municipios, collections.defaultdict(list)
+            sigla_, _, data, _, _ = q._partido(ibge, "eleito", E, None)
+            return sigla_, q._migracao(ibge, sigla_, data)
+        confere("ida em grupo sem os nomes: a sigla fica, com o aviso", em_grupo(filia("MDB", "2025-09-01")),
+                ("MDB", "A imprensa contou 40 prefeitos do estado que trocaram o MDB pelo PSD, sem os nomes (Jornal, 07/11/2026)."))
+        confere("ida em grupo não avisa quem tem prova mais nova, outra sigla ou outro estado",
+                (em_grupo(filia("MDB", "2026-12-01"))[1], em_grupo(psd)[1], em_grupo(filia("MDB", "2025-09-01"), uf="XX")[1]), (None, None, None))
         na_fila = {x["ibge"] for x in p.fila}
         confere("toda dúvida vai para a leitura do mês", {k for k, n in p.no_cargo.items() if n["situacao"] == "a_confirmar"} <= na_fila, True)
 
@@ -345,6 +355,9 @@ def principal():
     ruins = [x.get("municipio") for v in ler_partidos().values() for x in v if not (x["nome"] and x["fonte"] and x["url"].startswith("https://") and len(x["fonte_data"]) == 10
              and (x["partido"] or x.get("deixou")))]
     confere("filiações sem nome, sigla, fonte, endereço ou data", ruins, [])
+
+    ruins = [x for x in ler_migracoes() if not (len(x["uf"]) == 2 and x["de"] and x["para"] and x["aviso"] and x["fonte"] and x["url"].startswith("https://") and len(x["fonte_data"]) == 10)]
+    confere("idas em grupo sem estado, siglas, aviso, fonte, endereço ou data", ruins, [])
 
     arq = os.path.join(a.recortes, "prefeitos_cobertura.json")
     if os.path.exists(arq):

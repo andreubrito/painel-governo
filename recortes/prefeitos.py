@@ -115,6 +115,6 @@ def gerar(base, hoje, saida, gravar, nome_urna, nome_proprio):
         do_grau = sorted(k for k, n in p.no_cargo.items() if n["grau"] == grau)
         amostra += [{"ibge": k, "municipio": p.municipios[k]["nome"], "uf": p.municipios[k]["uf"], "grau": grau} for k in sorted(sorteio.sample(do_grau, min(quantos, len(do_grau))))]
     gravar(saida, "prefeitos_fila.json", {
-        "gerado_em": hoje.isoformat(), "fila": p.fila, "auditoria": amostra, "filiacoes_sem_cidade": p.sem_cidade,
+        "gerado_em": hoje.isoformat(), "fila": p.fila, "auditoria": amostra, "filiacoes_sem_cidade": p.sem_cidade, "migracoes": p.migracoes,
         "diferentes_do_diario": [dict(zip(("ibge", "grau", "nome_nos_registros", "nome_no_diario", "situacao", "desde"), x)) for x in diferentes]})
     return fichas, cobertura

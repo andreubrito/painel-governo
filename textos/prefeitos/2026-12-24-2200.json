@@ -197,7 +197,39 @@
    "fonte": "De Amazônia",
    "url": "https://deamazonia.com/2025/09/23/prefeito-de-presidente-figueiredo-fernandao-vieira-se-desfilia-do-pl/",
    "fonte_data": "2025-09-23"
+  },
+  {
+   "ibge": "2912004",
+   "municipio": "Ibiassucê",
+   "uf": "BA",
+   "nome": "TADEU PRADO REBOUÇAS PRATES",
+   "partido": null,
+   "deixou": "UNIÃO",
+   "fonte": "A Tarde",
+   "url": "https://atarde.com.br/eleicoes/ub-diz-que-prefeito-pediu-desfiliacao-antes-de-evento-com-jeronimo-1400188",
+   "fonte_data": "2026-08-29"
+  },
+  {
+   "ibge": "2931350",
+   "municipio": "Teixeira de Freitas",
+   "uf": "BA",
+   "nome": "MARCELO GUSMÃO PONTES BELITARDO",
+   "partido": "PSD",
+   "fonte": "Encontra Teixeira de Freitas",
+   "url": "https://www.encontrateixeiradefreitas.com.br/marcelo-belitardo-se-filia-ao-psd-apos-deixar-uniao-brasil/",
+   "fonte_data": "2026-11-26"
   }
  ],
- "auditoria": []
+ "auditoria": [],
+ "migracoes": [
+  {
+   "uf": "GO",
+   "de": "UNIÃO",
+   "para": "PSD",
+   "aviso": "A imprensa contou 40 prefeitos de Goiás no PSD, a maioria vinda do União, e publicou poucos nomes: a sigla pode ter mudado",
+   "fonte": "Diário de Goiás",
+   "url": "https://diariodegoias.com.br/com-caiado-psd-chega-a-40-prefeitos-filiados-em-goias/553021/",
+   "fonte_data": "2026-11-02"
+  }
+ ]
 }

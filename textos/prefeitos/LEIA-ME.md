@@ -33,6 +33,16 @@ um registro mais novo com a sigla da eleição não passa, mas deixa um aviso na
 - `conferido_em`: só quando o caso estava em conflito com o TSE e quem leu procurou a notícia seguinte e confirmou a sigla. Tira o aviso até
   aparecer um registro do TSE mais novo que essa data. Sem confirmação, deixe em branco: o aviso é a resposta honesta.
 
+## Campos de `migracoes`
+
+Ida em grupo contada pela imprensa sem os nomes ("40 prefeitos de Goiás no PSD, a maioria vinda do União"). Não muda sigla nenhuma: avisa,
+na ficha e na planilha, os municípios do estado com a sigla de saída e prova mais antiga que a notícia. Só entra ida que já aconteceu.
+
+- `uf`, `de`, `para`: o estado, a sigla de saída e a de chegada.
+- `aviso`: a frase que aparece no site, sem ponto final; a fonte e a data entram sozinhas.
+- `fonte`, `url`, `fonte_data`: quem publicou, o endereço e a data.
+- `encerrada`: `true` numa rodada seguinte, com os mesmos `uf`, `de` e `para`, quando os nomes já foram todos achados. Tira o aviso.
+
 ## Campos de `auditoria`
 
 Amostra sorteada a cada mês entre os municípios confirmados, para medir o erro do painel. Quem lê procura o nome sem ver
