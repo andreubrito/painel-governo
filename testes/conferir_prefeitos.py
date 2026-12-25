@@ -14,6 +14,7 @@ import collections
 import datetime as dt
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -28,7 +29,7 @@ from coleta.prefeitos_tse import candidaturas, contribuicoes, renovado  # noqa: 
 from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
 from tratamento.candidaturas import escolher  # noqa: E402
 from tratamento.nomes import citada, consertar, mesma_pessoa, simples  # noqa: E402
-from tratamento.prefeitos import Lugares, Prefeitos, ler_leituras, ler_migracoes, ler_partidos, quem_entra, sigla, tipo_manchete  # noqa: E402
+from tratamento.prefeitos import Lugares, Prefeitos, ler_filiados, ler_leituras, ler_migracoes, ler_partidos, quem_entra, sigla, tipo_manchete  # noqa: E402
 
 HOJE = dt.date(2026, 12, 22)
 dia = lambda n: (HOJE - dt.timedelta(days=n)).isoformat()
@@ -322,6 +323,30 @@ def principal():
         confere("posto velho em partido que não é o da eleição não vale", partido({}, direcao=[["2023-05-01", "PT"]])[0][:2], ("MDB", "partido na eleição de 2024"))
         confere("partido que mudou de nome sai com o nome novo", partido({}, eleicao="PMB")[0][:2], ("DEMOCRATA", "partido na eleição de 2024, quando se chamava PMB"))
         confere("a mesma sigla escrita de dois jeitos vira uma só", (sigla("PC do B"), sigla("PCDOB"), sigla("PODE"), sigla(None)), ("PCdoB", "PCdoB", "PODE", None))
+        def lista(sigla_, desde, lidas={}, registros=(), nome=E, em="2026-04-01", **eleito):
+            q = Prefeitos(pasta, HOJE, (leituras, []), partidos=lidas, filiados={ibge: {"nome": nome, "partido": sigla_, "filiado_em": desde, "lista_em": em}}).montar()
+            q.municipios[ibge]["eleito"].update({"partido": "MDB", "direcao": []} | eleito)
+            q.municipios[ibge]["filiacoes"] = [[E, [list(r) for r in registros]]]
+            return q._partido(ibge, "eleito", E, None)
+        na_lista = lambda sigla_, desde: (sigla_, f"filiação de {desde}, na lista do TSE de 01/04/2026", "2026-04-01", None, None)
+        confere("lista de filiados confirma a sigla da eleição", lista("MDB", "2015-09-30"), na_lista("MDB", "30/09/2015"))
+        confere("lista de filiados mostra a troca feita depois da eleição", lista("PSD", "2025-12-08"), na_lista("PSD", "08/12/2025"))
+        confere("lista vale mais que posto anterior a ela, com aviso se o posto é mais novo que a filiação e segue em vigor",
+                [lista("PSD", "2025-12-08", registros=[[x, "PP", dir_, True]])[0::4] for x in ("2025-05-10", "2026-02-01")],
+                [("PSD", None), ("PSD", "O TSE também registra a pessoa em posto do PP, desde 01/02/2026.")])
+        confere("posto tomado depois da lista mostra troca nova", lista("MDB", "2015-09-30", registros=[["2026-07-20", "PSD", dir_, True]])[:3], ("PSD", "dirige o partido, segundo o TSE", "2026-07-20"))
+        confere("posto depois da lista que só repete a sigla da eleição não desfaz a troca, e avisa", lista("PSD", "2025-12-08", registros=[["2026-10-02", "MDB", dir_, True]])[0::4],
+                ("PSD", "O TSE também registra a pessoa em posto do MDB, desde 02/10/2026."))
+        confere("matéria mais nova que a filiação da lista continua valendo, com aviso", lista("MDB", "2015-09-30", psd)[0::4],
+                ("PSD", "Depois da matéria, a lista de filiados do TSE de 01/04/2026 ainda trazia a pessoa no MDB."))
+        confere("matéria mais nova que a lista vale sem aviso", lista("MDB", "2015-09-30", filia("PSD", "2026-09-01"))[0::4], ("PSD", None))
+        confere("filiação da lista mais nova que a matéria passa à frente", lista("PP", "2025-10-27", psd), na_lista("PP", "27/10/2025"))
+        confere("lista que confirma a matéria não gera aviso", lista("PSD", "2025-08-30", psd)[0::4], ("PSD", None))
+        confere("filiação velha em partido que não é o da candidatura só avisa", lista("REDE", "2016-04-01")[0::4],
+                ("MDB", "A lista de filiados do TSE de 01/04/2026 traz a pessoa no REDE desde antes da candidatura pelo MDB."))
+        confere("fora da lista: fica a sigla conhecida, com aviso", lista(None, None)[0::4], ("MDB", "A lista de filiados do TSE de 01/04/2026 não trazia a pessoa em partido nenhum."))
+        confere("lista não vale para outra pessoa nem para quem foi eleito depois dela", (lista("PSD", "2025-12-08", nome="OUTRA PESSOA QUALQUER")[0],
+                lista("PSD", "2025-12-08", data="2026-05-17", suplementar=True)[0]), ("MDB", "MDB"))
         conta_de = lambda nome, cpf, data, sigla="PT", tipo="CONTRIBUIÇÕES - DE FILIADOS", esfera="Municipal", mun="123": {
             "DS_RECEITA": tipo, "NR_CPF_CNPJ_DOADOR": cpf, "NM_DOADOR": nome, "DS_TP_ESPERA_PARTIDARIA": esfera, "CD_MUNICIPIO": mun, "DT_RECEITA": data, "SG_PARTIDO": sigla}
         linhas = [conta_de("ANA LIMA", "1", "05/03/2025"), conta_de("ANA LIMA", "1", "05/04/2025"),                                      # dois pagamentos: vale o último
@@ -365,6 +390,10 @@ def principal():
     ruins = [x.get("municipio") for v in ler_partidos().values() for x in v if not (x["nome"] and x["fonte"] and x["url"].startswith("https://") and len(x["fonte_data"]) == 10
              and (x["partido"] or x.get("deixou")))]
     confere("filiações sem nome, sigla, fonte, endereço ou data", ruins, [])
+
+    ruins = [k for k, x in ler_filiados().items() if not (len(k) == 7 and x["nome"] and re.fullmatch(r"\d{4}-\d\d-\d\d", x["lista_em"]) and bool(x["partido"]) == bool(x["filiado_em"])
+             and (x["filiado_em"] or "") <= x["lista_em"])]
+    confere("lista de filiados sem município, nome, sigla ou data", ruins, [])
 
     ruins = [x for x in ler_migracoes() if not (len(x["uf"]) == 2 and x["de"] and x["para"] and x["aviso"] and x["fonte"] and x["url"].startswith("https://") and len(x["fonte_data"]) == 10)]
     confere("idas em grupo sem estado, siglas, aviso, fonte, endereço ou data", ruins, [])

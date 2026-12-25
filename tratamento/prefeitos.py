@@ -22,6 +22,7 @@ grau de prova (docs/12_PROTOCOLO_PREFEITOS.md):
 O partido sai da prova mais nova com data, nesta ordem de força (`_partido`):
 
   notícia ou ato     filiação publicada, com endereço
+  lista do TSE       relação de filiados do TSE, com a data da lista (textos/prefeitos/filiados/). Vale mais que os outros registros
   registro do TSE    posto de direção no partido, em vigor ou já vencido, ou contribuição lançada como de filiado (coleta/prefeitos_tse.py)
   eleição            sigla em que concorreu, quando não há nada mais novo
 
@@ -29,6 +30,8 @@ Quando o TSE registra a sigla antiga depois da matéria, a matéria segue valend
 fila de leitura: o cadastro do partido costuma demorar a sair do lugar, mas também pode ser a matéria que não se confirmou.
 Posto que só repete um de antes da eleição ("posto antigo") confirma a sigla em que a pessoa concorreu, mas não prova que ela trocou:
 a lei exigia estar no partido da candidatura desde abril de 2024, e a lista do outro partido já estava velha ali.
+A lista de filiados também demora: filiação publicada e ainda ausente da lista continua valendo, com aviso; filiação da lista mais
+nova que a matéria passa por cima dela.
 """
 import collections
 import datetime as dt
@@ -252,6 +255,13 @@ def ler_partidos(pasta=LEITURAS):
     return {k: sorted(v, key=lambda x: x["fonte_data"], reverse=True) for k, v in por.items()}
 
 
+def ler_filiados(pasta=os.path.join(LEITURAS, "filiados")):
+    """{ibge: {nome, partido, filiado_em, lista_em}} da lista de filiados mais nova. Partido vazio: a pessoa não estava em nenhum na data da lista."""
+    listas = sorted(a for a in (os.listdir(pasta) if os.path.isdir(pasta) else []) if re.fullmatch(r"\d{4}-\d\d-\d\d\.json", a))
+    d = _ler(os.path.join(pasta, listas[-1])) if listas else {"linhas": []}
+    return {x[0]: {"nome": x[1], "partido": NOME_NOVO.get(sigla(x[2]), sigla(x[2])), "filiado_em": x[3], "lista_em": d["lista_em"]} for x in d["linhas"]}
+
+
 def ler_migracoes(pasta=LEITURAS):
     """Idas em grupo de um partido a outro, num estado, em que a imprensa deu o número e não os nomes. Não mudam a sigla de ninguém: só avisam."""
     por = {}
@@ -263,12 +273,13 @@ def ler_migracoes(pasta=LEITURAS):
 
 
 class Prefeitos:
-    def __init__(self, base, hoje=None, leituras=None, nomear=str.title, partidos=None, sem_diario=False, migracoes=None):
+    def __init__(self, base, hoje=None, leituras=None, nomear=str.title, partidos=None, sem_diario=False, migracoes=None, filiados=None):
         self.base, self.nomear, self.sem_diario = base, nomear, sem_diario
         self.migracoes = migracoes if migracoes is not None else ler_migracoes() if leituras is None else []
         self.hoje = hoje or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
         self.leituras, self.auditoria = ler_leituras() if leituras is None else leituras
         self.partidos = partidos if partidos is not None else ler_partidos() if leituras is None else {}
+        self.filiados = filiados if filiados is not None else ler_filiados() if leituras is None else {}
         self.municipios, self.no_cargo, self.fila = {}, {}, []
         self.provas = collections.defaultdict(list)       # ibge -> provas de quem está no cargo
         self.alertas = collections.defaultdict(list)      # ibge -> manchetes de troca ou de partido
@@ -455,19 +466,43 @@ class Prefeitos:
         if novo and novo[2] != "contribuição" and not novo[3]:       # posto já vencido num partido e outro em vigor: vale o que está em vigor
             novo = next((r for r in tse if r[3]), novo)
         lidas = [x for x in self.partidos.get(ibge) or [] if mesma_pessoa(nome, x["nome"])] + ([leitura] if leitura and leitura.get("partido") else [])
+        lista = self.filiados.get(ibge)
+        if lista and (not mesma_pessoa(nome, lista["nome"]) or (p.get("data") or "") > lista["lista_em"]):       # outra pessoa, ou eleita depois da lista
+            lista = None
+        if lista and lista["partido"] and concorreu and not mesma(lista["partido"], concorreu) and lista["filiado_em"] <= ELEICAO_2024:
+            # filiação de antes da eleição em partido que não é o da candidatura: registro que ficou para trás, não prova troca
+            repete = repete or f"A lista de filiados do TSE de {_br(lista['lista_em'])} traz a pessoa no {lista['partido']} desde antes da candidatura pelo {concorreu}."
+            lista = None
+        em, filiado = (lista["lista_em"], lista["partido"]) if lista else ("", None)
+        da_lista = filiado and (filiado, f"filiação de {_br(lista['filiado_em'])}, na lista do TSE de {_br(em)}", em, None)
         if lidas:
             x = max(lidas, key=lambda x: x["fonte_data"])
+            if da_lista and not mesma(filiado, x["partido"]) and lista["filiado_em"] > x["fonte_data"]:       # filiou-se depois da matéria
+                return self._com_posto_novo(da_lista, lista["filiado_em"], tse)
             depois = novo and novo[0] > x["fonte_data"] and not mesma(novo[1], x["partido"])
             # o registro do TSE costuma guardar a sigla velha; só vale mais que a matéria quando é mais novo e traz uma terceira
             if not depois or mesma(novo[1], da_eleicao):
                 visto = depois and novo[0] <= (x.get("conferido_em") or "")        # quem leu o caso já comparou a matéria com este registro
                 duvida = f"Depois da matéria, em {_br(novo[0])}, o TSE ainda registra a pessoa em posto do {novo[1]}." if depois and x["partido"] and not visto else None
+                if em > x["fonte_data"] and em > (x.get("conferido_em") or ""):
+                    if da_lista and mesma(filiado, x["partido"]):
+                        duvida = None if not depois or em > novo[0] else duvida
+                    elif da_lista:
+                        duvida = f"Depois da matéria, a lista de filiados do TSE de {_br(em)} ainda trazia a pessoa no {filiado}."
+                    elif x["partido"]:
+                        duvida = f"Depois da matéria, a lista de filiados do TSE de {_br(em)} não trazia a pessoa em partido nenhum."
                 return x["partido"], f"segundo {x['fonte']}" if x["partido"] else f"deixou o {x['deixou']}, segundo {x['fonte']}", x["fonte_data"], x["url"], duvida
         cand = p.get("cand_2026")
+        if da_lista and not cand and (not novo or novo[0] <= em or mesma(novo[1], da_eleicao) and not mesma(filiado, da_eleicao)):
+            return self._com_posto_novo(da_lista, lista["filiado_em"], tse)
+        if lista and not filiado and not cand and (not novo or novo[0] <= em):
+            repete = f"A lista de filiados do TSE de {_br(em)} não trazia a pessoa em partido nenhum."
         if novo and not (cand and novo[0] < RENUNCIA_2026 and not mesma(cand["partido"], novo[1])):
             outra = next((r for r in tse if not mesma(r[1], novo[1]) and (r[3] or r[0] > novo[0])), None)      # em posto de outro partido, ou mais novo que este
             duvida = outra and (f"O TSE também registra a pessoa em posto do {outra[1]}, desde {_br(outra[0])}." if outra[3] else
                                 f"O TSE também registra a pessoa no {outra[1]} em {_br(outra[0])}.")
+            if lista and not filiado and novo[0] <= em:
+                duvida = repete
             return novo[1], REGISTRO_TSE[novo[2]][not novo[3]], novo[0], None, duvida
         if cand:
             return cand["partido"], "partido na eleição de 2026", "2026-10-04", None, None
@@ -481,6 +516,12 @@ class Prefeitos:
             if mesma_pessoa(nome, c[0]) or simples(nome) == simples(c[1]):
                 return c[2], "partido na eleição de 2024", c[3], None, repete
         return (None,) * 5
+
+    @staticmethod
+    def _com_posto_novo(da_lista, filiado_em, tse):
+        """A filiação da lista, com aviso quando um posto em vigor no TSE, mais novo que ela, traz outra sigla."""
+        outro = next((r for r in tse if r[3] and r[0] > filiado_em and simples(r[1]) != simples(da_lista[0])), None)
+        return *da_lista, outro and f"O TSE também registra a pessoa em posto do {outro[1]}, desde {_br(outro[0])}."
 
     def _migracao(self, ibge, partido, data):
         """Aviso de que a sigla pode ter mudado numa ida em grupo noticiada sem os nomes, para quem não tem prova mais nova que a notícia."""

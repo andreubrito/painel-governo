@@ -1,8 +1,8 @@
 # Protocolo da base de prefeitos em exercício
 
-Versão 4, de 24/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque será pública. Em 24/12/2026 ele autorizou a abertura, ainda sem divulgação, e pediu prioridade para a precisão e para o partido atual (seção 12).
+Versão 5, de 25/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque será pública. Em 24/12/2026 ele autorizou a abertura, ainda sem divulgação, e pediu prioridade para a precisão e para o partido atual (seção 12).
 
-No Brasil não há cadastro público, permanente e com data que diga quem é o prefeito hoje. O TSE publica quem foi eleito. As listas de prefeitos encontradas até aqui repetem a eleição de 2024 ou não dizem como tratam as trocas. Esta base responde a outra pergunta: **quem está no cargo na data do retrato, e que prova sustenta isso**.
+O TSE publica quem foi eleito. Os cadastros públicos que trazem o nome do prefeito, como o do IBGE e o da assistência social (CadSUAS), demoram a registrar as trocas ou não dizem a data da informação. Esta base responde a outra pergunta: **quem está no cargo na data do retrato, e que prova sustenta isso**.
 
 ## 1. O que a base afirma
 
@@ -41,6 +41,7 @@ Casos que costumam gerar erro:
 | Site da prefeitura | Nome do prefeito na página oficial | O país em rodízio | 75 dias | Parte dos sites recusa acesso automático e fica de fora |
 | DigiSUS (Ministério da Saúde) | Prefeito no relatório quadrimestral de gestão da saúde | O país em duas semanas | 150 dias | Perde metade das trocas. **Só entra quando mostra alguém diferente do eleito em 2024** |
 | Lista de notícias do GDELT | Manchete de posse, de saída ou de filiação a partido | Diária | Aviso, não prova | Manchete não conta o fim da história |
+| TSE, lista de filiados, pela Base dos Dados | Partido e data de filiação de quem está no cargo | Quando sai extração nova de acesso livre | Prova de partido na data da lista, não de cargo | Não mostra a troca feita depois da data, e às vezes demora a registrar a filiação |
 | TSE, contas anuais dos partidos | Contribuição de filiado, que mostra o partido depois da eleição | Semanal | Prova de partido, não de cargo | As contas de um ano só saem no ano seguinte |
 | Leitura caso a caso | Ato, decisão ou matéria com data e endereço | Mensal | 60 dias | Depende de haver publicação |
 
@@ -77,13 +78,24 @@ O grau aparece em toda linha e em toda ficha. Quem usa a base escolhe o corte: p
 
 ## 6. Partido
 
-Nenhum órgão publica a filiação atual dos prefeitos. O TSE só divulga a relação de filiados entre o começo das convenções e o fim do prazo para contestar candidaturas, e a certidão de filiação é restrita à própria pessoa (Resolução TSE 23.596/2019, art. 26, com a redação da Resolução 23.655/2021). Fora desse período, o serviço público de consulta à relação de filiados não responde (testado em 24/12/2026). A base usa três níveis, sempre à vista:
+Nenhum órgão publica a filiação atual dos prefeitos, um por um. A base usa três níveis, sempre à vista:
 
 | Prova do partido | O que é |
 |---|---|
 | **notícia ou ato** | Filiação publicada por imprensa, partido ou órgão público, com data e endereço. Convite, promessa e "deve se filiar" não contam |
-| **registro do TSE** | Depois da eleição, a pessoa assumiu posto de direção no partido (em vigor ou já encerrado), contribuiu como filiada ou concorreu em 2026. Ou dirige, desde antes da eleição, o partido por que se elegeu |
+| **registro do TSE** | A lista de filiados do TSE, com a data da lista. Ou, depois da eleição, a pessoa assumiu posto de direção no partido (em vigor ou já encerrado), contribuiu como filiada ou concorreu em 2026. Ou dirige, desde antes da eleição, o partido por que se elegeu |
 | **eleição** | Sigla em que a pessoa concorreu. Pode ter mudado, e a base diz isso |
+
+**Lista de filiados.** O TSE divulga a relação de filiados entre o início das convenções e o fim do prazo para contestar candidaturas (Resolução 23.596/2019, art. 26). Fora desse período, a página dele (`filia2-consulta.tse.jus.br`) oferece só a certidão, restrita à própria pessoa; foi o que se viu em 25/12/2026. A organização Base dos Dados publica cópias datadas, tiradas toda semana do serviço que fica por trás dessa página. O serviço não tem documentação e recusa programas; ela o acessa com um programa que se apresenta como navegador, e diz isso no [código da coleta](https://github.com/basedosdados/pipelines/tree/main/pipelines/datasets/br_tse_filiacao_partidaria). Esta base não faz isso: só lê a cópia já publicada. A cópia fica livre seis meses depois de tirada; antes disso, é de assinantes. A base lê dali só quem está no cargo de prefeito: nome, partido e data de filiação. A extração em uso é a de **01/04/2026**, consultada em 25/12/2026. A coluna `partido_fonte` diz a data da filiação e a da lista, e a troca feita depois dela só aparece por notícia ou por outro registro.
+
+Como a lista entra:
+
+- ela vale mais que posto de direção e contribuição anteriores à data dela. Em 21 cidades, a pessoa já tinha mudado de partido e o posto antigo seguia no TSE;
+- filiação da lista mais nova que a notícia passa à frente. Notícia de filiação já feita, mais nova que a filiação da lista, continua valendo, com aviso: há prefeito que se filiou em ato público e, meses depois, ainda constava no partido antigo;
+- filiação de antes da eleição, em partido que não é o da candidatura, é registro que ficou para trás e só gera aviso;
+- quem não estava em partido nenhum na data da lista mantém a última sigla conhecida, com aviso.
+
+Comparada com a edição `2026-12-r2`, em que a lista ainda não entrava, a sigla era a mesma em 5.206 de 5.416 cidades (96%). Das 2.473 em que a base só tinha a sigla da eleição, 2.423 estavam certas e 50 tinham mudado. Das trocas de partido que a lista mostra entre a eleição e abril de 2026, a base já conhecia cerca de 7 em cada 10. É a medida do que ela pode deixar passar depois da data da lista.
 
 **Posto renovado não prova troca.** Quando uma comissão vence, o partido costuma registrar de novo no TSE a mesma lista, com quem já saiu dele. Se o posto tomado depois da eleição repete um que a pessoa já tinha no mesmo partido (o mesmo cargo, ou outro logo em seguida) e ela concorreu por outra sigla, o registro não vale como prova de troca. A base fica com a sigla da candidatura e avisa. São 26 cidades em 24/12/2026.
 
@@ -204,7 +216,7 @@ Crédito mínimo de quem usar a base: nome da base, edição, data do retrato e 
 
 - A base trata de agentes públicos no exercício do cargo e só guarda nome, nome de urna, cargo, partido, número da candidatura e datas, todos já públicos. O título de eleitor, que liga a candidatura de 2024 à seguinte, e o CPF, que liga a candidatura à contribuição de filiado, são públicos nos arquivos do TSE, são lidos durante a coleta e não são gravados nem publicados.
 - **Partido é dado pessoal sensível** na Lei Geral de Proteção de Dados (Lei 13.709/2018, art. 5º, II). A mesma lei dispensa o consentimento quando a própria pessoa tornou o dado público, sem afastar os direitos dela (art. 7º, § 4º), e manda respeitar a finalidade e a boa-fé de quem publicou (art. 7º, § 3º). Por isso a base só usa filiação publicada, diz de onde veio e atende a correção.
-- A base nunca usa relação de filiados obtida de outra forma.
+- Relação de filiados, só a do TSE, pela cópia que a Base dos Dados publica, e só de quem está no cargo de prefeito. O TSE a divulga em período eleitoral (seção 6), e este é um ponto para a revisão jurídica. O título de eleitor liga as duas tabelas dentro da consulta e não sai dela. Lista obtida de outra forma não entra.
 - Diários e sites trazem CPF, telefone e e-mail. Eles não são copiados, nem para rascunho, e a edição é varrida antes de sair.
 - Esta leitura da lei foi feita sem advogado. A revisão jurídica continua recomendada antes da divulgação (seção 12).
 
@@ -234,3 +246,4 @@ Até a divulgação, a página traz o pedido para não ser indexada por buscador
 | 2 | 24/12/2026 | Entra o número da última candidatura no TSE, a pedido do André |
 | 3 | 24/12/2026 | Partido por registro do TSE posterior à eleição (postos já encerrados e contribuições de filiado), com aviso quando as fontes discordam; partido medido na amostra; varredura de trocas recentes; alarme de notícias corrigido; abertura autorizada pelo André |
 | 4 | 24/12/2026 | Alarme de filiação também pelo nome do prefeito, releitura das manchetes desde a eleição de 2024, lista do que não prova partido, aviso de mudança em grupo, posto renovado que não prova troca e comparação com listas publicadas |
+| 5 | 25/12/2026 | Lista de filiados do TSE, com data, como prova do partido, por decisão do André; quando e como o TSE divulga a lista, conferido na página dele |

@@ -27,6 +27,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, RAIZ)
 
 from tratamento.nomes import mesma_pessoa, simples  # noqa: E402
+from tratamento.prefeitos import ler_filiados  # noqa: E402
 
 SITE = "https://painel-governo.vercel.app/recortes"
 AVISO = "Edição conferida, ainda sem divulgação. Leia o grau de prova e a data de cada linha antes de usar."
@@ -52,7 +53,7 @@ COLUNAS = [
     ("enderecos", "Endereço de cada fonte, na mesma ordem."),
     ("motivo_da_duvida", "Por que o nome está a confirmar."),
     ("partido", "Sigla mais recente encontrada para quem está no cargo. Leia sempre com a coluna seguinte."),
-    ("partido_prova", "De onde vem a sigla. \"notícia ou ato\": filiação publicada, com endereço. \"registro do TSE\": depois da eleição, a pessoa assumiu posto de direção no partido, contribuiu como filiada (contas do partido) ou concorreu em 2026. \"eleição\": sigla em que concorreu, que pode ter mudado."),
+    ("partido_prova", "De onde vem a sigla. \"notícia ou ato\": filiação publicada, com endereço. \"registro do TSE\": a pessoa está na lista de filiados do TSE ou, depois da eleição, assumiu posto de direção no partido, contribuiu como filiada (contas do partido) ou concorreu em 2026; `partido_fonte` diz qual e `partido_data`, de quando é a prova. \"eleição\": sigla em que concorreu, que pode ter mudado."),
     ("partido_fonte", "Quem informou a sigla."),
     ("partido_data", "Data da fonte da sigla: publicação da notícia, posse no posto, última contribuição ou eleição."),
     ("partido_endereco", "Endereço da notícia ou do ato de filiação."),
@@ -167,6 +168,11 @@ def mil(n):
     return f"{n:,}".replace(",", ".")
 
 
+def data_da_lista():
+    """Data da lista de filiados do TSE em uso, como se escreve no texto da edição."""
+    return br(max(x["lista_em"] for x in ler_filiados().values()))
+
+
 def leia_me(nome, data, c, conferencias, mudancas, anterior):
     parte = lambda x: f"{mil(x[0])} de {mil(x[1])}" if x and x[1] else "sem comparação"
     prova = {"A": "Ato assinado no diário oficial, ou notícia ou ato lido, com data", "B": "Dois cadastros públicos ou mais com o mesmo nome", "C": "Um cadastro público só"}
@@ -180,7 +186,7 @@ def leia_me(nome, data, c, conferencias, mudancas, anterior):
     siglas = c.get("auditoria_partido") or [0, 0]
     t += ["", f"Partido: {mil(p.get('lido', 0))} por notícia ou ato, {mil(p.get('tse', 0))} por registro do TSE, {mil(p.get('eleicao', 0))} só com a sigla da eleição e {mil(p.get('nenhum', 0))} sem sigla encontrada. "
           f"Em {mil(c.get('partido_em_duvida', 0))} cidades há aviso de que a sigla pode ser outra: duas fontes discordam, ou a imprensa contou uma mudança em grupo no estado sem dizer os nomes. A coluna `partido_duvida` diz qual é o caso. "
-          "Nenhum órgão publica a filiação atual dos prefeitos. A sigla da eleição pode ter mudado."
+          f"A lista de filiados do TSE usada é a de {data_da_lista()}: troca feita depois dela só aparece por notícia ou por outro registro. A sigla da eleição pode ter mudado."
           + (f" Na amostra lida à mão, {siglas[0]} de {sum(siglas)} siglas conferidas com matéria publicada depois da eleição estavam certas." if sum(siglas) else ""), "",
           "## Cuidados", "", "- É um retrato do dia. Cassação e afastamento se revertem com frequência, e uma troca das últimas semanas pode não aparecer, sobretudo no grau C.",
           "- Férias, viagem e licença curta não mudam o nome.", "- Linha \"a confirmar\" não traz nome. Não a complete com o eleito.", "- Datas no formato AAAA-MM-DD. Separador: ponto e vírgula. Texto em UTF-8.", "",
