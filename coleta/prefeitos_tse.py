@@ -4,18 +4,29 @@ Serviços (cdn.tse.jus.br/estatistica/sead/odsele, testados em 22/12/2026):
   consulta_cand/consulta_cand_2024.zip             prefeitos e vices eleitos, com as eleições suplementares feitas depois
   consulta_cand/consulta_cand_2026.zip             candidatos de 2026
   orgao_partidario/orgao_partidario.zip            dirigentes dos partidos, no país, nos estados e nos municípios (220 MB)
+  prestacao_contas_anual_partidaria/…_{ano}.zip    contas anuais dos partidos: cada contribuição de filiado e de parlamentar (testado em 24/12/2026)
+  consulta_cand/consulta_cand_2020.zip e _2022     só para achar a mesma pessoa nas contas dos partidos (testado em 24/12/2026)
 
 Prefeito que concorre a outro cargo renuncia até seis meses antes da eleição (Constituição, art. 14, § 6º): quem aparece
-candidato a outro cargo em 2026 deixou a prefeitura. O partido atual sai do cargo de direção: o TSE não publica mais a lista
-de filiados com nome, mas publica os dirigentes, e boa parte dos prefeitos dirige o partido na própria cidade.
+candidato a outro cargo em 2026 deixou a prefeitura.
 
-As três listas se ligam pelo título de eleitor, que não sai da coleta: ficam gravados nome, partido, datas e o número público de cada
+Partido atual: o TSE não publica a lista de filiados com nome fora do período de registro de candidatura (o serviço
+filia-consulta.tse.jus.br responde 503 em 24/12/2026), mas publica dois registros que só um filiado tem, com data:
+  posto de direção     quem dirige o partido na cidade, no estado ou no país. Vale o posto em vigor e também o já vencido, porque comissão
+                       provisória vence em poucos meses: tomar posse nela em 2026 prova o partido em 2026
+  contribuição         pagamento lançado nas contas do partido como "contribuição de filiados" ou "de parlamentares". Doação não conta,
+                       porque qualquer pessoa pode doar. Um pagamento só também não: na conferência de 24/12/2026, os dois casos de
+                       prefeito com pagamento único a outro partido eram engano
+filiacoes.json guarda, de cada eleito, vice e vereador eleito de 2024, os registros feitos depois da eleição. Quem decide é tratamento/prefeitos.py.
+
+As listas se ligam pelo título de eleitor e, nas contas dos partidos, pelo CPF que o próprio TSE publica. Nenhum dos dois sai da coleta: ficam gravados nome, partido, datas e o número público de cada
 candidatura (SQ_CANDIDATO), que não identifica documento nenhum e é a chave dos outros arquivos do TSE (votos, bens, foto).
 
 Grava também candidaturas.parquet: cada candidato a prefeito, vice e vereador de 2024 e, quando ele concorreu de novo depois (suplementar ou
 2026), a última candidatura. Quem procura a de cada prefeito em exercício é tratamento/candidaturas.py.
 O dado anterior vale por uma semana (`DIAS_VALIDADE`), porque o arquivo de dirigentes é refeito aos domingos.
 """
+import collections
 import csv
 import datetime as dt
 import io
@@ -26,15 +37,22 @@ from concurrent.futures import ProcessPoolExecutor
 
 import duckdb
 
+from tratamento.nomes import mesma_pessoa, simples
+
 from .arquivos import cabecalho, copiar_anterior, dias_desde, resumo_anterior
-from .http import baixar_arquivo, gravar_json
+from .http import FalhaDeColeta, baixar_arquivo, gravar_json
 
 RAIZ = "https://cdn.tse.jus.br/estatistica/sead/odsele"
 CAND_2024 = f"{RAIZ}/consulta_cand/consulta_cand_2024.zip"
 CAND_2026 = f"{RAIZ}/consulta_cand/consulta_cand_2026.zip"
 ORGAOS = f"{RAIZ}/orgao_partidario/orgao_partidario.zip"
+CONTAS = RAIZ + "/prestacao_contas_anual_partidaria/prestacao_contas_anual_partidaria_{}.zip"
+CAND_CPF = [f"{RAIZ}/consulta_cand/consulta_cand_{a}.zip" for a in (2020, 2022)]        # o arquivo de 2024 vem sem CPF
 DIAS_VALIDADE = 7
-FORMATO = 2           # muda quando o que se guarda muda: o dado anterior no formato velho não serve (2: candidaturas.parquet)
+FORMATO = 3           # muda quando o que se guarda muda: o dado anterior no formato velho não serve (2: candidaturas.parquet; 3: filiacoes.json)
+ELEICAO = "2024-10-06"       # registro de partido posterior a ela diz mais que a sigla da eleição
+DE_FILIADO = ("CONTRIBUIÇÕES - DE FILIADOS", "CONTRIBUIÇÕES - DE PARLAMENTARES")
+MINIMO_PAGAMENTOS = 2
 # Cargos de 2026 que obrigam o prefeito a renunciar (todos os outros cargos em disputa)
 SEM_TITULO = ("", "-1", "-4", "#NULO", "#NULO#", "#NE", "#NE#")
 
@@ -103,24 +121,84 @@ def candidaturas(arquivos, destino):
         from c left join u using (titulo) where c.cargo in (11, 12, 13)
         qualify row_number() over (partition by c.sq order by c.data desc, c.eleito desc) = 1
         order by c.tse, c.cargo, c.nome, c.sq) to '{destino}' (format parquet, compression zstd)""")
-    return con.execute(f"select count(*) from read_parquet('{destino}')").fetchone()[0]
+    gente = con.execute("select distinct titulo, tse, nome from c where ano = 2024 and titulo is not null and eleito and cargo in (11, 12, 13)").fetchall()
+    return con.execute(f"select count(*) from read_parquet('{destino}')").fetchone()[0], gente
 
 
 def _dirigentes(args):
-    """Dirigentes em exercício, de órgãos em vigor, cujo título está na lista. Telefone, e-mail e endereço nem são lidos."""
+    """Postos de direção de quem está na lista: os em vigor e os tomados depois da eleição, mesmo já vencidos.
+    Telefone, e-mail e endereço nem são lidos."""
     zipf, nome, procurados = args
     saida = []
     with zipfile.ZipFile(zipf) as z, z.open(nome) as f:
         r = csv.reader(io.TextIOWrapper(f, "latin-1", newline=""), delimiter=";")
         col = {c: i for i, c in enumerate(next(r))}
         t, s1, s2 = col["NR_TITULO_ELEITORAL_MEMBRO"], col["DS_SITU_EXERC_MEMBRO"], col["DS_SITU_EXERC_ORGAO_PARTIDARIO"]
-        campos = [col[c] for c in ("SG_PARTIDO", "DS_TIPO_ABRANGENCIA", "DS_CARGO_MEMBRO", "DT_INICIO_EXERCICIO_MEMBRO")]
+        campos = [col[c] for c in ("SG_PARTIDO", "DS_TIPO_ABRANGENCIA", "DS_CARGO_MEMBRO", "DT_INICIO_EXERCICIO_MEMBRO", "NM_MEMBRO")]
         lidas = 0
         for x in r:
             lidas += 1
-            if x[s1] == "VIGENTE" and x[s2] == "VIGENTE" and titulo(x[t]) in procurados:
-                saida.append((titulo(x[t]), *[x[i].strip() for i in campos]))
+            tit = titulo(x[t])
+            if tit in procurados:
+                sigla, abrangencia, cargo, inicio, membro = (x[i].strip() for i in campos)
+                vigente, inicio = x[s1] == "VIGENTE" and x[s2] == "VIGENTE", data_iso(inicio)
+                if (vigente or (inicio or "") > ELEICAO) and any(mesma_pessoa(membro, n) for n in procurados[tit]):    # título digitado errado
+                    saida.append((tit, sigla, abrangencia, cargo, inicio, vigente))
     return lidas, saida
+
+
+def contribuicoes(linhas, por_cpf, por_nome):
+    """{título: [[data do último pagamento, partido, quantos]]} de quem pagou ao partido como filiado depois da eleição.
+
+    `por_cpf`: {CPF: título}. `por_nome`: {(código TSE do município, nome): título}, só para quem não tem CPF nos arquivos do TSE
+    e só no diretório da própria cidade, onde o nome completo não se repete."""
+    achados = collections.defaultdict(list)
+    for x in linhas:
+        if x["DS_RECEITA"] not in DE_FILIADO:
+            continue
+        tit = por_cpf.get(x["NR_CPF_CNPJ_DOADOR"].strip())
+        if tit is None and x["DS_TP_ESPERA_PARTIDARIA"].strip().upper() == "MUNICIPAL":       # o nome da coluna vem assim do TSE
+            tit = por_nome.get((x["CD_MUNICIPIO"].strip().zfill(5), simples(x["NM_DOADOR"])))
+        data = data_iso(x["DT_RECEITA"])
+        if tit and data and data > ELEICAO:
+            achados[tit, x["SG_PARTIDO"].strip()].append(data)
+    saida = collections.defaultdict(list)
+    for (tit, sigla), datas in achados.items():
+        if len(datas) >= MINIMO_PAGAMENTOS:
+            saida[tit].append([max(datas), sigla, len(datas)])
+    return saida
+
+
+def _contas(tmp, gente, hoje):
+    """As contribuições de filiado nas contas anuais dos partidos, de 2025 até o ano corrente. Devolve ({título: [...]}, anos lidos)."""
+    titulos, por_cpf = {t for t, *_ in gente}, {}
+    for url in CAND_CPF:
+        zipf = os.path.join(tmp, os.path.basename(url))
+        baixar_arquivo(url, zipf, tempo=600)
+        for x in _linhas(zipf, _nacional(zipf)):
+            tit, cpf = titulo(x["NR_TITULO_ELEITORAL_CANDIDATO"]), x["NR_CPF_CANDIDATO"].strip()
+            if tit in titulos and len(cpf) == 11 and cpf.isdigit():
+                por_cpf[cpf] = tit
+        os.remove(zipf)
+    com_cpf, por_nome, repetidos = set(por_cpf.values()), {}, set()
+    for tit, tse, nome in gente:
+        chave = (tse, simples(nome))
+        if tit not in com_cpf:
+            repetidos |= {chave} if chave in por_nome else set()
+            por_nome[chave] = tit
+    for chave in repetidos:
+        del por_nome[chave]
+    todas, anos = collections.defaultdict(list), []
+    for ano in range(2025, hoje.year + 1):
+        if cabecalho(CONTAS.format(ano))[1] is None:      # o arquivo do ano nasce ao longo dele
+            continue
+        zipf = os.path.join(tmp, f"contas_{ano}.zip")
+        baixar_arquivo(CONTAS.format(ano), zipf, tempo=600)
+        for tit, xs in contribuicoes(_linhas(zipf, f"receita_anual_{ano}_BRASIL.csv"), por_cpf, por_nome).items():
+            todas[tit] += xs
+        anos.append(ano)
+        os.remove(zipf)
+    return todas, anos
 
 
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
@@ -149,20 +227,40 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     for zipf in (z24, z26):
         with zipfile.ZipFile(zipf) as z:
             csvs.append(z.extract(_nacional(zipf), tmp))
-    candidatos = candidaturas(csvs, os.path.join(destino, "candidaturas.parquet"))
+    candidatos, gente = candidaturas(csvs, os.path.join(destino, "candidaturas.parquet"))
+    nomes = collections.defaultdict(set)
+    for tit, _, nome in gente:
+        nomes[tit].add(nome)
+    for tit, p in pessoas.items():
+        nomes[tit].add(p["nome"])
     for c in csvs:
         os.remove(c)
 
     with zipfile.ZipFile(zorg) as z:
         csvs = sorted((i for i in z.infolist() if i.filename.endswith(".csv") and "BRASIL" not in i.filename), key=lambda i: -i.file_size)
         csvs = [i.filename for i in csvs] or [i.filename for i in z.infolist() if i.filename.endswith(".csv")]
-    lidas, dirigentes = 0, 0
+    lidas, registros = 0, collections.defaultdict(list)       # título -> [data, partido, "direção" ou "contribuição", em vigor]
     with ProcessPoolExecutor(os.cpu_count() or 2) as ex:
-        for n, achados in ex.map(_dirigentes, [(zorg, c, frozenset(pessoas)) for c in csvs]):
+        for n, achados in ex.map(_dirigentes, [(zorg, c, dict(nomes)) for c in csvs]):
             lidas += n
-            for tit, partido, abrangencia, cargo, inicio in achados:
-                dirigentes += 1
-                pessoas[tit].setdefault("direcao", []).append([data_iso(inicio), partido, abrangencia.capitalize(), cargo.capitalize()])
+            for tit, partido, abrangencia, cargo, inicio, vigente in achados:
+                if vigente and tit in pessoas:
+                    pessoas[tit].setdefault("direcao", []).append([inicio, partido, abrangencia.capitalize(), cargo.capitalize()])
+                if (inicio or "") > ELEICAO:
+                    registros[tit].append([inicio, partido, "direção", vigente])
+    avisos, anos = [], []
+    try:            # as contas dos partidos completam a direção: sem elas, a coleta segue
+        pagamentos, anos = _contas(tmp, gente, hoje)
+        for tit, xs in pagamentos.items():
+            registros[tit] += [[data, partido, "contribuição", False] for data, partido, _ in xs]
+    except (FalhaDeColeta, OSError, KeyError, zipfile.BadZipFile) as e:
+        avisos.append(f"contas anuais dos partidos: {type(e).__name__}: {e}")
+    filiacoes = collections.defaultdict(list)
+    for tit, tse, nome in gente:
+        if tit in registros:       # o mais novo de cada partido e tipo; na mesma data, o posto em vigor primeiro
+            vistos, linhas = set(), sorted(registros[tit], key=lambda r: (r[0], r[3]), reverse=True)
+            unicas = [r for r in linhas if not ((r[1], r[2]) in vistos or vistos.add((r[1], r[2])))]
+            filiacoes[tse].append([nome, unicas[:4]])
     for p in pessoas.values():
         if "direcao" in p:
             p["direcao"].sort(key=lambda d: d[0] or "", reverse=True)
@@ -172,11 +270,14 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
             p.pop("_titulo")
     gravar_json(os.path.join(destino, "eleitos.json"), por)
     gravar_json(os.path.join(destino, "candidatos.json"), sem_eleito)
+    gravar_json(os.path.join(destino, "filiacoes.json"), filiacoes)
     prefeitos = [m["prefeito"] for m in por.values() if "prefeito" in m]
+    com_registro = {(tse, simples(nome)) for tse, xs in filiacoes.items() for nome, _ in xs}
     resumo = {"municipios": len(prefeitos), "suplementares": sum(p["suplementar"] for p in prefeitos),
               "concorreram_2026": sum("cand_2026" in p for p in prefeitos), "dirigentes": sum("direcao" in p for p in prefeitos),
-              "candidaturas": candidatos, "formato": FORMATO, "linhas_orgaos": lidas, "arquivo_orgaos_em": cabecalho(ORGAOS)[0], "consultado_em": hoje.isoformat(), "avisos": []}
+              "candidaturas": candidatos, "formato": FORMATO, "linhas_orgaos": lidas, "arquivo_orgaos_em": cabecalho(ORGAOS)[0], "consultado_em": hoje.isoformat(),
+              "com_registro": sum((tse, simples(m["prefeito"]["nome"])) in com_registro for tse, m in por.items() if "prefeito" in m), "anos_contas": anos, "avisos": avisos}
     shutil.rmtree(tmp, ignore_errors=True)
     log(f"  prefeitos no TSE: {resumo['municipios']} eleitos ({resumo['suplementares']} em suplementar); {resumo['concorreram_2026']} concorreram em 2026; "
-        f"{resumo['dirigentes']} dirigem partido hoje")
+        f"{resumo['dirigentes']} dirigem partido hoje; {resumo['com_registro']} têm registro de partido depois da eleição (contas de {anos or 'nenhum ano'})")
     return resumo
