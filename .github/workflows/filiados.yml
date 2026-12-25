@@ -1,0 +1,36 @@
+# Confere, à mão, a ligação da rotina com o BigQuery: lê de novo a lista de filiados em uso e compara com a do repositório.
+# Serve para saber se já há extração livre mais nova e se a permissão do Google segue de pé, sem esperar a rotina inteira.
+# Só funciona no ramo main: é a condição posta no Google.
+name: filiados
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Permissão do Google
+        id: google
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/550417321260/locations/global/workloadIdentityPools/github/providers/painel-governo
+          service_account: consulta-filiados@prefeitos-dados-publicos.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/bigquery
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Compara a lista em uso com a do BigQuery
+        env:
+          GOOGLE_PROJETO: prefeitos-dados-publicos
+          GOOGLE_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: python -m coleta.filiados

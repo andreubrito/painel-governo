@@ -36,8 +36,8 @@ um registro mais novo com a sigla da eleição não passa, mas deixa um aviso na
 ## Pasta `filiados`
 
 Um arquivo por extração da lista de filiados do TSE (`AAAA-MM-DD.json`, a data da lista), feito por `ferramentas/prefeitos/filiados.py`. Traz só quem está no
-cargo: município, nome, sigla e data da filiação. Sigla vazia: a pessoa não estava em partido nenhum naquela data. Vale a lista mais nova. Quando sai outra,
-apague a anterior.
+cargo: município, nome, sigla e data da filiação. Sigla vazia: a pessoa não estava em partido nenhum naquela data. Vale a lista mais nova entre esta
+pasta e a que a rotina busca toda semana (`coleta/filiados.py`), guardada fora do git, em `dados/base/prefeitos_tse/filiados.json`.
 
 ## Campos de `migracoes`
 

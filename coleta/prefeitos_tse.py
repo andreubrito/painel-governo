@@ -12,7 +12,7 @@ candidato a outro cargo em 2026 deixou a prefeitura.
 
 Partido atual: o TSE só divulga a relação de filiados em período eleitoral (Resolução 23.596/2019, art. 26); fora dele, a página
 filia2-consulta.tse.jus.br oferece só a certidão da própria pessoa (visto no navegador em 25/12/2026) e recusa a nuvem (403).
-A lista entra pela cópia da Base dos Dados (ferramentas/prefeitos/filiados.py), com a data dela. Aqui saem dois
+A lista entra pela cópia da Base dos Dados, com a data dela (coleta/filiados.py; a de 01/04/2026 está em textos/prefeitos/filiados). Aqui saem dois
 registros que só um filiado tem, também com data, e que mostram trocas feitas depois da lista:
   posto de direção     quem dirige o partido na cidade, no estado ou no país. Vale o posto em vigor e também o já vencido, porque comissão
                        provisória vence em poucos meses: tomar posse nela em 2026 prova o partido em 2026. Quando o partido só registrou de
@@ -33,6 +33,7 @@ import collections
 import csv
 import datetime as dt
 import io
+import json
 import os
 import shutil
 import zipfile
@@ -42,6 +43,7 @@ import duckdb
 
 from tratamento.nomes import mesma_pessoa, simples
 
+from . import filiados
 from .arquivos import cabecalho, copiar_anterior, dias_desde, resumo_anterior
 from .http import FalhaDeColeta, baixar_arquivo, gravar_json
 
@@ -52,7 +54,7 @@ ORGAOS = f"{RAIZ}/orgao_partidario/orgao_partidario.zip"
 CONTAS = RAIZ + "/prestacao_contas_anual_partidaria/prestacao_contas_anual_partidaria_{}.zip"
 CAND_CPF = [f"{RAIZ}/consulta_cand/consulta_cand_{a}.zip" for a in (2020, 2022)]        # o arquivo de 2024 vem sem CPF
 DIAS_VALIDADE = 7
-FORMATO = 4           # muda quando o que se guarda muda: o dado anterior no formato velho não serve (2: candidaturas.parquet; 3: filiacoes.json; 4: posto antigo)
+FORMATO = 5           # muda quando o que se guarda muda: o dado anterior no formato velho não serve (2: candidaturas.parquet; 3: filiacoes.json; 4: posto antigo; 5: lista de filiados)
 ELEICAO = "2024-10-06"       # registro de partido posterior a ela diz mais que a sigla da eleição
 ANTIGO_DESDE = "2023-01-01"  # posto de antes da eleição que terminou antes disso não explica um registro novo
 FOLGA_DA_RENOVACAO = 90      # dias entre o fim de um posto e o registro da mesma lista de novo
@@ -97,7 +99,7 @@ def eleitos(linhas):
         papel = "prefeito" if r["CD_CARGO"] == "11" else "vice"
         p = {"nome": r["NM_CANDIDATO"].strip(), "urna": r["NM_URNA_CANDIDATO"].strip(), "partido": r["SG_PARTIDO"].strip(),
              "data": data_iso(r["DT_ELEICAO"]), "suplementar": "SUPLEMENTAR" in r["NM_TIPO_ELEICAO"].upper(),
-             "_titulo": titulo(r["NR_TITULO_ELEITORAL_CANDIDATO"])}
+             "_titulo": titulo(r["NR_TITULO_ELEITORAL_CANDIDATO"]), "_sq": r["SQ_CANDIDATO"].strip()}
         m = por.setdefault(r["SG_UE"].zfill(5), {})
         if papel not in m or (p["data"] or "") > (m[papel]["data"] or ""):
             m[papel] = p
@@ -214,6 +216,25 @@ def _contas(tmp, gente, hoje):
     return todas, anos
 
 
+def lista_de_filiados(base_anterior, eleitos_sq, hoje, avisos, log):
+    """A lista livre mais nova da Base dos Dados ou, se não houver outra, a que a rotina já tinha guardado. Sem ela, vale a de textos/prefeitos/filiados."""
+    arq = os.path.join(base_anterior or "", "filiados.json")
+    guardada = None
+    if base_anterior and os.path.exists(arq):
+        with open(arq, encoding="utf-8") as f:
+            guardada = json.load(f)
+    pasta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "textos", "prefeitos", "filiados")
+    em_uso = max([a[:10] for a in os.listdir(pasta) if a.endswith(".json")] + [guardada["lista_em"] if guardada else "2024-10-21"])
+    try:
+        achada = filiados.nova(em_uso, eleitos_sq, hoje, log=log)
+    except (FalhaDeColeta, KeyError, TypeError) as e:
+        avisos.append(f"lista de filiados: {type(e).__name__}: {e}")
+        achada = None
+    if achada:
+        log(f"  prefeitos no TSE: lista de filiados nova, de {achada['lista_em']}, com {len(achada['linhas'])} prefeitos e vices")
+    return achada or guardada
+
+
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     os.makedirs(destino, exist_ok=True)
     hoje = hoje or dt.date.today()
@@ -283,9 +304,14 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         if "direcao" in p:
             p["direcao"].sort(key=lambda d: d[0] or "", reverse=True)
             p["direcao"] = p["direcao"][:4]
+    eleitos_sq = set()
     for m in por.values():
         for p in m.values():
             p.pop("_titulo")
+            eleitos_sq.add(p.pop("_sq"))
+    lista = lista_de_filiados(base_anterior, eleitos_sq, hoje, avisos, log)
+    if lista:
+        gravar_json(os.path.join(destino, "filiados.json"), lista)
     gravar_json(os.path.join(destino, "eleitos.json"), por)
     gravar_json(os.path.join(destino, "candidatos.json"), sem_eleito)
     gravar_json(os.path.join(destino, "filiacoes.json"), filiacoes)
@@ -294,7 +320,8 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     resumo = {"municipios": len(prefeitos), "suplementares": sum(p["suplementar"] for p in prefeitos),
               "concorreram_2026": sum("cand_2026" in p for p in prefeitos), "dirigentes": sum("direcao" in p for p in prefeitos),
               "candidaturas": candidatos, "formato": FORMATO, "linhas_orgaos": lidas, "arquivo_orgaos_em": cabecalho(ORGAOS)[0], "consultado_em": hoje.isoformat(),
-              "com_registro": sum((tse, simples(m["prefeito"]["nome"])) in com_registro for tse, m in por.items() if "prefeito" in m), "anos_contas": anos, "avisos": avisos}
+              "com_registro": sum((tse, simples(m["prefeito"]["nome"])) in com_registro for tse, m in por.items() if "prefeito" in m), "anos_contas": anos,
+              "lista_filiados": lista and lista["lista_em"], "avisos": avisos}
     shutil.rmtree(tmp, ignore_errors=True)
     log(f"  prefeitos no TSE: {resumo['municipios']} eleitos ({resumo['suplementares']} em suplementar); {resumo['concorreram_2026']} concorreram em 2026; "
         f"{resumo['dirigentes']} dirigem partido hoje; {resumo['com_registro']} têm registro de partido depois da eleição (contas de {anos or 'nenhum ano'})")

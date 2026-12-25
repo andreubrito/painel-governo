@@ -51,6 +51,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write   # o GitHub se identifica para o Google no passo "Permissão do Google"; não dá acesso de escrita a nada aqui
 
 concurrency:
   group: rotina-producao
@@ -109,9 +110,26 @@ jobs:
             dados/historico.json
           key: painel-dados-${{ github.run_id }}
           restore-keys: painel-dados-
+      # Lista de filiados do TSE, na cópia que a Base dos Dados publica no BigQuery (coleta/filiados.py). Sem senha guardada: o Google
+      # confere que o pedido vem deste repositório, no ramo main, e dá por uma hora a permissão de rodar consultas, num projeto sem
+      # faturamento. Se falhar, a rotina segue com a lista anterior. Os nomes abaixo não são segredos.
+      - name: Permissão do Google
+        id: google
+        if: steps.rede.outputs.trocar != 'sim'
+        continue-on-error: true
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/550417321260/locations/global/workloadIdentityPools/github/providers/painel-governo
+          service_account: consulta-filiados@prefeitos-dados-publicos.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/bigquery
+          create_credentials_file: false
+          export_environment_variables: false
       - name: Rotina (coleta, validação, recortes)
         if: steps.rede.outputs.trocar != 'sim'
         env:
+          GOOGLE_PROJETO: prefeitos-dados-publicos
+          GOOGLE_TOKEN: ${{ steps.google.outputs.access_token }}
           # Rápida só nos dois horários rápidos (13h07 e 18h07) ou se escolhida à mão; qualquer outro disparo é completa.
           # Mesmo na rápida, a Câmara e o Senado são coletados inteiros se não houve completa desde as 5h (pipeline.py).
           MODO: ${{ (github.event_name == 'schedule' && (github.event.schedule == '7 16 * * 1-4' || github.event.schedule == '7 21 * * 1-4')) && 'rapida' || inputs.modo || 'completa' }}

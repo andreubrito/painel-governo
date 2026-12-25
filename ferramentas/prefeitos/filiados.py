@@ -1,11 +1,11 @@
 """Monta textos/prefeitos/filiados/AAAA-MM-DD.json: em que partido estava, na lista de filiados do TSE, quem está no cargo de prefeito.
 
 A lista é do TSE, que só a divulga em período eleitoral (Resolução 23.596/2019, art. 26), e vem da cópia datada que a Base dos Dados publica
-(https://basedosdados.org/dataset/e68b1cfd-ca29-4bdc-b687-424d9c59760e). A consulta abaixo roda no BigQuery, sem custo, numa conta Google;
-testada em 25/12/2026, quando a extração grátis mais nova era a de 01/04/2026. O título de eleitor liga as duas tabelas dentro da
-consulta e não sai dela.
+(https://basedosdados.org/dataset/e68b1cfd-ca29-4bdc-b687-424d9c59760e). Quem busca extração nova é a rotina
+(coleta/filiados.py). Esta ferramenta fica para o dia em que a ligação dela com o Google falhar: a mesma consulta roda à mão no
+BigQuery, sem custo, numa conta Google (foi assim em 25/12/2026, com a extração de 01/04/2026).
 
-    python3 -m ferramentas.prefeitos.filiados --consulta                       # mostra a consulta
+    python3 -m ferramentas.prefeitos.filiados --consulta 2026-08-04            # mostra a consulta de uma extração
     python3 -m ferramentas.prefeitos.filiados RESULTADO.csv [OUTRO.csv ...]    # grava o arquivo, só com quem está no cargo
 """
 import argparse
@@ -14,25 +14,8 @@ import datetime as dt
 import json
 import os
 
+from coleta.filiados import CONSULTA
 from tratamento.prefeitos import LEITURAS, RAIZ
-
-CONSULTA = """WITH ultima AS (
-  SELECT MAX(data_extracao) AS dia FROM `basedosdados.br_tse_filiacao_partidaria.microdados` WHERE data_extracao >= '2026-01-01'
-),
-gente AS (
-  SELECT DISTINCT sequencial, cargo, id_municipio, nome, LPAD(titulo_eleitoral, 12, '0') AS titulo
-  FROM `basedosdados.br_tse_eleicoes.candidatos`
-  WHERE ano = 2024 AND titulo_eleitoral IS NOT NULL AND LOWER(cargo) IN ('prefeito', 'vice-prefeito')
-),
-ativas AS (
-  SELECT LPAD(titulo_eleitor, 12, '0') AS titulo, sigla_partido, data_filiacao
-  FROM `basedosdados.br_tse_filiacao_partidaria.microdados`
-  WHERE data_extracao = (SELECT dia FROM ultima)
-    AND data_desfiliacao IS NULL AND data_cancelamento IS NULL AND data_exclusao IS NULL
-)
-SELECT g.sequencial, g.cargo, g.id_municipio, g.nome, a.sigla_partido, a.data_filiacao, (SELECT dia FROM ultima) AS data_extracao
-FROM gente AS g LEFT JOIN ativas AS a USING (titulo)
-ORDER BY g.id_municipio, g.cargo, g.nome;"""
 
 
 def montar(linhas, prefeitos):
@@ -53,12 +36,12 @@ def montar(linhas, prefeitos):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("csv", nargs="*")
-    a.add_argument("--consulta", action="store_true")
+    a.add_argument("--consulta", metavar="AAAA-MM-DD")
     a.add_argument("--edicao", help="CSV da edição da base, de onde saem quem está no cargo e o número da candidatura")
     a.add_argument("--saida", default=os.path.join(LEITURAS, "filiados"))
     a = a.parse_args()
     if a.consulta:
-        return print(CONSULTA)
+        return print(CONSULTA.format(dia=a.consulta))
     ler = lambda c, sep: list(csv.DictReader(open(c, encoding="utf-8-sig"), delimiter=sep))
     linhas = [x for c in a.csv for x in ler(c, ",")]
     dias = {x["data_extracao"] for x in linhas}

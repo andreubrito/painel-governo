@@ -22,10 +22,12 @@ import duckdb
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+from coleta import filiados as lista_livre  # noqa: E402
 from coleta.cadsuas import mandatos  # noqa: E402
 from coleta.diarios_municipais import assinaturas  # noqa: E402
 from coleta.digisus import prefeito, relatorios  # noqa: E402
-from coleta.prefeitos_tse import candidaturas, contribuicoes, renovado  # noqa: E402
+from coleta.http import FalhaDeColeta  # noqa: E402
+from coleta.prefeitos_tse import candidaturas, contribuicoes, lista_de_filiados, renovado  # noqa: E402
 from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
 from tratamento.candidaturas import escolher  # noqa: E402
 from tratamento.nomes import citada, consertar, mesma_pessoa, simples  # noqa: E402
@@ -215,6 +217,48 @@ def montar_base(pasta):
     return leituras
 
 
+def lista_automatica(confere):
+    """A busca mensal da lista de filiados (coleta/filiados.py), com o BigQuery trocado por respostas prontas."""
+    linha = lambda sq, ibge, nome, sigla_, data: {"sequencial": sq, "id_municipio": ibge, "nome": nome, "sigla_partido": sigla_, "data_filiacao": data}
+    linhas = [linha("1", "3550308", "PREFEITA DA CIDADE", "PSD", "2026-05-02"), linha("1", "3550308", "PREFEITA DA CIDADE", "MDB", "2019-10-01"),
+              linha("2", "3550308", "VICE DA CIDADE", "PMB", "2020-04-01"), linha("9", "3550308", "CANDIDATO DERROTADO", "PV", "2020-04-01")]
+    respostas = lambda dia: lambda sql: [{"dia": dia}] if "MAX(" in sql else linhas
+    esperado = {"lista_em": "2026-08-04", "consultado_em": HOJE.isoformat(),
+                "linhas": [["3550308", "PREFEITA DA CIDADE", "PSD", "2026-05-02"], ["3550308", "VICE DA CIDADE", "PMB", "2020-04-01"]]}
+    confere("lista nova: só eleitos, com a filiação mais recente", lista_livre.nova("2026-04-01", {"1", "2"}, HOJE, respostas("2026-08-04")), esperado)
+    confere("sem lista mais nova que a em uso, nada muda", [lista_livre.nova("2026-04-01", {"1", "2"}, HOJE, respostas(d)) for d in ("2026-04-01", "2024-10-21")], [None, None])
+    def falha(*a):
+        try:
+            lista_livre.nova(*a)
+        except FalhaDeColeta:
+            return True
+    confere("lista incompleta é recusada", falha("2026-04-01", {"1", "2", "3"}, HOJE, respostas("2026-08-04")), True)
+    confere("se nem a lista em uso aparece, a ligação está com defeito", falha("2026-04-01", {"1", "2"}, HOJE, respostas(None)), True)
+    confere("a consulta não traz CPF nem título para fora", re.findall(r"cpf|titulo", lista_livre.CONSULTA.split("SELECT")[-1].split("FROM")[0].lower()), [])
+
+    guardadas = {k: os.environ.pop(k, None) for k in ("GOOGLE_TOKEN", "GOOGLE_PROJETO")}
+    try:
+        with tempfile.TemporaryDirectory() as pasta:
+            os.makedirs(os.path.join(pasta, "prefeitos_tse"))
+            confere("sem permissão do Google e sem lista guardada, vale a do repositório", (lista_de_filiados(pasta, {"1"}, HOJE, [], print), ler_filiados(pasta) == ler_filiados()), (None, True))
+            futura = esperado | {"lista_em": "2099-01-01"}
+            with open(os.path.join(pasta, "prefeitos_tse", "filiados.json"), "w", encoding="utf-8") as f:
+                json.dump(futura, f)
+            confere("sem permissão do Google, segue a lista que a rotina já tinha", lista_de_filiados(os.path.join(pasta, "prefeitos_tse"), {"1"}, HOJE, [], print), futura)
+            os.environ["GOOGLE_PROJETO"], avisos = "projeto", []
+            confere("permissão do Google que não veio vira aviso, e a lista anterior continua",
+                    (lista_de_filiados(os.path.join(pasta, "prefeitos_tse"), {"1"}, HOJE, avisos, print), len(avisos)), (futura, 1))
+            confere("a decisão usa a lista mais nova, com prefeito e vice", ler_filiados(pasta), {"3550308": [
+                {"nome": "PREFEITA DA CIDADE", "partido": "PSD", "filiado_em": "2026-05-02", "lista_em": "2099-01-01"},
+                {"nome": "VICE DA CIDADE", "partido": "DEMOCRATA", "filiado_em": "2020-04-01", "lista_em": "2099-01-01"}]})
+            with open(os.path.join(pasta, "prefeitos_tse", "filiados.json"), "w", encoding="utf-8") as f:
+                json.dump(esperado | {"lista_em": "2020-01-01"}, f)
+            confere("lista guardada mais velha que a do repositório não vale", ler_filiados(pasta) == ler_filiados(), True)
+    finally:
+        os.environ.pop("GOOGLE_PROJETO", None)
+        os.environ.update({k: v for k, v in guardadas.items() if v})
+
+
 def principal():
     ap = argparse.ArgumentParser()
     ap.add_argument("--recortes", default=os.path.join(RAIZ, "dados", "recortes"))
@@ -324,7 +368,8 @@ def principal():
         confere("partido que mudou de nome sai com o nome novo", partido({}, eleicao="PMB")[0][:2], ("DEMOCRATA", "partido na eleição de 2024, quando se chamava PMB"))
         confere("a mesma sigla escrita de dois jeitos vira uma só", (sigla("PC do B"), sigla("PCDOB"), sigla("PODE"), sigla(None)), ("PCdoB", "PCdoB", "PODE", None))
         def lista(sigla_, desde, lidas={}, registros=(), nome=E, em="2026-04-01", **eleito):
-            q = Prefeitos(pasta, HOJE, (leituras, []), partidos=lidas, filiados={ibge: {"nome": nome, "partido": sigla_, "filiado_em": desde, "lista_em": em}}).montar()
+            q = Prefeitos(pasta, HOJE, (leituras, []), partidos=lidas, filiados={ibge: [{"nome": "VICE NA MESMA LISTA", "partido": "PV", "filiado_em": "2020-04-01", "lista_em": em},
+                                                                                               {"nome": nome, "partido": sigla_, "filiado_em": desde, "lista_em": em}]}).montar()
             q.municipios[ibge]["eleito"].update({"partido": "MDB", "direcao": []} | eleito)
             q.municipios[ibge]["filiacoes"] = [[E, [list(r) for r in registros]]]
             return q._partido(ibge, "eleito", E, None)
@@ -391,9 +436,10 @@ def principal():
              and (x["partido"] or x.get("deixou")))]
     confere("filiações sem nome, sigla, fonte, endereço ou data", ruins, [])
 
-    ruins = [k for k, x in ler_filiados().items() if not (len(k) == 7 and x["nome"] and re.fullmatch(r"\d{4}-\d\d-\d\d", x["lista_em"]) and bool(x["partido"]) == bool(x["filiado_em"])
+    ruins = [k for k, xs in ler_filiados().items() for x in xs if not (len(k) == 7 and x["nome"] and re.fullmatch(r"\d{4}-\d\d-\d\d", x["lista_em"]) and bool(x["partido"]) == bool(x["filiado_em"])
              and (x["filiado_em"] or "") <= x["lista_em"])]
     confere("lista de filiados sem município, nome, sigla ou data", ruins, [])
+    lista_automatica(confere)
 
     ruins = [x for x in ler_migracoes() if not (len(x["uf"]) == 2 and x["de"] and x["para"] and x["aviso"] and x["fonte"] and x["url"].startswith("https://") and len(x["fonte_data"]) == 10)]
     confere("idas em grupo sem estado, siglas, aviso, fonte, endereço ou data", ruins, [])
