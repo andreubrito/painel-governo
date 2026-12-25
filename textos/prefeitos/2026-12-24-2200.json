@@ -218,6 +218,50 @@
    "fonte": "Encontra Teixeira de Freitas",
    "url": "https://www.encontrateixeiradefreitas.com.br/marcelo-belitardo-se-filia-ao-psd-apos-deixar-uniao-brasil/",
    "fonte_data": "2026-11-26"
+  },
+  {
+   "ibge": "3204955",
+   "municipio": "São Roque do Canaã",
+   "uf": "ES",
+   "nome": "MARCOS GERALDO GUERRA",
+   "partido": null,
+   "deixou": "PSDB",
+   "fonte": "ES Brasil",
+   "url": "https://esbrasil.com.br/psdb-sem-prefeitos-espirito-santo-desfiliacoes/",
+   "fonte_data": "2025-12-09"
+  },
+  {
+   "ibge": "3204609",
+   "municipio": "Santa Teresa",
+   "uf": "ES",
+   "nome": "KLEBER MEDICI DA COSTA",
+   "partido": null,
+   "deixou": "PSDB",
+   "fonte": "ES Brasil",
+   "url": "https://esbrasil.com.br/psdb-sem-prefeitos-espirito-santo-desfiliacoes/",
+   "fonte_data": "2025-12-09"
+  },
+  {
+   "ibge": "3203163",
+   "municipio": "Laranja da Terra",
+   "uf": "ES",
+   "nome": "JOADIR LOURENÇO MARQUES",
+   "partido": null,
+   "deixou": "PSDB",
+   "fonte": "ES Brasil",
+   "url": "https://esbrasil.com.br/psdb-sem-prefeitos-espirito-santo-desfiliacoes/",
+   "fonte_data": "2025-12-09"
+  },
+  {
+   "ibge": "3203304",
+   "municipio": "Mantenópolis",
+   "uf": "ES",
+   "nome": "LUCIO MARQUES DE MORAIS",
+   "partido": null,
+   "deixou": "PSDB",
+   "fonte": "ES Brasil",
+   "url": "https://esbrasil.com.br/psdb-sem-prefeitos-espirito-santo-desfiliacoes/",
+   "fonte_data": "2025-12-09"
   }
  ],
  "auditoria": [],

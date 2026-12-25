@@ -24,7 +24,7 @@ sys.path.insert(0, RAIZ)
 from coleta.cadsuas import mandatos  # noqa: E402
 from coleta.diarios_municipais import assinaturas  # noqa: E402
 from coleta.digisus import prefeito, relatorios  # noqa: E402
-from coleta.prefeitos_tse import candidaturas, contribuicoes  # noqa: E402
+from coleta.prefeitos_tse import candidaturas, contribuicoes, renovado  # noqa: E402
 from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
 from tratamento.candidaturas import escolher  # noqa: E402
 from tratamento.nomes import citada, consertar, mesma_pessoa, simples  # noqa: E402
@@ -306,6 +306,16 @@ def principal():
                 ("PSB", "O TSE também registra a pessoa no PDT em 02/03/2026."))
         confere("dois postos em vigor: vale o mais novo, com aviso", partido({}, [["2025-05-01", "PSB", dir_, True], ["2026-07-10", "PSD", dir_, True]])[0][0::4],
                 ("PSD", "O TSE também registra a pessoa em posto do PSB, desde 01/05/2025."))
+        velho_ = "posto antigo"
+        confere("posto que só repete um de antes da eleição não prova troca, e avisa", partido({}, [["2025-01-20", "UNIÃO", velho_, True]])[0],
+                ("MDB", "partido na eleição de 2024", "2024-10-06", None,
+                 "O TSE registra a pessoa em posto do UNIÃO desde antes da candidatura pelo MDB. O partido renovou a lista, e isso não prova troca."))
+        confere("posto repetido no partido da eleição continua valendo", partido({}, [["2025-01-20", "MDB", velho_, True]])[0], ("MDB", "dirige o partido, segundo o TSE", "2025-01-20", None, None))
+        confere("posto repetido não derruba a matéria nem a contribuição", (partido(psd, [["2026-01-20", "UNIÃO", velho_, True]])[0][0::4],
+                partido({}, [["2026-01-20", "UNIÃO", velho_, True], ["2025-05-10", "UNIÃO", conta, False]])[0][0]), (("PSD", None), "UNIÃO"))
+        antigos = [("UNIÃO", "PRESIDENTE", "2024-12-20"), ("PP", "VOGAL", "2023-11-20")]
+        confere("o que é posto repetido: mesma lista logo em seguida, ou o mesmo cargo", [renovado(*x, antigos) for x in (
+                ("2025-01-20", "UNIÃO", "TESOUREIRO"), ("2025-10-09", "PP", "VOGAL"), ("2026-07-01", "PP", "PRESIDENTE"), ("2025-01-20", "PSD", "PRESIDENTE"))], [True, True, False, False])
         confere("contribuição de filiado prova o partido", partido({}, [["2026-05-10", "MDB", conta, False]])[0][:3], ("MDB", "contribui como filiado, segundo as contas do partido no TSE", "2026-05-10"))
         confere("registro anterior à eleição suplementar não vale", partido({}, [["2025-02-01", "PT", dir_, False]], data="2026-05-17", suplementar=True)[0][:2], ("MDB", "partido na eleição suplementar"))
         confere("posto de antes da eleição, ainda em vigor, no mesmo partido", partido({}, direcao=[["2023-05-01", "MDB"]])[0][:3], ("MDB", "dirige o partido desde antes da eleição, segundo o TSE", "2023-05-01"))

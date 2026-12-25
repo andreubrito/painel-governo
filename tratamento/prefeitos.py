@@ -27,6 +27,8 @@ O partido sai da prova mais nova com data, nesta ordem de força (`_partido`):
 
 Quando o TSE registra a sigla antiga depois da matéria, a matéria segue valendo, com o aviso à vista (`partido_duvida`) e o caso na
 fila de leitura: o cadastro do partido costuma demorar a sair do lugar, mas também pode ser a matéria que não se confirmou.
+Posto que só repete um de antes da eleição ("posto antigo") confirma a sigla em que a pessoa concorreu, mas não prova que ela trocou:
+a lei exigia estar no partido da candidatura desde abril de 2024, e a lista do outro partido já estava velha ali.
 """
 import collections
 import datetime as dt
@@ -55,6 +57,7 @@ NOME_NOVO = {"PMB": "DEMOCRATA"}      # TSE, sessão de 02/12/2025; é a sigla d
 
 # Como cada registro do TSE aparece na ficha: (em vigor, vencido)
 REGISTRO_TSE = {"direção": ("dirige o partido, segundo o TSE", "assumiu posto de direção no partido, segundo o TSE"),
+                "posto antigo": ("dirige o partido, segundo o TSE", "assumiu posto de direção no partido, segundo o TSE"),
                 "contribuição": ("contribui como filiado, segundo as contas do partido no TSE",) * 2}
 DESDE_ANTES = "dirige o partido desde antes da eleição, segundo o TSE"
 
@@ -444,8 +447,12 @@ class Prefeitos:
         da_eleicao = NOME_NOVO.get(p.get("partido"), p.get("partido"))
         mesma = lambda a, b: simples(a) == simples(b)
         tse = self._registros_tse(ibge, papel, nome)
+        concorreu = da_eleicao or next((c[2] for c in self.municipios[ibge].get("candidatos") or [] if mesma_pessoa(nome, c[0])), None)
+        velho = next((r for r in tse if r[2] == "posto antigo" and concorreu and not mesma(r[1], concorreu)), None)
+        tse = [r for r in tse if r[2] != "posto antigo" or concorreu and mesma(r[1], concorreu)]
+        repete = velho and f"O TSE registra a pessoa em posto do {velho[1]} desde antes da candidatura pelo {concorreu}. O partido renovou a lista, e isso não prova troca."
         novo = tse[0] if tse else None
-        if novo and novo[2] == "direção" and not novo[3]:       # posto já vencido num partido e outro em vigor: vale o que está em vigor
+        if novo and novo[2] != "contribuição" and not novo[3]:       # posto já vencido num partido e outro em vigor: vale o que está em vigor
             novo = next((r for r in tse if r[3]), novo)
         lidas = [x for x in self.partidos.get(ibge) or [] if mesma_pessoa(nome, x["nome"])] + ([leitura] if leitura and leitura.get("partido") else [])
         if lidas:
@@ -466,13 +473,13 @@ class Prefeitos:
             return cand["partido"], "partido na eleição de 2026", "2026-10-04", None, None
         antiga = next((d for d in p.get("direcao") or [] if d[0] and mesma(d[1], da_eleicao)), None)
         if antiga:
-            return antiga[1], DESDE_ANTES, antiga[0], None, None
+            return antiga[1], DESDE_ANTES, antiga[0], None, repete
         if p.get("partido"):
             return da_eleicao, ("partido na eleição suplementar" if p.get("suplementar") else "partido na eleição de 2024") + (
-                f", quando se chamava {p['partido']}" if da_eleicao != p["partido"] else ""), p["data"], None, None
+                f", quando se chamava {p['partido']}" if da_eleicao != p["partido"] else ""), p["data"], None, repete
         for c in self.municipios[ibge].get("candidatos") or []:   # interino, ou município sem eleito no arquivo do TSE: o partido em que a pessoa concorreu
             if mesma_pessoa(nome, c[0]) or simples(nome) == simples(c[1]):
-                return c[2], "partido na eleição de 2024", c[3], None, None
+                return c[2], "partido na eleição de 2024", c[3], None, repete
         return (None,) * 5
 
     def _migracao(self, ibge, partido, data):

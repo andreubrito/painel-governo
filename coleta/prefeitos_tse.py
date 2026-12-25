@@ -13,7 +13,8 @@ candidato a outro cargo em 2026 deixou a prefeitura.
 Partido atual: o TSE não publica a lista de filiados com nome fora do período de registro de candidatura (o serviço
 filia-consulta.tse.jus.br responde 503 em 24/12/2026), mas publica dois registros que só um filiado tem, com data:
   posto de direção     quem dirige o partido na cidade, no estado ou no país. Vale o posto em vigor e também o já vencido, porque comissão
-                       provisória vence em poucos meses: tomar posse nela em 2026 prova o partido em 2026
+                       provisória vence em poucos meses: tomar posse nela em 2026 prova o partido em 2026. Quando o partido só registrou de
+                       novo a lista de antes da eleição (`renovado`), o posto sai como "posto antigo" e não prova troca de sigla
   contribuição         pagamento lançado nas contas do partido como "contribuição de filiados" ou "de parlamentares". Doação não conta,
                        porque qualquer pessoa pode doar. Um pagamento só também não: na conferência de 24/12/2026, os dois casos de
                        prefeito com pagamento único a outro partido eram engano
@@ -49,8 +50,10 @@ ORGAOS = f"{RAIZ}/orgao_partidario/orgao_partidario.zip"
 CONTAS = RAIZ + "/prestacao_contas_anual_partidaria/prestacao_contas_anual_partidaria_{}.zip"
 CAND_CPF = [f"{RAIZ}/consulta_cand/consulta_cand_{a}.zip" for a in (2020, 2022)]        # o arquivo de 2024 vem sem CPF
 DIAS_VALIDADE = 7
-FORMATO = 3           # muda quando o que se guarda muda: o dado anterior no formato velho não serve (2: candidaturas.parquet; 3: filiacoes.json)
+FORMATO = 4           # muda quando o que se guarda muda: o dado anterior no formato velho não serve (2: candidaturas.parquet; 3: filiacoes.json; 4: posto antigo)
 ELEICAO = "2024-10-06"       # registro de partido posterior a ela diz mais que a sigla da eleição
+ANTIGO_DESDE = "2023-01-01"  # posto de antes da eleição que terminou antes disso não explica um registro novo
+FOLGA_DA_RENOVACAO = 90      # dias entre o fim de um posto e o registro da mesma lista de novo
 DE_FILIADO = ("CONTRIBUIÇÕES - DE FILIADOS", "CONTRIBUIÇÕES - DE PARLAMENTARES")
 MINIMO_PAGAMENTOS = 2
 # Cargos de 2026 que obrigam o prefeito a renunciar (todos os outros cargos em disputa)
@@ -125,6 +128,14 @@ def candidaturas(arquivos, destino):
     return con.execute(f"select count(*) from read_parquet('{destino}')").fetchone()[0], gente
 
 
+def renovado(inicio, partido, cargo, antigos):
+    """O posto tomado depois da eleição só repete um que a pessoa já tinha no mesmo partido? Quando uma comissão vence, o partido costuma
+    registrar de novo a mesma lista, com quem já saiu dele. Em 24/12/2026, os seis prefeitos de Minas que só apareciam no PSD por posto
+    assim eram os únicos fora da lista publicada pelo próprio partido. `antigos`: (partido, cargo, fim) dos postos de antes da eleição."""
+    dia = lambda d: dt.date.fromisoformat(d).toordinal()
+    return any(p == partido and (c == cargo or not fim or dia(inicio) - dia(fim) <= FOLGA_DA_RENOVACAO) for p, c, fim in antigos)
+
+
 def _dirigentes(args):
     """Postos de direção de quem está na lista: os em vigor e os tomados depois da eleição, mesmo já vencidos.
     Telefone, e-mail e endereço nem são lidos."""
@@ -134,16 +145,16 @@ def _dirigentes(args):
         r = csv.reader(io.TextIOWrapper(f, "latin-1", newline=""), delimiter=";")
         col = {c: i for i, c in enumerate(next(r))}
         t, s1, s2 = col["NR_TITULO_ELEITORAL_MEMBRO"], col["DS_SITU_EXERC_MEMBRO"], col["DS_SITU_EXERC_ORGAO_PARTIDARIO"]
-        campos = [col[c] for c in ("SG_PARTIDO", "DS_TIPO_ABRANGENCIA", "DS_CARGO_MEMBRO", "DT_INICIO_EXERCICIO_MEMBRO", "NM_MEMBRO")]
+        campos = [col[c] for c in ("SG_PARTIDO", "DS_TIPO_ABRANGENCIA", "DS_CARGO_MEMBRO", "DT_INICIO_EXERCICIO_MEMBRO", "DT_FIM_EXERCICIO_MEMBRO", "NM_MEMBRO")]
         lidas = 0
         for x in r:
             lidas += 1
             tit = titulo(x[t])
             if tit in procurados:
-                sigla, abrangencia, cargo, inicio, membro = (x[i].strip() for i in campos)
-                vigente, inicio = x[s1] == "VIGENTE" and x[s2] == "VIGENTE", data_iso(inicio)
-                if (vigente or (inicio or "") > ELEICAO) and any(mesma_pessoa(membro, n) for n in procurados[tit]):    # título digitado errado
-                    saida.append((tit, sigla, abrangencia, cargo, inicio, vigente))
+                sigla, abrangencia, cargo, inicio, fim, membro = (x[i].strip() for i in campos)
+                vigente, inicio, fim = x[s1] == "VIGENTE" and x[s2] == "VIGENTE", data_iso(inicio), data_iso(fim)
+                if (vigente or (inicio or "") > ELEICAO or inicio and (fim or "9999") >= ANTIGO_DESDE) and any(mesma_pessoa(membro, n) for n in procurados[tit]):    # título digitado errado
+                    saida.append((tit, sigla, abrangencia, cargo, inicio, fim, vigente))
     return lidas, saida
 
 
@@ -239,15 +250,20 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     with zipfile.ZipFile(zorg) as z:
         csvs = sorted((i for i in z.infolist() if i.filename.endswith(".csv") and "BRASIL" not in i.filename), key=lambda i: -i.file_size)
         csvs = [i.filename for i in csvs] or [i.filename for i in z.infolist() if i.filename.endswith(".csv")]
-    lidas, registros = 0, collections.defaultdict(list)       # título -> [data, partido, "direção" ou "contribuição", em vigor]
+    lidas, registros = 0, collections.defaultdict(list)       # título -> [data, partido, "direção", "posto antigo" ou "contribuição", em vigor]
+    novos, antigos = [], collections.defaultdict(list)
     with ProcessPoolExecutor(os.cpu_count() or 2) as ex:
         for n, achados in ex.map(_dirigentes, [(zorg, c, dict(nomes)) for c in csvs]):
             lidas += n
-            for tit, partido, abrangencia, cargo, inicio, vigente in achados:
+            for tit, partido, abrangencia, cargo, inicio, fim, vigente in achados:
                 if vigente and tit in pessoas:
                     pessoas[tit].setdefault("direcao", []).append([inicio, partido, abrangencia.capitalize(), cargo.capitalize()])
                 if (inicio or "") > ELEICAO:
-                    registros[tit].append([inicio, partido, "direção", vigente])
+                    novos.append((tit, inicio, partido, cargo, vigente))
+                else:
+                    antigos[tit].append((partido, cargo, fim))
+    for tit, inicio, partido, cargo, vigente in novos:
+        registros[tit].append([inicio, partido, "posto antigo" if renovado(inicio, partido, cargo, antigos[tit]) else "direção", vigente])
     avisos, anos = [], []
     try:            # as contas dos partidos completam a direção: sem elas, a coleta segue
         pagamentos, anos = _contas(tmp, gente, hoje)
