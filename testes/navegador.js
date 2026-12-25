@@ -1121,7 +1121,7 @@ const letraEToque = () => {
         const al = await pg.evaluate(async () => {
           const larg = document.documentElement.clientWidth, [m, ref] = await Promise.all(['municipio/2611606', 'municipios_ref'].map(async a => (await fetch(`/recortes/${a}.json`)).json()));
           const vis = (s, min) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width >= min && r.height >= min && r.left >= 0 && r.right <= larg + 1; };
-          const foto = document.querySelector('.quem__foto');
+          const foto = document.querySelector('img.quem__foto');   // sem foto na base, o lugar dela traz as iniciais, que não são imagem
           if (foto) await foto.decode().catch(() => {});
           const cartaNaBase = !!((await (await fetch('/recortes/meta.json')).json()).fontes || {}).carta;   // sem a base do IBGE, o mapa sai só com o contorno e os vizinhos
           const abre = s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : { width: 0 }; }, mapa = abre('.carta svg'), eu = abre('.carta path.eu'), nomes = [...document.querySelectorAll('.carta .nms text')].map(x => x.textContent), br = x => x.toLocaleString('pt-BR');
