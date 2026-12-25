@@ -29,6 +29,7 @@ from coleta.digisus import prefeito, relatorios  # noqa: E402
 from coleta.http import FalhaDeColeta  # noqa: E402
 from coleta.prefeitos_tse import candidaturas, contribuicoes, lista_de_filiados, renovado  # noqa: E402
 from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
+from ferramentas.prefeitos.edicao import comparar  # noqa: E402
 from tratamento.candidaturas import escolher  # noqa: E402
 from tratamento.nomes import citada, consertar, mesma_pessoa, simples  # noqa: E402
 from tratamento.prefeitos import Lugares, Prefeitos, ler_filiados, ler_leituras, ler_migracoes, ler_partidos, quem_entra, sigla, tipo_manchete  # noqa: E402
@@ -259,6 +260,16 @@ def lista_automatica(confere):
         os.environ.update({k: v for k, v in guardadas.items() if v})
 
 
+def mudancas(confere):
+    """Na lista do que mudou, a troca de sigla leva a prova da sigla, e a troca de prefeito, a do nome."""
+    antes = {"ibge": "1", "municipio": "A", "uf": "BA", "prefeito": "Maria Souza", "situacao": "eleito em 2024", "partido": "MDB", "desde": "", "grau_de_prova": "C", "fontes": "CadSUAS (2026-12-25)", "enderecos": "https://cad",
+             "partido_prova": "eleição", "partido_fonte": "TSE", "partido_data": "2024-10-06", "partido_endereco": ""}
+    agora = antes | {"partido": "PL", "partido_prova": "notícia ou ato", "partido_fonte": "Jornal", "partido_data": "2026-12-01", "partido_endereco": "https://jornal"}
+    ve = lambda x: [(m["o_que_mudou"], m["antes"], m["depois"], m["grau_de_prova"], m["fontes"], m["enderecos"]) for m in comparar([antes], [x])]
+    confere("mudança de partido com a fonte do partido", ve(agora), [("partido", "MDB", "PL", "", "notícia ou ato: Jornal (2026-12-01)", "https://jornal")])
+    confere("mudança de prefeito com a fonte do nome", ve(agora | {"prefeito": "João Lima"}), [("prefeito", "Maria Souza", "João Lima", "C", "CadSUAS (2026-12-25)", "https://cad")])
+
+
 def principal():
     ap = argparse.ArgumentParser()
     ap.add_argument("--recortes", default=os.path.join(RAIZ, "dados", "recortes"))
@@ -440,6 +451,7 @@ def principal():
              and (x["filiado_em"] or "") <= x["lista_em"])]
     confere("lista de filiados sem município, nome, sigla ou data", ruins, [])
     lista_automatica(confere)
+    mudancas(confere)
 
     ruins = [x for x in ler_migracoes() if not (len(x["uf"]) == 2 and x["de"] and x["para"] and x["aviso"] and x["fonte"] and x["url"].startswith("https://") and len(x["fonte_data"]) == 10)]
     confere("idas em grupo sem estado, siglas, aviso, fonte, endereço ou data", ruins, [])

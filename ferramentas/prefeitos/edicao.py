@@ -55,7 +55,7 @@ COLUNAS = [
     ("partido", "Sigla mais recente encontrada para quem está no cargo. Leia sempre com a coluna seguinte."),
     ("partido_prova", "De onde vem a sigla. \"notícia ou ato\": filiação publicada, com endereço. \"registro do TSE\": a pessoa está na lista de filiados do TSE ou, depois da eleição, assumiu posto de direção no partido, contribuiu como filiada (contas do partido) ou concorreu em 2026; `partido_fonte` diz qual e `partido_data`, de quando é a prova. \"eleição\": sigla em que concorreu, que pode ter mudado."),
     ("partido_fonte", "Quem informou a sigla."),
-    ("partido_data", "Data da fonte da sigla: publicação da notícia, posse no posto, última contribuição ou eleição."),
+    ("partido_data", "Data da fonte da sigla: publicação da notícia, cópia da lista de filiados, posse no posto, última contribuição ou eleição."),
     ("partido_endereco", "Endereço da notícia ou do ato de filiação."),
     ("eleito", "Quem venceu a última eleição para prefeito, segundo o TSE."),
     ("partido_do_eleito", "Partido do eleito na data da eleição."),
@@ -71,6 +71,7 @@ COLUNAS = [
 SEM_CANDIDATURA = 0.01       # confirmados sem candidatura achada: hoje são raros; mais que isso é nome mal ligado ao TSE, e não prefeito que nunca concorreu
 CREDITOS = [
     ("Tribunal Superior Eleitoral, dados abertos", "eleitos, suplementares, candidatos, número da candidatura, dirigentes de partido e contribuições de filiados", "Livre com crédito (Creative Commons Atribuição; Portaria TSE 93/2021)"),
+    ("Base dos Dados (https://basedosdados.org/)", "cópia da lista de filiados do TSE: partido e data de filiação de quem está no cargo", "Livre com crédito; os dados são do TSE"),
     ("CadSUAS, Ministério do Desenvolvimento e Assistência Social", "prefeito informado pela prefeitura", "Livre (Decreto 8.777/2016)"),
     ("DigiSUS Gestor, Ministério da Saúde", "prefeito nos relatórios de gestão da saúde", "Livre (Decreto 8.777/2016)"),
     ("Diários oficiais dos municípios (associações estaduais e DOM/SC)", "quem assina os atos", "Ato oficial não tem direito autoral (Lei 9.610/1998, art. 8º, IV)"),
@@ -139,13 +140,15 @@ def comparar(antes, agora):
         v = velho.get(x["ibge"])
         if not v:
             continue
-        anota = lambda o_que, a, b: saida.append({"ibge": x["ibge"], "municipio": x["municipio"], "uf": x["uf"], "o_que_mudou": o_que, "antes": a, "depois": b, "desde": x["desde"],
-                                                  "grau_de_prova": x["grau_de_prova"], "fontes": x["fontes"], "enderecos": x["enderecos"]})
+        prova = {c: x[c] for c in ("desde", "grau_de_prova", "fontes", "enderecos")}
+        anota = lambda o_que, a, b: saida.append({"ibge": x["ibge"], "municipio": x["municipio"], "uf": x["uf"], "o_que_mudou": o_que, "antes": a, "depois": b, **prova})
         if v["prefeito"] and x["prefeito"] and not mesma_pessoa(v["prefeito"], x["prefeito"]):
             anota("prefeito", v["prefeito"], x["prefeito"])
         elif bool(v["prefeito"]) != bool(x["prefeito"]):
             anota("passou a confirmado" if x["prefeito"] else "passou a dúvida", v["prefeito"], x["prefeito"])
         elif v["partido"] and x["partido"] and simples(v["partido"]) != simples(x["partido"]):
+            # Quem prova o nome não prova a sigla: na mudança de partido entram a fonte e o endereço do partido.
+            prova = {"desde": "", "grau_de_prova": "", "fontes": f"{x['partido_prova']}: {x['partido_fonte']} ({x['partido_data']})", "enderecos": x["partido_endereco"]}
             anota("partido", v["partido"], x["partido"])
         elif v["situacao"] != x["situacao"]:
             anota("situação", v["situacao"], x["situacao"])
