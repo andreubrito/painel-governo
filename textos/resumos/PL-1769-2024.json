@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1769-2024",
+ "rotulo": "PL 1769/2024",
+ "dica": "Inclui na lei de apoio às pessoas com deficiência o incentivo do poder público ao empreendedorismo e a linhas de crédito voltadas a elas, e atualiza os termos da lei para \"pessoa com deficiência\".",
+ "ficha": "Muda a lei de 1989 sobre o apoio às pessoas com deficiência. Entre as medidas na área do trabalho, passa a prever o incentivo do poder público a ações de empreendedorismo e a linhas de crédito orientadas especificamente a essas pessoas. Também atualiza a redação da lei para usar a expressão \"pessoas com deficiência\".",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163514",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/baf54eae-d95c-4c49-b938-cb6b159429b1"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/baf54eae-d95c-4c49-b938-cb6b159429b1",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-06-06",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

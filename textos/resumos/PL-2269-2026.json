@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2269-2026",
+ "rotulo": "PL 2269/2026",
+ "dica": "Cria em lei o Pibid, programa do Ministério da Educação e da Capes que dá bolsas a estudantes de licenciatura para atividades de formação em escolas públicas de educação básica.",
+ "ficha": "Cria em lei o Programa Institucional de Bolsa de Iniciação à Docência (Pibid), do Ministério da Educação e da Capes, com bolsas a estudantes de todos os semestres de licenciatura que atuam em escolas públicas de educação básica. Há também bolsas para professores das escolas que supervisionam os bolsistas e para docentes que coordenam os projetos. O número de bolsas depende do orçamento, e a lei proíbe reduzir o valor das bolsas e contingenciar as despesas fixadas para o programa.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174064",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/50a91907-6fc8-4f34-a1c6-922d1be19c0b"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/50a91907-6fc8-4f34-a1c6-922d1be19c0b",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-09-08",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

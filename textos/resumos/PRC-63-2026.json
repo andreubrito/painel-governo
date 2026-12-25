@@ -1,0 +1,21 @@
+{
+ "chave": "PRC-63-2026",
+ "rotulo": "PRC 63/2026",
+ "dica": "Muda o Regimento da Câmara para que só a Mesa redija o texto aprovado em primeiro turno e a redação final dos projetos.",
+ "ficha": "Muda o Regimento Interno da Câmara dos Deputados e torna competência privativa da Mesa redigir o vencido, etapa que vem depois da votação em primeiro turno, e elaborar a redação final. As propostas que, quando a mudança entrar em vigor, estiverem na Comissão de Constituição e Justiça ou em comissão especial para essas redações serão enviadas à Mesa. As novas regras valem a partir de 1º de fevereiro de 2027.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2667396",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220678"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220678",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-22",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

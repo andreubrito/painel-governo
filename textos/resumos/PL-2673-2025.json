@@ -1,0 +1,22 @@
+{
+ "chave": "PL-2673-2025",
+ "rotulo": "PL 2673/2025",
+ "dica": "Cria a Política Nacional para a Gestão Integrada, a Conservação e o Uso Sustentável do Sistema Costeiro-Marinho, com princípios, diretrizes, objetivos e instrumentos para a zona costeira e o mar sob jurisdição brasileira.",
+ "ficha": "Cria uma política nacional para gerir, conservar e usar de forma sustentável os ecossistemas da zona costeira e do mar sob jurisdição brasileira, com princípios, diretrizes, objetivos e instrumentos. Na zona de transição entre o sistema costeiro-marinho e os biomas Mata Atlântica, Caatinga, Pampa e Amazônia, dentro da zona costeira, valerá o regime que garanta os instrumentos mais favoráveis à conservação e ao uso sustentável. Também altera a Lei nº 8.617, de 1993.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/604557",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/168905",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2921963"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2921963",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-05-30",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

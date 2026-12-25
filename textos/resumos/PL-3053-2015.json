@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3053-2015",
+ "rotulo": "PL 3053/2015",
+ "dica": "Acrescenta à multa reparatória paga por quem comete crime de trânsito o valor das despesas do SUS com o tratamento da vítima, que irá para o orçamento do SUS.",
+ "ficha": "Muda o Código de Trânsito para que a multa reparatória, ligada a crimes de trânsito, inclua uma parcela referente às despesas do SUS com o tratamento da vítima. Essa parcela será inteiramente revertida ao orçamento do SUS.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/1734911",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1389015"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1389015",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2015-09-22",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5229-2025",
+ "rotulo": "PL 5229/2025",
+ "dica": "Cria regras para suplementos alimentares: exige regularização na Anvisa e laudo de laboratório independente, impõe deveres a sites que os vendem e cria um programa de monitoramento da qualidade.",
+ "ficha": "Regula a produção, a venda, a publicidade e a fiscalização de suplementos alimentares, que só poderão ser fabricados, importados e vendidos com regularização na Anvisa, laudo de laboratório independente e rastreabilidade, entre outros requisitos. Provedores de internet que vendam ou intermedeiem a venda terão de checar os vendedores e tirar do ar em até 24 horas o conteúdo apontado como irregular pela autoridade sanitária. Cria um programa nacional de monitoramento da qualidade, coordenado pela Anvisa, e altera o Código Penal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2572690",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123320"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123320",
+ "fonte_lida_em": "2026-12-24",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-05-27",
+ "escrito_em": "2026-12-24",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
