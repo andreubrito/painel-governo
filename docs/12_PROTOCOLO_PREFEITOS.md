@@ -228,4 +228,4 @@ Até a divulgação, a página traz o pedido para não ser indexada por buscador
 | 1 | 22/12/2026 | Primeira versão |
 | 2 | 24/12/2026 | Entra o número da última candidatura no TSE, a pedido do André |
 | 3 | 24/12/2026 | Partido por registro do TSE posterior à eleição (postos já encerrados e contribuições de filiado), com aviso quando as fontes discordam; partido medido na amostra; varredura de trocas recentes; alarme de notícias corrigido; abertura autorizada pelo André |
-| 4 | 24/12/2026 | Alarme de filiação também pelo nome do prefeito, releitura das manchetes desde a eleição de 2024, lista do que não prova partido e comparação com listas publicadas |
+| 4 | 24/12/2026 | Alarme de filiação também pelo nome do prefeito, releitura das manchetes desde a eleição de 2024, lista do que não prova partido, aviso de mudança em grupo e comparação com listas publicadas |
