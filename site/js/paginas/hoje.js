@@ -50,8 +50,8 @@
   const porTipo = l => Object.keys(TIPO_PRAZO).map(t => [t, l.filter(p => p.tipo === t).length]).filter(x => x[1]).map(([t, k]) => pl(k, ...TIPO_PRAZO[t]));
 
   // ---------- os três quadros do alto ----------
-  /* cada um devolve: peso (o assunto mais pesado do dia, a partir de 60, vai no quadro cheio), n (o número, a hora ou a palavra em
-     destaque), t (o que ele conta), l (até três linhas: [título, à direita, texto]) e r (o resto, numa frase). A regra é a mesma
+  /* cada um devolve: peso (o assunto mais pesado do dia vai no quadro cheio, também em dia calmo), n (o número, a hora ou a palavra
+     em destaque), t (o que ele conta), l (até três linhas: [título, à direita, texto]) e r (o resto, numa frase). A regra é a mesma
      todo dia e está descrita em /sobre#leitura. */
   function quadroPrazos(h) {
     const por = prazosPorData(h), ab = h.prazos_7 || [], urg = ab.filter(p => p.dias <= 1), l = urg.length ? urg : ab, dias = new Set(l.map(p => p.fim.slice(0, 10)));
@@ -68,7 +68,7 @@
       return { peso: urg.length ? 100 : 60, n: num(l.length), t, l: linhas(l, p => urg.length ? qual(p) : ddmm(p.fim), dias), r: '' };
     }
     const [dia, g] = por[0] || [];
-    return dia ? { peso: 10, n: ddmm(dia), t: `próxima data, daqui a ${pl(g[0].dias, 'dia', 'dias')}`, l: g.length > 3 ? por.slice(0, 3).map(porDia) : linhas(g, qual, new Set([dia])), r: '' }
+    return dia ? { peso: 25, n: ddmm(dia), t: `próxima data, daqui a ${pl(g[0].dias, 'dia', 'dias')}`, l: g.length > 3 ? por.slice(0, 3).map(porDia) : linhas(g, qual, new Set([dia])), r: '' }
       : { peso: 0, n: 'Sem prazo', t: `até ${ddmm((h.quadro || {}).ate || h.hoje)}`, l: [], r: 'Nenhuma medida provisória perde a validade e nenhum projeto espera sanção nesse período.' };
   }
   function quadroNovo(h) {
@@ -107,13 +107,13 @@
     // sem sessão nem reunião hoje: o que vem a seguir
     const quandoE = d => `${P.maiuscula(diaSemana(d))}, ${ddmm(d)}`;
     const prox = [...(h.pauta_semana || []).filter(deliberativa), ...(h.proximo_evento ? [h.proximo_evento] : [])].slice(0, 2).map(e => [quandoE(e.data), P.hora(e.hora), esc(e.titulo || nomeEvento(e))]);
-    if (emRecesso(h)) return { peso: 50, n: 'Recesso', t: `parlamentar até ${data(h.recesso.fim)}`, l: prox.concat([[quandoE(h.recesso.fim), '', 'Câmara e Senado voltam a trabalhar']]), r: 'Sessões só com convocação extraordinária.' };
-    return { peso: 20, n: 'Sem sessão', t: `nem reunião deliberativa ${fora.length ? 'mantida' : 'marcada'} hoje`, l: prox, r: cancelados(fora.length) };
+    if (emRecesso(h)) return { peso: 10, n: 'Recesso', t: `parlamentar até ${data(h.recesso.fim)}`, l: prox.concat([[quandoE(h.recesso.fim), '', 'Câmara e Senado voltam a trabalhar']]), r: 'Sessões só com convocação extraordinária.' };
+    return { peso: 15, n: 'Sem sessão', t: `nem reunião deliberativa ${fora.length ? 'mantida' : 'marcada'} hoje`, l: prox, r: cancelados(fora.length) };
   }
   const SETA = '<svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>';
   function quadros(h) {
     const tres = [['Prazos', 'vence', 'Ver os prazos', quadroPrazos(h)], ['Novo', 'novo', 'Ver o que é novo', quadroNovo(h)], ['Agenda', 'agenda', 'Ver a agenda', quadroAgenda(h)]];
-    const maior = Math.max(...tres.map(x => x[3].peso)), cheio = maior >= 60 ? tres.findIndex(x => x[3].peso === maior) : -1;
+    const maior = Math.max(...tres.map(x => x[3].peso)), cheio = tres.findIndex(x => x[3].peso === maior);
     el('hojeResumo').innerHTML = tres.map(([tit, alvo, ir, x], i) => `<section${i === cheio ? ' class="cheio"' : ''}><h2>${tit}</h2>
       <p class="tres__f"><strong${/^[\d.\/h]+$/.test(x.n) ? '' : ' class="pal"'}>${x.n}</strong> ${x.t}</p>
       ${x.l.length ? `<ul>${x.l.map(([a, lado, txt]) => `<li><span class="tres__i"><b>${a}</b>${lado ? `<span>${lado}</span>` : ''}</span>${txt ? `<span class="tres__x${x.l.length > 1 ? ` tres__x--${x.l.length > 2 ? 2 : 3}` : ''}">${txt}</span>` : ''}</li>`).join('')}</ul>` : ''}
