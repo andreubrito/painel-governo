@@ -79,7 +79,7 @@ O grau aparece em toda linha e em toda ficha. Quem usa a base escolhe o corte: p
 
 ### Quando e por que o eleito saiu
 
-Pedido do André em 26/12/2026. Para cada cidade em que quem venceu em 2024 não está no cargo, a base diz quem saiu, o motivo, a data, a fonte e o endereço. Nenhum cadastro público traz o motivo. O CadSUAS às vezes traz o fim do mandato, sem dizer por quê.
+Pedido do André em 26/12/2026. Para cada cidade em que quem venceu em 2024 não está no cargo, a base diz quem saiu, o motivo, a data, a fonte e o endereço. Os cadastros que a base lê não trazem o motivo. O CadSUAS às vezes traz o fim do mandato, sem dizer por quê.
 
 | Motivo | O que é | Pode voltar? |
 |---|---|---|

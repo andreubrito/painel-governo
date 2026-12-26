@@ -1,6 +1,6 @@
 """Quando e por que o prefeito eleito em 2024 deixou o cargo, nas cidades em que hoje governa outra pessoa.
 
-Nenhum cadastro público traz o motivo. Ele sai de dois lugares:
+Os cadastros que a base lê não trazem o motivo. Ele sai de dois lugares:
 
   textos/prefeitos/saidas.json   caso lido em notícia ou ato, com o endereço e a data da fonte (campos em textos/prefeitos/LEIA-ME.md)
   regra do TSE                   o prefeito que disputou outro cargo em 2026 teve de renunciar até 04/04/2026 (Constituição, art. 14, § 6º).
