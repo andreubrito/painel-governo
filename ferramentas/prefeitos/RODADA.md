@@ -11,7 +11,8 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
 - `fila`: municípios a ler, na ordem. `por` diz o motivo: `dúvida` (nome a confirmar), `temporário` (vice ou interino em exercício,
   que pode ter acabado), `substituição` (outra pessoa assina no diário há sete dias ou mais), `processo` (cassação ou
   eleição suplementar no noticiário), `partido` (notícia de troca de partido, ou duas fontes com siglas diferentes para a mesma pessoa) e `candidatura` (nome confirmado sem candidatura de 2024 no TSE: quase
-  sempre é grafia; corrija o `nome` da leitura para o do registro. Se a pessoa nunca concorreu, não há o que fazer). Traz o eleito, o vice e as manchetes.
+  sempre é grafia; corrija o `nome` da leitura para o do registro. Se a pessoa nunca concorreu, não há o que fazer) e `saída` (falta dizer
+  quando e por que o eleito saiu). Traz o eleito, o vice e as manchetes.
 - `filiacoes_sem_cidade`: manchetes de filiação de prefeito que não dizem a cidade ("PSD filia cinco prefeitos no Piauí"). Abra cada uma: quase sempre é uma lista.
 - `auditoria`: 40 municípios confirmados, sorteados no mês (8 do grau de prova A, 12 do B e 20 do C), sem o nome que o painel mostra.
 - `diferentes_do_diario`: cidades em que os cadastros trazem um nome e o diário oficial, outro. O painel já usa o do diário; serve
@@ -25,6 +26,9 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
    abrirem, pare e avise.
 2. Leia a `fila` inteira, começando pela `dúvida`. Para cada município, procure quem está no cargo hoje (veja
    "Onde procurar") e escreva uma leitura.
+   Troca nova pede também uma linha em `textos/prefeitos/saidas.json`: quem saiu, quando, por quê e onde está escrito. "Foi candidato em 2026" só explica
+   a saída se o vice assumiu entre março e maio de 2026. Compare a data com o fim do mandato no CadSUAS, que costuma acertar o dia. Não tire data de página de
+   assunto ou de categoria, que mistura matérias de anos diferentes.
 3. Procure trocas que ninguém avisou. Primeiro, a **varredura nacional**: uma busca ampla (`mode: extended`) para cada tipo de acontecimento, com o
    mês e o ano: "Câmara cassa prefeito vice assume", "prefeito afastado operação vice assume", "morre prefeito", "prefeito renuncia", "toma posse
    prefeito eleição suplementar", "prefeito reassume liminar", "TSE suspende cassação prefeito", "prefeito licença saúde vice assume 60 dias", "prefeito
@@ -61,7 +65,7 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
    A busca que mais acha é a do estado com o partido e o nome de quem comanda a sigla lá ("prefeito se filia PSD Bahia Otto Alencar").
 5. Grave `textos/prefeitos/DIA.json` com `lido_em`, `leituras`, `partidos`, `migracoes` e `auditoria` (campos em `textos/prefeitos/LEIA-ME.md`).
 6. Rode `python3 testes/conferir_prefeitos.py` e corrija até passar.
-7. Publique: commit só de `textos/prefeitos/` (prefixo `data:`), pedido de revisão e, com os testes verdes, merge (squash). Confira
+7. Publique: commit só de `textos/prefeitos/` (o arquivo do dia e o `saidas.json`) (prefixo `data:`), pedido de revisão e, com os testes verdes, merge (squash). Confira
    que a rotina depois do merge terminou e que dois ou três casos lidos aparecem certos no site.
 8. Gere a edição do mês, só depois de o site mostrar as leituras novas:
    `python3 ferramentas/prefeitos/edicao.py --saida /mnt/project-files/prefeitos-atuais/edicoes --anterior /mnt/project-files/prefeitos-atuais/edicoes/<última edição>`.

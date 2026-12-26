@@ -1,6 +1,6 @@
 # Protocolo da base de prefeitos em exercício
 
-Versão 5, de 25/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque será pública. Em 24/12/2026 ele autorizou a abertura, ainda sem divulgação, e pediu prioridade para a precisão e para o partido atual (seção 12).
+Versão 6, de 26/12/2026. Pedido do André Brito em 22/12/2026: a base tem de ser feita dentro de um protocolo, precisa e correta, porque será pública. Em 24/12/2026 ele autorizou a abertura, ainda sem divulgação, e pediu prioridade para a precisão e para o partido atual (seção 12).
 
 O TSE publica quem foi eleito. Os cadastros públicos que trazem o nome do prefeito, como o do IBGE e o da assistência social (CadSUAS), demoram a registrar as trocas ou não dizem a data da informação. Esta base responde a outra pergunta: **quem está no cargo na data do retrato, e que prova sustenta isso**.
 
@@ -75,6 +75,32 @@ O grau aparece em toda linha e em toda ficha. Quem usa a base escolhe o corte: p
 4. Notícia de posse ou de saída mais nova que a última prova com data deixa o município a confirmar, até a leitura.
 5. Toda dúvida entra na fila da leitura mensal, das maiores cidades para as menores. Entra também a cidade em que a Justiça suspendeu uma cassação ou um afastamento, porque o título da notícia não diz se o prefeito já tinha saído.
 6. Toda troca fica no registro, com o nome anterior, o novo, a data, o grau e a fonte. O registro não é apagado.
+7. Leitura que só esclarece como a pessoa chegou ao cargo, em fonte antiga, leva `so_situacao` e não conta como prova de que ela continua nele. O grau vem das outras fontes.
+
+### Quando e por que o eleito saiu
+
+Pedido do André em 26/12/2026. Para cada cidade em que quem venceu em 2024 não está no cargo, a base diz quem saiu, o motivo, a data, a fonte e o endereço. Nenhum cadastro público traz o motivo. O CadSUAS às vezes traz o fim do mandato, sem dizer por quê.
+
+| Motivo | O que é | Pode voltar? |
+|---|---|---|
+| Renúncia para concorrer em 2026 | Prefeito que disputou outro cargo teve de sair até 04/04/2026 (Constituição, art. 14, § 6º) | Não |
+| Renúncia por outro motivo | Saúde, cargo no governo do estado, razão pessoal | Não |
+| Morte | | Não |
+| Candidatura barrada pela Justiça Eleitoral | O registro foi negado antes ou depois da eleição. Em geral a pessoa nem tomou posse | Não |
+| Cassação pela Justiça Eleitoral | Tomou posse e perdeu o mandato por decisão eleitoral cumprida | Só com nova decisão |
+| Cassação pela Câmara Municipal | Processo político na Câmara | Só com nova decisão |
+| Perda do mandato por condenação na Justiça | Condenação definitiva, criminal ou por improbidade | Não |
+| Afastamento pela Justiça | Medida provisória, com ou sem prazo | Sim |
+| Licença | Saúde ou outro motivo, com o vice no exercício do cargo | Sim |
+
+1. A renúncia para concorrer sai do registro de candidaturas do TSE, que não traz o dia. A base diz **até** quando: 04/04/2026, ou a posse de quem assumiu, se veio antes. A regra só vale se a posse foi entre março e maio de 2026, ou se não há data dela. Em Embu-Guaçu (SP) o eleito concorreu em 2026, mas tinha perdido o mandato um ano antes: caso assim é lido.
+2. Todo outro motivo vem de notícia ou ato lido, com o endereço da própria matéria. Página de assunto ou de busca não serve: foi de uma delas que saiu uma data errada de Pirajuí (SP), corrigida em 26/12/2026.
+3. A data é a da saída, e não a da decisão nem a da posse do sucessor. Quando a fonte só diz o mês, fica o mês.
+4. Afastamento já desfeito não entra, porque o eleito está no cargo.
+5. Se quem venceu a suplementar também saiu, há uma segunda linha, como em Cabedelo (PB).
+6. Sem fonte, o motivo é "não encontrado". Troca nova entra na base antes de alguém ler o motivo e vai para a fila da leitura do mês; se faltar em mais de 10% das trocas, a edição não sai.
+
+Em 26/12/2026, das 172 cidades: 66 renúncias para concorrer, 30 cassações pela Justiça Eleitoral, 22 candidaturas barradas, 20 mortes, 11 cassações pela Câmara, 9 afastamentos pela Justiça, 5 renúncias por outro motivo, 5 licenças, 2 condenações e 2 sem motivo encontrado (Envira/AM e Fernandes Tourinho/MG). A leitura mostrou também que duas cidades antes contadas como troca, Americano do Brasil (GO) e Anajatuba (MA), têm no cargo quem venceu em 2024: o arquivo do TSE é que não traz o resultado delas. Onde o CadSUAS traz o fim do mandato, a data bateu em 21 de 28 casos; nos outros 7, o cadastro foi atualizado com atraso ou a imprensa mostrou outra data.
 
 ## 6. Partido
 
@@ -196,7 +222,7 @@ Na direção contrária, seis prefeitos que a base punha no PSD de Minas não es
 
 - **Edição mensal**, depois da leitura do dia 5, com o nome `AAAA-MM`. É a versão para citar: depois de publicada, não muda.
 - **Retrato do dia**, entre uma edição e outra, decidido pelo André em 25/12/2026. O repositório público lê os recortes deste painel todo dia, às 8h43, e refaz `dados/atual` e a página quando muda um prefeito, um partido ou uma dúvida, ou quando se passa uma semana. As conferências são as da edição; se uma falha, vale o retrato anterior.
-- Cada edição tem quatro arquivos: a planilha, a lista do que mudou desde a anterior, um leia-me com o dicionário das colunas e um arquivo com as contagens, o acerto medido e o resumo SHA-256 de cada arquivo, que permite saber se alguém alterou a cópia.
+- Cada edição tem cinco arquivos: a planilha, a lista do que mudou desde a anterior, a de quem saiu e por quê (desde 26/12/2026), um leia-me com o dicionário das colunas e um arquivo com as contagens, o acerto medido e o resumo SHA-256 de cada arquivo, que permite saber se alguém alterou a cópia.
 - As edições antigas ficam disponíveis. O código e as leituras ficam no histórico do repositório.
 - Mudança de regra neste protocolo ganha versão nova, com data e motivo, na seção 13.
 
@@ -249,3 +275,4 @@ Até a divulgação, a página traz o pedido para não ser indexada por buscador
 | 3 | 24/12/2026 | Partido por registro do TSE posterior à eleição (postos já encerrados e contribuições de filiado), com aviso quando as fontes discordam; partido medido na amostra; varredura de trocas recentes; alarme de notícias corrigido; abertura autorizada pelo André |
 | 4 | 24/12/2026 | Alarme de filiação também pelo nome do prefeito, releitura das manchetes desde a eleição de 2024, lista do que não prova partido, aviso de mudança em grupo, posto renovado que não prova troca e comparação com listas publicadas |
 | 5 | 25/12/2026 | Lista de filiados do TSE, com data, como prova do partido, por decisão do André; quando e como o TSE divulga a lista, conferido na página dele |
+| 6 | 26/12/2026 | Quando e por que o eleito saiu, com fonte por cidade, a pedido do André; leitura que só esclarece a situação não prova que a pessoa continua no cargo |

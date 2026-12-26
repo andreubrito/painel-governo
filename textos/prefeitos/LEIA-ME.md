@@ -20,6 +20,22 @@ cadastro atualizado, eleição suplementar) passa por cima dela.
 - `obs`: uma frase que aparece no site. Em `a_confirmar`, é o motivo da dúvida e é obrigatória.
 - `corrige`: `true` quando o painel mostrava outro nome como confirmado e estava errado. O registro de trocas passa a dizer "correção do nome".
 - `eleito_saiu`: `true` quando o eleito morreu ou foi afastado e ainda não se sabe quem assumiu. O painel deixa de mostrar o nome.
+- `so_situacao`: `true` quando a leitura só esclarece como a pessoa chegou ao cargo, em fonte antiga (cidade que o arquivo do TSE não traz, por exemplo).
+  Vale para `situacao` e `desde`, mas não conta como prova de que ela continua no cargo.
+
+## Arquivo `saidas.json`
+
+Quando e por que saiu quem venceu em 2024, nas cidades em que governa outra pessoa. É um arquivo só, que cresce a cada rodada, uma saída por linha. Quem renunciou
+para concorrer em 2026 não precisa de linha: a regra está em `tratamento/saidas.py`. Se há linha, ela vale mais que a regra. Linha de cidade em que o eleito
+voltou pode ficar: o painel só usa as de cidades fora do eleito.
+
+- `ibge`, `municipio`, `uf`, `nome`, `partido`: a cidade e quem saiu, com o nome e a sigla da eleição, como no TSE. Se quem entrou no lugar também saiu, outra linha.
+- `motivo`: `renuncia_eleicao`, `renuncia`, `morte`, `cassacao_eleitoral`, `registro` (candidatura barrada), `cassacao_camara`, `condenacao`, `afastamento_judicial`,
+  `licenca` ou `nao_encontrado`.
+- `em`: o dia em que deixou o cargo (`AAAA-MM-DD`, ou `AAAA-MM` quando a fonte só diz o mês). Vazio quando não se sabe. Não é o dia da decisão nem o da posse do vice.
+- `tomou_posse`: `false` para quem venceu e não chegou a assumir.
+- `detalhe`: uma frase curta que aparece no site (a causa da cassação, o prazo do afastamento).
+- `fonte`, `url`, `fonte_data`: quem publicou, o endereço da própria matéria ou do ato e a data dela. Página de assunto, de categoria ou de busca não serve.
 
 ## Campos de `partidos`
 

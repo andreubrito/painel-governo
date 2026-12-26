@@ -71,7 +71,7 @@
 
   // ---------- quem está no cargo de prefeito: quantos confirmados, por quantas fontes, e o resultado da amostra conferida todo mês ----------
   const PROVA = { A: 'Ato assinado no diário oficial, ou matéria lida, com a data', B: 'Dois cadastros ou mais com o mesmo nome', C: 'Um cadastro só' };
-  function prefeitos(c, mud) {
+  function prefeitos(c, mud, sai) {
     if (!c || !c.graus) return '';
     const l = (k, v) => `<a href="/municipios?aba=prefeitos&prefeito=${k}">${num(v)}</a>`;
     const sig = (c.auditoria_partido || []).reduce((t, x) => t + x, 0);
@@ -79,9 +79,28 @@
         ['Trocaram de prefeito', l('mudou', c.fora_do_eleito), '', 'desde a eleição de 2024'], ['Com o partido atual conhecido', num(c.partido_atual), '', c.lista_filiados ? `lista de filiados de ${data(c.lista_filiados)} e provas mais novas` : 'nos demais vale o da eleição']])
         + `<p class="fonte">${c.auditados ? `Na amostra conferida à mão até ${data(c.auditado_em)}, ${num(c.auditados_certos)} de ${num(c.auditados)} nomes estavam certos${sig ? `, e ${num(c.auditoria_partido[0])} de ${num(sig)} siglas de partido` : ''}. ` : ''}${c.leitura_em ? `Última leitura dos casos em dúvida: ${data(c.leitura_em)}. ` : ''}<a href="/sobre#prefeitos">Como é feito</a></p>`),
       q('', 'Que prova sustenta cada nome', '', '<div id="tProva"></div><p class="fonte">Acerto: onde o prefeito também assinou ato no diário oficial, o painel refaz a conta só com os cadastros e compara o nome com o de quem assinou.</p>'))}
+      ${sai.linhas.length ? fx(q('', 'Por que o prefeito eleito saiu', `${num(c.fora_do_eleito)} cidades em que quem venceu em 2024 não está no cargo hoje`, `<div id="tMotivos"></div><p class="fonte">Uma cidade conta uma vez, pelo que tirou do cargo quem venceu em 2024. Afastamento já desfeito não entra. A renúncia para concorrer vem do registro de candidaturas do TSE; as outras, de notícia ou ato lido, com o endereço.</p>`),
+        q('', 'Cidade por cidade', 'Quem saiu, quando e onde está escrito', '<div id="tSaidas"></div><p class="fonte">“Até” é o prazo da renúncia de quem concorreu em 2026, ou a posse de quem assumiu, se veio antes: o TSE não publica o dia.</p>')) : ''}
       ${fx(q('i', 'Trocas registradas na base', '', mud.linhas.length ? '<div id="tTrocas"></div>' : `<p class="vazio">Nenhuma troca de prefeito ou de partido desde ${data(mud.desde)}, quando o registro começou.</p>`))}</div>`;
   }
-  function tabelasPrefeitos(c, mud) {
+  function tabelasPrefeitos(c, mud, sai) {
+    const dia = d => !d ? '' : d.length >= 10 ? data(d) : d.split('-').reverse().join('/');
+    if (sai.linhas.length) {
+      const nome = k => sai.motivos[k] || 'ainda sem leitura';
+      P.tabela('#tMotivos', {
+        linhas: Object.entries(c.saidas_por || {}).map(([k, v]) => ({ id: k, motivo: P.maiuscula(nome(k)), n: v })), nomeCsv: 'prefeitos_saidas_por_motivo', ordenar: 'n', dir: 'desc', semOrdem: true, contagem: () => '',
+        colunas: [{ id: 'motivo', rot: 'O que houve' }, { id: 'n', rot: 'Cidades', cls: 'n', html: x => num(x.n) }],
+      });
+      P.tabela('#tSaidas', {
+        linhas: sai.linhas.map(l => Object.fromEntries(sai.campos.map((k, i) => [k, l[i]]))).map(x => Object.assign(x, { dia: x.saiu_em || x.saiu_ate || '' })), nomeCsv: 'prefeitos_saidas', limite: 10, ordenar: 'dia', dir: 'desc', contagem: n => `${num(n)} saídas`,
+        colunas: [{ id: 'dia', rot: 'Quando', cls: 'nw', bloco: 'dest', html: x => x.saiu_em ? dia(x.saiu_em) : x.saiu_ate ? `até ${dia(x.saiu_ate)}` : 'sem data', ordem: 'desc' },
+          { id: 'municipio', rot: 'Município', bloco: 'tit', v: x => `${x.municipio} (${x.uf})`, html: x => `<a href="/municipio?id=${x.ibge}&aba=politica#prefeitura">${esc(x.municipio)}</a> (${x.uf})` },
+          { id: 'saiu', rot: 'Quem saiu', html: x => `${esc(x.saiu)}${x.partido ? ` <span class="nada">${esc(P.partido(x.partido))}</span>` : ''}` },
+          { id: 'motivo', rot: 'O que houve', html: x => `${esc(P.maiuscula(x.motivo))}<span class="sub"><a href="${esc(x.endereco)}" target="_blank" rel="noopener">${esc(x.fonte)}</a></span>` }],
+        csvColunas: [['ibge', 'Código do IBGE'], ['municipio', 'Município'], ['uf', 'UF'], ['saiu', 'Quem saiu'], ['partido', 'Partido na eleição'], ['motivo', 'O que houve'], ['pode_voltar', 'Pode voltar', x => x.pode_voltar ? 'sim' : 'não'], ['saiu_em', 'Saiu em'],
+          ['saiu_ate', 'Saiu até'], ['tomou_posse', 'Tomou posse', x => x.tomou_posse ? 'sim' : 'não'], ['detalhe', 'Detalhe'], ['fonte', 'Fonte'], ['endereco', 'Endereço'], ['fonte_data', 'Data da fonte']].map(([id, rot, v]) => v ? { id, rot, v } : { id, rot, v: x => x[id] || '' }),
+      });
+    }
     const parte = ([certos, total]) => total ? `${num(certos)} de ${num(total)}` : '';
     P.tabela('#tProva', {
       linhas: ['A', 'B', 'C'].map(g => ({ id: g, grau: g, prova: PROVA[g], n: c.graus[g], diario: c.diarios_graus[g] ? parte(c.diarios_graus[g]) : '', mao: parte(c.auditoria_graus[g]) })), nomeCsv: 'prefeitos_grau_de_prova', semOrdem: true, contagem: () => '',
@@ -100,17 +119,17 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     const el = document.getElementById('saude');
-    let s, pref, mud;
-    try { [s, pref, mud] = await Promise.all([json('saude.json'), json('prefeitos_cobertura.json').catch(() => null), json('prefeitos_mudancas.json').catch(() => ({ desde: null, linhas: [] }))]); } catch (e) { P.falha(el, e, 'o relatório de saúde'); return; }
+    let s, pref, mud, sai;
+    try { [s, pref, mud, sai] = await Promise.all([json('saude.json'), json('prefeitos_cobertura.json').catch(() => null), json('prefeitos_mudancas.json').catch(() => ({ desde: null, linhas: [] })), json('prefeitos_saidas.json').catch(() => ({ linhas: [] }))]); } catch (e) { P.falha(el, e, 'o relatório de saúde'); return; }
     const fs = Object.entries(s.fontes), ruins = fs.filter(([, f]) => !f.ok), rec = s.execucao.recortes || {}, rs = rec.regras || [], fora = rs.filter(r => r[0] !== 'ok');
     const curto = f => f.nome.split(' — ')[0].replace(/ \(.*\)/, '');
     el.innerHTML = `<div class="fch"><p class="frase">${ruins.length ? `<b class="ruim">${num(ruins.length)}</b> de ${num(fs.length)} fontes ${ruins.length === 1 ? 'falhou' : 'falharam'} (${ruins.map(([, f]) => esc(curto(f))).join(', ')}): vale o último dado bom.` : `As <b>${num(fs.length)}</b> fontes estão atualizadas.`} A última execução terminou em ${dataHora(s.execucao.fim)}, e os dados do site ${rec.ok ? `passaram na conferência final, com ${num(rs.length)} regras` : 'não passaram na conferência final: o site continua com a versão anterior'}.</p>
       ${fx(q('i', 'Fontes', 'Toque numa fonte para ver o que ela trouxe e o que se conferiu. A data é a da coleta em uso no site.', fontes(fs) + `<div class="acoes">${Q.csv('saude_fontes', [['Fonte', x => x[1].nome], ['Estado', x => x[1].ok ? 'Atualizada' : 'Falhou'], ['Coleta completa em uso', x => x[1].ultimo_sucesso], ['Atualização rápida', x => rapida(x[1])], ['Última tentativa', x => x[1].ultima_tentativa], ['Duração em segundos', x => x[1].segundos], ['Mensagem', x => x[1].ok ? '' : x[1].mensagem]], fs)}</div>`))}
-      ${prefeitos(pref, mud)}
+      ${prefeitos(pref, mud, sai)}
       ${fx(q('', 'Conferência final dos dados do site', 'Feita depois de juntar as fontes e antes de publicar. Se uma regra falha, o site fica com a versão anterior.', `${fora.length ? regras(fora) : ''}<details class="fnt fnt--s"><summary><span>${fora.length ? `As outras ${num(rs.length - fora.length)} regras passaram` : `As ${num(rs.length)} regras passaram`}</span></summary><div class="fnt__c">${regras(rs.filter(r => r[0] === 'ok'))}</div></details>`),
         q('', 'Últimas execuções', 'Completa todo dia às 6h07; rápida às 13h07 e às 18h07, de segunda a quinta, com agenda, pauta, votações recentes, tramitação do Executivo, prazos e as fontes que falharam na última leitura', '<div id="tHist"></div>'))}
       ${fx(q('i', 'Proposições com pendência na fonte', 'Casos que o painel não resolve sozinho: a do Executivo achada no Senado com o mesmo número, mas sem indicação de que veio da Câmara, e o número repetido em dois registros da Câmara, em que vale o mais antigo.', '<div id="tLig"></div>'))}</div>`;
-    if (pref && pref.graus) tabelasPrefeitos(pref, mud);
+    if (pref && pref.graus) tabelasPrefeitos(pref, mud, sai);
     P.tabela('#tHist', {
       linhas: s.historico.slice().reverse(), nomeCsv: 'historico_execucoes', limite: 6, ordenar: 'inicio', dir: 'desc', semOrdem: true, contagem: () => '',
       colunas: [{ id: 'inicio', rot: 'Início', cls: 'nw', html: h => dataHora(h.inicio), ordem: 'desc' },

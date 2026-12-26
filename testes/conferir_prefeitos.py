@@ -7,7 +7,8 @@ Sai com código 1 se alguma regra der resposta diferente da esperada.
 2. Manchetes: o que avisa troca no cargo, volta do titular, processo ou mudança de partido, e de que cidade se fala.
 3. Assinaturas de diário oficial, página de mandatos do CadSUAS e relatório de gestão da saúde.
 4. Decisão e grau de prova: cidades inventadas, uma para cada situação que a coleta de 22/12/2026 mostrou existir. As pessoas são fictícias.
-5. Se a pasta de recortes existir: todo nome mostrado tem fonte com data, e nenhum caso "a confirmar" mostra nome.
+5. Por que o eleito saiu (tratamento/saidas.py): a renúncia que o TSE prova, o que tem de ser lido e o arquivo dos casos lidos.
+6. Se a pasta de recortes existir: todo nome mostrado tem fonte com data, e nenhum caso "a confirmar" mostra nome.
 """
 import argparse
 import collections
@@ -17,6 +18,7 @@ import os
 import re
 import sys
 import tempfile
+import types
 
 import duckdb
 
@@ -29,10 +31,12 @@ from coleta.digisus import prefeito, relatorios  # noqa: E402
 from coleta.http import FalhaDeColeta  # noqa: E402
 from coleta.prefeitos_tse import candidaturas, contribuicoes, lista_de_filiados, renovado  # noqa: E402
 from coleta.sites_prefeituras import mostrados, pagina_do_vice, texto  # noqa: E402
-from ferramentas.prefeitos.edicao import comparar  # noqa: E402
+from ferramentas.prefeitos.edicao import comparar, conferir_saidas, montar_saidas  # noqa: E402
+from recortes.prefeitos import CAMPOS_SAIDA  # noqa: E402
 from tratamento.candidaturas import escolher  # noqa: E402
 from tratamento.nomes import citada, consertar, mesma_pessoa, simples  # noqa: E402
 from tratamento.prefeitos import Lugares, Prefeitos, ler_filiados, ler_leituras, ler_migracoes, ler_partidos, quem_entra, sigla, tipo_manchete  # noqa: E402
+from tratamento.saidas import MOTIVOS, a_ler, contagem, ler_saidas, saidas  # noqa: E402
 
 HOJE = dt.date(2026, 12, 22)
 dia = lambda n: (HOJE - dt.timedelta(days=n)).isoformat()
@@ -152,11 +156,12 @@ CASOS = [
     ("Interino venceu a suplementar e ainda não tomou posse", cad(E, "2026-07-21") | {"supl": dia(16)}, "interino", E),
     ("Venceu a suplementar e tomou posse", cad(E, dia(5)) | {"supl": dia(30)}, "suplementar", E),
     ("Suplementar antiga com o mandato de antes no cadastro", cad(E, "2026-07-21") | {"supl": dia(60)}, "suplementar", E),
+    ("Leitura que só diz como chegou ao cargo", cad(E) | lei(E, "eleito", "2025-02-01", so_situacao=True), "eleito", E),
     ("Relatório da saúde vencido", cad(E) | sau(V, dia(200)), "eleito", E),
 ]
 GRAUS = {"Confirmado pelo cadastro": "C", "Cadastro e relatório da saúde repetem o eleito": "C", "Cadastro e relatório da saúde trocam": "B", "Cadastro e site trocam": "B",
          "Relatório da saúde ainda com o prefeito do mandato passado": "C", "Ato assinado depois da notícia": "A", "Leitura vale mais que cadastro velho": "A",
-         "Cadastro e diário trocam": "A", "Sem nenhuma fonte": None, "Relatório da saúde traz o vice": None}
+         "Leitura que só diz como chegou ao cargo": "C", "Cadastro e diário trocam": "A", "Sem nenhuma fonte": None, "Relatório da saúde traz o vice": None}
 
 
 def ultimas_candidaturas(pasta):
@@ -268,6 +273,41 @@ def mudancas(confere):
     ve = lambda x: [(m["o_que_mudou"], m["antes"], m["depois"], m["grau_de_prova"], m["fontes"], m["enderecos"]) for m in comparar([antes], [x])]
     confere("mudança de partido com a fonte do partido", ve(agora), [("partido", "MDB", "PL", "", "notícia ou ato: Jornal (2026-12-01)", "https://jornal")])
     confere("mudança de prefeito com a fonte do nome", ve(agora | {"prefeito": "João Lima"}), [("prefeito", "Maria Souza", "João Lima", "C", "CadSUAS (2026-12-25)", "https://cad")])
+
+
+def quem_saiu(confere):
+    """Por que o eleito saiu: o que o TSE prova sozinho, o que vai para a leitura e o que não é troca."""
+    def cidade(desde, cand=True, situacao="vice", **lidas):
+        eleito = {"nome": E, "partido": "MDB"} | ({"cand_2026": {"cargo": "DEPUTADO FEDERAL"}} if cand else {})
+        p = types.SimpleNamespace(municipios={"1": {"eleito": eleito}}, no_cargo={"1": {"situacao": situacao, "desde": desde, "nome": V}})
+        r = saidas(p, lidas)
+        return [(x["motivo"], x["em"], x["ate"], x["detalhe"]) for x in r.get("1", [])], [m for _, m in a_ler(p, r)], contagem(r)
+    caso = lambda motivo, em, **k: {"nome": E, "partido": "MDB", "motivo": motivo, "em": em, "fonte": "Jornal", "url": "https://exemplo.com.br/", "fonte_data": "2025-07-10"} | k
+    renuncia = lambda ate: ([("renuncia_eleicao", None, ate, "Concorreu a deputado federal.")], [], {"renuncia_eleicao": 1})
+    confere("concorreu em 2026 e o vice assumiu em abril: renúncia, até a posse do vice", cidade("2026-04-02"), renuncia("2026-04-02"))
+    confere("concorreu em 2026 e o vice tomou posse depois do prazo: até 04/04", cidade("2026-04-10"), renuncia("2026-04-04"))
+    confere("concorreu em 2026, sem a data da posse ou só com o mês", (cidade(None), cidade("2026-04")), (renuncia("2026-04-04"), renuncia("2026-04-04")))
+    falta = ["Falta anotar quando e por que o prefeito eleito saiu."]
+    confere("concorreu em 2026, mas o vice já governava em 2025: não foi renúncia, tem de ser lido", cidade("2025-07-10"), ([], falta, {"sem registro": 1}))
+    confere("não concorreu: tem de ser lido", cidade("2026-04-02", cand=False), ([], falta, {"sem registro": 1}))
+    confere("o caso lido vale mais que a regra", cidade("2026-04-02", **{"1": [caso("condenacao", "2026-04-01")]}), ([("condenacao", "2026-04-01", None, None)], [], {"condenacao": 1}))
+    confere("eleito no cargo ou nome a confirmar não é troca", [cidade("2026-04-02", situacao=x) for x in ("eleito", "a_confirmar")], [([], [], {})] * 2)
+    confere("quem assumiu muito depois da saída anotada pode ter substituído outra pessoa", len(cidade("2026-01-10", **{"1": [caso("morte", "2025-07-10")]})[1]), 1)
+    confere("posse atrasada pela candidatura barrada não é outra troca", cidade("2025-01-15", **{"1": [caso("registro", "2024-12-10", tomou_posse=False)]})[1], [])
+    confere("motivo não encontrado continua na fila", len(cidade("2026-04-02", **{"1": [caso("nao_encontrado", None)]})[1]), 1)
+
+    ruins = [f"{k} {x['municipio']}" for k, xs in ler_saidas().items() for x in xs if not (re.fullmatch(r"\d{7}", k) and len(x["uf"]) == 2 and x["nome"] and x["partido"] and x["motivo"] in MOTIVOS and x["fonte"]
+             and x["url"].startswith("https://") and re.fullmatch(r"20\d\d-\d\d-\d\d", x["fonte_data"] or "") and re.fullmatch(r"20\d\d-\d\d(-\d\d)?", x["em"] or "2025-01")
+             and not re.search(r"google\.com|bing\.com|msn\.com|/tags?/|/categor", x["url"]))]
+    confere("saídas lidas sem nome, partido, motivo conhecido, fonte, endereço da própria matéria ou data", ruins, [])
+
+    linha = dict.fromkeys(CAMPOS_SAIDA) | {"ibge": "1", "municipio": "A", "uf": "BA", "saiu": E, "partido": "MDB", "motivo": "morte", "pode_voltar": False, "saiu_em": "2025-07-10", "tomou_posse": True, "fonte": "Jornal", "endereco": "https://exemplo.com.br/"}
+    planilha = lambda **k: montar_saidas({"campos": CAMPOS_SAIDA, "linhas": [list((linha | k).values())]})
+    passa = lambda sit, ls: [ok for ok, _ in conferir_saidas([{"ibge": "1", "situacao": sit}], ls, ["morte"])]
+    confere("planilha das saídas: sim, não e vazio por extenso", [planilha()[0][c] for c in ("pode_voltar", "tomou_posse", "saiu_ate")], ["não", "sim", ""])
+    confere("edição com o motivo da troca", passa("vice que assumiu", planilha()), [True, True])
+    confere("edição para com motivo em cidade que não trocou, sem fonte ou sem o motivo da troca",
+            [passa("eleito em 2024", planilha()), passa("vice que assumiu", planilha(endereco="")), passa("vice que assumiu", [])], [[False, True], [False, True], [True, False]])
 
 
 def principal():
@@ -452,6 +492,7 @@ def principal():
     confere("lista de filiados sem município, nome, sigla ou data", ruins, [])
     lista_automatica(confere)
     mudancas(confere)
+    quem_saiu(confere)
 
     ruins = [x for x in ler_migracoes() if not (len(x["uf"]) == 2 and x["de"] and x["para"] and x["aviso"] and x["fonte"] and x["url"].startswith("https://") and len(x["fonte_data"]) == 10)]
     confere("idas em grupo sem estado, siglas, aviso, fonte, endereço ou data", ruins, [])

@@ -4,6 +4,7 @@ Grava em recortes/:
   prefeitos_cobertura.json   quantos municípios estão confirmados, com que grau de prova, e o acerto medido (página /dados)
   prefeitos_mudancas.json    trocas de prefeito e de partido registradas de uma rotina para a outra (página /dados)
   prefeitos_base.json        a base inteira, uma linha por município, de onde sai a edição do mês (ferramentas/prefeitos/edicao.py)
+  prefeitos_saidas.json      quando e por que saiu quem venceu em 2024, nas cidades em que governa outra pessoa (tratamento/saidas.py)
   prefeitos_fila.json        os casos que a leitura do mês precisa olhar, com as manchetes, e a amostra da auditoria (ferramentas/prefeitos/)
 
 O último nome confirmado de cada município fica em base/_prefeitos_registro/, que passa de uma rotina para a outra: é dele que sai o histórico.
@@ -18,6 +19,7 @@ from coleta.http import gravar_json
 from tratamento.candidaturas import CARGO, de_quem_governa
 from tratamento.nomes import mesma_pessoa, simples
 from tratamento.prefeitos import SITUACAO, Prefeitos, conferir_com_diarios
+from tratamento.saidas import MOTIVOS, a_ler, contagem, saidas
 
 # Municípios confirmados, sorteados a cada mês, que a leitura confere sem ver a resposta do painel. Metade vai para o grau C, o mais fraco
 AUDITORIA = {"A": 8, "B": 12, "C": 20}
@@ -25,6 +27,7 @@ REGISTRO = "_prefeitos_registro"
 CAMPOS = ["ibge", "municipio", "uf", "populacao", "prefeito", "nome_de_urna", "situacao", "desde", "grau_de_prova", "conferido_em", "fontes", "motivo_da_duvida",
           "partido", "partido_prova", "partido_fonte", "partido_data", "partido_endereco", "eleito", "partido_do_eleito", "eleito_em", "vice_da_chapa", "partido_do_vice",
           "sq_candidato", "candidatura_ano", "candidatura_cargo", "candidatura_data", "partido_duvida"]
+CAMPOS_SAIDA = ["ibge", "municipio", "uf", "saiu", "partido", "motivo", "pode_voltar", "saiu_em", "saiu_ate", "tomou_posse", "detalhe", "fonte", "endereco", "fonte_data"]
 
 
 def _linha(ibge, m, n, nome_proprio):
@@ -105,11 +108,23 @@ def gerar(base, hoje, saida, gravar, nome_urna, nome_proprio):
         p.fila += [{"ibge": k, "municipio": p.municipios[k]["nome"], "uf": p.municipios[k]["uf"], "pop": p.municipios[k]["pop"], "por": "candidatura", "nome": nome,
                     "motivo": "Nome sem candidatura em 2024 no TSE.", "eleito": (p.municipios[k]["eleito"] or {}).get("nome"),
                     "vice": (p.municipios[k]["vice"] or {}).get("nome"), "manchetes": []} for k, (_, nome) in confirmados.items() if k not in ultimas]
+    fora = saidas(p)
+    for ibge, casos in fora.items():
+        for x in casos:
+            x["nome"] = nome_proprio(x["nome"]) if x["nome"].isupper() else x["nome"]
+        fichas[ibge]["saidas"] = casos
+    p.fila += [{"ibge": k, "municipio": p.municipios[k]["nome"], "uf": p.municipios[k]["uf"], "pop": p.municipios[k]["pop"], "por": "saída", "nome": p.no_cargo[k]["nome"], "motivo": porque,
+                "eleito": (p.municipios[k]["eleito"] or {}).get("nome"), "vice": (p.municipios[k]["vice"] or {}).get("nome"),
+                "manchetes": [[a["data"], a["titulo"], a["url"]] for a in p.alertas[k][:4]]} for k, porque in a_ler(p, fora)]
     diarios, diferentes = conferir_com_diarios(p)
-    cobertura = p.cobertura() | {"com_candidatura": len(ultimas), "diarios_graus": diarios, "calculado_em": hoje.isoformat(), "leitura_em": max((x["lido_em"] for x in p.leituras.values()), default=None)}
+    cobertura = p.cobertura() | {"com_candidatura": len(ultimas), "diarios_graus": diarios, "calculado_em": hoje.isoformat(), "leitura_em": max((x["lido_em"] for x in p.leituras.values()), default=None),
+                               "saidas_por": contagem(fora)}
     gravar(saida, "prefeitos_cobertura.json", cobertura)
     gravar(saida, "prefeitos_base.json", {"calculado_em": hoje.isoformat(), "campos": CAMPOS, "linhas": [_linha(k, p.municipios[k], fichas[k], nome_proprio) for k in sorted(fichas)]})
     gravar(saida, "prefeitos_mudancas.json", registrar(base, hoje, p, fichas))
+    gravar(saida, "prefeitos_saidas.json", {"calculado_em": hoje.isoformat(), "motivos": MOTIVOS, "campos": CAMPOS_SAIDA, "linhas": [
+        [k, p.municipios[k]["nome"], p.municipios[k]["uf"], x["nome"], x["partido"], x["rotulo"], x["temporaria"], x["em"], x["ate"], x["tomou_posse"], x["detalhe"], x["fonte"], x["url"], x["fonte_data"]]
+        for k in sorted(fora) for x in fora[k]]})
     sorteio, amostra = random.Random(hoje.strftime("%Y-%m")), []       # a semente é o mês: qualquer pessoa refaz o sorteio
     for grau, quantos in AUDITORIA.items():
         do_grau = sorted(k for k, n in p.no_cargo.items() if n["grau"] == grau)
