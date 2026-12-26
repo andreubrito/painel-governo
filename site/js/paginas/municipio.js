@@ -213,27 +213,27 @@
   // 26/12/2026). O arquivo do TSE diz quem foi eleito; quem assumiu no meio só aparece quando a eleição seguinte mostra
   function historico(d, nomeCsv, naCidade) {
     const { m, comp } = d, l = m.prefeitos || [], pt = (comp.pres || {}).pt, v = m.pt || [];
-    return `<div id="historico">${fx(l.length ? quadroPrefeitos(m, l, nomeCsv) : '', pt && v.some(x => x != null) ? quadroPt(m, pt, v, nomeCsv, naCidade) : '')}</div>`;
+    return `<div id="historico">${fx(l.length ? quadroPrefeitos(m, l, nomeCsv) : '', pt && v.some(x => x != null) ? quadroPt(m, pt, v, nomeCsv, naCidade, l.length ? '' : 'i') : '')}</div>`;
   }
   function quadroPrefeitos(m, l, nomeCsv) {
-    // x = [ano da eleição de outubro, data, turno, suplementar, nome, partido, % dos votos válidos], da mais nova para a mais antiga
+    // x = [ano da eleição de outubro, data, turno, suplementar, nome, partido, % dos votos válidos, nome completo se o de urna não basta], da mais nova para a mais antiga
     const c = m.no_cargo || {}, ult = l[0][0], depois = m.assumiu || {}, linhas = [];
     const chegou = ano => { const a = depois[ano]; return a ? `${a[3] ? `${a[2] ? 'A' : 'O'} vice, ${esc(a[0])} (${esc(part(a[1]))}),` : `${esc(a[0])} (${esc(part(a[1]))})`} disputou a eleição de ${+ano + 4} já como ${a[2] ? 'prefeita' : 'prefeito'}.` : ''; };
     const hoje = ['vice', 'vice_exercicio', 'interino', 'outro'].includes(c.situacao) ? `Hoje no cargo: ${esc(c.nome)}${c.partido ? ` (${esc(part(c.partido))})` : ''}.` : '';
     for (let ano = ult; ano >= l[l.length - 1][0]; ano -= 4) {
       const xs = l.filter(x => x[0] === ano), fim = ano === ult ? hoje : chegou(ano);      // quem assumiu veio depois do último eleito do mandato
       if (!xs.length) linhas.push({ ano, sub: ['O TSE não traz quem se elegeu.', fim] });
-      xs.forEach((x, i) => linhas.push({ ano: x[1].slice(0, 4), x, sub: [x[3] ? `Eleição suplementar, em ${data(x[1])}.` : '', i ? '' : fim] }));
+      xs.forEach((x, i) => linhas.push({ ano: x[1].slice(0, 4), x, sub: [x[7] ? `${esc(x[7])}.` : '', x[3] ? `Eleição suplementar, em ${data(x[1])}.` : '', x[6] == null ? 'O TSE não traz a votação completa.' : '', i ? '' : fim] }));
     }
     const li = y => { const s = y.sub.filter(Boolean).join(' '), sub = s ? `<span class="sub">${s}</span>` : '', x = y.x; return !x ? `<li><span>${y.ano}</span><span class="nada">Sem registro${sub}</span></li>` : `<li><span>${y.ano}</span><span>${esc(x[4])} <span class="nada">${esc(part(x[5]))}</span>${sub}</span><span>${x[6] == null ? '' : pc(x[6])}</span>${x[6] == null ? '' : Q.trilho(x[6], 100)}</li>`; };
     return q('', `Prefeitos eleitos desde ${linhas[linhas.length - 1].ano}`, 'Parte dos votos válidos de cada um, com o partido da época', `<ol class="bh bh--ano">${linhas.map(li).join('')}</ol>
-      <div class="pe">${Q.csv(`prefeitos_${nomeCsv}`, [['Eleição', y => y.x ? data(y.x[1]) : y.ano], ['Tipo', y => !y.x ? '' : y.x[3] ? 'suplementar' : 'ordinária'], ['Turno', y => (y.x || [])[2] || ''], ['Prefeito eleito', y => y.x ? y.x[4] : 'sem registro no TSE'], ['Partido na eleição', y => y.x ? part(y.x[5]) : ''], ['% dos votos válidos', y => y.x && y.x[6] != null ? n(y.x[6], 1) : ''], ['Quem assumiu', y => y.sub.filter(t => /já como|^Hoje/.test(t)).join(' ')]], linhas)}</div>
-      <p class="fonte">TSE. O arquivo registra quem foi eleito. Quem assumiu no meio do mandato só aparece se disputou a eleição seguinte já no cargo. <a href="/sobre#historico">Como é feito</a></p>`);
+      <div class="pe">${Q.csv(`prefeitos_${nomeCsv}`, [['Eleição', y => y.x ? data(y.x[1]) : y.ano], ['Tipo', y => !y.x ? '' : y.x[3] ? 'suplementar' : 'ordinária'], ['Turno', y => (y.x || [])[2] || ''], ['Prefeito eleito', y => y.x ? y.x[4] + (y.x[7] ? ` (${y.x[7]})` : '') : 'sem registro no TSE'], ['Partido na eleição', y => y.x ? part(y.x[5]) : ''], ['% dos votos válidos', y => y.x && y.x[6] != null ? n(y.x[6], 1) : ''], ['Quem assumiu', y => y.sub.filter(t => /já como|^Hoje/.test(t)).join(' ')]], linhas)}</div>
+      <p class="fonte">TSE. O arquivo registra quem foi eleito. Quem assumiu no meio do mandato só aparece se disputou a eleição seguinte já no cargo.${l.some(x => x[6] === 100) ? ' Com 100%, o eleito era candidato único ou os votos dos outros foram anulados.' : ''} <a href="/sobre#historico">Como é feito</a></p>`);
   }
-  function quadroPt(m, pt, v, nomeCsv, naCidade) {
+  function quadroPt(m, pt, v, nomeCsv, naCidade, larg) {
     const { anos } = pt, i0 = v.findIndex(x => x != null), df = m.id === BRASILIA, nomeUf = m.uf_nome === m.nome ? `Estado ${P.deUf(m.uf)}` : m.uf_nome;
     const ser = [{ v, c: 'a', n: m.nome }, ...(df ? [] : [{ v: pt.uf[m.uf], c: 'b', n: nomeUf }]), { v: pt.br, c: 'c', n: 'Brasil' }], linhas = anos.map((a, i) => [a, pt.nomes[i], ...ser.map(s => s.v[i])]);
-    return q('', 'Votos no PT para presidente, no 2º turno', `Parte dos votos válidos ${naCidade}, de ${anos[0]} a ${anos[anos.length - 1]}`, `${Q.linha(ser, { h: 260, valores: x => n(x, 0), rot: anos.map((a, i) => `<b>${a}</b>${esc(pt.nomes[i])}`), alt: `Votos no PT para presidente no 2º turno em ${m.nome}: ${anos.map((a, i) => `${a}, ${pt.nomes[i]}, ${v[i] == null ? 'sem dado' : pc(v[i])}`).join('; ')}`,
+    return q(larg, 'Votos no PT para presidente, no 2º turno', `Parte dos votos válidos ${naCidade}, de ${anos[0]} a ${anos[anos.length - 1]}`, `${Q.linha(ser, { h: 260, valores: x => n(x, 0), rot: anos.map((a, i) => `<b>${a}</b>${esc(pt.nomes[i])}`), alt: `Votos no PT para presidente no 2º turno em ${m.nome}: ${anos.map((a, i) => `${a}, ${pt.nomes[i]}, ${v[i] == null ? 'sem dado' : pc(v[i])}`).join('; ')}`,
       dica: i => `<b>${anos[i]}, ${esc(pt.nomes[i])}</b>${ser.map(s => `<br>${esc(s.n)}: ${s.v[i] == null ? 'sem dado' : pc(s.v[i])}`).join('')}` })}
       ${Q.leg2([['', esc(m.nome)], ...(df ? [] : [['n', esc(nomeUf)]]), ['c', 'Brasil']])}
       <div class="pe">${Q.csv(`pt_2o_turno_${nomeCsv}`, [['Ano', x => x[0]], ['Candidato do PT', x => x[1]], ...ser.map((s, k) => [`${s.n}, % dos votos válidos`, x => x[k + 2] == null ? '' : n(x[k + 2], 1)])], linhas)}</div>

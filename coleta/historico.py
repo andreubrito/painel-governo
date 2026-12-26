@@ -110,6 +110,8 @@ def _eleitos(con, tmp, destino):
     con.execute(f"""insert into e select ano, tse, data, any_value(turno), any_value(suplementar), any_value(numero), any_value(nome), any_value(chave), any_value(urna), any_value(partido), null, null
         from c where cargo = 11 and ano <= 2020 and situacao like 'ELEITO%' and not exists (select 1 from e where e.tse = c.tse and {JUNTAS.format('e', 'c')})
         group by ano, tse, data having count(distinct chave) = 1""")
+    # suplementar em que só o eleito tem voto e o TSE não traz a lista de candidatos (Coari, 2009): não dá para saber se faltam os outros, e o percentual não sai
+    con.execute(f"update e set total = null where suplementar and votos = total and not exists (select 1 from c where c.cargo = 11 and c.tse = e.tse and {JUNTAS.format('e', 'c')})")
     con.execute(f"create table t as select e.*, (select any_value(c.titulo) from c where c.cargo = 11 and c.tse = e.tse and {JUNTAS.format('c', 'e')} and c.numero = e.numero and c.chave = e.chave) as titulo from e")
     con.execute(f"""copy (select ano, tse, data, turno, suplementar, nome, urna, partido, votos, total from e order by tse, data)
                     to '{destino}/prefeitos.parquet' (format parquet, compression zstd)""")

@@ -1170,9 +1170,9 @@ html:has(.jan[open]){overflow:hidden}
 .lin .f:is(.cam,.sen){color:var(--ink)}
 .lin.r{margin-right:104px}
 /* poucas datas: o número em cada ponto e o rótulo do eixo embaixo dele */
-.lin--v{margin-right:24px}.lin--v .y{transform:translate(-6px,-50%)}
+.lin--v{margin-right:24px;padding-left:calc(var(--y,0px) + 8px)}.lin--v .y{left:calc(-1*var(--y,0px) - 8px)}
 .lin .vl{position:absolute;transform:translate(-50%,-31px);font-size:15px;line-height:21px;font-weight:500;white-space:nowrap;padding:0 3px;border-radius:4px;background:var(--branco)}.lin .vl--b{transform:translate(-50%,10px)}
-.lin--v .eixo{position:relative;display:block;height:40px;margin-top:10px}.lin--v .eixo span{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap}.lin--v .eixo b{display:block;font-weight:400;color:var(--ink)}
+.lin--v .eixo{position:relative;display:block;height:40px;margin-top:10px}.lin--v .eixo span{position:absolute;display:block;width:auto;transform:translateX(-50%);text-align:center}.lin--v .eixo b{display:block;font-weight:400;color:var(--ink)}
 .mv path{stroke:var(--branco);stroke-width:.8}
 .mv .v0{fill:var(--mapa-1)}.mv .v1{fill:var(--mapa-2)}.mv .v2{fill:var(--mapa-3)}.mv .v3{fill:var(--mapa-4)}.mv .v4{fill:var(--mapa-5)}
 .mv .vx{fill:var(--mapa-vazio);stroke:var(--ponto)}.mv .vf{fill:var(--mapa-fora);stroke:var(--line)}

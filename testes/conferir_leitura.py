@@ -28,6 +28,7 @@ from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, VETO_TOTAL, an
                               desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
                               data_da_norma, movimento_mandato, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, resultado_do_veto, sem_repeticao, situacao_da_fase, tipo_votacao, ultima_saida, votos_necessarios)
 from coleta.camara import numeros_antigos  # noqa: E402
+from recortes.municipios import nome_no_historico  # noqa: E402
 from recortes.regiao import _folga, meio  # noqa: E402
 from recortes.trajetoria import _cargos, com_saida  # noqa: E402
 from tratamento.autoria import Autoria, separa_apoio  # noqa: E402
@@ -387,6 +388,13 @@ NORMAS = [
     ("Lei Complementar nº 228 de 19/03/2026", "Lei Complementar 228/2026", "2026-03-19"), ("Norma sem número", "Norma sem número", None), (None, None, None),
 ]
 
+# prefeitos desde 2004: nome de urna e nome completo no TSE → o que a ficha escreve (textos reais, 26/12/2026)
+NOMES_DE_URNA = [
+    ("ADAIL, ADAIL PINHEIRO", "MANOEL ADAIL AMARAL PINHEIRO", ("Adail Pinheiro", None)), ("TADEU PALACIO/TADEU", "CARLOS TADEU D AGUIAR SILVA PALACIO", ("Tadeu Palacio", None)),
+    ("RODRIGO", "RODRIGO ALVES DA COSTA", ("Rodrigo", "Rodrigo Alves da Costa")), ("GILBERTO KASSAB", "GILBERTO KASSAB", ("Gilberto Kassab", None)),
+    ("PEREIRA,", "JOSE PEREIRA DE ARAUJO", ("Pereira", "Jose Pereira de Araujo")),
+]
+
 FASES = EM_ANDAMENTO + ("Norma jurídica", "Convertida em lei", "Perdeu a eficácia", "Revogada", "Rejeitada", "Arquivada", "Retirada", "Encerrada", "—")
 
 
@@ -401,6 +409,9 @@ def main():
                     ("em C", [(100, 100), (400, 100), (400, 130), (130, 130), (130, 370), (400, 370), (400, 400), (100, 400)])):
         if _folga(r, *meio(r)) < 14:
             falhas.append(f"número do vizinho {nome} fora dele ou rente à divisa: {meio(r)}")
+    for urna, nome, esperado in NOMES_DE_URNA:
+        if nome_no_historico(urna, nome) != esperado:
+            falhas.append(f"prefeito eleito {urna!r}: esperado {esperado}, veio {nome_no_historico(urna, nome)}")
     for situacao, esperado in EVENTOS:
         if estado_evento(situacao) != esperado:
             falhas.append(f"evento {situacao!r}: esperado {esperado}, veio {estado_evento(situacao)}")

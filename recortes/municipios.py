@@ -89,6 +89,18 @@ class _Nomes:
         return self.pos[chave]
 
 
+TRATAMENTOS = {"DR", "DRA", "DOUTOR", "DOUTORA", "PROF", "PROFA", "PROFESSOR", "PROFESSORA", "PADRE", "PASTOR", "CORONEL", "CEL", "SARGENTO", "DELEGADO"}
+
+
+def nome_no_historico(urna, nome):
+    """(nome de urna, nome completo quando o de urna não basta). O TSE às vezes guarda duas versões juntas ("ADAIL, ADAIL PINHEIRO"): fica a mais comprida.
+    Quatro em cada dez nomes de urna são uma palavra só ("RODRIGO"), que não diz quem foi: esses levam o nome completo."""
+    versoes = [x.strip() for x in re.split(r"[,/]", urna or "") if len(x.strip()) > 1]
+    urna = max(versoes, key=len) if versoes else (urna or nome)
+    palavras = [x for x in re.split(r"[\s.]+", urna) if x and x.upper() not in TRATAMENTOS]
+    return nome_urna(urna), nome_proprio(nome) if nome and len(palavras) < 2 else None
+
+
 def nome_urna(s):
     """Nome de urna da fonte, em maiúsculas: "PROF. JOÃO DA SAÚDE" → "Prof. João da Saúde"; "JHC" fica como está.
     Acento que falta no registro do TSE não é posto: é o nome da pessoa."""
@@ -629,19 +641,22 @@ class _Gerador:
         if not (self.tem["historico"] and self.tem["eleicoes"]):
             return
         q, arq = self.q, lambda fonte, nome: f"read_parquet('{self.base}/{fonte}/{nome}.parquet')"
-        # [ano da eleição de outubro, data, turno, suplementar, nome de urna, partido na época, % dos votos válidos], da mais nova para a mais antiga
+        # [ano da eleição de outubro, data, turno, suplementar, nome de urna, partido na época, % dos votos válidos, nome completo se o de urna não basta],
+        # da mais nova para a mais antiga
         com_votos = os.path.exists(os.path.join(self.base, "eleicoes", "prefeitos_2024.parquet"))      # o dado anterior pode não ter o arquivo
         votos = arq("eleicoes", "prefeitos_2024") if com_votos else "(select null::varchar as tse, null::date as data, null::integer as turno, null::varchar as sq, null::bigint as votos, null::bigint as total)"
-        for i, ano, data, turno, supl, urna, part, parte in q(f"""
-                with h as (select ano, tse, data, turno, suplementar, urna, partido, votos, total from {arq("historico", "prefeitos")}
+        for i, ano, data, turno, supl, urna, nome, part, parte in q(f"""
+                with h as (select ano, tse, data, turno, suplementar, urna, nome, partido, votos, total from {arq("historico", "prefeitos")}
                            union all
-                           select 2024, e.tse, coalesce(v.data, e.data), v.turno, e.suplementar, e.urna, e.partido, v.votos, v.total
+                           select 2024, e.tse, coalesce(v.data, e.data), v.turno, e.suplementar, e.urna, e.nome, e.partido, v.votos, v.total
                            from {arq("eleicoes", "eleitos_2024")} e left join {votos} v using (tse, sq) where e.cargo = 11)
-                select m.ibge, ano, data, turno, suplementar, urna, partido, round(100.0 * votos / total, 1) from h join mun m using (tse) order by m.ibge, data desc"""):
-            self.f[i].setdefault("prefeitos", []).append([ano, data.isoformat(), turno, 1 if supl else 0, nome_urna(urna), partido(part), parte])
+                select m.ibge, ano, data, turno, suplementar, urna, nome, partido, round(100.0 * votos / total, 1) from h join mun m using (tse) order by m.ibge, data desc"""):
+            curto, inteiro = nome_no_historico(urna, nome)
+            self.f[i].setdefault("prefeitos", []).append([ano, data.isoformat(), turno, 1 if supl else 0, curto, partido(part), parte] + ([inteiro] if inteiro else []))
         # quem disputou a eleição seguinte já como prefeito, sem ser o eleito: ano do mandato → [nome, partido, mulher, era o vice]
-        for i, ano, urna, part, mulher, vice in q(f"select m.ibge, ano, urna, partido, mulher, vice from {arq('historico', 'no_cargo')} join mun m using (tse) order by 1, 2"):
-            self.f[i].setdefault("assumiu", {})[ano] = [nome_urna(urna), partido(part), 1 if mulher else 0, 1 if vice else 0]
+        for i, ano, urna, nome, part, mulher, vice in q(f"select m.ibge, ano, urna, nome, partido, mulher, vice from {arq('historico', 'no_cargo')} join mun m using (tse) order by 1, 2"):
+            curto, inteiro = nome_no_historico(urna, nome)
+            self.f[i].setdefault("assumiu", {})[ano] = [inteiro or curto, partido(part), 1 if mulher else 0, 1 if vice else 0]
         # PT no 2º turno: a cidade guarda só os percentuais, na ordem de `anos`; o candidato, o país (com o exterior) e os estados vão em comparar.json
         pt = self.resumo["historico"].get("pt") or {}
         if not pt or not getattr(self, "pres", None):
