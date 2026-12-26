@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1452-2025",
+ "rotulo": "PL 1452/2025",
+ "dica": "Permite fazer as aulas de direção em carro automático, se a autoescola oferecer; quem optar pelo exame prático nesse tipo de veículo só poderá dirigir carros automáticos.",
+ "ficha": "Permite fazer o curso de direção, no todo ou em parte, em veículo automático, se a entidade credenciada o oferecer. Quem fizer o exame prático nele só poderá dirigir automáticos, até fazer curso complementar e novo exame em câmbio mecânico. Define a atuação de autoescolas, do Senat (categorias C, D e E) e do ensino a distância (só cursos teóricos) na formação de condutores. A lei passa a valer trezentos e sessenta dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2494375",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2944636"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2944636",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-03-11",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

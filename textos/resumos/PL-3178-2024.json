@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3178-2024",
+ "rotulo": "PL 3178/2024",
+ "dica": "Muda a lei da profissão de economista e lista atividades privativas desses profissionais, como consultoria econômica, projetos de viabilidade, perícias e planos orçamentários, inclusive públicos.",
+ "ficha": "Lista atividades privativas do economista, como assessoria econômica, pareceres, projetos de viabilidade, avaliação de empresas e planos orçamentários; a administração financeira não é privativa. Quem exercer como economista as atividades da profissão terá de se registrar no Conselho Regional de Economia. Empresas registradas no conselho deverão manter ao menos um economista responsável por unidade em atividade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2453197",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054735"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054735",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-12-03",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2735-2026",
+ "rotulo": "PL 2735/2026",
+ "dica": "Cria o Dia Nacional em Memória à Associação Chapecoense de Futebol, a ser celebrado todo ano em 29 de novembro.",
+ "ficha": "Cria o Dia Nacional em Memória à Associação Chapecoense de Futebol, em 29 de novembro. Estimula, em caráter orientador, um minuto de silêncio antes de jogos das competições nacionais da CBF nas séries em que a Chapecoense já tenha atuado. Na semana da data, o poder público federal incentivará mensagens em memória do clube e das vítimas do acidente aéreo de 2016 e campanhas educativas. A lei não poderá aumentar despesas da União.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2629312",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3139889"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3139889",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-05-29",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

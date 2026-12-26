@@ -1,0 +1,21 @@
+{
+ "chave": "PL-508-2023",
+ "rotulo": "PL 508/2023",
+ "dica": "Mantém os efeitos de decisões judiciais definitivas sobre tributos, até 10 de fevereiro de 2023, que possam ser revertidas por decisão do STF que declare válido um tributo antes considerado inconstitucional.",
+ "ficha": "Mantém os efeitos de decisões judiciais transitadas em julgado, até 10 de fevereiro de 2023, sobre a cobrança de tributo ou a existência de relação tributária. A regra alcança as que possam ser revertidas porque o STF, em controle concentrado ou difuso de constitucionalidade, declarou válido um tributo antes considerado inconstitucional. Devem ser observadas as alíneas b e c do inciso III do art. 150 da Constituição.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2348757",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235275"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235275",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-02-14",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

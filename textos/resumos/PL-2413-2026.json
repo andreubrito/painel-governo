@@ -1,0 +1,22 @@
+{
+ "chave": "PL-2413-2026",
+ "rotulo": "PL 2413/2026",
+ "dica": "Assegura no SUS o acompanhamento contínuo do desenvolvimento infantil, com atenção à primeira infância, para identificar sinais de risco de transtornos do neurodesenvolvimento, e prevê apoio às famílias.",
+ "ficha": "Assegura no SUS a vigilância contínua do desenvolvimento infantil, feita na atenção primária, com atenção especial à primeira infância. Quando houver sinais de alerta, garante avaliação clínica, apoio à família e estimulação precoce mesmo sem diagnóstico confirmado, além de avaliação multiprofissional e, se indicado, atenção especializada. O poder público também deverá apoiar famílias e cuidadores de pessoas com autismo e outros transtornos do neurodesenvolvimento.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2667609",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/174161",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5d4733d6-c277-4ab7-960a-be7f7a4d35d1"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5d4733d6-c277-4ab7-960a-be7f7a4d35d1",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

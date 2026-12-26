@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5401-2023",
+ "rotulo": "PL 5401/2023",
+ "dica": "Muda a Lei de Licitações: veda pregão e disputa aberta em obras e serviços de engenharia a partir de R$ 1 milhão e desclassifica propostas de engenharia abaixo de 75% do valor orçado.",
+ "ficha": "Veda o pregão e o modo aberto de disputa em obras e serviços de engenharia de R$ 1 milhão ou mais; o pregão também não se aplica a serviços técnicos especializados predominantemente intelectuais. Propostas de engenharia abaixo de 75% do orçado serão desclassificadas. Liquidação e pagamento, juntos, não podem superar 30 dias, contados do fim do cumprimento de cada parcela ou serviço. Em obras, cada etapa só começa após o depósito do dinheiro correspondente em conta vinculada.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2402684",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2357109"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2357109",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-11-08",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5897-2025",
+ "rotulo": "PL 5897/2025",
+ "dica": "Exige reputação ilibada para dirigir instituições financeiras e outras entidades reguladas, com critérios como não ter certas condenações, e torna crime omitir ou falsear informações para comprová-la.",
+ "ficha": "Proíbe que dirija ou administre entidades sujeitas a regulação e supervisão estatal, inclusive do Banco Central, quem não cumprir requisitos de idoneidade. Nas supervisionadas pelo Banco Central há critérios extras, como não haver certas investigações ou processos em curso. Omitir ou falsear informações para comprovar a reputação gera inabilitação por 20 anos para cargos em instituições financeiras e é crime, com reclusão de 2 a 6 anos e multa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2586505",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049337"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049337",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-18",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

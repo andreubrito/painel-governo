@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3107-2023",
+ "rotulo": "PL 3107/2023",
+ "dica": "Cria programa de incentivo ao crédito para jovens empreendedores rurais de 16 a 29 anos e de baixa renda familiar, com acesso a crédito rural, capacitação e difusão de tecnologias.",
+ "ficha": "Cria o Programa Nacional de Incentivo ao Crédito do Jovem Empreendedor Rural, para quem tem de 16 a 29 anos, atua no meio rural e tem renda familiar bruta de até 25% do valor máximo fixado do Pronaf. Prevê linhas de crédito rural específicas, que podem financiar bens, equipamentos, serviços e programas de informática, além de cursos gratuitos de capacitação. O governo federal atuará com estados e municípios por meio de convênios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2369758",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2289381"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2289381",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-06-15",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

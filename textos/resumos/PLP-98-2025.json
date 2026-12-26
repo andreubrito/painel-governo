@@ -1,0 +1,21 @@
+{
+ "chave": "PLP-98-2025",
+ "rotulo": "PLP 98/2025",
+ "dica": "Cria um fundo para equipar e custear atividades da Polícia Rodoviária Federal, abastecido por fontes como multas de trânsito aplicadas pela PRF, doações e verbas do orçamento.",
+ "ficha": "Cria o Fundo para Aparelhamento e Operacionalização das Atividades da Polícia Rodoviária Federal (FUNPRF), com recursos como multas aplicadas pela PRF, remoção e estadia de veículos, doações e orçamento. O dinheiro vai para policiamento, equipamentos, educação para o trânsito, capacitação, saúde dos servidores e diárias, entre outros. Não pode criar ou aumentar parcelas de salário ou indenização, e as despesas dependem de previsão na Lei Orçamentária Anual.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2498294",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215557"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215557",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

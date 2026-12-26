@@ -1,0 +1,21 @@
+{
+ "chave": "PLP-342-2026",
+ "rotulo": "PLP 342/2026",
+ "dica": "Permite ao fornecedor optar por adiar o IBS e a CBS na venda de produtos agropecuários, aquícolas, pesqueiros, florestais e extrativistas vegetais in natura entre contribuintes do regime regular.",
+ "ficha": "Permite, por opção do fornecedor, o diferimento (adiamento) do IBS e da CBS nas operações com produtos agropecuários, aquícolas, pesqueiros, florestais e extrativistas vegetais in natura entre contribuintes do regime regular. O adiamento não faz o fornecedor perder os créditos das compras ligadas a essas vendas. A escolha poderá ser feita a cada operação e será indicada no documento fiscal eletrônico.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176875",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a3b131d5-b9ae-46a0-b284-b9777791e815"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a3b131d5-b9ae-46a0-b284-b9777791e815",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-09",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
