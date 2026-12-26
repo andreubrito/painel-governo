@@ -10,6 +10,7 @@ Uso, a partir da raiz do repositório:
 Grava em PASTA/AAAA-MM (ou AAAA-MM-rN, quando corrige uma edição já entregue):
   prefeitos-em-exercicio-AAAA-MM.csv    uma linha por município
   mudancas-AAAA-MM.csv                  o que mudou desde a edição anterior
+  saidas-AAAA-MM.csv                    quando e por que saiu quem venceu em 2024, nas cidades em que governa outra pessoa
   edicao.json                           data, contagens, acerto medido e o resumo SHA-256 de cada arquivo
   LEIA-ME.md                            como ler, dicionário das colunas, fontes e créditos
 
@@ -68,7 +69,24 @@ COLUNAS = [
     ("candidatura_data", "Data dessa eleição."),
     ("partido_duvida", "Aviso de que a sigla pode ser outra: duas fontes discordam, ou a imprensa contou uma mudança em grupo no estado sem dizer os nomes. Traz a fonte e a data. Vazia nos demais casos."),
 ]
+COLUNAS_SAIDA = [
+    ("ibge", "Código do município no IBGE."),
+    ("municipio", "Nome do município."),
+    ("uf", "Sigla do estado."),
+    ("saiu", "Quem deixou o cargo. A primeira linha de cada cidade é a de quem venceu a eleição de 2024; se quem entrou no lugar também saiu, há outra linha."),
+    ("partido", "Partido na eleição em que a pessoa venceu, segundo o TSE."),
+    ("motivo", "Por que saiu."),
+    ("pode_voltar", "\"sim\" para licença e afastamento pela Justiça, que podem acabar."),
+    ("saiu_em", "Dia ou mês da saída, segundo a fonte."),
+    ("saiu_ate", "Último dia possível da saída, quando não há data publicada: o prazo da renúncia de quem concorreu em 2026 (04/04/2026) ou a posse de quem assumiu, se veio antes."),
+    ("tomou_posse", "\"não\" para quem venceu e não chegou a assumir."),
+    ("detalhe", "O que mais a fonte diz: a decisão, o cargo que disputou, a volta desfeita."),
+    ("fonte", "Quem publicou."),
+    ("endereco", "Endereço da matéria, do ato ou do arquivo do TSE."),
+    ("fonte_data", "Data da publicação. Vazia quando a prova é o registro de candidatura no TSE."),
+]
 SEM_CANDIDATURA = 0.01       # confirmados sem candidatura achada: hoje são raros; mais que isso é nome mal ligado ao TSE, e não prefeito que nunca concorreu
+SEM_MOTIVO = 0.1             # troca nova entra na base antes de alguém ler o motivo; mais que isso é leitura atrasada
 CREDITOS = [
     ("Tribunal Superior Eleitoral, dados abertos", "eleitos, suplementares, candidatos, número da candidatura, dirigentes de partido e contribuições de filiados", "Livre com crédito (Creative Commons Atribuição; Portaria TSE 93/2021)"),
     ("Base dos Dados (https://basedosdados.org/)", "cópia da lista de filiados do TSE: partido e data de filiação de quem está no cargo", "Livre com crédito; os dados são do TSE"),
@@ -99,6 +117,25 @@ def montar(base):
         x["fontes"] = " | ".join(f"{f[0]} ({f[1]})" if f[1] else f[0] for f in x["fontes"])
         saida.append({c: "" if x[c] is None else str(x[c]) for c, _ in COLUNAS})
     return saida
+
+
+def montar_saidas(d):
+    """Linhas de saidas.csv, na ordem de COLUNAS_SAIDA; None no recorte de antes de 26/12/2026, que não as trazia."""
+    if not d:
+        return None
+    texto = lambda v: "" if v is None else {True: "sim", False: "não"}[v] if isinstance(v, bool) else str(v)
+    return [{c: texto(x[c]) for c, _ in COLUNAS_SAIDA} for x in (dict(zip(d["campos"], l)) for l in d["linhas"])]
+
+
+def conferir_saidas(linhas, saidas, motivos):
+    """Cada cidade fora do eleito tem de dizer por que mudou, e nenhuma outra pode aparecer na lista."""
+    trocou = {x["ibge"] for x in linhas if x["situacao"] not in ("a confirmar", "eleito em 2024")}
+    dita = {x["ibge"] for x in saidas}
+    ruins = [x["ibge"] for x in saidas if not (x["saiu"] and x["partido"] and x["motivo"] in motivos and x["fonte"] and x["endereco"].startswith("https://")) or x["saiu_em"] and x["saiu_ate"]
+             or any(x[c] and not re.fullmatch(r"\d{4}-\d\d(-\d\d)?", x[c]) for c in ("saiu_em", "saiu_ate", "fonte_data")) or any(PESSOAL.search(v) for v in x.values())]
+    falta = len(trocou - dita)
+    return [(not dita - trocou and not ruins, f"{len(dita)} cidades com o motivo da saída do eleito, todas com fonte e endereço; fora disso: {len(dita - trocou) + len(ruins)} {(sorted(dita - trocou) + ruins)[:5] or ''}".strip()),
+            (falta <= SEM_MOTIVO * max(len(trocou), 1), f"trocas ainda sem registro de motivo: {falta} de {len(trocou)}")]
 
 
 def conferir(linhas, cobertura, mudancas, tem_anterior):
@@ -171,7 +208,7 @@ def mil(n):
     return f"{n:,}".replace(",", ".")
 
 
-def leia_me(nome, data, c, conferencias, mudancas, anterior):
+def leia_me(nome, data, c, conferencias, mudancas, anterior, saidas=None):
     parte = lambda x: f"{mil(x[0])} de {mil(x[1])}" if x and x[1] else "sem comparação"
     prova = {"A": "Ato assinado no diário oficial, ou notícia ou ato lido, com data", "B": "Dois cadastros públicos ou mais com o mesmo nome", "C": "Um cadastro público só"}
     t = [f"# Prefeitos em exercício: edição {nome}", "", f"**{AVISO}**", "",
@@ -189,6 +226,8 @@ def leia_me(nome, data, c, conferencias, mudancas, anterior):
           "## Cuidados", "", "- É um retrato do dia. Cassação e afastamento se revertem com frequência, e uma troca das últimas semanas pode não aparecer, sobretudo no grau C.",
           "- Férias, viagem e licença curta não mudam o nome.", "- Linha \"a confirmar\" não traz nome. Não a complete com o eleito.", "- Datas no formato AAAA-MM-DD. Separador: ponto e vírgula. Texto em UTF-8.", "",
           "## Colunas", ""] + [f"- `{a}`: {b}" for a, b in COLUNAS]
+    if saidas:
+        t += ["", f"## Quem saiu, em `saidas-{nome}.csv`", "", "Só as cidades em que quem venceu em 2024 não está no cargo hoje. Afastamento já desfeito não entra.", ""] + [f"- `{a}`: {b}" for a, b in COLUNAS_SAIDA]
     t += ["", "## O que mudou", "", f"{mil(len(mudancas))} mudanças desde a edição {anterior}, em `mudancas-{nome}.csv`." if anterior else "Primeira edição: não há anterior para comparar.", "",
           "## Conferências antes de sair", ""] + [f"- {x}" for _, x in conferencias]
     t += ["", "## Fontes e créditos", "", "| Fonte | O que dá | Uso permitido |", "|---|---|---|"] + [f"| {a} | {b} | {d} |" for a, b, d in CREDITOS] + [""]
@@ -207,6 +246,14 @@ def main():
     base, cobertura = ler(a.de, "prefeitos_base.json"), ler(a.de, "prefeitos_cobertura.json")
     nome = base["calculado_em"][:10] if a.dia else (a.mes or base["calculado_em"][:7]) + (f"-r{a.revisao}" if a.revisao else "")
     linhas, antes, anterior = montar(base), [], None
+    try:
+        brutas = ler(a.de, "prefeitos_saidas.json")
+    except Exception as e:
+        if not isinstance(e, FileNotFoundError) and "HTTP 404" not in str(e):
+            raise                           # rede fora do ar não pode virar edição sem as saídas
+        brutas = None                       # recorte de antes de 26/12/2026: a edição sai sem o arquivo
+        print("aviso: o recorte ainda não traz as saídas")
+    saidas = montar_saidas(brutas)
     if a.anterior:
         with open(os.path.join(a.anterior, "edicao.json"), encoding="utf-8") as f:
             anterior = json.load(f)["edicao"]
@@ -215,7 +262,7 @@ def main():
         with open(interna if os.path.exists(interna) else publica, encoding="utf-8-sig", newline="") as f:
             antes = list(csv.DictReader(f, delimiter=";" if os.path.exists(interna) else ","))
     mudancas = comparar(antes, linhas)
-    conferencias = conferir(linhas, cobertura, mudancas, bool(antes))
+    conferencias = conferir(linhas, cobertura, mudancas, bool(antes)) + (conferir_saidas(linhas, saidas, brutas["motivos"].values()) if saidas is not None else [])
     for ok, texto in conferencias:
         print("ok   " if ok else "FALHA", texto)
     if not all(ok for ok, _ in conferencias):
@@ -226,7 +273,9 @@ def main():
     os.makedirs(pasta, exist_ok=True)
     colunas_m = ["ibge", "municipio", "uf", "o_que_mudou", "antes", "depois", "desde", "grau_de_prova", "fontes", "enderecos"]
     arquivos = {f"prefeitos-em-exercicio-{nome}.csv": em_csv(linhas, [c for c, _ in COLUNAS]), f"mudancas-{nome}.csv": em_csv(mudancas, colunas_m),
-                "LEIA-ME.md": leia_me(nome, base["calculado_em"], cobertura, conferencias, mudancas, anterior).encode("utf-8")}
+                "LEIA-ME.md": leia_me(nome, base["calculado_em"], cobertura, conferencias, mudancas, anterior, saidas).encode("utf-8")}
+    if saidas is not None:
+        arquivos[f"saidas-{nome}.csv"] = em_csv(saidas, [c for c, _ in COLUNAS_SAIDA])
     for arquivo, conteudo in arquivos.items():
         with open(os.path.join(pasta, arquivo), "wb") as f:
             f.write(conteudo)

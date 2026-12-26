@@ -184,6 +184,15 @@
     P.irParaAncora();
   }
 
+  // Quem saiu desde a eleição de 2024: quando, por quê e onde está escrito. A renúncia para concorrer só tem o limite, porque o TSE não publica o dia
+  function quemSaiu(c) {
+    const l = c.saidas || [];
+    if (!l.length) return '';
+    const dia = x => x.em ? `em ${quando(x.em)}` : x.ate ? `até ${quando(x.ate)}` : x.motivo === 'nao_encontrado' ? '' : 'sem data publicada';
+    return `<h3 class="tit3">${l.length > 1 ? 'Quem saiu, e por quê' : 'Por que mudou'}</h3>${Q.tq([['Quem saiu'], ['O que houve']], l.map(x => [`${esc(x.nome)}${x.partido ? ` <span class="nada">${lPart(x.partido)}</span>` : ''}`,
+      `${esc([P.maiuscula(x.rotulo), dia(x)].filter(Boolean).join(', '))}${[x.tomou_posse ? '' : 'Não chegou a tomar posse.', x.detalhe || '', x.temporaria ? 'Pode voltar ao cargo.' : ''].filter(Boolean).map(t => `<span class="sub">${esc(t)}</span>`).join('')}<span class="sub">${`<a class="liga" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.fonte)}</a>`}${x.fonte_data ? `, ${quando(x.fonte_data)}` : ''}</span>`]))}`;
+  }
+
   // Quem está no cargo hoje, sempre com a fonte e a data; sem confirmação, "a confirmar" com o motivo. O eleito fica ao lado.
   function prefeitura(m, ref) {
     const c = m.no_cargo, p = m.prefeito || {}, liga = (u, t) => `<a class="liga" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`, com = (nome, s) => `${esc(nome)}${s ? ` <span class="nada">${lPart(s)}</span>` : ''}`;
@@ -197,7 +206,7 @@
         <p class="fonte">Confirmado por ${c.fontes.map(x => `${liga(x.url, x.nome)}${x.data ? ` (${quando(x.data)})` : ''}`).join(', ')}.${c.grau ? ` Grau de prova ${c.grau}: ${GRAU[c.grau]}.` : ''}</p>`
       : `<p style="margin-top:10px">${esc(c.motivo)}</p><p class="fonte">O nome só aparece aqui com uma fonte que confirme quem está no cargo.</p>`;
     return [`<div class="q g" id="prefeitura"><h2>${certo ? 'Quem está na prefeitura' : 'Quem está na prefeitura: a confirmar'}</h2><p class="sub">${certo ? `Conferido em ${quando(c.conferido_em)}` : ''}</p>${hoje}</div>`,
-      q('p', 'Na eleição', p.nome ? `${data(p.data)}${p.suplementar ? ', eleição suplementar' : ''}` : '', `${p.nome ? Q.tq([['Cargo'], ['Eleito']], [['Prefeitura', com(p.urna || p.nome, p.partido)], ...(p.vice ? [['Vice', com(p.vice, p.vice_partido)]] : [])]) : '<p class="sub">O arquivo do TSE não traz prefeito eleito neste município.</p>'}<p class="fonte">Não existe cadastro público de prefeitos em exercício. O painel cruza eleição, cadastros, diários oficiais, sites das prefeituras e imprensa. <a href="/sobre#prefeitos">Como é feito</a></p>`)];
+      q('p', 'Na eleição', p.nome ? `${data(p.data)}${p.suplementar ? ', eleição suplementar' : ''}` : '', `${p.nome ? Q.tq([['Cargo'], ['Eleito']], [['Prefeitura', com(p.urna || p.nome, p.partido)], ...(p.vice ? [['Vice', com(p.vice, p.vice_partido)]] : [])]) : '<p class="sub">O arquivo do TSE não traz prefeito eleito neste município.</p>'}${quemSaiu(c)}<p class="fonte">Não existe cadastro público de prefeitos em exercício. O painel cruza eleição, cadastros, diários oficiais, sites das prefeituras e imprensa. <a href="/sobre#prefeitos">Como é feito</a></p>`)];
   }
 
   // votos e emendas de quem representa o estado hoje, lado a lado, sem índice que junte os dois

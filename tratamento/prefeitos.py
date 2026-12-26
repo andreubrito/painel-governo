@@ -637,7 +637,8 @@ class Prefeitos:
         if aviso and L and L["situacao"] != "a_confirmar" and aviso["data"] <= L["lido_em"]:
             aviso = None            # quem leu o caso já tinha essa notícia
 
-        lido = L and L["situacao"] != "a_confirmar" and self._dias(L["lido_em"]) <= VALE["leitura"]
+        # `so_situacao`: a leitura diz como a pessoa chegou ao cargo, em fonte antiga, e não prova que ela continua nele
+        lido = L and L["situacao"] != "a_confirmar" and not L.get("so_situacao") and self._dias(L["lido_em"]) <= VALE["leitura"]
         confirmado = [[NOME_FONTE[p["fonte"]], p["data"], p["url"]] for p in sorted(a_favor, key=lambda p: ORDEM_FONTE.index(p["fonte"]))]
         if lido:
             confirmado.insert(0, [L["fonte"] or NOME_FONTE["leitura"], L["fonte_data"] or L["lido_em"], L["url"]])

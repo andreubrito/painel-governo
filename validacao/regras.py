@@ -476,3 +476,7 @@ def validar_municipios(saida, ok, erro, aviso):
         pior = min((certos / total for certos, total in comuns), default=1)      # abaixo de 98% a edição do mês não sai (ferramentas/prefeitos/edicao.py)
         (ok if pior >= 0.98 else aviso if pior >= 0.95 else erro)("nome igual ao de quem assinou no diário oficial: " + (", ".join(f"{a} de {b}" for a, b in comuns) or "ainda sem atos bastantes"))
         (ok if c["fora_do_eleito"] <= 600 else erro)(f"municípios em que o prefeito no cargo não é o eleito: {c['fora_do_eleito']}")
+        por = c.get("saidas_por") or {}
+        soma, falta = sum(por.values()), por.get("sem registro", 0)
+        (ok if soma == c["fora_do_eleito"] else erro)(f"cidades fora do eleito com a saída contada: {soma} de {c['fora_do_eleito']}")
+        (ok if falta <= 0.1 * (soma or 1) else aviso)(f"trocas de prefeito ainda sem registro do motivo: {falta} de {soma}")
