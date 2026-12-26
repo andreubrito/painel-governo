@@ -263,6 +263,7 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if 5500 <= r.get("municipios_com_prefeito_eleito", 0) <= 5570 else erro)(f"prefeito eleito em {r.get('municipios_com_prefeito_eleito')} municípios")
             nv, cv = r.get("vereadores_2024", 0), r.get("vereadores_com_votos", 0)
             (ok if nv >= 57000 and cv >= 0.995 * nv else erro)(f"{nv} vereadores eleitos em 2024, {cv} com a votação encontrada")
+            (ok if r.get("prefeitos_com_votos", 0) >= 5500 else erro)(f"votação do prefeito eleito em 2024 em {r.get('prefeitos_com_votos')} municípios")
             (ok if r.get("municipios_2026", 0) >= 5565 else erro)(f"votos de 2026 em {r.get('municipios_2026')} municípios")
             el = r.get("eleitos_2026") or {}
             certo = el == {"1": 1, "3": 27, "5": 54, "6": 513, "7": 1035, "8": 24}
@@ -271,6 +272,23 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             dif = con.execute(f"""select count(*) from (select sq, turno, sum(votos) v from read_parquet('{d}/votos_2026.parquet') group by 1, 2) a
                 join read_parquet('{d}/candidatos_2026.parquet') c using (sq, turno) where a.v <> c.votos and (c.cargo <> 1 or a.v > c.votos)""").fetchone()[0]   # presidente: o total soma o exterior
             (ok if dif == 0 else erro)(f"candidatos com soma dos municípios diferente do total: {dif}")
+        elif fonte == "historico":
+            r = resumo or {}
+            # PT no 2º turno para presidente, com o voto no exterior: tem de dar o resultado oficial que o TSE proclamou
+            oficial = {"2002": 61.27, "2006": 60.83, "2010": 56.05, "2014": 51.64, "2018": 44.87, "2022": 50.90}
+            pt = {a: round(100 * x["votos"] / x["total"], 2) for a, x in (r.get("pt") or {}).items()}
+            (ok if pt == oficial else erro)(f"PT no 2º turno, no país: {', '.join(f'{a} {v:.2f}%' for a, v in pt.items())} (oficial: {', '.join(f'{v:.2f}%' for v in oficial.values())})")
+            poucos = {a: x["municipios"] for a, x in (r.get("pt") or {}).items() if x["municipios"] < 5560}
+            (ok if not poucos else erro)(f"2º turno para presidente em menos de 5.560 municípios: {poucos or 'nenhum ano'}")
+            con = duckdb.connect()
+            anos = dict(con.execute(f"select ano, count(distinct tse) from read_parquet('{d}/prefeitos.parquet') group by 1").fetchall())
+            (ok if sorted(anos) == [2004, 2008, 2012, 2016, 2020] and min(anos.values()) >= 5550 else erro)(f"municípios com prefeito eleito: {', '.join(f'{a}: {n}' for a, n in sorted(anos.items()))}")
+            (ok if r.get("dois_eleitos_no_dia") == 0 else erro)(f"cidades com dois prefeitos eleitos no mesmo dia: {r.get('dois_eleitos_no_dia')}")
+            sp = {str(a): (n, p) for a, n, p in con.execute(f"select ano, nome, round(100.0 * votos / total, 2) from read_parquet('{d}/prefeitos.parquet') where tse = '71072'").fetchall()}
+            certo = {a: v for a, (_, v) in sp.items()} == {"2004": 54.86, "2008": 60.72, "2012": 55.57, "2016": 53.29, "2020": 59.38}
+            (ok if certo else erro)(f"eleitos na cidade de São Paulo, contra o resultado oficial: {', '.join(f'{a} {v}%' for a, (_, v) in sorted(sp.items()))}")
+            chegaram = r.get("chegaram_no_cargo") or {}
+            (ok if len(chegaram) == 5 and all(50 <= n <= 400 for n in chegaram.values()) else erro)(f"chegaram à eleição seguinte já no cargo, sem ter sido eleitos: {', '.join(f'{int(a) + 4}: {n}' for a, n in chegaram.items())}")
         elif fonte == "carreiras":
             r = resumo or {}
             (ok if r.get("parlamentares", 0) >= 0.9 * max(1, r.get("procurados", 0)) and r.get("parlamentares", 0) >= 500 else erro)(f"candidaturas de {r.get('parlamentares')} dos {r.get('procurados')} parlamentares procurados")

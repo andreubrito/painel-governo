@@ -133,7 +133,7 @@ class _Gerador:
         self.e = {uf: {} for uf in self.T.ufs}          # partes de cada ficha de estado
         self.lin = {i: {} for i in self.T.lista}        # números da lista
         self.nac = {}
-        self.tem = {k: self.T.tem(k) for k in ("transferencias", "empenhos", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac")}
+        self.tem = {k: self.T.tem(k) for k in ("transferencias", "empenhos", "eleicoes", "historico", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac")}
         self.resumo = {k: (metas.get(k) or {}).get("resumo") or {} for k in self.tem}
         self.ano = m.hoje.year
         self.tem_mapa = False
@@ -623,6 +623,45 @@ class _Gerador:
             self.votos_mun[pid][i] = [votos, int(total)]
             self.mun_votos[i][pid] = [votos, int(total)]
 
+    def historico(self):
+        """Prefeitos desde 2004 e PT no 2º turno para presidente desde 2002 (pedido do André de 26/12/2026). O passado vem da fonte `historico`; a eleição
+        de 2024 e a de 2026, da fonte `eleicoes`."""
+        if not (self.tem["historico"] and self.tem["eleicoes"]):
+            return
+        q, arq = self.q, lambda fonte, nome: f"read_parquet('{self.base}/{fonte}/{nome}.parquet')"
+        # [ano da eleição de outubro, data, turno, suplementar, nome de urna, partido na época, % dos votos válidos], da mais nova para a mais antiga
+        com_votos = os.path.exists(os.path.join(self.base, "eleicoes", "prefeitos_2024.parquet"))      # o dado anterior pode não ter o arquivo
+        votos = arq("eleicoes", "prefeitos_2024") if com_votos else "(select null::varchar as tse, null::date as data, null::integer as turno, null::varchar as sq, null::bigint as votos, null::bigint as total)"
+        for i, ano, data, turno, supl, urna, part, parte in q(f"""
+                with h as (select ano, tse, data, turno, suplementar, urna, partido, votos, total from {arq("historico", "prefeitos")}
+                           union all
+                           select 2024, e.tse, coalesce(v.data, e.data), v.turno, e.suplementar, e.urna, e.partido, v.votos, v.total
+                           from {arq("eleicoes", "eleitos_2024")} e left join {votos} v using (tse, sq) where e.cargo = 11)
+                select m.ibge, ano, data, turno, suplementar, urna, partido, round(100.0 * votos / total, 1) from h join mun m using (tse) order by m.ibge, data desc"""):
+            self.f[i].setdefault("prefeitos", []).append([ano, data.isoformat(), turno, 1 if supl else 0, nome_urna(urna), partido(part), parte])
+        # quem disputou a eleição seguinte já como prefeito, sem ser o eleito: ano do mandato → [nome, partido, mulher, era o vice]
+        for i, ano, urna, part, mulher, vice in q(f"select m.ibge, ano, urna, partido, mulher, vice from {arq('historico', 'no_cargo')} join mun m using (tse) order by 1, 2"):
+            self.f[i].setdefault("assumiu", {})[ano] = [nome_urna(urna), partido(part), 1 if mulher else 0, 1 if vice else 0]
+        # PT no 2º turno: a cidade guarda só os percentuais, na ordem de `anos`; o candidato, o país (com o exterior) e os estados vão em comparar.json
+        pt = self.resumo["historico"].get("pt") or {}
+        if not pt or not getattr(self, "pres", None):
+            return
+        linhas = q(f"select m.ibge, m.uf, ano, votos, total from {arq('historico', 'presidente_pt')} join mun m using (tse)")
+        nomes, br = {int(a): nome_urna(x["nome"]).split()[-1] for a, x in pt.items()}, {int(a): round(100 * x["votos"] / x["total"], 2) for a, x in pt.items()}
+        novo = q(f"select sq, urna, partido, votos from {arq('eleicoes', 'candidatos_2026')} where cargo = 1 and turno = 2")
+        if do_pt := next((x for x in novo if partido(x[2]) == "PT"), None):
+            linhas += q(f"select ibge, uf, 2026, coalesce(sum(votos) filter (sq = '{do_pt[0]}'), 0), any_value(total) from v26 where cargo = 1 and turno = 2 group by ibge, uf")
+            nomes[2026], br[2026] = nome_urna(do_pt[1]).split()[-1], round(100 * do_pt[3] / sum(x[3] for x in novo), 2)
+        anos, uf = sorted(nomes), defaultdict(lambda: defaultdict(lambda: [0, 0]))
+        cidade = defaultdict(dict)
+        for i, sigla, ano, v, t in linhas:
+            cidade[i][ano] = round(100 * int(v) / int(t), 1)
+            uf[sigla][ano][0] += int(v)
+            uf[sigla][ano][1] += int(t)
+        for i, x in cidade.items():
+            self.f[i]["pt"] = [x.get(a) for a in anos]
+        self.pres["pt"] = {"anos": anos, "nomes": [nomes[a] for a in anos], "br": [br[a] for a in anos], "uf": {s: [round(100 * x[a][0] / x[a][1], 2) if x[a][1] else None for a in anos] for s, x in sorted(uf.items())}}
+
     # ------------------------------------------------------------------ parlamentar × município, lado a lado
     def lado_a_lado(self):
         m = self.m
@@ -790,7 +829,7 @@ class _Gerador:
         self.no_cargo()
         self.desenhos()
         self._parecidas()
-        ids = [k for k in ("municipios", "transferencias", "empenhos", "eleicoes", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac") if k == "municipios" or self.tem[k]]
+        ids = [k for k in ("municipios", "transferencias", "empenhos", "eleicoes", "historico", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac") if k == "municipios" or self.tem[k]]
         ids += ["mapas"] + (["carta"] if self.T.tem("carta") else []) if self.tem_mapa else []
         ids += ["perfil"] if self.P else []
         ids += [k for k in ("prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras") if os.path.exists(os.path.join(m.base, k, "_coleta.json"))]
@@ -873,6 +912,6 @@ def gerar(m, saida, gravar, fonte, emendas, metas):
     if not os.path.exists(os.path.join(m.base, "municipios", "municipios.parquet")):
         return {}
     g = _Gerador(m, saida, gravar, fonte, emendas, metas)
-    for passo in (g.gerais, g.repasses, g.emendas, g.programas, g.eleicoes, g.lado_a_lado):
+    for passo in (g.gerais, g.repasses, g.emendas, g.programas, g.eleicoes, g.historico, g.lado_a_lado):
         passo()
     return g.fechar()

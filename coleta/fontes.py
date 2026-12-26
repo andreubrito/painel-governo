@@ -192,7 +192,7 @@ FONTES = {
         "servicos": [
             ("Candidatos de 2024 e das eleições suplementares (prefeito, vice e vereadores eleitos)",
              "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip", "2026-12-22"),
-            ("Votos dos candidatos a vereador em 2024",
+            ("Votos dos candidatos a prefeito e a vereador em 2024",
              "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_2024.zip", "2026-12-23"),
             ("Foto da candidatura de 2024 de prefeitos e vereadores (licença Creative Commons Atribuição)",
              "https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2024/fotos/foto_cand2024_{UF}_div.zip", "2026-12-23"),
@@ -202,6 +202,18 @@ FONTES = {
              "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_2026.zip", "2026-12-22"),
         ],
         "aviso": "O arquivo diz quem foi eleito, não quem está no cargo hoje: renúncia, morte, cassação e afastamento não aparecem.",
+    },
+    "historico": {
+        "nome": "Tribunal Superior Eleitoral — prefeitos eleitos desde 2004 e 2º turno para presidente desde 2002, por município",
+        "pagina": "https://dadosabertos.tse.jus.br/",
+        "documentacao": "https://dadosabertos.tse.jus.br/dataset/?groups=resultados e https://dadosabertos.tse.jus.br/dataset/?groups=candidatos",
+        "servicos": [
+            ("Votos por candidato, município e zona: prefeito de 2004 a 2020 e presidente de 2002 a 2022",
+             "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_{AAAA}.zip", "2026-12-26"),
+            ("Candidaturas de 2004 a 2024", "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_{AAAA}.zip", "2026-12-26"),
+            ("Quem disse concorrer à reeleição em 2020 e 2024", "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand_complementar/consulta_cand_complementar_{AAAA}.zip", "2026-12-26"),
+        ],
+        "aviso": "O TSE registra quem foi eleito. Quem assumiu no meio do mandato só aparece se disputou a eleição seguinte já como prefeito, pelo que declarou na candidatura. Em 17 eleições de prefeito, de 2008 a 2020, os arquivos não trazem quem se elegeu.",
     },
     "carreiras": {
         "nome": "Tribunal Superior Eleitoral e Câmara dos Deputados — candidaturas e cargos de cada parlamentar",
