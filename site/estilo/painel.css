@@ -935,6 +935,8 @@ html:has(.jan[open]){overflow:hidden}
 .bh{margin-top:12px}
 .bh li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;padding:8px 0;font-size:15px;line-height:21px;align-items:end}
 .bh .tr{grid-column:1/-1}
+/* com o ano na frente: um prefeito por linha, e a barra começa embaixo do nome */
+.bh--ano li{grid-template-columns:44px minmax(0,1fr) auto;align-items:start}.bh--ano li > :first-child{color:var(--sec)}.bh--ano .tr{grid-column:2/-1}
 .tr{display:block;height:8px;background:var(--track);border-radius:4px;overflow:hidden;position:relative}
 .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--area)}.tr .e{background:var(--area-3)}.tr .n{background:var(--neutro)}.tr .k{background:var(--critica)}.tr .m{background:linear-gradient(180deg,var(--area) 50%,var(--critica) 50%)}.tr .x{background:var(--ponto)}
 .tr .cam{background:var(--camara)}.tr .sen{background:var(--senado)}.tr .v{background:var(--atencao)}
@@ -1167,6 +1169,10 @@ html:has(.jan[open]){overflow:hidden}
 .lin path.cam{stroke:var(--camara);stroke-width:2}.lin path.sen{stroke:var(--senado);stroke-width:2}.lin .p.cam{background:var(--camara)}.lin .p.sen{background:var(--senado)}
 .lin .f:is(.cam,.sen){color:var(--ink)}
 .lin.r{margin-right:104px}
+/* poucas datas: o número em cada ponto e o rótulo do eixo embaixo dele */
+.lin--v{margin-right:24px;padding-left:calc(var(--y,0px) + 8px)}.lin--v .y{left:calc(-1*var(--y,0px) - 8px)}
+.lin .vl{position:absolute;transform:translate(-50%,-31px);font-size:15px;line-height:21px;font-weight:500;white-space:nowrap;padding:0 3px;border-radius:4px;background:var(--branco)}.lin .vl--b{transform:translate(-50%,10px)}
+.lin--v .eixo{position:relative;display:block;height:40px;margin-top:10px}.lin--v .eixo span{position:absolute;display:block;width:auto;transform:translateX(-50%);text-align:center}.lin--v .eixo b{display:block;font-weight:400;color:var(--ink)}
 .mv path{stroke:var(--branco);stroke-width:.8}
 .mv .v0{fill:var(--mapa-1)}.mv .v1{fill:var(--mapa-2)}.mv .v2{fill:var(--mapa-3)}.mv .v3{fill:var(--mapa-4)}.mv .v4{fill:var(--mapa-5)}
 .mv .vx{fill:var(--mapa-vazio);stroke:var(--ponto)}.mv .vf{fill:var(--mapa-fora);stroke:var(--line)}

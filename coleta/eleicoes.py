@@ -1,4 +1,4 @@
-"""Coletor do resultado oficial das eleições por município: eleitos de 2024, votos dos vereadores e votos de 2026 (TSE, dados abertos).
+"""Coletor do resultado oficial das eleições por município: eleitos de 2024, votos dos prefeitos e vereadores e votos de 2026 (TSE, dados abertos).
 
 Serviços (cdn.tse.jus.br/estatistica/sead/odsele, testados em 22 e 23/12/2026):
   consulta_cand/consulta_cand_2024.zip                              prefeito, vice e vereadores eleitos, com o número de cada candidatura
@@ -29,7 +29,8 @@ CAND_2024 = f"{RAIZ}/consulta_cand/consulta_cand_2024.zip"
 VOTOS_2024 = f"{RAIZ}/votacao_candidato_munzona/votacao_candidato_munzona_2024.zip"
 VOTOS_2026 = f"{RAIZ}/votacao_candidato_munzona/votacao_candidato_munzona_2026.zip"
 DIAS_VALIDADE = {"2024": 7, "2026": 30}
-FORMATO_2024 = 3      # muda quando o que se guarda de 2024 muda: o dado anterior no formato velho não serve (3: gênero declarado, para escrever "prefeita")
+FORMATO_2024 = 4      # muda quando o que se guarda de 2024 muda: o dado anterior no formato velho não serve (3: gênero declarado, para escrever "prefeita"; 4: votos de quem se elegeu prefeito)
+ARQUIVOS_2024 = ["eleitos_2024.parquet", "vereadores_2024.parquet", "prefeitos_2024.parquet"]
 FORMATO_2026 = 3      # 2: entram deputado estadual e distrital; 3: o total de presidente soma o voto no exterior, que não tem município
 UFS = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split()
 
@@ -56,11 +57,19 @@ def _eleitos_2024(con, tmp, destino):
                any_value(DS_SIT_TOT_TURNO) as situacao
         from {_ler(csv)} where CD_CARGO = '13' group by all order by tse, votos desc, sq
         ) to '{destino}/vereadores_2024.parquet' (format parquet, compression zstd)""")
+    # votos de cada prefeito eleito, no turno em que se elegeu, e o total válido, também nas eleições suplementares
+    con.execute(f"""copy (
+        with c as (select lpad(SG_UE, 5, '0') as tse, strptime(DT_ELEICAO, '%d/%m/%Y')::date as data, cast(NR_TURNO as integer) as turno, SQ_CANDIDATO as sq,
+                          any_value(DS_SIT_TOT_TURNO) as situacao, sum(cast(QT_VOTOS_NOMINAIS_VALIDOS as bigint))::bigint as votos
+                   from {_ler(csv)} where CD_CARGO = '11' group by all)
+        select tse, data, turno, sq, votos, sum(votos) over (partition by tse, data, turno)::bigint as total from c qualify situacao like 'ELEITO%' order by tse, data
+        ) to '{destino}/prefeitos_2024.parquet' (format parquet, compression zstd)""")
     os.remove(csv)
     return con.execute(f"""with e as (select * from read_parquet('{destino}/eleitos_2024.parquet')), v as (select * from read_parquet('{destino}/vereadores_2024.parquet'))
                            select (select count(distinct tse) from e where cargo = 11), (select count(*) from e where cargo = 13),
                                   (select count(distinct tse) from e where cargo = 11 and suplementar),
-                                  (select count(*) from e join v using (tse, sq) where cargo = 13 and votos > 0)""").fetchone()
+                                  (select count(*) from e join v using (tse, sq) where cargo = 13 and votos > 0),
+                                  (select count(distinct tse) from e join read_parquet('{destino}/prefeitos_2024.parquet') using (tse, sq) where cargo = 11 and votos > 0)""").fetchone()
 
 
 def _votos_2026(tmp, destino):
@@ -107,12 +116,12 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     tmp = os.path.join(destino, "_arquivo")
     os.makedirs(tmp, exist_ok=True)
     resumo = {k: v for k, v in ant.items() if k != "sem_mudanca"} | {"consultado_em": hoje.isoformat(), "avisos": []}
-    tem24, tem26 = ant.get("formato_2024") == FORMATO_2024 and vale("2024", ["eleitos_2024.parquet", "vereadores_2024.parquet"]), ant.get("formato_2026") == FORMATO_2026 and vale("2026", ["votos_2026.parquet", "candidatos_2026.parquet"])
+    tem24, tem26 = ant.get("formato_2024") == FORMATO_2024 and vale("2024", ARQUIVOS_2024), ant.get("formato_2026") == FORMATO_2026 and vale("2026", ["votos_2026.parquet", "candidatos_2026.parquet"])
     for ano, tem in (("2024", tem24), ("2026", tem26)):
         resumo[f"lido_{ano}_em"] = (ant.get(f"lido_{ano}_em") or ant.get("consultado_em")) if tem else hoje.isoformat()
     if not tem24:
-        prefeitos, vereadores, suplementares, com_votos = _eleitos_2024(duckdb.connect(), tmp, destino)
-        resumo |= {"municipios_com_prefeito_eleito": prefeitos, "vereadores_2024": vereadores, "vereadores_com_votos": com_votos, "suplementares": suplementares,
+        prefeitos, vereadores, suplementares, com_votos, pref_votos = _eleitos_2024(duckdb.connect(), tmp, destino)
+        resumo |= {"municipios_com_prefeito_eleito": prefeitos, "vereadores_2024": vereadores, "vereadores_com_votos": com_votos, "prefeitos_com_votos": pref_votos, "suplementares": suplementares,
                    "formato_2024": FORMATO_2024, "arquivo_2024_em": cabecalho(CAND_2024)[0]}
     if not tem26:
         linhas, municipios, eleitos, presid = _votos_2026(tmp, destino)

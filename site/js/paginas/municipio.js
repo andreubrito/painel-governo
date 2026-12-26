@@ -163,7 +163,7 @@
         + H.contas(quem, m.pop)
         + fx(q('', 'Por tipo', `Colunas de ${ref.rep.anos[0]} a ${ref.rep.anos[ref.rep.anos.length - 1]}; a escura é ${ref.rep.anos[j]}`, T.porTipo(m.rep, ref, j, nomeCsv)), q('', 'Maiores programas', `Colunas de ${ref.rep.anos[0]} a ${ref.rep.anos[ref.rep.anos.length - 1]}; a escura é ${ref.rep.anos[j]}`, T.porAcao(m.rep, ref, j, nomeCsv, nomes)))
         + T.fontes(ref, ['transferencias', ['perfil', 'Tesouro Nacional (Siconfi)']]),
-      politica: () => fx(...prefeitura(m, ref))
+      politica: () => fx(...prefeitura(m, ref)) + historico(d, nomeCsv, naCidade)
         + `<div id="eleicoes">${fx(temPres ? q('t', 'Presidente', `Votos válidos ${naCidade}, 2026`, urnas('presidente', 5, 'presidente')) : '', temGov ? q('t', 'Governador', `Votos válidos ${naCidade}, 2026${T.notaTurno(v, 'governador')}`, urnas('governador', 5, 'governador')) : '', v.senador ? q('t', 'Senador', `Votos válidos ${naCidade}, 2026. Cada eleitor votou em dois nomes.`, Q.urna(v.senador, 5) + `<div class="pe">${T.csvUrna(v.senador, `senador_${nomeCsv}`)}</div>`) : '')}
           ${temPres ? fx(q('', `Votos em ${T.nomePres(d.comp)}, do 1º ao 2º turno`, 'Parte dos votos válidos para presidente, 2026', T.doisTurnos(d.comp, lugares)), regPres && q('', `Votos em ${T.nomePres(d.comp)}, ${gs[''].tit.toLowerCase()}`, 'Parte dos votos válidos para presidente, 2026', regPres)) : ''}</div>`
         + `<div id="camara-municipal">${fx(
@@ -171,14 +171,14 @@
           m.fed ? q('t', 'Deputados federais', 'Os 10 mais votados na cidade em 2026', T.deputados(m.fed, uf, 10, { nota: daCidade, csv: `deputados_federais_${nomeCsv}` })) : '',
           m.est ? q('t', estaduais, 'Os 10 mais votados na cidade em 2026', T.deputados(m.est, uf, 10, { nota: daCidade, csv: `deputados_estaduais_${nomeCsv}` }) + Q.leg2([['', 'Eleito'], ['n', 'Suplente ou não eleito']])) : '')}</div>`
         + bancada(d, em, nomeCsv, ordemVer && !SEM[m.id] ? q('p', 'Câmara Municipal', `${n(vs.length)} cadeiras eleitas em 2024`, Q.cadeiras(cad) + Q.tabPartidos(cad, 8)) : '')
-        + vizinhos(d) + T.fontes(ref, ['eleicoes', 'empenhos', 'prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'sites_prefeituras', 'noticias_prefeitos', 'mapas']),
+        + vizinhos(d) + T.fontes(ref, ['eleicoes', 'historico', 'empenhos', 'prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'sites_prefeituras', 'noticias_prefeitos', 'mapas']),
       programas: () => programas(d, nomeCsv, { regs: posicoes(d, gs[''], med, ['bf', 'casas', 'pac', 'medicos'], 0), tit: gs[''].tit, nomeUf }),
     };
     P.abasDaFicha(el, {
       abas: { '': 'Resumo', ...(temPerfil ? { perfil: 'Perfil' } : {}), emendas: 'Emendas', repasses: 'Repasses', politica: 'Política', programas: 'Programas' },
       notas: { '': 'O principal de cada parte', perfil: m.censo ? 'Idade, renda, escola, IDH' : 'Escola e nascimentos', emendas: em.length ? `${R(soma(em, 'emp'), soma(em, 'emp') >= 1e8 ? 0 : 1)} desde ${ref.em.anos[0]}` : 'Nenhuma para a cidade', repasses: m.rep && j >= 0 ? `${R(m.rep.total[j])} em ${ref.rep.anos[j]}` : SEM[m.id] ? 'Não há prefeitura' : 'Nenhum registro', politica: SEM[m.id] ? 'Votos e bancada' : 'Prefeito, votos e bancada', programas: 'Bolsa Família, casas, PAC' },
       corpo: k => CORPO[k](), depois: k => { if (k === 'emendas') T.ligaEmendas({ l: em, ref, csv: nomeCsv, pop: m.pop, par: par.em, quais: doMeio }); if (k === 'politica') C.liga(document.getElementById('painel-politica')); },
-      onde: { perfil: 'perfil', emendas: 'emendas', repasses: 'repasses', prefeitura: 'politica', 'camara-municipal': 'politica', parlamentares: 'politica', eleicoes: 'politica', vizinhos: 'politica', programas: 'programas', 'novo-pac': 'programas', mcmv: 'programas', 'bolsa-familia': 'programas', 'mais-medicos': 'programas' },
+      onde: { perfil: 'perfil', emendas: 'emendas', repasses: 'repasses', prefeitura: 'politica', historico: 'politica', 'camara-municipal': 'politica', parlamentares: 'politica', eleicoes: 'politica', vizinhos: 'politica', programas: 'programas', 'novo-pac': 'programas', mcmv: 'programas', 'bolsa-familia': 'programas', 'mais-medicos': 'programas' },
       padrao: P.param('aba') === 'dinheiro' ? 'emendas' : '',
     });
     P.irParaAncora();
@@ -207,6 +207,37 @@
       : `<p style="margin-top:10px">${esc(c.motivo)}</p><p class="fonte">O nome só aparece aqui com uma fonte que confirme quem está no cargo.</p>`;
     return [`<div class="q g" id="prefeitura"><h2>${certo ? 'Quem está na prefeitura' : 'Quem está na prefeitura: a confirmar'}</h2><p class="sub">${certo ? `Conferido em ${quando(c.conferido_em)}` : ''}</p>${hoje}</div>`,
       q('p', 'Na eleição', p.nome ? `${data(p.data)}${p.suplementar ? ', eleição suplementar' : ''}` : '', `${p.nome ? Q.tq([['Cargo'], ['Eleito']], [['Prefeitura', com(p.urna || p.nome, p.partido)], ...(p.vice ? [['Vice', com(p.vice, p.vice_partido)]] : [])]) : '<p class="sub">O arquivo do TSE não traz prefeito eleito neste município.</p>'}${quemSaiu(c)}<p class="fonte">Não existe cadastro público de prefeitos em exercício. O painel cruza eleição, cadastros, diários oficiais, sites das prefeituras e imprensa. <a href="/sobre#prefeitos">Como é feito</a></p>`)];
+  }
+
+  // Quem se elegeu prefeito desde 2004 e quanto o PT teve no 2º turno para presidente desde 2002, um quadro ao lado do outro (pedido do André de
+  // 26/12/2026). O arquivo do TSE diz quem foi eleito; quem assumiu no meio só aparece quando a eleição seguinte mostra
+  function historico(d, nomeCsv, naCidade) {
+    const { m, comp } = d, l = m.prefeitos || [], pt = (comp.pres || {}).pt, v = m.pt || [];
+    return `<div id="historico">${fx(l.length ? quadroPrefeitos(m, l, nomeCsv) : '', pt && v.some(x => x != null) ? quadroPt(m, pt, v, nomeCsv, naCidade, l.length ? '' : 'i') : '')}</div>`;
+  }
+  function quadroPrefeitos(m, l, nomeCsv) {
+    // x = [ano da eleição de outubro, data, turno, suplementar, nome, partido, % dos votos válidos, nome completo se o de urna não basta], da mais nova para a mais antiga
+    const c = m.no_cargo || {}, ult = l[0][0], depois = m.assumiu || {}, linhas = [];
+    const chegou = ano => { const a = depois[ano]; return a ? `${a[3] ? `${a[2] ? 'A' : 'O'} vice, ${esc(a[0])} (${esc(part(a[1]))}),` : `${esc(a[0])} (${esc(part(a[1]))})`} disputou a eleição de ${+ano + 4} já como ${a[2] ? 'prefeita' : 'prefeito'}.` : ''; };
+    const hoje = ['vice', 'vice_exercicio', 'interino', 'outro'].includes(c.situacao) ? `Hoje no cargo: ${esc(c.nome)}${c.partido ? ` (${esc(part(c.partido))})` : ''}.` : '';
+    for (let ano = ult; ano >= l[l.length - 1][0]; ano -= 4) {
+      const xs = l.filter(x => x[0] === ano), fim = ano === ult ? hoje : chegou(ano);      // quem assumiu veio depois do último eleito do mandato
+      if (!xs.length) linhas.push({ ano, sub: ['O TSE não traz quem se elegeu.', fim] });
+      xs.forEach((x, i) => linhas.push({ ano: x[1].slice(0, 4), x, sub: [x[7] ? `${esc(x[7])}.` : '', x[3] ? `Eleição suplementar, em ${data(x[1])}.` : '', x[6] == null ? 'O TSE não traz a votação completa.' : '', i ? '' : fim] }));
+    }
+    const li = y => { const s = y.sub.filter(Boolean).join(' '), sub = s ? `<span class="sub">${s}</span>` : '', x = y.x; return !x ? `<li><span>${y.ano}</span><span class="nada">Sem registro${sub}</span></li>` : `<li><span>${y.ano}</span><span>${esc(x[4])} <span class="nada">${esc(part(x[5]))}</span>${sub}</span><span>${x[6] == null ? '' : pc(x[6])}</span>${x[6] == null ? '' : Q.trilho(x[6], 100)}</li>`; };
+    return q('', `Prefeitos eleitos desde ${linhas[linhas.length - 1].ano}`, 'Parte dos votos válidos de cada um, com o partido da época', `<ol class="bh bh--ano">${linhas.map(li).join('')}</ol>
+      <div class="pe">${Q.csv(`prefeitos_${nomeCsv}`, [['Eleição', y => y.x ? data(y.x[1]) : y.ano], ['Tipo', y => !y.x ? '' : y.x[3] ? 'suplementar' : 'ordinária'], ['Turno', y => (y.x || [])[2] || ''], ['Prefeito eleito', y => y.x ? y.x[4] + (y.x[7] ? ` (${y.x[7]})` : '') : 'sem registro no TSE'], ['Partido na eleição', y => y.x ? part(y.x[5]) : ''], ['% dos votos válidos', y => y.x && y.x[6] != null ? n(y.x[6], 1) : ''], ['Quem assumiu', y => y.sub.filter(t => /já como|^Hoje/.test(t)).join(' ')]], linhas)}</div>
+      <p class="fonte">TSE. O arquivo registra quem foi eleito. Quem assumiu no meio do mandato só aparece se disputou a eleição seguinte já no cargo.${l.some(x => x[6] === 100) ? ' Com 100%, o eleito era candidato único ou os votos dos outros foram anulados.' : ''} <a href="/sobre#historico">Como é feito</a></p>`);
+  }
+  function quadroPt(m, pt, v, nomeCsv, naCidade, larg) {
+    const { anos } = pt, i0 = v.findIndex(x => x != null), df = m.id === BRASILIA, nomeUf = m.uf_nome === m.nome ? `Estado ${P.deUf(m.uf)}` : m.uf_nome;
+    const ser = [{ v, c: 'a', n: m.nome }, ...(df ? [] : [{ v: pt.uf[m.uf], c: 'b', n: nomeUf }]), { v: pt.br, c: 'c', n: 'Brasil' }], linhas = anos.map((a, i) => [a, pt.nomes[i], ...ser.map(s => s.v[i])]);
+    return q(larg, 'Votos no PT para presidente, no 2º turno', `Parte dos votos válidos ${naCidade}, de ${anos[0]} a ${anos[anos.length - 1]}`, `${Q.linha(ser, { h: 260, valores: x => n(x, 0), rot: anos.map((a, i) => `<b>${a}</b>${esc(pt.nomes[i])}`), alt: `Votos no PT para presidente no 2º turno em ${m.nome}: ${anos.map((a, i) => `${a}, ${pt.nomes[i]}, ${v[i] == null ? 'sem dado' : pc(v[i])}`).join('; ')}`,
+      dica: i => `<b>${anos[i]}, ${esc(pt.nomes[i])}</b>${ser.map(s => `<br>${esc(s.n)}: ${s.v[i] == null ? 'sem dado' : pc(s.v[i])}`).join('')}` })}
+      ${Q.leg2([['', esc(m.nome)], ...(df ? [] : [['n', esc(nomeUf)]]), ['c', 'Brasil']])}
+      <div class="pe">${Q.csv(`pt_2o_turno_${nomeCsv}`, [['Ano', x => x[0]], ['Candidato do PT', x => x[1]], ...ser.map((s, k) => [`${s.n}, % dos votos válidos`, x => x[k + 2] == null ? '' : n(x[k + 2], 1)])], linhas)}</div>
+      <p class="fonte">TSE. O número do Brasil inclui o voto no exterior.${i0 > 0 ? ` Antes de ${anos[i0]}, o TSE não traz votos separados para a cidade.` : ''}</p>`);
   }
 
   // votos e emendas de quem representa o estado hoje, lado a lado, sem índice que junte os dois

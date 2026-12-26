@@ -41,7 +41,7 @@ const ROTAS_PADRAO = [
   '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/parlamentar?id=camara-74784&aba=emendas', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
   '/emendas', '/emendas?casa=senado&ano=todos', '/emendas?aba=autores', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
-  '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=2611606&aba=perfil', '/municipio?id=5300108', '/municipio?id=2605459',
+  '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=1301209&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=2611606&aba=perfil', '/municipio?id=5300108', '/municipio?id=2605459',
   '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=PE&aba=perfil', '/estado?uf=DF', '/busca?q=recife',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
@@ -1179,6 +1179,15 @@ const letraEToque = () => {
           hoje: /Confirmado por/.test(tp) ? p.querySelectorAll('.fonte a[href^="https://"]').length > 0 && /Conferido em \d\d\/\d\d\/20\d\d/.test(tp) : /a confirmar/.test(tp),
           estado: !!document.querySelector('#ficha a[href="/estado?uf=PE"]'), parl: document.querySelectorAll('#parlamentares a[href^="/parlamentar?id="]').length, csv: document.querySelectorAll('#painel-politica [data-csvq]').length }; });
         confere(f.aba === 'politica' && f.eleito && f.aviso && f.hoje && f.estado && f.parl > 3 && f.csv >= 1, `${L} a aba Política separa quem foi eleito de quem está no cargo, com fonte e data, e liga com estado e parlamentares`, f);
+        // prefeitos desde 2004 e PT no 2º turno desde 2002: a tela contra a base, e nada por cima de nada
+        const hi = await pg.evaluate(async () => {
+          const pega = async a => (await fetch('/recortes/' + a)).json(), [m, comp] = await Promise.all([pega('municipio/2611606.json'), pega('comparar.json')]), cx = document.getElementById('historico'), pc = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+          const ls = [...cx.querySelectorAll('.bh--ano li')], vl = [...cx.querySelectorAll('.vl')], caixa = e => e.getBoundingClientRect(), rot = [...cx.querySelectorAll('.lin--v .eixo span')], junta = l => l.some((e, i) => i && caixa(e).left < caixa(l[i - 1]).right - .5 && caixa(e).top < caixa(l[i - 1]).bottom && caixa(e).bottom > caixa(l[i - 1]).top), pt = comp.pres.pt;
+          return { n: ls.length, anos: ls.map(l => l.firstChild.textContent).join(' '), batem: m.prefeitos.length === ls.length && m.prefeitos.every((x, i) => ls[i].textContent.includes(x[4]) && ls[i].textContent.includes(pc(x[6])) && Math.abs(ls[i].querySelector('.tr i').offsetWidth / ls[i].querySelector('.tr').offsetWidth - x[6] / 100) < .01),
+            pt: vl.map(e => e.textContent).join(' '), ptBate: vl.length === 7 && vl.every((e, i) => +e.textContent === Math.round(m.pt[i])), eixo: rot.map(e => e.textContent).join(' ') === pt.anos.map((a, i) => a + pt.nomes[i]).join(' '), colado: junta(vl) || junta(rot), fora: [...vl, ...rot].some(e => caixa(e).right > innerWidth || caixa(e).left < 0),
+            pais: pt.br.join(' '), fim: Math.abs(m.pt[6] - 100 * m.v26.presidente2.c.find(c => c[1] === 'PT')[2] / m.v26.presidente2.total) < .06, csv: cx.querySelectorAll('[data-csvq]').length };
+        });
+        confere(hi.batem && hi.n >= 6 && hi.ptBate && hi.eixo && !hi.colado && !hi.fora && hi.fim && hi.csv === 2 && hi.pais.startsWith('61.27 60.83 56.05 51.64 44.87 50.9 '), `${L} Recife: ${hi.n} prefeitos eleitos (${hi.anos}) e o PT no 2º turno (${hi.pt}), iguais à base`, hi);
         for (let k = 0; k < 6 && await pg.locator('#camara-municipal .q:first-child [data-abre]').count(); k++) await pg.locator('#camara-municipal .q:first-child [data-abre]').first().click();
         const ve = await pg.evaluate(async () => {
           const m = await (await fetch('/recortes/municipio/2611606.json')).json(), base = m.vereadores.map(v => v[2]);

@@ -92,7 +92,7 @@ window.Q = (function () {
   const COR_CASA = { camara: 'cam', senado: 'sen' };
   // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras". Devolve [[assunto, [ids]]]
   const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Dinheiro federal', ['emendas', 'empenhos', 'transferencias']],
-    ['Municípios e programas', ['municipios', 'perfil', 'mapas', 'carta', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac']], ['Eleições', ['tse', 'eleicoes', 'carreiras']],
+    ['Municípios e programas', ['municipios', 'perfil', 'mapas', 'carta', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac']], ['Eleições', ['tse', 'eleicoes', 'historico', 'carreiras']],
     ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']]];
   function porTema(ids) {
     const tem = new Set(TEMAS.flatMap(t => t[1]));
@@ -174,7 +174,8 @@ window.Q = (function () {
     return `<span class="regua rd"><svg viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="${esc(alt)}">${tr(false, '')}${tr(true, 'b')}<path class="tk eu" vector-effect="non-scaling-stroke" d="M${X(eu)} 0V28"/></svg><span class="eixo"><span>${mn}%</span><span>100%</span></span></span>`;
   }
   // linhas com a mesma escala: séries {v, c, n}. O traço estica com a tela, o texto não
-  function linha(ser, { h = 200, mn = 0, mx = 100, fmt = v => pc(v, 0), eixo = [0, 50, 100], fim, dica, rot, alt }) {
+  // valores(v) escreve o número em cada ponto da primeira série, e os rótulos do eixo ficam embaixo dos pontos: para poucas datas
+  function linha(ser, { h = 200, mn = 0, mx = 100, fmt = v => pc(v, 0), eixo = [0, 50, 100], fim, dica, rot, alt, valores }) {
     const u = Math.max(1, ser[0].v.length - 1), X = i => 100 * i / u, Y = v => 100 * (1 - (v - mn) / (mx - mn));
     const t = s => { let novo = 1; return s.v.map((v, i) => { if (v == null) { novo = 1; return ''; } const r = `${novo ? 'M' : 'L'}${X(i).toFixed(2)} ${Y(v).toFixed(2)}`; novo = 0; return r; }).join(''); };
     const ult = s => { let i = s.v.length - 1; while (i > 0 && s.v[i] == null) i--; return i; };
@@ -184,7 +185,10 @@ window.Q = (function () {
     const passa = cima.length ? Math.min(0, ys[cima[0]] - 4) || Math.max(0, ys[cima[cima.length - 1]] - h + 4) : 0;   // e não saem do desenho
     if (cima.length * 18 < h) cima.forEach(i => { ys[i] -= passa; });
     const pe = Math.round(Math.max(...eixo.map(v => String(fmt(v)).length)) * 7.4 + 8);   // a coluna dos números do eixo: a linha não passa por trás deles
-    return `<div class="lin${fim ? ' r' : ''}" style="--y:${pe}px"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}><div style="position:relative;height:${h}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="height:100%" aria-hidden="true">${eixo.map(v => `<path class="g" d="M0 ${Y(v)}H100"/>`).join('')}${ser.slice().reverse().map(s => `<path class="${s.c}" d="${t(s)}"/>`).join('')}</svg>${eixo.map(v => `<span class="y" style="top:${Y(v)}%">${fmt(v)}</span>`).join('')}${ser.map((s, i) => `<i class="p ${s.c}" style="left:${X(ult(s)).toFixed(2)}%;top:${Y(s.v[ult(s)])}%"></i>${fim ? `<span class="f ${s.c}${antes[i] ? ' f--m' : ''}" style="top:${ys[i].toFixed(1)}px${antes[i] ? `;left:${X(ult(s)).toFixed(2)}%` : ''}">${esc(s.n)}</span>` : ''}`).reverse().join('')}${ser[0].v.map((_, i) => { const a = Math.max(0, X(i - .5)); return `<span class="x" style="left:${a.toFixed(2)}%;width:${(Math.min(100, X(i + .5)) - a).toFixed(2)}%" data-d="${esc(dica(i))}"></span>`; }).join('')}</div>${rot ? `<div class="eixo">${rot.map(x => `<span>${x}</span>`).join('')}</div>` : ''}</div>`;
+    // o número fica acima do ponto; vai para baixo quando outra linha passa logo acima e o lado de baixo está livre
+    const perto = (i, v, lado) => ser.slice(1).some(s => s.v[i] != null && (s.v[i] - v) * lado > 0 && Math.abs(Y(s.v[i]) - Y(v)) * h / 100 < 30);
+    const pontos = !valores ? '' : ser[0].v.map((v, i) => { if (v == null) return ''; const baixo = v > mn + (mx - mn) * .2 && (perto(i, v, 1) && !perto(i, v, -1) || v > mx - (mx - mn) * .1); return `<i class="p ${ser[0].c}" style="left:${X(i).toFixed(2)}%;top:${Y(v).toFixed(2)}%"></i><b class="vl${baixo ? ' vl--b' : ''}" style="left:${X(i).toFixed(2)}%;top:${Y(v).toFixed(2)}%">${valores(v)}</b>`; }).join('');
+    return `<div class="lin${fim ? ' r' : ''}${valores ? ' lin--v' : ''}" style="--y:${pe}px"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}><div style="position:relative;height:${h}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="height:100%" aria-hidden="true">${eixo.map(v => `<path class="g" d="M0 ${Y(v)}H100"/>`).join('')}${ser.slice().reverse().map(s => `<path class="${s.c}" d="${t(s)}"/>`).join('')}</svg>${eixo.map(v => `<span class="y" style="top:${Y(v)}%">${fmt(v)}</span>`).join('')}${ser.map((s, i) => `<i class="p ${s.c}" style="left:${X(ult(s)).toFixed(2)}%;top:${Y(s.v[ult(s)])}%"></i>${fim ? `<span class="f ${s.c}${antes[i] ? ' f--m' : ''}" style="top:${ys[i].toFixed(1)}px${antes[i] ? `;left:${X(ult(s)).toFixed(2)}%` : ''}">${esc(s.n)}</span>` : ''}`).reverse().join('')}${pontos}${ser[0].v.map((_, i) => { const a = Math.max(0, X(i - .5)); return `<span class="x" style="left:${a.toFixed(2)}%;width:${(Math.min(100, X(i + .5)) - a).toFixed(2)}%" data-d="${esc(dica(i))}"></span>`; }).join('')}</div>${rot ? `<div class="eixo">${rot.map((x, i) => `<span${valores ? ` style="left:${X(i).toFixed(2)}%"` : ''}>${x}</span>`).join('')}</div>` : ''}</div>`;
   }
   // nuvem de pontos: um traçado por cor, para ficar leve; PTS guarda o que cada ponto é, para a dica. p = [x, y, texto, endereço]
   const PTS = {};
