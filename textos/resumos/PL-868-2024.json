@@ -1,0 +1,21 @@
+{
+ "chave": "PL-868-2024",
+ "rotulo": "PL 868/2024",
+ "dica": "Cria diretrizes para atendimento especializado à pessoa idosa em estabelecimentos de saúde; os programas serão implantados nos que têm mais de 100 leitos para adultos.",
+ "ficha": "Define diretrizes para programas de atendimento especializado à pessoa idosa em estabelecimentos de saúde com internação ou observação. Os programas serão implantados nos que têm mais de 100 leitos para adultos, com capacitação de profissionais, protocolos e adequação de ambientes. Prevê a reserva de dez por cento dos leitos ou a criação de unidades específicas para idosos. A lei passa a valer 360 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2422014",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127173"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127173",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-06-10",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1252-2024",
+ "rotulo": "PL 1252/2024",
+ "dica": "Muda a Lei nº 7.064, de 1982, no trecho sobre tripulantes de cruzeiros em águas nacionais e internacionais, cujos contratos de trabalho são regulados pela Convenção sobre Trabalho Marítimo da OIT.",
+ "ficha": "Dá nova redação a um trecho da Lei nº 7.064, de 1982, sobre tripulantes de cruzeiros aquaviários em águas jurisdicionais nacionais e internacionais. Pela redação, os contratos de trabalho desses tripulantes são regulados pela Convenção sobre Trabalho Marítimo, da Organização Internacional do Trabalho (OIT), promulgada pelo Decreto nº 10.671, de 2021.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2426803",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036727"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036727",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-11-26",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

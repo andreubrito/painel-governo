@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-75-2026",
+ "rotulo": "PRS 75/2026",
+ "dica": "Cria a Frente Parlamentar Mista da Medicina, formada por senadores e deputados federais, para defender a prática da Medicina de qualidade e propor melhorias na legislação sobre a atividade.",
+ "ficha": "Cria no Senado a Frente Parlamentar Mista da Medicina (FPMed). Entre as finalidades estão fortalecer os serviços médicos, ampliar a inserção do médico no sistema de saúde, com condições de trabalho e remuneração condizentes, e propor melhorias na legislação da área. Participam os senadores e deputados federais que assinarem a ata de instalação, e outros membros do Congresso podem aderir depois. A frente continua após o fim da legislatura.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176847",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cf7aeb4c-2487-4e91-854d-6f3d572a59cf"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cf7aeb4c-2487-4e91-854d-6f3d572a59cf",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

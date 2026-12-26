@@ -1,0 +1,22 @@
+{
+ "chave": "PL-2896-2022",
+ "rotulo": "PL 2896/2022",
+ "dica": "Muda regras de indicação para o comando de estatais e agências reguladoras, com desligamento de partido ou campanha 30 dias antes da posse, e limita gastos das estatais com publicidade e patrocínio.",
+ "ficha": "Para cargos de direção e conselho em estatais e agências reguladoras, quem atuou em instância decisória de partido ou em campanha eleitoral deve comprovar o desligamento ao menos 30 dias antes da posse. Os gastos das estatais com publicidade e patrocínio não podem passar de 2% da receita operacional bruta do ano anterior. Em ano de eleição do ente a que a estatal é vinculada, há também um teto para a publicidade institucional no primeiro semestre.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2340532",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155458",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2223567"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2223567",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2022-12-13",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

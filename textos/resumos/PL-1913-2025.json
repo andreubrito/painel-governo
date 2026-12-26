@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1913-2025",
+ "rotulo": "PL 1913/2025",
+ "dica": "Permite acumular a aposentadoria do plano dos congressistas com a de servidor público civil ou os proventos de militar inativo, e com salário de mandato estadual, distrital ou municipal, respeitado o teto.",
+ "ficha": "A aposentadoria do Plano de Seguridade Social dos Congressistas não é paga a quem exerce mandato federal, salvo se optar por ela e renunciar à remuneração do cargo. Em mandato estadual, distrital ou municipal, o pagamento somado ao subsídio fica limitado ao teto constitucional. Também passa a poder ser acumulada com aposentadoria de servidor público civil ou proventos de militar inativo, respeitado o teto sobre a soma.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2501279",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004180"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004180",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-10-22",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

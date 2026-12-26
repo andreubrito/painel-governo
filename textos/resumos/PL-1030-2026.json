@@ -1,0 +1,22 @@
+{
+ "chave": "PL-1030-2026",
+ "rotulo": "PL 1030/2026",
+ "dica": "Cria regras de nome, rótulo, publicidade e venda para produtos similares aos lácteos, inclusive os de origem vegetal, e reserva palavras como leite, queijo, manteiga e iogurte aos produtos lácteos.",
+ "ficha": "Reserva aos produtos lácteos palavras como leite, queijo, requeijão e iogurte; nomes de produtos vegetais só poderão ser mantidos se consagrados pelo uso corrente, tradicional e incorporado aos hábitos alimentares e se não induzirem o consumidor a erro ou engano sobre natureza, origem ou finalidade, como leite de coco culinário. Fabricantes e estabelecimentos de alimentação terão de informar com clareza a natureza dos produtos similares. O descumprimento leva a penalidades do Código de Defesa do Consumidor e à perda ou restrição de incentivos fiscais da União, conforme regulamento. A lei passa a valer 180 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2181415",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172970",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fa662874-7078-4106-a39f-4d09d502e9c0"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fa662874-7078-4106-a39f-4d09d502e9c0",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

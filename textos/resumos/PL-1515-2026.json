@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1515-2026",
+ "rotulo": "PL 1515/2026",
+ "dica": "Cria regras contra fraudes financeiras: reguladores podem suspender ofertas e captação de recursos, e o juiz, a pedido e com indícios de fraude, lavagem ou financiamento do terrorismo, pode bloquear bens.",
+ "ficha": "Permite que órgãos reguladores ou fiscalizadores suspendam, como medida cautelar, ofertas ao público, publicidade e captação de recursos, sem poder bloquear bens por conta própria. Havendo indícios de fraude financeira, lavagem ou financiamento do terrorismo, o juiz pode, a pedido, bloquear bens, afastar administradores e bloquear plataformas, decidindo em 24 horas. Banco Central, Comissão de Valores Mobiliários, Polícia Federal, Ministério Público, Receita Federal e Coaf atuarão de forma coordenada.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2612803",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147114"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147114",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-08-11",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

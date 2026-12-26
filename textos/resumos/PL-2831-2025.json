@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2831-2025",
+ "rotulo": "PL 2831/2025",
+ "dica": "Muda o Conselho Deliberativo do Sebrae, que passa a ser acrescido de quatro representantes de entidades nacionais de micro e pequenas empresas, inclusive do transporte.",
+ "ficha": "Dá nova redação ao art. 10 da Lei nº 8.029, de 1990, sobre o Conselho Deliberativo do Sebrae. O conselho é acrescido de quatro representantes de entidades nacionais constituídas pelas micro e pequenas empresas da indústria, do comércio e serviços, da produção agrícola e do transporte, respectivamente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2525009",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934325"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934325",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-06-11",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

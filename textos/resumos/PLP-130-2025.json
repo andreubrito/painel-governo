@@ -1,0 +1,21 @@
+{
+ "chave": "PLP-130-2025",
+ "rotulo": "PLP 130/2025",
+ "dica": "Permite destinar recursos de emendas parlamentares individuais, de bancada ou de comissão a órgãos do Judiciário federal ou estadual, para finalidades de interesse público.",
+ "ficha": "Muda a Lei de Responsabilidade Fiscal para permitir transferências voluntárias de emendas individuais, de bancada ou de comissão a órgãos do Poder Judiciário federal ou estadual. O dinheiro deve ir para finalidades de interesse público, como obras em prédios da Justiça, informatização, acesso à justiça, conciliação e capacitação de pessoal. O órgão beneficiado terá de prestar contas específicas ao Tribunal de Contas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2525081",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934504"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934504",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-06-11",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

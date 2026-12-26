@@ -1,0 +1,22 @@
+{
+ "chave": "PL-3983-2019",
+ "rotulo": "PL 3983/2019",
+ "dica": "Obriga sistemas que exijam ou aceitem certificado digital a reconhecer a representação de órgãos públicos e de empresas e outras pessoas jurídicas, além da assistência e representação de incapazes.",
+ "ficha": "Sistemas que exijam ou aceitem certificação digital deverão reconhecer, ao menos, os atributos de representação de órgão público e de pessoa jurídica de direito público ou privado, bem como de assistência e representação de incapazes. A regra passa a valer um ano após a publicação da lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2359876",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/137691",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f89cc76a-a98d-4cad-9bf6-2ad7d05215b5"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f89cc76a-a98d-4cad-9bf6-2ad7d05215b5",
+ "fonte_lida_em": "2026-12-25",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2023-03-29",
+ "escrito_em": "2026-12-25",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
