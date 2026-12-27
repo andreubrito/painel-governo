@@ -1,4 +1,4 @@
-// ── Painel de Governo — Leitura da Allow-list (Google Sheets) ──────
+// ── Leitura da Allow-list (Google Sheets) ──────────────────────────
 // Lê a planilha definida em ALLOWLIST_SHEET_ID, aba ALLOWLIST_SHEET_TAB.
 // Cache em memória da function por 5 min (sobrevive warm starts).
 //

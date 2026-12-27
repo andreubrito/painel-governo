@@ -1,4 +1,4 @@
-// ── Painel de Governo — Edge Middleware ─────────────────────────────
+// ── Edge Middleware ─────────────────────────────────────────────────
 // Copiado do Panorama Eleitoral (login por link mágico), com uma diferença:
 // sem AUTH_JWT_SECRET o site roda em MODO DE DEMONSTRAÇÃO — o middleware deixa
 // passar e as páginas mostram a faixa "Modo de demonstração". Nesse modo o acesso

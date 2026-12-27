@@ -180,7 +180,7 @@ def config_do_painel(cfg, demo, saida):
         fatias = N_FATIAS
     except Exception:
         pass
-    return {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"], "sem_foto": sem_foto}
+    return {"nome": cfg["nome"], "selo": cfg["selo"], "endereco": cfg["endereco"], "antigos": cfg["enderecos_antigos"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"], "sem_foto": sem_foto}
 
 
 def montar(saida, demo):
@@ -212,9 +212,11 @@ def montar(saida, demo):
     comum = os.path.join(saida, "js", "painel.js")
     assert os.path.exists(comum), "falta js/painel.js na saída: rode scripts/montar_site.py, que copia o site antes de chamar este script"
     cabeca = ('  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
-              '  <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>\n')
-    painel = (f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo, saida), ensure_ascii=False)};</script>\n'
-              f'<script src="/js/painel.js?v={h(le(comum))}" defer></script>\n')
+              '  <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>\n'
+              f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo, saida), ensure_ascii=False)};</script>\n')
+    if cfg["enderecos_antigos"]:
+        cabeca += f"<script>\n{le(RAIZ, 'site', 'parciais', 'endereco.js')}</script>\n"
+    painel = f'<script src="/js/painel.js?v={h(le(comum))}" defer></script>\n'
     cab = topo.replace("{{NOME}}", esc(cfg["nome"])).replace("{{SELO}}", esc(cfg["selo"]))
     # o nome vai escrito no link: a Vercel desvia o endereço .html para o limpo, e o arquivo chegava sem a extensão (24/12/2026)
     baixar = lambda chave, rot: (f' <a href="/{PASTA}/{UNICOS[chave]}" download="{UNICOS[chave]}">Baixar {rot} em arquivo único</a>, '

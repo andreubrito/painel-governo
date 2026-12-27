@@ -1,4 +1,4 @@
-// ── Painel de Governo — Rate Limit em memória ──────────────────────
+// ── Rate Limit em memória ──────────────────────────────────────────
 // Sliding window: cada hit é uma timestamp. Limpa hits fora da janela.
 // Sobrevive warm starts da function. NÃO é perfeito (cold start zera, instâncias
 // paralelas têm contadores separados), mas suficiente para reduzir abuso.

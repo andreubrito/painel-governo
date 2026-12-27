@@ -32,7 +32,6 @@ sys.path.insert(0, RAIZ)
 from coleta.fontes import CAMARA_API  # noqa: E402
 from coleta.http import baixar, em_paralelo, json_de  # noqa: E402
 
-SITE = "https://painel-governo.vercel.app/recortes/"
 ORCAMENTO, MAXIMO = 170_000, 60       # caracteres e discursos por lote (os do piloto de 05/12/2026)
 CABECALHO = re.compile(r"^(?:O SR\.|A SRA\.)[^()]{0,200}\([^()]{0,200}\)\s*[-–—]\s*")
 
@@ -194,7 +193,7 @@ def principal():
     ap.add_argument("--limite", type=int, default=t.get("por_noite") or 400)
     ap.add_argument("--por-parlamentar", type=int, default=t.get("por_parlamentar"))
     ap.add_argument("--parlamentares", default=t.get("parlamentares") or "seguem_2027", choices=["seguem_2027", "saem_2027", "todos"])
-    ap.add_argument("--recortes", default=SITE)
+    ap.add_argument("--recortes", default=cfg()["endereco"] + "/recortes/")
     ap.add_argument("--prioridade", default=",".join(t.get("prioridade") or []))
     ap.add_argument("--desde", default=t.get("desde") or "")
     a = ap.parse_args()

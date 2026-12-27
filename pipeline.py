@@ -1,4 +1,4 @@
-"""Rotina do Painel de Governo: coleta → validação → tratamento → recortes.
+"""Rotina do painel: coleta → validação → tratamento → recortes.
 
 Uso:
   python pipeline.py                     # coleta tudo e gera os recortes

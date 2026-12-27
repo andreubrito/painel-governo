@@ -30,7 +30,9 @@ sys.path.insert(0, RAIZ)
 
 from tratamento.nomes import mesma_pessoa, simples  # noqa: E402
 
-SITE = "https://painel-governo.vercel.app/recortes"
+with open(os.path.join(RAIZ, "config", "site.json"), encoding="utf-8") as f:
+    CFG = json.load(f)
+SITE = CFG["endereco"] + "/recortes"
 AVISO = "Edição conferida, ainda sem divulgação. Leia o grau de prova e a data de cada linha antes de usar."
 MUNICIPIOS = 5569            # todos menos Brasília e Fernando de Noronha, que não elegem prefeito
 ACERTO_MINIMO = 0.98         # contra quem assinou no diário oficial, por grau de prova
@@ -213,7 +215,7 @@ def leia_me(nome, data, c, conferencias, mudancas, anterior, saidas=None):
     prova = {"A": "Ato assinado no diário oficial, ou notícia ou ato lido, com data", "B": "Dois cadastros públicos ou mais com o mesmo nome", "C": "Um cadastro público só"}
     t = [f"# Prefeitos em exercício: edição {nome}", "", f"**{AVISO}**", "",
          f"Retrato de {br(data)}. Traz quem está no cargo de prefeito em cada um dos {mil(c['municipios'])} municípios que elegem prefeito, com a prova de cada nome. "
-         f"São {mil(c['confirmados'])} confirmados e {mil(c['a_confirmar'])} a confirmar. O método está em `docs/12_PROTOCOLO_PREFEITOS.md`, no repositório do Painel de Governo.", "",
+         f"São {mil(c['confirmados'])} confirmados e {mil(c['a_confirmar'])} a confirmar. O método está em `docs/12_PROTOCOLO_PREFEITOS.md`, no repositório do {CFG['nome']}.", "",
          "## Quanto dá para confiar", "", "| Grau | Prova | Municípios | Acerto contra o diário oficial | Acerto na amostra lida à mão |", "|---|---|---|---|---|"]
     for g in "ABC":
         t.append(f"| {g} | {prova[g]} | {mil(c['graus'][g])} | {parte(c['diarios_graus'].get(g)) if g != 'A' else 'é a própria prova'} | {parte(c['auditoria_graus'].get(g))} |")
