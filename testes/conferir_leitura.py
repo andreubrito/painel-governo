@@ -16,6 +16,7 @@ Duas conferências:
    Em cada ficha de parlamentar, o histórico sem cargo atual para quem exerce o mandato e sem duas candidaturas no mesmo ano.
 """
 import argparse
+import datetime as dt
 import glob
 import json
 import os
@@ -594,7 +595,31 @@ def main():
               f"{len(h['prazos_7'])} prazos em alerta e {len(h['prazos_resolvidos_7'])} já resolvidos; "
               f"{len(h['andamentos'])} proposições com andamento ({pesos.count(0)} de peso, {pesos.count(2)} só de protocolo)")
         # quem precisa de 308, 257, 49 ou 41 votos Sim: o resultado publicado tem de bater com a conta em toda votação
-        nominais = json.load(open(os.path.join(a.recortes, "votacoes.json"), encoding="utf-8"))["votacoes"]
+        votacoes = json.load(open(os.path.join(a.recortes, "votacoes.json"), encoding="utf-8"))
+        nominais, passagens = votacoes["votacoes"], votacoes["passagens"]
+        # a frase de resultado do projeto é a mesma na lista e na página de cada votação, e em O que se votou, quando a passagem dele cabe na semana
+        fim = {v["id"]: passagens[v["g"]] for v in nominais if v.get("g") is not None}
+        outra = [v for v in fim if (json.load(open(os.path.join(a.recortes, "votacao", f"{v}.json"), encoding="utf-8")).get("fim") or None) != fim[v]]
+        if outra:
+            falhas.append(f"votação com um resultado do projeto na lista e outro na página: {outra[:5]}")
+        semanas = {os.path.basename(f)[:-5]: json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(a.recortes, "semana", "*.json"))}
+        dias = {}
+        for s, d in semanas.items():
+            for x in d["materias"]:
+                for c in x["casas"]:
+                    dias.setdefault((x["k"], c["casa"]), set()).add(dt.date.fromisoformat(s))
+        iguais, outra = 0, []
+        for s, d in semanas.items():
+            for x in d["materias"]:
+                for c in x["casas"]:
+                    frases = [fim[v["id"]] for e in c["ev"] for v in e.get("v") or [] if v["id"] in fim]
+                    perto = any(0 < abs((o - dt.date.fromisoformat(s)).days) <= 35 for o in dias[(x["k"], c["casa"])])   # a urgência numa semana, o texto noutra
+                    iguais += sum(f == c["fim"] for f in frases)
+                    if not perto and any(f != c["fim"] for f in frases):
+                        outra.append((s, x["k"], c["fim"], frases[0]))
+        print(f"resultado do projeto: {len(passagens)} passagens com votação nominal; {iguais} de {len(fim)} votações com a mesma frase na lista e em O que se votou")
+        if outra or iguais < 0.9 * len(fim):
+            falhas.append(f"projeto com um resultado na lista de votações e outro em O que se votou: {outra[:5]}")
         com_min = [v for v in nominais if v.get("min") and v.get("res")]
         torta = [v["id"] for v in com_min if (v["s"] >= v["min"]) != (v["res"] in SIM_VENCEU)]
         if torta:
