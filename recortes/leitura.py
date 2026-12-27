@@ -384,7 +384,7 @@ def situacao_da_fase(tipo, fase, camara, senado, congresso):
 # tipo → (rótulo, termo do glossário)
 DELIBERACOES = {
     "texto": ("Texto principal", None),
-    "texto_base": ("Texto-base, com destaques a votar", "texto-base"),
+    "texto_base": ("Texto-base", "texto-base"),
     "turno1": ("Primeiro turno", "turno"),
     "turno2": ("Segundo turno", "turno"),
     "destaque": ("Destaque", "destaque"),
@@ -398,6 +398,7 @@ DELIBERACOES = {
     "recurso": ("Recurso", "recurso"),
     "requerimento": ("Requerimento de procedimento", "requerimento"),
     "indicacao": ("Escolha de autoridade", None),
+    "parecer": ("Parecer da comissão", "parecer"),   # o que se vota na perda de mandato, na prisão e na suspensão de ação penal
     "outro": ("Outra decisão", None),
 }
 _D_REGIME = re.compile(r"^Altera[çc][ãa]o do Regime de Tramita[çc][ãa]o", re.I)
@@ -416,6 +417,7 @@ _D_REGRAS = (
                          r"Submenda Substitutiva|Emenda Aglutinativa Substitutiva|Mensagem)", re.I)),
     ("emenda", re.compile(r"Emenda|Subemenda|Submenda", re.I)),
     ("requerimento", re.compile(r"Requerimento", re.I)),
+    ("parecer", re.compile(r"^(Aprovad|Rejeitad)o o parecer da Comiss[ãa]o", re.I)),
 )
 _D_PLACAR = re.compile(r"\s*(?:Votos:\s*)?(?:Sr\.[^:]*:\s*)?Sim:\s*\d+.*$", re.I | re.S)
 _D_RESSALVA = re.compile(r"ressalvad[oa]s? (?:o|os) destaques?", re.I)
@@ -524,7 +526,7 @@ def nome_bancada(nome):
 
 # grupos do filtro da lista de votações: o texto da proposição, partes dele, o procedimento e a escolha de autoridades
 GRUPOS_VOTACAO = (
-    ("texto", "Texto da proposição", ("texto", "texto_base", "turno1", "turno2", "emendas_senado", "redacao", "pressupostos")),
+    ("texto", "Texto da proposição", ("texto", "texto_base", "turno1", "turno2", "emendas_senado", "redacao", "pressupostos", "parecer")),
     ("partes", "Destaques e emendas", ("destaque", "emenda")),
     ("procedimento", "Urgência e requerimentos", ("urgencia", "requerimento", "preferencia", "recurso", "intersticio", "outro")),
     ("indicacao", "Escolha de autoridade", ("indicacao",)),
@@ -573,11 +575,95 @@ def desfecho_item(texto):
     return next(([cod, rot] for r, cod, rot in _I_REGRAS if r.search(t)), None)
 
 
-def desfecho_item_senado(res, destino):
-    """O mesmo rótulo a partir da decisão registrada pelo Senado ou pela sessão conjunta (ver desfecho_senado)."""
-    vai = destino_item(destino)
-    return {"aprovado": ["aprovado", f"Aprovado, {vai}" if vai else "Aprovado"], "rejeitado": ["rejeitado", "Rejeitado"], "retirado": ["adiado", "Retirado de pauta"],
-            "adiado": ["adiado", "Adiado"], "nao_concluida": ["adiado", "Votação não concluída"]}.get(res)
+# ---------- uma frase de resultado para cada proposição ----------
+# A mesma frase, com as palavras da Pauta, em todas as telas: Pauta, O que se votou, Votações, capa, Congresso e ficha do parlamentar. Vale
+# para uma passagem da proposição pelo Plenário de uma Casa. O destino ("vai ao Senado") só entra quando a fonte diz: o Senado e a sessão
+# conjunta dizem sempre; a Câmara, no relato da sessão, que a agenda guarda por poucos dias. Sem ele, a frase sai das decisões registradas.
+DIAS_DA_PASSAGEM = 30   # decisões da mesma Casa sobre a mesma proposição, com até esse intervalo entre uma e a seguinte, são uma passagem só
+_FEMININAS = {"PEC", "MPV", "MSF", "MSC", "REP", "SAP", "CMC"}
+_PASSOS = (("pressupostos", "Relevância e urgência", "as"), ("recurso", "Recurso", "o"), ("urgencia", "Urgência", "a"), ("emenda", "Emenda", "a"), ("destaque", "Destaque", "o"),
+           ("preferencia", "Preferência", "a"), ("intersticio", "Dispensa de prazo", "a"), ("requerimento", "Requerimento", "o"))
+_DO_PASSO = re.compile(r"requerimento", re.I)
+
+
+def desfecho_passagem(casa, sigla, decisoes, relato=None):
+    """[código, frase] do que o Plenário decidiu sobre uma proposição, ou None quando as decisões não dizem.
+
+    decisoes: as de uma passagem, em ordem (tratamento/modelo.py, deliberacoes). relato: o desfecho do item na agenda da Câmara
+    (desfecho_item). Códigos: os de desfecho_item, mais "veto"."""
+    d = (_na_camara(decisoes, relato) if casa == "camara" else _no_senado(sigla, decisoes)) if decisoes else relato
+    if d and sigla in _FEMININAS:   # "PEC 26/2026: Aprovada, vai ao Senado"
+        d = [d[0], re.sub(r"^(Aprovad|Rejeitad|Retirad|Adiad|Não votad)o\b", r"\1a", d[1])]
+    return d
+
+
+def _na_camara(decisoes, relato):
+    if relato and relato[1].startswith("Aprovado"):   # o relato da sessão traz o destino
+        return relato
+    res = {}
+    for e in decisoes:
+        if e.get("res") in ("aprovado", "rejeitado", "mantido", "retirado"):
+            res.setdefault(e.get("tipo"), []).append(e["res"])
+    verbo = lambda t: res[t][-1].capitalize()
+    if "turno2" in res:
+        return [res["turno2"][-1], f"{verbo('turno2')} em segundo turno"]
+    if "emendas_senado" in res:   # votadas em blocos: um aprovado e outro rejeitado
+        r = set(res["emendas_senado"])
+        return ["aprovado", "Mudanças do Senado aprovadas em parte"] if len(r) > 1 else [min(r), f"Mudanças do Senado {min(r)[:-1]}as"]
+    if "texto" in res:
+        return [res["texto"][-1], verbo("texto")]
+    if "texto_base" in res and res["texto_base"][-1] == "aprovado" and "redacao" not in res:
+        # projeto do Senado aprovado sem mudança vai à sanção sem redação final: não dá para dizer que faltou votar destaque
+        parou = relato and relato[1] == "Votação não concluída"
+        return ["passo", "Texto-base aprovado, votação não concluída"] if parou else ["aprovado", "Texto-base aprovado"]
+    if "texto_base" in res:
+        return [res["texto_base"][-1], verbo("texto_base")]
+    if "turno1" in res:
+        return [res["turno1"][-1], f"{verbo('turno1')} em primeiro turno"]
+    if "parecer" in res:
+        return [res["parecer"][-1], f"Parecer {res['parecer'][-1]}"]
+    if "redacao" in res:   # o texto foi votado numa passagem anterior, e esta terminou a votação
+        return [res["redacao"][-1], verbo("redacao")]
+    if relato:
+        return relato
+    for t, nome, g in _PASSOS:
+        if t in res:
+            if t == "destaque":
+                return ["passo", "Destaque votado" if len(res[t]) == 1 else "Destaques votados"]
+            return ["passo", f"{nome} {res[t][-1][:-1]}{g}"]
+    return None
+
+
+def _no_senado(sigla, decisoes):
+    votadas = [e for e in decisoes if e.get("res") in ("aprovado", "rejeitado")]
+    # o requerimento votado depois do texto não é o desfecho
+    fim = next((e for e in reversed(votadas) if not _DO_PASSO.search(e.get("texto") or "")), None) or (votadas or decisoes)[-1]
+    destino = next((e["destino"] for e in reversed(decisoes[decisoes.index(fim):]) if e.get("destino")), None)
+    res, t, vai = fim.get("res"), fim.get("texto") or "", destino_item(destino)
+    if sigla == "VET" and res in ("aprovado", "rejeitado"):
+        # na sessão conjunta, "aprovado" é o veto mantido, e o destino é o da parte derrubada
+        varios, um = re.search(r"\bdispositivos\b", t, re.I), re.search(r"\bdispositivo\b", t, re.I)
+        if res == "aprovado":
+            return ["veto", "Veto mantido em parte" if destino or re.search(r"rejeitad", t, re.I) else "Dispositivos mantidos" if varios else "Dispositivo mantido" if um else "Veto mantido"]
+        return ["veto", "Dispositivos derrubados, vão à promulgação" if varios else "Dispositivo derrubado, vai à promulgação" if um else "Veto derrubado, vai à promulgação"]
+    if vai:   # a matéria só segue adiante depois de aprovada, ainda que a última decisão tenha sido rejeitar uma emenda
+        return ["aprovado", f"Aprovado, {vai}"]
+    if res in ("aprovado", "rejeitado"):
+        verbo = res.capitalize()
+        if _DO_PASSO.search(t):
+            urg = re.search(r"urg[êe]ncia", " ".join([t] + (fim.get("linhas") or [])), re.I)
+            return ["passo", f"Urgência {res[:-1]}a" if urg else f"Requerimento {res}"]
+        if re.search(r"\bindica[çc][ãa]o\b", t, re.I):
+            return [res, f"Indicação {res[:-1]}a"]
+        if res == "rejeitado" and re.search(r"\b(?:Substitutivo|Emendas?) da C[âa]mara\b", t, re.I):
+            return [res, "Mudanças da Câmara rejeitadas"]
+        if res == "rejeitado" and re.match(r"Rejeitadas? as? emendas?", t, re.I):
+            return ["passo", "Emenda rejeitada"]
+        turno = re.search(r"\b(primeiro|segundo) turno", t, re.I)
+        if turno:
+            return [res, f"{verbo} em {turno[1].lower()} turno"]
+        return [res, "Texto-base aprovado" if res == "aprovado" and _D_RESSALVA.search(t) else verbo]
+    return {"retirado": ["adiado", "Retirado de pauta"], "adiado": ["adiado", "Adiado"], "nao_concluida": ["adiado", "Votação não concluída"]}.get(res)
 
 
 # Nome por extenso na descrição → sigla da Câmara. Decreto legislativo e resolução de antes de 2019 têm outra sigla (PDC, PRC).
