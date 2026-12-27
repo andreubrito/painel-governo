@@ -98,6 +98,8 @@ window.Q = (function () {
     const tem = new Set(TEMAS.flatMap(t => t[1]));
     return TEMAS.concat([['Outras', ids.filter(k => !tem.has(k))]]).map(([t, l]) => [t, l.filter(k => ids.includes(k))]).filter(t => t[1].length);
   }
+  // no fim da descrição a fonte repete o placar, que o painel mostra em lugar próprio
+  const semPlacar = t => String(t || '').replace(/\s*Sim:\s*\d+;[^.]*Total:\s*\d+\.?\s*$/, '');
   const placar = (s, nao, casa) => `<span class="plc ${COR_CASA[casa] || ''}"${s + nao ? ` style="--s:${(100 * s / (s + nao)).toFixed(1)}%"` : ''} aria-hidden="true"></span>`;
   const orientou = v => v.sec ? 'Votação secreta' : v.og === 'S' || v.og === 'N' ? `Governo orientou ${P.VOTOS[v.og]}` : 'Sem orientação do Governo';
   // o resultado concorda com o que foi a voto: "Urgência: Aprovada", "Mudanças feitas pela outra Casa: Rejeitadas"
@@ -259,6 +261,15 @@ window.Q = (function () {
     LST[id] = { total, corpo, passo, k: vis };
     return `<div data-lst="${id}"><div>${corpo(vis)}</div>${P.naFolha(vis, total)}${total > vis || pe ? `<div class="pe">${total > vis ? `<button type="button" class="ver" data-abre>${rotulo || `Mostrar os ${n(total)}`}</button>` : ''}${pe}</div>` : ''}</div>`;
   }
+  /* Logo abaixo dos filtros: com até cinco resultados, os nomes, com link; com mais, o atalho até a lista, que começa depois dos gráficos.
+     id = o da tabela; filtrado = há filtro escolhido; item = linha → [figura, nome com link, linha de apoio]; ir = o texto do atalho */
+  function achados(form, id, l, filtrado, item, ir) {
+    let cx = form.nextElementSibling;
+    if (!cx.matches('.achados')) { cx = document.createElement('div'); cx.className = 'achados'; form.after(cx); }
+    cx.innerHTML = !l.length ? '' : filtrado && l.length <= 5 ? `<ul class="ach">${l.map(x => `<li>${pes(...item(x))}</li>`).join('')}</ul>` : `<a class="ver" href="#${id}">${ir}</a>`;
+    const a = cx.querySelector('.ver');
+    if (a) a.onclick = ev => { ev.preventDefault(); document.getElementById(id).closest('.q,.bloco').scrollIntoView({ block: 'start' }); };
+  }
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-abre]');
     if (!b) return;
@@ -351,5 +362,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

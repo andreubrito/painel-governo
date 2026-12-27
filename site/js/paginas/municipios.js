@@ -234,6 +234,7 @@
         corpo.innerHTML = `<div class="fch"><div id="cif"></div>${fx(q('i', c.h2, '', '<div id="t"></div>'))}</div><p class="nota">${c.nota}</p>${F.fontes(ref, c.fontes)}${c.pais ? pais() : ''}`;
         tab = null;
       }
+      Q.achados(form, 't', ls, comFiltro(), x => [P.bandeira(x.uf, 'band--fio'), lMun(x.id, x.nome), esc([UFS[x.uf], tem ? x.cargo && `Prefeito: ${x.cargo}` : x.pref && `Eleito: ${x.pref}`].filter(Boolean).join('. '))], `Ir para a lista de ${cidades(ls.length)}`);
       document.getElementById('cif').innerHTML = ls.length ? c.alto(ls) : Q.nada('Nenhum município com estes filtros.');
       if (document.getElementById('mapaM')) {
         pinta();

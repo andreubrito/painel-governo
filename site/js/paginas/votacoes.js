@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const { esc, json, num, pct, data, lParl, lPart, lProp, lVot, VOTOS, fonte } = P;
-  const { fx, q, n, pc, plural, part, tq, marcas, placar, orientou, voto, COR_CASA } = Q;
+  const { fx, q, n, pc, plural, part, tq, marcas, placar, semPlacar, orientou, voto, COR_CASA } = Q;
   const PADRAO = { casa: '', ano: '', tipo: '', ori: '', res: '', q: '' };
   const CASAS = [['camara', 'Câmara'], ['senado', 'Senado']], NOME = Object.fromEntries(CASAS);
   const comGov = v => v.og === 'S' || v.og === 'N';
@@ -43,7 +43,10 @@
   async function lista() {
     const el = document.getElementById('vista');
     let d;
-    try { d = await json('votacoes.json'); } catch (e) { P.falha(el, e, 'as votações'); return; }
+    try {
+      const [l, pps] = await Promise.all([json('votacoes.json'), json('votacoes_partidos.json')]);
+      d = { ...l, votacoes: l.votacoes.map(x => ({ ...x, pp: pps[x.id] })) };
+    } catch (e) { P.falha(el, e, 'as votações'); return; }
     const anos = [...new Set(d.votacoes.map(v => (v.data || '').slice(0, 4)))].filter(Boolean).sort().reverse();
     const doGrupo = Object.fromEntries(d.grupos.map(([k, , ts]) => [k, new Set(ts)]));
     el.innerHTML = `<form class="filtros" id="fVot">
@@ -64,14 +67,13 @@
       const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, P.param(k, PADRAO[k])])), t = P.semAcento(f.q);
       return d.votacoes.filter(x => (!f.casa || x.casa === f.casa) && (!f.ano || (x.data || '').startsWith(f.ano)) && (!f.tipo || (doGrupo[f.tipo] || new Set()).has(x.tp))
         && (!f.ori || (f.ori === 'com' ? comGov(x) : f.ori === 'sem' ? !comGov(x) : x.og === f.ori))
-        && (!f.res || (f.res === 'contra' ? x.gv === false : x.res === f.res)) && (!t || P.semAcento(`${x.rot} ${x.reg || ''} ${x.desc} ${x.ementa}`).includes(t)));
+        && (!f.res || (f.res === 'contra' ? x.gv === false : x.res === f.res)) && (!t || P.semAcento(`${x.rot} ${x.reg || ''} ${x.ap || ''} ${x.desc} ${x.ementa}`).includes(t)));
     };
-    // no fim da descrição a fonte repete o placar, que aqui tem coluna própria
-    const semPlacar = t => String(t || '').replace(/\s*Sim:\s*\d+;[^.]*Total:\s*\d+\.?\s*$/, '');
     let tab;
     const desenha = () => {
       const l = filtra(), casas = CASAS.filter(([c]) => !P.param('casa') || P.param('casa') === c);
       document.querySelector('#vista > .bloco').hidden = !l.length;
+      Q.achados(form, 'tVot', l, Object.keys(PADRAO).some(k => P.param(k)), x => ['', lVot(x.id, x.rot), `${NOME[x.casa]}, ${data(x.data)}. ${esc(x.res || 'Sem resultado')}, ${n(x.s)} a ${n(x.n)}`], `Ir para a lista de ${plural(l.length, 'votação', 'votações')}`);
       document.getElementById('painelVot').innerHTML = !l.length ? Q.nada('Nenhuma votação com estes filtros.') : fx(
         q('p', 'Resultado igual à orientação do Governo', 'Uma marca por votação: para cima, saiu o que o Governo orientou; para baixo, o contrário', resultados(l, casas, d.tipos, d.grupos)),
         q('g', 'Voto com o governo, por partido', 'De todos os votos do partido, quantos seguiram a orientação', porPartido(l, casas)));
@@ -131,10 +133,10 @@
     const pessoa = x => Q.pes(Q.av(Q.fotoPar(x.pid), x.nome), lParl(x.pid, x.nome), `${esc(part(x.partido))}-${x.uf}`);
     const total = v.s + v.n, casaTxt = `três quintos ${casa === 'camara' ? 'dos deputados' : 'dos senadores'}`;
     const quorum = v.min ? `Precisava de ${n(v.min)} votos Sim, ${/^PEC/.test(v.prop || '') ? casaTxt : 'a maioria absoluta da Casa'}` : '';
-    const semPlacar = t => String(t || '').replace(/\s*Sim:\s*\d+;[^.]*Total:\s*\d+\.?\s*$/, '');
     el.className = 'fch';
     el.innerHTML = `<div class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="${esc(volta)}" id="volta">Votações</a><span>${P.CASAS[casa]}, ${data(v.data)}${v.hora ? ' às ' + esc(v.hora) : ''}</span></div>
-        <h1>${esc(v.rot)}</h1><p class="cabf__sub">${v.termo ? P.termo(v.termo, v.tipo) : esc(v.tipo)}. ${esc(semPlacar(v.descricao))}</p>${v.reg ? `<p class="sub cabf__de">A Câmara registrou esta votação ${/^(PEC|MPV|MSC)/.test(v.reg) ? 'na' : 'no'} ${esc(v.reg)}. O resultado oficial diz que foi a voto ${/^(PEC|MPV|MSC)/.test(v.prop) ? 'a' : 'o'} ${esc(v.rot)}.</p>` : ''}</div>
+        <h1>${esc(v.rot)}</h1><p class="cabf__sub">${v.termo ? P.termo(v.termo, v.tipo) : esc(v.tipo)}. ${esc(semPlacar(v.descricao))}</p>${v.reg ? `<p class="sub cabf__de">A Câmara registrou esta votação ${/^(PEC|MPV|MSC)/.test(v.reg) ? 'na' : 'no'} ${esc(v.reg)}. O resultado oficial diz que foi a voto ${/^(PEC|MPV|MSC)/.test(v.prop) ? 'a' : 'o'} ${esc(v.rot)}.</p>` : ''}
+        ${v.sec ? '' : `<form class="comovotou" id="comoVotou" role="search"><label class="campo"><span>Como votou</span><input class="inp" id="fNome" type="search" autocomplete="off" spellcheck="false" placeholder="Nome, estado ou partido"></label></form><div id="achou" aria-live="polite"></div>`}</div>
       ${fx(q('p', esc(v.res || 'Sem resultado na fonte'), v.provisoria ? 'Registro do dia, ainda sem o arquivo consolidado' : 'Resultado registrado pela Casa', `
           <div class="placar"><div><b>${n(v.s)}</b><span class="sub">Sim</span></div><div><b>${n(v.n)}</b><span class="sub">Não</span></div></div>
           <span class="plc plc--g ${cor}" style="--s:${total ? (100 * v.s / total).toFixed(1) : 0}%" aria-hidden="true"></span>
@@ -158,6 +160,7 @@
       if (ant === volta && history.length > 1 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) { ev.preventDefault(); history.back(); }
     };
     if (v.sec) return;
+    comoVotou(v, votos, idx.parlamentares, pessoa);
     const taxaGp = x => x.gp && x.gp[1] ? Math.round(1000 * x.gp[0] / x.gp[1]) / 10 : null;
     P.tabela('#tPart', {
       linhas: partidos, nomeCsv: `votos_por_partido_${v.id}`, ordenar: 't', dir: 'desc', limite: 40, contagem: k => plural(k, 'partido', 'partidos'),
@@ -175,11 +178,47 @@
         { id: 'voto', rot: 'Voto', v: x => VOTOS[x.voto] || x.voto },
         ...(og ? [{ id: 'com', rot: 'Com o governo', v: segue, html: x => ({ Sim: 'Sim', 'Não': '<span class="diverge">Não</span>' }[segue(x)] || '<span class="nada">–</span>') }] : [])],
     });
+    const fP = document.getElementById('fPart'), fV = document.getElementById('fVoto'), fD = document.getElementById('fDiv');
     const refiltra = () => {
-      const p = document.getElementById('fPart').value, vo = document.getElementById('fVoto').value, dv = document.getElementById('fDiv');
-      tab.redesenhar(votos.filter(x => (!p || x.partido === p) && (!vo || x.voto === vo) && (!dv || !dv.checked || ('SNAO'.includes(x.voto) && x.voto !== v.og))));
+      P.params({ partido: fP.value, voto: fV.value, contra: !!(fD && fD.checked) });
+      tab.redesenhar(votos.filter(x => (!fP.value || x.partido === fP.value) && (!fV.value || x.voto === fV.value) && (!fD || !fD.checked || ('SNAO'.includes(x.voto) && x.voto !== v.og))));
     };
-    ['fPart', 'fVoto', 'fDiv'].forEach(i => { const e = document.getElementById(i); if (e) e.onchange = refiltra; });
+    [fP, fV, fD].forEach(e => { if (e) e.onchange = refiltra; });
+    if (['partido', 'voto', 'contra'].some(k => P.param(k))) {
+      fP.value = P.param('partido', ''); fV.value = P.param('voto', ''); if (fD) fD.checked = P.param('contra') === '1';
+      refiltra();
+    }
+  }
+
+  // "como votou o Pedro?", "e a bancada de Pernambuco?": o campo no alto da votação responde ali mesmo, sem descer até a lista
+  function comoVotou(v, votos, todos, pessoa) {
+    const campo = document.getElementById('fNome'), sai = document.getElementById('achou'), limpo = t => P.semAcento(t).replace(/['’-]/g, ' ').trim();
+    const eles = v.casa === 'camara' ? 'deputados' : 'senadores', um = v.casa === 'camara' ? 'deputado' : 'senador';
+    const uf = t => Object.keys(P.UFS).find(s => s.toLowerCase() === t || limpo(P.UFS[s]) === t), sigla = t => Object.keys(v.por_partido).find(s => limpo(s) === t || limpo(part(s)) === t);
+    const conta = l => Object.entries(VOTOS).map(([k, r]) => [l.filter(x => x.voto === k).length, k, r]).filter(([q]) => q)
+      .map(([q, k, r]) => `${n(q)} ${k !== 'X' ? r : q === 1 ? 'não votou' : 'não votaram'}`).join(', ');
+    const procura = () => {
+      const t = limpo(campo.value), ts = t.split(' ').filter(Boolean);
+      P.params({ nome: campo.value.trim() });
+      if (!t) { sai.innerHTML = ''; return; }
+      // a frase inteira é um estado ou um partido; senão, cada termo é a sigla de um deles ou o começo de uma palavra do nome
+      const u = uf(t), s = u ? '' : sigla(t), nome = x => limpo(x.nome).split(' ');
+      const l = votos.filter(x => u ? x.uf === u : s ? x.partido === s : ts.every(w => (ts.length > 1 && (x.uf.toLowerCase() === w || limpo(x.partido) === w)) || nome(x).some(p => p.startsWith(w))))
+        .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+      if (!l.length) {
+        const fora = ts.join('').length > 2 ? todos.filter(p => p.casa === v.casa && ts.every(w => nome(p).some(x => x.startsWith(w)))).slice(0, 3).map(p => lParl(p.id, p.nome)) : [];
+        sai.innerHTML = `<p class="vazio">${fora.length ? `${fora.join(', ')}: fora de exercício no dia desta votação.` : `Nenhum ${um} com “${esc(campo.value.trim())}” nesta votação.`}</p>`;
+        return;
+      }
+      const quem = u ? `${plural(l.length, um, eles)} ${P.deUf(u)}` : s ? `${plural(l.length, um, eles)} ${Q.doPart(s)}` : plural(l.length, um, eles);
+      const contra = x => comGov(v) && 'SNAO'.includes(x.voto) && x.voto !== v.og;
+      sai.innerHTML = `${l.length > 1 ? `<p class="comovotou__n"><b>${esc(quem)}</b>: ${conta(l)}.</p>` : ''}<div id="achouL"></div>`;
+      document.getElementById('achouL').innerHTML = Q.abre(l.length, 12, k => `<ol class="dif">${l.slice(0, k).map(x => `<li>${pessoa(x)}<span class="sub"><b>${VOTOS[x.voto] || x.voto}</b>${contra(x) ? '<br><span class="diverge">contra a orientação</span>' : ''}</span></li>`).join('')}</ol>`);
+    };
+    campo.value = P.param('nome', '');
+    campo.oninput = procura;
+    document.getElementById('comoVotou').onsubmit = ev => ev.preventDefault();
+    if (campo.value) procura();
   }
 
   document.addEventListener('DOMContentLoaded', () => {

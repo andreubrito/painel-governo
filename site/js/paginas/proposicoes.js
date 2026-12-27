@@ -75,6 +75,7 @@
           ${n ? `<ol class="bh">${fs.map(x => `<li>${bt('fase', x, `<span>${esc(rotFase(x))}${(FASE[x] || [])[1] ? ` <small>${FASE[x][1]}</small>` : ''}</span><b>${num(conta1[x])}</b>${trilho(conta1[x], mx)}`, 'pp')}</li>`).join('')}</ol>` : '<p class="vazio">Nenhuma com estes filtros.</p>'}</div>`;
       };
       const leis = virou(semFase), and = semFase.filter(x => ANDAMENTO.includes(x.fase)).length, filtrado = f.tipo || f.ano || f.orgao || f.q;
+      Q.achados(form, 't', l, filtrado || f.fase, x => ['', lProp(x.chave), esc([x.apelido, rotFase(x.fase)].filter(Boolean).join('. '))], `Ir para a lista de ${pl(l.length, 'proposição', 'proposições')}`);
       const mxT = Math.max(1, ...tipos.map(t => porTipo.filter(x => x.tipo === t).length));
       document.getElementById('t').closest('.fx').hidden = !semFase.length;
       cif.innerHTML = !semFase.length ? Q.nada('Nenhuma proposição do Executivo com estes filtros.') : `<p class="frase" id="total"><b>${num(semFase.length)}</b> ${semFase.length === 1 ? 'proposição' : 'proposições'} do Executivo${filtrado ? ' com estes filtros' : ''}: ${num(and)} em andamento e ${num(semFase.length - and)} com desfecho, ${leis === 1 ? 'das quais 1 virou lei' : `das quais ${num(leis)} viraram lei`}.</p>

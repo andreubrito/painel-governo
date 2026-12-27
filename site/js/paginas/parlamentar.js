@@ -1,6 +1,6 @@
 /* Ficha de parlamentar (modelo Ficha, 23/12/2026). Cinco abas embaixo do nome: resumo, que abre com quem é, o histórico
    de cargos e candidaturas embaixo da foto, a posição entre os colegas da Casa e os votos em cada eleição; votos, emendas e cidades, projetos e discursos.
-   Na URL: aba= e os filtros tom=, votos= e aut=, que abrem a aba deles. Votos e emendas saem lado a lado, sem conta que junte os dois. */
+   Na URL: aba= e os filtros tom=, votos=, projeto= e aut=, que abrem a aba deles. Votos e emendas saem lado a lado, sem conta que junte os dois. */
 (function () {
   'use strict';
   const { esc, json, num, pct, data, lPart, lProp, lVot, VOTOS, fonte } = P;
@@ -10,7 +10,7 @@
   const contraGoverno = v => (v.og === 'S' || v.og === 'N') && REGISTRADO(v.voto) && v.voto !== v.og;
   const contraPartido = v => !!v.mp && REGISTRADO(v.voto) && v.voto !== v.mp;
   const FILTROS_VOTO = [
-    { id: '', rot: 'Mais recentes' },
+    { id: '', rot: 'Todas' },
     { id: 'governo', rot: 'Contra a orientação do Governo', frase: 'votos contra a orientação do Governo', tem: contraGoverno, total: p => p.n_votos_contra_governo },
     { id: 'partido', rot: 'Contra a maioria do partido', frase: 'votos contra a maioria do partido', tem: contraPartido, total: p => p.n_votos_contra_partido },
   ];
@@ -22,9 +22,9 @@
     { id: 'encerrada', rot: 'arquivadas, retiradas ou prejudicadas', curto: 'Arquivada ou encerrada', um: 'Arquivados ou encerrados' },
     { id: 'sem', rot: 'sem situação na fonte', curto: 'Sem situação na fonte', um: 'Sem situação na fonte' },
   ];
-  // o que a ficha traz (gerar.py): os 40 votos mais recentes, os 60 mais recentes de cada filtro de voto e as 80 proposições
-  // mais recentes, no total e de cada desfecho. Cada lista é cortada aqui no mesmo número, para não ter lacuna
-  const NA_FICHA = { votos: 40, votosPorFiltro: 60, autorias: 80 };
+  // o que a ficha traz (gerar.py): as 80 proposições mais recentes, no total e de cada desfecho. A lista é cortada aqui no mesmo
+  // número, para não ter lacuna
+  const NA_FICHA = { autorias: 80 };
   const nq = (k, um, v) => `${num(k)} ${k === 1 ? um : v}`;
 
   // ---------- trimestres da legislatura, do primeiro de 2023 ao atual ----------
@@ -45,13 +45,19 @@
   }
   const minusc = t => t[0].toLowerCase() + t.slice(1);
   const vira = (p, t) => p.sexo === 'F' ? t.replace(/(Deputad|Prefeit|Eleit|eleit|efetivad)o/g, '$1a').replace(/^(Senador|Vereador|Governador)/, '$1a').replace(/(Vice-)(prefeit|governador)o?/, (m, a, b) => a + b + 'a').replace(/ federala/, ' federal') : t;
+  // os cargos em ordem de peso: a presidência da Casa, a liderança, o cargo na Mesa e o resto. O Senado não informa desde quando a Mesa está no cargo
+  function cargos(p) {
+    const l = (p.liderancas || []).map(x => ({ rot: fraseLider(x), desde: x.desde, peso: /^l[íi]der/i.test(x.cargo) ? 1 : 3 }));
+    if (p.mesa) l.push({ rot: p.mesa.cargo, desde: p.mesa.desde, peso: /^Presidente/.test(p.mesa.cargo) ? 0 : 2 });
+    return l.sort((a, b) => a.peso - b.peso);
+  }
   function quem({ p, camara, naCasa, ctx2027 }) {
-    const l = (p.liderancas || []), i = l.findIndex(x => /^l[íi]der/i.test(x.cargo)), lider = i >= 0 ? l[i] : l[0], outros = l.filter(x => x !== lider), ex = p.exercicio || [], ult = ex[ex.length - 1];
+    const [lider, outro] = cargos(p), ex = p.exercicio || [], ult = ex[ex.length - 1];
     const SIT = { VACANCIA: 'Deixou o mandato', SUPLENCIA: 'Suplente, fora de exercício', SUSPENSO: 'Mandato suspenso' }, sit = esc(SIT[p.situacao] || P.frase(p.situacao || 'Fora de exercício'));
-    const [frase, membros] = lider ? fraseLider(lider).split(' que reúne ') : [];   // a lista de partidos do bloco vai na linha de baixo
+    const [frase, membros] = lider ? lider.rot.split(' que reúne ') : [];   // a lista de partidos do bloco vai na linha de baixo
     const h = lider ? esc(frase) : p.em_exercicio ? 'Em exercício' : sit;
-    const sub = [membros ? esc(membros) : '', lider ? `Desde ${data(lider.desde)}` : p.em_exercicio ? (ult ? `Desde ${data(ult[0])}` : '') : ult && ult[1] ? `Exerceu até ${data(ult[1])}` : ''].filter(Boolean).join('. ');
-    const mais = [lider && !p.em_exercicio ? sit + '.' : '', outros.length ? `Também é ${esc(minusc(fraseLider(outros[0])))}.` : '', ctx2027, `<a href="${esc(p.url_oficial)}" target="_blank" rel="noopener">Página oficial ${naCasa}</a>.`].filter(Boolean).join(' ');
+    const sub = [membros ? esc(membros) : '', lider ? (lider.desde ? `Desde ${data(lider.desde)}` : '') : p.em_exercicio ? (ult ? `Desde ${data(ult[0])}` : '') : ult && ult[1] ? `Exerceu até ${data(ult[1])}` : ''].filter(Boolean).join('. ');
+    const mais = [lider && !p.em_exercicio ? sit + '.' : '', outro ? `Também é ${esc(minusc(outro.rot))}.` : '', ctx2027, `<a href="${esc(p.url_oficial)}" target="_blank" rel="noopener">Página oficial ${naCasa}</a>.`].filter(Boolean).join(' ');
     return `<div class="quem">${Q.retrato(p.foto, 'Foto oficial', p.nome, { reserva: Q.fotoPar(p.id) })}<div><h2>${h}</h2>${sub ? `<p>${sub}</p>` : ''}<p class="sub">${mais}</p></div></div>`;
   }
 
@@ -210,7 +216,7 @@
       abas, corpo: k => corpo[k](F), depois: k => depois[k](),
       notas: { '': 'O principal de cada parte', votos: F.g.votos >= F.min ? `${pc(F.g.taxa)} com o governo` : 'Como votou', emendas: temEm ? `${R(soma(p.emendas.anos, 2))} desde ${p.emendas.anos[0][0]}` : 'Onde teve votos',
         proposicoes: p.n_autorias ? `${n(p.n_autorias)} de autoria` : 'Autoria e relatorias', discursos: p.discursos && p.discursos.n ? `${n(p.discursos.n)} desde ${p.discursos.de.slice(0, 4)}` : '' },
-      padrao: P.param('tom') && p.discursos ? 'discursos' : P.param('votos') ? 'votos' : P.param('aut') || P.param('rel') ? 'proposicoes' : '',
+      padrao: P.param('tom') && p.discursos ? 'discursos' : P.param('votos') || P.param('projeto') ? 'votos' : P.param('aut') || P.param('rel') ? 'proposicoes' : '',
       onde: Object.fromEntries([['governo', 'votos'], ['votos', 'votos'], ['discursos', 'discursos'], ['emendas', 'emendas'], ['municipios', 'emendas'], ['autorias', 'proposicoes'], ['relatorias', 'proposicoes']].filter(x => x[1] in abas)),
     });
     P.irParaAncora();
@@ -254,7 +260,7 @@
     const cad = [['Nome civil', esc(P.nomeProprio(p.nome_civil || ''))], ['Nascimento', p.nascimento ? data(p.nascimento) : ''], ['Naturalidade', esc(p.naturalidade || '')], ['Condição', p.condicao === 'EFETIVADO' ? `Suplente ${vira(p, 'efetivado')}` : esc(p.condicao || '')], ['Bloco no Senado', esc(p.bloco || '')], ['Mandato até', p.mandato_ate ? data(p.mandato_ate) : ''],
       ['Exercício na legislatura', (p.exercicio || []).map(([a, b]) => b ? `${data(a)} a ${data(b)}` : `desde ${data(a)}`).join('; ')], ['E-mail institucional', p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email).replace('@', '<wbr>@')}</a>` : '']].filter(x => x[1]);
     const mov = (p.eventos || []).slice().reverse().map(x => [esc(x.texto), data(x.data)]);
-    const lid = (p.liderancas || []).map(l => [esc(fraseLider(l)), data(l.desde)]), pts = partidos(p);
+    const lid = cargos(p).map(l => [esc(l.rot), l.desde ? data(l.desde) : '']), pts = partidos(p);
     return (g.votos ? fx(q('g', `Votou com o governo em <b>${pc(g.taxa)}</b> das votações${F.gp.taxa != null && Math.abs(dif) >= 1 ? `, ${dif > 0 ? 'mais' : 'menos'} que o partido` : ''}`, `Por trimestre, comparado com a bancada ${esc(Q.doPart(p.partido))} ${naCasa}`, linhaGov(p, 200)),
         q('p', `${n(g.alinhados)} votos com o governo, ${n(contra)} contra`, 'Votações com orientação do governo, por trimestre', comContra(p, 168) + vai('votos', 'Ver as votações'))) : '')
       + (temEm ? fx(q('p', tituloFalta(p), subEm(p), graficoAnos(p, 190)), q('g', 'Para que áreas foram', `Emendas de ${e.anos[0][0]} a ${e.anos[e.anos.length - 1][0]}`, areas(p, 6) + NOTA_EM(p))) : '')
@@ -274,8 +280,9 @@
         Maioria do partido: o voto dado por mais da metade dos colegas do mesmo partido na mesma votação, sem contar o da própria pessoa; entra só a votação em que ao menos dois colegas votaram e houve essa maioria.
         Participação: votações nominais em que registrou voto (inclusive abstenção e obstrução) entre as realizadas enquanto estava em exercício; a ausência pode ter motivo, como licença curta ou missão oficial, que a fonte ${camara ? 'da Câmara não separa' : 'do Senado informa na própria votação'}.</p>${fonte(p.fonte, 'votações nominais e orientação de bancada')}</div>
       <section class="bloco" id="votos"><div class="bloco__top"><h2>Votos em Plenário</h2></div>
+        <form class="acha-voto" id="achaVoto" role="search"><label class="campo"><span>Projeto ou assunto</span><input class="inp" id="qVoto" type="search" autocomplete="off" spellcheck="false" placeholder="PEC 45/2019 ou reforma tributária"></label></form>
         <div class="seg" role="group" aria-label="Quais votos mostrar">${FILTROS_VOTO.map(f => `<button type="button" data-votos="${f.id}">${esc(f.rot)}${f.total ? ` (${num(f.total(p))})` : ''}</button>`).join('')}</div>
-        <div id="tVotos"></div>${fonte(p.fonte)}</section>`;
+        <div id="tVotos"><p class="carregando">Carregando os votos…</p></div>${fonte(p.fonte)}</section>`;
   }
 
   function abaEmendas({ p }) {
@@ -482,14 +489,27 @@
     sec.querySelector('.bloco .fonte').before(el);
   }
 
-  // ---------- votos em Plenário, com os filtros ----------
-  function votos(p) {
-    const seg = document.querySelector('#votos .seg');
-    const filtroAtual = () => FILTROS_VOTO.find(f => f.id === P.param('votos', '')) || FILTROS_VOTO[0];
-    const linhas = f => (f.tem ? (p.votos || []).filter(f.tem).slice(0, NA_FICHA.votosPorFiltro) : (p.votos || []).slice(0, NA_FICHA.votos));
+  // ---------- votos em Plenário: todos, com os filtros e a procura por projeto ou assunto ----------
+  // a ficha traz uma letra por votação (recortes/gerar.py, _votos_em_fila); o que foi a voto vem da lista da página Votações
+  async function todosOsVotos(p) {
+    const l = (await json('votacoes.json')).votacoes.filter(x => x.casa === p.casa), F = p.votos;
+    if (!F) return [l, []];
+    if (F.v.length !== l.length || F.u !== l[0].id) throw new Error('a ficha e a lista de votações são de coletas diferentes');
+    let k = 0;
+    return [l, l.map((x, i) => {
+      while (F.p[k + 1] && F.p[k + 1][0] <= i) k++;
+      return { ...x, voto: F.v[i], mp: F.m[i] === '.' ? null : F.m[i], partido: F.p[k][1] };
+    }).filter(x => x.voto !== '.')];
+  }
+  async function votos(p) {
+    const seg = document.querySelector('#votos .seg'), campo = document.getElementById('qVoto'), caixa = document.getElementById('tVotos');
+    let lista, todos;
+    try { [lista, todos] = await todosOsVotos(p); } catch (e) { P.falha(caixa, e, 'os votos'); return; }
+    const texto = x => x.busca || (x.busca = P.semAcento(`${x.rot} ${x.reg || ''} ${x.ap || ''} ${x.desc} ${x.ementa}`));
+    const casa = t => { const ts = P.semAcento(t).split(' ').filter(Boolean); return x => ts.every(w => texto(x).includes(w)); };
     const colunas = [
-      { id: 'data', rot: 'Data', cls: 'nw', html: v => data(v.data), ordem: 'desc' },
-      { id: 'rot', rot: 'Votação', cls: 'larga', bloco: 'tit', html: v => `${lVot(v.id, v.rot)}<br><small>${esc(v.desc)}</small>` },
+      { id: 'data', rot: 'Data', cls: 'nw', html: v => data(v.data), ordem: 'desc', v: v => v.data + ' ' + (v.hora || '') },
+      { id: 'rot', rot: 'Votação', cls: 'larga', bloco: 'tit', html: v => `${lVot(v.id, v.rot)}<br><small>${esc(Q.semPlacar(v.desc))}</small>` },
       { id: 'voto', rot: 'Voto', bloco: 'dest', v: v => VOTOS[v.voto] || v.voto, html: v => `<b>${esc(VOTOS[v.voto] || v.voto)}</b>` },
       { id: 'og', rot: 'Governo orientou', v: v => VOTOS[v.og] || 'Sem orientação', html: v => esc(VOTOS[v.og] || 'Sem orientação') },
       { id: 'com', rot: 'Com o governo', v: v => (v.og === 'S' || v.og === 'N') && REGISTRADO(v.voto) ? (v.voto === v.og ? 'Sim' : 'Não') : '—',
@@ -497,26 +517,31 @@
       { id: 'mp', rot: 'Maioria do partido', v: v => (v.mp ? VOTOS[v.mp] : null), html: v => (v.mp ? (contraPartido(v) ? `<span class="diverge">${esc(VOTOS[v.mp])}</span>` : esc(VOTOS[v.mp])) : '—') },
       { id: 'partido', rot: 'Partido na data', html: v => lPart(v.partido) },
     ];
-    let f = filtroAtual();
-    const contagem = n => {
-      if (!f.tem) return `${num(n)} ${n === 1 ? 'votação nominal mais recente' : 'votações nominais mais recentes'}`;
-      const total = f.total(p) || 0;
-      return total > n ? `${num(n)} mais recentes de ${num(total)} ${f.frase}` : `${num(n)} ${n === 1 ? f.frase.replace('votos', 'voto') : f.frase}`;
+    const csvColunas = [{ rot: 'Data', v: v => v.data }, { rot: 'Votação', v: v => v.rot }, { rot: 'Descrição', v: v => v.desc }, { rot: 'Do que trata', v: v => v.ementa }].concat(colunas.slice(2).map(c => ({ rot: c.rot, v: c.v || (v => v[c.id]) })));
+    let f = FILTROS_VOTO.find(x => x.id === P.param('votos', '')) || FILTROS_VOTO[0];
+    const linhas = () => todos.filter(x => (!f.tem || f.tem(x)) && casa(campo.value)(x));
+    const comTexto = () => campo.value.trim() ? ` com “${campo.value.trim()}”` : '';
+    const contagem = k => esc((f.tem ? `${num(k)} ${k === 1 ? f.frase.replace('votos', 'voto') : f.frase}` : nq(k, 'votação nominal', 'votações nominais')) + comTexto());
+    // na votação secreta a fonte não publica o voto de cada um: quem procura por ela precisa saber que existiu
+    const vazio = () => {
+      const secretas = campo.value.trim() ? lista.filter(x => x.sec && casa(campo.value)(x)).length : 0;
+      return `Nenhum ${f.tem ? f.frase.replace('votos', 'voto') : 'voto'}${esc(comTexto())}.${secretas ? ` ${secretas === 1 ? 'Houve uma votação secreta' : `Houve ${num(secretas)} votações secretas`} com esse texto, e a fonte não publica o voto de cada um.` : ''}`;
     };
+    campo.value = P.param('projeto', '');
+    const op = { linhas: linhas(), nomeCsv: `votos_${p.id}`, ordenar: 'data', dir: 'desc', limite: 15, passo: 50, contagem, vazio: vazio(), colunas, csvColunas };
     const marca = () => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.votos === f.id)));
     marca();
-    const tab = P.tabela('#tVotos', {
-      linhas: linhas(f), nomeCsv: `votos_${p.id}`, ordenar: 'data', dir: 'desc', limite: 15, passo: 25, contagem,
-      vazio: 'Nenhum voto registrado com este filtro.',
-      colunas,
-    });
+    const tab = P.tabela(caixa, op);
+    const refaz = () => { op.vazio = vazio(); tab.redesenhar(linhas()); };
+    let espera;
+    campo.oninput = () => { clearTimeout(espera); espera = setTimeout(() => { P.params({ projeto: campo.value.trim() }); refaz(); }, 120); };
+    document.getElementById('achaVoto').onsubmit = ev => ev.preventDefault();
     seg.onclick = ev => {
       const b = ev.target.closest('[data-votos]');
       if (!b) return;
       f = FILTROS_VOTO.find(x => x.id === b.dataset.votos) || FILTROS_VOTO[0];
       P.params({ votos: f.id });
-      marca();
-      tab.redesenhar(linhas(f));
+      marca(); refaz();
     };
   }
 

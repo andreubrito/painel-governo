@@ -142,6 +142,7 @@
         q('g', 'Voto dos titulares com o governo', 'No Plenário, desde 2023, na média de quem é titular', `<h3 class="tit3">Onde votam mais com o governo</h3>${li(ord.slice(0, 5))}<h3 class="tit3">Onde votam menos</h3>${li(ord.slice(-5).reverse())}`))
       + fx(q('i', 'Todas as comissões', 'O nome abre a composição', '<div id="tCom"></div>')) + `<p class="fonte">${NOTA}</p>${fonte(com.fonte, 'composição vigente')}`;
     const maiores = x => Object.entries(x.por_partido).slice(0, 3).map(([s, v]) => `${part(s)} ${v}`).join(', ');
+    Q.achados(document.querySelector('#abaComissoes > .filtros'), 'tCom', lista, false, null, `Ir para a lista de ${plural(lista.length, 'comissão', 'comissões')}`);
     P.tabela('#tCom', {
       linhas: lista, nomeCsv: `comissoes_${casaSel}`, ordenar: 'nome', dir: 'asc', limite: 60, contagem: k => plural(k, 'comissão', 'comissões'),
       celular: x => Q.cel({ nome: Q.lk(url(x), esc(x.nome)), sub: x.presidente ? `Preside: ${esc(x.presidente.nome)}, ${esc(part(x.presidente.partido))}` : 'Sem presidência na fonte', v: x.voto == null ? '' : pc(x.voto), vs: 'com o governo', tr: Q.trilho(x.voto || 0, 100, null, cor), pe: `${plural(x.titulares, 'titular', 'titulares')}. Maiores bancadas: ${esc(maiores(x))}` }),

@@ -2,7 +2,7 @@
 
 Lê o Modelo (tratamento/modelo.py) e grava em <saida>/:
   meta.json, busca.json, hoje.json, bancadas.json, comissoes.json, governismo.json,
-  votacoes.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
+  votacoes.json, votacoes_partidos.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
   partido/<sigla>.json, partidos.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json,
   semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana), capa.json
 A saúde dos dados (saude.json) e as fontes (fontes.json) são gravadas pelo pipeline.
@@ -238,6 +238,8 @@ class Recortes:
     def _votacoes(self):
         m = self.m
         lista = []
+        self.ordem_votos = {"camara": [], "senado": []}   # as votações de cada Casa, na ordem da lista
+        self.voto_em = defaultdict(dict)                  # parlamentar → {posição nessa ordem: (voto, partido no dia)}
         recentes = (self.hoje - dt.timedelta(days=7)).isoformat()
         deps = [p for p in m.parl.values() if p["casa"] == "camara" and p.get("exercicio")]
         for vid, v in sorted(m.votacoes.items(), key=lambda x: (x[1]["data"] or "", x[1].get("hora") or ""), reverse=True):
@@ -251,6 +253,7 @@ class Recortes:
             pp = defaultdict(lambda: [0, 0])
             cont_p = defaultdict(Counter)
             for pid, voto, part, uf in vs:
+                self.voto_em[pid][len(self.ordem_votos[v["casa"]])] = (voto, part)
                 cont_p[part][voto] += 1
                 if og in ("S", "N") and voto in ("S", "N", "A", "O"):
                     pp[part][0] += voto == og
@@ -264,9 +267,12 @@ class Recortes:
                     "res": v.get("resultado"), "s": v["placar"]["sim"], "n": v["placar"]["nao"], "o": v["placar"]["outros"],
                     "og": og, "al": v.get("alinhados"), "base": base or None, "gv": v.get("governo_venceu"),
                     "sec": bool(v.get("secreta")), "pp": {k: x for k, x in pp.items()} if og in ("S", "N") else None}
+            if self._apelidos().get(v.get("prop")):
+                item["ap"] = self._apelidos()[v["prop"]]
             if v.get("reg"):   # votada no registro de outra, a que a Câmara apensou: "PEC 287/2016", no caso da PEC 26/2026
                 item["reg"] = rotulo_prop(v["reg"])
             lista.append(item)
+            self.ordem_votos[v["casa"]].append(vid)
             det = dict(item)
             det.pop("pp", None)
             det.update({"descricao": limpo(v.get("descricao")) or None, "ementa_prop": v.get("prop_ementa"), "url": v.get("url"), "url_api": v.get("url_api"),
@@ -279,7 +285,9 @@ class Recortes:
                         "fonte": self._fonte(v["casa"], rapida=bool(v.get("provisoria")) or (v["casa"] == "senado" and (v.get("data") or "") >= recentes))})
             gravar(self.saida, f"votacao/{vid}.json", det)
         self.lista_votacoes = lista
-        gravar(self.saida, "votacoes.json", {"votacoes": lista, "fonte": self._fonte("camara", "senado", rapida=True),
+        # os votos por partido, que só o gráfico da página de votações usa, vão à parte: a lista também serve à ficha do parlamentar
+        gravar(self.saida, "votacoes_partidos.json", {x["id"]: x["pp"] for x in lista if x["pp"]})
+        gravar(self.saida, "votacoes.json", {"votacoes": [{k: x for k, x in it.items() if k != "pp"} for it in lista], "fonte": self._fonte("camara", "senado", rapida=True),
                                              "tipos": {t: v[0] for t, v in DELIBERACOES.items()}, "grupos": GRUPOS_VOTACAO,
                                              "definicao": DEFINICAO_GOVERNISMO})
         self.cont["votacoes"] = len(lista)
@@ -393,19 +401,10 @@ class Recortes:
             g = p.get("governismo") or {}
             fid, presenca = self.fid.get(pid) or [0, 0], self.part.get(pid) or [0, 0]
 
-            # votos: os mais recentes e, para os filtros da ficha, os mais recentes contra a orientação do Governo e
-            # contra a maioria do partido
-            meus = sorted(self.votos_por_parl.get(pid, []), key=lambda x: (m.votacoes[x[0]]["data"] or "", m.votacoes[x[0]].get("hora") or ""), reverse=True)
+            # votos: todos, contra a orientação do Governo e contra a maioria do partido
+            meus = self.votos_por_parl.get(pid, [])
             contra_gov = [x for x in meus if m.votacoes[x[0]].get("orient_gov") in ("S", "N") and x[1] in REGISTRADOS and x[1] != m.votacoes[x[0]]["orient_gov"]]
             contra_part = [x for x in meus if self.maioria.get((x[0], pid)) not in (None, x[1]) and x[1] in REGISTRADOS]
-            escolhidos = {x[0] for x in meus[:VOTOS_NA_FICHA]} | {x[0] for x in contra_gov[:VOTOS_POR_FILTRO]} | {x[0] for x in contra_part[:VOTOS_POR_FILTRO]}
-            votos = []
-            for vid, voto, part in meus:
-                if vid not in escolhidos:
-                    continue
-                v = m.votacoes[vid]
-                votos.append({"id": vid, "data": v["data"], "rot": self._rot_vot(v), "desc": curto(v.get("descricao"), 110),
-                              "voto": voto, "og": v.get("orient_gov"), "mp": self.maioria.get((vid, pid)), "partido": part})
 
             # proposições de autoria, cada uma com o desfecho; vão para a ficha as mais recentes de cada desfecho. Na emenda à Constituição o
             # Senado dá como autores todos os que assinam (27, no mínimo), sem dizer quem só apoia: conta quem assinou primeiro
@@ -470,7 +469,7 @@ class Recortes:
             if p.get("mesa"):
                 ficha["mesa"] = {k: p["mesa"][k] for k in ("cargo", "desde")}
             mandato = [{"data": (e["data"] or "")[:10], "texto": movimento_mandato(e.get("descricao"), p.get("sexo"))} for e in p.get("eventos") or []]
-            ficha.update({"eventos": [e for i, e in enumerate(mandato) if e["texto"] and e not in mandato[:i]][-12:], "votos": votos, "n_votos_contra_governo": len(contra_gov), "n_votos_contra_partido": len(contra_part),
+            ficha.update({"eventos": [e for i, e in enumerate(mandato) if e["texto"] and e not in mandato[:i]][-12:], "votos": self._votos_em_fila(pid, p["casa"]), "n_votos_contra_governo": len(contra_gov), "n_votos_contra_partido": len(contra_part),
                           "autorias": aut, "n_autorias": len(todas), "n_primeiro_autor": sum(1 for a in todas if a["primeiro"]),
                           "n_apoios": len(apoios - {a["chave"] for a in todas}),
                           "desfecho": dict(desfecho), "relatorias": rel, "relatorias_n": dict(rel_n), "n_comissoes_titular": n_com,
@@ -526,6 +525,19 @@ class Recortes:
         return dict(r, partido=self.tom_partido.get((p["casa"], p["partido"])), minimo=disc.MINIMO_AVALIAM,
                     fonte={"fontes": ["Câmara dos Deputados" if p["casa"] == "camara" else "Senado Federal"],
                            "atualizado_em": self.data_disc.get(p["casa"]), "ids": ["discursos"]})
+
+    def _votos_em_fila(self, pid, casa):
+        """Todos os votos da pessoa, uma letra por votação nominal da Casa, na ordem de votacoes.json (da mais recente à mais antiga); o ponto
+        é a votação de quando não estava em exercício. v = o voto; m = o da maioria dos colegas de partido, quando houve; p = [posição,
+        partido] a cada troca; u = a votação mais recente, para o site saber que os dois arquivos são da mesma coleta."""
+        meus, ordem, partidos = self.voto_em.get(pid) or {}, self.ordem_votos.get(casa) or [], []
+        if not meus:
+            return None
+        for i in sorted(meus):
+            if not partidos or partidos[-1][1] != meus[i][1]:
+                partidos.append([i, meus[i][1]])
+        return {"v": "".join(meus[i][0] if i in meus else "." for i in range(len(ordem))),
+                "m": "".join(self.maioria.get((vid, pid)) or "." for vid in ordem), "p": partidos, "u": ordem[0]}
 
     def _dica_parlamentares(self):
         """parlamentares_dica.json: o que a dica sobre o nome de um parlamentar mostra (site/js/painel.js). Só dado das
@@ -1365,8 +1377,6 @@ class Recortes:
 
 
 REGISTRADOS = ("S", "N", "A", "O")   # votos que contam no voto com o governo e na fidelidade ao partido
-VOTOS_NA_FICHA = 40                  # votos mais recentes na ficha
-VOTOS_POR_FILTRO = 60                # e, para cada filtro da ficha (contra o Governo, contra o partido), os mais recentes dele
 RELATA_AGORA = {"Aguardando Parecer", "Pronta para Pauta", "Aguardando Deliberação"}   # situações da Câmara em que o relator é o que a fonte traz
 RELATORIAS_NA_FICHA = 60             # projetos relatados mais recentes na ficha, em cada grupo; os que estão com a pessoa agora vão todos
 AUTORIAS_NA_FICHA = 80               # proposições de autoria mais recentes na ficha, no total e em cada desfecho

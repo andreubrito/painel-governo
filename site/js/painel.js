@@ -697,7 +697,7 @@
     // cargo no Congresso só conta quando alguém o pede: "verde" acha Cleber Verde, e não quem lidera o Partido Verde. O presidente da República não
     // está no índice, e a busca por ele não pode cair em quem preside o Republicanos
     const pedeCargo = !termos.includes('republica') && termos.some(t => t.length > 2 && CARGOS.some(c => c.startsWith(t) || t.startsWith(c)));
-    const exatos = [], perto = [], pertoH = [];
+    const exatos = [], mistos = [], perto = [], pertoH = [];
     let semPrefeito = 0;
     for (const it of itens) {
       if (tipo && it.t !== tipo) continue;
@@ -718,7 +718,10 @@
         // pelo cargo ("prefeito de caruaru"), pelo nome ou pela cidade, nesta ordem, e sempre depois de parlamentar e de cidade com o mesmo nome.
         // Quem usa um nome só ("Neri") vem depois do parlamentar que o tem no meio do dele
         if (it.nome === nq) p = nq.includes(' ') ? 44 : 18.5;
-        else if (c) p = it.cargo.startsWith(nu) ? 42 : /^(prefeit|governador)/.test(termos[0]) && c === 2 ? 30 : it.nome.startsWith(nq) ? 17 : c === 2 ? (termos.every(t => it.nome.includes(t)) ? 7 : 6) : 0.4;
+        else if (c === 2) {
+          p = it.cargo.startsWith(nu) ? 42 : /^(prefeit|governador)/.test(termos[0]) ? 30 : it.nome.startsWith(nq) ? 17 : termos.every(t => it.nome.includes(t)) ? 7 : 0;
+          if (!p) { mistos.push([it.ordem, it]); continue; }   // um termo no nome e outro na cidade: "rodrigo caruaru"
+        }
       } else if (it.t !== 'p' && limpa(it.rot) === nq) p = 1000;
       else {
         if (c) p = it.k.startsWith(nq) ? 50 : c === 2 ? 20 : 1;
@@ -732,12 +735,14 @@
       else if (it.t === 'h') pertoH.push(it);
       else if (it.t !== 'a' && !semPrefeito && termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([ativo, it]);
     }
-    if (!exatos.length && !perto.length) pertoH.forEach(it => { if (termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([it.ordem, it]); });
+    if (!exatos.length && !mistos.length && !perto.length) pertoH.forEach(it => { if (termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([it.ordem, it]); });
     const ORDEM = 'apgcmeuh', emOrdem = l => l.sort((a, b) => b[0] - a[0] || ORDEM.indexOf(a[1].t) - ORDEM.indexOf(b[1].t) || a[1].rot.localeCompare(b[1].rot, 'pt-BR')).map(x => x[1]);
-    const junto = !semPrefeito ? emOrdem(perto.filter(x => x[1].t === 'p')).slice(0, 3) : [];
-    // prefeito que só casa por pedaços ("maria araes" em Santa Mariana e Guimarães) não vale mais que um parlamentar de nome parecido
-    if (!exatos.length || (junto.length && exatos.every(x => x[0] < 7))) return { itens: emOrdem(perto), aprox: perto.length > 0, perto: 0 };
-    return { itens: emOrdem(exatos).concat(junto), aprox: false, perto: junto.length };
+    if (exatos.length) {
+      const junto = !semPrefeito ? emOrdem(perto.filter(x => x[1].t === 'p')).slice(0, 3) : [];
+      return { itens: emOrdem(exatos).concat(junto), aprox: false, perto: junto.length };
+    }
+    // nome e cidade misturados só valem quando não há parlamentar de nome parecido
+    return perto.length || !mistos.length ? { itens: emOrdem(perto), aprox: perto.length > 0, perto: 0 } : { itens: emOrdem(mistos), aprox: false, perto: 0 };
   }
   // a ficha de uma proposição, por qualquer dos números dela, lendo só a fatia dela: um projeto que volta da outra Casa ganha
   // número novo, e o "PLS 284/2012" leva à ficha do PL 2269/2026
