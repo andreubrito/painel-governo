@@ -35,24 +35,33 @@
     porta('pCidades', m.novos.length ? `${n(m.municipios)}<small>de ${n(c.municipios)}</small>` : n(c.municipios),
       m.novos.length ? `municípios receberam empenho novo de emenda entre ${curta(m.de)} e ${curta(m.ate)}, ${R(m.com)}.` : 'municípios brasileiros, cada um com a sua página.',
       `<svg class="pt br" viewBox="0 0 ${m.w} ${m.h}" role="group" aria-label="Mapa do Brasil em que cada ponto é um município; os destacados receberam empenho novo de emenda"><path class="c" stroke-width="7" d="${d}"/>${g}</svg>`,
-      m.novos.length ? 'Cada ponto é um município. Os coloridos receberam; quanto maior, mais dinheiro.' : 'Cada ponto é um município.');
+      m.novos.length ? `Cada ponto é um município. Os coloridos receberam; quanto maior, mais dinheiro.${m.sem > 0 ? ` Outros ${R(m.sem)} da semana não têm cidade definida.` : ''}` : 'Cada ponto é um município.');
   }
   function estados(c) {
     if (!c) return;
     el('capaUfs').innerHTML = c.estados.map(([uf, nome]) => lk('/estado?uf=' + uf, P.bandeira(uf, 'band--fio') + esc(nome))).join('');
   }
 
-  // ---------- hoje: uma coluna para cada painel, dois itens em cada uma ----------
-  const CASA = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' };
+  // ---------- hoje: uma coluna para cada painel, dois itens em cada uma (três em dia de sessão ou de medida provisória nova) ----------
+  const CASA = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' }, PLENARIO = { camara: 'Plenário da Câmara', senado: 'Plenário do Senado', congresso: 'Congresso Nacional' };
   function quando(d, hoje) {
     const k = Math.round((new Date(d + 'T12:00') - new Date(hoje + 'T12:00')) / 864e5);
     return k === 0 ? 'Hoje' : k === -1 ? 'Ontem' : k === 1 ? 'Amanhã' : k > -7 && k < 7 ? P.maiuscula(diaSemana(d)).replace('-feira', '') : curta(d);
   }
+  // as duas próximas datas com prazo, sempre: a que tem uma matéria só diz qual é; a que tem várias leva à lista do dia
+  function prazos(h) {
+    const l = ((h.quadro || {}).dias || []).filter(x => x[0] >= h.hoje && (x[1] === 'mp' || x[1] === 'sancao')), FIM = { mp: 'no fim da validade', sancao: 'no último dia para sanção ou veto' }, NOME = { mp: ['medida provisória', 'medidas provisórias'], sancao: ['projeto', 'projetos'] };
+    return [...new Set(l.map(x => x[0]))].sort().slice(0, 2).map(d => {
+      const g = l.filter(x => x[0] === d), k = P.faltam(d), [, tipo, id, chave] = g[0], num = (id || '').replace(/ \(.*$/, '');
+      const um = () => `${chave ? lProp(chave, num || undefined) : esc(num || 'Matéria')}, ${tipo === 'mp' ? 'fim da validade' : 'último dia para sanção ou veto'}`;
+      const varias = () => ['mp', 'sancao'].map(t => [t, g.filter(x => x[1] === t).length]).filter(x => x[1]).map(([t, q]) => `<a href="/congresso?dia=${d}#vence">${plural(q, ...NOME[t])}</a> ${FIM[t]}`).join(' e ');
+      return [k === 0 ? 'Hoje' : k === 1 ? 'Amanhã' : curta(d), g.length === 1 ? um() : varias(), k <= 1];
+    });
+  }
   function hoje(h) {
-    const recesso = h.recesso && h.hoje >= h.recesso.inicio && h.hoje < h.recesso.fim, A = [], B = [], C = [];
-    const prazo = p => [`${p.dias === 0 ? 'Até hoje' : p.dias === 1 ? 'Até amanhã' : 'Até ' + curta(p.fim)}`, `${p.chave ? lProp(p.chave, (p.identificacao || '').replace(/ \(.*$/, '') || undefined) : esc(p.identificacao || 'Matéria')}, ${p.tipo === 'MP' ? 'fim da validade' : 'sanção ou veto'}`, p.dias <= 1];
-    (h.prazos_7 || []).forEach(p => A.push(prazo(p)));
-    (h.pauta_hoje || []).filter(e => e.plenario).forEach(e => A.unshift([esc(P.hora(e.hora) || 'Hoje'), `${esc(e.tipo || 'Sessão')} no ${esc(e.orgao_nome || e.orgao)}`]));
+    const recesso = h.recesso && h.hoje >= h.recesso.inicio && h.hoje < h.recesso.fim, A = prazos(h), B = [], C = [], sess = (h.pauta_hoje || []).filter(e => e.plenario), onde = e => esc(PLENARIO[e.casa] || e.orgao_nome || e.orgao);
+    if (sess.length === 1) A.unshift([esc(P.hora(sess[0].hora) || 'Hoje'), `${esc(sess[0].tipo || 'Sessão')} no ${onde(sess[0])}`]);
+    else if (sess.length) A.unshift(['Hoje', `Sessões: ${sess.map(e => `${onde(e)}${e.hora ? `, ${esc(P.hora(e.hora))}` : ''}`).join('; ')}`]);
     (h.mpvs_novas || []).forEach(m => A.push([quando(m.data, h.hoje), `${lProp(m.chave)}, medida provisória nova`]));
     // votações de plenário: uma por proposição, a mais nova e, no mesmo dia, a que mais decide (o texto antes do destaque e do requerimento)
     const vistas = new Set(), ordem = ['turno2', 'texto', 'emendas_senado', 'texto_base', 'turno1', 'redacao', 'urgencia', 'destaque', 'emenda'], peso = v => { const i = ordem.indexOf(v.tp); return i < 0 ? 99 : i; };
@@ -65,11 +74,11 @@
     const e = h.emendas, m = h.municipios && h.municipios.empenhos;
     if (e && !e.sem_comparacao && (e.d_pago > 0 || e.d_empenhado > 0)) C.push([curta(e.data_arquivo), `<a href="/emendas">${[e.d_pago > 0 ? `${R(e.d_pago)} pagos` : '', e.d_empenhado > 0 ? `${R(e.d_empenhado)} empenhados` : ''].filter(Boolean).join(' e ')}</a> em emendas`]);
     if (m && m.n) {
-      C.push([`${m.de.slice(0, 7) === m.ate.slice(0, 7) ? +m.de.slice(8, 10) : curta(m.de)} a ${curta(m.ate)}`, `<a href="/emendas?aba=novos">${n(m.n)} empenhos de emenda</a>`]);
-      if (m.top.length) C.push(['O maior', `${lMun(m.top[0][0], m.top[0][1])} (${m.top[0][2]}), ${R(m.top[0][3])}`]);
+      const t = m.top[0];
+      C.push([`${m.de.slice(0, 7) === m.ate.slice(0, 7) ? +m.de.slice(8, 10) : curta(m.de)} a ${curta(m.ate)}`, `<a href="/emendas?aba=novos">${n(m.n)} empenhos de emenda</a>, ${R(m.com + m.sem)}${t ? `. A cidade que mais recebeu: ${lMun(t[0], t[1])} (${t[2]}), ${R(t[3])}` : ''}`]);
     }
-    const sobra = [...A.slice(2), ...B.slice(2), ...C.slice(2)];
-    let cols3 = [A, B, C].map(x => x.slice(0, 2));
+    const alto = sess.length || (h.mpvs_novas || []).length ? 3 : 2, sobra = [...A.slice(alto), ...B.slice(alto), ...C.slice(alto)];
+    let cols3 = [A, B, C].map(x => x.slice(0, alto));
     cols3.forEach(x => { while (x.length < 2 && sobra.length) x.push(sobra.shift()); });
     // num dia fraco (o recesso), o que há começa da esquerda, sem coluna vazia no meio
     if (cols3.some(x => !x.length)) { const t = cols3.flat(), k = t.length > 3 ? 2 : 1; cols3 = [0, 1, 2].map(i => t.slice(i * k, i * k + k)); }

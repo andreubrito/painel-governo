@@ -31,6 +31,10 @@ PARTIDOS_NOMES = {
     "AGIR": "AGIR", "MOBILIZA": "MOBILIZA", "PMB": "PMB", "DEMOCRATA": "DEMOCRATA", "PRTB": "PRTB", "PATRI": "PATRIOTA",
 }
 
+# Quem deixa o Senado em janeiro de 2027 para governar um estado, e o 1º suplente que assume, no partido em que ele está hoje: Agência Senado,
+# 25/10/2026 ("Fim da eleição define composição do Senado em 2027, com 13 partidos"). A API do Senado não traz o partido de suplente fora do cargo
+SUPLENTES_2027 = {"6337": ("Alex Diniz", "PL"), "6331": ("Luis Felipe Cunha", "PL"), "5525": ("Cheila Moreira", "PT")}
+
 
 def sem_acento(s):
     return "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn")
@@ -826,6 +830,14 @@ class Modelo:
             pid = f"senado-{e['sen_id']}"
             if pid in self.parl:
                 self.parl[pid]["senado_2027"] = {"origem": e.get("origem"), "partido": partido(e["partido"])}
+        # quem tem mandato até 2031 e foi eleito governador deixa a cadeira ao 1º suplente: a composição de 2027 conta o suplente, como o
+        # simulador de coalizões
+        self.suplentes_2027 = []
+        for e in self.eleitos_senado:
+            s = SUPLENTES_2027.get(e["sen_id"])
+            if s:
+                self.suplentes_2027.append({"id": f"senado-{e['sen_id']}", "nome": e["nome"], "uf": e["uf"], "partido": partido(e["partido"]), "suplente": s[0], "partido_suplente": partido(s[1])})
+                e["partido"] = s[1]
 
     # ------------------------------------------------------------------ governismo
     def _governismo(self):

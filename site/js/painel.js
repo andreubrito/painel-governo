@@ -847,7 +847,7 @@
     });
 
     if (CFG.demo) {
-      const f = document.getElementById('faixaDemo'); if (f) f.hidden = false;
+      const f = document.getElementById('semLogin'); if (f) f.hidden = false;
     } else if (document.getElementById('conta')) {
       fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(u => {
         if (!u || !u.email) return;

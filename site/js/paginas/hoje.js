@@ -68,7 +68,7 @@
       return { peso: urg.length ? 100 : 60, n: num(l.length), t, l: linhas(l, p => urg.length ? qual(p) : ddmm(p.fim), dias), r: '' };
     }
     const [dia, g] = por[0] || [];
-    return dia ? { peso: 25, n: ddmm(dia), t: `próxima data, daqui a ${pl(g[0].dias, 'dia', 'dias')}`, l: g.length > 3 ? por.slice(0, 3).map(porDia) : linhas(g, qual, new Set([dia])), r: '' }
+    return dia ? { peso: 40, n: ddmm(dia), t: `próxima data, daqui a ${pl(g[0].dias, 'dia', 'dias')}`, l: g.length > 3 ? por.slice(0, 3).map(porDia) : linhas(g, qual, new Set([dia])), r: '' }
       : { peso: 0, n: 'Sem prazo', t: `até ${ddmm((h.quadro || {}).ate || h.hoje)}`, l: [], r: 'Nenhuma medida provisória perde a validade e nenhum projeto espera sanção nesse período.' };
   }
   function quadroNovo(h) {

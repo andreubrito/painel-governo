@@ -60,9 +60,6 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .pular{position:absolute;left:8px;top:-70px;z-index:80;padding:12px 16px;border-radius:8px;background:var(--ink);color:var(--branco);font:500 15px/1.35 var(--txt);text-decoration:none;white-space:nowrap}
 .pular:hover{color:var(--branco)}
 .pular:focus{top:8px}
-.aviso-demo{background:var(--tinta);color:var(--sec);font:400 13px/1.4 var(--txt);padding:7px var(--m);text-align:center}
-.aviso-demo b{font-weight:500;color:var(--ink)}
-.aviso-demo a{color:inherit}
 .cs{position:sticky;top:0;z-index:41;font:400 16px/1.45 var(--txt);color:var(--ink);background:var(--branco);-webkit-font-smoothing:antialiased}
 .cs *{box-sizing:border-box}
 /* :where() deixa estas regras com peso zero: qualquer classe do cabeçalho as vence */
@@ -146,7 +143,6 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs-nav li.cs-nav__conta:not([hidden]){display:block;grid-column:1/-1;padding:10px 0;color:var(--sec);font-size:14px}
 }
 @media screen and (max-width:600px){
-  .aviso-demo__mais{display:none}
   .cs-nav__areas{grid-template-columns:minmax(0,1fr)}
   .cs-nav__sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
   .cs-nav__sub a{height:100%;line-height:1.2}
@@ -163,7 +159,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 }
 @media print{
   .cs{position:static;border-bottom:1px solid var(--line-2)}
-  .cs-nav,.cs__busca,.cs__bt,.aviso-demo,.pular{display:none!important}
+  .cs-nav,.cs__busca,.cs__bt,.pular{display:none!important}
 }
 /* <<< cabeçalho */
 
@@ -1291,9 +1287,9 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .tab th button::before{content:"";position:absolute;inset:-14px -8px}.tab th:last-child button::before{right:0}
   /* todo link do conteúdo responde ao toque em pelo menos 24 px de altura; os que são título de item ou atalho de
      página, em 44 px. A área cresce para cima e para baixo sem mudar o desenho nem a altura da linha */
-  .pg a,.rodape a,.aviso-demo a{position:relative}
-  .pg a::after,.rodape a::after,.aviso-demo a::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
-  .item__lado a::after,.bloco__top a::after,.blk__par a::after,.rodape a::after,.aviso-demo a::after,.agora li a::after{top:-7px;bottom:-7px}
+  .pg a,.rodape a{position:relative}
+  .pg a::after,.rodape a::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
+  .item__lado a::after,.bloco__top a::after,.blk__par a::after,.rodape a::after,.agora li a::after{top:-7px;bottom:-7px}
   .item__tit a::after,.blk__tit a::after,.blk__l1 a::after,.atalhos a::after,.trilha a::after{top:-15px;bottom:-15px}
   /* capa e fichas */
   .heroi{padding:40px 0 32px}.heroi h1{font-size:34px;line-height:40px}

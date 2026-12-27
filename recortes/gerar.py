@@ -694,6 +694,7 @@ class Recortes:
                 fora.sort(key=lambda x: x["data"], reverse=True)
             out[casa] = {"total": total, "em_exercicio": sum(atual.values()), "partidos": partidos, "blocos": blocos,
                          "mudancas": mov, "afastamentos": fora[:40], "eleitos_total": sum(eleitos.values()),
+                         "suplentes_2027": getattr(m, "suplentes_2027", []) if casa == "senado" else [],
                          "fonte": self._fonte(casa), "fonte_eleitos": self._fonte("tse")}
         gravar(self.saida, "bancadas.json", out)
 

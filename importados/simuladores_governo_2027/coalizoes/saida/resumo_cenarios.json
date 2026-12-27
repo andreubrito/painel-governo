@@ -4,14 +4,14 @@
    "nome": "Continuidade de Lula 3",
    "mediana": {
     "baseC": 331,
-    "baseS": 45,
+    "baseS": 44,
     "simC": 270,
     "sdC": 22,
-    "simS": 33.5,
+    "simS": 33.1,
     "sdS": 6.6,
     "abs": [
      79,
-     9
+     8
     ],
     "pec": [
      1,
@@ -19,17 +19,17 @@
     ],
     "veto": [
      100,
-     84
+     82
     ],
     "naoC": 134,
-    "naoS": 35.3
+    "naoS": 35.8
    },
    "dificil": {
     "baseC": 331,
-    "baseS": 45,
+    "baseS": 44,
     "simC": 234,
     "sdC": 21,
-    "simS": 24.5,
+    "simS": 24.2,
     "sdS": 5,
     "abs": [
      9,
@@ -41,24 +41,24 @@
     ],
     "veto": [
      100,
-     18
+     17
     ],
     "naoC": 170,
-    "naoS": 44.3
+    "naoS": 44.6
    }
   },
   {
    "nome": "Desenho noticiado (nov/2026)",
    "mediana": {
     "baseC": 358,
-    "baseS": 47,
+    "baseS": 46,
     "simC": 272,
     "sdC": 22,
-    "simS": 33.7,
-    "sdS": 6.5,
+    "simS": 33.3,
+    "sdS": 6.6,
     "abs": [
      81,
-     9
+     8
     ],
     "pec": [
      2,
@@ -66,17 +66,17 @@
     ],
     "veto": [
      100,
-     86
+     83
     ],
     "naoC": 132,
-    "naoS": 35.1
+    "naoS": 35.5
    },
    "dificil": {
     "baseC": 358,
-    "baseS": 47,
+    "baseS": 46,
     "simC": 237,
     "sdC": 21,
-    "simS": 24.7,
+    "simS": 24.4,
     "sdS": 5.1,
     "abs": [
      11,
@@ -88,10 +88,10 @@
     ],
     "veto": [
      100,
-     20
+     18
     ],
     "naoC": 168,
-    "naoS": 44.1
+    "naoS": 44.4
    }
   },
   {
@@ -101,11 +101,11 @@
     "baseS": 35,
     "simC": 266,
     "sdC": 22,
-    "simS": 32.5,
-    "sdS": 6.5,
+    "simS": 32.1,
+    "sdS": 6.6,
     "abs": [
      70,
-     6
+     5
     ],
     "pec": [
      1,
@@ -113,17 +113,17 @@
     ],
     "veto": [
      100,
-     79
+     77
     ],
     "naoC": 138,
-    "naoS": 36.4
+    "naoS": 36.7
    },
    "dificil": {
     "baseC": 271,
     "baseS": 35,
     "simC": 229,
     "sdC": 21,
-    "simS": 23.6,
+    "simS": 23.4,
     "sdS": 5,
     "abs": [
      5,
@@ -135,24 +135,24 @@
     ],
     "veto": [
      100,
-     13
+     12
     ],
     "naoC": 176,
-    "naoS": 45.2
+    "naoS": 45.4
    }
   },
   {
    "nome": "Coalizão ampla (PEC)",
    "mediana": {
     "baseC": 381,
-    "baseS": 49,
+    "baseS": 48,
     "simC": 273,
     "sdC": 22,
-    "simS": 34,
-    "sdS": 6.6,
+    "simS": 33.6,
+    "sdS": 6.7,
     "abs": [
      83,
-     10
+     9
     ],
     "pec": [
      2,
@@ -160,17 +160,17 @@
     ],
     "veto": [
      100,
-     87
+     84
     ],
     "naoC": 132,
-    "naoS": 34.8
+    "naoS": 35.3
    },
    "dificil": {
     "baseC": 381,
-    "baseS": 49,
+    "baseS": 48,
     "simC": 238,
     "sdC": 21,
-    "simS": 24.9,
+    "simS": 24.6,
     "sdS": 5.1,
     "abs": [
      13,
@@ -182,10 +182,10 @@
     ],
     "veto": [
      100,
-     21
+     19
     ],
     "naoC": 166,
-    "naoS": 43.9
+    "naoS": 44.3
    }
   },
   {
@@ -195,11 +195,11 @@
     "baseS": 16,
     "simC": 257,
     "sdC": 24,
-    "simS": 31.2,
-    "sdS": 6.6,
+    "simS": 30.9,
+    "sdS": 6.7,
     "abs": [
      51,
-     4
+     3
     ],
     "pec": [
      0,
@@ -207,17 +207,17 @@
     ],
     "veto": [
      100,
-     71
+     69
     ],
     "naoC": 147,
-    "naoS": 37.6
+    "naoS": 38
    },
    "dificil": {
     "baseC": 124,
     "baseS": 16,
     "simC": 216,
     "sdC": 23,
-    "simS": 22.1,
+    "simS": 21.9,
     "sdS": 5.1,
     "abs": [
      1,
@@ -229,24 +229,24 @@
     ],
     "veto": [
      100,
-     8
+     7
     ],
     "naoC": 188,
-    "naoS": 46.8
+    "naoS": 47
    }
   },
   {
    "nome": "Repartição pela fidelidade",
    "mediana": {
     "baseC": 358,
-    "baseS": 47,
+    "baseS": 46,
     "simC": 272,
     "sdC": 22,
-    "simS": 33.7,
-    "sdS": 6.5,
+    "simS": 33.3,
+    "sdS": 6.6,
     "abs": [
      81,
-     9
+     8
     ],
     "pec": [
      2,
@@ -254,17 +254,17 @@
     ],
     "veto": [
      100,
-     86
+     83
     ],
     "naoC": 132,
-    "naoS": 35.1
+    "naoS": 35.5
    },
    "dificil": {
     "baseC": 358,
-    "baseS": 47,
+    "baseS": 46,
     "simC": 237,
     "sdC": 21,
-    "simS": 24.7,
+    "simS": 24.4,
     "sdS": 5.1,
     "abs": [
      11,
@@ -276,19 +276,19 @@
     ],
     "veto": [
      100,
-     20
+     18
     ],
     "naoC": 168,
-    "naoS": 44.1
+    "naoS": 44.4
    }
   }
  ],
  "sen": {
   "REPUBLICANOS": 5,
   "PSB": 4,
-  "PL": 28,
+  "PL": 29,
   "PT": 10,
-  "UNIÃO": 6,
+  "UNIÃO": 5,
   "PP": 6,
   "PSD": 4,
   "MDB": 8,

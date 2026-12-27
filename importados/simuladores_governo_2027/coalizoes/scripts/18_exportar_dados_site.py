@@ -94,7 +94,7 @@ def th_sen(sen_id, partido, nome_civil=""):
         pc = mdi.partido[d]; dev = mdi.theta[d] - (mp.th[pc] if pc in mp.index else 0)
         return th_part_sen(partido) + b_ * dev, float(sp.pr.get(partido, msn.presenca.mean())), 2
     return th_part_sen(partido), float(sp.pr.get(partido, msn.presenca.mean())), 0
-GOVS = {"Sergio Moro": ("Luis Felipe Cunha", "UNIÃO"), "Cleitinho": ("Alex Diniz", "PL"), "Omar Aziz": ("Cheila Moreira", "PT")}
+GOVS = {"Sergio Moro": ("Luis Felipe Cunha", "PL"), "Cleitinho": ("Alex Diniz", "PL"), "Omar Aziz": ("Cheila Moreira", "PT")}
 sen = []
 for r in s27.itertuples():
     p = r.partido if r.partido != "S/PARTIDO" else "S/PART"

@@ -180,29 +180,29 @@
   "bytes": 349890
  },
  "coalizoes/saida/Comissoes_e_Blocos_2027.html": {
-  "md5": "15398911dbacaf41ad1a0f52b3217175",
-  "md5_sem_data": "79904b86973fbe53abfd25134ad956fa",
-  "bytes": 230435
+  "md5": "10b7587511edcf382528848d7411085a",
+  "md5_sem_data": "1c91ca29bc1aa21c103fcda76d44d754",
+  "bytes": 230423
  },
  "coalizoes/saida/Simulador_de_Coalizoes_2027.html": {
-  "md5": "7bcc0183a255ec3082f0bbeddf1feb18",
-  "md5_sem_data": "56270e3faed0094e9107c69d49b6f47a",
-  "bytes": 1466875
+  "md5": "7d1db717d4f496bbaa353ae7fbb892b5",
+  "md5_sem_data": "ee0728249db7b20e30aed3f0c461f508",
+  "bytes": 1467105
  },
  "coalizoes/saida/coalizoes_dados.js": {
-  "md5": "4628a1bb86fec10889aeee94d84c52da",
-  "md5_sem_data": "6968a9070f3c6f0966cc0ab43b580b22",
-  "bytes": 167211
+  "md5": "6cd8b7b363e8d5047041af78072f8aae",
+  "md5_sem_data": "c99ab7a1b432431cb0ac39ba9bbc295f",
+  "bytes": 167208
  },
  "coalizoes/saida/comissoes_dados.js": {
-  "md5": "7b1821af7bcf2028a27a059a7759ce55",
-  "md5_sem_data": "1b17afefdccf862270bef785125eee53",
-  "bytes": 32673
+  "md5": "353d77c4022793cf1bad9538860a37d2",
+  "md5_sem_data": "4967fb27e0be114af7028a9b80821e83",
+  "bytes": 32661
  },
  "coalizoes/saida/resumo_cenarios.json": {
-  "md5": "96eddd448978823f69649571b63b406f",
-  "md5_sem_data": "96eddd448978823f69649571b63b406f",
-  "bytes": 3980
+  "md5": "6c6b63e5529d788f6a607bfcdb39df69",
+  "md5_sem_data": "6c6b63e5529d788f6a607bfcdb39df69",
+  "bytes": 3977
  },
  "coalizoes/saida/site/coalizoes.css": {
   "md5": "abc1544b22a02ae722041eccd0a02bec",
@@ -210,9 +210,9 @@
   "bytes": 147749
  },
  "coalizoes/saida/site/coalizoes.html": {
-  "md5": "d2d348e2a072d4f36b02e647a8287b31",
-  "md5_sem_data": "9ff5cbd00bc5d4a0aba85dc52c0716fc",
-  "bytes": 39965
+  "md5": "ddc9aeaa0cce6527427658ad9430707e",
+  "md5_sem_data": "b32c37f051473ac770df647512bce18e",
+  "bytes": 40198
  },
  "coalizoes/saida/site/coalizoes.js": {
   "md5": "a615f842d9f18678294c07368382e2cd",
@@ -225,7 +225,7 @@
   "bytes": 4440
  },
  "coalizoes/saida/site/comissoes.html": {
-  "md5": "d55f7239c3930a6b2f7b962672edb3cf",
+  "md5": "5b10d69d74e535d8fc646bd28c345862",
   "md5_sem_data": "86a4da56cbd62b6815d376432c44ae3a",
   "bytes": 18020
  },
@@ -235,13 +235,13 @@
   "bytes": 28924
  },
  "coalizoes/saida/site/data/coalizoes_dados.js": {
-  "md5": "4628a1bb86fec10889aeee94d84c52da",
-  "md5_sem_data": "6968a9070f3c6f0966cc0ab43b580b22",
-  "bytes": 167211
+  "md5": "6cd8b7b363e8d5047041af78072f8aae",
+  "md5_sem_data": "c99ab7a1b432431cb0ac39ba9bbc295f",
+  "bytes": 167208
  },
  "coalizoes/saida/site/data/comissoes_dados.js": {
-  "md5": "7b1821af7bcf2028a27a059a7759ce55",
-  "md5_sem_data": "1b17afefdccf862270bef785125eee53",
-  "bytes": 32673
+  "md5": "353d77c4022793cf1bad9538860a37d2",
+  "md5_sem_data": "4967fb27e0be114af7028a9b80821e83",
+  "bytes": 32661
  }
 }

@@ -19,7 +19,7 @@
   const el = id => document.getElementById(id);
   const pago = x => x.pago + (x.rap || 0), falta = x => Math.max(0, x.emp - pago(x)), pcPago = x => x.emp > 0 ? pc(100 * Math.min(1, pago(x) / x.emp), 0) : '';
 
-  let D, RES, form, ult, vez, ordem = P.param('ordem') === 'valor' ? 'valor' : '';   // o ranking começa por quem tem mais por pagar
+  let D, RES, form, ult, vez, ordem = P.param('ordem') === 'falta' ? 'falta' : '';   // o ranking começa pelo maior empenho; quem tem mais por pagar fica a um toque
   const guarda = {}, uma = u => guarda[u] || (guarda[u] = json(u)), carregaAno = a => uma(`emendas/ano-${a}.json`);
 
   function destino(loc, uf) {
@@ -71,9 +71,9 @@
     const barras = (l, rot, k = 8) => Q.bh(l.slice(0, k).map(x => [rot(x), R(x.emp), x.emp, pago(x)]));
     const liga = (aba, t, extra) => `<a class="ver" href="?${new URLSearchParams(Object.fromEntries(Object.entries(Object.assign({ ano: f.ano }, GRUPO[g][2], extra, { aba })).filter(x => x[1]))).toString()}">${t}</a>`;
     const areas = soma(ls, l => l[5]), autores = soma(ls, l => l[2]).map(x => Object.assign(x, { a: D.autores[x.k] }));
-    const rank = (k, qt) => { const l = autores.filter(x => grupoDoAutor(x.a) === k).sort((a, b) => ordem ? b.emp - a.emp : falta(b) - falta(a)); return Q.rank(l.slice(0, qt).map(x => ({ foto: fotoAutor(x.a), nome: k === 'b' ? (UFS[x.a.uf] || x.a.n) : x.a.n.replace(/^Comissão (de|do|da|dos|das|sobre) /, ''), part: k === 'd' || k === 's' ? [part(x.a.partido), x.a.uf].filter(Boolean).join('-') : '', v: x.emp, pago: pago(x), txt: R(ordem ? x.emp : falta(x)), el: 1, d: `${R(x.emp)} empenhados em ${plural(x.n, 'emenda', 'emendas')}<br>${R(pago(x))} já pagos, ${pcPago(x)}<br>${R(falta(x))} por pagar`, url: x.a.pid ? '/parlamentar?id=' + encodeURIComponent(x.a.pid) + '&aba=emendas' : k === 'b' && x.a.uf ? '/estado?uf=' + x.a.uf + '&aba=emendas&tipo=b' : null }))); };
+    const rank = (k, qt) => { const l = autores.filter(x => grupoDoAutor(x.a) === k).sort((a, b) => ordem ? falta(b) - falta(a) : b.emp - a.emp); return Q.rank(l.slice(0, qt).map(x => ({ foto: fotoAutor(x.a), nome: k === 'b' ? (UFS[x.a.uf] || x.a.n) : x.a.n.replace(/^Comissão (de|do|da|dos|das|sobre) /, ''), part: k === 'd' || k === 's' ? [part(x.a.partido), x.a.uf].filter(Boolean).join('-') : '', v: x.emp, pago: pago(x), txt: R(ordem ? falta(x) : x.emp), el: 1, d: `${R(x.emp)} empenhados em ${plural(x.n, 'emenda', 'emendas')}<br>${R(pago(x))} já pagos, ${pcPago(x)}<br>${R(falta(x))} por pagar`, url: x.a.pid ? '/parlamentar?id=' + encodeURIComponent(x.a.pid) + '&aba=emendas' : k === 'b' && x.a.uf ? '/estado?uf=' + x.a.uf + '&aba=emendas&tipo=b' : null }))); };
     const filtroG = k => ({ tipo: '', casa: '', ...GRUPO[k][2] }), conta = k => autores.filter(x => grupoDoAutor(x.a) === k).length;
-    const quadroRank = (k, qt, c = 't') => !conta(k) ? '' : q(c, GRUPO[k][3], ordem ? 'Do maior empenho para o menor' : 'De quem tem mais por pagar para quem tem menos', rank(k, qt) + (conta(k) > qt ? liga('autores', `Ver ${k === 'd' || k === 's' ? 'os' : 'as'} ${n(conta(k))}`, filtroG(k)) : ''));
+    const quadroRank = (k, qt, c = 't') => !conta(k) ? '' : q(c, GRUPO[k][3], ordem ? 'De quem tem mais por pagar para quem tem menos' : 'Do maior empenho para o menor', rank(k, qt) + (conta(k) > qt ? liga('autores', `Ver ${k === 'd' || k === 's' ? 'os' : 'as'} ${n(conta(k))}`, filtroG(k)) : ''));
     const partidos = soma(ls.filter(l => D.autores[l[2]].pid && D.autores[l[2]].partido), l => D.autores[l[2]].partido);
     const quadroPart = (c = 't', k = 8) => partidos.length ? q(c, 'Partidos', 'Só emendas individuais, pelo partido atual', barras(partidos, x => Q.lk('/partido?sigla=' + encodeURIComponent(x.k) + '&aba=emendas', esc(part(x.k))), k) + liga('partidos', partidos.length === 1 ? 'Ver o partido' : `Ver os ${partidos.length}`)) : '';
     // três quadros na primeira linha e o resto na segunda; no começo do ano, um tipo de autor pode ainda não ter empenho e o quadro dele não sai
@@ -86,8 +86,8 @@
     const F0 = v => 'R$ ' + num(Math.round(v)), vs = br.uf.map(([s]) => porUf[s] && pop[s] ? porUf[s].emp / pop[s] : 0), qt = P.quintos(vs, F0);
     const onde = fx(q('t', 'Para onde foi', `Empenhado por habitante, ${rotAno}, em reais`, `<div class="mapa-em"></div><div class="escala-cx escala-cx--claro">${qt.escala}</div>`),
       q('t', 'Estados', 'Os que mais receberam, no total', barras(ufs.filter(x => x.k !== '-'), x => `<span class="com-band">${P.bandeira(x.k, 'band--fio')}${Q.lk('/estado?uf=' + x.k + '&aba=emendas', UFS[x.k])}</span>`, 10) + liga('estados', 'Ver os 27') + (semUf && semUf.emp > 0 ? `<p class="fonte">Fora do mapa: ${R(semUf.emp)} para programas nacionais, regiões ou o exterior.</p>` : '')), quadroCid('t', 10));
-    const quem = (...qs) => `<section class="fx cel5"><div class="q i"><div class="topo-l"><div><h2>De quem são</h2><p class="sub">Todo deputado tem o mesmo limite de emendas individuais por ano, e todo senador também: o que muda é quanto já foi pago. Bancadas e comissões têm valores diferentes.</p></div>
-      <div class="ord" role="group" aria-label="Ordem dos rankings"><button type="button" data-ordem="" aria-pressed="${!ordem}">Falta pagar</button><button type="button" data-ordem="valor" aria-pressed="${!!ordem}">Empenhado</button></div></div></div>${qs.filter(Boolean).join('')}</section>`;
+    const quem = (...qs) => `<section class="fx cel5"><div class="q i"><div class="topo-l"><div><h2>De quem são</h2><p class="sub">Todo deputado tem o mesmo limite de emendas individuais por ano, e todo senador também: os valores são parecidos, e o que muda é quanto já foi pago. Bancadas e comissões têm valores diferentes.</p></div>
+      <div class="ord" role="group" aria-label="Ordem dos rankings"><button type="button" data-ordem="" aria-pressed="${!ordem}">Empenhado</button><button type="button" data-ordem="falta" aria-pressed="${!!ordem}">Falta pagar</button></div></div></div>${qs.filter(Boolean).join('')}</section>`;
 
     const nv = (RES.novos[g] || {}), novos = nv.l && nv.l.length ? fx(q('i', `<b>${Rx(nv.v)}</b> em empenhos novos, de ${data(RES.de).slice(0, 5)} a ${data(RES.ate).slice(0, 5)}`, `Os maiores entre ${plural(nv.n, 'empenho', 'empenhos')} da última semana do arquivo${g === '*' ? '' : ', só ' + por}`, tabelaNovos(nv.l) + liga('novos', 'Ver o que mudou a cada dia'))) : '';
     const serie = g === '*' ? fx(q('i', `Empenhado por ano, de ${D.anos[0]} a ${ult}`, 'Por tipo de emenda, em reais de cada ano', '<div class="grafico" id="gSerie" role="img" aria-label="Valor empenhado das emendas por ano e tipo"></div><div id="tSerie"></div>')) : '';
@@ -100,7 +100,7 @@
   // quanto já tinha saído na mesma data de cada ano: compara o ano em curso com os que já fecharam
   function anteriores(g, ano) {
     const l = ((RES.ate_dia || {})[g] || []).slice(-4).reverse(), d = new Date(RES.ate + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
-    return l.length < 2 ? '' : `<h3 class="tit3">Até ${d} de cada ano</h3>${Q.tq([['Orçamento de'], ['Empenhado', 1], ['Pago no ano', 1], ['Parte paga', 1]], l.map(x => [x[0] === ano ? `<b>${x[0]}</b>` : x[0], R(x[1]), R(x[2]), x[1] ? pc(100 * x[2] / x[1], 0) : '—']))}`;
+    return l.length < 2 ? '' : `<h3 class="tit3">Até ${d} de cada ano</h3>${Q.tq([['Orçamento de'], ['Empenhado', 1], ['Já pago', 1], ['Parte paga', 1]], l.map(x => [x[0] === ano ? `<b>${x[0]}</b>` : x[0], R(x[1]), R(x[2]), x[1] ? pc(100 * x[2] / x[1], 0) : '—']))}<p class="fonte">É o total do ano menos o que saiu depois dessa data. Empenho anulado não conta.</p>`;
   }
   // linha = [dia, código, autor, ibge, cidade, uf, ação, valor]
   const tabelaNovos = l => `<table class="tq emt emt--3"><thead><tr><th scope="col">Emenda</th><th scope="col">Autor</th><th scope="col">Para onde</th><th scope="col" class="n">Empenhado</th></tr></thead><tbody>${l.map(x => { const a = D.autores[x[2]] || { n: 'Autor não informado', t: 'outro' }; return `<tr><td>${esc(x[6])}<span class="sub"><a class="liga" href="${portal(x[1])}" target="_blank" rel="noopener" title="Abrir a emenda ${esc(x[1])} no Portal da Transparência">${esc(String(x[1]).slice(0, 4))}</a>, empenho de ${data(x[0])}</span></td><td>${Q.pes(fotoAutor(a), nomeAutor(a), esc(quemE(a)))}</td><td>${x[3] ? `${lMun(x[3], x[4])} <span class="nada">${esc(x[5])}</span>` : x[5] ? P.lEst(x[5], UFS[x[5]]) + '<span class="sub">sem cidade definida</span>' : 'Sem estado definido'}</td><td class="n">${R(x[7])}</td></tr>`; }).join('')}</tbody></table>`;
@@ -136,7 +136,7 @@
     el('cif').innerHTML = t.n ? `<p class="frase"><b>${Rx(t.emp)}</b> empenhados em ${plural(t.n, 'emenda', 'emendas')} de ${rotAno}, <b>${pcPago(t) || '0%'}</b> já pagos</p>` : '';
     el('fig').innerHTML = '';
     if (aba === 'novos') return novos(f, f.area ? l => ok(l.slice(0, 5).concat([+f.area], l.slice(6))) : ok, vale);
-    if (aba === 'municipios') return municipios(ok, anos, rotAno, f, vale);
+    if (aba === 'municipios') return municipios(ok, anos, rotAno, f, vale, t.emp);
     if (!ls.length) { el('cif').innerHTML = Q.nada('Nenhuma emenda com estes filtros.'); el('subCorte').textContent = ''; el('t').innerHTML = ''; return; }
     const filtroLink = (k, v) => { const p = new URLSearchParams(location.search); p.set(k, v); p.set('aba', 'emendas'); return '?' + p.toString(); };
     const nLink = (k, v) => ({ id: 'n', rot: 'Emendas', cls: 'n', ordem: 'desc', html: x => `<a href="${filtroLink(k, v ? v(x) : x.k)}">${num(x.n)}</a>`, csv: x => x.n });
@@ -201,7 +201,7 @@
   }
 
   // por município de aplicação: vem das notas de empenho, não do arquivo de emendas, que só traz o município em parte das linhas
-  async function municipios(ok, anos, rotAno, f, vale) {
+  async function municipios(ok, anos, rotAno, f, vale, total) {
     const alvo = el('t'), umaUf = UFS[f.uf];
     el('subCorte').textContent = 'Cidade onde o dinheiro é aplicado, segundo as notas de empenho.' + (umaUf ? '' : ' Escolha um estado para ver o mapa das cidades.') + ' Na barra, a parte escura já foi paga.';
     alvo.innerHTML = '<p class="carregando">Carregando os municípios…</p>';
@@ -219,8 +219,8 @@
     g.delete('-');
     const ls = [...g.values()].map(x => { const m = nomes.get(x.k) || [x.k, 'Município ' + x.k, '']; return { id: x.k, nome: m[1], uf: m[2], na: x.autores.size, emp: x.emp, pago: x.pago }; }), com = Q.soma(ls, 'emp');
     if (!ls.length && !sem.emp) { el('cif').innerHTML = Q.nada('Nenhuma emenda com estes filtros.'); el('subCorte').textContent = ''; alvo.innerHTML = ''; return; }
-    el('cif').innerHTML = `<p class="frase"><b>${Rx(com)}</b> com cidade definida, em ${plural(ls.length, 'município', 'municípios')}, e <b>${Rx(sem.emp)}</b> sem município identificado</p>`;
-    alvo.innerHTML = `<div id="tMun"></div><p class="fonte">Soma das notas de empenho das emendas de ${rotAno}, emitidas até ${data(ds[ds.length - 1].ate)}, sem descontar as anuladas. O que a fonte não liga a um município fica fora da tabela, sem rateio. <a href="/sobre#municipios">Método</a></p>`;
+    el('cif').innerHTML = `<p class="frase"><b>${Rx(com)}</b> com cidade definida, em ${plural(ls.length, 'município', 'municípios')}${total - com > 5e4 ? `, e <b>${Rx(total - com)}</b> sem cidade, dos <b>${Rx(total)}</b> empenhados em ${rotAno}` : ''}</p>`;
+    alvo.innerHTML = `<div id="tMun"></div><p class="fonte">Soma das notas de empenho das emendas de ${rotAno}, emitidas até ${data(ds[ds.length - 1].ate)}. A fonte não desconta da nota o que foi anulado depois, então o valor de uma cidade pode passar um pouco do que valeu. O que ela não liga a um município fica fora da tabela, sem rateio. <a href="/sobre#municipios">Método</a></p>`;
     if (umaUf) mapaEBarras(ls, f.uf, rotAno, vale);
     const cel = celular(x => `${lMun(x.id, x.nome)} <span class="nada">${x.uf}</span>`, x => plural(x.na, 'autor', 'autores'));
     P.tabela('#tMun', { linhas: ls, nomeCsv: 'emendas_por_municipio_' + rotAno.replace(/ /g, '_'), ordenar: 'emp', dir: 'desc', limite: 20, passo: 200, vazio: 'Nenhum município com estes filtros.', contagem: k => plural(k, 'município', 'municípios'), celular: x => cel(x, ls),

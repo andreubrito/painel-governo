@@ -322,17 +322,19 @@ class _Gerador:
                 f"""select d.ibge, ai, tipo, coalesce(funcao, 'Sem informação'), coalesce(m.uf, d.uf), count(distinct codigo), sum(empenhado), sum(pago)
                     from d left join mun m on m.ibge = d.ibge where ano_emenda = {ano} and ai is not null group by all order by 1, 2""")]
             self.gravar(self.saida, f"emendas/mun-{ano}.json", {"ano": ano, "ate": self.emendas_ate, "linhas": ls, "fonte": self.fonte("empenhos")})
-            tot, sem = sum(x[6] for x in ls), sum(x[6] for x in ls if not x[0])
-            self.sem_mun.append([ano, _r(tot), _r(sem)])
-        # Hoje: empenhos dos últimos dias do arquivo
+            # o total é o oficial do ano, o mesmo da página Emendas; as notas dizem quanto dele tem cidade, e o resto não tem
+            com, tot = sum(x[6] for x in ls if x[0]), sum(x[3] for x in self.em["grupos"] if x[1] == ano)
+            self.sem_mun.append([ano, _r(tot), _r(max(0, tot - com))])
+        # a semana mais nova do arquivo, na mesma conta da aba "Empenhos novos" de Emendas: uma emenda para um destino é um empenho, só
+        # dos orçamentos de EMENDAS_DESDE em diante
         de = ate - dt.timedelta(days=DIAS_HOJE - 1)
-        n, nm, com, sem = q(f"""select count(*), count(distinct ibge), sum(empenhado) filter (ibge is not null), sum(empenhado) filter (ibge is null)
-                                from d where fase = 'emp' and empenhado > 0 and data >= '{de}'""")[0]
+        nm, com, sem = q(f"""select count(distinct ibge), sum(empenhado) filter (ibge is not null), sum(empenhado) filter (ibge is null)
+                             from e23 where empenhado > 0 and data >= '{de}'""")[0]
         top = [[i, self.T.lista[i]["nome"], self.T.lista[i]["uf"], _r(v), k] for i, v, k in q(
-            f"""select ibge, sum(empenhado), count(distinct codigo) from d where fase = 'emp' and data >= '{de}' and ibge is not null
-                group by 1 having sum(empenhado) > 0 order by 2 desc, 1""")]
+            f"""select ibge, sum(empenhado), count(distinct codigo) from e23 where empenhado > 0 and data >= '{de}' and ibge is not null
+                group by 1 order by 2 desc, 1""")]
         self.novos, top = top, top[:8]             # todos vão ao mapa da capa
-        self.nac["empenhos"] = {"de": de.isoformat(), "ate": self.emendas_ate, "n": n, "municipios": nm, "com": _r(com), "sem": _r(sem), "top": top}
+        self.nac["empenhos"] = {"de": de.isoformat(), "ate": self.emendas_ate, "n": self.n_semana, "municipios": nm, "com": _r(com), "sem": _r(sem), "top": top}
 
     def _uma_a_uma(self, autores):
         """As emendas dos orçamentos de EMENDAS_DESDE em diante, uma linha por emenda, na ficha de cada cidade e na de cada estado.
@@ -373,6 +375,8 @@ class _Gerador:
         for uf, ano, em, pg in q("select ufm, ano_emenda, sum(empenhado), sum(pago) from e23 where ufm is not null group by all order by 1, 2"):
             if uf in self.e:
                 self.e[uf].setdefault("em_anos", []).append([ano, _i(em), _i(pg)])
+        # Brasília quase não aparece nas notas: o dinheiro sai para o Distrito Federal. [empenhado, pago] sem a parte registrada na cidade
+        self.em_df = [_i(v) for v in q("select coalesce(sum(empenhado), 0), coalesce(sum(pago), 0) from e23 where ufm = 'DF' and ibge is null")[0]]
         # as cidades que mais receberam, no total e por tipo de autor
         con.execute("create table ta(ai integer, t varchar)")
         con.executemany("insert into ta values (?, ?)", [(k, self.nomes["autores"].lista[autor(k, None)][2]) for (k,) in q("select distinct ai from e23 where ai is not null")])
@@ -395,17 +399,21 @@ class _Gerador:
                                 where empenhado > 0 and ano = ano_emenda group by all"""):
             for g in ("*", t):
                 mes[g][a][m - 1] += _i(em)
-        # quanto já tinha saído nesta mesma data em cada ano, para comparar anos incompletos com completos
+        # quanto já tinha saído nesta mesma data em cada ano, para comparar anos incompletos com completos: o total oficial do ano menos o
+        # que saiu depois da data. O do ano em curso fica igual ao da página, e nota anulada não conta em ano nenhum
         fim = dt.date.fromisoformat(self.emendas_ate)
-        ate_dia = defaultdict(list)
-        for t, a, em, pg in q(f"""with s as (select coalesce(t, 'r') as t, ano_emenda as a, sum(empenhado) as em, sum(pago) as pg from e23 left join ta using (ai)
-                                             where ano = ano_emenda and strftime(data, '%m-%d') <= '{fim:%m-%d}' group by all)
-                                  select t, a, em, pg from s union all select '*', a, sum(em), sum(pg) from s group by a order by 1, 2"""):
-            ate_dia[t].append([a, _i(em), _i(pg)])
+        depois = {(t, a): (float(em or 0), float(pg or 0)) for t, a, em, pg in q(f"""
+            select coalesce(t, 'r'), ano_emenda, sum(empenhado), sum(pago) from e23 left join ta using (ai)
+            where data > make_date(ano_emenda, {fim.month}, least({fim.day}, day(last_day(make_date(ano_emenda, {fim.month}, 1))))) group by all""")}
+        ate_dia = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
+        for t, a, _n, em, pg in self.em["grupos"]:
+            if a >= EMENDAS_DESDE:
+                d_em, d_pg = depois.get((t, a), (0, 0))
+                for g in ("*", t):
+                    ate_dia[g][a][0] += max(0, em - d_em)
+                    ate_dia[g][a][1] += max(0, pg - d_pg)
         # o ano em que nada tinha saído até esta data também conta: aparece com zero, em vez de sumir da comparação
-        for l in ate_dia.values():
-            l += [[a, 0, 0] for a in range(EMENDAS_DESDE, self.anos_em[-1] + 1) if a not in {x[0] for x in l}]
-            l.sort()
+        ate_dia = {g: [[a, *(_i(v) for v in x[a])] for a in range(EMENDAS_DESDE, self.anos_em[-1] + 1)] for g, x in ate_dia.items()}
         cidades = defaultdict(lambda: defaultdict(list))
         for t, a, i, em, pg in q("""with s as (select coalesce(t, 'r') as t, ano_emenda as a, ibge, sum(empenhado) as em, sum(pago) as pg
                                                from e23 left join ta using (ai) where ibge is not null group by all),
@@ -423,6 +431,7 @@ class _Gerador:
                 from g qualify row_number() over (partition by t order by em desc, codigo, ibge) <= 10 order by t, em desc"""):
             x = novos.setdefault(t, {"n": n, "v": _i(tot), "l": []})
             x["l"].append([d.isoformat(), cod, ai, i, lista[i]["nome"] if i else None, uf, acoes.curta(nome_acao(None, ac)) or self.acao(None, ac), _i(em)])
+        self.n_semana = (novos.get("*") or {"n": 0})["n"]
         self.gravar(self.saida, "emendas/resumo.json", {
             "de": de.isoformat(), "ate": self.emendas_ate, "mes": {g: sorted([a, v] for a, v in x.items()) for g, x in mes.items()},
             "ate_dia": ate_dia, "cidades": cidades, "novos": novos, "fonte": self.fonte("empenhos")})
@@ -852,7 +861,7 @@ class _Gerador:
         ref = {
             "ibge": self.anos_ibge | {"pib_hab": self.pib_hab.get("BR")},
             "rep": self.tem["transferencias"] and {"anos": self.anos, "ano": self.anos[-1], "meses": self.meses, "incompletos": self.incompletos, "ano_cheio": self.ano_cheio, "blocos": dict(BLOCOS)},
-            "em": bool(getattr(self, "emendas_ate", None)) and {"ate": self.emendas_ate, "anos": self.anos_em, "ano": self.ano_em},
+            "em": bool(getattr(self, "emendas_ate", None)) and {"ate": self.emendas_ate, "anos": self.anos_em, "ano": self.ano_em, "df": self.em_df},
             "bf": self.tem["bolsa_familia"] and {"meses": self.meses_bf},
             "mcmv": self.tem["mcmv"] and {"ogu": self.resumo["mcmv"].get("referencia_ogu"), "fgts": self.resumo["mcmv"].get("referencia_fgts")},
             "mm": self.tem["mais_medicos"] and {"em": self.resumo["mais_medicos"].get("referencia")},
