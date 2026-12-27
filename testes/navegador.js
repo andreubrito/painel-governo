@@ -1637,6 +1637,15 @@ const letraEToque = () => {
       }
       const dl = Object.values(dicas);
       confere(dl.every(x => /^\d{4}$/.test(x.ano) && x.ano === dl[0].ano && x.perto && x.sobra <= 0 && !x.erros.length) && dicas[1366].z === 1 && dicas[1920].z === 1.25 && dicas[2560].z === 1.25 && dicas['sem a medida'].z === 1, `telão: 25% maior a partir de 1.800 pixels, e o gráfico (${dl[0].ano}) e as dicas respondem no lugar do cursor, também no navegador que não informa a ampliação`, dicas);
+      // ponto feito com traço de comprimento zero: na tela ampliada, o Firefox o estica e o gráfico vira um borrão (visto no 162, em 27/12/2026)
+      {
+        const { ctx, pg, vai } = await abrir(1920, 1080), r = {};
+        try {
+          for (const rota of ['/', '/parlamentar?id=camara-160541&aba=votos']) { await vai(rota); r[rota] = await pg.evaluate(() => { const l = [...document.querySelectorAll('svg path')].map(e => e.getAttribute('d') || ''); return [l.filter(d => /h\.01/.test(d)).length, l.filter(d => /[hvHVlL] ?-?0(?![.\d])(?=[mMzZ]|$)/.test(d)).length]; }); }
+          confere(Object.values(r).every(([pontos, zero]) => pontos > 0 && zero === 0), 'os pontos dos gráficos têm comprimento, para o Firefox não os esticar no telão', r);
+        } catch (e) { confere(false, 'pontos dos gráficos no telão', { erro: e.message.slice(0, 200) }); }
+        await ctx.close();
+      }
       // a foto de quem governa que não chega (ou que o navegador não sabe abrir) dá lugar às iniciais, sem quadro quebrado
       {
         const { ctx, pg, vai } = await abrir(1280), r = {};

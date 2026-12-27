@@ -445,10 +445,11 @@ O André pediu uma avaliação de como melhorar o que o site já tem (uso, compo
 - **Bancadas** escreve embaixo do gráfico, na ordem do desenho, os partidos sem espaço para o nome. **Proposições** mostra a comissão pela sigla, com o nome inteiro na dica (`P.orgaoCurto`); o CSV leva o nome inteiro.
 - **Marcas de votação** (`.mks`): as áreas de clique se encostam e passam da altura do desenho; no toque, o primeiro diz qual é a votação e o segundo abre.
 - **Safari.** As páginas principais passaram também no motor do Safari (WebKitGTK 2.52.6): 19 em 390 pixels, 9 em 1.440 e 9 em 1.920, mais 19 passos de uso. Saíram dali e da tabela de compatibilidade do MDN quatro acertos: as dicas longe do cursor no telão (acima, em "Telão"), a foto de prefeito que não abre, a sigla de comissão sem o sublinhado e a dica do gráfico no toque. Duas regras ficam. O sublinhado com estilo, cor e espessura se escreve em propriedades separadas (`text-decoration-line`, `-style`, `-color`, `-thickness`): a forma curta só vale a partir do iOS 26.2, e `testes/conferir_cores.py` a reprova. E o que abre dica no toque sem ser link nem botão leva `cursor:pointer`, porque o iPhone só dá o clique ao que julga clicável.
+- **Firefox.** 28 páginas em 390, 1.440 e 1.920 pixels no Firefox 162, com os desenhos comparados um a um com os do Chrome. Um defeito: na tela ampliada, ele estica o ponto feito com traço de comprimento zero, e os gráficos de pontos da capa viravam riscos. O ponto agora tem um centésimo de comprimento (`h.01`, em `pontos()`, `pecas.js`), e o teste reprova o zero.
 - **Foto que não abre** vira as iniciais também na ficha da cidade: toda foto de pessoa passa por `Q.retrato`.
 - **Testes.** Bloco `acabamento` em `testes/navegador.js`; no bloco `apresentar`, o telão sem a medida e a foto que não abre.
 
-**Não conferido nos cinco pacotes:** celular e telão de verdade, Firefox, a prévia dentro do WhatsApp e gente usando o site.
+**Não conferido nos cinco pacotes:** celular e telão de verdade, a prévia dentro do WhatsApp e gente usando o site.
 
 ## Notas datadas
 

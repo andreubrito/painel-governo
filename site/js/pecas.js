@@ -212,12 +212,13 @@ window.Q = (function () {
     return `<div class="lin${fim ? ' r' : ''}${valores ? ' lin--v' : ''}" style="--y:${pe}px"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}><div style="position:relative;height:${h}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="height:100%" aria-hidden="true">${eixo.map(v => `<path class="g" d="M0 ${Y(v)}H100"/>`).join('')}${ser.slice().reverse().map(s => `<path class="${s.c}" d="${t(s)}"/>`).join('')}</svg>${eixo.map(v => `<span class="y" style="top:${Y(v)}%">${fmt(v)}</span>`).join('')}${ser.map((s, i) => `<i class="p ${s.c}" style="left:${X(ult(s)).toFixed(2)}%;top:${Y(s.v[ult(s)])}%"></i>${fim ? `<span class="f ${s.c}${antes[i] ? ' f--m' : ''}" style="top:${ys[i].toFixed(1)}px${antes[i] ? `;left:${X(ult(s)).toFixed(2)}%` : ''}">${esc(s.n)}</span>` : ''}`).reverse().join('')}${pontos}${ser[0].v.map((_, i) => { const a = Math.max(0, X(i - .5)); return `<span class="x" style="left:${a.toFixed(2)}%;width:${(Math.min(100, X(i + .5)) - a).toFixed(2)}%" data-d="${esc(dica(i))}"></span>`; }).join('')}</div>${rot ? `<div class="eixo">${rot.map((x, i) => `<span${valores ? ` style="left:${X(i).toFixed(2)}%"` : ''}>${x}</span>`).join('')}</div>` : ''}</div>`;
   }
   // nuvem de pontos: um traçado por cor, para ficar leve; PTS guarda o que cada ponto é, para a dica. p = [x, y, texto, endereço]
+  // cada ponto é um traço de ponta redonda com um centésimo de comprimento: com zero, o Firefox o estica na tela ampliada (painel.css, --z)
   const PTS = {};
   let ptk = 0;
   function pontos(W, H, dia, camadas, alt, extra = '', c = '') {
     const k = 'g' + ptk++;
     PTS[k] = camadas.flatMap(x => x.pts.filter(p => p[2]));
-    return `<svg class="pt ${c}" data-g="${k}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${camadas.map(x => `<path class="${x.c}" stroke-width="${x.d || dia}" d="${x.pts.map(p => `M${p[0]} ${p[1]}h0`).join('')}"/>`).join('')}${extra}<circle class="z" r="${(dia * .85).toFixed(1)}"/></svg>`;
+    return `<svg class="pt ${c}" data-g="${k}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${camadas.map(x => `<path class="${x.c}" stroke-width="${x.d || dia}" d="${x.pts.map(p => `M${p[0]} ${p[1]}h.01`).join('')}"/>`).join('')}${extra}<circle class="z" r="${(dia * .85).toFixed(1)}"/></svg>`;
   }
 
   // uma Casa inteira, um ponto por pessoa, empilhados em faixas do valor (0 a 100): quem vota mais com o governo fica à direita.
