@@ -3,6 +3,7 @@
   "selo": "Versão de teste",
   "descricao": "Congresso, emendas, estados e municípios num só lugar: dados públicos de órgãos oficiais, com fonte e data.",
   "endereco": "https://painel-governo.vercel.app",
+  "enderecos_antigos": [],
   "nota_provisoria": "Nome e selo provisórios. Para trocar, altere só este arquivo.",
   "ano_inicial": 2023,
   "legislatura_atual": 57,

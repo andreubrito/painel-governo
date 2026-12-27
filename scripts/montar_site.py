@@ -1,7 +1,7 @@
 """Monta o site estático em publico/: páginas, estilo, scripts, recortes e simuladores.
 
 Uso: python scripts/montar_site.py [--dados dados] [--saida publico]
-O nome e o selo vêm de config/site.json. Sem AUTH_JWT_SECRET no ambiente, o site é montado em modo de demonstração.
+O nome, o selo e o endereço vêm de config/site.json. Sem AUTH_JWT_SECRET no ambiente, o site é montado em modo de demonstração.
 """
 import argparse
 import hashlib
@@ -193,9 +193,10 @@ def montar(dados, saida, demo):
     resumos = ler_resumos(cfg)
     falha = ler(os.path.join(SITE, "parciais", "falha.js"))
     from recortes.fotos import sem_miniatura
-    painel = {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"],
+    painel = {"nome": cfg["nome"], "selo": cfg["selo"], "endereco": cfg["endereco"], "antigos": cfg["enderecos_antigos"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"],
               "resumos": {"n": len(resumos), "fatias": FATIAS_RESUMO}, "sem_foto": sem_miniatura(os.path.join(dados, "recortes")),
               "partidos": partidos_com_pagina(os.path.join(dados, "recortes"))}
+    mudou = f"<script>\n{ler(os.path.join(SITE, 'parciais', 'endereco.js'))}</script>\n" if cfg["enderecos_antigos"] else ""
     selo_min = cfg["selo"][:1].lower() + cfg["selo"][1:]
     sub = lambda t: t.replace("{{NOME}}", cfg["nome"]).replace("{{SELO}}", cfg["selo"]).replace("{{SELO_MIN}}", selo_min)
     paginas = 0
@@ -241,7 +242,7 @@ def montar(dados, saida, demo):
 <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo/painel.css?v={versoes['estilo/painel.css']}">
 <script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};</script>
-<script>
+{mudou}<script>
 {falha}</script>
 {chr(10).join(scripts)}
 </head>

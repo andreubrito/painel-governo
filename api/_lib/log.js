@@ -1,4 +1,4 @@
-// ── Painel de Governo — Log de acessos na planilha ──────────────────
+// ── Log de acessos na planilha ──────────────────────────────────────
 // Anexa linhas na aba "Acesso" da planilha Allow-list.
 // Colunas: timestamp | email | tipo | path | ip | user_agent
 // Tipos: login_magic, login_senha, pageview, logout
