@@ -2,7 +2,7 @@
 
 Grava em dados/base/senado/:
   senadores.json, detalhes.json (filiações, mandatos, comissões por senador)
-  blocos.json, liderancas.json, comissoes.json
+  blocos.json, liderancas.json, mesa.json, comissoes.json
   votacoes.json (votos nominais por ano), orientacoes.json
   agenda_plenario.json, agenda_comissoes.json, processos_pl.json
   processos_senado.json (situação, lei gerada, apelido e autoria de cada proposição que passou pelo Senado desde 2019)
@@ -19,7 +19,7 @@ import shutil
 import duckdb
 
 from .fontes import SENADO_API as API
-from .http import em_paralelo, gravar_json, json_de, porque
+from .http import em_paralelo, gravar_json, guardar_anterior, json_de, porque
 from .processo import CASAS, detalhe
 
 
@@ -87,6 +87,13 @@ def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_anterior=
     # 2. Blocos, lideranças, comissões
     gravar_json(p("blocos.json"), _lista(json_de(f"{API}/composicao/lista/blocos")["ListaBlocoParlamentar"]["Blocos"]["Bloco"]))
     gravar_json(p("liderancas.json"), json_de(f"{API}/composicao/lideranca?vigente=S"))
+    try:   # a Mesa (Comissão Diretora). Uma falha aqui não derruba a fonte
+        mesa = [x for c in _lista(json_de(f"{API}/composicao/mesaSF")["MesaSenado"]["Colegiados"]["Colegiado"]) for x in _lista(c["Cargos"]["Cargo"])]
+        if not any("PRESIDENTE" in _lista(x.get("Cargo")) for x in mesa):
+            raise ValueError("sem presidente na resposta")
+        gravar_json(p("mesa.json"), mesa)
+    except Exception as e:
+        guardar_anterior(p("mesa.json"), base_anterior, "Mesa do Senado", e, resumo)
     col = json_de(f"{API}/comissao/lista/colegiados")
     colegiados = _lista(col["ListaColegiados"]["Colegiados"]["Colegiado"])
     perm = [c for c in colegiados if c.get("SiglaCasa") == "SF" and (c.get("DescricaoTipoColegiado") or "").startswith("Comissão Permanente")]

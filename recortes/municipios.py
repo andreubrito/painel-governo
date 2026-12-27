@@ -12,6 +12,7 @@ Grava em recortes/:
   emendas/resumo.json        empenho mês a mês, cidades que mais receberam e maiores empenhos novos, no total e por quem mandou
   parlamentar_mun/<pid>.json os municípios de cada parlamentar: votos de 2026 e emendas
   busca_municipios.json      municípios e estados do índice de busca
+  busca_prefeitos.json       prefeitos e governadores eleitos do índice de busca
   mapa/                      o desenho de cada estado e do país (recortes/mapas.py)
   carta/                     os quadros do mapa das fichas, com rodovias, águas e cidades em volta (recortes/regiao.py)
 
@@ -733,6 +734,31 @@ class _Gerador:
                 "cargo_sit": n["situacao"], "cargo": n["nome"], "cargo_part": n["partido"], "cargo_part_atual": 0 if not n["partido_atual"] else 1 if n["partido_url"] else 2,      # 1 = lido em notícia ou ato, 2 = registro do TSE
                 "cargo_desde": n["desde"], "cargo_em": n["conferido_em"], "cargo_fontes": ", ".join(x["nome"] for x in n["fontes"]) or None, "cargo_grau": n["grau"], "cargo_motivo": n["motivo"]})
 
+    def _busca_prefeitos(self, estados):
+        """Quem a busca acha por "prefeito de Caruaru" ou "João Campos". Uma pessoa por posição, em colunas e na ordem do código do município: o
+        código vai como a diferença para o anterior, e o arquivo cai de 105 para 70 KB comprimidos.
+        situacao: 0 a confirmar (o nome é o de quem foi eleito), 1 no cargo, 2 vice no exercício, 3 interino, 4 eleito que saiu, 5 eleito afastado.
+        mulher: 0, 1 ou - (o TSE não informa). resto: as palavras do nome completo que o de urna não tem, para "sandro mabel" achar Mabel.
+        ano: o da eleição, só quando não é 2024. governadores: [estado, nome, partido], os eleitos em 2026."""
+        l = []
+        for i in sorted(self.T.lista):
+            p, c = self.f[i].get("prefeito") or {}, self.f[i].get("no_cargo") or {}
+            sit = 0 if not c.get("nome") else {"a_confirmar": 0, "vice_exercicio": 2, "interino": 3}.get(c["situacao"], 1)
+            if sit:
+                l.append((i, c["nome"], c["partido"], sit, c.get("mulher"), c.get("nome_completo"), 2024))
+            if p and (not sit or c["situacao"] not in ("eleito", "suplementar")):
+                l.append((i, p["urna"] or p["nome"], p["partido"], 0 if not sit else 5 if sit == 2 else 4, p.get("mulher"), p["nome"], int(p["data"][:4])))
+
+        def resto(completo, nome):
+            tem = set(chave_busca(nome).split()) | {"de", "da", "do", "das", "dos", "e"}
+            return " ".join(x for x in chave_busca(completo).split() if x not in tem)
+
+        ids = [int(x[0]) for x in l]
+        return {"id": [a - b for a, b in zip(ids, [0] + ids)], "nome": "|".join(x[1] for x in l), "partido": "|".join(x[2] or "" for x in l),
+                "situacao": "".join(str(x[3]) for x in l), "mulher": "".join("-" if x[4] is None else str(int(x[4])) for x in l),
+                "resto": "|".join(resto(x[5], x[1]) for x in l), "ano": {k: x[6] for k, x in enumerate(l) if x[6] != 2024},
+                "governadores": [[x[0], x[11][0], x[11][1]] for x in estados if x[11]]}
+
     # ------------------------------------------------------------------ mapas e fotos
     def desenhos(self):
         """Contorno de cada município, mapa de cada estado e as fotos de prefeitos e governadores. Uma falha aqui não tira a ficha do ar."""
@@ -913,6 +939,7 @@ class _Gerador:
             "sem_municipio": getattr(self, "sem_mun", []), "nacional": self.nac})
         self.gravar(self.saida, "busca_municipios.json", {"itens": [[i, x["nome"], x["uf"]] for i, x in sorted(self.T.lista.items(), key=lambda z: -(z[1]["pop"] or 0))],
                                                           "estados": [[uf, x["nome"]] for uf, x in self.T.ufs.items()]})
+        self.gravar(self.saida, "busca_prefeitos.json", self._busca_prefeitos(comp))
         # prefeitos por partido e estado, para a ficha do partido: [eleitos, habitantes, no cargo hoje, habitantes]
         pref = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0]))
         for i, n in self.lin.items():

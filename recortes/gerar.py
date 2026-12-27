@@ -467,6 +467,8 @@ class Recortes:
                 ba, bn = bancada.get(t, [0, 0])
                 trimestres.append({"t": t, "al": a, "n": n, "taxa": taxa(a, n), "b_n": bn, "b_taxa": taxa(ba, bn)})
             ficha, traj = dict(p), self.traj.get(pid)
+            if p.get("mesa"):
+                ficha["mesa"] = {k: p["mesa"][k] for k in ("cargo", "desde")}
             mandato = [{"data": (e["data"] or "")[:10], "texto": movimento_mandato(e.get("descricao"), p.get("sexo"))} for e in p.get("eventos") or []]
             ficha.update({"eventos": [e for i, e in enumerate(mandato) if e["texto"] and e not in mandato[:i]][-12:], "votos": votos, "n_votos_contra_governo": len(contra_gov), "n_votos_contra_partido": len(contra_part),
                           "autorias": aut, "n_autorias": len(todas), "n_primeiro_autor": sum(1 for a in todas if a["primeiro"]),
@@ -528,13 +530,13 @@ class Recortes:
     def _dica_parlamentares(self):
         """parlamentares_dica.json: o que a dica sobre o nome de um parlamentar mostra (site/js/painel.js). Só dado das
         Casas e do TSE, numa linha por parlamentar; o texto é montado no site com regra fixa."""
-        itens = {}
+        itens, preside = {}, {pid: o["sigla"] for pid, o in self._presidentes()}
         for pid, p in self.m.parl.items():
             g = p.get("governismo") or {}
             gp = self._gov_partido(p["casa"], p["partido"]) if g.get("votos") else {}
             itens[pid] = [p["nome"], p["casa"], p.get("sexo"), p.get("partido"), p.get("uf"), 1 if p.get("em_exercicio") else 0,
                           None if p.get("em_exercicio") else _fora_de_exercicio(p.get("situacao")), g.get("taxa"), g.get("votos") or 0,
-                          gp.get("taxa"), cargo_de_destaque(p), composicao_2027(p, self.traj.get(pid)), 1 if pid in self.fotos else 0]
+                          gp.get("taxa"), cargo_de_destaque(p, preside.get(pid)), composicao_2027(p, self.traj.get(pid)), 1 if pid in self.fotos else 0]
         datas = {f: (self.fontes_meta.get(f) or {}).get("atualizado_em") for f in ("camara", "senado", "tse")}
         gravar(self.saida, "parlamentares_dica.json", {
             "campos": ["nome", "casa", "sexo", "partido", "uf", "em_exercicio", "situacao", "governismo", "votos_com_orientacao",
@@ -699,6 +701,14 @@ class Recortes:
         gravar(self.saida, "bancadas.json", out)
 
     # ------------------------------------------------------------------ comissões
+    def _presidentes(self):
+        """(parlamentar, comissão) de cada presidência de comissão permanente. A Câmara diz isso no cargo do membro; o Senado, na mesa da comissão."""
+        for o in self.m.orgaos.values():
+            for x in o["membros"]:
+                if (x.get("cargo") or "").startswith("Presidente") or x.get("cargo_mesa") == "Presidente":
+                    yield x["pid"], o
+                    break
+
     def _comissoes(self):
         lst = []
         for oid, o in sorted(self.m.orgaos.items(), key=lambda x: (x[1]["casa"], x[1]["sigla"])):
@@ -1289,13 +1299,52 @@ class Recortes:
             "fontes": {"camara": self._fonte("camara"), "senado": self._fonte("senado"), "congresso": self._fonte("congresso")}})
 
     # ------------------------------------------------------------------ busca
+    def _cargos_da_busca(self):
+        """{parlamentar: [[cargo por extenso, o que a busca lê, ordem], ...]}, para "presidente da câmara", "líder do governo" e "presidente
+        da ccj" levarem à pessoa. Sai das mesmas listas da página Bancadas e comissões: as duas telas dizem o mesmo nome. A sigla do partido
+        vai entre chaves, e o site a troca pelo nome de uso; os outros nomes do cargo vão separados por |."""
+        m, out = self.m, defaultdict(list)
+        onde = {"camara": "na Câmara", "senado": "no Senado", "congresso": "no Congresso"}
+
+        def poe(pid, ordem, cargo, *mais):
+            if (m.parl.get(pid) or {}).get("em_exercicio") and all(cargo != x[0] for x in out[pid]):
+                out[pid].append([cargo, chave_busca("|".join((re.sub(r"[{}]", "", cargo), *(x for x in mais if x)))), ordem])
+
+        for pid, p in m.parl.items():
+            c = (p.get("mesa") or {}).get("cargo")
+            if c and c.startswith("Presidente"):   # quem preside o Senado preside o Congresso (Constituição, art. 57, § 5º)
+                poe(pid, 0, c, *(["presidente da câmara dos deputados"] if p["casa"] == "camara" else ["presidente do senado federal", "presidente do congresso nacional"]), "mesa diretora")
+            elif c:
+                poe(pid, 2, c, *(x for x in p["mesa"]["nos_dois_generos"] if x != c), "mesa diretora")
+        for l in self._lideres():
+            poe(l["id"], 1, f"Líder {'do' if l['papel'] == 'Governo' else 'da'} {l['papel']} {onde[l['casa']]}")
+        titulos = {"Líder": "Líder do {%s}", "Líder da federação": "Líder da federação do {%s}", "Liderança administrativa": "Líder administrativo do {%s}",
+                   "Representante": "Representante do {%s}"}
+        for s, f in self.fichas_partidos.items():
+            for casa, x in (f.get("casas") or {}).items():
+                if x.get("lider") and s != "S/PARTIDO":
+                    tit = titulos.get(x.get("lider_titulo"), titulos["Líder"])
+                    poe(x["lider"], 2, f"{tit % s} {onde[casa]}", *([] if tit == titulos["Líder"] else [f"líder do {s} {onde[casa]}"]), f["nome"])
+        for pid, p in m.parl.items():
+            for l in p.get("liderancas") or []:
+                cargo, bancada = l.get("cargo") or "", l.get("bancada") or ""
+                vice, geral = cargo.lower().startswith(("vice", "1º vice", "2º vice")), any(x in bancada for x in _LIDERANCA_ESPECIAL)
+                if cargo == "Presidente" and bancada:
+                    poe(pid, 4, f"Presidente do {{{_p(bancada)}}}", "presidente do partido", (self.fichas_partidos.get(_p(bancada)) or {}).get("nome") or "")
+                elif geral and (vice or "Feminina" in bancada) or not vice and ("Bloco" in bancada or "," in bancada or bancada.startswith("Federação")):
+                    nome = _nome_lideranca(cargo, bancada, p)
+                    poe(pid, 5 if vice else 2, nome if re.search(r" n[ao] (Câmara|Senado|Congresso)$", nome) else f"{nome} {onde[p['casa']]}", "" if vice else bancada)
+        for pid, o in self._presidentes():
+            poe(pid, 3, f"Presidente da {o['sigla']} {onde[o['casa']]}", o["nome"], o.get("apelido") or "")
+        return out
+
     def _busca(self):
         m = self.m
-        it = []
+        it, cargos = [], self._cargos_da_busca()
         for pid, p in m.parl.items():
             if p.get("em_exercicio") or self.votos_por_parl.get(pid):
                 it.append(["p", pid, p["nome"], f"{'Dep.' if p['casa'] == 'camara' else 'Sen.'} {p['partido']}-{p.get('uf') or ''}" + ("" if p.get("em_exercicio") else " · fora de exercício"),
-                           chave_busca(f"{p['nome']} {p.get('nome_civil') or ''}")])
+                           chave_busca(f"{p['nome']} {p.get('nome_civil') or ''}")] + ([sorted(cargos[pid], key=lambda x: x[2])] if cargos.get(pid) else []))
         for s, f in self.fichas_partidos.items():
             it.append(["g", s, "Sem partido" if s == "S/PARTIDO" else s, f["nome"], chave_busca(f"{s} {f['nome']}")])
         for o in self.m.orgaos.values():
@@ -1388,11 +1437,13 @@ def _nome_lideranca(cargo, bancada, p):
     return f"{titulo} do {bancada}"
 
 
-def cargo_de_destaque(p):
-    """Um cargo só, o de mais peso, para a dica do nome: liderança do Governo, da Maioria, da Minoria ou da Oposição;
-    liderança de partido, bloco ou federação; presidência de partido; presidência de comissão; vice-liderança do Governo."""
+def cargo_de_destaque(p, preside=None):
+    """Um cargo só, o de mais peso, para a dica do nome: presidência da Casa; liderança do Governo, da Maioria, da Minoria ou da Oposição;
+    liderança de partido, bloco ou federação; presidência de partido; vice-presidência ou secretaria da Mesa; presidência de comissão
+    (preside: a sigla dela); vice-liderança do Governo; suplência na Mesa."""
     lid = p.get("liderancas") or []
-    peso = []
+    na_mesa = (p.get("mesa") or {}).get("cargo")
+    peso = [(-1 if na_mesa.startswith("Presidente") else 5 if "suplente" in na_mesa else 2.5, na_mesa)] if na_mesa else []
     for l in lid:
         cargo, bancada = l.get("cargo") or "", l.get("bancada") or ""
         vice = cargo.lower().startswith(("vice", "1º vice", "2º vice"))
@@ -1403,9 +1454,8 @@ def cargo_de_destaque(p):
             peso.append((2, f"{cargo} do {bancada}"))
         elif vice and "Governo" in bancada:
             peso.append((4, _nome_lideranca(cargo, bancada, p)))
-    for c in p.get("comissoes") or []:
-        if c.get("cargo") == "Presidente" and c.get("sigla"):
-            peso.append((3, f"Presidente da {c['sigla']}"))
+    if preside:
+        peso.append((3, f"Presidente da {preside}"))
     return min(peso)[1] if peso else None
 
 

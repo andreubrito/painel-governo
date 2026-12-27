@@ -44,6 +44,23 @@ def chave_busca(s):
     return re.sub(r"\s+", " ", sem_acento(s).lower()).strip()
 
 
+_NA_MESA = re.compile(r"(\d)\D{0,2}(vice-president|secretári|suplente)", re.I)
+
+
+def cargo_na_mesa(titulo, casa, mulher):
+    """O cargo na Mesa por extenso: "PRESIDENTE", "1º Vice-Presidente" e "3ª SECRETÁRIA" viram "Presidente da Câmara", "1º vice-presidente da
+    Câmara" e "3ª secretária do Senado". A Câmara escreve todo título no masculino: o gênero vem do cadastro. A lista dela repete as mesmas
+    pessoas como "Titular" e "Suplente", sem número, e essas linhas não contam."""
+    da = "da Câmara" if casa == "camara" else "do Senado"
+    if (titulo or "").strip().lower() == "presidente":
+        return f"Presidente {da}"
+    m = _NA_MESA.match((titulo or "").strip())
+    if not m:
+        return None
+    papel = {"vice-president": "vice-presidente", "secretári": "secretária" if mulher else "secretário", "suplente": "suplente de secretário"}[m.group(2).lower()]
+    return f"{m.group(1)}{'ª' if mulher else 'º'} {papel} {da}"
+
+
 # A Câmara guarda a ementa do projeto apresentado e, quando o texto muda, escreve a nova no mesmo campo, depois de "NOVA EMENTA:".
 _NOVA_EMENTA = re.compile(r"\bNOVA EMENTA:\s*")
 # O que o sistema de lá devolve como "?": o espaço depois de "nº", o "fi" de uma letra só, o "çã" e o hífen que não quebra linha
@@ -228,6 +245,17 @@ class Modelo:
                 "url_oficial": f"https://www.camara.leg.br/deputados/{i}",
             }
 
+    def _ler_mesa(self, casa):
+        """mesa.json nasceu em 27/12/2026: sem ele (coleta de antes, ou falha na primeira), ninguém aparece com cargo na Mesa."""
+        return ler(self.base, casa, "mesa.json") if existe(self.base, casa, "mesa.json") else []
+
+    def _mesa(self, casa, membros):
+        for codigo, titulo, desde in membros:
+            p = self.parl.get(f"{casa}-{codigo}")
+            cargo = p and cargo_na_mesa(titulo, casa, p.get("sexo") == "F")
+            if cargo and not p.get("mesa"):
+                p["mesa"] = {"cargo": cargo, "desde": desde, "nos_dois_generos": [cargo_na_mesa(titulo, casa, False), cargo_na_mesa(titulo, casa, True)]}
+
     def _camara_partidos_orgaos(self):
         for p in ler(self.base, "camara", "partidos.json"):
             s = partido(p["sigla"])
@@ -259,6 +287,7 @@ class Modelo:
             self.lideres_camara.append(item)
             if pid in self.parl:
                 self.parl[pid]["liderancas"].append({"cargo": l.get("titulo"), "bancada": l["bancada"]["nome"], "casa": "camara", "desde": l.get("dataInicio")})
+        self._mesa("camara", [(m.get("id"), m.get("titulo"), m.get("dataInicio")) for m in self._ler_mesa("camara")])
         # Quem lidera cada partido vem das lideranças vigentes: o campo "líder" da ficha do partido na API fica parado no
         # tempo ou traz quem lidera outra coisa (em 23/12/2026, o PL aparecia com quem lidera a Minoria no Congresso).
         titulos = {"Líder": "Líder", "Líder Administrativo": "Liderança administrativa", "Representante": "Representante"}
@@ -500,6 +529,7 @@ class Modelo:
                                        # o apelido da fonte é um código ("BLPBR"); na tela, "Pelo Brasil"
                                        "apelido": b["NomeBloco"].replace("Bloco Parlamentar ", "", 1),
                                        "partidos": [partido((x.get("Partido") or {}).get("SiglaPartido")) for x in membros if not x.get("DataDesligamento")]})
+        self._mesa("senado", [(x.get("Http"), c, None) for x in self._ler_mesa("senado") for c in lista(x.get("Cargo"))])
         self.liderancas = []
         for l in ler(self.base, "senado", "liderancas.json"):
             pid = f"senado-{l['codigoParlamentar']}" if l.get("casa") in ("SF", "CN") else None

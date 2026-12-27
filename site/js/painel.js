@@ -572,30 +572,96 @@
   }
 
   // ---------- busca: índice leve, sugestões e tolerância a erro de digitação ----------
-  // busca.json é o índice leve: parlamentares (p), partidos (g), comissões (c) e proposições com nome de uso (m; o sexto campo
-  // diz se é do Executivo).
-  // busca_municipios.json acrescenta os municípios (u), do mais para o menos populoso, e os estados (e).
-  // Cada item: [tipo, id, rótulo, descrição, chave de busca]. As ementas ficam em busca_proposicoes.json, que só a
-  // página de resultados carrega, e só quando precisa.
+  // busca.json é o índice leve: parlamentares (p; o sexto campo traz os cargos no Congresso), partidos (g), comissões (c) e proposições com
+  // nome de uso (m; o sexto campo diz se é do Executivo). Cada item: [tipo, id, rótulo, descrição, chave de busca].
+  // busca_municipios.json acrescenta os municípios (u), do mais para o menos populoso, e os estados (e); busca_prefeitos.json, os prefeitos e
+  // os governadores eleitos (h); PAGINAS, as páginas do painel (a). As ementas ficam em busca_proposicoes.json, que só a página de resultados
+  // carrega, e só quando precisa.
+  // [endereço, nome, o que há nela, outros nomes por que alguém a procura]
+  const PAGINAS = [
+    ['/congresso', 'Congresso, hoje', 'O resumo do dia', 'congresso|congresso nacional|hoje'],
+    ['/congresso/pauta', 'Pauta e agenda', 'Sessões e reuniões marcadas', 'pauta|agenda|ordem do dia|sessoes|reunioes|plenario'],
+    ['/congresso/prazos', 'Prazos', 'Medidas provisórias, sanção e vetos, por data', 'prazos|prazo|vencimentos'],
+    ['/congresso/prazos?aba=mpv', 'Medidas provisórias', 'Quando vence cada uma', 'medidas provisorias|medida provisoria|mp|mps|mpv'],
+    ['/congresso/prazos?aba=sancao', 'Sanção ou veto', 'O que espera a decisão do presidente', 'sancao|sancao ou veto|sancoes'],
+    ['/congresso/prazos?aba=vetos', 'Vetos', 'O que o Congresso ainda vai votar', 'vetos|veto|vetos presidenciais'],
+    ['/congresso/semana', 'O que se votou', 'Semana a semana, na Câmara e no Senado', 'o que se votou|semana|semanas|balanco da semana'],
+    ['/congresso/votacoes', 'Votações e voto com o governo', 'Quem votou como', 'votacoes|votacao|votos|votacoes nominais|votou|governismo|voto com o governo'],
+    ['/congresso/proposicoes', 'Proposições do Executivo', 'Os projetos do governo e onde estão', 'proposicoes|proposicao|projetos|projetos do governo|projetos do executivo|projetos de lei'],
+    ['/congresso/bancadas', 'Bancadas', 'Partidos e cadeiras, hoje e em 2027', 'bancadas|bancada|partidos|cadeiras'],
+    ['/congresso/bancadas#camara', 'Câmara dos Deputados', 'Bancadas, líderes e blocos', 'camara|camara dos deputados|deputados|deputados federais'],
+    ['/congresso/bancadas#senado', 'Senado Federal', 'Bancadas, líderes e blocos', 'senado|senado federal|senadores'],
+    ['/congresso/bancadas#liderancas', 'Lideranças', 'Governo, Maioria, Minoria e Oposição', 'liderancas|lideres|lider|lideranca'],
+    ['/congresso/bancadas#camara-blocos', 'Blocos e federações', 'Quem forma cada um', 'blocos|bloco|federacoes|federacao'],
+    ['/congresso/bancadas#trocas', 'Trocas de partido', 'Quem mudou nos últimos seis meses', 'trocas de partido|troca de partido|mudancas de partido|migracao partidaria'],
+    ['/congresso/bancadas?aba=comissoes', 'Comissões', 'Quem preside e quem compõe cada uma', 'comissoes|comissao|comissoes permanentes'],
+    ['/emendas', 'Emendas parlamentares', 'Quanto foi empenhado e pago', 'emendas|emenda|emendas parlamentares|orcamento'],
+    ['/emendas?aba=autores', 'Emendas por autor', 'Todos os autores, do maior ao menor', 'emendas por autor|emendas por parlamentar|emendas por deputado|emendas por senador'],
+    ['/emendas?aba=partidos', 'Emendas por partido', 'Quanto cada bancada empenhou', 'emendas por partido'],
+    ['/emendas?aba=estados', 'Emendas por estado', 'Para onde vai o dinheiro', 'emendas por estado'],
+    ['/emendas?aba=municipios', 'Emendas por município', 'As cidades que receberam', 'emendas por municipio|emendas por cidade'],
+    ['/emendas?aba=areas', 'Emendas por área', 'Saúde, educação e outras', 'emendas por area'],
+    ['/emendas?aba=emendas', 'Emendas, uma a uma', 'A lista inteira, com link para o Portal', 'emendas uma a uma|lista de emendas'],
+    ['/emendas?aba=novos', 'Empenhos novos', 'O que foi empenhado na última semana', 'empenhos novos|empenhos|empenho'],
+    ['/estados', 'Estados', 'Mapa, governadores eleitos e números', 'estados|estado|governadores|governador|governadora'],
+    ['/municipios', 'Municípios', 'Mapa e lista de todas as cidades', 'municipios|municipio|cidades|cidade'],
+    ['/municipios?aba=prefeitos', 'Prefeitos', 'Quem está no cargo e o partido', 'prefeitos|prefeito|prefeita|prefeitas|prefeituras|prefeitura'],
+    ['/municipios?aba=repasses', 'Repasses da União', 'O que a União pagou a cada prefeitura', 'repasses da uniao|repasses|repasse|transferencias'],
+    ['/municipios?aba=programas', 'Programas federais', 'Bolsa Família, Minha Casa, Mais Médicos e Novo PAC', 'programas federais|programas|bolsa familia|minha casa minha vida|mais medicos|novo pac|pac'],
+    ['/coalizoes', 'Simulador de coalizões', 'Que partidos fazem maioria em 2027', 'coalizoes|coalizao|simulador de coalizoes|simulador|simuladores'],
+    ['/comissoes', 'Simulador de comissões e blocos', 'Como as vagas se dividem em 2027', 'comissoes e blocos|simulador de comissoes|simulador|simuladores'],
+    ['/dados', 'Saúde dos dados', 'Quando cada fonte foi lida e o que falhou', 'saude dos dados|dados|atualizacao'],
+    ['/sobre', 'Fontes e método', 'De onde vem e como se calcula cada número', 'fontes metodo e glossario|fontes e metodo|fontes|metodo|metodologia|sobre'],
+    ['/sobre#glossario', 'Glossário', 'Os termos do Congresso e do orçamento', 'glossario|termos|dicionario'],
+  ];
+  // o que se compara: sem acento, com hífen e apóstrofo virando espaço ("Embu-Guaçu", "d'Oeste") e 1º igual a 1o
+  const limpa = s => semAcento(s).replace(/['’-]/g, ' ').replace(/º/g, 'o').replace(/ª/g, 'a');
+  // palavras que não escolhem ninguém: "prefeito do recife" e "prefeito de recife" são a mesma busca
+  const SOLTAS = /^(de|da|do|das|dos|e|no|na|em)$/;
+  const CARGOS = ['lider', 'vice', 'presidente', 'secretari', 'suplente', 'representante', 'mesa', 'governo', 'maioria', 'minoria', 'oposicao', 'feminina'];
+  const enxuta = k => k.split(' ').filter(x => x && !SOLTAS.test(x)).join(' ');
   let indLeve = null;
   function indiceLeve() {
     if (!indLeve) {
-      const chave = (...x) => { const k = semAcento(x.join(' ')).replace(/['’-]/g, ' '); return { k, pal: k.split(' ') }; };
+      const chave = k => ({ k, pal: k.split(' ') });
       // "Dep. UNIÃO-PA · fora de exercício" vira "Dep. União Brasil-PA, fora de exercício"
       const desc = it => it[0] === 'p' ? it[3].replace(/^(Dep\.|Sen\.) (.+)-(\w*)(?: · (.*))?$/, (_, c, s, uf, x) => `${c} ${partido(s)}${uf ? '-' + uf : ''}${x ? ', ' + x : ''}`) : it[3];
-      indLeve = Promise.all([json('busca.json'), json('busca_municipios.json').catch(() => null)]).then(([d, f]) => d.itens
-        .map(it => ({ t: it[0], id: it[1], rot: it[0] === 'g' ? partido(it[2]) : it[2], desc: desc(it), k: it[4], pal: it[4].split(' '), exec: it[5] }))
-        .concat(f ? f.estados.map(([uf, nome]) => ({ t: 'e', id: uf, uf, rot: nome, desc: `Estado · ${uf}`, ...chave(nome, uf) })) : [])
-        .concat(f ? f.itens.map(([id, nome, uf], i) => ({ t: 'u', id, uf, rot: nome, desc: `Município · ${UFS[uf] || uf}`, ordem: 1 - i / f.itens.length, ...chave(nome, uf) })) : []));
+      // "Líder do {UNIÃO} no Senado" vira "Líder do União Brasil no Senado"
+      const cargo = ([rot, k, ordem]) => ({ rot: rot.replace(/\{(.+?)\}/, (_, s) => partido(s)), ordem, nomes: k.split('|').map(x => enxuta(limpa(x))), ...chave(enxuta(limpa(k.replace(/\|/g, ' ')))) });
+      indLeve = Promise.all([json('busca.json'), json('busca_municipios.json').catch(() => null), json('busca_prefeitos.json').catch(() => null)]).then(([d, f, h]) => d.itens
+        .map(it => ({ t: it[0], id: it[1], rot: it[0] === 'g' ? partido(it[2]) : it[2], desc: desc(it), ...chave(limpa(it[4])), ...(it[0] === 'p' ? { cargos: (it[5] || []).map(cargo) } : { exec: it[5] }) }))
+        .concat(PAGINAS.map(([id, rot, desc, nomes], i) => ({ t: 'a', id, rot, desc, nomes: nomes.split('|').map(x => chave(x)), ordem: 1 - i / PAGINAS.length })))
+        .concat(f ? f.estados.map(([uf, nome]) => ({ t: 'e', id: uf, uf, rot: nome, nome: limpa(nome), desc: `Estado · ${uf}`, ...chave(limpa(nome + ' ' + uf)) })) : [])
+        .concat(f ? f.itens.map(([id, nome, uf], i) => ({ t: 'u', id, uf, rot: nome, nome: limpa(nome), desc: `Município · ${UFS[uf] || uf}`, ordem: 1 - i / f.itens.length, ...chave(limpa(nome + ' ' + uf)) })) : [])
+        .concat(f && h ? prefeitos(h, new Map(f.itens.map(([id, nome, uf], i) => [+id, { id, nome, uf, ordem: 1 - i / f.itens.length }]))) : []));
       indLeve.catch(() => { indLeve = null; });
     }
     return indLeve;
   }
+  // prefeitos e governadores eleitos. Só quem tem o cargo confirmado aparece como prefeito; os outros, como eleitos em 2024
+  function prefeitos(h, cidades) {
+    const col = k => h[k].split('|'), nome = col('nome'), part = col('partido'), resto = col('resto'), g = (i, m, f) => h.mulher[i] === '1' ? f : h.mulher[i] === '0' ? m : `${m}(a)`;
+    let id = 0;
+    const l = h.id.map((d, i) => {
+      const c = cidades.get(id += d), sit = +h.situacao[i];
+      if (!c) return null;
+      const no = sit >= 1 && sit <= 3, pref = g(i, 'Prefeito', 'Prefeita'), ano = h.ano[i] || 2024, mais = { 2: ', em exercício', 3: `, ${g(i, 'interino', 'interina')}`, 4: '. Saiu do cargo', 5: `. ${g(i, 'Afastado', 'Afastada')} do cargo` }[sit] || '';
+      return { t: 'h', id: c.id, uf: c.uf, rot: nome[i], nome: limpa(nome[i]), resto: resto[i], saiu: sit > 3, tipo: no ? pref : `${g(i, 'Eleito', 'Eleita')} em ${ano}`, desc: `${c.nome}, ${c.uf}${part[i] ? ', ' + partido(part[i]) : ''}${mais}`,
+        linha: no ? `${pref} de ${c.nome}, ${c.uf}` : `${g(i, 'Eleito prefeito', 'Eleita prefeita')} de ${c.nome}, ${c.uf}, em ${ano}`, fim: `${part[i] ? ', ' + partido(part[i]) : ''}${mais || (no ? '' : '. No cargo hoje: a confirmar')}`,
+        ordem: c.ordem - (sit > 3 ? .5 : 0), cargo: `prefeito ${enxuta(limpa(c.nome))} ${c.uf.toLowerCase()} prefeita` };
+    });
+    // governador eleito em 2026 toma posse em 06/01/2027 (Emenda Constitucional 111/2021)
+    const posse = hojeISO() >= '2027-01-06';
+    return l.filter(Boolean).concat(h.governadores.map(([uf, n, s]) => ({ t: 'h', id: uf, uf, rot: n, nome: limpa(n), resto: '', tipo: posse ? 'Governador(a)' : 'Eleito(a) em 2026', desc: `${posse ? '' : 'Governo '}${posse ? UFS[uf] : deUf(uf)}, ${partido(s)}`,
+      linha: posse ? `Governador(a) ${deUf(uf)}` : `Eleito(a) para o governo ${deUf(uf)}`, fim: `, ${partido(s)}${posse ? '' : '. Posse em 06/01/2027'}`, ordem: 2, cargo: `governador ${enxuta(limpa(UFS[uf]))} ${uf.toLowerCase()} governadora` })))
+      .map(x => ({ ...x, k: `${x.cargo} ${x.nome} ${x.resto}`, pal: `${x.cargo} ${x.nome} ${x.resto}`.split(' ') }));
+  }
   function destinoBusca(t, id) {
+    if (t === 'a') return id;
     if (t === 'p') return '/parlamentar?id=' + encodeURIComponent(id);
     if (t === 'g') return '/partido?sigla=' + encodeURIComponent(id);
-    if (t === 'u') return '/municipio?id=' + encodeURIComponent(id);
-    if (t === 'e') return '/estado?uf=' + encodeURIComponent(id);
+    if (t === 'u' || (t === 'h' && id.length > 2)) return '/municipio?id=' + encodeURIComponent(id);
+    if (t === 'e' || t === 'h') return '/estado?uf=' + encodeURIComponent(id);
     if (t === 'c') return `/congresso/bancadas?aba=comissoes&casa=${id.split('-')[0]}&comissao=${encodeURIComponent(id)}`;
     return '/proposicao?id=' + encodeURIComponent(id);
   }
@@ -620,37 +686,58 @@
     if (termo.length < 5) return false;
     return [-1, 0, 1].some(d => quaseIgual(t, p.slice(0, t.length + d)));
   }
-  // Procura no índice leve. Primeiro ao pé da letra (todos os termos dentro da chave); se nada casar, aceita nomes
-  // parecidos e avisa com aprox = true, para a tela dizer que o resultado é aproximado.
+  // Procura no índice leve. Primeiro ao pé da letra (todos os termos dentro da chave); se nada casar, aceita nomes parecidos e avisa com
+  // aprox = true, para a tela dizer que o resultado é aproximado. Quando só um prefeito casa ("hugo mota"), os parlamentares de nome parecido
+  // vêm depois dele, e perto diz quantos são: são 5.600 prefeitos, e um deles não pode esconder quem o painel acompanha.
   function procurar(itens, q, tipo) {
-    const nq = semAcento(q), termos = nq.split(' ').filter(Boolean);
-    const exatos = [], perto = [];
-    if (!termos.length) return { itens: [], aprox: false };
+    const nq = limpa(q), todos = nq.split(' ').filter(Boolean), uteis = todos.filter(x => !SOLTAS.test(x)), termos = uteis.length ? uteis : todos, nu = termos.join(' ');
+    if (!termos.length) return { itens: [], aprox: false, perto: 0 };
+    // 0 não casa, 1 os termos estão lá, 2 cada termo começa uma palavra
+    const casa = x => !termos.every(t => x.k.includes(t)) ? 0 : termos.every(t => x.pal.some(w => w.startsWith(t))) ? 2 : 1;
+    // cargo no Congresso só conta quando alguém o pede: "verde" acha Cleber Verde, e não quem lidera o Partido Verde. O presidente da República não
+    // está no índice, e a busca por ele não pode cair em quem preside o Republicanos
+    const pedeCargo = !termos.includes('republica') && termos.some(t => t.length > 2 && CARGOS.some(c => c.startsWith(t) || t.startsWith(c)));
+    const exatos = [], perto = [], pertoH = [];
+    let semPrefeito = 0;
     for (const it of itens) {
       if (tipo && it.t !== tipo) continue;
-      const lugar = it.t === 'u' || it.t === 'e';
-      const ativo = lugar || /fora de exerc/.test(it.desc) ? 0 : 5;
-      let p = 0;
-      if (lugar) {
+      const ativo = it.t === 'p' && !/fora de exerc/.test(it.desc) || /[gcm]/.test(it.t) ? 5 : 0, c = it.t === 'a' ? 0 : casa(it);
+      let p = 0, achado = it;
+      if (it.t === 'a') {
+        // o nome inteiro da página vem antes de todos; o começo dele, depois de quem tem o nome começado assim
+        if (it.nomes.some(x => x.k === nq || enxuta(x.k) === nu)) p = 900;
+        else if (nq.length > 2 && it.nomes.some(x => x.k.startsWith(nq))) p = 40;
+        else if (nq.length > 2 && it.nomes.some(casa)) p = 10;
+      } else if (it.t === 'u' || it.t === 'e') {
         // 5.571 nomes de município não podem empurrar para baixo quem o painel acompanha: o nome começado pelo termo vale
         // menos que o do parlamentar, e entre municípios vem antes o mais populoso
-        const nome = semAcento(it.rot), igual = nome === nq || it.k === nq;
-        if (igual) p = it.t === 'e' ? 48 : 45;
+        if (it.nome === nq || it.k === nq) p = it.t === 'e' ? 48 : 45;
         else if (it.t === 'e' && it.id.toLowerCase() === nq) p = 60;
-        else if (termos.every(x => it.k.includes(x))) p = it.k.startsWith(nq) ? 18 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 8 : 0.5;
-        if (p) p += (it.ordem || 0) * 0.4;
-      } else if (it.t !== 'p' && semAcento(it.rot) === nq) p = 1000;
-      else if (termos.every(x => it.k.includes(x))) {
-        p = it.k.startsWith(nq) ? 50 : termos.every(x => it.pal.some(w => w.startsWith(x))) ? 20 : 1;
-        if (p === 20 && it.t === 'p' && !termos.every(x => semAcento(it.rot).includes(x))) p = 14;   // só pelo nome civil: depois de quem usa o nome
+        else if (c) p = it.k.startsWith(nq) ? 18 : c === 2 ? 8 : 0.5;
+      } else if (it.t === 'h') {
+        // pelo cargo ("prefeito de caruaru"), pelo nome ou pela cidade, nesta ordem, e sempre depois de parlamentar e de cidade com o mesmo nome.
+        // Quem usa um nome só ("Neri") vem depois do parlamentar que o tem no meio do dele
+        if (it.nome === nq) p = nq.includes(' ') ? 44 : 18.5;
+        else if (c) p = it.cargo.startsWith(nu) ? 42 : /^(prefeit|governador)/.test(termos[0]) && c === 2 ? 30 : it.nome.startsWith(nq) ? 17 : c === 2 ? (termos.every(t => it.nome.includes(t)) ? 7 : 6) : 0.4;
+      } else if (it.t !== 'p' && limpa(it.rot) === nq) p = 1000;
+      else {
+        if (c) p = it.k.startsWith(nq) ? 50 : c === 2 ? 20 : 1;
+        if (p === 20 && it.t === 'p' && !termos.every(t => limpa(it.rot).includes(t))) p = 14;   // só pelo nome civil: depois de quem usa o nome
+        for (const x of (pedeCargo && it.cargos) || []) {
+          const y = casa({ k: x.k + ' ' + it.k, pal: x.pal.concat(it.pal) }), v = y < 2 ? 0 : (x.nomes.some(k => k.startsWith(nu)) ? 52 : 22) - x.ordem * 0.1;
+          if (v > p) { p = v; achado = { ...it, desc: `${x.rot}, ${it.desc.replace(/^(Dep|Sen)\. /, '')}`, cargo: x.rot }; }
+        }
       }
-      if (p) exatos.push([p + ativo, it]);
-      else if (!exatos.length && termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([ativo, it]);
+      if (p) { exatos.push([p + ativo + (it.ordem || 0) * 0.4, achado]); if (it.t !== 'h') semPrefeito++; }
+      else if (it.t === 'h') pertoH.push(it);
+      else if (it.t !== 'a' && !semPrefeito && termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([ativo, it]);
     }
-    const lista = exatos.length ? exatos : perto;
-    const ORDEM = 'pgcmeu';
-    lista.sort((a, b) => b[0] - a[0] || ORDEM.indexOf(a[1].t) - ORDEM.indexOf(b[1].t) || a[1].rot.localeCompare(b[1].rot, 'pt-BR'));
-    return { itens: lista.map(x => x[1]), aprox: !exatos.length && perto.length > 0 };
+    if (!exatos.length && !perto.length) pertoH.forEach(it => { if (termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([it.ordem, it]); });
+    const ORDEM = 'apgcmeuh', emOrdem = l => l.sort((a, b) => b[0] - a[0] || ORDEM.indexOf(a[1].t) - ORDEM.indexOf(b[1].t) || a[1].rot.localeCompare(b[1].rot, 'pt-BR')).map(x => x[1]);
+    const junto = !semPrefeito ? emOrdem(perto.filter(x => x[1].t === 'p')).slice(0, 3) : [];
+    // prefeito que só casa por pedaços ("maria araes" em Santa Mariana e Guimarães) não vale mais que um parlamentar de nome parecido
+    if (!exatos.length || (junto.length && exatos.every(x => x[0] < 7))) return { itens: emOrdem(perto), aprox: perto.length > 0, perto: 0 };
+    return { itens: emOrdem(exatos).concat(junto), aprox: false, perto: junto.length };
   }
   // a ficha de uma proposição, por qualquer dos números dela, lendo só a fatia dela: um projeto que volta da outra Casa ganha
   // número novo, e o "PLS 284/2012" leva à ficha do PL 2269/2026
@@ -682,9 +769,9 @@
     const todos = (i, q, txt) => `<a class="cs__op cs__op--todos" role="option" id="csOp${i}" aria-selected="false" href="/busca?q=${encodeURIComponent(q)}">${txt}</a>`;
     function deItem(it, i) {
       const casa = it.t === 'p' || it.t === 'c' ? it.id.split('-')[0] : it.t === 'm' ? 'congresso' : '';
-      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : ({ g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || (/^MPV/.test(it.id) ? 'MP' : 'Proposição');
+      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : it.tipo || ({ a: 'Página', g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || (/^MPV/.test(it.id) ? 'MP' : 'Proposição');
       const mini = it.t === 'p' && fotoPar(it.id);
-      const foto = it.t === 'p' ? mini ? `<img src="${mini}" alt="" width="30" height="30">` : '<span class="cs__sem"></span>' : it.t === 'u' || it.t === 'e' ? bandeira(it.uf, 'band--fio') : '';
+      const foto = it.t === 'p' ? mini ? `<img src="${mini}" alt="" width="30" height="30">` : '<span class="cs__sem"></span>' : it.uf ? bandeira(it.uf, 'band--fio') : '';
       return opcao(i, destinoBusca(it.t, it.id), it.rot, it.t === 'u' || it.t === 'e' ? it.desc.split(' · ')[1] : it.desc, tipo, casa, foto);
     }
     async function montar(q) {
@@ -695,9 +782,9 @@
         return { html: `<p class="cs__sug-nota">${esc(rotProp(chave))} não está na base do painel.</p>` + todos(0, q, 'Ver o que a base reúne'), n: 0 };
       }
       const r = procurar(await indiceLeve(), q);
-      const lista = r.itens.slice(0, 7);
+      const certos = r.itens.slice(0, r.itens.length - r.perto).slice(0, 7 - r.perto), lista = certos.concat(r.perto ? r.itens.slice(-r.perto) : []);
       let html = r.aprox ? '<p class="cs__sug-nota">Nada com essa grafia. Nomes parecidos:</p>' : '';
-      html += lista.map(deItem).join('');
+      html += lista.map((it, i) => (r.perto && i === certos.length ? '<p class="cs__sug-nota">No Congresso, nomes parecidos:</p>' : '') + deItem(it, i)).join('');
       html += todos(lista.length, q, !lista.length ? `Procurar “${esc(q)}” nas ementas das proposições`
         : r.itens.length > lista.length ? `Ver os ${num(r.itens.length)} resultados` : 'Ver na página de resultados, com as proposições');
       return { html, n: r.itens.length };
