@@ -188,9 +188,10 @@
     function explora(ls) {
       const X = MED[qual()], g = grupo(X), lista = (tipo, t, sub, v, fmt, de = ls, crescente) => { const l = sete(de, v, fmt, crescente, X.zero); return l && q(tipo, t, sub, l); }, a = X.faixas, ate = x => X.f(X.int ? x - 1 : x), corta = a && a.map((x, i) => i ? `${X.f(a[i - 1]).replace(' anos', '')} a ${ate(x)}` : `Até ${ate(x)}`).concat(`${X.f(a[a.length - 1])} ou mais`), v = ls.map(X.v).filter(x => x != null && (x > 0 || X.zero));
       const terceira = X.total ? lista('t', X.total[0], X.sub || '', X.total[1], X.total[2]) : a && v.length >= 10 ? q('t', 'Quantas cidades em cada faixa', X.tit, Q.bh(corta.map((r, i) => { const c = v.filter(x => (i ? x >= a[i - 1] : true) && (i < a.length ? x < a[i] : true)).length; return [X.nomes ? `${X.nomes[i]} <span class="nada">${r.toLowerCase()}</span>` : r, num(c), c]; }).reverse())) : '';
-      const mais = t => lista(t, X.mais, X.sub || '', X.v, X.f), menos = t => X.menos ? lista(t, X.menos, X.so ? 'Entre as cidades com mais de 100 mil habitantes' : X.sub || '', X.v, X.f, X.so ? ls.filter(X.so) : ls, true) : '';
-      return f.uf ? fx(bloco(ls, 'i')) + fx(q('t', titLugar(), X.de, porLugar(g)), q('t', 'Por tamanho da cidade', X.de, porPorte(g)), terceira) + (mais('') ? fx(mais(''), menos('')) : '')
-        : fx(bloco(ls), q('p', titLugar(), X.de, `${porLugar(g)}<h3 class="tit3">Por tamanho da cidade</h3>${porPorte(g)}${v.length < 25 || X === MED.populacao ? '' : `<h3 class="tit3">Quantas cidades em cada valor</h3><p class="sub">O risco marca a cidade do meio: ${X.f(Q.mediana(v))}</p>${Q.histo(v, X.f, faixas(ls, X).tom, { int: X.int })}`}`)) + (mais('t') ? fx(mais('t'), menos('t'), terceira) : '');
+      // no celular ficam abertos o mapa, a divisão por região e a primeira lista; o resto abre no título
+      const mais = t => lista(t, X.mais, X.sub || '', X.v, X.f), menos = t => X.menos ? Q.rec('menos', lista(t, X.menos, X.so ? 'Entre as cidades com mais de 100 mil habitantes' : X.sub || '', X.v, X.f, X.so ? ls.filter(X.so) : ls, true)) : '', outra = Q.rec('terceira', terceira);
+      return f.uf ? fx(bloco(ls, 'i')) + fx(q('t', titLugar(), X.de, porLugar(g)), Q.rec('porte', q('t', 'Por tamanho da cidade', X.de, porPorte(g))), outra) + (mais('') ? fx(mais(''), menos('')) : '')
+        : fx(bloco(ls), q('p', titLugar(), X.de, `${porLugar(g)}<div class="abaixo">${Q.subrec('porte', '<h3 class="tit3">Por tamanho da cidade</h3>', porPorte(g))}</div>${v.length < 25 || X === MED.populacao ? '' : `<div class="abaixo">${Q.subrec('valores', '<h3 class="tit3">Quantas cidades em cada valor</h3>', `<p class="sub">O risco marca a cidade do meio: ${X.f(Q.mediana(v))}</p>${Q.histo(v, X.f, faixas(ls, X).tom, { int: X.int })}`)}</div>`}`)) + (mais('t') ? fx(mais('t'), menos('t'), outra) : '');
     }
 
     const PREF_IDS = ['municipios', 'eleicoes'].concat(tem ? ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'sites_prefeituras', 'noticias_prefeitos'] : []);
@@ -214,7 +215,7 @@
             + (l => f.uf ? fx(governo(ls)) + fx(...l('t')) : fx(governo(ls), l('p')[0]) + (tem ? fx(...l('').slice(1)) : ''))(t => [
               q(t, 'Prefeituras por partido', tem ? 'Só as que têm o prefeito conferido' : 'Pelo partido do eleito', Q.abre(por.length, 11, i => barras('partido', por.slice(0, i).map(([p, c]) => [p, esc(part(p)), '', num(c), c])), { rotulo: `Mostrar os ${por.length} partidos` })),
               tem && q(t, 'Quem está no cargo', 'Toque para filtrar a lista', barras('prefeito', NO_CARGO.map(([v, rot, s]) => { const c = semP.filter(m => s(m.cargo_sit)).length; return [v, rot, v === 'temporario' ? 'estão entre os que mudaram' : '', num(c), c]; }))),
-              tem && q(t, 'Como o nome foi conferido', 'Da prova mais forte para a mais fraca', barras('prova', PROVA.map(([v, rot]) => { const c = semV.filter(m => m.cargo_grau === v).length; return [v, rot, '', num(c), c]; })))]);
+              tem && Q.rec('prova', q(t, 'Como o nome foi conferido', 'Da prova mais forte para a mais fraca', barras('prova', PROVA.map(([v, rot]) => { const c = semV.filter(m => m.cargo_grau === v).length; return [v, rot, '', num(c), c]; }))))]);
         },
         nota: tem ? `Não existe cadastro oficial de prefeitos em exercício: o painel compara ato publicado, cadastros federais e notícia, e só afirma o que tem fonte com data. O partido é o atual em ${num(D.prefeitos.partido_atual)} municípios; nos demais, o da eleição. <a href="/sobre#prefeitos">Como é feito</a>`
           : 'O nome é o de quem foi <b>eleito</b> em 2024 ou em eleição suplementar, não de quem está no cargo hoje. <a href="/sobre#municipios">Método</a>', fontes: PREF_IDS },
@@ -231,8 +232,8 @@
           const PAC = { txt: l => l.length ? n(soma(l, 'pac') / l.length, 1) : '—', v: l => l.length ? soma(l, 'pac') / l.length : 0, peq: l => curto(soma(l, 'pac')) };
           return frase(`${quantos(ls)}: ${[ref.bf && `<b>${curto(soma(ls, 'bf'))}</b> de famílias no Bolsa Família`.replace(/(mil|\d)(<\/b>) de famílias/, '$1$2 famílias'), ref.mcmv && `<b>${curto(soma(ls, 'mcmv'))}</b> ${/milh/.test(curto(soma(ls, 'mcmv'))) ? 'de ' : ''}moradias subsidiadas contratadas`, ref.mm && `<b>${curto(soma(ls, 'mm'))}</b> vagas ocupadas no Mais Médicos`, ref.pac && `<b>${curto(soma(ls, 'pac'))}</b> propostas no Novo PAC`].filter(Boolean).join(', ').replace(/, (?!.*, )/, ' e ')}.`)
             + (medidas().length ? fx(bloco(ls), q('p', 'Por tamanho da cidade', MED[qual()].de, `${porPorte(grupo(MED[qual()]))}${sete(ls, MED[qual()].v, MED[qual()].f) && `<h3 class="tit3">${MED[qual()].mais}</h3>${sete(ls, MED[qual()].v, MED[qual()].f)}`}`)) : '')
-            + fx(ref.bf && q('', 'Bolsa Família', `Famílias por mil habitantes, ${titLugar('por região').toLowerCase().replace(/, .*/, '')}. Toque para filtrar a lista.`, porLugar(G('bf', 1e3, 0))), ref.mcmv && q('', 'Minha Casa, Minha Vida', 'Moradias subsidiadas contratadas desde 2009, por mil habitantes', porLugar(G('mcmv', 1e3))))
-            + fx(ref.mm && q('', 'Mais Médicos', 'Vagas ocupadas por 10 mil habitantes', porLugar(G('mm', 1e4))), ref.pac && q('', 'Novo PAC', 'Propostas selecionadas por prefeitura, em média', porLugar(PAC)));
+            + Q.rec('programa', fx(ref.bf && q('', 'Bolsa Família', `Famílias por mil habitantes, ${titLugar('por região').toLowerCase().replace(/, .*/, '')}. Toque para filtrar a lista.`, porLugar(G('bf', 1e3, 0))), ref.mcmv && q('', 'Minha Casa, Minha Vida', 'Moradias subsidiadas contratadas desde 2009, por mil habitantes', porLugar(G('mcmv', 1e3))))
+            + fx(ref.mm && q('', 'Mais Médicos', 'Vagas ocupadas por 10 mil habitantes', porLugar(G('mm', 1e4))), ref.pac && q('', 'Novo PAC', 'Propostas selecionadas por prefeitura, em média', porLugar(PAC))));
         },
         nota: `Bolsa Família: famílias em ${ref.bf ? F.mesAno(ref.bf.meses[ref.bf.meses.length - 1]) : '—'}. Moradias: as subsidiadas do Minha Casa, Minha Vida contratadas desde 2009, sem as de contrato desfeito. Mais Médicos: vagas ocupadas. ${ref.pac ? 'Novo PAC: propostas da prefeitura selecionadas.' : 'Novo PAC: lista em leitura, entra quando estiver completa.'}`, fontes: ['bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac', 'municipios'] },
     };
@@ -248,6 +249,7 @@
         tab = null;
       }
       document.getElementById('cif').innerHTML = ls.length ? c.alto(ls) : Q.nada('Nenhum município com estes filtros.');
+      P.recolhe(corpo);
       if (document.getElementById('mapaM')) {
         desenhado = pinta();
         Q.aVista(corpo);
@@ -262,7 +264,7 @@
       Q.achados(form, 't', ls, comFiltro(), x => [P.bandeira(x.uf, 'band--fio'), lMun(x.id, x.nome), esc([UFS[x.uf], tem ? x.cargo && `Prefeito: ${x.cargo}` : x.pref && `Eleito: ${x.pref}`].filter(Boolean).join('. '))], `Ir para a lista de ${cidades(ls.length)}`);
       if (tab) tab.redesenhar(ls);
       else if (inteira) {
-        tab = P.tabela('#t', { linhas: ls, colunas: typeof c.cols === 'function' ? c.cols() : c.cols, csvColunas: CSV, celular: c.celular, nomeCsv: 'municipios' + (f.aba ? '_' + f.aba : ''), ordenar: X && X.col ? 'med' : 'pop', dir: 'desc', limite: 50, passo: 200, vazio: 'Nenhum município com estes filtros.', contagem: cidades });
+        tab = P.tabela('#t', { linhas: ls, colunas: typeof c.cols === 'function' ? c.cols() : c.cols, csvColunas: CSV, celular: c.celular, nomeCsv: 'municipios' + (f.aba ? '_' + f.aba : ''), ordenar: X && X.col ? 'med' : 'pop', dir: 'desc', limite: 50, passo: 200, noCelular: [15, 50], vazio: 'Nenhum município com estes filtros.', contagem: cidades });
         if (c.pais) tabelasPais();
       }
     }
@@ -273,8 +275,8 @@
     const destino = (a, d) => (nac.por_destino.find(x => x[0] === a && x[1] === d) || [])[2] || 0;
     const pais = () => `<div class="fch" id="destino">${nac ? fx(q('p', 'No país, ano a ano', 'Tudo o que a União transferiu, em reais de cada ano', Q.cols(nac.anos.map(a => { const t = Object.keys(ROT).reduce((s, d) => s + destino(a, d), 0); return [`${a}${aberto(a) ? '*' : ''}`, t, destino(a, 'M'), `${a}: ${R(t)}, ${pc(100 * destino(a, 'M') / t, 0)} para prefeituras`]; }), 170, { topo: v => R(v, 0), alt: 'Transferências da União por ano' }) + Q.leg2([['l', 'Estados, entidades e sem destino'], ['', 'Prefeituras e fundos municipais']])),
         q('g', 'Quem recebeu', '', `<div id="tDest"></div><p class="fonte">Entidades com endereço em um município são subsídios, universidades, organizações sociais e outros: não entram na conta de nenhuma prefeitura. ${F.avisoMeses(ref)}</p>${fonte(ref.fontes.transferencias)}`)) : ''}
-      ${D.sem_municipio.length ? fx(q('p', 'Emendas que chegam a um município', 'Empenhado por ano da emenda', Q.cols(D.sem_municipio.map(([a, t, s]) => [String(a), t, t - s, `${a}: ${R(t)}, ${pc(100 * (t - s) / t, 0)} com município na fonte`]), 170, { topo: v => R(v, 0), alt: 'Emendas por ano, com e sem município' }) + Q.leg2([['l', 'Sem município na fonte'], ['', 'Com município']])),
-        q('g', 'Com e sem município', '', `<div id="tSem"></div><p class="fonte">Parte das emendas vai para o estado, para vários municípios ou para o país inteiro. O painel mostra essa parte à vista, em vez de distribuir por estimativa. O total é o mesmo da página <a href="/emendas">Emendas</a>; a parte com município vem das notas de empenho.</p>${fonte(ref.fontes.empenhos)}`)) : ''}</div>`;
+      ${D.sem_municipio.length ? Q.rec('sem', fx(q('p', 'Emendas que chegam a um município', 'Empenhado por ano da emenda', Q.cols(D.sem_municipio.map(([a, t, s]) => [String(a), t, t - s, `${a}: ${R(t)}, ${pc(100 * (t - s) / t, 0)} com município na fonte`]), 170, { topo: v => R(v, 0), alt: 'Emendas por ano, com e sem município' }) + Q.leg2([['l', 'Sem município na fonte'], ['', 'Com município']])),
+        q('g', 'Com e sem município', '', `<div id="tSem"></div><p class="fonte">Parte das emendas vai para o estado, para vários municípios ou para o país inteiro. O painel mostra essa parte à vista, em vez de distribuir por estimativa. O total é o mesmo da página <a href="/emendas">Emendas</a>; a parte com município vem das notas de empenho.</p>${fonte(ref.fontes.empenhos)}`))) : ''}</div>`;
     function tabelasPais() {
       if (nac) P.tabela('#tDest', { linhas: Object.keys(ROT).map(d => Object.assign({ rot: ROT[d] }, Object.fromEntries(nac.anos.map(a => ['a' + a, destino(a, d)])))), nomeCsv: 'repasses_por_destino', semOrdem: true, limite: 10, contagem: () => '',
         colunas: [{ id: 'rot', rot: 'Destino' }].concat(nac.anos.map(a => val(a + (aberto(a) ? '*' : ''), 'a' + a, { html: x => R(x['a' + a]) }))) });

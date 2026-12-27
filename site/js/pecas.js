@@ -124,7 +124,8 @@ window.Q = (function () {
   };
   // uma das outras votações dele: o que foi a voto, com o link, o resultado e o placar
   const votoFilha = (v, tipos, quando) => `<li class="vt vt--f"><span>${P.lVot(v.id, tipos[v.tp])} <span class="nada">${quando}</span></span><b>${esc(resultado(v))}</b>${placar(v.s, v.n, v.casa)}<div class="vt__m sub"><span>${orientou(v)}</span><span>${n(v.s)} a ${n(v.n)}</span></div></li>`;
-  // uma marca por votação, da mais antiga à mais nova: para cima, o resultado foi o que o Governo orientou; para baixo, não foi
+  // uma marca por votação, da mais antiga à mais nova: para cima, o resultado foi o que o Governo orientou; para baixo, não foi. O clique
+  // vale na coluna inteira, de ponta a ponta; no toque, o primeiro mostra de qual votação é a marca e o segundo abre
   const marcas = (l, casa, tipos, alt) => `<div class="mks ${COR_CASA[casa] || ''}" role="group" aria-label="${esc(alt)}">${l.map(([id, dia, rot, tp, res, og, gv, s, nao]) => `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}" class="${gv === false ? 'df' : gv ? 'ig' : 'sr'}" aria-label="${esc(rot)}, ${P.data(dia)}" data-d="${esc(`<b>${esc(rot)}</b>${tipos[tp] ? ' · ' + esc(tipos[tp]) : ''}<br>${P.data(dia)}. ${esc(res || 'Sem resultado')}, ${n(s)} a ${n(nao)}<br>Governo orientou ${P.VOTOS[og]}`)}"></a>`).join('')}</div>`;
   // pessoa, bancada ou lugar dentro de uma tabela: foto pequena, nome e uma linha de apoio
   const pes = (foto, nome, sub) => `<span class="pes">${foto || ''}<span>${nome}${sub ? `<span class="sub">${sub}</span>` : ''}</span></span>`;
@@ -242,6 +243,10 @@ window.Q = (function () {
   const fx = (...q) => { const l = q.filter(Boolean), so = l.length < 3 && l.every(x => x.startsWith(TERCO)); return l.length ? `<section class="fx">${(so ? l.map(x => x.replace(TERCO, l.length === 1 ? '<div class="q i"' : '<div class="q "')) : l).join('')}</section>` : ''; };
   // faixa que no celular mostra só os cinco primeiros de cada ranking: precisa ter o atalho "Ver" para a lista inteira
   const curto = h => h.replace('<section class="fx', '<section class="fx cel5');
+  // quadros secundários: no celular fica só o título de cada um, e o toque abre (P.recolhe). h = um quadro ou uma faixa inteira; k = o
+  // nome deles na página. subrec: o mesmo para um pedaço de quadro, que começa num h3
+  const rec = (k, h) => { let i = 0; return h && h.replace(/<div class="q [^"]*"/g, x => `${x} data-rec="${k}${i++ || ''}"`); };
+  const subrec = (k, h3, corpo) => `<div data-rec="${k}">${h3}${corpo}</div>`;
   // "Clique em…", "Toque para…": instrução que só vale na tela e some na folha impressa
   const naTela = t => String(t).replace(/(^|[.:] )((?:Clique|Toque) [^.]*\.?)/, '$1<span class="so-tela">$2</span>');
   const q = (c, t, sub, corpo) => `<div class="q ${c}"><h2>${t}</h2>${sub ? `<p class="sub">${naTela(sub)}</p>` : ''}${corpo}</div>`;
@@ -369,16 +374,16 @@ window.Q = (function () {
     if (matchMedia('(hover:none)').matches) { const antes = s._p; perto(s, ev, 24, '<br>Toque de novo para abrir'); if (s._p !== antes || !antes) return; }
     if (s._p && s._p[3]) location.href = s._p[3];
   });
-  // no toque, o primeiro abre a dica; no mapa, o segundo toque no mesmo lugar abre a ficha
+  // no toque, o primeiro abre a dica; no mapa e nas marcas de votação, o segundo toque no mesmo lugar abre a página
   document.addEventListener('click', ev => {
     if (!matchMedia('(hover:none)').matches) return;
     const d = ev.target.closest('[data-cmp]') ? null : ev.target.closest('[data-d]');   // a régua inteira é um botão: o dedo abre a comparação
     if (!d) { tocado = null; return ev.target.closest('.pt[data-g]') ? undefined : some(); }
-    const a = d.closest('svg a');
+    const a = d.closest('svg a,.mks a');
     if (a && tocado !== d) ev.preventDefault();
     if (!a || tocado !== d) { tocado = d; mostra(d.dataset.d + (a ? '<br>Toque de novo para abrir' : ''), ev.clientX, ev.clientY); }
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, porProjeto, desfecho, projeto, votoProjeto, votoFilha, minuscula, trocou, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, rec, subrec, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, porProjeto, desfecho, projeto, votoProjeto, votoFilha, minuscula, trocou, marcas, COR_CASA };
 })();

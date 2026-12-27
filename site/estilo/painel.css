@@ -965,12 +965,14 @@ html:has(.jan[open]){overflow:hidden}
 .vt--f{padding-left:16px;border-left:2px solid var(--ponto)}.tab .vt--f{padding:8px 0 8px 16px}
 .blk__f{margin-top:12px;padding-left:16px;border-left:2px solid var(--ponto);font-size:15px}
 /* últimas votações: para cima, o que o Governo orientou; para baixo, o contrário */
-.mks{display:flex;gap:3px;height:56px;margin-top:8px;background:linear-gradient(var(--line-2),var(--line-2)) 0 50%/100% 1px no-repeat;--cor:var(--area)}
+.abaixo{margin-top:26px}
+.mks{display:flex;height:56px;margin:8px -1.5px 0;background:linear-gradient(var(--line-2),var(--line-2)) 0 50%/100% 1px no-repeat;--cor:var(--area)}
 .mks.cam{--cor:var(--camara)}.mks.sen{--cor:var(--senado)}
-.mks a{flex:1 1 0;min-width:0;display:flex;align-items:flex-start}.mks a::before{content:"";width:100%;height:26px;border-radius:2px;background:var(--cor)}
+.mks a{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-start;padding:0 1.5px}.mks a::after{content:"";position:absolute;inset:-8px 0}   /* as áreas de clique se encostam */
+.mks a::before{content:"";width:100%;height:26px;border-radius:2px;background:var(--cor)}
 .mks .df{align-items:flex-end}.mks .df::before{background:var(--critica)}
 .mks .sr{align-items:center}.mks .sr::before{height:3px;background:var(--neutro)}
-.mks a:is(:hover,:focus-visible)::before{box-shadow:0 0 0 1.5px var(--ink)}
+.mks a:is(:hover,:focus)::before{box-shadow:0 0 0 1.5px var(--ink)}
 .bh li.eu{font-weight:500}
 /* um ponto por Casa em cada partido, na mesma régua de 0% a 100% */
 .dp{margin-top:12px;font-size:15px;line-height:20px}
@@ -1323,9 +1325,15 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .cabf__nome{gap:14px}
   .abas-ini{margin-top:28px}.abas--pg{display:flex;gap:0;padding:0 calc(var(--m) - 14px)}
   html:has(.abas--pg){--abas:54px}.abas--pg button{font-size:18px}
-  .fatos{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}.fch .fatos__n{grid-column:auto}
-  .fch .fatos > *{padding:14px 8px 14px 16px}.fch .fatos > :nth-child(odd){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+3){border-top:1px solid var(--line)}
-  .fatos strong{font-size:27px;line-height:36px}.fatos .lg{font-size:23px}.fatos__v .ampl{margin-right:4px}
+  /* os números básicos, no começo da primeira aba (P.abasDaFicha), numa faixa que corre para o lado */
+  .fatos{display:flex;margin:-12px calc(-1*var(--m)) 28px;padding:0 var(--m);border-top:0;overflow-x:auto;scrollbar-width:none}.fatos::-webkit-scrollbar{display:none}
+  .fch .fatos > *{flex:none;min-width:128px;padding:12px 18px 14px}.fch .fatos > :last-child{padding-right:0}.fch .fatos__n{width:260px}
+  .fatos strong{font-size:26px;line-height:34px}.fatos .lg{font-size:24px}.fatos .sub{white-space:nowrap}.fatos__n.sub{white-space:normal}
+  /* quadro secundário: fica o título, e o toque abre. Fechado, a linha inteira responde; aberto, só o título */
+  .rec{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+  .rec::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid var(--sec);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}.aberto > :first-child > .rec::after{transform:translateY(2px) rotate(-135deg)}
+  [data-rec]{position:relative}[data-rec]:not(.aberto) > :first-child > .rec::before{content:"";position:absolute;inset:0}
+  [data-rec]:not(.aberto) > :not(:first-child,:first-child + .sub,.num){display:none}
   /* a janela toma a tela inteira, com os botões de medida numa fila que corre para o lado */
   .jan,.jan--mapa{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
   .jan__c{padding:14px var(--m) 32px}.jan__h{gap:12px}.jan__h h2{font-size:22px;line-height:29px}.jan__x{margin:-8px -14px 0 0}
@@ -1344,6 +1352,12 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .q + .q::before{display:none!important}
   .q.t + .q.t{margin-top:32px}
   .q > h2{font-size:21px;line-height:28px}
+  .fch .q[data-rec].q{margin:0;padding:0;border-top:1px solid var(--line)}.fch .q[data-rec].aberto{padding-bottom:30px}.fch .q:not([data-rec]) + .q[data-rec]{margin-top:32px}
+  .fx:has(> .q[data-rec]:last-child){padding-bottom:0}.fx:not(:has(> .q:not([data-rec]))){padding-top:0;border-top:0}
+  .q[data-rec] > h2{font-size:19px;line-height:26px}.q[data-rec] > h2 > .rec{padding:15px 0}.q[data-rec] > h2 + .sub{margin:-12px 32px 15px 0}
+  .q[data-rec]:not(.aberto) > .num{font-size:24px;line-height:32px;margin:-9px 0 13px}
+  [data-rec] > .tit3.tit3{margin:0!important;border-top:1px solid var(--line)}[data-rec] > .tit3 > .rec{padding:11px 0}[data-rec].aberto > .tit3 ~ *{margin-bottom:22px}
+  .abaixo{margin-top:22px}.abaixo + .abaixo{margin-top:0}
   .num{font-size:38px;line-height:46px}
   .fch .cols{gap:8px}.fch .cols.mm{gap:1px}
   .bh li,.rk .c,.tq,.ord,.traj li,.traj h3,.elei h3,.abt h3{font-size:16px;line-height:22px}

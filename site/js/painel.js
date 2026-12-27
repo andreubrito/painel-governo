@@ -205,12 +205,40 @@
   }
   document.addEventListener('DOMContentLoaded', restaurarRolagem);
   // endereço com âncora (#senado-blocos): o alvo só existe depois que a página desenha, então quem desenha chama isto
+  /* No celular, o quadro secundário abre e fecha no título: a página o marca com data-rec="nome" (Q.rec) e chama recolhe() depois de o
+     desenhar. Em tela larga e na folha impressa ele fica aberto, sem botão. O nome guarda o que foi aberto: um filtro que redesenha a
+     tela não fecha o quadro de volta. "screen" deixa a impressão de fora: a folha tem largura de celular. */
+  const ESTREITA = matchMedia('screen and (max-width:860px)'), celular = () => ESTREITA.matches, abertos = new Set();
+  function abreRecolhido(cx, on) {
+    const b = cx.querySelector(':scope > :first-child > .rec');
+    cx.classList.toggle('aberto', on);
+    if (b) b.setAttribute('aria-expanded', on);
+    abertos[on ? 'add' : 'delete'](cx.dataset.rec);
+  }
+  function recolhe(raiz = document) {
+    raiz.querySelectorAll('[data-rec] > :is(h2,h3):first-child').forEach(h => {
+      const b = h.querySelector('.rec'), cx = h.parentNode;
+      if (!!b === celular()) return;
+      if (b) { b.replaceWith(...b.firstChild.childNodes); return; }
+      const novo = document.createElement('button'), tit = document.createElement('span');
+      novo.type = 'button'; novo.className = 'rec';
+      tit.append(...h.childNodes); novo.append(tit); h.append(novo);
+      abreRecolhido(cx, cx.classList.contains('aberto') || abertos.has(cx.dataset.rec));
+    });
+  }
+  ESTREITA.addEventListener('change', () => recolhe());
+  document.addEventListener('click', ev => { const b = ev.target.closest('.rec'), cx = b && b.closest('[data-rec]'); if (cx) abreRecolhido(cx, !cx.classList.contains('aberto')); });
+  // antes de levar alguém a um ponto da página, abre o que o esconde
+  function mostraRecolhido(alvo) {
+    for (let d = alvo; d; d = d.parentElement) { if (d.tagName === 'DETAILS') d.open = true; if (d.dataset.rec) abreRecolhido(d, true); }
+  }
+
   function irParaAncora() {
     if (VOLTANDO || location.hash.length < 2) return;
     let alvo = null;
     try { alvo = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* âncora mal formada */ }
     if (!alvo) return;
-    for (let d = alvo; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;   // o que está recolhido abre antes
+    mostraRecolhido(alvo);
     document.querySelectorAll('.alvo').forEach(e => e.classList.remove('alvo'));   // o item desenhado depois da página não recebe o :target do navegador
     alvo.classList.add('alvo');
     alvo.scrollIntoView();
@@ -224,6 +252,8 @@
   //            bloco: 'tit'|'sobre'|'dest'|'txt'|'fora' (papel da coluna quando a tabela vira lista),
   //            htmlBloco: linha=>html (texto próprio para a lista)}]
   // op.celular: linha=>html do item da lista, quando o desenho automático não basta.
+  // op.limite e op.passo: quantas linhas aparecem e quantas o botão traz; op.noCelular: [limite, passo] em tela estreita, onde cada linha
+  // ocupa várias.
   // op.filhas: linha=>as linhas que ela guarda (as outras votações do mesmo projeto). Quem desenha a linha recebe, depois dela, o botão
   // que abre e fecha essas linhas ali embaixo; op.nomeFilhas: k=>"11 votações". Na linha guardada, vale o desenho c.filha da coluna e
   // op.celularFilha. O CSV pode trazer uma linha para cada uma: op.csvLinhas.
@@ -232,7 +262,8 @@
   // e as demais viram pares "rótulo valor". Coluna sem valor não aparece.
   function tabela(alvo, op) {
     const caixa = typeof alvo === 'string' ? document.querySelector(alvo) : alvo;
-    const st = { col: op.ordenar || null, dir: op.dir || 'desc', lim: op.limite || 100, ab: [] };   // ab: as linhas abertas
+    const [limite, passo] = celular() && op.noCelular || [op.limite || 100, op.passo || 100];
+    const st = { col: op.ordenar || null, dir: op.dir || 'desc', lim: limite, ab: [] };   // ab: as linhas abertas
     let emBlocos = false, largDecidida = -1;   // modo atual e a largura em que ele foi decidido
     let recemCriada = true;                    // filtro lido da URL na abertura não desfaz o estado guardado
     Promise.resolve().then(() => { recemCriada = false; });
@@ -309,7 +340,7 @@
       }
       caixa.innerHTML = `<div class="tab-caixa${blocos ? ' tab-caixa--blocos' : ''}"><div class="tab-barra"><span class="contagem">${op.contagem ? op.contagem(ls.length) : num(ls.length) + (blocos ? (ls.length === 1 ? ' item' : ' itens') : (ls.length === 1 ? ' linha' : ' linhas'))}</span>${op.semCsv ? '' : '<button class="bt bt--leve" type="button" data-csv>Baixar CSV</button>'}${ordem}</div>
         ${corpo}
-        ${naFolha(mostra.length, ls.length)}${ls.length > st.lim ? `<div class="tab-mais"><button class="bt" type="button" data-mais>Mostrar mais ${num(Math.min(op.passo || 100, ls.length - st.lim))}${ls.length - st.lim > (op.passo || 100) ? ` de ${num(ls.length - st.lim)}` : ''}</button></div>` : ''}</div>`;
+        ${naFolha(mostra.length, ls.length)}${ls.length > st.lim ? `<div class="tab-mais"><button class="bt" type="button" data-mais>Mostrar mais ${num(Math.min(passo, ls.length - st.lim))}${ls.length - st.lim > passo ? ` de ${num(ls.length - st.lim)}` : ''}</button></div>` : ''}</div>`;
       const ordenarPor = (c, foco) => {
         if (st.col === c) st.dir = st.dir === 'asc' ? 'desc' : 'asc';
         else { st.col = c; const col = op.colunas.find(x => x.id === c); st.dir = col.ordem || 'asc'; }
@@ -323,7 +354,7 @@
       const dir = caixa.querySelector('[data-dir]');
       if (dir) dir.onclick = () => ordenarPor(st.col, '[data-dir]');
       const mais = caixa.querySelector('[data-mais]');
-      if (mais) mais.onclick = () => { st.lim += op.passo || 100; guardar(); desenhar(); };
+      if (mais) mais.onclick = () => { st.lim += passo; guardar(); desenhar(); };
       caixa.querySelectorAll('[data-filhas]').forEach(b => {
         b.onclick = () => {
           const id = b.dataset.filhas;
@@ -365,7 +396,7 @@
     if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(reavaliar)).observe(caixa);
     else window.addEventListener('resize', reavaliar);
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { largDecidida = -1; if (caixa.isConnected) desenhar(); });
-    return { redesenhar(linhas) { op.linhas = linhas; if (!recemCriada) { st.lim = op.limite || 100; st.ab = []; guardar(); } desenhar(); } };
+    return { redesenhar(linhas) { op.linhas = linhas; if (!recemCriada) { st.lim = limite; st.ab = []; guardar(); } desenhar(); } };
   }
 
   // linha de pares "rótulo valor" de um bloco, para os modelos próprios (op.celular); par sem valor não entra
@@ -412,6 +443,10 @@
     b.onclick = () => window.print();
     document.getElementById('acoes').append(botaoAcompanhar(tipo, id, rotulo), b);
   }
+  // o texto do método é o mesmo em várias páginas: fica recolhido, com o caminho para a explicação inteira. No papel ele sai aberto
+  const comoCalcula = (texto, ancora) => `<details class="mais calc"><summary>Como é calculado</summary><p class="fonte">${texto} <a href="/sobre#${ancora}">Fontes e método</a></p></details>`;
+  window.addEventListener('beforeprint', () => document.querySelectorAll('.calc:not([open])').forEach(d => { d.open = true; d.dataset.fecha = ''; }));
+  window.addEventListener('afterprint', () => document.querySelectorAll('.calc[data-fecha]').forEach(d => { d.open = false; delete d.dataset.fecha; }));
   // no papel, o rodapé diz de que endereço saiu e quando
   window.addEventListener('beforeprint', () => { const e = document.getElementById('impresso'), d = new Date(); if (e) e.textContent = `Impresso em ${d.toLocaleDateString('pt-BR')} às ${d.getHours()}h${String(d.getMinutes()).padStart(2, '0')} de ${location.host}${location.pathname}${location.search}`; });
 
@@ -532,13 +567,17 @@
   // tabelas e gráficos, só quando a aba abre pela primeira vez. onde = { âncora: chave }: a seção continua com endereço
   // próprio; padrao: a aba que abre quando a URL não pede nenhuma. Um botão com data-ir="chave" abre a aba de qualquer ponto
   // da ficha. A barra vem logo abaixo do nome e dos números básicos, à vista quando a página abre: o retrato, o mapa e as posições
-  // (.abre) são o começo da primeira aba. Fica presa embaixo do cabeçalho; .abas-ini marca onde ela começa, para trocar de aba voltar ao alto.
+  // (.abre) são o começo da primeira aba. No celular os números também: lá eles são uma faixa que corre para o lado, e as abas ficam logo
+  // abaixo do nome. A barra fica presa embaixo do cabeçalho; .abas-ini marca onde ela começa, para trocar de aba voltar ao alto.
   function abasDaFicha(alvo, { abas, notas = {}, corpo, depois, onde = {}, padrao = '' }) {
-    const ks = Object.keys(abas), nome = k => k || 'resumo', abre = alvo.querySelector('.abre');
+    const ks = Object.keys(abas), nome = k => k || 'resumo', abre = alvo.querySelector('.abre'), fatos = alvo.querySelector('.cabf > .fatos');
     alvo.insertAdjacentHTML('beforeend', `<div class="abas-ini"></div><div class="abas abas--pg" role="tablist" aria-label="Assuntos">${ks.map(k => `<button type="button" role="tab" id="aba-${nome(k)}" data-ab="${k}" aria-controls="painel-${nome(k)}"><span>${abas[k]}</span>${notas[k] ? `<small>${notas[k]}</small>` : ''}</button>`).join('')}</div>
       ${ks.map(k => `<div class="aba-pg" role="tabpanel" id="painel-${nome(k)}" aria-labelledby="aba-${nome(k)}" hidden></div>`).join('')}`);
     const barra = alvo.querySelector('.abas--pg'), ini = barra.previousElementSibling, bts = [...barra.children], prontas = {};
-    if (abre) document.getElementById('painel-' + nome(ks[0])).append(abre);
+    const primeira = document.getElementById('painel-' + nome(ks[0])), cab = fatos && fatos.parentNode;
+    if (abre) primeira.append(abre);
+    const poeFatos = () => { if (celular()) primeira.prepend(fatos); else cab.append(fatos); };
+    if (fatos) { poeFatos(); ESTREITA.addEventListener('change', poeFatos); }
     // a nota embaixo do nome só aparece onde todas cabem inteiras. A conta é feita na tela de quem lê: muda com o tamanho dos números e com a
     // letra de cada aparelho
     const cabem = () => {
@@ -561,11 +600,14 @@
       prontas[k] = true;
       document.getElementById('painel-' + nome(k)).insertAdjacentHTML('beforeend', corpo(k) || '<p class="vazio">Fonte indisponível nesta atualização. Veja a <a href="/dados">saúde dos dados</a>.</p>');
       if (depois) depois(k);
+      recolhe(alvo);
     };
     const ir = (k, ancora) => {
       params({ aba: k });
       abrir(k);
-      (ancora && document.getElementById(ancora) || ini).scrollIntoView();
+      const vai = ancora && document.getElementById(ancora);
+      if (vai) mostraRecolhido(vai);
+      (vai || ini).scrollIntoView();
     };
     bts.forEach((b, i) => {
       b.onclick = () => { const presa = ini.getBoundingClientRect().top < barra.getBoundingClientRect().top - 1; params({ aba: ks[i] }); abrir(ks[i]); if (presa) ini.scrollIntoView(); };
@@ -1284,7 +1326,7 @@
   window.P = {
     CFG, VOLTANDO, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, outroNumero, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, naFolha, baixarCsv, lista, salvarLista, acoes,
-    falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo, resumosDe, doQueTrata,
+    falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, celular, recolhe, comoCalcula, resumoCompleto, seloResumo, resumosDe, doQueTrata,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, zoom, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };
 })();
