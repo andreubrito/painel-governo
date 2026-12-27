@@ -68,7 +68,7 @@
       return { peso: urg.length ? 100 : 60, n: num(l.length), t, l: linhas(l, p => urg.length ? qual(p) : ddmm(p.fim), dias), r: '' };
     }
     const [dia, g] = por[0] || [];
-    return dia ? { peso: 25, n: ddmm(dia), t: `próxima data, daqui a ${pl(g[0].dias, 'dia', 'dias')}`, l: g.length > 3 ? por.slice(0, 3).map(porDia) : linhas(g, qual, new Set([dia])), r: '' }
+    return dia ? { peso: 40, n: ddmm(dia), t: `próxima data, daqui a ${pl(g[0].dias, 'dia', 'dias')}`, l: g.length > 3 ? por.slice(0, 3).map(porDia) : linhas(g, qual, new Set([dia])), r: '' }
       : { peso: 0, n: 'Sem prazo', t: `até ${ddmm((h.quadro || {}).ate || h.hoje)}`, l: [], r: 'Nenhuma medida provisória perde a validade e nenhum projeto espera sanção nesse período.' };
   }
   function quadroNovo(h) {
@@ -150,7 +150,7 @@
   // a lista ao lado do calendário: os próximos a vencer ou o dia em que se clicou
   function listaPrazos(h, por, dia) {
     if (dia) {
-      const l = por.find(x => x[0] === dia)[1], um = porTipo(l).length === 1, aba = l.some(p => p.tipo === 'sancao') ? '?aba=sancao&fim=' + dia : '';
+      const l = por.find(x => x[0] === dia)[1], um = porTipo(l).length === 1, aba = l.some(p => p.tipo === 'sancao') ? '?aba=sancao&fim=' + dia : '?aba=mpv';
       return `<h2>${P.maiuscula(diaSemana(dia))}, ${data(dia)}</h2><p class="sub">${P.maiuscula(enumera(porTipo(l)))}</p>${Q.abre(l.length, 4, k => `<ul class="itens">${l.slice(0, k).map(p => linhaPrazo(p, true, um)).join('')}</ul>`, { rotulo: `Mostrar os ${num(l.length)}`, pe: `${lk('/congresso/prazos' + aba, 'Abrir na tabela', 'ver')}<button type="button" class="ver" data-dia="">Voltar aos próximos</button>` })}`;
     }
     const res = h.prazos_resolvidos_7 || [], perto = por.filter(([, g], i) => g[0].dias <= 7 || i < 4);   // a janela de 7 dias inteira e, até quatro datas, as seguintes
@@ -163,13 +163,13 @@
     if (!l.length) return '';
     const mx = Math.max(120, ...l.map(m => m[3])), k = 8, meio = Math.ceil(Math.min(l.length, k) / 2);
     const linhas = l.slice(0, k).map(([ch, nome, fim, dias]) => [`${lProp(ch, nome)} <span class="nada">${esc(rotProp(ch))}</span>`, `<span class="nada">${ddmm(fim)}</span>&ensp;<b class="${dias <= 15 ? 'atencao' : ''}">${plural(dias, 'dia', 'dias')}</b>`, dias, null, dias <= 15 ? 'v' : '']);
-    return q('i', 'Medidas provisórias em vigor', 'Dias que faltam para perder a validade se o Congresso não votar', `<div class="duas duas--mps">${bh(linhas.slice(0, meio), mx)}${linhas.length > meio ? bh(linhas.slice(meio), mx) : ''}</div>${l.length > k ? lk('/congresso/prazos', `Ver as ${n(l.length)} medidas provisórias`, 'ver') : ''}`);
+    return q('i', 'Medidas provisórias em vigor', 'Dias que faltam para perder a validade se o Congresso não votar', `<div class="duas duas--mps">${bh(linhas.slice(0, meio), mx)}${linhas.length > meio ? bh(linhas.slice(meio), mx) : ''}</div>${l.length > k ? lk('/congresso/prazos?aba=mpv', `Ver as ${n(l.length)} medidas provisórias`, 'ver') : ''}`);
   }
   function prazos(h, meta) {
     const Qd = h.quadro, ate = Qd && Qd.ate, por = prazosPorData(h), maior = por.reduce((a, x) => x[1].length > a[1].length ? x : a, ['', []]);
     const outros = Qd ? Qd.dias.filter(x => x[0] >= h.hoje && !(x[1] in TIPO_PRAZO)).length : 0, nMp = Qd ? Qd.mpvs.filter(m => m[3] != null && m[3] >= 0).length : 0;
     el('hojePrazosTxt').textContent = !Qd ? '' : maior[1].length ? `O dia mais cheio até ${ddmm(ate)} é ${ddmm(maior[0])}: ${enumera(porTipo(maior[1]))}.` : `Nenhum prazo de medida provisória ou de sanção vence até ${ddmm(ate)}.`;
-    const fila = Qd ? `<div class="quatro">${[[nMp, '', 'medidas provisórias em vigor'], [Qd.sancao, '?aba=sancao', 'projetos à espera de sanção ou veto'], [Qd.vetos[0], '?aba=vetos', 'vetos que o Congresso não votou'], [Qd.vetos[1], '?aba=vetos', 'vetos que trancam a pauta']].map(([v, u, t]) => `<a href="/congresso/prazos${u}"><strong>${n(v)}</strong><span class="sub">${t}</span></a>`).join('')}</div>` : '';
+    const fila = Qd ? `<div class="quatro">${[[nMp, '?aba=mpv', 'medidas provisórias em vigor'], [Qd.sancao, '?aba=sancao', 'projetos à espera de sanção ou veto'], [Qd.vetos[0], '?aba=vetos', 'vetos que o Congresso não votou'], [Qd.vetos[1], '?aba=vetos', 'vetos que trancam a pauta']].map(([v, u, t]) => `<a href="/congresso/prazos${u}"><strong>${n(v)}</strong><span class="sub">${t}</span></a>`).join('')}</div>` : '';
     el('hojePrazos').innerHTML = fila + fx(Qd ? q('', `Calendário até ${ddmm(ate)}`, por.length ? 'Quantos prazos vencem em cada dia. Clique em um dia para ver quais' : 'Quantos prazos vencem em cada dia',
       calendario(h, por, ate) + (outros ? `<p class="nota">Mais ${pl(outros, 'prazo regimental de outro tipo', 'prazos regimentais de outros tipos')} no período. ${lk('/congresso/prazos?aba=outros', 'Ver')}</p>` : '')) : '', '<div class="q" id="prazosDia" aria-live="polite"></div>', mpvsEmVigor(h))
       + P.fonteDe(['congresso'], meta, 'prazos oficiais calculados pelo Congresso, já com o recesso');

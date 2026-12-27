@@ -10,7 +10,7 @@
     const form = document.getElementById('loginForm');
     const mostra = (txt, tipo) => { msg.innerHTML = `<p class="msg ${tipo ? 'msg--' + tipo : ''}" role="status">${P.esc(txt)}</p>`; };
     if (P.CFG.demo) {
-      mostra('Modo de demonstração: o login por e-mail ainda não está ligado. Até lá, o endereço principal fica aberto, só com dado público.', '');
+      mostra('O login por e-mail ainda não está ligado. Até lá, o site fica aberto, só com dado público.', '');
       form.querySelector('button').textContent = 'Entrar no painel';
       form.onsubmit = ev => { ev.preventDefault(); location.href = P.param('next') || '/'; };
       return;

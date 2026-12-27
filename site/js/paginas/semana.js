@@ -148,7 +148,7 @@
       <label class="campo"><span>Semana</span><select class="sel" name="semana">${lista.map(x => `<option value="${x.s}">${curto(x.s)}${x.s === idx.atual ? ' (esta)' : ''}</option>`).join('')}</select></label>
       <label class="campo"><span>Casa</span><select class="sel" name="casa"><option value="">Todas</option><option value="camara">Câmara</option><option value="senado">Senado</option><option value="congresso">Congresso</option></select></label>
       <label class="chk"><input type="checkbox" name="exec"> Só do Executivo</label></form>
-      <div id="sv"></div>`;
+      <div id="sv"><p class="carregando">Carregando as decisões da semana…</p></div>`;
     const f = document.getElementById('f');
     f.semana.value = sem0;
     f.casa.value = P.param('casa', '');

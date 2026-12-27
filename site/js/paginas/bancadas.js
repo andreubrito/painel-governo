@@ -64,11 +64,18 @@
     `${esc(nomeBloco(x, c))}<span class="sub">${x.partidos.map(lPart).join(', ')}</span>${x.lider ? `<span class="sub">Líder: ${Q.lPar(x.lider.id, x.lider.nome)}</span>` : ''}`, n(x.cadeiras)]), 'blc')}
     ${c === 'camara' ? '<p class="fonte">Uma federação pode integrar um bloco, então as somas se sobrepõem.</p>' : ''}`;
 
+  // senador eleito governador em 2026: a cadeira dele em 2027 já conta para o suplente
+  function suplentes(l) {
+    if (!l || !l.length) return '';
+    const e = t => t.length > 1 ? `${t.slice(0, -1).join(', ')} e ${t[t.length - 1]}` : t[0];
+    return ` ${l.length > 1 ? 'As cadeiras' : 'A cadeira'} de ${e(l.map(x => `${Q.lPar(x.id, x.nome)} (${esc(x.uf)})`))}, ${l.length > 1 ? 'eleitos governadores, já contam para os suplentes' : 'que se elegeu governador, já conta para o suplente'}: ${e(l.map(x => `${esc(x.suplente)} (${esc(part(x.partido_suplente))})`))}.`;
+  }
+
   function casa(c, b, def) {
     const hoje = b.partidos.filter(p => p.atual).length, vem = b.partidos.filter(p => p.eleitos_2027).length;
     return `<section id="${c}"><div class="casa-tit"><h2>${CASA[c].nome}</h2><p class="sub">${n(b.em_exercicio)} em exercício em ${n(b.total)} cadeiras. ${plural(hoje, 'partido', 'partidos')} hoje e ${vem} na composição de 2027.</p></div>
       ${plenario(c, b.partidos.slice().sort((x, y) => y.atual - x.atual || y.eleitos_2027 - x.eleitos_2027))}
-      <p class="fonte">Cada trecho é um partido, na ordem da bancada de hoje. ${c === 'camara' ? '2027: resultado oficial de 2026, com a situação na diplomação.' : '2027: mandatos que vão até 2031 mais os eleitos em 2026.'}</p>
+      <p class="fonte">Cada trecho é um partido, na ordem da bancada de hoje. ${c === 'camara' ? '2027: resultado oficial de 2026, com a situação na diplomação.' : `2027: mandatos que vão até 2031 mais os eleitos em 2026.${suplentes(b.suplentes_2027)}`}</p>
       ${fx(q('g', 'Partidos', 'O número de 2027 é o da eleição; trocas depois da posse não entram', `<div id="tp-${c}"></div>`),
         q('p', 'Voto com o governo', 'Desde 2023, à direita quem vota mais com ele. O círculo é do tamanho da bancada', bolhas(c, b.partidos) + blocos(c, b)))}
       <p class="fonte">${esc(def)}</p>${fonte({ ...b.fonte, fontes: [...b.fonte.fontes, ...b.fonte_eleitos.fontes] })}</section>`;
@@ -135,6 +142,7 @@
         q('g', 'Voto dos titulares com o governo', 'No Plenário, desde 2023, na média de quem é titular', `<h3 class="tit3">Onde votam mais com o governo</h3>${li(ord.slice(0, 5))}<h3 class="tit3">Onde votam menos</h3>${li(ord.slice(-5).reverse())}`))
       + fx(q('i', 'Todas as comissões', 'O nome abre a composição', '<div id="tCom"></div>')) + `<p class="fonte">${NOTA}</p>${fonte(com.fonte, 'composição vigente')}`;
     const maiores = x => Object.entries(x.por_partido).slice(0, 3).map(([s, v]) => `${part(s)} ${v}`).join(', ');
+    Q.achados(document.querySelector('#abaComissoes > .filtros'), 'tCom', lista, false, null, `Ir para a lista de ${plural(lista.length, 'comissão', 'comissões')}`);
     P.tabela('#tCom', {
       linhas: lista, nomeCsv: `comissoes_${casaSel}`, ordenar: 'nome', dir: 'asc', limite: 60, contagem: k => plural(k, 'comissão', 'comissões'),
       celular: x => Q.cel({ nome: Q.lk(url(x), esc(x.nome)), sub: x.presidente ? `Preside: ${esc(x.presidente.nome)}, ${esc(part(x.presidente.partido))}` : 'Sem presidência na fonte', v: x.voto == null ? '' : pc(x.voto), vs: 'com o governo', tr: Q.trilho(x.voto || 0, 100, null, cor), pe: `${plural(x.titulares, 'titular', 'titulares')}. Maiores bancadas: ${esc(maiores(x))}` }),

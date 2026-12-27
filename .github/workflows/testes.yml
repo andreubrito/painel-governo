@@ -146,6 +146,7 @@ jobs:
           ruim=0
           for k in 1 2 3; do wait ${ps[$k]} || ruim=1; echo "::group::parte $k de 3"; cat parte$k.txt; echo "::endgroup::"; done
           grep -hE "^ERRO|com problema" parte?.txt || true
+          node --no-warnings testes/conferir_previa.mjs http://localhost:8000 || ruim=1   # o nome da cidade ou do projeto na prévia do link
           exit $ruim
       # em 24/12/2026 o servidor de fotos do Senado não respondeu e a página de Emendas pediu uma foto que não existia
       - name: Fotos que não baixaram viram iniciais (sem os senadores e sem metade dos deputados)

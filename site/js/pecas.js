@@ -98,6 +98,8 @@ window.Q = (function () {
     const tem = new Set(TEMAS.flatMap(t => t[1]));
     return TEMAS.concat([['Outras', ids.filter(k => !tem.has(k))]]).map(([t, l]) => [t, l.filter(k => ids.includes(k))]).filter(t => t[1].length);
   }
+  // no fim da descrição a fonte repete o placar, que o painel mostra em lugar próprio
+  const semPlacar = t => String(t || '').replace(/\s*Sim:\s*\d+;[^.]*Total:\s*\d+\.?\s*$/, '');
   const placar = (s, nao, casa) => `<span class="plc ${COR_CASA[casa] || ''}"${s + nao ? ` style="--s:${(100 * s / (s + nao)).toFixed(1)}%"` : ''} aria-hidden="true"></span>`;
   const orientou = v => v.sec ? 'Votação secreta' : v.og === 'S' || v.og === 'N' ? `Governo orientou ${P.VOTOS[v.og]}` : 'Sem orientação do Governo';
   // o resultado concorda com o que foi a voto: "Urgência: Aprovada", "Mudanças feitas pela outra Casa: Rejeitadas"
@@ -145,7 +147,7 @@ window.Q = (function () {
   // no celular, a fila de botões .rola corre para o lado: o escolhido fica à vista
   function aVista(cx) {
     const b = cx.querySelector('.rola [aria-pressed="true"]'), f = b && b.parentNode;
-    if (f) f.scrollLeft += b.getBoundingClientRect().left - f.getBoundingClientRect().left - (f.clientWidth - b.offsetWidth) / 2;
+    if (f) f.scrollLeft += (b.getBoundingClientRect().left - f.getBoundingClientRect().left) / P.zoom() - (f.clientWidth - b.offsetWidth) / 2;
   }
   /* como as cidades se distribuem: colunas do menor valor até onde cabem 99 de cada 100, e a última junta as que passam dali.
      t = como se escreve o valor, tom(valor) → 0 a 4, a mesma cor do mapa; com número inteiro, uma coluna para cada um */
@@ -259,6 +261,15 @@ window.Q = (function () {
     LST[id] = { total, corpo, passo, k: vis };
     return `<div data-lst="${id}"><div>${corpo(vis)}</div>${P.naFolha(vis, total)}${total > vis || pe ? `<div class="pe">${total > vis ? `<button type="button" class="ver" data-abre>${rotulo || `Mostrar os ${n(total)}`}</button>` : ''}${pe}</div>` : ''}</div>`;
   }
+  /* Logo abaixo dos filtros: com até cinco resultados, os nomes, com link; com mais, o atalho até a lista, que começa depois dos gráficos.
+     id = o da tabela; filtrado = há filtro escolhido; item = linha → [figura, nome com link, linha de apoio]; ir = o texto do atalho */
+  function achados(form, id, l, filtrado, item, ir) {
+    let cx = form.nextElementSibling;
+    if (!cx.matches('.achados')) { cx = document.createElement('div'); cx.className = 'achados'; form.after(cx); }
+    cx.innerHTML = !l.length ? '' : filtrado && l.length <= 5 ? `<ul class="ach">${l.map(x => `<li>${pes(...item(x))}</li>`).join('')}</ul>` : `<a class="ver" href="#${id}">${ir}</a>`;
+    const a = cx.querySelector('.ver');
+    if (a) a.onclick = ev => { ev.preventDefault(); document.getElementById(id).closest('.q,.bloco').scrollIntoView({ block: 'start' }); };
+  }
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-abre]');
     if (!b) return;
@@ -311,9 +322,9 @@ window.Q = (function () {
     const casa = jan && jan.open ? jan : document.body;   // com a janela aberta, só o que está dentro dela fica por cima
     if (dica.parentNode !== casa) casa.append(dica);
     dica.innerHTML = h; dica.hidden = false;
-    const r = dica.getBoundingClientRect();
-    dica.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 14)) + 'px';
-    dica.style.top = (y + r.height + 26 > innerHeight ? y - r.height - 12 : y + 16) + 'px';
+    const r = dica.getBoundingClientRect(), k = P.zoom();
+    dica.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 14)) / k + 'px';
+    dica.style.top = (y + r.height + 26 > innerHeight ? y - r.height - 12 : y + 16) / k + 'px';
   }
   // o ponto da nuvem mais perto do cursor ou do dedo, com a dica dele
   function perto(s, ev, raio, extra) {
@@ -351,5 +362,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
 })();

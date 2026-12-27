@@ -145,9 +145,11 @@
     const n = { mpv: d.mpvs.length, sancao: d.sancao.length, vetos: d.vetos.length, outros: d.outros.length };
     document.querySelectorAll('[data-aba]').forEach(b => {
       b.insertAdjacentHTML('beforeend', ` <small>${num(n[b.dataset.aba])}</small>`);
-      b.onclick = () => { P.params({ aba: b.dataset.aba === 'mpv' ? '' : b.dataset.aba, tipo: '', fim: '' }); desenha(b.dataset.aba); };
+      b.onclick = () => { P.params({ aba: b.dataset.aba, tipo: '', fim: '' }); desenha(b.dataset.aba); };
     });
-    const aba = P.param('aba', 'mpv');
-    desenha(ABAS.includes(aba) ? aba : 'mpv');
+    // sem aba no endereço, abre a do prazo mais próximo entre os dois que mudam a lei ao vencer: a medida provisória perde a validade,
+    // e o projeto sem resposta do presidente vira lei
+    const falta = l => Math.min(...l.filter(x => !x.resolvido).map(x => x.dias).filter(k => k != null && k >= 0)), aba = P.param('aba', '');
+    desenha(ABAS.includes(aba) ? aba : falta(d.sancao) <= falta(d.mpvs) && d.sancao.length ? 'sancao' : 'mpv');
   });
 })();

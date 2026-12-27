@@ -192,3 +192,12 @@ def gravar_json(caminho, obj):
     with open(caminho + ".tmp", "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(caminho + ".tmp", caminho)
+
+
+def guardar_anterior(caminho, base_anterior, nome, erro, resumo):
+    """Um pedido pequeno que falhou dentro de uma fonte: vale o arquivo da coleta anterior, e o motivo vai aos avisos da Saúde dos dados."""
+    anterior = os.path.join(base_anterior or "", os.path.basename(caminho))
+    tem = bool(base_anterior) and os.path.exists(anterior)
+    if tem:
+        shutil.copy(anterior, caminho)
+    resumo["avisos"].append(f"{nome}: sem resposta ({type(erro).__name__}); {'vale a lista anterior' if tem else 'fica de fora até a próxima coleta'}")

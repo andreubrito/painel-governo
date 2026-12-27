@@ -12,6 +12,7 @@ Grava em recortes/:
   emendas/resumo.json        empenho mês a mês, cidades que mais receberam e maiores empenhos novos, no total e por quem mandou
   parlamentar_mun/<pid>.json os municípios de cada parlamentar: votos de 2026 e emendas
   busca_municipios.json      municípios e estados do índice de busca
+  busca_prefeitos.json       prefeitos e governadores eleitos do índice de busca
   mapa/                      o desenho de cada estado e do país (recortes/mapas.py)
   carta/                     os quadros do mapa das fichas, com rodovias, águas e cidades em volta (recortes/regiao.py)
 
@@ -293,8 +294,9 @@ class _Gerador:
         ate = q("select max(data) from d")[0][0]
         self.emendas_ate = ate.isoformat()
         # o ano é sempre o do orçamento da emenda, na lista, nas fichas e no módulo Emendas: nota deste ano para emenda antiga não conta como deste ano
+        # a emenda que saiu da lista oficial (o empenho foi anulado por inteiro) não conta: assim a soma das cidades é a mesma em todas as telas
         con.execute(f"""create table e23 as select d.*, coalesce(m.uf, d.uf) as ufm, {DESTINO_EM} as dest from d left join mun m on m.ibge = d.ibge
-                        where codigo is not null and ano_emenda >= {EMENDAS_DESDE}""")
+                        where codigo is not null and ai is not null and ano_emenda >= {EMENDAS_DESDE}""")
         self.anos_em = [a for (a,) in q("select distinct ano_emenda from e23 order by 1")]
         self.ano_em = self.em["ano"] if self.em["ano"] in self.anos_em else self.anos_em[-1]      # o orçamento que abre as páginas (ano_da_vez, em recortes/emendas.py)
         for i, ano, em in q("select ibge, ano_emenda, sum(empenhado) from e23 where ibge is not null group by all order by 1, 2"):
@@ -322,17 +324,19 @@ class _Gerador:
                 f"""select d.ibge, ai, tipo, coalesce(funcao, 'Sem informação'), coalesce(m.uf, d.uf), count(distinct codigo), sum(empenhado), sum(pago)
                     from d left join mun m on m.ibge = d.ibge where ano_emenda = {ano} and ai is not null group by all order by 1, 2""")]
             self.gravar(self.saida, f"emendas/mun-{ano}.json", {"ano": ano, "ate": self.emendas_ate, "linhas": ls, "fonte": self.fonte("empenhos")})
-            tot, sem = sum(x[6] for x in ls), sum(x[6] for x in ls if not x[0])
-            self.sem_mun.append([ano, _r(tot), _r(sem)])
-        # Hoje: empenhos dos últimos dias do arquivo
+            # o total é o oficial do ano, o mesmo da página Emendas; as notas dizem quanto dele tem cidade, e o resto não tem
+            com, tot = sum(x[6] for x in ls if x[0]), sum(x[3] for x in self.em["grupos"] if x[1] == ano)
+            self.sem_mun.append([ano, _r(tot), _r(max(0, tot - com))])
+        # a semana mais nova do arquivo, na mesma conta da aba "Empenhos novos" de Emendas: uma emenda para um destino é um empenho, só
+        # dos orçamentos de EMENDAS_DESDE em diante
         de = ate - dt.timedelta(days=DIAS_HOJE - 1)
-        n, nm, com, sem = q(f"""select count(*), count(distinct ibge), sum(empenhado) filter (ibge is not null), sum(empenhado) filter (ibge is null)
-                                from d where fase = 'emp' and empenhado > 0 and data >= '{de}'""")[0]
+        nm, com, sem = q(f"""select count(distinct ibge), sum(empenhado) filter (ibge is not null), sum(empenhado) filter (ibge is null)
+                             from e23 where empenhado > 0 and data >= '{de}'""")[0]
         top = [[i, self.T.lista[i]["nome"], self.T.lista[i]["uf"], _r(v), k] for i, v, k in q(
-            f"""select ibge, sum(empenhado), count(distinct codigo) from d where fase = 'emp' and data >= '{de}' and ibge is not null
-                group by 1 having sum(empenhado) > 0 order by 2 desc, 1""")]
+            f"""select ibge, sum(empenhado), count(distinct codigo) from e23 where empenhado > 0 and data >= '{de}' and ibge is not null
+                group by 1 order by 2 desc, 1""")]
         self.novos, top = top, top[:8]             # todos vão ao mapa da capa
-        self.nac["empenhos"] = {"de": de.isoformat(), "ate": self.emendas_ate, "n": n, "municipios": nm, "com": _r(com), "sem": _r(sem), "top": top}
+        self.nac["empenhos"] = {"de": de.isoformat(), "ate": self.emendas_ate, "n": self.n_semana, "municipios": nm, "com": _r(com), "sem": _r(sem), "top": top}
 
     def _uma_a_uma(self, autores):
         """As emendas dos orçamentos de EMENDAS_DESDE em diante, uma linha por emenda, na ficha de cada cidade e na de cada estado.
@@ -373,6 +377,8 @@ class _Gerador:
         for uf, ano, em, pg in q("select ufm, ano_emenda, sum(empenhado), sum(pago) from e23 where ufm is not null group by all order by 1, 2"):
             if uf in self.e:
                 self.e[uf].setdefault("em_anos", []).append([ano, _i(em), _i(pg)])
+        # Brasília quase não aparece nas notas: o dinheiro sai para o Distrito Federal. [empenhado, pago] sem a parte registrada na cidade
+        self.em_df = [_i(v) for v in q("select coalesce(sum(empenhado), 0), coalesce(sum(pago), 0) from e23 where ufm = 'DF' and ibge is null")[0]]
         # as cidades que mais receberam, no total e por tipo de autor
         con.execute("create table ta(ai integer, t varchar)")
         con.executemany("insert into ta values (?, ?)", [(k, self.nomes["autores"].lista[autor(k, None)][2]) for (k,) in q("select distinct ai from e23 where ai is not null")])
@@ -395,17 +401,21 @@ class _Gerador:
                                 where empenhado > 0 and ano = ano_emenda group by all"""):
             for g in ("*", t):
                 mes[g][a][m - 1] += _i(em)
-        # quanto já tinha saído nesta mesma data em cada ano, para comparar anos incompletos com completos
+        # quanto já tinha saído nesta mesma data em cada ano, para comparar anos incompletos com completos: o total oficial do ano menos o
+        # que saiu depois da data. O do ano em curso fica igual ao da página, e nota anulada não conta em ano nenhum
         fim = dt.date.fromisoformat(self.emendas_ate)
-        ate_dia = defaultdict(list)
-        for t, a, em, pg in q(f"""with s as (select coalesce(t, 'r') as t, ano_emenda as a, sum(empenhado) as em, sum(pago) as pg from e23 left join ta using (ai)
-                                             where ano = ano_emenda and strftime(data, '%m-%d') <= '{fim:%m-%d}' group by all)
-                                  select t, a, em, pg from s union all select '*', a, sum(em), sum(pg) from s group by a order by 1, 2"""):
-            ate_dia[t].append([a, _i(em), _i(pg)])
+        depois = {(t, a): (float(em or 0), float(pg or 0)) for t, a, em, pg in q(f"""
+            select coalesce(t, 'r'), ano_emenda, sum(empenhado), sum(pago) from e23 left join ta using (ai)
+            where data > make_date(ano_emenda, {fim.month}, least({fim.day}, day(last_day(make_date(ano_emenda, {fim.month}, 1))))) group by all""")}
+        ate_dia = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
+        for t, a, _n, em, pg in self.em["grupos"]:
+            if a >= EMENDAS_DESDE:
+                d_em, d_pg = depois.get((t, a), (0, 0))
+                for g in ("*", t):
+                    ate_dia[g][a][0] += max(0, em - d_em)
+                    ate_dia[g][a][1] += max(0, pg - d_pg)
         # o ano em que nada tinha saído até esta data também conta: aparece com zero, em vez de sumir da comparação
-        for l in ate_dia.values():
-            l += [[a, 0, 0] for a in range(EMENDAS_DESDE, self.anos_em[-1] + 1) if a not in {x[0] for x in l}]
-            l.sort()
+        ate_dia = {g: [[a, *(_i(v) for v in x[a])] for a in range(EMENDAS_DESDE, self.anos_em[-1] + 1)] for g, x in ate_dia.items()}
         cidades = defaultdict(lambda: defaultdict(list))
         for t, a, i, em, pg in q("""with s as (select coalesce(t, 'r') as t, ano_emenda as a, ibge, sum(empenhado) as em, sum(pago) as pg
                                                from e23 left join ta using (ai) where ibge is not null group by all),
@@ -423,6 +433,7 @@ class _Gerador:
                 from g qualify row_number() over (partition by t order by em desc, codigo, ibge) <= 10 order by t, em desc"""):
             x = novos.setdefault(t, {"n": n, "v": _i(tot), "l": []})
             x["l"].append([d.isoformat(), cod, ai, i, lista[i]["nome"] if i else None, uf, acoes.curta(nome_acao(None, ac)) or self.acao(None, ac), _i(em)])
+        self.n_semana = (novos.get("*") or {"n": 0})["n"]
         self.gravar(self.saida, "emendas/resumo.json", {
             "de": de.isoformat(), "ate": self.emendas_ate, "mes": {g: sorted([a, v] for a, v in x.items()) for g, x in mes.items()},
             "ate_dia": ate_dia, "cidades": cidades, "novos": novos, "fonte": self.fonte("empenhos")})
@@ -723,6 +734,31 @@ class _Gerador:
                 "cargo_sit": n["situacao"], "cargo": n["nome"], "cargo_part": n["partido"], "cargo_part_atual": 0 if not n["partido_atual"] else 1 if n["partido_url"] else 2,      # 1 = lido em notícia ou ato, 2 = registro do TSE
                 "cargo_desde": n["desde"], "cargo_em": n["conferido_em"], "cargo_fontes": ", ".join(x["nome"] for x in n["fontes"]) or None, "cargo_grau": n["grau"], "cargo_motivo": n["motivo"]})
 
+    def _busca_prefeitos(self, estados):
+        """Quem a busca acha por "prefeito de Caruaru" ou "João Campos". Uma pessoa por posição, em colunas e na ordem do código do município: o
+        código vai como a diferença para o anterior, e o arquivo cai de 105 para 70 KB comprimidos.
+        situacao: 0 a confirmar (o nome é o de quem foi eleito), 1 no cargo, 2 vice no exercício, 3 interino, 4 eleito que saiu, 5 eleito afastado.
+        mulher: 0, 1 ou - (o TSE não informa). resto: as palavras do nome completo que o de urna não tem, para "sandro mabel" achar Mabel.
+        ano: o da eleição, só quando não é 2024. governadores: [estado, nome, partido], os eleitos em 2026."""
+        l = []
+        for i in sorted(self.T.lista):
+            p, c = self.f[i].get("prefeito") or {}, self.f[i].get("no_cargo") or {}
+            sit = 0 if not c.get("nome") else {"a_confirmar": 0, "vice_exercicio": 2, "interino": 3}.get(c["situacao"], 1)
+            if sit:
+                l.append((i, c["nome"], c["partido"], sit, c.get("mulher"), c.get("nome_completo"), 2024))
+            if p and (not sit or c["situacao"] not in ("eleito", "suplementar")):
+                l.append((i, p["urna"] or p["nome"], p["partido"], 0 if not sit else 5 if sit == 2 else 4, p.get("mulher"), p["nome"], int(p["data"][:4])))
+
+        def resto(completo, nome):
+            tem = set(chave_busca(nome).split()) | {"de", "da", "do", "das", "dos", "e"}
+            return " ".join(x for x in chave_busca(completo).split() if x not in tem)
+
+        ids = [int(x[0]) for x in l]
+        return {"id": [a - b for a, b in zip(ids, [0] + ids)], "nome": "|".join(x[1] for x in l), "partido": "|".join(x[2] or "" for x in l),
+                "situacao": "".join(str(x[3]) for x in l), "mulher": "".join("-" if x[4] is None else str(int(x[4])) for x in l),
+                "resto": "|".join(resto(x[5], x[1]) for x in l), "ano": {k: x[6] for k, x in enumerate(l) if x[6] != 2024},
+                "governadores": [[x[0], x[11][0], x[11][1]] for x in estados if x[11]]}
+
     # ------------------------------------------------------------------ mapas e fotos
     def desenhos(self):
         """Contorno de cada município, mapa de cada estado e as fotos de prefeitos e governadores. Uma falha aqui não tira a ficha do ar."""
@@ -852,7 +888,7 @@ class _Gerador:
         ref = {
             "ibge": self.anos_ibge | {"pib_hab": self.pib_hab.get("BR")},
             "rep": self.tem["transferencias"] and {"anos": self.anos, "ano": self.anos[-1], "meses": self.meses, "incompletos": self.incompletos, "ano_cheio": self.ano_cheio, "blocos": dict(BLOCOS)},
-            "em": bool(getattr(self, "emendas_ate", None)) and {"ate": self.emendas_ate, "anos": self.anos_em, "ano": self.ano_em},
+            "em": bool(getattr(self, "emendas_ate", None)) and {"ate": self.emendas_ate, "anos": self.anos_em, "ano": self.ano_em, "df": self.em_df},
             "bf": self.tem["bolsa_familia"] and {"meses": self.meses_bf},
             "mcmv": self.tem["mcmv"] and {"ogu": self.resumo["mcmv"].get("referencia_ogu"), "fgts": self.resumo["mcmv"].get("referencia_fgts")},
             "mm": self.tem["mais_medicos"] and {"em": self.resumo["mais_medicos"].get("referencia")},
@@ -903,6 +939,7 @@ class _Gerador:
             "sem_municipio": getattr(self, "sem_mun", []), "nacional": self.nac})
         self.gravar(self.saida, "busca_municipios.json", {"itens": [[i, x["nome"], x["uf"]] for i, x in sorted(self.T.lista.items(), key=lambda z: -(z[1]["pop"] or 0))],
                                                           "estados": [[uf, x["nome"]] for uf, x in self.T.ufs.items()]})
+        self.gravar(self.saida, "busca_prefeitos.json", self._busca_prefeitos(comp))
         # prefeitos por partido e estado, para a ficha do partido: [eleitos, habitantes, no cargo hoje, habitantes]
         pref = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0]))
         for i, n in self.lin.items():

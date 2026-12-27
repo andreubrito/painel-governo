@@ -5,6 +5,8 @@ Tudo o que é preciso para refazer, em outro projeto, as duas ferramentas do Con
 - **Simulador de coalizões**: ministérios por partido e apoio esperado na Câmara e no Senado.
 - **Comissões e blocos**: vagas de cada bancada nas comissões das duas Casas, conforme os blocos.
 
+**Correção de 27/12/2026.** Luis Felipe Cunha, suplente que assume a cadeira de Sergio Moro, trocou o União Brasil pelo PL em 08/10/2026 ([Tribuna do Paraná](https://www.tribunapr.com.br/noticias/parana/suplente-de-sergio-moro-se-filia-ao-pl-e-amplia-bancada-do-partido-no-senado/)). O Senado de 2027 passa a ter 29 cadeiras do PL e 5 do União, como na [composição publicada pelo Senado](https://www12.senado.leg.br/noticias/materias/2026/10/25/fim-da-eleicao-define-composicao-do-senado-em-2027-com-13-partidos). Mudaram a lista de suplentes (etapa 18), os dados das duas páginas, as taxas por partido e o `MANIFESTO.json`; a etapa 20 passou a ordenar os rótulos de federação pelo total de cadeiras, para eles ficarem como estavam; nos cenários prontos com o União na coalizão, a base do Senado cai uma cadeira. As datas de geração são as da montagem original, porque nenhum outro dado foi lido de novo.
+
 Só fontes públicas. O pacote foi testado numa pasta vazia em 23/11/2026: as páginas e as 36 tabelas processadas saíram idênticas às publicadas (ver item 5).
 
 ## 1. Links

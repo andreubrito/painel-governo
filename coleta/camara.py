@@ -2,7 +2,7 @@
 
 Grava em dados/base/camara/:
   deputados_atuais.json, deputados_legislatura.json, historico.json, cadastro.parquet
-  partidos.json, blocos.json, lideres.json, comissoes.json
+  partidos.json, blocos.json, lideres.json, mesa.json, comissoes.json
   votacoes.parquet, votos.parquet, orientacoes.parquet, votacoes_proposicoes.parquet
   proposicoes.parquet, autores.parquet
   eventos.json, tramitacoes.json, orgaos_citados.json, votacoes_recentes.json
@@ -22,10 +22,11 @@ import xml.etree.ElementTree as ET
 import duckdb
 
 from .fontes import CAMARA_API as API, CAMARA_ARQ as ARQ, CAMARA_WS as WS
-from .http import baixar, baixar_arquivo, em_paralelo, gravar_json, json_de, porque
+from .http import baixar, baixar_arquivo, em_paralelo, gravar_json, guardar_anterior, json_de, porque
 
 TIPOS_PROP = ("PL", "PLP", "PEC", "MPV", "PLN", "PDL", "PLV")
 TIPOS_EXECUTIVO = ("PL", "PLP", "PEC", "MPV", "PLN")
+MESA = 4   # a Mesa Diretora em /orgaos?sigla=MESA
 
 
 def _paginado(url, itens=100):
@@ -260,6 +261,14 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     gravar_json(p("blocos.json"), blocos)
     lideres = [l for l in _paginado(f"{API}/legislaturas/{leg}/lideres") if not l.get("dataFim")]
     gravar_json(p("lideres.json"), lideres)
+    # A Mesa Diretora é um órgão da Casa como os outros. Uma falha aqui não derruba a fonte
+    try:
+        mesa = [m for m in _paginado(f"{API}/orgaos/{MESA}/membros?dataInicio={hoje.isoformat()}", 100) if not m.get("dataFim")]
+        if not any(m.get("titulo") == "Presidente" for m in mesa):
+            raise ValueError("sem presidente na resposta")
+        gravar_json(p("mesa.json"), mesa)
+    except Exception as e:
+        guardar_anterior(p("mesa.json"), base_anterior, "Mesa Diretora", e, resumo)
     resumo["partidos"] = len(partidos)
     log(f"  câmara: {len(partidos)} partidos, {len(blocos)} blocos e federações, {len(lideres)} lideranças vigentes")
 

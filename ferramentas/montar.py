@@ -57,6 +57,11 @@ LETRA_JS = [('fontFamily: "Archivo, Arial, sans-serif"', 2), ('px Archivo, Arial
 ACERTOS_JS = {
     "coalizoes.js": [
         ('CH[id].setOption(opt, true);', 'CO_GRAFICO(CH[id], id, opt, el);', 1),
+        ('CH[id] = echarts.init(el, null, { renderer: "canvas" });', 'CH[id] = CO_GRAFICO.novo(el);', 1),
+        # a dica do hemiciclo no telão: o cursor vem em pixels da tela, e o estilo escreve em pixels da página (graficos.js)
+        ('const w = TIP.offsetWidth, h = TIP.offsetHeight;', 'const w = TIP.offsetWidth, h = TIP.offsetHeight, z = document.documentElement.currentCSSZoom || 1, X = e.clientX / z, Y = e.clientY / z;', 1),
+        ('Math.max(8, Math.min(window.innerWidth - w - 8, e.clientX + 14))', 'Math.max(8, Math.min(window.innerWidth / z - w - 8, X + 14))', 1),
+        ('Math.max(8, e.clientY + 16 + h > window.innerHeight ? e.clientY - h - 12 : e.clientY + 16)', 'Math.max(8, Y + 16 + h > window.innerHeight / z ? Y - h - 12 : Y + 16)', 1),
         ('"S/PART": "Sem partido" };', '"S/PART": "Sem partido", CIDADANIA: "Cidadania", "sem partido": "Sem partido", outros: "Outros" };', 1),
         ('data: ps, axisLabel: { color: t.txt }', 'data: ps, axisLabel: { color: t.txt, formatter: nomeP }', 1),
         ('<b>${ps[p.value[1]]}</b>', '<b>${nomeP(ps[p.value[1]])}</b>', 1),

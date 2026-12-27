@@ -361,6 +361,8 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
     return {"parl": em_parl, "partido": em_part, "hoje": (resumo_novos and {**resumo_novos, "fonte": fonte}) or {"fonte": fonte, "sem_comparacao": True},
             "sem_ligacao": sem_ligacao, "n_linhas": sum(len(x) for x in por_ano.values()), "n_autores": len(autores),
             "municipios": municipios, "autores": autores, "tipo_i": tipo_i, "funcao_i": funcao_i, "anos_detalhe": anos_det, "ano": da_vez,
+            # [quem mandou, ano, emendas, empenhado, já pago]: o total oficial de cada ano, para os cortes que saem das notas de empenho
+            "grupos": grupos,
             # emenda → autor, para o corte por município (recortes/municipios.py)
             "autor_da_emenda": {c: chave_autor[(cod, nome, ano, tipo)] for c, cod, nome, ano, tipo in q(
                 "select distinct codigo, cod_autor, autor, ano, tipo from e where ano >= 2019 and codigo is not null")}}

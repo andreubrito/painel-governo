@@ -55,9 +55,9 @@ window.C = (function () {
   let regua = null;
   const largura = (t, px, peso) => { regua = regua || document.createElement('canvas').getContext('2d'); regua.font = `${peso} ${px}px Geist, system-ui, Arial, sans-serif`; return regua.measureText(t).width; };
   function nomes(fig, svg, o, qs) {
-    const cx = svg.getBoundingClientRect(), L = cx.width, e = L / W, A = H * e, G = L > 600, k = o.s.v[1];
+    const cx = svg.getBoundingClientRect(), z = P.zoom(), L = cx.width / z, e = L / W, A = H * e, G = L > 600, k = o.s.v[1];
     if (!L) return '';
-    const ocupa = [...fig.querySelectorAll('.enc, .carta__bt')].map(x => x.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - cx.left - 5, r.top - cx.top - 5, r.right - cx.left + 5, r.bottom - cx.top + 5]);
+    const ocupa = [...fig.querySelectorAll('.enc, .carta__bt')].map(x => x.getBoundingClientRect()).filter(r => r.width).map(r => [(r.left - cx.left) / z - 5, (r.top - cx.top) / z - 5, (r.right - cx.left) / z + 5, (r.bottom - cx.top) / z + 5]);
     const cabe = b => b[0] >= 4 && b[1] >= 3 && b[2] <= L - 4 && b[3] <= A - 3 && !ocupa.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
     const u = v => (v / e).toFixed(1), out = [];
     // o nome que corta o contorno do lugar fica difícil de ler: só vai ali se não couber em outro lado do ponto

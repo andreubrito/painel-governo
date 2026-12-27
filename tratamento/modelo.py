@@ -31,6 +31,10 @@ PARTIDOS_NOMES = {
     "AGIR": "AGIR", "MOBILIZA": "MOBILIZA", "PMB": "PMB", "DEMOCRATA": "DEMOCRATA", "PRTB": "PRTB", "PATRI": "PATRIOTA",
 }
 
+# Quem deixa o Senado em janeiro de 2027 para governar um estado, e o 1º suplente que assume, no partido em que ele está hoje: Agência Senado,
+# 25/10/2026 ("Fim da eleição define composição do Senado em 2027, com 13 partidos"). A API do Senado não traz o partido de suplente fora do cargo
+SUPLENTES_2027 = {"6337": ("Alex Diniz", "PL"), "6331": ("Luis Felipe Cunha", "PL"), "5525": ("Cheila Moreira", "PT")}
+
 
 def sem_acento(s):
     return "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn")
@@ -38,6 +42,23 @@ def sem_acento(s):
 
 def chave_busca(s):
     return re.sub(r"\s+", " ", sem_acento(s).lower()).strip()
+
+
+_NA_MESA = re.compile(r"(\d)\D{0,2}(vice-president|secretári|suplente)", re.I)
+
+
+def cargo_na_mesa(titulo, casa, mulher):
+    """O cargo na Mesa por extenso: "PRESIDENTE", "1º Vice-Presidente" e "3ª SECRETÁRIA" viram "Presidente da Câmara", "1º vice-presidente da
+    Câmara" e "3ª secretária do Senado". A Câmara escreve todo título no masculino: o gênero vem do cadastro. A lista dela repete as mesmas
+    pessoas como "Titular" e "Suplente", sem número, e essas linhas não contam."""
+    da = "da Câmara" if casa == "camara" else "do Senado"
+    if (titulo or "").strip().lower() == "presidente":
+        return f"Presidente {da}"
+    m = _NA_MESA.match((titulo or "").strip())
+    if not m:
+        return None
+    papel = {"vice-president": "vice-presidente", "secretári": "secretária" if mulher else "secretário", "suplente": "suplente de secretário"}[m.group(2).lower()]
+    return f"{m.group(1)}{'ª' if mulher else 'º'} {papel} {da}"
 
 
 # A Câmara guarda a ementa do projeto apresentado e, quando o texto muda, escreve a nova no mesmo campo, depois de "NOVA EMENTA:".
@@ -224,6 +245,17 @@ class Modelo:
                 "url_oficial": f"https://www.camara.leg.br/deputados/{i}",
             }
 
+    def _ler_mesa(self, casa):
+        """mesa.json nasceu em 27/12/2026: sem ele (coleta de antes, ou falha na primeira), ninguém aparece com cargo na Mesa."""
+        return ler(self.base, casa, "mesa.json") if existe(self.base, casa, "mesa.json") else []
+
+    def _mesa(self, casa, membros):
+        for codigo, titulo, desde in membros:
+            p = self.parl.get(f"{casa}-{codigo}")
+            cargo = p and cargo_na_mesa(titulo, casa, p.get("sexo") == "F")
+            if cargo and not p.get("mesa"):
+                p["mesa"] = {"cargo": cargo, "desde": desde, "nos_dois_generos": [cargo_na_mesa(titulo, casa, False), cargo_na_mesa(titulo, casa, True)]}
+
     def _camara_partidos_orgaos(self):
         for p in ler(self.base, "camara", "partidos.json"):
             s = partido(p["sigla"])
@@ -255,6 +287,7 @@ class Modelo:
             self.lideres_camara.append(item)
             if pid in self.parl:
                 self.parl[pid]["liderancas"].append({"cargo": l.get("titulo"), "bancada": l["bancada"]["nome"], "casa": "camara", "desde": l.get("dataInicio")})
+        self._mesa("camara", [(m.get("id"), m.get("titulo"), m.get("dataInicio")) for m in self._ler_mesa("camara")])
         # Quem lidera cada partido vem das lideranças vigentes: o campo "líder" da ficha do partido na API fica parado no
         # tempo ou traz quem lidera outra coisa (em 23/12/2026, o PL aparecia com quem lidera a Minoria no Congresso).
         titulos = {"Líder": "Líder", "Líder Administrativo": "Liderança administrativa", "Representante": "Representante"}
@@ -405,18 +438,19 @@ class Modelo:
         b = f"{self.base}/camara"
         q = f"""
             with v as (select * from read_parquet('{b}/votacoes.parquet') where siglaOrgao = 'PLEN'),
-                 n as (select idVotacao, count(*) n from read_parquet('{b}/votos.parquet') group by 1),
+                 n as (select idVotacao, count(*) n, count(voto) ditos from read_parquet('{b}/votos.parquet') group by 1),
                  vp as (select idVotacao, proposicao_siglaTipo t, proposicao_numero num, proposicao_ano a, proposicao_ementa em
                         from read_parquet('{b}/votacoes_proposicoes.parquet')
                         qualify row_number() over (partition by idVotacao order by proposicao_siglaTipo in ('REQ', 'REC'), try_cast(proposicao_id as bigint)) = 1),
                  g as (select idVotacao, any_value(orientacao) o from read_parquet('{b}/orientacoes.parquet') where siglaBancada = 'Governo' group by 1)
             select v.id, v.data, v.dataHoraRegistro, v.descricao, v.aprovacao, v.votosSim, v.votosNao, v.votosOutros, v.idEvento,
-                   v.ultimaApresentacaoProposicao_idProposicao, vp.t, vp.num, vp.a, vp.em, g.o, n.n
+                   v.ultimaApresentacaoProposicao_idProposicao, vp.t, vp.num, vp.a, vp.em, g.o, n.n, n.ditos,
+                   v.ultimaApresentacaoProposicao_descricao
             from v join n on n.idVotacao = v.id left join vp on vp.idVotacao = v.id left join g on g.idVotacao = v.id
             order by v.dataHoraRegistro"""
         idx_cam = {p["camara"]["id"]: k for k, p in self.props.items()}
         for r in self.con.execute(q).fetchall():
-            (vid, data, dh, desc, aprov, s, n, o, evento, idprop, t, num, a, em, og, nv) = r
+            (vid, data, dh, desc, aprov, s, n, o, evento, idprop, t, num, a, em, og, nv, ditos, apresentacao) = r
             k = chave_prop(t, num, a) if t and num and a else idx_cam.get(int(idprop)) if idprop and idprop.isdigit() else None
             vid2 = f"camara-{vid}"
             self.votacoes[vid2] = {
@@ -424,14 +458,19 @@ class Modelo:
                 "resultado": _resultado_camara(aprov, desc),
                 "placar": {"sim": int(s or 0), "nao": int(n or 0), "outros": int(o or 0)}, "registrados": nv,
                 "orient_gov": _orient(og), "prop": k, "prop_ementa": ementa_atual(em), "evento": evento,
+                # na votação secreta (a escolha para o TCU ou o CNJ), a Câmara publica o placar e quem votou, com o voto em branco: ninguém faltou
+                "secreta": not ditos,
+                # a eleição para um conselho não tem projeto, e a descrição da votação só traz o placar: o nome dela está no que foi apresentado
+                "titulo": None if ditos or k else next(iter(re.findall(r'"([^"]+)"', apresentacao or "")), None),
                 "url": f"https://www.camara.leg.br/presenca-comissoes/votacao-portal?reuniao={evento}&itemVotacao={vid.split('-')[-1]}" if evento and evento != "0" else None,
                 "url_api": f"https://dadosabertos.camara.leg.br/api/v2/votacoes/{vid}",
             }
             if k and k in self.props:
                 self.props[k]["votacoes"].append(vid2)
         ids = set(v["cod"] for v in self.votacoes.values() if v["casa"] == "camara")
+        abertas = {vid for vid in ids if not self.votacoes[f"camara-{vid}"]["secreta"]}
         for vid, dep, voto, part, uf in self.con.execute(f"select idVotacao, deputado_id, voto, deputado_siglaPartido, deputado_siglaUf from read_parquet('{b}/votos.parquet')").fetchall():
-            if vid in ids:
+            if vid in abertas:
                 self.votos[f"camara-{vid}"].append((f"camara-{dep}", _voto(voto), partido(part), uf))
         orient = defaultdict(list)
         for vid, banc, o in self.con.execute(f"select idVotacao, siglaBancada, orientacao from read_parquet('{b}/orientacoes.parquet')").fetchall():
@@ -443,8 +482,8 @@ class Modelo:
         if existe(self.base, "camara", "votacoes_recentes.json"):
             for v in ler(self.base, "camara", "votacoes_recentes.json"):
                 vid2 = f"camara-{v['id']}"
-                if vid2 in self.votacoes or not v.get("votos"):
-                    continue
+                if vid2 in self.votacoes or not any(x.get("tipoVoto") for x in v.get("votos") or []):
+                    continue   # sem voto nenhum, ou secreta, que na API vem sem placar: entra com o arquivo anual, no dia seguinte
                 cont = Counter(_voto(x.get("tipoVoto")) for x in v["votos"])
                 og = next((o.get("orientacaoVoto") for o in v.get("orientacoes", []) if o.get("siglaPartidoBloco") == "Governo"), None)
                 self.votacoes[vid2] = {"id": vid2, "casa": "camara", "cod": v["id"], "data": v["data"], "hora": (v.get("dataHoraRegistro") or "")[11:16],
@@ -496,6 +535,7 @@ class Modelo:
                                        # o apelido da fonte é um código ("BLPBR"); na tela, "Pelo Brasil"
                                        "apelido": b["NomeBloco"].replace("Bloco Parlamentar ", "", 1),
                                        "partidos": [partido((x.get("Partido") or {}).get("SiglaPartido")) for x in membros if not x.get("DataDesligamento")]})
+        self._mesa("senado", [(x.get("Http"), c, None) for x in self._ler_mesa("senado") for c in lista(x.get("Cargo"))])
         self.liderancas = []
         for l in ler(self.base, "senado", "liderancas.json"):
             pid = f"senado-{l['codigoParlamentar']}" if l.get("casa") in ("SF", "CN") else None
@@ -826,6 +866,14 @@ class Modelo:
             pid = f"senado-{e['sen_id']}"
             if pid in self.parl:
                 self.parl[pid]["senado_2027"] = {"origem": e.get("origem"), "partido": partido(e["partido"])}
+        # quem tem mandato até 2031 e foi eleito governador deixa a cadeira ao 1º suplente: a composição de 2027 conta o suplente, como o
+        # simulador de coalizões
+        self.suplentes_2027 = []
+        for e in self.eleitos_senado:
+            s = SUPLENTES_2027.get(e["sen_id"])
+            if s:
+                self.suplentes_2027.append({"id": f"senado-{e['sen_id']}", "nome": e["nome"], "uf": e["uf"], "partido": partido(e["partido"]), "suplente": s[0], "partido_suplente": partido(s[1])})
+                e["partido"] = s[1]
 
     # ------------------------------------------------------------------ governismo
     def _governismo(self):

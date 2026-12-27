@@ -57,7 +57,7 @@ def unidades(banc):
     for v in u.values():
         v["n"] = sum(v["partidos"].values())
         if v["fed"] and len(v["partidos"]) == 1: v["curto"] = partidos[list(v["partidos"])[0]]["curto"]
-        ordp = sorted(v["partidos"], key=lambda p: -v["partidos"][p]); v["cor"] = partidos[ordp[0]]["cor"]
+        ordp = sorted(v["partidos"], key=lambda p: -(banc_c.get(p, 0) + banc_s.get(p, 0))); v["cor"] = partidos[ordp[0]]["cor"]
         if v["fed"] and len(ordp) > 1: v["curto"] = "-".join("SD" if p == "SOLIDARIEDADE" else partidos[p]["curto"] for p in ordp); v["nome"] += " (" + ", ".join(partidos[p]["curto"] for p in ordp) + ")"
     return sorted(u.values(), key=lambda v: -v["n"])
 
