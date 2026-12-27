@@ -124,7 +124,8 @@ window.Q = (function () {
   };
   // uma das outras votações dele: o que foi a voto, com o link, o resultado e o placar
   const votoFilha = (v, tipos, quando) => `<li class="vt vt--f"><span>${P.lVot(v.id, tipos[v.tp])} <span class="nada">${quando}</span></span><b>${esc(resultado(v))}</b>${placar(v.s, v.n, v.casa)}<div class="vt__m sub"><span>${orientou(v)}</span><span>${n(v.s)} a ${n(v.n)}</span></div></li>`;
-  // uma marca por votação, da mais antiga à mais nova: para cima, o resultado foi o que o Governo orientou; para baixo, não foi
+  // uma marca por votação, da mais antiga à mais nova: para cima, o resultado foi o que o Governo orientou; para baixo, não foi. O clique
+  // vale na coluna inteira, de ponta a ponta; no toque, o primeiro mostra de qual votação é a marca e o segundo abre
   const marcas = (l, casa, tipos, alt) => `<div class="mks ${COR_CASA[casa] || ''}" role="group" aria-label="${esc(alt)}">${l.map(([id, dia, rot, tp, res, og, gv, s, nao]) => `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}" class="${gv === false ? 'df' : gv ? 'ig' : 'sr'}" aria-label="${esc(rot)}, ${P.data(dia)}" data-d="${esc(`<b>${esc(rot)}</b>${tipos[tp] ? ' · ' + esc(tipos[tp]) : ''}<br>${P.data(dia)}. ${esc(res || 'Sem resultado')}, ${n(s)} a ${n(nao)}<br>Governo orientou ${P.VOTOS[og]}`)}"></a>`).join('')}</div>`;
   // pessoa, bancada ou lugar dentro de uma tabela: foto pequena, nome e uma linha de apoio
   const pes = (foto, nome, sub) => `<span class="pes">${foto || ''}<span>${nome}${sub ? `<span class="sub">${sub}</span>` : ''}</span></span>`;
@@ -189,9 +190,9 @@ window.Q = (function () {
   }
   // régua de traços, um para cada colega: vs = [[valor, é do mesmo partido?]]
   function reguaTracos(vs, eu, alt) {
-    const mn = Math.max(0, Math.floor(Math.min(...vs.map(x => x[0]), eu) / 10) * 10), X = x => (100 * (x - mn) / (100 - mn)).toFixed(2);
+    const X = x => x.toFixed(2);   // de 0 a 100% em todas: as réguas de uma ficha ficam uma embaixo da outra e só se comparam na mesma escala
     const tr = (b, c) => `<path class="tk ${c}" vector-effect="non-scaling-stroke" d="${vs.filter(x => !!x[1] === b).map(x => `M${X(x[0])} 4V24`).join('')}"/>`;
-    return `<span class="regua rd"><svg viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="${esc(alt)}">${tr(false, '')}${tr(true, 'b')}<path class="tk eu" vector-effect="non-scaling-stroke" d="M${X(eu)} 0V28"/></svg><span class="eixo"><span>${mn}%</span><span>100%</span></span></span>`;
+    return `<span class="regua rd"><svg viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="${esc(alt)}">${tr(false, '')}${tr(true, 'b')}<path class="tk eu" vector-effect="non-scaling-stroke" d="M${X(eu)} 0V28"/></svg><span class="eixo"><span>0%</span><span>50%</span><span>100%</span></span></span>`;
   }
   // linhas com a mesma escala: séries {v, c, n}. O traço estica com a tela, o texto não
   // valores(v) escreve o número em cada ponto da primeira série, e os rótulos do eixo ficam embaixo dos pontos: para poucas datas
@@ -211,12 +212,13 @@ window.Q = (function () {
     return `<div class="lin${fim ? ' r' : ''}${valores ? ' lin--v' : ''}" style="--y:${pe}px"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}><div style="position:relative;height:${h}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="height:100%" aria-hidden="true">${eixo.map(v => `<path class="g" d="M0 ${Y(v)}H100"/>`).join('')}${ser.slice().reverse().map(s => `<path class="${s.c}" d="${t(s)}"/>`).join('')}</svg>${eixo.map(v => `<span class="y" style="top:${Y(v)}%">${fmt(v)}</span>`).join('')}${ser.map((s, i) => `<i class="p ${s.c}" style="left:${X(ult(s)).toFixed(2)}%;top:${Y(s.v[ult(s)])}%"></i>${fim ? `<span class="f ${s.c}${antes[i] ? ' f--m' : ''}" style="top:${ys[i].toFixed(1)}px${antes[i] ? `;left:${X(ult(s)).toFixed(2)}%` : ''}">${esc(s.n)}</span>` : ''}`).reverse().join('')}${pontos}${ser[0].v.map((_, i) => { const a = Math.max(0, X(i - .5)); return `<span class="x" style="left:${a.toFixed(2)}%;width:${(Math.min(100, X(i + .5)) - a).toFixed(2)}%" data-d="${esc(dica(i))}"></span>`; }).join('')}</div>${rot ? `<div class="eixo">${rot.map((x, i) => `<span${valores ? ` style="left:${X(i).toFixed(2)}%"` : ''}>${x}</span>`).join('')}</div>` : ''}</div>`;
   }
   // nuvem de pontos: um traçado por cor, para ficar leve; PTS guarda o que cada ponto é, para a dica. p = [x, y, texto, endereço]
+  // cada ponto é um traço de ponta redonda com um centésimo de comprimento: com zero, o Firefox o estica na tela ampliada (painel.css, --z)
   const PTS = {};
   let ptk = 0;
   function pontos(W, H, dia, camadas, alt, extra = '', c = '') {
     const k = 'g' + ptk++;
     PTS[k] = camadas.flatMap(x => x.pts.filter(p => p[2]));
-    return `<svg class="pt ${c}" data-g="${k}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${camadas.map(x => `<path class="${x.c}" stroke-width="${x.d || dia}" d="${x.pts.map(p => `M${p[0]} ${p[1]}h0`).join('')}"/>`).join('')}${extra}<circle class="z" r="${(dia * .85).toFixed(1)}"/></svg>`;
+    return `<svg class="pt ${c}" data-g="${k}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${camadas.map(x => `<path class="${x.c}" stroke-width="${x.d || dia}" d="${x.pts.map(p => `M${p[0]} ${p[1]}h.01`).join('')}"/>`).join('')}${extra}<circle class="z" r="${(dia * .85).toFixed(1)}"/></svg>`;
   }
 
   // uma Casa inteira, um ponto por pessoa, empilhados em faixas do valor (0 a 100): quem vota mais com o governo fica à direita.
@@ -242,6 +244,10 @@ window.Q = (function () {
   const fx = (...q) => { const l = q.filter(Boolean), so = l.length < 3 && l.every(x => x.startsWith(TERCO)); return l.length ? `<section class="fx">${(so ? l.map(x => x.replace(TERCO, l.length === 1 ? '<div class="q i"' : '<div class="q "')) : l).join('')}</section>` : ''; };
   // faixa que no celular mostra só os cinco primeiros de cada ranking: precisa ter o atalho "Ver" para a lista inteira
   const curto = h => h.replace('<section class="fx', '<section class="fx cel5');
+  // quadros secundários: no celular fica só o título de cada um, e o toque abre (P.recolhe). h = um quadro ou uma faixa inteira; k = o
+  // nome deles na página. subrec: o mesmo para um pedaço de quadro, que começa num h3
+  const rec = (k, h) => { let i = 0; return h && h.replace(/<div class="q [^"]*"/g, x => `${x} data-rec="${k}${i++ || ''}"`); };
+  const subrec = (k, h3, corpo) => `<div data-rec="${k}">${h3}${corpo}</div>`;
   // "Clique em…", "Toque para…": instrução que só vale na tela e some na folha impressa
   const naTela = t => String(t).replace(/(^|[.:] )((?:Clique|Toque) [^.]*\.?)/, '$1<span class="so-tela">$2</span>');
   const q = (c, t, sub, corpo) => `<div class="q ${c}"><h2>${t}</h2>${sub ? `<p class="sub">${naTela(sub)}</p>` : ''}${corpo}</div>`;
@@ -260,7 +266,7 @@ window.Q = (function () {
   // ---------- "Baixar CSV" fora das tabelas ordenáveis: cols = [[rótulo, linha => valor]] ----------
   const CSV = {};
   let csvk = 0;
-  const csv = (nome, colunas, linhas) => { const k = 'c' + csvk++; CSV[k] = [nome, colunas, linhas]; return `<button type="button" class="ver ver--csv" data-csvq="${k}">Baixar CSV</button>`; };
+  const csv = (nome, colunas, linhas) => { const k = 'c' + csvk++; CSV[k] = [nome, colunas, linhas]; return `<button type="button" class="ver" data-csvq="${k}">Baixar CSV</button>`; };
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-csvq]');
     if (!b) return;
@@ -369,16 +375,16 @@ window.Q = (function () {
     if (matchMedia('(hover:none)').matches) { const antes = s._p; perto(s, ev, 24, '<br>Toque de novo para abrir'); if (s._p !== antes || !antes) return; }
     if (s._p && s._p[3]) location.href = s._p[3];
   });
-  // no toque, o primeiro abre a dica; no mapa, o segundo toque no mesmo lugar abre a ficha
+  // no toque, o primeiro abre a dica; no mapa e nas marcas de votação, o segundo toque no mesmo lugar abre a página
   document.addEventListener('click', ev => {
     if (!matchMedia('(hover:none)').matches) return;
     const d = ev.target.closest('[data-cmp]') ? null : ev.target.closest('[data-d]');   // a régua inteira é um botão: o dedo abre a comparação
     if (!d) { tocado = null; return ev.target.closest('.pt[data-g]') ? undefined : some(); }
-    const a = d.closest('svg a');
+    const a = d.closest('svg a,.mks a');
     if (a && tocado !== d) ev.preventDefault();
     if (!a || tocado !== d) { tocado = d; mostra(d.dataset.d + (a ? '<br>Toque de novo para abrir' : ''), ev.clientX, ev.clientY); }
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, porProjeto, desfecho, projeto, votoProjeto, votoFilha, minuscula, trocou, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, rec, subrec, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, porProjeto, desfecho, projeto, votoProjeto, votoFilha, minuscula, trocou, marcas, COR_CASA };
 })();

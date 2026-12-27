@@ -15,5 +15,5 @@
 .co-lead:empty{min-height:70px}.co-hemi:empty{aspect-ratio:1.8}#coCenDesc:empty{min-height:38px}#coLeg:empty{min-height:19px}
 #cmPresetDesc:empty{min-height:81px}#cmFrase:empty{min-height:40px}#cmFraseSub:empty{min-height:70px}#cmFig:empty{min-height:99px}#cmFigLeg:empty{min-height:52px}#cmTab:empty{min-height:760px}
 @media (max-width:860px){.co-lead:empty{min-height:110px}.co-hemi:empty{aspect-ratio:1.57}#coCenDesc:empty{min-height:79px}#cmFraseSub:empty{min-height:209px}#cmFigLeg:empty{min-height:148px}}
-/* telão e monitor grande: o mesmo aumento das páginas do painel (painel.css) */
-@media screen and (min-width:1800px){:root{--z:1.25;zoom:1.25}}
+/* telão e monitor grande: o mesmo aumento das páginas do painel (painel.css), com a mesma exceção */
+@media screen and (min-width:1800px){:root:not(.sem-zoom){--z:1.25;zoom:1.25}}

@@ -218,7 +218,7 @@ def montar(saida, demo):
     assert os.path.exists(comum), "falta js/painel.js na saída: rode scripts/montar_site.py, que copia o site antes de chamar este script"
     cabeca = ('  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
               '  <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>\n'
-              f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo, saida), ensure_ascii=False)};</script>\n')
+              f'<script>window.PAINEL={json.dumps(config_do_painel(cfg, demo, saida), ensure_ascii=False)};if(!("currentCSSZoom" in document.documentElement))document.documentElement.classList.add("sem-zoom")</script>\n')
     if cfg["enderecos_antigos"]:
         cabeca += f"<script>\n{le(RAIZ, 'site', 'parciais', 'endereco.js')}</script>\n"
     painel = f'<script src="/js/painel.js?v={h(le(comum))}" defer></script>\n'

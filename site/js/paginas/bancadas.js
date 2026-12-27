@@ -13,27 +13,29 @@
   // ---------- quem fala por quem ----------
   function lideres(l) {
     const col = (c, tit) => q('t', tit, '', `<ul class="lid">${l.filter(x => x.casa === c).map(x => `<li>${quem(x, `${x.papel === 'Oposição' || x.papel === 'Maioria' || x.papel === 'Minoria' ? 'Líder da' : 'Líder do'} ${esc(x.papel)}`)}<span class="nada">${esc(part(x.partido))}-${esc(x.uf)}</span></li>`).join('')}</ul>`);
-    return `<div id="liderancas">${fx(col('camara', 'Câmara'), col('senado', 'Senado'), col('congresso', 'Congresso Nacional'))}</div>`;
+    return `<div id="liderancas" data-mostra>${Q.rec('lideres', fx(col('camara', 'Líderes na Câmara'), col('senado', 'Líderes no Senado'), col('congresso', 'Líderes no Congresso')))}</div>`;
   }
 
   // ---------- as cadeiras: hoje e em 2027, na mesma ordem e na mesma escala, com a linha da maioria absoluta ----------
-  // a sigla e o número só aparecem dentro do segmento em que cabem inteiros; a tabela logo abaixo traz todos
+  // a sigla e o número só aparecem dentro do segmento em que cabem inteiros; os que ficam sem nome vêm escritos embaixo, na ordem do desenho
   function plenario(c, ps) {
     const T = CASA[c].total, maioria = Math.floor(T / 2) + 1, dica = p => `${esc(part(p.sigla))}: ${p.atual} hoje, ${p.eleitos_2027} em 2027`;
-    const linha = (campo, rot) => { const l = ps.filter(p => p[campo] > 0); return `<div class="plen__l"><span>${rot}</span><div class="faixa" role="img" aria-label="${esc(`${rot}: ${l.map(p => `${part(p.sigla)} ${p[campo]}`).join(', ')}`)}">${l.map(p => `<span style="width:${(100 * p[campo] / T).toFixed(3)}%" data-d="${esc(dica(p))}"><i aria-hidden="true" data-c="${esc(CURTO[p.sigla] || '')}"><u>${esc(part(p.sigla))}</u><b>${p[campo]}</b></i></span>`).join('')}</div></div>`; };
+    const linha = (campo, rot) => { const l = ps.filter(p => p[campo] > 0); return `<div class="plen__l"><span>${rot}</span><div class="faixa" role="img" aria-label="${esc(`${rot}: ${l.map(p => `${part(p.sigla)} ${p[campo]}`).join(', ')}`)}">${l.map(p => `<span style="width:${(100 * p[campo] / T).toFixed(3)}%" data-d="${esc(dica(p))}" data-nome="${esc(part(p.sigla))}\u00a0(${p[campo]})"><i aria-hidden="true" data-c="${esc(CURTO[p.sigla] || '')}"><u>${esc(part(p.sigla))}</u><b>${p[campo]}</b></i></span>`).join('')}</div></div>`; };
     return `<div class="plen plen--${c}">${linha('atual', 'Hoje')}${linha('eleitos_2027', 'Em 2027')}<span class="plen__m" style="--x:${(maioria / T).toFixed(4)}"><span>Maioria absoluta: ${maioria}</span></span></div>`;
   }
   function rotulosDasFaixas(raiz) {
     // o nome inteiro, a forma curta ou nada
     const medir = f => f.querySelectorAll(':scope > span').forEach(seg => {
-      const r = seg.firstElementChild, u = r.firstElementChild, cabe = () => r.offsetWidth <= seg.offsetWidth - 5;
+      const r = seg.firstElementChild, u = r.firstElementChild, cabe = () => r.offsetWidth <= seg.clientWidth - 2;
       r.dataset.n = r.dataset.n || u.textContent; u.textContent = r.dataset.n; r.hidden = false;
       if (!cabe() && r.dataset.c) u.textContent = r.dataset.c;
       r.hidden = !cabe();
     });
-    const ro = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => medir(e.target))) : null;
-    raiz.querySelectorAll('.faixa').forEach(f => { medir(f); if (ro) ro.observe(f); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => raiz.querySelectorAll('.faixa').forEach(medir));
+    const sem = pl => { const l = [...pl.querySelector('.faixa').children].filter(s => s.firstElementChild.hidden); pl.nextElementSibling.querySelector('.plen__sem').textContent = l.length ? ` Sem espaço para o nome, na ordem: ${l.map(s => s.dataset.nome).join(', ')}.` : ''; };
+    const refaz = pl => { pl.querySelectorAll('.faixa').forEach(medir); sem(pl); }, todos = raiz.querySelectorAll('.plen');
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => refaz(e.target))) : null;
+    todos.forEach(pl => { refaz(pl); if (ro) ro.observe(pl); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => todos.forEach(refaz));
   }
 
   // ---------- voto com o governo, um círculo por partido, do tamanho da bancada ----------
@@ -60,9 +62,9 @@
 
   // ---------- blocos e federações ----------
   const nomeBloco = (x, c) => c === 'senado' ? `Bloco ${x.nome}` : x.tipo === 'Federação' ? x.nome.replace(/ - .*/, '').split(' ').map(part).join(' ') : `Bloco de ${plural(x.partidos.length, 'partido', 'partidos')}`;
-  const blocos = (c, b) => `<h3 id="${c}-blocos">${c === 'camara' ? 'Blocos e federações' : 'Blocos'}</h3>${Q.tq([[c === 'camara' ? 'Bloco ou federação' : 'Bloco'], ['Cadeiras', 1]], b.blocos.slice().sort((x, y) => y.cadeiras - x.cadeiras).map(x => [
+  const blocos = (c, b) => Q.subrec('blocos-' + c, `<h3 id="${c}-blocos">${c === 'camara' ? 'Blocos e federações' : 'Blocos'}</h3>`, `${Q.tq([[c === 'camara' ? 'Bloco ou federação' : 'Bloco'], ['Cadeiras', 1]], b.blocos.slice().sort((x, y) => y.cadeiras - x.cadeiras).map(x => [
     `${esc(nomeBloco(x, c))}<span class="sub">${x.partidos.map(lPart).join(', ')}</span>${x.lider ? `<span class="sub">Líder: ${Q.lPar(x.lider.id, x.lider.nome)}</span>` : ''}`, n(x.cadeiras)]), 'blc')}
-    ${c === 'camara' ? '<p class="fonte">Uma federação pode integrar um bloco, então as somas se sobrepõem.</p>' : ''}`;
+    ${c === 'camara' ? '<p class="fonte">Uma federação pode integrar um bloco, então as somas se sobrepõem.</p>' : ''}`);
 
   // senador eleito governador em 2026: a cadeira dele em 2027 já conta para o suplente
   function suplentes(l) {
@@ -75,19 +77,19 @@
     const hoje = b.partidos.filter(p => p.atual).length, vem = b.partidos.filter(p => p.eleitos_2027).length;
     return `<section id="${c}"><div class="casa-tit"><h2>${CASA[c].nome}</h2><p class="sub">${n(b.em_exercicio)} em exercício em ${n(b.total)} cadeiras. ${plural(hoje, 'partido', 'partidos')} hoje e ${vem} na composição de 2027.</p></div>
       ${plenario(c, b.partidos.slice().sort((x, y) => y.atual - x.atual || y.eleitos_2027 - x.eleitos_2027))}
-      <p class="fonte">Cada trecho é um partido, na ordem da bancada de hoje. ${c === 'camara' ? '2027: resultado oficial de 2026, com a situação na diplomação.' : `2027: mandatos que vão até 2031 mais os eleitos em 2026.${suplentes(b.suplentes_2027)}`}</p>
+      <p class="fonte">Cada trecho é um partido, na ordem da bancada de hoje.<span class="plen__sem"></span> ${c === 'camara' ? '2027: resultado oficial de 2026, com a situação na diplomação.' : `2027: mandatos que vão até 2031 mais os eleitos em 2026.${suplentes(b.suplentes_2027)}`}</p>
       ${fx(q('g', 'Partidos', 'O número de 2027 é o da eleição; trocas depois da posse não entram', `<div id="tp-${c}"></div>`),
         q('p', 'Voto com o governo', 'Desde 2023, à direita quem vota mais com ele. O círculo é do tamanho da bancada', bolhas(c, b.partidos) + blocos(c, b)))}
-      <p class="fonte">${esc(def)}</p>${fonte({ ...b.fonte, fontes: [...b.fonte.fontes, ...b.fonte_eleitos.fontes] })}</section>`;
+      ${P.comoCalcula(esc(def), 'governo')}${fonte({ ...b.fonte, fontes: [...b.fonte.fontes, ...b.fonte_eleitos.fontes] })}</section>`;
   }
 
   function movimentos(b) {
     const tr = ['camara', 'senado'].flatMap(c => b[c].mudancas.map(m => ({ ...m, casa: c }))).sort((x, y) => (y.data || '').localeCompare(x.data || '')), sai = b.camara.afastamentos;
     const vai = Q.trocou;
-    return fx(q('', '<span id="trocas">Trocas de partido</span>', 'Deputados e senadores, nos últimos 180 dias', tr.length ? Q.abre(tr.length, 10, k => Q.tq([['Data'], ['Parlamentar'], ['Movimento']], tr.slice(0, k).map(m => [data(m.data), quem(m, `${m.casa === 'camara' ? 'Câmara' : 'Senado'}, ${esc(m.uf || '')}`), vai(m)]), 'mud mud--3'),
+    return Q.rec('movimentos', fx(q('', '<span id="trocas">Trocas de partido</span>', 'Deputados e senadores, nos últimos 180 dias', tr.length ? Q.abre(tr.length, 10, k => Q.tq([['Data'], ['Parlamentar'], ['Movimento']], tr.slice(0, k).map(m => [data(m.data), quem(m, `${m.casa === 'camara' ? 'Câmara' : 'Senado'}, ${esc(m.uf || '')}`), vai(m)]), 'mud mud--3'),
         { pe: Q.csv('trocas_de_partido', [['Data', m => data(m.data)], ['Parlamentar', m => m.nome], ['Casa', m => P.CASAS[m.casa]], ['UF', m => m.uf], ['De', m => m.de], ['Para', m => m.para]], tr) }) : '<p class="sub">Nenhuma troca de partido no período.</p>'),
       q('', '<span id="saidas">Saídas de exercício</span>', 'Deputados que saíram nos últimos 180 dias e continuam fora', sai.length ? Q.abre(sai.length, 10, k => Q.tq([['Data'], ['Deputado'], ['O que houve']], sai.slice(0, k).map(m => [data(m.data), quem(m, `${esc(part(m.partido))}-${esc(m.uf || '')}`), esc(m.motivo)]), 'mud mud--3'),
-        { pe: Q.csv('saidas_de_exercicio_camara', [['Data', m => data(m.data)], ['Deputado', m => m.nome], ['Partido', m => m.partido], ['UF', m => m.uf], ['O que houve', m => m.motivo], ['Registro da Câmara', m => m.registro]], sai) }) : '<p class="sub">Nenhuma saída de exercício no período.</p>'))
+        { pe: Q.csv('saidas_de_exercicio_camara', [['Data', m => data(m.data)], ['Deputado', m => m.nome], ['Partido', m => m.partido], ['UF', m => m.uf], ['O que houve', m => m.motivo], ['Registro da Câmara', m => m.registro]], sai) }) : '<p class="sub">Nenhuma saída de exercício no período.</p>')))
       + fonte({ ...b.camara.fonte, fontes: [...b.camara.fonte.fontes, ...b.senado.fonte.fontes] });
   }
 
@@ -97,6 +99,7 @@
     try { [b, gov] = await Promise.all([json('bancadas.json'), json('governismo.json')]); } catch (e) { P.falha(el, e, 'as bancadas'); return; }
     el.innerHTML = `<nav class="atalhos" aria-label="Atalhos desta página"><span class="atalhos__rot">Nesta página</span><a href="#liderancas">Lideranças</a><a href="#camara">Câmara</a><a href="#camara-blocos">Blocos da Câmara</a><a href="#senado">Senado</a><a href="#senado-blocos">Blocos do Senado</a><a href="#trocas">Trocas de partido</a><a href="#saidas">Saídas de exercício</a></nav>
       <div class="fch">${lideres(b.liderancas)}${casa('camara', b.camara, gov.definicao)}${casa('senado', b.senado, gov.definicao)}${movimentos(b)}</div>`;
+    P.recolhe(el);
     rotulosDasFaixas(el);
     for (const c of ['camara', 'senado']) P.tabela(`#tp-${c}`, {
       linhas: b[c].partidos, nomeCsv: `bancadas_${c}`, ordenar: 'atual', dir: 'desc', limite: cel() ? 8 : c === 'camara' ? 14 : 16, passo: 40, contagem: k => plural(k, 'partido', 'partidos'),

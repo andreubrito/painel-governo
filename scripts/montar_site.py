@@ -242,7 +242,7 @@ def montar(dados, saida, demo):
 <link rel="apple-touch-icon" href="/icone-180.png">
 <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo/painel.css?v={versoes['estilo/painel.css']}">
-<script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};</script>
+<script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};if(!("currentCSSZoom" in document.documentElement))document.documentElement.classList.add("sem-zoom")</script>
 {mudou}<script>
 {falha}</script>
 {chr(10).join(scripts)}

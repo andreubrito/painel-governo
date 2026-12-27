@@ -217,7 +217,7 @@
       notas: { '': 'O principal de cada parte', votos: F.g.votos >= F.min ? `${pc(F.g.taxa)} com o governo` : 'Como votou', emendas: temEm ? `${R(soma(p.emendas.anos, 2))} desde ${p.emendas.anos[0][0]}` : 'Onde teve votos',
         proposicoes: p.n_autorias ? `${n(p.n_autorias)} de autoria` : 'Autoria e relatorias', discursos: p.discursos && p.discursos.n ? `${n(p.discursos.n)} desde ${p.discursos.de.slice(0, 4)}` : '' },
       padrao: P.param('tom') && p.discursos ? 'discursos' : P.param('votos') || P.param('projeto') ? 'votos' : P.param('aut') || P.param('rel') ? 'proposicoes' : '',
-      onde: Object.fromEntries([['governo', 'votos'], ['votos', 'votos'], ['discursos', 'discursos'], ['emendas', 'emendas'], ['municipios', 'emendas'], ['autorias', 'proposicoes'], ['relatorias', 'proposicoes']].filter(x => x[1] in abas)),
+      onde: Object.fromEntries([['governo', 'votos'], ['calculo', 'votos'], ['votos', 'votos'], ['discursos', 'discursos'], ['emendas', 'emendas'], ['municipios', 'emendas'], ['autorias', 'proposicoes'], ['relatorias', 'proposicoes']].filter(x => x[1] in abas)),
     });
     P.irParaAncora();
   }
@@ -234,7 +234,7 @@
     const regs = Q.regs([regua('Votou com o governo', g.taxa, g.votos, 'gov', 'nv', F.gp.taxa != null ? `. A bancada ${esc(Q.doPart(p.partido))} votou ${pc(F.gp.taxa)}` : ''),
       regua('Votou com o próprio partido', fid.taxa, fid.votos, 'fid', 'nf'), regua('Participou das votações', par.taxa, par.votacoes, 'par', 'np'),
       u && [`Emendas empenhadas em ${u[0]}`, R(u[2]), `<span class="tr tr--reg"><i class="e" style="width:100%"></i><i style="width:${u[2] ? Math.min(100, 100 * pg / u[2]).toFixed(1) : 0}%"></i></span>`, `${R(pg)} já foram pagos`]].filter(Boolean),
-      `Cada traço é ${F.camara ? 'um deputado' : 'um senador'} em exercício com ao menos ${n(min)} votos. Os coloridos são ${esc(Q.doPart(p.partido))}. <a href="#governo">Como cada número é calculado</a>`);
+      `Cada traço é ${F.camara ? 'um deputado' : 'um senador'} em exercício com ao menos ${n(min)} votos. Os coloridos são ${esc(Q.doPart(p.partido))}. <a href="#calculo">Como cada número é calculado</a>`);
     return `<section class="cabf"><div class="trilha"><a href="/congresso/bancadas">${F.camara ? 'Câmara dos Deputados' : 'Senado Federal'}</a>${P.UFS[p.uf] ? `<a href="/estado?uf=${p.uf}">${esc(P.UFS[p.uf])}</a>` : ''}</div><span id="acoes"></span>
       <h1 class="cabf__nome">${esc(p.nome)}</h1><p class="cabf__sub">${esc(F.cargo)}, <a class="liga" href="/partido?sigla=${encodeURIComponent(p.partido)}">${esc(part(p.partido))}</a>${P.UFS[p.uf] ? ` ${P.deUf(p.uf)}` : ''}</p>
       <div class="abre"><div>${quem(F)}${trajetoria(p)}</div><div>${regs}${eleicoes(p)}</div></div></section>`;
@@ -276,9 +276,9 @@
     const { p, g, gp, gov, camara, naCasa } = F;
     return `<div id="governo">${g.votos ? fx(q('g', 'Voto com o governo', `Por trimestre, comparado com a bancada atual ${esc(Q.doPart(p.partido))} ${naCasa}`, linhaGov(p, 230)), q('p', `${n(g.alinhados)} com o governo, ${n(g.votos - g.alinhados)} contra`, 'Votações com orientação do governo, por trimestre', comContra(p, 200)))
         + fx(q('i', 'Entre os colegas', '<span id="posFrase"></span>', '<div id="gPos"></div>')) : fx(q('i', 'Voto com o governo', '', semVoto))}
-      <p class="nota">${esc(gov.definicao)} Partido de cada parlamentar na data da votação; a média geral da bancada ${esc(Q.doPart(p.partido))} ${naCasa} no período é ${pct(gp.taxa)}.
-        Maioria do partido: o voto dado por mais da metade dos colegas do mesmo partido na mesma votação, sem contar o da própria pessoa; entra só a votação em que ao menos dois colegas votaram e houve essa maioria.
-        Participação: votações nominais em que registrou voto (inclusive abstenção e obstrução) entre as realizadas enquanto estava em exercício; a ausência pode ter motivo, como licença curta ou missão oficial, que a fonte ${camara ? 'da Câmara não separa' : 'do Senado informa na própria votação'}.</p>${fonte(p.fonte, 'votações nominais e orientação de bancada')}</div>
+      ${P.comoCalcula([`Voto com o governo: ${Q.minuscula(esc(gov.definicao))} O partido é o que cada parlamentar tinha na data da votação.`,
+        'Voto com o próprio partido: igual ao de mais da metade dos colegas do mesmo partido na mesma votação, sem contar o da própria pessoa. Entra só a votação em que ao menos dois colegas votaram e houve essa maioria.',
+        `Participação: votações nominais em que registrou voto, inclusive abstenção e obstrução, entre as realizadas enquanto estava em exercício. A ausência pode ter motivo, como licença curta ou missão oficial, que a fonte ${camara ? 'da Câmara não separa' : 'do Senado informa na própria votação'}.`], 'governo', 'calculo')}${fonte(p.fonte, 'votações nominais e orientação de bancada')}</div>
       <section class="bloco" id="votos"><div class="bloco__top"><h2>Votos em Plenário</h2></div>
         <form class="acha-voto" id="achaVoto" role="search"><label class="campo"><span>Projeto ou assunto</span><input class="inp" id="qVoto" type="search" autocomplete="off" spellcheck="false" placeholder="PEC 45/2019 ou reforma tributária"></label></form>
         <div class="seg" role="group" aria-label="Quais votos mostrar">${FILTROS_VOTO.map(f => `<button type="button" data-votos="${f.id}">${esc(f.rot)}${f.total ? ` (${num(f.total(p))})` : ''}</button>`).join('')}</div>
@@ -352,10 +352,10 @@
   }
 
   // ---------- posição entre os colegas: um ponto por parlamentar em exercício ----------
-  function posicao({ p, idx, g, min, colegas, daCasa }) {
+  function posicao({ p, idx, g, gp, min, colegas, daCasa }) {
     const l = idx.parlamentares.filter(x => x.casa === p.casa && x.ex && x.gov != null && (x.nv || 0) >= min && x.id !== p.id), dp = l.filter(x => x.partido === p.partido).map(x => x.gov);
     const acima = l.filter(x => x.gov > g.taxa).length, abaixo = l.filter(x => x.gov < g.taxa).length, med = ((idx.reguas || {})[p.casa] || {}).gov;
-    document.getElementById('posFrase').innerHTML = `${n(acima)} ${colegas} votaram mais com o governo e ${n(abaixo)}, menos. A mediana ${daCasa} é ${pc(med)}.${dp.length ? ` ${dp.length > 1 ? `Os outros ${n(dp.length)}` : 'O outro'} ${esc(Q.doPart(p.partido))} ${dp.length > 1 ? `vão de ${pc(Math.min(...dp))} a ${pc(Math.max(...dp))}` : `tem ${pc(dp[0])}`}.` : ''}${g.votos < min ? ` ${esc(p.nome)} tem só ${n(g.votos)} votos com orientação: a comparação vale pouco.` : ''}`;
+    document.getElementById('posFrase').innerHTML = `${n(acima)} ${colegas} votaram mais com o governo e ${n(abaixo)}, menos. A mediana ${daCasa} é ${pc(med)}.${dp.length ? ` ${dp.length > 1 ? `Os outros ${n(dp.length)}` : 'O outro'} ${esc(Q.doPart(p.partido))} ${dp.length > 1 ? `vão de ${pc(Math.min(...dp))} a ${pc(Math.max(...dp))}` : `tem ${pc(dp[0])}`}.` : ''}${gp.taxa != null ? ` A média da bancada no período é ${pc(gp.taxa)}.` : ''}${g.votos < min ? ` ${esc(p.nome)} tem só ${n(g.votos)} votos com orientação: a comparação vale pouco.` : ''}`;
     document.getElementById('gPos').innerHTML = Q.nuvem(l.concat({ ...p, gov: g.taxa, eu: 1 }), { v: x => x.gov, forte: x => x.partido === p.partido, eu: x => x.eu, alt: `Cada ponto é um dos ${n(l.length + 1)} ${colegas} em exercício, da esquerda para a direita conforme a parte das votações em que acompanhou o governo` })
       + Q.leg2([['eu', esc(p.nome)], ['', `Do ${esc(part(p.partido))}`], ['c', `Demais ${colegas}`]]);
   }

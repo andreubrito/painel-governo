@@ -28,8 +28,8 @@
   function cidades(c, m) {
     if (!c) return semDado('pCidades');
     if (!m || !m.pontos.length) return porta('pCidades', n(c.municipios), 'municípios brasileiros, cada um com a sua página.', '', '');
-    const mx = m.novos.length ? m.novos[0][2] : 1; let d = '';
-    for (let i = 0; i < m.pontos.length; i += 2) d += `M${m.pontos[i]} ${m.pontos[i + 1]}h0`;
+    const mx = m.novos.length ? m.novos[0][2] : 1; let d = '';   // h.01: ver pontos(), em pecas.js
+    for (let i = 0; i < m.pontos.length; i += 2) d += `M${m.pontos[i]} ${m.pontos[i + 1]}h.01`;
     // do menor para o maior: o maior valor fica por cima
     const g = m.novos.slice().reverse().map(([x, y, v, nome, uf, id]) => `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(nome)}"><circle class="nv" cx="${x}" cy="${y}" r="${(5 + 17 * Math.sqrt(v / mx)).toFixed(1)}" data-d="${esc(`<b>${esc(nome)} (${uf})</b><br>${R(v)} empenhados`)}"/></a>`).join('');
     porta('pCidades', m.novos.length ? `${n(m.municipios)}<small> de ${n(c.municipios)}</small>` : n(c.municipios),

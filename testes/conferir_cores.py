@@ -8,6 +8,8 @@
    vão para os gráficos é a tabela `CORES_JS` de `ferramentas/montar.py`, que aponta para os tokens.
 2. Todo token que o JavaScript pede existe.
 3. Os pares de texto e fundo que o site usa passam do contraste mínimo de leitura (4,5 para 1).
+4. O sublinhado com traço, cor ou espessura vai por extenso (text-decoration-line, -style, -color, -thickness): o atalho com mais de uma
+   palavra só vale no Safari a partir do 26.2, e o iPhone anterior a ele ficava sem o sublinhado.
 
 Uso: python testes/conferir_cores.py
 """
@@ -119,6 +121,10 @@ def main():
         print(f"{marca} {c:5.2f}  --{texto} sobre --{fundo}  ({onde})")
         if c < MINIMO:
             falhas.append(f"contraste {c:.2f} abaixo de {MINIMO} em --{texto} sobre --{fundo} ({onde})")
+
+    # 4. o atalho do sublinhado
+    for linha in re.findall(r"[^{}]*\{[^{}]*(?<![\w-])text-decoration:\s*\w+\s+[^;}]+", css):
+        falhas.append(f"painel.css: sublinhado no atalho, que o iPhone anterior ao iOS 26.2 não entende: {' '.join(linha.split())[-110:]}")
 
     if falhas:
         print("\n" + "\n".join("FALHA: " + f for f in falhas))

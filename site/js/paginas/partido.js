@@ -91,7 +91,7 @@
     const todos = Object.keys(CASAS).flatMap(c => f.casas[c].membros.filter(m => m.gov != null && m.nv >= 20)), ordem = todos.slice().sort((a, b) => b.gov - a.gov), k = Math.min(8, Math.floor(ordem.length / 2));
     const rk = l => Q.rank(l.map(m => ({ foto: Q.av(Q.fotoPar(m.id), m.nome), nome: m.nome, url: '/parlamentar?id=' + m.id, part: m.uf, v: m.gov, el: 1, txt: pc(m.gov), d: `${plural(m.nv, 'votação', 'votações')} com orientação do governo` })), null, 100);
     const divergem = k >= 2 ? fx(q('', 'Quem mais vota com o governo', `Em exercício, com 20 ou mais votações desde 2023`, rk(ordem.slice(0, k))), q('', 'Quem menos vota com o governo', 'No mesmo recorte, do menor para o maior', rk(ordem.slice(-k).reverse()))) : '';
-    return fx(...casas.map(evolucao)) + divergem + `<p class="fonte">${esc(gov.definicao)} Na linha por ano, conta o voto de quem estava no partido na data de cada votação.</p>${fonte(f.fonte)}` + (temTom(f) ? tom(f) : '');
+    return fx(...casas.map(evolucao)) + divergem + P.comoCalcula(`${esc(gov.definicao)} Na linha por ano, conta o voto de quem estava no partido na data de cada votação.`, 'governo') + fonte(f.fonte) + (temTom(f) ? tom(f) : '');
   }
   function tom(f) {
     const casas = Object.keys(CASAS).filter(c => (f.casas[c].membros || []).some(m => m.tl)), minP = f.minimo_partido_tom || 3, minD = f.minimo_tom || 5;
