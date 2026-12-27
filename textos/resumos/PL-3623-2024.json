@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3623-2024",
+ "rotulo": "PL 3623/2024",
+ "dica": "Proíbe hotéis e outros meios de hospedagem que aceitam animais de estimação de cobrar pelo animal taxa adicional acima de dez por cento do valor da hospedagem do tutor.",
+ "ficha": "Limita a dez por cento do valor da hospedagem do tutor a taxa adicional cobrada por meios de hospedagem que aceitem animais de estimação. O valor da taxa deve ser informado de forma clara e destacada no momento da contratação. Quem descumprir fica sujeito às sanções do Código de Defesa do Consumidor, além de outras punições previstas em lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2458630",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2478009"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2478009",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2024-09-18",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

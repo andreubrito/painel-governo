@@ -1,0 +1,21 @@
+{
+ "chave": "PL-3001-2024",
+ "rotulo": "PL 3001/2024",
+ "dica": "Torna a plataforma de comércio eletrônico responsável solidária pela venda de produto falsificado quando participa diretamente da operação e lucra com ela, e exige medidas para evitar esse tipo de venda.",
+ "ficha": "A plataforma responde solidariamente pela venda de produto falsificado quando participa diretamente da operação e lucra com ela. As plataformas devem conferir os dados dos vendedores, ter canais de denúncia, remover ofertas ilegais, suspender infratores, fazer auditorias, cooperar com autoridades e enviar relatórios trimestrais ao Conselho Nacional de Combate à Pirataria. O descumprimento pode levar a penalidades como advertência, multa, suspensão na reincidência e proibição de operar no país em infrações graves ou repetidas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2450489",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458184"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2458184",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2024-07-30",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

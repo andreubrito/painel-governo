@@ -1,0 +1,22 @@
+{
+ "chave": "PL-365-2026",
+ "rotulo": "PL 365/2026",
+ "dica": "Passa a exigir que o projeto pedagógico da escola preveja atendimento educacional especializado, adaptações para as necessidades dos alunos e flexibilização de currículos, para promover a educação inclusiva.",
+ "ficha": "Muda a Lei de Diretrizes e Bases da Educação para que o projeto pedagógico da escola preveja, com a finalidade de promover a educação inclusiva, a institucionalização do atendimento educacional especializado e os serviços e adaptações necessários às necessidades específicas dos alunos. Deve prever ainda a flexibilização dos currículos, as metodologias de ensino, os recursos educativos e processos de avaliação diferenciados.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2082292",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172594",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071150"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071150",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-02-03",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

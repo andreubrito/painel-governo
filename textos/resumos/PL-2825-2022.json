@@ -1,0 +1,22 @@
+{
+ "chave": "PL-2825-2022",
+ "rotulo": "PL 2825/2022",
+ "dica": "Fixa diretrizes para a política de combate à violência contra a mulher no ambiente universitário, que abrange instituições de ensino superior públicas, estaduais e federais, faculdades de tecnologia e instituições de ensino superior privadas.",
+ "ficha": "Fixa diretrizes para a política de combate à violência contra a mulher no ambiente universitário, destinada a todas as pessoas discentes, docentes e funcionárias de instituições de ensino superior, na graduação e na pós-graduação. As diretrizes incluem programa de conscientização e prevenção, recepção de denúncias e acolhimento das vítimas, com imparcialidade e publicidade dos órgãos responsáveis, e recursos para proteger a vítima e mantê-la distante do agressor. As instituições poderão, entre outras medidas, proibir que acusados de violência ou pessoas próximas da vítima participem desses órgãos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2338858",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166683",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841366"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841366",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-13",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

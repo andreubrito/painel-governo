@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2976-2026",
+ "rotulo": "PL 2976/2026",
+ "dica": "Cria um marco legal para os planos de saúde, em que vida, saúde e segurança do paciente prevalecem sobre o equilíbrio financeiro e pedidos sem resposta fundamentada no prazo são considerados aceitos.",
+ "ficha": "Cria um marco legal para a saúde suplementar, com aplicação da norma mais favorável ao beneficiário e inversão do ônus da prova a favor dele em disputas com a operadora. Se os prazos de autorização, revisão administrativa ou reembolso vencerem sem resposta fundamentada, o pedido é considerado aceito. Resposta atrasada, genérica ou padronizada conta como falta de resposta. Essa aceitação automática não autoriza nem impõe conduta clinicamente contraindicada que exponha o paciente a risco.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2630784",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143696"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143696",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-06-09",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

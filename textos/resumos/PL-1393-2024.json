@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1393-2024",
+ "rotulo": "PL 1393/2024",
+ "dica": "Cria exceção na lei dos planos de saúde para a cobertura de medicamento de uso fora da indicação aprovada (off-label) ou em tratamento experimental, se tiver registro na Anvisa e receita do médico ou dentista assistente.",
+ "ficha": "Muda a lei dos planos de saúde para abrir exceção quanto à cobertura de medicamento de uso fora da indicação aprovada (off-label) ou usado em tratamento de caráter experimental. A exceção vale desde que o medicamento tenha registro na Agência Nacional de Vigilância Sanitária (Anvisa) e tenha sido prescrito pelo médico ou odontólogo assistente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2428946",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2412315"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2412315",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2024-04-23",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "chave": "PL-3014-2025",
+ "rotulo": "PL 3014/2025",
+ "dica": "Cria a Semana Nacional de Conscientização sobre Doenças Mitocondriais, todo ano entre os dias 18 e 24 de setembro.",
+ "ficha": "Cria a Semana Nacional de Conscientização sobre Doenças Mitocondriais, todo ano entre os dias 18 e 24 de setembro. Nesse período, o Ministério da Saúde, com entidades e associações de pessoas com essas doenças, promoverá palestras, seminários e outros eventos. A cor verde será o símbolo da campanha. O Poder Executivo fica autorizado a promover eventos e ações ligados à campanha, como cartilhas e publicidade.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2527395",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2939536",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3156704"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2939536",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
+ "texto_lido_data": "2026-08-12",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

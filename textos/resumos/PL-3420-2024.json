@@ -1,0 +1,22 @@
+{
+ "chave": "PL-3420-2024",
+ "rotulo": "PL 3420/2024",
+ "dica": "Cria o Dia Nacional da Dança Afro-Brasileira, a ser comemorado todo ano em 18 de agosto.",
+ "ficha": "Cria o Dia Nacional da Dança Afro-Brasileira, comemorado todo ano em 18 de agosto. Na semana que inclui a data, serão realizadas ações para promover campanhas de conscientização sobre essa dança, divulgar boas práticas de respeito à vida da população afro-brasileira e implementar políticas de apoio às entidades que promovem e fomentam a dança afro-brasileira.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2456400",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166692",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841331"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841331",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-13",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2196-2024",
+ "rotulo": "PL 2196/2024",
+ "dica": "Passa a exigir duas datas de validade nos rótulos dos alimentos, uma de qualidade e outra de segurança, e permite doar o alimento vencido na data de qualidade, mas não depois da data de segurança.",
+ "ficha": "Os rótulos dos alimentos passam a trazer duas datas de validade. A de qualidade indica o limite para a venda com as qualidades comerciais garantidas; a de segurança, o limite para o consumo humano. A doação é permitida depois de vencida a data de qualidade, mas proibida depois de vencida a data de segurança.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2438088",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2432670"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2432670",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2024-06-05",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2381-2024",
+ "rotulo": "PL 2381/2024",
+ "dica": "Obriga que os equipamentos elétricos produzidos no Brasil, como eletrodomésticos e eletrônicos, sejam bivolt, funcionando em redes de 110V e de 220V. A regra também alcança os importados.",
+ "ficha": "Obriga que todos os aparelhos e dispositivos elétricos produzidos no país funcionem em redes de 110V e 220V. A obrigação também vale para os importados, que devem seguir as normas técnicas brasileiras e vir com adaptadores ou fontes compatíveis com redes de 110V e 220V. Fabricantes e importadores terão um prazo de adequação, depois do qual só poderão colocar no mercado equipamentos bivolt.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2440695",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2437143"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2437143",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2024-06-13",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
