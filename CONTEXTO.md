@@ -15,8 +15,8 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 | Rotina | `pipeline.py` | Coleta, valida, refaz os recortes, grava histórico e saúde. Com `--rapida`, parte do último dado completo e refaz só agenda, pauta, votações recentes, tramitação do Executivo e prazos (cerca de 1 min 40 s e 90 consultas à Câmara, contra 5 min, 1.600 consultas e 573 MB de arquivos na completa) |
 | Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 19 páginas mais os 2 simuladores |
 | Simuladores | `ferramentas/montar.py` lê `importados/simuladores_governo_2027/coalizoes/` | `/coalizoes` e `/comissoes`, com os arquivos únicos para baixar |
-| Login | `api/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem |
-| Publicação da produção | `.github/workflows/rotina.yml` | O GitHub coleta, valida, monta e publica na Vercel: completa às 6h07 todo dia, a cada junção na `main` e à mão; rápida às 13h07 e às 18h07 de segunda a quinta (PRs #3 e #4). A publicação vai num pacote só (`--archive=tgz`, PR #2); conferida em 30/11: rodada à mão, sem dado anterior, 4 fontes em cerca de 5 min (a Câmara respondeu com vários 429, recuperados nas novas tentativas) e envio de cerca de 75 MB em 6 min |
+| Login | `api/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem; até lá, `api/` fica fora do pacote publicado |
+| Publicação da produção | `.github/workflows/rotina.yml`, `scripts/publicar.sh`, `scripts/imagens.py` | O GitHub coleta, valida, monta e publica na Vercel: completa às 6h07 todo dia, a cada junção na `main` e à mão; rápida às 13h07 e às 18h07 de segunda a quinta (PRs #3 e #4). A publicação vai num pacote só (`--archive=tgz`, PR #2); conferida em 30/11: rodada à mão, sem dado anterior, 4 fontes em cerca de 5 min (a Câmara respondeu com vários 429, recuperados nas novas tentativas) e envio de cerca de 75 MB em 6 min |
 | Prévias | `vercel.json`, `scripts/build_vercel.sh`, `scripts/fontes_da_previa.py` | A montagem da Vercel, nos ramos, coleta só o que o cache não tem e refaz os recortes; a `main` não é montada pela Vercel |
 | Testes | `.github/workflows/testes.yml`, `testes/` | Rotina, queda simulada de fonte, texto sem marcação da fonte, cores nos tokens, navegador em 4 larguras, em três partes ao mesmo tempo (sem tabela cortada; letra e toque medidos no celular) e interações de voltar, de teclado, de Hoje e da Pauta, de navegação, de busca e de acabamento |
 
@@ -27,6 +27,7 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 ### Decisões tomadas nesta frente (provisórias, para o André confirmar)
 
 - **Publicação.** A produção é publicada pela rotina do GitHub com a linha de comando da Vercel (`vercel build` e `vercel deploy --prebuilt`), como recomendava o `docs/07`. Até 30/11 a própria montagem da Vercel rodava `pipeline.py`, mas a API da Câmara deixou de responder às máquinas da Vercel (26/11 e 30/11) enquanto respondia ao GitHub. As prévias seguem montadas pela Vercel. O dado não passa pelo git.
+- **Fotos e mapas (27/12).** Ficam num segundo projeto gratuito da Vercel, `painel-governo-imagens`, e o navegador os pede ao próprio site: o que não está no pacote do site, os `rewrites` do `vercel.json` buscam lá. Ver "Pacote 4", em Melhorias no que já existe.
 - **Acesso.** Até o login por e-mail ser ligado, o endereço principal fica aberto (decisão do André em 30/11), e uma linha no rodapé de toda página diz isso (até 27/12, era uma faixa no alto). As prévias pedem a conta da Vercel do projeto.
 - **Dado anterior.** Na produção, fica no cache do GitHub (`actions/cache`); nas prévias, no cache de montagem da Vercel (`node_modules/.cache/painel-dados`). Se uma fonte falha, vale o dado anterior e a falha aparece em `/dados`. Se não houver recortes válidos, a montagem falha e a publicação anterior continua no ar. Cada fonte tem até 10 minutos de coleta (`PAINEL_PRAZO_FONTE`; os repasses e as carreiras, 25), e a coleta inteira, uma hora na produção e 5 minutos na prévia da Vercel (20 sem cache), por `PAINEL_PRAZO_TOTAL`: um serviço que para de responder vira falha daquela fonte em vez de derrubar a montagem.
 - **Fontes lidas ao mesmo tempo (24/12).** A rotina lia as 24 fontes uma depois da outra: 14 minutos na produção e 38 no teste do pedido de revisão, que parte do zero. Agora lê até cinco de uma vez (`PAINEL_TRILHAS`; três na prévia da Vercel, que é máquina menor), cada uma num processo só dela (`coletar_num_processo` e `ao_mesmo_tempo`, em `pipeline.py`). Do mesmo servidor, uma de cada vez (`SERVIDORES`): o IBGE, a CGU e o TSE limitam os pedidos por endereço, e nenhum deles passou a receber mais pedidos. A fonte que usa o dado de outra espera por ela (`PRECISA`); ao criar um coletor, preencha as duas tabelas. O processo que passa do prazo da fonte e de mais dois minutos é encerrado, e o que cai só derruba a própria fonte: nos dois casos vale o dado anterior. Quem manda no tempo total é a fila Câmara, Senado, Congresso e discursos. No ensaio de 24/12, com o dado do dia, 28 minutos de leitura couberam em 13, e os recortes saíram iguais, fora o que mudou na fonte. `testes/conferir_rotina.py` confere a ordem, a fonte que cai e a que trava.
@@ -53,6 +54,7 @@ python testes/conferir_leitura.py      # regras de leitura de Hoje e da Pauta, c
 python testes/conferir_cores.py        # cores só nos tokens do estilo e contraste de leitura dos pares de texto e fundo
 node --no-warnings testes/conferir_previa.mjs http://localhost:8000   # nome da cidade, do parlamentar ou do projeto na prévia do link
 python testes/conferir_rotina.py       # ordem de leitura das fontes, a que cai e a que trava, sem ler nenhuma
+python testes/conferir_publicacao.py   # o que sai do pacote, o login e o registro sem endereços, com um comando de mentira no lugar da Vercel
 python testes/conferir_numeros.py      # confere números com as páginas oficiais
 ```
 
@@ -69,7 +71,7 @@ O teste de navegador precisa do pacote `playwright` do Node (`npm install --no-s
 
 **Do André (nada disso trava a prévia):**
 1. Ver a prévia funcionando e dizer o que muda.
-2. Login de verdade: criar e colar na Vercel `AUTH_JWT_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `ALLOWLIST_SHEET_ID`, `ALLOWLIST_SHEET_TAB`, `ACCESS_LOG_TAB`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_KEY`, `SITE_BASE_URL`. Pode reaproveitar a planilha de acesso do Panorama ou criar outra.
+2. Login de verdade: criar e colar na Vercel `AUTH_JWT_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `ALLOWLIST_SHEET_ID`, `ALLOWLIST_SHEET_TAB`, `ACCESS_LOG_TAB`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_KEY`, `SITE_BASE_URL`. Pode reaproveitar a planilha de acesso do Panorama ou criar outra. Depois de criar as variáveis, rodar a rotina: é ela que põe o programa do login de volta no pacote (só mandar publicar de novo pela Vercel deixaria a página de entrada sem ter quem a atenda).
 3. Publicação da produção: token da Vercel no segredo `VERCEL_TOKEN` do repositório no GitHub. Feito em 30/11.
 4. Confirmar ou trocar as decisões provisórias acima.
 
@@ -423,6 +425,16 @@ O André pediu uma avaliação de como melhorar o que o site já tem (uso, compo
 - **As duas Casas no mesmo dia.** A hora que o Senado publica é a da abertura da sessão. Em O que se votou, quem manda o texto à outra Casa vem antes.
 - **No celular,** o botão "Resumo" só aparece onde o resumo não está escrito.
 - **Testes.** Bloco `juntas` de `testes/navegador.js`; em `conferir_leitura.py`, 27 passagens reais e a mesma frase na lista, na página da votação e em O que se votou.
+
+### Pacote 4: espaço para crescer
+
+- **Municípios abre em duas etapas.** A lista das 5.571 cidades vem também em duas partes, por coluna: `municipios_1.json` (`PRIMEIRA_PARTE`, em `recortes/municipios.py`) tem o que a frase, o mapa e os gráficos de emendas, repasses e população usam; `municipios_2.json`, o resto. A página desenha com a primeira e busca a segunda depois do mapa. Quem abre com filtro de partido ou de prefeito, noutra aba, noutra medida ou voltando pelo navegador espera pelas duas. Em 3G simulado, a frase aparece em 2,4 s (eram 4,1) e a lista, em 5,1 s. `municipios.json` continua inteiro, para as outras páginas e os testes, e a validação confere que as partes somam o mesmo.
+- **Fotos e mapas fora do pacote.** `scripts/imagens.py` publica `fotos/` e `carta/` no projeto `painel-governo-imagens` e tira do pacote do site só o que já está no ar, igual (compara pela lista `lista.json` e baixa uma amostra). A foto nova ou que mudou vai no pacote do site, que vem antes do segundo projeto: o prefeito que assumiu hoje aparece hoje. Acima de 3 MB de diferença, o segundo projeto é publicado de novo, pela própria rotina. Se algo falha, tudo vai no pacote, como antes, com aviso no registro. `.github/workflows/imagens.yml` publica à mão, e também quando um pedido de revisão mexe no caminho das imagens.
+- **Cuidado com o segundo projeto.** O endereço dele é aberto, como o do site, e fora dos buscadores. Só entram ali foto e contorno de mapa, que são públicos: nada mais deve ir para lá, porque o login do site não o cobre.
+- **Programa do login fora do pacote** enquanto a variável `AUTH_JWT_SECRET` não existir no projeto (`scripts/publicar.sh`).
+- **Contagem de visitas da Vercel** (`contarVisita`, em `site/js/painel.js`), sem cookie, só no endereço publicado. Vai o caminho da página, sem o que vem depois do "?". O plano gratuito conta até 50 mil visitas por mês e guarda um mês. O texto para quem visita está em `/sobre#acesso`.
+- **Registro da rotina.** Qualquer pessoa lê os registros do GitHub: a publicação escreve só o resultado e, se falha, a mensagem da Vercel sem os endereços.
+- **Testes.** `testes/conferir_publicacao.py`; em `testes/navegador.js`, as duas etapas de Municípios (bloco `municipios`) e a visita (bloco `endereco`).
 
 ## Notas datadas
 

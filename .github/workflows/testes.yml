@@ -133,6 +133,9 @@ jobs:
       - name: Ordem de leitura das fontes (um servidor de cada vez, a rápida depois da completa, leitura que cai)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_rotina.py
+      - name: Publicação (imagens no segundo projeto, programa do login e registro sem endereços), com um comando de mentira
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_publicacao.py
       - name: Montagem do site
         if: steps.rede.outputs.trocar != 'sim'
         run: python scripts/montar_site.py

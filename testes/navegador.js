@@ -1747,6 +1747,20 @@ const letraEToque = () => {
       confere(!ruins.length, `${velho} leva à mesma página em ${novo}, com o que a pessoa guardou`, { erro: veio.erro, ...Object.fromEntries(ruins.map(k => [k, { veio: veio[k], certo: certo[k] }])) });
       await ctx.close();
     }
+    // a contagem de visitas: só no endereço publicado, e com o caminho da página sem busca, filtro nem ficha
+    for (const w of so('endereco', [1280])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra }), pg = await ctx.newPage(), pedidos = [];
+      pg.on('request', r => new URL(r.url()).pathname.startsWith('/_vercel/') && pedidos.push(r.url()));
+      await ctx.route(novo + '/**', async r => r.request().url().includes('/_vercel/') ? r.fulfill({ contentType: 'text/javascript', body: '' }) : r.fulfill({ response: await ctx.request.get(base + r.request().url().slice(novo.length)) }));
+      let v = {};
+      try {
+        await pg.goto(base + '/sobre', { waitUntil: 'networkidle', timeout: 60000 }); const fora = pedidos.length;
+        await pg.goto(novo + '/municipio?id=2611606&aba=politica#votos', { waitUntil: 'networkidle', timeout: 60000 });
+        v = { fora, pedidos, enviado: await pg.evaluate(() => { const [tipo, muda] = [...window.vaq[0]]; return [tipo, muda({ type: 'pageview', url: location.href })]; }) };
+      } catch (e) { v.erro = e.message.slice(0, 200); }
+      confere(v.fora === 0 && JSON.stringify(v.pedidos) === JSON.stringify([novo + '/_vercel/insights/script.js']) && JSON.stringify(v.enviado) === JSON.stringify(['beforeSend', { type: 'pageview', url: novo + '/municipio' }]), `${w} a visita só é contada no endereço publicado, e vai só o caminho da página`, v);
+      await ctx.close();
+    }
   }
   await nav.close();
   if (!feitas) { console.error('Nenhuma verificação foi feita: --rotas confere só rotas e --blocos só interações, um de cada vez.'); process.exit(2); }

@@ -979,6 +979,16 @@
   }
   document.addEventListener('DOMContentLoaded', iniciarTopo);
 
+  // contagem de visitas da Vercel, sem cookie e só no endereço publicado. Vai o caminho da página, sem o que vem depois do "?": o que
+  // se procurou, os filtros e a ficha aberta não saem daqui (texto em /sobre#acesso)
+  function contarVisita() {
+    if (location.origin !== CFG.endereco) return;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('beforeSend', e => ({ ...e, url: e.url.split(/[?#]/)[0] }));
+    document.head.append(Object.assign(document.createElement('script'), { src: '/_vercel/insights/script.js', defer: true }));
+  }
+  window.addEventListener('load', contarVisita);
+
   // ---------- resumo das proposições: dica ao parar o cursor, foco do teclado e botão "Resumo" no celular ----------
   // O texto foi escrito antes, por IA, a partir do texto oficial, e conferido por teste e por segunda leitura
   // (ferramentas/resumos). Nada de IA roda no site: aqui só se mostra o que scripts/montar_site.py publicou em
