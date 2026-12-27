@@ -17,7 +17,9 @@
    extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico. A busca acha toda página do menu, quem ocupa
    um cargo e quem está na prefeitura; a votação responde como votou um nome ou um estado; e a ficha acha o voto por projeto. As votações vêm juntas por
    projeto, com o resumo e a frase de resultado, e o CSV com uma linha por votação. Quando config/site.json tem endereço
-   antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador.
+   antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador. No celular, as abas da ficha ficam
+   logo abaixo do nome, os números numa faixa que desliza e os quadros secundários recolhidos, que abrem no título, pelo índice da
+   página e na impressão; em qualquer tela, "Baixar CSV" e o método têm um estilo só, e as réguas da ficha, a mesma escala.
 
    Uso: node testes/navegador.js [endereço-base] [--capturas pasta] [--rotas /,/busca?q=lula] [--falha-esperada regex]
         [--so-interacoes] (pula as rotas e repete só as interações) [--blocos semana,municipios] (só estes blocos de interações)
@@ -32,7 +34,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -1759,6 +1761,101 @@ const letraEToque = () => {
         v = { fora, pedidos, enviado: await pg.evaluate(() => { const [tipo, muda] = [...window.vaq[0]]; return [tipo, muda({ type: 'pageview', url: location.href })]; }) };
       } catch (e) { v.erro = e.message.slice(0, 200); }
       confere(v.fora === 0 && JSON.stringify(v.pedidos) === JSON.stringify([novo + '/_vercel/insights/script.js']) && JSON.stringify(v.enviado) === JSON.stringify(['beforeSend', { type: 'pageview', url: novo + '/municipio' }]), `${w} a visita só é contada no endereço publicado, e vai só o caminho da página`, v);
+      await ctx.close();
+    }
+    // ---------- celular e acabamento ----------
+    // cidade e estado: as abas logo abaixo do nome, os números numa faixa que desliza e os quadros secundários recolhidos
+    const textoVisivel = re => [...document.querySelectorAll('main p')].filter(p => p.checkVisibility() && new RegExp(re).test(p.textContent)).length;
+    for (const rota of so('acabamento', ['/municipio?id=2611606', '/estado?uf=PE'])) {
+      const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce', extraHTTPHeaders: extra }), pg = await ctx.newPage(), v = { erros: [] };
+      pg.on('pageerror', e => v.erros.push(String(e))); pg.on('console', m => m.type() === 'error' && v.erros.push(m.text()));
+      const escondidos = () => pg.evaluate(() => [...document.querySelectorAll('.aba-pg:not([hidden]) [data-rec]')].filter(x => [...x.children].slice(1).some(e => !e.matches('.sub,.num,.ver,.pe,.troca,.acoes') && !e.hidden && !e.getClientRects().length)).length);
+      try {
+        await pg.goto(base + rota, { waitUntil: 'networkidle', timeout: 60000 });
+        Object.assign(v, await pg.evaluate(() => {
+          const y = s => Math.round(document.querySelector(s).getBoundingClientRect().top + scrollY), fx = document.querySelector('.fatos'), rec = [...document.querySelectorAll('.rec')];
+          return { abas: y('.abas--pg'), faixa: y('.fatos'), altoFaixa: fx.offsetHeight, desliza: fx.scrollWidth - fx.clientWidth, sobra: document.documentElement.scrollWidth - innerWidth, telas: +(document.documentElement.scrollHeight / 844).toFixed(1),
+            quadros: rec.length, fechados: rec.filter(b => b.getAttribute('aria-expanded') === 'false').length, toque: Math.min(...rec.map(b => Math.round(b.getBoundingClientRect().height))) };
+        }));
+        v.recolhidos = await escondidos();
+        await pg.locator('.rec').first().tap(); v.abriu = await escondidos();
+        await pg.locator('.abas--pg [role="tab"], .abas--pg button').nth(1).tap(); await pg.waitForTimeout(400);
+        await pg.locator('.abas--pg [role="tab"], .abas--pg button').nth(0).tap(); await pg.waitForTimeout(400); v.voltou = await escondidos();
+        await pg.emulateMedia({ media: 'print' }); v.papel = await escondidos(); await pg.emulateMedia({ media: 'screen' });
+        await pg.setViewportSize({ width: 1280, height: 900 }); await pg.waitForTimeout(300); v.largo = [await pg.locator('.rec').count(), await escondidos(), await pg.evaluate(() => !!document.querySelector('.cabf > .fatos'))];
+      } catch (e) { v.erro = e.message.slice(0, 200); }
+      confere(!v.erros.length && v.abas < 340 && v.faixa > v.abas && v.altoFaixa < 140 && v.desliza > 100 && v.sobra <= 0 && v.telas < 9, `390 ${rota}: as abas ficam logo abaixo do nome e os números, numa faixa que desliza`, v);
+      confere(v.quadros >= 8 && v.fechados === v.quadros && v.toque >= 44 && v.recolhidos >= v.quadros - 1 && v.abriu === v.recolhidos - 1 && v.voltou === v.abriu && v.papel === 0 && JSON.stringify(v.largo) === '[0,0,true]', `390 ${rota}: os quadros secundários abrem no título, ficam abertos ao voltar à aba e saem inteiros no papel e na tela larga`, v);
+      await ctx.close();
+    }
+    // Votações: o gráfico diz que traz as 40 mais recentes, e a marca se acerta com o dedo: o primeiro toque diz qual é, o segundo abre
+    for (const w of so('acabamento', [390, 1280])) {
+      const cel = w < 860, ctx = await nav.newContext({ viewport: { width: w, height: 844 }, hasTouch: cel, isMobile: cel, reducedMotion: 'reduce', extraHTTPHeaders: extra }), pg = await ctx.newPage(); let v = {};
+      try {
+        await pg.goto(base + '/congresso/votacoes', { waitUntil: 'networkidle', timeout: 60000 });
+        v = await pg.evaluate(() => {
+          const l = [...document.querySelectorAll('.mks')].map(m => [...m.querySelectorAll('a')]), alvo = a => { const r = a.getBoundingClientRect(); for (const d of [-4, r.height + 4]) if (document.elementFromPoint(r.left + r.width / 2, r.top + d) !== a) return false; return true; };
+          l[0][0].scrollIntoView({ block: 'center' });
+          return { linhas: l.length, marcas: l.map(x => x.length), vao: Math.max(...l[0].slice(1).map((a, i) => Math.round(10 * (a.getBoundingClientRect().left - l[0][i].getBoundingClientRect().right)) / 10)), alvo: l[0].filter(alvo).length,
+            recentes: [...document.querySelectorAll('.mks + .eixo')].map(e => (e.textContent.match(/as (\d+) mais recentes/) || [])[1]).join(), url: l[0][5].getAttribute('href') };
+        });
+        if (cel) {
+          const m = pg.locator('.mks a').nth(5); await m.tap(); await pg.waitForTimeout(200);
+          v.dica = await pg.evaluate(() => (document.querySelector('#dicaF:not([hidden])') || {}).textContent || ''); v.ficou = new URL(pg.url()).search === '';
+          await m.tap(); await pg.waitForTimeout(600); v.abriu = new URL(pg.url()).pathname + new URL(pg.url()).search === v.url;
+        }
+      } catch (e) { v.erro = e.message.slice(0, 200); }
+      confere(v.linhas === 2 && v.recentes === v.marcas.join() && v.vao <= 0 && v.alvo === v.marcas[0] && (!cel || /Toque de novo/.test(v.dica) && v.ficou && v.abriu), `${w} a marca de cada votação tem área de clique inteira, e o gráfico diz que são as mais recentes`, v);
+      await ctx.close();
+    }
+    // o índice "Nesta página" abre o que está recolhido, e o gráfico de um quadro recolhido se desenha quando ele se abre
+    for (const w of so('acabamento', [390])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce', extraHTTPHeaders: extra }), pg = await ctx.newPage(), v = {};
+      const alto = s => pg.evaluate(x => Math.round((document.querySelector(x) || { getBoundingClientRect: () => ({ height: -1 }) }).getBoundingClientRect().height), s);
+      try {
+        await pg.goto(base + '/congresso/bancadas', { waitUntil: 'networkidle', timeout: 60000 });
+        for (const [rot, alvo] of [['Lideranças', '#liderancas .lid'], ['Blocos da Câmara', '#camara .blc'], ['Trocas de partido', '[data-rec="movimentos"] > :last-child']]) { const antes = await alto(alvo); await pg.locator('.atalhos a', { hasText: rot }).tap(); await pg.waitForTimeout(250); v[rot] = [antes, await alto(alvo)]; }
+        await pg.goto(base + '/emendas', { waitUntil: 'networkidle', timeout: 60000 }); const antes = await alto('#gSerie svg');
+        await pg.locator('.rec', { hasText: 'Empenhado por ano' }).tap(); await pg.waitForSelector('#gSerie svg', { timeout: 15000 }); v.grafico = [antes, await alto('#gSerie svg')];
+      } catch (e) { v.erro = e.message.slice(0, 200); }
+      confere(!v.erro && Object.values(v).length === 4 && Object.values(v).every(([a, d]) => a <= 0 && d > 40), `${w} o índice da página abre o quadro recolhido, e o gráfico dele se desenha ao abrir`, v);
+      await ctx.close();
+    }
+    // um estilo para cada coisa: "Baixar CSV" igual em todas as páginas, o método recolhido com o caminho para Sobre, e "página oficial" em uma linha
+    for (const w of so('acabamento', [390, 1280])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra }), pg = await ctx.newPage(), v = { csv: {}, metodo: {} };
+      try {
+        for (const r of ['/congresso/bancadas', '/congresso/semana', '/congresso/pauta', '/congresso/prazos', '/emendas?aba=estados', '/municipios?aba=prefeitos', '/dados']) {
+          await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
+          for (const k of await pg.evaluate(() => [...document.querySelectorAll('main button')].filter(b => b.textContent.trim() === 'Baixar CSV' && b.getClientRects().length).map(b => { const s = getComputedStyle(b); return [s.color, s.fontSize, s.fontWeight, s.borderTopWidth, s.backgroundColor].join(' '); }))) (v.csv[k] = v.csv[k] || new Set()).add(r);
+          if (r.endsWith('prazos')) v.oficial = await pg.evaluate(() => { const l = [...document.querySelectorAll('main a.ext')].filter(a => a.getClientRects().length); return [l.length, Math.max(...l.map(a => a.getClientRects().length))]; });
+        }
+        for (const r of ['/congresso', '/congresso/votacoes', '/congresso/bancadas', '/partido?sigla=PT&aba=governo', '/parlamentar?id=camara-160541&aba=votos']) {
+          await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
+          const antes = await pg.evaluate(textoVisivel, 'Taxa = votos iguais'), c = pg.locator('.calc > summary').first(); await c.click();
+          v.metodo[r] = [antes, await pg.evaluate(textoVisivel, 'Taxa = votos iguais'), await pg.locator('.calc a[href="/sobre#governo"]').count() > 0];
+        }
+      } catch (e) { v.erro = e.message.slice(0, 200); }
+      v.csv = Object.entries(v.csv).map(([k, l]) => `${k}: ${[...l].join(' ')}`);
+      confere(v.csv.length === 1 && v.csv[0].split(' /').length === 8 && v.oficial[0] > 0 && v.oficial[1] === 1, `${w} "Baixar CSV" tem um estilo só, e "página oficial" cabe em uma linha`, v);
+      confere(!v.erro && Object.values(v.metodo).length === 5 && Object.values(v.metodo).every(([a, d, s]) => a === 0 && d === 1 && s), `${w} o método do voto com o governo fica recolhido, com o caminho para Sobre`, v.metodo);
+      await ctx.close();
+    }
+    // réguas da ficha na mesma escala, partidos sem nome no desenho escritos embaixo e a sigla da comissão com o nome na dica
+    for (const w of so('acabamento', [390, 1280])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra }), pg = await ctx.newPage(), v = {};
+      try {
+        for (const id of ['camara-160541', 'senado-5672']) {
+          await pg.goto(`${base}/parlamentar?id=${id}`, { waitUntil: 'networkidle', timeout: 60000 });
+          v[id] = await pg.evaluate(() => [...document.querySelectorAll('.regua.rd')].map(r => { const li = r.closest('li, div'), pcs = [...(li.textContent.matchAll(/(\d+,\d)%/g))].map(x => +x[1].replace(',', '.')), eu = +r.querySelector('.tk.eu').getAttribute('d').match(/M([\d.]+)/)[1]; return [[...r.querySelectorAll('.eixo span')].map(x => x.textContent).join(' '), pcs.some(p => Math.abs(p - eu) < .06)]; }));
+        }
+        await pg.goto(base + '/congresso/bancadas', { waitUntil: 'networkidle', timeout: 60000 });
+        v.cadeiras = await pg.evaluate(async () => { const b = await fetch('/recortes/bancadas.json').then(r => r.json()); return ['camara', 'senado'].map(c => { const s = document.getElementById(c), des = [...s.querySelectorAll('.plen__l:first-child .faixa i:not([hidden]) b')].map(x => +x.textContent), txt = [...s.querySelector('.plen__sem').textContent.matchAll(/\((\d+)\)/g)].map(x => +x[1]); return [des.length > 2, txt.length > 2, des.concat(txt).reduce((a, x) => a + x, 0) === b[c].em_exercicio, des.length + txt.length === b[c].partidos.filter(p => p.atual).length]; }); });
+        await pg.goto(base + '/congresso/proposicoes', { waitUntil: 'networkidle', timeout: 60000 });
+        v.sigla = await pg.evaluate(async () => { const d = await fetch('/recortes/proposicoes.json').then(r => r.json()), x = document.createElement('div'); x.innerHTML = P.orgaoCurto('CMO', d.orgaos) + P.orgaoCurto('PLEN', d.orgaos); const s = x.querySelector('.abr'); return [s.firstChild.textContent, s.dataset.d, x.lastChild.textContent, d.orgaos.CMO]; });
+      } catch (e) { v.erro = e.message.slice(0, 200); }
+      confere(['camara-160541', 'senado-5672'].every(k => (v[k] || []).length === 3 && v[k].every(([e, ok]) => e === '0% 50% 100%' && ok)), `${w} as três réguas da ficha vão de 0 a 100%, com o traço no número escrito`, v);
+      confere(v.cadeiras && v.cadeiras.flat().every(Boolean) && v.sigla[0] === 'CMO' && v.sigla[1] === v.sigla[3] && v.sigla[2] === 'Plenário', `${w} em Bancadas, todo partido tem o nome no desenho ou embaixo dele; em Proposições, a comissão vem pela sigla`, v);
       await ctx.close();
     }
   }
