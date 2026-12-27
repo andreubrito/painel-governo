@@ -1469,7 +1469,7 @@ const letraEToque = () => {
             const m = await pg.evaluate(() => {
               const links = [...document.querySelectorAll('.cs-nav__area')].filter(a => a.offsetParent !== null).map(a => a.getBoundingClientRect());
               const tops = links.map(r => Math.round(r.top)), menu = document.getElementById('menuBt').offsetParent !== null, marca = document.querySelector('.cs__marca').getBoundingClientRect(), busca = [document.getElementById('buscaTopo'), document.getElementById('buscaBt')].some(e => e.offsetParent !== null);
-              return { n: links.length, menu, busca, alt: Math.round(document.getElementById('cs').getBoundingClientRect().height), encosta: links.some(r => r.left < marca.right), linhas: new Set(tops.map(t => Math.round(t / 8))).size, dif: Math.max(...tops) - Math.min(...tops), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+              return { n: links.length, menu, busca, alt: Math.round(document.getElementById('cs').getBoundingClientRect().height / P.zoom()), encosta: links.some(r => r.left < marca.right), linhas: new Set(tops.map(t => Math.round(t / 8))).size, dif: Math.max(...tops) - Math.min(...tops), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
             });
             if (!(m.n === 4 ? m.dif <= 4 && !m.menu && !m.encosta : m.n === 0 && m.menu) || !m.busca || m.alt > 76 || m.sobra > 0) ruins.push({ w, y, ...m });
           }
