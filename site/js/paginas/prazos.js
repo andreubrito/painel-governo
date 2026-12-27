@@ -20,7 +20,7 @@
   }
   // texto da fonte em maiúsculas, para o meio de uma frase: "AGUARDANDO LEITURA" → "aguardando leitura"
   const emFrase = s => { const t = P.frase(s || ''); return /^[A-ZÀ-Ý][a-zà-ÿ]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; };
-  const ofic = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">página oficial</a>` : '';
+  const ofic = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener" class="ext">página oficial</a>` : '';
   const conta = (l, f) => Object.entries(l.reduce((a, x) => { const k = f(x); a[k] = (a[k] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
   // o nome (ou o assunto) e, embaixo, do que trata: o resumo ou, sem ele, a ementa oficial, com esse rótulo
   let RES = {};

@@ -23,7 +23,7 @@
   const orgao = e => e.plenario ? NOME[e.casa] : e.orgao_nome || e.orgao || 'Comissão';
   const link = i => i.existe ? lProp(i.chave) : i.url_senado ? `<a href="${esc(i.url_senado)}" target="_blank" rel="noopener">${esc(P.rotProp(i.chave))}</a>` : esc(P.rotProp(i.chave));
   const unicas = l => new Set(l.map(i => i.chave)).size;
-  const oficial = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">página oficial</a>` : '';
+  const oficial = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener" class="ext">página oficial</a>` : '';
   // o título da sessão costuma repetir o tipo ("Sessão Deliberativa Extraordinária"): fica o mais completo dos dois
   function oque(e) {
     const tipo = String(e.tipo || ''), t = String(e.titulo || '').trim().replace(/SESSÃO/g, 'sessão').replace(/\s*\(AM n[^)]*\)/, '').replace(/\.$/, '');
@@ -125,7 +125,7 @@
     f.casa.value = P.param('casa', '');
     ['todos', 'exec', 'fora'].forEach(k => { f[k].checked = P.param(k) === '1'; });
     const conta = P.filtros(f);
-    const navega = s => { const i = d.semanas.indexOf(s), a = d.semanas[i - 1], b = d.semanas[i + 1]; return `<div class="sv-nav">${a ? `<a class="bt bt--leve" href="?semana=${a}" data-sem="${a}">← Semana anterior</a>` : ''}${b ? `<a class="bt bt--leve" href="?semana=${b}" data-sem="${b}">Semana seguinte →</a>` : ''}</div>`; };
+    const navega = s => { const i = d.semanas.indexOf(s), a = d.semanas[i - 1], b = d.semanas[i + 1]; return `<div class="sv-nav">${a ? `<a class="bt" href="?semana=${a}" data-sem="${a}">← Semana anterior</a>` : ''}${b ? `<a class="bt" href="?semana=${b}" data-sem="${b}">Semana seguinte →</a>` : ''}</div>`; };
     lista.addEventListener('click', ev => { const a = ev.target.closest('[data-sem]'); if (!a) return; ev.preventDefault(); f.semana.value = a.dataset.sem; f.dia.value = ''; desenha(false); });
     const desenha = inicial => {
       const s = f.semana.value, ate = mais(s, 6), daSemana = d.eventos.filter(e => e.data >= s && e.data <= ate);

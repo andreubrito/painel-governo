@@ -73,13 +73,15 @@
     const areas = soma(ls, l => l[5]), autores = soma(ls, l => l[2]).map(x => Object.assign(x, { a: D.autores[x.k] }));
     const rank = (k, qt) => { const l = autores.filter(x => grupoDoAutor(x.a) === k).sort((a, b) => ordem ? falta(b) - falta(a) : b.emp - a.emp); return Q.rank(l.slice(0, qt).map(x => ({ foto: fotoAutor(x.a), nome: k === 'b' ? (UFS[x.a.uf] || x.a.n) : x.a.n.replace(/^Comissão (de|do|da|dos|das|sobre) /, ''), part: k === 'd' || k === 's' ? [part(x.a.partido), x.a.uf].filter(Boolean).join('-') : '', v: x.emp, pago: pago(x), txt: R(ordem ? falta(x) : x.emp), el: 1, d: `${R(x.emp)} empenhados em ${plural(x.n, 'emenda', 'emendas')}<br>${R(pago(x))} já pagos, ${pcPago(x)}<br>${R(falta(x))} por pagar`, url: x.a.pid ? '/parlamentar?id=' + encodeURIComponent(x.a.pid) + '&aba=emendas' : k === 'b' && x.a.uf ? '/estado?uf=' + x.a.uf + '&aba=emendas&tipo=b' : null }))); };
     const filtroG = k => ({ tipo: '', casa: '', ...GRUPO[k][2] }), conta = k => autores.filter(x => grupoDoAutor(x.a) === k).length;
-    const quadroRank = (k, qt, c = 't') => !conta(k) ? '' : q(c, GRUPO[k][3], ordem ? 'De quem tem mais por pagar para quem tem menos' : 'Do maior empenho para o menor', rank(k, qt) + (conta(k) > qt ? liga('autores', `Ver ${k === 'd' || k === 's' ? 'os' : 'as'} ${n(conta(k))}`, filtroG(k)) : ''));
+    // no resumo de todas, deputados e senadores ficam à vista no celular; bancadas, comissões e partidos abrem no título
+    const sec = (k, h) => g === '*' ? Q.rec(k, h) : h;
+    const quadroRank = (k, qt, c = 't') => !conta(k) ? '' : (k === 'b' || k === 'c' ? x => sec(k, x) : x => x)(q(c, GRUPO[k][3], ordem ? 'De quem tem mais por pagar para quem tem menos' : 'Do maior empenho para o menor', rank(k, qt) + (conta(k) > qt ? liga('autores', `Ver ${k === 'd' || k === 's' ? 'os' : 'as'} ${n(conta(k))}`, filtroG(k)) : '')));
     const partidos = soma(ls.filter(l => D.autores[l[2]].pid && D.autores[l[2]].partido), l => D.autores[l[2]].partido);
-    const quadroPart = (c = 't', k = 8) => partidos.length ? q(c, 'Partidos', 'Só emendas individuais, pelo partido atual', barras(partidos, x => Q.lk('/partido?sigla=' + encodeURIComponent(x.k) + '&aba=emendas', esc(part(x.k))), k) + liga('partidos', partidos.length === 1 ? 'Ver o partido' : `Ver os ${partidos.length}`)) : '';
+    const quadroPart = (c = 't', k = 8) => partidos.length ? sec('partidos', q(c, 'Partidos', 'Só emendas individuais, pelo partido atual', barras(partidos, x => Q.lk('/partido?sigla=' + encodeURIComponent(x.k) + '&aba=emendas', esc(part(x.k))), k) + liga('partidos', partidos.length === 1 ? 'Ver o partido' : `Ver os ${partidos.length}`))) : '';
     // três quadros na primeira linha e o resto na segunda; no começo do ano, um tipo de autor pode ainda não ter empenho e o quadro dele não sai
     const fila = () => { const l = [['d', 8], ['s', 8], ['b', 8], ['c', 7], ['', 8]].filter(([k]) => k ? conta(k) : partidos.length); return l.map(([k, qt], i) => { const c = l.length < 3 ? '' : i < 3 ? 't' : i === 3 ? 'r1' : ''; return k ? quadroRank(k, qt, c) : quadroPart(c, qt); }); };
     const cid = (RES.cidades[g] || {})[ano] || [];
-    const quadroCid = (c = 't', k = 8) => cid.length ? q(c, 'Cidades', 'As que mais receberam', Q.bh(cid.slice(0, k).map(x => [`${lMun(x[0], x[1])} <span class="nada">${x[2]}</span>`, R(x[3]), x[3], x[4]])) + liga('municipios', 'Ver todas')) : '';
+    const quadroCid = (c = 't', k = 8) => cid.length ? Q.rec('cidades', q(c, 'Cidades', 'As que mais receberam', Q.bh(cid.slice(0, k).map(x => [`${lMun(x[0], x[1])} <span class="nada">${x[2]}</span>`, R(x[3]), x[3], x[4]])) + liga('municipios', 'Ver todas'))) : '';
 
     // para onde foi: mapa por habitante e os maiores valores
     const ufs = soma(ls, l => l[3] || '-'), semUf = ufs.find(x => x.k === '-'), porUf = Object.fromEntries(ufs.map(x => [x.k, x]));
@@ -93,7 +95,8 @@
     const serie = g === '*' ? fx(q('i', `Empenhado por ano, de ${D.anos[0]} a ${ult}`, 'Por tipo de emenda, em reais de cada ano', '<div class="grafico" id="gSerie" role="img" aria-label="Valor empenhado das emendas por ano e tipo"></div><div id="tSerie"></div>')) : '';
     alvo.innerHTML = alto + fx(ritmo, !tot[1] ? q('p', 'Nada empenhado ainda', `As ${g === '*' ? 'emendas' : por} do orçamento de ${ano} não tiveram empenho até ${data(RES.ate)}.`, '') : q('p', 'Para quê', `Empenhado por área, ${rotAno}`, barras(areas, x => Q.lk('?' + new URLSearchParams(Object.fromEntries(Object.entries({ ano: f.ano, ...GRUPO[g][2], area: String(x.k), aba: 'autores' }).filter(y => y[1]))).toString(), esc(D.funcoes[x.k])), 7) + liga('areas', areas.length === 1 ? 'Ver a área' : `Ver as ${areas.length} áreas`)))
       + (!tot[1] ? '' : (g === '*' ? quem(...fila()) : quem(quadroRank(g, 12, quadroPart() ? '' : 'i'), quadroPart('', 12))) + Q.curto(onde))
-      + Q.curto(novos) + serie + notas();
+      + Q.rec('novos', Q.curto(novos)) + Q.rec('serie', serie) + notas();
+    P.recolhe(alvo);
     if (tot[1]) P.mapa(alvo.querySelector('.mapa-em'), br.w, br.h, br.uf.map(([s, d], i) => { const x = porUf[s]; return [s, d, qt.tom(vs[i]), '/estado?uf=' + s + '&aba=emendas', UFS[s], x ? `${R(x.emp)} empenhados<br>${F0(vs[i])} por habitante` : 'sem registro']; }), 'Mapa do Brasil: cada estado abre a sua página', 'mapa--claro');
     if (g === '*') serieAnual();
   }

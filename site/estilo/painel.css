@@ -288,7 +288,7 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 /* órgão por extenso embaixo da data: quebra dentro da coluna (o nome da CMO tem 67 letras e cobria o texto ao lado) */
 .item__org{display:block;white-space:normal;overflow-wrap:anywhere}
 .item__o{min-width:0}
-.item__tit{font-weight:500;font-size:16px;line-height:1.45}
+.item__tit{font-weight:500;font-size:16px;line-height:1.45}:is(.item__tit,.pau__p,.vt__q,.vt--f > span) > a:not([class]){text-decoration:none}
 .item__txt{margin:2px 0 0;font-size:15px;color:var(--sec);overflow-wrap:anywhere}
 .item__lado{font-size:14px;text-align:right;white-space:nowrap}
 .item--sem-quando{grid-template-columns:minmax(0,1fr) auto}
@@ -363,14 +363,13 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .item__txt--forte{color:var(--ink)}.item__txt--forte a{white-space:nowrap}
 /* abre e fecha */
 .mais{margin-top:6px}
-.mais > summary{display:inline-block;padding:3px 0 3px 15px;text-indent:-15px;font-size:14px;color:var(--area);cursor:pointer;list-style:none}
+.mais > summary{display:inline-block;padding:3px 0 3px 15px;text-indent:-15px;font-size:15px;color:var(--area);cursor:pointer;list-style:none}
 .mais > summary:hover{text-decoration:underline;text-underline-offset:3px}
 .mais > summary::-webkit-details-marker{display:none}
 .mais > summary::before{content:"+";display:inline-block;width:15px;text-indent:0}
 .mais[open] > summary::before{content:"–"}
 .mais[open] > summary{margin-bottom:4px}
 .mais--bloco{margin-top:12px}
-.mais--bloco > summary{font-size:15px}
 .itens--dentro{margin-top:4px}
 /* evento cancelado ou adiado recua: mesmo conteúdo, sem o peso do que está mantido */
 .itens--recuo .item__tit{font-weight:400;color:var(--sec)}
@@ -405,9 +404,14 @@ input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appea
 .bt--pri{border-color:var(--area);background:var(--area);color:var(--branco)}
 .bt--pri:hover{border-color:var(--area-escura);background:var(--area-escura);color:var(--branco)}
 .bt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--branco)}
-.lnk,.ver,.liga{border:0;background:none;padding:0;color:var(--area);text-decoration:none;text-align:left;cursor:pointer}
-.lnk{font-size:15px}
-.lnk:hover,.ver:hover,.liga:hover{text-decoration:underline;text-underline-offset:3px}
+/* um estilo para cada coisa, em todas as páginas. Nome em lista ou tabela: tinta, sem sublinhado. Link no meio de um texto (.liga) e página de fora
+   (.ext): a cor do texto e sublinhado fino. Ação (.ver, .lnk e o abre e fecha), "Baixar CSV" incluído: petróleo, sem sublinhado. Botão com borda (.bt):
+   o que muda a página ou leva a outra */
+.lnk,.ver{border:0;background:none;padding:0;color:var(--area);font-size:15px;text-decoration:none;text-align:left;cursor:pointer}
+.lnk:hover,.ver:hover{text-decoration:underline;text-underline-offset:3px}
+a.liga,a.ext{color:inherit;text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}
+a.ext{white-space:nowrap}
+:is(.liga,.ext):hover{color:var(--area);text-decoration-color:currentColor}
 .seg{display:flex;flex-wrap:wrap;gap:8px;font-size:15px}
 .seg button,.seg a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:20px;background:var(--branco);color:var(--ink);white-space:nowrap;text-decoration:none}
 .seg button:hover,.seg a:hover{border-color:var(--neutro)}
@@ -416,7 +420,7 @@ input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appea
 
 /* ---------- tabelas ---------- */
 .tab-caixa{position:relative}
-.tab-barra{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:0 0 6px}
+.tab-barra{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:0 0 6px}.tab-barra .ver{margin:0}
 /* A tabela não tem rolagem lateral: a que não cabe vira lista de blocos (painel.js). Sem caixa de rolagem em volta,
    o cabeçalho de colunas fica preso ao alto da janela enquanto a tabela passa. */
 .tab-rol{max-width:100%}
@@ -582,6 +586,7 @@ div.blk__tit{margin-top:2px}
 a.termo{position:relative;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--neutro);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}
 a.termo:hover{text-decoration-color:var(--area)}
 a.termo::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+.abr{text-decoration:underline dotted 1.5px var(--neutro);text-underline-offset:4px;cursor:help}
 
 /* ---------- glossário e situações (/sobre) ---------- */
 .glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px 48px;margin:12px 0 0;padding:0}
@@ -596,7 +601,7 @@ a.termo::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
 
 /* ---------- o que se votou (/congresso/semana) ---------- */
 .sv-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.sv-csv{display:flex;align-items:center;justify-content:flex-end;gap:10px 20px}
+.sv-csv{display:flex;align-items:center;justify-content:flex-end;gap:10px 20px}.sv-csv .ver{margin:0}
 .sv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 48px;padding:22px 0;border-bottom:1px solid var(--line)}
 .itens--sv > .sv:last-child{border-bottom:0}
 .sv__dia{margin-left:12px;font-size:14px;font-weight:400;color:var(--sec);white-space:nowrap}
@@ -667,10 +672,10 @@ button:where(.fch *):where(:not(.bt,.dica)){background:none;border:0;padding:0;t
 :has(> .frase) + .sub{margin:4px 0 24px}.frase + .fx{margin-top:26px}
 .sel-autor{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:22px}.sel-autor[hidden]{display:none}
 .tit2{font-size:22px;line-height:29px;margin:44px 0 0!important}
-.fch :is(.nota,.msg,.vazio) a{color:var(--area);text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}
+.fch :is(.nota,.msg,.vazio) a{text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}
 .fch .fonte{line-height:19px;max-width:84ch;margin-top:14px}
-.cabf__sub a.liga{text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:4px}
-.fch .fonte a,.fch .sub a.liga,.glos__fonte a.liga{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ponto)}
+.cabf__sub a.liga{text-underline-offset:4px}
+.fch .fonte a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ponto)}
 .fch * + .bloco{margin-top:48px}
 .tq.cad-t td + td{overflow-wrap:anywhere;white-space:normal}.cad-t thead{display:none}
 .sub{color:var(--sec);font-size:14px;line-height:20px;display:block}
@@ -682,10 +687,9 @@ span.av{display:grid;place-items:center;color:var(--congresso);font-size:13px;ov
 .av--folha{background-repeat:no-repeat;background-size:calc(var(--k)*var(--s)) auto;background-position:calc(-1*var(--c)*var(--s)) calc(-1*var(--l)*var(--s))}
 .av--uf{background:none;overflow:visible;border-radius:0}.av--uf .band{width:32px;height:22px;border-radius:3px}
 .lupa{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;width:20px;height:20px;flex:none}
-.ver{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--area);font-size:16px}
+.ver{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
 .pe{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
-.ver--csv{color:var(--sec);font-size:15px}
-.fch .ver:hover{text-decoration:underline;text-underline-offset:3px}
+.fch :is(.ver,.lnk):hover{text-decoration:underline;text-underline-offset:3px}
 
 /* capa */
 .heroi{text-align:center;padding:58px 0 46px}
@@ -951,7 +955,7 @@ html:has(.jan[open]){overflow:hidden}
 .vts{list-style:none;margin:10px 0 0;padding:0}
 .vt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .vts > .vt:last-child{border-bottom:0}
-.tab .vts{margin:0}.tab .vt{padding:1px 0}
+:is(.tab,.blk) .vts{margin:0}:is(.tab,.blk) .vt{padding:1px 0}
 .vt b{font-weight:400;text-align:right}.vt .plc{grid-column:1/-1}.vt > .sub:last-child{text-align:right;white-space:nowrap}
 /* o projeto numa lista: número, nome de uso e, embaixo, do que trata, em até três linhas (o texto inteiro está na ficha) */
 .apl{font-weight:500}.vt .vt__q .apl{text-align:left;font-weight:500}
@@ -1069,7 +1073,7 @@ html:has(.jan[open]){overflow:hidden}
 .fnt--m > summary{grid-template-columns:minmax(0,5fr) minmax(0,8fr) 14px}
 .fnt--m > summary > span{font-size:14px;line-height:20px;color:var(--sec)}
 .fnt__t{columns:2;column-gap:56px}.fnt__t p{font-size:15px;line-height:23px;orphans:3;widows:3}.fnt__t p + p{margin-top:12px}
-.fnt__t a{color:var(--area);text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}
+.fnt__t a{text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}
 :is(.fnt__t,.fnt .glos) b{font-weight:500}
 .fnt .glos{margin:2px 0 28px}
 .fnt__c .svc{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px 48px;margin-top:16px}
@@ -1212,7 +1216,7 @@ html:has(.jan[open]){overflow:hidden}
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{zoom:.66}
   .pg{padding:0;max-width:none;min-height:0}
-  .tab-barra .bt,.tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.troca,.ampl,.carta__bt,.jan,.folha,.ver,.so-tela,.tab-mais,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
+  .tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.troca,.ampl,.carta__bt,.jan,.folha,.ver,.so-tela,.tab-mais,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
   .abas :is(a,button):not([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]),.seg :is(a,button):not([aria-pressed="true"],[aria-current="true"]){display:none}
   .tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}
   .dqt{display:block;-webkit-line-clamp:none;line-clamp:none;overflow:visible}.filhas{color:var(--sec)}.filhas[aria-expanded="true"]{display:none}
@@ -1304,7 +1308,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .lnk,.liga{display:inline-flex;align-items:center;min-height:44px}
   summary.lnk{display:list-item;min-height:0;padding:11px 0}   /* o abre e fecha mantém a seta */
   .mais{margin-top:0}
-  .mais > summary,.mais--bloco > summary{padding:10px 0 10px 15px;font-size:15px;line-height:24px}
+  .mais > summary{padding:10px 0 10px 15px;line-height:24px}
   .mais[open] > summary{margin-bottom:0}
   .seg button,.seg a{min-height:44px;padding:0 15px;border-radius:22px}
   .fch .ord button{min-height:44px;border-radius:22px}
@@ -1356,7 +1360,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .fx:has(> .q[data-rec]:last-child){padding-bottom:0}.fx:not(:has(> .q:not([data-rec]))){padding-top:0;border-top:0}
   .q[data-rec] > h2{font-size:19px;line-height:26px}.q[data-rec] > h2 > .rec{padding:15px 0}.q[data-rec] > h2 + .sub{margin:-12px 32px 15px 0}
   .q[data-rec]:not(.aberto) > .num{font-size:24px;line-height:32px;margin:-9px 0 13px}
-  [data-rec] > .tit3.tit3{margin:0!important;border-top:1px solid var(--line)}[data-rec] > .tit3 > .rec{padding:11px 0}[data-rec].aberto > .tit3 ~ *{margin-bottom:22px}
+  [data-rec] > h3.tit3,[data-rec] > h3:not([class]){margin:0!important;border-top:1px solid var(--line)}[data-rec] > h3 > .rec{padding:11px 0}[data-rec].aberto > h3 ~ *{margin-bottom:22px}.bol + [data-rec]{margin-top:16px}
   .abaixo{margin-top:22px}.abaixo + .abaixo{margin-top:0}
   .num{font-size:38px;line-height:46px}
   .fch .cols{gap:8px}.fch .cols.mm{gap:1px}
@@ -1375,7 +1379,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .passos dl > div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 12px;margin-top:8px}.passos dt{line-height:21px}
   .onde{font-size:28px;line-height:36px}.cabf__ap{font-size:19px;line-height:26px}.vts--2{display:block}.tramita dl > div{grid-template-columns:104px minmax(0,1fr)}
   .plen{--rot:0px;padding-top:24px}.plen__l{grid-template-columns:minmax(0,1fr)}.plen__l > span{padding-bottom:4px}.plen__m span{left:auto;right:8px}
-  .faixa > span{border-right-width:1px}
+  .faixa > span{border-right-width:1px}.faixa > span + span i{padding-left:3px}
   /* no celular a régua do partido desce para a linha de baixo, com a largura toda */
   .dp > div,:is(.q.t .dp,.q.p .dp--v) > div{grid-template-columns:minmax(0,1fr) repeat(var(--k,1),58px);gap:0 10px;padding:7px 0;font-size:16px}
   .dp > div > :nth-child(2){grid-column:1/-1;grid-row:2}.dp > div > span:nth-child(3){grid-column-start:2}.dp__t,:is(.q.t,.q.p .dp--v) .dp__t{height:24px;margin:0 7px}

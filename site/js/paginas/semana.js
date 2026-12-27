@@ -152,12 +152,12 @@
       const nominais = mats.reduce((a, m) => a + m.casas.reduce((b, c) => b + c.ev.reduce((x, e) => x + (e.v ? e.v.length : 0), 0), 0), 0);
       const dias = sem.dias.map(d => `${P.diaSemana(d).replace('-feira', '')} ${ddmm(d)}`).join(', ');
       const ano = anoHtml(s, lista), cifra = (n, r) => `<div class="cifra"><span class="cifra__n">${num(n)}</span><span class="cifra__r">${r}</span></div>`;
-      let bt = '<button class="bt" type="button" id="csv">Baixar CSV</button>';   // um só, no alto da primeira lista
+      let bt = '<button class="ver" type="button" id="csv">Baixar CSV</button>';   // um só, no alto da primeira lista
       const csv = () => { const b = bt; bt = ''; return b; };
       const secao = (tit, sub, l) => l.length ? `<section class="bloco"><div class="bloco__top"><h2>${tit}</h2><div class="sv-csv"><span class="contagem">${pl(l.length, 'proposição', 'proposições')}</span>${csv()}</div></div>${sub ? `<p class="bloco__sub">${sub}</p>` : ''}${Q.abre(l.length, 20, k => `<ul class="itens itens--sv">${l.slice(0, k).map(m => materiaHtml(m, sem, ds)).join('')}</ul>`, { rotulo: `Mostrar as ${num(l.length)} proposições` })}</section>` : '';
       alvo.innerHTML = `<div class="fch">${Q.fx(
           Q.q('p', `Semana de ${curto(s)}`, dias ? `Plenário com decisões em ${esc(dias)}` : '', `<div class="cifras">${cifra(dec.length, `${dec.length === 1 ? 'proposição decidida' : 'proposições decididas'} (aprovadas ou rejeitadas)`)}${cifra(passo.length, 'com um passo de tramitação (urgência, adiamento, requerimento)')}${cifra(nominais, `${P.termo('votacao-nominal', nominais === 1 ? 'votação nominal' : 'votações nominais')}; as demais foram ${P.termo('votacao-simbolica', 'simbólicas')}`)}</div>
-            <div class="sv-nav">${sem.anterior ? `<a class="bt bt--leve" href="?semana=${sem.anterior}" data-sem="${sem.anterior}">← Semana anterior</a>` : ''}${sem.seguinte ? `<a class="bt bt--leve" href="?semana=${sem.seguinte}" data-sem="${sem.seguinte}">Semana seguinte →</a>` : ''}</div>`),
+            <div class="sv-nav">${sem.anterior ? `<a class="bt" href="?semana=${sem.anterior}" data-sem="${sem.anterior}">← Semana anterior</a>` : ''}${sem.seguinte ? `<a class="bt" href="?semana=${sem.seguinte}" data-sem="${sem.seguinte}">Semana seguinte →</a>` : ''}</div>`),
           Q.q('g', `Proposições decididas por semana em ${ano.ano}`, `${num(ano.total)} no ano, nos três Plenários; toque numa coluna para abrir a semana`, ano.html))}</div>
         ${mats.length ? '' : '<section class="bloco"><p class="vazio">Nenhuma decisão do Plenário nesta semana com esses filtros.</p></section>'}
         ${secao('Decididas no Plenário', '', dec)}

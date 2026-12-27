@@ -80,15 +80,16 @@
       document.getElementById('t').closest('.fx').hidden = !semFase.length;
       cif.innerHTML = !semFase.length ? Q.nada('Nenhuma proposição do Executivo com estes filtros.') : `<p class="frase" id="total"><b>${num(semFase.length)}</b> ${semFase.length === 1 ? 'proposição' : 'proposições'} do Executivo${filtrado ? ' com estes filtros' : ''}: ${num(and)} em andamento e ${num(semFase.length - and)} com desfecho, ${leis === 1 ? 'das quais 1 virou lei' : `das quais ${num(leis)} viraram lei`}.</p>
         ${fx(...GRUPOS.map(quadro))}
-        ${fx(q('', 'Por ano de apresentação', '', toque(anos.map(a => { const v = porAno.filter(x => String(x.ano) === a), k = virou(v); return { a: `type="button" data-ano="${a}" aria-pressed="${f.ano === a}"`, t: v.length, p: k, rot: a, sub: pl(k, 'lei', 'leis'), dica: `${a}: ${pl(v.length, 'apresentada', 'apresentadas')}, ${pl(k, 'virou lei', 'viraram lei')}` }; }), 'Proposições por ano de apresentação', 'button') + leg2([['l', 'Apresentadas'], ['', 'Viraram lei']])),
-          q('', 'Por tipo', '', `<ol class="bh">${tipos.map(t => [t, porTipo.filter(x => x.tipo === t)]).sort((a, b) => b[1].length - a[1].length).map(([t, v]) => `<li>${bt('tipo', t, `<span>${esc(TIPOS[t] || t)}</span><span><b>${num(v.length)}</b> <small>${pl(virou(v), 'lei', 'leis')}</small></span>${trilho(v.length, mxT, virou(v))}`, 'pp')}</li>`).join('')}</ol>`))}`;
+        ${Q.rec('corte', fx(q('', 'Por ano de apresentação', '', toque(anos.map(a => { const v = porAno.filter(x => String(x.ano) === a), k = virou(v); return { a: `type="button" data-ano="${a}" aria-pressed="${f.ano === a}"`, t: v.length, p: k, rot: a, sub: pl(k, 'lei', 'leis'), dica: `${a}: ${pl(v.length, 'apresentada', 'apresentadas')}, ${pl(k, 'virou lei', 'viraram lei')}` }; }), 'Proposições por ano de apresentação', 'button') + leg2([['l', 'Apresentadas'], ['', 'Viraram lei']])),
+          q('', 'Por tipo', '', `<ol class="bh">${tipos.map(t => [t, porTipo.filter(x => x.tipo === t)]).sort((a, b) => b[1].length - a[1].length).map(([t, v]) => `<li>${bt('tipo', t, `<span>${esc(TIPOS[t] || t)}</span><span><b>${num(v.length)}</b> <small>${pl(virou(v), 'lei', 'leis')}</small></span>${trilho(v.length, mxT, virou(v))}`, 'pp')}</li>`).join('')}</ol>`)))}`;
+      P.recolhe(cif);
       document.getElementById('qual').innerHTML = f.fase ? `Só ${grupoDe(f.fase) ? 'as que estão ' + grupoDe(f.fase).rot : `a fase “${esc(rotFase(f.fase))}”`}. <button type="button" class="lnk" data-fase="${esc(f.fase)}" aria-pressed="true">Ver todas as fases</button>` : 'Da mudança mais recente para a mais antiga.';
       const relator = x => x.relator ? lParl(x.relator, x.relator_nome) : esc(Q.comPart(x.relator_texto));
       const colunas = [
         { id: 'chave', rot: 'Proposição', cls: 'nw', v: x => `${x.tipo} ${String(x.ano)} ${String(P.rotProp(x.chave).split(' ')[1]).padStart(9, '0')}`, html: x => lProp(x.chave) },
         { id: 'ementa', rot: 'Do que trata', cls: 'larga', v: x => x.apelido || x.ementa, html: x => x.apelido ? `<b>${esc(x.apelido)}</b><br><small>${esc(x.ementa)}</small>` : esc(x.ementa) },
         { id: 'fase', rot: 'Fase', v: x => ordemFase(x.fase), html: x => `<b>${esc(rotFase(x.fase))}</b>${detalhe(x) ? `<br><small>${detalhe(x)}</small>` : ''}` },
-        { id: 'relator', rot: 'Relator na Câmara', v: x => x.relator_nome || Q.comPart(x.relator_texto) || null, html: x => `${relator(x) || '—'}${relator(x) && x.fase === 'Câmara' && !P.relataAgora(x.sit) ? ' <small>(o último)</small>' : ''}${x.orgao && ANDAMENTO.includes(x.fase) ? `<br><small>${P.orgao(x.orgao, nomes)}</small>` : ''}` },
+        { id: 'relator', rot: 'Relator na Câmara', v: x => x.relator_nome || Q.comPart(x.relator_texto) || null, html: x => `${relator(x) || '—'}${relator(x) && x.fase === 'Câmara' && !P.relataAgora(x.sit) ? ' <small>(o último)</small>' : ''}${x.orgao && ANDAMENTO.includes(x.fase) ? `<br><small>${P.orgaoCurto(x.orgao, nomes)}</small>` : ''}` },
         { id: 'ult', rot: 'Última mudança', cls: 'nw', ordem: 'desc', v: x => x.ult || null, html: x => data(x.ult) },
         { id: 'apres', rot: 'Apresentação', cls: 'nw', ordem: 'desc', v: x => x.apres || null, html: x => data(x.apres) },
       ];
@@ -99,7 +100,7 @@
         ${x.apelido ? `<div class="blk__tit">${esc(x.apelido)}</div>` : `<div class="blk__txt">${esc(x.ementa)}</div>`}
         ${P.pares([['', detalhe(x)], [x.fase === 'Câmara' && P.relataAgora(x.sit) ? 'Relator' : 'Último relator', relator(x)], ['Mudou em', x.ult && data(x.ult)]])}`;
       if (tab) tab.redesenhar(l);
-      else tab = P.tabela('#t', { linhas: l, colunas, csvColunas, celular, contagem: n => pl(n, 'proposição', 'proposições'), nomeCsv: 'proposicoes_executivo', ordenar: f.ordem || 'ult', dir: 'desc', limite: 30, passo: 100 });
+      else tab = P.tabela('#t', { linhas: l, colunas, csvColunas, celular, contagem: n => pl(n, 'proposição', 'proposições'), nomeCsv: 'proposicoes_executivo', ordenar: f.ordem || 'ult', dir: 'desc', limite: 30, passo: 100, noCelular: [15, 50] });
     };
 
     form.oninput = form.onchange = () => { P.params(Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]))); conta(); desenha(); };

@@ -190,9 +190,9 @@ window.Q = (function () {
   }
   // régua de traços, um para cada colega: vs = [[valor, é do mesmo partido?]]
   function reguaTracos(vs, eu, alt) {
-    const mn = Math.max(0, Math.floor(Math.min(...vs.map(x => x[0]), eu) / 10) * 10), X = x => (100 * (x - mn) / (100 - mn)).toFixed(2);
+    const X = x => x.toFixed(2);   // de 0 a 100% em todas: as réguas de uma ficha ficam uma embaixo da outra e só se comparam na mesma escala
     const tr = (b, c) => `<path class="tk ${c}" vector-effect="non-scaling-stroke" d="${vs.filter(x => !!x[1] === b).map(x => `M${X(x[0])} 4V24`).join('')}"/>`;
-    return `<span class="regua rd"><svg viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="${esc(alt)}">${tr(false, '')}${tr(true, 'b')}<path class="tk eu" vector-effect="non-scaling-stroke" d="M${X(eu)} 0V28"/></svg><span class="eixo"><span>${mn}%</span><span>100%</span></span></span>`;
+    return `<span class="regua rd"><svg viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="${esc(alt)}">${tr(false, '')}${tr(true, 'b')}<path class="tk eu" vector-effect="non-scaling-stroke" d="M${X(eu)} 0V28"/></svg><span class="eixo"><span>0%</span><span>50%</span><span>100%</span></span></span>`;
   }
   // linhas com a mesma escala: séries {v, c, n}. O traço estica com a tela, o texto não
   // valores(v) escreve o número em cada ponto da primeira série, e os rótulos do eixo ficam embaixo dos pontos: para poucas datas
@@ -265,7 +265,7 @@ window.Q = (function () {
   // ---------- "Baixar CSV" fora das tabelas ordenáveis: cols = [[rótulo, linha => valor]] ----------
   const CSV = {};
   let csvk = 0;
-  const csv = (nome, colunas, linhas) => { const k = 'c' + csvk++; CSV[k] = [nome, colunas, linhas]; return `<button type="button" class="ver ver--csv" data-csvq="${k}">Baixar CSV</button>`; };
+  const csv = (nome, colunas, linhas) => { const k = 'c' + csvk++; CSV[k] = [nome, colunas, linhas]; return `<button type="button" class="ver" data-csvq="${k}">Baixar CSV</button>`; };
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-csvq]');
     if (!b) return;

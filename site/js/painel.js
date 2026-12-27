@@ -119,6 +119,13 @@
     const t = orgaoTxt(sigla, nomes), m = t.match(/^(.*) (\([A-Z]{2,9}\))$/);
     return m ? `${esc(m[1])} <small class="sg">${esc(m[2])}</small>` : esc(t);
   }
+  // em coluna estreita: a sigla da comissão (ou a Secretaria-Geral da Mesa, para as seções dela), com o nome inteiro na dica
+  function orgaoCurto(sigla, nomes) {
+    const t = orgaoTxt(sigla, nomes), m = t.match(/^(.*) \(([A-Z]{2,9})\)$/), sgm = /\(SGM\)$/.test(sigla) && t !== sigla;
+    if (t.length <= 30 || !(m || sgm)) return orgao(sigla, nomes);
+    const nome = m ? m[1] : t;
+    return `<span class="abr" data-d="${esc(nome)}">${sgm ? 'Secretaria-Geral da Mesa' : esc(m[2])}<span class="vis-oculto">, ${esc(nome)}</span></span>`;
+  }
   function chaveDeTexto(t) {
     const m = String(t || '').toUpperCase().match(/\b(PLP|PLS|PLC|PEC|MPV|MP|PLN|PDL|PDC|PDS|PLV|PRS|PRC|MSF|OFS|SCD|MSC|REP|SAP|CMC|PL)\s*(?:N[º°.]?\s*)?(\d{1,5})\s*[\/\-. ]\s*(\d{2,4})\b/);
     if (!m) return null;
@@ -228,10 +235,14 @@
   }
   ESTREITA.addEventListener('change', () => recolhe());
   document.addEventListener('click', ev => { const b = ev.target.closest('.rec'), cx = b && b.closest('[data-rec]'); if (cx) abreRecolhido(cx, !cx.classList.contains('aberto')); });
-  // antes de levar alguém a um ponto da página, abre o que o esconde
+  // antes de levar alguém a um ponto da página, abre o que o esconde (e, se o ponto é o conjunto inteiro, com data-mostra, os quadros dele)
   function mostraRecolhido(alvo) {
     for (let d = alvo; d; d = d.parentElement) { if (d.tagName === 'DETAILS') d.open = true; if (d.dataset.rec) abreRecolhido(d, true); }
+    if (alvo && 'mostra' in alvo.dataset) alvo.querySelectorAll('[data-rec]').forEach(d => abreRecolhido(d, true));
   }
+
+  // o link para um ponto da mesma página (o índice "Nesta página") abre o que estiver recolhido antes de o navegador rolar
+  document.addEventListener('click', ev => { const a = ev.target.closest('a[href^="#"]'); if (a) mostraRecolhido(document.getElementById(a.getAttribute('href').slice(1))); });
 
   function irParaAncora() {
     if (VOLTANDO || location.hash.length < 2) return;
@@ -338,7 +349,7 @@
           : `<tr><td colspan="${op.colunas.length}" class="vazio">${vazio}</td></tr>`;
         corpo = `<div class="tab-rol"><table class="tab"><thead><tr>${cab}</tr></thead><tbody>${linhas}</tbody></table></div>`;
       }
-      caixa.innerHTML = `<div class="tab-caixa${blocos ? ' tab-caixa--blocos' : ''}"><div class="tab-barra"><span class="contagem">${op.contagem ? op.contagem(ls.length) : num(ls.length) + (blocos ? (ls.length === 1 ? ' item' : ' itens') : (ls.length === 1 ? ' linha' : ' linhas'))}</span>${op.semCsv ? '' : '<button class="bt bt--leve" type="button" data-csv>Baixar CSV</button>'}${ordem}</div>
+      caixa.innerHTML = `<div class="tab-caixa${blocos ? ' tab-caixa--blocos' : ''}"><div class="tab-barra"><span class="contagem">${op.contagem ? op.contagem(ls.length) : num(ls.length) + (blocos ? (ls.length === 1 ? ' item' : ' itens') : (ls.length === 1 ? ' linha' : ' linhas'))}</span>${op.semCsv ? '' : '<button class="ver" type="button" data-csv>Baixar CSV</button>'}${ordem}</div>
         ${corpo}
         ${naFolha(mostra.length, ls.length)}${ls.length > st.lim ? `<div class="tab-mais"><button class="bt" type="button" data-mais>Mostrar mais ${num(Math.min(passo, ls.length - st.lim))}${ls.length - st.lim > passo ? ` de ${num(ls.length - st.lim)}` : ''}</button></div>` : ''}</div>`;
       const ordenarPor = (c, foco) => {
@@ -444,7 +455,7 @@
     document.getElementById('acoes').append(botaoAcompanhar(tipo, id, rotulo), b);
   }
   // o texto do método é o mesmo em várias páginas: fica recolhido, com o caminho para a explicação inteira. No papel ele sai aberto
-  const comoCalcula = (texto, ancora) => `<details class="mais calc"><summary>Como é calculado</summary><p class="fonte">${texto} <a href="/sobre#${ancora}">Fontes e método</a></p></details>`;
+  const comoCalcula = (texto, ancora, id) => { const l = [].concat(texto); return `<details class="mais calc"${id ? ` id="${id}"` : ''}><summary>Como é calculado</summary>${l.map((t, i) => `<p class="fonte">${t}${i === l.length - 1 ? ` <a href="/sobre#${ancora}">Fontes e método</a>` : ''}</p>`).join('')}</details>`; };
   window.addEventListener('beforeprint', () => document.querySelectorAll('.calc:not([open])').forEach(d => { d.open = true; d.dataset.fecha = ''; }));
   window.addEventListener('afterprint', () => document.querySelectorAll('.calc[data-fecha]').forEach(d => { d.open = false; delete d.dataset.fecha; }));
   // no papel, o rodapé diz de que endereço saiu e quando
@@ -515,7 +526,8 @@
     folgaDaLegenda(g);
   }
   // e só quando o gráfico está perto de aparecer: quem não desce até ele não gasta 1 MB. Na impressão, desenha tudo
-  const perto = el => !('IntersectionObserver' in window) || el.getBoundingClientRect().top < innerHeight + 700 ? Promise.resolve() : new Promise(ok => {
+  // (num quadro recolhido, quando ele se abre)
+  const perto = el => !('IntersectionObserver' in window) || el.getClientRects().length && el.getBoundingClientRect().top < innerHeight + 700 ? Promise.resolve() : new Promise(ok => {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); ok(); } }, { rootMargin: '700px 0px' });
     io.observe(el);
     window.addEventListener('beforeprint', () => { io.disconnect(); ok(); }, { once: true });
@@ -1324,7 +1336,7 @@
   }
 
   window.P = {
-    CFG, VOLTANDO, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, outroNumero, frase, orgao, orgaoTxt, pares,
+    CFG, VOLTANDO, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, outroNumero, frase, orgao, orgaoCurto, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, naFolha, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, celular, recolhe, comoCalcula, resumoCompleto, seloResumo, resumosDe, doQueTrata,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, zoom, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,

@@ -123,7 +123,7 @@
   // ---------- prazos: os números, o calendário dos próximos 30 dias, a lista do dia escolhido e as medidas provisórias em vigor ----------
   const corPrazo = d => d <= 3 ? 'atencao' : '';
   const quandoVence = (fim, dias) => `<span class="item__quando">${ddmm(fim)}<br><b class="${corPrazo(dias)}">${faltam(dias)}</b></span>`;
-  const oficial = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">oficial</a>` : '';
+  const oficial = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener" class="ext">oficial</a>` : '';
   const linhaPrazo = (p, semQuando, semTipo) => `<li class="item${semQuando ? ' item--sem-quando' : ''}">${semQuando ? '' : quandoVence(p.fim, p.dias)}
       <div class="item__o"><div class="item__tit">${nomePrazo(p)}${semTipo ? '' : ` <span class="andou">${p.tipo === 'mp' ? 'Fim da validade' : 'Sanção ou veto'}</span>`}</div>${apelido(p)}<p class="item__txt">${resumoOuEmenta(p.chave, p.ementa)}</p></div>
       <span class="item__lado">${oficial(p.url)}</span></li>`;
@@ -289,7 +289,7 @@
     el('hojeQuadro').innerHTML = fx(
       q('', 'Resultado das últimas votações', 'Para cima, saiu o que o Governo orientou; para baixo, o contrário', ult),
       q('', 'Votos dados com o governo, por ano', 'De todos os votos registrados, quantos seguiram a orientação', linha(serie, { h: 210, mn: 60, mx: 100, eixo: [60, 80, 100], fim: 1, dica, rot: anos, alt: serie.map(s => `${s.n} em ${este}`).join('; ') })),
-    ) + P.fonteDe(['camara', 'senado'], meta, esc(Qd.definicao), true);
+    ) + P.comoCalcula(esc(Qd.definicao), 'governo') + P.fonteDe(['camara', 'senado'], meta, null, true);
   }
 
   // ---------- as proposições do Executivo em andamento: onde estão e as que não andam há mais tempo ----------
