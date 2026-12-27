@@ -86,7 +86,7 @@
   function decisoes(p, casa, rotulo) {
     const vs = (p.votacoes || []).filter(v => v.casa === casa), ult = (...tps) => vs.filter(v => tps.includes(v.tp)).slice(-1)[0];
     return [ult('texto', 'texto_base', 'turno2') || ult('turno1'), ult('emendas_senado')].filter(Boolean)
-      .map(v => [rotulo ? `${rotulo}, ${data(v.data)}` : `${v.rot.replace(/, com destaques.*/, '')}, ${data(v.data)}`, `${lVot(v.id, Q.resultado(v))}, ${num(v.s)} a ${num(v.n)}`]);
+      .map(v => [rotulo ? `${rotulo}, ${data(v.data)}` : `${v.rot}, ${data(v.data)}`, `${lVot(v.id, Q.resultado(v))}, ${num(v.s)} a ${num(v.n)}`]);
   }
   // cada passo: [nome, estado (feito, atual, falta ou fim), corpo]
   const DEPOIS = /san[çc][ãa]o|\bvet(o|ad[ao])\b|norma jur[íi]dica/i;   // situação de quem já aprovou: o que ela conta é do passo seguinte

@@ -1129,6 +1129,8 @@
     resumos().then(ds => links.forEach(a => {
       const k = chaveDoLink(a);
       if (!k || !ds[k] || !a.isConnected) return;
+      const item = a.closest('.blk, .item, li') || a.closest(TITULO).parentElement;   // o item que já traz o resumo escrito não precisa do botão
+      if (item.textContent.replace(/\s+/g, ' ').includes(ds[k][0].slice(0, 60))) return;
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'resumo-bt'; b.textContent = 'Resumo'; b.dataset.chave = k;
       b.setAttribute('aria-label', 'Resumo de ' + rotProp(k));

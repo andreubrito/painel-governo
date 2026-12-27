@@ -24,10 +24,9 @@
   const conta = (l, f) => Object.entries(l.reduce((a, x) => { const k = f(x); a[k] = (a[k] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
   // o nome (ou o assunto) e, embaixo, do que trata: o resumo ou, sem ele, a ementa oficial, com esse rótulo
   let RES = {};
-  const titulo = (forte, chave, ementa) => forte ? `<b>${esc(forte)}</b><br><small>${P.doQueTrata(RES, chave, ementa)}</small>` : P.doQueTrata(RES, chave, ementa);
+  const titulo = (forte, chave, ementa) => `${forte ? `<b>${esc(forte)}</b>` : ''}<span class="sub">${P.doQueTrata(RES, chave, ementa)}</span>`;
   const emBloco = (forte, chave, ementa) => `${forte ? `<div class="blk__tit">${esc(forte)}</div>` : ''}<div class="blk__txt blk__txt--sec">${P.doQueTrata(RES, chave, ementa)}</div>`;
   const rodape = () => { const r = (d.recesso || []).map(([a, b]) => `${data(a)} a ${data(b)}`).join('; '); return fonte(d.fonte, 'prazos calculados pelo Congresso Nacional' + (r ? `, que descontam o recesso de ${r}` : '')); };
-  const EXEC = '<span class="tag tag--exec">Executivo</span>';
 
   // ---------- medidas provisórias ----------
   function mpv(el) {
@@ -71,8 +70,8 @@
       ${fx(q('i', 'Todos, do que vence primeiro', '', '<div id="t"></div>'))}</div>${rodape()}`;
     const tab = P.tabela('#t', {
       linhas: l, nomeCsv: 'prazos_sancao', ordenar: 'fim', dir: 'asc', limite: 20, contagem: n => pl(n, 'projeto', 'projetos'),
-      colunas: [{ id: 'identificacao', rot: 'Projeto', cls: 'nw', html: x => x.chave ? lProp(x.chave, x.identificacao) : esc(x.identificacao || '—') },
-        { id: 'ementa', rot: 'Do que trata', cls: 'larga', html: x => `${x.exec ? EXEC + ' ' : ''}${titulo(x.apelido, x.chave, x.ementa)}`, csv: x => x.ementa },
+      colunas: [{ id: 'identificacao', rot: 'Projeto', cls: 'nw', html: x => (x.chave ? lProp(x.chave, x.identificacao) : esc(x.identificacao || '—')) + (x.exec ? '<br><small>do Executivo</small>' : '') },
+        { id: 'ementa', rot: 'Do que trata', cls: 'larga', html: x => titulo(x.apelido, x.chave, x.ementa), csv: x => x.ementa },
         { id: 'inicio', rot: 'Recebido em', cls: 'nw', html: x => data(x.inicio) }, { id: 'fim', rot: 'Vence em', cls: 'nw', html: x => data(x.fim) },
         { id: 'dias', rot: 'Faltam', cls: 'n', v: x => x.resolvido ? null : x.dias, html: x => x.resolvido ? `<small>${esc(P.frase(x.situacao || 'já resolvido'))}</small>` : dias(x.dias), bloco: 'dest', htmlBloco: x => x.resolvido ? 'já resolvido' : dias(x.dias, true) },
         { id: 'url', rot: 'Fonte', semOrdem: true, semCsv: true, html: x => ofic(x.url) }],
@@ -105,7 +104,7 @@
         ${P.pares([['Projeto', v.materia_vetada && lProp(v.materia_vetada)], ['', v.exec && 'do Executivo'], ['Recebido em', data(v.recebimento)], [v.sobrestando ? 'Tranca a pauta desde' : 'Tranca a pauta em', data(v.sobrestamento)], ['', v.dispositivos ? pl(v.dispositivos, 'trecho vetado', 'trechos vetados') : null]])}`,
       colunas: [{ id: 'chave', rot: 'Veto', cls: 'nw', v: v => `${v.ano}-${String(v.numero).padStart(4, '0')}`, html: v => `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(P.rotProp(v.chave))}</a>` },
         { id: 'assunto', rot: 'Assunto', cls: 'larga', html: v => titulo(v.assunto, v.materia_vetada, v.ementa) },
-        { id: 'total', rot: 'Tipo', v: v => v.total ? 'Total' : 'Parcial', html: v => (v.total ? 'Total' : 'Parcial') + (v.dispositivos ? `<br><small>${pl(v.dispositivos, 'trecho', 'trechos')}</small>` : '') },
+        { id: 'total', rot: 'Tipo', v: v => v.total ? 'Total' : 'Parcial', html: v => (v.total ? 'Total' : 'Parcial') + (v.dispositivos ? `<br><small class="nw">${pl(v.dispositivos, 'trecho', 'trechos')}</small>` : '') },
         { id: 'materia_vetada', rot: 'Projeto vetado', cls: 'nw', html: v => v.materia_vetada ? lProp(v.materia_vetada) + (v.exec ? '<br><small>do Executivo</small>' : '') : '—' },
         { id: 'recebimento', rot: 'Recebido em', cls: 'nw', html: v => data(v.recebimento) },
         { id: 'sobrestamento', rot: 'Tranca a pauta', cls: 'nw', html: v => `<span class="${v.sobrestando ? '' : 'sec'}">${v.sobrestando ? 'desde' : 'a partir de'} ${data(v.sobrestamento)}</span>` }],

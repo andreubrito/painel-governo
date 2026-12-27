@@ -98,7 +98,7 @@
       const dia = x => x.data.startsWith(anos[0]) ? P.dataCurta(x.data) : data(x.data);
       const celular = (x, abre) => `<ul class="vts">${Q.votoProjeto(x, { tipos: d.tipos, txt: trata(x), quando: `${NOME[x.casa]}, ${dia(x)}`, fim: fim(x), abre })}</ul>`;
       const celularFilha = x => `<ul class="vts">${Q.votoFilha(x, d.tipos, `${dia(x)}${x.hora ? ', ' + esc(x.hora) : ''}`)}</ul>`;
-      const contagem = () => `${plural(l.length, 'votação nominal', 'votações nominais')}${projetos.length < l.length ? ', juntadas por projeto' : ''}`;
+      const contagem = () => `${plural(l.length, 'votação nominal', 'votações nominais')}${projetos.length < l.length ? ', <a href="/sobre#votacoes">juntadas por projeto</a>' : ''}`;
       if (tab) { op.contagem = contagem; tab.redesenhar(projetos); }
       else tab = P.tabela('#tVot', op = { linhas: projetos, colunas, csvColunas, csvLinhas, celular, celularFilha, contagem, filhas: x => x.mais, nomeFilhas: k => plural(k, 'votação', 'votações'), nomeCsv: 'votacoes_nominais', ordenar: 'data', dir: 'desc', limite: 50, passo: 100 });
       conta();

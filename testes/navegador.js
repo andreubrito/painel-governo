@@ -677,7 +677,7 @@ const letraEToque = () => {
       await ctx.close();
     }
     // resumo das proposições: no computador, a dica abre com o cursor parado e com o foco do teclado; no celular, o
-    // botão Resumo abre a folha na base da tela; na ficha, "Em poucas palavras" traz o texto e a fonte
+    // botão Resumo abre a folha na base da tela; na ficha, o resumo curto está no alto, o longo em "Em detalhe", com a fonte e a ementa oficial
     for (const w of so('resumo', [1280, 390])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -738,10 +738,10 @@ const letraEToque = () => {
           await pg.waitForTimeout(300);
           const fi = await pg.evaluate(async k => {
             const r = (await (await fetch(`/recortes/resumos/${parseInt(k.split('-')[1], 10) % P.CFG.resumos.fatias}.json`)).json())[k];
-            const e = document.getElementById('emPoucas'), t = e && e.querySelector('.em-poucas');
-            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent.replace(/\s+/g, ' ') === r.ficha.replace(/\s+/g, ' '), fonte: !!e && /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
+            const e = document.getElementById('emPoucas'), t = e && e.querySelector('.em-poucas'), l = x => x.replace(/\s+/g, ' ').trim(), alto = document.querySelector('.cabf__sub');
+            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!r && !!alto && l(alto.textContent) === l(r.dica) && (r.ficha === r.dica ? !t : !!t && l(t.textContent) === l(r.ficha)), ementa: !!e && /^Ementa oficial: .{10}/.test(l((e.querySelector('.emenof') || {}).textContent || '')), fonte: !!e && /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
           }, alvo.k);
-          confere(fi.visivel && fi.igual && fi.fonte, `${L} resumo: a ficha de ${alvo.k} mostra "Em poucas palavras" com o texto e o link do texto oficial`, fi);
+          confere(fi.visivel && fi.igual && fi.fonte && fi.ementa, `${L} resumo: a ficha de ${alvo.k} traz o resumo no alto e, em "Em detalhe", o texto longo, o link do texto oficial e a ementa`, fi);
         }
       } catch (e) { confere(false, `${L} resumo das proposições`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();

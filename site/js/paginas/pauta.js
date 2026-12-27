@@ -159,8 +159,8 @@
         + diasVis.map(doDia).join('');
       if (ex.length) tabela('#tExec', {
         linhas: ex, limite: 8, semCsv: true, contagem: () => '',
-        celular: x => `<div class="blk__l1"><span>${link(x.i)}</span></div><div class="blk__txt blk__txt--sec">${x.apelido ? `<b>${esc(x.apelido)}.</b> ` : ''}${trata(x.i)}</div><div class="blk__txt">${res(x)}</div><div class="sub">${esc(x.onde)}</div>`,
-        colunas: [{ id: 'chave', rot: 'Proposição', cls: 'nw', semOrdem: true, html: x => link(x.i) }, { id: 'ementa', rot: 'Do que trata', cls: 'larga', semOrdem: true, html: x => `${x.apelido ? `<b>${esc(x.apelido)}</b><br>` : ''}${trata(x.i)}` },
+        celular: x => `<div class="blk__l1"><span>${link(x.i)}</span></div>${x.apelido ? `<div class="blk__tit">${esc(x.apelido)}</div>` : ''}<div class="blk__txt blk__txt--sec">${trata(x.i)}</div><div class="blk__txt">${res(x)}</div><div class="sub">${esc(x.onde)}</div>`,
+        colunas: [{ id: 'chave', rot: 'Proposição', cls: 'nw', semOrdem: true, html: x => link(x.i) }, { id: 'ementa', rot: 'Do que trata', cls: 'larga', semOrdem: true, html: x => `${x.apelido ? `<b>${esc(x.apelido)}</b>` : ''}<span class="sub">${trata(x.i)}</span>` },
           { id: 'onde', rot: 'Onde e quando', semOrdem: true, html: x => esc(x.onde) }, { id: 'desf', rot: 'O que aconteceu', semOrdem: true, html: res }],
       });
     };

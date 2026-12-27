@@ -2,8 +2,9 @@
 
 Um arquivo por proposição (`<chave>.json`), escrito por IA a partir do texto oficial e conferido antes de ir ao ar.
 
-- `dica`: até duas frases, mostradas quando o cursor para sobre a proposição (no celular, no botão "Resumo").
-- `ficha`: até quatro frases, na ficha da proposição ("Em poucas palavras").
+- `dica`: até duas frases. Fica no lugar da ementa nas listas (votações, pauta, prazos, "O que se votou" e a página do parlamentar), no alto da ficha
+  da proposição e quando o cursor para sobre o número dela (no celular, no botão "Resumo").
+- `ficha`: até quatro frases, na ficha da proposição ("Em detalhe"), só quando diz mais que a `dica`.
 - `fontes`, `texto_lido`, `fonte_lida_em`: de onde saiu o resumo e quando a fonte foi lida.
 - `conferencia`: resultado do teste automático, da segunda leitura e da leitura humana.
 

@@ -1213,6 +1213,7 @@ html:has(.jan[open]){overflow:hidden}
   .tab-barra .bt,.tab-ordem,#acoes,.acoes,.ord,.resumo-bt,.dica,.troca,.ampl,.carta__bt,.jan,.folha,.ver,.so-tela,.tab-mais,.seg:not(:has([aria-pressed="true"],[aria-current="true"])),.filtros__bt,.rodape__ir{display:none!important}
   .abas :is(a,button):not([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]),.seg :is(a,button):not([aria-pressed="true"],[aria-current="true"]){display:none}
   .tab th{position:static}.filtros{background:none;padding:10px 0;border-radius:0}
+  .dqt{display:block;-webkit-line-clamp:none;line-clamp:none;overflow:visible}.filhas{color:var(--sec)}.filhas[aria-expanded="true"]{display:none}
   .q,.bh li,.rk li,.blk,.item,tr,figure{break-inside:avoid}h2,h3,h2 + .sub,.abas{break-after:avoid}
   .q.i:not(:has(.grafico)){break-inside:auto}.grafico{break-inside:avoid}details:is(.mais,:has(> summary.lnk)):not([open]){display:none}
   /* Hoje no Congresso: no papel, os quadros e as faixas viram contorno e fio, sem fundo */
