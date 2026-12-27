@@ -176,7 +176,8 @@ jobs:
           # Um pacote só: o plano Hobby aceita 5.000 envios de arquivo por dia e cada publicação tem cerca de 10 mil arquivos,
           # todos novos a cada rotina (os recortes levam a data da coleta). Sem o pacote, a segunda publicação do dia
           # é recusada (30/11/2026: "Too many requests - try again in 1 day", código api-upload-free).
-          vercel deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN"
+          # O registro fica só com o resultado; se a publicação falha, com a mensagem da Vercel, sem os endereços.
+          vercel deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN" > publicacao.txt 2>&1 && echo "publicado" || { sed -E 's#https?://[^ ]+#(endereço)#g; s#[a-z0-9-]+(\.[a-z0-9-]+)*\.(app|br)\b#(endereço)#g' publicacao.txt; exit 1; }
 
   # os mesmos passos, em outra máquina, só se a anterior não chegou à Câmara ou ao Senado
   segunda_maquina:
