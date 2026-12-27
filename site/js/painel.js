@@ -224,12 +224,15 @@
   //            bloco: 'tit'|'sobre'|'dest'|'txt'|'fora' (papel da coluna quando a tabela vira lista),
   //            htmlBloco: linha=>html (texto próprio para a lista)}]
   // op.celular: linha=>html do item da lista, quando o desenho automático não basta.
+  // op.filhas: linha=>as linhas que ela guarda (as outras votações do mesmo projeto). Quem desenha a linha recebe, depois dela, o botão
+  // que abre e fecha essas linhas ali embaixo; op.nomeFilhas: k=>"11 votações". Na linha guardada, vale o desenho c.filha da coluna e
+  // op.celularFilha. O CSV pode trazer uma linha para cada uma: op.csvLinhas.
   // A tabela que não cabe na largura disponível vira uma lista de blocos, em qualquer tela: nada fica escondido
   // à direita. Papel padrão das colunas na lista: a primeira é o título, as de classe "larga" são texto corrido
   // e as demais viram pares "rótulo valor". Coluna sem valor não aparece.
   function tabela(alvo, op) {
     const caixa = typeof alvo === 'string' ? document.querySelector(alvo) : alvo;
-    const st = { col: op.ordenar || null, dir: op.dir || 'desc', lim: op.limite || 100 };
+    const st = { col: op.ordenar || null, dir: op.dir || 'desc', lim: op.limite || 100, ab: [] };   // ab: as linhas abertas
     let emBlocos = false, largDecidida = -1;   // modo atual e a largura em que ele foi decidido
     let recemCriada = true;                    // filtro lido da URL na abertura não desfaz o estado guardado
     Promise.resolve().then(() => { recemCriada = false; });
@@ -239,11 +242,14 @@
       if (g) {
         if (g.col && op.colunas.some(c => c.id === g.col && !c.semOrdem)) { st.col = g.col; st.dir = g.dir === 'asc' ? 'asc' : 'desc'; }
         st.lim = Math.max(st.lim, +g.lim || 0);
+        st.ab = Array.isArray(g.ab) ? g.ab : [];
       }
     }
     const guardar = () => sessao(chave(), st);
     function valor(c, l) { return c.v ? c.v(l) : l[c.id]; }
-    function celula(c, l) { return c.html ? c.html(l) : esc(valor(c, l) == null ? '—' : valor(c, l)); }
+    const filhas = l => op.filhas ? op.filhas(l) : [], aberta = l => st.ab.includes(String(l.id));
+    const abre = l => filhas(l).length ? `<button type="button" class="lnk filhas" data-filhas="${esc(l.id)}" aria-expanded="${aberta(l)}"${aberta(l) ? ` aria-label="esconder ${op.nomeFilhas(filhas(l).length)}">esconder` : `>mais ${op.nomeFilhas(filhas(l).length)}`}</button>` : '';
+    function celula(c, l, filha) { const f = (filha && c.filha) || c.html; return f ? f(l, filha ? '' : abre(l)) : esc(valor(c, l) == null ? '—' : valor(c, l)); }
     function ordenadas() {
       const ls = op.linhas.slice();
       const c = st.col && op.colunas.find(x => x.id === st.col);
@@ -266,7 +272,7 @@
     const semTexto = h => { const t = String(h).replace(/<[^>]*>/g, '').trim(); return !t || t === '—'; };
     const emLinha = (h, sep) => String(h).replace(/\s*<br\s*\/?>\s*/gi, sep || ' ');
     function bloco(l) {
-      if (op.celular) return op.celular(l);
+      if (op.celular) return op.celular(l, abre(l)) + (aberta(l) ? filhas(l).map(op.celularFilha).join('') : '');
       const p = { sobre: [], tit: [], dest: [], txt: [], par: [] };
       op.colunas.forEach(c => {
         const k = papel(c);
@@ -296,7 +302,8 @@
         corpo = mostra.length ? `<ul class="blocos" role="list">${mostra.map(l => `<li class="blk">${bloco(l)}</li>`).join('')}</ul>` : `<p class="vazio">${vazio}</p>`;
       } else {
         const cab = op.colunas.map(c => `<th scope="col" class="${c.cls || ''}"${st.col === c.id ? ` aria-sort="${st.dir === 'asc' ? 'ascending' : 'descending'}"` : ''}>${c.semOrdem ? esc(c.rot) : `<button type="button" data-col="${c.id}">${esc(c.rot)}</button>`}</th>`).join('');
-        const linhas = mostra.length ? mostra.map(l => '<tr>' + op.colunas.map(c => `<td class="${c.cls || ''}">${celula(c, l)}</td>`).join('') + '</tr>').join('')
+        const tr = (l, filha) => `<tr${filha ? ' class="filha"' : ''}>${op.colunas.map(c => `<td class="${c.cls || ''}">${celula(c, l, filha)}</td>`).join('')}</tr>`;
+        const linhas = mostra.length ? mostra.map(l => tr(l) + (aberta(l) ? filhas(l).map(f => tr(f, true)).join('') : '')).join('')
           : `<tr><td colspan="${op.colunas.length}" class="vazio">${vazio}</td></tr>`;
         corpo = `<div class="tab-rol"><table class="tab"><thead><tr>${cab}</tr></thead><tbody>${linhas}</tbody></table></div>`;
       }
@@ -317,9 +324,18 @@
       if (dir) dir.onclick = () => ordenarPor(st.col, '[data-dir]');
       const mais = caixa.querySelector('[data-mais]');
       if (mais) mais.onclick = () => { st.lim += op.passo || 100; guardar(); desenhar(); };
+      caixa.querySelectorAll('[data-filhas]').forEach(b => {
+        b.onclick = () => {
+          const id = b.dataset.filhas;
+          st.ab = st.ab.includes(id) ? st.ab.filter(x => x !== id) : st.ab.concat(id);
+          guardar(); desenhar();
+          const novo = [...caixa.querySelectorAll('[data-filhas]')].find(x => x.dataset.filhas === id);
+          if (novo) novo.focus({ preventScroll: true });
+        };
+      });
       const csvb = caixa.querySelector('[data-csv]');
       // csvColunas: o arquivo pode trazer colunas que a tela mostra juntas (resumo e trecho por extenso, por exemplo)
-      if (csvb) csvb.onclick = () => baixarCsv(op.nomeCsv || 'tabela', (op.csvColunas || op.colunas).filter(c => !c.semCsv), ordenadas());
+      if (csvb) csvb.onclick = () => baixarCsv(op.nomeCsv || 'tabela', (op.csvColunas || op.colunas).filter(c => !c.semCsv), (op.csvLinhas || (ls => ls))(ordenadas()));
     }
     const naoCabe = () => {
       const rol = caixa.querySelector('.tab-rol'), tab = rol && rol.querySelector('.tab');
@@ -349,7 +365,7 @@
     if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(reavaliar)).observe(caixa);
     else window.addEventListener('resize', reavaliar);
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { largDecidida = -1; if (caixa.isConnected) desenhar(); });
-    return { redesenhar(linhas) { op.linhas = linhas; if (!recemCriada) { st.lim = op.limite || 100; guardar(); } desenhar(); } };
+    return { redesenhar(linhas) { op.linhas = linhas; if (!recemCriada) { st.lim = op.limite || 100; st.ab = []; guardar(); } desenhar(); } };
   }
 
   // linha de pares "rótulo valor" de um bloco, para os modelos próprios (op.celular); par sem valor não entra
@@ -975,6 +991,10 @@
     if (!dicas) dicas = json('resumos/dicas.json').then(d => d.itens || {}).catch(() => { dicas = null; return {}; });
     return dicas;
   }
+  // { chave: resumo }, só das proposições que a página cita: hoje, votacoes ou pauta (scripts/montar_site.py)
+  const resumosDe = pagina => RC.n ? json(`resumos/${pagina}.json`).catch(() => ({})) : Promise.resolve({});
+  // do que trata a proposição: o resumo aprovado ou, sem ele, a ementa oficial, com esse rótulo
+  const doQueTrata = (res, k, ementa) => res[k] ? esc(res[k]) : ementa ? `<span class="ementa">Ementa:</span> ${esc(ementa)}` : '';
   // { dica, ficha, texto_lido, fonte_lida_em } da proposição, ou null
   async function resumoCompleto(k) {
     if (!RC.n || !k) return null;
@@ -1109,6 +1129,8 @@
     resumos().then(ds => links.forEach(a => {
       const k = chaveDoLink(a);
       if (!k || !ds[k] || !a.isConnected) return;
+      const item = a.closest('.blk, .item, li') || a.closest(TITULO).parentElement;   // o item que já traz o resumo escrito não precisa do botão
+      if (item.textContent.replace(/\s+/g, ' ').includes(ds[k][0].slice(0, 60))) return;
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'resumo-bt'; b.textContent = 'Resumo'; b.dataset.chave = k;
       b.setAttribute('aria-label', 'Resumo de ' + rotProp(k));
@@ -1252,7 +1274,7 @@
   window.P = {
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, outroNumero, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, naFolha, baixarCsv, lista, salvarLista, acoes,
-    falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
+    falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo, resumosDe, doQueTrata,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, zoom, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };
 })();

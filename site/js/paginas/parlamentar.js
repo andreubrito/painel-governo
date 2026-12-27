@@ -492,43 +492,53 @@
   // ---------- votos em Plenário: todos, com os filtros e a procura por projeto ou assunto ----------
   // a ficha traz uma letra por votação (recortes/gerar.py, _votos_em_fila); o que foi a voto vem da lista da página Votações
   async function todosOsVotos(p) {
-    const l = (await json('votacoes.json')).votacoes.filter(x => x.casa === p.casa), F = p.votos;
-    if (!F) return [l, []];
+    const [d, res] = await Promise.all([json('votacoes.json'), P.resumosDe('votacoes')]), l = d.votacoes.filter(x => x.casa === p.casa), F = p.votos;
+    if (!F) return [l, [], d.tipos, res];
     if (F.v.length !== l.length || F.u !== l[0].id) throw new Error('a ficha e a lista de votações são de coletas diferentes');
     let k = 0;
     return [l, l.map((x, i) => {
       while (F.p[k + 1] && F.p[k + 1][0] <= i) k++;
       return { ...x, voto: F.v[i], mp: F.m[i] === '.' ? null : F.m[i], partido: F.p[k][1] };
-    }).filter(x => x.voto !== '.')];
+    }).filter(x => x.voto !== '.'), d.tipos, res];
   }
   async function votos(p) {
     const seg = document.querySelector('#votos .seg'), campo = document.getElementById('qVoto'), caixa = document.getElementById('tVotos');
-    let lista, todos;
-    try { [lista, todos] = await todosOsVotos(p); } catch (e) { P.falha(caixa, e, 'os votos'); return; }
-    const texto = x => x.busca || (x.busca = P.semAcento(`${x.rot} ${x.reg || ''} ${x.ap || ''} ${x.desc} ${x.ementa}`));
+    let lista, todos, tipos, res;
+    try { [lista, todos, tipos, res] = await todosOsVotos(p); } catch (e) { P.falha(caixa, e, 'os votos'); return; }
+    const texto = x => x.busca || (x.busca = P.semAcento(`${x.rot} ${x.reg || ''} ${x.ap || ''} ${x.desc} ${x.ementa} ${res[x.prop] || ''}`));
     const casa = t => { const ts = P.semAcento(t).split(' ').filter(Boolean); return x => ts.every(w => texto(x).includes(w)); };
+    const trata = v => P.doQueTrata(res, v.prop, v.ementa), hora = v => v.hora ? ', ' + esc(v.hora) : '';
     const colunas = [
-      { id: 'data', rot: 'Data', cls: 'nw', html: v => data(v.data), ordem: 'desc', v: v => v.data + ' ' + (v.hora || '') },
-      { id: 'rot', rot: 'Votação', cls: 'larga', bloco: 'tit', html: v => `${lVot(v.id, v.rot)}<br><small>${esc(Q.semPlacar(v.desc))}</small>` },
-      { id: 'voto', rot: 'Voto', bloco: 'dest', v: v => VOTOS[v.voto] || v.voto, html: v => `<b>${esc(VOTOS[v.voto] || v.voto)}</b>` },
+      { id: 'data', rot: 'Data', cls: 'nw', html: v => data(v.data), ordem: 'desc', v: v => v.data + ' ' + (v.hora || ''), filha: v => `${P.dataCurta(v.data)}${hora(v)}` },
+      { id: 'rot', rot: 'Votação', cls: 'larga', html: v => Q.projeto(lVot(v.id, v.rot), v.ap, trata(v)), filha: v => lVot(v.id, Q.semPlacar(v.desc)) },
+      { id: 'tp', rot: 'O que foi a voto', v: v => tipos[v.tp], html: (v, abre) => `${esc(tipos[v.tp])}${abre}` },
+      { id: 'voto', rot: 'Voto', v: v => VOTOS[v.voto] || v.voto, html: v => `<b>${esc(VOTOS[v.voto] || v.voto)}</b>` },
       { id: 'og', rot: 'Governo orientou', v: v => VOTOS[v.og] || 'Sem orientação', html: v => esc(VOTOS[v.og] || 'Sem orientação') },
       { id: 'com', rot: 'Com o governo', v: v => (v.og === 'S' || v.og === 'N') && REGISTRADO(v.voto) ? (v.voto === v.og ? 'Sim' : 'Não') : '—',
         html: v => (v.og === 'S' || v.og === 'N') && REGISTRADO(v.voto) ? (v.voto === v.og ? 'Sim' : '<span class="diverge">Não</span>') : '—' },
       { id: 'mp', rot: 'Maioria do partido', v: v => (v.mp ? VOTOS[v.mp] : null), html: v => (v.mp ? (contraPartido(v) ? `<span class="diverge">${esc(VOTOS[v.mp])}</span>` : esc(VOTOS[v.mp])) : '—') },
       { id: 'partido', rot: 'Partido na data', html: v => lPart(v.partido) },
     ];
-    const csvColunas = [{ rot: 'Data', v: v => v.data }, { rot: 'Votação', v: v => v.rot }, { rot: 'Descrição', v: v => v.desc }, { rot: 'Do que trata', v: v => v.ementa }].concat(colunas.slice(2).map(c => ({ rot: c.rot, v: c.v || (v => v[c.id]) })));
+    // uma linha por votação no arquivo: a principal de cada projeto e, logo depois, as outras dele
+    const csvLinhas = ls => ls.flatMap(v => [v, ...v.mais]);
+    const csvColunas = [{ rot: 'Data', v: v => v.data }, { rot: 'Votação', v: v => v.rot }, { rot: 'Nome de uso', v: v => v.ap }, { rot: 'Do que trata', v: v => res[v.prop] || v.ementa }, { rot: 'Descrição', v: v => v.desc }].concat(colunas.slice(2).map(c => ({ rot: c.rot, v: c.v || (v => v[c.id]) })));
+    // quem não trocou de partido no período não precisa da coluna do partido na tela
+    if (new Set(todos.map(v => v.partido)).size < 2) colunas.pop();
+    const voto = v => `<b class="blk__dest">${esc(VOTOS[v.voto] || v.voto)}</b>`, pares = v => P.pares(colunas.slice(4).map(c => [c.rot, c.html(v)]));
+    const celular = (v, abre) => `<div class="blk__l1"><span>${data(v.data)}</span>${voto(v)}</div><div>${Q.projeto(lVot(v.id, v.rot), v.ap, trata(v))}</div><div class="blk__txt blk__txt--sec">${esc(tipos[v.tp])}</div>${pares(v)}${abre}`;
+    const celularFilha = v => `<div class="blk__f"><div class="blk__l1"><span>${P.dataCurta(v.data)}${hora(v)}</span>${voto(v)}</div><div class="dqt">${lVot(v.id, Q.semPlacar(v.desc))}</div>${pares(v)}</div>`;
     let f = FILTROS_VOTO.find(x => x.id === P.param('votos', '')) || FILTROS_VOTO[0];
-    const linhas = () => todos.filter(x => (!f.tem || f.tem(x)) && casa(campo.value)(x));
+    let k = 0;   // quantos votos há na lista, que junta os do mesmo projeto numa linha
+    const linhas = () => { const l = todos.filter(x => (!f.tem || f.tem(x)) && casa(campo.value)(x)); k = l.length; return Q.porProjeto(l); };
     const comTexto = () => campo.value.trim() ? ` com “${campo.value.trim()}”` : '';
-    const contagem = k => esc((f.tem ? `${num(k)} ${k === 1 ? f.frase.replace('votos', 'voto') : f.frase}` : nq(k, 'votação nominal', 'votações nominais')) + comTexto());
+    const contagem = g => esc((f.tem ? `${num(k)} ${k === 1 ? f.frase.replace('votos', 'voto') : f.frase}` : nq(k, 'votação nominal', 'votações nominais')) + comTexto() + (g < k ? `, ${f.tem ? 'juntados' : 'juntadas'} por projeto` : ''));
     // na votação secreta a fonte não publica o voto de cada um: quem procura por ela precisa saber que existiu
     const vazio = () => {
       const secretas = campo.value.trim() ? lista.filter(x => x.sec && casa(campo.value)(x)).length : 0;
       return `Nenhum ${f.tem ? f.frase.replace('votos', 'voto') : 'voto'}${esc(comTexto())}.${secretas ? ` ${secretas === 1 ? 'Houve uma votação secreta' : `Houve ${num(secretas)} votações secretas`} com esse texto, e a fonte não publica o voto de cada um.` : ''}`;
     };
     campo.value = P.param('projeto', '');
-    const op = { linhas: linhas(), nomeCsv: `votos_${p.id}`, ordenar: 'data', dir: 'desc', limite: 15, passo: 50, contagem, vazio: vazio(), colunas, csvColunas };
+    const op = { linhas: linhas(), nomeCsv: `votos_${p.id}`, ordenar: 'data', dir: 'desc', limite: 15, passo: 50, contagem, vazio: vazio(), colunas, csvColunas, csvLinhas, celular, celularFilha, filhas: v => v.mais, nomeFilhas: q => nq(q, 'votação', 'votações') };
     const marca = () => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.votos === f.id)));
     marca();
     const tab = P.tabela(caixa, op);

@@ -22,9 +22,11 @@
   const emFrase = s => { const t = P.frase(s || ''); return /^[A-ZÀ-Ý][a-zà-ÿ]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; };
   const ofic = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">página oficial</a>` : '';
   const conta = (l, f) => Object.entries(l.reduce((a, x) => { const k = f(x); a[k] = (a[k] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
-  const titulo = (forte, ementa) => `${forte ? `<b>${esc(forte)}</b><br>` : ''}<small>${esc(ementa || '')}</small>`;
+  // o nome (ou o assunto) e, embaixo, do que trata: o resumo ou, sem ele, a ementa oficial, com esse rótulo
+  let RES = {};
+  const titulo = (forte, chave, ementa) => `${forte ? `<b>${esc(forte)}</b>` : ''}<span class="sub">${P.doQueTrata(RES, chave, ementa)}</span>`;
+  const emBloco = (forte, chave, ementa) => `${forte ? `<div class="blk__tit">${esc(forte)}</div>` : ''}<div class="blk__txt blk__txt--sec">${P.doQueTrata(RES, chave, ementa)}</div>`;
   const rodape = () => { const r = (d.recesso || []).map(([a, b]) => `${data(a)} a ${data(b)}`).join('; '); return fonte(d.fonte, 'prazos calculados pelo Congresso Nacional' + (r ? `, que descontam o recesso de ${r}` : '')); };
-  const EXEC = '<span class="tag tag--exec">Executivo</span>';
 
   // ---------- medidas provisórias ----------
   function mpv(el) {
@@ -43,10 +45,10 @@
     P.tabela('#t', {
       linhas: l, nomeCsv: 'medidas_provisorias', ordenar: 'prazo_fim', dir: 'asc', limite: 100, contagem: n => pl(n, 'medida provisória', 'medidas provisórias'),
       celular: m => `<div class="blk__l1"><span>${lProp(m.chave)}</span><span class="blk__dest">${dias(m.dias, true)}</span></div>
-        <div class="blk__tit">${esc(m.apelido || m.ementa)}</div>
+        ${emBloco(m.apelido, m.chave, m.ementa)}
         ${P.pares([['Vence em', m.prazo_fim && data(m.prazo_fim)], ['', m.prorrogada && 'já prorrogada'], ['', m.situacao && esc(emFrase(m.situacao))], ['Editada em', m.apresentacao && data(m.apresentacao)]])}`,
       colunas: [{ id: 'chave', rot: 'MP', cls: 'nw', v: m => P.rotProp(m.chave), html: m => lProp(m.chave) },
-        { id: 'ementa', rot: 'Do que trata', cls: 'larga', html: m => titulo(m.apelido, m.ementa), csv: m => m.ementa },
+        { id: 'ementa', rot: 'Do que trata', cls: 'larga', html: m => titulo(m.apelido, m.chave, m.ementa), csv: m => m.ementa },
         { id: 'situacao', rot: 'Situação', html: m => `${P.situacaoHtml('congresso', m.situacao || '')}<br><small>desde ${data(m.data_situacao)}, ${ofic(m.url)}</small>`, v: m => P.frase(m.situacao || '') || null },
         { id: 'apresentacao', rot: 'Edição', cls: 'nw', html: m => data(m.apresentacao) },
         { id: 'prazo_fim', rot: 'Vence em', cls: 'nw', html: m => `${data(m.prazo_fim)}${m.prorrogada ? '<br><small>já prorrogada</small>' : ''}` },
@@ -68,8 +70,8 @@
       ${fx(q('i', 'Todos, do que vence primeiro', '', '<div id="t"></div>'))}</div>${rodape()}`;
     const tab = P.tabela('#t', {
       linhas: l, nomeCsv: 'prazos_sancao', ordenar: 'fim', dir: 'asc', limite: 20, contagem: n => pl(n, 'projeto', 'projetos'),
-      colunas: [{ id: 'identificacao', rot: 'Projeto', cls: 'nw', html: x => x.chave ? lProp(x.chave, x.identificacao) : esc(x.identificacao || '—') },
-        { id: 'ementa', rot: 'Do que trata', cls: 'larga', html: x => `${x.exec ? EXEC + ' ' : ''}${x.apelido ? titulo(x.apelido, x.ementa) : esc(x.ementa || '')}`, csv: x => x.ementa },
+      colunas: [{ id: 'identificacao', rot: 'Projeto', cls: 'nw', html: x => (x.chave ? lProp(x.chave, x.identificacao) : esc(x.identificacao || '—')) + (x.exec ? '<br><small>do Executivo</small>' : '') },
+        { id: 'ementa', rot: 'Do que trata', cls: 'larga', html: x => titulo(x.apelido, x.chave, x.ementa), csv: x => x.ementa },
         { id: 'inicio', rot: 'Recebido em', cls: 'nw', html: x => data(x.inicio) }, { id: 'fim', rot: 'Vence em', cls: 'nw', html: x => data(x.fim) },
         { id: 'dias', rot: 'Faltam', cls: 'n', v: x => x.resolvido ? null : x.dias, html: x => x.resolvido ? `<small>${esc(P.frase(x.situacao || 'já resolvido'))}</small>` : dias(x.dias), bloco: 'dest', htmlBloco: x => x.resolvido ? 'já resolvido' : dias(x.dias, true) },
         { id: 'url', rot: 'Fonte', semOrdem: true, semCsv: true, html: x => ofic(x.url) }],
@@ -98,11 +100,11 @@
       ${fx(q('i', 'Todos, do mais novo ao mais antigo', '', '<div id="t"></div>'))}</div>${rodape()}`;
     P.tabela('#t', {
       linhas: l, nomeCsv: 'vetos', ordenar: 'recebimento', dir: 'desc', limite: 20, contagem: n => pl(n, 'veto', 'vetos'),
-      celular: v => `<div class="blk__l1"><span><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(P.rotProp(v.chave))}</a></span><span>${v.total ? 'Total' : 'Parcial'}</span></div><div class="blk__tit">${esc(v.assunto || v.ementa)}</div>
+      celular: v => `<div class="blk__l1"><span><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(P.rotProp(v.chave))}</a></span><span>${v.total ? 'Total' : 'Parcial'}</span></div>${emBloco(v.assunto, v.materia_vetada, v.ementa)}
         ${P.pares([['Projeto', v.materia_vetada && lProp(v.materia_vetada)], ['', v.exec && 'do Executivo'], ['Recebido em', data(v.recebimento)], [v.sobrestando ? 'Tranca a pauta desde' : 'Tranca a pauta em', data(v.sobrestamento)], ['', v.dispositivos ? pl(v.dispositivos, 'trecho vetado', 'trechos vetados') : null]])}`,
       colunas: [{ id: 'chave', rot: 'Veto', cls: 'nw', v: v => `${v.ano}-${String(v.numero).padStart(4, '0')}`, html: v => `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(P.rotProp(v.chave))}</a>` },
-        { id: 'assunto', rot: 'Assunto', cls: 'larga', html: v => titulo(v.assunto, v.ementa) },
-        { id: 'total', rot: 'Tipo', v: v => v.total ? 'Total' : 'Parcial', html: v => (v.total ? 'Total' : 'Parcial') + (v.dispositivos ? `<br><small>${pl(v.dispositivos, 'trecho', 'trechos')}</small>` : '') },
+        { id: 'assunto', rot: 'Assunto', cls: 'larga', html: v => titulo(v.assunto, v.materia_vetada, v.ementa) },
+        { id: 'total', rot: 'Tipo', v: v => v.total ? 'Total' : 'Parcial', html: v => (v.total ? 'Total' : 'Parcial') + (v.dispositivos ? `<br><small class="nw">${pl(v.dispositivos, 'trecho', 'trechos')}</small>` : '') },
         { id: 'materia_vetada', rot: 'Projeto vetado', cls: 'nw', html: v => v.materia_vetada ? lProp(v.materia_vetada) + (v.exec ? '<br><small>do Executivo</small>' : '') : '—' },
         { id: 'recebimento', rot: 'Recebido em', cls: 'nw', html: v => data(v.recebimento) },
         { id: 'sobrestamento', rot: 'Tranca a pauta', cls: 'nw', html: v => `<span class="${v.sobrestando ? '' : 'sec'}">${v.sobrestando ? 'desde' : 'a partir de'} ${data(v.sobrestamento)}</span>` }],
@@ -122,7 +124,7 @@
     const tab = P.tabela('#t', {
       linhas: l, nomeCsv: 'outros_prazos', ordenar: 'fim', dir: 'asc', limite: 20, contagem: n => pl(n, 'prazo', 'prazos'),
       colunas: [{ id: 'identificacao', rot: 'Matéria', cls: 'nw', html: x => x.chave ? lProp(x.chave, x.identificacao) : (x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.identificacao || 'matéria')}</a>` : esc(x.identificacao || '—')) },
-        { id: 'tipo', rot: 'Prazo', cls: 'larga', html: x => titulo(x.tipo, x.ementa) },
+        { id: 'tipo', rot: 'Prazo', cls: 'larga', html: x => titulo(x.tipo, x.chave, x.ementa) },
         { id: 'inicio', rot: 'Início', cls: 'nw', html: x => data(x.inicio) }, { id: 'fim', rot: 'Vence em', cls: 'nw', html: x => data(x.fim) },
         { id: 'dias', rot: 'Faltam', cls: 'n', html: x => dias(x.dias), bloco: 'dest', htmlBloco: x => dias(x.dias, true) }, { id: 'fundamento', rot: 'Regra', v: x => x.fundamento || null }],
       csvColunas: [{ id: 'identificacao', rot: 'Matéria' }, { id: 'tipo', rot: 'Prazo' }, { id: 'ementa', rot: 'Ementa' }, { id: 'inicio', rot: 'Início' }, { id: 'fim', rot: 'Fim' }, { id: 'dias', rot: 'Dias que faltam' }, { id: 'fundamento', rot: 'Regra' }, { id: 'url', rot: 'Página oficial' }],
@@ -140,7 +142,7 @@
     DESENHO[aba](document.getElementById('prazos'));
   }
   document.addEventListener('DOMContentLoaded', async () => {
-    try { [d] = await Promise.all([json('prazos.json'), P.glossario()]); } catch (e) { P.falha('#prazos', e, 'os prazos'); return; }
+    try { [d, RES] = await Promise.all([json('prazos.json'), P.resumosDe('hoje'), P.glossario()]); } catch (e) { P.falha('#prazos', e, 'os prazos'); return; }
     [[d.mpvs, 'prazo_fim'], [d.sancao, 'fim'], [d.outros, 'fim']].forEach(([l, k]) => l.forEach(x => { x.dias = P.faltam(x[k]); }));
     const n = { mpv: d.mpvs.length, sancao: d.sancao.length, vetos: d.vetos.length, outros: d.outros.length };
     document.querySelectorAll('[data-aba]').forEach(b => {

@@ -80,14 +80,6 @@ window.Q = (function () {
   // troca de partido em palavras: "Foi do PDT para o Republicanos", "Saiu do PL e está sem partido", "Entrou no Novo"
   const SEM = ['S/PARTIDO', 'S.PART.'];
   const trocou = m => m.evento ? esc(m.evento) : SEM.includes(m.para) ? `Saiu ${esc(doPart(m.de))} e está sem partido` : SEM.includes(m.de) ? `Entrou n${esc(doPart(m.para).slice(1))}` : `Foi ${esc(doPart(m.de))} ${esc(paraPart(m.para))}`;
-  // o que a votação decidiu, em palavras e com o link: "aprovou a urgência do PL 1/2026", "manteve um trecho da PEC 2/2025"
-  function decidiu(v) {
-    const fem = /^(PEC|MPV|MSF|MSC|REP|SAP|CMC)/.test(v.prop || ''), ap = /^rejeit/i.test(v.res) ? 'rejeitou' : 'aprovou', lig = P.lProp(v.prop, v.rot), o = fem ? 'a' : 'o', d = fem ? 'da' : 'do', a = fem ? 'à' : 'ao';
-    const T = { texto_base: 'o texto-base ' + d, urgencia: 'a urgência ' + d, redacao: 'a redação final ' + d, emendas_senado: 'as mudanças da outra Casa n' + o, emenda: 'uma emenda ' + a, preferencia: 'a preferência ' + d, intersticio: 'a dispensa de prazo ' + d, pressupostos: 'a relevância e a urgência ' + d, recurso: 'um recurso sobre ' + o, requerimento: 'um requerimento sobre ' + o, outro: 'uma decisão sobre ' + o };
-    if (v.tp === 'destaque') return /^texto/i.test(v.res) ? `${/suprim/i.test(v.res) ? 'retirou' : 'manteve'} um trecho ${d} ${lig}` : `${ap} um destaque ${d} ${lig}`;
-    if (v.tp === 'turno1' || v.tp === 'turno2') return `${ap} em ${v.tp === 'turno1' ? 'primeiro' : 'segundo'} turno ${o} ${lig}`;
-    return `${ap} ${T[v.tp] || o} ${lig}`;
-  }
   // votação nominal: a barra do placar (Sim cheio, Não claro) e a linha com o que foi a voto, o resultado e a orientação do Governo
   const COR_CASA = { camara: 'cam', senado: 'sen' };
   // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras". Devolve [[assunto, [ids]]]
@@ -105,7 +97,33 @@ window.Q = (function () {
   // o resultado concorda com o que foi a voto: "Urgência: Aprovada", "Mudanças feitas pela outra Casa: Rejeitadas"
   const FEMININAS = ['urgencia', 'redacao', 'emenda', 'preferencia', 'intersticio', 'indicacao', 'outro'], PLURAIS = ['emendas_senado', 'pressupostos'];
   const resultado = v => !v.res ? 'Sem resultado' : !/^(Aprovado|Rejeitado)$/.test(v.res) ? v.res : FEMININAS.includes(v.tp) ? v.res.replace(/o$/, 'a') : PLURAIS.includes(v.tp) ? v.res.replace(/o$/, 'as') : v.res;
-  const voto = (v, tipos, quando) => { const og = orientou(v); return `<li class="vt"><span>${P.lVot(v.id, v.rot)} <span class="nada">${esc((tipos && tipos[v.tp]) || '')}</span></span><b>${esc(tipos && tipos[v.tp] ? resultado(v) : v.res || 'Sem resultado')}</b>${placar(v.s, v.n, v.casa)}<span class="sub">${quando ? `${quando}, ${/^Gov/.test(og) ? og : og[0].toLowerCase() + og.slice(1)}` : og}</span><span class="sub">${n(v.s)} a ${n(v.n)}</span></li>`; };
+  /* As votações do mesmo projeto na mesma Casa, juntas (a regra está em recortes/gerar.py, _passagens): a que mais decide entre as que
+     vieram fica à vista, e as outras vão em mais, da mais nova à mais antiga. */
+  function porProjeto(vs) {
+    const g = new Map();
+    vs.forEach(v => { const k = v.g ?? v.id; if (g.has(k)) g.get(k).push(v); else g.set(k, [v]); });
+    return [...g.values()].map(l => { const p = l.reduce((a, b) => (b.k || 0) < (a.k || 0) ? b : a); return { ...p, mais: l.filter(x => x !== p) }; });
+  }
+  /* O que o Plenário decidiu sobre o projeto vem pronto do recorte, na mesma frase em todas as telas: fim = [código, frase]. Na votação do
+     próprio texto, a frase é o resultado, sem repetir o que foi a voto; na de um destaque ou de uma urgência, o resultado é o dela, e a
+     frase vai embaixo. Devolve [resultado, como terminou]. */
+  const DO_TEXTO = ['texto', 'texto_base', 'turno1', 'turno2', 'emendas_senado', 'indicacao', 'parecer', 'redacao'];
+  const JA_DITO = { turno1: / em primeiro turno$/, turno2: / em segundo turno$/, emendas_senado: /^Mudanças do Senado /, indicacao: /^Indicação /, parecer: /^Parecer / };
+  const minuscula = t => t.charAt(0).toLowerCase() + t.slice(1);
+  function desfecho(v, fim) {
+    const [cod, frase] = fim || [];
+    if (frase && !v.k && DO_TEXTO.includes(v.tp) && cod === String(v.res).toLowerCase()) return [P.maiuscula(frase.replace(JA_DITO[v.tp] || '', '')), ''];
+    return [resultado(v), cod === 'aprovado' || cod === 'rejeitado' ? `No fim: ${minuscula(frase)}` : ''];
+  }
+  // o projeto numa lista: o número com o link, o nome de uso e do que trata (P.doQueTrata), que na lista cabe em três linhas
+  const projeto = (lig, ap, txt) => `${lig}${ap ? ` <b class="apl">${esc(ap)}</b>` : ''}${txt ? `<span class="sub dqt">${txt}</span>` : ''}`;
+  // o projeto votado, na lista do celular e na página do dia: o que é, o que foi a voto, o resultado, o placar e o botão das outras votações
+  const votoProjeto = (v, { tipos, txt, quando, fim, abre = '' }) => {
+    const og = orientou(v), [r, no] = desfecho(v, fim);
+    return `<li class="vt vt--p"><div class="vt__q">${projeto(P.lVot(v.id, v.rot), v.ap, txt)}</div><span class="nada">${esc((tipos && tipos[v.tp]) || '')}</span><b>${esc(r)}${no ? `<span class="sub">${esc(no)}</span>` : ''}</b>${placar(v.s, v.n, v.casa)}<div class="vt__m sub"><span>${quando}, ${/^Gov/.test(og) ? og : minuscula(og)}</span><span>${n(v.s)} a ${n(v.n)}</span></div>${abre}</li>`;
+  };
+  // uma das outras votações dele: o que foi a voto, com o link, o resultado e o placar
+  const votoFilha = (v, tipos, quando) => `<li class="vt vt--f"><span>${P.lVot(v.id, tipos[v.tp])} <span class="nada">${quando}</span></span><b>${esc(resultado(v))}</b>${placar(v.s, v.n, v.casa)}<div class="vt__m sub"><span>${orientou(v)}</span><span>${n(v.s)} a ${n(v.n)}</span></div></li>`;
   // uma marca por votação, da mais antiga à mais nova: para cima, o resultado foi o que o Governo orientou; para baixo, não foi
   const marcas = (l, casa, tipos, alt) => `<div class="mks ${COR_CASA[casa] || ''}" role="group" aria-label="${esc(alt)}">${l.map(([id, dia, rot, tp, res, og, gv, s, nao]) => `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}" class="${gv === false ? 'df' : gv ? 'ig' : 'sr'}" aria-label="${esc(rot)}, ${P.data(dia)}" data-d="${esc(`<b>${esc(rot)}</b>${tipos[tp] ? ' · ' + esc(tipos[tp]) : ''}<br>${P.data(dia)}. ${esc(res || 'Sem resultado')}, ${n(s)} a ${n(nao)}<br>Governo orientou ${P.VOTOS[og]}`)}"></a>`).join('')}</div>`;
   // pessoa, bancada ou lugar dentro de uma tabela: foto pequena, nome e uma linha de apoio
@@ -362,5 +380,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, voto, trocou, decidiu, marcas, COR_CASA };
+  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, porProjeto, desfecho, projeto, votoProjeto, votoFilha, minuscula, trocou, marcas, COR_CASA };
 })();

@@ -14,8 +14,8 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, apensada_a, desfecho_item,
-                              desfecho_item_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, movimento_mandato, nome_bancada, nome_orgao, norma_curta, data_da_norma, prazo_resolvido, sem_repeticao, situacao_da_fase,
+from recortes.leitura import (DELIBERACOES, DIAS_DA_PASSAGEM, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, apensada_a, desfecho_item,
+                              desfecho_passagem, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, movimento_mandato, nome_bancada, nome_orgao, norma_curta, data_da_norma, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase,
                               tipo_votacao, ultima_saida, votos_necessarios)
 from recortes import capa
 from recortes import discursos as disc
@@ -125,6 +125,8 @@ class Recortes:
     def gerar(self):
         m = self.m
         self._indices()
+        self._pauta()
+        self._passagens()
         self._votacoes()
         self._discursos()
         self._emendas()
@@ -135,7 +137,6 @@ class Recortes:
         self._bancadas()
         self._comissoes()
         self._proposicoes()
-        self._pauta()
         self._prazos()
         self._semanas()
         self._hoje()
@@ -239,6 +240,7 @@ class Recortes:
         m = self.m
         lista = []
         self.ordem_votos = {"camara": [], "senado": []}   # as votações de cada Casa, na ordem da lista
+        grupos, self.frases = {}, []                      # passagem → posição da frase dela
         self.voto_em = defaultdict(dict)                  # parlamentar → {posição nessa ordem: (voto, partido no dia)}
         recentes = (self.hoje - dt.timedelta(days=7)).isoformat()
         deps = [p for p in m.parl.values() if p["casa"] == "camara" and p.get("exercicio")]
@@ -271,11 +273,21 @@ class Recortes:
                 item["ap"] = self._apelidos()[v["prop"]]
             if v.get("reg"):   # votada no registro de outra, a que a Câmara apensou: "PEC 287/2016", no caso da PEC 26/2026
                 item["reg"] = rotulo_prop(v["reg"])
+            frase, juntas = self.passagem.get(vid) or (None, [vid])
+            if vid in self.passagem:   # g: a passagem, que junta as votações da mesma proposição na mesma Casa; k: a ordem dentro dela
+                if juntas[0] not in grupos:
+                    grupos[juntas[0]] = len(self.frases)
+                    self.frases.append(frase)
+                item["g"] = grupos[juntas[0]]
+                if juntas.index(vid):
+                    item["k"] = juntas.index(vid)
             lista.append(item)
             self.ordem_votos[v["casa"]].append(vid)
             det = dict(item)
             det.pop("pp", None)
-            det.update({"descricao": limpo(v.get("descricao")) or None, "ementa_prop": v.get("prop_ementa"), "url": v.get("url"), "url_api": v.get("url_api"),
+            det.pop("g", None)
+            det.update({"fim": frase, "juntas": len(juntas),
+                        "descricao": limpo(v.get("descricao")) or None, "ementa_prop": v.get("prop_ementa"), "url": v.get("url"), "url_api": v.get("url_api"),
                         "orientacoes": [[nome_bancada(b), o] for b, o in v.get("orientacoes") or []], "provisoria": v.get("provisoria", False),
                         "votos": [[pid.split("-", 1)[1], voto, part, uf] for pid, voto, part, uf in vs],
                         "por_partido": {k: dict(c) for k, c in sorted(cont_p.items(), key=lambda x: -sum(x[1].values()))},
@@ -288,7 +300,7 @@ class Recortes:
         # os votos por partido, que só o gráfico da página de votações usa, vão à parte: a lista também serve à ficha do parlamentar
         gravar(self.saida, "votacoes_partidos.json", {x["id"]: x["pp"] for x in lista if x["pp"]})
         gravar(self.saida, "votacoes.json", {"votacoes": [{k: x for k, x in it.items() if k != "pp"} for it in lista], "fonte": self._fonte("camara", "senado", rapida=True),
-                                             "tipos": {t: v[0] for t, v in DELIBERACOES.items()}, "grupos": GRUPOS_VOTACAO,
+                                             "tipos": {t: v[0] for t, v in DELIBERACOES.items()}, "grupos": GRUPOS_VOTACAO, "passagens": self.frases,
                                              "definicao": DEFINICAO_GOVERNISMO})
         self.cont["votacoes"] = len(lista)
         # governismo por partido, ano e Casa (e por trimestre, para a linha da bancada na ficha)
@@ -860,10 +872,9 @@ class Recortes:
 
     # ------------------------------------------------------------------ o que se votou na semana
     # Peso de cada tipo de decisão da Câmara para escolher a que resume o dia (a mais importante primeiro).
-    PESO_DELIB = {"turno2": 0, "emendas_senado": 1, "texto": 2, "texto_base": 3, "turno1": 4, "pressupostos": 5, "recurso": 6,
-                  "urgencia": 7, "emenda": 8, "destaque": 9, "preferencia": 10, "intersticio": 11, "requerimento": 12, "redacao": 13, "outro": 14}
+    PESO_DELIB = {"turno2": 0, "emendas_senado": 1, "texto": 2, "texto_base": 3, "turno1": 4, "parecer": 5, "pressupostos": 6, "recurso": 7,
+                  "urgencia": 8, "emenda": 9, "destaque": 10, "preferencia": 11, "intersticio": 12, "requerimento": 13, "redacao": 14, "outro": 15}
     PESO_TIPO = {"PEC": 0, "MPV": 1, "PLP": 2, "PLN": 3, "VET": 4, "PL": 5, "PLC": 5, "PLS": 5, "PDL": 6, "PDC": 6, "PDS": 6}
-    DECIDE_TEXTO = {"turno2", "emendas_senado", "texto", "texto_base", "turno1", "redacao"}
 
     def _semanas(self):
         """O que o Plenário da Câmara, o do Senado e as sessões conjuntas decidiram, semana a semana (segunda a domingo).
@@ -914,28 +925,36 @@ class Recortes:
         for i, sem in enumerate(semanas):
             materias = []
             for k, lst in por_semana[sem].items():
-                lst.sort(key=lambda e: (e["data"], e.get("hora") or "", e["id"]))
+                # nas duas Casas no mesmo dia, a hora não diz a ordem (a do Senado é a da abertura da sessão): quem manda o texto à outra vem antes
+                antes = {}
+                for d in {e["data"] for e in lst if e["casa"] == "camara"} & {e["data"] for e in lst if e["casa"] == "senado"}:
+                    manda = [c for c, fim in (("camara", " ao Senado"), ("senado", " à Câmara"))
+                             if (self._frase(c, k, [e for e in lst if e["data"] == d and e["casa"] == c]) or ["", ""])[1].endswith(fim)]
+                    if len(manda) == 1:
+                        antes[d] = manda[0]
+                lst.sort(key=lambda e: (e["data"], e["casa"] != antes.get(e["data"], e["casa"]), e.get("hora") or "", e["id"]))
                 casas, atual = [], None
                 for e in lst:   # passagens seguidas pela mesma Casa ficam juntas (Câmara, depois Senado, depois Câmara de novo)
                     if atual is None or atual["casa"] != e["casa"]:
-                        atual = {"casa": e["casa"], "ev": []}
+                        atual = {"casa": e["casa"], "ev": [], "dec": []}
                         casas.append(atual)
                     x = {"d": e["data"], "h": e.get("hora"), "t": e.get("tipo"), "r": e.get("res"), "x": limpo(e.get("texto")), "v": placar(e.get("vid") or [])}
                     for a, b in (("reg", "reg"), ("cita", "cita"), ("linhas", "l"), ("destino", "dest"), ("sessao", "s"), ("papel", "p")):
                         if e.get(a):
                             x[b] = [limpo(y) for y in e[a]] if a == "linhas" else e[a]
                     atual["ev"].append({kk: vv for kk, vv in x.items() if vv not in (None, [], "")})
+                    atual["dec"].append(e)
                 for c in casas:
+                    c["fim"] = self._frase(c["casa"], k, c.pop("dec"))
+                    cod = (c["fim"] or [""])[0]
+                    c["decide"] = cod in ("aprovado", "rejeitado", "veto")   # um requerimento aprovado é só um passo
                     if c["casa"] == "camara":
-                        princ = min(c["ev"], key=lambda x: (self.PESO_DELIB.get(x.get("t"), 20), x["d"], x.get("h") or ""))
+                        princ = min(c["ev"], key=lambda x: (self.PESO_DELIB.get(x.get("t"), 20), x.get("r") != cod, x["d"], x.get("h") or ""))
                         c["principal"] = c["ev"].index(princ)
-                        c["decide"] = any(x.get("t") in self.DECIDE_TEXTO for x in c["ev"])
-                    else:
-                        c["decide"] = any(x.get("r") in ("aprovado", "rejeitado") for x in c["ev"])
                 tipo = k.split("-")[0]
                 cid = (conhecidas.get(k) or {}).get("camara_id")
                 url_sen = next((e.get("url") for e in lst if e.get("url")), None)
-                p = m.props.get(k) or {}
+                p, vetada = m.props.get(k) or {}, self._vetada(k, (conhecidas.get(k) or {}).get("ementa"))
                 fase, sit, sit_data, sit_casa = situacao(k)
                 reg = next((e["reg"] for e in lst if e.get("reg")), None)
                 materias.append({
@@ -944,7 +963,7 @@ class Recortes:
                     "fase": fase, "sit": sit, "sit_data": sit_data, "sit_casa": sit_casa,
                     "url_camara": f"https://www.camara.leg.br/propostas-legislativas/{cid}" if cid else None,
                     "url_senado": url_sen or ((p.get("senado") or {}).get("url")),
-                    "reg": reg, "decide": any(c["decide"] for c in casas), "casas": casas,
+                    "materia": vetada, "ap": self._apelidos().get(vetada or k), "reg": reg, "decide": any(c["decide"] for c in casas), "casas": casas,
                     # grupo: decidida (o Plenário aprovou ou rejeitou o texto), passo (urgência, requerimento, matéria retirada
                     # ou adiada) e outra (resolução do Senado, mensagem, ofício: matérias internas de uma Casa)
                     "grupo": "outra" if tipo not in self.PESO_TIPO else "decidida" if any(c["decide"] for c in casas) else "passo",
@@ -973,6 +992,13 @@ class Recortes:
         self.cont["semanas"] = len(indice)
         self.cont["deliberacoes"] = len(evs)
 
+    def _vetada(self, chave, ementa):
+        """O projeto que o veto alcança, quando a ementa do veto o cita e ele está no painel: é o resumo dele que explica o veto."""
+        c = proposicao_citada(ementa) if chave.startswith("VET-") else None
+        k = c and "-".join(map(str, c))
+        k = k and self.m.mesma.get(k, k)
+        return k if k in self.m.props else None
+
     # ------------------------------------------------------------------ pauta
     def _item_prop(self, sigla, numero, ano, ementa=None, relator=None, regime=None, extra=None):
         try:
@@ -986,7 +1012,7 @@ class Recortes:
             it.update(extra)
         return it
 
-    PESO_DESFECHO = {"aprovado": 0, "rejeitado": 1, "passo": 2, "adiado": 3, "nao": 4}
+    PESO_DESFECHO = {"aprovado": 0, "veto": 0, "rejeitado": 1, "passo": 2, "adiado": 3, "nao": 4}
 
     def _sem_repetir(self, itens):
         """A Câmara traz uma linha por requerimento ou destaque da mesma proposição (a sessão de 16/12/2026 tinha 98 linhas
@@ -1000,22 +1026,85 @@ class Recortes:
                 a["desf"] = desf
         return [{k: v for k, v in i.items() if v not in (None, "", False) or k in ("existe", "executivo", "ementa")} for i in por.values()]
 
-    def _desfechos_do_senado(self, eventos):
-        """A agenda do Senado e a do Congresso não dizem o que foi votado: o desfecho vem das decisões do Plenário, pela
-        proposição e pela data; com duas sessões no dia, vale a do horário da decisão."""
+    def _desfechos(self, eventos):
+        """O que o Plenário fez com cada item, na frase que todas as telas usam (desfecho_passagem). A agenda da Câmara traz o relato da
+        sessão. A do Senado e a do Congresso não dizem o que foi votado: vale a decisão do Plenário sobre a proposição naquele dia e, com
+        duas sessões no dia, a do horário dela."""
         dec = defaultdict(list)
         for x in getattr(self.m, "deliberacoes", None) or []:
-            if x["casa"] != "camara":
-                dec[(x["data"], x["k"])].append(x)
+            dec[("camara" if x["casa"] == "camara" else "", x["data"], x["k"])].append(x)
+        self.relatos = {}   # (proposição, dia) → o que o relato da Câmara diz, para as outras telas
         for e in eventos:
-            if e["casa"] == "camara" or not e["plenario"]:
+            if not e["plenario"]:
                 continue
+            camara = e["casa"] == "camara"
             for i in e["itens"]:
-                do_dia = dec.get((e["data"], i["chave"])) or []
-                x = next((x for x in reversed(do_dia) if x.get("hora") == e.get("hora")), None)
-                if not x and do_dia and sum(1 for o in eventos if o["data"] == e["data"] and o["casa"] == e["casa"] and any(y["chave"] == i["chave"] for y in o["itens"])) == 1:
-                    x = do_dia[-1]
-                i["desf"] = desfecho_item_senado(x.get("res"), x.get("destino")) if x else None
+                k, relato = i["chave"], i.get("desf")
+                do_dia = dec.get(("camara" if camara else "", e["data"], k)) or []
+                so_uma = sum(1 for o in eventos if o["data"] == e["data"] and o["casa"] == e["casa"] and any(y["chave"] == k for y in o["itens"])) == 1
+                if camara:
+                    if relato and (relato[0] in ("aprovado", "rejeitado", "passo") or relato[1] == "Votação não concluída"):
+                        antes = self.relatos.get((k, e["data"]))
+                        self.relatos[(k, e["data"])] = min(antes or relato, relato, key=lambda d: self.PESO_DESFECHO[d[0]])
+                    elif relato or not so_uma:
+                        do_dia = []
+                    desf = desfecho_passagem("camara", k.split("-")[0], do_dia, relato)
+                else:
+                    x = next((x for x in reversed(do_dia) if x.get("hora") == e.get("hora")), None) or (do_dia[-1] if do_dia and so_uma else None)
+                    desf = desfecho_passagem(e["casa"], k.split("-")[0], [x], None) if x else None
+                if desf:
+                    i["desf"] = desf
+
+    def _frase(self, casa, k, decisoes):
+        """[código, frase] de uma passagem, com o relato da Câmara enquanto a agenda ainda o guarda."""
+        relato = None
+        if casa == "camara":
+            dias = sorted({e["data"] for e in decisoes})
+            vespera = (dt.date.fromisoformat(dias[0]) - dt.timedelta(days=1)).isoformat()   # a sessão que passa da meia-noite está no dia em que começou
+            ls = [self.relatos[(k, d)] for d in [vespera] + dias if (k, d) in self.relatos]
+            relato = next((r for r in reversed(ls) if r[0] in ("aprovado", "rejeitado")), None) or (ls[-1] if ls else None)
+        desf = desfecho_passagem(casa, k.split("-")[0], decisoes, relato)
+        # o projeto que veio da outra Casa e passou sem mudança não tem redação final. Se ele foi à sanção, virou lei ou teve veto total, e esta
+        # foi a última passagem por aqui, os destaques foram votados e o texto está aprovado
+        p = self.m.props.get(k)
+        if desf and desf[1] == "Texto-base aprovado" and p and decisoes[-1] is self.ultima.get((casa, k)) and self._fase(p) in ("Sanção", "Congresso", "Norma jurídica", "Convertida em lei"):
+            desf = [desf[0], "Aprovado"]
+        return desf
+
+    def _passagens(self):
+        """votação nominal → (frase de resultado, votações em ordem de peso) da passagem da proposição pelo Plenário daquela Casa: as decisões com até
+        DIAS_DA_PASSAGEM entre uma e a seguinte, sem decisão da outra Casa no meio. É o que junta numa linha só o texto, os destaques, os
+        dois turnos e a urgência, e deixa à parte a volta do projeto com as mudanças do Senado."""
+        por, self.ultima, self.passagem = defaultdict(list), {}, {}
+        for e in getattr(self.m, "deliberacoes", None) or []:
+            por[e["k"]].append(e)
+        dia = lambda e: dt.date.fromisoformat(e["data"]).toordinal()
+        partes = []
+        for k, l in por.items():
+            l.sort(key=lambda e: (e["data"], e.get("hora") or "", e["id"]))
+            aberta = {}
+            for e in l:
+                c = e["casa"]
+                if e.get("res") in ("aprovado", "rejeitado"):   # a outra Casa decidiu: a passagem anterior por esta acabou
+                    aberta = {c: aberta[c]} if c in aberta else {}
+                if c not in aberta or dia(e) - dia(aberta[c][-1]) > DIAS_DA_PASSAGEM:
+                    aberta[c] = []
+                    partes.append((c, k, aberta[c]))
+                aberta[c].append(e)
+                self.ultima[(c, k)] = e
+        # em cada passagem, da votação que mais decide (o texto antes do destaque e da urgência) à que menos decide. Entre duas do mesmo tipo,
+        # vem antes a que teve o resultado da passagem, porque as mudanças do Senado são votadas em blocos, e depois a mais nova
+        vots = self.m.votacoes
+        def ordem(vid, fim):
+            v = vots[vid]
+            quando = re.sub(r"\D", "", f"{v['data'] or ''}{v.get('hora') or ''}").ljust(14, "0")
+            return (self.PESO_DELIB.get(tipo_votacao(v["casa"], v.get("descricao"), bool(v.get("secreta"))), 20), (v.get("resultado") or "").lower() != fim, -int(quando))
+        for casa, k, parte in partes:
+            vids = [v for e in parte for v in e.get("vid") or [] if v in vots]
+            if vids:
+                frase = self._frase(casa, k, parte)
+                vids.sort(key=lambda v: ordem(v, (frase or [None])[0]))
+                self.passagem.update(dict.fromkeys(vids, (frase, vids)))
 
     def _pauta(self):
         m = self.m
@@ -1095,10 +1184,14 @@ class Recortes:
                 e.update(casa="congresso", plenario=True, orgao_nome="Congresso Nacional")
             if e.get("hora"):
                 e["hora"] = e["hora"].zfill(5)      # o Congresso escreve "9:30", que na ordem do dia cairia depois de "14:00"
-        self._desfechos_do_senado(eventos)
         for e in eventos:
             e["itens"] = self._sem_repetir(e["itens"])
+            for i in e["itens"]:
+                vetada = self._vetada(i["chave"], i.get("ementa"))
+                if vetada:   # o nome de uso do projeto vetado é o do veto
+                    i.update({"materia": vetada} | ({"apelido": self._apelidos()[vetada]} if self._apelidos().get(vetada) else {}))
             e["estado"] = estado_evento(e.get("situacao"))   # marcada, andamento, encerrada, adiada ou cancelada
+        self._desfechos(eventos)
         eventos.sort(key=lambda e: (e["data"], e.get("hora") or "", e["casa"]))
         ini = segunda(self.hoje) - dt.timedelta(days=7)
         semanas = sorted({segunda(dt.date.fromisoformat(e["data"])).isoformat() for e in eventos} | {segunda(self.hoje).isoformat()})
@@ -1262,8 +1355,6 @@ class Recortes:
         andamentos.sort(key=lambda x: x["data"], reverse=True)
         andamentos.sort(key=lambda x: ORDEM_NIVEL[x["nivel"]])
         vots = [v for v in self.lista_votacoes if (v["data"] or "") >= desde]
-        for v in vots:
-            v = {kk: vv for kk, vv in v.items() if kk != "pp"}
         mud = []
         for casa in ("camara", "senado"):
             for p in m.parl.values():
@@ -1303,7 +1394,7 @@ class Recortes:
         recesso = next(({"inicio": a, "fim": b} for a, b in m.cfg.get("recesso", []) if a <= hoje < b or hoje < a <= (self.hoje + dt.timedelta(days=30)).isoformat()), None)
         gravar(self.saida, "hoje.json", {
             "hoje": hoje, "desde": desde, "andamentos": andamentos[:60], "n_andamentos": len(andamentos), "n_registros": n_registros,
-            "votacoes": [{kk: vv for kk, vv in v.items() if kk != "pp"} for v in vots], "mudancas": mud[:40],
+            "votacoes": [{kk: vv for kk, vv in v.items() if kk != "pp"} | ({"fim": self.frases[v["g"]]} if "g" in v else {}) for v in vots], "mudancas": mud[:40],
             "mpvs_novas": mpv_novas, "vetos_novos": vetos_novos, "pauta_hoje": ev_hoje, "fora_hoje": fora_hoje, "pauta_semana": ev_semana,
             "prazos_7": self.prazos_7, "prazos_folga": self.prazos_folga, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
             "orgaos": self._orgaos(x.get("orgao") for a in andamentos[:60] for x in [a] + a["outros"]),

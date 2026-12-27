@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const { esc, json, num, data, dataHora, diaSemana, lParl, lPart, lProp, tagCasa, rotProp, frase } = P;
-  const { fx, q, bh, linha, lk, n, pc, plural, voto, marcas, pes, av, fotoPar } = Q;
+  const { fx, q, bh, linha, lk, n, pc, plural, marcas, pes, av, fotoPar } = Q;
   const el = id => document.getElementById(id);
 
   // ---------- texto ----------
@@ -25,8 +25,8 @@
   // item sem ficha no painel (o coletor ainda não achou a origem) leva à página oficial dele
   const nomePrazo = p => p.chave ? lProp(p.chave) : p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.identificacao || 'matéria')}</a>` : esc(p.identificacao || 'matéria');
   // o que é a proposição: o nome de uso, quando ela tem um, e o resumo aprovado; sem resumo, a ementa oficial, com esse rótulo
-  let RES = {};   // { chave: [resumo, ...] }, só das proposições que a página cita
-  const resumoOuEmenta = (chave, ementa) => RES[chave] ? esc(RES[chave][0]) : ementa ? `<span class="ementa">Ementa:</span> ${esc(ementa)}` : '';
+  let RES = {};   // { chave: resumo }, só das proposições que a página cita
+  const resumoOuEmenta = (chave, ementa) => P.doQueTrata(RES, chave, ementa);
   const nomeOuResumo = p => esc(p.apelido || '') || resumoOuEmenta(p.chave, p.ementa);
   const apelido = p => p.apelido ? `<p class="item__nome">${esc(p.apelido)}</p>` : '';
   const PLENARIO = { camara: 'Plenário da Câmara', senado: 'Plenário do Senado', congresso: 'Congresso Nacional' };
@@ -73,13 +73,13 @@
   }
   function quadroNovo(h) {
     const and = andamentosDe(h), perdas = and.filter(a => tem(a, 'perdeu_eficacia')), altos = and.filter(a => a.nivel === 'alto' && !tem(a, 'perdeu_eficacia'));
-    const outros = and.filter(a => a.nivel === 'normal'), mps = h.mpvs_novas || [], vetos = h.vetos_novos || [], vots = h.votacoes || [], mud = h.mudancas || [];
+    const outros = and.filter(a => a.nivel === 'normal'), mps = h.mpvs_novas || [], vetos = h.vetos_novos || [], vots = Q.porProjeto(h.votacoes || []), mud = h.mudancas || [];
     const partes = [
       [80, perdas, 'medida provisória perdeu a eficácia', 'medidas provisórias perderam a eficácia', a => [lProp(a.chave), ddmm(a.data), nomeOuResumo(a)]],
       [75, mps, 'medida provisória editada', 'medidas provisórias editadas', m => [lProp(m.chave), `vale até ${ddmm(m.prazo)}`, nomeOuResumo(m)]],
       [74, vetos, 'veto novo', 'vetos novos', v => [`<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(rotProp(v.chave))}</a>`, v.total ? 'total' : 'parcial', esc(v.assunto || v.ementa || '')]],
       [70, altos, 'andamento de peso em proposição do Executivo', 'andamentos de peso em proposições do Executivo', a => [lProp(a.chave), esc(emFrase(a.rotulo)), nomeOuResumo(a)]],
-      [65, vots, 'votação nominal em Plenário', 'votações nominais em Plenário', v => [P.lVot(v.id, v.rot), esc(emFrase(v.res || '')), `${v.casa === 'camara' ? 'Câmara' : 'Senado'}, ${ddmm(v.data)}: ${num(v.s)} a ${num(v.n)}`]],
+      [65, vots, 'projeto teve votação nominal em Plenário', 'projetos tiveram votação nominal em Plenário', v => [P.lVot(v.id, v.rot), `${v.casa === 'camara' ? 'Câmara' : 'Senado'}, ${ddmm(v.data)}`, `${esc((v.fim || [])[1] || Q.resultado(v))}. ${nomeOuResumo({ apelido: v.ap, chave: v.prop, ementa: v.ementa })}`]],
       [30, mud, 'mudança nas bancadas', 'mudanças nas bancadas', m => [lParl(m.id, m.nome), ddmm(m.data), Q.trocou(m)]],
       [20, outros, 'proposição do Executivo andou', 'proposições do Executivo andaram', a => [lProp(a.chave), ddmm(a.data), nomeOuResumo(a)]],
     ].filter(x => x[1].length);
@@ -240,10 +240,13 @@
     const vs = h.votacoes || [], tipos = (h.quadro || {}).tipos;
     if (!vs.length) return { vazio: 'votação nominal em Plenário' };
     const com = vs.filter(v => (v.og === 'S' || v.og === 'N') && v.gv != null), ig = com.filter(v => v.gv).length;
-    const linhas = vs.map(v => voto(v, tipos, `${v.casa === 'camara' ? 'Câmara' : 'Senado'}, ${ddmm(v.data)}${v.hora ? ' ' + v.hora : ''}`));
+    // um item por projeto em cada Casa; as outras votações dele ficam atrás do botão
+    const dia = v => `${ddmm(v.data)}${v.hora ? ' ' + v.hora : ''}`;
+    const linhas = Q.porProjeto(vs).map(v => Q.votoProjeto(v, { tipos, txt: resumoOuEmenta(v.prop, v.ementa), quando: `${v.casa === 'camara' ? 'Câmara' : 'Senado'}, ${dia(v)}`, fim: v.fim,
+      abre: v.mais.length ? `<details class="mais"><summary>Mais ${pl(v.mais.length, 'votação', 'votações')} deste projeto</summary><ul class="vts">${v.mais.map(x => Q.votoFilha(x, tipos, dia(x))).join('')}</ul></details>` : '' }));
     return { tit: 'Votações nominais em Plenário', conta: pl(vs.length, 'votação nominal', 'votações nominais'),
       sub: `${com.length ? `Com orientação do Governo, ${num(ig)} de ${num(com.length)} saíram como ele orientou. ` : ''}A barra cheia é o Sim`,
-      html: `<ul class="vts">${linhas.slice(0, 5).join('')}</ul>${linhas.length > 5 ? `<details class="mais mais--bloco"><summary>Mais ${pl(linhas.length - 5, 'votação', 'votações')}</summary><ul class="vts">${linhas.slice(5).join('')}</ul></details>` : ''}` };
+      html: `<ul class="vts">${linhas.slice(0, 5).join('')}</ul>${linhas.length > 5 ? `<details class="mais mais--bloco"><summary>Mais ${pl(linhas.length - 5, 'projeto votado', 'projetos votados')}</summary><ul class="vts">${linhas.slice(5).join('')}</ul></details>` : ''}` };
   }
   function blocoMudancas(h) {
     const ms = h.mudancas || [];
@@ -383,7 +386,7 @@
 
   async function iniciar() {
     try {
-      const [h, meta, saude, res] = await Promise.all([json('hoje.json').then(P.noDia), json('meta.json'), json('saude.json').catch(() => null), json('resumos/hoje.json').catch(() => ({}))]);
+      const [h, meta, saude, res] = await Promise.all([json('hoje.json').then(P.noDia), json('meta.json'), json('saude.json').catch(() => null), P.resumosDe('hoje')]);
       RES = res;
       el('hojeData').textContent = `${P.maiuscula(diaSemana(h.hoje))}, ${data(h.hoje)}.${h.coleta ? ` Dados da atualização de ${data(h.coleta)}.` : ''}${h.recesso && h.hoje < h.recesso.inicio ? ` Recesso parlamentar de ${data(h.recesso.inicio)} a ${data(h.recesso.fim)}.` : ''}`;
       if (saude) {

@@ -15,7 +15,8 @@
    menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px, nos simuladores aba por aba. E o acabamento: faixas de cadeiras
    com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
    extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico. A busca acha toda página do menu, quem ocupa
-   um cargo e quem está na prefeitura; a votação responde como votou um nome ou um estado; e a ficha acha o voto por projeto. Quando config/site.json tem endereço
+   um cargo e quem está na prefeitura; a votação responde como votou um nome ou um estado; e a ficha acha o voto por projeto. As votações vêm juntas por
+   projeto, com o resumo e a frase de resultado, e o CSV com uma linha por votação. Quando config/site.json tem endereço
    antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador.
 
    Uso: node testes/navegador.js [endereço-base] [--capturas pasta] [--rotas /,/busca?q=lula] [--falha-esperada regex]
@@ -31,7 +32,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -676,8 +677,54 @@ const letraEToque = () => {
       } catch (e) { confere(false, `${L} página do projeto`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
+    // votações juntas por projeto: uma linha por projeto em cada Casa, com o resumo no lugar da ementa e a frase de resultado que a Pauta e O que
+    // se votou usam; "mais N votações" abre e fecha as outras; o CSV sai com uma linha por votação; a página da votação traz o nome de uso, o
+    // resumo e o caminho para as outras; e a ficha do parlamentar junta do mesmo jeito
+    for (const w of so('juntas', [1280, 390])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true });
+      const pg = await ctx.newPage(), L = String(w).padStart(4);
+      const linhasCsv = async (onde, colunas) => {   // quantas linhas de dado o arquivo traz e se todas as colunas pedidas estão no cabeçalho
+        const [arq] = await Promise.all([pg.waitForEvent('download', { timeout: 20000 }), pg.locator(`${onde} [data-csv]`).click()]);
+        const [cab, ...ls] = fs.readFileSync(await arq.path(), 'utf8').split(/\r\n\r\n/)[0].split('\r\n');
+        return { n: ls.length, colunas: colunas.every(c => cab.split(';').includes(c)) };
+      };
+      try {
+        await pg.goto(base + '/congresso/votacoes', { waitUntil: 'networkidle', timeout: 60000 });
+        const a = await pg.evaluate(async () => {
+          const [d, res] = await Promise.all(['votacoes', 'resumos/votacoes'].map(async n => (await fetch(`/recortes/${n}.json`)).json()));
+          const l = t => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(), g = {}, idDe = x => new URL(x.href).searchParams.get('id');
+          d.votacoes.forEach(v => { v.g = v.g ?? v.id; (g[v.g] || (g[v.g] = [])).push(v); });   // a que não é de um projeto (um calendário, uma indicação) fica sozinha na linha
+          const tela = [...document.querySelectorAll('#tVot tbody tr, #tVot .blk')].map(x => ({ x, t: l(x.textContent), v: d.votacoes.find(v => v.id === idDe(x.querySelector('a[href*="votacoes?id="]'))) }));
+          const erros = tela.filter(({ x, t, v }) => {
+            const gr = g[v.g], [cod, frase] = d.passagens[v.g] || [], b = x.querySelector('[data-filhas]'), fim = l(frase).replace(/ em (primeiro|segundo) turno$|^mudanças do senado |^(indicação|parecer) /, '');
+            return gr.some(y => (y.k || 0) < (v.k || 0)) || (res[v.prop] ? !t.includes(l(res[v.prop])) : !t.includes('ementa: ')) || (v.ap && !t.includes(l(v.ap)))
+              || (/aprovado|rejeitado/.test(cod) && !t.includes(fim)) || (b ? l(b.textContent) !== `mais ${gr.length - 1} ${gr.length === 2 ? 'votação' : 'votações'}` : gr.length > 1);
+          }).map(e => [e.v.id, e.t.slice(0, 160)]);
+          const com = tela.find(e => g[e.v.g].length > 2), um = tela.find(e => e.v.ap && res[e.v.prop] && g[e.v.g].length > 1);
+          return { linhas: tela.length, unicas: new Set(tela.map(e => e.v.g)).size, erros, total: d.votacoes.length, grupos: Object.keys(g).length, conta: document.querySelector('#tVot .contagem').textContent,
+            abrir: com && com.v.id, filhas: com && g[com.v.g].length - 1, votacao: um && { id: um.v.id, ap: um.v.ap, resumo: l(res[um.v.prop]), n: g[um.v.g].length } };
+        });
+        confere(a.linhas === 50 && a.unicas === 50 && !a.erros.length && a.conta === `${a.total.toLocaleString('pt-BR')} votações nominais, juntadas por projeto`, `${L} votações juntas: ${a.total} votações em ${a.grupos} linhas, cada uma com o resumo, o nome de uso e a frase de resultado do projeto`, a);
+        const abre = pg.locator(`#tVot [data-filhas="${a.abrir}"]`), conta = () => pg.evaluate(() => ({ filhas: document.querySelectorAll('#tVot tr.filha, #tVot .vt--f').length, foco: (document.activeElement.dataset || {}).filhas, sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+        const alto = (await abre.boundingBox()).height;
+        await abre.click(); const c1 = { ...await conta(), aberta: await abre.getAttribute('aria-expanded'), txt: await abre.textContent() };
+        await abre.click(); const c2 = { ...await conta(), aberta: await abre.getAttribute('aria-expanded') };
+        confere(c1.filhas === a.filhas && c1.aberta === 'true' && c1.txt === 'esconder' && c1.foco === a.abrir && c1.sobra <= 0 && c2.filhas === 0 && c2.aberta === 'false' && (w > 860 || alto >= 44), `${L} votações juntas: "mais ${a.filhas} votações" abre e fecha as outras do projeto, com o foco no botão`, { c1, c2, alto });
+        const csv = await linhasCsv('#tVot', ['Nome de uso', 'Do que trata', 'Resultado', 'Resultado do projeto na Casa']);
+        confere(csv.n === a.total && csv.colunas, `${L} votações juntas: o CSV traz uma linha por votação (${csv.n}), com o nome de uso, do que trata e o resultado do projeto`, csv);
+        await pg.goto(base + '/congresso/votacoes?id=' + encodeURIComponent(a.votacao.id), { waitUntil: 'networkidle', timeout: 60000 });
+        const v = await pg.evaluate(() => { const t = s => ((document.querySelector(s) || {}).textContent || '').replace(/\s+/g, ' ').trim(), lig = document.querySelector('.cabf__de .liga'); return { ap: t('.cabf__ap'), resumo: t('.cabf__sub').toLowerCase(), ementa: [...document.querySelectorAll('.tit3')].some(x => x.textContent === 'Ementa oficial'), outras: lig && lig.textContent, vai: lig && lig.getAttribute('href') }; });
+        confere(v.ap === a.votacao.ap && v.resumo === a.votacao.resumo && v.ementa && /^As \d+ votações d[ao] [A-Z]+ [\d.]+\/\d{4} n[ao] (Câmara|Senado)$/.test(v.outras || '') && +v.outras.match(/\d+/)[0] >= a.votacao.n, `${L} votações juntas: a página de ${a.votacao.id} abre com o nome de uso, o resumo e o caminho para as outras votações do projeto`, { v, esperado: a.votacao });
+        await pg.goto(base + '/parlamentar?id=camara-160541&aba=votos', { waitUntil: 'networkidle', timeout: 60000 });
+        await pg.waitForSelector('#tVotos .contagem', { timeout: 20000 });
+        const p = await pg.evaluate(() => ({ conta: document.querySelector('#tVotos .contagem').textContent, linhas: document.querySelectorAll('#tVotos tbody tr, #tVotos .blk').length, resumos: document.querySelectorAll('#tVotos .dqt').length, mais: document.querySelectorAll('#tVotos [data-filhas]').length }));
+        const pc = await linhasCsv('#tVotos', ['Do que trata', 'Descrição', 'Voto']), nv = +(p.conta.match(/^[\d.]+/) || ['0'])[0].replace(/\./g, '');
+        confere(/^[\d.]+ votações nominais, juntadas por projeto$/.test(p.conta) && nv > 100 && p.resumos === p.linhas && p.mais > 0 && pc.n === nv && pc.colunas, `${L} votações juntas: a ficha do parlamentar traz o resumo em cada linha e as ${nv} votações no CSV`, { p, pc });
+      } catch (e) { confere(false, `${L} votações juntas por projeto`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
     // resumo das proposições: no computador, a dica abre com o cursor parado e com o foco do teclado; no celular, o
-    // botão Resumo abre a folha na base da tela; na ficha, "Em poucas palavras" traz o texto e a fonte
+    // botão Resumo abre a folha na base da tela; na ficha, o resumo curto está no alto, o longo em "Em detalhe", com a fonte e a ementa oficial
     for (const w of so('resumo', [1280, 390])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra });
       const pg = await ctx.newPage();
@@ -738,10 +785,10 @@ const letraEToque = () => {
           await pg.waitForTimeout(300);
           const fi = await pg.evaluate(async k => {
             const r = (await (await fetch(`/recortes/resumos/${parseInt(k.split('-')[1], 10) % P.CFG.resumos.fatias}.json`)).json())[k];
-            const e = document.getElementById('emPoucas'), t = e && e.querySelector('.em-poucas');
-            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!t && !!r && t.textContent.replace(/\s+/g, ' ') === r.ficha.replace(/\s+/g, ' '), fonte: !!e && /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
+            const e = document.getElementById('emPoucas'), t = e && e.querySelector('.em-poucas'), l = x => x.replace(/\s+/g, ' ').trim(), alto = document.querySelector('.cabf__sub');
+            return { visivel: !!e && !e.hidden && e.getBoundingClientRect().height > 20, igual: !!r && !!alto && l(alto.textContent) === l(r.dica) && (r.ficha === r.dica ? !t : !!t && l(t.textContent) === l(r.ficha)), ementa: !!e && /^Ementa oficial: .{10}/.test(l((e.querySelector('.emenof') || {}).textContent || '')), fonte: !!e && /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}\.$/.test(((e.querySelector('.fonte') || {}).textContent || '').trim()) && !!e.querySelector('.fonte a[href^="http"]') };
           }, alvo.k);
-          confere(fi.visivel && fi.igual && fi.fonte, `${L} resumo: a ficha de ${alvo.k} mostra "Em poucas palavras" com o texto e o link do texto oficial`, fi);
+          confere(fi.visivel && fi.igual && fi.fonte && fi.ementa, `${L} resumo: a ficha de ${alvo.k} traz o resumo no alto e, em "Em detalhe", o texto longo, o link do texto oficial e a ementa`, fi);
         }
       } catch (e) { confere(false, `${L} resumo das proposições`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();

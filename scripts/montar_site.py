@@ -105,13 +105,14 @@ def gravar_resumos(saida, itens):
     dicas = {k: [r["dica"], r["fonte_lida_em"]] + ([r["texto_desc"], r["texto_data"]] if r.get("texto_desc") else [])
              for k, r in itens.items()}
     gravar(os.path.join(pasta, "dicas.json"), json.dumps({"itens": dicas}, ensure_ascii=False, separators=(",", ":")))
-    # hoje.json: só as proposições que a abertura do Congresso cita (prazos, andamentos, medidas provisórias), escritas na própria página
-    citadas = set()
-    for arq in ("hoje.json", "prazos.json"):
-        caminho = os.path.join(saida, "recortes", arq)
-        if os.path.exists(caminho):
-            citadas |= set(re.findall(r'"([A-Z]+-\d+-\d{4})"', ler(caminho)))
-    gravar(os.path.join(pasta, "hoje.json"), json.dumps({k: dicas[k] for k in sorted(citadas & dicas.keys())}, ensure_ascii=False, separators=(",", ":")))
+    # um arquivo por página que mostra o resumo na lista, só com as proposições que ela cita: {chave: resumo}
+    for nome, arquivos in (("hoje", ("hoje.json", "prazos.json")), ("votacoes", ("votacoes.json",)), ("pauta", ("pauta.json",))):
+        citadas = set()
+        for arq in arquivos:
+            caminho = os.path.join(saida, "recortes", arq)
+            if os.path.exists(caminho):
+                citadas |= set(re.findall(r'"([A-Z]+-\d+-\d{4})"', ler(caminho)))
+        gravar(os.path.join(pasta, f"{nome}.json"), json.dumps({k: itens[k]["dica"] for k in sorted(citadas & itens.keys())}, ensure_ascii=False, separators=(",", ":")))
     fatias = {}
     for k, r in itens.items():
         fatias.setdefault(int(k.split("-")[1]) % FATIAS_RESUMO, {})[k] = r

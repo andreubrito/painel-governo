@@ -86,7 +86,7 @@
   function decisoes(p, casa, rotulo) {
     const vs = (p.votacoes || []).filter(v => v.casa === casa), ult = (...tps) => vs.filter(v => tps.includes(v.tp)).slice(-1)[0];
     return [ult('texto', 'texto_base', 'turno2') || ult('turno1'), ult('emendas_senado')].filter(Boolean)
-      .map(v => [rotulo ? `${rotulo}, ${data(v.data)}` : `${v.rot.replace(/, com destaques.*/, '')}, ${data(v.data)}`, `${lVot(v.id, Q.resultado(v))}, ${num(v.s)} a ${num(v.n)}`]);
+      .map(v => [rotulo ? `${rotulo}, ${data(v.data)}` : `${v.rot}, ${data(v.data)}`, `${lVot(v.id, Q.resultado(v))}, ${num(v.s)} a ${num(v.n)}`]);
   }
   // cada passo: [nome, estado (feito, atual, falta ou fim), corpo]
   const DEPOIS = /san[çc][ãa]o|\bvet(o|ad[ao])\b|norma jur[íi]dica/i;   // situação de quem já aprovou: o que ela conta é do passo seguinte
@@ -171,12 +171,14 @@
     const depois = p.apresentacao && +p.apresentacao.slice(0, 4) > p.ano;
     const chegou = p.executivo ? ` ${p.tipo === 'MPV' ? 'editada pelo Presidente' : /^(PEC|MSC)$/.test(p.tipo) ? 'enviada pelo Poder Executivo' : 'enviado pelo Poder Executivo'}${!p.apresentacao ? '' : depois && !p.camara ? ` em ${p.ano}, que chegou ao Senado em ${data(p.apresentacao)}` : ' em ' + data(p.apresentacao)}` : !p.apresentacao ? '' : depois ? `, que chegou ${p.camara ? 'à Câmara' : 'ao Senado'} em ${data(p.apresentacao)}` : p.camara || p.origem === 'senado' ? `, de ${data(p.apresentacao)}` : `, que chegou ao Senado em ${data(p.apresentacao)}`;
     const lido = res && (res.texto_desc || 'texto oficial');
-    const resumo = res && `<p class="em-poucas">${esc(res.ficha)}</p><p class="fonte">Fonte: ${res.texto_lido ? `<a href="${esc(res.texto_lido)}" target="_blank" rel="noopener">${esc(lido)}</a>` : esc(lido)}${res.texto_desc && res.texto_data ? ' (' + data(res.texto_data) + ')' : ''}${res.fonte_lida_em ? ', lido em ' + data(res.fonte_lida_em) : ''}.</p>`;
+    // no alto, do que trata; aqui, os detalhes do texto e a ementa, que é como a Casa registrou
+    const ementa = esc((p.ementa || '').replace(/\.\.+$/, '.'));
+    const resumo = res && `${res.ficha !== res.dica ? `<p class="em-poucas">${esc(res.ficha)}</p>` : ''}<p class="fonte">Fonte: ${res.texto_lido ? `<a href="${esc(res.texto_lido)}" target="_blank" rel="noopener">${esc(lido)}</a>` : esc(lido)}${res.texto_desc && res.texto_data ? ' (' + data(res.texto_data) + ')' : ''}${res.fonte_lida_em ? ', lido em ' + data(res.fonte_lida_em) : ''}.</p>${ementa ? `<p class="sub emenof"><b>Ementa oficial:</b> ${ementa}</p>` : ''}`;
     const cam = caminho(p, !!res), onde = agora(p) + (cam ? '' : fonteDe(fontes, meta)), tramita = !res && ANDAMENTO.includes(p.fase) && dl(comoTramita(p, casaAtual(p)));
     alvo.innerHTML = `<div class="fch"><div class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="/congresso/proposicoes">Proposições</a></div><span id="acoes">${p.inteiro_teor ? `<a class="bt" href="${esc(p.inteiro_teor)}" target="_blank" rel="noopener">Inteiro teor</a>` : ''}</span>
-        <h1>${esc(rotProp(k))}</h1>${apelido ? `<p class="cabf__ap">${esc(apelido)}</p>` : ''}<p class="cabf__sub">${esc((p.ementa || '').replace(/\.\.+$/, '.'))}</p>
+        <h1>${esc(rotProp(k))}</h1>${apelido ? `<p class="cabf__ap">${esc(apelido)}</p>` : ''}<p class="cabf__sub">${res ? esc(res.dica) : ementa}</p>
         <p class="sub cabf__de">${esc(TIPO[p.tipo] || p.descricao_tipo || p.tipo)}${autoria}${chegou}.${outros(k => +k.split('-')[2] <= p.ano)}${outros(k => +k.split('-')[2] > p.ano)}${p.mp ? ` É o texto da ${lProp(p.mp)} com as mudanças do Congresso.` : ''}</p></div>
-      ${res ? fx(`<div class="q g" id="emPoucas"><h2>Em poucas palavras</h2>${resumo}</div>`, q('p', 'Onde está agora', '', onde)) : tramita ? fx(q('', 'Onde está agora', '', onde), q('', 'Como tramita', '', `<div class="tramita">${tramita}</div>`)) : fx(q('i', 'Onde está agora', '', onde))}
+      ${res ? fx(`<div class="q g" id="emPoucas"><h2>Em detalhe</h2>${resumo}</div>`, q('p', 'Onde está agora', '', onde)) : tramita ? fx(q('', 'Onde está agora', '', onde), q('', 'Como tramita', '', `<div class="tramita">${tramita}</div>`)) : fx(q('i', 'Onde está agora', '', onde))}
       ${cam ? fx(q('i', 'O caminho', '', cam + fonteDe(fontes, meta, '', !!p.executivo))) : ''}
       ${vts.length ? fx(q('i', 'Como o Plenário votou', vts.length === 1 ? 'A única votação nominal desde 2023.' : `As ${num(vts.length)} votações nominais desde 2023, da mais recente para a mais antiga.`,
         Q.abre(vts.length, 6, n => `<ul class="vts vts--2">${vts.slice(0, n).map(linhaVoto).join('')}</ul>`, { rotulo: `Mostrar as ${num(vts.length)} votações` }) + fonteDe([...new Set(vts.map(v => v.casa))].sort(), meta))) : ''}
