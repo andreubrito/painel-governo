@@ -134,10 +134,10 @@
     el('autorSel').hidden = !sel;
     if (sel) { el('autorSel').innerHTML = `${Q.pes(fotoAutor(sel), nomeAutor(sel), `${esc(quemE(sel))}${sel.ex ? `, com as emendas herdadas de ${esc(sel.ex)}` : ''}`)}<button class="lnk" type="button" id="tiraAutor">Ver todos os autores</button>`; el('tiraAutor').onclick = () => { form.elements.autor.value = ''; muda(); }; }
     el('cif').innerHTML = t.n ? `<p class="frase"><b>${Rx(t.emp)}</b> empenhados em ${plural(t.n, 'emenda', 'emendas')} de ${rotAno}, <b>${pcPago(t) || '0%'}</b> já pagos</p>` : '';
-    el('fig').innerHTML = '';
+    el('fig').innerHTML = comMapa(f) ? espera('o mapa') : '';
     if (aba === 'novos') return novos(f, f.area ? l => ok(l.slice(0, 5).concat([+f.area], l.slice(6))) : ok, vale);
     if (aba === 'municipios') return municipios(ok, anos, rotAno, f, vale, t.emp);
-    if (!ls.length) { el('cif').innerHTML = Q.nada('Nenhuma emenda com estes filtros.'); el('subCorte').textContent = ''; el('t').innerHTML = ''; return; }
+    if (!ls.length) { el('cif').innerHTML = Q.nada('Nenhuma emenda com estes filtros.'); el('subCorte').textContent = ''; el('fig').innerHTML = el('t').innerHTML = ''; return; }
     const filtroLink = (k, v) => { const p = new URLSearchParams(location.search); p.set(k, v); p.set('aba', 'emendas'); return '?' + p.toString(); };
     const nLink = (k, v) => ({ id: 'n', rot: 'Emendas', cls: 'n', ordem: 'desc', html: x => `<a href="${filtroLink(k, v ? v(x) : x.k)}">${num(x.n)}</a>`, csv: x => x.n });
     const T = {
@@ -189,11 +189,11 @@
         const [br, pop] = await Promise.all([uma('mapa/BR.json'), popUf()]);
         M = br; areas = br.uf.map(([s, d]) => ({ id: s, d, nome: UFS[s], pop: pop[s], href: '/estado?uf=' + s + '&aba=emendas' }));
       }
-    } catch (e) { return; }
+    } catch (e) { if (vale()) alvo.innerHTML = ''; return; }
     if (!vale()) return;
     const vs = areas.map(a => { const x = porId.get(a.id); return x && a.pop ? x.emp / a.pop : 0; }), F0 = v => 'R$ ' + num(Math.round(v)), qt = P.quintos(vs, F0);
     const l = areas.map((a, i) => ({ a, v: vs[i] })).filter(x => x.v > 0).sort((x, y) => y.v - x.v), hab = p => p >= 1e6 ? `${n(p / 1e6, 1)} mi` : p >= 1000 ? `${n(Math.round(p / 1000))} mil` : n(p);
-    if (!l.length) return;
+    if (!l.length) { alvo.innerHTML = ''; return; }
     alvo.innerHTML = fx(q('g fixa', 'Por habitante', `Empenhado nas emendas de ${rotAno} por habitante, em reais. Cada tom tem um quinto ${uf ? 'das cidades' : 'dos estados'}${vs.some(v => !(v > 0)) ? '; em cinza, sem registro' : ''}.${M.ampliada ? ' Fernando de Noronha aparece ampliada.' : ''}`, `<div class="mapa-em" style="max-width:${Math.min(680, Math.round(560 * M.w / M.h))}px"></div><div class="escala-cx escala-cx--claro">${qt.escala}</div>`),
       q('p', 'Mais por habitante', `Do maior valor para o menor, com a população de cada ${uf ? 'cidade' : 'estado'}`, Q.abre(l.length, 10, k => Q.bh(l.slice(0, k).map(({ a, v }) => [`${uf ? lMun(a.id, a.nome) : `<span class="com-band">${P.bandeira(a.id, 'band--fio')}${P.lEst(a.id, a.nome)}</span>`} <span class="nada">${hab(a.pop)}</span>`, F0(v), v, null]), l[0].v), { rotulo: uf ? `Mostrar as ${n(l.length)} cidades` : `Mostrar os ${l.length}`,
         pe: Q.csv(`emendas_por_habitante_${uf ? uf + '_' : ''}${rotAno.replace(/ /g, '_')}`, [...(uf ? [['Código IBGE', x => x.a.id], ['Município', x => x.a.nome]] : [['UF', x => x.a.id], ['Estado', x => x.a.nome]]), ['População', x => x.a.pop], ['Empenhado (R$)', x => reaisCsv(porId.get(x.a.id).emp)], ['Por habitante (R$)', x => reaisCsv(x.v)]], l) })));
@@ -204,7 +204,7 @@
   async function municipios(ok, anos, rotAno, f, vale, total) {
     const alvo = el('t'), umaUf = UFS[f.uf];
     el('subCorte').textContent = 'Cidade onde o dinheiro é aplicado, segundo as notas de empenho.' + (umaUf ? '' : ' Escolha um estado para ver o mapa das cidades.') + ' Na barra, a parte escura já foi paga.';
-    alvo.innerHTML = '<p class="carregando">Carregando os municípios…</p>';
+    alvo.innerHTML = espera('os municípios');
     const [bm, ...ds] = await Promise.all([uma('busca_municipios.json'), ...anos.map(a => uma(`emendas/mun-${a}.json`))]), nomes = new Map(bm.itens.map(x => [x[0], x]));
     if (!vale()) return;
     const g = new Map();
@@ -218,7 +218,7 @@
     const sem = g.get('-') || { emp: 0, pago: 0 };
     g.delete('-');
     const ls = [...g.values()].map(x => { const m = nomes.get(x.k) || [x.k, 'Município ' + x.k, '']; return { id: x.k, nome: m[1], uf: m[2], na: x.autores.size, emp: x.emp, pago: x.pago }; }), com = Q.soma(ls, 'emp');
-    if (!ls.length && !sem.emp) { el('cif').innerHTML = Q.nada('Nenhuma emenda com estes filtros.'); el('subCorte').textContent = ''; alvo.innerHTML = ''; return; }
+    if (!ls.length && !sem.emp) { el('cif').innerHTML = Q.nada('Nenhuma emenda com estes filtros.'); el('subCorte').textContent = ''; el('fig').innerHTML = alvo.innerHTML = ''; return; }
     el('cif').innerHTML = `<p class="frase"><b>${Rx(com)}</b> com cidade definida, em ${plural(ls.length, 'município', 'municípios')}${total - com > 5e4 ? `, e <b>${Rx(total - com)}</b> sem cidade, dos <b>${Rx(total)}</b> empenhados em ${rotAno}` : ''}</p>`;
     alvo.innerHTML = `<div id="tMun"></div><p class="fonte">Soma das notas de empenho das emendas de ${rotAno}, emitidas até ${data(ds[ds.length - 1].ate)}. A fonte não desconta da nota o que foi anulado depois, então o valor de uma cidade pode passar um pouco do que valeu. O que ela não liga a um município fica fora da tabela, sem rateio. <a href="/sobre#municipios">Método</a></p>`;
     if (umaUf) mapaEBarras(ls, f.uf, rotAno, vale);
@@ -260,10 +260,13 @@
   // ---------- montagem ----------
   // cada troca de aba ou de filtro ganha um número: o que ainda carregava para a anterior não desenha por cima da nova
   let vezTela = 0;
+  // o bloco que ainda vem tem o lugar guardado; onde há mapa, ele vem antes da tabela, que não aparece no alto para descer em seguida
+  const espera = o => `<p class="carregando carregando--alto">Carregando ${o}…</p>`, comMapa = f => f.aba === 'estados' ? !f.uf : f.aba === 'municipios' && !!UFS[f.uf];
   async function desenha() {
     const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()])), vez = ++vezTela, vale = () => vez === vezTela, res = !f.aba;
     el('resumo').hidden = !res; el('cortes').hidden = res;
-    try { await (res ? resumo(f, el('resumo'), vale) : tabelas(f, f.aba, el('t'), vale)); } catch (e) { if (vale()) P.falha(el(res ? 'resumo' : 't'), e, 'as emendas'); }
+    if (!res && !el('t').innerHTML) el(comMapa(f) ? 'fig' : 't').innerHTML = espera('as emendas');
+    try { await (res ? resumo(f, el('resumo'), vale) : tabelas(f, f.aba, el('t'), vale)); } catch (e) { if (vale()) { el('fig').innerHTML = ''; P.falha(el(res ? 'resumo' : 't'), e, 'as emendas'); } }
   }
   const muda = () => { P.params(Object.fromEntries(Object.keys(PADRAO).map(k => [k, form.elements[k].value.trim()]))); desenha(); };
 

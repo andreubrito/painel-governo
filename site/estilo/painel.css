@@ -27,7 +27,7 @@
   --carta-terra:#F6F7F8;--carta-fora:#EDEFF1;--carta-pais:#E6E9EB;--carta-agua:#C6DEE6;--carta-urb:#DFE2E5;--carta-urb-eu:#B4D0D6;--carta-div:#C5CCD1;--carta-via:#C0C7CC;--carta-br:#8C969E;--carta-eu:#D5E8EB;
   --veu:rgb(23 25 28/.42);
   --sombra:rgb(23 25 28/.14);--fio-foto:rgb(0 0 0/.1);
-  --m:clamp(20px,3.2vw,32px);--larg:1264px;
+  --m:clamp(20px,3.2vw,32px);--larg:1264px;--z:1;
   --txt:'Geist',system-ui,Arial,sans-serif;--tit:'Geist',system-ui,Arial,sans-serif;
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23666D75' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --xis:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 1.5l9 9m0-9l-9 9' fill='none' stroke='%23666D75' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -35,6 +35,8 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+/* telão e monitor grande: tudo 25% maior. Medida de tela (vw, dvh) cresce junto, por isso se divide por --z; no script, P.zoom() */
+@media screen and (min-width:1800px){:root{--z:1.25;zoom:1.25}}
 html,body{margin:0;background:var(--fundo);color:var(--ink)}
 body{font:400 16px/1.5 var(--txt);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:break-word}
 b,strong,h1,h2,h3,h4,th{font-weight:500}
@@ -165,6 +167,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 
 /* ---------- página ---------- */
 .pg{max-width:var(--larg);margin:0 auto;padding:0 var(--m) 88px;min-height:60vh}
+.pg:has(.carregando){min-height:100vh}   /* enquanto os dados chegam, o rodapé espera fora da tela: sem isso a página pula */
 h1,h2,h3{text-wrap:balance}
 h1{font-weight:400;letter-spacing:-.03em}
 h2{margin:0;font-size:22px;line-height:1.3;font-weight:400;letter-spacing:-.015em}
@@ -248,7 +251,11 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .vazio{padding:16px 0;color:var(--sec);font-size:16px;border-top:1px solid var(--line)}
 .vazio b{color:var(--ink)}
 .erro{padding:14px 18px;border-radius:12px;background:var(--ruim-lav);font-size:15px}
-.carregando{padding:16px 0;color:var(--sec);font-size:16px}
+.carregando{margin:0;padding:32px 0;color:var(--sec);font-size:16px}
+/* o lugar de cada bloco que chega depois fica guardado, com a altura que ele costuma ter: o que está embaixo não desce quando ele chega */
+.carregando--alto{min-height:100vh}
+.agora:has(> .carregando){min-height:168px}.tres:has(> .carregando){min-height:508px}#achaCidade{min-height:56px}#cortes:has(.carregando) > #cif:empty{min-height:106px}
+@media screen and (max-width:860px){.agora:has(> .carregando){min-height:350px}.tres:has(> .carregando){min-height:1310px}#achaCidade{min-height:126px}#cortes:has(.carregando) > #cif:empty{min-height:190px}}
 
 /* ---------- etiqueta de Casa e cor de estado ---------- */
 .tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:13px;line-height:18px;white-space:nowrap;vertical-align:1px;background:var(--tinta);color:var(--ink)}
@@ -313,7 +320,7 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .fch.tres .cheio a:hover{color:var(--branco);text-decoration:underline;text-underline-offset:3px}
 /* cada assunto numa faixa de ponta a ponta da tela, branca e cinza alternadas, com o título, a frase do dia e o botão da página dele */
 .banda{position:relative;isolation:isolate;padding:52px 0 44px}
-.banda--cinza::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--tinta)}
+.banda--cinza::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw/var(--z));background:var(--tinta)}
 .banda__tit{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 40px}
 .banda__tit h2{font-size:36px;line-height:44px;font-weight:400;letter-spacing:-.025em}
 .banda__tit p{margin-top:6px;font-size:18px;line-height:26px;max-width:76ch;color:var(--sec);text-wrap:pretty}
@@ -798,7 +805,7 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .ampl{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .carta figcaption{margin-top:7px;font-size:13px;line-height:18px}
 /* janela por cima da página (Q.janela): o mapa e as réguas em tamanho grande */
-.jan{width:min(1200px,calc(100vw - 48px));max-width:none;max-height:calc(100dvh - 40px);margin:auto;padding:0;border:0;border-radius:18px;background:var(--branco);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 80px var(--sombra)}
+.jan{width:min(1200px,calc(100vw/var(--z) - 48px));max-width:none;max-height:calc(100dvh/var(--z) - 40px);margin:auto;padding:0;border:0;border-radius:18px;background:var(--branco);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 80px var(--sombra)}
 .jan::backdrop{background:var(--veu)}
 html:has(.jan[open]){overflow:hidden}
 .jan__c{padding:28px 36px 32px}
@@ -807,7 +814,7 @@ html:has(.jan[open]){overflow:hidden}
 .jan__x{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-6px -12px 0 0;border:0;border-radius:50%;background:none}.jan__x:hover{background:var(--tinta)}
 .jan__x svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
 .jan .carta{margin-top:18px}
-.jan--mapa{width:min(1200px,calc(100vw - 48px),calc((100dvh - 190px)*1.633 + 72px))}
+.jan--mapa{width:min(1200px,calc(100vw/var(--z) - 48px),calc((100dvh/var(--z) - 190px)*1.633 + 72px))}
 /* a comparação em tamanho grande (paginas/comparar.js) */
 .cmp__m{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .fch .cmp__m button{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line-2);font-size:15px;white-space:nowrap}

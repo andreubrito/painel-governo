@@ -191,6 +191,7 @@ def montar(dados, saida, demo):
     except Exception:
         pass
     resumos = ler_resumos(cfg)
+    falha = ler(os.path.join(SITE, "parciais", "falha.js"))
     from recortes.fotos import sem_miniatura
     painel = {"nome": cfg["nome"], "selo": cfg["selo"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"],
               "resumos": {"n": len(resumos), "fatias": FATIAS_RESUMO}, "sem_foto": sem_miniatura(os.path.join(dados, "recortes")),
@@ -240,6 +241,8 @@ def montar(dados, saida, demo):
 <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo/painel.css?v={versoes['estilo/painel.css']}">
 <script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};</script>
+<script>
+{falha}</script>
 {chr(10).join(scripts)}
 </head>
 <body>

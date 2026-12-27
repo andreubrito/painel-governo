@@ -13,6 +13,8 @@
   const DA = ['BA', 'PB'], DO = ['AC', 'AP', 'AM', 'CE', 'DF', 'ES', 'MA', 'PA', 'PR', 'PI', 'RJ', 'RN', 'RS', 'TO'];
   const deUf = uf => `${DA.includes(uf) ? 'da' : DO.includes(uf) ? 'do' : 'de'} ${UFS[uf] || uf}`;
   const maiuscula = t => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+  // no telão a página inteira cresce (painel.css, --z): o cursor e getBoundingClientRect vêm em pixels da tela, e o que se escreve no estilo, em pixels da página
+  const zoom = () => document.documentElement.currentCSSZoom || 1;
   const hora = h => h ? String(h).replace(/^0(?=\d)/, '').replace(/:00$/, 'h').replace(':', 'h') : '';   // 09:30 vira 9h30; 14:00, 14h
   // "MARIA DAS DORES E SILVA" → "Maria das Dores e Silva"; o que já vem com minúsculas fica como está
   const nomeProprio = t => t !== t.toUpperCase() ? t : t.toLowerCase().split(/\s+/).map((p, i) => i && /^(d[aeo]s?|e|d')$/.test(p) ? p : p.split('-').map(maiuscula).join('-')).join(' ');
@@ -471,6 +473,8 @@
     return perto(el).then(comGrafico).then(ec => {
       if (!el.isConnected) return null;
       const g = ec.init(el, null, { renderer: 'svg' });
+      // no telão, a biblioteca lê offsetX como pixel da página, e o navegador o entrega em pixel da tela
+      ['mousemove', 'mousedown', 'mouseup', 'click', 'mouseout'].forEach(t => el.addEventListener(t, ev => { const k = zoom(); if (k !== 1) Object.defineProperties(ev, { offsetX: { value: ev.offsetX / k }, offsetY: { value: ev.offsetY / k } }); }, true));
       desenhar(g, opcao);
       graficos.push(g);
       return g;
@@ -498,9 +502,9 @@
     const mostra = ev => {
       const el = ev.target.closest('a[data-i]');
       if (!el) { dica.hidden = true; return; }
-      const a = por[el.dataset.i], b = base.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+      const a = por[el.dataset.i], b = base.getBoundingClientRect(), k = zoom(), x = (ev.clientX - b.left) / k, y = (ev.clientY - b.top) / k;
       dica.innerHTML = `<b>${esc(a[4])}</b>${a[5] || ''}`; dica.hidden = false;
-      dica.style.left = Math.max(0, Math.min(x + 14, b.width - dica.offsetWidth)) + 'px';
+      dica.style.left = Math.max(0, Math.min(x + 14, b.width / k - dica.offsetWidth)) + 'px';
       dica.style.top = (y - dica.offsetHeight - 14 < -40 ? y + 18 : y - dica.offsetHeight - 14) + 'px';
     };
     base.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') mostra(ev); });
@@ -526,7 +530,7 @@
       barra.classList.toggle('abas--so', bts.some(b => {
         const s = b.querySelector('small'), e = getComputedStyle(b), texto = document.createRange();
         if (s) texto.selectNodeContents(s);
-        return s && texto.getBoundingClientRect().width > b.clientWidth - parseFloat(e.paddingLeft) - parseFloat(e.paddingRight) - 1;
+        return s && texto.getBoundingClientRect().width / zoom() > b.clientWidth - parseFloat(e.paddingLeft) - parseFloat(e.paddingRight) - 1;
       }));
     };
     cabem(); document.fonts.ready.then(cabem); addEventListener('resize', cabem);
@@ -923,12 +927,12 @@
     dicaEl.innerHTML = html;
     dicaEl.hidden = false;
     a.setAttribute('aria-describedby', 'dicaProp');
-    const rl = a.getBoundingClientRect(), larg = document.documentElement.clientWidth;
+    const rl = a.getBoundingClientRect(), k = zoom(), larg = document.documentElement.clientWidth, topo = rl.top / k;
     dicaEl.style.left = '0px'; dicaEl.style.top = '0px';
     const w = dicaEl.offsetWidth, h = dicaEl.offsetHeight;
-    let y = rl.bottom + 8;
-    if (y + h > window.innerHeight - 8 && rl.top - h - 8 >= 8) y = rl.top - h - 8;
-    dicaEl.style.left = Math.round(Math.max(12, Math.min(rl.left, larg - w - 12))) + 'px';
+    let y = rl.bottom / k + 8;
+    if (y + h > window.innerHeight / k - 8 && topo - h - 8 >= 8) y = topo - h - 8;
+    dicaEl.style.left = Math.round(Math.max(12, Math.min(rl.left / k, larg - w - 12))) + 'px';
     dicaEl.style.top = Math.round(y) + 'px';
   }
   // ---------- dica do parlamentar: foto, partido, situação, cargo e voto com o governo, ao parar o cursor sobre o nome ----------
@@ -1157,6 +1161,6 @@
     CFG, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, outroNumero, frase, orgao, orgaoTxt, pares,
     UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, naFolha, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, resumoCompleto, seloResumo,
-    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,
+    resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, zoom, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };
 })();

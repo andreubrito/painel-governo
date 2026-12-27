@@ -16,6 +16,8 @@ window.CO_GRAFICO = (function () {
     if (o.legend) o.legend = junta(o.legend, { type: "plain", left: 0, itemWidth: 14, itemHeight: 10, itemGap: cel ? 12 : 16, textStyle: junta(o.legend.textStyle, { fontSize: letra + (cel ? 0 : 1) }) });
     if (id === "coCompGraf") {                               // o quórum vai em cima, longe dos números do eixo
       const s = o.series[0];
+      const v = x => Math.round(x);                          // a dica do pacote mostrava o número com treze casas
+      o.tooltip = junta(o.tooltip, { formatter: p => `${p[0].name}<br><b>${v(p[0].value[3])}</b> votos esperados<br>faixa de 80%: de ${v(p[0].value[0])} a ${v(p[0].value[1])}` });
       if (s.markLine) o.series = [junta(s, { markLine: junta(s.markLine, { label: junta(s.markLine.label, { position: "start", formatter: "quórum " + s.markLine.label.formatter, fontSize: 13 }) }) })];
       o.grid = junta(o.grid, { top: 30, left: cel ? 128 : o.grid.left });
       if (cel) o.yAxis = junta(o.yAxis, { axisLabel: junta(o.yAxis.axisLabel, { width: 118, overflow: "break", lineHeight: 16 }) });
@@ -51,5 +53,12 @@ window.CO_GRAFICO = (function () {
   }
   let espera;
   window.addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(() => feitos.forEach((f, el) => { if (el.clientWidth && el.clientWidth !== f.larg) desenha(f.g, f.id, f.opt, el); }), 160); });
+  // no telão a página do site cresce 25% (no_site.css): o desenho ganha pontos para não borrar, e a posição do cursor, que o
+  // navegador dá em pixels da tela, volta para pixels da página
+  const zoom = () => document.documentElement.currentCSSZoom || 1;
+  desenha.novo = el => {
+    ["mousemove", "mousedown", "mouseup", "click", "mouseout"].forEach(t => el.addEventListener(t, ev => { const k = zoom(); if (k !== 1) Object.defineProperties(ev, { offsetX: { value: ev.offsetX / k }, offsetY: { value: ev.offsetY / k } }); }, true));
+    return echarts.init(el, null, { renderer: "canvas", devicePixelRatio: (window.devicePixelRatio || 1) * zoom() });
+  };
   return desenha;
 })();

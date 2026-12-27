@@ -145,7 +145,7 @@ window.Q = (function () {
   // no celular, a fila de botões .rola corre para o lado: o escolhido fica à vista
   function aVista(cx) {
     const b = cx.querySelector('.rola [aria-pressed="true"]'), f = b && b.parentNode;
-    if (f) f.scrollLeft += b.getBoundingClientRect().left - f.getBoundingClientRect().left - (f.clientWidth - b.offsetWidth) / 2;
+    if (f) f.scrollLeft += (b.getBoundingClientRect().left - f.getBoundingClientRect().left) / P.zoom() - (f.clientWidth - b.offsetWidth) / 2;
   }
   /* como as cidades se distribuem: colunas do menor valor até onde cabem 99 de cada 100, e a última junta as que passam dali.
      t = como se escreve o valor, tom(valor) → 0 a 4, a mesma cor do mapa; com número inteiro, uma coluna para cada um */
@@ -311,9 +311,9 @@ window.Q = (function () {
     const casa = jan && jan.open ? jan : document.body;   // com a janela aberta, só o que está dentro dela fica por cima
     if (dica.parentNode !== casa) casa.append(dica);
     dica.innerHTML = h; dica.hidden = false;
-    const r = dica.getBoundingClientRect();
-    dica.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 14)) + 'px';
-    dica.style.top = (y + r.height + 26 > innerHeight ? y - r.height - 12 : y + 16) + 'px';
+    const r = dica.getBoundingClientRect(), k = P.zoom();
+    dica.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 14)) / k + 'px';
+    dica.style.top = (y + r.height + 26 > innerHeight ? y - r.height - 12 : y + 16) / k + 'px';
   }
   // o ponto da nuvem mais perto do cursor ou do dedo, com a dica dele
   function perto(s, ev, raio, extra) {

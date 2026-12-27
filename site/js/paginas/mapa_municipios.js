@@ -36,7 +36,7 @@ window.B = (function () {
     const caixa = o.cx.firstElementChild, tela = caixa.firstElementChild, c = tela.getContext('2d'), alvo = caixa.querySelector('.mbr__m');
     const vis = o.ufs ? g.m.filter(m => o.ufs.includes(o.uf_de(m.i))) : g.m;
     function pinta() {
-      const dpr = Math.min(3, window.devicePixelRatio || 1), k = caixa.clientWidth * dpr / g.w * e;
+      const dpr = Math.min(3, (window.devicePixelRatio || 1) * P.zoom()), k = caixa.clientWidth * dpr / g.w * e;
       if (!k) return;
       tela.width = Math.round(g.w * k / e); tela.height = Math.round(g.h * k / e);
       c.setTransform(k, 0, 0, k, -vx * k, -vy * k);
