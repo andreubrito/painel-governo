@@ -7,6 +7,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "git": { "deploymentEnabled": { "main": false } },
+  "rewrites": [
+    { "source": "/recortes/fotos/:arquivo*", "destination": "https://painel-governo-imagens.vercel.app/recortes/fotos/:arquivo*" },
+    { "source": "/recortes/carta/:arquivo*", "destination": "https://painel-governo-imagens.vercel.app/recortes/carta/:arquivo*" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
