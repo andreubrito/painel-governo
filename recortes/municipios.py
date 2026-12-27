@@ -2,6 +2,8 @@
 
 Grava em recortes/:
   municipios.json            uma linha por município (lista com filtros) e uma por estado
+  municipios_1.json          a mesma lista em duas partes, por coluna, para a página /municipios: o que abre a tela (PRIMEIRA_PARTE)
+  municipios_2.json          e o resto das colunas, que ela busca em seguida
   municipio/<ibge>.json      a ficha: dados gerais, repasses, emendas uma a uma, programas federais, eleições e contorno
   estado/<UF>.json           a ficha do estado
   estado_emendas/<UF>.json   as emendas do estado, uma a uma
@@ -52,6 +54,7 @@ DIA_ZERO = dt.date(2023, 1, 1)      # as datas da lista de emendas são dias con
 DESTINO_EM = "case when modalidade in ('40','41') then 'm' when modalidade in ('30','31','32') then 'e' when modalidade = '50' then 'o' else 'f' end"
 N_LISTA = 60            # empreendimentos e propostas de programa na ficha
 N_CIDADES = 15          # cidades que mais receberam, na ficha do estado (pedido do André de 24/12/2026)
+PRIMEIRA_PARTE = ["id", "nome", "uf", "pop", "rep", "emp_ano", "emp"]      # colunas da lista de municípios que a página lê antes de desenhar
 N_PARECIDAS = 25        # com quantas cidades de população próxima uma cidade se compara; a capital se compara com as outras capitais
 SEM_PREFEITURA = {"5300108", mapas.NORONHA}
 # O Novo PAC tem quase 50 programas, muitos com o nome trocado de um ano para o outro: a página do estado os junta pelo tipo de obra.
@@ -937,6 +940,12 @@ class _Gerador:
             "campos": campos + cargo + perfil, "linhas": linhas, "estados": est, "prefeitos": self.cobertura,
             "campos_estados": ["uf", "nome", "regiao", "municipios", "pop", "pib", "rep", "rep_mun", "bf"],
             "sem_municipio": getattr(self, "sem_mun", []), "nacional": self.nac})
+        # a mesma lista em duas partes, por coluna, para a página abrir antes: primeiro o que a frase, o mapa e os gráficos usam; depois, o resto
+        nomes, em_colunas = campos + cargo + perfil, list(zip(*linhas))
+        inteiro = lambda v: int(v) if isinstance(v, float) and v.is_integer() else v
+        parte = lambda cs: {"campos": cs, "colunas": [[inteiro(v) for v in em_colunas[nomes.index(c)]] for c in cs]}
+        self.gravar(self.saida, "municipios_1.json", parte(PRIMEIRA_PARTE) | {"estados": [[e[0], e[2]] for e in est], "prefeitos": self.cobertura, "sem_municipio": getattr(self, "sem_mun", []), "nacional": self.nac})
+        self.gravar(self.saida, "municipios_2.json", parte([c for c in nomes if c not in PRIMEIRA_PARTE]))
         self.gravar(self.saida, "busca_municipios.json", {"itens": [[i, x["nome"], x["uf"]] for i, x in sorted(self.T.lista.items(), key=lambda z: -(z[1]["pop"] or 0))],
                                                           "estados": [[uf, x["nome"]] for uf, x in self.T.ufs.items()]})
         self.gravar(self.saida, "busca_prefeitos.json", self._busca_prefeitos(comp))

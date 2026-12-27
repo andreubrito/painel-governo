@@ -1,0 +1,46 @@
+# Publica as fotos e os desenhos dos mapas no segundo projeto da Vercel (scripts/imagens.py), com o dado da última rotina.
+# No dia a dia quem faz isso é a própria rotina, quando as imagens mudam o bastante. Este fluxo serve para publicar à mão e para o pedido
+# de revisão que mexe no caminho das imagens: elas vão ao ar antes da junção, e a prévia já mostra o resultado.
+name: imagens
+
+on:
+  push:
+    branches-ignore: [main]
+    paths: [scripts/imagens.py, .github/workflows/imagens.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: imagens
+  cancel-in-progress: false
+
+env:
+  VERCEL_ORG_ID: team_WWT2pJOuJxuCrzuKDUArzpBq
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # os mesmos caminhos do cache da rotina: com outros, o GitHub não acha o dado guardado
+      - name: Dado da última rotina
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            dados/base
+            dados/recortes
+            dados/historico.json
+          key: painel-dados-${{ github.run_id }}
+          restore-keys: painel-dados-
+      - name: Publica as imagens
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          npm install --global --no-audit --no-fund vercel@66.6.0
+          python3 scripts/imagens.py dados/recortes

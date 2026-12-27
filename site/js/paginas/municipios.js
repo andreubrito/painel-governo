@@ -1,6 +1,8 @@
 /* Municípios em quatro cortes (?aba=): todos, prefeitos, repasses da União e programas federais. Os filtros valem em todos, ficam
    na URL e também nos gráficos: tocar numa barra filtra a lista, tocar de novo tira o filtro. Cada nome abre a ficha.
-   O mapa mostra uma medida por vez (?medida=), e os gráficos e as listas em volta dele acompanham a medida. */
+   O mapa mostra uma medida por vez (?medida=), e os gráficos e as listas em volta dele acompanham a medida.
+   Os dados vêm em duas partes (recortes/municipios.py): com a primeira, a página já desenha a frase, o mapa e os gráficos de emendas,
+   repasses e população; a lista, os outros cortes e as outras medidas esperam a segunda. */
 (function () {
   'use strict';
   const { esc, json, num, reaisCsv, lPart, lMun, fonte, UFS } = P;
@@ -41,13 +43,16 @@
     P.params({ aba: pedida, ver: '' }); P.marcarAbas();
     const titulo = aba => { document.getElementById('munTit').textContent = ABAS[aba][0]; document.getElementById('munSub').textContent = ABAS[aba][1]; document.title = `${ABAS[aba][0]} · ${P.CFG.nome}`; };
     titulo(pedida);
-    let D, ref;
-    try { [D, ref] = await Promise.all([json('municipios.json'), json('municipios_ref.json')]); } catch (e) { P.falha(el, e, 'os municípios'); return; }
-    const iUf = D.campos_estados.indexOf('uf'), iReg = D.campos_estados.indexOf('regiao'), regiaoDe = Object.fromEntries(D.estados.map(l => [l[iUf], l[iReg]]));
-    const M = D.linhas.map(l => { const o = Object.fromEntries(D.campos.map((c, i) => [c, l[i]])), hab = v => v && o.pop ? v / o.pop : null; return Object.assign(o, { k: P.semAcento(o.nome), reg: regiaoDe[o.uf], hab: o.id === BRASILIA ? null : hab(o.rep), ehab: hab(o.emp_ano) }); });
+    // só espera pela segunda parte, antes de desenhar, quem pede um filtro, um corte ou uma medida que está nela
+    const COM_A_PRIMEIRA = ['', 'emendas', 'repasses', 'populacao'], ja = !pedida && !P.VOLTANDO && !['partido', 'prefeito', 'prova'].some(k => P.param(k)) && COM_A_PRIMEIRA.includes(P.param('medida', ''));
+    let D, ref, resto, inteira = false;
+    try { [D, ref, resto] = await Promise.all([json('municipios_1.json'), json('municipios_ref.json'), ja ? null : json('municipios_2.json')]); } catch (e) { P.falha(el, e, 'os municípios'); return; }
+    const regiaoDe = Object.fromEntries(D.estados), M = D.colunas[0].map(() => ({}));
+    const junta = X => X.campos.forEach((c, j) => X.colunas[j].forEach((v, i) => { M[i][c] = v; }));
+    junta(D);
+    M.forEach(o => { const hab = v => v && o.pop ? v / o.pop : null; Object.assign(o, { k: P.semAcento(o.nome), reg: regiaoDe[o.uf], hab: o.id === BRASILIA ? null : hab(o.rep), ehab: hab(o.emp_ano) }); });
     const tem = !!D.prefeitos;          // sem a conferência de quem está no cargo, a lista mostra só o eleito
     const partidoDe = m => tem ? m.cargo_part : m.pref_part;
-    const partidos = [...new Set(M.map(partidoDe).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
     // os anos vêm do dado publicado, não do calendário: em janeiro, o último ano com repasse e com emenda ainda é o que terminou
     const cheio = ref.rep ? ref.rep.ano_cheio : ref.ano - 1, anoRep = (ref.rep && ref.rep.ano) || ref.ano, parcial = anoRep > cheio;
     const anoEm = (ref.em && ref.em.ano) || ref.ano, desdeEm = ref.em ? ref.em.anos[0] : 2023;
@@ -57,7 +62,7 @@
         <label class="campo"><span>Estado</span><select class="sel" name="uf"><option value="">Todos</option>${Object.entries(UFS).map(([s, x]) => `<option value="${s}">${x}</option>`).join('')}</select></label>
         <label class="campo"><span>Região</span><select class="sel" name="regiao"><option value="">Todas</option>${REGIOES.map(r => `<option>${r}</option>`).join('')}</select></label>
         <label class="campo"><span>População</span><select class="sel" name="porte"><option value="">Todas</option>${PORTES.map(([v, r]) => `<option value="${v}">${r}</option>`).join('')}</select></label>
-        <label class="campo"><span>${tem ? 'Partido do prefeito' : 'Partido do eleito'}</span><select class="sel" name="partido"><option value="">Todos</option>${partidos.map(p => `<option value="${esc(p)}">${esc(part(p))}</option>`).join('')}</select></label>
+        <label class="campo"><span>${tem ? 'Partido do prefeito' : 'Partido do eleito'}</span><select class="sel" name="partido" disabled><option value="">Todos</option></select></label>
         <label class="campo" data-so="prefeitos"><span>Prefeito hoje</span><select class="sel" name="prefeito"><option value="">Todos</option>${NO_CARGO.map(([v, r]) => `<option value="${v}">${r}</option>`).join('')}</select></label>
         <label class="campo" data-so="prefeitos"><span>Como foi conferido</span><select class="sel" name="prova"><option value="">Todos</option>${PROVA.map(([v, r]) => `<option value="${v}">${r}</option>`).join('')}</select></label>
         <label class="campo campo--larga sempre" style="flex:1 1 200px"><span>Município</span><input class="inp" name="q" type="search" placeholder="Nome da cidade"></label>
@@ -65,9 +70,16 @@
       </form>
       <div id="corpo"></div>`;
     const form = document.getElementById('f'), corpo = document.getElementById('corpo');
+    // com a segunda parte, o filtro de partido ganha as opções
+    function completa(X) {
+      junta(X); inteira = true;
+      const s = form.elements.partido, partidos = [...new Set(M.map(partidoDe).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      s.insertAdjacentHTML('beforeend', partidos.map(p => `<option value="${esc(p)}">${esc(part(p))}</option>`).join('')); s.disabled = false;
+    }
+    if (resto) completa(resto);
     Object.keys(PADRAO).forEach(k => { form.elements[k].value = P.param(k, PADRAO[k]); });
     const conta = P.filtros(form);
-    let tab, forma = null, f = {};
+    let tab, forma = null, f = {}, desenhado;
     const soma = (ls, k) => ls.reduce((t, x) => t + (x[k] || 0), 0), hab = (ls, k) => { const l = /^(rep|emp)/.test(k) ? ls.filter(m => m.id !== BRASILIA) : ls, p = soma(l, 'pop'); return p ? soma(l, k) / p : 0; };
     const dia = d => !d ? '' : d.length >= 10 ? P.data(d) : d.split('-').reverse().join('/');
     const comUf = m => `<span class="com-band">${P.bandeira(m.uf, 'band--fio')}<span>${lMun(m.id, m.nome)} <small>${m.uf}</small></span></span>`;
@@ -147,7 +159,7 @@
     // o desenho das cidades da lista: tom(m) e dica(m) de cada uma. Quem os filtros deixam de fora perde a cor
     const desenho = (ls, tit, tom, dica) => () => {
       const dentro = new Set(ls.map(m => m.id)), onde = f.uf ? P.deUf(f.uf) : f.regiao ? `da região ${f.regiao}` : 'do Brasil';
-      B.desenha({ cx: document.getElementById('mapaM'), uf: f.uf, ufs: f.regiao ? Object.keys(UFS).filter(s => regiaoDe[s] === f.regiao) : null, uf_de: i => (PID.get(i) || {}).uf, marca: ls.length <= 40 ? ls.map(m => m.id) : null, rotulo: `Mapa ${onde} por município: ${tit}`,
+      return B.desenha({ cx: document.getElementById('mapaM'), uf: f.uf, ufs: f.regiao ? Object.keys(UFS).filter(s => regiaoDe[s] === f.regiao) : null, uf_de: i => (PID.get(i) || {}).uf, marca: ls.length <= 40 ? ls.map(m => m.id) : null, rotulo: `Mapa ${onde} por município: ${tit}`,
         tom: i => dentro.has(i) ? tom(PID.get(i)) : null, dica: i => { const m = PID.get(i); return m && `<b>${esc(m.nome)}</b> ${m.uf}<br>${dica(m)}${num(m.pop)} habitantes`; },
         endereco: s => { const u = new URLSearchParams(location.search); u.set('uf', s); return '?' + u; }, escolhe: s => { form.elements.uf.value = s; muda(); }, desenhadas: ids => { document.getElementById('mapaFora').textContent = F.foraDoMapa(ls, ids); } });
     };
@@ -228,25 +240,31 @@
     let teto = 1;
 
     function lista() {
+      if (!inteira && (f.aba || !COM_A_PRIMEIRA.includes(qual()))) { corpo.innerHTML = '<p class="carregando carregando--alto">Carregando os municípios…</p>'; forma = null; return; }
       const c = CORTES[f.aba], ls = sem(), habs = ls.map(m => m.hab || 0).sort((a, b) => a - b), X = f.aba ? null : MED[qual()], nova = f.aba + (X && X.col ? '|' + qual() : '');   // a medida que não é coluna fixa entra na lista
       teto = habs[Math.floor(.99 * (habs.length - 1))] || 1;
       if (forma !== nova) {
-        corpo.innerHTML = `<div class="fch"><div id="cif"></div>${fx(q('i', c.h2, '', '<div id="t"></div>'))}</div><p class="nota">${c.nota}</p>${F.fontes(ref, c.fontes)}${c.pais ? pais() : ''}`;
+        corpo.innerHTML = `<div class="fch"><div id="cif"></div>${fx(q('i', c.h2, '', '<div id="t"><p class="carregando">Carregando a lista…</p></div>'))}</div><p class="nota">${c.nota}</p>${F.fontes(ref, c.fontes)}${c.pais ? pais() : ''}`;
         tab = null;
       }
-      Q.achados(form, 't', ls, comFiltro(), x => [P.bandeira(x.uf, 'band--fio'), lMun(x.id, x.nome), esc([UFS[x.uf], tem ? x.cargo && `Prefeito: ${x.cargo}` : x.pref && `Eleito: ${x.pref}`].filter(Boolean).join('. '))], `Ir para a lista de ${cidades(ls.length)}`);
       document.getElementById('cif').innerHTML = ls.length ? c.alto(ls) : Q.nada('Nenhum município com estes filtros.');
       if (document.getElementById('mapaM')) {
-        pinta();
+        desenhado = pinta();
         Q.aVista(corpo);
       }
       document.getElementById('t').closest('.fx').hidden = !ls.length;
+      umaAUma(ls);
+      forma = nova;
+    }
+    // a lista e as sugestões embaixo do campo, que trazem o prefeito e por isso esperam a segunda parte
+    function umaAUma(ls) {
+      const c = CORTES[f.aba], X = f.aba ? null : MED[qual()];
+      Q.achados(form, 't', ls, comFiltro(), x => [P.bandeira(x.uf, 'band--fio'), lMun(x.id, x.nome), esc([UFS[x.uf], tem ? x.cargo && `Prefeito: ${x.cargo}` : x.pref && `Eleito: ${x.pref}`].filter(Boolean).join('. '))], `Ir para a lista de ${cidades(ls.length)}`);
       if (tab) tab.redesenhar(ls);
-      else {
+      else if (inteira) {
         tab = P.tabela('#t', { linhas: ls, colunas: typeof c.cols === 'function' ? c.cols() : c.cols, csvColunas: CSV, celular: c.celular, nomeCsv: 'municipios' + (f.aba ? '_' + f.aba : ''), ordenar: X && X.col ? 'med' : 'pop', dir: 'desc', limite: 50, passo: 200, vazio: 'Nenhum município com estes filtros.', contagem: cidades });
         if (c.pais) tabelasPais();
       }
-      forma = nova;
     }
 
     // ---------- o país inteiro, abaixo da lista de repasses: não depende dos filtros ----------
@@ -283,7 +301,7 @@
       if (md) {
         const k = md.dataset.med;
         P.params({ medida: k === medidas()[0] ? '' : k }); lista();
-        return corpo.querySelector(`[data-med="${k}"]`).focus({ preventScroll: true });
+        return corpo.querySelector(`[data-med="${k}"]`)?.focus({ preventScroll: true });
       }
       const b = ev.target.closest('[data-f]');
       if (!b) return;
@@ -295,6 +313,12 @@
     });
     desenha();
     P.irParaAncora();
+    if (inteira) return;
+    try {
+      await desenhado;   // o mapa, que está na primeira tela, vem antes da lista
+      completa(await json('municipios_2.json'));
+      if (forma === null) lista(); else umaAUma(sem());
+    } catch (e) { P.falha(document.getElementById('t') || corpo, e, 'a lista de municípios'); }
   }
   document.addEventListener('DOMContentLoaded', iniciar);
 })();
