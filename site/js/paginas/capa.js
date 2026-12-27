@@ -14,14 +14,14 @@
   function congresso(c) {
     if (!c || !c.deputados.length) return semDado('pCongresso');
     const l = c.deputados.map(([id, nome, partido, uf, gov]) => ({ id, nome, partido, uf, gov })), g = l.filter(x => x.gov >= 50).length, fora = c.total - l.length;
-    porta('pCongresso', `${n(g)}<small>de ${n(l.length)}</small>`, `deputados votaram com o governo em pelo menos metade das votações desde 2023.`,
+    porta('pCongresso', `${n(g)}<small> de ${n(l.length)}</small>`, `deputados votaram com o governo em pelo menos metade das votações desde 2023.`,
       Q.nuvem(l, { v: x => x.gov, forte: x => x.gov >= 50, faixa: 5, lado: 2, W: 320, H: 214, eixo: [0, 50, 100], alt: 'Cada ponto é um deputado, da esquerda para a direita conforme a parte das votações em que acompanhou o governo' }),
       `Cada ponto é um deputado, pela parte das votações em que acompanhou o governo.${fora ? ` ${plural(fora, 'deputado tem', 'deputados têm')} menos de ${c.minimo} votações e ${fora === 1 ? 'fica' : 'ficam'} de fora.` : ''}`);
   }
   function emendas(e) {
     if (!e || !e.serie.length) return semDado('pEmendas');
     const [ano, emp, pago] = e.serie.find(x => x[0] === e.ano) || e.serie[e.serie.length - 1];
-    porta('pEmendas', R(emp), `empenhados em ${ano}. ${pc(100 * pago / emp, 0)} desse valor já foi pago.`,
+    porta('pEmendas', R(emp), `empenhados em ${ano}. ${pc(100 * pago / emp, 0)} já foram pagos.`,
       cols(e.serie.map(([a, x, y]) => [a, x, Math.min(x, y), `<b>${a}</b><br>${R(x)} empenhados<br>${R(y)} pagos`]), 226, { topo: v => n(v / 1e9, 0), alt: `Emendas empenhadas por ano, em bilhões de reais: ${e.serie.map(x => `${x[0]}, ${n(x[1] / 1e9, 0)}`).join('; ')}` }),
       `Em bilhões de reais. A parte escura já foi paga. ${esc(e.fonte.fontes[0])}${e.arquivo ? `, arquivo de ${data(e.arquivo)}` : ''}.`);
   }
@@ -32,7 +32,7 @@
     for (let i = 0; i < m.pontos.length; i += 2) d += `M${m.pontos[i]} ${m.pontos[i + 1]}h0`;
     // do menor para o maior: o maior valor fica por cima
     const g = m.novos.slice().reverse().map(([x, y, v, nome, uf, id]) => `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(nome)}"><circle class="nv" cx="${x}" cy="${y}" r="${(5 + 17 * Math.sqrt(v / mx)).toFixed(1)}" data-d="${esc(`<b>${esc(nome)} (${uf})</b><br>${R(v)} empenhados`)}"/></a>`).join('');
-    porta('pCidades', m.novos.length ? `${n(m.municipios)}<small>de ${n(c.municipios)}</small>` : n(c.municipios),
+    porta('pCidades', m.novos.length ? `${n(m.municipios)}<small> de ${n(c.municipios)}</small>` : n(c.municipios),
       m.novos.length ? `municípios receberam empenho novo de emenda entre ${curta(m.de)} e ${curta(m.ate)}, ${R(m.com)}.` : 'municípios brasileiros, cada um com a sua página.',
       `<svg class="pt br" viewBox="0 0 ${m.w} ${m.h}" role="group" aria-label="Mapa do Brasil em que cada ponto é um município; os destacados receberam empenho novo de emenda"><path class="c" stroke-width="7" d="${d}"/>${g}</svg>`,
       m.novos.length ? `Cada ponto é um município. Os coloridos receberam; quanto maior, mais dinheiro.${m.sem > 0 ? ` Outros ${R(m.sem)} da semana não têm cidade definida.` : ''}` : 'Cada ponto é um município.');
@@ -50,10 +50,10 @@
   }
   // as duas próximas datas com prazo, sempre: a que tem uma matéria só diz qual é; a que tem várias leva à lista do dia
   function prazos(h) {
-    const l = ((h.quadro || {}).dias || []).filter(x => x[0] >= h.hoje && (x[1] === 'mp' || x[1] === 'sancao')), FIM = { mp: 'no fim da validade', sancao: 'no último dia para sanção ou veto' }, NOME = { mp: ['medida provisória', 'medidas provisórias'], sancao: ['projeto', 'projetos'] };
+    const l = ((h.quadro || {}).dias || []).filter(x => x[0] >= h.hoje && (x[1] === 'mp' || x[1] === 'sancao')), FIM = { mp: 'no fim da validade', sancao: 'no último dia para sanção' }, NOME = { mp: ['medida provisória', 'medidas provisórias'], sancao: ['projeto', 'projetos'] };
     return [...new Set(l.map(x => x[0]))].sort().slice(0, 2).map(d => {
       const g = l.filter(x => x[0] === d), k = P.faltam(d), [, tipo, id, chave] = g[0], num = (id || '').replace(/ \(.*$/, '');
-      const um = () => `${chave ? lProp(chave, num || undefined) : esc(num || 'Matéria')}, ${tipo === 'mp' ? 'fim da validade' : 'último dia para sanção ou veto'}`;
+      const um = () => `${chave ? lProp(chave, num || undefined) : esc(num || 'Matéria')}, ${tipo === 'mp' ? 'fim da validade' : 'último dia para sanção'}`;
       const varias = () => ['mp', 'sancao'].map(t => [t, g.filter(x => x[1] === t).length]).filter(x => x[1]).map(([t, q]) => `<a href="/congresso?dia=${d}#vence">${plural(q, ...NOME[t])}</a> ${FIM[t]}`).join(' e ');
       return [k === 0 ? 'Hoje' : k === 1 ? 'Amanhã' : curta(d), g.length === 1 ? um() : varias(), k <= 1];
     });
@@ -86,7 +86,7 @@
     const fim = h.recesso && new Date(h.recesso.fim + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }).replace(/^1 de/, '1º de');
     const nota = [recesso && `Congresso em recesso até ${fim}`, h.coleta && `Dados de ${curta(h.coleta)}`].filter(Boolean).join('. ');
     el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}${nota ? ` <span>${nota}</span>` : ''}</h2><a href="/congresso">Ver o dia completo</a></header>`
-      + (cols3.some(x => x.length) ? cols3.map(x => `<div><ul>${x.map(([a, b, ja]) => `<li${ja ? ' class="ja"' : ''}><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div>`).join('') : '<div>Nenhum prazo, sessão ou andamento de peso para hoje.</div>');
+      + (cols3.some(x => x.length) ? cols3.map(x => `<div><ul>${x.map(([a, b, ja]) => `<li${ja ? ' class="ja"' : ''}><span>${a}</span> <span>${b}</span></li>`).join('')}</ul></div>`).join('') : '<div>Nenhum prazo, sessão ou andamento de peso para hoje.</div>');
   }
 
   // ---------- sua lista: o que a pessoa acompanha, guardado no navegador ----------

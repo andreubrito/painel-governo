@@ -293,8 +293,9 @@ class _Gerador:
         ate = q("select max(data) from d")[0][0]
         self.emendas_ate = ate.isoformat()
         # o ano é sempre o do orçamento da emenda, na lista, nas fichas e no módulo Emendas: nota deste ano para emenda antiga não conta como deste ano
+        # a emenda que saiu da lista oficial (o empenho foi anulado por inteiro) não conta: assim a soma das cidades é a mesma em todas as telas
         con.execute(f"""create table e23 as select d.*, coalesce(m.uf, d.uf) as ufm, {DESTINO_EM} as dest from d left join mun m on m.ibge = d.ibge
-                        where codigo is not null and ano_emenda >= {EMENDAS_DESDE}""")
+                        where codigo is not null and ai is not null and ano_emenda >= {EMENDAS_DESDE}""")
         self.anos_em = [a for (a,) in q("select distinct ano_emenda from e23 order by 1")]
         self.ano_em = self.em["ano"] if self.em["ano"] in self.anos_em else self.anos_em[-1]      # o orçamento que abre as páginas (ano_da_vez, em recortes/emendas.py)
         for i, ano, em in q("select ibge, ano_emenda, sum(empenhado) from e23 where ibge is not null group by all order by 1, 2"):

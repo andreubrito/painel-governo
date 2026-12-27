@@ -695,14 +695,14 @@ span.av{display:grid;place-items:center;color:var(--congresso);font-size:13px;ov
 .agora header a{color:var(--area);white-space:nowrap;min-height:44px;display:flex;align-items:center}
 .agora > div{padding:0 28px;min-width:0}
 .agora li{padding:4px 0}
-.agora li > span:first-child{color:var(--sec);margin-right:8px}
+.agora li > span:first-child{color:var(--sec);margin-right:4px}
 .agora li a{color:var(--area);text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}.agora a:hover{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
 .agora .ja > span:first-child{color:var(--atencao);font-weight:500}
 .portas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .portas > section{min-width:0;background:var(--tinta);border-radius:20px;padding:28px 28px 14px;display:grid;grid-template-rows:auto auto auto 1fr auto auto}
 .portas h2{font-size:24px;line-height:30px}
 .portas strong{display:block;height:52px;margin-top:16px;font-size:46px;line-height:52px;font-weight:300;letter-spacing:-.035em;white-space:nowrap}
-.portas strong small{line-height:1;font-size:22px;letter-spacing:-.01em;color:var(--sec);margin-left:8px;font-weight:300}
+.portas strong small{line-height:1;font-size:22px;letter-spacing:-.01em;color:var(--sec);margin-left:3px;font-weight:300}
 .portas p{font-size:15px;line-height:21px;margin-top:4px;min-height:42px}
 .porta__fig{height:252px;display:flex;flex-direction:column;justify-content:flex-end;margin-top:18px}
 .porta__fig--mapa{align-items:center}.porta__fig--mapa svg{height:252px;width:auto}
