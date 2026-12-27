@@ -1277,6 +1277,14 @@ const letraEToque = () => {
         await pg.selectOption('[name="porte"]', ''); await pg.waitForTimeout(200);
         const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#total b').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href*="aba="])').length }));   // o "a confirmar" também leva à ficha
         confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
+        // a página abre com a primeira parte dos dados: a frase, o mapa e os gráficos não esperam a lista, que chega depois; quem troca de corte antes disso espera
+        const segunda = '**/recortes/municipios_2.json*'; let solta; await pg.route(segunda, async r => { await new Promise(k => { solta = k; }); r.continue(); });
+        await pg.goto(base + '/municipios', { waitUntil: 'domcontentloaded', timeout: 60000 }); await pg.waitForFunction(() => { const c = document.querySelector('#mapaM canvas'); return c && c.width > 300; }, null, { timeout: 20000 }); await pg.waitForTimeout(300);
+        const parteUm = await pg.evaluate(() => ({ total: document.querySelector('#total b').textContent, barras: document.querySelectorAll('#cif [data-f="regiao"]').length, lista: document.getElementById('t').textContent, partido: document.querySelector('[name="partido"]').disabled }));
+        await pg.click('.cab .abas a[href="/municipios?aba=prefeitos"]'); await pg.waitForTimeout(200); const espera = await pg.evaluate(() => document.getElementById('corpo').textContent.trim());
+        solta(); await pg.waitForSelector('#t a'); const parteDois = await pg.evaluate(() => ({ url: location.search, tit: document.querySelector('#cif h2').textContent, partidos: document.querySelectorAll('[name="partido"] option').length, livre: !document.querySelector('[name="partido"]').disabled }));
+        await pg.unroute(segunda);
+        confere(parteUm.total === '5.571' && parteUm.barras === 5 && parteUm.lista === 'Carregando a lista…' && parteUm.partido && espera === 'Carregando os municípios…' && /aba=prefeitos/.test(parteDois.url) && /prefeito de hoje/.test(parteDois.tit) && parteDois.partidos > 15 && parteDois.livre, `${L} Municípios: a frase, o mapa e os gráficos abrem antes da lista, e o corte pedido antes dela aparece quando ela chega`, { parteUm, espera, parteDois });
         // os gráficos do alto somam o total e filtram a lista
         await vai('/municipios?medida=populacao');
         const ba = await pg.evaluate(() => { const k = t => +t.replace(/\D/g, ''), b = [...document.querySelectorAll('#cif [data-f="porte"] > b')].map(x => k(x.textContent)); return { total: k(document.querySelector('#total b').textContent), soma: b.reduce((a, x) => a + x, 0), maiores: b[4], regioes: [...document.querySelectorAll('#cif [data-f="regiao"] > b')].reduce((a, x) => a + k(x.textContent), 0) }; });

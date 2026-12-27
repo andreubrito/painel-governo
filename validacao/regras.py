@@ -470,6 +470,9 @@ def validar_municipios(saida, ok, erro, aviso):
     lista = _ler(saida, "municipios.json")
     col = {c: i for i, c in enumerate(lista["campos"])}
     ls = lista["linhas"]
+    partes = [_ler(saida, f"municipios_{k}.json") for k in (1, 2)]
+    iguais = sorted(c for p in partes for c in p["campos"]) == sorted(lista["campos"]) and all(p["colunas"][j] == [x[col[c]] for x in ls] for p in partes for j, c in enumerate(p["campos"]))
+    (ok if iguais else erro)("as duas partes da lista de municípios, que a página lê uma depois da outra, iguais à lista inteira")
     fichas = set(os.listdir(os.path.join(saida, "municipio")))
     faltam = [x[0] for x in ls if f"{x[0]}.json" not in fichas]
     (ok if not faltam else erro)(f"fichas de município gravadas: {len(fichas)} de {len(ls)}")
