@@ -578,6 +578,7 @@ const letraEToque = () => {
         const placar = await pg.evaluate(() => { const e = document.querySelector('.placar'); return !!e && e.getBoundingClientRect().height > 30; });
         await abrir('/emendas');
         const antes = pedidos.slice(n0).some(u => u.includes('echarts'));
+        if (w <= 860) await pg.locator('.rec', { hasText: 'Empenhado por ano' }).click();   // no celular o quadro começa recolhido
         await pg.locator('#gSerie').scrollIntoViewIfNeeded();
         await pg.waitForSelector('#gSerie svg', { timeout: 15000 }).catch(() => {});
         const graf = await pg.evaluate(() => ({ svg: !!document.querySelector('#gSerie svg'), menor: Math.min(...[...document.querySelectorAll('#gSerie svg text')].map(t => parseFloat(getComputedStyle(t).fontSize))) }));
@@ -1613,10 +1614,12 @@ const letraEToque = () => {
         } catch (e) { confere(false, 'o mesmo número em todas as telas', { erro: e.message.slice(0, 200) }); }
         await ctx.close();
       }
-      // tela grande: tudo 25% maior a partir de 1.800 pixels, e o gráfico e o mapa respondem no ponto em que o cursor está
+      // tela grande: tudo 25% maior a partir de 1.800 pixels, e o gráfico e o mapa respondem no ponto em que o cursor está. No navegador que não
+      // informa a ampliação (Safari até o 26.3, Chrome até o 127), a página fica no tamanho normal, com as dicas no lugar
       const dicas = {};
-      for (const [w, h] of [[1366, 768], [1920, 1080], [2560, 1440]]) {
+      for (const [w, h, sem] of [[1366, 768], [1920, 1080], [2560, 1440], [1920, 1080, 'sem a medida']]) {
         const { ctx, pg, erros, vai } = await abrir(w, h);
+        if (sem) await ctx.addInitScript(() => { delete Element.prototype.currentCSSZoom; });
         try {
           await vai('/emendas');
           await pg.evaluate(() => { document.getElementById('gSerie').scrollIntoView({ block: 'center' }); }); await pg.waitForSelector('#gSerie [_echarts_instance_], #gSerie[_echarts_instance_]', { timeout: 15000 }); await pg.waitForTimeout(300);
@@ -1626,12 +1629,24 @@ const letraEToque = () => {
           await vai('/congresso/votacoes');
           const a = pg.locator('#conteudo a[href^="/proposicao?id="]').first(); let perto = true;
           if (await a.count()) { await a.scrollIntoViewIfNeeded(); await a.hover(); await pg.waitForSelector('#dicaProp:not([hidden])', { timeout: 5000 }); perto = await pg.evaluate(() => { const d = document.getElementById('dicaProp').getBoundingClientRect(), l = document.querySelector('[aria-describedby="dicaProp"]').getBoundingClientRect(); return d.left >= 0 && d.right <= innerWidth && Math.min(Math.abs(d.top - l.bottom), Math.abs(l.top - d.bottom)) < 24 && Math.abs(d.left - l.left) < 400; }); }
-          dicas[w] = { ano, perto, ...await pg.evaluate(() => ({ z: P.zoom(), largura: Math.round(document.querySelector('main').getBoundingClientRect().width / innerWidth * 100), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth })), erros: erros.slice(0, 2) };
-        } catch (e) { dicas[w] = { erro: e.message.slice(0, 200) }; }
+          const mk = pg.locator('.mks a').nth(30); await mk.scrollIntoViewIfNeeded(); const m = await mk.boundingBox(), X = m.x + m.width / 2, Y = m.y + m.height / 2; await pg.mouse.move(X - 3, Y); await pg.mouse.move(X, Y); await pg.waitForTimeout(150);
+          perto = perto && await pg.evaluate(([X, Y]) => { const d = document.getElementById('dicaF'), r = d && !d.hidden && d.getBoundingClientRect(); return !!r && r.right <= innerWidth && Math.max(r.left - X, X - r.right, r.top - Y, Y - r.bottom) < 40; }, [X, Y]);
+          dicas[sem || w] = { ano, perto, ...await pg.evaluate(() => ({ z: P.zoom(), largura: Math.round(document.querySelector('main').getBoundingClientRect().width / innerWidth * 100), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth })), erros: erros.slice(0, 2) };
+        } catch (e) { dicas[sem || w] = { erro: e.message.slice(0, 200) }; }
         await ctx.close();
       }
       const dl = Object.values(dicas);
-      confere(dl.every(x => /^\d{4}$/.test(x.ano) && x.ano === dl[0].ano && x.perto && x.sobra <= 0 && !x.erros.length) && dicas[1366].z === 1 && dicas[1920].z === 1.25 && dicas[2560].z === 1.25, `telão: 25% maior a partir de 1.800 pixels, e o gráfico (${dl[0].ano}) e as dicas respondem no lugar do cursor`, dicas);
+      confere(dl.every(x => /^\d{4}$/.test(x.ano) && x.ano === dl[0].ano && x.perto && x.sobra <= 0 && !x.erros.length) && dicas[1366].z === 1 && dicas[1920].z === 1.25 && dicas[2560].z === 1.25 && dicas['sem a medida'].z === 1, `telão: 25% maior a partir de 1.800 pixels, e o gráfico (${dl[0].ano}) e as dicas respondem no lugar do cursor, também no navegador que não informa a ampliação`, dicas);
+      // a foto de quem governa que não chega (ou que o navegador não sabe abrir) dá lugar às iniciais, sem quadro quebrado
+      {
+        const { ctx, pg, vai } = await abrir(1280), r = {};
+        try {
+          await pg.route(/\/recortes\/fotos\/(pref|gov)\//, x => x.abort());
+          for (const rota of ['/municipio?id=2611606', '/estado?uf=PE']) { await vai(rota); r[rota] = await pg.evaluate(() => [...document.querySelectorAll('.quem__foto')].map(e => e.tagName + ' ' + e.textContent.trim())); }
+          confere(Object.values(r).every(l => l.length && l.every(x => /^SPAN \S/.test(x))), 'foto do prefeito e do governador que não chega vira as iniciais', r);
+        } catch (e) { confere(false, 'foto de quem governa que não chega', { erro: e.message.slice(0, 200) }); }
+        await ctx.close();
+      }
       // o programa que não chega: aviso no lugar de "Carregando…", e o botão refaz a página
       for (const [rota, arquivo] of [['/', /\/js\/paginas\/capa\.js/], ['/emendas', /\/js\/painel\.js/]]) {
         const { ctx, pg, vai } = await abrir(1280);

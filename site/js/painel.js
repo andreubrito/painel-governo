@@ -13,7 +13,8 @@
   const DA = ['BA', 'PB'], DO = ['AC', 'AP', 'AM', 'CE', 'DF', 'ES', 'MA', 'PA', 'PR', 'PI', 'RJ', 'RN', 'RS', 'TO'];
   const deUf = uf => `${DA.includes(uf) ? 'da' : DO.includes(uf) ? 'do' : 'de'} ${UFS[uf] || uf}`;
   const maiuscula = t => String(t).charAt(0).toUpperCase() + String(t).slice(1);
-  // no telão a página inteira cresce (painel.css, --z): o cursor e getBoundingClientRect vêm em pixels da tela, e o que se escreve no estilo, em pixels da página
+  // no telão a página inteira cresce (painel.css, --z): o cursor e getBoundingClientRect vêm em pixels da tela, e o que se escreve no estilo, em pixels da página.
+  // Onde o navegador não informa essa ampliação, a página não cresce (.sem-zoom)
   const zoom = () => document.documentElement.currentCSSZoom || 1;
   const hora = h => h ? String(h).replace(/^0(?=\d)/, '').replace(/:00$/, 'h').replace(':', 'h') : '';   // 09:30 vira 9h30; 14:00, 14h
   // "MARIA DAS DORES E SILVA" → "Maria das Dores e Silva"; o que já vem com minúsculas fica como está
@@ -1103,7 +1104,7 @@
     dicaEl.innerHTML = html;
     dicaEl.hidden = false;
     a.setAttribute('aria-describedby', 'dicaProp');
-    const rl = a.getBoundingClientRect(), k = zoom(), larg = document.documentElement.clientWidth, topo = rl.top / k;
+    const rl = a.getBoundingClientRect(), k = zoom(), larg = document.documentElement.clientWidth / k, topo = rl.top / k;
     dicaEl.style.left = '0px'; dicaEl.style.top = '0px';
     const w = dicaEl.offsetWidth, h = dicaEl.offsetHeight;
     let y = rl.bottom / k + 8;

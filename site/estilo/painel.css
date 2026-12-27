@@ -35,8 +35,10 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-/* telão e monitor grande: tudo 25% maior. Medida de tela (vw, dvh) cresce junto, por isso se divide por --z; no script, P.zoom() */
-@media screen and (min-width:1800px){:root{--z:1.25;zoom:1.25}}
+/* telão e monitor grande: tudo 25% maior. Medida de tela (vw, dvh) cresce junto, por isso se divide por --z; no script, P.zoom().
+   O navegador que não informa essa ampliação (Safari até o 26.3, Chrome e Edge até o 127) fica no tamanho normal (.sem-zoom, posta por
+   scripts/montar_site.py): sem ela, as dicas abririam longe do cursor */
+@media screen and (min-width:1800px){:root:not(.sem-zoom){--z:1.25;zoom:1.25}}
 html,body{margin:0;background:var(--fundo);color:var(--ink)}
 body{font:400 16px/1.5 var(--txt);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:break-word}
 b,strong,h1,h2,h3,h4,th{font-weight:500}
@@ -581,12 +583,14 @@ div.blk__tit{margin-top:2px}
 .dica-p__lin{margin:2px 0 0;font-size:14px;line-height:1.45}
 .dica-p__lin b{font-weight:500}
 @media screen and (max-width:860px),screen and (hover:none){.resumo-bt{display:inline-flex}}
+/* no iPhone, o toque só vale clique no que o navegador julga clicável: sem isto, a dica do gráfico depende do elemento em volta */
+@media (hover:none){:is([data-d],.pt[data-g]){cursor:pointer}}
 /* termo do glossário e situação explicada: sublinhado pontilhado; a definição abre na dica (cursor ou foco) ou na
    folha (toque). A área de toque cresce 6 px para cima e para baixo, sem mexer na linha */
 a.termo{position:relative;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--neutro);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}
 a.termo:hover{text-decoration-color:var(--area)}
 a.termo::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
-.abr{text-decoration:underline dotted 1.5px var(--neutro);text-underline-offset:4px;cursor:help}
+.abr{text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--neutro);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}
 
 /* ---------- glossário e situações (/sobre) ---------- */
 .glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px 48px;margin:12px 0 0;padding:0}
