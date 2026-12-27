@@ -14,7 +14,8 @@
    Em tela estreita (até 860 px), cada rota do painel é medida: nenhum texto abaixo de 13 px, todo controle com pelo
    menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px, nos simuladores aba por aba. E o acabamento: faixas de cadeiras
    com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
-   extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico.
+   extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico. Quando config/site.json tem endereço
+   antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador.
 
    Uso: node testes/navegador.js [endereço-base] [--capturas pasta] [--rotas /,/busca?q=lula] [--falha-esperada regex]
         [--so-interacoes] (pula as rotas e repete só as interações) [--blocos semana,municipios] (só estes blocos de interações)
@@ -29,7 +30,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'endereco'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -1499,6 +1500,34 @@ const letraEToque = () => {
         await cx.close();
       }
       confere(!fora.length, 'as abas da cidade, do estado, do parlamentar e do partido aparecem assim que a página abre, no computador e no celular, e o endereço com uma aba mostra o conteúdo dela', fora);
+    }
+    // o endereço antigo e o novo são atendidos aqui pelo site em teste, com os cabeçalhos dele
+    const { endereco: novo, enderecos_antigos: antigos } = require('../config/site.json');
+    for (const velho of so('endereco', antigos.map(a => 'https://' + a))) {
+      const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: extra }), pg = await ctx.newPage();
+      for (const site of [velho, novo]) await ctx.route(site + '/**', async r => r.fulfill({ response: await ctx.request.get(base + r.request().url().slice(site.length)) }));
+      const CHAVES = ['painel-governo:acompanhar', 'pe-coalizoes-cenarios', 'pe-comissoes-desenho'];
+      const a = { tipo: 'parlamentar', id: 'camara-160541' }, b = { tipo: 'proposicao', id: 'MPV-1381-2026' }, cen = { id: 'teste', nome: 'Teste' }, des = { preset: 'teste' };
+      const abrir = async u => { await pg.goto(u, { waitUntil: 'networkidle', timeout: 60000 }); return [pg.url(), ...await pg.evaluate(ks => ks.map(k => JSON.parse(localStorage.getItem(k))), CHAVES)]; };
+      // guarda pela página de um recorte, que as rotinas leem no endereço antigo e por isso não muda de endereço
+      const guardar = async (site, ...vs) => { const [u] = await abrir(site + '/recortes/hoje.json'); await pg.evaluate(ps => ps.forEach(([k, v]) => localStorage.setItem(k, JSON.stringify(v))), CHAVES.map((k, i) => [k, vs[i]])); return [u]; };
+      const cidade = '/municipio?id=2611606&aba=politica', trazido = '#trouxe=' + encodeURIComponent(JSON.stringify({ [CHAVES[0]]: [b] })) + '&';
+      const veio = {}, certo = {
+        'sem nada guardado': [novo + cidade, null, null, null], 'recorte no endereço antigo': [velho + '/recortes/hoje.json'],
+        'junta sem repetir': [novo + '/sobre#fontes', [a, b], [cen], des], 'uma vez só': [novo + '/', [a], [], des], 'link de outro lugar': [novo + '/sobre', [a], [], des],
+      };
+      try {
+        veio['sem nada guardado'] = await abrir(velho + cidade);
+        await guardar(novo, [a], null, null);
+        veio['recorte no endereço antigo'] = await guardar(velho, [a, b], [cen], des);
+        veio['junta sem repetir'] = await abrir(velho + '/sobre#fontes');
+        await guardar(novo, [a], [], des);
+        veio['uma vez só'] = await abrir(velho + '/');
+        veio['link de outro lugar'] = await abrir(novo + '/sobre' + trazido);
+      } catch (e) { veio.erro = e.message.slice(0, 200); }
+      const ruins = Object.keys(certo).filter(k => JSON.stringify(veio[k]) !== JSON.stringify(certo[k]));
+      confere(!ruins.length, `${velho} leva à mesma página em ${novo}, com o que a pessoa guardou`, { erro: veio.erro, ...Object.fromEntries(ruins.map(k => [k, { veio: veio[k], certo: certo[k] }])) });
+      await ctx.close();
     }
   }
   await nav.close();

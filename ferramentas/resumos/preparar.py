@@ -31,12 +31,14 @@ import sys
 import tempfile
 import urllib.parse
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, RAIZ)
 from coleta.http import baixar, em_paralelo, json_de  # noqa: E402
 
 BRASILIA = ZoneInfo("America/Sao_Paulo")   # a data de leitura e a do lote são as de Brasília, não a do servidor
 
-SITE = "https://painel-governo.vercel.app/recortes/"
+with open(os.path.join(RAIZ, "config", "site.json"), encoding="utf-8") as f:
+    SITE = json.load(f)["endereco"] + "/recortes/"
 CAMARA = "https://dadosabertos.camara.leg.br/api/v2"
 SENADO = "https://legis.senado.leg.br/dadosabertos"
 EM_ANDAMENTO = {"Câmara", "Senado", "Em tramitação", "Congresso", "Sanção"}

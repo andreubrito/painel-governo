@@ -20,9 +20,9 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
 
 ## Passos
 
-`DIA` é a data de Brasília (AAAA-MM-DD). Tudo a partir da raiz do repositório, num ramo `claude/prefeitos-DIA`.
+`DIA` é a data de Brasília (AAAA-MM-DD) e `SITE`, o `endereco` de `config/site.json`. Tudo a partir da raiz do repositório, num ramo `claude/prefeitos-DIA`.
 
-1. Baixe `https://painel-governo.vercel.app/recortes/prefeitos_fila.json` e `prefeitos_cobertura.json`. Se não
+1. Baixe `SITE/recortes/prefeitos_fila.json` e `prefeitos_cobertura.json`. Se não
    abrirem, pare e avise.
 2. Leia a `fila` inteira, começando pela `dúvida`. Para cada município, procure quem está no cargo hoje (veja
    "Onde procurar") e escreva uma leitura.
@@ -57,7 +57,7 @@ A rotina do painel publica `recortes/prefeitos_fila.json`:
    fluxo `filiados` no GitHub: ele diz qual é a mais nova e se a permissão do Google segue de pé. Com lista nova, compare as siglas que
    mudaram com as da edição anterior antes de publicar.
 4. Faça a auditoria: ache o nome de cada município da amostra por uma fonte sua, com data dos últimos 60 dias.
-   Só depois de anotar os 40, abra `https://painel-governo.vercel.app/recortes/municipios.json` e compare. Diferença de
+   Só depois de anotar os 40, abra `SITE/recortes/municipios.json` e compare. Diferença de
    grafia não é erro; pessoa diferente é. Erro achado vira também uma leitura, com `corrige: true`. Com dois erros ou mais, ache a
    causa e corrija a regra ou a fonte antes da edição do mês. Na mesma pesquisa, anote também o partido (`partido_lido` e
    `partido_resultado`: `certo`, `errado` ou `sem_fonte`), só com fonte publicada depois da eleição: é assim que se mede o erro da sigla.

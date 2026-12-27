@@ -1,4 +1,4 @@
-/* Painel de Governo · funções comuns a todas as páginas (sem framework) */
+/* Funções comuns a todas as páginas (sem framework) */
 (function () {
   'use strict';
   const CFG = window.PAINEL || {};
@@ -360,7 +360,7 @@
     const q = v => { const s = v == null ? '' : String(v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const val = (c, l) => (c.csv ? c.csv(l) : c.v ? c.v(l) : l[c.id]);
     const txt = [colunas.map(c => q(c.rot)).join(';')].concat(linhas.map(l => colunas.map(c => q(val(c, l))).join(';'))).join('\r\n');
-    const rodape = `\r\n\r\n"Fonte: ${(CFG.nome || 'Painel de Governo')}, dados públicos. Exportado em ${new Date().toLocaleString('pt-BR')}"`;
+    const rodape = `\r\n\r\n"Fonte: ${CFG.nome}, dados públicos. Exportado em ${new Date().toLocaleString('pt-BR')}"`;
     const blob = new Blob(['﻿' + txt + rodape], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

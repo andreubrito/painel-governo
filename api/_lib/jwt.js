@@ -1,4 +1,4 @@
-// ── Painel de Governo — Helpers de JWT ──────────────────────────────
+// ── Helpers de JWT ──────────────────────────────────────────────────
 // Assina e verifica tokens de magic link (uso único, 7d) e de sessão (cookie, 7d).
 // Algoritmo: HS256 (HMAC-SHA256). Segredo via env var AUTH_JWT_SECRET.
 //
