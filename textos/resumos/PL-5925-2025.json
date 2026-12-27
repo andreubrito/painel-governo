@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5925-2025",
+ "rotulo": "PL 5925/2025",
+ "dica": "Torna crime e infração administrativa aumentar artificialmente o preço de produto ou serviço para simular depois um desconto ou vantagem ao consumidor.",
+ "ficha": "Muda o Código de Defesa do Consumidor para punir o aumento artificial de preços que simula desconto posterior, com detenção de 3 meses a 1 ano e multa. A mesma pena vale para quem manipular ou ocultar o histórico de preços, induzindo o consumidor a erro. A pena aumenta em certos casos, como datas promocionais, bens essenciais e vendas por meio eletrônico. A autoridade administrativa poderá suspender a oferta, mandar corrigir preços, determinar a devolução em dobro do que foi pago indevidamente e aplicar multa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2586830",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3050412"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3050412",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-19",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

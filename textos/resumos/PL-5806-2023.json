@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5806-2023",
+ "rotulo": "PL 5806/2023",
+ "dica": "Exige que instituições financeiras, correspondentes e subcontratados que ofereçam crédito confirmem a identidade e o consentimento de aposentados e pensionistas, sob pena de nulidade da operação, e restringe o crédito a eles feito só por telefone ou telemarketing ativo.",
+ "ficha": "Instituições financeiras, seus correspondentes e subcontratados que ofereçam crédito devem ter verificação adicional para operações pedidas por aposentados e pensionistas, com confirmação obrigatória por tecnologia, como biometria, ou por dupla confirmação e outras alternativas; sem ela, a operação é nula. Veda crédito a esse público feito exclusivamente por telefone ou telemarketing ativo, salvo quando o consumidor pedir expressamente. Vender ou divulgar dados pessoais deles para operações de crédito sem seguir essas regras sujeita o infrator a penalidades.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2408629",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2944617"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2944617",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-08-12",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

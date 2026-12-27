@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4026-2024",
+ "rotulo": "PL 4026/2024",
+ "dica": "Obriga os planos de saúde a cobrir a cirurgia com laser endovenoso para paciente com insuficiência venosa crônica, quando o médico assistente pedir.",
+ "ficha": "Muda a lei dos planos de saúde para incluir na cobertura obrigatória o tratamento cirúrgico com laser endovenoso para paciente com insuficiência venosa crônica. A cobertura depende de solicitação do médico assistente.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2463580",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2487647"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2487647",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2024-10-21",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

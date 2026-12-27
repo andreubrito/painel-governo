@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4001-2024",
+ "rotulo": "PL 4001/2024",
+ "dica": "Obriga as concessionárias de energia elétrica a manter canais de atendimento de emergência 24 horas por dia, com prazos máximos de resposta, e estende a exigência a outras concessionárias de serviços essenciais, como água, gás e telecomunicações.",
+ "ficha": "Exige canais de emergência para falhas críticas no fornecimento de energia, disponíveis 24 horas todos os dias, com resposta remota em no máximo 1 hora e envio de equipes em até 4 horas, e prioridade a hospitais, escolas, órgãos públicos e outras instituições essenciais. A concessionária de energia que descumprir fica sujeita a multa, a redução de tarifa para consumidores afetados por interrupção não resolvida no prazo regulamentar e a suspensão temporária da licença em caso de falhas repetidas e omissão comprovada no suporte. Os mesmos parâmetros de atendimento valem para água, gás, telecomunicações e outros serviços essenciais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2463147",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2486731"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2486731",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2024-10-17",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

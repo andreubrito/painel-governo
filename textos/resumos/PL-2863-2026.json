@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2863-2026",
+ "rotulo": "PL 2863/2026",
+ "dica": "Isenta de custas processuais o pedido, a revisão e a adoção de medidas protetivas para a mulher vítima de violência doméstica e familiar, sem exigir prova de falta de recursos.",
+ "ficha": "Muda a Lei Maria da Penha para isentar de custas processuais a solicitação, a revisão e a adoção de medidas protetivas para a mulher em situação de violência doméstica e familiar. A isenção vale independentemente de a mulher comprovar que não tem condições financeiras de pagar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2630021",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141982"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141982",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-06-03",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

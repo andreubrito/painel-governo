@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2858-2026",
+ "rotulo": "PL 2858/2026",
+ "dica": "Define as informações mínimas que o Cadastro Nacional de Inclusão da Pessoa com Deficiência deve ter e prevê consultas, com sigilo garantido, a dados de interesse das empresas para contratar pessoas com deficiência.",
+ "ficha": "Muda o Estatuto da Pessoa com Deficiência para definir o mínimo que o Cadastro-Inclusão deve registrar, como identificação, CPF, endereço, escolaridade, tipo de deficiência e situação socioeconômica. Assegurada a confidencialidade, prevê mecanismos de consulta a informações de interesse das empresas para a contratação de pessoas com deficiência, conforme regulamento. Os dados também podem ser usados para mapear essas pessoas em cada Estado ou Município.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2629982",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141913"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141913",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-06-03",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

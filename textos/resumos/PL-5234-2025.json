@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5234-2025",
+ "rotulo": "PL 5234/2025",
+ "dica": "Cria regras para influenciadores digitais: proíbe informação enganosa ou falsa e exige avisos em publicidade, em imagens feitas com inteligência artificial e em edições que alterem a forma, o tamanho ou a pele de um corpo.",
+ "ficha": "Define quem é influenciador e o responsabiliza pela veracidade do que publica. Conteúdo que promove bens, serviços ou causas deve trazer a inscrição “publicidade” ou “conteúdo patrocinado”. Edições destinadas a alterar a forma, o tamanho ou a pele de um corpo exigem “imagem editada”, e imagens feitas com inteligência artificial, “imagem virtual”; descumprir essas regras de imagem é crime, com detenção de seis meses a dois anos e multa. Redes sociais, ferramentas de busca e de mensageria instantânea devem ter mecanismos de notificação de conteúdo ilícito e divulgar relatórios públicos de moderação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2572756",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023662"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023662",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-10-16",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

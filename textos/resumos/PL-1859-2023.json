@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1859-2023",
+ "rotulo": "PL 1859/2023",
+ "dica": "Institui atendimento especializado de defesa do consumidor nos aeroportos de capitais e regiões metropolitanas com transporte aéreo público regular.",
+ "ficha": "Muda o Código de Defesa do Consumidor para instituir atendimento especializado em defesa dos consumidores nos aeroportos localizados nas capitais e regiões metropolitanas onde haja operação de transporte aéreo público regular.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2356096",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2258309"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2258309",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-04-13",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

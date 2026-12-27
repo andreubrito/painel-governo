@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5043-2023",
+ "rotulo": "PL 5043/2023",
+ "dica": "Cria o “selo Verde”, obrigatório nas embalagens de óleo lubrificante automotivo que tenham qualquer porcentagem de óleo rerrefinado, isto é, óleo usado que foi tratado para voltar ao mercado.",
+ "ficha": "Cria o “selo Verde” para informar ao consumidor a presença de óleo rerrefinado no lubrificante automotivo. O recipiente deve trazer, em local visível, a inscrição “óleo verde” e a porcentagem desse material. A falta ou irregularidade do selo leva à apreensão do produto, multa de 100 a 1.000 salários mínimos e suspensão da venda pelo fabricante por 6 meses a 1 ano. Até o Poder Executivo adotar um selo padronizado, a empresa poderá criar o seu, seguindo as mesmas regras de local e informação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2397390",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2346734"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2346734",
+ "fonte_lida_em": "2026-12-26",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-10-18",
+ "escrito_em": "2026-12-26",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
