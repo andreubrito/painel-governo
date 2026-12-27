@@ -467,10 +467,10 @@ _S_REGRAS = (
 
 def tipo_votacao(casa, descricao, secreta=False):
     """O que foi a voto numa votação nominal, na mesma lista de DELIBERACOES, para a Câmara e para o Senado."""
-    if casa == "camara":
-        return (deliberacao_camara(descricao) or ("outro",))[0]
     if secreta:
         return "indicacao"
+    if casa == "camara":
+        return (deliberacao_camara(descricao) or ("outro",))[0]
     d = descricao or ""
     tipo = next((t for t, exp in _S_REGRAS if exp.search(d)), "outro")
     if tipo == "texto" and re.match(r"\W*(Vota[çc][ãa]o nominal d[ae]s? )?Emendas? n", d, re.I) and not re.search(r"\(Substitutivo\)", d, re.I):

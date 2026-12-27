@@ -343,6 +343,7 @@ VOTACOES = [
     ("camara", "Aprovada, em segundo turno, a Proposta de Emenda à Constituição n° 221, de 2019. . Sim: 461; Não: 19; Total: 480.", False, "PEC-221-2019", ("turno2", 308)),
     ("camara", "Aprovado o Requerimento de Urgência (Art. 155 do RICD).", False, "PLP-226-2025", ("urgencia", None)),
     ("camara", "Aprovado o Projeto de Lei nº 6.139, de 2023, ressalvado o destaque. Sim: 340; Não: 108; Total: 448.", False, "PL-6139-2023", ("texto_base", None)),
+    ("camara", "Aprovado o Projeto de Decreto Legislativo nº 995, de 2026 (Aprova a indicação do Sr. Rodrigo Otávio Soares Pacheco para o cargo de Ministro do Tribunal de Contas da União). Sim: 404; Não: 61; Abstenção: 1; Total: 466.", True, "PDL-995-2026", ("indicacao", None)),
     ("senado", "Votação nominal do Projeto de Lei Complementar nº 342, de 2026, nos termos do parecer.", False, "PLP-342-2026", ("texto", 41)),
     ("senado", "Votação nominal do Projeto de Lei nº 4.675, de 2025, nos termos do parecer, ressalvados os destaques.", False, "PL-4675-2025", ("texto_base", None)),
     ("senado", "Projeto de Lei Complementar nº 72, de 2024, e Emenda nº 2", False, "PLP-72-2024", ("texto", 41)),

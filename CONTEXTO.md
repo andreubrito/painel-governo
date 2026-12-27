@@ -402,6 +402,18 @@ O André pediu uma avaliação de como melhorar o que o site já tem (uso, compo
 
 **Não conferido:** telão, projetor e aparelho de verdade, e a prévia dentro do WhatsApp.
 
+### Pacote 2: achar e responder
+
+- **A busca acha gente do Executivo, cargos e páginas.** Além de parlamentares, partidos, comissões, cidades e projetos, entram os prefeitos (quem está no cargo e quem saiu, com o motivo), os governadores eleitos, os cargos do Congresso (Mesas, lideranças e presidência de comissão) e as páginas do painel. `busca_prefeitos.json` vem em colunas e só desce quando alguém busca; `PAGINAS`, em `site/js/painel.js`, tem o nome e os sinônimos de cada página. Página nova no menu entra ali: o teste reprova se a busca não achar.
+- **Ordem dos resultados.** Parlamentar com o nome vem antes de prefeito com o mesmo nome. Cargo só conta quando alguém o pede ("verde" é Cleber Verde, e não quem lidera o PV). Nome de página ("vetos", "emendas") não vira mais nome parecido. Regressão feita com os 594 em exercício, de seis jeitos de escrever: ninguém saiu da lista.
+- **Mesas.** `mesa.json` de cada Casa, coletado da API. Sem o arquivo, vale o anterior (`guardar_anterior`, em `coleta/http.py`).
+- **Como votou.** A página de cada votação tem um campo no alto: nome, estado ou partido. A resposta é uma frase com a conta e os nomes. Está na URL (`nome=`), e os filtros da lista de baixo também.
+- **Todos os votos de cada um.** A ficha do parlamentar mostra todas as votações nominais da Casa, com busca por projeto ou assunto (`projeto=`). O voto vai como uma letra por votação (`_votos_em_fila`, em `recortes/gerar.py`), na ordem de `votacoes.json`: os arquivos das fichas caíram de 34 para 21 MB. Como uma letra fora do lugar poria o voto de um projeto em outro, `validar_recortes` compara cada voto da ficha com o da página da votação (620 mil, em 1 segundo) e reprova a publicação se um não bater.
+- **Votação secreta na Câmara.** A escolha para o TCU (02/09/2026) e para o CNJ (29/10/2025) vem com o voto em branco, e o painel dizia que os 513 não votaram. Agora são secretas, como as do Senado, e não contam na participação. A API também manda o voto em branco (conferido em 27/12/2026).
+- **Atalho para a lista.** `Q.achados`: com até cinco resultados, os nomes ficam logo abaixo dos filtros; com mais, há o link "Ir para a lista". Em Votações, Municípios, Proposições e Comissões.
+- **Prazos abre na aba do prazo mais próximo.** Clicar numa aba sempre escreve `aba=`, e os links da capa dizem a aba.
+- **Testes.** Bloco `achar` de `testes/navegador.js` e a regra dos votos na validação.
+
 ## Notas datadas
 
 - **27/12/2026, nome e endereço num arquivo só.** O nome, o selo e o endereço do site saem só de `config/site.json`: páginas, simuladores, CSV, e-mail do login e as ferramentas que leem o site publicado (`ferramentas/prefeitos`, `resumos` e `tom`). Quando o endereço mudar, o que sai de uso entra em `enderecos_antigos`: quem o abre chega à mesma página no novo, com os itens acompanhados, os cenários e o desenho de blocos que guardou no navegador (`site/parciais/endereco.js`), porque o navegador separa por endereço o que guarda. Não troque isso por um desvio no `vercel.json`: as listas se perderiam, e `/recortes`, que as rotinas leem no endereço antigo, sairia do ar.

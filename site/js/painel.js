@@ -588,7 +588,7 @@
     ['/congresso/semana', 'O que se votou', 'Semana a semana, na Câmara e no Senado', 'o que se votou|semana|semanas|balanco da semana'],
     ['/congresso/votacoes', 'Votações e voto com o governo', 'Quem votou como', 'votacoes|votacao|votos|votacoes nominais|votou|governismo|voto com o governo'],
     ['/congresso/proposicoes', 'Proposições do Executivo', 'Os projetos do governo e onde estão', 'proposicoes|proposicao|projetos|projetos do governo|projetos do executivo|projetos de lei'],
-    ['/congresso/bancadas', 'Bancadas', 'Partidos e cadeiras, hoje e em 2027', 'bancadas|bancada|partidos|cadeiras'],
+    ['/congresso/bancadas', 'Bancadas', 'Partidos e cadeiras, hoje e em 2027', 'bancadas|bancada|bancadas e comissoes|partidos|cadeiras'],
     ['/congresso/bancadas#camara', 'Câmara dos Deputados', 'Bancadas, líderes e blocos', 'camara|camara dos deputados|deputados|deputados federais'],
     ['/congresso/bancadas#senado', 'Senado Federal', 'Bancadas, líderes e blocos', 'senado|senado federal|senadores'],
     ['/congresso/bancadas#liderancas', 'Lideranças', 'Governo, Maioria, Minoria e Oposição', 'liderancas|lideres|lider|lideranca'],
@@ -603,7 +603,7 @@
     ['/emendas?aba=areas', 'Emendas por área', 'Saúde, educação e outras', 'emendas por area'],
     ['/emendas?aba=emendas', 'Emendas, uma a uma', 'A lista inteira, com link para o Portal', 'emendas uma a uma|lista de emendas'],
     ['/emendas?aba=novos', 'Empenhos novos', 'O que foi empenhado na última semana', 'empenhos novos|empenhos|empenho'],
-    ['/estados', 'Estados', 'Mapa, governadores eleitos e números', 'estados|estado|governadores|governador|governadora'],
+    ['/estados', 'Estados', 'Mapa, governadores eleitos e números', 'estados|estado|estados e municipios|governadores|governador|governadora'],
     ['/municipios', 'Municípios', 'Mapa e lista de todas as cidades', 'municipios|municipio|cidades|cidade'],
     ['/municipios?aba=prefeitos', 'Prefeitos', 'Quem está no cargo e o partido', 'prefeitos|prefeito|prefeita|prefeitas|prefeituras|prefeitura'],
     ['/municipios?aba=repasses', 'Repasses da União', 'O que a União pagou a cada prefeitura', 'repasses da uniao|repasses|repasse|transferencias'],
@@ -614,8 +614,8 @@
     ['/sobre', 'Fontes e método', 'De onde vem e como se calcula cada número', 'fontes metodo e glossario|fontes e metodo|fontes|metodo|metodologia|sobre'],
     ['/sobre#glossario', 'Glossário', 'Os termos do Congresso e do orçamento', 'glossario|termos|dicionario'],
   ];
-  // o que se compara: sem acento, com hífen e apóstrofo virando espaço ("Embu-Guaçu", "d'Oeste") e 1º igual a 1o
-  const limpa = s => semAcento(s).replace(/['’-]/g, ' ').replace(/º/g, 'o').replace(/ª/g, 'a');
+  // o que se compara: sem acento, com hífen, apóstrofo e vírgula virando espaço ("Embu-Guaçu", "d'Oeste", "Caruaru, PE") e 1º igual a 1o
+  const limpa = s => semAcento(s).replace(/['’,()-]/g, ' ').replace(/º/g, 'o').replace(/ª/g, 'a');
   // palavras que não escolhem ninguém: "prefeito do recife" e "prefeito de recife" são a mesma busca
   const SOLTAS = /^(de|da|do|das|dos|e|no|na|em)$/;
   const CARGOS = ['lider', 'vice', 'presidente', 'secretari', 'suplente', 'representante', 'mesa', 'governo', 'maioria', 'minoria', 'oposicao', 'feminina'];

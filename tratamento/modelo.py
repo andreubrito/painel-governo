@@ -438,18 +438,19 @@ class Modelo:
         b = f"{self.base}/camara"
         q = f"""
             with v as (select * from read_parquet('{b}/votacoes.parquet') where siglaOrgao = 'PLEN'),
-                 n as (select idVotacao, count(*) n from read_parquet('{b}/votos.parquet') group by 1),
+                 n as (select idVotacao, count(*) n, count(voto) ditos from read_parquet('{b}/votos.parquet') group by 1),
                  vp as (select idVotacao, proposicao_siglaTipo t, proposicao_numero num, proposicao_ano a, proposicao_ementa em
                         from read_parquet('{b}/votacoes_proposicoes.parquet')
                         qualify row_number() over (partition by idVotacao order by proposicao_siglaTipo in ('REQ', 'REC'), try_cast(proposicao_id as bigint)) = 1),
                  g as (select idVotacao, any_value(orientacao) o from read_parquet('{b}/orientacoes.parquet') where siglaBancada = 'Governo' group by 1)
             select v.id, v.data, v.dataHoraRegistro, v.descricao, v.aprovacao, v.votosSim, v.votosNao, v.votosOutros, v.idEvento,
-                   v.ultimaApresentacaoProposicao_idProposicao, vp.t, vp.num, vp.a, vp.em, g.o, n.n
+                   v.ultimaApresentacaoProposicao_idProposicao, vp.t, vp.num, vp.a, vp.em, g.o, n.n, n.ditos,
+                   v.ultimaApresentacaoProposicao_descricao
             from v join n on n.idVotacao = v.id left join vp on vp.idVotacao = v.id left join g on g.idVotacao = v.id
             order by v.dataHoraRegistro"""
         idx_cam = {p["camara"]["id"]: k for k, p in self.props.items()}
         for r in self.con.execute(q).fetchall():
-            (vid, data, dh, desc, aprov, s, n, o, evento, idprop, t, num, a, em, og, nv) = r
+            (vid, data, dh, desc, aprov, s, n, o, evento, idprop, t, num, a, em, og, nv, ditos, apresentacao) = r
             k = chave_prop(t, num, a) if t and num and a else idx_cam.get(int(idprop)) if idprop and idprop.isdigit() else None
             vid2 = f"camara-{vid}"
             self.votacoes[vid2] = {
@@ -457,14 +458,19 @@ class Modelo:
                 "resultado": _resultado_camara(aprov, desc),
                 "placar": {"sim": int(s or 0), "nao": int(n or 0), "outros": int(o or 0)}, "registrados": nv,
                 "orient_gov": _orient(og), "prop": k, "prop_ementa": ementa_atual(em), "evento": evento,
+                # na votação secreta (a escolha para o TCU ou o CNJ), a Câmara publica o placar e quem votou, com o voto em branco: ninguém faltou
+                "secreta": not ditos,
+                # a eleição para um conselho não tem projeto, e a descrição da votação só traz o placar: o nome dela está no que foi apresentado
+                "titulo": None if ditos or k else next(iter(re.findall(r'"([^"]+)"', apresentacao or "")), None),
                 "url": f"https://www.camara.leg.br/presenca-comissoes/votacao-portal?reuniao={evento}&itemVotacao={vid.split('-')[-1]}" if evento and evento != "0" else None,
                 "url_api": f"https://dadosabertos.camara.leg.br/api/v2/votacoes/{vid}",
             }
             if k and k in self.props:
                 self.props[k]["votacoes"].append(vid2)
         ids = set(v["cod"] for v in self.votacoes.values() if v["casa"] == "camara")
+        abertas = {vid for vid in ids if not self.votacoes[f"camara-{vid}"]["secreta"]}
         for vid, dep, voto, part, uf in self.con.execute(f"select idVotacao, deputado_id, voto, deputado_siglaPartido, deputado_siglaUf from read_parquet('{b}/votos.parquet')").fetchall():
-            if vid in ids:
+            if vid in abertas:
                 self.votos[f"camara-{vid}"].append((f"camara-{dep}", _voto(voto), partido(part), uf))
         orient = defaultdict(list)
         for vid, banc, o in self.con.execute(f"select idVotacao, siglaBancada, orientacao from read_parquet('{b}/orientacoes.parquet')").fetchall():
@@ -476,8 +482,8 @@ class Modelo:
         if existe(self.base, "camara", "votacoes_recentes.json"):
             for v in ler(self.base, "camara", "votacoes_recentes.json"):
                 vid2 = f"camara-{v['id']}"
-                if vid2 in self.votacoes or not v.get("votos"):
-                    continue
+                if vid2 in self.votacoes or not any(x.get("tipoVoto") for x in v.get("votos") or []):
+                    continue   # sem voto nenhum, ou secreta, que na API vem sem placar: entra com o arquivo anual, no dia seguinte
                 cont = Counter(_voto(x.get("tipoVoto")) for x in v["votos"])
                 og = next((o.get("orientacaoVoto") for o in v.get("orientacoes", []) if o.get("siglaPartidoBloco") == "Governo"), None)
                 self.votacoes[vid2] = {"id": vid2, "casa": "camara", "cod": v["id"], "data": v["data"], "hora": (v.get("dataHoraRegistro") or "")[11:16],

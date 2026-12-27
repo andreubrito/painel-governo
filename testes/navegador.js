@@ -14,7 +14,8 @@
    Em tela estreita (até 860 px), cada rota do painel é medida: nenhum texto abaixo de 13 px, todo controle com pelo
    menos 44 px de altura de toque e todo link fora de frase com pelo menos 24 px, nos simuladores aba por aba. E o acabamento: faixas de cadeiras
    com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
-   extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico. Quando config/site.json tem endereço
+   extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico. A busca acha toda página do menu, quem ocupa
+   um cargo e quem está na prefeitura; a votação responde como votou um nome ou um estado; e a ficha acha o voto por projeto. Quando config/site.json tem endereço
    antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador.
 
    Uso: node testes/navegador.js [endereço-base] [--capturas pasta] [--rotas /,/busca?q=lula] [--falha-esperada regex]
@@ -1598,7 +1599,7 @@ const letraEToque = () => {
             cargo('Presidente da Câmara', 'presidente da câmara'); cargo('Presidente do Senado', 'presidente do senado'); cargo('Líder do Governo', 'líder do governo');
             if (h) { let id = 0; const i = h.id.findIndex((d, i) => { id += d; return h.situacao[i] === '1' && m.slice(0, 200).some(x => +x[0] === id); }), c = m.find(x => +x[0] === id); if (i >= 0) l.push([`prefeito de ${c[1]} ${c[2]}`, ['/municipio?id=' + c[0]]]); }
             l.push(['emendas', ['/emendas']], ['vetos', ['/congresso/prazos?aba=vetos']], ['glossário', ['/sobre#glossario']]);
-            const ind = await P.indiceLeve(), menu = [...document.querySelectorAll('#nav a[href^="/"]')].map(a => [a.textContent.trim(), a.getAttribute('href')]);
+            const ind = await P.indiceLeve(), menu = [...document.querySelectorAll('#nav a[href^="/"]')].map(a => [a.textContent.trim(), a.getAttribute('href')]).filter(([t]) => t !== 'Resumo');   // "Resumo" é a primeira aba de Emendas, e não o nome de uma página
             return { l, menu: menu.length, semPagina: menu.filter(([t, u]) => !P.procurar(ind, t).itens.slice(0, 7).some(x => x.t === 'a' && (x.id === u || x.id.split('#')[0] === u))) };
           });
           confere(casos.menu > 20 && !casos.semPagina.length, `${L} a busca acha pelo nome cada uma das ${casos.menu} páginas do menu`, casos.semPagina);

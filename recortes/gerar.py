@@ -232,7 +232,7 @@ class Recortes:
     def _rot_vot(self, v):
         if v.get("prop"):
             return rotulo_prop(v["prop"])
-        return curto(v.get("descricao"), 60)
+        return v.get("titulo") or curto(v.get("descricao"), 60)
 
     # ------------------------------------------------------------------ votações e governismo
     def _votacoes(self):

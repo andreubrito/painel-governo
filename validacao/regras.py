@@ -398,14 +398,31 @@ def validar_recortes(saida, cont):
             (ok if soma == b["em_exercicio"] else erro)(f"{casa}: soma das bancadas ({soma}) igual aos parlamentares em exercício ({b['em_exercicio']})")
         idx = {p["id"] for p in _ler(saida, "parlamentares.json")["parlamentares"]}
         vot = _ler(saida, "votacoes.json")["votacoes"]
-        sem_votos, sem_ligacao = 0, 0
-        for v in vot[:400]:
-            d = _ler(saida, f"votacao/{v['id']}.json")
-            if not d["votos"] and not v["sec"]:
+        # a fila de votos de cada ficha tem uma letra por votação da Casa, na ordem de votacoes.json: uma letra fora do lugar poria o voto de um
+        # projeto em outro. Por isso cada voto de cada votação é comparado com a letra da ficha, e o total de letras com o total de votos
+        filas = {pid: _ler(saida, f"parlamentar/{pid}.json").get("votos") for pid in idx}
+        total = {c: sum(1 for v in vot if v["casa"] == c) for c in ("camara", "senado")}
+        lugar, sem_votos, sem_ligacao, lidos, trocados = {"camara": 0, "senado": 0}, 0, 0, 0, 0
+        for i, v in enumerate(vot):
+            d, casa = _ler(saida, f"votacao/{v['id']}.json"), v["casa"]
+            if i < 400 and not d["votos"] and not v["sec"]:
                 sem_votos += 1
-            sem_ligacao += sum(1 for x in d["votos"] if f"{v['casa']}-{x[0]}" not in idx)
+            for cod, voto, part, _ in d["votos"]:
+                pid = f"{casa}-{cod}"
+                if pid not in idx:
+                    sem_ligacao += 1
+                    continue
+                f = filas[pid] or {"v": "", "p": []}
+                trocados += len(f["v"]) != total[casa] or f["v"][lugar[casa]] != voto or [x for n, x in f["p"] if n <= lugar[casa]][-1:] != [part]
+                lidos += 1
+            lugar[casa] += 1
         (ok if sem_votos == 0 else aviso)(f"votações recentes sem votos individuais: {sem_votos}")
         (ok if sem_ligacao == 0 else erro)(f"votos sem parlamentar correspondente: {sem_ligacao}")
+        letras = sum(len(f["v"]) - f["v"].count(".") for f in filas.values() if f)
+        (ok if trocados == 0 and letras == lidos else erro)(f"votos da ficha do parlamentar iguais aos da página de cada votação: {lidos - trocados} de {lidos}" + (f", com {letras} nas fichas" if letras != lidos else ""))
+        partidos = _ler(saida, "votacoes_partidos.json")
+        orientadas = {v["id"] for v in vot if v["og"] in ("S", "N") and not v["sec"]}
+        (ok if set(partidos) == orientadas else erro)(f"votos por partido nas {len(orientadas)} votações com orientação do governo: {len(set(partidos) & orientadas)}")
         hoje = dt.date.today().isoformat()
         fut = sum(1 for v in vot if (v["data"] or "") > hoje)
         (ok if fut == 0 else erro)(f"votações com data futura: {fut}")
