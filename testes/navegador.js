@@ -1292,7 +1292,7 @@ const letraEToque = () => {
         const co = await pg.evaluate(() => { const b = document.getElementById('prefeitos'); return b ? [...b.querySelectorAll('.regs strong')].map(x => x.textContent).concat([...b.querySelectorAll('#tProva tbody tr, #tProva .blk')].map(x => x.textContent)) : []; });
         confere(co.length === 7 && co.every(x => /\d/.test(x)), `${L} a saúde dos dados mostra quantos prefeitos estão confirmados e com que prova`, co);
         await vai('/emendas?aba=municipios&uf=PE'); await pg.waitForSelector('#tMun a');
-        const em = await pg.evaluate(() => ({ sem: /R\$ [\d,]+ (bilhões|milhões) com cidade definida, em \d+ municípios/.test(document.getElementById('cif').innerText.replace(/\s+/g, ' ')), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
+        const em = await pg.evaluate(() => ({ sem: /R\$ [\d,]+ [bm]ilh(ão|ões) com cidade definida, em \d+ municípios/.test(document.getElementById('cif').innerText.replace(/\s+/g, ' ')), links: document.querySelectorAll('#tMun a[href^="/municipio?id=26"]').length, fora: document.querySelectorAll('#tMun a[href^="/municipio?id="]:not([href*="=26"])').length }));
         confere(em.sem && em.links >= 20 && !em.fora, `${L} emendas por município, com a frase do que tem cidade definida`, em);
         // resumo das emendas: o cartão de quem mandou e o ano trocam a página inteira e ficam na URL; os cartões somam o total; cada
         // autor aparece com a foto, ou com as iniciais quando a foto não baixou (PAINEL.sem_foto)
