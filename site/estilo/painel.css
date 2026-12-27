@@ -970,9 +970,9 @@ html:has(.jan[open]){overflow:hidden}
 .blk__f{margin-top:12px;padding-left:16px;border-left:2px solid var(--ponto);font-size:15px}
 /* últimas votações: para cima, o que o Governo orientou; para baixo, o contrário */
 .abaixo{margin-top:26px}
-.mks{display:flex;height:56px;margin:8px -1.5px 0;background:linear-gradient(var(--line-2),var(--line-2)) 0 50%/100% 1px no-repeat;--cor:var(--area)}
+.mks{display:flex;height:56px;margin:8px 0 0;background:linear-gradient(var(--line-2),var(--line-2)) 0 50%/100% 1px no-repeat;--cor:var(--area)}
 .mks.cam{--cor:var(--camara)}.mks.sen{--cor:var(--senado)}
-.mks a{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-start;padding:0 1.5px}.mks a::after{content:"";position:absolute;inset:-8px 0}   /* as áreas de clique se encostam */
+.mks a{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-start;padding:0 1.5px}.mks a:first-child{padding-left:0}.mks a:last-child{padding-right:0}.mks a::after{content:"";position:absolute;inset:-8px 0}   /* as áreas de clique se encostam */
 .mks a::before{content:"";width:100%;height:26px;border-radius:2px;background:var(--cor)}
 .mks .df{align-items:flex-end}.mks .df::before{background:var(--critica)}
 .mks .sr{align-items:center}.mks .sr::before{height:3px;background:var(--neutro)}

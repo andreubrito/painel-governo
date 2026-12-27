@@ -436,6 +436,18 @@ O André pediu uma avaliação de como melhorar o que o site já tem (uso, compo
 - **Registro da rotina.** Qualquer pessoa lê os registros do GitHub: a publicação escreve só o resultado e, se falha, a mensagem da Vercel sem os endereços.
 - **Testes.** `testes/conferir_publicacao.py`; em `testes/navegador.js`, as duas etapas de Municípios (bloco `municipios`) e a visita (bloco `endereco`).
 
+### Pacote 5: celular e acabamento
+
+- **Quadro secundário recolhido no celular** (até 860 px). A página marca o quadro com `Q.rec('nome', html)` (ou `Q.subrec`, para um pedaço que começa em `h3`) e chama `P.recolhe(raiz)` depois de desenhar: o título vira um botão que abre e fecha. O nome guarda o que foi aberto, então um filtro que redesenha a tela não fecha o quadro. Abrem sozinhos: o alvo de uma âncora, de um link do índice "Nesta página" e a impressão. Em tela larga não há botão. Gráfico dentro de quadro recolhido só se desenha quando ele se abre.
+- **Cidade e estado no celular.** Os números do alto vão para uma faixa que desliza, dentro da primeira aba (`poeFatos`, em `abasDaFicha`), e as abas ficam logo abaixo do nome. Alturas em telas de 844 px, antes e depois: estado 13 e 6, cidade 11 e 5, Votações 18 e 6, Municípios 12 e 6, Bancadas 12 e 7, Emendas 10 e 7, Proposições 10 e 6.
+- **Listas no celular** podem começar mais curtas: `noCelular: [limite, passo]` em `P.tabela`.
+- **Um estilo para cada coisa** (regra escrita no `painel.css`, antes de `.lnk`). Nome em lista ou tabela: tinta, sem sublinhado. Link no meio de um texto (`.liga`) e página de fora (`.ext`): a cor do texto, com sublinhado fino. Ação, "Baixar CSV" incluído (`.ver`, `.lnk` e o abre e fecha): petróleo, sem sublinhado. Botão com borda (`.bt`): o que muda a página ou leva a outra.
+- **Método recolhido.** `P.comoCalcula(texto, âncora de Sobre)` põe a explicação num "Como é calculado", igual em Hoje, Votações, Bancadas, partido e parlamentar. No papel sai aberto.
+- **Réguas da ficha do parlamentar** (`Q.reguaTracos`) vão sempre de 0 a 100%: antes, cada uma começava num número, e só parecia dar para comparar.
+- **Bancadas** escreve embaixo do gráfico, na ordem do desenho, os partidos sem espaço para o nome. **Proposições** mostra a comissão pela sigla, com o nome inteiro na dica (`P.orgaoCurto`); o CSV leva o nome inteiro.
+- **Marcas de votação** (`.mks`): as áreas de clique se encostam e passam da altura do desenho; no toque, o primeiro diz qual é a votação e o segundo abre.
+- **Testes.** Bloco `acabamento` em `testes/navegador.js`.
+
 ## Notas datadas
 
 - **27/12/2026, nome e endereço num arquivo só.** O nome, o selo e o endereço do site saem só de `config/site.json`: páginas, simuladores, CSV, e-mail do login e as ferramentas que leem o site publicado (`ferramentas/prefeitos`, `resumos` e `tom`). Quando o endereço mudar, o que sai de uso entra em `enderecos_antigos`: quem o abre chega à mesma página no novo, com os itens acompanhados, os cenários e o desenho de blocos que guardou no navegador (`site/parciais/endereco.js`), porque o navegador separa por endereço o que guarda. Não troque isso por um desvio no `vercel.json`: as listas se perderiam, e `/recortes`, que as rotinas leem no endereço antigo, sairia do ar.

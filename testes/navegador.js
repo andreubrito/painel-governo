@@ -183,16 +183,16 @@ const letraEToque = () => {
       try {
         // voltar do detalhe: abre mais linhas, entra numa votação e volta
         await pg.goto(base + '/congresso/votacoes', { waitUntil: 'networkidle', timeout: 60000 });
-        await pg.click('#tVot [data-mais]');
         const item = await pg.evaluate(() => (document.querySelector('#tVot .blocos') ? '#tVot .blk' : '#tVot tbody tr'));
-        const antes = await pg.locator(item).count();
+        let antes = 0;
+        do { await pg.click('#tVot [data-mais]'); antes = await pg.locator(item).count(); } while (antes < 100);   // no celular a lista começa mais curta
         const alvo = pg.locator(item).nth(80).locator('a').first();
         await alvo.scrollIntoViewIfNeeded();
         const y = await pg.evaluate(() => Math.round(scrollY));
         await alvo.click(); await pg.waitForLoadState('networkidle');
         await pg.goBack(); await pg.waitForLoadState('networkidle'); await pg.waitForTimeout(1500);
         const d1 = await pg.evaluate(i => ({ y: Math.round(scrollY), itens: document.querySelectorAll(i).length }), item);
-        confere(antes >= 150 && d1.itens === antes && Math.abs(d1.y - y) <= 40, `${String(w).padStart(4)} voltar do detalhe mantém as linhas abertas e o ponto da página`, { antes, y, depois: d1 });
+        confere(antes >= 100 && d1.itens === antes && Math.abs(d1.y - y) <= 40, `${String(w).padStart(4)} voltar do detalhe mantém as linhas abertas e o ponto da página`, { antes, y, depois: d1 });
         // o mesmo pelo link “Votações” da trilha da página da votação
         await pg.locator(item).nth(80).locator('a').first().click(); await pg.waitForLoadState('networkidle');
         await pg.click('.trilha a[href="/congresso/votacoes"]'); await pg.waitForLoadState('networkidle'); await pg.waitForTimeout(1500);
@@ -692,6 +692,8 @@ const letraEToque = () => {
       };
       try {
         await pg.goto(base + '/congresso/votacoes', { waitUntil: 'networkidle', timeout: 60000 });
+        const larga = w > 860, inicio = await pg.locator('#tVot tbody tr, #tVot .blk').count();   // no celular a lista começa com 12 linhas e abre as demais de 50 em 50
+        if (!larga) await pg.click('#tVot [data-mais]');
         const a = await pg.evaluate(async () => {
           const [d, res] = await Promise.all(['votacoes', 'resumos/votacoes'].map(async n => (await fetch(`/recortes/${n}.json`)).json()));
           const l = t => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(), g = {}, idDe = x => new URL(x.href).searchParams.get('id');
@@ -706,7 +708,7 @@ const letraEToque = () => {
           return { linhas: tela.length, unicas: new Set(tela.map(e => e.v.g)).size, erros, total: d.votacoes.length, grupos: Object.keys(g).length, conta: document.querySelector('#tVot .contagem').textContent,
             abrir: com && com.v.id, filhas: com && g[com.v.g].length - 1, votacao: um && { id: um.v.id, ap: um.v.ap, resumo: l(res[um.v.prop]), n: g[um.v.g].length } };
         });
-        confere(a.linhas === 50 && a.unicas === 50 && !a.erros.length && a.conta === `${a.total.toLocaleString('pt-BR')} votações nominais, juntadas por projeto`, `${L} votações juntas: ${a.total} votações em ${a.grupos} linhas, cada uma com o resumo, o nome de uso e a frase de resultado do projeto`, a);
+        confere(inicio === (larga ? 50 : 12) && a.linhas === (larga ? 50 : 62) && a.unicas === a.linhas && !a.erros.length && a.conta === `${a.total.toLocaleString('pt-BR')} votações nominais, juntadas por projeto`, `${L} votações juntas: ${a.total} votações em ${a.grupos} linhas, cada uma com o resumo, o nome de uso e a frase de resultado do projeto`, { inicio, ...a });
         const abre = pg.locator(`#tVot [data-filhas="${a.abrir}"]`), conta = () => pg.evaluate(() => ({ filhas: document.querySelectorAll('#tVot tr.filha, #tVot .vt--f').length, foco: (document.activeElement.dataset || {}).filhas, sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
         const alto = (await abre.boundingBox()).height;
         await abre.click(); const c1 = { ...await conta(), aberta: await abre.getAttribute('aria-expanded'), txt: await abre.textContent() };
@@ -1278,7 +1280,7 @@ const letraEToque = () => {
         if (await pg.isVisible('.filtros__bt')) await pg.click('.filtros__bt');   // no celular os campos ficam atrás do botão
         await pg.selectOption('[name="porte"]', ''); await pg.waitForTimeout(200);
         const li = await pg.evaluate(() => ({ url: location.search, n: document.querySelector('#total b').textContent, links: document.querySelectorAll('#t a[href^="/municipio?id=26"]:not([href*="aba="])').length }));   // o "a confirmar" também leva à ficha
-        confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === 50, `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
+        confere(+n1 >= 1 && +n1 < 10 && li.n === '185' && li.url === '?uf=PE' && li.links === (w > 860 ? 50 : 15), `${L} os filtros da lista valem e vão para a URL`, { n1, ...li });
         // a página abre com a primeira parte dos dados: a frase, o mapa e os gráficos não esperam a lista, que chega depois; quem troca de corte antes disso espera
         const segunda = '**/recortes/municipios_2.json*'; let solta; await pg.route(segunda, async r => { await new Promise(k => { solta = k; }); r.continue(); });
         await pg.goto(base + '/municipios', { waitUntil: 'domcontentloaded', timeout: 60000 }); await pg.waitForFunction(() => { const c = document.querySelector('#mapaM canvas'); return c && c.width > 300; }, null, { timeout: 20000 }); await pg.waitForTimeout(300);
@@ -1290,6 +1292,7 @@ const letraEToque = () => {
         // os gráficos do alto somam o total e filtram a lista
         await vai('/municipios?medida=populacao');
         const ba = await pg.evaluate(() => { const k = t => +t.replace(/\D/g, ''), b = [...document.querySelectorAll('#cif [data-f="porte"] > b')].map(x => k(x.textContent)); return { total: k(document.querySelector('#total b').textContent), soma: b.reduce((a, x) => a + x, 0), maiores: b[4], regioes: [...document.querySelectorAll('#cif [data-f="regiao"] > b')].reduce((a, x) => a + k(x.textContent), 0) }; });
+        if (w <= 860) await pg.click('#cif [data-rec="porte"] .rec');   // no celular o quadro por tamanho começa recolhido
         await pg.click('#cif [data-f="porte"][data-v="5"]'); await pg.waitForTimeout(200);
         const bb = await pg.evaluate(() => ({ url: location.search, lista: document.querySelector('#t .contagem').textContent, ligado: document.querySelector('#cif [data-f="porte"][data-v="5"]').getAttribute('aria-pressed') }));
         confere(ba.total > 5500 && ba.total === ba.soma && ba.total === ba.regioes && /porte=5/.test(bb.url) && /medida=populacao/.test(bb.url) && bb.lista.startsWith(`${ba.maiores} `) && bb.ligado === 'true', `${L} Municípios: as barras por tamanho e por região somam o total (${ba.total}) e filtram a lista`, { ...ba, ...bb });
