@@ -925,7 +925,14 @@ class Recortes:
         for i, sem in enumerate(semanas):
             materias = []
             for k, lst in por_semana[sem].items():
-                lst.sort(key=lambda e: (e["data"], e.get("hora") or "", e["id"]))
+                # nas duas Casas no mesmo dia, a hora não diz a ordem (a do Senado é a da abertura da sessão): quem manda o texto à outra vem antes
+                antes = {}
+                for d in {e["data"] for e in lst if e["casa"] == "camara"} & {e["data"] for e in lst if e["casa"] == "senado"}:
+                    manda = [c for c, fim in (("camara", " ao Senado"), ("senado", " à Câmara"))
+                             if (self._frase(c, k, [e for e in lst if e["data"] == d and e["casa"] == c]) or ["", ""])[1].endswith(fim)]
+                    if len(manda) == 1:
+                        antes[d] = manda[0]
+                lst.sort(key=lambda e: (e["data"], e["casa"] != antes.get(e["data"], e["casa"]), e.get("hora") or "", e["id"]))
                 casas, atual = [], None
                 for e in lst:   # passagens seguidas pela mesma Casa ficam juntas (Câmara, depois Senado, depois Câmara de novo)
                     if atual is None or atual["casa"] != e["casa"]:
@@ -947,7 +954,7 @@ class Recortes:
                 tipo = k.split("-")[0]
                 cid = (conhecidas.get(k) or {}).get("camara_id")
                 url_sen = next((e.get("url") for e in lst if e.get("url")), None)
-                p = m.props.get(k) or {}
+                p, vetada = m.props.get(k) or {}, self._vetada(k, (conhecidas.get(k) or {}).get("ementa"))
                 fase, sit, sit_data, sit_casa = situacao(k)
                 reg = next((e["reg"] for e in lst if e.get("reg")), None)
                 materias.append({
@@ -956,7 +963,7 @@ class Recortes:
                     "fase": fase, "sit": sit, "sit_data": sit_data, "sit_casa": sit_casa,
                     "url_camara": f"https://www.camara.leg.br/propostas-legislativas/{cid}" if cid else None,
                     "url_senado": url_sen or ((p.get("senado") or {}).get("url")),
-                    "materia": self._vetada(k, (conhecidas.get(k) or {}).get("ementa")), "reg": reg, "decide": any(c["decide"] for c in casas), "casas": casas,
+                    "materia": vetada, "ap": self._apelidos().get(vetada or k), "reg": reg, "decide": any(c["decide"] for c in casas), "casas": casas,
                     # grupo: decidida (o Plenário aprovou ou rejeitou o texto), passo (urgência, requerimento, matéria retirada
                     # ou adiada) e outra (resolução do Senado, mensagem, ofício: matérias internas de uma Casa)
                     "grupo": "outra" if tipo not in self.PESO_TIPO else "decidida" if any(c["decide"] for c in casas) else "passo",
@@ -1005,7 +1012,7 @@ class Recortes:
             it.update(extra)
         return it
 
-    PESO_DESFECHO = {"aprovado": 0, "rejeitado": 1, "passo": 2, "adiado": 3, "nao": 4}
+    PESO_DESFECHO = {"aprovado": 0, "veto": 0, "rejeitado": 1, "passo": 2, "adiado": 3, "nao": 4}
 
     def _sem_repetir(self, itens):
         """A Câmara traz uma linha por requerimento ou destaque da mesma proposição (a sessão de 16/12/2026 tinha 98 linhas
@@ -1180,8 +1187,9 @@ class Recortes:
         for e in eventos:
             e["itens"] = self._sem_repetir(e["itens"])
             for i in e["itens"]:
-                if self._vetada(i["chave"], i.get("ementa")):
-                    i["materia"] = self._vetada(i["chave"], i["ementa"])
+                vetada = self._vetada(i["chave"], i.get("ementa"))
+                if vetada:   # o nome de uso do projeto vetado é o do veto
+                    i.update({"materia": vetada} | ({"apelido": self._apelidos()[vetada]} if self._apelidos().get(vetada) else {}))
             e["estado"] = estado_evento(e.get("situacao"))   # marcada, andamento, encerrada, adiada ou cancelada
         self._desfechos(eventos)
         eventos.sort(key=lambda e: (e["data"], e.get("hora") or "", e["casa"]))

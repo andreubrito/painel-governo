@@ -25,7 +25,7 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
-                              desfecho_item, desfecho_item_senado, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
+                              desfecho_item, desfecho_passagem, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
                               data_da_norma, movimento_mandato, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, resultado_do_veto, sem_repeticao, situacao_da_fase, tipo_votacao, ultima_saida, votos_necessarios)
 from coleta.camara import numeros_antigos  # noqa: E402
 from recortes.municipios import nome_no_historico  # noqa: E402
@@ -378,10 +378,36 @@ ITENS = [
     ("Aprovada a Redação Final.", ["aprovado", "Redação final aprovada"]),
     ("", None),
 ]
-# resultado e destino registrados pelo Senado ou pela sessão conjunta → o mesmo rótulo
-ITENS_SENADO = [
-    ("aprovado", "A matéria vai à Câmara dos Deputados.", ["aprovado", "Aprovado, vai à Câmara"]), ("aprovado", "A matéria vai à sanção.", ["aprovado", "Aprovado, vai à sanção"]),
-    ("aprovado", None, ["aprovado", "Aprovado"]), ("nao_concluida", None, ["adiado", "Votação não concluída"]), (None, None, None),
+# decisões de uma passagem pelo Plenário → a frase que todas as telas usam (textos reais). Câmara: (tipo, resultado) de cada votação e o
+# relato da sessão na agenda; Senado e Congresso: resultado, texto, destino e linhas da ata
+PASSAGENS_CAMARA = [
+    ("PLP", [("texto_base", "aprovado"), ("destaque", "mantido"), ("redacao", "aprovado")], ["aprovado", "Aprovado, vai ao Senado"], ["aprovado", "Aprovado, vai ao Senado"]),
+    ("PLP", [("texto_base", "aprovado"), ("destaque", "mantido"), ("redacao", "aprovado")], None, ["aprovado", "Aprovado"]),
+    ("PLP", [("urgencia", "aprovado"), ("texto_base", "aprovado")], None, ["aprovado", "Texto-base aprovado"]),
+    ("PL", [("texto_base", "aprovado")], ["adiado", "Votação não concluída"], ["passo", "Texto-base aprovado, votação não concluída"]),
+    ("PEC", [("turno1", "aprovado"), ("destaque", "retirado"), ("intersticio", "aprovado"), ("turno2", "aprovado"), ("redacao", "aprovado")], None, ["aprovado", "Aprovada em segundo turno"]),
+    ("PEC", [("turno1", "aprovado")], None, ["aprovado", "Aprovada em primeiro turno"]),
+    ("PL", [("emendas_senado", "aprovado"), ("emendas_senado", "rejeitado"), ("redacao", "aprovado")], None, ["aprovado", "Mudanças do Senado aprovadas em parte"]),
+    ("REP", [("requerimento", "rejeitado"), ("parecer", "rejeitado")], None, ["rejeitado", "Parecer rejeitado"]),
+    ("PL", [("urgencia", "aprovado")], None, ["passo", "Urgência aprovada"]), ("PL", [("destaque", "mantido")], None, ["passo", "Destaque votado"]),
+    ("PL", [], ["adiado", "Retirado de pauta"], ["adiado", "Retirado de pauta"]),
+]
+PASSAGENS_SENADO = [
+    ("PL", "aprovado", "Aprovado o projeto, com as correções comunicadas pela Câmara dos Deputados, ressalvado o destaque.", "A matéria retorna à Câmara dos Deputados.", [], ["aprovado", "Aprovado, volta à Câmara"]),
+    ("PL", "rejeitado", "Rejeitada a Emenda nº 2, destacada.", "A matéria vai à sanção.", [], ["aprovado", "Aprovado, vai à sanção"]),
+    ("PL", "aprovado", "Aprovado o projeto, com a Emenda nº 1, de redação, ressalvado o destaque.", None, [], ["aprovado", "Texto-base aprovado"]),
+    ("PL", "rejeitado", "Rejeitado o requerimento.", None, ["Objeto da deliberação: Requerimento nº 857, de 2024, de iniciativa de Líderes, que solicita urgência para a matéria.", "Resultado: Rejeitado o requerimento."], ["passo", "Urgência rejeitada"]),
+    ("PEC", "aprovado", "Aprovado o requerimento", None, ["Objeto da deliberação: Requerimento nº 863, de 2026, de Líderes, que solicita calendário especial para a Proposta."], ["passo", "Requerimento aprovado"]),
+    ("PEC", "aprovado", "Aprovada a proposta, em primeiro turno, ressalvados os destaques.", None, [], ["aprovado", "Aprovada em primeiro turno"]),
+    ("PL", "rejeitado", "Rejeitado o Substitutivo da Câmara.", None, [], ["rejeitado", "Mudanças da Câmara rejeitadas"]),
+    ("MSF", "rejeitado", "Rejeitada a indicação.", "A matéria vai ao Arquivo.", [], ["rejeitado", "Indicação rejeitada"]),
+    ("PEC", "retirado", None, None, [], ["adiado", "Retirada de pauta"]), ("PL", "nao_concluida", None, None, [], ["adiado", "Votação não concluída"]), ("PL", None, None, None, [], None),
+    # na sessão conjunta, "aprovado" é o veto mantido, inteiro ou só nos trechos que foram a voto
+    ("VET", "aprovado", "Mantido o Veto nº 30 de 2024.", None, [], ["veto", "Veto mantido"]),
+    ("VET", "aprovado", "Mantidos os dispositivos 26.25.01 a 26.25.13.", None, [], ["veto", "Veto mantido nos trechos votados"]),
+    ("VET", "aprovado", "Mantido o dispositivo 48.25.01.", "O dispositivo rejeitado vai à promulgação.", [], ["veto", "Veto mantido em parte"]),
+    ("VET", "rejeitado", "Rejeitado.", "O Veto rejeitado vai à promulgação.", ["Objeto da deliberação: Veto 64, de 2022, dispositivo 64.2022.044"], ["veto", "Veto derrubado no trecho votado, que vai à promulgação"]),
+    ("VET", "rejeitado", "Rejeitado o veto.", "O veto vai à promulgação.", [], ["veto", "Veto derrubado, vai à promulgação"]),
 ]
 # nome completo da lei gerada → como se cita e a data dela
 NORMAS = [
@@ -507,13 +533,18 @@ def main():
     for texto, esperado in ITENS:
         if desfecho_item(texto) != esperado:
             falhas.append(f"item da pauta {texto[:60]!r}: esperado {esperado}, veio {desfecho_item(texto)}")
-    for res, destino, esperado in ITENS_SENADO:
-        if desfecho_item_senado(res, destino) != esperado:
-            falhas.append(f"item do Senado {res!r} / {destino!r}: esperado {esperado}, veio {desfecho_item_senado(res, destino)}")
+    for sigla, votos, relato, esperado in PASSAGENS_CAMARA:
+        veio = desfecho_passagem("camara", sigla, [{"tipo": t, "res": r} for t, r in votos], relato)
+        if veio != esperado:
+            falhas.append(f"passagem de {sigla} pela Câmara {votos}: esperado {esperado}, veio {veio}")
+    for sigla, res, texto, destino, linhas, esperado in PASSAGENS_SENADO:
+        veio = desfecho_passagem("senado", sigla, [{"res": res, "texto": texto, "destino": destino, "linhas": linhas}])
+        if veio != esperado:
+            falhas.append(f"passagem de {sigla} pelo Senado ou pelo Congresso {texto!r}: esperado {esperado}, veio {veio}")
     for nome, curta, data in NORMAS:
         if (norma_curta(nome), data_da_norma(nome)) != (curta, data):
             falhas.append(f"norma {nome!r}: esperado {(curta, data)}, veio {(norma_curta(nome), data_da_norma(nome))}")
-    print(f"pauta: {len(ITENS)} relatos da Câmara e {len(ITENS_SENADO)} resultados do Senado")
+    print(f"pauta: {len(ITENS)} relatos da Câmara; resultado de cada projeto: {len(PASSAGENS_CAMARA)} passagens pela Câmara e {len(PASSAGENS_SENADO)} pelo Senado e pelo Congresso")
     print(f"votações: {len(VOTACOES)} tipos, {len(RESULTADOS)} resultados e {len(BANCADAS)} nomes de bancada")
     print(f"o que se votou: {len(DELIB_CAMARA)} decisões da Câmara, {len(CITADAS)} proposições citadas e {len(DESFECHO_SENADO)} desfechos do Senado e do Congresso")
     print(f"regras: {len(EVENTOS)} situações de evento, {len(MANDATOS)} registros de mandato, {len(CAMARA)} tramitações, {len(SENADO)} situações do Senado, {len(PRAZOS) + 1} casos de prazo, "

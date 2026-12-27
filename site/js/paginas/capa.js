@@ -63,11 +63,9 @@
     if (sess.length === 1) A.unshift([esc(P.hora(sess[0].hora) || 'Hoje'), `${esc(sess[0].tipo || 'Sessão')} no ${onde(sess[0])}`]);
     else if (sess.length) A.unshift(['Hoje', `Sessões: ${sess.map(e => `${onde(e)}${e.hora ? `, ${esc(P.hora(e.hora))}` : ''}`).join('; ')}`]);
     (h.mpvs_novas || []).forEach(m => A.push([quando(m.data, h.hoje), `${lProp(m.chave)}, medida provisória nova`]));
-    // votações de plenário: uma por proposição, a mais nova e, no mesmo dia, a que mais decide (o texto antes do destaque e do requerimento)
-    const vistas = new Set(), ordem = ['turno2', 'texto', 'emendas_senado', 'texto_base', 'turno1', 'redacao', 'urgencia', 'destaque', 'emenda'], peso = v => { const i = ordem.indexOf(v.tp); return i < 0 ? 99 : i; };
-    (h.votacoes || []).filter(v => v.prop && v.res).sort((a, b) => b.data.localeCompare(a.data) || peso(a) - peso(b)).forEach(v => {
-      if (vistas.has(v.prop)) return; vistas.add(v.prop);
-      B.push([quando(v.data, h.hoje), `${CASA[v.casa]} ${Q.decidiu(v)}`]);
+    // votações de Plenário: uma linha por projeto em cada Casa, com o que ficou decidido sobre ele, na mesma frase das outras telas
+    Q.porProjeto((h.votacoes || []).filter(v => v.prop && v.res)).sort((a, b) => b.data.localeCompare(a.data) || (a.k || 0) - (b.k || 0)).forEach(v => {
+      B.push([quando(v.data, h.hoje), `${lProp(v.prop, v.rot)}${v.ap ? `, ${esc(v.ap)},` : ''} ${v.casa === 'camara' ? 'na Câmara' : 'no Senado'}: ${esc(Q.minuscula((v.fim || [])[1] || Q.resultado(v)))}`]);
     });
     (h.mudancas || []).forEach(m => B.push([quando(m.data, h.hoje), (t => `${lPar(m.id, m.nome)} ${t[0].toLowerCase()}${t.slice(1)}`)(Q.trocou(m))]));
     (h.andamentos || []).filter(a => a.nivel === 'alto').forEach(a => B.push([quando(a.data.slice(0, 10), h.hoje), `${lProp(a.chave)}, ${esc(P.frase(a.rotulo).toLowerCase())}`]));

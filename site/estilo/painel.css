@@ -952,7 +952,18 @@ html:has(.jan[open]){overflow:hidden}
 .vt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .vts > .vt:last-child{border-bottom:0}
 .tab .vts{margin:0}.tab .vt{padding:1px 0}
-.vt b{font-weight:400;text-align:right}.vt .plc{grid-column:1/-1}.vt .sub:last-child{text-align:right;white-space:nowrap}
+.vt b{font-weight:400;text-align:right}.vt .plc{grid-column:1/-1}.vt > .sub:last-child{text-align:right;white-space:nowrap}
+/* o projeto numa lista: número, nome de uso e, embaixo, do que trata, em até três linhas (o texto inteiro está na ficha) */
+.apl{font-weight:500}.vt .vt__q .apl{text-align:left;font-weight:500}
+.dqt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin-top:2px}
+/* as outras votações do mesmo projeto: o botão que abre e fecha e as linhas guardadas, menores que a principal */
+.lnk.filhas{display:block;font-size:14px;margin-top:2px}
+.tab tr.filha td{padding-top:7px;padding-bottom:7px;font-size:14px;background:var(--tinta)}
+.tab tr.filha .larga a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.vt--p b .sub{display:block}.vt--p > :is(.filhas,.mais){grid-column:1/-1}.vt--p > .filhas{justify-self:start}
+.vt > .vt__m.sub{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;text-align:left}.vt__m > :last-child{flex:none}
+.vt--f{padding-left:16px;border-left:2px solid var(--ponto)}.tab .vt--f{padding:8px 0 8px 16px}
+.blk__f{margin-top:12px;padding-left:16px;border-left:2px solid var(--ponto);font-size:15px}
 /* últimas votações: para cima, o que o Governo orientou; para baixo, o contrário */
 .mks{display:flex;gap:3px;height:56px;margin-top:8px;background:linear-gradient(var(--line-2),var(--line-2)) 0 50%/100% 1px no-repeat;--cor:var(--area)}
 .mks.cam{--cor:var(--camara)}.mks.sen{--cor:var(--senado)}
@@ -1025,6 +1036,7 @@ html:has(.jan[open]){overflow:hidden}
 /* ficha de proposição: a fase em destaque com o prazo que corre, e o caminho com um passo por Casa */
 .cabf__ap{font-size:22px;line-height:30px;font-weight:300;margin-top:4px}.cabf__ap + .cabf__sub{margin-top:8px}.cabf__sub{max-width:92ch}
 .fch .cabf__de{margin-top:8px}
+.emenof{margin-top:12px;max-width:75ch}.emenof b{font-weight:500}
 .q > h2 + :is(.em-poucas,.onde){margin-top:12px}.onde{font-size:32px;line-height:40px;font-weight:300;letter-spacing:-.025em;overflow-wrap:anywhere}.onde + p{margin-top:2px}.onde__com,.onde__rel{margin-top:14px}.onde ~ .sit-exp{margin-top:14px}
 .tramita dl{margin:0}.tramita dl > div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:0 16px;padding:10px 0;border-bottom:1px solid var(--line)}.tramita dl > div:last-child{border-bottom:0}.tramita dt{color:var(--sec);font-size:15px;line-height:22px}.tramita dd{margin:0;overflow-wrap:anywhere}
 .corre{margin-top:18px}.corre > div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-bottom:8px}.corre b{font-weight:400}

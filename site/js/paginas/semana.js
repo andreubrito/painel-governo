@@ -14,25 +14,15 @@
   const curto = s => { const a = new Date(s + 'T12:00:00'), b = new Date(fimDe(s) + 'T12:00:00');
     return a.getMonth() === b.getMonth() ? `${a.getDate()} a ${b.getDate()}/${b.getMonth() + 1}/${b.getFullYear()}` : `${a.getDate()}/${a.getMonth() + 1} a ${b.getDate()}/${b.getMonth() + 1}/${b.getFullYear()}`; };
 
-  // o que a Câmara decidiu, em palavras: verbo pelo resultado e objeto pelo tipo de decisão (recortes/leitura.py)
-  const VERBO = { aprovado: 'aprovou', rejeitado: 'rejeitou', mantido: 'manteve', retirado: 'retirou' };
-  function objeto(t) {
-    switch (t) {
-      case 'texto': return 'o texto';
-      case 'texto_base': return P.termo('texto-base', 'o texto-base') + ', com destaques a votar';
-      case 'turno1': return P.termo('turno', 'em primeiro turno');
-      case 'turno2': return P.termo('turno', 'em segundo turno');
-      case 'emendas_senado': return P.termo('casa-revisora', 'as mudanças feitas pelo Senado');
-      case 'redacao': return P.termo('redacao-final', 'a redação final');
-      case 'urgencia': return P.termo('regime-urgencia', 'a urgência');
-      case 'pressupostos': return P.termo('pressupostos-mp', 'a relevância e a urgência da medida provisória');
-      case 'intersticio': return P.termo('intersticio', 'a dispensa do interstício');
-      case 'preferencia': return P.termo('preferencia', 'uma preferência');
-      case 'recurso': return P.termo('recurso', 'um recurso');
-      case 'requerimento': return P.termo('requerimento', 'um requerimento');
-      case 'emenda': return P.termo('emenda', 'uma emenda');
-      default: return 'uma decisão';
-    }
+  // o que o Plenário decidiu, na frase pronta que todas as telas usam (recortes/leitura.py, desfecho_passagem), com o termo que o
+  // glossário explica; na matéria interna sem frase, o texto oficial
+  const NA_FRASE = [[/^Texto-base/, 'texto-base'], [/^Urgência/, 'regime-urgencia'], [/(primeiro|segundo) turno$/, 'turno'], [/^Mudanças do Senado/, 'casa-revisora'], [/^Recurso/, 'recurso'], [/^Requerimento/, 'requerimento'],
+    [/^Emenda/, 'emenda'], [/^Parecer/, 'parecer'], [/^Veto/, 'veto'], [/sanção$/, 'sancao'], [/promulgação$/, 'promulgacao'], [/^Retirad[oa] de pauta/, 'retirada-pauta'], [/^Adiad[oa]$/, 'adiamento']];
+  function decidiu(c) {
+    const f = (c.fim || [])[1], a = f && NA_FRASE.find(([re]) => re.test(f));
+    if (f) return a ? f.replace(a[0], t => P.termo(a[1], t)) : esc(f);
+    const e = [...c.ev].reverse().find(x => x.r === 'aprovado' || x.r === 'rejeitado') || c.ev[c.ev.length - 1];
+    return esc(e.x || resultado(e) || 'Decisão sem texto na fonte');
   }
   // o que veio junto da decisão principal, com a concordância de cada termo
   const EXTRA = { turno1: ['primeiro turno', 'o'], turno2: ['segundo turno', 'o'], emendas_senado: ['mudanças do Senado', 'as'], redacao: ['redação final', 'a'],
@@ -47,15 +37,12 @@
     return { aprovado: 'aprovado', rejeitado: 'rejeitado', retirado: 'retirado de pauta', adiado: 'adiado', discussao: 'em discussão', nao_concluida: 'discussão não concluída', prejudicado: 'prejudicado' }[e.r] || '';
   }
 
-  // uma linha por passagem da proposição por uma Casa: o que se decidiu de principal e o que veio junto
-  function passagem(c, tipos) {
+  // uma linha por passagem da proposição por uma Casa: o que ficou decidido e, na Câmara, o que veio junto
+  function passagem(c) {
     const ev = c.ev;
     if (c.casa === 'camara') {
-      const pr = ev[c.principal || 0];
-      // a Câmara vota as emendas do Senado em blocos: com um aprovado e outro rejeitado, o que passou foi uma parte
-      const partes = pr.t === 'emendas_senado' && new Set(ev.filter(e => e.t === pr.t).map(e => e.r)).size > 1;
-      const frase = partes ? `aprovou parte ${objeto(pr.t).replace('as mudanças', 'das mudanças')}` : `${VERBO[pr.r] || 'votou'} ${objeto(pr.t)}`;
-      const resto = ev.filter(e => e !== pr && !(partes && e.t === pr.t));
+      // as mudanças do Senado são votadas em blocos, e a frase já conta todos
+      const pr = ev[c.principal || 0], resto = ev.filter(e => e !== pr && !(pr.t === 'emendas_senado' && e.t === pr.t));
       const conta = (t, f) => resto.filter(e => e.t === t && (!f || f(e))).length;
       const extras = [];
       const nd = conta('destaque');
@@ -76,14 +63,10 @@
       const vs = ev.filter(e => e.v).flatMap(e => e.v);
       const pv = (pr.v || [])[0];
       if (vs.length > (pv ? 1 : 0)) extras.push(`${pl(vs.length, 'votação nominal', 'votações nominais')} ao todo`);
-      return `<li class="sv__casa">${tagCasa('camara')} <span>${frase}${extras.length ? `<span class="sub">Também: ${extras.join('; ')}</span>` : ''}</span>${barra(pv, 'camara')}</li>`;
+      return `<li class="sv__casa">${tagCasa('camara')} <span>${decidiu(c)}${extras.length ? `<span class="sub">Também: ${extras.join('; ')}</span>` : ''}</span>${barra(pv, 'camara')}</li>`;
     }
-    // Senado e Congresso: o resultado como a Casa escreve, o destino e o placar
-    const decisivo = [...ev].reverse().find(e => e.r === 'aprovado' || e.r === 'rejeitado') || ev[ev.length - 1];
-    const dest = [...ev].reverse().find(e => e.dest);
-    const txt = decisivo.x || resultado(decisivo) || 'Decisão sem texto na fonte';
-    const vs = decisivo.v || [];
-    return `<li class="sv__casa">${tagCasa(c.casa)} <span>${esc(txt)}${dest && dest.dest !== txt ? ' ' + esc(dest.dest) : ''}${vs.length > 1 ? `<span class="sub">Placares: ${placares(vs)}</span>` : ''}</span>${vs.length === 1 ? barra(vs[0], c.casa) : ''}</li>`;
+    const vs = ev.flatMap(e => e.v || []);
+    return `<li class="sv__casa">${tagCasa(c.casa)} <span>${decidiu(c)}${vs.length > 1 ? `<span class="sub">Placares: ${placares(vs)}</span>` : ''}</span>${vs.length === 1 ? barra(vs[0], c.casa) : ''}</li>`;
   }
 
   // todas as decisões, na ordem, com o texto oficial e o placar
@@ -97,18 +80,19 @@
   }
 
   function materiaHtml(m, sem, ds, compacto) {
-    const r = ds[m.k];
+    const r = ds[m.k] || ds[m.materia];   // no veto, o resumo é o do projeto vetado
+    const veto = m.materia ? `Veto ${/^veto total/i.test(m.ementa) ? 'total' : 'parcial'} ao ${lProp(m.materia)}. ` : '';
     const url = m.casas[0].casa === 'camara' ? (m.url_camara || m.url_senado) : (m.url_senado || m.url_camara);
     const titulo = m.na_base ? lProp(m.k) : url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(m.rot)}</a> <small>página oficial</small>` : esc(m.rot);
-    const explica = r ? `<p class="item__txt sv__txt">${esc(r[0])}</p><p class="sv__selo">Resumo · ${esc(P.seloResumo(r[1], r[2], r[3]))}</p>`
+    const explica = r ? `<p class="item__txt sv__txt">${veto}${esc(r[0])}</p><p class="sv__selo">Resumo · ${esc(P.seloResumo(r[1], r[2], r[3]))}</p>`
       : m.ementa ? `<p class="item__txt sv__txt"><span class="sv__rot">Ementa oficial</span> ${esc(m.ementa)}</p>` : '';
     const ult = m.casas[m.casas.length - 1].ev.slice(-1)[0].d;
     const sit = m.sit && m.sit_data && m.sit_data >= ult
       ? `<p class="item__txt">Situação em ${ddmm(m.sit_data)}: ${P.situacaoHtml(m.sit_casa || 'camara', m.sit)}</p>` : '';
     const reg = m.reg ? `<p class="item__txt sv__nota">Na Câmara, estas votações foram registradas na ${esc(rotProp(m.reg))}; a descrição oficial do resultado cita a ${esc(m.rot)}.</p>` : '';
     const prim = m.casas[0].ev[0].d;
-    return `<li class="sv" id="m-${esc(m.k)}"><div class="sv__a"><div class="item__tit">${titulo}${m.exec ? ' <span class="tag tag--exec">Executivo</span>' : ''}<span class="sv__dia">${esc(P.maiuscula(P.diaSemana(prim).replace('-feira', '')))}, ${ddmm(prim)}</span></div>
-      ${compacto ? '' : explica}</div><div class="sv__b"><ul class="sv__casas">${m.casas.map(c => passagem(c, sem.tipos)).join('')}</ul>${reg}${sit}${compacto ? '' : todas(m, sem.tipos, sem.termos)}</div></li>`;
+    return `<li class="sv" id="m-${esc(m.k)}"><div class="sv__a"><div class="item__tit">${titulo}${m.ap ? ` ${esc(m.ap)}` : ''}${m.exec ? ' <span class="tag tag--exec">Executivo</span>' : ''}<span class="sv__dia">${esc(P.maiuscula(P.diaSemana(prim).replace('-feira', '')))}, ${ddmm(prim)}</span></div>
+      ${compacto ? '' : explica}</div><div class="sv__b"><ul class="sv__casas">${m.casas.map(passagem).join('')}</ul>${reg}${sit}${compacto ? '' : todas(m, sem.tipos, sem.termos)}</div></li>`;
   }
 
   // o ano em colunas, uma por semana, com as proposições decididas; a escolhida em cor cheia. Semana sem coluna não teve decisão

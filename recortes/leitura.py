@@ -641,11 +641,14 @@ def _no_senado(sigla, decisoes):
     destino = next((e["destino"] for e in reversed(decisoes[decisoes.index(fim):]) if e.get("destino")), None)
     res, t, vai = fim.get("res"), fim.get("texto") or "", destino_item(destino)
     if sigla == "VET" and res in ("aprovado", "rejeitado"):
-        # na sessão conjunta, "aprovado" é o veto mantido, e o destino é o da parte derrubada
-        varios, um = re.search(r"\bdispositivos\b", t, re.I), re.search(r"\bdispositivo\b", t, re.I)
+        # na sessão conjunta, "aprovado" é o veto mantido, e o destino é o da parte derrubada. Vai a voto o veto inteiro ou só alguns
+        # trechos (os dispositivos), ditos no resultado ou no objeto da deliberação
+        objeto = next((x for x in reversed(fim.get("linhas") or []) if x.startswith("Objeto da deliberação")), "")
+        trecho = re.search(r"\bdispositivo(s?)\b", f"{t} {objeto}", re.I)
+        onde = trecho and ("nos trechos votados" if trecho[1] else "no trecho votado")
         if res == "aprovado":
-            return ["veto", "Veto mantido em parte" if destino or re.search(r"rejeitad", t, re.I) else "Dispositivos mantidos" if varios else "Dispositivo mantido" if um else "Veto mantido"]
-        return ["veto", "Dispositivos derrubados, vão à promulgação" if varios else "Dispositivo derrubado, vai à promulgação" if um else "Veto derrubado, vai à promulgação"]
+            return ["veto", "Veto mantido em parte" if destino or re.search(r"rejeitad", t, re.I) else f"Veto mantido {onde}" if onde else "Veto mantido"]
+        return ["veto", f"Veto derrubado {onde}, que {'vão' if trecho[1] else 'vai'} à promulgação" if onde else "Veto derrubado, vai à promulgação"]
     if vai:   # a matéria só segue adiante depois de aprovada, ainda que a última decisão tenha sido rejeitar uma emenda
         return ["aprovado", f"Aprovado, {vai}"]
     if res in ("aprovado", "rejeitado"):
