@@ -133,6 +133,8 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs__conta{display:none}
   .cs__bt{display:inline-flex}
   .cs__busca input,.cs__busca--capa input{font-size:16px}  /* abaixo de 16 pixels o iPhone amplia a página ao focar o campo */
+  .cs__busca--capa{padding:0 4px 0 18px;gap:10px}
+  .cs__busca--capa > button{height:44px;padding:0 18px;border-radius:22px}
   .cs-nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--branco);border-top:1px solid var(--line);border-bottom:1px solid var(--line-2);box-shadow:0 18px 32px var(--sombra)}
   .cs-nav.aberta{display:block;max-height:calc(100vh - var(--pe-topo));max-height:calc(100dvh - var(--pe-topo));overflow-y:auto;overscroll-behavior:contain}
   .cs-nav__areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 28px;padding:10px var(--m) 18px}
@@ -154,8 +156,6 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs__nome{line-height:19px}
   .cs__selo{line-height:17px}
   .cs__bt{padding:0 13px}
-  .cs__busca--capa{padding:0 4px 0 18px;gap:10px}
-  .cs__busca--capa > button{height:44px;padding:0 18px;border-radius:22px}
 }
 @media screen and (max-width:380px){
   .cs__nome{font-size:15px}
