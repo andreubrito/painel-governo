@@ -27,7 +27,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from recortes.leitura import (EM_ANDAMENTO, ESTADOS, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, deliberacao_camara,  # noqa: E402
                               desfecho_item, desfecho_passagem, desfecho_senado, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda,
-                              data_da_norma, movimento_mandato, nome_bancada, nome_orgao, norma_curta, prazo_resolvido, proposicao_citada, resultado_do_veto, sem_repeticao, situacao_da_fase, tipo_votacao, ultima_saida, votos_necessarios)
+                              data_da_norma, movimento_mandato, nome_bancada, nome_orgao, norma_curta, passagens, prazo_resolvido, proposicao_citada, resultado_do_veto, sem_repeticao, situacao_da_fase, tipo_votacao, ultima_saida, votos_necessarios)
 from coleta.camara import numeros_antigos  # noqa: E402
 from recortes.municipios import nome_no_historico  # noqa: E402
 from recortes.regiao import _folga, meio  # noqa: E402
@@ -393,6 +393,15 @@ PASSAGENS_CAMARA = [
     ("PL", [("urgencia", "aprovado")], None, ["passo", "Urgência aprovada"]), ("PL", [("destaque", "mantido")], None, ["passo", "Destaque votado"]),
     ("PL", [], ["adiado", "Retirado de pauta"], ["adiado", "Retirado de pauta"]),
 ]
+# decisões seguidas, (Casa, dia, resultado) → como se repartem em passagens: a Casa e quantas decisões cada uma tem
+REPARTIDAS = [
+    # PL 1893/2026: a urgência em 15/12, o texto em 16/12 e, no meio, a retirada de pauta no Senado, que não decide nada
+    ([("camara", "2026-12-15", "aprovado"), ("senado", "2026-12-16", "retirado"), ("camara", "2026-12-16", "aprovado"), ("camara", "2026-12-16", "mantido"), ("camara", "2026-12-16", "aprovado")],
+     [("camara", 4), ("senado", 1)]),
+    # a volta do projeto com as mudanças do Senado é outra passagem; a mesma Casa um mês e um dia depois, também
+    ([("camara", "2026-12-07", "aprovado"), ("senado", "2026-12-09", "aprovado"), ("camara", "2026-12-10", "aprovado")], [("camara", 1), ("senado", 1), ("camara", 1)]),
+    ([("camara", "2026-05-05", "aprovado"), ("camara", "2026-06-04", "aprovado"), ("camara", "2026-07-05", "aprovado")], [("camara", 2), ("camara", 1)]),
+]
 PASSAGENS_SENADO = [
     ("PL", "aprovado", "Aprovado o projeto, com as correções comunicadas pela Câmara dos Deputados, ressalvado o destaque.", "A matéria retorna à Câmara dos Deputados.", [], ["aprovado", "Aprovado, volta à Câmara"]),
     ("PL", "rejeitado", "Rejeitada a Emenda nº 2, destacada.", "A matéria vai à sanção.", [], ["aprovado", "Aprovado, vai à sanção"]),
@@ -538,6 +547,10 @@ def main():
         veio = desfecho_passagem("camara", sigla, [{"tipo": t, "res": r} for t, r in votos], relato)
         if veio != esperado:
             falhas.append(f"passagem de {sigla} pela Câmara {votos}: esperado {esperado}, veio {veio}")
+    for votos, esperado in REPARTIDAS:
+        veio = [(c, len(l)) for c, l in passagens([{"casa": c, "data": d, "res": r} for c, d, r in votos])]
+        if veio != esperado:
+            falhas.append(f"decisões repartidas em passagens {votos}: esperado {esperado}, veio {veio}")
     for sigla, res, texto, destino, linhas, esperado in PASSAGENS_SENADO:
         veio = desfecho_passagem("senado", sigla, [{"res": res, "texto": texto, "destino": destino, "linhas": linhas}])
         if veio != esperado:
@@ -596,9 +609,9 @@ def main():
               f"{len(h['andamentos'])} proposições com andamento ({pesos.count(0)} de peso, {pesos.count(2)} só de protocolo)")
         # quem precisa de 308, 257, 49 ou 41 votos Sim: o resultado publicado tem de bater com a conta em toda votação
         votacoes = json.load(open(os.path.join(a.recortes, "votacoes.json"), encoding="utf-8"))
-        nominais, passagens = votacoes["votacoes"], votacoes["passagens"]
+        nominais, resultados = votacoes["votacoes"], votacoes["passagens"]
         # a frase de resultado do projeto é a mesma na lista e na página de cada votação, e em O que se votou, quando a passagem dele cabe na semana
-        fim = {v["id"]: passagens[v["g"]] for v in nominais if v.get("g") is not None}
+        fim = {v["id"]: resultados[v["g"]] for v in nominais if v.get("g") is not None}
         outra = [v for v in fim if (json.load(open(os.path.join(a.recortes, "votacao", f"{v}.json"), encoding="utf-8")).get("fim") or None) != fim[v]]
         if outra:
             falhas.append(f"votação com um resultado do projeto na lista e outro na página: {outra[:5]}")
@@ -617,7 +630,7 @@ def main():
                     iguais += sum(f == c["fim"] for f in frases)
                     if not perto and any(f != c["fim"] for f in frases):
                         outra.append((s, x["k"], c["fim"], frases[0]))
-        print(f"resultado do projeto: {len(passagens)} passagens com votação nominal; {iguais} de {len(fim)} votações com a mesma frase na lista e em O que se votou")
+        print(f"resultado do projeto: {len(resultados)} passagens com votação nominal; {iguais} de {len(fim)} votações com a mesma frase na lista e em O que se votou")
         if outra or iguais < 0.9 * len(fim):
             falhas.append(f"projeto com um resultado na lista de votações e outro em O que se votou: {outra[:5]}")
         com_min = [v for v in nominais if v.get("min") and v.get("res")]

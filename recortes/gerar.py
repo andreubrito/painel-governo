@@ -14,8 +14,8 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from recortes.leitura import (DELIBERACOES, DIAS_DA_PASSAGEM, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, apensada_a, desfecho_item,
-                              desfecho_passagem, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, movimento_mandato, nome_bancada, nome_orgao, norma_curta, data_da_norma, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase,
+from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, apensada_a, desfecho_item,
+                              desfecho_passagem, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, movimento_mandato, nome_bancada, nome_orgao, norma_curta, data_da_norma, passagens, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase,
                               tipo_votacao, ultima_saida, votos_necessarios)
 from recortes import capa
 from recortes import discursos as disc
@@ -933,17 +933,13 @@ class Recortes:
                     if len(manda) == 1:
                         antes[d] = manda[0]
                 lst.sort(key=lambda e: (e["data"], e["casa"] != antes.get(e["data"], e["casa"]), e.get("hora") or "", e["id"]))
-                casas, atual = [], None
-                for e in lst:   # passagens seguidas pela mesma Casa ficam juntas (Câmara, depois Senado, depois Câmara de novo)
-                    if atual is None or atual["casa"] != e["casa"]:
-                        atual = {"casa": e["casa"], "ev": [], "dec": []}
-                        casas.append(atual)
+                casas = [{"casa": c, "ev": [], "dec": parte} for c, parte in passagens(lst)]   # Câmara, depois Senado, depois Câmara de novo
+                for atual, e in ((c, e) for c in casas for e in c["dec"]):
                     x = {"d": e["data"], "h": e.get("hora"), "t": e.get("tipo"), "r": e.get("res"), "x": limpo(e.get("texto")), "v": placar(e.get("vid") or [])}
                     for a, b in (("reg", "reg"), ("cita", "cita"), ("linhas", "l"), ("destino", "dest"), ("sessao", "s"), ("papel", "p")):
                         if e.get(a):
                             x[b] = [limpo(y) for y in e[a]] if a == "linhas" else e[a]
                     atual["ev"].append({kk: vv for kk, vv in x.items() if vv not in (None, [], "")})
-                    atual["dec"].append(e)
                 for c in casas:
                     c["fim"] = self._frase(c["casa"], k, c.pop("dec"))
                     cod = (c["fim"] or [""])[0]
@@ -1072,26 +1068,17 @@ class Recortes:
         return desf
 
     def _passagens(self):
-        """votação nominal → (frase de resultado, votações em ordem de peso) da passagem da proposição pelo Plenário daquela Casa: as decisões com até
-        DIAS_DA_PASSAGEM entre uma e a seguinte, sem decisão da outra Casa no meio. É o que junta numa linha só o texto, os destaques, os
+        """votação nominal → (frase de resultado, votações em ordem de peso) da passagem da proposição pelo Plenário daquela Casa (passagens, em
+        leitura.py). É o que junta numa linha só o texto, os destaques, os
         dois turnos e a urgência, e deixa à parte a volta do projeto com as mudanças do Senado."""
         por, self.ultima, self.passagem = defaultdict(list), {}, {}
         for e in getattr(self.m, "deliberacoes", None) or []:
             por[e["k"]].append(e)
-        dia = lambda e: dt.date.fromisoformat(e["data"]).toordinal()
         partes = []
         for k, l in por.items():
             l.sort(key=lambda e: (e["data"], e.get("hora") or "", e["id"]))
-            aberta = {}
-            for e in l:
-                c = e["casa"]
-                if e.get("res") in ("aprovado", "rejeitado"):   # a outra Casa decidiu: a passagem anterior por esta acabou
-                    aberta = {c: aberta[c]} if c in aberta else {}
-                if c not in aberta or dia(e) - dia(aberta[c][-1]) > DIAS_DA_PASSAGEM:
-                    aberta[c] = []
-                    partes.append((c, k, aberta[c]))
-                aberta[c].append(e)
-                self.ultima[(c, k)] = e
+            partes += [(c, k, parte) for c, parte in passagens(l)]
+            self.ultima.update({(e["casa"], k): e for e in l})
         # em cada passagem, da votação que mais decide (o texto antes do destaque e da urgência) à que menos decide. Entre duas do mesmo tipo,
         # vem antes a que teve o resultado da passagem, porque as mudanças do Senado são votadas em blocos, e depois a mais nova
         vots = self.m.votacoes

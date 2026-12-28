@@ -283,7 +283,7 @@ const letraEToque = () => {
         confere(p2.marcado && p2.visiveis === p2.recolhidos && p2.sobra <= 0, `${L} Pauta: o filtro da URL abre os cancelados e adiados`, p2);
         // licença, posse e troca de partido em palavras: quase nunca há as três no dia do teste, por isso entram aqui
         // (24/12/2026: a licença viraria "Giacobo foi do para o" na capa)
-        // o resto do dia sai: com prazo e sessão, a faixa da capa só mostra duas das três
+        // o resto do dia sai: o quadro da capa mostra até três linhas por assunto
         const so3 = Object.fromEntries(['votacoes', 'andamentos', 'mpvs_novas', 'vetos_novos', 'prazos_7', 'prazos_folga', 'pauta_hoje', 'pauta_semana', 'fora_hoje'].map(k => [k, []]).concat([['proximo_evento', null]]));
         await pg.route('**/recortes/hoje.json', async r => {
           const resp = await r.fetch(), j = await resp.json(), m = (id, nome, x) => ({ id, nome, data: j.desde, casa: 'camara', ...x });
@@ -307,7 +307,7 @@ const letraEToque = () => {
           const [h, z] = await Promise.all(['hoje', 'prazos'].map(x => fetch(`/recortes/${x}.json`).then(r => r.json()))), dia = P.hojeISO(), falta = d => Math.round((Date.parse(d.slice(0, 10)) - Date.parse(dia)) / 864e5);
           const br = d => d.split('-').reverse().join('/'), ids = l => [...new Set(l.map(a => new URLSearchParams(a.search).get('id')))].sort().join();
           const esperados = [...h.prazos_7, ...(h.prazos_folga || [])].filter(p => falta(p.fim) >= 0 && falta(p.fim) <= 7), cont = l => l.reduce((o, d) => ({ ...o, [d]: (o[d] || 0) + 1 }), {});
-          return { dia: br(dia), coleta: br(h.hoje), capa: (document.querySelector('#capaHoje') || {}).innerText, data: (document.querySelector('#hojeData') || {}).textContent, hojeVence: esperados.filter(p => falta(p.fim) === 0).length,
+          return { dia: br(dia), coleta: br(h.hoje), capa: (document.querySelector('#capaHoje') || {}).innerText, venceJa: [...document.querySelectorAll('#capaHoje .ja > span:first-child')].some(x => x.textContent === 'Hoje'), data: (document.querySelector('#hojeData') || {}).textContent, hojeVence: esperados.filter(p => falta(p.fim) === 0).length,
             // os prazos de hoje a daqui a sete dias, por data, e o que o calendário mostra; na lista, nenhum que já passou
             esperados: JSON.stringify(Object.entries(cont(esperados.map(p => p.fim.slice(0, 10)))).sort()), calendario: JSON.stringify([...document.querySelectorAll('.cal [data-dia]')].map(b => [b.dataset.dia, +b.querySelector('b').textContent.replace(/\D/g, '')]).filter(x => falta(x[0]) <= 7).sort()),
             passados: [...h.prazos_7].filter(p => p.chave && falta(p.fim) < 0 && ids([...document.querySelectorAll('#prazosDia .item__tit a[href^="/proposicao"]')]).split(',').includes(p.chave)).map(p => p.chave), primeiro: (c => c && `${c.dateTime} ${c.textContent}`)(document.querySelector('.cal .hoje .cal__d')),
@@ -315,7 +315,7 @@ const letraEToque = () => {
         };
         const a = await le('/', dado), b = await le('/congresso', dado), c = await le('/congresso/prazos?aba=mpv', dado);
         const dd = Number(a.dia.slice(0, 2)), [cd, cm] = a.coleta.split('/');
-        confere(new RegExp(`Hoje, ${dd}º? de `).test(a.capa) && a.capa.includes(`Dados de ${cd}/${cm}`) && (!a.hojeVence || /Até hoje/.test(a.capa)), `${L} capa depois da meia-noite: o dia é o de hoje e o dado diz que é de ontem`, { dia: a.dia, capa: (a.capa || '').slice(0, 160) });
+        confere(new RegExp(`Hoje, ${dd}º? de `).test(a.capa) && a.capa.includes(`Dados de ${cd}/${cm}`) && (!a.hojeVence || a.venceJa), `${L} capa depois da meia-noite: o dia é o de hoje e o dado diz que é de ontem`, { dia: a.dia, capa: (a.capa || '').slice(0, 160) });
         confere(b.data.includes(b.dia) && b.data.includes(b.coleta) && b.calendario === b.esperados && !b.passados.length && b.primeiro === `${b.dia.split('/').reverse().join('-')} hoje`, `${L} Congresso depois da meia-noite: calendário e prazos contados de hoje, sem os que passaram`, { data: b.data, calendario: b.calendario, esperados: b.esperados, passados: b.passados, primeiro: b.primeiro });
         const t = c.falta == null ? '' : c.falta < 0 ? 'venceu há' : c.falta === 0 ? 'vence hoje' : c.falta === 1 ? '1 dia' : `${c.falta} dias`;
         confere(c.tabela.includes(t), `${L} Prazos depois da meia-noite: "faltam" contado de hoje (${t})`, { falta: c.falta });
@@ -1579,6 +1579,14 @@ const letraEToque = () => {
             return { datas, linhas, faltam: datas.filter(x => !certa(x)), links: [...document.querySelectorAll('.agora a[href^="/congresso?dia="]')].map(a => a.getAttribute('href')), antes: /demonstração/i.test(document.body.innerText), nota: !!nota && nota.offsetParent !== null && /ainda não está ligado/.test(nota.innerText), fechado: !!(window.PAINEL || {}).login };
           });
           confere(!c.faltam.length && !c.antes && (c.nota || c.fechado), `${L} capa: as próximas datas com prazo, com a conta do dia (${c.linhas.slice(0, 2).join(' | ')}), e o aviso do login no rodapé, não no alto`, c);
+          // o quadro do dia: três assuntos com título, sempre os mesmos, cada um com até três linhas ou a frase de que não há nada; a data
+          // numa coluna só e o texto, que quebra embaixo do texto, dentro do contorno
+          const qd = await pg.evaluate(() => {
+            const cx = document.getElementById('capaHoje').getBoundingClientRect(), dentro = r => r.left >= cx.left && r.right <= cx.right && r.bottom <= cx.bottom;
+            return [...document.querySelectorAll('#capaHoje > div')].map(d => { const li = [...d.querySelectorAll('li')], x = i => new Set(li.map(l => Math.round(l.children[i].getBoundingClientRect().left))).size;
+              return { tit: d.querySelector('h3').textContent, linhas: li.length, nada: li.length ? '' : (d.querySelector('p') || {}).textContent, alinhado: !li.length || (x(0) === 1 && x(1) === 1), dentro: [d, ...d.querySelectorAll('li > span, p')].every(e => dentro(e.getBoundingClientRect())) }; });
+          });
+          confere(qd.map(q => q.tit).join() === 'Sessões e prazos,Novo no Congresso,Emendas' && qd.every(q => (q.linhas ? q.linhas <= 3 : q.nada) && q.alinhado && q.dentro), `${L} capa: o dia em três assuntos com título, datas alinhadas e tudo dentro do contorno`, qd);
           if (c.links.length) {
             await vai(c.links[0]);
             const d = await pg.evaluate(() => ({ dia: P.param('dia', ''), aberto: (document.querySelector('.cal [aria-pressed="true"]') || { dataset: {} }).dataset.dia, itens: document.querySelectorAll('#prazosDia .itens > *').length, topo: Math.round(document.getElementById('vence').getBoundingClientRect().top) }));
@@ -1601,7 +1609,7 @@ const letraEToque = () => {
           const ano = [real(capa, /R\$ ([\d,]+) bi/), real(resumo, /R\$ ([\d,]+) bilhões empenhados/), real(autores, /R\$ ([\d,]+) bilhões empenhados/), real(porCidade, /dos R\$ ([\d,]+) bilhões empenhados/)];
           const comCidade = [real(porCidade, /^R\$ ([\d,]+) bilhões com cidade definida/), real(lista, /R\$ ([\d,]+) bi foram empenhados em emendas de \d{4} com cidade definida/)], partes = [comCidade[0], real(porCidade, /R\$ ([\d,]+) bilhões sem cidade/), ano[3]].map(x => +x.replace(',', '.'));
           confere(ano.every(x => x === ano[0] && /^\d/.test(x)) && comCidade.every(x => x === comCidade[0] && /^\d/.test(x)) && Math.abs(partes[0] + partes[1] - partes[2]) < .011, `o empenhado do ano é o mesmo na capa, em Emendas e em Municípios (${ano[0]} bi, ${comCidade[0]} com cidade)`, { ano, comCidade, partes });
-          const w1 = (semana.match(/([\d.]+) empenhos? de emenda/) || [])[1], w2 = (novos.match(/entre ([\d.]+) empenhos?/) || [])[1];
+          const w1 = (semana.match(/([\d.]+) empenhos?,/) || [])[1], w2 = (novos.match(/entre ([\d.]+) empenhos?/) || [])[1];
           if (w1 || w2) confere(w1 === w2, `a semana de empenhos é a mesma na capa e em Emendas (${w1})`, { semana, novos: novos.slice(0, 200), cidades });
           // o ranking abre pelo empenhado; "Falta pagar" é a segunda ordem, e o endereço antigo continua valendo
           await vai('/emendas'); const abre = await pg.evaluate(() => (document.querySelector('#resumo .seg [aria-pressed="true"], #resumo [data-ordem][aria-pressed="true"]') || {}).textContent);
@@ -1855,6 +1863,8 @@ const letraEToque = () => {
         for (const r of ['/congresso/bancadas', '/congresso/semana', '/congresso/pauta', '/congresso/prazos', '/emendas?aba=estados', '/municipios?aba=prefeitos', '/dados']) {
           await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
           for (const k of await pg.evaluate(() => [...document.querySelectorAll('main button')].filter(b => b.textContent.trim() === 'Baixar CSV' && b.getClientRects().length).map(b => { const s = getComputedStyle(b); return [s.color, s.fontSize, s.fontWeight, s.borderTopWidth, s.backgroundColor].join(' '); }))) (v.csv[k] = v.csv[k] || new Set()).add(r);
+          // semana sem sessão nem reunião (o recesso): a Pauta não tem lista para baixar
+          if (r.endsWith('pauta')) v.semPauta = await pg.evaluate(() => /Nenhuma sessão ou reunião/.test(document.querySelector('main').innerText));
           if (r.endsWith('prazos')) v.oficial = await pg.evaluate(() => { const l = [...document.querySelectorAll('main a.ext')].filter(a => a.getClientRects().length); return [l.length, Math.max(...l.map(a => a.getClientRects().length))]; });
         }
         for (const r of ['/congresso', '/congresso/votacoes', '/congresso/bancadas', '/partido?sigla=PT&aba=governo', '/parlamentar?id=camara-160541&aba=votos']) {
@@ -1864,7 +1874,7 @@ const letraEToque = () => {
         }
       } catch (e) { v.erro = e.message.slice(0, 200); }
       v.csv = Object.entries(v.csv).map(([k, l]) => `${k}: ${[...l].join(' ')}`);
-      confere(v.csv.length === 1 && v.csv[0].split(' /').length === 8 && v.oficial[0] > 0 && v.oficial[1] === 1, `${w} "Baixar CSV" tem um estilo só, e "página oficial" cabe em uma linha`, v);
+      confere(v.csv.length === 1 && v.csv[0].split(' /').length === (v.semPauta ? 7 : 8) && v.oficial[0] > 0 && v.oficial[1] === 1, `${w} "Baixar CSV" tem um estilo só, e "página oficial" cabe em uma linha`, v);
       confere(!v.erro && Object.values(v.metodo).length === 5 && Object.values(v.metodo).every(([a, d, s]) => a === 0 && d === 1 && s), `${w} o método do voto com o governo fica recolhido, com o caminho para Sobre`, v.metodo);
       await ctx.close();
     }
