@@ -5,6 +5,7 @@ andamento e se um prazo de sanção já teve desfecho. São tabelas e expressõe
 reais das fontes (amostra de 01/12/2026: 9.327 tramitações de 519 proposições do Executivo, 309 eventos).
 O que a regra não reconhece passa como a fonte mandou, sem destaque. As mesmas regras estão descritas em /sobre.
 """
+import datetime as dt
 import re
 
 # ------------------------------------------------------------------ eventos (agenda da Câmara, do Senado e do Congresso)
@@ -584,6 +585,23 @@ _FEMININAS = {"PEC", "MPV", "MSF", "MSC", "REP", "SAP", "CMC"}
 _PASSOS = (("pressupostos", "Relevância e urgência", "as"), ("recurso", "Recurso", "o"), ("urgencia", "Urgência", "a"), ("emenda", "Emenda", "a"), ("destaque", "Destaque", "o"),
            ("preferencia", "Preferência", "a"), ("intersticio", "Dispensa de prazo", "a"), ("requerimento", "Requerimento", "o"))
 _DO_PASSO = re.compile(r"requerimento", re.I)
+
+
+def passagens(decisoes):
+    """decisões sobre uma proposição, em ordem → [(Casa, [decisões])], na ordem em que cada passagem começou: as da mesma Casa com até
+    DIAS_DA_PASSAGEM entre uma e a seguinte, sem decisão da outra no meio. Só aprovar ou rejeitar encerra a passagem pela outra Casa; a
+    retirada de pauta e o adiamento, não (PL 1893/2026: a do Senado, em 16/12/2026, cortava em duas a votação da Câmara)."""
+    dia = lambda e: dt.date.fromisoformat(e["data"]).toordinal()
+    partes, aberta = [], {}
+    for e in decisoes:
+        c = e["casa"]
+        if e.get("res") in ("aprovado", "rejeitado"):
+            aberta = {c: aberta[c]} if c in aberta else {}
+        if c not in aberta or dia(e) - dia(aberta[c][-1]) > DIAS_DA_PASSAGEM:
+            aberta[c] = []
+            partes.append((c, aberta[c]))
+        aberta[c].append(e)
+    return partes
 
 
 def desfecho_passagem(casa, sigla, decisoes, relato=None):
