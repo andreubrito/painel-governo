@@ -710,7 +710,7 @@ span.av{display:grid;place-items:center;color:var(--congresso);font-size:13px;ov
 .agora > div + div::before{content:"";position:absolute;left:-10px;top:20px;bottom:22px;border-left:1px solid var(--line)}
 .agora h3{margin-bottom:6px;font-size:15px;line-height:21px}
 .agora ul{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 14px}
-.agora li{display:grid;grid-column:1/-1;grid-template-columns:subgrid}
+.agora li{display:grid;grid-column:1/-1;grid-template-columns:max-content minmax(0,1fr);grid-template-columns:subgrid;column-gap:inherit}   /* sem subgrid (Chrome de antes de 09/2023), a data só não alinha */
 .agora li,.agora div > p{color:var(--sec)}
 .agora :is(li b,small){display:block;font-size:inherit;font-weight:400}.agora li b{color:var(--ink)}.agora b a{color:var(--area)}
 .agora a:hover{text-decoration:underline;text-underline-offset:3px}
