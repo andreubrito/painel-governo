@@ -1,4 +1,4 @@
-# CLAUDE.md — Painel de Governo
+# CLAUDE.md — Quadro Político
 
 Site de dados públicos para a Secretaria de Relações Institucionais (SRI) da Presidência. Dono e decisor: André Brito. Estado, plano e contexto completos em `docs/`.
 
@@ -28,7 +28,7 @@ git config user.email "andre.ubrito@gmail.com"
 - Nada eleitoral: pesquisa, modelo preditivo e análise de campanha ficam no Panorama Eleitoral. Resultado oficial do TSE só como contexto de ficha.
 - Sem IA dentro do site nesta fase.
 - Protótipo é completo e pronto para uso real: nada de tela pela metade nem botão sem função.
-- Nome "Painel de Governo" e selo "Versão de teste" são provisórios e ficam num único arquivo de configuração.
+- Nome "Quadro Político" (escolha do André em 27/12/2026), endereço e selo "Versão de teste" (provisório) ficam num único arquivo de configuração.
 
 ## Regras de código
 

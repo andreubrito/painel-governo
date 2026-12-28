@@ -1,6 +1,6 @@
-# Painel de Governo
+# Quadro Político
 
-Site de dados públicos para a Secretaria de Relações Institucionais (SRI) da Presidência da República. Nome provisório, em fase de protótipo.
+Site de dados públicos para a Secretaria de Relações Institucionais (SRI) da Presidência da República. Em fase de protótipo.
 
 - **Por onde começar:** `docs/00_LEIA-ME.md`.
 - **O que construir primeiro:** `docs/07_BRIEF_DO_PROTOTIPO.md` (Fundação e Congresso).
