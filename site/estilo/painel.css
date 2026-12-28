@@ -84,10 +84,10 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .cs__busca input::placeholder{color:var(--ter);opacity:1}
 .cs__busca > button{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* a busca grande da capa: o mesmo formulário, com o botão à vista */
-.cs__busca--capa{max-width:680px;height:64px;margin:26px auto 0;padding:0 8px 0 24px;gap:14px;border-radius:32px;text-align:left}
-.cs__busca--capa input{font-size:18px}
-.cs__busca--capa .cs__lupa{width:20px;height:20px}
-.cs__busca--capa > button{position:static;width:auto;height:48px;clip-path:none;padding:0 24px;border:0;border-radius:24px;background:var(--area);color:var(--branco);font-size:16px}
+.cs__busca--capa{max-width:560px;height:52px;margin:18px auto 0;padding:0 6px 0 20px;gap:12px;border-radius:26px;text-align:left}
+.cs__busca--capa input{font-size:16px}
+.cs__busca--capa .cs__lupa{width:18px;height:18px}
+.cs__busca--capa > button{position:static;width:auto;height:40px;clip-path:none;padding:0 20px;border:0;border-radius:20px;background:var(--area);color:var(--branco);font-size:16px}
 .cs__busca--capa > button:hover{background:var(--area-escura)}
 /* sugestões da busca */
 .cs__sug{position:absolute;z-index:70;top:calc(100% + 8px);left:0;right:0;min-width:min(400px,calc(100vw - 2*var(--m)));max-height:min(66vh,480px);padding:6px;overflow-y:auto;overscroll-behavior:contain;background:var(--branco);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 12px 36px var(--sombra)}
@@ -154,8 +154,8 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs__nome{line-height:19px}
   .cs__selo{line-height:17px}
   .cs__bt{padding:0 13px}
-  .cs__busca--capa{height:56px;padding:0 6px 0 18px;gap:10px}
-  .cs__busca--capa > button{height:44px;padding:0 18px}
+  .cs__busca--capa{padding:0 4px 0 18px;gap:10px}
+  .cs__busca--capa > button{height:44px;padding:0 18px;border-radius:22px}
 }
 @media screen and (max-width:380px){
   .cs__nome{font-size:15px}
@@ -256,8 +256,8 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .carregando{margin:0;padding:32px 0;color:var(--sec);font-size:16px}
 /* o lugar de cada bloco que chega depois fica guardado, com a altura que ele costuma ter: o que está embaixo não desce quando ele chega */
 .carregando--alto{min-height:100vh}
-.agora:has(> .carregando){min-height:168px}.tres:has(> .carregando){min-height:508px}#achaCidade{min-height:56px}#cortes:has(.carregando) > #cif:empty{min-height:106px}
-@media screen and (max-width:860px){.agora:has(> .carregando){min-height:350px}.tres:has(> .carregando){min-height:1310px}#achaCidade{min-height:126px}#cortes:has(.carregando) > #cif:empty{min-height:190px}}
+.agora:has(> .carregando){min-height:241px}.tres:has(> .carregando){min-height:508px}#achaCidade{min-height:56px}#cortes:has(.carregando) > #cif:empty{min-height:106px}
+@media screen and (max-width:860px){.agora:has(> .carregando){min-height:640px}.tres:has(> .carregando){min-height:1310px}#achaCidade{min-height:126px}#cortes:has(.carregando) > #cif:empty{min-height:190px}}
 
 /* ---------- etiqueta de Casa e cor de estado ---------- */
 .tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:13px;line-height:18px;white-space:nowrap;vertical-align:1px;background:var(--tinta);color:var(--ink)}
@@ -696,16 +696,24 @@ span.av{display:grid;place-items:center;color:var(--congresso);font-size:13px;ov
 .fch :is(.ver,.lnk):hover{text-decoration:underline;text-underline-offset:3px}
 
 /* capa */
-.heroi{text-align:center;padding:58px 0 46px}
-.heroi h1{font-size:48px;line-height:56px}
-.agora{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;font-size:15px;line-height:21px;padding-bottom:22px}
-.agora header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 28px;margin-bottom:2px}
-.agora h2{font-size:15px;line-height:21px;font-weight:500;letter-spacing:0}.agora h2 span{font-weight:400;color:var(--sec)}
-.agora header a{color:var(--area);white-space:nowrap;min-height:44px;display:flex;align-items:center}
-.agora > div{padding:0 28px;min-width:0}
-.agora li{padding:4px 0}
-.agora li > span:first-child{color:var(--sec);margin-right:4px}
-.agora li a{color:var(--area);text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}.agora a:hover{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
+.heroi{text-align:center;padding:40px 0 36px}
+.heroi h1{font-size:32px;line-height:40px}
+/* o dia num quadro de contorno fino, sem fundo, para não disputar com os três painéis cheios embaixo: o cabeçalho e três assuntos
+   separados por fio, cada um com título. Em cada linha, a data tem coluna própria e o texto que quebra continua embaixo do texto */
+.agora{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-bottom:20px;border:1px solid var(--line-2);border-radius:20px;font-size:15px;line-height:21px}
+.agora header{grid-column:1/-1;display:flex;align-items:center;gap:0 14px;padding:7px 28px;border-bottom:1px solid var(--line)}
+.agora h2{font-size:18px;line-height:24px}
+.agora header p{color:var(--sec)}
+.agora header a{margin-left:auto;color:var(--area);white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.agora > p{grid-column:1/-1;padding-left:28px;padding-right:28px}.agora > .erro{margin:14px}
+.agora > div{position:relative;min-width:0;padding:18px 28px 20px}
+.agora > div + div::before{content:"";position:absolute;left:-10px;top:20px;bottom:22px;border-left:1px solid var(--line)}
+.agora h3{margin-bottom:6px;font-size:15px;line-height:21px}
+.agora ul{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 14px}
+.agora li{display:grid;grid-column:1/-1;grid-template-columns:subgrid}
+.agora li,.agora div > p{color:var(--sec)}
+.agora :is(li b,small){display:block;font-size:inherit;font-weight:400}.agora li b{color:var(--ink)}.agora b a{color:var(--area)}
+.agora a:hover{text-decoration:underline;text-underline-offset:3px}
 .agora .ja > span:first-child{color:var(--atencao);font-weight:500}
 .portas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .portas > section{min-width:0;background:var(--tinta);border-radius:20px;padding:28px 28px 14px;display:grid;grid-template-rows:auto auto auto 1fr auto auto}
@@ -1260,7 +1268,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .porta__fig .cols .h{height:180px!important}
   .porta__fig{max-width:440px}
   .porta__fig--mapa{align-items:flex-start}.porta__fig--mapa svg{height:auto;width:100%}
-  .agora header,.agora > div{padding:0}
+  .agora{gap:0}.agora > div{padding:16px 20px 18px}.agora > div + div::before{left:0}.agora header{padding:7px 20px}
   .abas--area a{padding:0 clamp(6px,1.4vw - 5.4px,12px);font-size:17px}
   .tres{gap:14px}.tres > section{padding:22px 20px 6px}.tres__f strong{font-size:54px;line-height:60px}.tres__f .pal{font-size:36px}
 }
@@ -1325,8 +1333,13 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .item__lado a::after,.bloco__top a::after,.blk__par a::after,.rodape a::after,.agora li a::after{top:-7px;bottom:-7px}
   .item__tit a::after,.blk__tit a::after,.blk__l1 a::after,.atalhos a::after,.trilha a::after{top:-15px;bottom:-15px}
   /* capa e fichas */
-  .heroi{padding:40px 0 32px}.heroi h1{font-size:34px;line-height:40px}
-  .agora{grid-template-columns:minmax(0,1fr);gap:2px;font-size:16px;line-height:23px;padding-bottom:28px}.agora h2 span{display:block;font-size:14px;line-height:20px}.agora li{padding:7px 0}.agora h2{font-size:16px}
+  .heroi{padding:26px 0 24px}.heroi h1{font-size:27px;line-height:34px}.cs__busca--capa{margin-top:14px}
+  /* o dia no celular: os assuntos um embaixo do outro, com fio entre eles e o caminho para o dia no fim */
+  .agora{grid-template-columns:minmax(0,1fr);margin-bottom:16px;padding:14px 18px 0;border-radius:16px;font-size:16px;line-height:23px}
+  .agora header{display:contents}.agora header p{font-size:14px;line-height:20px}
+  .agora header a{order:1;margin:0;min-height:46px;border-top:1px solid var(--line)}
+  .agora > div{margin-top:12px;padding:10px 0;border-top:1px solid var(--line)}.agora > div + div{margin-top:0}.agora > div + div::before{display:none}
+  .agora h3{margin-bottom:2px;font-size:16px;line-height:23px}.agora ul{gap:0 10px}.agora li{padding:4px 0}
   .portas > section{border-radius:16px;padding:22px 20px 8px}
   .estados{padding-top:48px}.ests{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cabf{padding-top:14px}.cabf h1{font-size:38px;line-height:44px}

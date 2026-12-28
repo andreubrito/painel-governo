@@ -451,6 +451,17 @@ O André pediu uma avaliação de como melhorar o que o site já tem (uso, compo
 
 **Não conferido nos cinco pacotes:** celular e telão de verdade, a prévia dentro do WhatsApp e gente usando o site.
 
+## Capa: o quadro do dia e a busca menor (28/12/2026)
+
+O André achou o Hoje da capa "pouco estruturado", pediu "um contorno melhor" e disse que a busca e a frase "O que você procura?" podiam encolher.
+
+- **Quadro de contorno fino, sem fundo.** Os três painéis de baixo é que são cheios; o dia não disputa com eles. No computador eles continuam começando na mesma altura (512 pixels do alto, eram 504 em 28/12): o que o quadro ganhou, a busca cedeu. No celular o quadro ficou mais alto (os painéis começam em 875 pixels, eram 665).
+- **Três assuntos de lugar fixo, com título:** Sessões e prazos, Novo no Congresso (medida provisória nova, votação em Plenário, mudança na bancada e andamento de peso) e Emendas. Até três linhas em cada um. Assunto sem nada no dia diz isso, em vez de sumir ou de receber item de outro.
+- **Uma linha tem três partes:** a data numa coluna própria, o nome em cima (petróleo quando leva a algum lugar) e o que houve embaixo, em cinza. Item novo na capa entra em `hoje()` (`site/js/paginas/capa.js`) nesse formato: `[quando, o quê, o que houve, vence já]`.
+- **Busca da capa:** 560 × 52 pixels (eram 680 × 64) e frase de 32 pixels (eram 48); no celular, 52 de altura e frase de 27.
+- **Teste corrigido.** "Capa depois da meia-noite" procurava "Até hoje", texto que saiu em 27/12: reprovaria na véspera de qualquer prazo (a primeira seria 05/01/2027). Agora procura a linha marcada como vencendo hoje.
+- **Testes:** bloco `apresentar` de `testes/navegador.js`.
+
 ## Notas datadas
 
 - **27/12/2026, nome e endereço num arquivo só.** O nome, o selo e o endereço do site saem só de `config/site.json`: páginas, simuladores, CSV, e-mail do login e as ferramentas que leem o site publicado (`ferramentas/prefeitos`, `resumos` e `tom`). Quando o endereço mudar, o que sai de uso entra em `enderecos_antigos`: quem o abre chega à mesma página no novo, com os itens acompanhados, os cenários e o desenho de blocos que guardou no navegador (`site/parciais/endereco.js`), porque o navegador separa por endereço o que guarda. Não troque isso por um desvio no `vercel.json`: as listas se perderiam, e `/recortes`, que as rotinas leem no endereço antigo, sairia do ar.

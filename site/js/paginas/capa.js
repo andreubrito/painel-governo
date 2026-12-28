@@ -1,4 +1,4 @@
-/* Capa: a busca, o dia em uma faixa pequena e os três painéis (Congresso, Emendas, Estados e municípios), do mesmo tamanho;
+/* Capa: a busca, o dia num quadro de contorno fino e os três painéis (Congresso, Emendas, Estados e municípios), do mesmo tamanho;
    depois a lista de quem usa e os estados. Os números vêm de capa.json, mapa/novos.json e hoje.json. As frases são montadas aqui,
    por regra fixa; nenhum texto é gerado por IA. */
 (function () {
@@ -42,7 +42,8 @@
     el('capaUfs').innerHTML = c.estados.map(([uf, nome]) => lk('/estado?uf=' + uf, P.bandeira(uf, 'band--fio') + esc(nome))).join('');
   }
 
-  // ---------- hoje: uma coluna para cada painel, dois itens em cada uma (três em dia de sessão ou de medida provisória nova) ----------
+  // ---------- hoje: um quadro só, com três assuntos de lugar fixo e título: o que vem (sessões e prazos), o que é novo e as emendas ----------
+  // cada linha é [quando, o quê, o que houve, vence já]: a data numa coluna, o nome em cima e o que houve embaixo, em cinza; até três por assunto
   const CASA = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' }, PLENARIO = { camara: 'Plenário da Câmara', senado: 'Plenário do Senado', congresso: 'Congresso Nacional' };
   function quando(d, hoje) {
     const k = Math.round((new Date(d + 'T12:00') - new Date(hoje + 'T12:00')) / 864e5);
@@ -52,39 +53,39 @@
   function prazos(h) {
     const l = ((h.quadro || {}).dias || []).filter(x => x[0] >= h.hoje && (x[1] === 'mp' || x[1] === 'sancao')), FIM = { mp: 'no fim da validade', sancao: 'no último dia para sanção' }, NOME = { mp: ['medida provisória', 'medidas provisórias'], sancao: ['projeto', 'projetos'] };
     return [...new Set(l.map(x => x[0]))].sort().slice(0, 2).map(d => {
-      const g = l.filter(x => x[0] === d), k = P.faltam(d), [, tipo, id, chave] = g[0], num = (id || '').replace(/ \(.*$/, '');
-      const um = () => `${chave ? lProp(chave, num || undefined) : esc(num || 'Matéria')}, ${tipo === 'mp' ? 'fim da validade' : 'último dia para sanção'}`;
-      const varias = () => ['mp', 'sancao'].map(t => [t, g.filter(x => x[1] === t).length]).filter(x => x[1]).map(([t, q]) => `<a href="/congresso?dia=${d}#vence">${plural(q, ...NOME[t])}</a> ${FIM[t]}`).join(' e ');
-      return [k === 0 ? 'Hoje' : k === 1 ? 'Amanhã' : curta(d), g.length === 1 ? um() : varias(), k <= 1];
+      const g = l.filter(x => x[0] === d), k = P.faltam(d), [, tipo, id, chave] = g[0], num = (id || '').replace(/ \(.*$/, ''), dia = [k === 0 ? 'Hoje' : k === 1 ? 'Amanhã' : curta(d)];
+      if (g.length === 1) return [...dia, chave ? lProp(chave, num || undefined) : esc(num || 'Matéria'), FIM[tipo], k <= 1];
+      const [a, b] = ['mp', 'sancao'].map(t => [t, g.filter(x => x[1] === t).length]).filter(x => x[1]).map(([t, q]) => [`<a href="/congresso?dia=${d}#vence">${plural(q, ...NOME[t])}</a>`, FIM[t]]);
+      return [...dia, a[0], a[1] + (b ? ` e ${b.join(' ')}` : ''), k <= 1];
     });
   }
   function hoje(h) {
     const recesso = h.recesso && h.hoje >= h.recesso.inicio && h.hoje < h.recesso.fim, A = prazos(h), B = [], C = [], sess = (h.pauta_hoje || []).filter(e => e.plenario), onde = e => esc(PLENARIO[e.casa] || e.orgao_nome || e.orgao);
-    if (sess.length === 1) A.unshift([esc(P.hora(sess[0].hora) || 'Hoje'), `${esc(sess[0].tipo || 'Sessão')} no ${onde(sess[0])}`]);
-    else if (sess.length) A.unshift(['Hoje', `Sessões: ${sess.map(e => `${onde(e)}${e.hora ? `, ${esc(P.hora(e.hora))}` : ''}`).join('; ')}`]);
-    (h.mpvs_novas || []).forEach(m => A.push([quando(m.data, h.hoje), `${lProp(m.chave)}, medida provisória nova`]));
+    if (sess.length === 1) A.unshift([esc(P.hora(sess[0].hora) || 'Hoje'), esc(sess[0].tipo || 'Sessão'), onde(sess[0])]);
+    else if (sess.length) A.unshift(['Hoje', `${n(sess.length)} sessões de Plenário`, sess.map(e => `${CASA[e.casa] || onde(e)}${e.hora ? `, ${esc(P.hora(e.hora))}` : ''}`).join('; ')]);
+    (h.mpvs_novas || []).forEach(m => B.push([quando(m.data, h.hoje), lProp(m.chave), 'medida provisória nova']));
     // votações de Plenário: uma linha por projeto em cada Casa, com o que ficou decidido sobre ele, na mesma frase das outras telas
     Q.porProjeto((h.votacoes || []).filter(v => v.prop && v.res)).sort((a, b) => b.data.localeCompare(a.data) || (a.k || 0) - (b.k || 0)).forEach(v => {
-      B.push([quando(v.data, h.hoje), `${lProp(v.prop, v.rot)}${v.ap ? `, ${esc(v.ap)},` : ''} ${v.casa === 'camara' ? 'na Câmara' : 'no Senado'}: ${esc(Q.minuscula((v.fim || [])[1] || Q.resultado(v)))}`]);
+      B.push([quando(v.data, h.hoje), lProp(v.prop, v.rot), `${v.ap ? `${esc(v.ap)}, ` : ''}${v.casa === 'camara' ? 'na Câmara' : 'no Senado'}: ${esc(Q.minuscula((v.fim || [])[1] || Q.resultado(v)))}`]);
     });
-    (h.mudancas || []).forEach(m => B.push([quando(m.data, h.hoje), (t => `${lPar(m.id, m.nome)} ${t[0].toLowerCase()}${t.slice(1)}`)(Q.trocou(m))]));
-    (h.andamentos || []).filter(a => a.nivel === 'alto').forEach(a => B.push([quando(a.data.slice(0, 10), h.hoje), `${lProp(a.chave)}, ${esc(P.frase(a.rotulo).toLowerCase())}`]));
+    (h.mudancas || []).forEach(m => B.push([quando(m.data, h.hoje), lPar(m.id, m.nome), Q.minuscula(Q.trocou(m))]));
+    (h.andamentos || []).filter(a => a.nivel === 'alto').forEach(a => B.push([quando(a.data.slice(0, 10), h.hoje), lProp(a.chave), esc(P.frase(a.rotulo).toLowerCase())]));
     const e = h.emendas, m = h.municipios && h.municipios.empenhos;
-    if (e && !e.sem_comparacao && (e.d_pago > 0 || e.d_empenhado > 0)) C.push([curta(e.data_arquivo), `<a href="/emendas">${[e.d_pago > 0 ? `${R(e.d_pago)} pagos` : '', e.d_empenhado > 0 ? `${R(e.d_empenhado)} empenhados` : ''].filter(Boolean).join(' e ')}</a> em emendas`]);
+    if (e && !e.sem_comparacao && (e.d_pago > 0 || e.d_empenhado > 0)) {
+      const [a, b] = [e.d_pago > 0 && `${R(e.d_pago)} pagos`, e.d_empenhado > 0 && `${R(e.d_empenhado)} empenhados`].filter(Boolean);
+      C.push([curta(e.data_arquivo), `<a href="/emendas">${a}</a>`, b ? `e ${b}` : '']);
+    }
     if (m && m.n) {
       const t = m.top[0];
-      C.push([`${m.de.slice(0, 7) === m.ate.slice(0, 7) ? +m.de.slice(8, 10) : curta(m.de)} a ${curta(m.ate)}`, `<a href="/emendas?aba=novos">${n(m.n)} empenhos de emenda</a>, ${R(m.com + m.sem)}${t ? `. A cidade que mais recebeu: ${lMun(t[0], t[1])} (${t[2]}), ${R(t[3])}` : ''}`]);
+      C.push([`${m.de.slice(0, 7) === m.ate.slice(0, 7) ? +m.de.slice(8, 10) : curta(m.de)} a ${curta(m.ate)}`, `<a href="/emendas?aba=novos">${plural(m.n, 'empenho', 'empenhos')}, ${R(m.com + m.sem)}</a>`, t ? `Quem mais recebeu: ${lMun(t[0], t[1])} (${t[2]}), ${R(t[3])}` : '']);
     }
-    const alto = sess.length || (h.mpvs_novas || []).length ? 3 : 2, sobra = [...A.slice(alto), ...B.slice(alto), ...C.slice(alto)];
-    let cols3 = [A, B, C].map(x => x.slice(0, alto));
-    cols3.forEach(x => { while (x.length < 2 && sobra.length) x.push(sobra.shift()); });
-    // num dia fraco (o recesso), o que há começa da esquerda, sem coluna vazia no meio
-    if (cols3.some(x => !x.length)) { const t = cols3.flat(), k = t.length > 3 ? 2 : 1; cols3 = [0, 1, 2].map(i => t.slice(i * k, i * k + k)); }
     const dia = new Date(h.hoje + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
     const fim = h.recesso && new Date(h.recesso.fim + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }).replace(/^1 de/, '1º de');
     const nota = [recesso && `Congresso em recesso até ${fim}`, h.coleta && `Dados de ${curta(h.coleta)}`].filter(Boolean).join('. ');
-    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}${nota ? ` <span>${nota}</span>` : ''}</h2><a href="/congresso">Ver o dia completo</a></header>`
-      + (cols3.some(x => x.length) ? cols3.map(x => `<div><ul>${x.map(([a, b, ja]) => `<li${ja ? ' class="ja"' : ''}><span>${a}</span> <span>${b}</span></li>`).join('')}</ul></div>`).join('') : '<div>Nenhum prazo, sessão ou andamento de peso para hoje.</div>');
+    // o assunto sem nada no dia diz isso, em vez de sumir: cada um fica sempre no mesmo lugar
+    const ate = (h.quadro || {}).ate, tres = [['Sessões e prazos', A, `Nenhuma sessão de Plenário hoje nem prazo${ate ? ` até ${curta(ate)}` : ' à vista'}.`], ['Novo no Congresso', B, `Nenhuma novidade de peso desde ${curta(h.desde || h.hoje)}.`], ['Emendas', C, 'Sem valor novo nesta atualização.']];
+    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}</h2>${nota ? `<p>${nota}</p>` : ''}<a href="/congresso">Ver o dia completo</a></header>`
+      + tres.map(([tit, l, nada]) => `<div><h3>${tit}</h3>${l.length ? `<ul>${l.slice(0, 3).map(([a, b, c, ja]) => `<li${ja ? ' class="ja"' : ''}><span>${a}</span><span><b>${b}</b>${c ? `<small>${c}</small>` : ''}</span></li>`).join('')}</ul>` : `<p>${nada}</p>`}</div>`).join('');
   }
 
   // ---------- sua lista: o que a pessoa acompanha, guardado no navegador ----------
