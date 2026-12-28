@@ -1855,6 +1855,8 @@ const letraEToque = () => {
         for (const r of ['/congresso/bancadas', '/congresso/semana', '/congresso/pauta', '/congresso/prazos', '/emendas?aba=estados', '/municipios?aba=prefeitos', '/dados']) {
           await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
           for (const k of await pg.evaluate(() => [...document.querySelectorAll('main button')].filter(b => b.textContent.trim() === 'Baixar CSV' && b.getClientRects().length).map(b => { const s = getComputedStyle(b); return [s.color, s.fontSize, s.fontWeight, s.borderTopWidth, s.backgroundColor].join(' '); }))) (v.csv[k] = v.csv[k] || new Set()).add(r);
+          // semana sem sessão nem reunião (o recesso): a Pauta não tem lista para baixar
+          if (r.endsWith('pauta')) v.semPauta = await pg.evaluate(() => /Nenhuma sessão ou reunião/.test(document.querySelector('main').innerText));
           if (r.endsWith('prazos')) v.oficial = await pg.evaluate(() => { const l = [...document.querySelectorAll('main a.ext')].filter(a => a.getClientRects().length); return [l.length, Math.max(...l.map(a => a.getClientRects().length))]; });
         }
         for (const r of ['/congresso', '/congresso/votacoes', '/congresso/bancadas', '/partido?sigla=PT&aba=governo', '/parlamentar?id=camara-160541&aba=votos']) {
@@ -1864,7 +1866,7 @@ const letraEToque = () => {
         }
       } catch (e) { v.erro = e.message.slice(0, 200); }
       v.csv = Object.entries(v.csv).map(([k, l]) => `${k}: ${[...l].join(' ')}`);
-      confere(v.csv.length === 1 && v.csv[0].split(' /').length === 8 && v.oficial[0] > 0 && v.oficial[1] === 1, `${w} "Baixar CSV" tem um estilo só, e "página oficial" cabe em uma linha`, v);
+      confere(v.csv.length === 1 && v.csv[0].split(' /').length === (v.semPauta ? 7 : 8) && v.oficial[0] > 0 && v.oficial[1] === 1, `${w} "Baixar CSV" tem um estilo só, e "página oficial" cabe em uma linha`, v);
       confere(!v.erro && Object.values(v.metodo).length === 5 && Object.values(v.metodo).every(([a, d, s]) => a === 0 && d === 1 && s), `${w} o método do voto com o governo fica recolhido, com o caminho para Sobre`, v.metodo);
       await ctx.close();
     }
