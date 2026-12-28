@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5332-2025",
+ "rotulo": "PL 5332/2025",
+ "dica": "Obriga o assinante de telefonia que faz grande volume de chamadas ao público em curtos períodos a usar um código único não geográfico, ou tecnologia equivalente que permita a identificação.",
+ "ficha": "Exige que o assinante de serviço de telecomunicações que origine intenso volume de chamadas ao público em curtos períodos use código não geográfico único destinado a esse fim, ou tecnologia equivalente que permita a identificação, conforme regulamentação do órgão regulador. A regulamentação definirá quantas chamadas por mês caracterizam volume intenso. A regra entra em vigor trinta dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2574148",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122699"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122699",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-05-06",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

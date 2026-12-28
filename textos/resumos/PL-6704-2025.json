@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6704-2025",
+ "rotulo": "PL 6704/2025",
+ "dica": "Obriga fornecedores de serviços públicos e privados a avisar o usuário, antes de começar, que sua voz será gravada ou tratada em ligações, aplicativos ou assistentes virtuais.",
+ "ficha": "Obriga fornecedores de serviços públicos e privados a avisar, antes do início da gravação, que dados de voz serão gravados ou tratados em atendimento telefônico, aplicativos, sistemas automatizados ou assistentes virtuais. O aviso, claro e em linguagem simples, deve informar a finalidade e a possibilidade de exercer os direitos da Lei Geral de Proteção de Dados Pessoais. Em atendimentos só por aplicativos, plataformas, chatbots ou assistentes virtuais, deve aparecer na tela inicial. A regra entra em vigor 180 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599297",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071969"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071969",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

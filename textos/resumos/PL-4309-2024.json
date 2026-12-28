@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4309-2024",
+ "rotulo": "PL 4309/2024",
+ "dica": "Torna fornecedores responsáveis, mesmo sem culpa, por danos de discriminação racial, múltipla ou racismo de funcionários ou representantes, e proíbe abordagem ou revista vexatória, discriminatória ou abusiva do consumidor por cor, etnia ou outra característica pessoal.",
+ "ficha": "Faz fornecedores de produtos ou serviços responderem, mesmo sem culpa, por danos de discriminação racial, discriminação múltipla ou racismo praticados por funcionários ou representantes nas relações de consumo. Exige políticas de prevenção, canais de denúncia e medidas de monitoramento e resposta. Determina que empresas capacitem continuamente quem lida direta ou indiretamente com o público, inclusive terceirizados. Proíbe abordagem ou revista vexatória, discriminatória ou abusiva por cor, etnia ou outra característica pessoal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2467717",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2973057"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2973057",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-09-10",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

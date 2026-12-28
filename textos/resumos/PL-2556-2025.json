@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2556-2025",
+ "rotulo": "PL 2556/2025",
+ "dica": "Troca, em toda a Lei nº 14.785, de 2023, o termo “agrotóxico” por “defensivo agrícola”.",
+ "ficha": "Substitui, em todo o texto da Lei nº 14.785, de 2023, os termos “agrotóxico” e “agrotóxicos” por “defensivo agrícola” e “defensivos agrícolas”. Também define que o conceito de defensivo agrícola abrange os termos pesticida, praguicida, produto fitossanitário, produto fitofarmacêutico e outros que atendam aos princípios da lei.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2516726",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918707"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918707",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-05-26",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

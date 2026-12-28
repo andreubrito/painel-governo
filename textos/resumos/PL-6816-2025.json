@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6816-2025",
+ "rotulo": "PL 6816/2025",
+ "dica": "Obriga estabelecimentos privados de saúde a atender de imediato urgências e emergências, sem exigir pagamento antecipado ou garantia, e cria um sistema para registrar atendimentos a pacientes sem plano de saúde ou recursos e viabilizar o ressarcimento dos custos.",
+ "ficha": "Obriga estabelecimentos privados de saúde a atender de imediato urgências e emergências, sem exigir adiantamento ou garantia. Cria o SINARE, que deve ser notificado em até 2 horas do início do atendimento a paciente sem plano ou recursos; o atendimento poderá ser ressarcido, inclusive por repasse do SUS. Após a estabilização clínica, o estabelecimento poderá propor a transferência ao SUS, com autorização médica e concordância do paciente ou familiares, se não houver risco ao paciente e houver vaga. Infrações sujeitam a multa de até R$ 10.000.000,00, suspensão temporária de funcionamento, cassação do alvará sanitário e impedimento de participar de programas de cooperação com o SUS.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599419",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072332"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072332",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

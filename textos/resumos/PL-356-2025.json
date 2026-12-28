@@ -1,0 +1,21 @@
+{
+ "chave": "PL-356-2025",
+ "rotulo": "PL 356/2025",
+ "dica": "Cria regras para produzir, vender, importar e exportar produtos e serviços HALAL, preparados conforme a lei islâmica, com certificação e identificação no rótulo.",
+ "ficha": "Estabelece regras para a produção, venda, importação e exportação de produtos e serviços HALAL, preparados e comercializados conforme a lei islâmica. Os ingredientes devem ser lícitos, sendo proibidas substâncias como carne de porco, álcool e derivados. Exige certificação por entidades reconhecidas no país ou no exterior e rótulo com a identificação HALAL, o selo e o nome da certificadora. Órgãos competentes farão a fiscalização, e o Poder Executivo regulamentará as regras.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2483442",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923638"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923638",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2025-07-01",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

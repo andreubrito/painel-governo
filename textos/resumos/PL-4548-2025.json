@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4548-2025",
+ "rotulo": "PL 4548/2025",
+ "dica": "Exige consentimento prévio, expresso e informado da pessoa ou empresa para que seu cadastro seja aberto no Cadastro Positivo.",
+ "ficha": "Só permite abrir cadastro nos bancos de dados do Cadastro Positivo com consentimento prévio, expresso e informado da pessoa natural ou jurídica a quem os dados se referem. O consentimento deve ser obtido de forma destacada, gratuita e inequívoca, em meio físico ou eletrônico, com acesso prévio a informações sobre o uso dos dados, os direitos do cadastrado e como revogar o consentimento ou excluir o cadastro. A regra entra em vigor 180 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2560687",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999381"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999381",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-09-11",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

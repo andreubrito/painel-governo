@@ -1,0 +1,21 @@
+{
+ "chave": "PL-585-2025",
+ "rotulo": "PL 585/2025",
+ "dica": "Obriga a Agência Nacional de Energia Elétrica (ANEEL) a publicar na internet relatórios em linguagem acessível sobre as tarifas de cada distribuidora de energia.",
+ "ficha": "Obriga a Agência Nacional de Energia Elétrica (ANEEL) a manter em seu portal relatórios atualizados, em linguagem acessível, sobre as tarifas de cada distribuidora de energia. A cada reajuste e revisão tarifária, os relatórios devem explicar em detalhe as mudanças de valores. Todo ano, a agência fará um estudo comparando as distribuidoras, com os componentes das tarifas, as iniciativas para reduzir diferenças entre elas e a avaliação das medidas anunciadas no ano anterior.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2484838",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2858023"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2858023",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-02-20",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

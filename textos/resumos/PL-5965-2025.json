@@ -1,0 +1,21 @@
+{
+ "chave": "PL-5965-2025",
+ "rotulo": "PL 5965/2025",
+ "dica": "Limita a responsabilidade do corretor de imóveis aos atos de intermediação e o isenta de atrasos ou falhas na obra, salvo em casos como fraude ou participação direta na construção.",
+ "ficha": "Define que corretores inscritos no CRECI respondem civilmente apenas por atos ligados à intermediação. Eles não respondem por atrasos ou falhas na obra, salvo dolo ou fraude nas informações, participação direta na incorporação, construção ou gestão da obra, ou ocultação intencional de informações essenciais que detinham e não vieram da construtora ou incorporadora. A entrega, os prazos e os vícios de construção cabem só à incorporadora ou construtora. Contratos e publicidade deverão informar isso em cláusula expressa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2587704",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3052035"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3052035",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-25",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

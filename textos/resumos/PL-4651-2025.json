@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4651-2025",
+ "rotulo": "PL 4651/2025",
+ "dica": "Proíbe as companhias aéreas de realizar voos com passageiros em pé no espaço aéreo brasileiro, incluindo voos domésticos e internacionais.",
+ "ficha": "Determina que o transporte aéreo de passageiros só ocorra com o passageiro sentado, em poltronas certificadas, em todos os voos no espaço aéreo brasileiro, domésticos e internacionais. Proíbe assentos do tipo Skyrider 2.0, para transporte em pé. A Agência Nacional de Aviação Civil (ANAC) fiscaliza e aplica multas; o descumprimento também pode levar à revogação de licenças e a outras sanções administrativas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2562192",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3002408"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3002408",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-09-18",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "chave": "PL-175-2025",
+ "rotulo": "PL 175/2025",
+ "dica": "Permite que, em municípios, distritos ou comunidades de até dez mil habitantes, a assistência do farmacêutico aos clientes de farmácias seja feita a distância, por tecnologia, em tempo real.",
+ "ficha": "Admite assistência farmacêutica remota em municípios, distritos ou comunidades com até dez mil habitantes. Tecnologias de informação e comunicação devem conectar, em tempo real, o farmacêutico e o cliente da farmácia para as consultas que o consumidor pedir. O atendimento deve seguir as regras da telessaúde.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2482602",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850364"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850364",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-02-03",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

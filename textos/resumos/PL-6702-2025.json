@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6702-2025",
+ "rotulo": "PL 6702/2025",
+ "dica": "Cria um selo obrigatório para identificar publicidade dirigida a crianças em qualquer meio de comunicação, inclusive plataformas digitais e redes sociais.",
+ "ficha": "Cria o Selo de Transparência em Publicidade para Crianças, obrigatório em anúncios dirigidos ao público infantil em qualquer meio. O selo deve trazer ao menos a expressão “PUBLICIDADE – CONTEÚDO DESTINADO A CRIANÇAS” e um símbolo e ficar visível durante todo o anúncio; em áudio, há aviso falado no início. Descumprimento pode levar a penas do Código de Defesa do Consumidor e à retirada ou suspensão da publicidade. O selo não dispensa as demais normas, inclusive as vedações à publicidade abusiva.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2599295",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071967"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071967",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

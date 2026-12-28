@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4351-2025",
+ "rotulo": "PL 4351/2025",
+ "dica": "Obriga aplicativos de entrega a contratar seguro contra acidentes para entregadores e, junto com as empresas fornecedoras, a garantir a eles banheiro e água potável.",
+ "ficha": "Obriga a empresa de aplicativo de entrega a contratar seguro sem franquia, só para acidentes na retirada e entrega, que cubra acidentes pessoais, invalidez e morte. Aplicativo e fornecedor devem garantir banheiro e água potável, sob pena de advertência e, na reincidência, multa de R$ 500,00 a R$ 5.000,00. O aplicativo responde solidariamente por lesões, violência e danos causados por consumidores a entregadores e deve ter página para relatos. Entrega que exija deslocamento adicional, se pedida expressamente, terá taxa destinada ao entregador.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2555393",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2990012"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2990012",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-09-01",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

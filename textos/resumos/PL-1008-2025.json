@@ -1,0 +1,21 @@
+{
+ "chave": "PL-1008-2025",
+ "rotulo": "PL 1008/2025",
+ "dica": "Passa a considerar propaganda enganosa a publicidade que apresente, sem comprovação objetiva, práticas ou ações ambientais positivas de produto ou serviço.",
+ "ficha": "Considera enganosa a publicidade ou comunicação ao consumidor que leve a conclusões não verificáveis ou não comprovadas sobre práticas ambientais positivas de produto ou serviço. Toda alegação de prática ambiental positiva deve vir acompanhada de certificações de organizações reconhecidas no país ou no exterior. Quem descumprir fica sujeito às penas do Código de Defesa do Consumidor, sem prejuízo de responsabilidade civil e criminal. Os critérios de verificação serão definidos em regulamentação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2487173",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2867521"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2867521",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-03-14",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

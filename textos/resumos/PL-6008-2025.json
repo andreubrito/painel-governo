@@ -1,0 +1,21 @@
+{
+ "chave": "PL-6008-2025",
+ "rotulo": "PL 6008/2025",
+ "dica": "Proíbe o uso de nicotina sintética em produtos fumígenos fabricados no Brasil, que só poderão usar nicotina natural extraída de folhas de tabaco.",
+ "ficha": "Proíbe nicotina sintética em quaisquer produtos fumígenos fabricados no Brasil. Os produtos fabricados no país com nicotina como ingrediente ativo deverão usar apenas a natural, extraída de folhas de tabaco, nos padrões da Anvisa e do Ministério da Agricultura, Pecuária e Abastecimento. A infração sujeita o responsável a penas da legislação sanitária e à apreensão do produto e da matéria-prima irregular. A regra entra em vigor 180 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2589188",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054208"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054208",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-11-26",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
