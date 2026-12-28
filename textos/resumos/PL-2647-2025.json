@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2647-2025",
+ "rotulo": "PL 2647/2025",
+ "dica": "Obriga bares, restaurantes, lanchonetes e similares a oferecer cardápio físico acessível, inclusive a pessoas com deficiência visual, além do cardápio digital por QR Code.",
+ "ficha": "Obriga bares, restaurantes, lanchonetes e similares a ter cardápio físico acessível, com recursos como letras ampliadas, braille e contraste, e a avisar os clientes sobre ele. O cardápio digital por QR Code deve trazer as mesmas informações, inclusive preços. Quem descumprir recebe advertência, depois multa e, em nova reincidência, suspensão do alvará. Os estabelecimentos têm 180 dias para se adaptar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2518803",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2922499"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2922499",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-05-29",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

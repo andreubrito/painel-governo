@@ -1,0 +1,21 @@
+{
+ "chave": "PL-169-2025",
+ "rotulo": "PL 169/2025",
+ "dica": "Fixa em no mínimo 2 anos, após o encerramento da demanda, o período de guarda dos registros dos procedimentos do Serviço de Atendimento ao Consumidor (SAC).",
+ "ficha": "Inclui no Código de Defesa do Consumidor um período mínimo de manutenção e guarda dos registros dos procedimentos prestados pelo Serviço de Atendimento ao Consumidor (SAC). Esse período mínimo será de 2 anos após o encerramento da demanda.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2482591",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850322"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850322",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-02-03",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

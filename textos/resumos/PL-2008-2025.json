@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2008-2025",
+ "rotulo": "PL 2008/2025",
+ "dica": "Proíbe incluir ou manter devedores em plataformas como a Serasa por dívidas já prescritas.",
+ "ficha": "Acrescenta ao Código de Defesa do Consumidor a proibição de incluir e de manter devedores em plataformas, como a Serasa, por causa de dívidas já prescritas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2503136",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2896338"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2896338",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-04-30",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

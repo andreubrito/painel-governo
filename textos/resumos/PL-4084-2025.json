@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4084-2025",
+ "rotulo": "PL 4084/2025",
+ "dica": "Só permite débito automático em conta de consumidor com autorização expressa dada pelo titular à própria instituição financeira ou de pagamento, que responde junto com o fornecedor por débitos não autorizados.",
+ "ficha": "Exige autorização expressa do titular, por escrito ou meio eletrônico, para débito automático em conta de consumidor, com verificação de identidade feita diretamente pela instituição financeira; aceitar apenas dados de terceiros não basta. Instituições financeiras e de pagamento respondem solidariamente com os fornecedores por débitos sem autorização. Em caso de descumprimento, a instituição financeira deve ressarcir em dobro os valores debitados indevidamente. A regra entra em vigor 90 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2549450",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2979735"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2979735",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-08-19",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

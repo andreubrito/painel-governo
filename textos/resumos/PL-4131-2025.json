@@ -1,0 +1,21 @@
+{
+ "chave": "PL-4131-2025",
+ "rotulo": "PL 4131/2025",
+ "dica": "Obriga a cobertura, por planos de saúde, de tratamentos para fadiga crônica decorrente de doenças infecciosas, incluindo terapias multidisciplinares e medicamentos.",
+ "ficha": "Inclui na cobertura obrigatória dos planos de saúde o tratamento de pessoas com fadiga crônica decorrente de doenças infecciosas, com terapias multidisciplinares e fornecimento de medicamentos. Abrange tratamentos ambulatoriais e domiciliares cuja necessidade esteja ligada à continuidade da assistência ambulatorial ou hospitalar. Essas coberturas terão protocolos clínicos e diretrizes terapêuticas publicados pela ANS e revisados periodicamente, ouvidas as sociedades médicas especializadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2550709",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2981541"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2981541",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-08-20",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

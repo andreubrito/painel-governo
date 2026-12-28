@@ -1,0 +1,21 @@
+{
+ "chave": "PL-2017-2025",
+ "rotulo": "PL 2017/2025",
+ "dica": "Muda a regra de preços no comércio eletrônico (total à vista em destaque, com tributos e encargos discriminados, junto à imagem ou descrição, em fonte de no mínimo doze) e a estende a anúncios em formato eletrônico ou digital, inclusive em redes sociais.",
+ "ficha": "Dá nova redação à regra do comércio eletrônico: o preço total à vista deve ter divulgação ostensiva, junto à imagem do produto ou à descrição do serviço, com o montante dos tributos e de outros eventuais encargos discriminado, em fonte de tamanho não inferior a doze. Estende essa regra aos preços em anúncios publicitários veiculados em formato eletrônico ou em ambiente digital, incluindo redes sociais. A mudança entra em vigor 90 dias após a publicação.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2503207",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2896493"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2896493",
+ "fonte_lida_em": "2026-12-27",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-04-30",
+ "escrito_em": "2026-12-27",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
