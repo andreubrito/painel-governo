@@ -324,6 +324,14 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             if r.get("completa") and (resumo_anterior or {}).get("completa"):
                 m = _encolheu(resumo, resumo_anterior, "propostas")
                 (erro if m else ok)(m or "propostas: sem queda relevante")
+        elif fonte == "cauc":
+            r = resumo or {}
+            (ok if r.get("estados") == 27 and 5500 <= r.get("municipios", 0) <= 5571 else erro)(f"{r.get('estados')} estados e {r.get('municipios')} municípios no arquivo")
+            (ok if r.get("itens", 0) >= 25 else erro)(f"{r.get('itens')} requisitos fiscais, com o nome oficial")
+            parte = r.get("municipios_com", 0) / (r.get("municipios") or 1)
+            (ok if 0.05 < parte < 0.95 else erro)(f"municípios com algum requisito a comprovar: {r.get('municipios_com')} ({100 * parte:.0f}%)")
+            dias = (hoje - dt.date.fromisoformat(r["em"])).days if r.get("em") else 99
+            (ok if dias <= 7 else aviso)(f"arquivo de {dias} dias atrás" if dias != 1 else "arquivo de ontem")
         elif fonte == "prefeitos_tse":
             r = resumo or {}
             (ok if 5500 <= r.get("municipios", 0) <= 5570 else erro)(f"prefeito eleito em {r.get('municipios')} municípios (o Distrito Federal e Fernando de Noronha não elegem)")
@@ -527,6 +535,14 @@ def validar_municipios(saida, ok, erro, aviso):
         if r and any(abs(sum(b[1][j] for b in r["blocos"]) - r["total"][j]) > 1 for j in range(len(r["total"]))):
             ruins += 1
     (ok if ruins == 0 else erro)(f"fichas da amostra com soma que não fecha: {ruins}")
+    if k := ref.get("cauc"):
+        ufs = [(_ler(saida, f"uf/{uf}.json"), _ler(saida, f"estado/{uf}.json")) for uf in sorted(est)]
+        contas = [u["cauc"] for u, _ in ufs if u.get("cauc")]
+        com = sum(len(c["cidades"]) for c in contas)
+        fecha = sum(c["n"] for c in contas) == k["br"]["n"] and sum(c["com"] for c in contas) == k["br"]["com"] == com and sum(1 for _, e in ufs if e.get("cauc")) == k["estados"]
+        (ok if fecha else erro)(f"CAUC de {k['em']}: a conta dos estados fecha com a do país ({com} de {k['br']['n']} prefeituras e {k['estados']} estados com requisito a comprovar)")
+        soltos = {c for u, e in ufs for c in [*(u.get("cauc") or {}).get("itens", {}), *(e.get("cauc") or [])]} - set(k["itens"])
+        (ok if not soltos else erro)(f"requisitos do CAUC sem nome: {', '.join(sorted(soltos)) or 'nenhum'}")
     duvidas = [x for uf in sorted(est) for x in ((_ler(saida, f"estado/{uf}.json").get("prog") or {}).get("pac") or {}).get("a_conferir") or []]
     (ok if len(duvidas) <= 20 else aviso)(f"propostas do Novo PAC com valor a conferir na fonte, fora das somas: {len(duvidas)}")
     c = lista.get("prefeitos")

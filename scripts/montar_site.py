@@ -219,6 +219,7 @@ def montar(dados, saida, demo):
             scripts.append(f'<script src="/js/painel.js?v={versoes["js/painel.js"]}" defer></script>')
             for js in meta.get("js", []):
                 scripts.append(f'<script src="/js/{js}?v={hash_de(os.path.join(SITE, "js", js))}" defer></script>')
+            estilos = "".join(f'<link rel="stylesheet" href="/estilo/{e}?v={hash_de(os.path.join(SITE, "estilo", e))}">\n' for e in meta.get("css", []))   # só da página
             cab = cabecalho(topo, busca=not (meta.get("simples") or meta.get("sem_busca")), menu=not meta.get("simples"))
             titulo = f"{meta['titulo']} · {cfg['nome']}" if meta.get("titulo") else cfg["nome"]
             # o que aparece quando alguém manda o endereço por mensagem: o título, a descrição da página e o ícone
@@ -242,7 +243,7 @@ def montar(dados, saida, demo):
 <link rel="apple-touch-icon" href="/icone-180.png">
 <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo/painel.css?v={versoes['estilo/painel.css']}">
-<script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};if(!("currentCSSZoom" in document.documentElement))document.documentElement.classList.add("sem-zoom")</script>
+{estilos}<script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};if(!("currentCSSZoom" in document.documentElement))document.documentElement.classList.add("sem-zoom")</script>
 {mudou}<script>
 {falha}</script>
 {chr(10).join(scripts)}

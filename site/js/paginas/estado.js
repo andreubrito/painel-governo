@@ -5,7 +5,6 @@
   'use strict';
   const { esc, json, data, lPart } = P;
   const { n, R, Rx, inteiro, pc, part, plural, soma, fx, q, vai } = Q;
-  const POSSE = '2027-01-06';   // Emenda Constitucional 111/2021: governador eleito toma posse em 6 de janeiro
 
   const uf = (P.param('uf', '') || '').toUpperCase();
   P.UFS[uf] ? abrir().catch(e => P.falha(document.getElementById('ficha'), e, 'a ficha deste estado')) : (location.href = '/estados');
@@ -45,23 +44,22 @@
     document.title = `${e.nome} · ${window.PAINEL.nome}`;
 
     // ---------- o alto ----------
-    const vg = [v.governador2, v.governador1].find(b => b && b.c.some(x => x[4])), eleito = vg && vg.c.find(x => x[4]), turno = vg === v.governador2 ? 2 : 1, hoje = P.hojeISO();
+    const { eleito, urna: vg, turno, atual, mesmo, empossado, posse: POSSE } = T.governador(e);
     const venceu = eleito && `no ${turno}º turno de 2026, com ${pc(100 * eleito[2] / vg.total)} dos votos válidos`;
     function governo() {
-      const a = (e.autoridades || {}).governo, atual = a && (!a.ate || hoje <= a.ate) ? a : null, mesmo = atual && eleito && P.semAcento(atual.nome) === P.semAcento(eleito[0]);
       const fonteA = atual ? ` <a class="liga" href="${esc(atual.url)}" target="_blank" rel="noopener">${esc(atual.fonte)}</a>, ${data(atual.em)}.` : '';
       let nome, linha, frase, foto = e.foto && `/recortes/fotos/gov/${e.uf}.avif`;
       if (atual) {
         nome = atual.nome; linha = `${esc(atual.cargo)}${atual.partido ? `, ${esc(part(atual.partido))}` : ''}`; if (!mesmo) foto = null;
         frase = `${atual.nota ? esc(atual.nota) + ' ' : ''}${mesmo ? `${/a$/.test(atual.cargo) ? 'Reeleita' : 'Reeleito'} ${venceu}.` : eleito ? `${esc(eleito[0])} (${esc(part(eleito[1]))}) venceu ${venceu}, e toma posse em ${data(POSSE)}.` : ''}${fonteA}`;
       } else if (eleito) {
-        nome = eleito[0]; linha = `${hoje >= POSSE ? (df ? 'Governo do Distrito Federal' : 'Governo do estado') : 'Venceu a eleição para o governo'}, ${esc(part(eleito[1]))}`;
-        frase = `${hoje >= POSSE ? 'Venceu ' + venceu : P.maiuscula(venceu)}. ${hoje >= POSSE ? `Mandato desde ${data(POSSE)}.` : `Toma posse em ${data(POSSE)}.`}`;
+        nome = eleito[0]; linha = `${empossado ? (df ? 'Governo do Distrito Federal' : 'Governo do estado') : 'Venceu a eleição para o governo'}, ${esc(part(eleito[1]))}`;
+        frase = `${empossado ? 'Venceu ' + venceu : P.maiuscula(venceu)}. ${empossado ? `Mandato desde ${data(POSSE)}.` : `Toma posse em ${data(POSSE)}.`}`;
       } else return '';
       return `<div class="quem">${Q.retrato(foto, 'Retrato', nome)}<div><h2>${esc(nome)}</h2><p>${linha}</p><p class="sub">${frase}</p></div></div>`;
     }
     function assembleia() {
-      const l = (e.autoridades || {}).assembleia || [], casa = df ? 'Câmara Legislativa' : 'Assembleia Legislativa', a = l.find(x => (!x.desde || x.desde <= hoje) && (!x.ate || hoje <= x.ate)), prox = l.find(x => x.desde > hoje);
+      const casa = df ? 'Câmara Legislativa' : 'Assembleia Legislativa', [a, prox] = T.noMandato((e.autoridades || {}).assembleia);
       return !a ? Q.preside('', '', null, `Presidente da ${casa}: a confirmar. O nome entra com a fonte, depois da eleição da nova Mesa.`)
         : Q.preside(Q.av('', a.nome), esc(a.nome), a.partido, `Presidente da ${casa}.${prox ? ` ${esc(prox.nome)} (${esc(part(prox.partido))}) assume em ${data(prox.desde)}.` : ''} <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fonte)}</a>, ${data(a.em)}`);
     }
@@ -168,8 +166,9 @@
       repasses: () => !frRep ? '' : fx(q('i', frRep[1], df ? 'Pagamentos da União por mês ao governo do Distrito Federal' : 'Pagamentos da União por mês ao governo do estado e às prefeituras', `${meses(240)}<p class="fonte">Portal da Transparência (CGU). Sem correção pela inflação. ${T.incompletos(ref)}${T.negativo(j, e.rep, e.rep_mun)} As emendas já pagas estão dentro destes valores. O Bolsa Família vai direto às famílias e não está aqui.${df ? ' O governo distrital recebe como estado e como município. O Fundo Constitucional do Distrito Federal, que custeia segurança, saúde e educação, não aparece neste arquivo como repasse ao governo distrital.' : ''} <a href="/sobre#municipios">Método</a></p>`))
         + (df || !e.rep_cidades ? fx(T.quadroAno(ref, 'i', e.rep, e.rep_mun)) : fx(d.mapa ? q('g', 'Quanto cada cidade recebeu da União', `Repasses de ${ref.rep.anos[j]}, por habitante. Clique em uma cidade para abrir a ficha.`, mapaCidades('repasses') + legenda('repasses') + (largo ? H.contasDasCidades(quem) : '')) : '', q('p', 'As 15 cidades que mais receberam', `Repasses de ${ref.rep.anos[j]} às prefeituras`, T.cidadesMais({ t: e.rep_cidades, h: e.rep_hab, s: e.rep_soma }, popDe)))
           + (largo ? fx(T.quadroAno(ref, 'i', e.rep, e.rep_mun)) : fx(H.contasDasCidades(quem, 'g'), T.quadroAno(ref, 'p', e.rep, e.rep_mun))))
+        + T.caucDoEstado(e, ref, u.cauc, mun, df ? 'Governo do Distrito Federal' : 'Governo do estado', csvN)
         + [['rep', nomeRep, 'governo'], ['rep_mun', nomeMun, 'prefeituras']].filter(x => e[x[0]]).map(([k, t, a]) => fx(q('', `${t}, ${R(e[k].total[j])}`, `Colunas de ${ref.rep.anos[0]} a ${ref.rep.anos[ref.rep.anos.length - 1]}; a escura é ${ref.rep.anos[j]}`, T.porTipo(e[k], ref, j, `${csvN}_${a}`)), q('', 'Maiores programas', t, T.porAcao(e[k], ref, j, `${csvN}_${a}`, d.nomes)))).join('')
-        + T.fontes(ref, ['transferencias', ['perfil', 'Tesouro Nacional (Siconfi)']]),
+        + T.fontes(ref, ['transferencias', ['perfil', 'Tesouro Nacional (Siconfi)'], 'cauc']),
       politica: () => {
         const cad = est ? Q.porPartido(est.l.map(([i]) => u.cand[i][1])) : [];
         const urna = () => fx(temPres ? q('t', 'Presidente', 'Votos válidos, 2026', urnas('presidente', 5, 'presidente')) : '', temGov ? q('t', 'Governador', `Votos válidos, 2026${T.notaTurno(v, 'governador')}`, urnas('governador', 5, 'governador')) : '', v.senador ? q('t', 'Senador', 'Votos válidos, 2026. Duas vagas.', Q.urna(v.senador, 5, 1) + `<div class="pe">${T.csvUrna(v.senador, `senador_${csvN}`)}</div>`) : '');

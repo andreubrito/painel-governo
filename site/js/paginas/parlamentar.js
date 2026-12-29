@@ -5,22 +5,14 @@
   'use strict';
   const { esc, json, num, pct, data, lPart, lProp, lVot, VOTOS, fonte } = P;
   const { n, R, Rx, pc, part, plural, soma, fx, q, vai } = Q;
+  const { REGISTRADO, DESFECHOS, cargos, cargoDe, em2027, faltaEm, vira, minusc, todosOsVotos } = PP;
 
-  const REGISTRADO = v => v === 'S' || v === 'N' || v === 'A' || v === 'O';
   const contraGoverno = v => (v.og === 'S' || v.og === 'N') && REGISTRADO(v.voto) && v.voto !== v.og;
   const contraPartido = v => !!v.mp && REGISTRADO(v.voto) && v.voto !== v.mp;
   const FILTROS_VOTO = [
     { id: '', rot: 'Todas' },
     { id: 'governo', rot: 'Contra a orientação do Governo', frase: 'votos contra a orientação do Governo', tem: contraGoverno, total: p => p.n_votos_contra_governo },
     { id: 'partido', rot: 'Contra a maioria do partido', frase: 'votos contra a maioria do partido', tem: contraPartido, total: p => p.n_votos_contra_partido },
-  ];
-  // desfecho das proposições de autoria (recortes/gerar.py, _desfecho), na ordem da barra
-  const DESFECHOS = [
-    { id: 'norma', rot: 'viraram norma', curto: 'Virou norma', um: 'Viraram lei ou outra norma' },
-    { id: 'aprovada', rot: 'aprovadas na Casa de origem', curto: 'Aprovada na Casa de origem', um: 'Aprovados na Casa de origem' },
-    { id: 'tramitacao', rot: 'em tramitação na Casa de origem', curto: 'Em tramitação', um: 'Em tramitação' },
-    { id: 'encerrada', rot: 'arquivadas, retiradas ou prejudicadas', curto: 'Arquivada ou encerrada', um: 'Arquivados ou encerrados' },
-    { id: 'sem', rot: 'sem situação na fonte', curto: 'Sem situação na fonte', um: 'Sem situação na fonte' },
   ];
   // o que a ficha traz (gerar.py): as 80 proposições mais recentes, no total e de cada desfecho. A lista é cortada aqui no mesmo
   // número, para não ter lacuna
@@ -34,23 +26,6 @@
   const anosTri = () => Q.eixoAnos([...new Set(TRIS.map(t => t.slice(0, 4)))].map(y => [y, TRIS.filter(t => t.startsWith(y)).length]));
 
   // ---------- quem é ----------
-  // "Líder" + "Governo na CD" → "Líder do Governo na Câmara"; "Líder do Senado Federal" + "Liderança de Partido no Senado Federal" → "Líder do partido no Senado"
-  function fraseLider(l) {
-    const b = String(l.bancada || '').replace(/^Liderança /, '').replace('de Partido', 'do partido').replace('de Bloco', 'do bloco')
-      .replace(/ na CD$/, ' na Câmara').replace(/ no (CN|Congresso Nacional)$/, ' no Congresso').replace(/ no Senado Federal$/, ' no Senado');
-    const partes = b.split(', ').map(x => part(x)), bloco = partes.length > 1;
-    const de = /^d[oa] /.test(b) ? '' : bloco ? 'do bloco que reúne ' : /^(Federação|Maioria|Minoria|Oposição|Bancada|REDE)/.test(b) ? 'da ' : 'do ';
-    const cargo = l.cargo.replace(/ do (Senado Federal|Congresso Nacional)$/, '').replace('-Líder', '-líder').replace(' Vice-', ' vice-').replace(' Administrativo', ' administrativo');
-    return `${cargo} ${de}${bloco ? partes.slice(0, -1).join(', ') + ' e ' + partes[partes.length - 1] : partes[0]}`.replace(/\b(PSDB|PSOL) (CIDADANIA|REDE)\b/, (m, a, c) => `${a} ${part(c)}`);
-  }
-  const minusc = t => t[0].toLowerCase() + t.slice(1);
-  const vira = (p, t) => p.sexo === 'F' ? t.replace(/(Deputad|Prefeit|Eleit|eleit|efetivad)o/g, '$1a').replace(/^(Senador|Vereador|Governador)/, '$1a').replace(/(Vice-)(prefeit|governador)o?/, (m, a, b) => a + b + 'a').replace(/ federala/, ' federal') : t;
-  // os cargos em ordem de peso: a presidência da Casa, a liderança, o cargo na Mesa e o resto. O Senado não informa desde quando a Mesa está no cargo
-  function cargos(p) {
-    const l = (p.liderancas || []).map(x => ({ rot: fraseLider(x), desde: x.desde, peso: /^l[íi]der/i.test(x.cargo) ? 1 : 3 }));
-    if (p.mesa) l.push({ rot: p.mesa.cargo, desde: p.mesa.desde, peso: /^Presidente/.test(p.mesa.cargo) ? 0 : 2 });
-    return l.sort((a, b) => a.peso - b.peso);
-  }
   function quem({ p, camara, naCasa, ctx2027 }) {
     const [lider, outro] = cargos(p), ex = p.exercicio || [], ult = ex[ex.length - 1];
     const SIT = { VACANCIA: 'Deixou o mandato', SUPLENCIA: 'Suplente, fora de exercício', SUSPENSO: 'Mandato suspenso' }, sit = esc(SIT[p.situacao] || P.frase(p.situacao || 'Fora de exercício'));
@@ -109,7 +84,6 @@
 
   // ---------- emendas individuais ----------
   const anosEm = e => e.anos.map(x => { const pg = x[4] + x[5]; return [String(x[0]), x[2], pg, `<b>${x[0]}</b><br>${R(x[2])} empenhados<br>${R(pg)} pagos`]; });
-  const faltaEm = e => Math.max(0, e.anos.reduce((a, x) => a + x[2] - x[4] - x[5], 0));
   const NOTA_EM = p => `<p class="fonte">Portal da Transparência (CGU), ${data(p.emendas.fonte.atualizado_em)}. O valor por pagar inclui empenho cancelado depois.</p>`;
   const graficoAnos = (p, h) => Q.cols(anosEm(p.emendas), h, { topo: v => n(v / 1e6, 0), alt: `Emendas por ano: ${p.emendas.anos.map(x => `${x[0]}, ${R(x[2])} empenhados`).join('; ')}` }) + Q.leg2([['l', 'Empenhado, em R$ milhões'], ['', 'Já pago']]);
   const areas = (p, k) => { const l = p.emendas.areas || [], g = l.slice(0, l.length > k + 1 ? k : l.length), o = l.slice(g.length); return Q.bh([...g.map(a => [esc(a[0]), R(a[1], 1), a[1], a[2]]), ...(o.length ? [[`Outras ${o.length} áreas`, R(soma(o, 1), 1), soma(o, 1), soma(o, 2)]] : [])]); };
@@ -189,13 +163,8 @@
     let p, gov, idx;
     try { [p, gov, idx] = await Promise.all([json(`parlamentar/${id}.json`), json('governismo.json'), json('parlamentares.json')]); } catch (e) { P.falha(alvo, e, 'a ficha deste parlamentar', { registro: 'parlamentar/', titulo: 'Parlamentar não encontrado', procure: 'Procure pelo nome na <a href="/busca">busca</a> ou nas <a href="/congresso/bancadas">bancadas</a>.' }); return; }
     document.title = `${p.nome} · ${P.CFG.nome}`;
-    const camara = p.casa === 'camara', cargo = camara ? (p.sexo === 'F' ? 'Deputada federal' : 'Deputado federal') : (p.sexo === 'F' ? 'Senadora' : 'Senador');
-    const e27 = p.eleito_2027, s27 = p.senado_2027;
-    const v26 = ((p.trajetoria || {}).c || []).find(c => c[0] === 2026 && c[5] === 'e'), venceu26 = !e27 && v26 && !(s27 && v26[1] === 'Senador')
-      ? `${vira(p, 'Eleito')} ${esc(minusc(vira(p, v26[1])))} em 2026${v26[6] ? `, com ${n(v26[6])} votos` : ''}.` : '';
-    const ctx2027 = venceu26 ? venceu26 + (s27 && /^mandato até/.test(s27.origem || '') ? ` Tem ${esc(s27.origem)} no Senado.` : '') : e27 ? `${p.sexo === 'F' ? 'Eleita' : 'Eleito'} em 2026 para a Câmara de 2027${e27.partido && e27.partido !== p.partido ? `, pelo ${esc(part(e27.partido))}` : ''}${e27.votos ? `, com ${n(e27.votos)} votos` : ''}.`
-      : s27 ? `No Senado de 2027: ${esc(minusc(s27.origem || ''))}.` : camara && p.em_exercicio ? 'Fora da Câmara eleita para 2027.' : p.mandato_ate ? `Mandato até ${data(p.mandato_ate)}.` : '';
-    const F = { p, idx, gov, camara, cargo, ctx2027, g: p.governismo || {}, gp: p.governismo_partido || {}, fid: p.fidelidade || {}, par: p.participacao || {}, min: idx.minimo_votos || 30,
+    const camara = p.casa === 'camara', cargo = cargoDe(p);
+    const F = { p, idx, gov, camara, cargo, ctx2027: em2027(p), g: p.governismo || {}, gp: p.governismo_partido || {}, fid: p.fidelidade || {}, par: p.participacao || {}, min: idx.minimo_votos || 30,
       eu: idx.parlamentares.find(x => x.id === p.id) || {}, daCasa: camara ? 'da Câmara' : 'do Senado', naCasa: camara ? 'na Câmara' : 'no Senado', colegas: camara ? 'deputados' : 'senadores' };
     alvo.className = 'fch';
     alvo.innerHTML = alto(F);
@@ -491,17 +460,6 @@
   }
 
   // ---------- votos em Plenário: todos, com os filtros e a procura por projeto ou assunto ----------
-  // a ficha traz uma letra por votação (recortes/gerar.py, _votos_em_fila); o que foi a voto vem da lista da página Votações
-  async function todosOsVotos(p) {
-    const [d, res] = await Promise.all([json('votacoes.json'), P.resumosDe('votacoes')]), l = d.votacoes.filter(x => x.casa === p.casa), F = p.votos;
-    if (!F) return [l, [], d.tipos, res, d.temas];
-    if (F.v.length !== l.length || F.u !== l[0].id) throw new Error('a ficha e a lista de votações são de coletas diferentes');
-    let k = 0;
-    return [l, l.map((x, i) => {
-      while (F.p[k + 1] && F.p[k + 1][0] <= i) k++;
-      return { ...x, voto: F.v[i], mp: F.m[i] === '.' ? null : F.m[i], partido: F.p[k][1] };
-    }).filter(x => x.voto !== '.'), d.tipos, res, d.temas];
-  }
   async function votos(p) {
     const seg = document.querySelector('#votos .seg'), campo = document.getElementById('qVoto'), caixa = document.getElementById('tVotos');
     let lista, todos, tipos, res, temas;

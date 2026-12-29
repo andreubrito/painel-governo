@@ -1,9 +1,9 @@
-/* Peças comuns das fichas da cidade e do estado (window.T): emendas uma a uma, repasses, urnas, rankings e programas.
+/* Peças comuns das fichas da cidade e do estado (window.T): emendas uma a uma, repasses, urnas, rankings, programas e requisitos do CAUC.
    Emenda paga já está dentro dos repasses: os dois números nunca são somados. */
 window.T = (function () {
   'use strict';
   const { esc, data } = P, { fontes, mesAno } = F;
-  const { n, R, Rx, pc, part, plural, soma, MES } = Q;
+  const { n, R, Rx, pc, part, plural, soma, MES, fx, q } = Q;
   const CAPITAIS_BR = '5300108', NORONHA = '2605459';
   const UF_DO_CODIGO = { 11: 'RO', 12: 'AC', 13: 'AM', 14: 'RR', 15: 'PA', 16: 'AP', 17: 'TO', 21: 'MA', 22: 'PI', 23: 'CE', 24: 'RN', 25: 'PB', 26: 'PE', 27: 'AL', 28: 'SE', 29: 'BA', 31: 'MG', 32: 'ES', 33: 'RJ', 35: 'SP', 41: 'PR', 42: 'SC', 43: 'RS', 50: 'MS', 51: 'MT', 52: 'GO', 53: 'DF' };
   const linhaObj = (campos, l) => Object.fromEntries(campos.map((c, i) => [c, l[i]]));
@@ -16,6 +16,43 @@ window.T = (function () {
 
   // quem está na prefeitura, em uma linha: "Fulano, PSD"
   const governa = m => m.id === NORONHA ? 'Distrito do estado, sem prefeito' : m.id === CAPITAIS_BR ? 'Governo do Distrito Federal' : m.pref ? `${esc(m.pref)}${m.part ? `, ${esc(part(m.part))}` : ''}` : 'Prefeito a confirmar';
+
+  // ---------- quem governa ----------
+  // "2026-10-14" → "14/10/2026"; "2026-10" → "10/2026"
+  const quando = d => !d ? '' : d.length >= 10 ? data(d) : d.split('-').reverse().join('/');
+  const SEM_PREFEITO = { [CAPITAIS_BR]: 'Brasília não elege prefeito nem vereadores: o Distrito Federal elege governador e deputados distritais.', [NORONHA]: 'Fernando de Noronha é distrito estadual de Pernambuco e não elege prefeito nem vereadores.' };
+  // "eleito", "eleita" ou, sem o gênero declarado ao TSE, "eleito(a)"
+  const gen = (mulher, m, f) => mulher === true ? f : mulher === false ? m : `${m}(a)`;
+
+  // quem governa: [rótulo, nome, partido, frase]. A frase diz como chegou ao cargo; sem confirmação, quem foi eleito
+  function quemGoverna(m) {
+    const c = m.no_cargo, p = m.prefeito || {};
+    if (m.id === CAPITAIS_BR) return ['Governo do Distrito Federal', 'Brasília', null, `Brasília não elege prefeito. Os números do governo estão na ${P.lEst('DF', 'página do Distrito Federal')}.`];
+    if (m.id === NORONHA) return ['Distrito estadual', 'Fernando de Noronha', null, `Não elege prefeito: é administrado pelo governo de ${P.lEst('PE', 'Pernambuco')}.`];
+    const titular = p.nome ? `${esc(p.urna || p.nome)} (${esc(part(p.partido))})` : '', el = gen(p.mulher, 'eleito', 'eleita'), El = P.maiuscula(el);
+    if (!c) return p.nome ? [`${gen(p.mulher, 'Prefeito', 'Prefeita')} ${el} em ${p.data.slice(0, 4)}`, p.urna || p.nome, p.partido, 'É o resultado da eleição: falta conferir quem está no cargo hoje.'] : ['Prefeitura', 'Sem informação', null, 'O arquivo do TSE não traz prefeito eleito neste município.'];
+    if (c.situacao === 'a_confirmar') return ['Prefeitura', 'A confirmar', null, `${p.nome ? `${El} em ${data(p.data)}: ${titular}. ` : ''}Ainda não há fonte que confirme quem está no cargo hoje.`];
+    const pref = gen(c.mulher, 'Prefeito', 'Prefeita'), desde = c.desde ? ` em ${quando(c.desde)}` : '';
+    const como = {
+      eleito: () => `${gen(c.mulher, 'Eleito', 'Eleita')} em ${data(p.data || '2024-10-06')}.`,
+      suplementar: () => `${gen(c.mulher, 'Eleito', 'Eleita')} em eleição suplementar${p.suplementar ? `, em ${data(p.data)}` : ''}.`,
+      vice: () => `Vice ${gen(c.mulher, 'eleito', 'eleita')} em ${(p.data || '2024').slice(0, 4)}, assumiu${desde}${titular ? ` no lugar de ${titular}` : ''}.`,
+      vice_exercicio: () => `Vice no exercício do cargo${c.desde ? ` desde ${quando(c.desde)}` : ''}${titular ? `, com o afastamento de ${titular}` : ''}.`,
+      interino: () => `No cargo de forma interina${c.desde ? ` desde ${quando(c.desde)}` : ''}${titular ? `. ${El} em ${data(p.data)}: ${titular}` : ''}.`,
+      outro: () => `Assumiu${desde || ' depois da eleição'}${titular ? `. ${El} em ${data(p.data)}: ${titular}` : ''}.`,
+    }[c.situacao];
+    const rotulo = c.situacao === 'interino' ? `${pref} ${gen(c.mulher, 'interino', 'interina')}` : c.situacao === 'vice_exercicio' ? `${pref} em exercício` : pref;
+    return [rotulo, c.nome, c.partido, `${como ? como() : ''}${c.conferido_em ? ` Conferido em ${quando(c.conferido_em)}.` : ''}`];
+  }
+  // quem tem um mandato hoje e quem o assume depois, numa lista de { nome, desde, ate }
+  const noMandato = l => { const hoje = P.hojeISO(); l = l || []; return [l.find(x => (!x.desde || x.desde <= hoje) && (!x.ate || hoje <= x.ate)), l.find(x => x.desde > hoje)]; };
+  // quem governa o estado: o nome confirmado com fonte (atual), quando há, e quem venceu a eleição de 2026, com o turno
+  const POSSE = '2027-01-06';   // Emenda Constitucional 111/2021: governador eleito toma posse em 6 de janeiro
+  function governador(e) {
+    const v = e.v26 || {}, urna = [v.governador2, v.governador1].find(b => b && b.c.some(x => x[4])), eleito = urna && urna.c.find(x => x[4]), turno = urna === v.governador2 ? 2 : 1, hoje = P.hojeISO();
+    const a = (e.autoridades || {}).governo, atual = a && (!a.ate || hoje <= a.ate) ? a : null;
+    return { eleito, urna, turno, atual, mesmo: !!(atual && eleito && P.semAcento(atual.nome) === P.semAcento(eleito[0])), empossado: hoje >= POSSE, posse: POSSE };
+  }
 
   // ---------- emendas ----------
   const TIPO = { d: ['Deputados', 'Individual, de deputado', 'Emendas de deputados'], s: ['Senadores', 'Individual, de senador', 'Emendas de senadores'], b: ['Bancada', 'Da bancada estadual', 'Emendas da bancada estadual'], c: ['Comissões', 'De comissão', 'Emendas de comissão'], r: ['Relator-geral', 'Do relator-geral', 'Emendas do relator-geral'] };
@@ -99,6 +136,7 @@ window.T = (function () {
   }
   const nomeBloco = (ref, k) => ref.rep.blocos[k] || k;
   const curto = t => t.replace('Fundo de Participação dos Municípios (FPM)', 'Fundo de Participação (FPM)').replace('Fundo de Participação dos Estados (FPE)', 'Fundo de Participação (FPE)');
+  const nomeRepasse = (ref, k) => curto(nomeBloco(ref, k));
   // os maiores grupos do ano cheio e o resto somado
   function deOnde(r, ref, j, k = 4) {
     const l = r.blocos.map(b => [curto(nomeBloco(ref, b[0])), b[1][j]]).filter(b => b[1] > 0).sort((a, b) => b[1] - a[1]), t = r.total[j], g = l.length > k + 1 ? l.slice(0, k) : l, o = t - soma(g, 1);
@@ -215,5 +253,35 @@ window.T = (function () {
   const nomePac = t => P.nomeProprio(String(t)).replace(/\s+/g, ' ').replace(/ – /g, ' - ').replace('Àgua', 'Água').replace(/^Novo PAC - /i, '').replace(/ - OGU$/, '').replace(/ - FIN$/, ' (financiamento)')
     .replace('Cidades Sustentáveis e Resilientes - ', '').replace('Prevenção a Desastres Naturais: ', '').replace('MCMV FNHIS Sub 50', 'cidades de até 50 mil habitantes').replace('MCMV FNHIS', 'Fundo Nacional de Habitação');
 
-  return { NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, cidadesMais, abaEmendas, ligaEmendas, meses, deOnde, porTipo, porAcao, porHabitante, quadroAno, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, variaBf, csvBf, porAnos, fgts, desfeitas, programasPac, tiposPac, nomePac };
+  // ---------- requisitos fiscais no CAUC (aba Repasses) ----------
+  // O serviço do Tesouro lista o que não conseguiu comprovar no dia. A palavra é a do extrato, "a comprovar": não é uma lista de dívidas.
+  const requisito = (ref, c) => (ref.cauc.itens[c] || [c, c])[0];
+  const LEI_65 = '<a class="liga" href="https://www2.camara.leg.br/legin/fed/leicom/2000/leicomplementar-101-4-maio-2000-351480-normaatualizada-pl.html" target="_blank" rel="noopener">Lei de Responsabilidade Fiscal, art. 25, § 4º</a>';
+  const dispensa65 = (pop, lei = '') => pop && pop <= 65000 ? ` Com até 65 mil habitantes, a cidade está dispensada, desde 23/12/2026, de comprovar tributos, empréstimos e prestação de contas com a União${lei}.` : '';
+  const notaCauc = (pop, extra = '') => `<p class="fonte">Vale para as transferências voluntárias da União, como as de convênios. Emenda individual ou de bancada não depende disso.${dispensa65(pop, ` (${LEI_65})`)}${extra}</p>`
+    + P.comoCalcula('O CAUC, do Tesouro Nacional, junta num só lugar o que os cadastros federais dizem de cada estado e prefeitura. Aqui está o que ele não conseguiu comprovar no dia. O que falta pode ser comprovado por documento, direto ao órgão que repassa o dinheiro.', 'cauc');
+  // em quantas prefeituras do estado falta cada quantidade de requisitos; `eu` marca o grupo da cidade
+  const FAIXAS_CAUC = [['Tudo comprovado', 0, 0], ['Um requisito', 1, 1], ['Dois ou três', 2, 3], ['Quatro ou mais', 4, 99]];
+  const faixasCauc = (k, eu) => { const qs = Object.values(k.cidades).map(x => x.length); return Q.bh(FAIXAS_CAUC.map(([t, a, b]) => { const v = a ? qs.filter(x => x >= a && x <= b).length : k.n - k.com; return [t, n(v), v, null, '', eu != null && eu >= a && eu <= b ? 'eu' : '']; })); };
+  function caucDaCidade(m, ref, k, nomeCsv) {
+    if (!ref.cauc || !m.cauc || !k) return '';
+    const l = m.cauc, em = `Situação da prefeitura no CAUC em ${data(ref.cauc.em)}`;
+    return fx(q('g', l.length ? `<b>${n(l.length)}</b> ${l.length === 1 ? 'requisito fiscal' : 'requisitos fiscais'} a comprovar` : 'Requisitos fiscais: tudo comprovado', l.length ? `${em}. A barra mostra em quantas prefeituras do estado falta o mesmo.` : em,
+      (l.length ? Q.bh(l.map(c => [esc(requisito(ref, c)), `${n(k.itens[c])} de ${n(k.n)}`, k.itens[c], null]), k.n) : `<p class="sub">O serviço comprovou todos os requisitos que confere. No estado, ${n(k.com)} das ${n(k.n)} prefeituras têm ao menos um a comprovar.</p>`) + notaCauc(m.pop)
+      + (l.length ? `<div class="pe">${Q.csv(`requisitos_cauc_${nomeCsv}`, [['Código no CAUC', x => x], ['Requisito', x => requisito(ref, x)], ['Nome oficial', x => (ref.cauc.itens[x] || [])[1] || ''], ['Prefeituras do estado com o mesmo requisito a comprovar', x => k.itens[x]]], l)}</div>` : '')),
+    q('p', 'Entre as prefeituras do estado', 'Quantos requisitos cada uma tem a comprovar', faixasCauc(k, l.length)));
+  }
+  function caucDoEstado(e, ref, k, mun, nomeGov, nomeCsv) {
+    if (!ref.cauc || !e.cauc) return '';
+    const em = `no CAUC em ${data(ref.cauc.em)}`, l = e.cauc, itens = k ? Object.entries(k.itens) : [], nomes = Object.fromEntries(mun.map(m => [m.id, m]));
+    const governo = `${l.length ? `<ol class="bh">${l.map(c => `<li><span>${esc(requisito(ref, c))}</span></li>`).join('')}</ol>` : '<p class="sub">O serviço comprovou todos os requisitos que confere.</p>'}`, titulo = `${nomeGov}: ${l.length ? `${n(l.length)} a comprovar` : 'tudo comprovado'}`;
+    if (!k || k.n < 2) return fx(q('i', titulo, `Requisitos fiscais ${em}`, governo + notaCauc()));
+    const cidades = Object.entries(k.cidades).map(([id, cs]) => ({ id, m: nomes[id] || {}, cs })).sort((a, b) => (b.m.pop || 0) - (a.m.pop || 0));
+    return fx(q('g', k.com ? `<b>${n(k.com)}</b> das ${n(k.n)} prefeituras têm requisito fiscal a comprovar` : 'Requisitos fiscais: tudo comprovado nas prefeituras', `Situação ${em}. Os mais comuns, e em quantas prefeituras cada um falta.`,
+      Q.abre(itens.length, 6, t => Q.bh(itens.slice(0, t).map(([c, v]) => [esc(requisito(ref, c)), n(v), v, null]), k.n), { rotulo: `Mostrar os ${itens.length}`,
+        pe: Q.csv(`requisitos_cauc_${nomeCsv}`, [['Código IBGE', x => x.id], ['Cidade', x => x.m.nome || ''], ['Habitantes', x => x.m.pop || ''], ['Requisitos a comprovar', x => x.cs.length], ['Quais', x => x.cs.map(c => requisito(ref, c)).join('; ')]], cidades) }) + notaCauc()),
+    q('p', titulo, `Requisitos fiscais ${em}`, `${governo}<h3>Quantos por prefeitura</h3>${faixasCauc(k)}`));
+  }
+
+  return { quemGoverna, quando, governador, noMandato, SEM_PREFEITO, requisito, dispensa65, caucDaCidade, caucDoEstado, NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, cidadesMais, abaEmendas, ligaEmendas, meses, deOnde, nomeRepasse, porTipo, porAcao, porHabitante, quadroAno, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, variaBf, csvBf, porAnos, fgts, desfeitas, programasPac, tiposPac, nomePac };
 })();
