@@ -14,7 +14,7 @@ Emenda: o valor é o do arquivo do Portal da Transparência, o mesmo da página 
 de cada emenda vem da ação do orçamento; quando a mesma ação está em mais de uma pasta, ou quando a emenda se divide em várias ações, vem do
 órgão que assinou a nota de empenho. As transferências especiais vão direto ao caixa de estados e municípios e não são de pasta nenhuma.
 
-Aqui não entram requerimento de informação, agenda nem viagem de ministro. Nada cruza emenda com voto.
+Os requerimentos de informação, as reuniões com parlamentares e as viagens dos ministros estão em recortes/ministros.py. Nada cruza emenda com voto.
 """
 import json
 import os
@@ -23,6 +23,7 @@ from collections import Counter, defaultdict
 
 import duckdb
 
+from recortes import ministros
 from recortes.emendas import DESDE, ano_da_vez
 from recortes.gerar import curto
 from recortes.leitura import DELIBERACOES, EM_ANDAMENTO
@@ -307,6 +308,7 @@ def gerar(r, gravar):
     emd, resto = emendas(base, pastas, r.em, nomes_orgao)
     grupos, por_ano, ondes = convocacoes(base, pastas, m.parl)
     inds = indicacoes(base, pastas, r.lista_votacoes)
+    mais = ministros.gerar(r, gravar, pastas)
     pago = {a: sum(f[a]["t"][2] for f in orc.values() if a in f) for a in sorted({a for f in orc.values() for a in f})}
     # de que é feito o orçamento de todas as pastas juntas
     cat = {a: {c: [sum(f[a]["cat"].get(c, (0, 0, 0))[i] for f in orc.values() if a in f) for i in range(3)] for c in dict.fromkeys(CATEGORIAS.values())} for a in pago}
@@ -314,6 +316,7 @@ def gerar(r, gravar):
     f_orc, f_pas, f_tit = r._fonte("orcamento"), r._fonte("ministerios"), r._fonte("titulares")
     f_em = r._fonte("emendas", "empenhos", "orcamento")
     f_con, f_ind = r._fonte("camara", "senado"), r._fonte("senado", rapida=True)
+    f_age, f_via = r._fonte("agendas"), r._fonte("viagens")
 
     da_pasta = defaultdict(list)
     for g in grupos:
@@ -330,13 +333,13 @@ def gerar(r, gravar):
         s = p["slug"]
         linhas.append({"slug": s, "nome": p["nome"], "curto": p["curto"], "sigla": p["sigla"], "titular": _pessoa(p["titular"]), "anuncio": _pessoa(p["anuncio"]), "orc_em": p["orcamento_em"],
                        "orc": {a: x["t"] for a, x in orc.get(s, {}).items()}, "livre": {a: v + x["livre"][0][:2] for a, x in orc.get(s, {}).items() if any(v := _livre(x))}, "em": {a: x["t"] for a, x in emd.get(s, {}).items()},
-                       "conv": conta(da_pasta[s]), "ind": sum(1 for x in ind_da_pasta[s] if x["sit"] == "espera") or None})
+                       "conv": conta(da_pasta[s]), "ric": mais["ric"].get(s), "ind": sum(1 for x in ind_da_pasta[s] if x["sit"] == "espera") or None})
     linhas.sort(key=lambda x: chave_busca(x["curto"]))
     comum = {"anos": list(pago), "ano": ano, "assume": pastas.fatos.get("assume") if any(p["anuncio"] for p in pastas.lista) or pastas.novas() else None, "registro_em": pastas.registro_em}
     anuncios = [p["anuncio"] for p in pastas.lista if p["anuncio"]] + pastas.novas()
     comum["anuncios_ate"] = max((x["data"] for x in anuncios if x.get("data")), default=None)
     gravar(r.saida, "governo.json", {**comum, "pastas": linhas, "novas": pastas.novas(), "cat": cat, "resto": resto, "pedidos": {a: [k, sum(1 for g in grupos if g["a"] == a)] for a, k in sorted(por_ano.items())},
-                                     "ind": {"espera": sum(1 for x in inds if x["sit"] == "espera"), "n": len(inds)},
+                                     "ind": {"espera": sum(1 for x in inds if x["sit"] == "espera"), "n": len(inds)}, **mais["resumo"],
                                      "fonte": f_orc, "fontes": {"orc": f_orc, "pastas": f_pas, "titulares": f_tit, "em": f_em, "conv": f_con, "ind": f_ind}})
     gravar(r.saida, "governo/convocacoes.json", {"grupos": [_compacto(g) for g in grupos], "situacoes": SITUACOES, "por_ano": dict(sorted(por_ano.items())),
                                                  "orgaos": r._orgaos(ondes), "pastas": {p["slug"]: p["curto"] for p in pastas.lista}, "fonte": f_con})
@@ -360,10 +363,13 @@ def gerar(r, gravar):
             "autores": {i: {k: v for k, v in r.em["autores"][i].items() if k in ("n", "pid", "casa", "partido", "uf", "t") and v} for i in sorted(usados)} if usados else {},
             "conv": [_compacto(g) for g in gs], "nconv": conta(gs), "partidos": {a: c.most_common() for a, c in sorted(partidos.items())}, "situacoes": SITUACOES,
             "orgaos": r._orgaos({q["onde"] for g in gs for q in g["q"]}),
+            "ric": {"grupos": mais["grupos"].get(s) or [], "anos": mais["ric_anos"].get(s) or {}}, "agenda": mais["agenda"].get(s) or {}, "viagens": mais["viagens"].get(s) or {}, "hoje": m.hoje.isoformat(),
             "ind": ind_da_pasta[s], "temas": [[t, temas[t][0]] for t in p["temas"] if t in temas], "cn": congresso(r, p["temas"]) if p["temas"] else None,
             **({"manchetes": r.man["pasta"][s]} if s in r.man["pasta"] else {}),
-            "fontes": {"orc": f_orc, "pastas": f_pas, "titulares": f_tit, "em": f_em, "conv": f_con, "ind": f_ind, "cn": r._fonte("camara", "senado", "congresso", rapida=True)}})
-    r.cont.update(pastas=len(pastas.lista), pedidos_convocacao=sum(por_ano.values()), indicacoes=len(inds))
+            "fontes": {"orc": f_orc, "pastas": f_pas, "titulares": f_tit, "em": f_em, "conv": f_con, "ind": f_ind, "agenda": f_age, "viagens": f_via, "cn": r._fonte("camara", "senado", "congresso", rapida=True)}})
+    res = mais["resumo"]
+    r.cont.update(pastas=len(pastas.lista), pedidos_convocacao=sum(por_ano.values()), indicacoes=len(inds), informacoes_abertas=(res["ric"] or [0])[0],
+                  reunioes_ministros=sum(x[0] for x in res["agenda"].values()), viagens_ministros=sum(x[0] for x in res["viagens"].values()))
     outros = {p["slug"]: p["outros"] for p in pastas.lista}
     return {"pastas": [{**x, "outros": outros[x["slug"]]} for x in linhas], "registro_em": pastas.registro_em, "sem_titular": [p["curto"] for p in pastas.lista if not p["titular"]], "emendas_resto": resto,
             "emendas": {s: {a: x["t"] for a, x in f.items()} for s, f in emd.items()}, "sem_pasta": sum(len(g["q"]) for g in grupos if not g["p"])}

@@ -4,6 +4,7 @@ As duas Casas escrevem a situação de muitas formas: na Câmara são quase quin
 Senado, treze situações. Aqui elas viram oito. A Câmara guarda só a última: um pedido aprovado e depois arquivado aparece como arquivado, e por
 isso a página não soma quantos foram aprovados. O texto oficial vai junto no CSV.
 """
+import difflib
 import re
 import unicodedata
 
@@ -88,3 +89,45 @@ def situacao_senado(situacao, tramitando):
     if "ARQUIVAD" in s or sem_acento(tramitando or "").lower().startswith("n"):
         return "arquivado"
     return "espera"
+
+
+# ---------------------------------------------------------------------------------------------------- requerimentos de informação
+RESPONDIDO, RETIRADO = "Aguardando Remessa ao Arquivo", "Retirado pelo(a) Autor(a)"      # conferido em 29/12/2026 no histórico de 24 pedidos: todos com a resposta registrada
+_ABRE_INFORMACAO = re.compile(r"^(?:as? seguintes? (?:informac\w+|dados|questoes|questionamentos)\s*[:,]?\s*)?(?:(?:sobre|acerca d[aeo]s?|a respeito d[aeo]s?|relativ[oa]s? (?:ao?s?|a)|referentes? (?:ao?s?|a))\s+)?")
+_LUGAR = re.compile(r"municipios? d[eoa]s? [^,/;.()]+(?:/[a-z]{2}\b)?(?:\s*[-–,]?\s*(?:n?o estado )?d[eoa]s? (?:estado d[eoa]s? )?[^,;.()]+)?")
+PARECIDOS = .8            # quanto do texto precisa ser igual para dois pedidos do mesmo autor à mesma pasta ficarem numa linha só
+
+
+def assunto_informacao(ementa):
+    """O que o pedido quer saber: "Requer informações ao Ministro da Fazenda sobre a renegociação da dívida" → "A renegociação da dívida"."""
+    e = re.sub(r"\s+", " ", re.split(r"\bNOVA EMENTA\b", ementa or "")[0]).strip()
+    m = _SOBRE[0].search(_casado(e))
+    if not m:
+        return ""
+    resto = e[m.end():].strip(" .,;:")
+    resto = resto[_ABRE_INFORMACAO.match(_casado(resto)).end():].strip(" .,;:")
+    if len(resto) > 1 and resto[0] in '"“' and resto[-1] in '"”' and sum(c in '"“”' for c in resto) == 2:
+        resto = resto[1:-1].strip()
+    return resto[:1].upper() + resto[1:] if len(resto) > 15 else ""
+
+
+def molde(texto):
+    """O texto sem o que muda de um pedido para outro do mesmo autor: o município e os números."""
+    return re.sub(r"\d[\d.,/]*", "#", _LUGAR.sub("municipio *", _casado(texto)))
+
+
+def juntar_parecidos(pedidos, chave, texto):
+    """[[pedido, ...], ...]: os do mesmo autor à mesma pasta (chave) que só trocam o município ou os números, na ordem em que chegam. São comuns os
+    pedidos em série, um para cada cidade do estado."""
+    grupos, por = [], {}
+    for p in pedidos:
+        t = molde(texto(p))
+        for g, base in por.setdefault(chave(p), []):
+            m = difflib.SequenceMatcher(None, base, t, autojunk=False)
+            if base == t or (m.real_quick_ratio() >= PARECIDOS and m.quick_ratio() >= PARECIDOS and m.ratio() >= PARECIDOS and base[:12] == t[:12]):
+                g.append(p)
+                break
+        else:
+            grupos.append([p])
+            por[chave(p)].append((grupos[-1], t))
+    return grupos
