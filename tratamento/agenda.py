@@ -9,6 +9,7 @@ reconhece pelo motivo escrito na viagem.
 """
 import datetime as dt
 import functools
+import html
 import os
 import re
 from collections import Counter, defaultdict
@@ -159,8 +160,8 @@ def sem_abertura(motivo):
 
 
 def limpo(texto, tamanho):
-    """O texto do gabinete sem e-mail, link, telefone, CPF, centro de custo e número de processo, numa linha e cortado na palavra."""
-    t = re.sub(r"\s+", " ", _PROCESSO.sub(" ", _FORA_DO_TEXTO.sub(" ", texto or ""))).strip(" .;,-–:")
+    """O texto do gabinete sem e-mail, link, telefone, CPF, centro de custo, número de processo e marcação (&amp;), numa linha e cortado na palavra."""
+    t = re.sub(r"\s+", " ", _PROCESSO.sub(" ", _FORA_DO_TEXTO.sub(" ", html.unescape(texto or "")))).strip(" .;,-–:")
     return t if len(t) <= tamanho else t[:tamanho].rsplit(" ", 1)[0].rstrip(" ,;:.-–") + "…"
 
 

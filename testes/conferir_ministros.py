@@ -62,7 +62,7 @@ REUNIOES = [
     ("2024-04-10", SAUDE, "Quem estava de licença", [("Bruno Imaginário", "Deputado Federal"), ("Dora", "Senadora")], ["senado-7"]),
     ("2024-05-02", FAZENDA, "Audiência com o Deputado Luiz Carlos Fictício (PX/PR)", [], ["camara-6"]),
     ("2024-05-03", SAUDE, "Reunião de ministras", [("Elisa Quimera", "Senadora"), ("Ana Inventada", "Deputada Federal")], ["camara-1"]),
-    ("2026-08-01", SAUDE, "De volta ao Senado. Contato: gabinete@exemplo.leg.br, (61) 3333-4444", [("Elisa Quimera", "Senadora")], ["senado-8"])]
+    ("2026-08-01", SAUDE, "De volta ao Senado &amp; à tribuna. Contato: gabinete@exemplo.leg.br, (61) 3333-4444", [("Elisa Quimera", "Senadora")], ["senado-8"])]
 CASA_LEI = "Deslocamento para a cidade de residência, conforme a Lei de Diretrizes Orçamentárias, que autoriza a despesa mesmo sem cumprir compromissos de agenda."
 VIAGENS = [   # (situação, órgão, nome, início, fim, destinos, motivo, diárias, passagens, devolução, outros)
     ("Realizada", SAUDE[0], SAUDE[1], "2026-03-02", "2026-03-04", "Recife/PE,Olinda/PE,Brasília/DF", "Processo 25000.012345/2026-11. Participar da entrega de ambulâncias", 900.0, 1500.5, 100.5, 50.0),
@@ -162,7 +162,7 @@ def principal():
         for dia, _, assunto, _, esperado in REUNIOES:
             confere(f"reunião: {assunto}", veio.get((dia, limpo(assunto, 160)), []), [(i if i in PARL else None, todos[i]) for i in esperado])
         confere("reuniões do ano: com parlamentar, parlamentares e ao todo", d["resumo"]["agenda"], {"2023": [3, 4, 14], "2024": [3, 3, 42], "2026": [1, 1, 4]})
-        confere("assunto sem e-mail nem telefone", [l[4] for l in listas["2026"]["linhas"]], ["De volta ao Senado. Contato"])
+        confere("assunto sem e-mail, telefone nem marcação", [l[4] for l in listas["2026"]["linhas"]], ["De volta ao Senado & à tribuna. Contato"])
 
         # 4. viagens
         v = ler("viagens/2026.json")
@@ -193,7 +193,7 @@ def principal():
 
         # 6. a validação
         g = {"pastas": [{"slug": p["slug"], "ric": d["ric"].get(p["slug"])} for p in pastas.lista], **d["resumo"]}
-        das_pastas = {p["slug"]: {"ric": {"grupos": d["grupos"].get(p["slug"]) or []}, "agenda": d["agenda"][p["slug"]], "viagens": d["viagens"].get(p["slug"]) or {}} for p in pastas.lista}
+        das_pastas = {p["slug"]: {"ric": {"grupos": d["grupos"].get(p["slug"]) or []}, "agenda": d["agenda"][p["slug"]], "viagens": d["viagens"].get(p["slug"]) or {}, "ano_ag": max(d["resumo"]["agenda"])} for p in pastas.lista}
 
         def reprova():
             ruins = []

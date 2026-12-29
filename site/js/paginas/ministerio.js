@@ -61,10 +61,10 @@
   const linhaPedido = g => { const p = g.q.slice().sort((x, y) => y[2].localeCompare(x[2]))[0]; return `<li class="item"><span class="item__quando">${data(p[2])}</span><div class="item__o"><div class="dqt">${GV.assunto(g)}</div><p class="item__txt">${GV.assina(p)}. ${esc(d.situacoes[p[9]])}${g.q.length > 1 ? `, com mais ${plural(g.q.length - 1, 'pedido igual', 'pedidos iguais')}` : ''}</p></div></li>`; };
   // o que o Congresso espera da pasta, quem o ministro recebeu e para onde foi: cada número abre a aba dele
   function contato() {
-    const [tot, venc] = GV.abertos(d.ric.grupos), ag = Object.keys(d.agenda).pop(), vi = Object.keys(d.viagens).pop(), [k, pess] = d.agenda[ag] || [], [v, ufs, paises] = d.viagens[vi] || [], volta = a => a === d.ano ? '' : `&ano=${a}`;
+    const [tot, venc] = GV.abertos(d.ric.grupos), ag = padraoAg(), [k, pess] = d.agenda[ag] || [], [v, ufs, paises] = d.viagens[ag] || [], volta = ag === d.ano ? '' : `&ano=${ag}`;
     const fato = (rot, valor, sub, aba) => `<a href="?id=${d.slug}&aba=${aba}"><span class="fatos__r">${rot}</span><span class="fatos__v"><strong>${valor}</strong></span><span class="sub">${sub}</span></a>`;
     const l = [Object.keys(d.ric.anos).length && fato('Requerimentos à espera de resposta', n(tot), venc ? GV.vencidos(venc) : tot ? 'todos no prazo' : 'nenhum em atraso', 'requerimentos'),
-      k && fato(`Parlamentares recebidos em ${ag}`, n(pess), `em ${plural(k, 'reunião', 'reuniões')}`, `agenda${volta(ag)}`), v && fato(`Viagens a serviço em ${vi}`, n(v), aonde(ufs, paises), `agenda${volta(vi)}#viagens`)].filter(Boolean);
+      k && fato(`Parlamentares recebidos em ${ag}`, n(pess), `em ${plural(k, 'reunião', 'reuniões')}`, `agenda${volta}`), v && fato(`Viagens a serviço em ${ag}`, n(v), aonde(ufs, paises), `agenda${volta}#viagens`)].filter(Boolean);
     return l.length ? `<div class="fatos fatos--k" style="--k:${l.length}">${l.join('')}</div>` : '';
   }
   const aonde = (ufs, paises) => ufs || paises ? `a ${lista([ufs && plural(ufs, 'estado', 'estados'), paises && plural(paises, 'país', 'países')].filter(Boolean))}` : '';
@@ -148,7 +148,8 @@
   }
 
   // ---------- agenda: quem o ministro recebeu e para onde foi ----------
-  const anosAg = () => [...new Set([...Object.keys(d.agenda), ...Object.keys(d.viagens)])].sort(), anoAg = () => { const l = anosAg(), a = P.param('ano'); return l.includes(a) ? a : l[l.length - 1]; };
+  /* Sem ?ano=, vale o último ano que a agenda oficial cobre: em janeiro, o arquivo do ano novo ainda não saiu, e só haveria viagem para mostrar. */
+  const anosAg = () => [...new Set([...Object.keys(d.agenda), ...Object.keys(d.viagens)])].sort(), padraoAg = () => { const l = anosAg(); return l.includes(d.ano_ag) ? d.ano_ag : l[l.length - 1]; }, anoAg = () => { const a = P.param('ano'); return anosAg().includes(a) ? a : padraoAg(); };
   let chegou = false;
   async function agenda() {
     const a = anoAg(), cx = el('cAg'), [k, pess, todas] = d.agenda[a] || [0, 0, 0], [v, ufs, paises, custo] = d.viagens[a] || [0, 0, 0, 0];
@@ -157,7 +158,7 @@
     if (a !== anoAg()) return;
     const L = A ? A.linhas.filter(l => l[2] === d.slug) : [], W = V ? V.linhas.filter(l => l[2] === d.slug) : [], est = GV.lugares(W, true), pai = GV.lugares(W, false);
     cx.innerHTML = alto(k ? `<b>${n(k)}</b> ${k === 1 ? 'reunião' : 'reuniões'} com <b>${n(pess)}</b> ${pess === 1 ? 'parlamentar' : 'parlamentares'} em ${a}` : `Nenhuma reunião com parlamentar em ${a}`,
-        `${todas ? `Entre ${plural(todas, 'reunião ou audiência', 'reuniões e audiências')} da agenda oficial do ministro` : 'Pela agenda oficial do ministro'}${A && a === anosAg().pop() ? `, até ${data(A.ate)}` : ''}`, `<div class="ord" role="group" aria-label="Ano da agenda">${anosAg().reverse().map(x => `<button type="button" data-ano="${x}" aria-pressed="${x === a}">${x}</button>`).join('')}</div>`)
+        `${todas ? `Entre ${plural(todas, 'reunião ou audiência', 'reuniões e audiências')} da agenda oficial do ministro` : 'Pela agenda oficial do ministro'}${A && a === d.ano_ag ? `, até ${data(A.ate)}` : ''}`, `<div class="ord" role="group" aria-label="Ano da agenda">${anosAg().reverse().map(x => `<button type="button" data-ano="${x}" aria-pressed="${x === a}">${x}</button>`).join('')}</div>`)
       + (k ? fx(q('', 'De que partidos', 'Reuniões com alguém do partido e quantos dele foram recebidos', GV.quadroBancadas(GV.porBancada(A, L))), Q.rec('recebidos', q('', 'Quem mais foi recebido', `Reuniões em ${a}`, GV.quadroRecebidos(A, GV.recebidos(A, L))))) + fx(q('i', 'Reunião a reunião', 'Da mais nova à mais antiga, com o assunto que o gabinete escreveu', '<div id="tAg"></div>')) : '')
       + (v ? `<div id="viagens">${fx(q('', `<b>${n(v)}</b> ${v === 1 ? 'viagem' : 'viagens'} a serviço em ${a}`, `${P.maiuscula(aonde(ufs, paises))}${custo > 0 ? `, com ${R(custo)} em diárias, passagens e outros gastos` : ''}. Não conta a ida do ministro para casa`, est.length ? GV.quadroLugares(est) : GV.quadroLugares(pai)), est.length && pai.length ? Q.rec('paises', q('', 'No exterior', 'Viagens que passaram por cada país', GV.quadroLugares(pai))) : '')}${fx(q('i', 'Viagem a viagem', 'Da mais nova à mais antiga, com o motivo que o órgão registrou', '<div id="tVi"></div>'))}</div>` : '')
       + P.comoCalcula(['As reuniões e as audiências são as da agenda oficial (e-Agendas) com deputado federal ou senador entre os participantes; eventos e cerimônias ficam de fora. O partido é o de hoje. Se a pasta trocou de ministro no ano, a lista diz quem recebeu.', 'As viagens são as do Portal da Transparência, já realizadas, sem a ida do ministro para a cidade onde mora, que a lei autoriza pagar e que o painel reconhece pelo motivo escrito.'], 'agendas')
@@ -234,8 +235,8 @@
       const b = ev.target.closest('[data-ano]');
       if (ev.target.closest('[data-ligados]')) { ev.preventDefault(); const x = el('ligados'); el('aba-resumo').click(); x.open = true; x.scrollIntoView({ block: 'center' }); }
       if (!b) return;
-      const cx = b.closest('#cOrc,#cEm,#cAg').id, padrao = cx === 'cAg' ? anosAg().pop() : d.ano;
-      // sem ?ano=, cada aba abre no ano mais novo que tem: só fica fora do endereço o ano que é o mais novo em todas
+      const cx = b.closest('#cOrc,#cEm,#cAg').id, padrao = cx === 'cAg' ? padraoAg() : d.ano;
+      // sem ?ano=, cada aba abre no ano dela: só fica fora do endereço o ano que é o de todas
       P.params({ ano: b.dataset.ano === padrao && padrao === d.ano ? '' : b.dataset.ano });
       if (el('cOrc')) el('cOrc').innerHTML = orcamento();
       if (el('cEm')) { el('cEm').innerHTML = emendas(); depoisEmendas(); }

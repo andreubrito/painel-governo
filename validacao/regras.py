@@ -644,6 +644,8 @@ def _conferir_ministros(saida, g, fichas, ok, erro, aviso):
                 ruins.append(ano)
             pessoais += [l[4 if chave == "agenda" else 5] for l in ls if _PESSOAL.search(l[4 if chave == "agenda" else 5] or "")]
         (ok if not ruins else erro)(f"{total} {nome} em {len(g[chave])} anos: a conta de cada ano fecha com a das fichas" if not ruins else f"{nome}: a conta não fecha em {', '.join(ruins)}")
+    ultimo = max(g.get("agenda") or {}, default=None)
+    (ok if all(f["ano_ag"] == ultimo for f in fichas.values()) else erro)(f"a ficha de cada ministério abre no último ano que a agenda cobre: {ultimo}")
     p = g.get("periodo") or {}
     if p.get("nomes"):
         (ok if p["sem_ficha"] <= 0.06 * p["nomes"] else aviso)(f"nomes de parlamentar na agenda sem ligação com uma ficha: {p['sem_ficha']} de {p['nomes']}")

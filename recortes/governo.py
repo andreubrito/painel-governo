@@ -362,7 +362,7 @@ def gerar(r, gravar):
             "autores": {i: {k: v for k, v in r.em["autores"][i].items() if k in ("n", "pid", "casa", "partido", "uf", "t") and v} for i in sorted(usados)} if usados else {},
             "conv": [_compacto(g) for g in gs], "nconv": conta(gs), "partidos": {a: c.most_common() for a, c in sorted(partidos.items())}, "situacoes": SITUACOES,
             "orgaos": r._orgaos({q["onde"] for g in gs for q in g["q"]}),
-            "ric": {"grupos": mais["grupos"].get(s) or [], "anos": mais["ric_anos"].get(s) or {}}, "agenda": mais["agenda"].get(s) or {}, "viagens": mais["viagens"].get(s) or {}, "hoje": m.hoje.isoformat(),
+            "ric": {"grupos": mais["grupos"].get(s) or [], "anos": mais["ric_anos"].get(s) or {}}, "agenda": mais["agenda"].get(s) or {}, "viagens": mais["viagens"].get(s) or {}, "ano_ag": max(mais["resumo"]["agenda"], default=None), "hoje": m.hoje.isoformat(),
             "ind": ind_da_pasta[s], "temas": [[t, temas[t][0]] for t in p["temas"] if t in temas], "cn": congresso(r, p["temas"]) if p["temas"] else None,
             **({"manchetes": r.man["pasta"][s]} if s in r.man["pasta"] else {}),
             "fontes": {"orc": f_orc, "pastas": f_pas, "titulares": f_tit, "em": f_em, "conv": f_con, "ind": f_ind, "agenda": f_age, "viagens": f_via, "cn": r._fonte("camara", "senado", "congresso", rapida=True)}})

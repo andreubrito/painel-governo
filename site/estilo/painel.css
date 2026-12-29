@@ -1291,7 +1291,9 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .tres{gap:14px}.tres > section{padding:22px 20px 6px}.tres__f strong{font-size:54px;line-height:60px}.tres__f .pal{font-size:36px}
 }
 @media screen and (min-width:861px) and (max-width:1080px){.q:not(.i) .dp--t > div{grid-template-columns:minmax(0,1fr) repeat(var(--k),56px);padding:7px 0 5px}.q:not(.i) .dp--t > div > :nth-child(2){grid-column:1/-1;grid-row:2}.q:not(.i) .dp--t > div > span:nth-child(3){grid-column-start:2}.q:not(.i) .dp--t .dp__t{height:18px}.q:not(.i) .dp--t .dp__c .dp__e{display:none}}
-@media screen and (min-width:861px) and (max-width:1080px){.fch .fatos > :nth-child(4){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+4){border-top:1px solid var(--line)}}
+@media screen and (min-width:861px) and (max-width:1080px){.fch .fatos > :nth-child(4){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+4){border-top:1px solid var(--line)}
+  /* até quatro números cabem numa linha só */
+  .fch .fatos--k:not(:has(> :nth-child(5))){grid-template-columns:repeat(var(--k),minmax(0,1fr))}.fch .fatos--k:not(:has(> :nth-child(5))) > :nth-child(4){border-top:0;border-left:1px solid var(--line);padding-left:20px}}
 /* capa entre o celular e o computador: em cada painel, o número e os atalhos de um lado e o desenho do outro */
 @media screen and (min-width:601px) and (max-width:1080px){
   .portas > section{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr auto;gap:0 44px;padding-bottom:22px}

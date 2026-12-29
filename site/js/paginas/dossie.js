@@ -308,11 +308,11 @@
     const prazo = ([tipo, chave, rot, fim, , apelido, ementa]) => item(`${P.lProp(chave, rot)} <em>${tipo === 'mp' ? 'fim da validade' : 'sanção ou veto'}</em>`, apelido ? esc(apelido) : trata(chave, ementa), fim ? data(fim) : 'sem data');
     const veto = ([, , rot, , , assunto, ementa, tranca, url]) => item(`${url ? `<a href="${esc(url)}">${esc(rot)}</a>` : esc(rot)}${tranca ? ' <em>tranca a pauta</em>' : ''}`, esc(curto(assunto || ementa, 120)));
     const casas = ['camara', 'senado'], voto = (casa, k) => { const s = D && TM.soma(D.casas[casa].temas[k] || {}); return s && s.v ? pc(s.x, 0) : '–'; };
-    // o que o Congresso espera da pasta e, no último ano da agenda, quem o ministro recebeu e para onde foi
-    const [esperam, vencidos] = GV.abertos(d.ric.grupos), ag = Object.keys(d.agenda).pop(), vi = Object.keys(d.viagens).pop(), rec = d.agenda[ag], via = d.viagens[vi];
+    // o que o Congresso espera da pasta e, no último ano que a agenda oficial cobre, quem o ministro recebeu e para onde foi
+    const [esperam, vencidos] = GV.abertos(d.ric.grupos), ag = d.ano_ag, rec = d.agenda[ag], via = d.viagens[ag];
     const contato = [Object.keys(d.ric.anos).length && def('Respostas à espera', plural(esperam, 'requerimento', 'requerimentos'), vencidos ? `${n(vencidos)} com o prazo vencido` : esperam ? 'no prazo' : ''),
       rec && def(`Recebeu em ${ag}`, plural(rec[1], 'parlamentar', 'parlamentares'), `em ${plural(rec[0], 'reunião', 'reuniões')}`),
-      via && def(`Viajou em ${vi}`, plural(via[0], 'vez', 'vezes'), [via[1] && plural(via[1], 'estado', 'estados'), via[2] && plural(via[2], 'país', 'países')].filter(Boolean).join(' e '))].filter(Boolean);
+      via && def(`Viajou em ${ag}`, plural(via[0], 'vez', 'vezes'), [via[1] && plural(via[1], 'estado', 'estados'), via[2] && plural(via[2], 'país', 'países')].filter(Boolean).join(' e '))].filter(Boolean);
 
     return {
       tipo: 'Dossiê de reunião', nome: d.nome, ficha: '/ministerio?id=' + slug, caminho: '/dossie?ministerio=' + slug,
