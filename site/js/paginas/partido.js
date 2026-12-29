@@ -91,7 +91,7 @@
     const todos = Object.keys(CASAS).flatMap(c => f.casas[c].membros.filter(m => m.gov != null && m.nv >= 20)), ordem = todos.slice().sort((a, b) => b.gov - a.gov), k = Math.min(8, Math.floor(ordem.length / 2));
     const rk = l => Q.rank(l.map(m => ({ foto: Q.av(Q.fotoPar(m.id), m.nome), nome: m.nome, url: '/parlamentar?id=' + m.id, part: m.uf, v: m.gov, el: 1, txt: pc(m.gov), d: `${plural(m.nv, 'votação', 'votações')} com orientação do governo` })), null, 100);
     const divergem = k >= 2 ? fx(q('', 'Quem mais vota com o governo', `Em exercício, com 20 ou mais votações desde 2023`, rk(ordem.slice(0, k))), q('', 'Quem menos vota com o governo', 'No mesmo recorte, do menor para o maior', rk(ordem.slice(-k).reverse()))) : '';
-    return fx(...casas.map(evolucao)) + divergem + P.comoCalcula(`${esc(gov.definicao)} Na linha por ano, conta o voto de quem estava no partido na data de cada votação.`, 'governo') + fonte(f.fonte) + (temTom(f) ? tom(f) : '');
+    return fx(...casas.map(evolucao)) + '<div id="porTema"></div>' + divergem + P.comoCalcula(`${esc(gov.definicao)} Na linha por ano e por tema, conta o voto de quem estava no partido na data de cada votação. O tema é o que a Câmara dá a cada proposição, também às que o Senado votou.`, 'governo') + fonte(f.fonte) + (temTom(f) ? tom(f) : '');
   }
   function tom(f) {
     const casas = Object.keys(CASAS).filter(c => (f.casas[c].membros || []).some(m => m.tl)), minP = f.minimo_partido_tom || 3, minD = f.minimo_tom || 5;
@@ -114,7 +114,20 @@
     el.innerHTML = `<div class="plano"><span class="plano__y"><span>100% de apoio nos discursos</span><span>0%</span></span>${Q.pontos(W, H, 12, [{ c: 'f', pts: pts.map(p => [X(p.gov), Y(p.tom), `<b>${esc(p.nome)}</b>${p.uf ? `, ${p.uf}` : ''}<br>${pc(p.gov)} de voto com o governo<br>${pc(p.tom)} de apoio nos discursos`, '/parlamentar?id=' + encodeURIComponent(p.id)]) }],
       `Voto com o governo e apoio nos discursos: ${pts.map(p => `${p.nome}, ${pc(p.gov)} e ${pc(p.tom)}`).join('; ')}`, `<path class="diag" d="M${X(0)} ${Y(0)}L${X(100)} ${Y(100)}"/>`, 'pt--plano')}<span class="plano__x"><span>0%</span><span>100% de voto com o governo</span></span></div><p class="fonte">Abaixo da linha tracejada, o discurso é menos favorável ao governo que o voto.</p>`;
   }
+  // por tema, a bancada ao lado da Casa inteira. O Senado orienta poucas votações: entra quando há ao menos três temas
+  async function porTema(f) {
+    const cx = document.getElementById('porTema');
+    let D;
+    if (!cx) return;
+    try { D = await TM.carrega(); } catch (e) { return; }   // o resto da aba não depende deste quadro
+    cx.innerHTML = fx(...Object.keys(CASAS).map(c => {
+      const ls = TM.temas(D, c, '').map(x => ({ id: x.id, nome: x.nome, v: x.v, x: TM.doPartido(x, f.sigla, c), outros: [x.x] })).filter(x => x.x != null);
+      return ls.length < 3 ? '' : [c, ls];
+    }).filter(Boolean).map(([c, ls], i, l) => q(l.length > 1 ? '' : 'i', `Voto com o governo por tema ${CASAS[c][1]}`, `Os temas com mais votações desde 2023, do que mais acompanha o governo ao que menos acompanha`,
+      TM.quadro(ls, { nomes: [[P.maiuscula(part(f.sigla)), TM.coluna(f.sigla)], [CASAS[c][0], CASAS[c][0]]], conta: ['votação', 'votações'], csv: `voto_por_tema_${f.sigla}_${c}`, link: x => `<a href="${TM.lista(c, '', x.id)}">${esc(x.nome)}</a>` }) + `<a class="ver" href="/congresso/votacoes?aba=temas${c === 'senado' ? '&casa=senado' : ''}">Comparar os partidos</a>`)));
+  }
   function depoisGoverno(f) {
+    porTema(f);
     if (!document.getElementById('tTom')) return;
     Object.keys(CASAS).forEach(c => nuvemTom(f, c));
     const ls = Object.keys(CASAS).flatMap(c => f.casas[c].membros.filter(m => m.tl).map(m => Object.assign({ casa: c }, m))), tc = (m, k) => (m.tc || {})[k] || 0, min = f.minimo_tom || 5;

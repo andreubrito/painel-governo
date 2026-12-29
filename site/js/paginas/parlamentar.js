@@ -1,6 +1,6 @@
 /* Ficha de parlamentar (modelo Ficha, 23/12/2026). Cinco abas embaixo do nome: resumo, que abre com quem é, o histórico
    de cargos e candidaturas embaixo da foto, a posição entre os colegas da Casa e os votos em cada eleição; votos, emendas e cidades, projetos e discursos.
-   Na URL: aba= e os filtros tom=, votos=, projeto= e aut=, que abrem a aba deles. Votos e emendas saem lado a lado, sem conta que junte os dois. */
+   Na URL: aba= e os filtros tom=, votos=, projeto=, tema= e aut=, que abrem a aba deles. Votos e emendas saem lado a lado, sem conta que junte os dois. */
 (function () {
   'use strict';
   const { esc, json, num, pct, data, lPart, lProp, lVot, VOTOS, fonte } = P;
@@ -216,7 +216,7 @@
       abas, corpo: k => corpo[k](F), depois: k => depois[k](),
       notas: { '': 'O principal de cada parte', votos: F.g.votos >= F.min ? `${pc(F.g.taxa)} com o governo` : 'Como votou', emendas: temEm ? `${R(soma(p.emendas.anos, 2))} desde ${p.emendas.anos[0][0]}` : 'Onde teve votos',
         proposicoes: p.n_autorias ? `${n(p.n_autorias)} de autoria` : 'Autoria e relatorias', discursos: p.discursos && p.discursos.n ? `${n(p.discursos.n)} desde ${p.discursos.de.slice(0, 4)}` : '' },
-      padrao: P.param('tom') && p.discursos ? 'discursos' : P.param('votos') || P.param('projeto') ? 'votos' : P.param('aut') || P.param('rel') ? 'proposicoes' : '',
+      padrao: P.param('tom') && p.discursos ? 'discursos' : P.param('votos') || P.param('projeto') || P.param('tema') ? 'votos' : P.param('aut') || P.param('rel') ? 'proposicoes' : '',
       onde: Object.fromEntries([['governo', 'votos'], ['calculo', 'votos'], ['votos', 'votos'], ['discursos', 'discursos'], ['emendas', 'emendas'], ['municipios', 'emendas'], ['autorias', 'proposicoes'], ['relatorias', 'proposicoes']].filter(x => x[1] in abas)),
     });
     P.irParaAncora();
@@ -275,12 +275,13 @@
   function abaVotos(F) {
     const { p, g, gp, gov, camara, naCasa } = F;
     return `<div id="governo">${g.votos ? fx(q('g', 'Voto com o governo', `Por trimestre, comparado com a bancada atual ${esc(Q.doPart(p.partido))} ${naCasa}`, linhaGov(p, 230)), q('p', `${n(g.alinhados)} com o governo, ${n(g.votos - g.alinhados)} contra`, 'Votações com orientação do governo, por trimestre', comContra(p, 200)))
-        + fx(q('i', 'Entre os colegas', '<span id="posFrase"></span>', '<div id="gPos"></div>')) : fx(q('i', 'Voto com o governo', '', semVoto))}
+        + fx(q('i', 'Entre os colegas', '<span id="posFrase"></span>', '<div id="gPos"></div>')) + '<div id="porTema"></div>' : fx(q('i', 'Voto com o governo', '', semVoto))}
       ${P.comoCalcula([`Voto com o governo: ${Q.minuscula(esc(gov.definicao))} O partido é o que cada parlamentar tinha na data da votação.`,
         'Voto com o próprio partido: igual ao de mais da metade dos colegas do mesmo partido na mesma votação, sem contar o da própria pessoa. Entra só a votação em que ao menos dois colegas votaram e houve essa maioria.',
+        `Por tema: o tema é o que a Câmara dá a cada proposição${camara ? '' : ', também às que o Senado votou'}. Uma votação pode ter mais de um tema e conta em cada um. Aparecem os temas em que há pelo menos ${n(MIN_TEMA)} votos com orientação do governo.`,
         `Participação: votações nominais em que registrou voto, inclusive abstenção e obstrução, entre as realizadas enquanto estava em exercício. A ausência pode ter motivo, como licença curta ou missão oficial, que a fonte ${camara ? 'da Câmara não separa' : 'do Senado informa na própria votação'}.`], 'governo', 'calculo')}${fonte(p.fonte, 'votações nominais e orientação de bancada')}</div>
       <section class="bloco" id="votos"><div class="bloco__top"><h2>Votos em Plenário</h2></div>
-        <form class="acha-voto" id="achaVoto" role="search"><label class="campo"><span>Projeto ou assunto</span><input class="inp" id="qVoto" type="search" autocomplete="off" spellcheck="false" placeholder="PEC 45/2019 ou reforma tributária"></label></form>
+        <form class="acha-voto" id="achaVoto" role="search"><label class="campo"><span>Projeto ou assunto</span><input class="inp" id="qVoto" type="search" autocomplete="off" spellcheck="false" placeholder="PEC 45/2019 ou reforma tributária"></label><label class="campo"><span>Tema</span><select class="sel" id="temaVoto"><option value="">Todos</option></select></label></form>
         <div class="seg" role="group" aria-label="Quais votos mostrar">${FILTROS_VOTO.map(f => `<button type="button" data-votos="${f.id}">${esc(f.rot)}${f.total ? ` (${num(f.total(p))})` : ''}</button>`).join('')}</div>
         <div id="tVotos"><p class="carregando">Carregando os votos…</p></div>${fonte(p.fonte)}</section>`;
   }
@@ -493,18 +494,23 @@
   // a ficha traz uma letra por votação (recortes/gerar.py, _votos_em_fila); o que foi a voto vem da lista da página Votações
   async function todosOsVotos(p) {
     const [d, res] = await Promise.all([json('votacoes.json'), P.resumosDe('votacoes')]), l = d.votacoes.filter(x => x.casa === p.casa), F = p.votos;
-    if (!F) return [l, [], d.tipos, res];
+    if (!F) return [l, [], d.tipos, res, d.temas];
     if (F.v.length !== l.length || F.u !== l[0].id) throw new Error('a ficha e a lista de votações são de coletas diferentes');
     let k = 0;
     return [l, l.map((x, i) => {
       while (F.p[k + 1] && F.p[k + 1][0] <= i) k++;
       return { ...x, voto: F.v[i], mp: F.m[i] === '.' ? null : F.m[i], partido: F.p[k][1] };
-    }).filter(x => x.voto !== '.'), d.tipos, res];
+    }).filter(x => x.voto !== '.'), d.tipos, res, d.temas];
   }
   async function votos(p) {
     const seg = document.querySelector('#votos .seg'), campo = document.getElementById('qVoto'), caixa = document.getElementById('tVotos');
-    let lista, todos, tipos, res;
-    try { [lista, todos, tipos, res] = await todosOsVotos(p); } catch (e) { P.falha(caixa, e, 'os votos'); return; }
+    let lista, todos, tipos, res, temas;
+    try { [lista, todos, tipos, res, temas] = await todosOsVotos(p); } catch (e) { P.falha(caixa, e, 'os votos'); return; }
+    // só os temas em que há voto dele, e o que veio no endereço
+    const sel = document.getElementById('temaVoto'), ha = new Set(todos.flatMap(x => x.tm || []));
+    sel.innerHTML = Q.opTemas(temas.filter(([k]) => ha.has(k)), todos.some(x => !x.tm));
+    sel.value = P.param('tema', '');
+    porTema(p, todos, t => { sel.value = t; sel.onchange(); document.getElementById('votos').scrollIntoView({ block: 'start' }); });
     const texto = x => x.busca || (x.busca = P.semAcento(`${x.rot} ${x.reg || ''} ${x.ap || ''} ${x.desc} ${x.ementa} ${res[x.prop] || ''}`));
     const casa = t => { const ts = P.semAcento(t).split(' ').filter(Boolean); return x => ts.every(w => texto(x).includes(w)); };
     const trata = v => P.doQueTrata(res, v.prop, v.ementa), hora = v => v.hora ? ', ' + esc(v.hora) : '';
@@ -529,8 +535,8 @@
     const celularFilha = v => `<div class="blk__f"><div class="blk__l1"><span>${P.dataCurta(v.data)}${hora(v)}</span>${voto(v)}</div><div class="dqt">${lVot(v.id, Q.semPlacar(v.desc))}</div>${pares(v)}</div>`;
     let f = FILTROS_VOTO.find(x => x.id === P.param('votos', '')) || FILTROS_VOTO[0];
     let k = 0;   // quantos votos há na lista, que junta os do mesmo projeto numa linha
-    const linhas = () => { const l = todos.filter(x => (!f.tem || f.tem(x)) && casa(campo.value)(x)); k = l.length; return Q.porProjeto(l); };
-    const comTexto = () => campo.value.trim() ? ` com “${campo.value.trim()}”` : '';
+    const linhas = () => { const l = todos.filter(x => (!f.tem || f.tem(x)) && Q.noTema(x, sel.value) && casa(campo.value)(x)); k = l.length; return Q.porProjeto(l); };
+    const comTexto = () => (sel.value === 'sem' ? ' sem tema' : sel.value ? ` do tema ${sel.selectedOptions[0].textContent}` : '') + (campo.value.trim() ? ` com “${campo.value.trim()}”` : '');
     const contagem = g => esc((f.tem ? `${num(k)} ${k === 1 ? f.frase.replace('votos', 'voto') : f.frase}` : nq(k, 'votação nominal', 'votações nominais')) + comTexto() + (g < k ? `, ${f.tem ? 'juntados' : 'juntadas'} por projeto` : ''));
     // na votação secreta a fonte não publica o voto de cada um: quem procura por ela precisa saber que existiu
     const vazio = () => {
@@ -546,6 +552,7 @@
     let espera;
     campo.oninput = () => { clearTimeout(espera); espera = setTimeout(() => { P.params({ projeto: campo.value.trim() }); refaz(); }, 120); };
     document.getElementById('achaVoto').onsubmit = ev => ev.preventDefault();
+    sel.onchange = () => { P.params({ tema: sel.value }); refaz(); };
     seg.onclick = ev => {
       const b = ev.target.closest('[data-votos]');
       if (!b) return;
@@ -553,6 +560,21 @@
       P.params({ votos: f.id });
       marca(); refaz();
     };
+  }
+
+  // ---------- voto com o governo por tema, ao lado da bancada e da Casa; o nome do tema filtra a lista de votos logo abaixo ----------
+  const MIN_TEMA = 15;   // o mesmo de recortes/temas.py (MINIMO_PESSOA), conferido em testes/navegador.js
+  async function porTema(p, todos, filtra) {
+    const cx = document.getElementById('porTema');
+    let D;
+    if (!cx) return;
+    try { D = await TM.carrega(); } catch (e) { return; }   // o resto da aba não depende deste quadro
+    const ls = TM.daPessoa(D, p, todos.filter(v => (v.og === 'S' || v.og === 'N') && REGISTRADO(v.voto)));
+    if (ls.length < 2) return;
+    const casa = p.casa === 'camara' ? 'Câmara' : 'Senado', nomes = [[p.nome, 'Parlamentar'], [`Bancada ${Q.doPart(p.partido)}`, TM.coluna(p.partido)], [casa, casa]];
+    cx.innerHTML = fx(q('i', 'Voto com o governo, por tema', `Os temas em que ${esc(p.nome)} mais votou, do que mais acompanha o governo ao que menos acompanha. <span class="so-tela">O nome do tema filtra a lista de votos.</span>`,
+      TM.quadro(ls, { nomes, conta: ['voto', 'votos'], csv: `voto_por_tema_${p.id}`, link: x => `<button type="button" class="lnk" data-tema="${x.id}">${esc(x.nome)}</button>` })));
+    cx.onclick = ev => { const b = ev.target.closest('[data-tema]'); if (b) filtra(b.dataset.tema); };
   }
 
   // ---------- proposições de autoria, com o desfecho que filtra a lista ----------

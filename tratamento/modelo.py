@@ -165,6 +165,7 @@ class Modelo:
         self.no_senado = defaultdict(list)   # chave -> registros do Senado com aquele número
         self.mesma = {}         # outro número da mesma proposição -> a chave da ficha dela
         self.vetos_totais = {}  # chave -> o veto total e como ele terminou
+        self.temas = {}         # código -> nome oficial do tema que a Câmara dá às proposições
 
     # ------------------------------------------------------------------ montagem
     def montar(self):
@@ -189,6 +190,7 @@ class Modelo:
             self._discursos()
         self._tom()
         self._deliberacoes()
+        self._temas()
         return self
 
     # ------------------------------------------------------------------ Câmara
@@ -1078,6 +1080,23 @@ class Modelo:
                         "destino": destino, "vid": sorted(nominais.get((k, data), [])), "sessao": s.get("descricaoTipoSessao"),
                         "papel": i.get("DescricaoObjetivoProcesso"),
                         "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{i['codigoMateria']}" if i.get("codigoMateria") else None})
+
+    # ------------------------------------------------------------------ temas
+    def _temas(self):
+        """O tema de cada proposição, dado pela Câmara, e o de cada votação: o da proposição que foi de fato a voto. Fica por último
+        porque é _deliberacoes que acerta qual foi.
+
+        Uma proposição pode ter mais de um tema. O Senado não usa essa lista: a votação de lá leva o tema que a Câmara deu à mesma
+        proposição, e a que nunca passou por aqui (uma resolução do Senado) fica sem tema."""
+        por_id = defaultdict(list)
+        if self.fontes_ok["camara"] and existe(self.base, "camara", "temas.parquet"):
+            for i, cod, nome in self.con.execute(f"select id, try_cast(cod as int) c, nome from read_parquet('{self.base}/camara/temas.parquet') order by c").fetchall():
+                por_id[i].append(cod)
+                self.temas[cod] = nome
+        for p in self.props.values():
+            p["temas"] = por_id.get(str((p.get("camara") or {}).get("id")), [])
+        for v in self.votacoes.values():
+            v["temas"] = (self.props.get(v.get("prop")) or {}).get("temas") or []
 
     def em_exercicio_em(self, pid, data):
         p = self.parl.get(pid)

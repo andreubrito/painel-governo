@@ -306,7 +306,7 @@
           return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'pt-BR', { numeric: true })) * m;
         });
       }
-      return ls;
+      return op.fixa ? [...ls.filter(op.fixa), ...ls.filter(l => !op.fixa(l))] : ls;   // a linha do total fica no alto em qualquer ordem
     }
 
     // --- lista de blocos ---

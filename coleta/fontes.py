@@ -37,6 +37,8 @@ FONTES = {
             ("Votações do dia", "/api/v2/votacoes, /api/v2/votacoes/{id}/votos, /orientacoes", TESTADO_EM),
             ("Arquivos anuais", "/arquivos/{votacoes,votacoesVotos,votacoesOrientacoes,votacoesProposicoes,proposicoes,proposicoesAutores}/csv/{conjunto}-{ano}.csv", TESTADO_EM),
             ("Cadastro de deputados", "/arquivos/deputados/csv/deputados.csv", TESTADO_EM),
+            ("Tema de cada proposição, dado pelo Centro de Documentação e Informação da Câmara",
+             "/arquivos/proposicoesTemas/csv/proposicoesTemas-{ano}.csv, /api/v2/proposicoes/{id}/temas", "2026-12-29"),
             ("Número anterior da proposição que a Câmara renumerou (dados abertos do Legislativo, documentado em "
              "www2.camara.leg.br/transparencia/dados-abertos/dados-abertos-legislativo/webservices)", "/SitCamaraWS/Proposicoes.asmx/ObterProposicaoPorID?IdProp=", "2026-12-24"),
         ],

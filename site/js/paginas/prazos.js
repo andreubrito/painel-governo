@@ -1,5 +1,5 @@
 /* Prazos do Congresso em quatro partes: medidas provisórias em vigor, projetos à espera de sanção ou veto, vetos à espera do
-   Congresso e os outros prazos. Cada parte abre com um gráfico pequeno e termina na tabela inteira. */
+   Congresso e os outros prazos. Cada parte abre com um gráfico pequeno e termina na tabela inteira. O filtro por tema vale para as quatro. */
 (function () {
   'use strict';
   const { esc, json, num, data, lProp, fonte } = P;
@@ -9,7 +9,9 @@
   const mais = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
   const semanaDe = d => mais(d, -((new Date(d + 'T12:00:00').getDay() + 6) % 7));
   const pl = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
-  let d;
+  const PARTES = { mpv: 'mpvs', sancao: 'sancao', vetos: 'vetos', outros: 'outros' };
+  let tudo, d;   // o que veio do arquivo e o que passa no filtro por tema
+  const vazio = t => `<p class="vazio">${t}${P.param('tema') ? ' com este tema' : ''}.</p>${rodape()}`;
 
   // na tabela a coluna se chama "Faltam"; na lista do celular o texto vai sozinho, por isso com o verbo
   function dias(n, comVerbo) {
@@ -33,7 +35,7 @@
     // a que passou da data final sem que o Congresso a tenha tirado da lista fica na tabela, mas não conta como em vigor
     const l = d.mpvs, vig = l.filter(m => m.dias == null || m.dias >= 0), venc = l.length - vig.length;
     const prim = vig.find(m => m.dias != null), logo = vig.filter(m => m.dias != null && m.dias <= 15).length, pro = vig.filter(m => m.prorrogada).length;
-    if (!l.length) { el.innerHTML = `<p class="vazio">Nenhuma medida provisória em tramitação.</p>${rodape()}`; return; }
+    if (!l.length) { el.innerHTML = vazio('Nenhuma medida provisória em tramitação'); return; }
     const sem = [];
     if (prim) for (let s = semanaDe(prim.prazo_fim); s <= vig.reduce((a, m) => m.prazo_fim > a ? m.prazo_fim : a, ''); s = mais(s, 7)) sem.push([s, vig.filter(m => m.prazo_fim >= s && m.prazo_fim <= mais(s, 6))]);
     const passos = conta(vig, m => m.situacao || 'Sem registro'), mx = Math.max(120, ...l.map(m => m.dias || 0));
@@ -61,7 +63,7 @@
   // ---------- sanção ou veto: um dia por coluna, e a coluna filtra a tabela ----------
   function sancao(el) {
     const l = d.sancao, ab = l.filter(x => !x.resolvido), res = l.length - ab.length;
-    if (!l.length) { el.innerHTML = `<p class="vazio">Nenhum projeto à espera de sanção ou veto.</p>${rodape()}`; return; }
+    if (!l.length) { el.innerHTML = vazio('Nenhum projeto à espera de sanção ou veto'); return; }
     const datas = [...new Set(l.map(x => x.fim.slice(0, 10)))].sort(), sigla = x => String(x.identificacao || '').split(' ')[0] || 'Outro', tipos = conta(l, sigla);
     el.innerHTML = `<div class="fch">${fx(
       q('g', `${pl(ab.length, 'projeto à espera', 'projetos à espera')} de sanção ou veto`, 'Depois de aprovado, o projeto vai ao Presidente, que tem 15 dias úteis para decidir (art. 66, § 1º, da Constituição). A coluna filtra a lista.',
@@ -91,7 +93,7 @@
   // ---------- vetos ----------
   function vetos(el) {
     const l = d.vetos, tr = l.filter(v => v.sobrestando), anos = [...new Set(l.map(v => v.ano))].sort();
-    if (!l.length) { el.innerHTML = `<p class="vazio">Nenhum veto à espera do Congresso.</p>${rodape()}`; return; }
+    if (!l.length) { el.innerHTML = vazio('Nenhum veto à espera do Congresso'); return; }
     const antigo = l.reduce((a, v) => v.recebimento < a.recebimento ? v : a);
     el.innerHTML = `<div class="fch">${fx(
       q('g', `${pl(l.length, 'veto à espera', 'vetos à espera')} do Congresso`, `${pl(tr.length, 'já passou', 'já passaram')} dos 30 dias e ${tr.length === 1 ? 'tranca' : 'trancam'} a pauta das sessões conjuntas (${P.termo('sobrestamento', 'sobrestamento')}). O mais antigo chegou em ${data(antigo.recebimento)}: ${esc(antigo.assunto || P.rotProp(antigo.chave))}.`,
@@ -117,7 +119,7 @@
   const EXPLICA = { 'Edição de Decreto Legislativo (60 dias)': 'Quando a medida provisória perde a validade, o Congresso tem 60 dias para dizer, por decreto legislativo, como ficam os atos feitos enquanto ela valeu. Sem o decreto, eles seguem as regras da própria medida (art. 62, § 11, da Constituição).' };
   function outros(el) {
     const l = d.outros, tipos = conta(l, x => x.tipo);
-    if (!l.length) { el.innerHTML = `<p class="vazio">Nenhum outro prazo correndo.</p>${rodape()}`; return; }
+    if (!l.length) { el.innerHTML = vazio('Nenhum outro prazo correndo'); return; }
     el.innerHTML = `<div class="fch">${fx(q('i', `${pl(l.length, 'outro prazo correndo', 'outros prazos correndo')}`, 'Prazos regimentais que o Congresso acompanha além dos três anteriores.',
       `${bh(tipos.map(([t, k]) => [`${esc(t)}${EXPLICA[t] ? `<span class="sub">${EXPLICA[t]}</span>` : ''}`, num(k), k, null, '']), tipos[0][1])}`))}
       ${fx(q('i', 'Todos, do que vence primeiro', '', `<form class="filtros"><label class="campo campo--larga"><span>Tipo de prazo</span><select class="sel" id="ftipo"><option value="">Todos</option>${tipos.map(([t]) => `<option>${esc(t)}</option>`).join('')}</select></label></form><div id="t"></div>`))}</div>${rodape()}`;
@@ -137,21 +139,32 @@
   }
 
   const DESENHO = { mpv, sancao, vetos, outros };
+  const botoes = () => document.querySelectorAll('.segs [data-aba]');
   function desenha(aba) {
-    document.querySelectorAll('[data-aba]').forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === aba));
+    botoes().forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === aba));
     DESENHO[aba](document.getElementById('prazos'));
   }
+  // o número de cada botão acompanha o tema
+  function filtra() {
+    const t = P.param('tema', '');
+    d = { ...tudo };
+    Object.values(PARTES).forEach(k => { d[k] = tudo[k].filter(x => Q.noTema(x, t)); });
+    botoes().forEach(b => { b.querySelector('small').textContent = num(d[PARTES[b.dataset.aba]].length); });
+  }
   document.addEventListener('DOMContentLoaded', async () => {
-    try { [d, RES] = await Promise.all([json('prazos.json'), P.resumosDe('hoje'), P.glossario()]); } catch (e) { P.falha('#prazos', e, 'os prazos'); return; }
-    [[d.mpvs, 'prazo_fim'], [d.sancao, 'fim'], [d.outros, 'fim']].forEach(([l, k]) => l.forEach(x => { x.dias = P.faltam(x[k]); }));
-    const n = { mpv: d.mpvs.length, sancao: d.sancao.length, vetos: d.vetos.length, outros: d.outros.length };
-    document.querySelectorAll('[data-aba]').forEach(b => {
-      b.insertAdjacentHTML('beforeend', ` <small>${num(n[b.dataset.aba])}</small>`);
-      b.onclick = () => { P.params({ aba: b.dataset.aba, tipo: '', fim: '' }); desenha(b.dataset.aba); };
-    });
+    try { [tudo, RES] = await Promise.all([json('prazos.json'), P.resumosDe('hoje'), P.glossario()]); } catch (e) { P.falha('#prazos', e, 'os prazos'); return; }
+    [[tudo.mpvs, 'prazo_fim'], [tudo.sancao, 'fim'], [tudo.outros, 'fim']].forEach(([l, k]) => l.forEach(x => { x.dias = P.faltam(x[k]); }));
+    const sel = document.getElementById('tema');
+    let aba = P.param('aba', '');
+    botoes().forEach(b => { b.onclick = () => { aba = b.dataset.aba; P.params({ aba, tipo: '', fim: '' }); desenha(aba); }; });
+    sel.innerHTML = Q.opTemas(tudo.temas, 1);
+    sel.value = P.param('tema', '');
+    sel.onchange = () => { P.params({ tema: sel.value, tipo: '', fim: '' }); filtra(); desenha(aba); };
+    filtra();
     // sem aba no endereço, abre a do prazo mais próximo entre os dois que mudam a lei ao vencer: a medida provisória perde a validade,
     // e o projeto sem resposta do presidente vira lei
-    const falta = l => Math.min(...l.filter(x => !x.resolvido).map(x => x.dias).filter(k => k != null && k >= 0)), aba = P.param('aba', '');
-    desenha(ABAS.includes(aba) ? aba : falta(d.sancao) <= falta(d.mpvs) && d.sancao.length ? 'sancao' : 'mpv');
+    const falta = l => Math.min(...l.filter(x => !x.resolvido).map(x => x.dias).filter(k => k != null && k >= 0));
+    if (!ABAS.includes(aba)) aba = falta(d.sancao) <= falta(d.mpvs) && d.sancao.length ? 'sancao' : 'mpv';
+    desenha(aba);
   });
 })();

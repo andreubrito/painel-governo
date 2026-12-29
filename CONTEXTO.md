@@ -462,6 +462,20 @@ O André achou o Hoje da capa "pouco estruturado", pediu "um contorno melhor" e 
 - **Teste corrigido.** "Capa depois da meia-noite" procurava "Até hoje", texto que saiu em 27/12: reprovaria na véspera de qualquer prazo (a primeira seria 05/01/2027). Agora procura a linha marcada como vencendo hoje.
 - **Testes:** bloco `apresentar` de `testes/navegador.js`.
 
+## Voto por tema (29/12/2026)
+
+Primeiro dos quatro acréscimos que o André aprovou em 29/12/2026 (voto por tema, dossiê de uma folha, área Governo e manchetes oficiais). A regra que vale para os quatro: menu e capa fechados, no máximo um item novo no menu (Governo); página cheia só recebe bloco novo dentro de aba ou em troca de outro; cada bloco responde a uma pergunta.
+
+- **De onde vem o tema.** O Centro de Documentação e Informação da Câmara dá a cada proposição um ou mais de 32 temas: um arquivo por ano e, para os projetos antigos, a API, um a um, só dos que ainda não têm (`_temas`, em `coleta/camara.py`, grava `temas.parquet`). A votação leva o tema da proposição que foi a voto, também no Senado, que não tem lista própria. PLN e requerimento não têm tema. Conferido em 29/12: na Câmara, 889 das 915 votações com orientação do Governo têm tema; no Senado, 120 das 148. Falha nesse arquivo não derruba a coleta: vale o tema anterior, com aviso.
+- **Uma conta só.** `recortes/temas.py` grava `temas.json`: por Casa, tema e ano, quantas votações, em quantas saiu o que o Governo orientou e os votos de cada partido. A aba, a ficha do partido e a do parlamentar leem o mesmo arquivo (`site/js/paginas/temas.js`, `window.TM`). `validar_recortes` refaz a contagem de cada tema pela lista de votações e compara a linha de todas as votações com o voto com o governo do site: se um número não bate, a publicação para.
+- **Aba Por tema, em Votações** (`?aba=temas`, com `casa=` e `ano=`). Tabela de temas por partido, com os cinco tons do mapa; o nome do tema abre a lista já filtrada, com a mesma contagem. Entram os temas com o mínimo de votações (`MINIMO`) e as doze bancadas com mais votos; o CSV traz todas. Quando um projeto sozinho pesa um quinto ou mais do tema, a linha diz qual é.
+- **Fichas.** Na do parlamentar (aba Votos), o voto da pessoa, da bancada e da Casa em cada tema com 15 votos ou mais (`MINIMO_PESSOA`), e o tema filtra a lista de votos. Na do partido, o mesmo quadro por Casa. O Resumo não mudou.
+- **Filtro por tema** em Votações, Proposições, Pauta e Prazos (`tema=`, com o código da Câmara; `sem` para o que não tem tema). Item novo de lista leva `tm`, com os códigos; as opções vêm do próprio arquivo (`Q.opTemas`, `Q.noTema`, `Q.temasDe`).
+- **Votação apertada:** `res=apertada`, em Votações. O resultado seria outro se até 20 deputados, ou 3 senadores, mudassem de lado; com quórum mínimo, conta a distância até ele.
+- **Bancadas.** O gráfico de bolhas, que só mostrava a média do partido (já na tabela ao lado), deu lugar à diferença dentro de cada partido: um traço por parlamentar com 30 votos ou mais (`faixa`, em `bancadas.json`).
+- **Estados.** O voto dos deputados com o governo entrou na comparação entre os estados e na aba Política da ficha.
+- **Testes.** Bloco `temas` de `testes/navegador.js`: refaz a tabela, o CSV e os quadros das fichas a partir da lista de votações, e confere os mínimos escritos em `/sobre#temas`.
+
 ## Notas datadas
 
 - **28/12/2026, o site passa a se chamar Quadro Político.** Nome e endereço escolhidos pelo André em 27/12/2026. O registro de `quadropolitico.com.br` está no Registro.br, feito por ele em 28/12/2026 e válido até 28/12/2027, e o DNS fica na Vercel (`ns1.vercel-dns.com` e `ns2.vercel-dns.com`), ligado ao projeto `painel-governo`: é lá que se cria um subdomínio. `www` leva ao endereço sem www. `painel-governo.vercel.app` continua no ar: as páginas levam ao endereço novo, com o que a pessoa guardou no navegador, e `/recortes` responde como antes. O repositório, o projeto na Vercel e o pacote de `docs/` ficam com o nome antigo. Quando o login for ligado, `SITE_BASE_URL` é o endereço novo.
