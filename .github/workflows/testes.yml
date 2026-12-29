@@ -72,6 +72,7 @@ jobs:
           PAINEL_NOTICIAS_DIAS: "5"
           PAINEL_DIARIO_SC_DIAS: "3"
           PAINEL_CARREIRAS_SEGUNDOS: "120"   # votos antigos em partes: na produção a leitura termina na próxima rotina
+          PAINEL_MANCHETES_SEGUNDOS: "45"   # as notícias mais novas; na produção a leitura volta até um ano, um pouco por rotina
           # fotos: só as primeiras cidades, para conferir o caminho; na produção elas vêm todas
           PAINEL_FOTOS_SEGUNDOS: "30"
           PAINEL_FOLHAS_SEGUNDOS: "45"
@@ -130,6 +131,9 @@ jobs:
       - name: Governo (troca de ministro, pasta nova e a quem se dirige cada pedido de convocação, em casos fictícios)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_governo.py
+      - name: Manchetes das agências oficiais (a quem cada notícia se liga e as três de cada ficha, em casos fictícios e nas fichas do dia)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_manchetes.py --recortes dados/recortes
       - name: Cores nos tokens do estilo e contraste de leitura
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_cores.py

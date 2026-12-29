@@ -180,6 +180,7 @@
         <p class="sub cabf__de">${esc(TIPO[p.tipo] || p.descricao_tipo || p.tipo)}${autoria}${chegou}.${outros(k => +k.split('-')[2] <= p.ano)}${outros(k => +k.split('-')[2] > p.ano)}${p.mp ? ` É o texto da ${lProp(p.mp)} com as mudanças do Congresso.` : ''}${(p.temas || []).length ? ` ${Q.temasDe(p.temas)}.` : ''}</p></div>
       ${res ? fx(`<div class="q g" id="emPoucas"><h2>Em detalhe</h2>${resumo}</div>`, q('p', 'Onde está agora', '', onde)) : tramita ? fx(q('', 'Onde está agora', '', onde), q('', 'Como tramita', '', `<div class="tramita">${tramita}</div>`)) : fx(q('i', 'Onde está agora', '', onde))}
       ${cam ? fx(q('i', 'O caminho', '', cam + fonteDe(fontes, meta, '', !!p.executivo))) : ''}
+      ${Q.manchetes(p.manchetes, `sobre ${/^(PEC|MPV|MSC)$/.test(p.tipo) ? 'a' : 'o'} ${esc(rotProp(k))}`)}
       ${vts.length ? fx(q('i', 'Como o Plenário votou', vts.length === 1 ? 'A única votação nominal desde 2023.' : `As ${num(vts.length)} votações nominais desde 2023, da mais recente para a mais antiga.`,
         Q.abre(vts.length, 6, n => `<ul class="vts vts--2">${vts.slice(0, n).map(linhaVoto).join('')}</ul>`, { rotulo: `Mostrar as ${num(vts.length)} votações` }) + fonteDe([...new Set(vts.map(v => v.casa))].sort(), meta))) : ''}
       ${(p.tramitacao || []).length ? fx(q('i', 'Tramitação na Câmara', '', `<div id="tram"></div>${fonteDe(['camara'], meta, 'tramitação oficial', !!p.executivo)}`)) : ''}</div>`;

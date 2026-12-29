@@ -142,6 +142,7 @@ class Recortes:
     def gerar(self):
         m = self.m
         self._indices()
+        self._manchetes()
         self._pauta()
         self._passagens()
         self._votacoes()
@@ -197,7 +198,7 @@ class Recortes:
                  "municipios": "IBGE", "mapas": "IBGE", "carta": "IBGE", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE", "historico": "TSE",
                  "bolsa_familia": "Ministério do Desenvolvimento e Assistência Social", "mcmv": "Ministério das Cidades",
                  "carreiras": "TSE e Câmara dos Deputados", "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br", "cauc": "Tesouro Nacional (CAUC)",
-                 "orcamento": "Ministério do Planejamento e Orçamento (Siop)", "ministerios": "Siorg (cadastro dos órgãos federais)", "titulares": "e-Agendas (CGU)",
+                 "orcamento": "Ministério do Planejamento e Orçamento (Siop)", "ministerios": "Siorg (cadastro dos órgãos federais)", "titulares": "e-Agendas (CGU)", "manchetes": ("Agência Câmara", "Agência Senado", "Agência Gov", "Agência Brasil"),
                  "prefeitos_tse": "TSE", "cadsuas": "CadSUAS (MDS)", "digisus": "DigiSUS (Ministério da Saúde)", "diarios_municipais": "diários oficiais dos municípios",
                  "noticias_prefeitos": "imprensa (Projeto GDELT)", "sites_prefeituras": "sites das prefeituras",
                  "perfil": ("IBGE", "Atlas do Desenvolvimento Humano", "Inep", "Ministério da Saúde", "Tesouro Nacional")}
@@ -248,6 +249,20 @@ class Recortes:
             if os.environ.get("PAINEL_DEBUG"):
                 raise
 
+    def _manchetes(self):
+        """As notícias das agências oficiais que cada ficha leva, até três (tratamento/manchetes.py). Uma falha aqui só as tira das fichas."""
+        self.man = {"parl": {}, "prop": {}, "pasta": {}, "mun": {}}
+        if not self.m.fontes_ok.get("manchetes"):
+            return
+        from tratamento import manchetes
+        try:
+            self.man = manchetes.das_fichas(self.m, self._com_ficha)
+        except Exception as e:
+            self.man["erro"] = f"{type(e).__name__}: {e}"
+            if os.environ.get("PAINEL_DEBUG"):
+                raise
+        self.cont.update({f"manchetes_{k}": len(v) for k, v in self.man.items() if k != "erro"})
+
     def _municipios(self):
         """Área Municípios (recortes/municipios.py). Como nas emendas, uma falha aqui não derruba os outros recortes."""
         self.mun = {}
@@ -255,7 +270,7 @@ class Recortes:
             return
         from recortes import municipios as mu
         try:
-            self.mun = mu.gerar(self.m, self.saida, gravar, self._fonte, self.em, self.fontes_meta, self.gov_uf) or {}
+            self.mun = mu.gerar(self.m, self.saida, gravar, self._fonte, self.em, self.fontes_meta, self.gov_uf, self.man["mun"]) or {}
         except Exception as e:
             self.mun = {"erro": f"{type(e).__name__}: {e}"}
             if os.environ.get("PAINEL_DEBUG"):
@@ -536,6 +551,8 @@ class Recortes:
                           "governismo_partido": self._gov_partido(p["casa"], p["partido"]),
                           "discursos": self._disc_ficha(pid, p), "trajetoria": traj and traj | {"k": com_saida(traj["k"], p)},
                           "emendas": self.em.get("parl", {}).get(pid), "municipios": self.mun.get("parl", {}).get(pid)})
+            if pid in self.man["parl"]:
+                ficha["manchetes"] = self.man["parl"][pid]
             gravar(self.saida, f"parlamentar/{pid}.json", ficha)
         idx.sort(key=lambda x: chave_busca(x["nome"]))
         gravar(self.saida, "parlamentares.json", {"parlamentares": idx, "reguas": reguas(idx), "minimo_votos": MINIMO_VOTOS_REGUA,
@@ -899,6 +916,7 @@ class Recortes:
             reg["mpv"] = mpv.get(p.get("mp") or k)
             reg["fonte"] = self._fonte(*([f for f, x in (("camara", p.get("camara")), ("senado", p.get("senado")), ("congresso", p.get("congresso"))) if x] or ["camara"]))
             reg.pop("fonte", None)
+            reg["manchetes"] = self.man["prop"].get(k)
             fatias[p["numero"] % N_FATIAS][k] = {kk: vv for kk, vv in reg.items() if vv not in (None, [], {})}
             # mensagem (MSC) fica fora: é tratado ou acordo, e aqui só há as que foram a voto ou estão na pauta
             if p.get("executivo") and p["tipo"] != "MSC" and (p["ano"] >= self.m.cfg["ano_inicial"] or reg["fase"] in EM_ANDAMENTO):

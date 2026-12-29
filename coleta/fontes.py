@@ -311,6 +311,18 @@ FONTES = {
         ],
         "aviso": "O painel lê só o nome, o cargo e a data da posse, e nenhum compromisso de agenda. O serviço não tem a Advocacia-Geral da União; o titular dela, e os ministros já anunciados que ainda não assumiram, vêm de notícia oficial, com o endereço e a data na página.",
     },
+    "manchetes": {
+        "nome": "Agência Câmara, Agência Senado, Agência Gov e Agência Brasil — notícias oficiais",
+        "pagina": "https://www.camara.leg.br/noticias",
+        "documentacao": "https://www.camara.leg.br/noticias/rss",
+        "servicos": [
+            ("Lista das notícias da Agência Câmara e a página de cada uma, com a ligação para a ficha do projeto", "https://www.camara.leg.br/noticias/ultimas?pagina=", "2026-12-29"),
+            ("Lista das notícias da Agência Senado e a página de cada uma, com as proposições e as etiquetas da agência", "https://www12.senado.leg.br/noticias/ultimas/{página}", "2026-12-29"),
+            ("Últimas da Agência Gov, com o ministério de onde cada uma veio", "https://agenciagov.ebc.com.br/RSS", "2026-12-29"),
+            ("Últimas da Agência Brasil, por editoria", "https://agenciabrasil.ebc.com.br/rss/{editoria}/feed.xml", "2026-12-29"),
+        ],
+        "aviso": "As quatro agências autorizam a reprodução com o crédito. O painel mostra só o título, a data e a hora, com o link; o texto não é guardado. A lista vai até um ano atrás na Câmara e no Senado; as outras duas só publicam as mais novas, e contam desde 29/12/2026.",
+    },
     "prefeitos_tse": {
         "nome": "Tribunal Superior Eleitoral — prefeitos eleitos, suplementares e registros de partido",
         "pagina": "https://dadosabertos.tse.jus.br/",

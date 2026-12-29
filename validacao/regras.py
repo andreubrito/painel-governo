@@ -348,6 +348,18 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             r = resumo or {}
             (ok if r.get("titulares", 0) >= 30 else erro)(f"{r.get('titulares')} titulares de ministério no cadastro da CGU")
             (ok if not r.get("sem_data") else aviso)(f"titulares sem a data da posse: {r.get('sem_data') or 0}")
+        elif fonte == "manchetes":
+            r = resumo or {}
+            por, ate = r.get("por_veiculo") or {}, r.get("ate") or {}
+            (ok if r.get("noticias", 0) >= 100 else erro)(f"{r.get('noticias')} notícias das agências oficiais")
+            for k, nome in (("camara", "Câmara"), ("senado", "Senado"), ("gov", "Gov"), ("brasil", "Brasil")):
+                dias = (hoje - dt.date.fromisoformat(ate[k][:10])).days if ate.get(k) else None
+                # nenhuma das quatro passa mais de quatro dias sem publicar, nem no recesso
+                (ok if por.get(k) and dias is not None and dias <= 4 else aviso)(f"Agência {nome}: {por.get(k) or 0} notícias" + ("" if dias is None else f", a última de {ate[k][8:10]}/{ate[k][5:7]}/{ate[k][:4]}"))
+            for a in r.get("avisos") or []:
+                aviso(a)
+            m = _encolheu(resumo, resumo_anterior, "noticias")
+            (aviso if m else ok)(m or f"notícias guardadas: sem queda relevante; {r.get('na_fila') or 0} por ler")
         elif fonte == "prefeitos_tse":
             r = resumo or {}
             (ok if 5500 <= r.get("municipios", 0) <= 5570 else erro)(f"prefeito eleito em {r.get('municipios')} municípios (o Distrito Federal e Fernando de Noronha não elegem)")

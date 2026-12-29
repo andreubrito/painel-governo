@@ -137,9 +137,10 @@ def tipo_pac(programa):
 
 
 class _Gerador:
-    def __init__(self, m, saida, gravar, fonte, emendas, metas, gov_uf=None):
+    def __init__(self, m, saida, gravar, fonte, emendas, metas, gov_uf=None, manchetes=None):
         self.m, self.saida, self.gravar, self.fonte, self.em, self.metas = m, saida, gravar, fonte, emendas or {}, metas
         self.gov_uf = gov_uf or {}                      # votos da bancada de cada estado na Câmara: [com o governo, total]
+        self.manchetes = manchetes or {}
         self.T = Municipios(m.base)
         self.con = self.T.con
         self.q = lambda s: self.con.execute(s).fetchall()
@@ -947,6 +948,8 @@ class _Gerador:
         self.gravar(self.saida, "municipios_ref.json", ref)
         self._dividido()
         for i, f in self.f.items():
+            if i in self.manchetes:
+                f["manchetes"] = self.manchetes[i]
             self.gravar(self.saida, f"municipio/{i}.json", f)
         for uf, e in self.e.items():
             self.gravar(self.saida, f"estado/{uf}.json", e)
@@ -1014,10 +1017,10 @@ class _Gerador:
                 "candidatos_ligados": len(self.pid_sq)}
 
 
-def gerar(m, saida, gravar, fonte, emendas, metas, gov_uf=None):
+def gerar(m, saida, gravar, fonte, emendas, metas, gov_uf=None, manchetes=None):
     if not os.path.exists(os.path.join(m.base, "municipios", "municipios.parquet")):
         return {}
-    g = _Gerador(m, saida, gravar, fonte, emendas, metas, gov_uf)
+    g = _Gerador(m, saida, gravar, fonte, emendas, metas, gov_uf, manchetes)
     for passo in (g.gerais, g.repasses, g.emendas, g.programas, g.requisitos, g.eleicoes, g.historico, g.lado_a_lado):
         passo()
     return g.fechar()

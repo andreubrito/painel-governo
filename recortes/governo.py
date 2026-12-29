@@ -361,6 +361,7 @@ def gerar(r, gravar):
             "conv": [_compacto(g) for g in gs], "nconv": conta(gs), "partidos": {a: c.most_common() for a, c in sorted(partidos.items())}, "situacoes": SITUACOES,
             "orgaos": r._orgaos({q["onde"] for g in gs for q in g["q"]}),
             "ind": ind_da_pasta[s], "temas": [[t, temas[t][0]] for t in p["temas"] if t in temas], "cn": congresso(r, p["temas"]) if p["temas"] else None,
+            **({"manchetes": r.man["pasta"][s]} if s in r.man["pasta"] else {}),
             "fontes": {"orc": f_orc, "pastas": f_pas, "titulares": f_tit, "em": f_em, "conv": f_con, "ind": f_ind, "cn": r._fonte("camara", "senado", "congresso", rapida=True)}})
     r.cont.update(pastas=len(pastas.lista), pedidos_convocacao=sum(por_ano.values()), indicacoes=len(inds))
     outros = {p["slug"]: p["outros"] for p in pastas.lista}
