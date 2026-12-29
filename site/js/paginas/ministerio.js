@@ -143,7 +143,7 @@
       `O ministro tem 30 dias para responder a um requerimento de informação${saem ? `. ${saem === 1 ? 'Mais um já foi aprovado na Câmara e ainda não chegou' : `Outros ${n(saem)} já foram aprovados na Câmara e ainda não chegaram`} ao ministério` : ''}`)
       + fx(q('t', 'Por ano', 'Requerimentos da Câmara à pasta', GV.porAnoResposta(d.ric.anos)), quem.length ? Q.rec('perguntam', q('t', 'Quem espera resposta', 'Por partido de quem assina primeiro', GV.porPartido(quem, 6))) : '')
       + (tot ? fx(q('i', 'Os que esperam resposta', 'Pela ordem do prazo, com os que venceram há mais de um ano no fim. Pedidos parecidos do mesmo autor ficam em uma linha. O número abre a página oficial', '<div id="tReq"></div>')) : '')
-      + P.comoCalcula('Da Câmara entram os requerimentos que ela mandou ao ministério e em que não registra a resposta, com o prazo que ela mesma anota; o Senado não informa o prazo. Um pedido antigo pode ter sido respondido sem que a Casa desse baixa: confira na página oficial. O partido é o de quem assina primeiro, na época do pedido.', 'requerimentos')
+      + P.comoCalcula('Entram os requerimentos que a Câmara e o Senado já mandaram ao ministério e em que não registram a resposta, com o prazo que cada Casa anota. Um pedido antigo pode ter sido respondido sem que a Casa desse baixa: confira na página oficial. O partido é o de quem assina primeiro, na época do pedido.', 'requerimentos')
       + fonte(d.fontes.conv);
   }
 

@@ -24,6 +24,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "testes"))
 from coleta.agendas import ler_mes  # noqa: E402
+from coleta.senado import prazo_de_resposta  # noqa: E402
 from conferir_governo import montar  # noqa: E402
 from recortes import ministros  # noqa: E402
 from tratamento.agenda import Congressistas, destinos, e_agenda, legislatura, limpo, sem_abertura  # noqa: E402
@@ -41,7 +42,8 @@ FIM, POSSE = "2023-01-31T23:59", "2023-02-01T12:00"
 HISTORICO = {"1": [("2019-02-01T10:00", "Exercício"), (FIM, "FIM_MANDATO"), (POSSE, None), (POSSE, "Exercício")], "2": [(POSSE, "Exercício"), ("2024-03-01T09:00", "Licença"), ("2024-06-01T09:00", "Exercício")],
              "4": [(POSSE, "Exercício")], "5": [(POSSE, "Exercício")], "6": [(POSSE, "Exercício")]}
 CADASTRO = [(1, "Ana Inventada", "Ana Inventada Alves", 56, 57), (2, "Dr. Bruno Imaginário", "Bruno Imaginário de Souza", 57, 57), (70, "Gil Passado", "Gil Passado Reis", 54, 56), (71, "Íris Miragem", "IRIS MIRAGEM DE MELO", 55, 56),
-            (72, "Hugo Remoto", "Hugo Remoto Luz", 50, 54)]
+            (72, "Hugo Remoto", "Hugo Remoto Luz", 50, 54), (73, "Rita Suplente", "Rita Suplente Melo", 56, 56)]
+ANTIGOS = {"73": {"legislatura": 56, "eventos": [{"dataHora": "2021-03-01T10:00", "situacao": "Exercício"}, {"dataHora": "2021-07-01T10:00", "situacao": "SUPLENCIA"}]}}
 SENADO = [("3", "Caio Suposto", "Caio Suposto Neves", "RS", [("2019-02-01", None)]), ("7", "Dora", "Dora Lenda da Costa", "BA", [("2023-02-01", None)]), ("8", "Elisa Quimera", "Elisa Quimera", "PE", [("2023-02-01", "2023-02-02"), ("2025-07-01", None)]),
           ("9", "Iris Miragem", "Iris Miragem de Melo", "MA", [("2023-02-01", None)]), ("80", "Mara Antiga", "Mara Antiga Sá", "TO", [("2015-02-01", "2023-01-31")]), ("81", "Nilo Remoto", "Nilo Remoto Sá", "AC", [("2003-02-01", "2011-01-31")])]
 CSV = '''"ID do registro","Órgão/Entidade","Nome","Cargo/Função","Tipo de exercício","Tipo de registro","Data de início","Hora de início","Forma de realização","Assunto do Compromisso","Participantes"
@@ -58,6 +60,7 @@ REUNIOES = [
     ("2023-01-20", SAUDE, "Quem só tomou posse em fevereiro", [("Bruno Imaginário", "Deputado Federal")], []),
     ("2023-01-21", SAUDE, "Quem deixou o Congresso em janeiro", [("Dep. Gil Passado", ""), ("Mara Antiga", "Senadora")], ["camara-70", "senado-80"]),
     ("2023-01-22", SAUDE, "Era deputada, hoje é senadora: uma pessoa só", [("Íris Miragem", "Deputada Federal")], ["senado-9"]),
+    ("2023-01-23", SAUDE, "Suplente que serviu na legislatura, mas não naquele dia", [("Rita Suplente", "Deputada Federal")], []),
     ("2024-02-10", SAUDE, "Quem já tinha deixado o Congresso", [("Gil Passado", "Deputado Federal")], []),
     ("2024-04-10", SAUDE, "Quem estava de licença", [("Bruno Imaginário", "Deputado Federal"), ("Dora", "Senadora")], ["senado-7"]),
     ("2024-05-02", FAZENDA, "Audiência com o Deputado Luiz Carlos Fictício (PX/PR)", [], ["camara-6"]),
@@ -94,6 +97,7 @@ def tabela(base, nome, colunas, linhas):
 
 def base_ficticia(base):
     grava(base, "camara", "historico.json", {i: [{"dataHora": d, "situacao": s} for d, s in es] for i, es in HISTORICO.items()})
+    grava(base, "camara", "historico_antigos.json", ANTIGOS)
     tabela(base, "cadastro.parquet", ("uri", "nome", "nomeCivil", "idLegislaturaInicial", "idLegislaturaFinal"), [(f"https://exemplo/deputados/{i}", *x) for i, *x in CADASTRO])
     grava(base, "senado", "senadores_legislaturas.json", [{"IdentificacaoParlamentar": {"CodigoParlamentar": c, "NomeParlamentar": n, "NomeCompletoParlamentar": civil, "SiglaPartidoParlamentar": "PX"},
                                                            "Mandatos": {"Mandato": {"UfParlamentar": uf, "Exercicios": {"Exercicio": [{"DataInicio": a, "DataFim": b} for a, b in ps]}}}} for c, n, civil, uf, ps in SENADO])
@@ -110,7 +114,9 @@ def base_ficticia(base):
            [(i, a, PARL.get(f"camara-{a}", {"nome": "Gil Passado"})["nome"], "PX", "SP", 1) for i, _, _, _, a, _ in PEDIDOS])
     grava(base, "camara", "informacoes_abertas.json", {str(i): {"inicio": "2026-10-20", "prazo": x["prazo"], "oficio": x.get("oficio"), "remessa": "2026-10-19", "resposta": x.get("resposta"), "mais_prazo": None} for i, *_, x in PEDIDOS if x})
     grava(base, "senado", "informacoes.json", [{"identificacao": "RQS 50/2026", "ementa": "Requer, ao Ministro de Estado da Educação, informações sobre as bolsas de pesquisa no exterior.", "situacaoAtual": s, "tramitando": t, "dataApresentacao": "2026-09-01",
-                                                "dataSituacaoAtual": "2026-10-05", "autoria": "Senadora Dora (PX/BA)", "codigoMateria": 500} for s, t in (("AGUARDANDO INFORMAÇÕES", "Sim"), ("APROVADA", "Sim"), ("AGUARDANDO INFORMAÇÕES", "Não"))])
+                                                "dataSituacaoAtual": "2026-10-05", "autoria": "Senadora Dora (PX/BA)", "codigoMateria": 500} for s, t in (("AGUARDANDO INFORMAÇÕES", "Sim"), ("APROVADA", "Sim"), ("AGUARDANDO INFORMAÇÕES", "Não"))]
+          + [{"identificacao": "REQ 9/2026 - CAS", "ementa": "Requer que sejam prestadas, pela Ministra de Estado da Saúde, informações sobre os leitos de terapia intensiva.", "situacaoAtual": "AGUARDANDO INFORMAÇÕES", "tramitando": "Sim",
+              "dataApresentacao": "2026-09-08", "dataSituacaoAtual": "2026-10-06", "autoria": "Senadora Elisa Quimera (PX/PE)", "codigoMateria": 501, "prazo": "2026-11-05"}])
 
 
 def _niveis(pasta, nome, novo):
@@ -181,6 +187,7 @@ def principal():
         linhas = [(g["p"], g.get("s"), [(q[1], q[7], q[9], q[10]) for q in g["q"]]) for g in i["grupos"]]
         confere("requerimentos à espera, do prazo mais antigo ao mais novo, com a série numa linha só", linhas, [
             (["educacao"], "As bolsas de pesquisa no exterior", [("RQS 50/2026", "senado-7", "senado", None)]),
+            (["saude"], "Os leitos de terapia intensiva", [("REQ 9/2026 - CAS", "senado-8", "vencido", "2026-11-05")]),
             (["saude"], "A falta de insulina no Município de Atlântida/SP", [("RIC 11/2026", "camara-1", "vencido", "2026-11-20"), ("RIC 12/2026", "camara-1", "prazo", "2027-01-10")]),
             (["educacao"], "As metas do ensino médio", [("RIC 15/2026", None, "vencido", "2026-12-28")]),
             (["saude"], "A falta de insulina no Município de Atlântida/SP", [("RIC 13/2026", "camara-2", "prazo", "2027-01-15")])])
@@ -190,6 +197,10 @@ def principal():
                                 ("Senador Caio Suposto (PX/RS) e outros.", (("senado-3", "Caio Suposto", "PX", "RS"), True)), ("Líder do PX Caio Suposto (PX/RS)", (("senado-3", "Caio Suposto", "PX", "RS"), 0)),
                                 ("Comissão de Assuntos Fictícios", ((None, "Comissão de Assuntos Fictícios", None, None), 0)), ("Autoria não registrada", ((None, None, None, None), 0))):
             confere(f"autoria no Senado: {texto}", autoria_senado(texto, fichas), esperado)
+
+        for nome, ditos, esperado in (("o do andamento mais novo", [("2024-04-17", "Remetido Ofício. Prazo para resposta: 17/05/2024."), ("2024-06-01", "Prorrogado. Prazo para resposta: 17/06/2024.")], "2024-06-17"),
+                                      ("nenhum andamento diz", [("2024-04-10", "Aprovado o requerimento.")], None)):
+            confere(f"prazo no Senado: {nome}", prazo_de_resposta({"autuacoes": [{"informesLegislativos": [{"data": a, "descricao": b} for a, b in ditos]}]}), esperado)
 
         # 6. a validação
         g = {"pastas": [{"slug": p["slug"], "ric": d["ric"].get(p["slug"])} for p in pastas.lista], **d["resumo"]}

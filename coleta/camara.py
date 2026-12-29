@@ -1,7 +1,7 @@
 """Coletor da Câmara dos Deputados (API v2 e arquivos anuais).
 
 Grava em dados/base/camara/:
-  deputados_atuais.json, deputados_legislatura.json, historico.json, cadastro.parquet
+  deputados_atuais.json, deputados_legislatura.json, historico.json, cadastro.parquet, historico_antigos.json (de quem já deixou a Câmara)
   partidos.json, blocos.json, lideres.json, mesa.json, comissoes.json
   votacoes.parquet, votos.parquet, orientacoes.parquet, votacoes_proposicoes.parquet
   proposicoes.parquet, autores.parquet, temas.parquet
@@ -290,6 +290,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         baixar_arquivo(f"{ARQ}/deputados/csv/deputados.csv", cad)
         duckdb.sql(f"""copy (select * from read_csv('{cad}', all_varchar=true, header=true, delim=';', quote='"', strict_mode=false))
                      to '{p("cadastro.parquet")}' (format parquet)""")
+    _historico_antigos(p, historico, base_anterior, resumo, log)
 
     # 2. Partidos, blocos, líderes
     partidos = _paginado(f"{API}/partidos?idLegislatura={leg}&ordem=ASC&ordenarPor=sigla")
@@ -386,6 +387,29 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     _eventos_e_pauta(p, hoje, resumo, log)
     _votacoes_recentes(p, hoje, resumo)
     return resumo
+
+
+def _historico_antigos(p, historico, base_anterior, resumo, log):
+    """O histórico de quem serviu desde a 56ª legislatura, a de janeiro de 2023, e já deixou a Câmara (/deputados/{id}/historico, testado em 29/12/2026):
+    a agenda dos ministros conta quem estava no exercício do mandato no dia, e a troca de legislatura não pode mudar os anos passados. O passado não
+    muda, e cada um é lido uma vez. Uma falha aqui não derruba a coleta: de quem faltar, valem as legislaturas do cadastro."""
+    alvos = {u.rsplit("/", 1)[-1]: leg for u, leg in duckdb.connect().execute(
+        f"select uri, cast(idLegislaturaFinal as int) from read_parquet('{p('cadastro.parquet')}') where try_cast(idLegislaturaFinal as int) >= 56").fetchall()}
+    arq, lidos = os.path.join(base_anterior or "", "historico_antigos.json"), {}
+    if base_anterior and os.path.exists(arq):
+        with open(arq, encoding="utf-8") as f:
+            lidos = json.load(f)
+    saida = {i: lidos[i] for i, leg in alvos.items() if i not in historico and i in lidos and lidos[i]["legislatura"] == leg}
+    faltam, falhas = [i for i in alvos if i not in historico and i not in saida], []
+    for i, r in em_paralelo(lambda i: json_de(f"{API}/deputados/{i}/historico")["dados"], faltam, 8, desiste=12):
+        if isinstance(r, list):
+            saida[i] = {"legislatura": alvos[i], "eventos": [{k: e.get(k) for k in ("dataHora", "situacao")} for e in r if e.get("situacao")]}
+        else:
+            falhas.append(r or "o serviço parou de responder")
+    if falhas:
+        resumo["avisos"].append(f"histórico indisponível para {len(falhas)} de {len(alvos)} ex-deputados; {porque(falhas)}")
+    gravar_json(p("historico_antigos.json"), saida)
+    log(f"  câmara: histórico de {len(saida)} ex-deputados, {len(faltam) - len(falhas)} lidos agora")
 
 
 _PRAZO = re.compile(r"\((?:de )?(\d\d)/(\d\d)/(\d{4}) a (\d\d)/(\d\d)/(\d{4})\)")

@@ -71,14 +71,14 @@ def informacoes(base, pastas, parl, hoje):
                            "prazo": x["prazo"], "chegou": x["remessa"], "cod": int(i)})
     for chave, ts in temas.items():
         (anos[chave] if isinstance(chave, str) else por[chave[0]][chave[1]])[1] = len(ts)
-    espera += _do_senado(base, pastas, parl)
+    espera += _do_senado(base, pastas, parl, hoje)
     espera.sort(key=lambda x: (x["prazo"] or x["chegou"] or "9", x["data"], x["id"]))
     grupos = juntar_parecidos(espera, lambda x: (x["autor"][1], tuple(x["p"])), lambda x: x["s"] or x["e"])
     return [{"p": g[0]["p"], **({"s": g[0]["s"]} if g[0]["s"] else {"e": g[0]["e"]}), "q": [_pedido(x) + ([x["s"] or x["e"]] if k else []) for k, x in enumerate(g)]} for g in grupos], dict(sorted(anos.items())), por
 
 
-def _do_senado(base, pastas, parl):
-    """Os do Senado à espera de resposta. Ele não registra o prazo nem o dia em que o pedido saiu: a data é a da última situação."""
+def _do_senado(base, pastas, parl, hoje):
+    """Os do Senado à espera de resposta, com o prazo que ele escreve no andamento. O dia em que o pedido saiu é o da última situação."""
     fichas, out = {(p["casa"], chave_busca(p["nome"])): i for i, p in parl.items()}, []
     for x in _ler(os.path.join(base, "senado", "informacoes.json"), []):
         if x.get("situacaoAtual") != SENADO_ESPERA or x.get("tramitando") != "Sim":
@@ -86,7 +86,7 @@ def _do_senado(base, pastas, parl):
         ementa = re.sub(r"\s+", " ", x["ementa"] or "").strip()
         autor, mais = autoria_senado(x.get("autoria"), fichas)
         out.append({"casa": "s", "id": x["identificacao"], "data": (x["dataApresentacao"] or "")[:10], "p": destino(pastas, None, ementa, x["dataApresentacao"]), "s": assunto_informacao(ementa) or None, "e": ementa,
-                    "autor": autor, "mais": mais, "sit": "senado", "prazo": None, "chegou": (x["dataSituacaoAtual"] or "")[:10], "cod": x["codigoMateria"]})
+                    "autor": autor, "mais": mais, "sit": "senado" if not x.get("prazo") else "vencido" if x["prazo"] < hoje else "prazo", "prazo": x.get("prazo"), "chegou": (x["dataSituacaoAtual"] or "")[:10], "cod": x["codigoMateria"]})
     return out
 
 
@@ -104,7 +104,8 @@ def congressistas(base, parl):
     mandato, em qualquer legislatura: {chave: [(de, até)]}. A ficha do site só guarda o exercício da legislatura atual; com ele, as reuniões dos anos
     passados sumiriam a cada fevereiro de troca."""
     out, mandatos = dict(parl), defaultdict(list)
-    for i, eventos in _ler(os.path.join(base, "camara", "historico.json"), {}).items():
+    antigos = {i: x["eventos"] for i, x in _ler(os.path.join(base, "camara", "historico_antigos.json"), {}).items()}
+    for i, eventos in {**antigos, **_ler(os.path.join(base, "camara", "historico.json"), {})}.items():
         dentro = None
         for e in sorted((e for e in eventos if e.get("situacao") and e.get("dataHora")), key=lambda e: e["dataHora"]):
             if e["situacao"] == "Exercício":

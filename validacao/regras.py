@@ -622,7 +622,7 @@ def _conferir_ministros(saida, g, fichas, ok, erro, aviso):
         qs = [q for y in x["grupos"] for q in y["q"]]
         da_ficha = {s: [len(q), sum(1 for z in q if z[9] == "vencido")] for s, f in fichas.items() if (q := [z for y in f["ric"]["grupos"] for z in y["q"]])}
         iguais = g["ric"] == [len(qs), sum(1 for q in qs if q[9] == "vencido")] and da_ficha == {p["slug"]: p["ric"] for p in g["pastas"] if p.get("ric")}
-        datas = all(q[10] and (q[10] < x["hoje"]) == (q[9] == "vencido") for q in qs if q[0] == "c")
+        datas = all((q[10] < x["hoje"]) == (q[9] == "vencido") if q[10] else q[0] == "s" and q[9] == "senado" for q in qs)   # só o Senado pode não dizer o prazo
         (ok if iguais and datas else erro)(f"{len(qs)} requerimentos de informação à espera: a lista, a tabela e as fichas dizem o mesmo, e só o prazo passado aparece como vencido")
         sem = sum(1 for y in x["grupos"] if not y["p"])
         (ok if sem <= 0.05 * len(x["grupos"]) else aviso)(f"requerimentos à espera sem o ministério identificado: {sem} de {len(x['grupos'])} assuntos")

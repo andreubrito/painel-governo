@@ -156,13 +156,39 @@ def _indicacoes(p, cfg, hoje, resumo, log, base_anterior):
 
 CAMPOS_CONVOCACAO = ("identificacao", "codigoMateria", "ementa", "autoria", "dataApresentacao", "situacaoAtual", "dataSituacaoAtual", "tramitando", "urlDocumento")
 INFORMACOES = "Informações"      # o tipo de conteúdo que o Senado dá ao requerimento de informação a ministro
+ESPERA_RESPOSTA = "AGUARDANDO INFORMAÇÕES"
+_PRAZO = re.compile(r"prazo para resposta\W{0,3}(\d\d)/(\d\d)/(\d{4})", re.I)
+
+
+def prazo_de_resposta(processo):
+    """O último dia que o ministro tem para responder: o Senado o escreve no andamento quando manda o ofício ("Prazo para resposta: 17/05/2024.").
+    Vale o do andamento mais novo; None se nenhum trouxer."""
+    ditos = [(i.get("data") or "", "-".join(reversed(m.groups()))) for a in processo.get("autuacoes") or [] for i in a.get("informesLegislativos") or [] for m in _PRAZO.finditer(i.get("descricao") or "")]
+    return max(ditos)[1] if ditos else None
+
+
+def _prazos(lista, base_anterior, resumo):
+    """Põe o prazo nos requerimentos de informação que esperam resposta (/processo/{id}, testado em 29/12/2026). Se o serviço falhar, vale o prazo
+    lido antes."""
+    esperam = {str(x["id"]): x for x in lista if x["situacaoAtual"] == ESPERA_RESPOSTA and x["tramitando"] == "Sim"}
+    lidos = em_paralelo(lambda i: json_de(f"{API}/processo/{i}"), list(esperam), 4, desiste=6)
+    falhas = [r or "o serviço parou de responder" for _, r in lidos if not isinstance(r, dict)]
+    antes = {}
+    if falhas:
+        resumo["avisos"].append(f"prazo de {len(falhas)} de {len(esperam)} requerimentos de informação do Senado sem resposta: vale o da leitura anterior; {porque(falhas)}")
+        arq = os.path.join(base_anterior or "", "informacoes.json")
+        if base_anterior and os.path.exists(arq):
+            with open(arq, encoding="utf-8") as f:
+                antes = {x["codigoMateria"]: x.get("prazo") for x in json.load(f)}
+    for i, r in lidos:
+        esperam[i]["prazo"] = prazo_de_resposta(r) if isinstance(r, dict) else antes.get(esperam[i]["codigoMateria"])
 
 
 def _convocacoes(p, cfg, hoje, resumo, log, base_anterior):
     """Os pedidos de convocação apresentados no Senado (Constituição, art. 50): requerimentos de comissão (REQ) e de Plenário (RQS), no mesmo
     serviço das indicações (testado em 29/12/2026). O serviço não separa a convocação dos outros requerimentos: vale a palavra na ementa, e quem
     decide se o convocado é ministro, e de que pasta, é tratamento/pastas.py. Os requerimentos de informação saem das mesmas respostas, e esses o
-    serviço separa pelo tipo de conteúdo. Uma falha aqui não derruba a coleta."""
+    serviço separa pelo tipo de conteúdo; dos que esperam resposta, lê também o prazo. Uma falha aqui não derruba a coleta."""
     try:
         lista, informacoes = [], []
         for (sigla, ano), r in em_paralelo(lambda x: json_de(f"{API}/processo?sigla={x[0]}&ano={x[1]}", tempo=120),
@@ -170,9 +196,10 @@ def _convocacoes(p, cfg, hoje, resumo, log, base_anterior):
             if isinstance(r, Exception):
                 raise r
             lista += [{k: x.get(k) for k in CAMPOS_CONVOCACAO} for x in r if re.search(r"\bconvoca", x.get("ementa") or "", re.I)]
-            informacoes += [{k: x.get(k) for k in CAMPOS_CONVOCACAO} for x in r if x.get("tipoConteudo") == INFORMACOES]
+            informacoes += [{k: x.get(k) for k in ("id", *CAMPOS_CONVOCACAO)} for x in r if x.get("tipoConteudo") == INFORMACOES]
         if not lista or not informacoes:
             raise ValueError("nenhuma convocação na resposta" if not lista else "nenhum requerimento de informação na resposta")
+        _prazos(informacoes, base_anterior, resumo)
         gravar_json(p("convocacoes.json"), lista)
         gravar_json(p("informacoes.json"), informacoes)
         resumo.update(convocacoes=len(lista), informacoes=len(informacoes))

@@ -76,7 +76,7 @@ window.GV = (function () {
      pedido chegou ao ministério. Nos parecidos, [13] é o assunto de cada um. */
   const RESPOSTA = { vencido: 'Prazo vencido', prazo: 'No prazo', senado: 'Sem prazo informado' };
   // no filtro, o que venceu há mais de um ano vai à parte: pode ter sido respondido sem que a Câmara desse baixa
-  const QUANDO = { vencido: 'Venceu há menos de um ano', antigo: 'Venceu há mais de um ano', prazo: 'Ainda no prazo', senado: 'Do Senado, sem prazo informado' };
+  const QUANDO = { vencido: 'Venceu há menos de um ano', antigo: 'Venceu há mais de um ano', prazo: 'Ainda no prazo', senado: 'Sem prazo informado' };
   const quando = (p, hoje) => p[9] === 'vencido' && dias(p[10], hoje) > 365 ? 'antigo' : p[9];
   // de que partido é quem assina primeiro; a comissão, que não tem partido, vai com as outras
   const doPartido = ps => Object.entries(ps.reduce((m, p) => { const k = p[5] || (/^Comissão/.test(p[4] || '') ? 'Comissões' : ''); if (k) m[k] = (m[k] || 0) + 1; return m; }, {})).sort((x, y) => y[1] - x[1]);
