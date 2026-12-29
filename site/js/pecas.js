@@ -86,7 +86,7 @@ window.Q = (function () {
   // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras". Devolve [[assunto, [ids]]]
   const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Governo federal', ['ministerios', 'titulares']], ['Dinheiro federal', ['orcamento', 'emendas', 'empenhos', 'transferencias']],
     ['Municípios e programas', ['municipios', 'perfil', 'mapas', 'carta', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac', 'cauc']], ['Eleições', ['tse', 'eleicoes', 'historico', 'carreiras']],
-    ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']]];
+    ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']], ['Notícias', ['manchetes']]];
   function porTema(ids) {
     const tem = new Set(TEMAS.flatMap(t => t[1]));
     return TEMAS.concat([['Outras', ids.filter(k => !tem.has(k))]]).map(([t, l]) => [t, l.filter(k => ids.includes(k))]).filter(t => t[1].length);
@@ -258,6 +258,12 @@ window.Q = (function () {
   const naTela = t => String(t).replace(/(^|[.:] )((?:Clique|Toque) [^.]*\.?)/, '$1<span class="so-tela">$2</span>');
   const q = (c, t, sub, corpo) => `<div class="q ${c}"><h2>${t}</h2>${sub ? `<p class="sub">${naTela(sub)}</p>` : ''}${corpo}</div>`;
   const vai = (k, t, sec) => `<button type="button" class="ver" data-ir="${k}"${sec ? ` data-sec="${sec}"` : ''}>${t}</button>`;
+  // as últimas notícias das agências oficiais ligadas à ficha, até três (tratamento/manchetes.py): lado a lado no computador, em lista no celular.
+  // O recorte guarda a agência e o resto do endereço, e assim o link só leva ao site dela. de = de quem é a ficha
+  const AGENCIAS = { camara: ['Agência Câmara', 'https://www.camara.leg.br/noticias/'], senado: ['Agência Senado', 'https://www12.senado.leg.br/noticias/materias/'],
+    gov: ['Agência Gov', 'https://agenciagov.ebc.com.br/noticias/'], brasil: ['Agência Brasil', 'https://agenciabrasil.ebc.com.br/'] };
+  const manchetes = (l, de) => (l || []).length ? fx(q('i', 'Nas agências oficiais', `${l.length > 1 ? `As ${l.length === 2 ? 'duas' : 'três'} notícias mais novas` : 'A notícia mais nova'} ${l.length > 1 ? de : de.replace(/^que citam/, 'que cita')}. <a class="liga" href="/sobre#manchetes">Como são escolhidas</a>`,
+    `<ul class="mch">${l.map(([quando, tit, ag, fim]) => `<li><a href="${esc(AGENCIAS[ag][1] + fim)}" target="_blank" rel="noopener">${esc(tit)}</a><span class="sub">${AGENCIAS[ag][0]}, ${P.dataHora(quando)}</span></li>`).join('')}</ul>`)) : '';
   // quadros de número com o desenho embaixo: x = [rótulo, valor, desenho, frase, medida]. Com medida, o quadro inteiro é um botão que
   // abre a comparação em tamanho grande (paginas/comparar.js)
   const regs = (l, nota) => l.length ? `<div class="regs${l.some(x => x[4]) ? ' regs--a' : ''}">${l.map(x => { const t = `<span>${x[0]}${x[4] ? AMPLIA : ''}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span>`; return x[4] ? `<button type="button" data-cmp="${x[4]}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}${nota ? `<p class="fonte">${naTela(nota)}</p>` : ''}</div>` : '';
@@ -392,5 +398,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, noPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, opTemas, noTema, temasDe, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, rec, subrec, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, porProjeto, desfecho, projeto, votoProjeto, votoFilha, minuscula, trocou, marcas, COR_CASA };
+  return { porTema, manchetes, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, noPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, opTemas, noTema, temasDe, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, rec, subrec, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, porProjeto, desfecho, projeto, votoProjeto, votoFilha, minuscula, trocou, marcas, COR_CASA };
 })();

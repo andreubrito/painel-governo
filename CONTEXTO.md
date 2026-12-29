@@ -54,6 +54,7 @@ python testes/conferir_leitura.py      # regras de leitura de Hoje e da Pauta, c
 python testes/conferir_cores.py        # cores só nos tokens do estilo e contraste de leitura dos pares de texto e fundo
 node --no-warnings testes/conferir_previa.mjs http://localhost:8000   # nome da cidade, do parlamentar ou do projeto na prévia do link
 python testes/conferir_governo.py      # troca de ministro, ministério novo e a quem se dirige cada convocação, em casos fictícios
+python testes/conferir_manchetes.py   # a quem cada notícia oficial se liga e as três de cada ficha, em casos fictícios; com --recortes, também as publicadas
 python testes/conferir_rotina.py       # ordem de leitura das fontes, a que cai e a que trava, sem ler nenhuma
 python testes/conferir_publicacao.py   # o que sai do pacote, o login e o registro sem endereços, com um comando de mentira no lugar da Vercel
 python testes/conferir_numeros.py      # confere números com as páginas oficiais
@@ -504,6 +505,17 @@ Terceiro dos quatro acréscimos aprovados pelo André em 29/12/2026, e o único 
 - **Validação.** `validar_governo`, em `validacao/regras.py`: ministérios demais ou de menos, soma do orçamento e das emendas, ministério sem titular, pedido sem ministério. Se reprova, vale o dado anterior.
 - **Testes.** `testes/conferir_governo.py` troca o ministro em casos fictícios, de uma semana antes da posse a 46 dias depois, cria e extingue ministério e confere a quem cada pedido se dirige. O bloco `governo` de `testes/navegador.js` refaz do recorte os números da lista, da ficha, dos filtros e do CSV.
 - **A acompanhar.** Novos nomes para a posse: somar em `anunciados`, só com notícia do próprio governo. Depois de 05/01/2027, ver em `/dados` quem falta no registro. O arquivo do orçamento de 2027 pode atrasar até abril, se a lei atrasar; até lá as páginas mostram 2026. Ministério novo aparece com o nome oficial e pede uma linha em `pastas.json`.
+
+## Manchetes oficiais nas fichas (29/12/2026)
+
+Último dos quatro acréscimos aprovados pelo André em 29/12/2026. Até três notícias das agências oficiais na ficha do parlamentar, do projeto, do ministério e da cidade, com título, agência, hora e link. Sem foto, sem resumo e sem IA. A ficha sem notícia não abre o quadro.
+
+- **Fontes** (`coleta/manchetes.py`): Agência Câmara, Agência Senado, Agência Gov e Agência Brasil, todas com reprodução livre com o crédito. Endereços, data do teste e o que cada página traz estão no cabeçalho do coletor. Do texto ficam só as citações que ligam a notícia a uma ficha; o texto não é guardado. A página de notícias de cada deputado é fechada a robô no site da Câmara: não use.
+- **A coleta acumula.** A Agência Gov oferece as 15 últimas e a Agência Brasil, as 10 de cada editoria; a Câmara e o Senado mantêm o arquivo todo. Cada rotina, também as rápidas, lê o que saiu e, no tempo que sobra (`PAINEL_MANCHETES_SEGUNDOS`), volta no passado até um ano (`DIAS_GUARDA`). São umas 12 mil notícias, de três a quatro dias de rotina para completar. Onde a leitura parou fica no `noticias.json` da própria fonte (`casas` e `fila`). Mudou a leitura do texto, aumente `LEITURA`: as antigas são lidas de novo.
+- **A regra** (`tratamento/manchetes.py`, escrita para o leitor em `/sobre#manchetes`). A ligação é a que a agência faz: nome com partido e estado, link para a página do projeto, “Via MEC”, etiqueta, cidade com o estado. Ficam as três mais novas; a notícia que é uma lista só entra na ficha que não tem outra; no ministério, uma das três é do Congresso. Pesquisa e campanha não entram, e a seção de eleições da Agência Câmara só conta para o projeto de que trata.
+- **O que a página recebe:** `manchetes`, em cada ficha, com `[hora, título, agência, fim do endereço]`. O começo do endereço fica no código (`AGENCIAS`, em `tratamento/manchetes.py` e em `Q.manchetes`, de `site/js/pecas.js`), e por isso o link nunca sai do site da agência.
+- **Conferido em 29/12**, com 3.438 notícias lidas desde julho: 538 parlamentares, 1.509 projetos, 30 ministérios e 29 cidades com ao menos uma. Lidos um a um: os nomes achados só no título, as ligações de cidade e de ministério e uma amostra das de projeto.
+- **Testes.** `testes/conferir_manchetes.py` e o bloco `manchetes` de `testes/navegador.js`. `/dados` avisa a agência que passa quatro dias sem notícia nova, que é o sinal de página que mudou de formato.
 
 ## Notas datadas
 

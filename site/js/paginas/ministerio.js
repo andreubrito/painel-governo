@@ -70,7 +70,7 @@
     const quemPede = pedidos && !prazos ? q('', 'Quem mais pede', `Pedidos por partido de quem assina primeiro, desde ${d.anos[0]}`, GV.porPartido(doPartido(), 6)) : '';
     const votadas = prazos && !pedidos && cn.ult.length ? q('', 'Últimas votações', `No Plenário, ${noTema()}`, `<ul class="vts">${cn.ult.slice(0, 2).map(votacao).join('')}</ul>${Q.vai('congresso', 'Ver as votações', 'votadas')}`) : '';
     const lig = d.ligadas;
-    return dinheiro + fx(prazos, pedidos, votadas, quemPede)
+    return dinheiro + fx(prazos, pedidos, votadas, quemPede) + Q.manchetes(d.manchetes, 'da pasta ou sobre ela')
       + (esp.length ? fx(q('i', `${plural(esp.length, 'indicação da pasta espera', 'indicações da pasta esperam')} o Senado`, 'Nomes que o Presidente indicou e que ainda dependem de votação', `<div id="esperaR"></div>${d.ind.length > esp.length || esp.length > 3 ? Q.vai('congresso', `Ver ${d.ind.length > esp.length ? `as ${n(d.ind.length)} indicações da pasta desde ${d.anos[0]}` : `as ${n(esp.length)}`}`, 'indicacoes') : ''}`)) : '')
       + (lig.length ? `<details class="mais mais--bloco" id="ligados"><summary>${lig.length === 1 ? 'O órgão ligado à pasta' : `Os ${n(lig.length)} órgãos ligados à pasta`}</summary><ul class="ligados">${lig.map(([nome, sigla]) => `<li>${esc(nome)}${sigla ? ` <span class="nada">${esc(sigla)}</span>` : ''}</li>`).join('')}</ul></details>` : '')
       + fonte(GV.juntas(o && d.fontes.orc, d.fontes.pastas, d.fontes.titulares, e && d.fontes.em, d.fontes.conv, d.fontes.cn));

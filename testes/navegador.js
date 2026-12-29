@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'manchetes', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -929,6 +929,49 @@ const letraEToque = () => {
         confere(!cc.abas.includes('aba-orcamento') && /Não tem orçamento próprio na lei/.test(cc.texto) && /Casa Civil/.test(naHoje) && /Ministério/.test(naHoje) && naHoje.includes(`À frente: ${G.pastas.find(p => p.slug === 'casa-civil').titular.nome}`) && /Casa Civil/.test(naCapa), `${L} a Casa Civil não abre aba de orçamento vazia e, acompanhada, aparece na capa e na lista com quem está à frente`, { cc: cc.abas, naHoje, naCapa });
         confere(!defeitos.length, `${L} nenhum erro nas páginas`, defeitos.slice(0, 4));
       } catch (e) { confere(false, `${L} área inteira`, { erro: e.message.slice(0, 400), defeitos: defeitos.slice(0, 3) }); }
+      await ctx.close();
+    }
+    // notícias das agências oficiais: cada tipo de ficha mostra as linhas do recorte com o crédito, a hora e o link do site da agência; lado a lado
+    // no computador e em lista no celular; título com sinal de marcação sai como texto; ficha sem notícia não tem o quadro; e o método abre no lugar
+    for (const w of so('manchetes', [1280, 390])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra }), L = `${String(w).padStart(4)} Manchetes:`, larga = w > 860;
+      const tres = [['2026-12-29T09:05', 'Comissão aprova <b>texto</b> & "prazo" de um projeto com título comprido o bastante para ocupar mais de uma linha', 'camara', '1-comissao-aprova'],
+        ['2026-12-28T18:40', 'Senado recebe a proposta', 'senado', '2026/12/28/senado-recebe'], ['2026-12-27T07:00', 'Programa começa em janeiro', 'gov', '202612/programa']];
+      const sai = [['Agência Câmara, 29/12/2026 09h05', 'https://www.camara.leg.br/noticias/1-comissao-aprova'], ['Agência Senado, 28/12/2026 18h40', 'https://www12.senado.leg.br/noticias/materias/2026/12/28/senado-recebe'],
+        ['Agência Gov, 27/12/2026 07h00', 'https://agenciagov.ebc.com.br/noticias/202612/programa']];
+      const le = p => p.evaluate(() => { const m = document.querySelector('.mch'); return m && { de: m.parentElement.querySelector('.sub').textContent, sobra: document.documentElement.scrollWidth - innerWidth,
+        l: [...m.children].map(li => { const a = li.querySelector('a'), r = li.getBoundingClientRect(); return { t: a.textContent, h: a.href, s: li.querySelector('.sub').textContent, nova: a.target === '_blank' && a.rel.includes('noopener'), x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width), fim: Math.round(r.right) }; }) }; });
+      try {
+        const pg = await ctx.newPage(), vai = (r, p = pg) => p.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
+        await vai('/sobre#manchetes');
+        const met = await pg.evaluate(() => { const d = document.getElementById('manchetes'), r = d.getBoundingClientRect(); return [d.open, r.top >= 0 && r.top < innerHeight, d.textContent.includes('até completar um ano')]; });
+        confere(met.every(Boolean), `${L} “Como são escolhidas” abre o método no lugar certo`, met);
+        const chave = await pg.evaluate(async () => { const pz = await P.json('prazos.json'); return pz.sancao.concat(pz.vetos).map(x => x.chave || x.materia_chave).find(Boolean) || 'PEC-18-2025'; });
+        for (const [rota, arq, de] of [['/parlamentar?id=camara-204534', 'parlamentar/', 'que citam'], [`/proposicao?id=${chave}`, 'prop/', 'sobre'], ['/ministerio?id=saude', 'governo/saude', 'da pasta ou sobre ela'], ['/municipio?id=3516200', 'municipio/3516200', 'que citam Franca']]) {
+          for (const n of rota.startsWith('/parl') ? [3, 1, 0] : [3]) {
+            const p = await ctx.newPage();
+            await p.route(`**/recortes/${arq}*`, async r => {
+              const x = await r.fetch(), j = await x.json();
+              for (const f of arq === 'prop/' ? Object.values(j) : [j]) { delete f.manchetes; if (n) f.manchetes = tres.slice(0, n); }
+              await r.fulfill({ response: x, json: j });
+            });
+            await vai(rota, p); await p.waitForSelector('h1', { timeout: 20000 });
+            const v = await le(p), l = v ? v.l : [], certo = l.length === n && l.every((x, i) => x.t === tres[i][1] && x.s === sai[i][0] && x.h === sai[i][1] && x.nova);
+            const lugar = l.every((x, i) => x.w > 200 && x.x >= 0 && x.fim <= w && (!i || (larga ? x.y === l[0].y && x.x > l[i - 1].fim : x.x === l[0].x && x.y > l[i - 1].y)));
+            confere(certo && lugar && (!v ? !n : v.sobra <= 0 && v.de.startsWith(n > 1 ? 'As três notícias mais novas ' : 'A notícia mais nova ') && v.de.includes(n > 1 ? de : de.replace('citam', 'cita '))), `${L} ${rota.split('?')[0]} ${n ? `mostra ${n} com agência, hora e link, ${larga ? 'lado a lado' : 'em lista'}` : 'sem notícia não abre o quadro'}`, v);
+            await p.close();
+          }
+        }
+        // as de verdade: a primeira ficha de parlamentar que tem notícia mostra as mesmas linhas do recorte
+        const F = await pg.evaluate(async () => {
+          const ids = (await P.json('parlamentares.json')).parlamentares.filter(x => x.ex).map(x => x.id);
+          for (let i = 0; i < 160; i += 16) { const l = await Promise.all(ids.slice(i, i + 16).map(k => P.json(`parlamentar/${k}.json`))), x = l.findIndex(f => (f.manchetes || []).length); if (x >= 0) return [ids[i + x], l[x].manchetes]; }
+          return null;
+        });
+        if (F) { await vai(`/parlamentar?id=${F[0]}`); await pg.waitForSelector('.mch', { timeout: 20000 }); }
+        const r = F && await le(pg);
+        confere(F && r.l.length === F[1].length && r.l.every((x, i) => x.t === F[1][i][1] && x.h.endsWith(encodeURI(decodeURI(F[1][i][3]))) && /^https:\/\/(www\.camara\.leg\.br|www12\.senado\.leg\.br|agencia(gov|brasil)\.ebc\.com\.br)\//.test(x.h)), `${L} a ficha ${F ? F[0] : ''} mostra as ${F ? F[1].length : 0} notícias do dia`, { F, r });
+      } catch (e) { confere(false, `${L} notícias das agências oficiais`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
     // dossiê de uma folha: sai do botão da ficha, cabe em uma página de verdade, repete os números da ficha e da base e vira um arquivo que

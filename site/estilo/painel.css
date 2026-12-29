@@ -965,6 +965,10 @@ html:has(.jan[open]){overflow:hidden}
 .plc{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--area) var(--s,0%),transparent var(--s,0%) calc(var(--s,0%) + 2px),var(--ponto) calc(var(--s,0%) + 2px))}
 .plc.cam{background:linear-gradient(90deg,var(--camara) var(--s,0%),transparent var(--s,0%) calc(var(--s,0%) + 2px),var(--ponto) calc(var(--s,0%) + 2px))}
 .plc.sen{background:linear-gradient(90deg,var(--senado) var(--s,0%),transparent var(--s,0%) calc(var(--s,0%) + 2px),var(--ponto) calc(var(--s,0%) + 2px))}
+/* até três notícias das agências oficiais: lado a lado no computador, em lista no celular. Título que leva a página de fora: sublinhado fino */
+.mch{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 64px}
+.mch a{color:inherit;line-height:1.5;text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}.mch a:hover{color:var(--area);text-decoration-color:currentColor}
+.mch .sub{display:block;margin-top:6px}
 .vts{list-style:none;margin:10px 0 0;padding:0}
 .vt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .vts > .vt:last-child{border-bottom:0}
@@ -1312,6 +1316,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .item__quando{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.item__quando br{display:none}
   .item__quando ~ .item__o{grid-column:1/-1;grid-row:2}.item__quando ~ .item__lado{text-align:right}
   .q :is(.item,.item--sem-quando){grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
+  .mch{grid-template-columns:minmax(0,1fr);margin-top:6px}.mch li{padding:12px 0;border-bottom:1px solid var(--line)}.mch li:last-child{border-bottom:0;padding-bottom:0}.mch .sub{margin-top:2px}
   .cifra__n{font-size:min(28px,7.2vw);line-height:36px}
   .cifras{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 20px}
   .bt.filtros__bt{display:inline-flex}
