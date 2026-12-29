@@ -131,6 +131,9 @@ jobs:
       - name: Governo (troca de ministro, pasta nova e a quem se dirige cada pedido de convocação, em casos fictícios)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_governo.py
+      - name: Ministros (requerimentos de informação, com quem se reúnem e para onde viajam, em casos fictícios)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_ministros.py
       - name: Manchetes das agências oficiais (a quem cada notícia se liga e as três de cada ficha, em casos fictícios e nas fichas do dia)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_manchetes.py --recortes dados/recortes

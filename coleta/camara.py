@@ -1,12 +1,13 @@
 """Coletor da Câmara dos Deputados (API v2 e arquivos anuais).
 
 Grava em dados/base/camara/:
-  deputados_atuais.json, deputados_legislatura.json, historico.json, cadastro.parquet
+  deputados_atuais.json, deputados_legislatura.json, historico.json, cadastro.parquet, historico_antigos.json (de quem já deixou a Câmara)
   partidos.json, blocos.json, lideres.json, mesa.json, comissoes.json
   votacoes.parquet, votos.parquet, orientacoes.parquet, votacoes_proposicoes.parquet
   proposicoes.parquet, autores.parquet, temas.parquet
   eventos.json, tramitacoes.json, orgaos_citados.json, votacoes_recentes.json
   numeros_anteriores.json: os outros números da proposição, de antes de a Câmara renumerar e o do Senado
+  convocacoes.parquet, informacoes.parquet (com os autores de cada um) e informacoes_abertas.json: o que a Câmara cobra dos ministros
 
 coletar() é a coleta completa (madrugada); coletar_rapida() refaz só o que muda durante o dia.
 """
@@ -53,6 +54,8 @@ SITUACOES_FINAIS = ("Transformado em Norma Jurídica", "Transformado em nova pro
                     "Retirado pelo(a) Autor(a)", "Tramitação Finalizada")
 TIPOS_DAS_DUAS = ("PL", "PLP", "PEC", "PDL")   # desde 2019, o mesmo número nas duas Casas
 CONVOCACAO = "Requerimento de Convocação de Ministro"   # o tipo que a Câmara dá ao pedido, "na Comissão" ou "no Plenário" (testado em 29/12/2026)
+INFORMACAO = "RIC"                        # requerimento de informação a ministro (Constituição, art. 50, § 2º)
+ESPERA_RESPOSTA = "Aguardando Resposta"   # a situação do que já foi ao ministério
 
 
 def _linha_da_api(d):
@@ -287,6 +290,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         baixar_arquivo(f"{ARQ}/deputados/csv/deputados.csv", cad)
         duckdb.sql(f"""copy (select * from read_csv('{cad}', all_varchar=true, header=true, delim=';', quote='"', strict_mode=false))
                      to '{p("cadastro.parquet")}' (format parquet)""")
+    _historico_antigos(p, historico, base_anterior, resumo, log)
 
     # 2. Partidos, blocos, líderes
     partidos = _paginado(f"{API}/partidos?idLegislatura={leg}&ordem=ASC&ordenarPor=sigla")
@@ -349,6 +353,10 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         con.sql(f"""copy (select {', '.join(COLUNAS_AUTOR)} from {rc('proposicoesAutores')}
                      where idProposicao in (select id from read_parquet('{p('convocacoes.parquet')}'))) to '{p('convocacoes_autores.parquet')}' (format parquet)""")
         resumo["convocacoes"] = con.execute(f"select count(*) from read_parquet('{p('convocacoes.parquet')}')").fetchall()[0][0]
+        # e os requerimentos de informação, que a Mesa manda ao ministro, com prazo de 30 dias para a resposta
+        con.sql(f"copy (select {', '.join(COLUNAS_PROP)} from {rc('proposicoes')} where siglaTipo = '{INFORMACAO}') to '{p('informacoes.parquet')}' (format parquet)")
+        con.sql(f"""copy (select {', '.join(COLUNAS_AUTOR)} from {rc('proposicoesAutores')}
+                     where idProposicao in (select id from read_parquet('{p('informacoes.parquet')}'))) to '{p('informacoes_autores.parquet')}' (format parquet)""")
         n = con.execute(f"select count(*) from read_parquet('{p('votacoes.parquet')}')").fetchall()[0][0]
         nv = con.execute(f"select count(*) from read_parquet('{p('votos.parquet')}')").fetchall()[0][0]
         npr = con.execute(f"select count(*) from read_parquet('{p('proposicoes.parquet')}')").fetchall()[0][0]
@@ -373,11 +381,82 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     log(f"  câmara: tramitação de {len(tram)} proposições do Executivo")
     _orgaos_citados(p, tram, resumo, log)
     _numeros_anteriores(p, base_anterior, resumo, log)
+    _informacoes_abertas(p, base_anterior, resumo, log)
 
     # 6 e 7. Eventos e pauta; votações nominais dos últimos dias
     _eventos_e_pauta(p, hoje, resumo, log)
     _votacoes_recentes(p, hoje, resumo)
     return resumo
+
+
+def _historico_antigos(p, historico, base_anterior, resumo, log):
+    """O histórico de quem serviu desde a 56ª legislatura, a de janeiro de 2023, e já deixou a Câmara (/deputados/{id}/historico, testado em 29/12/2026):
+    a agenda dos ministros conta quem estava no exercício do mandato no dia, e a troca de legislatura não pode mudar os anos passados. O passado não
+    muda, e cada um é lido uma vez. Uma falha aqui não derruba a coleta: de quem faltar, valem as legislaturas do cadastro."""
+    alvos = {u.rsplit("/", 1)[-1]: leg for u, leg in duckdb.connect().execute(
+        f"select uri, cast(idLegislaturaFinal as int) from read_parquet('{p('cadastro.parquet')}') where try_cast(idLegislaturaFinal as int) >= 56").fetchall()}
+    arq, lidos = os.path.join(base_anterior or "", "historico_antigos.json"), {}
+    if base_anterior and os.path.exists(arq):
+        with open(arq, encoding="utf-8") as f:
+            lidos = json.load(f)
+    saida = {i: lidos[i] for i, leg in alvos.items() if i not in historico and i in lidos and lidos[i]["legislatura"] == leg}
+    faltam, falhas = [i for i in alvos if i not in historico and i not in saida], []
+    for i, r in em_paralelo(lambda i: json_de(f"{API}/deputados/{i}/historico")["dados"], faltam, 8, desiste=12):
+        if isinstance(r, list):
+            saida[i] = {"legislatura": alvos[i], "eventos": [{k: e.get(k) for k in ("dataHora", "situacao")} for e in r if e.get("situacao")]}
+        else:
+            falhas.append(r or "o serviço parou de responder")
+    if falhas:
+        resumo["avisos"].append(f"histórico indisponível para {len(falhas)} de {len(alvos)} ex-deputados; {porque(falhas)}")
+    gravar_json(p("historico_antigos.json"), saida)
+    log(f"  câmara: histórico de {len(saida)} ex-deputados, {len(faltam) - len(falhas)} lidos agora")
+
+
+_PRAZO = re.compile(r"\((?:de )?(\d\d)/(\d\d)/(\d{4}) a (\d\d)/(\d\d)/(\d{4})\)")
+_CHEGOU = re.compile(r"Recebimento de Resposta|Comunicação de resposta")
+_MAIS_PRAZO = "Dilatação de Prazo"
+
+
+def espera_resposta(passos):
+    """O que o andamento de um requerimento de informação diz: o ofício que o levou ao ministério, o prazo da resposta e se ela já chegou.
+
+    O andamento é mais novo que o arquivo anual, que sai de madrugada: em 29/12/2026, 16 dos 410 requerimentos "aguardando resposta" já tinham
+    a resposta registrada. O prazo que vale é o último aberto. Sem prazo aberto, devolve None."""
+    passos = sorted(passos, key=lambda t: (t.get("dataHora") or "", t.get("sequencia") or 0))
+    aberto = max((i for i, t in enumerate(passos) if t.get("descricaoTramitacao") == "Abertura de Prazo" and _PRAZO.search(t.get("despacho") or "")), default=None)
+    if aberto is None:
+        return None
+    a, b, c, d, e, f = _PRAZO.search(passos[aberto]["despacho"]).groups()
+    oficio = [t for t in passos if t.get("descricaoTramitacao") == "Remessa a Ministério"]
+    dia = lambda ls: ls[0]["dataHora"][:10] if ls else None
+    return {"inicio": f"{c}-{b}-{a}", "prazo": f"{f}-{e}-{d}", "oficio": re.sub(r"\s+", " ", oficio[-1].get("despacho") or "").strip() if oficio else None, "remessa": dia(oficio[-1:]),
+            "resposta": dia([t for t in passos[aberto + 1:] if _CHEGOU.search(t.get("descricaoTramitacao") or "")]),
+            "mais_prazo": dia([t for t in passos[aberto + 1:] if _MAIS_PRAZO in (t.get("descricaoTramitacao") or "")])}
+
+
+def _informacoes_abertas(p, base_anterior, resumo, log):
+    """O andamento de cada requerimento de informação à espera de resposta (/proposicoes/{id}/tramitacoes, testado em 29/12/2026): o arquivo
+    anual guarda só a última linha, que muitas vezes não é a do prazo. Uma falha aqui não derruba a coleta: o requerimento sem resposta do
+    serviço fica com o que se leu antes."""
+    alvos = [str(r[0]) for r in duckdb.connect().execute(f"select id from read_parquet('{p('informacoes.parquet')}') where trim(ultimoStatus_descricaoSituacao) = '{ESPERA_RESPOSTA}'").fetchall()]
+    arq, lidos = os.path.join(base_anterior or "", "informacoes_abertas.json"), {}
+    if base_anterior and os.path.exists(arq):
+        with open(arq, encoding="utf-8") as f:
+            lidos = json.load(f)
+    saida, falhas = {}, []
+    for i, r in em_paralelo(lambda i: json_de(f"{API}/proposicoes/{i}/tramitacoes", tentativas=4)["dados"], alvos, 8, desiste=12):
+        if isinstance(r, list):
+            r = espera_resposta(r)
+        else:
+            falhas.append(r or "o serviço parou de responder")
+            r = lidos.get(i)
+        if r:
+            saida[i] = r
+    if falhas:
+        resumo["avisos"].append(f"andamento de {len(falhas)} de {len(alvos)} requerimentos de informação sem resposta: vale o da leitura anterior; {porque(falhas)}")
+    gravar_json(p("informacoes_abertas.json"), saida)
+    resumo["informacoes_abertas"] = sum(1 for x in saida.values() if not x["resposta"])
+    log(f"  câmara: {resumo['informacoes_abertas']} requerimentos de informação à espera de resposta, entre {len(alvos)} com andamento lido")
 
 
 def _orgaos_citados(p, tram, resumo, log):

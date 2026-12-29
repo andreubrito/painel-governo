@@ -10,7 +10,8 @@ ministerios (Siorg, o cadastro da estrutura do governo federal; testado em 29/12
 titulares (e-Agendas, da Controladoria-Geral da União; testado em 29/12/2026)
   https://eagendas.cgu.gov.br/v/pesquisa, a busca pública de autoridades
   A lei obriga cada ministro a ter ali o próprio cadastro, com o cargo e a data em que assumiu. A busca lista primeiro a autoridade máxima de
-  cada órgão. O painel usa só o nome, o cargo e a data: nenhum compromisso de agenda é lido. A API do serviço é restrita a órgão público com
+  cada órgão. Daqui o painel tira só o nome, o cargo e a data; os compromissos vêm do arquivo aberto do mesmo serviço
+  (coleta/agendas.py). A API do serviço é restrita a órgão público com
   senha e não é usada. A Advocacia-Geral da União não está no serviço: o nome dela vem de textos/governo/titulares.json, com a fonte.
 """
 import datetime as dt

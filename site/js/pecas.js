@@ -84,7 +84,7 @@ window.Q = (function () {
   // votação nominal: a barra do placar (Sim cheio, Não claro) e a linha com o que foi a voto, o resultado e a orientação do Governo
   const COR_CASA = { camara: 'cam', senado: 'sen' };
   // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras". Devolve [[assunto, [ids]]]
-  const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Governo federal', ['ministerios', 'titulares']], ['Dinheiro federal', ['orcamento', 'emendas', 'empenhos', 'transferencias']],
+  const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Governo federal', ['ministerios', 'titulares', 'agendas', 'viagens']], ['Dinheiro federal', ['orcamento', 'emendas', 'empenhos', 'transferencias']],
     ['Municípios e programas', ['municipios', 'perfil', 'mapas', 'carta', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac', 'cauc']], ['Eleições', ['tse', 'eleicoes', 'historico', 'carreiras']],
     ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']], ['Notícias', ['manchetes']]];
   function porTema(ids) {

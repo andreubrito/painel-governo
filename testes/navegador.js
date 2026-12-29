@@ -17,8 +17,8 @@
    extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico. A busca acha toda página do menu, quem ocupa
    um cargo e quem está na prefeitura; a votação responde como votou um nome ou um estado; e a ficha acha o voto por projeto. As votações vêm juntas por
    projeto, com o resumo e a frase de resultado, e o CSV com uma linha por votação. O voto por tema é refeito da lista de votações, na aba, nas
-   fichas e no CSV. Os ministérios, os pedidos de convocação e as indicações são refeitos do recorte, e a troca de ministro é conferida antes e
-   depois da posse. Quando config/site.json tem endereço
+   fichas e no CSV. Os ministérios, os pedidos de convocação, os requerimentos de informação, as reuniões, as viagens e as indicações são
+   refeitos do recorte, e a troca de ministro é conferida antes e depois da posse. Quando config/site.json tem endereço
    antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador. No celular, as abas da ficha ficam
    logo abaixo do nome, os números numa faixa que desliza e os quadros secundários recolhidos, que abrem no título, pelo índice da
    página e na impressão; em qualquer tela, "Baixar CSV" e o método têm um estilo só, e as réguas da ficha, a mesma escala.
@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'manchetes', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'manchetes', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -50,7 +50,7 @@ const ROTAS_PADRAO = [
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
   '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=1301209&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=2611606&aba=perfil', '/municipio?id=5300108', '/municipio?id=2605459',
   '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=PE&aba=perfil', '/estado?uf=DF', '/busca?q=recife',
-  '/governo', '/governo?ano=2024', '/governo?aba=convocacoes', '/governo?aba=indicacoes', '/ministerio?id=saude', '/ministerio?id=saude&aba=orcamento', '/ministerio?id=saude&aba=emendas', '/ministerio?id=saude&aba=convocacoes', '/ministerio?id=saude&aba=congresso',
+  '/governo', '/governo?ano=2024', '/governo?aba=convocacoes', '/governo?aba=indicacoes', '/governo?aba=requerimentos', '/governo?aba=agenda', '/governo?aba=agenda&ano=2023&partido=PT', '/governo?aba=viagens', '/ministerio?id=saude', '/ministerio?id=saude&aba=orcamento', '/ministerio?id=saude&aba=emendas', '/ministerio?id=saude&aba=convocacoes', '/ministerio?id=saude&aba=requerimentos', '/ministerio?id=saude&aba=agenda', '/ministerio?id=relacoes-exteriores&aba=agenda', '/ministerio?id=saude&aba=congresso',
   '/ministerio?id=casa-civil', '/ministerio?id=relacoes-exteriores&aba=congresso', '/ministerio?id=seguranca-publica', '/busca?q=fazenda',
   '/dossie', '/dossie?estado=PE', '/dossie?estado=SP', '/dossie?municipio=2611606', '/dossie?parlamentar=camara-160541', '/dossie?ministerio=saude',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
@@ -114,6 +114,17 @@ const letraEToque = () => {
     await ctx.route(FOTO_OFICIAL, r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="114" height="152"/>' }));
     return ctx;
   };
+  // o que os dois blocos da área Governo usam: ler um recorte, abrir a página, abrir os filtros do celular e ler o CSV baixado em linhas {coluna: valor}
+  const daArea = pg => ({
+    recorte: a => fetch(`${base}/recortes/${a}.json`, { headers: extra }).then(r => r.json()), vai: (r, p = pg) => p.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 }),
+    br: k => k.toLocaleString('pt-BR'), sem: s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(), num: x => x === '' || x == null ? null : +x.replace(',', '.'), cento: (v, t) => Math.round(100 * v / t),
+    abreFiltros: async () => { const b = pg.locator('.filtros__bt').first(); if (await b.isVisible() && await b.getAttribute('aria-expanded') === 'false') await b.click(); },
+    lerCsv: async botao => {
+      const [arq] = await Promise.all([pg.waitForEvent('download', { timeout: 20000 }), pg.locator(botao).first().click()]), t = fs.readFileSync(await arq.path(), 'utf8').replace(/^\ufeff/, '').split(/\r\n\r\n/)[0];
+      const [cab, ...ls] = t.split('\r\n').map(l => [...l.matchAll(/(?:^|;)(?:"((?:[^"]|"")*)"|([^;]*))/g)].map(m => (m[1] ?? m[2]).replace(/""/g, '"')));
+      return { nome: arq.suggestedFilename(), ls: ls.map(l => Object.fromEntries(cab.map((c, i) => [c, l[i]]))) };
+    },
+  });
   let problemas = 0, feitas = 0;
   for (const w of larguras) {
     const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1, extraHTTPHeaders: extra });
@@ -375,7 +386,7 @@ const letraEToque = () => {
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 32 && m.visiveis === 32 && m.areas === 5 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as cinco áreas à vista sem rolar e os 32 links, e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 35 && m.visiveis === 35 && m.areas === 5 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as cinco áreas à vista sem rolar e os 35 links, e fecha com Esc`, { ...m, fechou });
           // no alto da página, com a faixa de aviso acima do cabeçalho, o último link do menu também chega à tela
           await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(400); await pg.click('#menuBt'); await pg.waitForTimeout(250);
           const fim = await pg.evaluate(() => { const n = document.getElementById('nav'), ls = n.querySelectorAll('a'); n.scrollTop = 1e5; return { cabecalho: Math.round(document.getElementById('cs').getBoundingClientRect().top), base: Math.round(ls[ls.length - 1].getBoundingClientRect().bottom), tela: innerHeight }; });
@@ -823,15 +834,8 @@ const letraEToque = () => {
     // a ficha com os números da lista, os anos, os CSV que somam o total e o caminho dos órgãos ligados; e o ministério na lista pessoal
     for (const w of so('governo', [1280, 390])) {
       const opcoes = { viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true }, ctx = await nav.newContext(opcoes);
-      const pg = await ctx.newPage(), L = `${String(w).padStart(4)} Governo:`, larga = w > 860, recorte = a => fetch(`${base}/recortes/${a}.json`, { headers: extra }).then(r => r.json()), defeitos = [];
-      const vai = (r, p = pg) => p.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 }), br = k => k.toLocaleString('pt-BR'), sem = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-      const cento = (v, t) => Math.round(100 * v / t), num = x => x === '' || x == null ? null : +x.replace(',', '.'), igual = (x, v) => v == null ? num(x) === null : num(x) !== null && Math.abs(num(x) - v) < .01;
-      const lerCsv = async botao => {
-        const [arq] = await Promise.all([pg.waitForEvent('download', { timeout: 20000 }), pg.locator(botao).first().click()]), t = fs.readFileSync(await arq.path(), 'utf8').replace(/^\ufeff/, '').split(/\r\n\r\n/)[0];
-        const [cab, ...ls] = t.split('\r\n').map(l => [...l.matchAll(/(?:^|;)(?:"((?:[^"]|"")*)"|([^;]*))/g)].map(m => (m[1] ?? m[2]).replace(/""/g, '"')));
-        return { nome: arq.suggestedFilename(), ls: ls.map(l => Object.fromEntries(cab.map((c, i) => [c, l[i]]))) };
-      };
-      const abreFiltros = async () => { const b = pg.locator('.filtros__bt').first(); if (await b.isVisible() && await b.getAttribute('aria-expanded') === 'false') await b.click(); };
+      const pg = await ctx.newPage(), L = `${String(w).padStart(4)} Governo:`, larga = w > 860, defeitos = [], { recorte, vai, br, sem, num, cento, abreFiltros, lerCsv } = daArea(pg);
+      const igual = (x, v) => v == null ? num(x) === null : num(x) !== null && Math.abs(num(x) - v) < .01;
       const lista = (p = pg) => p.evaluate(() => { const l = [...document.querySelectorAll('#t tbody tr, #t .blk')]; return { h2: document.querySelector('#governo h2').textContent.replace(/\s+/g, ' '), conta: document.querySelector('#t .contagem').textContent, linhas: l.map(x => x.querySelector('a[href^="/ministerio"]').textContent), texto: l.map(x => x.textContent.replace(/\s+/g, ' ')), fatos: document.querySelectorAll('.fatos a').length, botoes: document.querySelectorAll('[data-so]').length, sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth, vazio: /undefined|NaN|null|Infinity/.test(document.querySelector('#governo').textContent) }; });
       pg.on('pageerror', e => defeitos.push(String(e)));
       try {
@@ -843,7 +847,7 @@ const letraEToque = () => {
         for (const ano of [G.ano, G.anos[1]]) {
           if (ano !== G.ano) { await pg.click(`#governo [data-ano="${ano}"]`); await pg.waitForFunction(a => new RegExp(`em ${a},`).test(document.querySelector('#governo h2').textContent), ano); }
           const v = await lista(), t = soma(ano, 'orc'), ordem = G.pastas.filter(p => p.orc[ano]).sort((a, b) => b.orc[ano][0] - a.orc[ano][0]).map(p => p.curto), { nome, ls } = await lerCsv('#t [data-csv]');
-          const difere = ls.filter(l => { const p = G.pastas.find(x => x.curto === l['Ministério']), o = p && p.orc[ano] || [], e = p && p.em[ano] || [], c = p && p.conv[ano] || []; return !p || l['À frente'] !== ((p.titular || {}).nome || '') || !igual(l['Autorizado (R$)'], o[0]) || !igual(l['Pago no ano (R$)'], o[2]) || !igual(l['Emendas empenhadas (R$)'], e[1]) || !igual(l['Pedidos de convocação'], c[0]); });
+          const difere = ls.filter(l => { const p = G.pastas.find(x => x.curto === l['Ministério']), o = p && p.orc[ano] || [], e = p && p.em[ano] || [], c = p && p.conv[ano] || []; return !p || l['À frente'] !== ((p.titular || {}).nome || '') || !igual(l['Autorizado (R$)'], o[0]) || !igual(l['Pago no ano (R$)'], o[2]) || !igual(l['Emendas empenhadas (R$)'], e[1]) || !igual(l['Pedidos de convocação'], c[0]) || (ano === G.ano && num(l['Requerimentos à espera de resposta']) !== (p.ric || [0])[0]); });
           confere(v.conta.startsWith(`${G.pastas.length} ministérios`) && v.linhas.length === (larga ? G.pastas.length : 12) && v.linhas.every((x, i) => i >= ordem.length || x === ordem[i]) && v.h2.includes(`em ${ano}, ${cento(t[2], t[0])}% já pagos`) && ls.length === G.pastas.length && !difere.length && nome.startsWith(`ministerios_${ano}`) && !v.sobra && !v.vazio && (ano === G.ano || new URL(pg.url()).searchParams.get('ano') === ano),
             `${L} ${v.linhas.length} ministérios do maior orçamento de ${ano} para o menor, com ${cento(t[2], t[0])}% pagos, e o CSV igual ao recorte`, { ...v, texto: undefined, nome, difere: difere.slice(0, 2) });
         }
@@ -861,7 +865,7 @@ const letraEToque = () => {
         const posse = new Date(Date.parse(diaDoDado) + 5 * 864e5).toISOString().slice(0, 10), modelo = { ...G, assume: posse, anuncios_ate: diaDoDado, novas: [], pastas: G.pastas.map((p, i) => ({ ...p, titular: { nome: `Pessoa ${i}`, desde: '2025-01-01' }, anuncio: i < 3 ? { nome: `Nova Pessoa ${i}`, assume: posse } : null })) };
         const nova = { slug: 'hipoteses', nome: 'Ministério das Hipóteses', curto: 'Hipóteses', sigla: 'MHIP', titular: { nome: 'Caio Suposto', desde: posse, fonte: 'e-Agendas, da Controladoria-Geral da União', data: diaDoDado }, anuncio: null, orc_em: null, orc: {}, livre: {}, em: {}, conv: {}, ind: 0 };
         const depois = { ...modelo, assume: null, anuncios_ate: null, pastas: [...modelo.pastas.map((p, i) => i < 3 ? { ...p, titular: { nome: `Nova Pessoa ${i}`, desde: posse }, anuncio: null } : p), nova] };
-        const fichaNova = { ...(await recorte(`governo/${G.pastas[0].slug}`)), assume: null, ...nova, divide: null, ligadas: [], autores: {}, conv: [], nconv: {}, partidos: {}, orgaos: {}, ind: [], temas: [], cn: null, desde: null, antes: null };
+        const fichaNova = { ...(await recorte(`governo/${G.pastas[0].slug}`)), assume: null, ...nova, divide: null, ligadas: [], autores: {}, conv: [], nconv: {}, partidos: {}, orgaos: {}, ind: [], temas: [], cn: null, desde: null, antes: null, ric: { grupos: [], anos: {} }, agenda: {}, viagens: {}, ano_ag: null };
         const passo = async (virada, dado) => {
           const c = await nav.newContext({ ...opcoes, virada }), p = await c.newPage();
           p.on('pageerror', e => defeitos.push(String(e)));
@@ -909,7 +913,7 @@ const letraEToque = () => {
         const f0 = await pg.evaluate(() => ({ h1: document.querySelector('h1').textContent, texto: document.querySelector('#ficha').textContent.replace(/\s+/g, ' '), abas: [...document.querySelectorAll('.abas--pg [role="tab"]')].map(b => b.id), altura: document.querySelector('[data-ligados]').textContent }));
         await pg.click('[data-ligados]'); await pg.waitForTimeout(300);
         const lig = await pg.evaluate(() => { const d = document.getElementById('ligados'), r = d.getBoundingClientRect(); return { aberto: d.open, n: d.querySelectorAll('li').length, naTela: r.bottom > 0 && r.top < innerHeight }; });
-        confere(f0.h1 === F.nome && f0.texto.includes(daLista.titular.nome) && f0.texto.includes(`${cento(F.orc[G.ano].t[2], F.orc[G.ano].t[0])}% já pagos`) && f0.abas.length === 5 && lig.aberto && lig.n === F.ligadas.length && lig.naTela && !/undefined|NaN|Infinity/.test(f0.texto), `${L} ficha da Saúde: quem está à frente, os números da lista e os ${F.ligadas.length} órgãos ligados a um toque`, { ...f0, texto: f0.texto.slice(0, 300), lig });
+        confere(f0.h1 === F.nome && f0.texto.includes(daLista.titular.nome) && f0.texto.includes(`${cento(F.orc[G.ano].t[2], F.orc[G.ano].t[0])}% já pagos`) && f0.abas.length === 7 && lig.aberto && lig.n === F.ligadas.length && lig.naTela && !/undefined|NaN|Infinity/.test(f0.texto), `${L} ficha da Saúde: quem está à frente, os números da lista e os ${F.ligadas.length} órgãos ligados a um toque`, { ...f0, texto: f0.texto.slice(0, 300), lig });
         await pg.click('#aba-orcamento'); await pg.click(`#cOrc [data-ano="${outro}"]`); await pg.waitForFunction(a => document.querySelector('#cOrc h2').textContent.includes(`orçamento de ${a}`), outro);
         const { ls: prog, nome: arqP } = await lerCsv('#cOrc [data-csvq]'), totP = prog.reduce((a, l) => a + num(l['Autorizado (R$)']), 0);
         await pg.click('#aba-emendas'); const h2e = await pg.evaluate(() => document.querySelector('#cEm h2').textContent.replace(/\s+/g, ' ')), { ls: aut } = await lerCsv('#autores [data-csv]'), E = F.em[outro];
@@ -929,6 +933,88 @@ const letraEToque = () => {
         confere(!cc.abas.includes('aba-orcamento') && /Não tem orçamento próprio na lei/.test(cc.texto) && /Casa Civil/.test(naHoje) && /Ministério/.test(naHoje) && naHoje.includes(`À frente: ${G.pastas.find(p => p.slug === 'casa-civil').titular.nome}`) && /Casa Civil/.test(naCapa), `${L} a Casa Civil não abre aba de orçamento vazia e, acompanhada, aparece na capa e na lista com quem está à frente`, { cc: cc.abas, naHoje, naCapa });
         confere(!defeitos.length, `${L} nenhum erro nas páginas`, defeitos.slice(0, 4));
       } catch (e) { confere(false, `${L} área inteira`, { erro: e.message.slice(0, 400), defeitos: defeitos.slice(0, 3) }); }
+      await ctx.close();
+    }
+    // requerimentos de informação, reuniões e viagens dos ministros: os totais, os filtros e o CSV refeitos do recorte; na lista dos requerimentos, o
+    // que venceu há mais de um ano fica no fim; o ano escolhido vale em todas as abas da ficha; e os números são os mesmos na lista, na ficha e no dossiê
+    for (const w of so('ministros', [1280, 390])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true }), pg = await ctx.newPage(), L = `${String(w).padStart(4)} Ministros:`, larga = w > 860, defeitos = [];
+      const { recorte, vai, br, sem, num, cento, abreFiltros, lerCsv } = daArea(pg), dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5), maior = l => Object.entries(l.reduce((m, x) => { m[x] = (m[x] || 0) + 1; return m; }, {})).sort((x, y) => y[1] - x[1])[0][0];
+      const tela = (alvo = '#governo') => pg.evaluate(a => { const e = document.querySelector(a), liso = x => x ? x.textContent.replace(/\s+/g, ' ').trim() : ''; return { h2: liso(e.querySelector('h2')), fatos: [...e.querySelectorAll('.fatos--k > *')].map(liso), frase: liso(e.querySelector('.frase')), conta: liso(e.querySelector('.contagem')), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth, vazio: /undefined|NaN|null|Infinity/.test(e.textContent) }; }, alvo);
+      // escolhe os filtros, na ordem dada, e devolve o que a tela passou a dizer
+      const escolhe = async f => { await abreFiltros(); for (const [k, v] of Object.entries(f)) await (k === 'q' ? pg.fill('#f [name=q]', v) : pg.selectOption(`#f [name=${k}]`, v)); return tela(); };
+      const abre = async (aba, onde) => { await vai('/governo?aba=' + aba); await pg.waitForSelector(`${onde} .contagem`, { timeout: 20000 }); };
+      pg.on('pageerror', e => defeitos.push(String(e)));
+      try {
+        const [G, R, F] = await Promise.all(['governo', 'governo/informacoes', 'governo/saude'].map(recorte)), curto = Object.fromEntries(G.pastas.map(p => [p.slug, p.curto]));
+
+        // 1. os requerimentos de informação
+        const quando = p => p[9] === 'vencido' && dias(p[10], R.hoje) > 365 ? 'antigo' : p[9], q0 = R.grupos.flatMap(g => g.q), quantos = f => q0.filter(p => quando(p) === f).length, soma = i => Object.values(R.anos).reduce((a, v) => a + v[i], 0), venc = quantos('vencido') + quantos('antigo');
+        const pedidos = f => R.grupos.filter(g => !f.pasta || g.p.includes(f.pasta)).map(g => g.q.filter(p => (!f.situacao || quando(p) === f.situacao) && (!f.partido || p[5] === f.partido) && (!f.q || sem(`${p[13] || g.s || g.e} ${p[4]} ${p[1]}`).includes(sem(f.q))))).filter(q => q.length);
+        await vai('/governo'); await pg.click('.cab .abas a[href="/governo?aba=requerimentos"]'); await pg.waitForSelector('#listaReq .contagem', { timeout: 20000 });
+        const r0 = await tela(), { ls: csvR, nome: arqR } = await lerCsv('#listaReq [data-csv]'), cabeca = new Map(R.grupos.map(g => [g.q[0][1] + g.q[0][0], g.q[0]])), ordem = csvR.map(l => cabeca.get(l['Requerimento'] + (l['Casa'] === 'Senado' ? 's' : 'c'))).filter(Boolean);
+        const chave = p => !p[10] ? '3' : (quando(p) === 'antigo' ? '2' : '1') + p[10];
+        confere(r0.h2 === `${br(q0.length)} respostas que o Congresso espera dos ministérios, ${br(venc)} com o prazo vencido` && G.ric.join() === [q0.length, venc].join() && [[`Vencidos no último ano${br(quantos('vencido'))}`], [`Vencidos antes disso${br(quantos('antigo'))}`], [`Ainda no prazo${br(quantos('prazo'))}`], [`A caminho${br(soma(5))}`], [`Já respondidos${br(soma(2))}`, br(soma(0))]].every((x, i) => r0.fatos[i].startsWith(x[0]) && (!x[1] || r0.fatos[i].includes(x[1]))) && !r0.sobra && !r0.vazio,
+          `${L} ${br(q0.length)} requerimentos à espera, ${br(venc)} vencidos, ${br(quantos('antigo'))} deles há mais de um ano: as contas são as do recorte`, r0);
+        confere(csvR.length === q0.length && ordem.length === R.grupos.length && ordem.every((p, i) => !i || chave(ordem[i - 1]) <= chave(p)) && csvR.filter(l => l['Situação'] === 'Prazo vencido').length === venc && csvR.every(l => /^https:\/\//.test(l['Página oficial']) && l['Autor']) && arqR.startsWith('requerimentos_a_espera'),
+          `${L} a lista vai do prazo mais perto ao mais longe, com o que venceu há mais de um ano no fim, e o CSV traz um requerimento por linha`, { csv: csvR.length, grupos: ordem.length, fora: ordem.findIndex((p, i) => i && chave(ordem[i - 1]) > chave(p)), arqR });
+        const pasta = maior(R.grupos.flatMap(g => g.p.flatMap(s => g.q.map(() => s)))), partido = maior(q0.map(p => p[5]).filter(Boolean)), nome = maior(q0.map(p => p[4])), casos = [];
+        for (const f of [{ pasta }, { pasta, situacao: 'vencido' }, { pasta: '', situacao: 'antigo' }, { situacao: '', partido }, { partido: '', q: nome }]) {
+          const t = await escolhe(f), eu = await pg.evaluate(() => Object.fromEntries(['pasta', 'situacao', 'partido', 'q'].map(k => [k, document.querySelector('#f').elements[k].value]))), k = pedidos(eu).length;
+          casos.push([k > 0 && t.conta === `${br(k)} ${k === 1 ? 'assunto' : 'assuntos'}`, eu, t.conta, k, Object.entries(eu).every(([c, v]) => (new URL(pg.url()).searchParams.get(c) || '') === v)]);
+        }
+        const nada = await (await escolhe({ q: 'zzzz' }), pg.evaluate(() => [document.querySelector('#t').textContent, document.querySelector('#graf').textContent]));
+        await vai('/governo?aba=requerimentos'); await pg.click('.fatos--k a[href*="situacao=vencido"]'); await pg.waitForLoadState('networkidle'); await pg.waitForSelector('#listaReq .contagem');
+        const ir = await pg.evaluate(() => [document.querySelector('#f').elements.situacao.value, document.querySelector('#listaReq .contagem').textContent, Math.round(document.querySelector('#listaReq').getBoundingClientRect().top)]);
+        confere(casos.every(c => c[0] && c[4]) && /Nenhum requerimento/.test(nada[0]) && !nada[1] && ir[0] === 'vencido' && ir[1].startsWith(br(pedidos({ situacao: 'vencido' }).length)) && Math.abs(ir[2]) < 400, `${L} ministério, prazo, partido e nome filtram os requerimentos (${casos.map(c => br(c[3])).join(', ')} assuntos), o endereço guarda a escolha, e o número do alto leva à lista já filtrada`, { casos, nada, ir });
+
+        // 2. as reuniões com parlamentares
+        const anos = Object.keys(G.agenda), ult = anos[anos.length - 1], [A, A0] = await Promise.all([ult, anos[0]].map(a => recorte('governo/agenda/' + a)));
+        const reunioes = (D, f) => { const b = sem(f.q || ''), serve = D.quem.map(x => (!f.casa || x[4] === f.casa) && (!f.partido || x[2] === f.partido) && (!f.uf || x[3] === f.uf)), nomes = D.quem.map(x => sem(x[1])), no = l => sem(l[4] || '').includes(b), ls = D.linhas.filter(l => (!f.pasta || l[2] === f.pasta) && l[6].some(i => serve[i]) && (!b || no(l) || l[6].some(i => serve[i] && nomes[i].includes(b)))); return [ls.length, new Set(ls.flatMap(l => l[6].filter(i => serve[i] && (!b || no(l) || nomes[i].includes(b))))).size]; };
+        const recebidos = (D, c) => new Set(D.linhas.flatMap(l => l[6]).filter(i => D.quem[i][5] && D.quem[i][4] === c)).size;
+        await abre('agenda', '#listaAg');
+        const a1 = await tela(), { ls: csvA } = await lerCsv('#listaAg [data-csv]'), mais = pg.locator('#t [data-filhas]').first(), temMais = await mais.count() > 0, conta = () => pg.locator(larga ? '#t tbody tr' : '#t .blk__meta').count();
+        const antes = temMais && await conta(), diz = temMais ? +(await mais.textContent()).match(/\d+/)[0] : 0; if (temMais) await mais.click();
+        const depois = temMais && await conta();
+        confere(a1.h2 === `${br(A.conta[0])} reuniões de ministros com deputados e senadores em ${ult}` && A.linhas.length === A.conta[0] && G.agenda[ult].join() === A.conta.join() && a1.fatos[0].includes(`${cento(A.conta[0], A.conta[2])}%`) && a1.fatos[1].startsWith(`Deputados recebidos${recebidos(A, 'c')}dos ${br(A.casas.c)}`) && a1.fatos[2].startsWith(`Senadores recebidos${recebidos(A, 's')}dos ${br(A.casas.s)}`) && csvA.length === A.conta[0] && csvA.reduce((k, l) => k + l['Parlamentares'].split('; ').length, 0) === A.linhas.reduce((k, l) => k + l[6].length, 0) && depois - antes === diz && !a1.sobra && !a1.vazio,
+          `${L} ${br(A.conta[0])} reuniões em ${ult}, com ${recebidos(A, 'c')} deputados e ${recebidos(A, 's')} senadores em exercício; o CSV traz todas, com todos os nomes`, { ...a1, csv: csvA.length, mais: [antes, depois, diz] });
+        await pg.click(`#governo [data-ano="${anos[0]}"]`); await pg.waitForFunction(a => document.querySelector('#governo h2').textContent.endsWith('em ' + a), anos[0]);
+        const a2 = await tela(), b1 = maior(A0.linhas.flatMap(l => l[6]).map(i => A0.quem[i][2]).filter(Boolean)), n1 = A0.quem[maior(A0.linhas.flatMap(l => l[6]))][1], ditos = [];
+        for (const f of [{ partido: b1 }, { casa: 's' }, { partido: '', casa: '', uf: 'BA' }, { uf: '', q: n1 }]) { const t = await escolhe(f), eu = await pg.evaluate(() => Object.fromEntries(['pasta', 'casa', 'partido', 'uf', 'q'].map(k => [k, document.querySelector('#f').elements[k].value]))), [k, p] = reunioes(A0, eu); ditos.push([t.frase === `${br(k)} ${k === 1 ? 'reunião' : 'reuniões'} com ${br(p)} ${p === 1 ? 'parlamentar' : 'parlamentares'}, em ${anos[0]}`, t.frase, k, p]); }
+        confere(a2.h2.startsWith(br(A0.conta[0])) && A0.linhas.length === A0.conta[0] && new URL(pg.url()).searchParams.get('ano') === anos[0] && ditos.every(x => x[0]) && ditos[3][2] > 5, `${L} o ano de ${anos[0]} e os filtros de partido, Casa, estado e nome dão as reuniões do recorte (${ditos.map(x => br(x[2])).join(', ')})`, { a2: a2.h2, ditos, url: pg.url() });
+
+        // 3. as viagens a serviço
+        const V = await recorte('governo/viagens/' + Object.keys(G.viagens).pop()), ehUf = x => /^[A-Z]{2}$/.test(x || ''), destinos = V.linhas.map(l => [...new Set(l[4].map(x => x[1]).filter(Boolean))]);
+        await abre('viagens', '#listaVi');
+        const v1 = await tela(), { ls: csvV } = await lerCsv('#listaVi [data-csv]'), gasto = csvV.reduce((k, l) => k + num(l['Custo (R$)']), 0), uf = maior(destinos.flat().filter(ehUf)), pais = maior(destinos.flat().filter(x => !ehUf(x))), idas = [];
+        for (const f of [{ uf }, { uf: '', pais }]) { const t = await escolhe(f), k = destinos.filter(d => d.includes(f.pais || f.uf)).length; idas.push([t.frase.startsWith(`${br(k)} ${k === 1 ? 'viagem' : 'viagens'} em ${V.ano},`), t.frase, k]); }
+        confere(v1.h2 === `${br(V.conta[0])} viagens de ministros a serviço em ${V.ano}` && V.linhas.length === V.conta[0] && G.viagens[V.ano].join() === V.conta.join() && v1.fatos[0].startsWith(`Estados visitados${V.conta[1]}`) && v1.fatos[1].startsWith(`Países visitados${V.conta[2]}`) && new Set(destinos.flat().filter(x => !ehUf(x))).size === V.conta[2] && csvV.length === V.conta[0] && Math.abs(gasto - V.conta[3]) < 1 && idas.every(x => x[0]) && !v1.sobra && !v1.vazio,
+          `${L} ${br(V.conta[0])} viagens em ${V.ano} a ${V.conta[1]} estados e ${V.conta[2]} países; o CSV soma o custo do alto, e estado e país filtram (${idas.map(x => br(x[2])).join(', ')})`, { ...v1, csv: csvV.length, gasto, custo: V.conta[3], idas });
+
+        // 4. a ficha do ministério e o dossiê: os mesmos números, com o ano escolhido valendo em todas as abas
+        const esp = F.ric.grupos.reduce((k, g) => k + g.q.length, 0), vs = F.ric.grupos.reduce((k, g) => k + g.q.filter(p => p[9] === 'vencido').length, 0), [k, pess] = F.agenda[ult], [vi] = F.viagens[ult], outro = anos[1];
+        await vai('/ministerio?id=saude'); await pg.waitForSelector('.abas--pg [role="tab"]', { timeout: 20000 });
+        const s0 = await tela('#ficha');
+        await pg.click('#aba-requerimentos'); await pg.waitForSelector('#tReq .contagem'); const s1 = await tela('#painel-requerimentos'), { ls: csvQ } = await lerCsv('#tReq [data-csv]');
+        await pg.click('#aba-agenda'); await pg.waitForSelector('#tAg .contagem', { timeout: 20000 }); const s2 = await tela('#cAg'), { ls: csvG } = await lerCsv('#tAg [data-csv]'), { ls: csvI } = await lerCsv('#tVi [data-csv]');
+        await pg.click(`#cAg [data-ano="${outro}"]`); await pg.waitForFunction(a => document.querySelector('#cAg h2') && document.querySelector('#cAg h2').textContent.includes('em ' + a), outro);
+        const s3 = await tela('#cAg'); await pg.click('#aba-orcamento'); const s4 = await tela('#cOrc'), url = pg.url();
+        confere(s0.fatos.length === 3 && s0.fatos[0] === `Requerimentos à espera de resposta${br(esp)}${vs ? `${br(vs)} ${vs === 1 ? 'vencido' : 'vencidos'}` : 'todos no prazo'}` && s0.fatos[1] === `Parlamentares recebidos em ${ult}${br(pess)}em ${br(k)} reuniões` && s0.fatos[2].startsWith(`Viagens a serviço em ${ult}${br(vi)}`) && s1.h2.startsWith(`O Congresso espera ${br(esp)} respostas da pasta`) && csvQ.length === esp && !('Ministério' in csvQ[0])
+          && s2.h2 === `${br(k)} reuniões com ${br(pess)} parlamentares em ${ult}` && csvG.length === k && csvI.length === vi && k === A.linhas.filter(l => l[2] === 'saude').length && [s0, s1, s2, s3].every(x => !x.sobra && !x.vazio),
+          `${L} ficha da Saúde: ${br(esp)} requerimentos à espera, ${br(k)} reuniões e ${br(vi)} viagens no alto, nas abas e no CSV`, { s0, s1, s2, csv: [csvQ.length, csvG.length, csvI.length] });
+        confere(s3.h2.startsWith(`${br(F.agenda[outro][0])} reuniões com ${br(F.agenda[outro][1])} parlamentares`) && s4.h2.includes(`orçamento de ${outro}`) && new URL(url).searchParams.get('ano') === outro, `${L} o ano de ${outro}, escolhido na Agenda, vale também no Orçamento e fica no endereço`, { s3: s3.h2, s4: s4.h2, url });
+        // a pasta que trocou de ministro no ano diz quem recebeu; a que não recebeu ninguém não abre lista vazia; e o número de viagens do resumo leva a elas
+        const dois = [ult, outro, anos[2]].filter(Boolean), Ds = await Promise.all(dois.map(a => recorte('governo/agenda/' + a))), troca = Ds.flatMap((D, i) => Object.entries(D.linhas.reduce((m, l) => { (m[l[2]] = m[l[2]] || new Set()).add(l[3]); return m; }, {})).filter(x => x[1].size > 1).map(([s, x]) => [s, dois[i], [...x].map(j => D.ministros[j][0])]))[0];
+        const semNinguem = G.pastas.map(p => p.slug).find(s => !A.linhas.some(l => l[2] === s) && V.ano === ult && V.linhas.some(l => l[2] === s)), so1 = {};
+        if (troca) { await vai(`/ministerio?id=${troca[0]}&aba=agenda&ano=${troca[1]}`); await pg.waitForSelector('#tAg .contagem', { timeout: 20000 }); const { ls } = await lerCsv('#tAg [data-csv]'); so1.troca = [new Set(ls.map(l => l['Ministro'])).size === troca[2].length, !larga || await pg.locator('#tAg th', { hasText: 'Ministro' }).count() === 1]; }
+        if (semNinguem) { await vai(`/ministerio?id=${semNinguem}&aba=agenda`); await pg.waitForSelector('#tVi .contagem', { timeout: 20000 }); so1.ninguem = [(await tela('#cAg')).h2 === `Nenhuma reunião com parlamentar em ${ult}`, !await pg.locator('#tAg').count()]; }
+        await vai('/ministerio?id=saude#viagens'); await pg.waitForSelector('#tVi .contagem', { timeout: 20000 }); await pg.waitForTimeout(600);
+        const onde = await pg.evaluate(() => Math.round(document.getElementById('viagens').getBoundingClientRect().top));
+        await vai('/dossie?ministerio=saude'); await pg.waitForSelector('.dossie:not(.d-sonda)', { timeout: 20000 }); const folha = await pg.evaluate(() => document.querySelector('.dossie').textContent.replace(/\s+/g, ' '));
+        if (larga) { await pg.setViewportSize({ width: 1440, height: 900 }); await vai('/ministerio?id=saude'); await pg.waitForSelector('.abas--pg [role="tab"]'); so1.notas = [await pg.evaluate(() => !document.querySelector('.abas--pg').classList.contains('abas--so'))]; }
+        confere(Object.values(so1).flat().every(Boolean) && onde > -50 && onde < 500 && [`${br(esp)} requerimentos`, `${br(pess)}`, `${br(vi)}`].every(x => folha.includes(x)) && /Com o Congresso/.test(folha), `${L} a pasta que trocou de ministro diz quem recebeu, a que não recebeu ninguém não abre lista vazia, o endereço das viagens leva a elas e o dossiê traz os três números`, { so1, troca, semNinguem, onde, folha: folha.slice(folha.indexOf('Com o Congresso'), folha.indexOf('Com o Congresso') + 220) });
+        confere(!defeitos.length, `${L} nenhum erro nas páginas`, defeitos.slice(0, 4));
+      } catch (e) { confere(false, `${L} requerimentos, agenda e viagens`, { erro: e.message.slice(0, 400), defeitos: defeitos.slice(0, 3) }); }
       await ctx.close();
     }
     // notícias das agências oficiais: cada tipo de ficha mostra as linhas do recorte com o crédito, a hora e o link do site da agência; lado a lado

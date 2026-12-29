@@ -309,7 +309,25 @@ FONTES = {
         "servicos": [
             ("Busca pública de autoridades: nome, cargo e data em que assumiu", "https://eagendas.cgu.gov.br/v/pesquisa", "2026-12-29"),
         ],
-        "aviso": "O painel lê só o nome, o cargo e a data da posse, e nenhum compromisso de agenda. O serviço não tem a Advocacia-Geral da União; o titular dela, e os ministros já anunciados que ainda não assumiram, vêm de notícia oficial, com o endereço e a data na página.",
+        "aviso": "Daqui saem o nome, o cargo e a data da posse; as reuniões vêm do arquivo mensal, na fonte seguinte. O serviço não tem a Advocacia-Geral da União; o titular dela, e os ministros já anunciados que ainda não assumiram, vêm de notícia oficial, com o endereço e a data na página.",
+    },
+    "agendas": {
+        "nome": "Controladoria-Geral da União — e-Agendas, reuniões dos ministros com deputados e senadores",
+        "pagina": "https://www.gov.br/cgu/pt-br/acesso-a-informacao/dados-abertos/arquivos/agenda-de-autoridades",
+        "documentacao": "https://www.gov.br/cgu/pt-br/assuntos/transparencia-publica/e-agendas",
+        "servicos": [
+            ("Compromissos públicos das autoridades federais, um arquivo por mês", "https://dadosabertos-download.cgu.gov.br/dados_e-agendas/dados_e-agendas.zip", "2026-12-29"),
+        ],
+        "aviso": "A CGU refaz o arquivo uma vez por mês, com os compromissos até o mês anterior. Do que cada ministro registrou, o painel guarda só reunião e audiência que cita deputado federal ou senador, e deles só o nome, o cargo e o órgão. Dos demais participantes não guarda nada, e o CPF, que vem mascarado, não é lido.",
+    },
+    "viagens": {
+        "nome": "Portal da Transparência — viagens a serviço dos ministros",
+        "pagina": "https://portaldatransparencia.gov.br/download-de-dados/viagens",
+        "documentacao": "https://www.portaldatransparencia.gov.br/pagina-interna/603364-dicion%C3%A1rio-de-dados-viagens-a-Servi%C3%A7o-Pagamentos",
+        "servicos": [
+            ("Viagens a serviço pagas pela União, um arquivo por ano", "https://portaldatransparencia.gov.br/download-de-dados/viagens/{ano}", "2026-12-29"),
+        ],
+        "aviso": "Entra quem viajou na função de ministro (CNE-0001). O arquivo é refeito toda semana, e as viagens mais novas demoram uns dias a entrar. Em parte delas não há passagem paga, e o arquivo não diz como o ministro viajou.",
     },
     "manchetes": {
         "nome": "Agência Câmara, Agência Senado, Agência Gov e Agência Brasil — notícias oficiais",

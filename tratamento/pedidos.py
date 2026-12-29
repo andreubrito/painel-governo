@@ -4,10 +4,11 @@ As duas Casas escrevem a situação de muitas formas: na Câmara são quase quin
 Senado, treze situações. Aqui elas viram oito. A Câmara guarda só a última: um pedido aprovado e depois arquivado aparece como arquivado, e por
 isso a página não soma quantos foram aprovados. O texto oficial vai junto no CSV.
 """
+import difflib
 import re
 import unicodedata
 
-from .modelo import sem_acento
+from .modelo import chave_busca, partido, sem_acento
 
 SITUACOES = {"espera": "À espera", "aprovado": "Aprovado", "convite": "Aprovado como convite", "realizado": "Reunião realizada",
              "arquivado": "Arquivado", "prejudicado": "Prejudicado", "retirado": "Retirado ou devolvido", "rejeitado": "Rejeitado"}
@@ -88,3 +89,62 @@ def situacao_senado(situacao, tramitando):
     if "ARQUIVAD" in s or sem_acento(tramitando or "").lower().startswith("n"):
         return "arquivado"
     return "espera"
+
+
+# ---------------------------------------------------------------------------------------------------- requerimentos de informação
+RESPONDIDO, RETIRADO = "Aguardando Remessa ao Arquivo", "Retirado pelo(a) Autor(a)"      # conferido em 29/12/2026 no histórico de 24 pedidos: todos com a resposta registrada
+_AUTOR = re.compile(r"(?:(?P<sen>Senadora?)|(?P<dep>Deputad[oa])(?: Federal)?|(?P<lider>L[íi]der)) (?P<nome>.+?)(?: \((?P<part>[^/)]+)/(?P<uf>\w\w)\))?(?= e outros|,|$)")
+
+
+def autoria_senado(texto, fichas):
+    """(ficha, nome, partido, UF), quantos assinam junto. O Senado escreve a autoria numa frase só, com senador, deputado, líder ("Líder do PP Fulana (PP/MS)"),
+    comissão e "e outros", que não diz quantos são: aí a conta é True. `fichas` = {(casa, chave do nome): ficha}."""
+    m = _AUTOR.match(texto or "")
+    if not m:
+        return (None, texto if texto and "não registrada" not in texto else None, None, None), 0
+    nome, casa = m["nome"], "camara" if m["dep"] else "senado"
+    if m["lider"]:                                  # o nome vem depois do cargo: "do PP Tereza Cristina", "do Governo no Senado Fulano"
+        ps = nome.split()
+        nome = next((" ".join(ps[k:]) for k in range(1, len(ps)) if (casa, chave_busca(" ".join(ps[k:]))) in fichas), " ".join(ps[2:]) or nome)
+    mais = len(re.findall(r"Senador|Deputad|L[íi]der", texto)) - 1
+    return (fichas.get((casa, chave_busca(nome))), nome, partido(m["part"]) if m["part"] else None, m["uf"]), mais or (True if " e outros" in texto else 0)
+
+
+_ABRE_INFORMACAO = re.compile(r"^(?:as? seguintes? (?:informac\w+|dados|questoes|questionamentos)\s*[:,]?\s*)?(?:(?:sobre|acerca d[aeo]s?|a respeito d[aeo]s?|relativ[oa]s? (?:ao?s?|a)|referentes? (?:ao?s?|a))\s+)?")
+_LUGAR = re.compile(r"municipios? d[eoa]s? [^,/;.()]+(?:/[a-z]{2}\b)?(?:\s*[-–,]?\s*(?:n?o estado )?d[eoa]s? (?:estado d[eoa]s? )?[^,;.()]+)?")
+PARECIDOS = .8            # quanto do texto precisa ser igual para dois pedidos do mesmo autor à mesma pasta ficarem numa linha só
+
+
+def assunto_informacao(ementa):
+    """O que o pedido quer saber: "Requer informações ao Ministro da Fazenda sobre a renegociação da dívida" → "A renegociação da dívida"."""
+    e = re.sub(r"\s+", " ", re.split(r"\bNOVA EMENTA\b", ementa or "")[0]).strip()
+    m = _SOBRE[0].search(_casado(e))
+    if not m:
+        return ""
+    resto = e[m.end():].strip(" .,;:")
+    resto = resto[_ABRE_INFORMACAO.match(_casado(resto)).end():].strip(" .,;:")
+    if len(resto) > 1 and resto[0] in '"“' and resto[-1] in '"”' and sum(c in '"“”' for c in resto) == 2:
+        resto = resto[1:-1].strip()
+    return resto[:1].upper() + resto[1:] if len(resto) > 15 else ""
+
+
+def molde(texto):
+    """O texto sem o que muda de um pedido para outro do mesmo autor: o município e os números."""
+    return re.sub(r"\d[\d.,/]*", "#", _LUGAR.sub("municipio *", _casado(texto)))
+
+
+def juntar_parecidos(pedidos, chave, texto):
+    """[[pedido, ...], ...]: os do mesmo autor à mesma pasta (chave) que só trocam o município ou os números, na ordem em que chegam. São comuns os
+    pedidos em série, um para cada cidade do estado."""
+    grupos, por = [], {}
+    for p in pedidos:
+        t = molde(texto(p))
+        for g, base in por.setdefault(chave(p), []):
+            m = difflib.SequenceMatcher(None, base, t, autojunk=False)
+            if base == t or (m.real_quick_ratio() >= PARECIDOS and m.quick_ratio() >= PARECIDOS and m.ratio() >= PARECIDOS and base[:12] == t[:12]):
+                g.append(p)
+                break
+        else:
+            grupos.append([p])
+            por[chave(p)].append((grupos[-1], t))
+    return grupos
