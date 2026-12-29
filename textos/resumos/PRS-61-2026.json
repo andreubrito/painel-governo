@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-61-2026",
+ "rotulo": "PRS 61/2026",
+ "dica": "Muda o nome do espaço Senado Cultural, do Senado, em Brasília, para Senado Cultural – Senador Eunício Oliveira.",
+ "ficha": "Dá ao espaço do Senado Federal hoje chamado Senado Cultural o nome de Senado Cultural – Senador Eunício Oliveira. O espaço fica no Setor de Clubes Esportivos Norte, em Brasília.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176706",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/10fd9521-c04c-4a0b-ab1e-09e07a0792b3"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/10fd9521-c04c-4a0b-ab1e-09e07a0792b3",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-02",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

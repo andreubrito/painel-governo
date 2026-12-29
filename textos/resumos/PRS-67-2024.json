@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-67-2024",
+ "rotulo": "PRS 67/2024",
+ "dica": "Obriga o DataSenado a fazer periodicamente pesquisas sobre violência doméstica e familiar contra a mulher, panorama político e insegurança alimentar (nesta, a periodicidade só é obrigatória após divulgados os resultados da primeira edição).",
+ "ficha": "Torna obrigatórias, no DataSenado, a pesquisa sobre violência doméstica e familiar contra a mulher, a cada 2 anos, o Panorama Político Nacional, anualmente, e o inquérito sobre insegurança alimentar e miséria, a cada 2 anos. A periodicidade do inquérito só se torna obrigatória a partir da divulgação dos resultados de sua primeira edição. Os dados dessas pesquisas devem ser publicados como dados abertos, painéis visuais e séries ao longo do tempo. A Comissão Diretora deve assegurar ao DataSenado os recursos humanos, técnicos e financeiros necessários.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/166499",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1073227b-0457-49eb-8ba5-ea67ce91ac3d"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1073227b-0457-49eb-8ba5-ea67ce91ac3d",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-63-2026",
+ "rotulo": "PRS 63/2026",
+ "dica": "Autoriza o Brasil a tomar empréstimo de até € 200 milhões do KfW, para o Ministério das Cidades financiar em parte um programa de mobilidade urbana sustentável.",
+ "ficha": "Autoriza o Brasil, no interesse do Ministério das Cidades, a tomar empréstimo de até € 200 milhões do KfW Entwicklungsbank. O dinheiro financia parcialmente o programa de Estruturação da Mobilidade Urbana Sustentável no Brasil (P-MUS). O desembolso é em parcela única, prevista para 2026, com juros fixos entre 3,65% e 3,93%, carência de 24 meses e pagamento em 120 meses. A autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176798",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d62a4c1b-460a-45e1-b813-1d6d4e02510d"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d62a4c1b-460a-45e1-b813-1d6d4e02510d",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,17 +1,17 @@
 {
  "chave": "PL-785-2025",
  "rotulo": "PL 785/2025",
- "dica": "Exige alvará judicial para que crianças e adolescentes com menos de 16 anos atuem como influenciadores digitais mirins. Ao analisar o pedido, o juiz considerará, entre outros fatores, o limite de 4 horas diárias e o depósito de ao menos 50% das receitas mensais em poupança.",
- "ficha": "Pais ou responsáveis respondem pela falta de alvará, devem avisar os usuários de que ele existe e apresentá-lo às plataformas, e sujeitam-se às sanções do Estatuto da Criança e do Adolescente se descumprirem a regra. Os provedores devem oferecer mecanismo para usuários informarem se o conteúdo foi produzido ou protagonizado por influenciador mirim. Se o Ministério Público identificar atuação sem autorização, notificará os pais e o provedor para indisponibilizar o conteúdo até que as formalidades sejam cumpridas.",
+ "dica": "Exige alvará judicial para crianças e adolescentes atuarem como influenciadores digitais mirins e cria regras para pais, responsáveis e plataformas que hospedam conteúdo de usuários.",
+ "ficha": "Exige alvará judicial para a atuação de influenciador mirim: quem tem menos de 16 anos, ganha dinheiro com o conteúdo, publica com regularidade e busca visibilidade com cenários planejados e falas roteirizadas. Ao decidir, o juiz considera, entre outros fatores, a escola, a saúde, o depósito de no mínimo 50% das receitas mensais em poupança e o limite de 4 horas diárias de atividade. Se o Ministério Público identificar conteúdo sem autorização, notifica os responsáveis e a plataforma, para que ele fique indisponível até a regularização. As regras passam a valer 180 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2486034",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949278"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949278",
- "fonte_lida_em": "2026-12-11",
+ "fonte_lida_em": "2026-12-28",
  "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
  "texto_lido_data": "2025-07-09",
- "escrito_em": "2026-12-11",
+ "escrito_em": "2026-12-28",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

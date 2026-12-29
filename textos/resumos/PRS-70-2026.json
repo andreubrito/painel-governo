@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-70-2026",
+ "rotulo": "PRS 70/2026",
+ "dica": "Autoriza o Piauí a tomar empréstimo de US$ 53 milhões do BID, com garantia da União, para um projeto de modernização da gestão fiscal do estado.",
+ "ficha": "Autoriza o Piauí a tomar empréstimo de US$ 53 milhões do Banco Interamericano de Desenvolvimento (BID) para o projeto PROFISCO III PI, de modernização da gestão fiscal, com contrapartida de US$ 5.300.000,00. A garantia da União depende do cumprimento substancial das condições de efetividade, da comprovação de que o estado está em dia e de contrato de contragarantias com a União. O prazo total é de até 294 meses, com carência de até 72 meses, e a autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176806",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/367b80cd-e942-46e8-98db-e782f16a8cb0"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/367b80cd-e942-46e8-98db-e782f16a8cb0",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

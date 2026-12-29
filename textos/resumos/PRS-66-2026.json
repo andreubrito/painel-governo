@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-66-2026",
+ "rotulo": "PRS 66/2026",
+ "dica": "Autoriza Goiás a tomar empréstimo de US$ 90.366.254,00 do BID, com garantia da União, para financiar em parte um programa de modernização da gestão fiscal do estado.",
+ "ficha": "Autoriza Goiás a tomar empréstimo de US$ 90.366.254,00 do Banco Interamericano de Desenvolvimento (BID) para financiar parcialmente o programa PROFISCO III – GO, de modernização da gestão fiscal. A garantia da União depende de cumprir as condições do primeiro desembolso, comprovar que o estado está em dia com a União e firmar contrato de contragarantia. O prazo total é de até 294 meses, com carência de até 72 meses, e a autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176801",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/879e46f4-40ae-4f8c-9b31-7cdd2adca73c"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/879e46f4-40ae-4f8c-9b31-7cdd2adca73c",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

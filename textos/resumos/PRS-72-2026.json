@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-72-2026",
+ "rotulo": "PRS 72/2026",
+ "dica": "Autoriza Camaragibe (PE) a tomar empréstimo de US$ 50 milhões da Corporação Andina de Fomento, com garantia da União, para um programa de desenvolvimento e mobilidade urbana.",
+ "ficha": "Autoriza o município de Camaragibe (PE) a tomar empréstimo de US$ 50 milhões da Corporação Andina de Fomento (CAF) para financiar parcialmente o Programa de Desenvolvimento e Mobilidade Urbana da cidade, com contrapartida de US$ 12.500.000,00. A garantia da União depende do cumprimento substancial das condições de efetividade, da comprovação de que o município está em dia e de contrato de contragarantias com a União. O prazo total é de 216 meses, e a autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176808",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/714eb939-8f7c-4edf-a1f3-db8fa1edc77c"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/714eb939-8f7c-4edf-a1f3-db8fa1edc77c",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

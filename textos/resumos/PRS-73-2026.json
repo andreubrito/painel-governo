@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-73-2026",
+ "rotulo": "PRS 73/2026",
+ "dica": "Autoriza Curitiba a tomar empréstimo de € 100 milhões do KfW, com garantia da União, para um programa de mobilidade sustentável e eficiência energética.",
+ "ficha": "Autoriza o município de Curitiba a tomar empréstimo de € 100 milhões do Kreditanstalt für Wiederaufbau (KfW) para o programa Curitiba Carbono Neutro: Mobilidade Sustentável e Eficiência Energética, com contrapartida de € 25 milhões. A garantia da União depende do cumprimento substancial das condições de efetividade, da comprovação de que o município está em dia e de contrato de contragarantias com a União. O prazo total é de 180 meses, e a autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176809",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/141656c1-a0f2-4a86-b9c7-77a265aa8676"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/141656c1-a0f2-4a86-b9c7-77a265aa8676",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

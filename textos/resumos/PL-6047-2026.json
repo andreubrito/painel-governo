@@ -1,0 +1,22 @@
+{
+ "chave": "PL-6047-2026",
+ "rotulo": "PL 6047/2026",
+ "dica": "Dá o nome de Lago Senador Eunício Oliveira ao reservatório do Açude Público Fronteiras, conhecido como Lago de Fronteiras, em Crateús, no Ceará.",
+ "ficha": "Dá o nome de Lago Senador Eunício Oliveira ao reservatório do Açude Público Fronteiras, conhecido como Lago de Fronteiras, no município de Crateús, no Ceará. O reservatório é formado pela barragem de mesmo nome no rio Poti.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2667572",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176660",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/70815983-27da-4183-af54-910cb8f5f403"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/70815983-27da-4183-af54-910cb8f5f403",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

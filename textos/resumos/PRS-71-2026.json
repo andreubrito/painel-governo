@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-71-2026",
+ "rotulo": "PRS 71/2026",
+ "dica": "Autoriza o Maranhão a tomar empréstimo de US$ 52.875.000,00 do BID, com garantia da União, para um projeto de modernização da gestão fiscal do estado.",
+ "ficha": "Autoriza o Maranhão a tomar empréstimo de US$ 52.875.000,00 do Banco Interamericano de Desenvolvimento (BID) para o projeto PROFISCO III MA, de modernização da gestão fiscal. A garantia da União depende do cumprimento substancial das condições de efetividade, da comprovação de que o estado está em dia e de contrato de contragarantias com a União. O prazo total é de até 294 meses, com carência de até 72 meses, e a autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176807",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7bb737b9-2696-4cdb-97fa-df5357b12f7d"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7bb737b9-2696-4cdb-97fa-df5357b12f7d",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

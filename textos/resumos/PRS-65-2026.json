@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-65-2026",
+ "rotulo": "PRS 65/2026",
+ "dica": "Autoriza o BRDE a tomar empréstimo de € 257.120.000,00 do banco AIIB, com garantia da União, para um programa de desenvolvimento e resiliência da Região Sul.",
+ "ficha": "Autoriza o Banco Regional de Desenvolvimento do Extremo Sul (BRDE) a tomar empréstimo de € 257.120.000,00 do Asian Infrastructure Investment Bank (AIIB) para o Programa de Desenvolvimento e Resiliência para a Região Sul. A garantia da União depende do cumprimento substancial das condições de efetividade, da comprovação de que o devedor está em dia e de contrato de contragarantia entre o BRDE, o Paraná e a União. O prazo total é de 216 meses, e a autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176800",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/01da7562-ca9f-4bcd-baf8-80dfb2d5d668"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/01da7562-ca9f-4bcd-baf8-80dfb2d5d668",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
