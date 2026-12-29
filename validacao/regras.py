@@ -332,6 +332,22 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if 0.05 < parte < 0.95 else erro)(f"municípios com algum requisito a comprovar: {r.get('municipios_com')} ({100 * parte:.0f}%)")
             dias = (hoje - dt.date.fromisoformat(r["em"])).days if r.get("em") else 99
             (ok if dias <= 7 else aviso)(f"arquivo de {dias} dias atrás" if dias != 1 else "arquivo de ontem")
+        elif fonte == "orcamento":
+            r = resumo or {}
+            a = (r.get("arquivos") or {}).get(str(r.get("ultimo_ano"))) or {}
+            (ok if len(r.get("arquivos") or {}) >= 4 and str(r.get("ultimo_ano")) in (str(hoje.year), str(hoje.year - 1)) else erro)(f"orçamentos de {len(r.get('arquivos') or {})} anos, até {r.get('ultimo_ano')}")
+            (ok if a.get("orgaos", 0) >= 45 else erro)(f"{a.get('orgaos')} órgãos no orçamento de {r.get('ultimo_ano')}")
+            (ok if 4e12 < (a.get("atualizado") or 0) < 12e12 else erro)(f"orçamento de {r.get('ultimo_ano')}: R$ {(a.get('atualizado') or 0) / 1e12:.2f} trilhões, com a dívida pública")
+            tortos = [k for k, x in (r.get("arquivos") or {}).items() if not (0 <= (x.get("pago") or 0) <= (x.get("empenhado") or 0) * 1.001 <= (x.get("atualizado") or 0) * 1.002)]
+            (ok if not tortos else erro)(f"anos em que o pago passa do empenhado, ou o empenhado do autorizado: {', '.join(tortos) or 'nenhum'}")
+        elif fonte == "ministerios":
+            r = resumo or {}
+            (ok if 30 <= r.get("pastas", 0) <= 50 else erro)(f"{r.get('pastas')} ministérios e órgãos equivalentes no cadastro")
+            (ok if r.get("ligadas", 0) >= 150 else erro)(f"{r.get('ligadas')} órgãos e entidades ligados a eles")
+        elif fonte == "titulares":
+            r = resumo or {}
+            (ok if r.get("titulares", 0) >= 30 else erro)(f"{r.get('titulares')} titulares de ministério no cadastro da CGU")
+            (ok if not r.get("sem_data") else aviso)(f"titulares sem a data da posse: {r.get('sem_data') or 0}")
         elif fonte == "prefeitos_tse":
             r = resumo or {}
             (ok if 5500 <= r.get("municipios", 0) <= 5570 else erro)(f"prefeito eleito em {r.get('municipios')} municípios (o Distrito Federal e Fernando de Noronha não elegem)")
@@ -495,11 +511,55 @@ def validar_recortes(saida, cont):
         (ok if fora == 0 else erro)(f"eventos cancelados ou adiados na pauta de hoje ou da semana: {fora}")
         vencidos = sum(1 for p in hj["prazos_7"] if p.get("dias") is None or p["dias"] < 0)
         (ok if vencidos == 0 else aviso)(f"prazos já vencidos na lista de alerta de Hoje: {vencidos}")
+        if (cont or {}).get("pastas"):
+            validar_governo(saida, ok, erro, aviso)
         if (cont or {}).get("municipios"):
             validar_municipios(saida, ok, erro, aviso)
     except Exception as e:
         erro(f"validação dos recortes interrompida: {type(e).__name__}: {e}")
     return regras
+
+
+def validar_governo(saida, ok, erro, aviso):
+    """Ministérios: uma ficha para cada um, com os números da lista, a divisão do orçamento que soma o total e as emendas do Portal da Transparência
+    perto das do orçamento federal, que é outra fonte."""
+    g = _ler(saida, "governo.json")
+    fichas = {p["slug"]: _ler(saida, f"governo/{p['slug']}.json") for p in g["pastas"]}
+    sem = [p["curto"] for p in g["pastas"] if not p["titular"]]
+    (ok if not sem else aviso)(f"ministérios sem titular no registro oficial: {', '.join(sem) or 'nenhum'}, de {len(g['pastas'])}")
+    hoje = dt.date.today()
+    if g.get("assume") and hoje.isoformat() > g["assume"]:
+        falta = [p["curto"] for p in g["pastas"] if p["anuncio"] and not p["anuncio"].get("fica")]
+        dias = (hoje - dt.date.fromisoformat(g["assume"])).days
+        (ok if not falta else aviso)(f"ministros anunciados que o registro oficial ainda não traz, {dias} dias depois da posse: {', '.join(falta) or 'nenhum'}")
+    ruins = []
+    for p in g["pastas"]:
+        f = fichas[p["slug"]]
+        iguais = p["orc"] == {a: x["t"] for a, x in f["orc"].items()} and p["em"] == {a: x["t"] for a, x in f["em"].items()} and p["conv"] == f["nconv"]
+        # cada valor vem arredondado para real: a soma das partes pode passar do total em até um real por parte
+        somam = all(abs(sum(v[i] for v in x["cat"].values()) - x["t"][i]) <= len(x["cat"]) for x in f["orc"].values() for i in range(3))
+        if not (iguais and somam):
+            ruins.append(p["curto"])
+    (ok if not ruins else erro)(f"ministérios com lista e ficha diferentes, ou orçamento que não soma o total: {', '.join(ruins) or 'nenhum'}")
+    if g["ano"]:
+        t = [sum(p["orc"].get(g["ano"], [0, 0, 0])[i] for p in g["pastas"]) for i in range(3)]
+        (ok if t[0] > 1e12 and t[0] >= t[1] >= t[2] > 0 else erro)(f"orçamento de {g['ano']} dos ministérios: R$ {t[0] / 1e9:.0f} bilhões autorizados, R$ {t[2] / 1e9:.0f} bilhões pagos")
+    for a in g["anos"]:
+        portal = sum(f["em"][a]["t"][1] for f in fichas.values() if a in f["em"])
+        siop = sum(f["orc"][a]["cat"].get("emendas", [0, 0])[1] for f in fichas.values() if a in f["orc"])
+        if portal and siop:
+            dif = 100 * abs(portal - siop) / siop
+            # no ano corrente, uma das fontes pode estar alguns dias na frente da outra
+            (ok if dif <= (10 if a == g["ano"] else 2) else aviso)(f"emendas de {a} nos ministérios: R$ {portal / 1e9:.1f} bilhões no Portal da Transparência e R$ {siop / 1e9:.1f} bilhões no orçamento federal ({dif:.1f}% de diferença)".replace(".", ",", 3))
+    c = _ler(saida, "governo/convocacoes.json")
+    n = sum(len(x["q"]) for x in c["grupos"])
+    soltas = {p for x in c["grupos"] for p in x.get("p") or []} - set(fichas)
+    (ok if n == sum(c["por_ano"].values()) and not soltas and not {q[9] for x in c["grupos"] for q in x["q"]} - set(c["situacoes"]) else erro)(f"{n} pedidos de convocação: a conta fecha com a de cada ano, e toda situação e todo ministério citado têm nome")
+    sem = sum(len(x["q"]) for x in c["grupos"] if not x.get("p"))
+    (ok if sem <= 0.05 * n else aviso)(f"pedidos de convocação sem o ministério identificado: {sem} de {n}")
+    i = _ler(saida, "governo/indicacoes.json")["itens"]
+    sem = sum(1 for x in i if not (x["nome"] and x["cargo"] and x["data"]))
+    (ok if sem <= 0.05 * len(i) else aviso)(f"indicações ao Senado sem nome, cargo ou data: {sem} de {len(i)}")
 
 
 def validar_municipios(saida, ok, erro, aviso):

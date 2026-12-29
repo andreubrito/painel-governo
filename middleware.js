@@ -85,6 +85,7 @@ const FICHAS = {
   "/municipio": ["id", /^\d{7}$/, async (id, ler) => { const m = await ler(`municipio/${id}`); return [`${m.nome} (${m.uf})`]; }],
   "/estado": ["uf", /^[A-Z]{2}$/, async (uf, ler) => [(await ler(`estado/${uf}`)).nome]],
   "/parlamentar": ["id", /^(camara|senado)-\d+$/, async (id, ler) => { const p = await ler(`parlamentar/${id}`); return [`${p.nome} (${p.partido || "sem partido"}-${p.uf})`]; }],
+  "/ministerio": ["id", /^[a-z0-9-]{2,80}$/, async (id, ler) => [(await ler(`governo/${id}`)).nome]],
   "/partido": ["sigla", /^[\p{L} ]{2,20}$/u, async (sigla, ler) => { const p = await ler(`partido/${encodeURIComponent(sigla)}`); return [p.nome && p.nome !== p.sigla ? `${p.nome} (${p.sigla})` : p.sigla]; }],
   "/proposicao": ["id", /^[A-Z]+-\d+-\d{4}$/, async (id, ler) => {
     const achar = async (k) => (await ler(`prop/${k.split("-")[1] % 512}`))[k];
@@ -103,7 +104,7 @@ async function resumo(k, ler) {
 }
 
 async function previa(request, url) {
-  const dossie = url.pathname === "/dossie" && ["estado", "municipio", "parlamentar"].find((k) => url.searchParams.has(k)), ficha = FICHAS[dossie ? "/" + dossie : url.pathname];
+  const dossie = url.pathname === "/dossie" && ["estado", "municipio", "parlamentar", "ministerio"].find((k) => url.searchParams.has(k)), ficha = FICHAS[dossie ? "/" + dossie : url.pathname];
   if (!ficha || !MENSAGEIROS.test(request.headers.get("user-agent") || "")) return;
   const [param, formato, achar] = ficha, id = url.searchParams.get(dossie || param) || "";
   if (!formato.test(id)) return;

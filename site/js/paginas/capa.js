@@ -89,7 +89,7 @@
   }
 
   // ---------- sua lista: o que a pessoa acompanha, guardado no navegador ----------
-  const ONDE = { parlamentar: '/parlamentar?id=', partido: '/partido?sigla=', proposicao: '/proposicao?id=', municipio: '/municipio?id=', estado: '/estado?uf=' };
+  const ONDE = { parlamentar: '/parlamentar?id=', partido: '/partido?sigla=', proposicao: '/proposicao?id=', municipio: '/municipio?id=', estado: '/estado?uf=', ministerio: '/ministerio?id=' };
   function lista() {
     const l = P.lista().filter(x => ONDE[x.tipo]);
     if (!l.length) return;

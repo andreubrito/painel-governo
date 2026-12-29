@@ -137,7 +137,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs__busca--capa > button{height:44px;padding:0 18px;border-radius:22px}
   .cs-nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--branco);border-top:1px solid var(--line);border-bottom:1px solid var(--line-2);box-shadow:0 18px 32px var(--sombra)}
   .cs-nav.aberta{display:block;max-height:calc(100vh - var(--pe-topo));max-height:calc(100dvh - var(--pe-topo));overflow-y:auto;overscroll-behavior:contain}
-  .cs-nav__areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 28px;padding:10px var(--m) 18px}
+  .cs-nav__areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:0 28px;padding:10px var(--m) 18px}
   .cs-nav__areas > li{padding:8px 0 12px}
   .cs-nav__area{font-size:20px;color:var(--ink)}
   .cs-nav__area[aria-current]{font-weight:400;color:var(--area)}
@@ -150,8 +150,8 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 }
 @media screen and (max-width:600px){
   .cs-nav__areas{grid-template-columns:minmax(0,1fr)}
-  .cs-nav__sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
-  .cs-nav__sub a{height:100%;line-height:1.2}
+  .cs-nav__sub{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:0 12px}   /* três por linha: as cinco áreas cabem na tela sem rolar */
+  .cs-nav__sub a{height:100%;line-height:1.2;font-size:15px}
   .cs__marca{flex-direction:column;padding:4px 0}
   .cs__nome{line-height:19px}
   .cs__selo{line-height:17px}
@@ -372,6 +372,7 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .mais[open] > summary::before{content:"–"}
 .mais[open] > summary{margin-bottom:4px}
 .mais--bloco{margin-top:12px}
+.ligados{margin-top:10px;columns:3 280px;column-gap:40px;list-style:none;font-size:15px}.ligados li{break-inside:avoid;padding:4px 0}
 .itens--dentro{margin-top:4px}
 /* evento cancelado ou adiado recua: mesmo conteúdo, sem o peso do que está mantido */
 .itens--recuo .item__tit{font-weight:400;color:var(--sec)}
@@ -785,7 +786,10 @@ section[id] > .fonte:last-child,.fonte:has(+ .fch){margin-bottom:56px}
 .fatos .sub{font-size:13px;line-height:18px}
 .fch .fatos__n{grid-column:span 4;justify-content:center;max-width:62ch}
 .fatos .ampl,.regs .ampl{color:var(--neutro)}
-:is(.fatos,.regs) button:hover :is(strong,.ampl){color:var(--area)}
+:is(.fatos,.regs) button:hover :is(strong,.ampl),.fatos a:hover strong{color:var(--area)}
+.fatos--k{grid-template-columns:repeat(var(--k),minmax(0,1fr))}.fatos a{color:inherit;text-decoration:none}   /* cada número leva à lista de onde saiu */
+#governo > .fx:first-child{border-top:0;padding-top:4px}
+.assina{min-width:200px}.assina .pes{align-items:flex-start}   /* quem assina um pedido: a foto no alto da linha, ao lado do nome */
 .regs__t{font-size:15px;line-height:21px;margin-bottom:14px!important}
 .regs{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
 .regs > :is(div,button){min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
@@ -905,7 +909,7 @@ html:has(.jan[open]){overflow:hidden}
 .topo-l + .tipos{margin-top:24px}
 .tit3{font-size:15px;line-height:22px;margin:28px 0 2px!important}
 .q > h2 + .sub{margin-top:4px}
-.q > h2 ~ div > .filtros:first-child{margin-top:16px}
+.q > h2 ~ div > .filtros:first-child,.q > .sub + .filtros{margin-top:16px}
 .q > h3,.q > .ext > h3,.fch .pilha > div + div > h3,.q > [data-lst] + [data-rec] > h3{margin:32px 0 6px}
 .num{font-size:44px;line-height:52px;font-weight:300;letter-spacing:-.03em;display:block}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:8px 44px;margin:14px 0 4px}
@@ -974,7 +978,7 @@ html:has(.jan[open]){overflow:hidden}
 .tab tr.filha td{padding-top:7px;padding-bottom:7px;font-size:14px;background:var(--tinta)}
 .tab tr.filha .larga a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .vt--p b .sub{display:block}.vt--p > :is(.filhas,.mais){grid-column:1/-1}.vt--p > .filhas{justify-self:start}
-.vt > .vt__m.sub{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;text-align:left}.vt__m > :last-child{flex:none}
+.vt > .vt__m.sub{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;text-align:left;white-space:normal}.vt__m > :last-child{flex:none}
 .vt--f{padding-left:16px;border-left:2px solid var(--ponto)}.tab .vt--f{padding:8px 0 8px 16px}
 .blk__f{margin-top:12px;padding-left:16px;border-left:2px solid var(--ponto);font-size:15px}
 /* últimas votações: para cima, o que o Governo orientou; para baixo, o contrário */
@@ -1358,6 +1362,9 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .fatos{display:flex;margin:-12px calc(-1*var(--m)) 28px;padding:0 var(--m);border-top:0;overflow-x:auto;scrollbar-width:none}.fatos::-webkit-scrollbar{display:none}
   .fch .fatos > *{flex:none;min-width:128px;padding:12px 18px 14px}.fch .fatos > :last-child{padding-right:0}.fch .fatos__n{width:260px}
   .fatos strong{font-size:26px;line-height:34px}.fatos .lg{font-size:24px}.fatos .sub{white-space:nowrap}.fatos__n.sub{white-space:normal}
+  /* na página dos ministérios, dois por linha, sem correr para o lado */
+  .fatos--k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0 0;padding:0;overflow:visible;border-top:1px solid var(--line)}
+  .fch .fatos--k > *{min-width:0;padding:12px 0 14px}.fch .fatos--k > :nth-child(even){padding-left:16px}.fch .fatos--k > :nth-child(odd){border-left:0}.fch .fatos--k > :nth-child(n+3){border-top:1px solid var(--line)}.fch .fatos--k > :last-child:nth-child(odd){grid-column:1/-1}
   /* quadro secundário: fica o título, e o toque abre. Fechado, a linha inteira responde; aberto, só o título */
   .rec{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
   .rec::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid var(--sec);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}.aberto > :first-child > .rec::after{transform:translateY(2px) rotate(-135deg)}

@@ -8,12 +8,12 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 
 | Parte | Onde | Situação |
 |---|---|---|
-| Coleta | `coleta/` (um módulo por fonte: `camara`, `senado`, `congresso`, `tse`, `discursos`, `emendas` e, desde 22/12, `municipios`, `transferencias`, `empenhos`, `eleicoes` e `programas`) | As quatro do Congresso, do zero: cerca de 5 minutos aqui e 6 na Vercel (a Câmara limita requisições vindas da Vercel; a coleta espera e tenta de novo) |
+| Coleta | `coleta/` (um módulo por fonte: `camara`, `senado`, `congresso`, `tse`, `discursos`, `emendas` e, desde 22/12, `municipios`, `transferencias`, `empenhos`, `eleicoes` e `programas`; desde 29/12, `cauc`, `orcamento` e `governo`) | As quatro do Congresso, do zero: cerca de 5 minutos aqui e 6 na Vercel (a Câmara limita requisições vindas da Vercel; a coleta espera e tenta de novo) |
 | Tratamento | `tratamento/modelo.py` | Tabelas mestras de parlamentares, partidos, órgãos, proposições, votações e votos |
 | Validação | `validacao/regras.py` | Regras por fonte e regras dos recortes; reprovação mantém o dado anterior |
 | Recortes | `recortes/gerar.py` | JSON por página e por entidade, mais o índice de busca |
 | Rotina | `pipeline.py` | Coleta, valida, refaz os recortes, grava histórico e saúde. Com `--rapida`, parte do último dado completo e refaz só agenda, pauta, votações recentes, tramitação do Executivo e prazos (cerca de 1 min 40 s e 90 consultas à Câmara, contra 5 min, 1.600 consultas e 573 MB de arquivos na completa) |
-| Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 19 páginas mais os 2 simuladores |
+| Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 23 páginas mais os 2 simuladores |
 | Simuladores | `ferramentas/montar.py` lê `importados/simuladores_governo_2027/coalizoes/` | `/coalizoes` e `/comissoes`, com os arquivos únicos para baixar |
 | Login | `api/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem; até lá, `api/` fica fora do pacote publicado |
 | Publicação da produção | `.github/workflows/rotina.yml`, `scripts/publicar.sh`, `scripts/imagens.py` | O GitHub coleta, valida, monta e publica na Vercel: completa às 6h07 todo dia, a cada junção na `main` e à mão; rápida às 13h07 e às 18h07 de segunda a quinta (PRs #3 e #4). A publicação vai num pacote só (`--archive=tgz`, PR #2); conferida em 30/11: rodada à mão, sem dado anterior, 4 fontes em cerca de 5 min (a Câmara respondeu com vários 429, recuperados nas novas tentativas) e envio de cerca de 75 MB em 6 min |
@@ -22,7 +22,7 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 
 ### Rotas
 
-`/` (capa), `/congresso` (Hoje), `/busca`, `/parlamentar?id=`, `/partido?sigla=`, `/proposicao?id=`, `/congresso/bancadas`, `/congresso/votacoes` (e `?id=` para uma votação), `/congresso/semana` (o que se votou), `/congresso/proposicoes`, `/congresso/pauta`, `/congresso/prazos`, `/emendas`, `/estados`, `/municipios`, `/municipio?id=` (código do IBGE), `/estado?uf=`, `/dossie` (`?estado=`, `?municipio=` ou `?parlamentar=`; sem nada, a escolha), `/coalizoes`, `/comissoes`, `/dados` (saúde dos dados), `/sobre` (fontes, método, glossário e situações), `/login`.
+`/` (capa), `/congresso` (Hoje), `/busca`, `/parlamentar?id=`, `/partido?sigla=`, `/proposicao?id=`, `/congresso/bancadas`, `/congresso/votacoes` (e `?id=` para uma votação), `/congresso/semana` (o que se votou), `/congresso/proposicoes`, `/congresso/pauta`, `/congresso/prazos`, `/emendas`, `/estados`, `/municipios`, `/municipio?id=` (código do IBGE), `/estado?uf=`, `/governo` (ministérios, `?aba=convocacoes` e `?aba=indicacoes`), `/ministerio?id=`, `/dossie` (`?estado=`, `?municipio=`, `?parlamentar=` ou `?ministerio=`; sem nada, a escolha), `/coalizoes`, `/comissoes`, `/dados` (saúde dos dados), `/sobre` (fontes, método, glossário e situações), `/login`.
 
 ### Decisões tomadas nesta frente (provisórias, para o André confirmar)
 
@@ -53,6 +53,7 @@ python testes/conferir_texto.py        # nenhum texto dos recortes com marcaçã
 python testes/conferir_leitura.py      # regras de leitura de Hoje e da Pauta, com textos reais das fontes e no recorte do dia
 python testes/conferir_cores.py        # cores só nos tokens do estilo e contraste de leitura dos pares de texto e fundo
 node --no-warnings testes/conferir_previa.mjs http://localhost:8000   # nome da cidade, do parlamentar ou do projeto na prévia do link
+python testes/conferir_governo.py      # troca de ministro, ministério novo e a quem se dirige cada convocação, em casos fictícios
 python testes/conferir_rotina.py       # ordem de leitura das fontes, a que cai e a que trava, sem ler nenhuma
 python testes/conferir_publicacao.py   # o que sai do pacote, o login e o registro sem endereços, com um comando de mentira no lugar da Vercel
 python testes/conferir_numeros.py      # confere números com as páginas oficiais
@@ -480,13 +481,29 @@ Primeiro dos quatro acréscimos que o André aprovou em 29/12/2026 (voto por tem
 
 Segundo dos quatro acréscimos aprovados pelo André em 29/12/2026.
 
-- **O que é.** `/dossie?estado=PE`, `?municipio=2611606` ou `?parlamentar=camara-123`: uma página A4 com o principal da ficha, para imprimir, guardar em PDF, baixar como um arquivo HTML só ou, no celular, enviar direto. O botão “Dossiê” fica nas três fichas, ao lado de “Imprimir ou PDF” (`acoes`, em `site/js/painel.js`). Brasília abre a folha do Distrito Federal.
+- **O que é.** `/dossie?estado=PE`, `?municipio=2611606`, `?parlamentar=camara-123` ou `?ministerio=saude`: uma página A4 com o principal da ficha, para imprimir, guardar em PDF, baixar como um arquivo HTML só ou, no celular, enviar direto. O botão “Dossiê” fica nas quatro fichas, ao lado de “Imprimir ou PDF” (`acoes`, em `site/js/painel.js`). Brasília abre a folha do Distrito Federal.
 - **Uma conta só.** A folha (`site/js/paginas/dossie.js`) não calcula nada que a ficha não calcule: lê os mesmos recortes e usa as funções delas, em `fichas.js` (`window.T`), `temas.js` (`window.TM`) e `pessoa.js` (`window.PP`, novo: cargo, mandato em 2027, falta pagar e votos do parlamentar, que saíram de `parlamentar.js`). Mudou uma conta da ficha, a folha muda junto.
 - **Como cabe** (`ajusta`). Cada quadro diz com quantas linhas começa (`k`), a quantas pode chegar (`min`), em que ordem sai (`sai`), se é extra (`extra`) e se vai de lado a lado (`largo`). A folha é medida fora da tela, em pixels de papel, e fica com a maior letra em que cabe (12 a 10,5 px); depois saem quadros inteiros; por fim, o espaço que sobra volta para as listas e para os extras. Quadro novo: some ao vetor `quadros` com esses campos e confira com muitos estados e cidades (em 29/12, 352 folhas, todas em uma página).
 - **O arquivo HTML** leva `site/estilo/dossie.css`, os tokens que ela usa, a letra Geist e a foto. Por isso essa folha de estilo só usa classes próprias (`d-`) e tokens de `painel.css`, e entra na página pelo campo `css` do cabeçalho (`"css": ["dossie.css"]`, em `montar_site.py`).
 - **O que ficou de fora.** O tom dos discursos, a agenda e as viagens de autoridades. Requerimentos, agendas e viagens de ministros esperam a decisão do André sobre ficarem abertos.
 - **CAUC** (`coleta/cauc.py`, `recortes/cauc.py`). O arquivo aberto do Tesouro Nacional traz, todo dia, o que falta comprovar de cada estado e município para receber transferência voluntária. Aparece na aba Repasses da cidade e do estado e nas folhas, sempre com “a comprovar”, que é a palavra do extrato, nunca “inadimplente”. Vale o CNPJ principal; requisito fora do ar no serviço não conta para ninguém; emenda individual e de bancada não depende disso (Constituição, art. 166, § 16). Desde 23/12/2026, cidade com até 65 mil habitantes está dispensada de parte dos itens (Lei Complementar 237/2026, art. 3º): `T.dispensa65` escreve o aviso enquanto o arquivo do Tesouro trouxer esses itens. Fonte e data do teste no cabeçalho do coletor.
 - **Testes.** Bloco `dossie` de `testes/navegador.js`: os três botões, os números da folha iguais aos da ficha, uma página no PDF, o arquivo aberto sem internet, a bancada e o CAUC refeitos da base e os endereços sem ficha. `conferir_previa.mjs` confere a prévia do link, e `conferir_cores.py`, as cores de `dossie.css`.
+
+## Área Governo (29/12/2026)
+
+Terceiro dos quatro acréscimos aprovados pelo André em 29/12/2026, e o único que entrou no menu. Responde a quem comanda cada ministério, quanto ele tem para gastar e o que o Congresso cobra dele.
+
+- **Páginas.** `/governo`, com três abas: os ministérios (`?ano=`), os pedidos de convocação de ministro (`?aba=convocacoes`) e as indicações ao Senado (`?aba=indicacoes`). `/ministerio?id=saude`, com cinco: Resumo, Orçamento, Emendas, Convocações e Congresso. A folha é `/dossie?ministerio=saude`. O que as duas páginas e a folha têm em comum está em `site/js/paginas/gov.js` (`window.GV`).
+- **Quem está à frente.** Sai do e-Agendas, da CGU, em que cada ministro tem cadastro com a data da posse (`titulares`, em `coleta/governo.py`, lido também nas rotinas rápidas). A lista de ministérios é a do Siorg (`ministerios`). Troca de ministro, ministério criado, extinto ou renomeado entram pela rotina, sem mexer na página. O que esses registros não trazem fica em `textos/governo/` (leia o `LEIA-ME.md` de lá): a AGU, que não está no e-Agendas, e os nomes já anunciados para a posse de 05/01/2027, cada um com o endereço da notícia oficial. O anúncio sai sozinho quando o registro traz a pessoa, ou 45 dias depois da posse; `/dados` avisa quem ainda não chegou ao registro. De agenda, só o nome, o cargo e a data são lidos.
+- **Orçamento.** O do Siop, do Ministério do Planejamento (`coleta/orcamento.py`), refeito de segunda a sábado e conferido pelo código que a fonte publica junto. Não é o do Portal da Transparência porque o Portal soma em alguns ministérios o que a lei põe em outros órgãos (em 2026, a Fazenda sai de R$ 24 bilhões para R$ 760 bilhões). O que o ministério administra nesses outros órgãos aparece à parte, na ficha. “Dinheiro livre” é a despesa discricionária mais a do Novo PAC. A dotação inicial de 2023 segue a estrutura do governo anterior: não a mostre por ministério.
+- **Emendas.** O valor é o da página Emendas; o ministério de cada uma vem da ação do orçamento e, na dúvida, do órgão que assinou a nota de empenho. Conferido em 29/12: a soma dos ministérios bate com a do orçamento federal, com diferença de até 0,2% de 2023 a 2025. A transferência especial vai direto ao caixa do estado ou da cidade e não é de ministério nenhum.
+- **Convocações.** Na Câmara, os requerimentos do tipo “Convocação de Ministro”; no Senado, que não tem o tipo, os que têm a palavra na ementa e chamam o titular de um ministério. `Pastas.chamados` (`tratamento/pastas.py`) diz quem é chamado, e `tratamento/pedidos.py` tira o assunto e resume a situação. O mesmo pedido em várias comissões, ou de vários autores, é um assunto só, com a conta dos pedidos ao lado.
+- **Indicações.** As mensagens da Presidência ao Senado, desde 2023, com o que o Senado decidiu e em quantos dias. O voto do Plenário é secreto: só há o placar.
+- **O Congresso no tema do ministério.** Prazos, vetos, projetos e votações nos temas da Câmara que cada um acompanha. A ligação entre tema e ministério é escolha do painel (`temas`, em `pastas.json`), e a ficha diz isso.
+- **O que ficou de fora.** Requerimentos de informação, agenda e viagens de ministros, até o André decidir se ficam abertos ou esperam o login. Emenda e voto não se cruzam.
+- **Validação.** `validar_governo`, em `validacao/regras.py`: ministérios demais ou de menos, soma do orçamento e das emendas, ministério sem titular, pedido sem ministério. Se reprova, vale o dado anterior.
+- **Testes.** `testes/conferir_governo.py` troca o ministro em casos fictícios, de uma semana antes da posse a 46 dias depois, cria e extingue ministério e confere a quem cada pedido se dirige. O bloco `governo` de `testes/navegador.js` refaz do recorte os números da lista, da ficha, dos filtros e do CSV.
+- **A acompanhar.** Novos nomes para a posse: somar em `anunciados`, só com notícia do próprio governo. Depois de 05/01/2027, ver em `/dados` quem falta no registro. O arquivo do orçamento de 2027 pode atrasar até abril, se a lei atrasar; até lá as páginas mostram 2026. Ministério novo aparece com o nome oficial e pede uma linha em `pastas.json`.
 
 ## Notas datadas
 

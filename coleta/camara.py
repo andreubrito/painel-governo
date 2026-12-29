@@ -52,6 +52,7 @@ TIPOS_VOTADAS = ("PL", "PLP", "PEC", "MPV", "PLN", "PDL", "PDC", "PRC", "REP", "
 SITUACOES_FINAIS = ("Transformado em Norma Jurídica", "Transformado em nova proposição", "Arquivada", "Vetado totalmente", "Perdeu a Eficácia",
                     "Retirado pelo(a) Autor(a)", "Tramitação Finalizada")
 TIPOS_DAS_DUAS = ("PL", "PLP", "PEC", "PDL")   # desde 2019, o mesmo número nas duas Casas
+CONVOCACAO = "Requerimento de Convocação de Ministro"   # o tipo que a Câmara dá ao pedido, "na Comissão" ou "no Plenário" (testado em 29/12/2026)
 
 
 def _linha_da_api(d):
@@ -343,6 +344,11 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         con.sql(f"copy (select {', '.join(COLUNAS_PROP)} from {rc('proposicoes')} where siglaTipo in ({tipos})) to '{p('proposicoes.parquet')}' (format parquet)")
         con.sql(f"""copy (select {', '.join(COLUNAS_AUTOR)} from {rc('proposicoesAutores')}
                      where idProposicao in (select id from read_parquet('{p('proposicoes.parquet')}'))) to '{p('autores.parquet')}' (format parquet)""")
+        # os pedidos de convocação de ministro (Constituição, art. 50): são requerimentos, sem página no site, e entram na área Governo
+        con.sql(f"copy (select {', '.join(COLUNAS_PROP)} from {rc('proposicoes')} where siglaTipo = 'REQ' and descricaoTipo like '{CONVOCACAO}%') to '{p('convocacoes.parquet')}' (format parquet)")
+        con.sql(f"""copy (select {', '.join(COLUNAS_AUTOR)} from {rc('proposicoesAutores')}
+                     where idProposicao in (select id from read_parquet('{p('convocacoes.parquet')}'))) to '{p('convocacoes_autores.parquet')}' (format parquet)""")
+        resumo["convocacoes"] = con.execute(f"select count(*) from read_parquet('{p('convocacoes.parquet')}')").fetchall()[0][0]
         n = con.execute(f"select count(*) from read_parquet('{p('votacoes.parquet')}')").fetchall()[0][0]
         nv = con.execute(f"select count(*) from read_parquet('{p('votos.parquet')}')").fetchall()[0][0]
         npr = con.execute(f"select count(*) from read_parquet('{p('proposicoes.parquet')}')").fetchall()[0][0]

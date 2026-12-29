@@ -7,6 +7,8 @@ Grava em dados/base/senado/:
   agenda_plenario.json, agenda_comissoes.json, processos_pl.json
   processos_senado.json (situação, lei gerada, apelido e autoria de cada proposição que passou pelo Senado desde 2019)
   resultados_plenario.json (o que o Plenário do Senado e as sessões conjuntas decidiram, mês a mês, com o texto oficial)
+  indicacoes.json (autoridades e embaixadores que o Presidente indicou e que dependem do Senado)
+  convocacoes.json (requerimentos de convocação apresentados nas comissões e no Plenário do Senado)
 
 coletar() é a coleta completa (madrugada); coletar_rapida() refaz só o que muda durante o dia.
 """
@@ -124,7 +126,54 @@ def coletar(destino, cfg, hoje=None, log=print, base_camara=None, base_anterior=
     # 6. Situação de cada proposição no Senado: as remetidas pela Câmara e todas as que passaram por lá, com as votadas acima
     _processos_camara(p, resumo, log, base_camara, base_anterior)
     _processos_senado(p, cfg, hoje, resumo, log, base_camara, base_anterior)
+    _indicacoes(p, cfg, hoje, resumo, log, base_anterior)
+    _convocacoes(p, cfg, hoje, resumo, log, base_anterior)
     return resumo
+
+
+CAMPOS_INDICACAO = ("identificacao", "codigoMateria", "ementa", "tipoConteudo", "dataApresentacao", "situacaoAtual", "dataSituacaoAtual", "siglaTipoDeliberacao",
+                    "dataDeliberacao", "tramitando", "urlDocumento")
+
+
+def _indicacoes(p, cfg, hoje, resumo, log, base_anterior):
+    """As pessoas que o Presidente indicou e que precisam da aprovação do Senado: tribunais, agências reguladoras, Banco Central, CVM,
+    Procuradoria-Geral e embaixadas (serviço /processo?sigla=MSF&ano=, testado em 29/12/2026). A mensagem de indicação (MSF) diz o nome, o cargo
+    e a situação. Uma falha aqui não derruba a coleta: vale a lista anterior."""
+    try:
+        lista = []
+        for ano in range(cfg["ano_inicial"], hoje.year + 1):
+            lista += [{k: x.get(k) for k in CAMPOS_INDICACAO} for x in json_de(f"{API}/processo?sigla=MSF&ano={ano}", tempo=120)
+                      if (x.get("tipoConteudo") or "").startswith("Indicação")]
+        if not lista:
+            raise ValueError("nenhuma indicação na resposta")
+        gravar_json(p("indicacoes.json"), lista)
+        resumo["indicacoes"] = len(lista)
+        log(f"  senado: {len(lista)} indicações de autoridades e embaixadores desde {cfg['ano_inicial']}, {sum(1 for x in lista if x['tramitando'] == 'Sim')} à espera")
+    except Exception as e:
+        guardar_anterior(p("indicacoes.json"), base_anterior, "indicações de autoridades", e, resumo)
+
+
+CAMPOS_CONVOCACAO = ("identificacao", "codigoMateria", "ementa", "autoria", "dataApresentacao", "situacaoAtual", "dataSituacaoAtual", "tramitando", "urlDocumento")
+
+
+def _convocacoes(p, cfg, hoje, resumo, log, base_anterior):
+    """Os pedidos de convocação apresentados no Senado (Constituição, art. 50): requerimentos de comissão (REQ) e de Plenário (RQS), no mesmo
+    serviço das indicações (testado em 29/12/2026). O serviço não separa a convocação dos outros requerimentos: vale a palavra na ementa, e quem
+    decide se o convocado é ministro, e de que pasta, é tratamento/pastas.py. Uma falha aqui não derruba a coleta."""
+    try:
+        lista = []
+        for (sigla, ano), r in em_paralelo(lambda x: json_de(f"{API}/processo?sigla={x[0]}&ano={x[1]}", tempo=120),
+                                           [(s, a) for a in range(cfg["ano_inicial"], hoje.year + 1) for s in ("REQ", "RQS")], 4):
+            if isinstance(r, Exception):
+                raise r
+            lista += [{k: x.get(k) for k in CAMPOS_CONVOCACAO} for x in r if re.search(r"\bconvoca", x.get("ementa") or "", re.I)]
+        if not lista:
+            raise ValueError("nenhuma convocação na resposta")
+        gravar_json(p("convocacoes.json"), lista)
+        resumo["convocacoes"] = len(lista)
+        log(f"  senado: {len(lista)} requerimentos com convocação desde {cfg['ano_inicial']}")
+    except Exception as e:
+        guardar_anterior(p("convocacoes.json"), base_anterior, "requerimentos de convocação", e, resumo)
 
 
 def _agenda(p, hoje, log):
@@ -332,4 +381,5 @@ def coletar_rapida(destino, cfg, base_anterior, resumo_anterior, hoje=None, log=
     _resultados(p, hoje, log, resumo, None, cfg["ano_inicial"])
     _processos_camara(p, resumo, log, base_camara, base_anterior)
     _processos_senado(p, cfg, hoje, resumo, log, base_camara, base_anterior)
+    _indicacoes(p, cfg, hoje, resumo, log, base_anterior)
     return resumo

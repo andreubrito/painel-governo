@@ -4,7 +4,8 @@ Lê o Modelo (tratamento/modelo.py) e grava em <saida>/:
   meta.json, busca.json, hoje.json, bancadas.json, comissoes.json, governismo.json,
   votacoes.json, votacoes_partidos.json, temas.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
   partido/<sigla>.json, partidos.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json,
-  semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana), capa.json
+  semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana), capa.json,
+  governo.json, governo/*.json (os ministérios; recortes/governo.py)
 A saúde dos dados (saude.json) e as fontes (fontes.json) são gravadas pelo pipeline.
 """
 import datetime as dt
@@ -21,7 +22,7 @@ from recortes import capa
 from recortes import discursos as disc
 from recortes import temas
 from recortes.trajetoria import com_saida
-from tratamento.acentos import pontuacao
+from tratamento.acentos import UFS, pontuacao
 from tratamento.modelo import chave_busca, chave_no_texto, rotulo_prop
 
 FERIADOS_FIXOS = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"}
@@ -154,6 +155,7 @@ class Recortes:
         self._comissoes()
         self._proposicoes()
         self._prazos()
+        self._governo()
         self._semanas()
         self._hoje()
         self._busca()
@@ -195,6 +197,7 @@ class Recortes:
                  "municipios": "IBGE", "mapas": "IBGE", "carta": "IBGE", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE", "historico": "TSE",
                  "bolsa_familia": "Ministério do Desenvolvimento e Assistência Social", "mcmv": "Ministério das Cidades",
                  "carreiras": "TSE e Câmara dos Deputados", "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br", "cauc": "Tesouro Nacional (CAUC)",
+                 "orcamento": "Ministério do Planejamento e Orçamento (Siop)", "ministerios": "Siorg (cadastro dos órgãos federais)", "titulares": "e-Agendas (CGU)",
                  "prefeitos_tse": "TSE", "cadsuas": "CadSUAS (MDS)", "digisus": "DigiSUS (Ministério da Saúde)", "diarios_municipais": "diários oficiais dos municípios",
                  "noticias_prefeitos": "imprensa (Projeto GDELT)", "sites_prefeituras": "sites das prefeituras",
                  "perfil": ("IBGE", "Atlas do Desenvolvimento Humano", "Inep", "Ministério da Saúde", "Tesouro Nacional")}
@@ -220,6 +223,19 @@ class Recortes:
             if os.environ.get("PAINEL_DEBUG"):
                 raise
         self.cont["emendas_linhas"] = self.em.get("n_linhas", 0)
+
+    def _governo(self):
+        """Área Governo (recortes/governo.py). Como nas emendas, uma falha aqui não derruba os outros recortes."""
+        self.gov = {}
+        if not self.m.fontes_ok.get("ministerios"):
+            return
+        from recortes import governo as gv
+        try:
+            self.gov = gv.gerar(self, gravar) or {}
+        except Exception as e:
+            self.gov = {"erro": f"{type(e).__name__}: {e}"}
+            if os.environ.get("PAINEL_DEBUG"):
+                raise
 
     def _trajetorias(self):
         """Candidaturas e cargos de cada parlamentar (recortes/trajetoria.py). Sem o dado, a ficha sai sem o histórico."""
@@ -1467,6 +1483,19 @@ class Recortes:
             poe(pid, 3, f"Presidente da {o['sigla']} {onde[o['casa']]}", o["nome"], o.get("apelido") or "")
         return out
 
+    @staticmethod
+    def _ministerio_na_busca(p, hoje):
+        """O ministério se acha pelo nome, pela sigla, por quem está à frente e por quem já foi anunciado. O sexto campo traz os nomes que, digitados
+        inteiros, só podem ser ele ("fazenda", "mec", "itamaraty"). Sigla igual à de um estado (MS, MT) fica fora."""
+        t, a = p["titular"] or {}, p["anuncio"] or {}
+        agora = t.get("nome", "") + (", interinamente" if t.get("interino") else "")
+        dia = f"{a['assume'][8:10]}/{a['assume'][5:7]}" if a and not a.get("fica") else ""
+        depois = dia and (f"posse de {a['nome']} marcada para {dia}" if hoje.isoformat() > a["assume"] else f"em {dia}, {a['nome']}")
+        sigla = p["sigla"].split("/")[0]
+        nomes = [p["curto"]] + ([sigla] if sigla not in UFS else []) + p["outros"]
+        return ["o", p["slug"], p["nome"], "; ".join(x for x in (agora, depois) if x),
+                chave_busca(" ".join([p["nome"], *nomes, t.get("nome", ""), a.get("nome", ""), "ministro ministra ministerio"])), nomes]
+
     def _busca(self):
         m = self.m
         it, cargos = [], self._cargos_da_busca()
@@ -1479,6 +1508,8 @@ class Recortes:
         for o in self.m.orgaos.values():
             it.append(["c", o["id"], o["sigla"], f"{'Câmara' if o['casa'] == 'camara' else 'Senado'} · {o.get('apelido') or o['nome']}",
                        chave_busca(f"{o['sigla']} {o['nome']} {o.get('apelido') or ''}")])
+        for p in self.gov.get("pastas") or []:
+            it.append(self._ministerio_na_busca(p, self.hoje))
         # Proposições pelo nome de uso que o Congresso e o Senado registram ("Desenrola Brasil 3.0", "Reforma tributária"). A
         # ementa quase nunca traz esse nome, então sem isto "desenrola" ou "escala 6x1" não acham nada. A mais nova vem antes.
         for k, apelido in sorted(self._apelidos().items(), key=lambda x: (-int(x[0].split("-")[2]), -int(x[0].split("-")[1]), x[0])):

@@ -4,6 +4,7 @@ Uso: python scripts/montar_site.py [--dados dados] [--saida publico]
 O nome, o selo e o endereço vêm de config/site.json. Sem AUTH_JWT_SECRET no ambiente, o site é montado em modo de demonstração.
 """
 import argparse
+import glob
 import hashlib
 import html
 import json
@@ -43,12 +44,13 @@ def cabecalho(topo, busca=True, menu=True):
 
 
 # área da página: o item marcado no menu e as abas do alto
-AREAS = {"congresso", "emendas", "cidades", "simuladores", "geral"}
+AREAS = {"congresso", "governo", "emendas", "cidades", "simuladores", "geral"}
 ABAS_GERAL = '<li><a href="/sobre">Fontes e método</a></li><li><a href="/dados">Saúde dos dados</a></li>'
 # o que há em cada página, em poucas palavras: a linha pequena embaixo do nome da aba, em tela larga
 NOTAS_ABAS = {"/congresso": "O resumo do dia", "/congresso/pauta": "Sessões e reuniões", "/congresso/prazos": "MPs, sanção e vetos",
               "/congresso/semana": "Semana a semana", "/congresso/votacoes": "Quem votou como", "/congresso/proposicoes": "Projetos do Executivo",
-              "/congresso/bancadas": "Partidos e cadeiras"}
+              "/congresso/bancadas": "Partidos e cadeiras",
+              "/governo": "Quem comanda e quanto tem", "/governo?aba=convocacoes": "Ministros chamados a explicar", "/governo?aba=indicacoes": "Quem o Presidente indicou"}
 
 
 def abas(topo, area):
@@ -106,11 +108,10 @@ def gravar_resumos(saida, itens):
              for k, r in itens.items()}
     gravar(os.path.join(pasta, "dicas.json"), json.dumps({"itens": dicas}, ensure_ascii=False, separators=(",", ":")))
     # um arquivo por página que mostra o resumo na lista, só com as proposições que ela cita: {chave: resumo}
-    for nome, arquivos in (("hoje", ("hoje.json", "prazos.json")), ("votacoes", ("votacoes.json",)), ("pauta", ("pauta.json",))):
+    for nome, arquivos in (("hoje", ("hoje.json", "prazos.json")), ("votacoes", ("votacoes.json",)), ("pauta", ("pauta.json",)), ("governo", ("governo/*.json",))):
         citadas = set()
         for arq in arquivos:
-            caminho = os.path.join(saida, "recortes", arq)
-            if os.path.exists(caminho):
+            for caminho in glob.glob(os.path.join(saida, "recortes", arq)):
                 citadas |= set(re.findall(r'"([A-Z]+-\d+-\d{4})"', ler(caminho)))
         gravar(os.path.join(pasta, f"{nome}.json"), json.dumps({k: itens[k]["dica"] for k in sorted(citadas & itens.keys())}, ensure_ascii=False, separators=(",", ":")))
     fatias = {}

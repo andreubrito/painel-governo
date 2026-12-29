@@ -17,7 +17,8 @@
    extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico. A busca acha toda página do menu, quem ocupa
    um cargo e quem está na prefeitura; a votação responde como votou um nome ou um estado; e a ficha acha o voto por projeto. As votações vêm juntas por
    projeto, com o resumo e a frase de resultado, e o CSV com uma linha por votação. O voto por tema é refeito da lista de votações, na aba, nas
-   fichas e no CSV. Quando config/site.json tem endereço
+   fichas e no CSV. Os ministérios, os pedidos de convocação e as indicações são refeitos do recorte, e a troca de ministro é conferida antes e
+   depois da posse. Quando config/site.json tem endereço
    antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador. No celular, as abas da ficha ficam
    logo abaixo do nome, os números numa faixa que desliza e os quadros secundários recolhidos, que abrem no título, pelo índice da
    página e na impressão; em qualquer tela, "Baixar CSV" e o método têm um estilo só, e as réguas da ficha, a mesma escala.
@@ -35,7 +36,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -49,7 +50,9 @@ const ROTAS_PADRAO = [
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
   '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=1301209&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=2611606&aba=perfil', '/municipio?id=5300108', '/municipio?id=2605459',
   '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=PE&aba=perfil', '/estado?uf=DF', '/busca?q=recife',
-  '/dossie', '/dossie?estado=PE', '/dossie?estado=SP', '/dossie?municipio=2611606', '/dossie?parlamentar=camara-160541',
+  '/governo', '/governo?ano=2024', '/governo?aba=convocacoes', '/governo?aba=indicacoes', '/ministerio?id=saude', '/ministerio?id=saude&aba=orcamento', '/ministerio?id=saude&aba=emendas', '/ministerio?id=saude&aba=convocacoes', '/ministerio?id=saude&aba=congresso',
+  '/ministerio?id=casa-civil', '/ministerio?id=relacoes-exteriores&aba=congresso', '/ministerio?id=seguranca-publica', '/busca?q=fazenda',
+  '/dossie', '/dossie?estado=PE', '/dossie?estado=SP', '/dossie?municipio=2611606', '/dossie?parlamentar=camara-160541', '/dossie?ministerio=saude',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
 
@@ -167,7 +170,7 @@ const letraEToque = () => {
       const ok = !erros.length && !med.vazios.length && !med.mortos.length && med.sobra <= 0 && !med.fora.length && !med.tabelas.length && !med.transborda.length && !med.carregando && falhasOk && !med.letra.length && !med.toque.length;
       feitas++; if (!ok) problemas++;
       const falta = falhaEsperada && !med.falhas.length ? ' (a falha esperada não apareceu)' : '';
-      console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), vazios: med.vazios, sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, transborda: med.transborda, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
+      console.log(`${ok ? 'ok ' : 'ERRO'} ${String(w).padStart(4)} ${r}${ok ? (falhaEsperada ? '  aviso de falha visível: ' + med.falhas[0].slice(0, 80) : '') : '  ' + JSON.stringify({ erros: erros.slice(0, 3), vazios: med.vazios, partidosSemPagina: med.mortos, sobra: med.sobra, fora: med.fora, tabelas: med.tabelas, transborda: med.transborda, carregando: med.carregando, falhas: med.falhas, letraAbaixoDe13: med.letra, toquePequeno: med.toque }) + falta}`);
       if (capturas) {
         const nome = (r.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'hoje') + `_${w}.png`;
         await pg.screenshot({ path: `${capturas}/${nome}`, fullPage: true });
@@ -361,7 +364,7 @@ const letraEToque = () => {
             th: th ? r(th) : null };
         });
         if (w < 861) confere(c.y > 2000 && c.cs.t === 0 && c.cs.h <= 64 && c.fixo === c.cs.h && c.marca && c.buscar && c.menu, `${L} ao rolar, a linha da marca fica no alto, com Buscar e Menu ao alcance (${c.cs.h} px)`, c);
-        else confere(c.y > 2000 && c.cs.t === 0 && c.cs.h <= 76 && c.fixo === c.cs.h && c.marca && c.areas === 4 && c.atual && c.campo && (!c.th || c.th.t >= c.cs.b - 1), `${L} ao rolar, o cabeçalho fica no alto em uma linha, com a marca, a busca e as quatro áreas, e o cabeçalho da tabela logo abaixo (${c.cs.h} px)`, c);
+        else confere(c.y > 2000 && c.cs.t === 0 && c.cs.h <= 76 && c.fixo === c.cs.h && c.marca && c.areas === 5 && c.atual && c.campo && (!c.th || c.th.t >= c.cs.b - 1), `${L} ao rolar, o cabeçalho fica no alto em uma linha, com a marca, a busca e as cinco áreas, e o cabeçalho da tabela logo abaixo (${c.cs.h} px)`, c);
         if (w < 861) {
           await pg.click('#menuBt'); await pg.waitForTimeout(250);
           const m = await pg.evaluate(() => {
@@ -372,7 +375,7 @@ const letraEToque = () => {
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 28 && m.visiveis === 28 && m.areas === 4 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as quatro áreas à vista sem rolar e os 28 links, e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 32 && m.visiveis === 32 && m.areas === 5 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as cinco áreas à vista sem rolar e os 32 links, e fecha com Esc`, { ...m, fechou });
           // no alto da página, com a faixa de aviso acima do cabeçalho, o último link do menu também chega à tela
           await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(400); await pg.click('#menuBt'); await pg.waitForTimeout(250);
           const fim = await pg.evaluate(() => { const n = document.getElementById('nav'), ls = n.querySelectorAll('a'); n.scrollTop = 1e5; return { cabecalho: Math.round(document.getElementById('cs').getBoundingClientRect().top), base: Math.round(ls[ls.length - 1].getBoundingClientRect().bottom), tela: innerHeight }; });
@@ -815,6 +818,119 @@ const letraEToque = () => {
       } catch (e) { confere(false, `${L} voto por tema`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
+    // área Governo: a lista, a soma de cada ano e o CSV refeitos do recorte; a troca de ministro antes da posse, depois dela com o registro ainda
+    // velho e com o registro novo, e uma pasta recém-criada sem número nenhum; os pedidos de convocação e as indicações refeitos de cada filtro;
+    // a ficha com os números da lista, os anos, os CSV que somam o total e o caminho dos órgãos ligados; e o ministério na lista pessoal
+    for (const w of so('governo', [1280, 390])) {
+      const opcoes = { viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true }, ctx = await nav.newContext(opcoes);
+      const pg = await ctx.newPage(), L = `${String(w).padStart(4)} Governo:`, larga = w > 860, recorte = a => fetch(`${base}/recortes/${a}.json`, { headers: extra }).then(r => r.json()), defeitos = [];
+      const vai = (r, p = pg) => p.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 }), br = k => k.toLocaleString('pt-BR'), sem = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      const cento = (v, t) => Math.round(100 * v / t), num = x => x === '' || x == null ? null : +x.replace(',', '.'), igual = (x, v) => v == null ? num(x) === null : num(x) !== null && Math.abs(num(x) - v) < .01;
+      const lerCsv = async botao => {
+        const [arq] = await Promise.all([pg.waitForEvent('download', { timeout: 20000 }), pg.locator(botao).first().click()]), t = fs.readFileSync(await arq.path(), 'utf8').replace(/^\ufeff/, '').split(/\r\n\r\n/)[0];
+        const [cab, ...ls] = t.split('\r\n').map(l => [...l.matchAll(/(?:^|;)(?:"((?:[^"]|"")*)"|([^;]*))/g)].map(m => (m[1] ?? m[2]).replace(/""/g, '"')));
+        return { nome: arq.suggestedFilename(), ls: ls.map(l => Object.fromEntries(cab.map((c, i) => [c, l[i]]))) };
+      };
+      const abreFiltros = async () => { const b = pg.locator('.filtros__bt').first(); if (await b.isVisible() && await b.getAttribute('aria-expanded') === 'false') await b.click(); };
+      const lista = (p = pg) => p.evaluate(() => { const l = [...document.querySelectorAll('#t tbody tr, #t .blk')]; return { h2: document.querySelector('#governo h2').textContent.replace(/\s+/g, ' '), conta: document.querySelector('#t .contagem').textContent, linhas: l.map(x => x.querySelector('a[href^="/ministerio"]').textContent), texto: l.map(x => x.textContent.replace(/\s+/g, ' ')), fatos: document.querySelectorAll('.fatos a').length, botoes: document.querySelectorAll('[data-so]').length, sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth, vazio: /undefined|NaN|null|Infinity/.test(document.querySelector('#governo').textContent) }; });
+      pg.on('pageerror', e => defeitos.push(String(e)));
+      try {
+        const [G, C, I] = await Promise.all(['governo', 'governo/convocacoes', 'governo/indicacoes'].map(recorte));
+        const soma = (ano, k) => G.pastas.reduce((a, p) => a.map((x, i) => x + (((p[k] || {})[ano] || [])[i] || 0)), [0, 0, 0]);
+
+        // 1. a lista, no ano corrente e em outro
+        await vai('/governo'); await pg.waitForSelector('#t .contagem', { timeout: 20000 });
+        for (const ano of [G.ano, G.anos[1]]) {
+          if (ano !== G.ano) { await pg.click(`#governo [data-ano="${ano}"]`); await pg.waitForFunction(a => new RegExp(`em ${a},`).test(document.querySelector('#governo h2').textContent), ano); }
+          const v = await lista(), t = soma(ano, 'orc'), ordem = G.pastas.filter(p => p.orc[ano]).sort((a, b) => b.orc[ano][0] - a.orc[ano][0]).map(p => p.curto), { nome, ls } = await lerCsv('#t [data-csv]');
+          const difere = ls.filter(l => { const p = G.pastas.find(x => x.curto === l['Ministério']), o = p && p.orc[ano] || [], e = p && p.em[ano] || [], c = p && p.conv[ano] || []; return !p || l['À frente'] !== ((p.titular || {}).nome || '') || !igual(l['Autorizado (R$)'], o[0]) || !igual(l['Pago no ano (R$)'], o[2]) || !igual(l['Emendas empenhadas (R$)'], e[1]) || !igual(l['Pedidos de convocação'], c[0]); });
+          confere(v.conta.startsWith(`${G.pastas.length} ministérios`) && v.linhas.length === (larga ? G.pastas.length : 12) && v.linhas.every((x, i) => i >= ordem.length || x === ordem[i]) && v.h2.includes(`em ${ano}, ${cento(t[2], t[0])}% já pagos`) && ls.length === G.pastas.length && !difere.length && nome.startsWith(`ministerios_${ano}`) && !v.sobra && !v.vazio && (ano === G.ano || new URL(pg.url()).searchParams.get('ano') === ano),
+            `${L} ${v.linhas.length} ministérios do maior orçamento de ${ano} para o menor, com ${cento(t[2], t[0])}% pagos, e o CSV igual ao recorte`, { ...v, texto: undefined, nome, difere: difere.slice(0, 2) });
+        }
+        const com = await pg.evaluate(() => [...document.querySelectorAll('.fatos a')].map(a => a.textContent.replace(/\s+/g, ' ')));
+        const pedidos = G.pedidos[G.anos[1]], em = soma(G.anos[1], 'em');
+        confere(com.some(x => x.includes(`Pedidos de convocação${br(pedidos[0])}em ${br(pedidos[1])} assuntos`)) && com.some(x => /^Emendas empenhadas/.test(x) && x.includes(`${cento(em[2], em[1])}% já pagos`)) && (!G.ind.n || com.some(x => x.startsWith(`Indicações à espera${br(G.ind.espera)}`))), `${L} os números do alto são os do ano escolhido`, com);
+
+        // 2. a troca de ministro
+        const trocas = G.pastas.filter(p => p.anuncio && !p.anuncio.fica);
+        await vai('/governo?troca=1'); await pg.waitForSelector('#t .contagem', { timeout: 20000 });
+        const tr = await lista();
+        if (trocas.length && diaDoDado <= G.assume) confere(tr.linhas.length === Math.min(trocas.length, larga ? 60 : 12) && tr.texto.every(x => /, assume /.test(x)) && tr.botoes === 2, `${L} as ${trocas.length} trocas anunciadas dizem quem assume e quando`, tr);
+        if (!trocas.length) confere(tr.linhas.length === (larga ? G.pastas.length : 12) && !tr.botoes && !tr.texto.some(x => /, assume |marcada para/.test(x)), `${L} sem troca anunciada, a lista vem inteira e sem o filtro das trocas`, { ...tr, texto: tr.texto.slice(0, 3) });
+        // o recorte de cada situação é montado aqui: pessoas e pasta fictícias, com o relógio do navegador no dia certo
+        const posse = new Date(Date.parse(diaDoDado) + 5 * 864e5).toISOString().slice(0, 10), modelo = { ...G, assume: posse, anuncios_ate: diaDoDado, novas: [], pastas: G.pastas.map((p, i) => ({ ...p, titular: { nome: `Pessoa ${i}`, desde: '2025-01-01' }, anuncio: i < 3 ? { nome: `Nova Pessoa ${i}`, assume: posse } : null })) };
+        const nova = { slug: 'hipoteses', nome: 'Ministério das Hipóteses', curto: 'Hipóteses', sigla: 'MHIP', titular: { nome: 'Caio Suposto', desde: posse, fonte: 'e-Agendas, da Controladoria-Geral da União', data: diaDoDado }, anuncio: null, orc_em: null, orc: {}, livre: {}, em: {}, conv: {}, ind: 0 };
+        const depois = { ...modelo, assume: null, anuncios_ate: null, pastas: [...modelo.pastas.map((p, i) => i < 3 ? { ...p, titular: { nome: `Nova Pessoa ${i}`, desde: posse }, anuncio: null } : p), nova] };
+        const fichaNova = { ...(await recorte(`governo/${G.pastas[0].slug}`)), assume: null, ...nova, divide: null, ligadas: [], autores: {}, conv: [], nconv: {}, partidos: {}, orgaos: {}, ind: [], temas: [], cn: null, desde: null, antes: null };
+        const passo = async (virada, dado) => {
+          const c = await nav.newContext({ ...opcoes, virada }), p = await c.newPage();
+          p.on('pageerror', e => defeitos.push(String(e)));
+          await c.route('**/recortes/governo.json*', r => r.fulfill({ json: dado })); await c.route('**/recortes/governo/hipoteses.json*', r => r.fulfill({ json: fichaNova }));
+          await vai('/governo', p); await p.waitForSelector('#t .contagem', { timeout: 20000 });
+          return { c, p, l: await lista(p) };
+        };
+        const a1 = await passo(6, modelo); await a1.c.close();
+        const a2 = await passo(6, depois); await vai('/ministerio?id=hipoteses', a2.p); await a2.p.waitForSelector('.abas--pg', { state: 'attached', timeout: 20000 });
+        const fn = await a2.p.evaluate(() => ({ h1: document.querySelector('h1').textContent, abas: document.querySelectorAll('.abas--pg [role="tab"]').length, texto: document.querySelector('#ficha').textContent.replace(/\s+/g, ' '), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+        await a2.c.close();
+        const marcadas = a1.l.texto.filter(x => /Posse de Nova Pessoa \d marcada para \d\d\/\d\d/.test(x)).length, visiveis = modelo.pastas.slice(0, 3).filter(p => a1.l.linhas.includes(p.curto)).length;
+        confere(marcadas === visiveis && !a1.l.texto.some(x => /, assume /.test(x)) && a1.l.botoes === 2, `${L} passada a posse, com o registro ainda velho, a página diz que a posse estava marcada, e não que houve`, { ...a1.l, texto: a1.l.texto.slice(0, 4) });
+        confere(!a2.l.botoes && !a2.l.texto.some(x => /marcada para|, assume /.test(x)) && a2.l.conta.startsWith(`${G.pastas.length + 1} ministérios`) && !a2.l.vazio && a2.l.texto.filter(x => /Nova Pessoa \d/.test(x)).length === visiveis && fn.h1 === nova.nome && fn.abas === 1 && /Caio Suposto/.test(fn.texto) && !/undefined|NaN|null|Infinity/.test(fn.texto) && !fn.sobra, `${L} com o registro novo, os nomes trocam sozinhos, e a pasta recém-criada entra na lista e tem ficha`, { l: { ...a2.l, texto: a2.l.texto.slice(0, 4) }, fn: { ...fn, texto: fn.texto.slice(0, 200) } });
+
+        // 3. os pedidos de convocação, com os filtros refeitos aqui
+        await vai('/governo'); await pg.click('.cab .abas a[href="/governo?aba=convocacoes"]'); await pg.waitForSelector('#f [name=pasta]', { state: 'attached', timeout: 20000 });
+        const ult = Object.keys(C.por_ano).pop(), filtra = f => C.grupos.filter(g => (f.ano === 'todos' || g.a === (f.ano || ult)) && (!f.pasta || (g.p || []).includes(f.pasta))).map(g => g.q.filter(p => (!f.casa || p[0] === f.casa) && (!f.situacao || p[9] === f.situacao) && (!f.partido || p[5] === f.partido) && (!f.q || sem(`${g.s || g.e} ${p[4]} ${p[1]}`).includes(sem(f.q))))).filter(q => q.length);
+        const frase = () => pg.evaluate(() => (document.querySelector('#graf .frase') || document.querySelector('#graf')).textContent.replace(/\s+/g, ' ')), dito = async f => { const gs = filtra(f), n = gs.reduce((a, q) => a + q.length, 0), t = await frase(); return [t.startsWith(`${br(n)} pedido`) && t.includes(`em ${br(gs.length)} assunto`), t, n, gs.length]; };
+        const chamadas = Object.entries(C.grupos.reduce((m, g) => { (g.p || []).forEach(s => { m[s] = (m[s] || 0) + g.q.length; }); return m; }, {})).sort((x, y) => y[1] - x[1])[0][0], palavra = 'fraude';
+        const casos = [await dito({})];
+        await abreFiltros(); await pg.selectOption('#f [name=ano]', 'todos'); casos.push(await dito({ ano: 'todos' }));
+        await pg.selectOption('#f [name=pasta]', chamadas); casos.push(await dito({ ano: 'todos', pasta: chamadas }));
+        const { ls: linhasP, nome: arqC } = await lerCsv('#listaConv [data-csv]'), np = casos[2][2];
+        await pg.selectOption('#f [name=casa]', 's'); casos.push(await dito({ ano: 'todos', pasta: chamadas, casa: 's' }));
+        await pg.selectOption('#f [name=pasta]', ''); await pg.selectOption('#f [name=casa]', ''); await pg.fill('#f [name=q]', palavra); casos.push(await dito({ ano: 'todos', q: palavra }));
+        const uc = await pg.evaluate(() => location.search);
+        confere(casos.every(x => x[0]) && casos[2][2] > 10 && casos[4][2] > 0 && linhasP.length === np && arqC.startsWith(`convocacoes_${G.anos[0]}_a_${ult}`) && linhasP.every(l => l['Pedido'] && l['Situação'] && /^https:\/\//.test(l['Página oficial'])) && /aba=convocacoes/.test(uc) && /ano=todos/.test(uc) && /q=fraude/.test(uc), `${L} pedidos de convocação: o ano, a pasta mais chamada, o Senado e a palavra “${palavra}” dão as contas do recorte (${casos.map(x => br(x[2])).join(', ')}), e o CSV traz um pedido por linha`, { casos, csv: linhasP.length, arqC, uc });
+        await pg.fill('#f [name=q]', 'zzzz'); const nada = await pg.evaluate(() => [document.getElementById('listaConv').hidden, document.getElementById('graf').textContent]);
+        await pg.goBack({ waitUntil: 'networkidle' }).catch(() => {});
+        confere(nada[0] && /Nenhum pedido/.test(nada[1]), `${L} filtro sem pedido nenhum diz isso, e a tabela vazia some`, nada);
+
+        // 4. as indicações ao Senado
+        await vai('/governo?aba=indicacoes'); await pg.waitForSelector('#decididas .contagem', { timeout: 20000 });
+        const esp = I.itens.filter(x => x.sit === 'espera').sort((a, b) => a.data.localeCompare(b.data)), dec = I.itens.filter(x => x.sit !== 'espera'), dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+        const tempos = dec.filter(x => ['aprovada', 'rejeitada'].includes(x.sit) && x.quando).map(x => dias(x.data, x.quando)).sort((a, b) => a - b), k = tempos.length, meio = k % 2 ? tempos[(k - 1) / 2] : (tempos[k / 2 - 1] + tempos[k / 2]) / 2;
+        const ig = await pg.evaluate(() => ({ h2: [...document.querySelectorAll('#governo h2')].map(e => e.textContent.replace(/\s+/g, ' ')), espera: [...document.querySelectorAll('#esperaI tbody tr, #esperaI .blk')].map(e => e.textContent.replace(/\s+/g, ' ')), vazio: /undefined|NaN|Infinity/.test(document.querySelector('#governo').textContent) }));
+        await abreFiltros(); await pg.selectOption('#f [name=grupo]', 'embaixada');
+        const { ls: linhasI } = await lerCsv('#decididas [data-csv]'), emb = dec.filter(x => x.g === 'embaixada').length;
+        confere(ig.h2.includes(esp.length ? `${br(esp.length)} ${esp.length === 1 ? 'indicação espera' : 'indicações esperam'} o Senado` : 'Nenhuma indicação à espera do Senado') && ig.h2.includes(`O Senado leva ${Math.round(meio)} dias para decidir`) && ig.espera.every((x, i) => x.includes(esp[i].nome)) && linhasI.length === emb && /grupo=embaixada/.test(pg.url()) && !ig.vazio, `${L} indicações: ${esp.length} à espera, da mais antiga à mais nova, ${Math.round(meio)} dias na do meio e ${emb} embaixadas já decididas no CSV`, { h2: ig.h2, espera: ig.espera.slice(0, 3), csv: linhasI.length, emb });
+
+        // 5. a ficha: os números da lista, os anos nas duas abas de dinheiro e as partes que somam o total
+        const F = await recorte('governo/saude'), daLista = G.pastas.find(p => p.slug === 'saude'), outro = G.anos[1];
+        await vai('/ministerio?id=saude'); await pg.waitForSelector('.abas--pg [role="tab"]', { timeout: 20000 });
+        const f0 = await pg.evaluate(() => ({ h1: document.querySelector('h1').textContent, texto: document.querySelector('#ficha').textContent.replace(/\s+/g, ' '), abas: [...document.querySelectorAll('.abas--pg [role="tab"]')].map(b => b.id), altura: document.querySelector('[data-ligados]').textContent }));
+        await pg.click('[data-ligados]'); await pg.waitForTimeout(300);
+        const lig = await pg.evaluate(() => { const d = document.getElementById('ligados'), r = d.getBoundingClientRect(); return { aberto: d.open, n: d.querySelectorAll('li').length, naTela: r.bottom > 0 && r.top < innerHeight }; });
+        confere(f0.h1 === F.nome && f0.texto.includes(daLista.titular.nome) && f0.texto.includes(`${cento(F.orc[G.ano].t[2], F.orc[G.ano].t[0])}% já pagos`) && f0.abas.length === 5 && lig.aberto && lig.n === F.ligadas.length && lig.naTela && !/undefined|NaN|Infinity/.test(f0.texto), `${L} ficha da Saúde: quem está à frente, os números da lista e os ${F.ligadas.length} órgãos ligados a um toque`, { ...f0, texto: f0.texto.slice(0, 300), lig });
+        await pg.click('#aba-orcamento'); await pg.click(`#cOrc [data-ano="${outro}"]`); await pg.waitForFunction(a => document.querySelector('#cOrc h2').textContent.includes(`orçamento de ${a}`), outro);
+        const { ls: prog, nome: arqP } = await lerCsv('#cOrc [data-csvq]'), totP = prog.reduce((a, l) => a + num(l['Autorizado (R$)']), 0);
+        await pg.click('#aba-emendas'); const h2e = await pg.evaluate(() => document.querySelector('#cEm h2').textContent.replace(/\s+/g, ' ')), { ls: aut } = await lerCsv('#autores [data-csv]'), E = F.em[outro];
+        const daEmenda = await recorte('emendas/resumo').catch(() => null);
+        confere(Math.abs(totP - F.orc[outro].t[0]) <= prog.length && prog.length === F.orc[outro].prog.length && arqP.startsWith(`programas_saude_${outro}`) && h2e.includes(`${br(E.t[0])} emendas de ${outro}, ${cento(E.t[2], E.t[1])}% já pagos`) && aut.length === E.aut.length && /ano=\d{4}/.test(pg.url()), `${L} ficha da Saúde: os ${prog.length} programas de ${outro} somam o orçamento, e a aba Emendas abre no mesmo ano, com ${aut.length} autores no CSV`, { totP, total: F.orc[outro].t[0], h2e, aut: aut.length, url: pg.url(), arqP, daEmenda: !!daEmenda });
+        await pg.click('#aba-convocacoes'); await pg.waitForSelector('#tConv .contagem'); const { ls: conv } = await lerCsv('#tConv [data-csv]'), nc = F.conv.reduce((a, g) => a + g.q.length, 0);
+        await pg.click('#aba-congresso'); await pg.waitForSelector('#noTema table, #noTema .tq', { timeout: 20000 });
+        const cg = await pg.evaluate(() => ({ h2: document.querySelector('#painel-congresso h2').textContent.replace(/\s+/g, ' '), prazos: document.querySelectorAll('#frente .item').length, vazio: /undefined|NaN|Infinity/.test(document.querySelector('#painel-congresso').textContent), url: location.search, sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+        confere(conv.length === nc && conv.length === Object.values(daLista.conv).reduce((a, x) => a + x[0], 0) && cg.h2.startsWith(F.cn.frente.length ? `${br(F.cn.frente.length)} prazo` : '') && cg.prazos === Math.min(4, F.cn.frente.length) && !cg.vazio && /aba=congresso/.test(cg.url) && !cg.sobra, `${L} ficha da Saúde: ${br(nc)} pedidos de convocação no CSV, os da lista, e ${F.cn.frente.length} prazos do tema no Congresso`, { conv: conv.length, cg });
+
+        // 6. sem orçamento próprio, a ficha diz de onde vem o dinheiro e não abre aba vazia; e o ministério na lista pessoal
+        await vai('/ministerio?id=casa-civil'); await pg.waitForSelector('.abas--pg', { state: 'attached', timeout: 20000 });
+        const cc = await pg.evaluate(() => ({ abas: [...document.querySelectorAll('.abas--pg [role="tab"]')].map(b => b.id), texto: document.querySelector('#ficha').textContent }));
+        await pg.click('.acomp'); await vai('/congresso');
+        const naHoje = await pg.evaluate(() => { const a = [...document.querySelectorAll('#hojeLista a[href="/ministerio?id=casa-civil"]')].pop(), it = a && a.closest('li'); return it ? it.textContent.replace(/\s+/g, ' ') : ''; });
+        await vai('/'); const naCapa = await pg.evaluate(() => { const a = document.querySelector('#capaItens a[href="/ministerio?id=casa-civil"]'); return a ? a.textContent : ''; });
+        confere(!cc.abas.includes('aba-orcamento') && /Não tem orçamento próprio na lei/.test(cc.texto) && /Casa Civil/.test(naHoje) && /Ministério/.test(naHoje) && naHoje.includes(`À frente: ${G.pastas.find(p => p.slug === 'casa-civil').titular.nome}`) && /Casa Civil/.test(naCapa), `${L} a Casa Civil não abre aba de orçamento vazia e, acompanhada, aparece na capa e na lista com quem está à frente`, { cc: cc.abas, naHoje, naCapa });
+        confere(!defeitos.length, `${L} nenhum erro nas páginas`, defeitos.slice(0, 4));
+      } catch (e) { confere(false, `${L} área inteira`, { erro: e.message.slice(0, 400), defeitos: defeitos.slice(0, 3) }); }
+      await ctx.close();
+    }
     // dossiê de uma folha: sai do botão da ficha, cabe em uma página de verdade, repete os números da ficha e da base e vira um arquivo que
     // abre sem internet; sem ficha, diz o que falta
     for (const w of so('dossie', [1280, 390])) {
@@ -822,7 +938,7 @@ const letraEToque = () => {
       const pg = await ctx.newPage(), L = `${String(w).padStart(4)} dossiê:`, vai = r => pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 }), recorte = a => fetch(`${base}/recortes/${a}.json`, { headers: extra }).then(r => r.json());
       const texto = () => pg.evaluate(() => document.querySelector('main').innerText.replace(/\s+/g, ' '));
       try {
-        for (const [ficha, folha, tipo] of [['/estado?uf=PE', 'estado=PE', 'viagem'], ['/municipio?id=2611606', 'municipio=2611606', 'viagem'], ['/parlamentar?id=camara-160541', 'parlamentar=camara-160541', 'audiência']]) {
+        for (const [ficha, folha, tipo] of [['/estado?uf=PE', 'estado=PE', 'viagem'], ['/municipio?id=2611606', 'municipio=2611606', 'viagem'], ['/ministerio?id=saude', 'ministerio=saude', 'reunião'], ['/parlamentar?id=camara-160541', 'parlamentar=camara-160541', 'audiência']]) {
           await vai(ficha);
           const naFicha = await texto(), bt = pg.locator('#acoes a[href^="/dossie?"]'), cx = await bt.boundingBox();
           await Promise.all([pg.waitForURL(/\/dossie\?/, { timeout: 15000 }), bt.click()]);
@@ -860,12 +976,12 @@ const letraEToque = () => {
         }
         // sem ficha, com o caminho; Brasília é a folha do Distrito Federal; sem nada no endereço, a escolha
         const casos = [];
-        for (const r of ['estado=XX', 'municipio=9999999', 'parlamentar=camara-1']) { await vai('/dossie?' + r); casos.push(await pg.evaluate(() => [!document.querySelector('.dossie'), /não encontrado/.test(document.querySelector('main').textContent), !!document.querySelector('main a[href^="/busca"], main a[href="/estados"]')])); }
+        for (const r of ['estado=XX', 'municipio=9999999', 'parlamentar=camara-1', 'ministerio=nenhum']) { await vai('/dossie?' + r); casos.push(await pg.evaluate(() => [!document.querySelector('.dossie'), /não encontrado/.test(document.querySelector('main').textContent), !!document.querySelector('main a[href^="/busca"], main a[href="/estados"], main a[href="/governo"]')])); }
         await vai('/dossie?municipio=5300108'); await pg.waitForSelector('.dossie:not(.d-sonda)', { timeout: 20000 });
         const df = await pg.evaluate(() => [location.search, document.querySelector('.dossie h1').textContent]);
         await vai('/dossie');
-        const esc = await pg.evaluate(() => [document.querySelectorAll('a[href^="/dossie?estado="]').length, !!document.querySelector('main a[href="/municipios"]'), !!document.querySelector('main a[href="/congresso/bancadas"]')]);
-        confere(casos.every(c => c.every(Boolean)) && df.join() === '?estado=DF,Distrito Federal' && esc.join() === '27,true,true', `${L} endereço sem ficha diz onde procurar, Brasília abre a folha do Distrito Federal e a página sem nada oferece os 27 estados`, { casos, df, esc });
+        const esc = await pg.evaluate(() => [document.querySelectorAll('a[href^="/dossie?estado="]').length, !!document.querySelector('main a[href="/municipios"]'), !!document.querySelector('main a[href="/congresso/bancadas"]'), !!document.querySelector('main a[href="/governo"]')]);
+        confere(casos.every(c => c.every(Boolean)) && df.join() === '?estado=DF,Distrito Federal' && esc.join() === '27,true,true,true', `${L} endereço sem ficha diz onde procurar, Brasília abre a folha do Distrito Federal e a página sem nada oferece os 27 estados`, { casos, df, esc });
       } catch (e) { confere(false, `${L} dossiê`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
@@ -1673,11 +1789,11 @@ const letraEToque = () => {
               const tops = links.map(r => Math.round(r.top)), menu = document.getElementById('menuBt').offsetParent !== null, marca = document.querySelector('.cs__marca').getBoundingClientRect(), busca = [document.getElementById('buscaTopo'), document.getElementById('buscaBt')].some(e => e.offsetParent !== null);
               return { n: links.length, menu, busca, alt: Math.round(document.getElementById('cs').getBoundingClientRect().height / P.zoom()), encosta: links.some(r => r.left < marca.right), linhas: new Set(tops.map(t => Math.round(t / 8))).size, dif: Math.max(...tops) - Math.min(...tops), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
             });
-            if (!(m.n === 4 ? m.dif <= 4 && !m.menu && !m.encosta : m.n === 0 && m.menu) || !m.busca || m.alt > 76 || m.sobra > 0) ruins.push({ w, y, ...m });
+            if (!(m.n === 5 ? m.dif <= 4 && !m.menu && !m.encosta : m.n === 0 && m.menu) || !m.busca || m.alt > 76 || m.sobra > 0) ruins.push({ w, y, ...m });
           }
         }
       } catch (e) { ruins.push({ erro: e.message.slice(0, 200) }); }
-      confere(!ruins.length, 'cabeçalho do computador numa linha só, com as quatro áreas (ou o botão Menu, nas telas menores) e a busca, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
+      confere(!ruins.length, 'cabeçalho do computador numa linha só, com as cinco áreas (ou o botão Menu, nas telas menores) e a busca, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
       await ctx.close();
       // as abas das fichas aparecem assim que a página abre, no computador pequeno e no celular, e o endereço com uma aba já mostra o conteúdo
       // dela; o retrato, o mapa e as posições são o começo da primeira aba
@@ -1832,6 +1948,7 @@ const letraEToque = () => {
             cargo('Presidente da Câmara', 'presidente da câmara'); cargo('Presidente do Senado', 'presidente do senado'); cargo('Líder do Governo', 'líder do governo');
             if (h) { let id = 0; const i = h.id.findIndex((d, i) => { id += d; return h.situacao[i] === '1' && m.slice(0, 200).some(x => +x[0] === id); }), c = m.find(x => +x[0] === id); if (i >= 0) l.push([`prefeito de ${c[1]} ${c[2]}`, ['/municipio?id=' + c[0]]]); }
             l.push(['emendas', ['/emendas']], ['vetos', ['/congresso/prazos?aba=vetos']], ['glossário', ['/sobre#glossario']]);
+            for (const [q, id] of [['fazenda', 'fazenda'], ['mec', 'educacao'], ['itamaraty', 'relacoes-exteriores'], ['ministro da saúde', 'saude']]) l.push([q, ['/ministerio?id=' + id]]);
             const ind = await P.indiceLeve(), menu = [...document.querySelectorAll('#nav a[href^="/"]')].map(a => [a.textContent.trim(), a.getAttribute('href')]).filter(([t]) => t !== 'Resumo');   // "Resumo" é a primeira aba de Emendas, e não o nome de uma página
             return { l, menu: menu.length, semPagina: menu.filter(([t, u]) => !P.procurar(ind, t).itens.slice(0, 7).some(x => x.t === 'a' && (x.id === u || x.id.split('#')[0] === u))) };
           });

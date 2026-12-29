@@ -1,5 +1,5 @@
-/* Dossiê de uma folha: /dossie?estado=PE, ?municipio=2611606 ou ?parlamentar=camara-123. É o que a ficha tem de mais útil antes de uma
-   viagem ou de uma audiência, numa página A4 que se imprime, vira PDF ou sai como um arquivo HTML só. Os números vêm dos mesmos recortes
+/* Dossiê de uma folha: /dossie?estado=PE, ?municipio=2611606, ?parlamentar=camara-123 ou ?ministerio=saude. É o que a ficha tem de mais útil
+   antes de uma viagem, de uma audiência ou de uma reunião, numa página A4 que se imprime, vira PDF ou sai como um arquivo HTML só. Os números vêm dos mesmos recortes
    e das mesmas contas das fichas: aqui só se escolhe o que cabe.
    A folha se ajusta sozinha (ajusta): a maior letra em que o essencial cabe; se nem na menor couber, saem as últimas linhas dos quadros
    compridos, com o resto somado; sobrando espaço, entram os quadros extras. A tela, o papel e o arquivo mostram a mesma folha. */
@@ -295,9 +295,50 @@
     };
   }
 
+  // ---------- reunião ou entrevista: o ministério ----------
+  async function doMinisterio(slug) {
+    const [d, RES, D] = await Promise.all([json(`governo/${slug}.json`), P.resumosDe('governo'), TM.carrega().catch(() => null)]);
+    const a = d.ano, o = d.orc[a], e = d.em[a], cn = d.cn, t = d.titular, x = d.anuncio, c = d.nconv[a] || [0, 0], coleta = String(d.fontes.ind.atualizado_em).slice(0, 10), temas = d.temas.map(k => esc(k[1])).join('; ');
+    const lv = o && GV.livre(o.cat), pago = (v, tot) => v > 0 ? `${GV.fatia(v, tot)} já pagos` : 'nada pago ainda', cat = o ? Object.entries(GV.CATEGORIAS).filter(([k]) => o.cat[k] && o.cat[k][0] > 0) : [], maior = cat.length && Math.max(...cat.map(([k]) => o.cat[k][0]));
+    const trata = (k, ementa, tam = 120) => esc(curto(RES[k] || enxuta(ementa, tam), tam)), autor = i => { const y = d.autores[i] || {}; return `${Q.lPar(y.pid, y.n || 'Autor não informado')}${y.t === 'parlamentar' ? sigla(y.partido) : ''}`; };
+    const resto = i => outros('Os outros programas', R(lv[0] - soma(o.livre.slice(0, i), 1))), livres = o ? o.livre.filter(y => y[1] >= .01 * lv[0]) : [], temMais = o && lv[0] - soma(livres, 1) > 0;
+    const espera = d.ind.filter(y => y.sit === 'espera').sort((y, z) => y.data.localeCompare(z.data)), v = d.divide, conta = i => { const k = {}; d.conv.forEach(g => g.q.forEach(p => { if (p[i]) k[p[i]] = (k[p[i]] || 0) + 1; })); return Object.entries(k).sort((y, z) => z[1] - y[1]); };
+    const porP = conta(5), porSit = conta(9), novo = g => g.q.slice().sort((y, z) => z[2].localeCompare(y[2]))[0], ligadas = d.ligadas.map(y => y[1] || y[0]);
+    // o prazo de cada medida provisória e de cada projeto à espera de sanção e, depois, os vetos que o Congresso ainda não votou
+    const prazo = ([tipo, chave, rot, fim, , apelido, ementa]) => item(`${P.lProp(chave, rot)} <em>${tipo === 'mp' ? 'fim da validade' : 'sanção ou veto'}</em>`, apelido ? esc(apelido) : trata(chave, ementa), fim ? data(fim) : 'sem data');
+    const veto = ([, , rot, , , assunto, ementa, tranca, url]) => item(`${url ? `<a href="${esc(url)}">${esc(rot)}</a>` : esc(rot)}${tranca ? ' <em>tranca a pauta</em>' : ''}`, esc(curto(assunto || ementa, 120)));
+    const casas = ['camara', 'senado'], voto = (casa, k) => { const s = D && TM.soma(D.casas[casa].temas[k] || {}); return s && s.v ? pc(s.x, 0) : '–'; };
+
+    return {
+      tipo: 'Dossiê de reunião', nome: d.nome, ficha: '/ministerio?id=' + slug, caminho: '/dossie?ministerio=' + slug,
+      alto: `<h1>${esc(d.nome)}</h1><p class="d-sub">${v ? (v.parte ? `Saiu do ministério ${esc(v.com)} em ${data(v.em)}. O orçamento soma os órgãos que vieram para cá.` : `Em ${data(v.em)}, parte da pasta virou o ministério ${esc(v.com)}.`) : d.orc_em ? `Sem orçamento próprio na lei: as despesas ficam no da ${esc(d.orc_em)}.` : temas ? `No Congresso: ${temas}.` : esc(d.sigla)}</p>`,
+      nums: [o && [`Orçamento de ${a}`, R(o.t[0]), pago(o.t[2], o.t[0])], lv && lv[0] > 0 && ['Dinheiro livre', R(lv[0]), `${GV.fatia(lv[0], o.t[0])} do orçamento`], e && [`Emendas de ${a}`, R(e.t[1]), `empenhados, ${pago(e.t[2], e.t[1])}`],
+        d.conv.length && ['Convocações pedidas', n(c[0]), `em ${a}${c[1] ? `, sobre ${plural(c[1], 'assunto', 'assuntos')}` : ''}`], d.conv.length && !o && [`Desde ${d.anos[0]}`, n(GV.conta(d.conv)), `sobre ${plural(d.conv.length, 'assunto', 'assuntos')}`]].filter(Boolean),
+      quadros: [
+        { t: 'Quem é quem', c: 'd-def', col: 0, l: [t && def('À frente', `${Q.lPar(t.pid, t.nome)}${t.interino ? ', interinamente' : ''}`, `${t.desde ? `desde ${data(t.desde)}` : ''}${x && x.fica ? `${t.desde ? '; ' : ''}continua depois de ${data(x.assume)}` : ''}`), x && !x.fica && def(GV.passou(x) ? 'Posse marcada' : `A partir de ${data(x.assume)}`, Q.lPar(x.pid, x.nome), `${GV.passou(x) ? `para ${data(x.assume)}, no ` : ''}anúncio de ${data(x.data)}`),
+          ligadas.length && def('Órgãos ligados', ligadas.length > 14 ? `${n(ligadas.length)}, na ficha` : ligadas.map(y => `<span class="d-nq">${esc(y)}</span>`).join(', '))].filter(Boolean) },
+        o && { t: `Orçamento de ${a}, pela natureza do gasto`, s: 'Autorizado e, em tom escuro, já pago', sai: 3, l: cat.map(([k, [nome]]) => lin(nome, R(o.cat[k][0]), o.cat[k][0], maior, o.cat[k][2])) },
+        livres.length && { t: 'Para onde vai o dinheiro livre', s: 'Gasto que o ministério decide, com o Novo PAC, por programa', k: 5, min: 3, sai: 2, l: livres.map(y => lin(esc(y[0]), R(y[1]), y[1], livres[0][1], y[3])).concat(temMais ? [resto(livres.length)] : []), resto: (q, i) => resto(i) },
+        e && e.na > 1 && { t: 'Quem mais mandou emendas', s: `Empenhado em ${a} e, em tom escuro, já pago`, k: 6, min: 3, sai: 4, l: e.aut.map(([i, , emp, pg]) => lin(autor(i), R(emp), emp, e.aut[0][2], pg)), resto: (q, i) => outros(`Outros ${n(e.na - i)} autores`, R(e.t[1] - soma(e.aut.slice(0, i), 2))) },
+        cn && cn.frente.length && { t: `<b>${plural(cn.frente.length, 'prazo', 'prazos')}</b> no Congresso`, s: d.temas.length > 1 ? 'Nos temas da pasta, do que vence primeiro ao último' : 'No tema da pasta, do que vence primeiro ao último', c: 'd-lis', k: 5, min: 3, sai: 1, l: cn.frente.map(prazo), resto: q => item(`Mais ${n(q)}, na ficha`) },
+        cn && cn.vetos.length && { t: `<b>${plural(cn.vetos.length, 'veto', 'vetos')}</b> à espera do Congresso`, c: 'd-lis', k: 3, min: 2, sai: 6, l: cn.vetos.map(veto), resto: q => item(`Mais ${n(q)}, na ficha`) },
+        d.conv.length && { t: 'Últimos pedidos de convocação', s: 'Feitos por parlamentares para o ministro ir à Câmara ou ao Senado', c: 'd-lis', k: 5, min: 3, sai: 1, l: d.conv.slice(0, 12).map(g => { const p = novo(g); return item(esc(curto(g.s ? P.maiuscula(g.s) : g.e, 130)), `${GV.assina(p)}. ${esc(d.situacoes[p[9]])}${g.q.length > 1 ? `, com mais ${plural(g.q.length - 1, 'pedido igual', 'pedidos iguais')}` : ''}`, data(p[2])); }), resto: () => item(`Os outros estão na ficha: ${n(GV.conta(d.conv))} pedidos desde ${d.anos[0]}`) },
+        espera.length && { t: `<b>${plural(espera.length, 'indicação', 'indicações')}</b> à espera do Senado`, c: 'd-lis', k: 3, min: 2, sai: 5, l: espera.map(y => item(esc(y.nome || curto(y.ementa, 90)), esc(curto(P.maiuscula(y.cargo || ''), 110)), `há ${plural(GV.dias(y.data, coleta), 'dia', 'dias')}`)), resto: q => item(`Mais ${n(q)}, na ficha`) },
+        cn && cn.ult.length && { t: 'Últimos projetos votados', s: 'No Plenário das duas Casas, com os votos Sim e Não', extra: 1, c: 'd-lis', k: 4, min: 2, l: cn.ult.map(y => item(`${P.lVot(y.id, y.rot)} <em>${y.casa === 'camara' ? 'Câmara' : 'Senado'}, ${data(y.data)}</em>`, trata(y.prop, y.ementa, 110), y.sec || y.s == null ? '' : `${n(y.s)} a ${n(y.n)}`)) },
+        cn && D && { t: 'Voto com o governo', s: `Média desde ${d.anos[0]}, nas votações em que ele orientou`, extra: 1, c: 'd-banc', cab: cab('Tema', 'Câmara', 'Senado'), l: [...d.temas.map(([k, nome]) => [esc(nome), k]), ['Todos os temas', TM.TODAS]].map(([nome, k]) => `<tr><td>${nome}</td>${casas.map(casa => val(voto(casa, k))).join('')}</tr>`) },
+        e && e.acao.length > 1 && { t: 'Para que foram as emendas', s: `Ação do orçamento, em ${a}`, extra: 1, k: 5, min: 3, l: e.acao.map(([nome, , emp, pg]) => lin(esc(nome), R(emp), emp, Math.max(...e.acao.map(y => y[2])), pg)), resto: (q, i) => outros('As outras ações', R(e.t[1] - soma(e.acao.slice(0, i), 2))) },
+        porP.length > 1 && { t: 'Quem mais pede a convocação', s: `Pedidos por partido de quem assina primeiro, desde ${d.anos[0]}`, extra: 1, k: 6, min: 3, l: porP.map(([s, k]) => lin(esc(part(s)), n(k), k, porP[0][1])), resto: (q, i) => outros(`Outros ${n(q)} partidos`, n(soma(porP.slice(i), 1))) },
+        !o && porSit.length > 1 && { t: 'Em que pé estão os pedidos', s: 'Última situação que a Casa registrou', extra: 1, l: porSit.map(([s, k]) => lin(esc(d.situacoes[s]), n(k), k, porSit[0][1])) },
+      ],
+      fontes: l => fontes([o && [d.fontes.orc.fontes[0], `orçamento lido em ${data(d.fontes.orc.atualizado_em)}`], e && ['Portal da Transparência (CGU)', 'emendas'], t && [t.fonte.replace(/, da .*/, ''), 'quem está à frente'], x && [x.fonte, 'anúncio dos ministros'], ligadas.length && ['Siorg', 'órgãos ligados'],
+        (d.conv.length || cn || espera.length) && ['Câmara dos Deputados e Senado Federal', [d.conv.length && 'convocações', cn && 'prazos, vetos e votações', espera.length && 'indicações'].filter(Boolean).join(', ')]], d.fontes.conv.atualizado_em, l).replace(' Emenda paga já está dentro dos repasses.', d.conv.length ? ' O pedido de convocação só vale depois de aprovado.' : ''),
+    };
+  }
+
   // ---------- a página ----------
   const TIPOS = { estado: [v => v.toUpperCase(), doEstado, 'estado/', 'Estado não encontrado', 'Escolha na <a href="/estados">lista de estados</a>.'], municipio: [v => v, doMunicipio, 'municipio/', 'Município não encontrado', 'Procure a cidade na <a href="/busca">busca</a> ou na <a href="/municipios">lista de municípios</a>.'],
-    parlamentar: [v => v, doParlamentar, 'parlamentar/', 'Parlamentar não encontrado', 'Procure pelo nome na <a href="/busca">busca</a> ou nas <a href="/congresso/bancadas">bancadas</a>.'] };
+    parlamentar: [v => v, doParlamentar, 'parlamentar/', 'Parlamentar não encontrado', 'Procure pelo nome na <a href="/busca">busca</a> ou nas <a href="/congresso/bancadas">bancadas</a>.'],
+    ministerio: [v => v, doMinisterio, 'governo/', 'Ministério não encontrado', 'Escolha na <a href="/governo">lista de ministérios</a>.'] };
   const tipo = Object.keys(TIPOS).find(k => P.param(k));
   if (tipo) {
     const [ajeita, monta, registro, titulo, procure] = TIPOS[tipo];
@@ -308,9 +349,9 @@
 
   function escolha() {
     cx.className = 'fch';
-    cx.innerHTML = `<section class="cab"><div><h1>Dossiê de uma folha</h1><p class="cab__sub">Uma página A4 com o que importa antes de uma viagem ou de uma audiência, para imprimir, guardar em PDF ou mandar como arquivo. Ele também está nas fichas, no botão Dossiê.</p></div></section>
+    cx.innerHTML = `<section class="cab"><div><h1>Dossiê de uma folha</h1><p class="cab__sub">Uma página A4 com o que importa antes de uma viagem, de uma audiência ou de uma reunião, para imprimir, guardar em PDF ou mandar como arquivo. Ele também está nas fichas, no botão Dossiê.</p></div></section>
       ${Q.fx(Q.q('g', 'Viagem a um estado', 'Quem governa, bancada, prefeituras, emendas por pagar e requisitos do CAUC', `<ul class="d-esc">${Object.entries(P.UFS).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')).map(([uf, nome]) => `<li><a class="lnk" href="/dossie?estado=${uf}">${esc(nome)}</a></li>`).join('')}</ul>`),
-        Q.q('p', 'Viagem a uma cidade ou audiência', 'Abra a ficha da cidade ou do parlamentar e use o botão Dossiê', '<p style="margin-top:16px"><a class="bt" href="/municipios">Escolher a cidade</a></p><p style="margin-top:12px"><a class="bt" href="/congresso/bancadas">Escolher o parlamentar</a></p>'))}`;
+        Q.q('p', 'Cidade, audiência ou reunião', 'Abra a ficha da cidade, do parlamentar ou do ministério e use o botão Dossiê', ['<a class="bt" href="/municipios">Escolher a cidade</a>', '<a class="bt" href="/congresso/bancadas">Escolher o parlamentar</a>', '<a class="bt" href="/governo">Escolher o ministério</a>'].map((x, i) => `<p style="margin-top:${i ? 12 : 16}px">${x}</p>`).join('')))}`;
   }
 
   async function mostra(d) {

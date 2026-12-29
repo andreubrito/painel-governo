@@ -359,12 +359,18 @@
   async function minhaLista() {
     const caixa = el('hojeLista');
     const l = P.lista();
-    el('hojeListaTxt').textContent = l.length ? 'O que você marcou em “Acompanhar”, guardado neste navegador.' : 'Sua lista está vazia. Use “Acompanhar” nas fichas de parlamentares, partidos, proposições, municípios e estados: o que você marcar aparece aqui, guardado neste navegador.';
+    el('hojeListaTxt').textContent = l.length ? 'O que você marcou em “Acompanhar”, guardado neste navegador.' : 'Sua lista está vazia. Use “Acompanhar” nas fichas de parlamentares, partidos, proposições, ministérios, municípios e estados: o que você marcar aparece aqui, guardado neste navegador.';
     el('lista').classList.toggle('so-tela', !l.length);   // lista vazia não vai para o papel
     if (!l.length) { caixa.innerHTML = ''; return; }
     // as linhas de emenda da cidade guardam o número do autor e o dia contado de uma data zero: nomes.json traz os dois
     const nomes = l.some(x => x.tipo === 'municipio') ? await json('nomes.json').catch(() => null) : null;
+    const gov = l.some(x => x.tipo === 'ministerio') ? await json('governo.json').catch(() => null) : null;
     const linhas = await Promise.all(l.map(async x => {
+      if (x.tipo === 'ministerio') {
+        const m = gov && gov.pastas.find(p => p.slug === x.id), t = m && m.titular, a = m && m.anuncio;
+        return { x, txt: m ? [t && `À frente: ${esc(t.nome)}${t.interino ? ', interinamente' : ''}`, a && !a.fica && (P.hojeISO() > a.assume ? `Posse de ${esc(a.nome)} marcada para ${data(a.assume)}` : `Em ${data(a.assume)}, assume ${esc(a.nome)}`),
+          m.ind && pl(m.ind, 'indicação à espera do Senado', 'indicações à espera do Senado')].filter(Boolean).join('. ') : '' };
+      }
       if (x.tipo === 'proposicao') {
         try { const p = (await P.fichaDaProposicao(x.id)) || {}; const ult = (p.tramitacao || []).slice(-1)[0];
           const sit = p.sit || (p.camara && p.camara.situacao);
@@ -376,8 +382,8 @@
       }
       return { x, txt: '' };
     }));
-    const link = x => x.tipo === 'parlamentar' ? lParl(x.id, x.rotulo) : x.tipo === 'partido' ? lPart(x.id) : x.tipo === 'municipio' ? P.lMun(x.id, x.rotulo) : x.tipo === 'estado' ? P.lEst(x.id, x.rotulo) : lProp(x.id, x.rotulo);
-    caixa.innerHTML = `<ul class="itens">${linhas.map(({ x, txt }) => `<li class="item"><span class="item__quando">${esc({ parlamentar: 'Parlamentar', partido: 'Partido', municipio: 'Município', estado: 'Estado', proposicao: 'Proposição' }[x.tipo] || '')}</span><div class="item__o"><div class="item__tit">${link(x)}</div>${txt ? `<p class="item__txt">${txt}</p>` : ''}</div><span class="item__lado"><button class="lnk" type="button" data-tira="${esc(x.tipo + '|' + x.id)}">Tirar</button></span></li>`).join('')}</ul>
+    const link = x => x.tipo === 'parlamentar' ? lParl(x.id, x.rotulo) : x.tipo === 'partido' ? lPart(x.id) : x.tipo === 'municipio' ? P.lMun(x.id, x.rotulo) : x.tipo === 'estado' ? P.lEst(x.id, x.rotulo) : x.tipo === 'ministerio' ? `<a href="/ministerio?id=${encodeURIComponent(x.id)}">${esc(x.rotulo || x.id)}</a>` : lProp(x.id, x.rotulo);
+    caixa.innerHTML = `<ul class="itens">${linhas.map(({ x, txt }) => `<li class="item"><span class="item__quando">${esc({ parlamentar: 'Parlamentar', partido: 'Partido', municipio: 'Município', estado: 'Estado', ministerio: 'Ministério', proposicao: 'Proposição' }[x.tipo] || '')}</span><div class="item__o"><div class="item__tit">${link(x)}</div>${txt ? `<p class="item__txt">${txt}</p>` : ''}</div><span class="item__lado"><button class="lnk" type="button" data-tira="${esc(x.tipo + '|' + x.id)}">Tirar</button></span></li>`).join('')}</ul>
       <p class="nota"><button class="lnk" type="button" id="listaExp">Exportar a lista</button> · <label class="lnk" style="cursor:pointer">Importar lista<input type="file" id="listaImp" accept=".json,application/json" hidden></label> <span id="listaMsg" role="status"></span></p>`;
     caixa.querySelectorAll('[data-tira]').forEach(b => b.onclick = () => { const [t, i] = b.dataset.tira.split('|'); P.salvarLista(P.lista().filter(x => !(x.tipo === t && x.id === i))); minhaLista(); });
     el('listaExp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(P.lista(), null, 1)], { type: 'application/json' })); a.download = 'minha_lista_painel.json'; a.click(); };
