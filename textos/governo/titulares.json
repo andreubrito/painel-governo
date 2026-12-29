@@ -1,0 +1,39 @@
+{
+  "confirmados": [
+    {"pasta": "agu", "nome": "Jorge Messias", "fonte": "Advocacia-Geral da União", "url": "https://www.gov.br/agu/pt-br/acesso-a-informacao/institucional/quem", "data": "2026-12-29"},
+    {"pasta": "seguranca-publica", "nome": "Wellington César Lima e Silva", "interino": true, "fonte": "Ministério da Justiça e Segurança Pública", "url": "https://www.gov.br/mj/pt-br/assuntos/noticias/conselho-nacional-de-seguranca-publica-faz-balanco-de-2026-e-debate-prioridades-para-2027", "data": "2026-12-15"}
+  ],
+  "assume": "2027-01-05",
+  "anunciados": [
+    {"pasta": "casa-civil", "nome": "Camilo Santana", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "secom", "nome": "Reginaldo Lopes", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "secretaria-geral", "nome": "Guilherme Boulos", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "agu", "nome": "Jorge Messias", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "cgu", "nome": "Vinicius Carvalho", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "desenvolvimento-social", "nome": "Gleisi Hoffmann", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "igualdade-racial", "nome": "Jack Rocha", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "minas-e-energia", "nome": "Rui Costa", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "saude", "nome": "Alexandre Padilha", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "gestao", "nome": "Esther Dweck", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "trabalho", "nome": "Luiz Marinho", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "cultura", "nome": "Margareth Menezes", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "fazenda", "nome": "Luiz Carlos Trabuco", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "seguranca-publica", "nome": "Geraldo Alckmin", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "defesa", "nome": "Márcio Elias Rosa", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "relacoes-exteriores", "nome": "Audo Araújo Faleiro", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"pasta": "cidades", "nome": "Gilberto Kassab", "fonte": "Agência Brasil", "data": "2026-12-26", "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-kassab-em-cidades-e-fatima-bezerra-na-pasta-de-mulheres"},
+    {"pasta": "mulheres", "nome": "Fátima Bezerra", "fonte": "Agência Gov", "data": "2026-12-26", "url": "https://agenciagov.ebc.com.br/noticias/202612/presidente-lula-anuncia-fatima-bezerra-como-nova-ministra-das-mulheres"}
+  ],
+  "novas": [
+    {"nome": "Secretaria de Projetos Estratégicos para o Desenvolvimento e Soberania", "titular": "Miriam Belchior", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
+    {"nome": "Ministério dos Direitos e Proteção à Pessoa Idosa", "titular": "Benedita da Silva", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"}
+  ],
+  "antigos": [
+    {"nome": "Rui Costa", "pasta": "casa-civil", "ate": "2026-12-31"},
+    {"nome": "Gonçalves Dias", "pasta": "gsi", "ate": "2023-12-31"},
+    {"nome": "Flávio Dino", "pasta": "justica", "ate": "2024-01-31"},
+    {"nome": "Nísia Verônica Trindade Lima", "pasta": "saude", "ate": "2025-12-31"},
+    {"nome": "Sônia Guajajara", "pasta": "povos-indigenas", "ate": "2026-12-31"},
+    {"nome": "Silvio Almeida", "pasta": "direitos-humanos", "ate": "2024-12-31"}
+  ]
+}

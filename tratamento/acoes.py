@@ -81,6 +81,22 @@ ACOES = {
     "APOIO A REALIZACAO DE ESTUDOS, PROJETOS E OBRAS DOS ENTES FEDERADOS PARA CONTENCAO": "Contenção de cheias e erosões",
     "PROMOCAO, PROTECAO E RECUPERACAO DA SAUDE INDIGENA": "Saúde indígena",
     "MULTIPLO": "Ação não informada na fonte",
+    # as que ficam em "Outros encargos especiais" no orçamento dos ministérios (área Governo). As quatro do óleo diesel são medidas
+    # provisórias seguidas para o mesmo fim
+    "SUBVENCAO ECONOMICA AOS PRODUTORES E IMPORTADORES DE OLEO DIESEL": "Subvenção ao óleo diesel",
+    "SUBVENCAO ECONOMICA A PRODUCAO E A IMPORTACAO DE OLEO DIESEL": "Subvenção ao óleo diesel",
+    "SUBVENCAO ECONOMICA A COMERCIALIZACAO DE OLEO DIESEL": "Subvenção ao óleo diesel",
+    "SUBVENCAO ECONOMICA A IMPORTACAO DE OLEO DIESEL": "Subvenção ao óleo diesel",
+    "SUBVENCAO ECONOMICA A PRODUCAO E A IMPORTACAO DE COMBUSTIVEIS DERIVADOS": "Subvenção a outros derivados de petróleo",
+    "SUBVENCAO ECONOMICA AOS PRODUTORES E AS COOPERATIVAS DE PRODUTORES DE BIOCOMBUSTIVEIS": "Subvenção a biocombustíveis",
+    "SUBVENCAO ECONOMICA A IMPORTACAO DE GAS LIQUEFEITO": "Subvenção ao gás de cozinha",
+    "SUBVENCAO ECONOMICA AOS PRODUTORES INDEPENDENTES DE CANA": "Subvenção a produtores de cana do Nordeste",
+    "INTEGRALIZACAO DE COTAS PELA UNIAO EM FUNDO PRIVADO COM O OBJETIVO DE CUSTEAR E GERIR POUPANCA": "Pé-de-Meia, a poupança do ensino médio",
+    "INTEGRALIZACAO DE COTAS PELA UNIAO EM FUNDO PRIVADO COM O OBJETIVO DE APOIAR A RECUPERACAO DE INFRAESTRUTURA": "Fundo de reconstrução após desastres climáticos",
+    "APOIO FINANCEIRO REEMBOLSAVEL MEDIANTE CONCESSAO DE EMPRESTIMO A EMPRESAS PRESTADORAS DE SERVICOS AEREOS": "Empréstimos a empresas aéreas",
+    "COBERTURA DE DESPESAS DE ADMINISTRACAO E DE DESPESAS OPERACIONAIS DO FUNDO NACIONAL DE DESENVOLVIMENTO CIENTIFICO": "Administração do fundo de ciência e tecnologia",
+    "PARTICIPACAO DA UNIAO EM PROJETOS DE CONCESSOES RODOVIARIAS": "Aportes em concessões de rodovias",
+    "PARTICIPACAO DA UNIAO EM PROJETOS DE CONCESSOES FERROVIARIAS": "Aportes em concessões de ferrovias",
 }
 
 # a "função" do orçamento; quatro nomes mudam para o que a pessoa entende

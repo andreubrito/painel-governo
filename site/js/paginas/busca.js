@@ -1,11 +1,11 @@
-/* Busca: parlamentares, prefeitos, governadores eleitos, municípios, estados, partidos, comissões, proposições e as páginas do painel.
+/* Busca: parlamentares, ministérios, prefeitos, governadores eleitos, municípios, estados, partidos, comissões, proposições e as páginas do painel.
    Nomes, siglas, cargos e nomes de uso das proposições ("Reforma tributária") vêm do índice leve (busca.json), o mesmo das sugestões do cabeçalho.
    O número de uma proposição lê só a fatia dela. O índice das ementas (busca_proposicoes.json, o arquivo pesado) só é
    baixado quando a busca precisa dele: tipo Proposições, "só do Executivo", nenhum nome encontrado ou a pedido. */
 (function () {
   'use strict';
   const { esc, json, num, semAcento, chaveDeTexto, rotProp, lProp } = P;
-  const GRUPOS = { a: 'Páginas do painel', p: 'Parlamentares', g: 'Partidos', e: 'Estados', u: 'Municípios', h: 'Prefeitos e governadores', c: 'Comissões', r: 'Proposições' };
+  const GRUPOS = { a: 'Páginas do painel', p: 'Parlamentares', o: 'Ministérios', g: 'Partidos', e: 'Estados', u: 'Municípios', h: 'Prefeitos e governadores', c: 'Comissões', r: 'Proposições' };
   let leve = null, pesado = null, meta = null, vez = 0;
   const el = id => document.getElementById(id);
 
@@ -41,7 +41,7 @@
     const q = P.param('q', '').trim(), tipo = P.param('tipo', ''), soExec = P.param('exec') === '1', pediuEmentas = P.param('ementas') === '1';
     const minha = ++vez, alvo = el('buscaRes');
     el('buscaTit').textContent = q ? `Resultados para “${q}”` : 'Buscar';
-    if (!q) { alvo.innerHTML = '<p class="vazio">Digite um nome, um cargo, uma cidade, uma sigla, o número de uma proposição ou o nome por que ela é conhecida, como “reforma tributária”.</p>'; fonte(); return; }
+    if (!q) { alvo.innerHTML = '<p class="vazio">Digite um nome, um cargo, um ministério, uma cidade, uma sigla, o número de uma proposição ou o nome por que ela é conhecida, como “reforma tributária”.</p>'; fonte(); return; }
 
     // 1. número de proposição: lê só a fatia dela
     const chave = chaveDeTexto(q);
@@ -57,7 +57,7 @@
     // 2. nomes, siglas e nomes de uso, no índice leve
     const soProp = tipo === 'r' || soExec;
     const r = P.procurar(leve, q, soProp ? 'm' : tipo);
-    const nomes = { a: [], p: [], g: [], e: [], u: [], h: [], c: [], m: [] };
+    const nomes = { a: [], p: [], o: [], g: [], e: [], u: [], h: [], c: [], m: [] };
     r.itens.forEach(it => { if (!soExec || it.exec) nomes[it.t].push(it); });
     // os grupos na ordem do melhor resultado de cada um: "emendas" abre pela página, e "prefeito de caruaru", por quem está no cargo
     const ordem = [...new Set(r.itens.map(it => it.t))].filter(t => t !== 'm');
@@ -97,7 +97,7 @@
   function fonte() {
     if (!meta || !leve) return;
     Promise.resolve(pesado).then(p => {
-      el('buscaFonte').innerHTML = P.fonteDe(['camara', 'senado', 'congresso'].concat(leve.some(x => x.t === 'u') ? ['municipios'] : [], leve.some(x => x.t === 'h') ? ['eleicoes', 'prefeitos_tse'] : []), meta,
+      el('buscaFonte').innerHTML = P.fonteDe(['camara', 'senado', 'congresso'].concat(leve.some(x => x.t === 'o') ? ['ministerios', 'titulares'] : [], leve.some(x => x.t === 'u') ? ['municipios'] : [], leve.some(x => x.t === 'h') ? ['eleicoes', 'prefeitos_tse'] : []), meta,
         `${num(leve.filter(x => x.t !== 'a').length)} nomes no índice` + (p ? ` e ${num(p.length)} proposições` : ''));
     }).catch(() => {});
   }

@@ -5,10 +5,11 @@ window.Q = (function () {
   const { esc } = P;
   const n = (v, d = 0) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const NB = '\u00a0';
-  // dinheiro curto: "R$ 1,23 bi", "R$ 12,3 mi", "R$ 345 mil"; d força as casas decimais
-  const R = (v, d) => v == null || isNaN(v) ? '—' : v < 0 ? '-' + R(-v, d) : v >= 1e9 ? `R$${NB}${n(v / 1e9, d ?? 2)}${NB}bi` : v >= 1e6 ? `R$${NB}${n(v / 1e6, d ?? (v >= 1e8 ? 0 : 1))}${NB}mi` : v >= 1e3 ? `R$${NB}${n(v / 1e3)}${NB}mil` : `R$${NB}${n(v)}`;
+  // dinheiro curto: "R$ 2,51 tri", "R$ 1,23 bi", "R$ 12,3 mi", "R$ 345 mil"; d força as casas decimais. A unidade muda no ponto em
+  // que o arredondamento chegaria a mil da menor: R$ 999.930 é "R$ 1,0 mi", não "R$ 1.000 mil"
+  const R = (v, d) => v == null || isNaN(v) ? '—' : v < 0 ? '-' + R(-v, d) : v >= 999.995e9 ? `R$${NB}${n(v / 1e12, d ?? 2)}${NB}tri` : v >= 999.5e6 ? `R$${NB}${n(v / 1e9, d ?? 2)}${NB}bi` : v >= 999.5e3 ? `R$${NB}${n(v / 1e6, d ?? (v >= 1e8 ? 0 : 1))}${NB}mi` : v >= 1e3 ? `R$${NB}${n(v / 1e3)}${NB}mil` : `R$${NB}${n(v)}`;
   // por extenso, para título: "R$ 25,5 milhões"
-  const Rx = (v, d) => { const t = R(v, d); return /bi$/.test(t) ? t.replace(/bi$/, v >= 2e9 || v < 1e9 ? 'bilhões' : 'bilhão') : t.replace(/mi$/, v >= 2e6 || v < 1e6 ? 'milhões' : 'milhão'); };
+  const Rx = (v, d) => { const t = R(v, d); return /tri$/.test(t) ? t.replace(/tri$/, v >= 2e12 ? 'trilhões' : 'trilhão') : /bi$/.test(t) ? t.replace(/bi$/, v >= 2e9 || v < 1e9 ? 'bilhões' : 'bilhão') : t.replace(/mi$/, v >= 2e6 || v < 1e6 ? 'milhões' : 'milhão'); };
   const inteiro = v => `R$${NB}${n(v)}`;
   const pc = (v, d = 1) => v == null || isNaN(v) ? '—' : `${n(v, d)}%`;
   const plural = (k, s, p) => `${n(k)} ${k === 1 ? s : p}`;
@@ -83,7 +84,7 @@ window.Q = (function () {
   // votação nominal: a barra do placar (Sim cheio, Não claro) e a linha com o que foi a voto, o resultado e a orientação do Governo
   const COR_CASA = { camara: 'cam', senado: 'sen' };
   // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras". Devolve [[assunto, [ids]]]
-  const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Dinheiro federal', ['emendas', 'empenhos', 'transferencias']],
+  const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Governo federal', ['ministerios', 'titulares']], ['Dinheiro federal', ['orcamento', 'emendas', 'empenhos', 'transferencias']],
     ['Municípios e programas', ['municipios', 'perfil', 'mapas', 'carta', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac', 'cauc']], ['Eleições', ['tse', 'eleicoes', 'historico', 'carreiras']],
     ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']]];
   function porTema(ids) {

@@ -39,6 +39,8 @@ FONTES = {
             ("Cadastro de deputados", "/arquivos/deputados/csv/deputados.csv", TESTADO_EM),
             ("Tema de cada proposição, dado pelo Centro de Documentação e Informação da Câmara",
              "/arquivos/proposicoesTemas/csv/proposicoesTemas-{ano}.csv, /api/v2/proposicoes/{id}/temas", "2026-12-29"),
+            ("Pedidos de convocação de ministro, com quem assinou e em que situação estão (tipo \"Requerimento de Convocação de Ministro de Estado\")",
+             "/arquivos/{proposicoes,proposicoesAutores}/csv/{conjunto}-{ano}.csv", "2026-12-29"),
             ("Número anterior da proposição que a Câmara renumerou (dados abertos do Legislativo, documentado em "
              "www2.camara.leg.br/transparencia/dados-abertos/dados-abertos-legislativo/webservices)", "/SitCamaraWS/Proposicoes.asmx/ObterProposicaoPorID?IdProp=", "2026-12-24"),
         ],
@@ -65,6 +67,8 @@ FONTES = {
             ("Autoria de senadores", "/dadosabertos/processo?codigoParlamentarAutor={codigo}&tramitouLegislaturaAtual=S", TESTADO_EM),
             ("Resultado do Plenário e das sessões conjuntas, mês a mês (texto oficial do que se decidiu, com e sem votação nominal)",
              "/dadosabertos/plenario/resultado/mes/{AAAAMMDD}", "2026-12-15"),
+            ("Mensagens da Presidência com indicação de autoridade e o que o Senado decidiu", "/dadosabertos/processo?sigla=MSF&ano=", "2026-12-29"),
+            ("Requerimentos que convocam ministro", "/dadosabertos/processo?sigla={REQ ou RQS}&ano=", "2026-12-29"),
         ],
         "aviso": "Serviços marcados como DEPRECATED na documentação (materia/*, plenario/lista/votacao, senador/*/votacoes) não são usados.",
     },
@@ -277,6 +281,35 @@ FONTES = {
             ("Situação dos municípios", "CSV do conjunto, trocado todo dia útil", "2026-12-29"),
         ],
         "aviso": "O painel mostra os requisitos que o serviço não conseguiu comprovar no dia, para o CNPJ principal do estado ou da prefeitura. A consulta não substitui o extrato oficial, e o que falta pode ser comprovado por documento, direto ao órgão que repassa.",
+    },
+    "orcamento": {
+        "nome": "Ministério do Planejamento e Orçamento — orçamento federal (Siop)",
+        "pagina": "https://www1.siop.planejamento.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos",
+        "documentacao": "https://www1.siop.planejamento.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos_loa",
+        "servicos": [
+            ("Despesa do orçamento de cada ano por órgão, unidade, programa e ação", "https://www1.siop.planejamento.gov.br/downloads/rdf/loa{ano}.parquet", "2026-12-29"),
+            ("Código para conferir se o arquivo veio íntegro", "https://www1.siop.planejamento.gov.br/downloads/rdf/loa{ano}.sha256", "2026-12-29"),
+        ],
+        "aviso": "Vale a divisão da lei do orçamento. O Portal da Transparência soma em alguns ministérios repasses e empréstimos que a lei põe em outros órgãos, e por isso mostra valores maiores para Fazenda, Meio Ambiente, Integração e outros. O pago é o do ano, sem os restos a pagar.",
+    },
+    "ministerios": {
+        "nome": "Siorg — cadastro dos órgãos do governo federal",
+        "pagina": "https://siorg.gov.br/",
+        "documentacao": "https://api.siorg.economia.gov.br/",
+        "servicos": [
+            ("Órgãos e entidades do Executivo federal, com a sigla e o órgão a que cada um está ligado",
+             "https://estruturaorganizacional.dados.gov.br/doc/orgao-entidade/resumida?codigoPoder=1&codigoEsfera=1", "2026-12-29"),
+        ],
+        "aviso": "Entra como pasta o que responde direto à Presidência da República, sem a Vice-Presidência e os dois gabinetes de assessoria do Presidente.",
+    },
+    "titulares": {
+        "nome": "Controladoria-Geral da União — e-Agendas, quem está à frente de cada ministério",
+        "pagina": "https://eagendas.cgu.gov.br/",
+        "documentacao": "https://www.gov.br/cgu/pt-br/assuntos/transparencia-publica/e-agendas",
+        "servicos": [
+            ("Busca pública de autoridades: nome, cargo e data em que assumiu", "https://eagendas.cgu.gov.br/v/pesquisa", "2026-12-29"),
+        ],
+        "aviso": "O painel lê só o nome, o cargo e a data da posse, e nenhum compromisso de agenda. O serviço não tem a Advocacia-Geral da União; o titular dela, e os ministros já anunciados que ainda não assumiram, vêm de notícia oficial, com o endereço e a data na página.",
     },
     "prefeitos_tse": {
         "nome": "Tribunal Superior Eleitoral — prefeitos eleitos, suplementares e registros de partido",

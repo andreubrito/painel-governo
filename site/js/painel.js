@@ -6,7 +6,7 @@
   const CASAS = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' };
   const FONTES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional', tse: 'TSE', discursos: 'Discursos', emendas: 'Portal da Transparência',
     municipios: 'IBGE', empenhos: 'Portal da Transparência (empenhos de emendas)', transferencias: 'Portal da Transparência (repasses)', eleicoes: 'TSE (eleitos e votos por município)', historico: 'TSE (prefeitos desde 2004 e 2º turno desde 2002)', carreiras: 'TSE e Câmara dos Deputados (candidaturas e cargos)',
-    bolsa_familia: 'Ministério do Desenvolvimento e Assistência Social', mcmv: 'Ministério das Cidades', mais_medicos: 'Ministério da Saúde', novo_pac: 'Transferegov.br (Novo PAC)', cauc: 'Tesouro Nacional (CAUC)', carta: 'IBGE (base cartográfica)', perfil: 'IBGE, Atlas do Desenvolvimento Humano, Inep, Ministério da Saúde e Tesouro Nacional',
+    bolsa_familia: 'Ministério do Desenvolvimento e Assistência Social', mcmv: 'Ministério das Cidades', mais_medicos: 'Ministério da Saúde', novo_pac: 'Transferegov.br (Novo PAC)', cauc: 'Tesouro Nacional (CAUC)', orcamento: 'Ministério do Planejamento e Orçamento (Siop)', ministerios: 'Siorg (órgãos do governo federal)', titulares: 'e-Agendas (Controladoria-Geral da União)', carta: 'IBGE (base cartográfica)', perfil: 'IBGE, Atlas do Desenvolvimento Humano, Inep, Ministério da Saúde e Tesouro Nacional',
     prefeitos_tse: 'TSE (prefeitos e dirigentes de partido)', cadsuas: 'CadSUAS (MDS)', digisus: 'DigiSUS (Ministério da Saúde)', diarios_municipais: 'Diários oficiais dos municípios', noticias_prefeitos: 'Imprensa (Projeto GDELT)', sites_prefeituras: 'Sites das prefeituras' };
   const UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
   // "de Pernambuco", "da Bahia", "do Acre"
@@ -338,7 +338,7 @@
       if (!ls.length) { caixa.innerHTML = `<p class="vazio">${vazio}</p>`; return; }
       const ordenaveis = op.colunas.filter(c => !c.semOrdem);
       const semOrdemEscolhida = !(st.col && ordenaveis.some(c => c.id === st.col));
-      const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label class="campo"><span>Ordenar por</span><select class="sel" data-ordem>${semOrdemEscolhida ? '<option value="">ordem da fonte</option>' : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rot)}</option>`).join('')}</select></label>`
+      const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label class="campo"><span>Ordenar por</span><select class="sel" data-ordem>${semOrdemEscolhida ? '<option value="">ordem da fonte</option>' : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rotOrdem || c.rot)}</option>`).join('')}</select></label>`
         + `<button class="bt" type="button" data-dir aria-label="Inverter a ordem, agora ${st.dir === 'asc' ? 'crescente' : 'decrescente'}"${semOrdemEscolhida ? ' disabled' : ''}>${st.dir === 'asc' ? '▲' : '▼'}</button></span>` : '';
       let corpo;
       if (blocos) {
@@ -453,8 +453,8 @@
     const b = document.createElement('button');
     b.className = 'bt'; b.type = 'button'; b.innerHTML = '<span class="so-desk">Imprimir ou&nbsp;</span>PDF'; b.setAttribute('aria-label', 'Imprimir ou PDF'); b.title = 'Imprime a aba aberta, ou salva em PDF';
     b.onclick = () => window.print();
-    const d = document.createElement('a');   // o dossiê de uma folha existe para estes três
-    if (['estado', 'municipio', 'parlamentar'].includes(tipo)) { d.className = 'bt'; d.textContent = 'Dossiê'; d.title = 'O principal em uma página A4, para levar à viagem ou à audiência'; d.href = `/dossie?${tipo}=${encodeURIComponent(id)}`; }
+    const d = document.createElement('a');   // o dossiê de uma folha existe para estes quatro
+    if (['estado', 'municipio', 'parlamentar', 'ministerio'].includes(tipo)) { d.className = 'bt'; d.textContent = 'Dossiê'; d.title = 'O principal em uma página A4, para levar à viagem, à audiência ou à reunião'; d.href = `/dossie?${tipo}=${encodeURIComponent(id)}`; }
     document.getElementById('acoes').append(...[botaoAcompanhar(tipo, id, rotulo), d.href && d, b].filter(Boolean));
   }
   // o texto do método é o mesmo em várias páginas: fica recolhido, com o caminho para a explicação inteira. No papel ele sai aberto
@@ -645,8 +645,9 @@
   }
 
   // ---------- busca: índice leve, sugestões e tolerância a erro de digitação ----------
-  // busca.json é o índice leve: parlamentares (p; o sexto campo traz os cargos no Congresso), partidos (g), comissões (c) e proposições com
-  // nome de uso (m; o sexto campo diz se é do Executivo). Cada item: [tipo, id, rótulo, descrição, chave de busca].
+  // busca.json é o índice leve: parlamentares (p; o sexto campo traz os cargos no Congresso), partidos (g), comissões (c), ministérios (o; o
+  // sexto campo traz os nomes curtos e a sigla) e proposições com nome de uso (m; o sexto campo diz se é do Executivo). Cada item: [tipo, id,
+  // rótulo, descrição, chave de busca].
   // busca_municipios.json acrescenta os municípios (u), do mais para o menos populoso, e os estados (e); busca_prefeitos.json, os prefeitos e
   // os governadores eleitos (h); PAGINAS, as páginas do painel (a). As ementas ficam em busca_proposicoes.json, que só a página de resultados
   // carrega, e só quando precisa.
@@ -668,6 +669,9 @@
     ['/congresso/bancadas#camara-blocos', 'Blocos e federações', 'Quem forma cada um', 'blocos|bloco|federacoes|federacao'],
     ['/congresso/bancadas#trocas', 'Trocas de partido', 'Quem mudou nos últimos seis meses', 'trocas de partido|troca de partido|mudancas de partido|migracao partidaria'],
     ['/congresso/bancadas?aba=comissoes', 'Comissões', 'Quem preside e quem compõe cada uma', 'comissoes|comissao|comissoes permanentes'],
+    ['/governo', 'Ministérios', 'Quem está à frente, orçamento, emendas e pedidos de convocação', 'governo|ministerios|ministerio|ministros|ministro|ministra|ministras|esplanada|orcamento dos ministerios|orcamento'],
+    ['/governo?aba=convocacoes', 'Pedidos de convocação', 'Ministros chamados a se explicar no Congresso', 'pedidos de convocacao|convocacao|convocacoes|convocacao de ministro|convocacoes de ministros'],
+    ['/governo?aba=indicacoes', 'Indicações ao Senado', 'Embaixadas, agências e tribunais, e a fila de espera', 'indicacoes ao senado|indicacoes|indicacao|sabatinas|sabatina|embaixadores|embaixador|agencias reguladoras'],
     ['/emendas', 'Emendas parlamentares', 'Quanto foi empenhado e pago', 'emendas|emenda|emendas parlamentares|orcamento'],
     ['/emendas?aba=autores', 'Emendas por autor', 'Todos os autores, do maior ao menor', 'emendas por autor|emendas por parlamentar|emendas por deputado|emendas por senador'],
     ['/emendas?aba=partidos', 'Emendas por partido', 'Quanto cada bancada empenhou', 'emendas por partido'],
@@ -681,7 +685,7 @@
     ['/municipios?aba=prefeitos', 'Prefeitos', 'Quem está no cargo e o partido', 'prefeitos|prefeito|prefeita|prefeitas|prefeituras|prefeitura'],
     ['/municipios?aba=repasses', 'Repasses da União', 'O que a União pagou a cada prefeitura', 'repasses da uniao|repasses|repasse|transferencias'],
     ['/municipios?aba=programas', 'Programas federais', 'Bolsa Família, Minha Casa, Mais Médicos e Novo PAC', 'programas federais|programas|bolsa familia|minha casa minha vida|mais medicos|novo pac|pac'],
-    ['/dossie', 'Dossiê de uma folha', 'Estado, cidade ou parlamentar em uma página A4', 'dossie|dossies|dossie de uma folha|uma folha|folha|viagem|audiencia'],
+    ['/dossie', 'Dossiê de uma folha', 'Estado, cidade, parlamentar ou ministério em uma página A4', 'dossie|dossies|dossie de uma folha|uma folha|folha|viagem|audiencia|reuniao'],
     ['/coalizoes', 'Simulador de coalizões', 'Que partidos fazem maioria em 2027', 'coalizoes|coalizao|simulador de coalizoes|simulador|simuladores'],
     ['/comissoes', 'Simulador de comissões e blocos', 'Como as vagas se dividem em 2027', 'comissoes e blocos|simulador de comissoes|simulador|simuladores'],
     ['/dados', 'Saúde dos dados', 'Quando cada fonte foi lida e o que falhou', 'saude dos dados|dados|atualizacao'],
@@ -703,7 +707,7 @@
       // "Líder do {UNIÃO} no Senado" vira "Líder do União Brasil no Senado"
       const cargo = ([rot, k, ordem]) => ({ rot: rot.replace(/\{(.+?)\}/, (_, s) => partido(s)), ordem, nomes: k.split('|').map(x => enxuta(limpa(x))), ...chave(enxuta(limpa(k.replace(/\|/g, ' ')))) });
       indLeve = Promise.all([json('busca.json'), json('busca_municipios.json').catch(() => null), json('busca_prefeitos.json').catch(() => null)]).then(([d, f, h]) => d.itens
-        .map(it => ({ t: it[0], id: it[1], rot: it[0] === 'g' ? partido(it[2]) : it[2], desc: desc(it), ...chave(limpa(it[4])), ...(it[0] === 'p' ? { cargos: (it[5] || []).map(cargo) } : { exec: it[5] }) }))
+        .map(it => ({ t: it[0], id: it[1], rot: it[0] === 'g' ? partido(it[2]) : it[2], desc: desc(it), ...chave(limpa(it[4])), ...(it[0] === 'p' ? { cargos: (it[5] || []).map(cargo) } : it[0] === 'o' ? { nomes: it[5].map(limpa) } : { exec: it[5] }) }))
         .concat(PAGINAS.map(([id, rot, desc, nomes], i) => ({ t: 'a', id, rot, desc, nomes: nomes.split('|').map(x => chave(x)), ordem: 1 - i / PAGINAS.length })))
         .concat(f ? f.estados.map(([uf, nome]) => ({ t: 'e', id: uf, uf, rot: nome, nome: limpa(nome), desc: `Estado · ${uf}`, ...chave(limpa(nome + ' ' + uf)) })) : [])
         .concat(f ? f.itens.map(([id, nome, uf], i) => ({ t: 'u', id, uf, rot: nome, nome: limpa(nome), desc: `Município · ${UFS[uf] || uf}`, ordem: 1 - i / f.itens.length, ...chave(limpa(nome + ' ' + uf)) })) : [])
@@ -736,6 +740,7 @@
     if (t === 'g') return '/partido?sigla=' + encodeURIComponent(id);
     if (t === 'u' || (t === 'h' && id.length > 2)) return '/municipio?id=' + encodeURIComponent(id);
     if (t === 'e' || t === 'h') return '/estado?uf=' + encodeURIComponent(id);
+    if (t === 'o') return '/ministerio?id=' + encodeURIComponent(id);
     if (t === 'c') return `/congresso/bancadas?aba=comissoes&casa=${id.split('-')[0]}&comissao=${encodeURIComponent(id)}`;
     return '/proposicao?id=' + encodeURIComponent(id);
   }
@@ -775,7 +780,7 @@
     let semPrefeito = 0;
     for (const it of itens) {
       if (tipo && it.t !== tipo) continue;
-      const ativo = it.t === 'p' && !/fora de exerc/.test(it.desc) || /[gcm]/.test(it.t) ? 5 : 0, c = it.t === 'a' ? 0 : casa(it);
+      const ativo = it.t === 'p' && !/fora de exerc/.test(it.desc) || /[gcmo]/.test(it.t) ? 5 : 0, c = it.t === 'a' ? 0 : casa(it);
       let p = 0, achado = it;
       if (it.t === 'a') {
         // o nome inteiro da página vem antes de todos; o começo dele, depois de quem tem o nome começado assim
@@ -797,6 +802,7 @@
           if (!p) { mistos.push([it.ordem, it]); continue; }   // um termo no nome e outro na cidade: "rodrigo caruaru"
         }
       } else if (it.t !== 'p' && limpa(it.rot) === nq) p = 1000;
+      else if (it.t === 'o' && it.nomes.includes(nq)) p = 850;   // "fazenda", "mec", "itamaraty": logo depois da página que tenha esse nome
       else {
         if (c) p = it.k.startsWith(nq) ? 50 : c === 2 ? 20 : 1;
         if (p === 20 && it.t === 'p' && !termos.every(t => limpa(it.rot).includes(t))) p = 14;   // só pelo nome civil: depois de quem usa o nome
@@ -810,7 +816,7 @@
       else if (it.t !== 'a' && !semPrefeito && termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([ativo, it]);
     }
     if (!exatos.length && !mistos.length && !perto.length) pertoH.forEach(it => { if (termos.every(x => it.k.includes(x) || it.pal.some(w => parecida(x, w)))) perto.push([it.ordem, it]); });
-    const ORDEM = 'apgcmeuh', emOrdem = l => l.sort((a, b) => b[0] - a[0] || ORDEM.indexOf(a[1].t) - ORDEM.indexOf(b[1].t) || a[1].rot.localeCompare(b[1].rot, 'pt-BR')).map(x => x[1]);
+    const ORDEM = 'apogcmeuh', emOrdem = l => l.sort((a, b) => b[0] - a[0] || ORDEM.indexOf(a[1].t) - ORDEM.indexOf(b[1].t) || a[1].rot.localeCompare(b[1].rot, 'pt-BR')).map(x => x[1]);
     if (exatos.length) {
       const junto = !semPrefeito ? emOrdem(perto.filter(x => x[1].t === 'p')).slice(0, 3) : [];
       return { itens: emOrdem(exatos).concat(junto), aprox: false, perto: junto.length };
@@ -848,7 +854,7 @@
     const todos = (i, q, txt) => `<a class="cs__op cs__op--todos" role="option" id="csOp${i}" aria-selected="false" href="/busca?q=${encodeURIComponent(q)}">${txt}</a>`;
     function deItem(it, i) {
       const casa = it.t === 'p' || it.t === 'c' ? it.id.split('-')[0] : it.t === 'm' ? 'congresso' : '';
-      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : it.tipo || ({ a: 'Página', g: 'Partido', c: 'Comissão', u: 'Município', e: 'Estado' })[it.t] || (/^MPV/.test(it.id) ? 'MP' : 'Proposição');
+      const tipo = it.t === 'p' ? (CASAS[casa] || 'Parlamentar') : it.tipo || ({ a: 'Página', g: 'Partido', c: 'Comissão', o: 'Governo', u: 'Município', e: 'Estado' })[it.t] || (/^MPV/.test(it.id) ? 'MP' : 'Proposição');
       const mini = it.t === 'p' && fotoPar(it.id);
       const foto = it.t === 'p' ? mini ? `<img src="${mini}" alt="" width="30" height="30">` : '<span class="cs__sem"></span>' : it.uf ? bandeira(it.uf, 'band--fio') : '';
       return opcao(i, destinoBusca(it.t, it.id), it.rot, it.t === 'u' || it.t === 'e' ? it.desc.split(' · ')[1] : it.desc, tipo, casa, foto);

@@ -127,6 +127,9 @@ jobs:
       - name: Quem está no cargo de prefeito (nomes, manchetes, assinaturas e a decisão em casos fictícios)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_prefeitos.py
+      - name: Governo (troca de ministro, pasta nova e a quem se dirige cada pedido de convocação, em casos fictícios)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_governo.py
       - name: Cores nos tokens do estilo e contraste de leitura
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_cores.py
@@ -160,7 +163,7 @@ jobs:
           python scripts/montar_site.py --dados dados/semfoto --saida dados/semfoto/site
           python scripts/servir.py 8002 dados/semfoto/site &
           sleep 2
-          node testes/navegador.js http://localhost:8002 --rotas "/emendas,/emendas?casa=senado&ano=todos,/congresso/bancadas?casa=senado,/partido?sigla=PT,/parlamentar?id=senado-5672,/busca?q=jaques,/municipio?id=2611606&aba=emendas,/estado?uf=PE&aba=politica"
+          node testes/navegador.js http://localhost:8002 --rotas "/emendas,/emendas?casa=senado&ano=todos,/congresso/bancadas?casa=senado,/partido?sigla=PT,/parlamentar?id=senado-5672,/busca?q=jaques,/municipio?id=2611606&aba=emendas,/estado?uf=PE&aba=politica,/ministerio?id=saude&aba=emendas,/governo?aba=convocacoes"
       - name: Simulação de queda de uma fonte (o dado anterior tem de valer)
         if: steps.rede.outputs.trocar != 'sim'
         run: |

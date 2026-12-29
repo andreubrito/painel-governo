@@ -1,7 +1,7 @@
 {
- "sobre": "Glossário do painel. Textos escritos em linguagem simples a partir das fontes oficiais citadas em cada termo; nenhum número vem de IA. Conferido em 15/12/2026.",
+ "sobre": "Glossário do painel. Textos escritos em linguagem simples a partir das fontes oficiais citadas em cada termo; nenhum número vem de IA. Conferido de 15/12 a 29/12/2026.",
  "conferido_em": "2026-12-15",
- "conferido_ate": "2026-12-22",
+ "conferido_ate": "2026-12-29",
  "grupos": [
   {
    "id": "tipos",
@@ -24,6 +24,10 @@
    "nome": "Calendário e mandato"
   },
   {
+   "id": "governo",
+   "nome": "O governo no Congresso"
+  },
+  {
    "id": "emendas",
    "nome": "Orçamento e emendas"
   },
@@ -36,6 +40,10 @@
   "cn": {
    "nome": "Glossário Legislativo do Congresso Nacional",
    "url": "https://www.congressonacional.leg.br/legislacao-e-publicacoes/glossario-legislativo/-/legislativo/termo/{id}"
+  },
+  "cno": {
+   "nome": "Glossário de Termos Orçamentários do Congresso Nacional",
+   "url": "https://www.congressonacional.leg.br/legislacao-e-publicacoes/glossario-orcamentario/-/orcamentario/termo/{id}"
   },
   "sen": {
    "nome": "Glossário legislativo da Agência Senado",
@@ -1314,6 +1322,101 @@
     {
      "de": "cf",
      "ref": "arts. 46, § 3º, e 56, § 1º"
+    }
+   ]
+  },
+  {
+   "id": "convocacao",
+   "termo": "Convocação de ministro",
+   "grupo": "governo",
+   "def": "Ordem da Câmara, do Senado ou de uma de suas comissões para que um ministro, ou o titular de órgão ligado diretamente à Presidência, preste pessoalmente informações sobre um assunto determinado. Faltar sem justificativa adequada é crime de responsabilidade. Começa com o requerimento de um parlamentar, que só vale depois de aprovado; o colegiado pode trocá-lo por um convite, que não obriga.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "convocacao_de_ministro_de_estado"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 50"
+    }
+   ]
+  },
+  {
+   "id": "indicacao-senado",
+   "termo": "Indicação ao Senado",
+   "grupo": "governo",
+   "def": "Nome que o Presidente da República escolhe para um cargo que depende da aprovação do Senado, em votação secreta: ministro do Supremo e de tribunal superior, procurador-geral da República, presidente e diretores do Banco Central, chefe de missão diplomática e, conforme a lei, dirigentes de agências reguladoras e de outros órgãos.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "arts. 52, III e IV, e 84, XIV"
+    }
+   ]
+  },
+  {
+   "id": "sabatina",
+   "termo": "Sabatina",
+   "nome": "Arguição pública",
+   "grupo": "governo",
+   "def": "Reunião em que a comissão do Senado faz perguntas a quem foi indicado para um cargo que depende da aprovação da Casa. Depois dela, a comissão vota, e o Plenário decide em votação secreta.",
+   "fonte": [
+    {
+     "de": "cn",
+     "id": "arguicao_publica"
+    },
+    {
+     "de": "cf",
+     "ref": "art. 52, III e IV"
+    }
+   ]
+  },
+  {
+   "id": "obrigatoria",
+   "termo": "Despesa obrigatória",
+   "grupo": "emendas",
+   "def": "Despesa que a União tem a obrigação legal ou contratual de fazer. As maiores são o serviço da dívida, o pessoal e os benefícios da Previdência.",
+   "fonte": [
+    {
+     "de": "cno",
+     "id": "despesa_obrigatoria"
+    }
+   ]
+  },
+  {
+   "id": "discricionaria",
+   "termo": "Dinheiro livre",
+   "nome": "Despesa discricionária",
+   "grupo": "emendas",
+   "def": "Despesa que depende da avaliação do gestor público sobre a oportunidade de gastar, ao contrário da obrigatória, que a lei ou um contrato manda fazer. No painel, soma também o Novo PAC, que o orçamento identifica à parte.",
+   "fonte": [
+    {
+     "de": "cno",
+     "id": "despesa_discricionaria"
+    },
+    {
+     "de": "cno",
+     "id": "identificador_de_resultado_primario_rp"
+    }
+   ]
+  },
+  {
+   "id": "dotacao",
+   "termo": "Orçamento autorizado",
+   "nome": "Dotação",
+   "grupo": "emendas",
+   "def": "Valor que a lei do orçamento autoriza gastar em cada programação. Muda durante o ano, com os créditos adicionais e os cancelamentos. Autorizar não é gastar: depois vêm o empenho, a liquidação e o pagamento.",
+   "fonte": [
+    {
+     "de": "cno",
+     "id": "credito_orcamentario"
+    },
+    {
+     "de": "cno",
+     "id": "dotacao_inicial"
+    },
+    {
+     "de": "l4320",
+     "ref": "arts. 40, 43, 58, 63 e 64"
     }
    ]
   },
