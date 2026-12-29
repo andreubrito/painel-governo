@@ -4,7 +4,7 @@
   'use strict';
   const { esc, json, num, data, lParl, lProp, fonte } = P;
   const { fx, q, toque, leg2, trilho } = Q;
-  const PADRAO = { tipo: '', fase: '', ano: '', orgao: '', q: '', ordem: '' };
+  const PADRAO = { tipo: '', fase: '', tema: '', ano: '', orgao: '', q: '', ordem: '' };
   // fase → [nome nos números do alto e no filtro, o que quer dizer]
   const FASE = {
     'Câmara': ['Câmara'], 'Senado': ['Senado'], 'Congresso': ['Congresso', 'projeto do orçamento, votado em sessão conjunta'],
@@ -35,7 +35,7 @@
     const el = document.getElementById('carteira');
     let d;
     try { d = await json('proposicoes.json'); } catch (e) { P.falha(el, e, 'as proposições do Executivo'); return; }
-    const l0 = d.proposicoes, nomes = d.orgaos || {}, txtOrgao = sg => P.orgaoTxt(sg, nomes);
+    const l0 = d.proposicoes, nomes = d.orgaos || {}, txtOrgao = sg => P.orgaoTxt(sg, nomes), nomeTema = Object.fromEntries(d.temas);
     const unicos = f => [...new Set(l0.map(f).filter(Boolean))];
     const tipos = unicos(x => x.tipo).sort(), anos = unicos(x => String(x.ano)).sort(), fases = unicos(x => x.fase).sort((a, b) => ordemFase(a) - ordemFase(b));
     const orgaos = unicos(x => x.orgao).sort((a, b) => txtOrgao(a).localeCompare(txtOrgao(b), 'pt-BR'));
@@ -43,6 +43,7 @@
     el.innerHTML = `<form class="filtros" id="f">
         <label class="campo"><span>Tipo</span><select class="sel" name="tipo"><option value="">Todos</option>${tipos.map(t => op(t)).join('')}</select></label>
         <label class="campo"><span>Fase</span><select class="sel" name="fase"><option value="">Todas</option>${GRUPOS.map(g => `<optgroup label="${P.maiuscula(g.rot)}">${op(g.id, 'Todas ' + g.rot)}${fases.filter(g.tem).map(t => op(t, rotFase(t))).join('')}</optgroup>`).join('')}</select></label>
+        <label class="campo"><span>Tema</span><select class="sel" name="tema">${Q.opTemas(d.temas, l0.some(x => !x.tm))}</select></label>
         <label class="campo"><span>Ano</span><select class="sel" name="ano"><option value="">Todos</option>${anos.slice().reverse().map(t => op(t)).join('')}</select></label>
         <label class="campo"><span>Órgão na Câmara</span><select class="sel" name="orgao"><option value="">Todos</option>${orgaos.map(t => op(t, txtOrgao(t))).join('')}</select></label>
         <label class="campo campo--larga sempre" style="flex:1 1 220px"><span>Texto</span><input class="inp" name="q" type="search" placeholder="Número, assunto ou palavra da ementa"></label>
@@ -61,7 +62,7 @@
       const ch = P.chaveDeTexto(f.q), txt = P.semAcento(f.q);
       // cada gráfico conta o recorte dos outros filtros e marca o seu: tocar de novo tira o filtro
       const passa = {
-        tipo: x => !f.tipo || x.tipo === f.tipo, ano: x => !f.ano || String(x.ano) === f.ano, orgao: x => !f.orgao || x.orgao === f.orgao,
+        tipo: x => !f.tipo || x.tipo === f.tipo, ano: x => !f.ano || String(x.ano) === f.ano, orgao: x => !f.orgao || x.orgao === f.orgao, tema: x => Q.noTema(x, f.tema),
         q: x => !f.q || (ch ? x.chave === ch : P.semAcento(`${x.apelido || ''} ${x.ementa} ${P.rotProp(x.chave)} ${x.norma || ''}`).includes(txt)),
         fase: x => !f.fase || (grupoDe(f.fase) ? grupoDe(f.fase).tem(x.fase) : x.fase === f.fase),
       };
@@ -74,7 +75,7 @@
         return `<div class="q" data-grupo="${g.id}"><h2>${bt('fase', g.id, `<b>${num(n)}</b> ${g.rot}`, 'pp-tit')}</h2>
           ${n ? `<ol class="bh">${fs.map(x => `<li>${bt('fase', x, `<span>${esc(rotFase(x))}${(FASE[x] || [])[1] ? ` <small>${FASE[x][1]}</small>` : ''}</span><b>${num(conta1[x])}</b>${trilho(conta1[x], mx)}`, 'pp')}</li>`).join('')}</ol>` : '<p class="vazio">Nenhuma com estes filtros.</p>'}</div>`;
       };
-      const leis = virou(semFase), and = semFase.filter(x => ANDAMENTO.includes(x.fase)).length, filtrado = f.tipo || f.ano || f.orgao || f.q;
+      const leis = virou(semFase), and = semFase.filter(x => ANDAMENTO.includes(x.fase)).length, filtrado = f.tipo || f.ano || f.orgao || f.tema || f.q;
       Q.achados(form, 't', l, filtrado || f.fase, x => ['', lProp(x.chave), esc([x.apelido, rotFase(x.fase)].filter(Boolean).join('. '))], `Ir para a lista de ${pl(l.length, 'proposição', 'proposições')}`);
       const mxT = Math.max(1, ...tipos.map(t => porTipo.filter(x => x.tipo === t).length));
       document.getElementById('t').closest('.fx').hidden = !semFase.length;
@@ -93,7 +94,7 @@
         { id: 'ult', rot: 'Última mudança', cls: 'nw', ordem: 'desc', v: x => x.ult || null, html: x => data(x.ult) },
         { id: 'apres', rot: 'Apresentação', cls: 'nw', ordem: 'desc', v: x => x.apres || null, html: x => data(x.apres) },
       ];
-      const csvColunas = [{ id: 'chave', rot: 'Proposição', v: x => P.rotProp(x.chave) }, { id: 'apelido', rot: 'Assunto' }, { id: 'ementa', rot: 'Ementa' }, { id: 'fase', rot: 'Fase', v: x => rotFase(x.fase) },
+      const csvColunas = [{ id: 'chave', rot: 'Proposição', v: x => P.rotProp(x.chave) }, { id: 'apelido', rot: 'Assunto' }, { id: 'ementa', rot: 'Ementa' }, { id: 'tm', rot: 'Temas', v: x => (x.tm || []).map(t => nomeTema[t]).join('; ') || null }, { id: 'fase', rot: 'Fase', v: x => rotFase(x.fase) },
         { id: 'sit', rot: 'Situação', v: x => x.sit ? P.frase(x.sit) : null }, { id: 'norma', rot: 'Lei gerada' }, { id: 'orgao', rot: 'Órgão na Câmara', v: x => x.orgao ? txtOrgao(x.orgao) : null }, { id: 'relator', rot: 'Último relator na Câmara', v: x => x.relator_nome || Q.comPart(x.relator_texto) || null },
         { id: 'prazo', rot: 'Prazo da MP' }, { id: 'sancao', rot: 'Prazo de sanção' }, { id: 'ult', rot: 'Última mudança' }, { id: 'apres', rot: 'Apresentação' }, { id: 'nvot', rot: 'Votações nominais' }, { id: 'ult_tram', rot: 'Último andamento na Câmara' }];
       const celular = x => `<div class="blk__l1"><span>${lProp(x.chave)}</span><b class="blk__dest">${esc(rotFase(x.fase))}</b></div>

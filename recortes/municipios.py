@@ -137,8 +137,9 @@ def tipo_pac(programa):
 
 
 class _Gerador:
-    def __init__(self, m, saida, gravar, fonte, emendas, metas):
+    def __init__(self, m, saida, gravar, fonte, emendas, metas, gov_uf=None):
         self.m, self.saida, self.gravar, self.fonte, self.em, self.metas = m, saida, gravar, fonte, emendas or {}, metas
+        self.gov_uf = gov_uf or {}                      # votos da bancada de cada estado na Câmara: [com o governo, total]
         self.T = Municipios(m.base)
         self.con = self.T.con
         self.q = lambda s: self.con.execute(s).fetchall()
@@ -870,9 +871,10 @@ class _Gerador:
                 rep = sum((e.get(k) or {}).get("total", [0] * (j + 1))[j] for k in ("rep", "rep_mun"))
             em = sum(a[1] for a in e.get("em_anos") or [])
             est.append([uf, e["nome"], pop, _i(rep / pop) if rep and pop else None, _i(em / pop) if em and pop else None, round(1000 * bf / pop, 1) if bf and pop else None, self.pib_hab.get(uf)]
-                       + self._basicos(uf, e) + [self.uf[uf]["prog"].get(k) for k in ("casas", "pac", "medicos")])
+                       + self._basicos(uf, e) + [self.uf[uf]["prog"].get(k) for k in ("casas", "pac", "medicos")]
+                       + [round(100 * self.gov_uf[uf][0] / self.gov_uf[uf][1], 1) if self.gov_uf.get(uf, [0, 0])[1] else None])
         self.gravar(self.saida, "comparar.json", {"campos": self.CAMPOS_UF, "capitais": [linhas[i] for i in sorted(CAPITAIS) if i in linhas], "estados": est,
-                                                  "campos_estados": ["uf", "nome", "pop", "rep", "em", "bf", "pib", "idh", "idade", "renda", "area", "dens", "casas", "pac", "medicos"], "pres": getattr(self, "pres", None)})
+                                                  "campos_estados": ["uf", "nome", "pop", "rep", "em", "bf", "pib", "idh", "idade", "renda", "area", "dens", "casas", "pac", "medicos", "gov"], "pres": getattr(self, "pres", None)})
         self.gravar(self.saida, "nomes.json", {k: v.lista for k, v in self.nomes.items()} | {"dia_zero": DIA_ZERO.isoformat(), "emendas_desde": EMENDAS_DESDE})
         for uf, e in self.e.items():
             self.gravar(self.saida, f"estado_emendas/{uf}.json", {"uf": uf, "linhas": e.pop("emd", [])})
@@ -887,7 +889,7 @@ class _Gerador:
         ids += ["mapas"] + (["carta"] if self.T.tem("carta") else []) if self.tem_mapa else []
         ids += ["perfil"] if self.P else []
         ids += [k for k in ("prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras") if os.path.exists(os.path.join(m.base, k, "_coleta.json"))]
-        fontes = {k: self.fonte(k) for k in ids}
+        fontes = {k: self.fonte(k) for k in [*ids, "camara"]}
         ref = {
             "ibge": self.anos_ibge | {"pib_hab": self.pib_hab.get("BR")},
             "rep": self.tem["transferencias"] and {"anos": self.anos, "ano": self.anos[-1], "meses": self.meses, "incompletos": self.incompletos, "ano_cheio": self.ano_cheio, "blocos": dict(BLOCOS)},
@@ -969,10 +971,10 @@ class _Gerador:
                 "candidatos_ligados": len(self.pid_sq)}
 
 
-def gerar(m, saida, gravar, fonte, emendas, metas):
+def gerar(m, saida, gravar, fonte, emendas, metas, gov_uf=None):
     if not os.path.exists(os.path.join(m.base, "municipios", "municipios.parquet")):
         return {}
-    g = _Gerador(m, saida, gravar, fonte, emendas, metas)
+    g = _Gerador(m, saida, gravar, fonte, emendas, metas, gov_uf)
     for passo in (g.gerais, g.repasses, g.emendas, g.programas, g.eleicoes, g.historico, g.lado_a_lado):
         passo()
     return g.fechar()

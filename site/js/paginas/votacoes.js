@@ -1,12 +1,16 @@
-/* Votações nominais e voto com o governo: a lista com filtros e a página de cada votação (?id=).
+/* Votações nominais e voto com o governo: a lista com filtros, a tabela por tema (?aba=temas) e a página de cada votação (?id=).
    Quem precisa de quantos votos (308 numa emenda à Constituição, por exemplo) vem do recorte: recortes/leitura.py. */
 (function () {
   'use strict';
   const { esc, json, num, pct, data, lParl, lPart, lProp, lVot, VOTOS, fonte } = P;
   const { fx, q, n, pc, plural, part, tq, marcas, placar, semPlacar, orientou, COR_CASA } = Q;
-  const PADRAO = { casa: '', ano: '', tipo: '', ori: '', res: '', q: '' };
+  const PADRAO = { casa: '', ano: '', tema: '', tipo: '', ori: '', res: '', q: '' };
   const CASAS = [['camara', 'Câmara'], ['senado', 'Senado']], NOME = Object.fromEntries(CASAS);
   const comGov = v => v.og === 'S' || v.og === 'N';
+  // votação apertada: o resultado seria outro se até 20 deputados, ou 3 senadores, tivessem trocado de lado. Quando a votação exige um mínimo
+  // de votos Sim (308 numa emenda à Constituição), vale a distância até ele; nas outras, a diferença entre Sim e Não
+  const POUCOS = { camara: 20, senado: 3 };
+  const apertada = v => !v.sec && v.s + v.n > 0 && (v.min ? Math.abs(v.s - v.min) <= POUCOS[v.casa] : Math.abs(v.s - v.n) <= 2 * POUCOS[v.casa]);
 
   // ---------- lista ----------
   // uma linha por partido, um ponto por Casa: quanto dos votos seguiu a orientação do Governo
@@ -55,13 +59,14 @@
     // o que o Plenário decidiu sobre o projeto naquela passagem: a frase é a mesma da Pauta e de O que se votou
     const fim = x => (d.passagens || [])[x.g], desf = x => Q.desfecho(x, fim(x));
     const anos = [...new Set(d.votacoes.map(v => (v.data || '').slice(0, 4)))].filter(Boolean).sort().reverse();
-    const doGrupo = Object.fromEntries(d.grupos.map(([k, , ts]) => [k, new Set(ts)]));
+    const doGrupo = Object.fromEntries(d.grupos.map(([k, , ts]) => [k, new Set(ts)])), nomeTema = Object.fromEntries(d.temas);
     el.innerHTML = `<form class="filtros" id="fVot">
-        <label class="campo"><span>Casa</span><select class="sel" name="casa"><option value="">Câmara e Senado</option><option value="camara">Câmara</option><option value="senado">Senado</option></select></label>
-        <label class="campo"><span>Ano</span><select class="sel" name="ano"><option value="">Todos</option>${anos.map(a => `<option>${a}</option>`).join('')}</select></label>
+        <label class="campo campo--fixo"><span>Casa</span><select class="sel" name="casa"><option value="">Câmara e Senado</option><option value="camara">Câmara</option><option value="senado">Senado</option></select></label>
+        <label class="campo campo--fixo"><span>Ano</span><select class="sel" name="ano"><option value="">Todos</option>${anos.map(a => `<option>${a}</option>`).join('')}</select></label>
+        <label class="campo"><span>Tema</span><select class="sel" name="tema">${Q.opTemas(d.temas, 1)}</select></label>
         <label class="campo"><span>O que foi a voto</span><select class="sel" name="tipo"><option value="">Tudo</option>${d.grupos.map(([k, nome]) => `<option value="${k}">${esc(nome)}</option>`).join('')}</select></label>
         <label class="campo"><span>Orientação do Governo</span><select class="sel" name="ori"><option value="">Todas</option><option value="com">Orientou Sim ou Não</option><option value="S">Orientou Sim</option><option value="N">Orientou Não</option><option value="sem">Sem orientação ou liberou</option></select></label>
-        <label class="campo"><span>Resultado</span><select class="sel" name="res"><option value="">Todos</option><option>Aprovado</option><option>Rejeitado</option><option>Texto mantido</option><option>Texto suprimido</option><option value="contra">Diferente do que o Governo orientou</option></select></label>
+        <label class="campo"><span>Resultado</span><select class="sel" name="res"><option value="">Todos</option><option>Aprovado</option><option>Rejeitado</option><option>Texto mantido</option><option>Texto suprimido</option><option value="contra">Diferente do que o Governo orientou</option><option value="apertada">Apertado, por até 20 votos (3 no Senado)</option></select></label>
         <label class="campo campo--larga"><span>Texto</span><input class="inp" name="q" type="search" placeholder="Proposição ou palavra"></label>
         <button class="lnk" type="button" id="limpa">Limpar filtros</button>
       </form>
@@ -74,7 +79,8 @@
       const f = Object.fromEntries(Object.keys(PADRAO).map(k => [k, P.param(k, PADRAO[k])])), t = P.semAcento(f.q);
       return d.votacoes.filter(x => (!f.casa || x.casa === f.casa) && (!f.ano || (x.data || '').startsWith(f.ano)) && (!f.tipo || (doGrupo[f.tipo] || new Set()).has(x.tp))
         && (!f.ori || (f.ori === 'com' ? comGov(x) : f.ori === 'sem' ? !comGov(x) : x.og === f.ori))
-        && (!f.res || (f.res === 'contra' ? x.gv === false : x.res === f.res)) && (!t || x.busca.includes(t)));
+        && Q.noTema(x, f.tema)
+        && (!f.res || (f.res === 'contra' ? x.gv === false : f.res === 'apertada' ? apertada(x) : x.res === f.res)) && (!t || x.busca.includes(t)));
     };
     let tab, op;
     const desenha = () => {
@@ -97,7 +103,7 @@
       ];
       // no arquivo, uma linha por votação: a principal de cada projeto e, logo depois, as outras dele
       const csvLinhas = ls => ls.flatMap(x => [x, ...x.mais]);
-      const csvColunas = [{ rot: 'Data', v: x => x.data }, { rot: 'Hora', v: x => x.hora }, { rot: 'Casa', v: x => NOME[x.casa] }, { rot: 'Votação', v: x => x.rot }, { rot: 'Nome de uso', v: x => x.ap }, { rot: 'Do que trata', v: x => x.resumo || x.ementa }, { rot: 'O que foi a voto', v: x => d.tipos[x.tp] },
+      const csvColunas = [{ rot: 'Data', v: x => x.data }, { rot: 'Hora', v: x => x.hora }, { rot: 'Casa', v: x => NOME[x.casa] }, { rot: 'Votação', v: x => x.rot }, { rot: 'Nome de uso', v: x => x.ap }, { rot: 'Do que trata', v: x => x.resumo || x.ementa }, { rot: 'Temas', v: x => (x.tm || []).map(t => nomeTema[t]).join('; ') }, { rot: 'O que foi a voto', v: x => d.tipos[x.tp] },
         { rot: 'Descrição', v: x => x.desc }, { rot: 'Resultado', v: x => x.res }, { rot: 'Resultado do projeto na Casa', v: x => (fim(x) || [])[1] }, { rot: 'Sim', v: x => x.s }, { rot: 'Não', v: x => x.n }, { rot: 'Outros', v: x => x.o },
         { rot: 'Governo orientou', v: x => x.sec ? 'Secreta' : (VOTOS[x.og] || 'Sem orientação') }, { rot: 'Votos com o governo (%)', v: x => x.base ? Math.round(1000 * x.al / x.base) / 10 : null }];
       const dia = x => x.data.startsWith(anos[0]) ? P.dataCurta(x.data) : data(x.data);
@@ -112,6 +118,34 @@
     form.onsubmit = ev => ev.preventDefault();
     document.getElementById('limpa').onclick = () => { Object.keys(PADRAO).forEach(k => form.elements[k].value = ''); form.onchange(); };
     desenha();
+    // de volta da aba Por tema, com outra Casa ou outro ano no endereço
+    relista = () => { Object.keys(PADRAO).forEach(k => { form.elements[k].value = P.param(k, PADRAO[k]); }); desenha(); };
+  }
+  let relista = null;
+
+  // ---------- por tema: a tabela de temas por partido; a Casa e o ano são os mesmos filtros da lista ----------
+  async function porTema() {
+    const el = document.getElementById('vistaTemas');
+    let D;
+    if (!el.firstElementChild) el.innerHTML = '<p class="carregando">Carregando os temas…</p>';
+    try { D = await TM.carrega(); } catch (e) { P.falha(el, e, 'os temas'); return; }
+    if (!document.getElementById('fTema')) {
+      const anos = [...new Set(['camara', 'senado'].flatMap(c => Object.keys(D.casas[c].temas[TM.TODAS] || {})))].sort();
+      el.innerHTML = `<form class="filtros" id="fTema"><label class="campo sempre"><span>Casa</span><select class="sel" name="casa" data-fixo>${CASAS.map(([c, nome]) => `<option value="${c}">${nome}</option>`).join('')}</select></label>
+        <label class="campo sempre"><span>Período</span><select class="sel" name="ano" data-fixo><option value="">${anos[0]} a ${anos[anos.length - 1]}</option>${anos.slice().reverse().map(a => `<option>${a}</option>`).join('')}</select></label></form><div class="fch" id="corpoTema"></div>`;
+      const f = document.getElementById('fTema');
+      f.onsubmit = ev => ev.preventDefault();
+      f.onchange = () => { P.params({ casa: f.elements.casa.value, ano: f.elements.ano.value }); porTema(); };
+    }
+    const f = document.getElementById('fTema'), casa = P.param('casa') === 'senado' ? 'senado' : 'camara', ano = P.param('ano', '');
+    f.elements.casa.value = casa; f.elements.ano.value = ano;
+    TM.aba(document.getElementById('corpoTema'), D, casa, f.elements.ano.value);
+  }
+  function secao(nome) {
+    const temas = nome === 'temas';
+    document.querySelectorAll('#segVot [data-aba]').forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === (temas ? 'temas' : 'lista')));
+    document.getElementById('vista').hidden = temas; document.getElementById('vistaTemas').hidden = !temas;
+    if (temas) porTema(); else if (relista) relista(); else lista();
   }
 
   // ---------- uma votação ----------
@@ -153,7 +187,7 @@
     el.className = 'fch';
     el.innerHTML = `<div class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="${esc(volta)}" id="volta">Votações</a><span>${P.CASAS[casa]}, ${data(v.data)}${v.hora ? ' às ' + esc(v.hora) : ''}</span><span>${v.termo ? P.termo(v.termo, v.tipo) : esc(v.tipo)}</span></div>
         <h1>${esc(v.rot)}</h1>${v.ap ? `<p class="cabf__ap">${esc(v.ap)}</p>` : ''}${trata ? `<p class="cabf__sub">${trata}</p>` : ''}
-        <p class="sub cabf__de">${esc(semPlacar(v.descricao))}${v.juntas > 1 ? ` <a class="liga" href="${todas}">As ${n(v.juntas)} votações ${daProp}</a>` : ''}</p>${v.reg ? `<p class="sub cabf__de">A Câmara registrou esta votação ${/^(PEC|MPV|MSC)/.test(v.reg) ? 'na' : 'no'} ${esc(v.reg)}. O resultado oficial diz que foi a voto ${/^(PEC|MPV|MSC)/.test(v.prop) ? 'a' : 'o'} ${esc(v.rot)}.</p>` : ''}
+        <p class="sub cabf__de">${esc(semPlacar(v.descricao))}${v.juntas > 1 ? ` <a class="liga" href="${todas}">As ${n(v.juntas)} votações ${daProp}</a>` : ''}</p>${(v.temas || []).length ? `<p class="sub cabf__de">${Q.temasDe(v.temas, casa)}</p>` : ''}${v.reg ? `<p class="sub cabf__de">A Câmara registrou esta votação ${/^(PEC|MPV|MSC)/.test(v.reg) ? 'na' : 'no'} ${esc(v.reg)}. O resultado oficial diz que foi a voto ${/^(PEC|MPV|MSC)/.test(v.prop) ? 'a' : 'o'} ${esc(v.rot)}.</p>` : ''}
         ${v.sec ? '' : `<form class="comovotou" id="comoVotou" role="search"><label class="campo"><span>Como votou</span><input class="inp" id="fNome" type="search" autocomplete="off" spellcheck="false" placeholder="Nome, estado ou partido"></label></form><div id="achou" aria-live="polite"></div>`}</div>
       ${fx(q('p', esc(v.res ? r : 'Sem resultado na fonte'), [noFim && esc(noFim), v.provisoria ? 'Registro do dia, ainda sem o arquivo consolidado' : 'Resultado registrado pela Casa'].filter(Boolean).join('. '), `
           <div class="placar"><div><b>${n(v.s)}</b><span class="sub">Sim</span></div><div><b>${n(v.n)}</b><span class="sub">Não</span></div></div>
@@ -241,9 +275,10 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const id = P.param('id');
-    if (id) { document.getElementById('cabLista').remove(); detalhe(id); }
+    if (id) { ['cabLista', 'segVot', 'vistaTemas'].forEach(x => document.getElementById(x).remove()); detalhe(id); }
     else {
-      lista();
+      document.querySelectorAll('#segVot [data-aba]').forEach(b => { b.onclick = () => { P.params({ aba: b.dataset.aba === 'temas' ? 'temas' : '' }); secao(b.dataset.aba); }; });
+      secao(P.param('aba', ''));
       document.addEventListener('click', ev => { const a = ev.target.closest('a[href*="votacoes?id="]'); if (a) try { sessionStorage.setItem('painel:votacoes', location.pathname + location.search); } catch (e) { /* sem armazenamento */ } });
     }
   });

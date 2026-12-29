@@ -4,7 +4,7 @@ Grava em dados/base/camara/:
   deputados_atuais.json, deputados_legislatura.json, historico.json, cadastro.parquet
   partidos.json, blocos.json, lideres.json, mesa.json, comissoes.json
   votacoes.parquet, votos.parquet, orientacoes.parquet, votacoes_proposicoes.parquet
-  proposicoes.parquet, autores.parquet
+  proposicoes.parquet, autores.parquet, temas.parquet
   eventos.json, tramitacoes.json, orgaos_citados.json, votacoes_recentes.json
   numeros_anteriores.json: os outros números da proposição, de antes de a Câmara renumerar e o do Senado
 
@@ -162,6 +162,43 @@ def _votadas_de_antes(p, cfg, base_anterior, resumo, log):
     log(f"  câmara: {len(linhas)} proposições de antes de {cfg['ano_inicial']} que têm página no site")
 
 
+def _temas(p, tmp, anos, hoje, base_anterior, resumo, log):
+    """O tema que o Centro de Documentação e Informação da Câmara dá a cada proposição que tem página no site (temas.parquet).
+
+    Um arquivo por ano do número e, para as de antes do ano inicial, um pedido por proposição, só das que a coleta anterior não achou.
+    Uma proposição pode ter mais de um tema. Requerimento e projeto do Orçamento (PLN) não recebem nenhum. Uma falha aqui não derruba
+    a coleta: vale o tema da coleta anterior."""
+    con, props, antes = duckdb.connect(), p("proposicoes.parquet"), os.path.join(base_anterior or "", "temas.parquet")
+    con.execute("create table tema (id varchar, cod varchar, nome varchar)")
+    res = em_paralelo(lambda a: baixar_arquivo(f"{ARQ}/proposicoesTemas/csv/proposicoesTemas-{a}.csv", os.path.join(tmp, f"proposicoesTemas-{a}.csv"), desiste=(404,)), anos, 4)
+    sem = {}
+    for a, r in res:
+        if isinstance(r, Exception):
+            if not (a == hoje.year and hoje.month <= 2 and getattr(r, "code", None) == 404):   # o arquivo do ano novo só nasce com o primeiro registro
+                sem[a] = r
+            continue
+        con.execute(f"""insert into tema select distinct regexp_extract(uriProposicao, '([0-9]+)$', 1), codTema, tema
+            from read_csv('{os.path.join(tmp, f"proposicoesTemas-{a}.csv")}', all_varchar=true, header=true, delim=';', quote='"')
+            where codTema is not null and regexp_extract(uriProposicao, '([0-9]+)$', 1) in (select id from read_parquet('{props}'))""")
+    if sem:
+        resumo["avisos"].append(f"temas das proposições de {', '.join(map(str, sorted(sem)))} sem resposta ({porque(sem.values())}); valem os da coleta anterior")
+    if base_anterior and os.path.exists(antes):
+        con.execute(f"""insert into tema select t.* from read_parquet('{antes}') t join read_parquet('{props}') q on q.id = t.id
+            where t.id not in (select id from tema) and (try_cast(q.ano as int) < {anos[0]} or try_cast(q.ano as int) in ({', '.join(map(str, sem)) or 'null'}))""")
+    faltam = [r[0] for r in con.execute(f"select id from read_parquet('{props}') where try_cast(ano as int) < {anos[0]} and siglaTipo <> 'PLN' and id not in (select id from tema) order by try_cast(id as bigint)").fetchall()]
+    falhas = 0
+    for i, r in em_paralelo(lambda i: json_de(f"{API}/proposicoes/{i}/temas")["dados"], faltam, 8, desiste=12):
+        if r is None or isinstance(r, Exception):
+            falhas += 1
+        elif r:
+            con.executemany("insert into tema values (?, ?, ?)", [[i, str(t["codTema"]), t["tema"]] for t in r if t.get("codTema")])
+    if falhas:
+        resumo["avisos"].append(f"tema de {falhas} de {len(faltam)} proposições antigas sem resposta: elas ficam sem tema até a próxima coleta")
+    con.execute(f"copy (select distinct id, cod, nome from tema order by id, cod) to '{p('temas.parquet')}' (format parquet)")
+    resumo["com_tema"], temas = con.execute("select count(distinct id), count(distinct cod) from tema").fetchall()[0]
+    log(f"  câmara: {temas} temas em {resumo['com_tema']} proposições; {len(faltam)} antigas perguntadas uma a uma")
+
+
 def numeros_antigos(numero, nome, origem):
     """Os outros números da mesma proposição, do mais novo ao mais antigo.
 
@@ -312,6 +349,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         resumo.update(votacoes=n, votos=nv, proposicoes=npr)
         log(f"  câmara: arquivos {anos[0]}–{anos[-1]}: {n} votações, {nv} votos, {npr} proposições")
         _votadas_de_antes(p, cfg, base_anterior, resumo, log)
+        _temas(p, tmp, anos, hoje, base_anterior, resumo, log)
 
         # 5. Tramitação das proposições do Executivo
         execs = con.execute(f"""select distinct p.id from read_parquet('{p('proposicoes.parquet')}') p

@@ -2,7 +2,7 @@
 
 Lê o Modelo (tratamento/modelo.py) e grava em <saida>/:
   meta.json, busca.json, hoje.json, bancadas.json, comissoes.json, governismo.json,
-  votacoes.json, votacoes_partidos.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
+  votacoes.json, votacoes_partidos.json, temas.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
   partido/<sigla>.json, partidos.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json,
   semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana), capa.json
 A saúde dos dados (saude.json) e as fontes (fontes.json) são gravadas pelo pipeline.
@@ -19,6 +19,7 @@ from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_
                               tipo_votacao, ultima_saida, votos_necessarios)
 from recortes import capa
 from recortes import discursos as disc
+from recortes import temas
 from recortes.trajetoria import com_saida
 from tratamento.acentos import pontuacao
 from tratamento.modelo import chave_busca, chave_no_texto, rotulo_prop
@@ -117,10 +118,25 @@ class Recortes:
         self.nome_org = {s: n for s, n in ((s, nome_orgao(o)) for s, o in getattr(m, "orgaos_citados", {}).items()) if n}
         self.mpv_por_chave = {x["chave"]: x for x in getattr(m, "mpvs", []) if x.get("chave")}
         self._prazos_do_congresso = self._sancao_por_chave = self._nomes_de_uso = None   # lidos na primeira vez que alguém pede
+        self.nomes_temas = temas.nomes(m)
 
     def _orgaos(self, siglas):
         """Nomes das siglas pedidas, para ir junto do recorte que as mostra."""
         return {s: self.nome_org[s] for s in sorted({x for x in siglas if x}) if s in self.nome_org}
+
+    def _temas(self, codigos):
+        """[[código, nome curto]] dos temas de uma proposição ou de uma votação."""
+        return [[c, self.nomes_temas[c][0]] for c in codigos or []]
+
+    def _temas_de(self, chave):
+        """{"tm": códigos} da proposição, para o filtro por tema de uma lista; vazio quando ela não tem."""
+        tm = (self.m.props.get(chave) or {}).get("temas")
+        return {"tm": tm} if tm else {}
+
+    def _nomes_dos_temas(self, itens):
+        """{código: nome curto} só dos temas que aparecem na lista, na ordem do nome: as opções do filtro."""
+        ha = {c for x in itens for c in x.get("tm") or []}
+        return [[c, n[0]] for c, n in self.nomes_temas.items() if c in ha]
 
     def gerar(self):
         m = self.m
@@ -223,7 +239,7 @@ class Recortes:
             return
         from recortes import municipios as mu
         try:
-            self.mun = mu.gerar(self.m, self.saida, gravar, self._fonte, self.em, self.fontes_meta) or {}
+            self.mun = mu.gerar(self.m, self.saida, gravar, self._fonte, self.em, self.fontes_meta, self.gov_uf) or {}
         except Exception as e:
             self.mun = {"erro": f"{type(e).__name__}: {e}"}
             if os.environ.get("PAINEL_DEBUG"):
@@ -268,7 +284,7 @@ class Recortes:
                     "tp": tipo, "min": votos_necessarios(v["casa"], tipo, v.get("prop")),
                     "res": v.get("resultado"), "s": v["placar"]["sim"], "n": v["placar"]["nao"], "o": v["placar"]["outros"],
                     "og": og, "al": v.get("alinhados"), "base": base or None, "gv": v.get("governo_venceu"),
-                    "sec": bool(v.get("secreta")), "pp": {k: x for k, x in pp.items()} if og in ("S", "N") else None}
+                    "sec": bool(v.get("secreta")), "pp": {k: x for k, x in pp.items()} if og in ("S", "N") else None, "tm": v.get("temas") or None}
             if self._apelidos().get(v.get("prop")):
                 item["ap"] = self._apelidos()[v["prop"]]
             if v.get("reg"):   # votada no registro de outra, a que a Câmara apensou: "PEC 287/2016", no caso da PEC 26/2026
@@ -284,24 +300,26 @@ class Recortes:
             lista.append(item)
             self.ordem_votos[v["casa"]].append(vid)
             det = dict(item)
-            det.pop("pp", None)
-            det.pop("g", None)
+            for x in ("pp", "g", "tm"):
+                det.pop(x, None)
             det.update({"fim": frase, "juntas": len(juntas),
                         "descricao": limpo(v.get("descricao")) or None, "ementa_prop": v.get("prop_ementa"), "url": v.get("url"), "url_api": v.get("url_api"),
                         "orientacoes": [[nome_bancada(b), o] for b, o in v.get("orientacoes") or []], "provisoria": v.get("provisoria", False),
                         "votos": [[pid.split("-", 1)[1], voto, part, uf] for pid, voto, part, uf in vs],
                         "por_partido": {k: dict(c) for k, c in sorted(cont_p.items(), key=lambda x: -sum(x[1].values()))},
                         "governismo_partidos": {k: x for k, x in pp.items()} if og in ("S", "N") else None,
-                        "tipo": DELIBERACOES[tipo][0], "termo": DELIBERACOES[tipo][1],
+                        "tipo": DELIBERACOES[tipo][0], "termo": DELIBERACOES[tipo][1], "temas": self._temas(v.get("temas")),
                         # a coleta rápida refaz as votações recentes: da Câmara pela API (provisórias) e do Senado dos últimos 7 dias
                         "fonte": self._fonte(v["casa"], rapida=bool(v.get("provisoria")) or (v["casa"] == "senado" and (v.get("data") or "") >= recentes))})
             gravar(self.saida, f"votacao/{vid}.json", det)
         self.lista_votacoes = lista
         # os votos por partido, que só o gráfico da página de votações usa, vão à parte: a lista também serve à ficha do parlamentar
         gravar(self.saida, "votacoes_partidos.json", {x["id"]: x["pp"] for x in lista if x["pp"]})
-        gravar(self.saida, "votacoes.json", {"votacoes": [{k: x for k, x in it.items() if k != "pp"} for it in lista], "fonte": self._fonte("camara", "senado", rapida=True),
+        gravar(self.saida, "votacoes.json", {"votacoes": [{k: x for k, x in it.items() if k != "pp" and not (k == "tm" and not x)} for it in lista], "fonte": self._fonte("camara", "senado", rapida=True),
                                              "tipos": {t: v[0] for t, v in DELIBERACOES.items()}, "grupos": GRUPOS_VOTACAO, "passagens": self.frases,
-                                             "definicao": DEFINICAO_GOVERNISMO})
+                                             "temas": self._nomes_dos_temas(lista), "definicao": DEFINICAO_GOVERNISMO})
+        gravar(self.saida, "temas.json", {"temas": self.nomes_temas, "casas": temas.por_tema(lista), "minimo": temas.MINIMO, "minimo_pessoa": temas.MINIMO_PESSOA,
+                                          "definicao": DEFINICAO_GOVERNISMO, "fonte": self._fonte("camara", "senado", rapida=True)})
         self.cont["votacoes"] = len(lista)
         # governismo por partido, ano e Casa (e por trimestre, para a linha da bancada na ficha)
         gp = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: [0, 0])))
@@ -316,6 +334,14 @@ class Recortes:
         self.gov_partidos = {casa: {part: {ano: {"al": a, "n": n, "taxa": round(100 * a / n, 1) if n else None} for ano, (a, n) in sorted(anos.items())}
                                     for part, anos in d.items()} for casa, d in gp.items()}
         self.gov_partidos_tri = gt
+        # a mesma conta para a bancada de cada estado na Câmara, com quem ocupava a vaga em cada votação: entra na comparação dos estados
+        self.gov_uf = defaultdict(lambda: [0, 0])
+        for vid in self.ordem_votos["camara"]:
+            og = m.votacoes[vid].get("orient_gov")
+            for pid, voto, part, uf in m.votos.get(vid) or [] if og in ("S", "N") else []:
+                if voto in REGISTRADOS and uf:
+                    self.gov_uf[uf][0] += voto == og
+                    self.gov_uf[uf][1] += 1
         gravar(self.saida, "governismo.json", {"partidos": self.gov_partidos, "definicao": DEFINICAO_GOVERNISMO, "fonte": self._fonte("camara", "senado", rapida=True)})
 
     # ------------------------------------------------------------------ parlamentares
@@ -674,6 +700,16 @@ class Recortes:
             out.setdefault((papel, casa, p["id"]), {"papel": papel, "casa": casa, "id": p["id"], "nome": p["nome"], "partido": p["partido"], "uf": p.get("uf")})
         return sorted(out.values(), key=lambda x: (papeis.index(x["papel"]), casas.index(x["casa"]), x["nome"]))
 
+    @staticmethod
+    def _faixa(membros):
+        """O voto com o governo de cada um da bancada que está no cargo e tem MINIMO_VOTOS_REGUA votos ou mais: v = as porcentagens, da menor
+        para a maior; min e max = [id, nome, estado, %] de quem menos e de quem mais acompanhou a orientação."""
+        l = sorted((x for x in membros or [] if x["gov"] is not None and (x["nv"] or 0) >= MINIMO_VOTOS_REGUA), key=lambda x: x["gov"])
+        if not l:
+            return None
+        um = lambda x: [x["id"], x["nome"], x["uf"], x["gov"]]
+        return {"v": [x["gov"] for x in l], "min": um(l[0]), "max": um(l[-1])}
+
     def _bancadas(self):
         m = self.m
         out = {"liderancas": self._lideres()}
@@ -695,7 +731,7 @@ class Recortes:
                 f = self.fichas_partidos.get(s, {}).get("casas", {}).get(casa, {})
                 partidos.append({"sigla": s, "atual": atual.get(s, 0), "eleitos_2027": eleitos.get(s, 0), "lider": f.get("lider"),
                                  "lider_nome": f.get("lider_nome"), "lider_titulo": f.get("lider_titulo"), "lider_uf": f.get("lider_uf"), "bloco": f.get("bloco"), "gov": (f.get("governismo") or {}).get("taxa"),
-                                 "ficha": s in self.fichas_partidos})
+                                 "faixa": self._faixa(f.get("membros")), "ficha": s in self.fichas_partidos})
             if casa == "camara":
                 # um bloco pode ter uma federação dentro do nome ("UNIÃO, PP, …, Federação PSDB CIDADANIA, PODE") e continua sendo bloco
                 blocos = [{"nome": b["nome"], "partidos": b["partidos"], "tipo": "Federação" if b["nome"].startswith("Federação") and "," not in b["nome"] else "Bloco",
@@ -722,7 +758,7 @@ class Recortes:
                          "mudancas": mov, "afastamentos": fora[:40], "eleitos_total": sum(eleitos.values()),
                          "suplentes_2027": getattr(m, "suplentes_2027", []) if casa == "senado" else [],
                          "fonte": self._fonte(casa), "fonte_eleitos": self._fonte("tse")}
-        gravar(self.saida, "bancadas.json", out)
+        gravar(self.saida, "bancadas.json", out | {"minimo_votos": MINIMO_VOTOS_REGUA})
 
     # ------------------------------------------------------------------ comissões
     def _presidentes(self):
@@ -833,6 +869,7 @@ class Recortes:
             reg["orgaos"] = self._orgaos([(reg.get("camara") or {}).get("orgao")] + [t.get("orgao") for t in reg.get("tramitacao") or []])
             reg["fase"] = self._fase(p)
             reg["sit"] = self._situacao(p, reg["fase"])
+            reg["temas"] = self._temas(p.get("temas"))
             z = self._na_sancao(dona["chave"])
             reg["sancao"] = {"inicio": z["inicio"], "fim": z["fim"], "url": z["url"]} if z else None
             reg["veto"] = vetos.get(dona["chave"])   # o que o Congresso ainda não votou ou, no veto total, como ele terminou
@@ -858,13 +895,13 @@ class Recortes:
                                  "orgao": c.get("orgao"), "ult": ult[:10] if ult else None, "regime": c.get("regime"),
                                  "relator": rel, "relator_nome": reg["relator_nome"], "relator_texto": p.get("relator_texto"),
                                  "prazo": (mpv.get(k) or {}).get("prazo_fim"), "nvot": len(vot),
-                                 "ult_tram": curto(((p.get("tramitacao") or [{}])[-1]).get("descricao"), 120) if p.get("tramitacao") else None})
+                                 "ult_tram": curto(((p.get("tramitacao") or [{}])[-1]).get("descricao"), 120) if p.get("tramitacao") else None, **self._temas_de(k)})
         for outro, k in m.mesma.items():   # quem chega pelo número antigo ("PL 8841/2017") vai para a ficha do atual
             fatias[int(outro.split("-")[1]) % N_FATIAS][outro] = {"ficha": k}
         for n, d in fatias.items():
             gravar(self.saida, f"prop/{n}.json", d)
         carteira.sort(key=lambda x: (x["ult"] or "", x["chave"]), reverse=True)
-        gravar(self.saida, "proposicoes.json", {"proposicoes": carteira, "orgaos": self._orgaos(x["orgao"] for x in carteira),
+        gravar(self.saida, "proposicoes.json", {"proposicoes": carteira, "orgaos": self._orgaos(x["orgao"] for x in carteira), "temas": self._nomes_dos_temas(carteira),
                                                 "fonte": self._fonte("camara", "senado", "congresso", rapida=True), "fatias": N_FATIAS})
         self.carteira = carteira
         self.cont["proposicoes"] = len(m.props)
@@ -1003,7 +1040,7 @@ class Recortes:
             return None
         p = self.m.props.get(k)
         it = {"chave": k, "existe": p is not None, "ementa": curto(ementa or (p or {}).get("ementa"), 200), "executivo": bool((p or {}).get("executivo")),
-              "relator": relator, "regime": regime, "apelido": (p or {}).get("apelido")}
+              "relator": relator, "regime": regime, "apelido": (p or {}).get("apelido"), **self._temas_de(k)}
         if extra:
             it.update(extra)
         return it
@@ -1176,13 +1213,13 @@ class Recortes:
             for i in e["itens"]:
                 vetada = self._vetada(i["chave"], i.get("ementa"))
                 if vetada:   # o nome de uso do projeto vetado é o do veto
-                    i.update({"materia": vetada} | ({"apelido": self._apelidos()[vetada]} if self._apelidos().get(vetada) else {}))
+                    i.update({"materia": vetada} | ({"apelido": self._apelidos()[vetada]} if self._apelidos().get(vetada) else {}) | self._temas_de(vetada))
             e["estado"] = estado_evento(e.get("situacao"))   # marcada, andamento, encerrada, adiada ou cancelada
         self._desfechos(eventos)
         eventos.sort(key=lambda e: (e["data"], e.get("hora") or "", e["casa"]))
         ini = segunda(self.hoje) - dt.timedelta(days=7)
         semanas = sorted({segunda(dt.date.fromisoformat(e["data"])).isoformat() for e in eventos} | {segunda(self.hoje).isoformat()})
-        gravar(self.saida, "pauta.json", {"eventos": eventos, "semanas": semanas, "semana_atual": segunda(self.hoje).isoformat(), "recesso": m.cfg.get("recesso") or [],
+        gravar(self.saida, "pauta.json", {"eventos": eventos, "temas": self._nomes_dos_temas(i for e in eventos for i in e["itens"]), "semanas": semanas, "semana_atual": segunda(self.hoje).isoformat(), "recesso": m.cfg.get("recesso") or [],
                                          "fonte": self._fonte("camara", "senado", "congresso", rapida=True),
                                          "janela": {"inicio": ini.isoformat()}})
         self.eventos = eventos
@@ -1227,16 +1264,18 @@ class Recortes:
             if not x["tramitando"]:
                 continue
             mpvs.append({**{k: x[k] for k in ("chave", "ementa", "situacao", "data_situacao", "apresentacao", "prazo_fim", "prorrogada", "url", "apelido", "prazos")},
-                         "dias": dias(x["prazo_fim"]), "ementa": curto(x["ementa"], 220)})
+                         "dias": dias(x["prazo_fim"]), "ementa": curto(x["ementa"], 220), **self._temas_de(x["chave"])})
         mpvs.sort(key=lambda x: (x["prazo_fim"] or "9999", x["chave"]))
         do_executivo = lambda k: bool((m.props.get(k) or {}).get("executivo"))
-        vetos = [{**v, "ementa": curto(v["ementa"], 220), "exec": do_executivo(v.get("materia_vetada"))} for v in m.vetos]
+        vetos = [{**v, "ementa": curto(v["ementa"], 220), "exec": do_executivo(v.get("materia_vetada")), **self._temas_de(v.get("materia_vetada"))} for v in m.vetos]
         vetos.sort(key=lambda v: (not v["sobrestando"], v["sobrestamento"] or "9999"))
         sancao, outros = self._ler_prazos()
         for x in sancao:
             x["exec"] = do_executivo(x["chave"])
             x["apelido"] = (m.props.get(x["chave"]) or {}).get("apelido")
-        gravar(self.saida, "prazos.json", {"mpvs": mpvs, "vetos": vetos, "sancao": sancao, "outros": outros,
+        for x in (*sancao, *outros):
+            x.update(self._temas_de(x["chave"]))
+        gravar(self.saida, "prazos.json", {"mpvs": mpvs, "vetos": vetos, "sancao": sancao, "outros": outros, "temas": self._nomes_dos_temas((*mpvs, *vetos, *sancao, *outros)),
                                           "fonte": self._fonte("congresso"), "recesso": m.cfg.get("recesso")})
         lim, folga = ((self.hoje + dt.timedelta(days=n)).isoformat() for n in (7, 10))
         da_sancao = lambda x: {"tipo": "Sanção ou veto", "chave": x["chave"], "identificacao": x["identificacao"], "fim": x["fim"],
@@ -1381,7 +1420,7 @@ class Recortes:
         recesso = next(({"inicio": a, "fim": b} for a, b in m.cfg.get("recesso", []) if a <= hoje < b or hoje < a <= (self.hoje + dt.timedelta(days=30)).isoformat()), None)
         gravar(self.saida, "hoje.json", {
             "hoje": hoje, "desde": desde, "andamentos": andamentos[:60], "n_andamentos": len(andamentos), "n_registros": n_registros,
-            "votacoes": [{kk: vv for kk, vv in v.items() if kk != "pp"} | ({"fim": self.frases[v["g"]]} if "g" in v else {}) for v in vots], "mudancas": mud[:40],
+            "votacoes": [{kk: vv for kk, vv in v.items() if kk not in ("pp", "tm")} | ({"fim": self.frases[v["g"]]} if "g" in v else {}) for v in vots], "mudancas": mud[:40],
             "mpvs_novas": mpv_novas, "vetos_novos": vetos_novos, "pauta_hoje": ev_hoje, "fora_hoje": fora_hoje, "pauta_semana": ev_semana,
             "prazos_7": self.prazos_7, "prazos_folga": self.prazos_folga, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
             "orgaos": self._orgaos(x.get("orgao") for a in andamentos[:60] for x in [a] + a["outros"]),

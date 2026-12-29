@@ -24,6 +24,8 @@ window.K = (function () {
       p && ['renda', { t: `Renda por pessoa, ${p.censo}`, c: 'Renda', f: inteiro, nota: 'Rendimento de todos em casa, por mês, dividido pelos moradores: é a média.', fonte: 'perfil', quem: `IBGE, Censo de ${p.censo}` }],
       ['area', { t: 'Área', c: 'Área', f: v => `${n(v)} km²`, log: 1, nota: 'Área do território, em quilômetros quadrados.', fonte: 'municipios' }],
       ['dens', { t: `Habitantes por km², ${ref.ibge.censo}`, c: 'Densidade', f: v => n(v, v < 10 ? 1 : 0), log: 1, nota: 'População do Censo dividida pela área.', fonte: 'municipios' }],
+      // como votaram na Câmara os deputados de cada estado, com a mesma conta do voto com o governo dos partidos
+      estado && comp && comp.campos_estados.includes('gov') && ['gov', { t: 'Voto dos deputados com o governo, desde 2023', c: 'Voto com o governo', f: x => Q.pc(x), e: x => Q.pc(x, 0), nota: 'Dos votos dos deputados do estado nas votações em que o Governo orientou Sim ou Não, quantos seguiram a orientação. Conta quem estava no mandato em cada data.', fonte: 'camara' }],
       // o voto para presidente, turno a turno: resultado oficial do TSE
       ...(v ? Object.keys(v.turnos).map(t => [+t === v.turno ? 'pres' : 'pres' + t, { t: `Votos em ${v.cands[0][0]} para presidente, ${t}º turno de 2026`, c: `${v.cands[0][0]}, ${t}º turno`, f: x => Q.pc(x), e: x => Q.pc(x, 0), nota: 'Parte dos votos válidos.', fonte: 'eleicoes' }]) : []),
     ].filter(Boolean));

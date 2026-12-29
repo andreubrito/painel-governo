@@ -16,7 +16,8 @@
    com a sigla onde cabe, números de Proposições que somam, tabela vazia em frase, situação em caixa normal, órgão por
    extenso, "em dia" sem cor e biblioteca de gráficos baixada só onde há gráfico. A busca acha toda página do menu, quem ocupa
    um cargo e quem está na prefeitura; a votação responde como votou um nome ou um estado; e a ficha acha o voto por projeto. As votações vêm juntas por
-   projeto, com o resumo e a frase de resultado, e o CSV com uma linha por votação. Quando config/site.json tem endereço
+   projeto, com o resumo e a frase de resultado, e o CSV com uma linha por votação. O voto por tema é refeito da lista de votações, na aba, nas
+   fichas e no CSV. Quando config/site.json tem endereço
    antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador. No celular, as abas da ficha ficam
    logo abaixo do nome, os números numa faixa que desliza e os quadros secundários recolhidos, que abrem no título, pelo índice da
    página e na impressão; em qualquer tela, "Baixar CSV" e o método têm um estilo só, e as réguas da ficha, a mesma escala.
@@ -34,14 +35,14 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
 const SELO_RESUMO = /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;   // "texto oficial" ou qual texto foi lido e a data dele
 const ROTAS_PADRAO = [
   '/', '/congresso', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
-  '/congresso/votacoes', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
+  '/congresso/votacoes', '/congresso/votacoes?aba=temas', '/congresso/votacoes?aba=temas&casa=senado&ano=2025', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
   '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/parlamentar?id=camara-160541&aba=votos', '/parlamentar?id=camara-160541&aba=discursos',
   '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/parlamentar?id=camara-74784&aba=emendas', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
   '/emendas', '/emendas?casa=senado&ano=todos', '/emendas?aba=autores', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
@@ -231,7 +232,7 @@ const letraEToque = () => {
             abertosForaDaLista: abertos.filter(p => p.chave && !naLista.has(p.chave) && !grupos.has(p.fim.slice(0, 10))).map(p => p.chave),
             calendarioErrado: [...new Set(abertos.map(p => p.fim.slice(0, 10)))].filter(f => cal(f) !== noDia(f)),
             resolvidosNaLista: (d.prazos_resolvidos_7 || []).filter(p => naLista.has(p.chave)).map(p => p.chave),
-            resolvidos: (d.prazos_resolvidos_7 || []).length, notaResolvidos: /saiu do alerta|saíram do alerta/.test((document.querySelector('#hojePrazos .nota') || {}).textContent || ''),
+            resolvidos: (d.prazos_resolvidos_7 || []).length, notaResolvidos: [...document.querySelectorAll('#hojePrazos .nota')].some(e => /saiu do alerta|saíram do alerta/.test(e.textContent)),   // o calendário também tem nota
             fora: (d.fora_hoje || []).length, avisoFora: !!msg && visivel(msg) && /Cancelados ou adiados hoje/.test(msg.textContent),
             naPauta: document.querySelectorAll('#hojePauta .itens > .item').length, mantidos: (d.pauta_hoje || []).length,
             canceladoNaPauta: [...document.querySelectorAll('#hojePauta .itens .item__lado, #hojeSemana .itens .item__lado')].filter(e => /cancelad|adiad|não realizada/i.test(e.textContent)).length,
@@ -726,6 +727,91 @@ const letraEToque = () => {
         const pc = await linhasCsv('#tVotos', ['Do que trata', 'Descrição', 'Voto']), nv = +(p.conta.match(/^[\d.]+/) || ['0'])[0].replace(/\./g, '');
         confere(/^[\d.]+ votações nominais, juntadas por projeto$/.test(p.conta) && nv > 100 && p.resumos === p.linhas && p.mais > 0 && pc.n === nv && pc.colunas, `${L} votações juntas: a ficha do parlamentar traz o resumo em cada linha e as ${nv} votações no CSV`, { p, pc });
       } catch (e) { confere(false, `${L} votações juntas por projeto`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
+    // voto com o governo por tema: a tabela da aba é refeita aqui da lista de votações (mesmas votações, mesmos votos); o tema leva à lista já
+    // filtrada, com a mesma contagem; o período muda a conta e fica no endereço; a ficha do parlamentar e a do partido trazem os mesmos números,
+    // e o tema da ficha filtra os votos; proposições, pauta e prazos filtram pelo tema do arquivo; e Bancadas mostra um traço por parlamentar
+    for (const w of so('temas', [1280, 390])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true });
+      const pg = await ctx.newPage(), L = String(w).padStart(4), larga = w > 860, vai = r => pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 });
+      const baixado = async onde => {
+        const [arq] = await Promise.all([pg.waitForEvent('download', { timeout: 20000 }), pg.locator(`${onde} [data-csv]`).first().click()]);
+        return fs.readFileSync(await arq.path(), 'utf8').replace(/^\ufeff/, '').split(/\r\n\r\n/)[0].split('\r\n').map(l => l.split(';').map(x => x.replace(/^"|"$/g, '')));
+      };
+      try {
+        const [D, V, PP, PRAZOS, PROPS, B, FICHA] = await Promise.all(['temas', 'votacoes', 'votacoes_partidos', 'prazos', 'proposicoes', 'bancadas', 'parlamentar/camara-204534'].map(n => fetch(`${base}/recortes/${n}.json`, { headers: extra }).then(r => r.json())));
+        const conta = (casa, ano, tema) => {
+          const o = { v: 0, al: 0, t: 0, p: {} };
+          V.votacoes.filter(v => v.casa === casa && PP[v.id] && (!ano || v.data.startsWith(ano)) && (!tema || (v.tm || []).includes(+tema))).forEach(v => {
+            o.v++;
+            Object.entries(PP[v.id]).forEach(([s, [al, t]]) => { const x = o.p[s] || (o.p[s] = [0, 0]); x[0] += al; x[1] += t; o.al += al; o.t += t; });
+          });
+          return o;
+        };
+        const p100 = (al, t) => `${Math.round(100 * al / t)}`, br = k => k.toLocaleString('pt-BR');
+        const esperados = (casa, ano) => Object.keys(D.temas).filter(t => conta(casa, ano, t).v >= D.minimo[casa][ano ? 1 : 0]);
+        const tabela = () => pg.evaluate(() => [...document.querySelectorAll('#tCalor tbody tr, #tCalor .blk')].map(x => {
+          const a = x.querySelector('a'), t = x.textContent.replace(/\s+/g, ' '), hc = [...x.querySelectorAll('.hc')];
+          return { tema: new URL(a.href).searchParams.get('tema') || '', url: a.getAttribute('href'), v: (x.cells ? x.cells[1].textContent : (t.match(/([\d.]+) votaç/) || [])[1]).replace(/\./g, ''), casa: hc.length ? hc[0].textContent : (x.querySelector('.lc__v').textContent.match(/^(\d+)%/) || [])[1],
+            tons: hc.filter(c => c.textContent !== '–' && !c.classList.contains('h' + Math.min(5, 1 + Math.floor((+c.textContent + .5) / 20))) && !c.classList.contains('h' + Math.min(5, 1 + Math.floor((+c.textContent - .5) / 20)))).length };
+        }));
+        const difere = (ls, casa, ano) => ls.filter(x => { const c = conta(casa, ano, x.tema); return +x.v !== c.v || x.casa !== p100(c.al, c.t) || x.tons; });
+        await vai('/congresso/votacoes?aba=temas');
+        await pg.waitForSelector('#tCalor .contagem', { timeout: 20000 });
+        const a = await tabela(), quais = esperados('camara', '');
+        confere(a.length === quais.length + 1 && a[0].tema === '' && quais.every(t => a.some(x => x.tema === t)) && !difere(a, 'camara', '').length, `${L} por tema: ${quais.length} temas da Câmara com ${D.minimo.camara[0]} ou mais votações, com a contagem e a porcentagem refeitas da lista`, { linhas: a.length, difere: difere(a, 'camara', '').slice(0, 3) });
+        const [cab, ...ls] = await baixado('#tCalor'), T = conta('camara', '', '');
+        const errosCsv = ls.flatMap((l, i) => { const c = conta('camara', '', a[i].tema); return cab.map((k, j) => [k, l[j]]).filter(([k]) => / \(%\)$/.test(k) && !/^Câmara/.test(k)).filter(([k, x]) => { const y = c.p[k.replace(' (%)', '')]; return y ? Math.abs(+x.replace(',', '.') - 100 * y[0] / y[1]) > .051 : x !== ''; }).map(x => [l[0], ...x]); });
+        confere(ls.length === a.length && cab.filter(k => / \(%\)$/.test(k)).length === Object.keys(T.p).length + 1 && !errosCsv.length, `${L} por tema: o CSV traz os ${Object.keys(T.p).length} partidos, com a porcentagem de cada um em cada tema igual à da lista`, { linhas: ls.length, erros: errosCsv.slice(0, 4) });
+        const um = a[1 + Math.floor(a.length / 2)];
+        await pg.locator(`#tCalor a[href*="tema=${um.tema}&"]`).first().click();
+        await pg.waitForSelector('#tVot .contagem', { timeout: 20000 });
+        const li = await pg.evaluate(() => ({ url: location.search, conta: document.querySelector('#tVot .contagem').textContent, tema: document.querySelector('#fVot [name=tema]').value }));
+        confere(li.tema === um.tema && li.conta.startsWith(`${br(+um.v)} `) && /ori=com/.test(li.url), `${L} por tema: o nome do tema abre a lista com as mesmas ${um.v} votações`, { li, um });
+        await vai('/congresso/votacoes?aba=temas');
+        await pg.waitForSelector('#tCalor .contagem', { timeout: 20000 });
+        await pg.selectOption('#fTema [name=casa]', 'senado'); await pg.selectOption('#fTema [name=ano]', '2025');
+        await pg.waitForFunction(() => /2025/.test(location.search) && /senado/.test(location.search));
+        const s = await tabela(), qs = esperados('senado', '2025');
+        await pg.click('#segVot [data-aba="lista"]'); await pg.waitForSelector('#tVot .contagem', { timeout: 20000 });
+        const volta = await pg.evaluate(() => [document.querySelector('#fVot [name=casa]').value, document.querySelector('#fVot [name=ano]').value, document.getElementById('vistaTemas').hidden]);
+        confere(s.length === qs.length + 1 && !difere(s, 'senado', '2025').length && volta.join() === 'senado,2025,true', `${L} por tema: Senado em 2025, com ${qs.length} temas, e a lista abre com a mesma Casa e o mesmo ano`, { linhas: s.length, qs: qs.length, volta });
+        // ficha do parlamentar: os votos dele por tema, refeitos da ficha e da lista
+        await vai('/parlamentar?id=camara-204534&aba=votos');
+        await pg.waitForSelector('#porTema .dp--t', { timeout: 20000 });
+        const lc = V.votacoes.filter(x => x.casa === 'camara'), dele = t => { const o = [0, 0]; lc.forEach((x, i) => { const v = FICHA.votos.v[i]; if ((x.tm || []).includes(t) && 'SN'.includes(x.og || '-') && 'SNAO'.includes(v)) { o[1]++; o[0] += v === x.og; } }); return o; };
+        const quadro = () => pg.evaluate(() => [...document.querySelectorAll('#porTema .dp--t')].map(q => [...q.children].slice(1).map(l => ({ tema: (l.querySelector('[data-tema]') || {}).dataset?.tema || new URL(l.querySelector('a').href).searchParams.get('tema'), n: (l.querySelector('.sub') || l.lastElementChild).textContent.replace(/[^\d]/g, ''), x: l.children[2].textContent.replace('%', ''), p: l.children[3].textContent.replace('%', '') }))));
+        const q1 = (await quadro())[0], errosP = q1.filter(x => { const [al, t] = dele(+x.tema), c = conta('camara', '', x.tema).p[FICHA.partido]; return +x.n !== t || x.x !== p100(al, t) || x.p !== p100(...c); });
+        const metodo = await pg.evaluate(() => [...document.querySelectorAll('details')].map(x => x.textContent.replace(/\s+/g, ' ')).join(' '));
+        confere(q1.length === (larga ? 12 : 6) && !errosP.length && metodo.includes(`pelo menos ${D.minimo_pessoa} votos com orientação do governo`), `${L} por tema: a ficha de ${FICHA.nome} traz ${q1.length} temas, com os votos da pessoa e os da bancada, e o mínimo de ${D.minimo_pessoa} votos do arquivo`, { q1: q1.length, erros: errosP.slice(0, 3) });
+        const sobre = (await fetch(base + '/sobre', { headers: extra }).then(r => r.text())).replace(/<[^>]+>/g, '');
+        confere([`pelo menos ${D.minimo.camara[0]} votações na Câmara e ${D.minimo.senado[0]} no Senado desde 2023, ou ${D.minimo.camara[1]} e ${D.minimo.senado[1]} quando`, `tem pelo menos ${D.minimo_pessoa} votos`, `pelo menos ${B.minimo_votos} votos desde 2023`, `mais de ${Object.keys(D.temas).length} temas`].every(t => sobre.includes(t)), `${L} por tema: os mínimos escritos no método são os do arquivo`, { minimo: D.minimo, pessoa: D.minimo_pessoa, bancada: B.minimo_votos, temas: Object.keys(D.temas).length });
+        await pg.locator('#porTema [data-tema]').first().click();
+        const nt = lc.filter((x, i) => (x.tm || []).includes(+q1[0].tema) && FICHA.votos.v[i] !== '.').length;
+        const f = await pg.evaluate(() => ({ sel: document.getElementById('temaVoto').value, conta: document.querySelector('#tVotos .contagem').textContent, url: new URLSearchParams(location.search).get('tema'), topo: Math.round(document.getElementById('votos').getBoundingClientRect().top) }));
+        confere(f.sel === q1[0].tema && f.url === f.sel && f.conta.startsWith(`${br(nt)} `) && f.topo > -40 && f.topo < 300, `${L} por tema: o tema da ficha filtra os votos (${f.conta})`, { f, nt });
+        await vai('/partido?sigla=PSD&aba=governo');
+        await pg.waitForSelector('#porTema .dp--t', { timeout: 20000 });
+        const qp = await quadro(), errosPt = ['camara', 'senado'].flatMap((c, i) => (qp[i] || []).filter(x => { const y = conta(c, '', x.tema); return +x.n !== y.v || x.x !== p100(...y.p.PSD) || x.p !== p100(y.al, y.t); }));
+        confere(qp.length === 2 && qp.every(x => x.length > 5) && !errosPt.length, `${L} por tema: a ficha do PSD traz as duas Casas com os números da aba`, { temas: qp.map(x => x.length), erros: errosPt.slice(0, 3) });
+        // as listas: o tema mais frequente de cada arquivo
+        const maisComum = l => Object.entries(l.flatMap(x => x.tm || []).reduce((o, t) => (o[t] = (o[t] || 0) + 1, o), {})).sort((x, y) => y[1] - x[1])[0][0];
+        const tp = maisComum(PROPS.proposicoes), np = PROPS.proposicoes.filter(x => (x.tm || []).includes(+tp)).length;
+        await vai(`/congresso/proposicoes?tema=${tp}`);
+        await pg.waitForSelector('#t .contagem', { timeout: 20000 });
+        const pr = await pg.evaluate(() => [document.querySelector('#t .contagem').textContent, document.querySelector('#f [name=tema]').value]);
+        const tz = maisComum([...PRAZOS.vetos, ...PRAZOS.sancao]), nz = ['mpvs', 'sancao', 'vetos', 'outros'].map(k => PRAZOS[k].filter(x => (x.tm || []).includes(+tz)).length);
+        await vai('/congresso/prazos?aba=vetos');
+        await pg.selectOption('#tema', tz);
+        const pz = await pg.evaluate(() => [[...document.querySelectorAll('.segs [data-aba] small')].map(x => +x.textContent.replace('.', '')), new URLSearchParams(location.search).get('tema'), document.querySelector('.segs [aria-pressed="true"]').dataset.aba]);
+        confere(pr[0].startsWith(`${br(np)} `) && pr[1] === tp && pz[0].join() === nz.join() && pz[1] === tz && pz[2] === 'vetos', `${L} por tema: ${np} proposições e ${nz.join(', ')} prazos com o tema escolhido, como no arquivo`, { pr, np, pz, nz });
+        // Bancadas: um traço por deputado com o mínimo de votos, e o maior e o menor de cada partido
+        await vai('/congresso/bancadas');
+        const bc = await pg.evaluate(() => [...document.querySelectorAll('.dp--f')].map(q => [...q.children].slice(1).map(l => [l.querySelectorAll('path')[0] ? (l.querySelector('path').getAttribute('d').match(/M/g) || []).length : 0, l.lastElementChild.textContent])));
+        const emTela = larga ? B.camara.partidos.filter(x => x.faixa).length : Math.min(8, B.camara.partidos.filter(x => x.faixa).length), tracos = B.camara.partidos.map(x => (x.faixa || { v: [] }).v.length);
+        confere(bc.length === 2 && bc[0].length === emTela && bc[0].every(([k]) => tracos.includes(k)) && (!larga || bc[0].reduce((x, y) => x + y[0], 0) === tracos.reduce((x, y) => x + y, 0)), `${L} por tema: Bancadas mostra a divergência dentro de ${bc[0].length} partidos da Câmara, um traço por deputado`, { bc: bc[0].slice(0, 3), emTela });
+      } catch (e) { confere(false, `${L} voto por tema`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
     // resumo das proposições: no computador, a dica abre com o cursor parado e com o foco do teclado; no celular, o

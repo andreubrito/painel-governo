@@ -177,7 +177,7 @@
         const dois = temPres ? T.doisTurnos(comp, lugares) : '';
         return `<div id="eleicoes">${!temPres ? '' : df || !d.mapa ? '' : fx(q('g', `Votos em ${T.nomePres(comp)}, cidade por cidade`, 'Parte dos votos válidos para presidente, 2026. Clique em uma cidade para abrir a ficha.', T.porTurno(v, 'presidente', t => { const k = t === '1' && MET.voto1 ? 'voto1' : 'voto'; return mapaCidades(k) + legenda(k); }) + (largo ? `<div class="lado">${extremos()}</div>` : '')), q('p', `Votos em ${T.nomePres(comp)}, do 1º ao 2º turno`, 'Parte dos votos válidos para presidente, 2026', dois + (largo ? `<h3>Entre os estados</h3>${regV}` : extremos())))}${urna()}${temPres && !largo ? fx(df ? q('', `Votos em ${T.nomePres(comp)}, do 1º ao 2º turno`, 'Parte dos votos válidos para presidente, 2026', dois) : '', q(df ? '' : 'i', `Votos em ${T.nomePres(comp)}, entre os estados`, 'Parte dos votos válidos para presidente, 2026', regV)) : ''}</div>`
           + fx(fed ? q('t', 'Deputados federais', `${fed.l.length} eleitos em 2026, do mais votado ao menos votado`, T.deputados(fed, u, 10, { eleitos: 1, csv: `deputados_federais_eleitos_${csvN}` })) : '', est ? q('t', nEst, `${est.l.length} eleitos em 2026, do mais votado ao menos votado`, T.deputados(est, u, 10, { eleitos: 1, csv: `deputados_estaduais_eleitos_${csvN}` })) : '', cad.length ? q('t', df ? 'Câmara Legislativa' : 'Assembleia Legislativa', `${est.l.length} cadeiras eleitas em 2026, com posse em 2027`, Q.cadeiras(cad) + Q.tabPartidos(cad, 9)) : '')
-          + bancada(d) + T.fontes(ref, ['eleicoes', 'empenhos']);
+          + bancada(d, regua('gov')) + T.fontes(ref, ['eleicoes', 'empenhos', 'camara']);
       },
       programas: () => programas(d, { pm, po, pac, porCidade: porCidade(), regs: Q.regs(['bf', 'casas', 'pac', 'medicos'].map(regua).filter(Boolean), 'Cada ponto é um estado ou o Distrito Federal. O risco marca o do meio. Clique em um dos quadros para ver maior, com as siglas.') }),
     };
@@ -206,14 +206,14 @@
   }
 
   // quem representa o estado hoje: quanto votou com o governo e quanto mandou em emendas, lado a lado, sem índice
-  function bancada({ e, ref, u, dica, em }) {
+  function bancada({ e, ref, u, dica, em }, gov2023) {
     const cam = dica ? Object.fromEntries(dica.campos.map((c, i) => [c, i])) : {}, gov = id => { const x = dica && dica.itens[id]; return x ? x[cam.governismo] : null; };
     const l = (u.banc || []).map(b => ({ id: b[0], nome: b[1], p: b[2], casa: b[3], g: gov(b[0]), e: b[5] || 0 })).sort((a, b) => (b.casa === 'senado') - (a.casa === 'senado') || (b.g == null ? -1 : b.g) - (a.g == null ? -1 : a.g));
     if (!l.length) return '';
     const dep = Q.porPartido(l.filter(x => x.casa === 'camara').map(x => x.p)), nDep = soma(dep, 1), nSen = l.length - nDep, anos = ref.em && ref.em.anos;
     const corpo = k => Q.tq([['Parlamentar'], ['Votou com o governo', 1], ['Emendas ao estado', 1]], l.slice(0, k).map(x => [`<span class="pes">${Q.av(Q.fotoPar(x.id), x.nome)}<span>${Q.lPar(x.id, x.nome)}<span class="sub">${x.casa === 'senado' ? 'Senado' : 'Câmara'}, ${esc(part(x.p))}</span></span></span>`, x.g == null ? '<span class="nada">Sem registro</span>' : `${pc(x.g)}${Q.trilho(x.g, 100)}`, x.e ? R(x.e) : '<span class="nada">Nenhuma</span>']), 'tb mud');
     return `<div id="bancada">${fx(q('g', 'Bancada federal em exercício', `Quanto votou com a orientação do governo${anos ? ` e quanto mandou em emendas de ${anos[0]} a ${anos[anos.length - 1]}` : ''}`, Q.abre(l.length, 12, corpo, { rotulo: `Mostrar os ${l.length}`, pe: Q.csv(`bancada_${e.uf.toLowerCase()}`, [['Parlamentar', x => x.nome], ['Partido', x => x.p], ['Casa', x => x.casa === 'senado' ? 'Senado' : 'Câmara'], ['% de voto com o governo', x => x.g == null ? '' : String(x.g).replace('.', ',')], ['Emendas empenhadas ao estado', T.csvVal('e')]], l) }) + (ref.fonte_bancada ? P.fonte(ref.fonte_bancada) : '')),
-      q('p', 'Deputados por partido', `${n(nDep)} deputados e ${plural(nSen, 'senador', 'senadores')} em exercício`, Q.cadeiras(dep) + Q.tabPartidos(dep, 9)))}</div>`;
+      q('p', 'Deputados por partido', `${n(nDep)} deputados e ${plural(nSen, 'senador', 'senadores')} em exercício`, Q.cadeiras(dep) + Q.tabPartidos(dep, 9) + (gov2023 ? Q.regs([gov2023], 'Cada ponto é um estado ou o Distrito Federal. O risco marca o do meio. Clique no quadro para ver maior, com as siglas.') : '')))}</div>`;
   }
 
   // os quatro programas: a posição entre os estados, o mapa e as cidades de cada um, e depois um quadro por programa

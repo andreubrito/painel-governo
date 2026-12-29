@@ -121,6 +121,9 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             for k in ("votacoes", "votos", "proposicoes", "comissoes", "partidos"):
                 m = _encolheu(resumo, resumo_anterior, k)
                 (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
+            # sem o tema, o voto por tema e os filtros encolhem, mas nada fica errado: avisa e publica
+            m = _encolheu(resumo, resumo_anterior, "com_tema")
+            (aviso if m else ok)(m or f"proposições com tema: {(resumo or {}).get('com_tema')}")
         elif fonte == "senado":
             sen = _ler(d, "senadores.json")
             ids = [s["IdentificacaoParlamentar"]["CodigoParlamentar"] for s in sen]
@@ -382,6 +385,31 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
     return regras
 
 
+def _conferir_temas(saida, vot, ok, aviso, erro):
+    """Voto com o governo por tema: a conta de cada tema é refeita da lista de votações, e a de todas as votações tem de ser a mesma do
+    voto com o governo dos partidos. Tema sem nome sairia em branco na tabela."""
+    t, gov = _ler(saida, "temas.json"), _ler(saida, "governismo.json")["partidos"]
+    sem_nome = {str(c) for v in vot for c in v.get("tm") or []} - set(t["temas"])
+    (ok if not sem_nome else erro)(f"temas das votações com nome: {len(t['temas'])}" + (f"; sem nome: {', '.join(sorted(sem_nome))}" if sem_nome else ""))
+    for casa in ("camara", "senado"):
+        com = [v for v in vot if v["casa"] == casa and v["og"] in ("S", "N") and not v["sec"]]
+        c = t["casas"][casa]["temas"]
+        conta = {k: sum(x[0] for x in anos.values()) for k, anos in c.items()}
+        esperado = {"0": len(com), "-1": sum(1 for v in com if not v.get("tm"))}
+        for v in com:
+            for k in v.get("tm") or []:
+                esperado[str(k)] = esperado.get(str(k), 0) + 1
+        difere = sorted(k for k in {*conta, *esperado} if conta.get(k, 0) != esperado.get(k, 0))
+        (ok if not difere else erro)(f"{casa}: votações por tema iguais às da lista em {len(esperado) - len(difere)} de {len(esperado)} linhas" + (f" (difere: tema {difere[0]})" if difere else ""))
+        # [com o governo, total] de cada partido em cada ano, na linha de todas as votações e no voto com o governo do site
+        a = {(p, ano): tuple(x) for ano, linha in (c.get("0") or {}).items() for p, x in linha[3].items() if x[1]}
+        b = {(p, ano): (x["al"], x["n"]) for p, anos in (gov.get(casa) or {}).items() for ano, x in anos.items() if x["n"]}
+        (ok if a == b else erro)(f"{casa}: voto por partido na linha de todas as votações igual ao voto com o governo: {len(a.items() & b.items())} de {len(b)}")
+        parte = 100 * (1 - esperado["-1"] / len(com)) if com else 100
+        if casa == "camara":
+            (ok if parte >= 85 else aviso)(f"camara: votações com orientação do governo que têm tema: {parte:.0f}%")
+
+
 def validar_recortes(saida, cont):
     regras = []
     ok = lambda m: regras.append(("ok", m))
@@ -423,6 +451,7 @@ def validar_recortes(saida, cont):
         partidos = _ler(saida, "votacoes_partidos.json")
         orientadas = {v["id"] for v in vot if v["og"] in ("S", "N") and not v["sec"]}
         (ok if set(partidos) == orientadas else erro)(f"votos por partido nas {len(orientadas)} votações com orientação do governo: {len(set(partidos) & orientadas)}")
+        _conferir_temas(saida, vot, ok, aviso, erro)
         hoje = dt.date.today().isoformat()
         fut = sum(1 for v in vot if (v["data"] or "") > hoje)
         (ok if fut == 0 else erro)(f"votações com data futura: {fut}")

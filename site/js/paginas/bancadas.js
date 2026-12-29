@@ -38,26 +38,18 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => todos.forEach(refaz));
   }
 
-  // ---------- voto com o governo, um círculo por partido, do tamanho da bancada ----------
-  function bolhas(c, ps) {
-    const W = cel() ? 350 : 480, k = (cel() ? 7.4 : 9.6) * 10 / Math.sqrt(CASA[c].total), E = cel() ? 16 : 20, D = W - (cel() ? 34 : 46), X = v => E + (D - E) * v / 100, larg = t => [...t].reduce((s, x) => s + (x === x.toLowerCase() ? 7.1 : 9), 0);   // a maiúscula é mais larga
-    const l = ps.filter(p => p.atual && p.gov != null).sort((a, b) => b.atual - a.atual).map(p => ({ p, r: Math.max(3.5, k * Math.sqrt(p.atual)), x: X(p.gov), t: P.maiuscula(CURTO[p.sigla] || part(p.sigla)) }));
-    l.forEach((b, i) => { for (let d = 0; b.y == null; d += 1) for (const y of d ? [d, -d] : [0]) if (l.slice(0, i).every(o => (o.x - b.x) ** 2 + (o.y - y) ** 2 >= (o.r + b.r + 1.5) ** 2)) { b.y = y; break; } });
-    // o nome vai dentro do círculo quando cabe; senão, ao lado, se houver lugar livre
-    const caixas = [], livre = z => z[0] >= 0 && z[2] <= W && l.every(o => { const dx = Math.max(z[0] - o.x, 0, o.x - z[2]), dy = Math.max(z[1] - o.y, 0, o.y - z[3]); return dx * dx + dy * dy >= (o.r + .5) ** 2; }) && caixas.every(k2 => z[2] <= k2[0] || z[0] >= k2[2] || z[3] <= k2[1] || z[1] >= k2[3]);
-    l.forEach(b => {
-      const w = larg(b.t);
-      if (w / 2 <= Math.sqrt(Math.max(0, b.r ** 2 - 36))) { b.rot = [b.x, b.y, 'middle', 'd']; return; }
-      const op = [[b.x - b.r - 4 - w, b.y - 8, 'e'], [b.x + b.r + 4, b.y - 8, 'd'], [b.x - w / 2, b.y - b.r - 18, 'c'], [b.x - w / 2, b.y + b.r + 2, 'b']];
-      const o = op.find(([x, y]) => livre([x, y, x + w, y + 16]));
-      if (o) { caixas.push([o[0], o[1], o[0] + w, o[1] + 16]); b.rot = [o[0], o[1] + 8, 'start', 'f']; }
-    });
-    const y0 = Math.min(...l.map(b => b.y - b.r), ...caixas.map(x => x[1])) - 4, H = Math.ceil(Math.max(...l.map(b => b.y + b.r), ...caixas.map(x => x[3])) - y0 + 6);
-    const f = v => v.toFixed(1);
-    return `<div class="bol"><svg viewBox="0 0 ${W} ${H + 22}" role="group" aria-label="${esc(`Voto com o governo por partido ${CASA[c].em}: ${l.map(b => `${part(b.p.sigla)}, ${pc(b.p.gov)} e ${plural(b.p.atual, 'cadeira', 'cadeiras')}`).join('; ')}`)}">
-      ${[0, 25, 50, 75, 100].map(v => `<path class="g" d="M${f(X(v))} 0V${H}"/><text class="ex" x="${f(X(v))}" y="${H + 16}" text-anchor="middle">${v}%</text>`).join('')}
-      ${l.map(b => `<a href="/partido?sigla=${encodeURIComponent(b.p.sigla)}" aria-label="${esc(part(b.p.sigla))}"><circle class="${CASA[c].cor}" cx="${f(b.x)}" cy="${f(b.y - y0)}" r="${f(b.r)}" data-d="${esc(`<b>${esc(part(b.p.sigla))}</b><br>${pc(b.p.gov)} de voto com o governo<br>${plural(b.p.atual, 'cadeira', 'cadeiras')} hoje`)}"/></a>`).join('')}
-      ${l.filter(b => b.rot).map(b => `<text class="${b.rot[3]}" x="${f(b.rot[0])}" y="${f(b.rot[1] - y0 + 4.5)}" text-anchor="${b.rot[2]}">${esc(b.t)}</text>`).join('')}</svg></div>`;
+  // ---------- voto com o governo dentro de cada partido: um traço por parlamentar, o ponto em quem está no meio ----------
+  // a mesma média esconde bancada unida e bancada dividida: aqui se vê o tamanho da divergência
+  function divergencia(c, ps) {
+    const l = ps.filter(p => p.faixa).sort((a, b) => Q.mediana(b.faixa.v) - Q.mediana(a.faixa.v) || b.faixa.v.length - a.faixa.v.length), um = c === 'camara' ? 'deputado' : 'senador';
+    const quem = ([, nome, uf, v]) => `${esc(nome)} (${esc(uf)}), ${pc(v, 0)}`;
+    const linha = p => {
+      const v = p.faixa.v, md = Q.mediana(v), so = v.length === 1, nome = esc(P.maiuscula(part(p.sigla)));
+      const dica = so ? `<b>${nome}</b><br>${quem(p.faixa.min)}` : `<b>${nome}</b>, ${plural(v.length, um, um + (um === 'senador' ? 'es' : 's'))}<br>Mais: ${quem(p.faixa.max)}<br>Do meio: ${pc(md, 0)}<br>Menos: ${quem(p.faixa.min)}`;
+      return `<div><span>${p.ficha ? lPart(p.sigla) : nome}</span><span class="dp__t" data-d="${esc(dica)}"><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${v.map(x => `M${x} 2V18`).join('')}"/></svg><i class="${CASA[c].cor}" style="left:${md.toFixed(1)}%"></i></span><span>${so ? pc(v[0], 0) : `${n(v[0], 0)} a ${pc(v[v.length - 1], 0)}`}</span></div>`;
+    };
+    return Q.abre(l.length, cel() ? 8 : 40, k => `<div class="dp dp--f ${CASA[c].cor}" role="group" aria-label="Voto com o governo de cada ${um}, por partido"><div class="dp__c"><span>Partido</span><span class="dp__e"><i>0%</i><i>50%</i><i>100%</i></span><span>De, a</span></div>${l.slice(0, k).map(linha).join('')}</div>`, { rotulo: `Mostrar os ${l.length} partidos`,
+      pe: Q.csv(`divergencia_${c}`, [['Partido', p => p.sigla], ['Parlamentares', p => p.faixa.v.length], ['Menor voto com o governo (%)', p => p.faixa.v[0]], ['Quem', p => p.faixa.min[1]], ['Do meio (%)', p => +Q.mediana(p.faixa.v).toFixed(1)], ['Maior (%)', p => p.faixa.v[p.faixa.v.length - 1]], ['Quem', p => p.faixa.max[1]]], l) });
   }
 
   // ---------- blocos e federações ----------
@@ -73,13 +65,13 @@
     return ` ${l.length > 1 ? 'As cadeiras' : 'A cadeira'} de ${e(l.map(x => `${Q.lPar(x.id, x.nome)} (${esc(x.uf)})`))}, ${l.length > 1 ? 'eleitos governadores, já contam para os suplentes' : 'que se elegeu governador, já conta para o suplente'}: ${e(l.map(x => `${esc(x.suplente)} (${esc(part(x.partido_suplente))})`))}.`;
   }
 
-  function casa(c, b, def) {
+  function casa(c, b, def, minimo) {
     const hoje = b.partidos.filter(p => p.atual).length, vem = b.partidos.filter(p => p.eleitos_2027).length;
     return `<section id="${c}"><div class="casa-tit"><h2>${CASA[c].nome}</h2><p class="sub">${n(b.em_exercicio)} em exercício em ${n(b.total)} cadeiras. ${plural(hoje, 'partido', 'partidos')} hoje e ${vem} na composição de 2027.</p></div>
       ${plenario(c, b.partidos.slice().sort((x, y) => y.atual - x.atual || y.eleitos_2027 - x.eleitos_2027))}
       <p class="fonte">Cada trecho é um partido, na ordem da bancada de hoje.<span class="plen__sem"></span> ${c === 'camara' ? '2027: resultado oficial de 2026, com a situação na diplomação.' : `2027: mandatos que vão até 2031 mais os eleitos em 2026.${suplentes(b.suplentes_2027)}`}</p>
       ${fx(q('g', 'Partidos', 'O número de 2027 é o da eleição; trocas depois da posse não entram', `<div id="tp-${c}"></div>`),
-        q('p', 'Voto com o governo', 'Desde 2023, à direita quem vota mais com ele. O círculo é do tamanho da bancada', bolhas(c, b.partidos) + blocos(c, b)))}
+        q('p', 'Voto com o governo dentro de cada partido', `Cada traço é um ${c === 'camara' ? 'deputado' : 'senador'} em exercício com pelo menos ${n(minimo)} votos desde 2023; o ponto é quem está no meio`, divergencia(c, b.partidos) + blocos(c, b)))}
       ${P.comoCalcula(esc(def), 'governo')}${fonte({ ...b.fonte, fontes: [...b.fonte.fontes, ...b.fonte_eleitos.fontes] })}</section>`;
   }
 
@@ -98,7 +90,7 @@
     let b, gov;
     try { [b, gov] = await Promise.all([json('bancadas.json'), json('governismo.json')]); } catch (e) { P.falha(el, e, 'as bancadas'); return; }
     el.innerHTML = `<nav class="atalhos" aria-label="Atalhos desta página"><span class="atalhos__rot">Nesta página</span><a href="#liderancas">Lideranças</a><a href="#camara">Câmara</a><a href="#camara-blocos">Blocos da Câmara</a><a href="#senado">Senado</a><a href="#senado-blocos">Blocos do Senado</a><a href="#trocas">Trocas de partido</a><a href="#saidas">Saídas de exercício</a></nav>
-      <div class="fch">${lideres(b.liderancas)}${casa('camara', b.camara, gov.definicao)}${casa('senado', b.senado, gov.definicao)}${movimentos(b)}</div>`;
+      <div class="fch">${lideres(b.liderancas)}${casa('camara', b.camara, gov.definicao, b.minimo_votos)}${casa('senado', b.senado, gov.definicao, b.minimo_votos)}${movimentos(b)}</div>`;
     P.recolhe(el);
     rotulosDasFaixas(el);
     for (const c of ['camara', 'senado']) P.tabela(`#tp-${c}`, {
