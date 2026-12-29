@@ -1,0 +1,355 @@
+/* Dossiê de uma folha: /dossie?estado=PE, ?municipio=2611606 ou ?parlamentar=camara-123. É o que a ficha tem de mais útil antes de uma
+   viagem ou de uma audiência, numa página A4 que se imprime, vira PDF ou sai como um arquivo HTML só. Os números vêm dos mesmos recortes
+   e das mesmas contas das fichas: aqui só se escolhe o que cabe.
+   A folha se ajusta sozinha (ajusta): a maior letra em que o essencial cabe; se nem na menor couber, saem as últimas linhas dos quadros
+   compridos, com o resto somado; sobrando espaço, entram os quadros extras. A tela, o papel e o arquivo mostram a mesma folha. */
+(function () {
+  'use strict';
+  const { esc, json, data } = P, { n, R, Rx, pc, part, plural, soma } = Q;
+  const cx = document.getElementById('dossie'), hoje = P.hojeISO();
+
+  // ---------- peças da folha ----------
+  const larg = (v, mx) => `style="width:${(100 * Math.max(0, Math.min(1, v / (mx || 1)))).toFixed(1)}%"`;
+  // a barra numa célula: v de mx; cheio = a parte escura quando há duas
+  const barra = (v, mx, cheio) => `<td class="d-b"><span>${v == null ? '' : cheio == null ? `<i ${larg(v, mx)}></i>` : `<i class="c" ${larg(v, mx)}></i><i ${larg(Math.min(cheio, v), mx)}></i>`}</span></td>`;
+  const val = t => `<td class="d-n">${t}</td>`;
+  const lin = (rot, txt, v, mx, cheio) => `<tr><td>${rot}</td>${barra(v, mx, cheio)}${val(txt)}</tr>`;
+  const outros = (rot, txt) => `<tr><td colspan="2">${rot}</td>${val(txt)}</tr>`;   // a soma do resto não se compara com cada um: vai sem barra
+  const item = (txt, sub, v) => `<tr><td>${txt}${sub ? `<small>${sub}</small>` : ''}</td>${v == null ? '' : val(v)}</tr>`;
+  const def = (rot, txt, sub) => `<tr><th scope="row">${rot}</th><td>${txt}${sub ? `<small>${sub}</small>` : ''}</td></tr>`;
+  // o cabeçalho: texto, [texto, colunas que ocupa] ou, para uma coluna de texto depois da primeira, { t: texto }
+  const cab = (...cs) => `<tr>${cs.map((c, i) => `<th scope="col"${i && !c.t ? ' class="d-n"' : ''}${Array.isArray(c) ? ` colspan="${c[1]}"` : ''}>${c.t || (Array.isArray(c) ? c[0] : c)}</th>`).join('')}</tr>`;
+  const sigla = s => s ? ` <em>${esc(part(s))}</em>` : '';
+  const comPart = (nome, s) => `${nome}${s ? `, ${esc(part(s))}` : ''}`;
+  const mi = v => n(v / 1e6, 1), mesCurto = m => `${T.mesAno(m).slice(0, 3)}. de ${Math.floor(m / 100)}`;
+  const cheia = (l, k) => l.length <= k + 1 ? l.length : k;   // "Outros 1" ocupa a mesma linha que ele
+  // a ementa que começa pela lista de leis alteradas diz primeiro para quê; o que saiu do meio fica marcado
+  const enxuta = (t, k) => (t = String(t || '')).length <= k ? t : t.replace(/^((?:Altera|Acrescenta|Modifica|Acresce|Inclui|Dá nova|Insere|Revoga)\w*)\b.{12,}?(?:[,);–—"”-]|\d) ?(?=(?:para|a fim de|com o objetivo de|de modo a|com vistas a|visando) )/, '$1 … ');
+  // o texto cortado numa palavra inteira
+  const curto = (t, k) => { t = String(t || '').trim(); return t.length <= k ? t : t.slice(0, k).replace(/[\s,;:.]+\S*$/, '') + '…'; };
+
+  /* um quadro: { t: título, s: linha de apoio, cab: cabeçalho, l: linhas, c: classe da tabela, k: com quantas linhas começa, min: a quantas pode
+     chegar, resto: (quantas saíram, a partir de qual) → a linha que as soma, pe: nota, col: 0 ou 1 quando o lado é fixo, sai: ordem em que o quadro
+     inteiro sai se nem assim couber (o maior sai primeiro), extra: só entra se sobrar espaço, largo: vai de lado a lado, em tantas tabelas } */
+  const CASA = 'class="d-casa"';
+  function reparte(l, nc) {
+    const p = Math.ceil(l.length / nc), cs = []; let i = 0;
+    for (let c = 0; c < nc; c++) { let f = Math.min(l.length, i + p); if (f < l.length && l[f - 1].includes(CASA)) f--; if (c === nc - 1) f = l.length; cs.push(l.slice(i, f)); i = f; }   // o nome do grupo não fica sozinho no pé da coluna
+    return cs.filter(c => c.length);
+  }
+  function quadro(b, k) {
+    const fora = b.l.length - k, ls = b.l.slice(0, k).concat(fora > 0 && b.resto ? [b.resto(fora, k)] : []);
+    const tab = l => `<table${b.c ? ` class="${b.c}"` : ''}>${b.cab ? `<thead>${b.cab}</thead>` : ''}<tbody>${l.join('')}</tbody></table>`;
+    return `<section class="d-q"><h2>${b.t}</h2>${b.s ? `<p>${b.s}</p>` : ''}${!ls.length ? '' : b.largo ? `<div class="d-lado" style="--k:${b.largo}">${reparte(ls, b.largo).map(tab).join('')}</div>` : tab(ls)}${b.pe ? `<p class="d-pe">${b.pe}</p>` : ''}</section>`;
+  }
+  const folha = (d, cols, largos) => `<div class="d-topo"><span>${d.tipo}</span><span>${esc(P.CFG.nome)}, ${data(hoje)}</span></div>${d.alto}
+    ${d.nums.length ? `<div class="d-nums" style="--k:${d.nums.length}">${d.nums.map(x => `<div>${x[0]}<b>${x[1]}</b>${x[2] || ''}</div>`).join('')}</div>` : ''}
+    <div class="d-cols">${cols.map(c => `<div>${c.join('')}</div>`).join('')}</div>${largos.join('')}<div class="d-fontes">${d.fontes}</div>`;
+
+  // ---------- caber em uma página ----------
+  // a folha A4 sem as margens de estilo/dossie.css, em pixels de papel: 190 mm de largura e, dos 275 mm de altura, uma folga para o arredondamento de cada navegador
+  const LARGURA = 718, ALTURA = 1012, LETRAS = [12, 11.5, 11, 10.5];
+  function ajusta(d) {
+    const B = d.quadros.filter(b => b && (b.l.length || b.s || b.pe)), todos = B.map((b, i) => i), sonda = document.createElement('div');
+    sonda.className = 'dossie d-sonda'; sonda.setAttribute('aria-hidden', 'true');
+    document.body.append(sonda);
+    const alt = el => el.getBoundingClientRect().height * LARGURA / sonda.getBoundingClientRect().width;   // serve em qualquer ampliação da tela
+    const inicio = B.map(b => cheia(b.l, b.k || b.l.length)), minimo = i => Math.min(B[i].min == null ? inicio[i] : B[i].min, inicio[i]);
+    // a altura de cada quadro com todas as linhas, a de cada linha e a do que é fixo, na letra px
+    function mede(px) {
+      sonda.style.setProperty('--px', px);
+      const soltos = todos.filter(i => !B[i].largo), largos = todos.filter(i => B[i].largo), Q0 = {};
+      sonda.innerHTML = folha(d, [soltos.map(i => quadro(B[i], B[i].l.length)), []], largos.map(i => quadro(B[i], B[i].l.length)));
+      const qs = [...sonda.querySelectorAll('.d-q')];
+      soltos.concat(largos).forEach((i, j) => { Q0[i] = { h: alt(qs[j]), l: [...qs[j].querySelectorAll('tbody tr')].map(alt) }; });
+      return { px, q: Q0, fixo: alt(sonda) - soma(todos.map(i => [Q0[i].h]), 0) };
+    }
+    const altura = (m, i, k) => {
+      const q = m.q[i], b = B[i];
+      return k >= b.l.length ? q.h : q.h - q.l.slice(k).reduce((a, x) => a + x, 0) + (b.resto ? Math.min(...q.l) : 0);
+    };
+    // os quadros soltos nas duas colunas, na ordem em que vieram: das divisões possíveis, a de coluna mais alta menor
+    function divide(m, dentro, ks) {
+      const soltos = dentro.filter(i => !B[i].largo).sort((a, b) => a - b), largos = dentro.filter(i => B[i].largo), hs = soltos.map(i => altura(m, i, ks[i]));
+      let melhor = null;
+      for (let c = 0; c < 2 ** soltos.length; c++) {
+        const lado = j => (c >> j) & 1;
+        if (soltos.some((i, j) => B[i].col != null && B[i].col !== lado(j))) continue;
+        const h = [0, 0]; hs.forEach((x, j) => { h[lado(j)] += x; });
+        const nota = Math.max(...h) + soltos.reduce((a, i, j) => a + (lado(j) ? 0 : j * .02), 0);   // no empate, os primeiros quadros ficam à esquerda
+        if (!melhor || nota < melhor.nota) melhor = { nota, h, cols: [0, 1].map(l => soltos.filter((i, j) => lado(j) === l)) };
+      }
+      return { ...melhor, largos, ks: ks.slice(), alto: m.fixo + Math.max(...melhor.h) + largos.reduce((a, i) => a + altura(m, i, ks[i]), 0) };
+    }
+    const nucleo = todos.filter(i => !B[i].extra), medidas = {};
+    // tira linhas, sempre do quadro com mais folga na coluna mais alta, até caber; null se nem com todos no mínimo
+    function corta(m, dentro, limite) {
+      const ks = inicio.slice(), folga = i => ks[i] - minimo(i);
+      let p = divide(m, dentro, ks);
+      while (p.alto > limite) {
+        const i = p.cols[p.h[0] >= p.h[1] ? 0 : 1].concat(p.largos).filter(x => folga(x) > 0).sort((a, b) => folga(b) - folga(a))[0];
+        if (i == null) return null;
+        ks[i] -= ks[i] === B[i].l.length && B[i].resto && folga(i) > 1 ? 2 : 1;   // a linha do resto entra no lugar de uma
+        p = divide(m, dentro, ks);
+      }
+      return p;
+    }
+    function planeja(limite) {
+      let m, p, dentro = nucleo;
+      for (const px of LETRAS) { m = medidas[px] || (medidas[px] = mede(px)); if ((p = corta(m, dentro, limite))) break; }
+      while (!p) {   // nem na menor letra: sai um quadro inteiro
+        const sai = dentro.filter(x => B[x].sai).sort((a, b) => B[b].sai - B[a].sai)[0];
+        if (sai == null) { p = divide(m, dentro, todos.map(minimo)); break; }
+        dentro = dentro.filter(x => x !== sai); p = corta(m, dentro, limite);
+      }
+      const tenta = (quais, i, k) => { const ks = p.ks.slice(); ks[i] = k; const novo = divide(m, quais, ks); if (novo.alto > limite) return false; dentro = quais; p = novo; return true; };
+      todos.filter(i => B[i].extra).forEach(i => { for (let k = inicio[i]; k >= minimo(i); k--) if (B[i].l.length - k !== 1 && tenta([...dentro, i], i, k)) return; });
+      // o espaço que sobra volta para as listas, uma linha por vez em cada uma
+      for (let mudou = true; mudou;) { mudou = false; dentro.forEach(i => { const N = B[i].l.length, k = p.ks[i]; if (k < N && tenta(dentro, i, N - k <= 2 ? N : k + 1)) mudou = true; }); }
+      return { ...p, px: m.px };
+    }
+    // a conta soma alturas; a folha montada é que decide
+    let html, p, limite = ALTURA;
+    for (let t = 0; t < 8; t++) {
+      p = planeja(limite);
+      const q = i => quadro(B[i], p.ks[i]);
+      html = folha(d, p.cols.map(c => c.map(q)), p.largos.map(q));
+      sonda.style.setProperty('--px', p.px); sonda.innerHTML = html;
+      const passou = alt(sonda) - ALTURA;
+      if (passou <= 0) break;
+      limite -= Math.max(1, passou);
+    }
+    sonda.remove();
+    return { px: p.px, html };
+  }
+
+  // ---------- o que o estado e a cidade têm em comum ----------
+  function quemGovernaEstado(e) {
+    const g = T.governador(e), a = g.atual;
+    if (a) return [comPart(esc(a.nome), a.partido), g.mesmo ? `venceu no ${g.turno}º turno de 2026` : g.eleito && !g.empossado ? `${comPart(esc(g.eleito[0]), g.eleito[1])}, toma posse em ${data(g.posse)}` : esc(a.nota || '')];
+    return g.eleito && [comPart(Q.lPar(g.eleito[3], g.eleito[0]), g.eleito[1]), g.empossado ? `no cargo desde ${data(g.posse)}` : `venceu no ${g.turno}º turno, posse em ${data(g.posse)}`];
+  }
+  // os senadores de hoje e, enquanto a eleição de 2026 não toma posse, os que ficam depois dela
+  function senado(u, e) {
+    const l = (u.banc || []).filter(b => b[3] === 'senado'), sp = e.senado_posse, nomes = xs => xs.map(x => `<span class="d-nq">${comPart(Q.lPar(x[0], x[1]), x[2])}</span>`).join('; ');
+    const depois = sp && sp[1].map(x => [x[2], x[0], x[1]]), muda = depois && (depois.length !== l.length || depois.some(x => !l.some(b => b[0] === x[0])));
+    return { hoje: l.length ? nomes(l) : '', depois: muda ? [data(sp[0]), nomes(depois)] : null };
+  }
+  // o que a eleição de 2026 decidiu, em uma palavra: vale até a posse da nova legislatura, quando o recorte deixa de trazer
+  function em2027(t, casa) {
+    return !t ? '' : /Câmara de 2027/.test(t) ? (casa === 'camara' ? 'segue' : 'Câmara') : /^Fora/.test(t) ? 'sai' : /^No Senado|para o Senado/.test(t) ? 'segue' : /suplente/.test(t) ? 'suplente' : /senador/.test(t) ? 'Senado'
+      : /governador/.test(t) ? 'governo' : /estadual|distrital/.test(t) ? 'estadual' : /federal/.test(t) ? 'Câmara' : '';
+  }
+  const requisitos = k => k ? plural(k, 'requisito', 'requisitos') : 'nenhum';
+
+  // as fontes que a folha usou, cada uma com a data que importa para ler o número, e o endereço de onde ela saiu
+  function fontes(l, em, caminho) {
+    const ls = l.filter(Boolean);
+    const onde = `${P.CFG.endereco}${caminho}`;
+    return `Fontes: ${ls.map(([nome, nota]) => [nome && `<b>${esc(nome)}</b>`, nota].filter(Boolean).join(', ')).join('; ')}.${em ? ` Dados coletados em ${data(em)}.` : ''} Só dado público. Emenda paga já está dentro dos repasses. Folha e método: <a href="${esc(caminho)}">${esc(onde.replace(/^https?:\/\//, ''))}</a>`;
+  }
+  const antiga = (ref, ids) => ids.map(k => (ref.fontes[k] || {}).atualizado_em).filter(Boolean).sort()[0];
+  const PREFEITOS = 'prefeitos em exercício conferidos em cadastros federais, diários oficiais e imprensa';
+
+  // ---------- viagem: o estado ----------
+  async function doEstado(uf) {
+    if (!P.UFS[uf]) throw Object.assign(new Error('não encontrado'), { ausente: 'estado/' });
+    const [e, ref, nomes, u, le, comp, dica] = await Promise.all([json(`estado/${uf}.json`), json('municipios_ref.json'), json('nomes.json'), json(`uf/${uf}.json`), json(`estado_emendas/${uf}.json`).catch(() => ({ linhas: [] })), json('comparar.json'), json('parlamentares_dica.json').catch(() => null)]);
+    const df = uf === 'DF', em = T.emendas(le.linhas, nomes), mun = u.mun.map(x => T.linhaObj(u.campos, x)), g = e.prog || {}, og = g.mcmv && g.mcmv.ogu, anos = ref.em && ref.em.anos, pac = ref.pac && g.pac;
+    const j = ref.rep ? ref.rep.anos.indexOf(ref.rep.ano_cheio) : -1, rT = i => ((e.rep && e.rep.total[i]) || 0) + ((e.rep_mun && e.rep_mun.total[i]) || 0), emp = soma(em, 'emp'), pago = soma(em, 'pago'), falta = Math.max(0, emp - pago);
+    const capital = comp.capitais.find(x => T.UF_DO_CODIGO[x[0].slice(0, 2)] === uf) || [], nMun = uf === 'PE' ? `${n(e.n_municipios - 1)} municípios e Fernando de Noronha` : plural(e.n_municipios, 'município', 'municípios');
+    const semPart = mun.filter(m => !m.part && m.id !== T.NORONHA).length, gov = quemGovernaEstado(e), sen = senado(u, e), [pres] = T.noMandato((e.autoridades || {}).assembleia), CAsa = df ? 'Câmara Legislativa' : 'Assembleia';
+    const cauc = ref.cauc && u.cauc, k = cauc && cauc.n > 1 ? cauc : null, doGov = ref.cauc && e.cauc, itensK = k ? Object.entries(k.itens) : [], nomeGov = df ? 'Governo do Distrito Federal' : 'Governo do estado';
+
+    // a bancada, na ordem da ficha: os senadores e, depois, quem mais vota com o governo
+    const cam = dica ? Object.fromEntries(dica.campos.map((c, i) => [c, i])) : {}, de = (id, c) => { const x = dica && dica.itens[id]; return x ? x[cam[c]] : null; }, saem = new Set((e.senado_posse || [])[2] || []);
+    const banc = (u.banc || []).map(b => ({ id: b[0], nome: b[1], p: b[2], casa: b[3], g: de(b[0], 'governismo'), e: b[5] || 0, d: em2027(de(b[0], 'composicao_2027'), b[3]) || (saem.has(b[0]) ? 'sai' : '') }))
+      .sort((a, b) => (b.casa === 'senado') - (a.casa === 'senado') || (b.g == null ? -1 : b.g) - (a.g == null ? -1 : a.g));
+    // de lado a lado: até 20 nomes em duas colunas, com a barra; acima disso, em três ou quatro. Até a posse, a Câmara se divide entre quem segue e quem sai
+    const nc = banc.length > 60 ? 4 : banc.length > 20 ? 3 : 2, tem27 = banc.some(x => x.d), posse = tem27 && e.senado_posse && data(e.senado_posse[0]), sig = x => esc(nc > 2 ? CURTAS[x.p] || part(x.p) : part(x.p));
+    const vai = x => x.casa === 'senado' ? (x.d && x.d !== 'segue' ? `, ${x.d}` : '') : x.d && x.d !== 'segue' && x.d !== 'sai' ? `, ${x.d}` : '', grupo = (t, l) => l.length ? [`<tr ${CASA}><td colspan="4">${t}</td></tr>`, ...l.map(x => `<tr><td>${Q.lPar(x.id, x.nome)} <em>${sig(x)}${vai(x)}</em></td>${nc < 3 ? barra(x.g, 100) : ''}${val(x.g == null ? '–' : pc(x.g, 0))}${nc < 4 ? val(x.e ? mi(x.e) : '–') : ''}</tr>`)] : [];
+    const dep = banc.filter(x => x.casa === 'camara'), segue = dep.filter(x => x.d === 'segue'), novos = tem27 ? (u.cand || []).filter(x => x[2] === 6 && x[3] === 1 && !x[5]) : [];
+    const lista = [...grupo('Senado', banc.filter(x => x.casa === 'senado')), ...(tem27 ? [...grupo(plural(segue.length, 'deputado segue em 2027', 'deputados seguem em 2027'), segue), ...grupo(plural(dep.length - segue.length, 'deputado sai em fevereiro', 'deputados saem em fevereiro'), dep.filter(x => x.d !== 'segue'))] : grupo('Câmara', dep))];
+
+    return {
+      tipo: 'Dossiê de viagem', nome: e.nome, ficha: '/estado?uf=' + uf, caminho: '/dossie?estado=' + uf,
+      alto: `<h1>${esc(e.nome)}</h1><p class="d-sub">${n(e.pop)} habitantes${df ? '' : `, ${nMun}. Capital: ${Q.lMun(capital[0], capital[1])}`}.</p>`,
+      nums: [j >= 0 && rT(j) > 0 && [`Repasses da União em ${ref.rep.anos[j]}`, R(rT(j)), variacao(rT(j), rT(j - 1), ref.rep.anos[j - 1])], anos && emp > 0 && [`Emendas de ${anos[0]} a ${anos[anos.length - 1]}`, R(emp), `${R(pago)} já pagos`],
+        og && og.uh > 0 && ['Moradias por entregar', n(og.vigentes), 'Minha Casa, Minha Vida'], ref.bf && g.bf && ['Bolsa Família', n(g.bf.familias), `famílias em ${mesCurto(ref.bf.meses[ref.bf.meses.length - 1])}`]].filter(Boolean),
+      quadros: [
+        { t: 'Quem é quem', c: 'd-def', col: 0, l: [gov && def(df ? 'Governo do DF' : 'Governo do estado', ...gov), pres && def(CAsa, comPart(esc(pres.nome), pres.partido), 'na presidência'), sen.depois && def(`Senado a partir de ${sen.depois[0]}`, sen.depois[1])].filter(Boolean) },
+        !df && { t: 'As maiores cidades', s: k ? 'Quem governa e quantos requisitos falta comprovar no CAUC' : 'Quem governa', c: 'd-cid', k: 6, min: 4, sai: 1,
+          l: mun.slice().sort((a, b) => b.pop - a.pop).slice(0, 7).map(m => `<tr><td>${Q.lMun(m.id, m.nome)}</td><td>${T.governa(m)}</td>${k ? val((k.cidades[m.id] || []).length ? n(k.cidades[m.id].length) : 'nenhum') : ''}</tr>`) },
+        !df && porPartido(mun.map(m => m.part), { t: 'Prefeituras por partido', s: `Partido atual de quem está no cargo${semPart ? `; ${n(semPart)} a confirmar` : ''}`, k: 6, min: 5, sai: 5 }),
+        falta > 0 && { t: `Falta pagar <b>${Rx(falta)}</b> em emendas`, s: `Já empenhadas para ${df ? 'o Distrito Federal' : 'o estado'} desde ${anos[0]}, por quem recebe`, sai: 2,
+          l: (() => { const l = (e.em_destino || []).map(x => [DESTINO(df)[x[0]], Math.max(0, x[1] - x[2])]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]); return l.map(x => lin(x[0], R(x[1]), x[1], l[0][1])); })() },
+        k ? { t: k.com ? `<b>${n(k.com)}</b> das ${n(k.n)} prefeituras têm requisito fiscal a comprovar` : 'Requisitos fiscais: tudo comprovado nas prefeituras', s: `CAUC de ${data(ref.cauc.em)}${itensK.length ? '. Os mais comuns:' : '.'}`, k: 5, min: 3, sai: 3,
+          l: itensK.slice(0, 6).map(([c, v]) => lin(esc(T.requisito(ref, c)), n(v), v, k.n)), pe: doGov ? `${nomeGov}: ${doGov.length ? `${requisitos(doGov.length)} a comprovar` : 'tudo comprovado'}.` : '' }
+          : doGov && { t: doGov.length ? `${nomeGov}: <b>${requisitos(doGov.length)}</b> a comprovar` : `${nomeGov}: tudo comprovado`, s: `Requisitos fiscais no CAUC de ${data(ref.cauc.em)}`, c: 'd-lis', l: doGov.map(c => item(esc(T.requisito(ref, c)))) },
+        lista.length && { t: 'A bancada no Congresso', s: `Voto igual à orientação do governo desde 2023${nc < 4 ? ' e emendas para o estado, em R$ milhões' : ''}`.replace('o estado', df ? 'o Distrito Federal' : 'o estado'), largo: nc, c: `d-banc d-banc--${nc}`, cab: cab('Parlamentar', nc < 3 ? ['com o governo', 2] : 'governo', ...(nc < 4 ? ['emendas'] : [])), l: lista,
+          pe: novos.length > 20 ? `Outros ${n(novos.length)} eleitos chegam à Câmara${posse ? ` em ${posse}` : ''}; os nomes estão na ficha do estado.` : novos.length ? `Eleitos que chegam à Câmara${posse ? ` em ${posse}` : ''}: ${novos.map(x => `${Q.lPar(x[4], x[0])} <em>${esc(CURTAS[x[1]] || part(x[1]))}</em>`).join(', ')}.` : '' },
+        pac && (() => { const t = T.tiposPac(pac, nomes), tot = ['municipios', 'outros'].map(c => pac[c] || [0, 0]); return { t: `Novo PAC: <b>${plural(tot[0][0] + tot[1][0], 'proposta', 'propostas')}</b>, ${R(tot[0][1] + tot[1][1])}`, s: 'Valor das propostas selecionadas, por tipo de obra', k: 4, min: 3, sai: 4, l: t.map(x => lin(esc(x.t), R(x.v), x.v, t[0].v)), resto: (q, i) => outros(`Outros ${q} tipos`, R(soma(t.slice(i), 'v'))) }; })(),
+        em.length && porArea(em, anos), e.rep && j >= 0 && porTipo([e.rep, e.rep_mun], ref, j),
+      ],
+      fontes: l => fontes([['IBGE', ref.ibge.pop], ['TSE', 'eleições de 2024 e 2026'], !df && ['', PREFEITOS], ref.em && ['Portal da Transparência (CGU)', `empenhos até ${data(ref.em.ate)}`], ref.cauc && ['Tesouro Nacional', `CAUC de ${data(ref.cauc.em)}, que vale para as transferências voluntárias e não substitui o extrato do dia`],
+        ['Câmara dos Deputados e Senado Federal', 'votações nominais do Plenário'], og && ['Ministério das Cidades', data(ref.mcmv.ogu)], g.bf && ['Ministério do Desenvolvimento e Assistência Social'], pac && ['Transferegov.br', 'Novo PAC']], antiga(ref, ['transferencias', 'empenhos', 'cauc', 'camara']), l),
+    };
+  }
+  // na bancada em três colunas, o nome do partido mais comprido vai na forma curta
+  const CURTAS = { REPUBLICANOS: 'Republ.', SOLIDARIEDADE: 'Solid.', 'UNIÃO': 'União', PODE: 'Pode', CIDADANIA: 'Cidad.' };
+  const variacao = (a, b, ano) => (Q.variou(a, b, ano) || '').replace(/^, /, '');
+  const DESTINO = df => ({ m: df ? 'Governo do DF, como município' : 'Prefeituras e fundos municipais', e: df ? 'Governo do DF, como estado' : 'Governo do estado', o: 'Entidades sem fins lucrativos', f: 'Executado pelo governo federal' });
+  // quantos por partido, com os menores somados
+  function porPartido(siglas, op) {
+    const l = Q.porPartido(siglas), mx = (l[0] || [0, 1])[1];
+    return { ...op, l: l.map(x => lin(esc(part(x[0])), n(x[1]), x[1], mx)), resto: (q, i) => outros(`Outros ${n(q)} partidos`, n(soma(l.slice(i), 1))) };
+  }
+  const agrupa = (l, chave) => { const o = {}; l.forEach(x => { const c = chave(x), a = o[c] || (o[c] = { c, x, emp: 0, pago: 0, n: 0 }); a.emp += x.emp; a.pago += x.pago; a.n++; }); return Object.values(o).sort((a, b) => b.emp - a.emp); };
+  function porArea(em, anos) {
+    const l = agrupa(em, x => x.area);
+    return { t: 'Para que áreas foram as emendas', s: `Empenhado de ${anos[0]} a ${anos[anos.length - 1]} e, em tom escuro, já pago`, extra: 1, k: 6, min: 3, l: l.map(a => lin(esc(a.c), R(a.emp), a.emp, l[0].emp, a.pago)),
+      resto: (q, i) => outros(`Outras ${q} áreas`, R(soma(l.slice(i), 'emp'))) };
+  }
+  function porTipo(rs, ref, j, op = {}) {
+    const o = {}; rs.filter(Boolean).forEach(r => r.blocos.forEach(([b, vs]) => { o[b] = (o[b] || 0) + (vs[j] || 0); }));
+    const l = Object.entries(o).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+    return { t: `De onde vêm os repasses de ${ref.rep.anos[j]}`, s: 'O que a União pagou, por tipo de transferência', extra: 1, k: 6, min: 3, ...op, l: l.map(([b, v]) => lin(esc(T.nomeRepasse(ref, b)), R(v), v, l[0][1])), resto: (q, i) => outros(`Outros ${q} tipos`, R(soma(l.slice(i), 1))) };
+  }
+
+  // ---------- viagem: a cidade ----------
+  async function doMunicipio(id) {
+    const m = await json(`municipio/${id}.json`);
+    const [ref, nomes, u, e, dica] = await Promise.all([json('municipios_ref.json'), json('nomes.json'), json(`uf/${m.uf}.json`), json(`estado/${m.uf}.json`), json('parlamentares_dica.json').catch(() => null)]);
+    const sem = T.SEM_PREFEITO[id], em = T.emendas(m.emd || [], nomes), g = m.prog || {}, og = g.mcmv && g.mcmv.ogu, anos = ref.em && ref.em.anos, pac = ref.pac && g.pac, c = m.no_cargo || {}, p = m.prefeito || {};
+    const j = ref.rep ? ref.rep.anos.indexOf(ref.rep.ano_cheio) : -1, rep = m.rep && j >= 0 && m.rep.total[j] > 0 ? m.rep : null, emp = soma(em, 'emp'), pago = soma(em, 'pago');
+    const [rot, nome, partido, frase] = T.quemGoverna(m), gov = quemGovernaEstado(e), sen = senado(u, e), [pres] = T.noMandato(m.presidente_camara), ver = Q.porPartido((m.vereadores || []).map(v => v[1]));
+    // só quem se elegeu em 2024 e está no cargo tem o vice da chapa: nos outros casos, foi o vice que assumiu, ou não se sabe
+    const vice = p.vice && (c.situacao === 'eleito' || c.situacao === 'suplementar') ? comPart(esc(P.nomeProprio(p.vice)), p.vice_partido) : '';
+    const aberto = em.filter(x => x.dest === 'm' && x.falta > 1000).sort((a, b) => b.falta - a.falta), autores = agrupa(em, x => x.autor);
+    const cam = dica ? Object.fromEntries(dica.campos.map((x, i) => [x, i])) : {}, voto = pid => { const x = pid && dica && dica.itens[pid]; return x && x[cam.governismo] != null ? pc(x[cam.governismo], 0) : '–'; };
+    const eleitos = ((m.fed || {}).l || []).map(([i, v]) => ({ c: u.cand[i], v })).filter(x => x.c[3] === 1), daqui = pid => soma(em.filter(x => pid && x.pid === pid), 'emp');
+    const porEntregar = ((g.mcmv || {}).lista || []).map(x => ({ nome: x[0], falta: (x[3] || 0) - (x[4] || 0), sit: x[2], uh: x[3] })).filter(x => x.falta > 0 && !/^Conclu/.test(x.sit)).sort((a, b) => b.falta - a.falta), propostas = ((pac || {}).lista || []).filter(x => !x[6] && x[4]);
+    const cauc = ref.cauc && m.cauc, k = ref.cauc && u.cauc;
+
+    return {
+      tipo: 'Dossiê de viagem', nome: `${m.nome} (${m.uf})`, ficha: '/municipio?id=' + id, caminho: '/dossie?municipio=' + id,
+      alto: `<h1>${esc(m.nome)}</h1><p class="d-sub">${m.capital && !sem ? `Capital ${P.deUf(m.uf)}` : `${esc(m.uf_nome)}${m.imediata && m.imediata !== m.nome ? `, região de ${esc(m.imediata)}` : ''}`}. ${n(m.pop)} habitantes.</p>`,
+      nums: [rep && [`Repasses da União em ${ref.rep.anos[j]}`, R(rep.total[j]), variacao(rep.total[j], rep.total[j - 1], ref.rep.anos[j - 1])], anos && emp > 0 && [`Emendas de ${anos[0]} a ${anos[anos.length - 1]}`, R(emp), `${R(pago)} já pagos`],
+        og && og.uh > 0 && (og.vigentes > 0 ? ['Moradias por entregar', n(og.vigentes), 'Minha Casa, Minha Vida'] : ['Moradias entregues', n(og.entregues), 'Minha Casa, Minha Vida']), ref.bf && g.bf && ['Bolsa Família', n(g.bf.familias), `famílias em ${mesCurto(ref.bf.meses[ref.bf.meses.length - 1])}`]].filter(Boolean),
+      quadros: [
+        { t: 'Quem é quem', c: 'd-def', col: 0, l: [def(esc(rot), comPart(esc(nome), partido), frase), vice && def('Vice', vice), pres && def('Câmara Municipal', comPart(esc(pres.nome), pres.partido), 'na presidência'), ver.length && def(pres ? 'Vereadores' : 'Câmara Municipal', `${n(m.vereadores.length)} vereadores`, `${ver.slice(0, cheia(ver, 6)).map(x => `${esc(part(x[0]))} ${n(x[1])}`).join(', ')}${ver.length > 7 ? ` e outros ${n(soma(ver.slice(6), 1))} de ${n(ver.length - 6)} partidos` : ''}`),
+          gov && !sem && def('Governo do estado', ...gov), sen.depois ? def(`Senado a partir de ${sen.depois[0]}`, sen.depois[1]) : sen.hoje && def('Senado', sen.hoje)].filter(Boolean) },
+        aberto.length ? { t: `Falta pagar <b>${Rx(soma(aberto, 'falta'))}</b> em emendas à prefeitura`, s: `${plural(aberto.length, 'emenda empenhada e ainda não paga', 'emendas empenhadas e ainda não pagas')} por inteiro`, c: 'd-lis', k: 5, min: 3, sai: 2, l: aberto.map(x => item(esc(x.acao), `${Q.lPar(x.pid, x.autor)}${x.part ? `, ${esc(part(x.part))}` : ''}, ${x.ano}`, R(x.falta))), resto: (q, i) => item(`Outras ${n(q)} emendas`, '', R(soma(aberto.slice(i), 'falta'))) }
+          : emp > 0 && { t: 'Nada por pagar em emendas à prefeitura', s: `Entre as empenhadas desde ${anos[0]}`, l: [], pe: '' },
+        cauc && { t: cauc.length ? `<b>${P.maiuscula(requisitos(cauc.length))}</b> ${cauc.length === 1 ? 'fiscal' : 'fiscais'} a comprovar no CAUC` : 'Requisitos fiscais: tudo comprovado no CAUC', s: `Situação da prefeitura em ${data(ref.cauc.em)}. No estado, ${n(k.com)} das ${n(k.n)} prefeituras têm ao menos um.`, c: 'd-lis', k: 7, min: 3, l: cauc.map(x => item(esc(T.requisito(ref, x)))), resto: q => item(`Mais ${n(q)}, na ficha`),
+          pe: `Vale para as transferências voluntárias; emenda individual ou de bancada não depende disso.${cauc.length ? T.dispensa65(m.pop) : ''}` },
+        eleitos.length && { t: `Deputados federais eleitos com mais votos ${id === T.BRASILIA ? 'aqui' : 'na cidade'}`, s: 'Parte dos votos da cidade em 2026, voto com o governo e emendas desde 2023', c: 'd-banc', k: 5, min: 4, sai: 3, cab: cab('Eleito para 2027', 'votos', 'governo', 'emendas'),
+          l: eleitos.slice(0, 7).map(({ c: x, v }) => { const s = daqui(x[4]); return `<tr><td>${Q.lPar(x[4], x[0])}${sigla(x[1])}</td>${val(pc(100 * v / m.fed.total))}${val(voto(x[4]))}${val(s ? R(s) : '–')}</tr>`; }) },
+        autores.length && { t: 'Quem mais mandou emendas', s: `Empenhado de ${anos[0]} a ${anos[anos.length - 1]} e, em tom escuro, já pago`, k: 6, min: 3, sai: 4, l: autores.map(a => lin(`${Q.lPar(a.x.pid, a.c)}${sigla(a.x.part)}`, R(a.emp), a.emp, autores[0].emp, a.pago)), resto: (q, i) => outros(`Outros ${n(q)} autores`, R(soma(autores.slice(i), 'emp'))) },
+        pac && propostas.length && { t: `Novo PAC: <b>${plural(pac.n, 'proposta', 'propostas')}</b>, ${R(pac.valor)}`, s: 'Da prefeitura, já selecionadas. É o valor da proposta, não do que foi pago', c: 'd-lis', k: 4, min: 2, sai: 5, l: propostas.map(x => item(esc(T.nomePac(x[1])), esc(curto(x[3] && P.frase(x[3]), 90)), R(x[4]))), resto: (q, i) => item(`Outras ${n(q)} propostas`, '', R(soma(propostas.slice(i), 4))) },
+        porEntregar.length && { t: `<b>${n(soma(porEntregar, 'falta'))}</b> moradias por entregar`, s: 'Minha Casa, Minha Vida com recursos do orçamento, por empreendimento', c: 'd-lis', k: 4, min: 2, sai: 6, l: porEntregar.map(x => item(esc(P.nomeProprio(x.nome)), `${n(x.uh)} contratadas`, n(x.falta))), resto: (q, i) => item(`Outros ${n(q)} empreendimentos`, '', n(soma(porEntregar.slice(i), 'falta'))) },
+        rep && porTipo([rep], ref, j, { extra: 0, k: 5, min: 3, sai: 7 }), em.length && porArea(em, anos), ver.length && porPartido((m.vereadores || []).map(v => v[1]), { t: 'Câmara Municipal por partido', s: 'Cadeiras eleitas em 2024', extra: 1, k: 8, min: 4 }),
+      ],
+      fontes: l => fontes([['IBGE', ref.ibge.pop], ['TSE', 'eleições de 2024 e 2026'], !sem && ['', PREFEITOS], ref.em && ['Portal da Transparência (CGU)', `empenhos até ${data(ref.em.ate)}`], cauc && ['Tesouro Nacional', `CAUC de ${data(ref.cauc.em)}, que vale para as transferências voluntárias e não substitui o extrato do dia`], dica && ['Câmara dos Deputados', 'votações nominais do Plenário'],
+        og && ['Ministério das Cidades', data(ref.mcmv.ogu)], g.bf && ['Ministério do Desenvolvimento e Assistência Social'], pac && ['Transferegov.br', 'Novo PAC']], antiga(ref, ['transferencias', 'empenhos', 'cauc']), l),
+    };
+  }
+
+  // ---------- audiência: o parlamentar ----------
+  async function doParlamentar(id) {
+    const p = await json(`parlamentar/${id}.json`), camara = p.casa === 'camara', casa = camara ? 'Câmara' : 'Senado', f = p.sexo === 'F';
+    const [idx, cid, votos, D] = await Promise.all([json('parlamentares.json'), json(`parlamentar_mun/${id}.json`).catch(() => null), PP.todosOsVotos(p).catch(() => null), TM.carrega().catch(() => null)]);
+    const g = p.governismo || {}, gp = p.governismo_partido || {}, par = p.participacao || {}, e = p.emendas && p.emendas.anos.length ? p.emendas : null, des = p.desfecho || {}, cargos = PP.cargos(p), eu = idx.parlamentares.find(x => x.id === id) || {};
+    const orientados = votos ? votos[1].filter(v => (v.og === 'S' || v.og === 'N') && PP.REGISTRADO(v.voto)) : [], temas = D && orientados.length ? TM.daPessoa(D, p, orientados).sort((a, b) => b.v - a.v) : [];
+    // do que trata cada projeto: o resumo aprovado ou, sem ele, a ementa oficial
+    const PESO = { norma: 0, aprovada: 1 }, interna = a => /^P(RC|RS|RN|DL|DN|DS)/.test(a.chave), projetos = (p.autorias || []).slice().sort((a, b) => (PESO[a.desfecho] ?? 2) - (PESO[b.desfecho] ?? 2) || interna(a) - interna(b) || b.primeiro - a.primeiro || String(b.data).localeCompare(a.data)).slice(0, 7);
+    const contra = orientados.filter(v => v.voto !== v.og).sort((a, b) => b.data.localeCompare(a.data)), novos = [...new Map(contra.map(v => [v.prop || v.id, v])).values()].slice(0, 5), relata = (p.relatorias || []).filter(r => r.grupo === 'agora').slice(0, 5);
+    const res = Object.fromEntries(await Promise.all([...new Set([...projetos, ...relata].map(x => x.chave).concat(novos.map(v => v.prop)).filter(Boolean))].map(async k => [k, ((await P.resumoCompleto(k).catch(() => null)) || {}).dica])));
+    // o recorte guarda só o começo da ementa comprida; sem resumo, ela vem inteira da ficha da proposição
+    await Promise.all([...projetos, ...relata].filter(x => x.chave && !res[x.chave] && /…$/.test(x.ementa || '')).map(async x => { const f = await P.proposicaoDaBase(x.chave); if (f && f.ementa) x.ementa = f.ementa; }));
+    const trata = (k, ementa, tam = 130) => esc(curto(res[k] || enxuta(ementa, tam), tam)), sit = a => a.situacao ? P.frase(a.situacao) : (PP.DESFECHOS.find(d => d.id === a.desfecho) || {}).curto || '';
+    const temV = cid && cid.votos && cid.linhas.some(l => l[1]), cidades = cid ? cid.linhas.slice().sort((a, b) => temV ? (b[1] || 0) - (a[1] || 0) : (b[3] || 0) - (a[3] || 0)).filter(l => temV ? l[1] : l[3]).slice(0, 8) : [];
+    const com = (p.comissoes || []).slice().sort((a, b) => (b.cargo !== 'Suplente') - (a.cargo !== 'Suplente')), areas = e ? e.areas || [] : [], falta = e ? PP.faltaEm(e) : 0, anosE = e && [e.anos[0][0], e.anos[e.anos.length - 1][0]], pago = e ? e.anos.reduce((a, x) => a + x[4] + x[5], 0) : 0;
+    const anos = d => { const [a, b] = [d.split('-').map(Number), hoje.split('-').map(Number)]; return b[0] - a[0] - (b[1] < a[1] || (b[1] === a[1] && b[2] < a[2]) ? 1 : 0); }, traj = ((p.trajetoria || {}).c || []).filter(c => c[5] === 'e').slice().reverse();
+    const RUIM = !p.em_exercicio ? (f ? 'Fora de exercício' : 'Fora de exercício') : '';
+
+    return {
+      tipo: 'Dossiê de audiência', nome: p.nome, ficha: '/parlamentar?id=' + encodeURIComponent(id), caminho: '/dossie?parlamentar=' + encodeURIComponent(id),
+      alto: `<div class="d-pes">${Q.fotoPar(id) ? `<img src="${esc(Q.fotoPar(id))}" alt="Foto oficial de ${esc(p.nome)}" width="64" height="85">` : ''}<div><h1>${esc(p.nome)}</h1><p class="d-sub">${esc(PP.cargoDe(p))}, ${p.partido ? esc(part(p.partido)) : 'sem partido'}${P.UFS[p.uf] ? ` ${P.deUf(p.uf)}` : ''}.${RUIM ? ` ${RUIM}.` : ''}</p></div></div>`,
+      nums: [g.votos > 0 && ['Voto com o governo', pc(g.taxa), gp.taxa != null ? `a bancada ${esc(Q.doPart(p.partido))}, ${pc(gp.taxa)}` : `em ${plural(g.votos, 'votação', 'votações')}`], par.votacoes > 0 && ['Participou das votações', pc(par.taxa), `${n(par.votou)} de ${n(par.votacoes)}`],
+        e && [`Emendas de ${anosE[0] === anosE[1] ? anosE[0] : anosE.join(' a ')}`, R(soma(e.anos, 2)), `${R(pago)} já pagos`], ['Projetos de autoria', n(p.n_autorias || 0), des.norma ? `${n(des.norma)} ${des.norma === 1 ? 'virou norma' : 'viraram norma'}` : `${n(p.n_primeiro_autor || 0)} como ${f ? 'primeira autora' : 'primeiro autor'}`]].filter(Boolean),
+      quadros: [
+        { t: 'Quem é', c: 'd-def', col: 0, l: [cargos.length && def(camara ? 'Na Câmara' : 'No Senado', cargos.slice(0, 3).map((c, i) => esc(i ? PP.minusc(c.rot) : c.rot)).join('; ')), PP.em2027(p) && def('Em 2027', PP.em2027(p)), p.nascimento && def('Nascimento', `${data(p.nascimento)}, ${n(anos(p.nascimento))} anos`, esc(p.naturalidade || '')), p.email && def('E-mail', esc(p.email))].filter(Boolean) },
+        temas.length > 1 && { t: 'Voto com o governo, por tema', s: `Ao lado, a bancada ${esc(Q.doPart(p.partido))} e ${camara ? 'a Câmara' : 'o Senado'}, nos temas em que mais votou`, c: 'd-banc', k: 12, min: 8, sai: 5, cab: cab('Tema', [esc(f ? 'ela' : 'ele'), 2], 'bancada', casa),
+          l: temas.map(x => `<tr><td>${esc(x.nome)}</td>${barra(x.x, 100)}${val(pc(x.x, 0))}${x.outros.map(v => `<td class="d-n d-ap">${v == null ? '–' : pc(v, 0)}</td>`).join('')}</tr>`) },
+        com.length && { t: `Comissões`, s: 'Onde tem vaga hoje', c: 'd-lis', k: 6, min: 3, sai: 4, l: com.map(c => `<tr><td>${esc(c.nome || c.sigla)}</td><td class="d-n d-ap">${esc(c.cargo || '')}</td></tr>`), resto: q => item(`Mais ${n(q)}, na ficha`) },
+        cidades.length && { t: temV ? 'Cidades com mais votos' : 'Cidades com mais emendas', s: temV ? 'Votos em 2026, parte dos votos válidos da cidade e emendas desde 2023' : 'Empenhado desde 2023', c: 'd-banc', k: 6, min: 4, sai: 3, cab: temV ? cab('Cidade', ['votos', 2], 'emendas') : cab('Cidade', 'emendas'),
+          l: cidades.map(l => `<tr><td>${Q.lMun(l[0], cid.nomes[l[0]][0])}</td>${temV ? `${val(n(l[1]))}<td class="d-n d-ap">${pc(100 * l[1] / l[2])}</td>` : ''}${val(l[3] ? R(l[3]) : '–')}</tr>`) },
+        areas.length && { t: falta > 1e4 ? `Falta pagar <b>${Rx(falta)}</b> das emendas` : 'Para que áreas foram as emendas', s: `Empenhado de ${anosE.join(' a ')}, por área, e, em tom escuro, já pago`, k: 6, min: 3, sai: 2, l: areas.map(a => lin(esc(a[0]), R(a[1]), a[1], areas[0][1], a[2])), resto: (q, i) => outros(`Outras ${q} áreas`, R(soma(areas.slice(i), 1))) },
+        relata.length && { t: `${f ? 'Relatora' : 'Relator'} agora de ${eu.nr ? plural(eu.nr, 'projeto', 'projetos') : 'projetos'}`, c: 'd-lis', k: 3, min: 2, sai: 6, l: relata.map(r => item(`${P.lProp(r.chave)}${r.orgao ? ` <em>${esc(r.orgao)}</em>` : ''}`, trata(r.chave, r.ementa))) },
+        projetos.length && { t: 'Projetos de autoria', s: 'Primeiro os que viraram norma ou foram aprovados e, depois, os mais novos', c: 'd-lis', k: 5, min: 2, sai: 1, l: projetos.map(a => item(`${P.lProp(a.chave)} <em>${esc(curto(sit(a), 60))}</em>`, trata(a.chave, a.ementa))) },
+        novos.length && { t: 'Últimos votos contra a orientação do governo', s: `${plural(contra.length, 'voto', 'votos')} em ${plural(orientados.length, 'votação', 'votações')} com orientação`, extra: 1, c: 'd-lis', k: 4, min: 2, l: novos.map(v => item(`${P.lVot(v.id, v.rot)} <em>${data(v.data)}</em>`, trata(v.prop, v.ementa || v.desc, 110))) },
+        traj.length && { t: 'Mandatos pelo voto', extra: 1, c: 'd-lis', k: 6, min: 2, l: traj.map(c => `<tr><td>${c[0]}: ${esc(PP.vira(p, c[1]))}${c[2] ? `, ${esc(c[2])}` : ''}${c[4] ? ` <em>${esc(part(c[4]))}</em>` : ''}</td>${val(c[6] ? `${n(c[6])} votos` : '')}</tr>`) },
+      ],
+      fontes: l => fontes([[(p.fonte.fontes || []).join(' e '), 'cadastro, comissões, projetos e votações nominais do Plenário'], ['TSE', 'eleições de 1994 a 2026'], e && ['Portal da Transparência (CGU)', `emendas individuais${cid && cid.ate ? `, empenhos por cidade até ${data(cid.ate)}` : ''}`]], p.fonte.atualizado_em, l).replace(' Emenda paga já está dentro dos repasses.', ' Votos e emendas aparecem lado a lado, sem conta que junte os dois.'),
+    };
+  }
+
+  // ---------- a página ----------
+  const TIPOS = { estado: [v => v.toUpperCase(), doEstado, 'estado/', 'Estado não encontrado', 'Escolha na <a href="/estados">lista de estados</a>.'], municipio: [v => v, doMunicipio, 'municipio/', 'Município não encontrado', 'Procure a cidade na <a href="/busca">busca</a> ou na <a href="/municipios">lista de municípios</a>.'],
+    parlamentar: [v => v, doParlamentar, 'parlamentar/', 'Parlamentar não encontrado', 'Procure pelo nome na <a href="/busca">busca</a> ou nas <a href="/congresso/bancadas">bancadas</a>.'] };
+  const tipo = Object.keys(TIPOS).find(k => P.param(k));
+  if (tipo) {
+    const [ajeita, monta, registro, titulo, procure] = TIPOS[tipo];
+    // Brasília é o próprio Distrito Federal: a folha é uma só
+    if (tipo === 'municipio' && P.param(tipo) === T.BRASILIA) location.replace('/dossie?estado=DF');
+    else monta(ajeita(P.param(tipo))).then(mostra).catch(e => P.falha(cx, e, 'o dossiê', { registro, titulo, procure }));
+  } else escolha();
+
+  function escolha() {
+    cx.className = 'fch';
+    cx.innerHTML = `<section class="cab"><div><h1>Dossiê de uma folha</h1><p class="cab__sub">Uma página A4 com o que importa antes de uma viagem ou de uma audiência, para imprimir, guardar em PDF ou mandar como arquivo. Ele também está nas fichas, no botão Dossiê.</p></div></section>
+      ${Q.fx(Q.q('g', 'Viagem a um estado', 'Quem governa, bancada, prefeituras, emendas por pagar e requisitos do CAUC', `<ul class="d-esc">${Object.entries(P.UFS).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')).map(([uf, nome]) => `<li><a class="lnk" href="/dossie?estado=${uf}">${esc(nome)}</a></li>`).join('')}</ul>`),
+        Q.q('p', 'Viagem a uma cidade ou audiência', 'Abra a ficha da cidade ou do parlamentar e use o botão Dossiê', '<p style="margin-top:16px"><a class="bt" href="/municipios">Escolher a cidade</a></p><p style="margin-top:12px"><a class="bt" href="/congresso/bancadas">Escolher o parlamentar</a></p>'))}`;
+  }
+
+  async function mostra(d) {
+    await (document.fonts ? Promise.all([document.fonts.load('400 12px Geist'), document.fonts.load('300 12px Geist'), document.fonts.ready]).catch(() => 0) : 0);
+    d.fontes = d.fontes(d.caminho);
+    const { px, html } = ajusta(d), titulo = `${d.tipo}: ${d.nome} · ${P.CFG.nome}`, arq = `dossie_${P.semAcento(d.nome).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}_${hoje}`;
+    document.title = titulo;
+    cx.innerHTML = `<div class="d-barra"><a class="ver" href="${esc(d.ficha)}">Voltar à ficha</a><div id="acoes"><button type="button" class="bt bt--pri" id="dImp" aria-label="Imprimir ou PDF"><span class="so-desk">Imprimir ou&nbsp;</span>PDF</button><button type="button" class="bt" id="dHtml">Baixar em HTML</button><button type="button" class="bt" id="dEnv" hidden>Enviar</button></div></div>
+      <article class="dossie" style="--px:${px}">${html}</article>`;
+    // o nome do arquivo em PDF é o título da página na hora de imprimir
+    window.addEventListener('beforeprint', () => { document.title = arq; });
+    window.addEventListener('afterprint', () => { document.title = titulo; });
+    document.getElementById('dImp').onclick = () => window.print();
+    document.getElementById('dHtml').onclick = async ev => {
+      const b = ev.currentTarget; b.disabled = true;
+      try { const u = URL.createObjectURL(new Blob([await arquivo(titulo)], { type: 'text/html' })), a = document.createElement('a'); a.href = u; a.download = arq + '.html'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 6e4); } finally { b.disabled = false; }
+    };
+    // no telefone, a folha vai direto para o WhatsApp ou outro aplicativo; onde o navegador não manda arquivo, o botão não aparece
+    const env = document.getElementById('dEnv'), leva = c => new File([c], arq + '.html', { type: 'text/html' });
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [leva('x')] })) {
+      const pronto = arquivo(titulo);   // montado antes: o navegador só deixa enviar logo depois do toque
+      env.hidden = false;
+      env.onclick = async () => { try { await navigator.share({ files: [leva(await pronto)], title: titulo }); } catch (e) { if (e.name !== 'AbortError') document.getElementById('dHtml').click(); } };
+    }
+  }
+
+  // ---------- o arquivo HTML: a mesma folha, com o estilo, a letra e a foto dentro ----------
+  const base64 = async u => { const b = new Uint8Array(await (await fetch(u)).arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); };
+  async function arquivo(titulo) {
+    const f = cx.querySelector('.dossie').cloneNode(true), css = await (await fetch(document.querySelector('link[href*="/dossie.css"]').href)).text(), raiz = getComputedStyle(document.documentElement);
+    const tokens = [...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map(x => x[1]))].map(t => [t, raiz.getPropertyValue(t).trim()]).filter(x => x[1]), raras = /[\u0100-\u02ff\u1e00-\u1eff]/.test(f.textContent);
+    const letra = async (arq, faixa) => `@font-face{font-family:'Geist';src:url(data:font/woff2;base64,${await base64(arq)}) format('woff2');font-weight:100 900${faixa ? ';unicode-range:' + faixa : ''}}`;
+    f.querySelectorAll('a[href^="/"]').forEach(a => { a.href = P.CFG.endereco + a.getAttribute('href'); });
+    const foto = f.querySelector('img'), daTela = cx.querySelector('.dossie img');
+    if (foto) try {
+      await daTela.decode();
+      const c = document.createElement('canvas'); c.width = daTela.naturalWidth; c.height = daTela.naturalHeight; c.getContext('2d').drawImage(daTela, 0, 0);
+      foto.src = c.toDataURL('image/jpeg', .88);
+    } catch (e) { foto.remove(); }
+    return `<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n<title>${esc(titulo)}</title>\n<style>\n${(await Promise.all([letra('/vendor/geist.woff2'), raras ? letra('/vendor/geist-ext.woff2', 'U+0100-02FF,U+1E00-1EFF') : ''])).join('\n')}\n:root{${tokens.map(([t, v]) => `${t}:${v}`).join(';')}}\n${css}\n</style>\n</head>\n<body class="d-avulso">\n${f.outerHTML}\n</body>\n</html>\n`;
+  }
+})();

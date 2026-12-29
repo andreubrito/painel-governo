@@ -35,7 +35,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -49,6 +49,7 @@ const ROTAS_PADRAO = [
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
   '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=1301209&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=2611606&aba=perfil', '/municipio?id=5300108', '/municipio?id=2605459',
   '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=PE&aba=perfil', '/estado?uf=DF', '/busca?q=recife',
+  '/dossie', '/dossie?estado=PE', '/dossie?estado=SP', '/dossie?municipio=2611606', '/dossie?parlamentar=camara-160541',
   '/coalizoes', '/comissoes', '/dados', '/sobre', '/login',
 ];
 
@@ -812,6 +813,60 @@ const letraEToque = () => {
         const emTela = larga ? B.camara.partidos.filter(x => x.faixa).length : Math.min(8, B.camara.partidos.filter(x => x.faixa).length), tracos = B.camara.partidos.map(x => (x.faixa || { v: [] }).v.length);
         confere(bc.length === 2 && bc[0].length === emTela && bc[0].every(([k]) => tracos.includes(k)) && (!larga || bc[0].reduce((x, y) => x + y[0], 0) === tracos.reduce((x, y) => x + y, 0)), `${L} por tema: Bancadas mostra a divergência dentro de ${bc[0].length} partidos da Câmara, um traço por deputado`, { bc: bc[0].slice(0, 3), emTela });
       } catch (e) { confere(false, `${L} voto por tema`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
+    // dossiê de uma folha: sai do botão da ficha, cabe em uma página de verdade, repete os números da ficha e da base e vira um arquivo que
+    // abre sem internet; sem ficha, diz o que falta
+    for (const w of so('dossie', [1280, 390])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true });
+      const pg = await ctx.newPage(), L = `${String(w).padStart(4)} dossiê:`, vai = r => pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 }), recorte = a => fetch(`${base}/recortes/${a}.json`, { headers: extra }).then(r => r.json());
+      const texto = () => pg.evaluate(() => document.querySelector('main').innerText.replace(/\s+/g, ' '));
+      try {
+        for (const [ficha, folha, tipo] of [['/estado?uf=PE', 'estado=PE', 'viagem'], ['/municipio?id=2611606', 'municipio=2611606', 'viagem'], ['/parlamentar?id=camara-160541', 'parlamentar=camara-160541', 'audiência']]) {
+          await vai(ficha);
+          const naFicha = await texto(), bt = pg.locator('#acoes a[href^="/dossie?"]'), cx = await bt.boundingBox();
+          await Promise.all([pg.waitForURL(/\/dossie\?/, { timeout: 15000 }), bt.click()]);
+          await pg.waitForSelector('.dossie:not(.d-sonda)', { timeout: 20000 });
+          const d = await pg.evaluate(async () => {
+            const f = document.querySelector('.dossie:not(.d-sonda)'), liso = e => e.textContent.replace(/\s+/g, ' ').trim(), foto = f.querySelector('img');
+            if (foto) await foto.decode().catch(() => {});
+            return { url: location.search.slice(1), tipo: liso(f.querySelector('.d-topo')), h1: liso(f.querySelector('h1')), nums: [...f.querySelectorAll('.d-nums b')].map(liso), quadros: [...f.querySelectorAll('.d-q')].filter(q => q.getBoundingClientRect().height > 20).length, letra: +f.style.getPropertyValue('--px'),
+              sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth, foto: !foto || foto.naturalWidth > 0, sondas: document.querySelectorAll('.d-sonda').length, vazio: /undefined|NaN|null|Infinity/.test(liso(f)), fonte: /^Fontes: .+\d\d\/\d\d\/\d{4}/.test(liso(f.querySelector('.d-fontes'))) };
+          });
+          const paginas = ((await pg.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+          confere(cx && cx.x >= 0 && cx.x + cx.width <= w && d.url === folha && d.tipo.startsWith(`Dossiê de ${tipo}`) && d.nums.length >= 1 && d.nums.every(x => naFicha.includes(x)) && d.quadros >= 2 && d.letra >= 10.5 && !d.sobra && d.foto && !d.sondas && !d.vazio && d.fonte && paginas === 1, `${L} o de ${d.h1} abre pelo botão da ficha, com os mesmos números dela (${d.nums.join(', ')}), em uma página A4`, { ...d, fora: d.nums.filter(x => !naFicha.includes(x)), paginas, botao: cx });
+        }
+        // o arquivo: a mesma folha, com a letra e a foto dentro, sem pedir nada à rede
+        const naTela = await pg.evaluate(() => document.querySelector('.dossie').textContent.replace(/\s+/g, ' ').trim());
+        const [arq] = await Promise.all([pg.waitForEvent('download', { timeout: 20000 }), pg.click('#dHtml')]), html = fs.readFileSync(await arq.path(), 'utf8');
+        const so1 = await nav.newContext({ viewport: { width: w, height: 844 }, offline: true }), p1 = await so1.newPage(), pedidos = [];
+        p1.on('request', r => { if (/^https?:/.test(r.url())) pedidos.push(r.url()); });
+        await p1.setContent(html, { waitUntil: 'load' });
+        const av = await p1.evaluate(async () => { await document.fonts.ready; const f = document.querySelector('.dossie'), i = f.querySelector('img'); return { texto: f.textContent.replace(/\s+/g, ' ').trim(), letra: [...document.fonts].some(x => /Geist/.test(x.family) && x.status === 'loaded'), foto: !i || i.naturalWidth > 0, sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth, soltos: [...f.querySelectorAll('a[href]')].filter(a => !/^https:\/\//.test(a.getAttribute('href'))).length, titulo: document.title }; });
+        await so1.close();
+        confere(/^dossie_arthur_lira_\d{4}-\d\d-\d\d\.html$/.test(arq.suggestedFilename()) && av.texto === naTela && av.letra && av.foto && !av.sobra && !av.soltos && !pedidos.length && /^Dossiê de audiência: Arthur Lira/.test(av.titulo), `${L} o arquivo HTML traz a mesma folha e abre sem internet (${Math.round(html.length / 1024)} KB)`, { ...av, texto: av.texto === naTela, nome: arq.suggestedFilename(), pedidos: pedidos.slice(0, 3) });
+        // a bancada inteira, com o voto e a emenda de cada um, e os requisitos do CAUC, refeitos da base
+        const [uf, ref, dica, est] = await Promise.all(['uf/PE', 'municipios_ref', 'parlamentares_dica', 'estado/PE'].map(recorte)), gov = dica.campos.indexOf('governismo');
+        await vai('/dossie?estado=PE'); await pg.waitForSelector('.dossie .d-banc');
+        const b = await pg.evaluate(() => ({ l: Object.fromEntries([...document.querySelectorAll('.d-banc tbody a[href^="/parlamentar"]')].map(a => [new URL(a.href).searchParams.get('id'), [...a.closest('tr').querySelectorAll('.d-n')].map(x => x.textContent)])), t: document.querySelector('.dossie').textContent.replace(/\s+/g, ' ') }));
+        const difere = uf.banc.filter(x => { const y = b.l[x[0]], g = (dica.itens[x[0]] || [])[gov]; return !y || y[0] !== (g == null ? '–' : `${Math.round(g)}%`) || y[1] !== (x[5] ? (x[5] / 1e6).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '–'); });
+        confere(uf.banc.length > 20 && Object.keys(b.l).length === uf.banc.length && !difere.length, `${L} a folha de Pernambuco traz os ${uf.banc.length} da bancada, com o voto e as emendas da base`, { n: Object.keys(b.l).length, difere: difere.slice(0, 3).map(x => [x[1], x[5], b.l[x[0]]]) });
+        if (ref.cauc) {
+          const com = Object.entries(uf.cauc.cidades).filter(x => x[1].length), soma = com.reduce((o, [, cs]) => (cs.forEach(c => { o[c] = (o[c] || 0) + 1; }), o), {}), [id, cs] = com.slice().sort((x, y) => y[1].length - x[1].length)[0], nome = c => ref.cauc.itens[c][0];
+          const certo = uf.cauc.com === com.length && Object.entries(uf.cauc.itens).every(([c, v]) => soma[c] === v) && Object.keys(soma).length === Object.keys(uf.cauc.itens).length;
+          await vai('/estado?uf=PE&aba=repasses'); const te = await texto();
+          await vai(`/municipio?id=${id}&aba=repasses`); const tm = await texto(), daCidade = (await recorte(`municipio/${id}`)).cauc;
+          confere(certo && b.t.includes(`${com.length} das ${uf.cauc.n} prefeituras têm requisito fiscal a comprovar`) && te.includes(`${com.length} das ${uf.cauc.n} prefeituras`) && daCidade.join() === cs.join() && cs.every(c => tm.includes(nome(c))) && est.cauc.length === 0 === /Governo do estado: tudo comprovado/.test(b.t), `${L} CAUC: ${com.length} das ${uf.cauc.n} prefeituras de Pernambuco na folha e na ficha; a cidade com mais requisitos lista os ${cs.length}`, { certo, id, cs, falta: cs.filter(c => !tm.includes(nome(c))), est: est.cauc });
+        }
+        // sem ficha, com o caminho; Brasília é a folha do Distrito Federal; sem nada no endereço, a escolha
+        const casos = [];
+        for (const r of ['estado=XX', 'municipio=9999999', 'parlamentar=camara-1']) { await vai('/dossie?' + r); casos.push(await pg.evaluate(() => [!document.querySelector('.dossie'), /não encontrado/.test(document.querySelector('main').textContent), !!document.querySelector('main a[href^="/busca"], main a[href="/estados"]')])); }
+        await vai('/dossie?municipio=5300108'); await pg.waitForSelector('.dossie:not(.d-sonda)', { timeout: 20000 });
+        const df = await pg.evaluate(() => [location.search, document.querySelector('.dossie h1').textContent]);
+        await vai('/dossie');
+        const esc = await pg.evaluate(() => [document.querySelectorAll('a[href^="/dossie?estado="]').length, !!document.querySelector('main a[href="/municipios"]'), !!document.querySelector('main a[href="/congresso/bancadas"]')]);
+        confere(casos.every(c => c.every(Boolean)) && df.join() === '?estado=DF,Distrito Federal' && esc.join() === '27,true,true', `${L} endereço sem ficha diz onde procurar, Brasília abre a folha do Distrito Federal e a página sem nada oferece os 27 estados`, { casos, df, esc });
+      } catch (e) { confere(false, `${L} dossiê`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
     // resumo das proposições: no computador, a dica abre com o cursor parado e com o foco do teclado; no celular, o

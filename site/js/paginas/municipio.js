@@ -9,37 +9,11 @@
 
   const SITUACAO = { eleito: 'Eleição de 2024', suplementar: 'Eleição suplementar', vice: 'Vice que assumiu o cargo', vice_exercicio: 'Vice em exercício, com o titular afastado', interino: 'Interino', outro: 'Assumiu depois da eleição' };
   const GRAU = { A: 'ato assinado no diário oficial ou matéria lida, com a data', B: 'dois cadastros ou mais com o mesmo nome', C: 'um cadastro só; uma troca das últimas semanas pode ainda não aparecer' };
-  // "2026-10-14" → "14/10/2026"; "2026-10" → "10/2026"
-  const quando = d => !d ? '' : d.length >= 10 ? data(d) : d.split('-').reverse().join('/');
-  const { NORONHA, BRASILIA } = T;
-  const SEM = { [BRASILIA]: 'Brasília não elege prefeito nem vereadores: o Distrito Federal elege governador e deputados distritais.', [NORONHA]: 'Fernando de Noronha é distrito estadual de Pernambuco e não elege prefeito nem vereadores.' };
-  // "eleito", "eleita" ou, sem o gênero declarado ao TSE, "eleito(a)"
-  const gen = (mulher, m, f) => mulher === true ? f : mulher === false ? m : `${m}(a)`;
-
-  // quem governa: [rótulo, nome, partido, frase]. A frase diz como chegou ao cargo; sem confirmação, quem foi eleito
-  function quemGoverna(m) {
-    const c = m.no_cargo, p = m.prefeito || {};
-    if (m.id === BRASILIA) return ['Governo do Distrito Federal', 'Brasília', null, `Brasília não elege prefeito. Os números do governo estão na ${lEst('DF', 'página do Distrito Federal')}.`];
-    if (m.id === NORONHA) return ['Distrito estadual', 'Fernando de Noronha', null, `Não elege prefeito: é administrado pelo governo de ${lEst('PE', 'Pernambuco')}.`];
-    const titular = p.nome ? `${esc(p.urna || p.nome)} (${esc(part(p.partido))})` : '', el = gen(p.mulher, 'eleito', 'eleita'), El = P.maiuscula(el);
-    if (!c) return p.nome ? [`${gen(p.mulher, 'Prefeito', 'Prefeita')} ${el} em ${p.data.slice(0, 4)}`, p.urna || p.nome, p.partido, 'É o resultado da eleição: falta conferir quem está no cargo hoje.'] : ['Prefeitura', 'Sem informação', null, 'O arquivo do TSE não traz prefeito eleito neste município.'];
-    if (c.situacao === 'a_confirmar') return ['Prefeitura', 'A confirmar', null, `${p.nome ? `${El} em ${data(p.data)}: ${titular}. ` : ''}Ainda não há fonte que confirme quem está no cargo hoje.`];
-    const pref = gen(c.mulher, 'Prefeito', 'Prefeita'), desde = c.desde ? ` em ${quando(c.desde)}` : '';
-    const como = {
-      eleito: () => `${gen(c.mulher, 'Eleito', 'Eleita')} em ${data(p.data || '2024-10-06')}.`,
-      suplementar: () => `${gen(c.mulher, 'Eleito', 'Eleita')} em eleição suplementar${p.suplementar ? `, em ${data(p.data)}` : ''}.`,
-      vice: () => `Vice ${gen(c.mulher, 'eleito', 'eleita')} em ${(p.data || '2024').slice(0, 4)}, assumiu${desde}${titular ? ` no lugar de ${titular}` : ''}.`,
-      vice_exercicio: () => `Vice no exercício do cargo${c.desde ? ` desde ${quando(c.desde)}` : ''}${titular ? `, com o afastamento de ${titular}` : ''}.`,
-      interino: () => `No cargo de forma interina${c.desde ? ` desde ${quando(c.desde)}` : ''}${titular ? `. ${El} em ${data(p.data)}: ${titular}` : ''}.`,
-      outro: () => `Assumiu${desde || ' depois da eleição'}${titular ? `. ${El} em ${data(p.data)}: ${titular}` : ''}.`,
-    }[c.situacao];
-    const rotulo = c.situacao === 'interino' ? `${pref} ${gen(c.mulher, 'interino', 'interina')}` : c.situacao === 'vice_exercicio' ? `${pref} em exercício` : pref;
-    return [rotulo, c.nome, c.partido, `${como ? como() : ''}${c.conferido_em ? ` Conferido em ${quando(c.conferido_em)}.` : ''}`];
-  }
+  const { NORONHA, BRASILIA, SEM_PREFEITO: SEM, quemGoverna, quando } = T;
   // presidente da câmara municipal: vale o mandato de hoje; as mesas trocam em janeiro, e sem fonte fica "a confirmar"
   function presidenteCamara(m, folha) {
     if (SEM[m.id]) return '';
-    const hoje = P.hojeISO(), l = m.presidente_camara || [], a = l.find(x => (!x.desde || x.desde <= hoje) && (!x.ate || hoje <= x.ate)), prox = l.find(x => x.desde > hoje);
+    const [a, prox] = T.noMandato(m.presidente_camara);
     if (!a) return Q.preside('', '', null, 'Presidente da Câmara Municipal: a confirmar. A maioria das câmaras troca de presidente em janeiro, e os nomes entram depois das posses.');
     const i = (m.vereadores || []).findIndex(v => v[0].toLowerCase() === a.nome.toLowerCase());
     return Q.preside(i >= 0 ? Q.avFolha(folha, i, a.nome) : Q.av('', a.nome), esc(a.nome), a.partido, `Presidente da Câmara Municipal.${prox ? ` ${esc(prox.nome)} (${esc(part(prox.partido))}) assume em ${quando(prox.desde)}.` : ''} <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fonte)}</a>, ${quando(a.em)}`);
@@ -161,8 +135,9 @@
       repasses: () => !m.rep || j < 0 ? semRep() : fx(q('i', `${m.rep.total[j] > 0 ? `<b>${Rx(m.rep.total[j])}</b> em ${ref.rep.anos[j]}${Q.variou(m.rep.total[j], m.rep.total[j - 1], ref.rep.anos[j - 1])}` : 'Repasses da União'}`, m.id === BRASILIA ? `Pagamentos da União por mês registrados no município de Brasília; os do governo do Distrito Federal estão na ${lEst('DF', 'página dele')}` : 'Pagamentos da União por mês à prefeitura e aos fundos municipais', `${mesesRep(240)}<p class="fonte">Portal da Transparência (CGU). Sem correção pela inflação. ${T.incompletos(ref)} As emendas já pagas estão dentro destes valores. O Bolsa Família vai direto às famílias e não está aqui.${m.rep_outros && m.rep_outros[j] ? ` Fora da conta: ${R(m.rep_outros[j])} pagos em ${ref.rep.anos[j]} a entidades, universidades e empresas com sede no município, que não são receita da prefeitura.` : ''}${T.negativo(j, m.rep)} <a href="/sobre#municipios">Método</a></p>`))
         + (m.rep.total[j] > 0 && par.rep ? fx(q('g', `Por habitante, ao lado ${m.capital ? 'das outras capitais' : 'das cidades do mesmo tamanho'}`, `Repasses de ${ref.rep.anos[j]}. O risco marca ${doMeio}.`, T.porHabitante(m.rep, ref, j, m.pop, par.rep)), T.quadroAno(ref, 'p', m.rep)) : fx(T.quadroAno(ref, 'i', m.rep)))
         + H.contas(quem, m.pop)
+        + T.caucDaCidade(m, ref, uf.cauc, nomeCsv)
         + fx(q('', 'Por tipo', `Colunas de ${ref.rep.anos[0]} a ${ref.rep.anos[ref.rep.anos.length - 1]}; a escura é ${ref.rep.anos[j]}`, T.porTipo(m.rep, ref, j, nomeCsv)), q('', 'Maiores programas', `Colunas de ${ref.rep.anos[0]} a ${ref.rep.anos[ref.rep.anos.length - 1]}; a escura é ${ref.rep.anos[j]}`, T.porAcao(m.rep, ref, j, nomeCsv, nomes)))
-        + T.fontes(ref, ['transferencias', ['perfil', 'Tesouro Nacional (Siconfi)']]),
+        + T.fontes(ref, ['transferencias', ['perfil', 'Tesouro Nacional (Siconfi)'], ...(m.cauc ? ['cauc'] : [])]),
       politica: () => fx(...prefeitura(m, ref)) + historico(d, nomeCsv, naCidade)
         + `<div id="eleicoes">${fx(temPres ? q('t', 'Presidente', `Votos válidos ${naCidade}, 2026`, urnas('presidente', 5, 'presidente')) : '', temGov ? q('t', 'Governador', `Votos válidos ${naCidade}, 2026${T.notaTurno(v, 'governador')}`, urnas('governador', 5, 'governador')) : '', v.senador ? q('t', 'Senador', `Votos válidos ${naCidade}, 2026. Cada eleitor votou em dois nomes.`, Q.urna(v.senador, 5) + `<div class="pe">${T.csvUrna(v.senador, `senador_${nomeCsv}`)}</div>`) : '')}
           ${temPres ? fx(q('', `Votos em ${T.nomePres(d.comp)}, do 1º ao 2º turno`, 'Parte dos votos válidos para presidente, 2026', T.doisTurnos(d.comp, lugares)), regPres && q('', `Votos em ${T.nomePres(d.comp)}, ${gs[''].tit.toLowerCase()}`, 'Parte dos votos válidos para presidente, 2026', regPres)) : ''}</div>`

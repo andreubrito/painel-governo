@@ -267,6 +267,17 @@ FONTES = {
         ],
         "aviso": "Só o Novo PAC Seleções, em que a prefeitura ou o estado inscreve a proposta. As obras escolhidas direto pelo governo federal não têm lista aberta por município e não entram. A lista é relida uma vez por semana.",
     },
+    "cauc": {
+        "nome": "Tesouro Nacional — CAUC, requisitos fiscais dos estados e municípios",
+        "pagina": "https://www.gov.br/tesouronacional/pt-br/estados-e-municipios/cauc",
+        "documentacao": "https://www.tesourotransparente.gov.br/ckan/dataset/cauc",
+        "servicos": [
+            ("Ficha do conjunto, com o endereço e a hora dos arquivos do dia", "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=cauc", "2026-12-29"),
+            ("Situação dos estados e do Distrito Federal", "CSV do conjunto, trocado todo dia útil", "2026-12-29"),
+            ("Situação dos municípios", "CSV do conjunto, trocado todo dia útil", "2026-12-29"),
+        ],
+        "aviso": "O painel mostra os requisitos que o serviço não conseguiu comprovar no dia, para o CNPJ principal do estado ou da prefeitura. A consulta não substitui o extrato oficial, e o que falta pode ser comprovado por documento, direto ao órgão que repassa.",
+    },
     "prefeitos_tse": {
         "nome": "Tribunal Superior Eleitoral — prefeitos eleitos, suplementares e registros de partido",
         "pagina": "https://dadosabertos.tse.jus.br/",

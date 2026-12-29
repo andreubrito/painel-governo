@@ -1,12 +1,12 @@
 """Confere a regra de cores do painel (identidade do modelo Ficha, aprovada pelo André em 23/12/2026).
 
-1. Toda cor vive nos tokens de `site/estilo/painel.css` (bloco `:root`): nenhuma cor escrita solta no estilo,
-   nas páginas, no cabeçalho ou no JavaScript. Gráfico lê o token com `P.cor` e `P.tons`. Fica de fora o ícone do
+1. Toda cor vive nos tokens de `site/estilo/painel.css` (bloco `:root`): nenhuma cor escrita solta no estilo (nem nas
+   folhas de uma página só, como `dossie.css`), nas páginas, no cabeçalho ou no JavaScript. Gráfico lê o token com `P.cor` e `P.tons`. Fica de fora o ícone do
    site (arquivo SVG solto).
    Os simuladores recebem os mesmos tokens na montagem: as folhas de `ferramentas/` (`paleta.css`, `no_site.css`)
    também não podem escrever cor. As cores do pacote original, em `importados/`, ficam como vieram; a troca das que
    vão para os gráficos é a tabela `CORES_JS` de `ferramentas/montar.py`, que aponta para os tokens.
-2. Todo token que o JavaScript pede existe.
+2. Todo token que o JavaScript ou uma dessas folhas pede existe.
 3. Os pares de texto e fundo que o site usa passam do contraste mínimo de leitura (4,5 para 1).
 4. O sublinhado com traço, cor ou espessura vai por extenso (text-decoration-line, -style, -color, -thickness): o atalho com mais de uma
    palavra só vale no Safari a partir do 26.2, e o iPhone anterior a ele ficava sem o sublinhado.
@@ -91,10 +91,11 @@ def main():
             if COR.search(linha):
                 falhas.append(f"{arq.relative_to(RAIZ)}:{n}: cor escrita no código; use o token (P.cor): {linha.strip()[:90]}")
 
-    for arq in sorted((RAIZ / "ferramentas").glob("*.css")):
+    outras = [a for a in sorted((RAIZ / "site" / "estilo").glob("*.css")) if a != ESTILO]
+    for arq in [*outras, *sorted((RAIZ / "ferramentas").glob("*.css"))]:
         for n, linha in enumerate(arq.read_text(encoding="utf-8").splitlines(), 1):
             if COR.search(linha):
-                falhas.append(f"{arq.relative_to(RAIZ)}:{n}: cor escrita na folha dos simuladores; use o token: {linha.strip()[:90]}")
+                falhas.append(f"{arq.relative_to(RAIZ)}:{n}: cor escrita na folha de estilo; use o token: {linha.strip()[:90]}")
     # a troca de cores dos gráficos dos simuladores só pode apontar para tokens que existem
     montar = (RAIZ / "ferramentas" / "montar.py").read_text(encoding="utf-8")
     bloco = montar[montar.index("CORES_JS = ["):montar.index("]\n", montar.index("CORES_JS = ["))]
@@ -111,6 +112,12 @@ def main():
         if nome not in tokens:
             falhas.append(f"o JavaScript pede o token --{nome}, que não existe em painel.css")
 
+    todos = set(re.findall(r"--([a-z0-9-]+):", css))
+    for arq in outras:   # estas folhas também usam medida e letra do painel, além do que elas próprias definem
+        txt = arq.read_text(encoding="utf-8")
+        for nome in sorted(set(re.findall(r"var\(--([a-z0-9-]+)", txt)) - todos - set(re.findall(r"--([a-z0-9-]+):", txt)) - {"k", "px"}):
+            falhas.append(f"{arq.name} pede o token --{nome}, que não existe em painel.css")
+
     # 3. contraste
     for texto, fundo, onde in PARES:
         if texto not in tokens or fundo not in tokens:
@@ -123,8 +130,8 @@ def main():
             falhas.append(f"contraste {c:.2f} abaixo de {MINIMO} em --{texto} sobre --{fundo} ({onde})")
 
     # 4. o atalho do sublinhado
-    for linha in re.findall(r"[^{}]*\{[^{}]*(?<![\w-])text-decoration:\s*\w+\s+[^;}]+", css):
-        falhas.append(f"painel.css: sublinhado no atalho, que o iPhone anterior ao iOS 26.2 não entende: {' '.join(linha.split())[-110:]}")
+    for linha in (l for a in [ESTILO, *outras] for l in re.findall(r"[^{}]*\{[^{}]*(?<![\w-])text-decoration:\s*\w+\s+[^;}]+", a.read_text(encoding="utf-8"))):
+        falhas.append(f"folha de estilo: sublinhado no atalho, que o iPhone anterior ao iOS 26.2 não entende: {' '.join(linha.split())[-110:]}")
 
     if falhas:
         print("\n" + "\n".join("FALHA: " + f for f in falhas))

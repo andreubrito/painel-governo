@@ -79,7 +79,7 @@ const MENSAGEIROS = /whatsapp|facebookexternalhit|facebot|telegrambot|twitterbot
 const CASAS = { camara: "na Câmara", senado: "no Senado", congresso: "no Congresso" };
 const rotulo = (k) => k.replace(/^([A-Z]+)-(\d+)-(\d{4})$/, "$1 $2/$3");
 
-// página → [formato do que vem no endereço, como achar o título e a descrição]. As fatias são as de recortes/gerar.py
+// página → [formato do que vem no endereço, como achar o título e a descrição]. O dossiê de uma folha usa o leitor da ficha de que ele é o resumo. As fatias são as de recortes/gerar.py
 // (N_FATIAS) e de scripts/montar_site.py (FATIAS_RESUMO); testes/conferir_previa.mjs confere que continuam certas.
 const FICHAS = {
   "/municipio": ["id", /^\d{7}$/, async (id, ler) => { const m = await ler(`municipio/${id}`); return [`${m.nome} (${m.uf})`]; }],
@@ -103,18 +103,19 @@ async function resumo(k, ler) {
 }
 
 async function previa(request, url) {
-  const ficha = FICHAS[url.pathname];
+  const dossie = url.pathname === "/dossie" && ["estado", "municipio", "parlamentar"].find((k) => url.searchParams.has(k)), ficha = FICHAS[dossie ? "/" + dossie : url.pathname];
   if (!ficha || !MENSAGEIROS.test(request.headers.get("user-agent") || "")) return;
-  const [param, formato, achar] = ficha, id = url.searchParams.get(param) || "";
+  const [param, formato, achar] = ficha, id = url.searchParams.get(dossie || param) || "";
   if (!formato.test(id)) return;
   try {
     const ler = async (c) => { const r = await fetch(new URL(`/recortes/${c}.json`, url)); if (!r.ok) throw new Error(c); return r.json(); };
     const [pagina, [titulo, descricao]] = await Promise.all([fetch(new URL(url.pathname, url)), achar(id, ler)]);
     if (!pagina.ok || !titulo) return;
+    const nome = dossie ? `Dossiê: ${titulo}` : titulo;
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const curto = (t) => (t.length > 200 ? t.slice(0, 200).replace(/[\s,;:.]+\S*$/, "") + "…" : t);
     const poe = (html, marca, txt) => html.replace(new RegExp(`(<meta (?:name|property)="${marca}" content=")[^"]*`), (_, a) => a + esc(txt));
-    let html = poe(await pagina.text(), "og:title", titulo).replace(/<title>[^<]*?( · [^<·]*)?<\/title>/, (_, nome) => `<title>${esc(titulo)}${nome || ""}</title>`);
+    let html = poe(await pagina.text(), "og:title", nome).replace(/<title>[^<]*?( · [^<·]*)?<\/title>/, (_, site) => `<title>${esc(nome)}${site || ""}</title>`);
     if (descricao) html = ["og:description", "description"].reduce((h, m) => poe(h, m, curto(descricao)), html);
     return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=0, must-revalidate", "x-robots-tag": "noindex, nofollow" } });
   } catch {

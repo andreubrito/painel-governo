@@ -37,7 +37,7 @@ import statistics
 import unicodedata
 from collections import Counter, defaultdict
 
-from recortes import fotos_tse, mapas, perfil, prefeitos, regiao
+from recortes import cauc, fotos_tse, mapas, perfil, prefeitos, regiao
 from recortes.emendas import grupo, nome_proprio
 from tratamento import acoes
 from tratamento.acentos import Acentos, pontuacao, siglas
@@ -375,10 +375,12 @@ class _Gerador:
         for uf, cod, *r in q(f"select ufm, codigo, {campos} from e23 where ufm is not null group by all having sum(empenhado) > 0 order by ufm, sum(empenhado) desc, codigo"):
             if uf in self.e:
                 self.e[uf].setdefault("emd", []).append(linha(cod, *r) + (cid.get((uf, cod)) or [0, None]))
-        for uf, de, em, pg in q("select ufm, dest, sum(empenhado), sum(pago) from e23 where ufm is not null group by all order by 1, 3 desc"):
+        # as mesmas emendas da lista: pagamento de emenda sem empenho no estado fica fora das duas contas, para as somas baterem
+        con.execute("create table no_uf as select ufm, codigo from e23 where ufm is not null group by all having sum(empenhado) > 0")
+        for uf, de, em, pg in q("select ufm, dest, sum(empenhado), sum(pago) from e23 join no_uf using (ufm, codigo) group by all order by 1, 3 desc"):
             if uf in self.e:
                 self.e[uf].setdefault("em_destino", []).append([de, _i(em), _i(pg)])
-        for uf, ano, em, pg in q("select ufm, ano_emenda, sum(empenhado), sum(pago) from e23 where ufm is not null group by all order by 1, 2"):
+        for uf, ano, em, pg in q("select ufm, ano_emenda, sum(empenhado), sum(pago) from e23 join no_uf using (ufm, codigo) group by all order by 1, 2"):
             if uf in self.e:
                 self.e[uf].setdefault("em_anos", []).append([ano, _i(em), _i(pg)])
         # Brasília quase não aparece nas notas: o dinheiro sai para o Distrito Federal. [empenhado, pago] sem a parte registrada na cidade
@@ -524,6 +526,24 @@ class _Gerador:
             for uf, ls in self._por_uf({i: x[campo] for i, x in self.lin.items() if x.get(campo)}, (lambda i: [self.lin[i][resto]]) if resto else lambda i: [], por).items():
                 if uf != "DF":
                     self.e[uf].setdefault("prog", {}).setdefault("cid", {})[chave_] = ls
+
+    # ------------------------------------------------------------------ requisitos fiscais (CAUC)
+    def requisitos(self):
+        """O que cada prefeitura e cada governo de estado tem a comprovar no CAUC: na ficha, os códigos; em uf/, a conta das prefeituras do
+        estado e o que falta em cada uma, que as duas fichas dividem. Sem o arquivo, a ficha sai sem o quadro."""
+        self.cauc = d = cauc.ler(self.base)
+        if not d:
+            return
+        por_uf = defaultdict(list)
+        for i, x in self.T.lista.items():
+            por_uf[x["uf"]].append(i)
+            if i in d["entes"]:
+                self.f[i]["cauc"] = d["entes"][i]
+        for uf, ids in por_uf.items():
+            if ids[0][:2] in d["entes"]:
+                self.e[uf]["cauc"] = d["entes"][ids[0][:2]]
+            if (c := cauc.conta(d, ids))["n"]:
+                self.uf[uf]["cauc"] = c | {"cidades": {i: d["entes"][i] for i in ids if d["entes"].get(i)}}
 
     def _por_habitante(self, gs, pop):
         """Os quatro programas em relação à população de um estado ou do país (gs = a parte "prog" de cada estado): famílias do Bolsa Família e moradias
@@ -693,6 +713,25 @@ class _Gerador:
         self.pres["pt"] = {"anos": anos, "nomes": [nomes[a] for a in anos], "br": [br[a] for a in anos], "uf": {s: [round(100 * x[a][0] / x[a][1], 2) if x[a][1] else None for a in anos] for s, x in sorted(uf.items())}}
 
     # ------------------------------------------------------------------ parlamentar × município, lado a lado
+    def _senado_da_posse(self, uf):
+        """[data, [[nome, partido, código na ficha]], [códigos]]: quem ocupa as cadeiras do estado no Senado quando a próxima legislatura tomar posse, já com
+        o suplente de quem se elegeu governador, e quem está hoje na vaga e termina o mandato ali. Depois da posse, a bancada em exercício diz o mesmo, e
+        isto sai."""
+        m, posse = self.m, self.m.cfg.get("posse_legislatura_seguinte")
+        if not posse or m.hoje.isoformat() >= posse:
+            return None
+        no_lugar = {x["id"]: x["suplente"] for x in getattr(m, "suplentes_2027", [])}
+        urna = {chave_busca(c[0]): c[3] for c in ((self.e[uf].get("v26") or {}).get("senador") or {}).get("c") or []}
+        ls = []
+        for e in getattr(m, "eleitos_senado", []):
+            if e["uf"] == uf:
+                pid = f"senado-{e['sen_id']}"
+                nome = no_lugar.get(pid) or (m.parl[pid]["nome"] if pid in m.parl else e["nome"])
+                ls.append([nome, partido(e["partido"]), None if pid in no_lugar else pid if pid in m.parl else urna.get(chave_busca(e["nome"]))])
+        ficam = {x[2] for x in ls}
+        saem = [pid for pid, p in m.parl.items() if p["casa"] == "senado" and p.get("em_exercicio") and p.get("uf") == uf and pid not in ficam and (p.get("mandato_ate") or posse) < posse]
+        return [posse, sorted(ls, key=lambda x: chave_busca(x[0])), saem] if ls else None
+
     def lado_a_lado(self):
         m = self.m
         self.parl_mun = {}
@@ -706,6 +745,7 @@ class _Gerador:
             ls = [[pid, p["nome"], p.get("partido"), p["casa"], (self.votos_parl.get(pid) or {}).get("cargo"), _i(no_estado.get(pid))] for pid, p in m.parl.items()
                   if p.get("em_exercicio") and p.get("uf") == uf]
             x["banc"] = sorted(ls, key=lambda y: (y[3], chave_busca(y[1])))
+            self.e[uf]["senado_posse"] = self._senado_da_posse(uf)
         for i in self.f:
             votos = getattr(self, "mun_votos", {}).get(i, {})
             ls = [[k, votos[b[0]][0]] for k, b in enumerate(self.uf[self.T.lista[i]["uf"]]["banc"]) if b[0] in votos]
@@ -886,6 +926,7 @@ class _Gerador:
         self.desenhos()
         self._parecidas()
         ids = [k for k in ("municipios", "transferencias", "empenhos", "eleicoes", "historico", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac") if k == "municipios" or self.tem[k]]
+        ids += ["cauc"] if self.cauc else []
         ids += ["mapas"] + (["carta"] if self.T.tem("carta") else []) if self.tem_mapa else []
         ids += ["perfil"] if self.P else []
         ids += [k for k in ("prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras") if os.path.exists(os.path.join(m.base, k, "_coleta.json"))]
@@ -898,6 +939,8 @@ class _Gerador:
             "mcmv": self.tem["mcmv"] and {"ogu": self.resumo["mcmv"].get("referencia_ogu"), "fgts": self.resumo["mcmv"].get("referencia_fgts")},
             "mm": self.tem["mais_medicos"] and {"em": self.resumo["mais_medicos"].get("referencia")},
             "pac": self.pac_ok and {"em": self.resumo["novo_pac"].get("lista_de")},
+            "cauc": self.cauc and {"em": self.cauc["em"], "itens": cauc.itens(self.cauc), "fora": self.cauc["fora"], "br": cauc.conta(self.cauc, self.T.lista),
+                                   "estados": sum(1 for i, x in self.cauc["entes"].items() if len(i) == 2 and x)},
             "prog": self._por_habitante([e.get("prog") for e in self.e.values()], sum(e["pop"] or 0 for e in self.e.values())),
             "perfil": self.P and self.P.ref(),
             "fontes": fontes, "ano": self.ano, "fonte_bancada": self.fonte("camara", "senado")}
@@ -975,6 +1018,6 @@ def gerar(m, saida, gravar, fonte, emendas, metas, gov_uf=None):
     if not os.path.exists(os.path.join(m.base, "municipios", "municipios.parquet")):
         return {}
     g = _Gerador(m, saida, gravar, fonte, emendas, metas, gov_uf)
-    for passo in (g.gerais, g.repasses, g.emendas, g.programas, g.eleicoes, g.historico, g.lado_a_lado):
+    for passo in (g.gerais, g.repasses, g.emendas, g.programas, g.requisitos, g.eleicoes, g.historico, g.lado_a_lado):
         passo()
     return g.fechar()

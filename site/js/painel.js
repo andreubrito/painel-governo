@@ -6,7 +6,7 @@
   const CASAS = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' };
   const FONTES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional', tse: 'TSE', discursos: 'Discursos', emendas: 'Portal da Transparência',
     municipios: 'IBGE', empenhos: 'Portal da Transparência (empenhos de emendas)', transferencias: 'Portal da Transparência (repasses)', eleicoes: 'TSE (eleitos e votos por município)', historico: 'TSE (prefeitos desde 2004 e 2º turno desde 2002)', carreiras: 'TSE e Câmara dos Deputados (candidaturas e cargos)',
-    bolsa_familia: 'Ministério do Desenvolvimento e Assistência Social', mcmv: 'Ministério das Cidades', mais_medicos: 'Ministério da Saúde', novo_pac: 'Transferegov.br (Novo PAC)', carta: 'IBGE (base cartográfica)', perfil: 'IBGE, Atlas do Desenvolvimento Humano, Inep, Ministério da Saúde e Tesouro Nacional',
+    bolsa_familia: 'Ministério do Desenvolvimento e Assistência Social', mcmv: 'Ministério das Cidades', mais_medicos: 'Ministério da Saúde', novo_pac: 'Transferegov.br (Novo PAC)', cauc: 'Tesouro Nacional (CAUC)', carta: 'IBGE (base cartográfica)', perfil: 'IBGE, Atlas do Desenvolvimento Humano, Inep, Ministério da Saúde e Tesouro Nacional',
     prefeitos_tse: 'TSE (prefeitos e dirigentes de partido)', cadsuas: 'CadSUAS (MDS)', digisus: 'DigiSUS (Ministério da Saúde)', diarios_municipais: 'Diários oficiais dos municípios', noticias_prefeitos: 'Imprensa (Projeto GDELT)', sites_prefeituras: 'Sites das prefeituras' };
   const UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
   // "de Pernambuco", "da Bahia", "do Acre"
@@ -453,7 +453,9 @@
     const b = document.createElement('button');
     b.className = 'bt'; b.type = 'button'; b.innerHTML = '<span class="so-desk">Imprimir ou&nbsp;</span>PDF'; b.setAttribute('aria-label', 'Imprimir ou PDF'); b.title = 'Imprime a aba aberta, ou salva em PDF';
     b.onclick = () => window.print();
-    document.getElementById('acoes').append(botaoAcompanhar(tipo, id, rotulo), b);
+    const d = document.createElement('a');   // o dossiê de uma folha existe para estes três
+    if (['estado', 'municipio', 'parlamentar'].includes(tipo)) { d.className = 'bt'; d.textContent = 'Dossiê'; d.title = 'O principal em uma página A4, para levar à viagem ou à audiência'; d.href = `/dossie?${tipo}=${encodeURIComponent(id)}`; }
+    document.getElementById('acoes').append(...[botaoAcompanhar(tipo, id, rotulo), d.href && d, b].filter(Boolean));
   }
   // o texto do método é o mesmo em várias páginas: fica recolhido, com o caminho para a explicação inteira. No papel ele sai aberto
   const comoCalcula = (texto, ancora, id) => { const l = [].concat(texto); return `<details class="mais calc"${id ? ` id="${id}"` : ''}><summary>Como é calculado</summary>${l.map((t, i) => `<p class="fonte">${t}${i === l.length - 1 ? ` <a href="/sobre#${ancora}">Fontes e método</a>` : ''}</p>`).join('')}</details>`; };
@@ -679,6 +681,7 @@
     ['/municipios?aba=prefeitos', 'Prefeitos', 'Quem está no cargo e o partido', 'prefeitos|prefeito|prefeita|prefeitas|prefeituras|prefeitura'],
     ['/municipios?aba=repasses', 'Repasses da União', 'O que a União pagou a cada prefeitura', 'repasses da uniao|repasses|repasse|transferencias'],
     ['/municipios?aba=programas', 'Programas federais', 'Bolsa Família, Minha Casa, Mais Médicos e Novo PAC', 'programas federais|programas|bolsa familia|minha casa minha vida|mais medicos|novo pac|pac'],
+    ['/dossie', 'Dossiê de uma folha', 'Estado, cidade ou parlamentar em uma página A4', 'dossie|dossies|dossie de uma folha|uma folha|folha|viagem|audiencia'],
     ['/coalizoes', 'Simulador de coalizões', 'Que partidos fazem maioria em 2027', 'coalizoes|coalizao|simulador de coalizoes|simulador|simuladores'],
     ['/comissoes', 'Simulador de comissões e blocos', 'Como as vagas se dividem em 2027', 'comissoes e blocos|simulador de comissoes|simulador|simuladores'],
     ['/dados', 'Saúde dos dados', 'Quando cada fonte foi lida e o que falhou', 'saude dos dados|dados|atualizacao'],

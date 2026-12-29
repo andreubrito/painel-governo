@@ -40,13 +40,13 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RAIZ)
 
-from coleta import (cadsuas, camara, carreiras, carta, congresso, diarios_municipais, digisus, discursos, eleicoes, emendas, empenhos, fontes, historico, http,  # noqa: E402
+from coleta import (cadsuas, camara, carreiras, carta, cauc, congresso, diarios_municipais, digisus, discursos, eleicoes, emendas, empenhos, fontes, historico, http,  # noqa: E402
                     mapas, municipios, noticias_prefeitos, perfil, prefeitos_tse, programas, senado, sites_prefeituras, transferencias, tse)
 from recortes.prefeitos import guardar_registro  # noqa: E402
 from validacao.regras import validar_fonte, validar_recortes  # noqa: E402
 
 FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas", "municipios", "perfil", "mapas", "carta", "empenhos", "transferencias", "eleicoes", "historico", "carreiras",
-          "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
+          "bolsa_familia", "mcmv", "mais_medicos", "novo_pac", "cauc",
           # quem está no cargo de prefeito; o leitor de sites vem por último, porque começa por quem as outras não confirmaram
           "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras"]
 # Os repasses vão no fim e com mais tempo: a CGU limita os pedidos, e a primeira leitura dos 48 meses leva uns 12 minutos.
@@ -66,12 +66,12 @@ PRECISA = {"senado": ("camara",), "congresso": ("camara",), "discursos": ("camar
 # Mudam uma vez por dia, por semana ou por mês: só a rotina completa consulta
 SO_NA_COMPLETA = ("tse", "discursos", "municipios", "perfil", "mapas", "carta", "transferencias", "eleicoes", "historico", "carreiras", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
                  "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras")
-# Coletores com a mesma chamada: coletar(destino, cfg, hoje, log, base_anterior). Emendas e empenhos entram também nas rotinas
-# rápidas, porque só baixam quando o Portal trocou o arquivo.
+# Coletores com a mesma chamada: coletar(destino, cfg, hoje, log, base_anterior). Emendas, empenhos e CAUC entram também nas rotinas
+# rápidas, porque só baixam quando a fonte trocou o arquivo; o do CAUC sai por volta das 8h, depois da completa.
 SIMPLES = {"congresso": congresso.coletar, "emendas": emendas.coletar, "empenhos": empenhos.coletar, "municipios": municipios.coletar, "perfil": perfil.coletar,
            "mapas": mapas.coletar, "carta": carta.coletar,
            "transferencias": transferencias.coletar, "eleicoes": eleicoes.coletar, "historico": historico.coletar, "carreiras": carreiras.coletar, "bolsa_familia": programas.bolsa_familia,
-           "mcmv": programas.mcmv, "mais_medicos": programas.mais_medicos, "novo_pac": programas.novo_pac,
+           "mcmv": programas.mcmv, "mais_medicos": programas.mais_medicos, "novo_pac": programas.novo_pac, "cauc": cauc.coletar,
            "prefeitos_tse": prefeitos_tse.coletar, "cadsuas": cadsuas.coletar, "digisus": digisus.coletar, "diarios_municipais": diarios_municipais.coletar,
            "noticias_prefeitos": noticias_prefeitos.coletar, "sites_prefeituras": sites_prefeituras.coletar}
 FUSO = dt.timezone(dt.timedelta(hours=-3))

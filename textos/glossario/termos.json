@@ -56,6 +56,14 @@
   "rescn1": {
    "nome": "Resolução nº 1/2006-CN",
    "url": "https://www2.camara.leg.br/legin/fed/rescon/2006/resolucao-1-22-dezembro-2006-548706-normaatualizada-pl.html"
+  },
+  "lrf": {
+   "nome": "Lei de Responsabilidade Fiscal (Lei Complementar nº 101/2000)",
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2000/leicomplementar-101-4-maio-2000-351480-normaatualizada-pl.html"
+  },
+  "stn": {
+   "nome": "Tesouro Nacional, página do CAUC",
+   "url": "https://www.gov.br/tesouronacional/pt-br/estados-e-municipios/cauc"
   }
  },
  "termos": [
@@ -1454,6 +1462,34 @@
     {
      "de": "cf",
      "ref": "art. 166-A"
+    }
+   ]
+  },
+  {
+   "id": "transferencia-voluntaria",
+   "termo": "Transferência voluntária",
+   "grupo": "federacao",
+   "def": "Dinheiro que a União entrega a um estado ou município para cooperar ou ajudar, sem que a Constituição ou uma lei obrigue. O convênio é o caso mais comum. Repasse do SUS não entra nessa conta. Para receber, o estado ou a prefeitura precisa comprovar que cumpre os requisitos fiscais da lei.",
+   "fonte": [
+    {
+     "de": "lrf",
+     "ref": "art. 25"
+    }
+   ]
+  },
+  {
+   "id": "cauc",
+   "termo": "CAUC",
+   "nome": "Sistema de Informações sobre Requisitos Fiscais",
+   "grupo": "federacao",
+   "def": "Serviço do Tesouro Nacional que mostra, todo dia, se cada estado e município cumpre os requisitos fiscais para receber transferência voluntária da União. O que aparece como “a comprovar” pode ser comprovado por documento, direto ao órgão que repassa o dinheiro.",
+   "fonte": [
+    {
+     "de": "stn"
+    },
+    {
+     "de": "lrf",
+     "ref": "art. 25, § 1º"
     }
    ]
   }
