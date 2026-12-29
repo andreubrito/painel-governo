@@ -157,7 +157,7 @@ class Modelo:
         self.votacoes = {}      # vid -> dict
         self.votos = defaultdict(list)   # vid -> [(pid, voto)]
         self.fontes_ok = {f: os.path.isdir(os.path.join(base, f)) for f in ("camara", "senado", "congresso", "tse", "discursos", "emendas", "municipios", "transferencias", "empenhos", "eleicoes",
-                                                                                 "bolsa_familia", "mcmv", "mais_medicos", "novo_pac", "cauc", "orcamento", "ministerios", "titulares", "manchetes")}
+                                                                                 "bolsa_familia", "mcmv", "mais_medicos", "novo_pac", "cauc", "orcamento", "ministerios", "titulares", "agendas", "viagens", "manchetes")}
         self.discursos = {}     # pid -> registro oficial de cada discurso, do mais antigo ao mais recente
         self.tom = {}           # chave do discurso -> rótulo do tom (leitura feita fora do site; ver ferramentas/tom)
         self.tom_metodo = None

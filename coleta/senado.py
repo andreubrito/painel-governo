@@ -9,6 +9,7 @@ Grava em dados/base/senado/:
   resultados_plenario.json (o que o Plenário do Senado e as sessões conjuntas decidiram, mês a mês, com o texto oficial)
   indicacoes.json (autoridades e embaixadores que o Presidente indicou e que dependem do Senado)
   convocacoes.json (requerimentos de convocação apresentados nas comissões e no Plenário do Senado)
+  informacoes.json (requerimentos de informação a ministro)
 
 coletar() é a coleta completa (madrugada); coletar_rapida() refaz só o que muda durante o dia.
 """
@@ -154,26 +155,31 @@ def _indicacoes(p, cfg, hoje, resumo, log, base_anterior):
 
 
 CAMPOS_CONVOCACAO = ("identificacao", "codigoMateria", "ementa", "autoria", "dataApresentacao", "situacaoAtual", "dataSituacaoAtual", "tramitando", "urlDocumento")
+INFORMACOES = "Informações"      # o tipo de conteúdo que o Senado dá ao requerimento de informação a ministro
 
 
 def _convocacoes(p, cfg, hoje, resumo, log, base_anterior):
     """Os pedidos de convocação apresentados no Senado (Constituição, art. 50): requerimentos de comissão (REQ) e de Plenário (RQS), no mesmo
     serviço das indicações (testado em 29/12/2026). O serviço não separa a convocação dos outros requerimentos: vale a palavra na ementa, e quem
-    decide se o convocado é ministro, e de que pasta, é tratamento/pastas.py. Uma falha aqui não derruba a coleta."""
+    decide se o convocado é ministro, e de que pasta, é tratamento/pastas.py. Os requerimentos de informação saem das mesmas respostas, e esses o
+    serviço separa pelo tipo de conteúdo. Uma falha aqui não derruba a coleta."""
     try:
-        lista = []
+        lista, informacoes = [], []
         for (sigla, ano), r in em_paralelo(lambda x: json_de(f"{API}/processo?sigla={x[0]}&ano={x[1]}", tempo=120),
                                            [(s, a) for a in range(cfg["ano_inicial"], hoje.year + 1) for s in ("REQ", "RQS")], 4):
             if isinstance(r, Exception):
                 raise r
             lista += [{k: x.get(k) for k in CAMPOS_CONVOCACAO} for x in r if re.search(r"\bconvoca", x.get("ementa") or "", re.I)]
-        if not lista:
-            raise ValueError("nenhuma convocação na resposta")
+            informacoes += [{k: x.get(k) for k in CAMPOS_CONVOCACAO} for x in r if x.get("tipoConteudo") == INFORMACOES]
+        if not lista or not informacoes:
+            raise ValueError("nenhuma convocação na resposta" if not lista else "nenhum requerimento de informação na resposta")
         gravar_json(p("convocacoes.json"), lista)
-        resumo["convocacoes"] = len(lista)
-        log(f"  senado: {len(lista)} requerimentos com convocação desde {cfg['ano_inicial']}")
+        gravar_json(p("informacoes.json"), informacoes)
+        resumo.update(convocacoes=len(lista), informacoes=len(informacoes))
+        log(f"  senado: {len(lista)} requerimentos com convocação e {len(informacoes)} de informação desde {cfg['ano_inicial']}")
     except Exception as e:
         guardar_anterior(p("convocacoes.json"), base_anterior, "requerimentos de convocação", e, resumo)
+        guardar_anterior(p("informacoes.json"), base_anterior, "requerimentos de informação", e, resumo)
 
 
 def _agenda(p, hoje, log):

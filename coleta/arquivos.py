@@ -155,6 +155,45 @@ def extrair_do_zip(url, destino, nomes, trabalhadores=4, parte=8 << 20):
     return saida
 
 
+def indice_do_zip(url, tamanho):
+    """O que há num .zip do servidor, sem baixá-lo: {nome: ZipInfo}. O CRC de cada arquivo diz se ele mudou desde a última leitura."""
+    with zipfile.ZipFile(io.BufferedReader(_Remoto(url, tamanho), 1 << 20)) as z:
+        return {i.filename: i for i in z.infolist()}
+
+
+def baixar_membro(url, info, destino, tentativas=4, tempo=300):
+    """Um arquivo só de um .zip do servidor, num pedido só: a CGU limita os pedidos, e extrair_do_zip faz um a cada 8 MB."""
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    ate, ultimo = info.header_offset + info.compress_size + 30 + 4096, None      # a folga cobre o nome e os campos extras do cabeçalho
+    for n in range(tentativas):
+        resta = _restante(url, ultimo)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": AGENTE, "Range": f"bytes={info.header_offset}-{ate}"})
+            with urllib.request.urlopen(req, timeout=min(tempo, max(5, resta)), context=_contexto()) as r, open(destino, "wb") as f:
+                if r.status != 206:
+                    raise FalhaDeColeta(f"o servidor não entrega o arquivo em partes (HTTP {r.status})")
+                cab = r.read(30)
+                if cab[:4] != b"PK\x03\x04":
+                    raise FalhaDeColeta("o arquivo mudou no servidor durante a leitura")
+                r.read(int.from_bytes(cab[26:28], "little") + int.from_bytes(cab[28:30], "little"))
+                falta, crc = info.compress_size, 0
+                solta = zlib.decompressobj(-15) if info.compress_type == zipfile.ZIP_DEFLATED else None
+                while falta and (pedaco := r.read(min(falta, 1 << 20))):
+                    falta -= len(pedaco)
+                    d = solta.decompress(pedaco) if solta else pedaco
+                    crc = zlib.crc32(d, crc)
+                    f.write(d)
+                d = solta.flush() if solta else b""
+                f.write(d)
+                if falta or zlib.crc32(d, crc) != info.CRC:
+                    raise FalhaDeColeta("arquivo incompleto ou trocado")
+            return destino
+        except Exception as e:
+            ultimo = f"{type(e).__name__}: {e}"
+            time.sleep(min(2 * 2 ** n, max(0, _restante(url, ultimo))))
+    raise FalhaDeColeta(f"{url} ({info.filename}): {ultimo}")
+
+
 def resumo_anterior(base_anterior):
     """O resumo da última coleta validada desta fonte, ou {}."""
     p = os.path.join(base_anterior or "", "_coleta.json")
