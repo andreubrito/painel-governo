@@ -10,19 +10,23 @@ Sai com código 1 se alguma regra der resposta diferente da esperada.
 4. O que é viagem a serviço: a ida para casa fica fora, a que junta as duas coisas entra; custo sem o que foi devolvido.
 5. Os requerimentos de informação: a que ministério, vencido ou no prazo, os em série numa linha, os do Senado e a autoria escrita por extenso.
 6. A validação reprova a conta que não fecha, o dado pessoal que escapou para um texto e a fonte que encolheu; a que só atrasou vira aviso.
+7. O .zip da CGU: o índice sai num pedido só, e cada arquivo de dentro, em outro. Ela recusa quem faz muitos pedidos seguidos.
 """
 import datetime as dt
+import io
 import json
 import os
 import sys
 import tempfile
 import types
+import zipfile
 
 import duckdb
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "testes"))
+from coleta import arquivos  # noqa: E402
 from coleta.agendas import ler_mes  # noqa: E402
 from coleta.senado import prazo_de_resposta  # noqa: E402
 from conferir_governo import montar  # noqa: E402
@@ -123,6 +127,43 @@ def _niveis(pasta, nome, novo):
     out = []
     _aviso_informacoes(pasta, nome, {"n": novo}, {"n": 400}, "n", lambda m: out.append("ok"), lambda m: out.append("aviso"))
     return out
+
+
+class Servidor:
+    """Um servidor de mentira com um .zip: entrega os pedaços pedidos e anota os pedidos."""
+
+    def __init__(self, dados):
+        self.dados, self.pedidos = dados, []
+
+    def abrir(self, req, **_):
+        de, ate = (int(x) for x in req.get_header("Range").removeprefix("bytes=").split("-"))
+        ate = min(ate, len(self.dados) - 1)
+        self.pedidos.append((de, ate))
+        r = io.BytesIO(self.dados[de:ate + 1])
+        r.status, r.headers = 206, {"Content-Range": f"bytes {de}-{ate}/{len(self.dados)}"}
+        return r
+
+
+def ler_zip(textos, fim=None):
+    """(o que o painel leu de um .zip com estes arquivos, pedidos para o índice, pedidos para tudo). `fim`: quanto do fim do arquivo vem de uma vez."""
+    pacote = io.BytesIO()
+    with zipfile.ZipFile(pacote, "w", zipfile.ZIP_DEFLATED) as z:
+        for nome, texto in textos.items():
+            z.writestr(nome, texto)
+    servidor, abrir, com_fim = Servidor(pacote.getvalue()), arquivos.urllib.request.urlopen, arquivos._ComFim
+    arquivos.urllib.request.urlopen = servidor.abrir
+    if fim:
+        arquivos._ComFim = lambda url, tamanho: com_fim(url, tamanho, fim)
+    try:
+        indice = arquivos.indice_do_zip("http://ficticio/a.zip", len(servidor.dados))
+        do_indice, lidos = len(servidor.pedidos), {}
+        with tempfile.TemporaryDirectory() as tmp:
+            for nome, info in indice.items():
+                with open(arquivos.baixar_membro("http://ficticio/a.zip", info, os.path.join(tmp, nome)), encoding="utf-8") as f:
+                    lidos[nome] = f.read()
+        return lidos, do_indice, len(servidor.pedidos)
+    finally:
+        arquivos.urllib.request.urlopen, arquivos._ComFim = abrir, com_fim
 
 
 def principal():
@@ -231,6 +272,13 @@ def principal():
             confere(f"validação da fonte: {rotulo}", {n for n, _ in validar_fonte(fonte, os.path.join(base, fonte), resumo, antes, HOJE)} - {"ok"}, esperado)
         niveis = lambda nome, novo: _niveis(os.path.join(base, "camara"), nome, novo)
         confere("validação: requerimentos que não vieram, ou vieram pela metade, são aviso e não derrubam a Câmara", (niveis("falta.json", 400), niveis("informacoes_abertas.json", 150), niveis("informacoes_abertas.json", 390)), (["aviso"], ["aviso"], ["ok"]))
+
+    # 7. o .zip da CGU, com poucos pedidos
+    textos = {f"{m}.csv": f"mês {m}\n" + "\n".join(str((i + m) ** 3) for i in range(4000)) for m in range(1, 5)}
+    confere("zip: o índice num pedido e cada arquivo em outro, com o texto certo", ler_zip(textos), (textos, 1, 5))
+    confere("zip: o mesmo, com os arquivos longe do pedaço que veio com o índice", ler_zip(textos, 2000), (textos, 1, 5))
+    lidos, do_indice, _ = ler_zip(textos, 100)
+    confere("zip: índice maior do que o pedaço lido do fim vem do servidor, e nada se perde", (lidos == textos, do_indice > 1), (True, True))
 
     print(f"{feitos - len(erros)} de {feitos} regras certas")
     for e in erros:

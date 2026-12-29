@@ -386,7 +386,7 @@ const letraEToque = () => {
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 32 && m.visiveis === 32 && m.areas === 5 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as cinco áreas à vista sem rolar e os 32 links, e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 35 && m.visiveis === 35 && m.areas === 5 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as cinco áreas à vista sem rolar e os 35 links, e fecha com Esc`, { ...m, fechou });
           // no alto da página, com a faixa de aviso acima do cabeçalho, o último link do menu também chega à tela
           await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(400); await pg.click('#menuBt'); await pg.waitForTimeout(250);
           const fim = await pg.evaluate(() => { const n = document.getElementById('nav'), ls = n.querySelectorAll('a'); n.scrollTop = 1e5; return { cabecalho: Math.round(document.getElementById('cs').getBoundingClientRect().top), base: Math.round(ls[ls.length - 1].getBoundingClientRect().bottom), tela: innerHeight }; });

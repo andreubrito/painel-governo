@@ -155,9 +155,26 @@ def extrair_do_zip(url, destino, nomes, trabalhadores=4, parte=8 << 20):
     return saida
 
 
+class _ComFim(_Remoto):
+    """O mesmo arquivo com o último megabyte já na memória. O índice de um .zip fica no fim: assim ele sai num pedido só, e não em três."""
+
+    def __init__(self, url, tamanho, fim=1 << 20):
+        super().__init__(url, tamanho)
+        self.fim, self.corte = None, self.seek(-fim, 2)
+        self.fim = self.read(fim)
+
+    def readinto(self, b):
+        if self.fim is None or self.pos < self.corte:
+            return super().readinto(b)
+        d = self.fim[self.pos - self.corte:][:len(b)]
+        b[:len(d)] = d
+        self.pos += len(d)
+        return len(d)
+
+
 def indice_do_zip(url, tamanho):
     """O que há num .zip do servidor, sem baixá-lo: {nome: ZipInfo}. O CRC de cada arquivo diz se ele mudou desde a última leitura."""
-    with zipfile.ZipFile(io.BufferedReader(_Remoto(url, tamanho), 1 << 20)) as z:
+    with zipfile.ZipFile(_ComFim(url, tamanho)) as z:
         return {i.filename: i for i in z.infolist()}
 
 
