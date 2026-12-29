@@ -1,6 +1,7 @@
-/* Ficha de ministério (/ministerio?id=<endereço>): quem está à frente, o orçamento, as emendas que a pasta executa, os pedidos de convocação
-   e o que o Congresso tem do assunto dela. O recorte é governo/<endereço>.json (recortes/governo.py); a posição entre as outras pastas sai de
-   governo.json. As abas vão em ?aba=, e o ano do orçamento e das emendas em ?ano=. Emenda e voto ficam em abas separadas e nada os cruza. */
+/* Ficha de ministério (/ministerio?id=<endereço>): quem está à frente, o orçamento, as emendas que a pasta executa, os pedidos de convocação e de
+   informação, quem o ministro recebe e para onde viaja, e o que o Congresso tem do assunto dela. O recorte é governo/<endereço>.json
+   (recortes/governo.py); a posição entre as outras pastas sai de governo.json, e as reuniões e as viagens, da lista do ano, a mesma da página
+   Governo. As abas vão em ?aba=, e o ano, em ?ano=. Emenda, reunião e voto ficam em abas separadas e nada os cruza. */
 (function () {
   'use strict';
   const { esc, json, data, lProp, reaisCsv, fonte } = P, { n, R, Rx, pc, q, fx, plural, part } = Q;
@@ -58,6 +59,15 @@
   const composicao = (o, a, c = '') => { const [k, v] = Object.entries(o.cat).sort((x, y) => y[1][0] - x[1][0])[0]; return q(c, `${pc(100 * v[0] / o.t[0], 0)} do orçamento ${NATUREZA[k]}`, `Orçamento autorizado em ${a}, pela natureza do gasto`, GV.composicao(o.cat, o.t[0]) + (c ? Q.vai('orcamento', 'Ver o orçamento') : '')); };
   const autorDe = i => { const x = d.autores[i] || {}; return { ...x, foto: x.pid ? Q.av(Q.fotoPar(x.pid), x.n) : x.t === 'bancada' ? Q.avUf(x.uf) : Q.av('', x.n), quem: x.t === 'parlamentar' ? [part(x.partido), x.uf].filter(Boolean).join('-') : x.t === 'bancada' ? 'Bancada estadual' : x.t === 'comissao' ? 'Comissão' : '' }; };
   const linhaPedido = g => { const p = g.q.slice().sort((x, y) => y[2].localeCompare(x[2]))[0]; return `<li class="item"><span class="item__quando">${data(p[2])}</span><div class="item__o"><div class="dqt">${GV.assunto(g)}</div><p class="item__txt">${GV.assina(p)}. ${esc(d.situacoes[p[9]])}${g.q.length > 1 ? `, com mais ${plural(g.q.length - 1, 'pedido igual', 'pedidos iguais')}` : ''}</p></div></li>`; };
+  // o que o Congresso espera da pasta, quem o ministro recebeu e para onde foi: cada número abre a aba dele
+  function contato() {
+    const [tot, venc] = GV.abertos(d.ric.grupos), ag = Object.keys(d.agenda).pop(), vi = Object.keys(d.viagens).pop(), [k, pess] = d.agenda[ag] || [], [v, ufs, paises] = d.viagens[vi] || [], volta = a => a === d.ano ? '' : `&ano=${a}`;
+    const fato = (rot, valor, sub, aba) => `<a href="?id=${d.slug}&aba=${aba}"><span class="fatos__r">${rot}</span><span class="fatos__v"><strong>${valor}</strong></span><span class="sub">${sub}</span></a>`;
+    const l = [Object.keys(d.ric.anos).length && fato('Requerimentos à espera de resposta', n(tot), venc ? GV.vencidos(venc) : tot ? 'todos no prazo' : 'nenhum em atraso', 'requerimentos'),
+      k && fato(`Parlamentares recebidos em ${ag}`, n(pess), `em ${plural(k, 'reunião', 'reuniões')}`, `agenda${volta(ag)}`), v && fato(`Viagens a serviço em ${vi}`, n(v), aonde(ufs, paises), `agenda${volta(vi)}#viagens`)].filter(Boolean);
+    return l.length ? `<div class="fatos fatos--k" style="--k:${l.length}">${l.join('')}</div>` : '';
+  }
+  const aonde = (ufs, paises) => ufs || paises ? `a ${lista([ufs && plural(ufs, 'estado', 'estados'), paises && plural(paises, 'país', 'países')].filter(Boolean))}` : '';
   function resumo() {
     const a = d.ano, o = d.orc[a], e = d.em[a], cn = d.cn, esp = d.ind.filter(x => x.sit === 'espera');
     const lv = o ? o.livre.filter(x => x[1] >= .01 * GV.livre(o.cat)[0]).slice(0, 5) : [];
@@ -70,7 +80,7 @@
     const quemPede = pedidos && !prazos ? q('', 'Quem mais pede', `Pedidos por partido de quem assina primeiro, desde ${d.anos[0]}`, GV.porPartido(doPartido(), 6)) : '';
     const votadas = prazos && !pedidos && cn.ult.length ? q('', 'Últimas votações', `No Plenário, ${noTema()}`, `<ul class="vts">${cn.ult.slice(0, 2).map(votacao).join('')}</ul>${Q.vai('congresso', 'Ver as votações', 'votadas')}`) : '';
     const lig = d.ligadas;
-    return dinheiro + fx(prazos, pedidos, votadas, quemPede) + Q.manchetes(d.manchetes, 'da pasta ou sobre ela')
+    return contato() + dinheiro + fx(prazos, pedidos, votadas, quemPede) + Q.manchetes(d.manchetes, 'da pasta ou sobre ela')
       + (esp.length ? fx(q('i', `${plural(esp.length, 'indicação da pasta espera', 'indicações da pasta esperam')} o Senado`, 'Nomes que o Presidente indicou e que ainda dependem de votação', `<div id="esperaR"></div>${d.ind.length > esp.length || esp.length > 3 ? Q.vai('congresso', `Ver ${d.ind.length > esp.length ? `as ${n(d.ind.length)} indicações da pasta desde ${d.anos[0]}` : `as ${n(esp.length)}`}`, 'indicacoes') : ''}`)) : '')
       + (lig.length ? `<details class="mais mais--bloco" id="ligados"><summary>${lig.length === 1 ? 'O órgão ligado à pasta' : `Os ${n(lig.length)} órgãos ligados à pasta`}</summary><ul class="ligados">${lig.map(([nome, sigla]) => `<li>${esc(nome)}${sigla ? ` <span class="nada">${esc(sigla)}</span>` : ''}</li>`).join('')}</ul></details>` : '')
       + fonte(GV.juntas(o && d.fontes.orc, d.fontes.pastas, d.fontes.titulares, e && d.fontes.em, d.fontes.conv, d.fontes.cn));
@@ -124,6 +134,36 @@
       + fx(q('i', 'Os pedidos, um assunto por linha', 'O mesmo pedido feito em várias comissões, ou por vários autores, fica na mesma linha. O número abre a página oficial', '<div id="tConv"></div>'))
       + P.comoCalcula('A Câmara guarda só a última situação de cada requerimento: o que foi aprovado e depois arquivado, porque a reunião aconteceu ou o ano acabou, aparece como arquivado. O partido é o de quem assina primeiro, na época do pedido.', 'convocacoes')
       + fonte(d.fontes.conv);
+  }
+
+  // ---------- requerimentos de informação ----------
+  function requerimentos() {
+    const G = d.ric.grupos, [tot, venc] = GV.abertos(G), soma = i => Object.values(d.ric.anos).reduce((a, v) => a + v[i], 0), saem = soma(5), quem = Object.entries(G.flatMap(g => g.q).reduce((m, p) => (p[5] && (m[p[5]] = (m[p[5]] || 0) + 1), m), {})).sort((x, y) => y[1] - x[1]);
+    return alto(tot ? `O Congresso espera <b>${n(tot)}</b> ${tot === 1 ? 'resposta' : 'respostas'} da pasta${venc ? `, <b>${n(venc)}</b> com o prazo vencido` : tot === 1 ? ', ainda no prazo' : ', todas no prazo'}` : 'Nenhuma resposta à espera',
+      `O ministro tem 30 dias para responder a um requerimento de informação${saem ? `. ${saem === 1 ? 'Mais um já foi aprovado na Câmara e ainda não chegou' : `Outros ${n(saem)} já foram aprovados na Câmara e ainda não chegaram`} ao ministério` : ''}`)
+      + fx(q('t', 'Por ano', 'Requerimentos da Câmara à pasta', GV.porAnoResposta(d.ric.anos)), quem.length ? Q.rec('perguntam', q('t', 'Quem espera resposta', 'Por partido de quem assina primeiro', GV.porPartido(quem, 6))) : '')
+      + (tot ? fx(q('i', 'Os que esperam resposta', 'Do prazo mais antigo para o mais novo. Pedidos parecidos do mesmo autor ficam em uma linha. O número abre a página oficial', '<div id="tReq"></div>')) : '')
+      + P.comoCalcula('Da Câmara entram os requerimentos que ela mandou ao ministério e em que não registra a resposta, com o prazo que ela mesma anota; o Senado não informa o prazo. Um pedido antigo pode ter sido respondido sem que a Casa desse baixa: confira na página oficial. O partido é o de quem assina primeiro, na época do pedido.', 'requerimentos')
+      + fonte(d.fontes.conv);
+  }
+
+  // ---------- agenda: quem o ministro recebeu e para onde foi ----------
+  const anosAg = () => [...new Set([...Object.keys(d.agenda), ...Object.keys(d.viagens)])].sort(), anoAg = () => { const l = anosAg(), a = P.param('ano'); return l.includes(a) ? a : l[l.length - 1]; };
+  async function agenda() {
+    const a = anoAg(), cx = el('cAg'), [k, pess, todas] = d.agenda[a] || [0, 0, 0], [v, ufs, paises, custo] = d.viagens[a] || [0, 0, 0, 0];
+    let A, V;
+    try { [A, V] = await Promise.all([k ? json(`governo/agenda/${a}.json`) : null, v ? json(`governo/viagens/${a}.json`) : null]); } catch (e) { P.falha(cx, e, 'a agenda deste ministério'); return; }
+    if (a !== anoAg()) return;
+    const L = A ? A.linhas.filter(l => l[2] === d.slug) : [], W = V ? V.linhas.filter(l => l[2] === d.slug) : [], est = GV.lugares(W, true), pai = GV.lugares(W, false);
+    cx.innerHTML = alto(k ? `<b>${n(k)}</b> ${k === 1 ? 'reunião' : 'reuniões'} com <b>${n(pess)}</b> ${pess === 1 ? 'parlamentar' : 'parlamentares'} em ${a}` : `Nenhuma reunião com parlamentar em ${a}`,
+        `${todas ? `Entre ${plural(todas, 'reunião ou audiência', 'reuniões e audiências')} da agenda oficial do ministro` : 'Pela agenda oficial do ministro'}${A && a === anosAg().pop() ? `, até ${data(A.ate)}` : ''}`, `<div class="ord" role="group" aria-label="Ano da agenda">${anosAg().reverse().map(x => `<button type="button" data-ano="${x}" aria-pressed="${x === a}">${x}</button>`).join('')}</div>`)
+      + (k ? fx(q('', 'De que partidos', 'Reuniões com alguém do partido e quantos dele foram recebidos', GV.quadroBancadas(GV.porBancada(A, L))), Q.rec('recebidos', q('', 'Quem mais foi recebido', `Reuniões em ${a}`, GV.quadroRecebidos(A, GV.recebidos(A, L))))) + fx(q('i', 'Reunião a reunião', 'Da mais nova à mais antiga, com o assunto que o gabinete escreveu', '<div id="tAg"></div>')) : '')
+      + (v ? `<div id="viagens">${fx(q('', `<b>${n(v)}</b> ${v === 1 ? 'viagem' : 'viagens'} a serviço em ${a}`, `${P.maiuscula(aonde(ufs, paises))}${custo > 0 ? `, com ${R(custo)} em diárias, passagens e taxas` : ''}. Não conta a ida do ministro para casa`, est.length ? GV.quadroLugares(est) : GV.quadroLugares(pai)), est.length && pai.length ? Q.rec('paises', q('', 'No exterior', 'Viagens que passaram por cada país', GV.quadroLugares(pai))) : '')}${fx(q('i', 'Viagem a viagem', 'Da mais nova à mais antiga, com o motivo que o órgão registrou', '<div id="tVi"></div>'))}</div>` : '')
+      + P.comoCalcula(['As reuniões e as audiências são as da agenda oficial (e-Agendas) com deputado federal ou senador entre os participantes; eventos e cerimônias ficam de fora. O partido é o de hoje. Se a pasta trocou de ministro no ano, a lista diz quem recebeu.', 'As viagens são as do Portal da Transparência, já realizadas, sem a ida do ministro para a cidade onde mora, que a lei autoriza pagar e que o painel reconhece pelo motivo escrito.'], 'agendas')
+      + fonte(GV.juntas(k && d.fontes.agenda, v && d.fontes.viagens));
+    if (k) GV.reunioes('#tAg', A, L, { nomeCsv: `reunioes_${d.slug}_${a}` });
+    if (v) GV.viagens('#tVi', V, W, { nomeCsv: `viagens_${d.slug}_${a}` });
+    P.recolhe(el('ficha'));
   }
 
   // ---------- Congresso ----------
@@ -180,21 +220,24 @@
     if (temOrc) { abas.orcamento = 'Orçamento'; notas.orcamento = `${R(d.orc[anoDe(d.orc)].t[0])} em ${anoDe(d.orc)}`; }
     if (temEm) { abas.emendas = 'Emendas'; notas.emendas = `${R(d.em[anoDe(d.em)].t[1])} em ${anoDe(d.em)}`; }
     if (d.conv.length) { abas.convocacoes = 'Convocações'; notas.convocacoes = `${plural(GV.conta(d.conv), 'pedido', 'pedidos')} desde ${d.anos[0]}`; }
+    if (Object.keys(d.ric.anos).length) { const [k, v] = GV.abertos(d.ric.grupos); abas.requerimentos = 'Requerimentos'; notas.requerimentos = k ? `${n(k)} à espera${v ? `, ${plural(v, 'vencido', 'vencidos')}` : ''}` : 'Nenhum à espera'; }
+    if (anosAg().length) { const a = anoAg(), k = (d.agenda[a] || [0])[0]; abas.agenda = 'Agenda'; notas.agenda = k ? `${plural(k, 'reunião', 'reuniões')} em ${a}` : `${plural((d.viagens[a] || [0])[0], 'viagem', 'viagens')} em ${a}`; }
     if (d.cn || d.ind.length) { abas.congresso = 'Congresso'; notas.congresso = d.cn ? 'Prazos, vetos e votações' : plural(d.ind.length, 'indicação', 'indicações'); }
-    const corpo = { '': resumo, orcamento: () => `<div id="cOrc">${orcamento()}</div>`, emendas: () => `<div id="cEm">${emendas()}</div>`, convocacoes, congresso };
-    const depois = { '': () => { const l = d.ind.filter(x => x.sit === 'espera'); if (l.length) GV.espera('#esperaR', l, coleta(), null, 3); }, emendas: depoisEmendas, convocacoes: () => GV.pedidos('#tConv', d.conv, { orgaos: d.orgaos, situacoes: d.situacoes, nomeCsv: `convocacoes_${d.slug}` }), congresso: depoisCongresso };
-    P.abasDaFicha(alvo, { abas, notas, corpo: k => corpo[k](), depois: k => depois[k] && depois[k](), onde: Object.fromEntries([['livre', 'orcamento'], ['autores', 'emendas'], ['frente', 'congresso'], ['votadas', 'congresso'], ['indicacoes', 'congresso'], ['ligados', '']].filter(x => x[1] in abas)) });
+    const corpo = { '': resumo, orcamento: () => `<div id="cOrc">${orcamento()}</div>`, emendas: () => `<div id="cEm">${emendas()}</div>`, convocacoes, requerimentos, agenda: () => '<div id="cAg"><p class="carregando carregando--alto">Carregando a agenda…</p></div>', congresso };
+    const depois = { '': () => { const l = d.ind.filter(x => x.sit === 'espera'); if (l.length) GV.espera('#esperaR', l, coleta(), null, 3); }, emendas: depoisEmendas, convocacoes: () => GV.pedidos('#tConv', d.conv, { orgaos: d.orgaos, situacoes: d.situacoes, nomeCsv: `convocacoes_${d.slug}` }),
+      requerimentos: () => { if (d.ric.grupos.length) GV.respostas('#tReq', d.ric.grupos, { hoje: d.hoje, nomeCsv: `requerimentos_${d.slug}` }); }, agenda, congresso: depoisCongresso };
+    P.abasDaFicha(alvo, { abas, notas, corpo: k => corpo[k](), depois: k => depois[k] && depois[k](), onde: Object.fromEntries([['livre', 'orcamento'], ['autores', 'emendas'], ['frente', 'congresso'], ['votadas', 'congresso'], ['indicacoes', 'congresso'], ['viagens', 'agenda'], ['ligados', '']].filter(x => x[1] in abas)) });
     alvo.addEventListener('click', ev => {
       const b = ev.target.closest('[data-ano]');
       if (ev.target.closest('[data-ligados]')) { ev.preventDefault(); const x = el('ligados'); el('aba-resumo').click(); x.open = true; x.scrollIntoView({ block: 'center' }); }
       if (!b) return;
-      P.params({ ano: b.dataset.ano === d.ano ? '' : b.dataset.ano });
-      const cx = b.closest('#cOrc,#cEm').id;
+      const cx = b.closest('#cOrc,#cEm,#cAg').id, padrao = cx === 'cAg' ? anosAg().pop() : d.ano;
+      // sem ?ano=, cada aba abre no ano mais novo que tem: só fica fora do endereço o ano que é o mais novo em todas
+      P.params({ ano: b.dataset.ano === padrao && padrao === d.ano ? '' : b.dataset.ano });
       if (el('cOrc')) el('cOrc').innerHTML = orcamento();
       if (el('cEm')) { el('cEm').innerHTML = emendas(); depoisEmendas(); }
       P.recolhe(alvo);
-      const novo = el(cx).querySelector(`[data-ano="${b.dataset.ano}"]`);
-      if (novo) novo.focus({ preventScroll: true });
+      Promise.resolve(el('cAg') && agenda()).then(() => { const novo = el(cx).querySelector(`[data-ano="${b.dataset.ano}"]`); if (novo) novo.focus({ preventScroll: true }); });
     });
     P.irParaAncora();
   }

@@ -308,6 +308,11 @@
     const prazo = ([tipo, chave, rot, fim, , apelido, ementa]) => item(`${P.lProp(chave, rot)} <em>${tipo === 'mp' ? 'fim da validade' : 'sanção ou veto'}</em>`, apelido ? esc(apelido) : trata(chave, ementa), fim ? data(fim) : 'sem data');
     const veto = ([, , rot, , , assunto, ementa, tranca, url]) => item(`${url ? `<a href="${esc(url)}">${esc(rot)}</a>` : esc(rot)}${tranca ? ' <em>tranca a pauta</em>' : ''}`, esc(curto(assunto || ementa, 120)));
     const casas = ['camara', 'senado'], voto = (casa, k) => { const s = D && TM.soma(D.casas[casa].temas[k] || {}); return s && s.v ? pc(s.x, 0) : '–'; };
+    // o que o Congresso espera da pasta e, no último ano da agenda, quem o ministro recebeu e para onde foi
+    const [esperam, vencidos] = GV.abertos(d.ric.grupos), ag = Object.keys(d.agenda).pop(), vi = Object.keys(d.viagens).pop(), rec = d.agenda[ag], via = d.viagens[vi];
+    const contato = [Object.keys(d.ric.anos).length && def('Respostas à espera', plural(esperam, 'requerimento', 'requerimentos'), vencidos ? `${n(vencidos)} com o prazo vencido` : esperam ? 'no prazo' : ''),
+      rec && def(`Recebeu em ${ag}`, plural(rec[1], 'parlamentar', 'parlamentares'), `em ${plural(rec[0], 'reunião', 'reuniões')}`),
+      via && def(`Viajou em ${vi}`, plural(via[0], 'vez', 'vezes'), [via[1] && plural(via[1], 'estado', 'estados'), via[2] && plural(via[2], 'país', 'países')].filter(Boolean).join(' e '))].filter(Boolean);
 
     return {
       tipo: 'Dossiê de reunião', nome: d.nome, ficha: '/ministerio?id=' + slug, caminho: '/dossie?ministerio=' + slug,
@@ -317,6 +322,7 @@
       quadros: [
         { t: 'Quem é quem', c: 'd-def', col: 0, l: [t && def('À frente', `${Q.lPar(t.pid, t.nome)}${t.interino ? ', interinamente' : ''}`, `${t.desde ? `desde ${data(t.desde)}` : ''}${x && x.fica ? `${t.desde ? '; ' : ''}continua depois de ${data(x.assume)}` : ''}`), x && !x.fica && def(GV.passou(x) ? 'Posse marcada' : `A partir de ${data(x.assume)}`, Q.lPar(x.pid, x.nome), `${GV.passou(x) ? `para ${data(x.assume)}, no ` : ''}anúncio de ${data(x.data)}`),
           ligadas.length && def('Órgãos ligados', ligadas.length > 14 ? `${n(ligadas.length)}, na ficha` : ligadas.map(y => `<span class="d-nq">${esc(y)}</span>`).join(', '))].filter(Boolean) },
+        contato.length && { t: 'Com o Congresso', c: 'd-def', col: 0, sai: 6, l: contato },
         o && { t: `Orçamento de ${a}, pela natureza do gasto`, s: 'Autorizado e, em tom escuro, já pago', sai: 3, l: cat.map(([k, [nome]]) => lin(nome, R(o.cat[k][0]), o.cat[k][0], maior, o.cat[k][2])) },
         livres.length && { t: 'Para onde vai o dinheiro livre', s: 'Gasto que o ministério decide, com o Novo PAC, por programa', k: 5, min: 3, sai: 2, l: livres.map(y => lin(esc(y[0]), R(y[1]), y[1], livres[0][1], y[3])).concat(temMais ? [resto(livres.length)] : []), resto: (q, i) => resto(i) },
         e && e.na > 1 && { t: 'Quem mais mandou emendas', s: `Empenhado em ${a} e, em tom escuro, já pago`, k: 6, min: 3, sai: 4, l: e.aut.map(([i, , emp, pg]) => lin(autor(i), R(emp), emp, e.aut[0][2], pg)), resto: (q, i) => outros(`Outros ${n(e.na - i)} autores`, R(e.t[1] - soma(e.aut.slice(0, i), 2))) },
@@ -330,8 +336,8 @@
         porP.length > 1 && { t: 'Quem mais pede a convocação', s: `Pedidos por partido de quem assina primeiro, desde ${d.anos[0]}`, extra: 1, k: 6, min: 3, l: porP.map(([s, k]) => lin(esc(part(s)), n(k), k, porP[0][1])), resto: (q, i) => outros(`Outros ${n(q)} partidos`, n(soma(porP.slice(i), 1))) },
         !o && porSit.length > 1 && { t: 'Em que pé estão os pedidos', s: 'Última situação que a Casa registrou', extra: 1, l: porSit.map(([s, k]) => lin(esc(d.situacoes[s]), n(k), k, porSit[0][1])) },
       ],
-      fontes: l => fontes([o && [d.fontes.orc.fontes[0], `orçamento lido em ${data(d.fontes.orc.atualizado_em)}`], e && ['Portal da Transparência (CGU)', 'emendas'], t && [t.fonte.replace(/, da .*/, ''), 'quem está à frente'], x && [x.fonte, 'anúncio dos ministros'], ligadas.length && ['Siorg', 'órgãos ligados'],
-        (d.conv.length || cn || espera.length) && ['Câmara dos Deputados e Senado Federal', [d.conv.length && 'convocações', cn && 'prazos, vetos e votações', espera.length && 'indicações'].filter(Boolean).join(', ')]], d.fontes.conv.atualizado_em, l).replace(' Emenda paga já está dentro dos repasses.', d.conv.length ? ' O pedido de convocação só vale depois de aprovado.' : ''),
+      fontes: l => fontes([o && [d.fontes.orc.fontes[0], `orçamento lido em ${data(d.fontes.orc.atualizado_em)}`], e && ['Portal da Transparência (CGU)', 'emendas'], t && [t.fonte.replace(/, da .*/, ''), 'quem está à frente'], x && [x.fonte, 'anúncio dos ministros'], ligadas.length && ['Siorg', 'órgãos ligados'], rec && ['e-Agendas (CGU)', 'reuniões'], via && ['Portal da Transparência (CGU)', 'viagens'],
+        (d.conv.length || cn || espera.length) && ['Câmara dos Deputados e Senado Federal', [d.conv.length && 'convocações', Object.keys(d.ric.anos).length && 'requerimentos de informação', cn && 'prazos, vetos e votações', espera.length && 'indicações'].filter(Boolean).join(', ')]], d.fontes.conv.atualizado_em, l).replace(' Emenda paga já está dentro dos repasses.', d.conv.length ? ' O pedido de convocação só vale depois de aprovado.' : ''),
     };
   }
 

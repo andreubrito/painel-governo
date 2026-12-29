@@ -50,7 +50,8 @@ ABAS_GERAL = '<li><a href="/sobre">Fontes e método</a></li><li><a href="/dados"
 NOTAS_ABAS = {"/congresso": "O resumo do dia", "/congresso/pauta": "Sessões e reuniões", "/congresso/prazos": "MPs, sanção e vetos",
               "/congresso/semana": "Semana a semana", "/congresso/votacoes": "Quem votou como", "/congresso/proposicoes": "Projetos do Executivo",
               "/congresso/bancadas": "Partidos e cadeiras",
-              "/governo": "Quem comanda e quanto tem", "/governo?aba=convocacoes": "Ministros chamados a explicar", "/governo?aba=indicacoes": "Quem o Presidente indicou"}
+              "/governo": "Quem comanda e quanto tem", "/governo?aba=convocacoes": "Ministros chamados a explicar", "/governo?aba=requerimentos": "Respostas que faltam",
+              "/governo?aba=agenda": "Quem os ministros recebem", "/governo?aba=viagens": "Para onde vão", "/governo?aba=indicacoes": "Quem o Presidente indicou"}
 
 
 def abas(topo, area):

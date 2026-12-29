@@ -11,7 +11,7 @@ regra da ida para casa estão em tratamento/agenda.py. Nada aqui cruza reunião 
 import json
 import os
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import duckdb
 
@@ -73,7 +73,7 @@ def informacoes(base, pastas, parl, hoje):
     espera += _do_senado(base, pastas, parl)
     espera.sort(key=lambda x: (x["prazo"] or x["chegou"] or "9", x["data"], x["id"]))
     grupos = juntar_parecidos(espera, lambda x: (x["autor"][1], tuple(x["p"])), lambda x: x["s"] or x["e"])
-    return [{"p": g[0]["p"], **({"s": g[0]["s"]} if g[0]["s"] else {"e": g[0]["e"]}), "q": [_pedido(x) for x in g]} for g in grupos], dict(sorted(anos.items())), por
+    return [{"p": g[0]["p"], **({"s": g[0]["s"]} if g[0]["s"] else {"e": g[0]["e"]}), "q": [_pedido(x) + ([x["s"] or x["e"]] if k else []) for k, x in enumerate(g)]} for g in grupos], dict(sorted(anos.items())), por
 
 
 def _do_senado(base, pastas, parl):
@@ -93,7 +93,8 @@ def _do_senado(base, pastas, parl):
 
 def _pedido(x):
     """Na ordem da linha dos pedidos de convocação (recortes/governo.py), que a página lê com as mesmas peças: Casa, número, data, onde (aqui, nada), autor,
-    partido, UF, ficha do autor, quantos assinam junto, situação, prazo, dia em que o ministério recebeu e código na Casa."""
+    partido, UF, ficha do autor, quantos assinam junto, situação, prazo, dia em que o ministério recebeu e código na Casa. Do segundo em diante, vai
+    também o assunto, que é parecido com o do primeiro e não igual."""
     pid, nome, part, uf = x["autor"]
     return [x["casa"], x["id"], x["data"], None, nome, part, uf, pid, x["mais"], x["sit"], x["prazo"], x["chegou"], x["cod"]]
 
@@ -133,13 +134,15 @@ def agenda(r, gravar, pastas, gab):
     for (p, ano), n in conta["por_pasta"].items():
         por_pasta[p][ano][2] = n
     anos, f = {}, r._fonte("agendas")
+    bancadas = Counter(p["partido"] for p in m.parl.values() if p.get("em_exercicio") and p["partido"])
     for ano, ls in sorted(por_ano.items()):
         quem, ministros = _Indice(), _Indice()
         linhas = [[x["dia"], x["hora"], x["p"], ministros.de((x["ministro"], x["pid"])), x["s"], 1 if x["virtual"] else 0, [quem.de(i) for i in x["quem"]]] for x in ls]
         anos[ano] = [len(ls), len(quem), conta["todos"][ano]]
         gravar(r.saida, f"governo/agenda/{ano}.json", {
             "ano": ano, "conta": anos[ano], "de": max(conta["de"], f"{ano}-01-01"), "ate": min(conta["ate"], f"{ano}-12-31"), "linhas": linhas, "ministros": [list(k) for k in ministros],
-            "quem": [[i, todos[i]["nome"], todos[i]["partido"], todos[i]["uf"], todos[i]["casa"][0], 1 if todos[i].get("em_exercicio") else 0] for i in quem], "fonte": f})
+            "bancadas": {s: bancadas[s] for s in sorted({todos[i]["partido"] for i in quem} & set(bancadas))}, "casas": Counter(p["casa"][0] for p in m.parl.values() if p.get("em_exercicio")),
+            "quem": [[i if i in m.parl else None, todos[i]["nome"], todos[i]["partido"], todos[i]["uf"], todos[i]["casa"][0], 1 if todos[i].get("em_exercicio") else 0] for i in quem], "fonte": f})
     return anos, por_pasta, {"de": conta["de"], "ate": conta["ate"], "nomes": conta["nomes"], "sem_ficha": conta["sem_ficha"]}
 
 

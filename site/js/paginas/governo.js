@@ -1,5 +1,5 @@
-/* Área Governo. Três abas: os ministérios numa tabela só, com o orçamento, as emendas e os pedidos de convocação do ano; os pedidos de
-   convocação, um assunto por linha; e as indicações que esperam ou já passaram pelo Senado. Quem está à frente de cada pasta vem do
+/* Área Governo. Seis abas: os ministérios numa tabela só, com o orçamento, as emendas e o que o Congresso cobra; os pedidos de convocação, um
+   assunto por linha; os requerimentos de informação à espera de resposta; quem os ministros recebem; para onde viajam; e as indicações ao Senado. Quem está à frente de cada pasta vem do
    registro oficial: a troca de ministro entra pela atualização dos dados (tratamento/pastas.py). */
 (function () {
   'use strict';
@@ -116,6 +116,109 @@
     pinta();
   }
 
+  // ---------- o que as três listas têm em comum ----------
+  const op = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`, campo = (nome, rot, tudo, l) => `<label class="campo"><span>${rot}</span><select class="sel" name="${nome}"><option value="">${tudo}</option>${l.map(([v, t]) => op(v, t)).join('')}</select></label>`;
+  const busca = (rot, dica) => `<label class="campo campo--larga"><span>${rot}</span><input class="inp" name="q" type="search" placeholder="${dica}"></label><button class="lnk" type="button" id="limpa">Limpar filtros</button>`;
+  const porNome = l => l.sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')), usadas = (P0, tem) => Object.entries(P0).filter(([s]) => tem.has(s));
+  // liga o formulário à página: lê os filtros da URL, chama pinta(filtros) a cada mudança e guarda a escolha na URL
+  function filtra(chaves, pinta) {
+    const form = el('f'), ler = () => Object.fromEntries(chaves.map(k => [k, form.elements[k].value.trim()])), muda = () => { P.params(ler()); pinta(ler()); };
+    chaves.forEach(k => { form.elements[k].value = P.param(k, ''); if (form.elements[k].selectedIndex < 0) form.elements[k].value = ''; });
+    form.oninput = form.onchange = muda; form.onsubmit = ev => ev.preventDefault();
+    el('limpa').onclick = () => { chaves.forEach(k => { form.elements[k].value = ''; }); muda(); };
+    P.filtros(form);
+    pinta(ler());
+  }
+  const numerao = l => `<div class="fatos fatos--k" style="--k:${l.length}">${l.map(([rot, v, sub, ir]) => `<${ir ? `a href="${ir}"` : 'div'}><span class="fatos__r">${rot}</span><span class="fatos__v"><strong>${v}</strong></span><span class="sub">${sub}</span></${ir ? 'a' : 'div'}>`).join('')}</div>`;
+  const barrasPastas = (l, pastas, aba, ...resto) => Q.abre(l.length, 8, k => Q.bh(l.slice(0, k).map(x => [Q.lk(`/ministerio?id=${x[0]}&aba=${aba}`, esc(pastas[x[0]])), x[1], x[2], x[3]]), l[0][2]) + resto.join(''));
+  const conta = (ls, f) => ls.reduce((m, l) => { const k = f(l); (m[k] = m[k] || []).push(l); return m; }, {});
+  // o ano da lista: o da URL ou o último que a fonte tem. Trocar de ano guarda os filtros
+  function trocaAno(alvo, ult) {
+    alvo.onclick = ev => {
+      const b = ev.target.closest('[data-ano]');
+      if (!b) return;
+      P.params({ ano: b.dataset.ano === ult ? '' : b.dataset.ano });
+      desenha().then(() => { const x = alvo.querySelector(`[data-ano="${b.dataset.ano}"]`); if (x) x.focus({ preventScroll: true }); });
+    };
+  }
+
+  // ---------- requerimentos de informação ----------
+  async function requerimentos(alvo, vale) {
+    const D = await uma('governo/informacoes.json');
+    if (!vale()) return;
+    const G = D.grupos, [tot, venc] = GV.abertos(G), q0 = G.flatMap(g => g.q), ano = D.hoje.slice(0, 4), velhos = q0.filter(p => p[9] === 'vencido' && p[10].slice(0, 4) < ano).length, prazos = [...new Set(q0.filter(p => p[9] === 'prazo').map(p => p[10]))].sort();
+    const anos = Object.keys(D.anos), soma = i => anos.reduce((a, x) => a + D.anos[x][i], 0), pts = [...new Set(q0.map(p => p[5]).filter(Boolean))].map(p => [p, part(p)]), sen = q0.filter(p => p[0] === 's').length;
+    alvo.innerHTML = `<section class="fx"><div class="q i"><h2><b>${n(tot)}</b> respostas que o Congresso espera dos ministérios, <b>${n(venc)}</b> com o prazo vencido</h2><p class="sub">O ministro tem 30 dias para responder a um requerimento de informação da Câmara ou do Senado</p>
+        ${numerao([[`Venceram em ${ano}`, `<span class="atencao">${n(venc - velhos)}</span>`, 'sem resposta registrada', '?aba=requerimentos&situacao=vencido#listaReq'], [`Venceram de ${anos[0]} a ${ano - 1}`, n(velhos), 'podem ter ficado sem baixa', '?aba=requerimentos&situacao=vencido#listaReq'],
+          ['Ainda no prazo', n(tot - venc - sen), prazos.length ? `de ${GV.dia(prazos[0])} a ${data(prazos[prazos.length - 1])}` : 'nenhum', '?aba=requerimentos&situacao=prazo#listaReq'], ['A caminho', n(soma(5)), 'aprovados na Câmara, ainda não enviados'], ['Já respondidos', n(soma(2)), `de ${n(soma(0))} da Câmara desde ${anos[0]}`]])}</div></section>
+      <div id="graf"></div>
+      <div id="listaReq">${fx(q('i', 'Os que esperam resposta', 'Do prazo mais antigo para o mais novo. Pedidos parecidos do mesmo autor ficam em uma linha. O número abre a página oficial.', `<form class="filtros" id="f">${campo('pasta', 'Ministério', 'Todos', usadas(D.pastas, new Set(G.flatMap(g => g.p))))}${campo('situacao', 'Prazo', 'Todos', Object.entries(GV.RESPOSTA))}${campo('partido', 'Partido de quem pergunta', 'Todos', porNome(pts))}${busca('Assunto ou autor', 'Palavra ou nome')}</form><div id="t"></div>`))}</div>
+      ${P.comoCalcula(['A Câmara e o Senado podem pedir informações por escrito a ministro, que tem 30 dias para responder; recusar, não responder ou dar informação falsa é crime de responsabilidade (Constituição, art. 50, § 2º). Da Câmara entram os requerimentos que ela mandou ao ministério e em que não registra a resposta, com o prazo que ela mesma anota. O Senado não informa o prazo.', 'Um pedido antigo pode ter sido respondido sem que a Casa desse baixa: confira na página oficial antes de cobrar. O ministério é o do ofício que levou o pedido, e o partido é o de quem assina primeiro, na época. Os pedidos do mesmo autor ao mesmo ministério que só trocam a cidade ou os números ficam em uma linha, mas contam um a um nos totais.'], 'requerimentos')}
+      ${fonte(D.fonte)}`;
+    let tab = null;
+    filtra(['pasta', 'situacao', 'partido', 'q'], f => {
+      const b = limpa(f.q), gs = G.filter(g => !f.pasta || g.p.includes(f.pasta)).map(g => ({ ...g, q: g.q.filter(p => (!f.situacao || p[9] === f.situacao) && (!f.partido || p[5] === f.partido) && (!b || limpa(`${p[13] || g.s || g.e} ${p[4]} ${p[1]}`).includes(b))) })).filter(g => g.q.length);
+      const pastas = Object.entries(gs.reduce((m, g) => { g.p.forEach(s => { (m[s] = m[s] || []).push(g); }); return m; }, {})).map(([s, l]) => [s, ...GV.abertos(l)]).sort((x, y) => y[1] - x[1] || y[2] - x[2]);
+      const quem = Object.entries(gs.flatMap(g => g.q).reduce((m, p) => (p[5] && (m[p[5]] = (m[p[5]] || 0) + 1), m), {})).sort((x, y) => y[1] - x[1]), anosP = f.pasta ? D.por[f.pasta] : D.anos;
+      el('graf').innerHTML = !gs.length ? '' : Q.curto(fx(pastas.length > 1 && !f.pasta ? q('t', 'Quem deve resposta', 'Requerimentos à espera em cada ministério', barrasPastas(pastas.map(([s, k, v]) => [s, `${n(k)}${v ? `, ${GV.vencidos(v)}` : ''}`, k, v]), D.pastas, 'requerimentos', Q.leg2([['l', 'À espera'], ['', 'Com o prazo vencido']]))) : '',
+        quem.length && !f.partido ? Q.rec('partidos', q('t', 'Quem pergunta', 'Requerimentos à espera, por partido de quem assina primeiro', GV.porPartido(quem))) : '',
+        anosP && !f.situacao && !f.partido && !b ? Q.rec('anos', q('t', 'Por ano', f.pasta ? `Requerimentos da Câmara a ${esc(D.pastas[f.pasta])}` : 'Requerimentos da Câmara a todos os ministérios', GV.porAnoResposta(anosP))) : ''));
+      P.recolhe(alvo);
+      if (tab) tab.redesenhar(gs); else tab = GV.respostas('#t', gs, { hoje: D.hoje, pastas: D.pastas, nomeCsv: 'requerimentos_a_espera' });
+    });
+  }
+
+  // ---------- reuniões com parlamentares ----------
+  async function agenda(alvo, vale) {
+    const T = await uma('governo.json'), anos = Object.keys(T.agenda), ult = anos[anos.length - 1], ano = anos.includes(P.param('ano')) ? P.param('ano') : ult, D = await uma(`governo/agenda/${ano}.json`);
+    if (!vale()) return;
+    const pastas = Object.fromEntries(T.pastas.map(p => [p.slug, p.curto])), L = D.linhas, [k, , todas] = D.conta, rec = GV.recebidos(D, L).map(([i]) => D.quem[i]), hoje = c => rec.filter(x => x[4] === c && x[5]).length;
+    alvo.innerHTML = `<section class="fx"><div class="q i"><div class="topo-l"><div><h2><b>${n(k)}</b> reuniões de ministros com deputados e senadores em ${ano}</h2><p class="sub">Pela agenda oficial de cada ministro${ano === ult ? `, até ${data(D.ate)}: o arquivo sai com cerca de um mês de atraso` : ''}</p></div>${anosDe(anos, ano, 'Ano da agenda')}</div>
+        ${numerao([['Da agenda dos ministros', pc(100 * k / todas, 0), `de ${n(todas)} reuniões e audiências`], ['Deputados recebidos', n(hoje('c')), `dos ${n(D.casas.c)} em exercício`], ['Senadores recebidos', n(hoje('s')), `dos ${n(D.casas.s)} em exercício`], ['Já fora do cargo', n(rec.filter(x => !x[5]).length), 'suplentes, licenciados e quem saiu']])}</div></section>
+      <form class="filtros" id="f">${campo('pasta', 'Ministério', 'Todos', usadas(pastas, new Set(L.map(l => l[2]))))}${campo('casa', 'Casa', 'As duas', [['c', 'Câmara'], ['s', 'Senado']])}${campo('partido', 'Partido', 'Todos', porNome([...new Set(rec.map(x => x[2]).filter(Boolean))].map(s => [s, part(s)])))}${campo('uf', 'Estado', 'Todos', Object.entries(P.UFS))}${busca('Parlamentar ou assunto', 'Nome ou palavra')}</form>
+      <div id="graf"></div><div id="listaAg">${fx(q('i', 'Reunião a reunião', 'Da mais nova à mais antiga, com o assunto que o gabinete escreveu', '<div id="t"></div>'))}</div>
+      ${P.comoCalcula([`Entram as reuniões e as audiências que os gabinetes registram na agenda oficial (e-Agendas, da Controladoria-Geral da União) com deputado federal ou senador entre os participantes. Eventos, cerimônias e telefonemas ficam de fora. Cada gabinete escreve os nomes do seu jeito: ${pc(100 * T.periodo.sem_ficha / T.periodo.nomes, 0)} dos ${n(T.periodo.nomes)} nomes desde ${anos[0]} não puderam ser ligados a um parlamentar e não contam.`, 'O partido é o de hoje, e não o do dia da reunião. O parlamentar que era ministro na data não conta como recebido. A agenda diz quem se reuniu com quem, e não o que foi decidido.'], 'agendas')}
+      ${fonte(D.fonte)}`;
+    trocaAno(alvo, ult);
+    let tab = null;
+    filtra(['pasta', 'casa', 'partido', 'uf', 'q'], f => {
+      const b = limpa(f.q), serve = D.quem.map(x => (!f.casa || x[4] === f.casa) && (!f.partido || x[2] === f.partido) && (!f.uf || x[3] === f.uf)), nomes = D.quem.map(x => limpa(x[1]));
+      const ls = L.filter(l => (!f.pasta || l[2] === f.pasta) && l[6].some(i => serve[i]) && (!b || limpa(l[4] || '').includes(b) || l[6].some(i => serve[i] && nomes[i].includes(b))));
+      const so = ls.map(l => [...l.slice(0, 6), l[6].filter(i => serve[i] && (!b || nomes[i].includes(b) || limpa(l[4] || '').includes(b)))]), quem = GV.recebidos(D, so), por = Object.entries(conta(so, l => l[2])).map(([s, x]) => [s, `${n(x.length)} <span class="nada">com ${n(GV.recebidos(D, x).length)}</span>`, x.length]).sort((x, y) => y[2] - x[2]);
+      const filtrou = f.pasta || f.casa || f.partido || f.uf || b;
+      el('graf').innerHTML = !ls.length ? '' : (filtrou ? `<p class="frase"><b>${n(ls.length)}</b> ${ls.length === 1 ? 'reunião' : 'reuniões'} com ${plural(quem.length, 'parlamentar', 'parlamentares')}, em ${ano}</p>` : '') + Q.curto(fx(!f.pasta && por.length > 1 ? q('t', 'Quem mais recebe', 'Reuniões de cada ministro e com quantos parlamentares', barrasPastas(por, pastas, 'agenda')) : '',
+        !f.partido ? Q.rec('partidos', q('t', 'De que partidos', 'Reuniões com alguém do partido e quantos dele foram recebidos', GV.quadroBancadas(GV.porBancada(D, so)))) : '',
+        Q.rec('recebidos', q('t', 'Quem mais foi recebido', `Reuniões com ministros em ${ano}`, GV.quadroRecebidos(D, quem)))));
+      P.recolhe(alvo);
+      const nomeCsv = `reunioes_de_ministros_${ano}`;
+      if (tab) tab.redesenhar(ls, nomeCsv); else tab = GV.reunioes('#t', D, ls, { pastas, nomeCsv });
+    });
+  }
+
+  // ---------- viagens a serviço ----------
+  async function viagens(alvo, vale) {
+    const T = await uma('governo.json'), anos = Object.keys(T.viagens), ult = anos[anos.length - 1], ano = anos.includes(P.param('ano')) ? P.param('ano') : ult, D = await uma(`governo/viagens/${ano}.json`);
+    if (!vale()) return;
+    const pastas = Object.fromEntries(T.pastas.map(p => [p.slug, p.curto])), L = D.linhas, [k, ufs, paises, custo] = D.conta, fora = L.filter(l => l[4].some(x => x[1] && !P.UFS[x[1]])).length;
+    alvo.innerHTML = `<section class="fx"><div class="q i"><div class="topo-l"><div><h2><b>${n(k)}</b> viagens de ministros a serviço em ${ano}</h2><p class="sub">Não conta a ida do ministro para casa, que a lei autoriza pagar${ano === ult ? `. A última começou em ${data(D.ate)}` : ''}</p></div>${anosDe(anos, ano, 'Ano das viagens')}</div>
+        ${numerao([['Estados visitados', n(ufs), 'além do Distrito Federal'], ['Países visitados', n(paises), `em ${plural(fora, 'viagem', 'viagens')} ao exterior`], ['Custo', R(custo), 'em diárias, passagens e taxas'], ['Sem passagem paga', pc(100 * D.sem_passagem / k, 0), 'das viagens no ano']])}</div></section>
+      <form class="filtros" id="f">${campo('pasta', 'Ministério', 'Todos', usadas(pastas, new Set(L.map(l => l[2]))))}${campo('uf', 'Estado', 'Todos', Object.entries(P.UFS))}${campo('pais', 'País', 'Todos', porNome(GV.lugares(L, false).map(([x]) => [x, x])))}${busca('Cidade, ministro ou motivo', 'Palavra ou nome')}</form>
+      <div id="graf"></div><div id="listaVi">${fx(q('i', 'Viagem a viagem', 'Da mais nova à mais antiga, com o motivo que o órgão registrou', '<div id="t"></div>'))}</div>
+      ${P.comoCalcula([`São as viagens a serviço de quem ocupa cargo de ministro, no Portal da Transparência, já realizadas. A lei de diretrizes orçamentárias autoriza pagar a ida do ministro para a cidade onde mora, e o registro não separa essas viagens: o painel as reconhece pelo motivo escrito e as deixa de fora (${n(D.fora)} em ${ano}, com as que só voltam a Brasília). A viagem que junta agenda e ida para casa conta.`, 'O custo soma diárias, passagens e outros gastos, menos o que foi devolvido. A viagem sem passagem paga pode ter sido em avião da Força Aérea, por terra ou no convite de outro órgão: o registro não diz. Brasília, de onde o ministro sai, não conta como destino.'], 'viagens')}
+      ${fonte(D.fonte)}`;
+    trocaAno(alvo, ult);
+    let tab = null;
+    filtra(['pasta', 'uf', 'pais', 'q'], f => {
+      const b = limpa(f.q), ls = L.filter(l => (!f.pasta || l[2] === f.pasta) && (!f.uf || l[4].some(x => x[1] === f.uf)) && (!f.pais || l[4].some(x => x[1] === f.pais)) && (!b || limpa(`${l[5] || ''} ${D.ministros[l[3]][0]} ${l[4].map(x => x[0]).join(' ')}`).includes(b)));
+      const por = Object.entries(conta(ls, l => l[2])).map(([s, x]) => [s, `${n(x.length)} <span class="nada">${R(GV.gasto(x))}</span>`, x.length]).sort((x, y) => y[2] - x[2]), filtrou = f.pasta || f.uf || f.pais || b, eu = ano === ult ? '' : `&ano=${ano}`, est = GV.lugares(ls, true), pai = GV.lugares(ls, false);
+      el('graf').innerHTML = !ls.length ? '' : (filtrou ? `<p class="frase"><b>${n(ls.length)}</b> ${ls.length === 1 ? 'viagem' : 'viagens'} em ${ano}, com ${R(GV.gasto(ls))} de custo</p>` : '') + Q.curto(fx(!f.pasta && por.length > 1 ? q('t', 'Quem mais viaja', 'Viagens de cada ministério e quanto custaram', barrasPastas(por, pastas, 'agenda')) : '',
+        est.length && !f.uf ? Q.rec('estados', q('t', 'Para que estados', 'Viagens que passaram por cada um', GV.quadroLugares(est, x => `?aba=viagens&uf=${x}${eu}${f.pasta ? `&pasta=${f.pasta}` : ''}`))) : '', pai.length && !f.pais && !f.uf ? Q.rec('paises', q('t', 'Para que países', 'Viagens que passaram por cada um', GV.quadroLugares(pai))) : ''));
+      P.recolhe(alvo);
+      const nomeCsv = `viagens_de_ministros_${ano}`;
+      if (tab) tab.redesenhar(ls, nomeCsv); else tab = GV.viagens('#t', D, ls, { pastas, nomeCsv });
+    });
+  }
+
   // ---------- indicações ao Senado ----------
   async function indicacoes(alvo, vale) {
     const D = await uma('governo/indicacoes.json');
@@ -147,8 +250,9 @@
   }
 
   // ---------- montagem ----------
-  const ABAS = { '': [ministerios, 'os ministérios'], convocacoes: [convocacoes, 'os pedidos de convocação'], indicacoes: [indicacoes, 'as indicações'] };
-  const FILTROS = ['ano', 'troca', 'pasta', 'casa', 'situacao', 'partido', 'q', 'grupo'];
+  const ABAS = { '': [ministerios, 'os ministérios'], convocacoes: [convocacoes, 'os pedidos de convocação'], requerimentos: [requerimentos, 'os requerimentos de informação'], agenda: [agenda, 'as reuniões dos ministros'], viagens: [viagens, 'as viagens dos ministros'],
+    indicacoes: [indicacoes, 'as indicações'] };
+  const FILTROS = ['ano', 'troca', 'pasta', 'casa', 'situacao', 'partido', 'uf', 'pais', 'q', 'grupo'];
   let vez = 0;
   async function desenha() {
     const aba = P.param('aba', '') in ABAS ? P.param('aba', '') : '', eu = ++vez, vale = () => eu === vez, alvo = el('governo');
