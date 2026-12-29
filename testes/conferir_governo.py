@@ -34,7 +34,7 @@ FATOS = {"assume": POSSE.isoformat(), "confirmados": [{"pasta": "justica", "nome
 REGISTRO = [(10, "Ministério da Saúde", "ANA INVENTADA DA SILVA", "2025-03-10"), (20, "Ministério da Fazenda", "Elisa Quimera", "2023-01-01"), (30, "Ministério da Educação", "Fábio Utopia", "2025-07-01")]
 
 
-def montar(base, hoje, cadastro=CADASTRO, registro=REGISTRO, fatos=FATOS):
+def montar(base, hoje, cadastro=CADASTRO, registro=REGISTRO, fatos=FATOS, parl=None):
     """As pastas como a rotina as vê num dia, com um cadastro e um registro escritos aqui."""
     for pasta, nome, dado in (("ministerios", "ministerios.json", {"pastas": [{"cod": c, "nome": n, "sigla": s} for c, n, s in cadastro], "ligadas": [[90, "Agência Nacional de Fantasia", "ANF", 1]]}),
                               ("titulares", "titulares.json", {"em": hoje.isoformat(), "titulares": [{"orgao": o, "orgao_nome": n, "nome": p, "desde": d} for o, n, p, d in registro]})):
@@ -47,7 +47,7 @@ def montar(base, hoje, cadastro=CADASTRO, registro=REGISTRO, fatos=FATOS):
     import tratamento.pastas as modulo
     modulo.TEXTOS = base
     try:
-        return Pastas(base, {}, hoje)
+        return Pastas(base, parl or {}, hoje)
     finally:
         modulo.TEXTOS = TEXTOS
 

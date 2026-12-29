@@ -91,9 +91,9 @@ class Congressistas:
             if _NAO_E.search(t[max(0, m.start() - 25):m.start()]) or re.match(r"estadua|distrita", t[m.end():]):
                 continue
             resto = nome_igual(t[m.end():m.end() + 60])
-            for n, i in self._inicio.get((resto.split() or ["?"])[0], []):
-                if (resto + " ").startswith(n + " ") and (" " in n or (self.parl[i]["uf"] or "?") in resto.split()[:4]):
-                    out.append(i)
+            serve = [(n, i) for n, i in self._inicio.get((resto.split() or ["?"])[0], []) if (resto + " ").startswith(n + " ") and (" " in n or (self.parl[i]["uf"] or "?") in resto.split()[:4])]
+            maior = max((len(n) for n, _ in serve), default=0)       # "Luiz Carlos Hauly" não é também "Luiz Carlos"
+            out += [i for n, i in serve if len(n) == maior]
         return list(dict.fromkeys(out))
 
 
@@ -172,12 +172,18 @@ def gabinetes(base, pastas):
     return Gabinetes(pastas, [x for f in _arquivos(base, "agendas", r"\d{4}-\d\d\.json") for x in _ler(f)["ministros"]])
 
 
-def reunioes(base, pastas, gab, parl, em_exercicio):
+def legislatura(dia):
+    """O ano em que começou a legislatura do dia, sempre em 1º de fevereiro: 2019, 2023, 2027."""
+    ano = int(dia[:4]) - (dia[5:] < "02-01")
+    return ano - (ano - 2019) % 4
+
+
+def reunioes(base, pastas, gab, parl, mandatos):
     """(lista, conta). Cada reunião: {dia, hora, p: pasta, orgao, ministro, pid do ministro, s: assunto, virtual, quem: [chaves]}, da mais nova à mais
-    antiga. Quem era ministro no dia não conta como parlamentar: o deputado licenciado está fora do exercício, e do senador vale o período em que
-    ele aparece como ministro na própria agenda."""
+    antiga. O nome se procura entre os que serviram na legislatura do dia, e só conta quem estava no exercício do mandato (mandatos = {chave: [(de, até)]}).
+    Quem era ministro no dia também não conta como parlamentar: vale o período em que a pessoa aparece como ministro na própria agenda."""
     meses = _arquivos(base, "agendas", r"\d{4}-\d\d\.json")
-    brutos, todos, por_pasta, cong = [], Counter(), Counter(), Congressistas(parl)
+    brutos, todos, por_pasta = [], Counter(), Counter()
     for arq in meses:
         d, ano = _ler(arq), os.path.basename(arq)[:4]
         brutos += d["compromissos"]
@@ -190,10 +196,12 @@ def reunioes(base, pastas, gab, parl, em_exercicio):
     for nome, ps in gab.periodos.items():
         if pid := pastas._civis.get(nome):
             ministro[pid] += [(de, ate) for _, de, ate in ps]
-    fora = lambda i, dia: any(de <= dia <= ate for de, ate in ministro.get(i, ())) or em_exercicio(i, dia) is False
+    fora = lambda i, dia: any(de <= dia <= ate for de, ate in ministro.get(i, ())) or (i in mandatos and not any(de <= dia <= ate for de, ate in mandatos[i]))
+    serviu = lambda i, ano: i not in mandatos or any(de < f"{ano + 4}-02-01" and ate >= f"{ano}-02-01" for de, ate in mandatos[i])
+    da_epoca = functools.lru_cache(None)(lambda ano: Congressistas({i: p for i, p in parl.items() if serviu(i, ano)}))
     lista, lidos, sem = [], 0, 0
     for x in brutos:
-        quem = []
+        quem, cong = [], da_epoca(legislatura(x["dia"]))
         for nome, cargo, orgao in x["gente"]:
             i = cong.quem(nome, cargo, orgao)
             lidos, sem = lidos + 1, sem + (i is None)

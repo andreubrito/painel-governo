@@ -172,11 +172,13 @@ def viagens(destino, cfg, hoje=None, log=print, base_anterior=None):
             lista = [dict(zip(CAMPOS_VIAGEM, x)) for x in con.execute(SQL_VIAGEM).fetchall()]
             con.close()
             os.remove(csv)
+            if not lista and ano == str(hoje.year) and hoje.month <= 2:      # o ano novo começa sem viagem de ministro no arquivo
+                continue
             if not lista:
                 raise FalhaDeColeta(f"viagens de {ano}: nenhuma na função {MINISTRO}")
             gravar_json(os.path.join(destino, f"{ano}.json"), sorted(lista, key=lambda x: (x["inicio"] or "", x["id"] or "")))
-            anos[ano] = novo | {"viagens": len(lista), "ate": max(x["inicio"] or "" for x in lista if x["situacao"] == "Realizada")}
+            anos[ano] = novo | {"viagens": len(lista), "ate": max((x["inicio"] or "" for x in lista if x["situacao"] == "Realizada"), default="")}
     ultimo = max(anos)
-    resumo = {"arquivos": dict(sorted(anos.items())), "baixados": len(baixar), "viagens": sum(a["viagens"] for a in anos.values()), "ate": anos[ultimo]["ate"], "arquivo_modificado_em": anos[ultimo]["modificado_em"], "avisos": []}
+    resumo = {"arquivos": dict(sorted(anos.items())), "baixados": len(baixar), "viagens": sum(a["viagens"] for a in anos.values()), "ate": max(a["ate"] for a in anos.values()), "arquivo_modificado_em": anos[ultimo]["modificado_em"], "avisos": []}
     log(f"  viagens: {resumo['viagens']} de ministros de {min(anos)} a {ultimo}, a última em {resumo['ate']} ({len(baixar)} arquivos lidos agora)")
     return resumo

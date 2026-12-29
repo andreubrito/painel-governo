@@ -687,6 +687,7 @@ button:where(.fch *):where(:not(.bt,.dica)){background:none;border:0;padding:0;t
 .sub{color:var(--sec);font-size:14px;line-height:20px;display:block}
 .rot{margin-top:22px;font-size:14px;line-height:20px;color:var(--ink)}.rot + .cols{margin-top:12px}   /* o que o gráfico logo abaixo mostra */
 .nada{color:var(--sec)}
+.uma-vez{margin:14px 0 0;font-size:15px;line-height:23px;max-width:72ch}   /* lista em que ninguém passa de um: uma frase no lugar das barras iguais */
 .av{--s:36px;width:var(--s);height:var(--s);border-radius:50%;object-fit:cover;flex:none;background-color:var(--track)}
 span.av{display:grid;place-items:center;color:var(--congresso);font-size:13px;overflow:hidden}
 /* um quadradinho da folha de fotos: --k colunas na folha, coluna --c e linha --l */

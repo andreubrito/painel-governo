@@ -17,9 +17,10 @@ import duckdb
 
 from tratamento.agenda import gabinetes, reunioes, viagens
 from tratamento.modelo import chave_busca, partido
+from tratamento.nomes import simples
 from tratamento.pedidos import RESPONDIDO, assunto_informacao, autoria_senado, juntar_parecidos, molde
 
-LEGISLATURA = 57                                    # a primeira com agenda de ministro na coleta
+LEGISLATURA = 56                                    # a de janeiro de 2023, o primeiro mês com agenda de ministro na coleta
 A_CAMINHO = "Aguardando Envio ao Executivo"         # aprovado na Câmara, mas ainda não mandado ao ministério
 SENADO_ESPERA = "AGUARDANDO INFORMAÇÕES"
 
@@ -49,7 +50,8 @@ def informacoes(base, pastas, parl, hoje):
     autores = defaultdict(list)
     for i, dep, nome, part, uf in con.execute(f"""select cast(idProposicao as varchar), idDeputadoAutor, nomeAutor, siglaPartidoAutor, siglaUFAutor
                                                   from read_parquet('{os.path.join(base, "camara", "informacoes_autores.parquet")}') order by idProposicao, try_cast(ordemAssinatura as int)""").fetchall():
-        autores[i].append((f"camara-{dep}" if dep else None, nome, partido(part) if part else None, uf))   # comissão não tem partido
+        pid = f"camara-{dep}"                                          # quem já deixou o Congresso não tem ficha, e comissão não tem partido
+        autores[i].append((pid if pid in parl else None, nome, partido(part) if part else None, uf))
     anos, por, temas, espera = defaultdict(lambda: [0] * 6), defaultdict(lambda: defaultdict(lambda: [0] * 6)), defaultdict(set), []
     for i, numero, ano, ementa, data, sit, tram in con.execute(f"""select cast(id as varchar), numero, cast(ano as varchar), ementa, dataApresentacao, trim(ultimoStatus_descricaoSituacao),
                                                                           ultimoStatus_descricaoTramitacao from read_parquet('{arq}')""").fetchall():
@@ -97,15 +99,38 @@ def _pedido(x):
 
 
 # ---------------------------------------------------------------------------------------------------- agenda e viagens
-def _congressistas(base, parl):
-    """As fichas do site e, de quem já deixou o Congresso, só o nome: sem isso, a conta de um ano passado encolheria a cada troca de legislatura."""
-    out, arq = dict(parl), os.path.join(base, "camara", "cadastro.parquet")
+def congressistas(base, parl):
+    """(fichas, mandatos). As fichas do site e, de quem já deixou o Congresso, só o nome. `mandatos` diz de quando a quando cada um esteve no exercício do
+    mandato, em qualquer legislatura: {chave: [(de, até)]}. A ficha do site só guarda o exercício da legislatura atual; com ele, as reuniões dos anos
+    passados sumiriam a cada fevereiro de troca."""
+    out, mandatos = dict(parl), defaultdict(list)
+    for i, eventos in _ler(os.path.join(base, "camara", "historico.json"), {}).items():
+        dentro = None
+        for e in sorted((e for e in eventos if e.get("situacao") and e.get("dataHora")), key=lambda e: e["dataHora"]):
+            if e["situacao"] == "Exercício":
+                dentro = dentro or e["dataHora"][:10]
+            elif dentro:
+                mandatos[f"camara-{i}"].append((dentro, e["dataHora"][:10]))
+                dentro = None
+        if dentro:
+            mandatos[f"camara-{i}"].append((dentro, "9999"))
+    arq = os.path.join(base, "camara", "cadastro.parquet")
     if os.path.exists(arq):
-        for uri, nome, civil in duckdb.connect().execute(f"select uri, nome, nomeCivil from read_parquet('{arq}') where try_cast(idLegislaturaFinal as int) >= {LEGISLATURA}").fetchall():
+        for uri, nome, civil, de, ate in duckdb.connect().execute(f"""select uri, nome, nomeCivil, cast(idLegislaturaInicial as int), cast(idLegislaturaFinal as int)
+                                                                      from read_parquet('{arq}') where try_cast(idLegislaturaFinal as int) >= {LEGISLATURA}""").fetchall():
             i = "camara-" + uri.rsplit("/", 1)[-1]
-            if i not in out:
-                out[i] = {"nome": nome, "nome_civil": civil, "casa": "camara", "uf": None, "partido": None}
-    return out
+            out.setdefault(i, {"nome": nome, "nome_civil": civil, "casa": "camara", "uf": None, "partido": None})
+            if i not in mandatos:          # sem o histórico, valem as legislaturas do cadastro: a 57ª foi de 1º de fevereiro de 2023 a 31 de janeiro de 2027
+                mandatos[i].append((f"{4 * de + 1795}-02-01", f"{4 * ate + 1799}-01-31"))
+    lista = lambda x: x if isinstance(x, list) else [x] if x else []
+    for s in _ler(os.path.join(base, "senado", "senadores_legislaturas.json"), []):
+        x, ms = s["IdentificacaoParlamentar"], lista((s.get("Mandatos") or {}).get("Mandato"))
+        ps = [(e["DataInicio"], e.get("DataFim") or "9999") for m in ms for e in lista((m.get("Exercicios") or {}).get("Exercicio")) if e.get("DataInicio")]
+        if ps and max(ate for _, ate in ps) >= f"{4 * LEGISLATURA + 1795}-02-01":
+            i = f"senado-{x['CodigoParlamentar']}"
+            out.setdefault(i, {"nome": x["NomeParlamentar"], "nome_civil": x.get("NomeCompletoParlamentar"), "casa": "senado", "uf": ms[0].get("UfParlamentar"), "partido": partido(x.get("SiglaPartidoParlamentar"))})
+            mandatos[i] = sorted(ps)
+    return out, dict(mandatos)
 
 
 class _Indice(dict):
@@ -118,12 +143,15 @@ class _Indice(dict):
 def agenda(r, gravar, pastas, gab):
     """Grava as reuniões de cada ano e devolve ({ano: conta}, {pasta: {ano: [com parlamentar, parlamentares, reuniões ao todo]}}, período)."""
     m = r.m
-    todos = _congressistas(m.base, m.parl)
-    lista, conta = reunioes(m.base, pastas, gab, todos, m.em_exercicio_em)
+    todos, mandatos = congressistas(m.base, m.parl)
+    lista, conta = reunioes(m.base, pastas, gab, todos, mandatos)
     if not lista:
         return {}, {}, None
+    # quem trocou de Casa tem dois registros, e a pessoa é uma só: vale a ficha de hoje
+    atual = lambda i: i if i in m.parl else pastas._civis.get(simples(todos[i].get("nome_civil") or ""), i)
     por_ano, por_pasta = defaultdict(list), defaultdict(lambda: defaultdict(lambda: [0, set(), 0]))
     for x in lista:
+        x["quem"] = list(dict.fromkeys(atual(i) for i in x["quem"]))
         por_ano[x["dia"][:4]].append(x)
         y = por_pasta[x["p"]][x["dia"][:4]]
         y[0] += 1

@@ -208,7 +208,8 @@ def convocacoes(base, pastas, parl):
         for i, dep, nome, part, uf in con.execute(f"""select idProposicao, idDeputadoAutor, nomeAutor, siglaPartidoAutor, siglaUFAutor
                                                       from read_parquet('{os.path.join(base, "camara", "convocacoes_autores.parquet")}')
                                                       order by idProposicao, try_cast(ordemAssinatura as int)""").fetchall():
-            autores[i].append((f"camara-{dep}" if dep else None, nome, partido(part) if part else None, uf))   # comissão não tem partido
+            pid = f"camara-{dep}"                                          # quem já deixou o Congresso não tem ficha, e comissão não tem partido
+            autores[i].append((pid if pid in parl else None, nome, partido(part) if part else None, uf))
         for i, numero, ano, tipo, ementa, data, orgao, sit, tram, desp, quando in con.execute(f"""
                 select id, numero, ano, descricaoTipo, ementa, dataApresentacao, ultimoStatus_siglaOrgao, ultimoStatus_descricaoSituacao, ultimoStatus_descricaoTramitacao,
                        ultimoStatus_despacho, ultimoStatus_dataHora from read_parquet('{arq}')""").fetchall():
