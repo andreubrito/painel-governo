@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-67-2026",
+ "rotulo": "PRS 67/2026",
+ "dica": "Autoriza Joinville a tomar empréstimo de até US$ 99.200.000,00 do BID, com garantia da União, para um programa de ampliação e melhoria da educação no município.",
+ "ficha": "Autoriza o município de Joinville (SC) a tomar empréstimo de até US$ 99.200.000,00 do Banco Interamericano de Desenvolvimento (BID) para o programa Educação que Transforma: Ampliação e Melhoria da Educação de Joinville, com contrapartida de US$ 24.800.000,00. A garantia da União depende do cumprimento substancial das condições de efetividade, da comprovação de que o município está em dia e de contrato de contragarantias com a União. O prazo total é de 282 meses, e a autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176802",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5aa42e4e-01c8-4011-b785-f4eb061c5f44"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5aa42e4e-01c8-4011-b785-f4eb061c5f44",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

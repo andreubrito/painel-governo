@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-62-2026",
+ "rotulo": "PRS 62/2026",
+ "dica": "Autoriza a Caixa a tomar empréstimo de US$ 500 milhões do banco Bird, com garantia da União, para financiar investimentos sustentáveis e a transição para economia de baixo carbono.",
+ "ficha": "Autoriza a Caixa Econômica Federal a tomar empréstimo de US$ 500 milhões do Banco Internacional para Reconstrução e Desenvolvimento (Bird) para uma linha de financiamento a investimentos sustentáveis e à transição para economia de baixo carbono. A garantia da União depende de o Ministério da Fazenda verificar a adimplência da Caixa com a União e atestar o cumprimento das condições do primeiro desembolso, e de a Caixa comprovar adimplemento quanto ao art. 10 da Resolução do Senado nº 48, de 2007. A carência é de 3 anos e a amortização, de 12 anos. A autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176797",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e44b4067-fa6d-4839-89d7-f721458f0716"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e44b4067-fa6d-4839-89d7-f721458f0716",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

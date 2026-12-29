@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-79-2026",
+ "rotulo": "PRS 79/2026",
+ "dica": "Ratifica atos da Comissão Diretora e do Presidente do Senado praticados no exercício de atribuições previstas no inciso XIII do art. 52 da Constituição e define as competências da Advocacia do Senado.",
+ "ficha": "Ratifica atos da Comissão Diretora e do Presidente do Senado praticados no exercício das atribuições do Senado previstas no inciso XIII do art. 52 da Constituição. Define as competências da Advocacia do Senado, entre elas prestar assessoramento jurídico e representação judicial e extrajudicial à Casa nas questões de interesse institucional. Cabe também a ela fazer a representação judicial e extrajudicial de senadores e senadoras na defesa dos atos praticados no desempenho da função legislativa.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177038",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a3233e6c-a228-4c46-97cf-4c242de1d2c4"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a3233e6c-a228-4c46-97cf-4c242de1d2c4",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

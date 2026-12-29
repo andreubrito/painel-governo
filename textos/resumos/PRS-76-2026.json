@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-76-2026",
+ "rotulo": "PRS 76/2026",
+ "dica": "Fixa, para 2027, a alíquota de referência da CBS em 10,5% e o redutor das alíquotas nas operações contratadas pela administração pública direta, autarquias e fundações públicas, inclusive importações, em 39,7%, observadas as exceções previstas em lei.",
+ "ficha": "Fixa em 10,5% a alíquota de referência da Contribuição Social sobre Bens e Serviços (CBS) para 2027. Fixa em 39,7%, para o mesmo ano, o redutor das alíquotas da CBS nas operações contratadas pela administração pública direta, por autarquias e por fundações públicas, inclusive suas importações, observadas as exceções do parágrafo único do art. 472 da Lei Complementar nº 214, de 2025.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176876",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7f4d3873-8d5d-4886-9fa6-c94f650ae982"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7f4d3873-8d5d-4886-9fa6-c94f650ae982",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

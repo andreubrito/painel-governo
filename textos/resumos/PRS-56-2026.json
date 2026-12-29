@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-56-2026",
+ "rotulo": "PRS 56/2026",
+ "dica": "Cria no Senado o Observatório do Desenvolvimento Nacional, que acompanha indicadores e metas do país, como PIB e IDH, e publica um relatório anual.",
+ "ficha": "Cria no Senado o Observatório do Desenvolvimento Nacional para acompanhar de forma permanente objetivos, indicadores e metas do desenvolvimento, entre eles PIB e IDH, com dados por região e estado. O órgão mantém um painel público, promove debates, faz recomendações e publica até 31 de agosto de cada ano um relatório. É coordenado pelo Presidente do Senado, ou senador que designar, com membros da sociedade civil, do setor produtivo, de universidades ou institutos de pesquisa, de bancos públicos de fomento e especialistas. Não cria cargos, e os membros não são remunerados.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176205",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fed232b3-d073-4465-9254-3c71e5ca6c05"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fed232b3-d073-4465-9254-3c71e5ca6c05",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

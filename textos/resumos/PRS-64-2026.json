@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-64-2026",
+ "rotulo": "PRS 64/2026",
+ "dica": "Autoriza o Brasil a renegociar com Gana dívida de até US$ 74.845.752,47 em créditos à exportação, adiando o pagamento.",
+ "ficha": "Autoriza o Brasil a fazer acordo com Gana para reescalonar até US$ 74.845.752,47 em dívidas de créditos oficiais à exportação, não pagas, com vencimento entre 20 de dezembro de 2022 e 31 de dezembro de 2026. A parte vencida em 2022 será paga de uma vez em 1º de janeiro de 2039; a de cada ano de 2023 a 2026, em duas metades, no décimo sexto e no décimo sétimo ano após o vencimento original. Os juros anuais vão de 0,5% a 3%, conforme a operação. Ampliar o valor, perdoar créditos ou mudar substancialmente as condições antes da assinatura exige nova autorização do Senado.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176799",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/204c20d7-6919-4ac8-aad9-70219ed5fe0a"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/204c20d7-6919-4ac8-aad9-70219ed5fe0a",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

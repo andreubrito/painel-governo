@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-69-2026",
+ "rotulo": "PRS 69/2026",
+ "dica": "Autoriza Florianópolis a tomar empréstimo de US$ 120 milhões do BID, com garantia da União, para o programa de desenvolvimento urbano Floripa para todos.",
+ "ficha": "Autoriza o município de Florianópolis a tomar empréstimo de US$ 120 milhões do Banco Interamericano de Desenvolvimento (BID) para o Programa de Desenvolvimento Urbano de Florianópolis (Floripa para todos), com contrapartida de US$ 30 milhões. A garantia da União depende do cumprimento substancial das condições de efetividade, da comprovação de que o município está em dia e de contrato de contragarantias com a União. O prazo total é de até 294 meses, e a autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176805",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4baff623-1eff-4b7f-8655-1c42dad715e5"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4baff623-1eff-4b7f-8655-1c42dad715e5",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

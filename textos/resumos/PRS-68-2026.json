@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-68-2026",
+ "rotulo": "PRS 68/2026",
+ "dica": "Autoriza o Amazonas a tomar empréstimo de US$ 585 milhões do banco Bird, com garantia da União, para um programa de sustentabilidade fiscal, econômica, social e ambiental.",
+ "ficha": "Autoriza o Amazonas a tomar empréstimo de US$ 585 milhões do Banco Internacional para Reconstrução e Desenvolvimento (Bird) para o programa de sustentabilidade fiscal, econômica, social e ambiental do estado. A liberação está prevista toda para 2026, com prazo total de até 222 meses. A garantia da União depende de cumprir as condições do primeiro desembolso, comprovar que o estado está em dia com a União e firmar contrato de contragarantia. A autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176803",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a1683f48-5099-4b4b-b47c-d46117f9f2fc"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a1683f48-5099-4b4b-b47c-d46117f9f2fc",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

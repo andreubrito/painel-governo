@@ -1,0 +1,22 @@
+{
+ "chave": "MPV-1409-2026",
+ "rotulo": "MPV 1409/2026",
+ "dica": "Acrescenta R$ 3.023.168.294,00 ao orçamento, como despesa urgente, para antecipar em 2026 o pagamento de parcelas a vencer de precatórios da complementação da União ao Fundef.",
+ "ficha": "Acrescenta R$ 3.023.168.294,00 ao orçamento, como despesa urgente, em Encargos Financeiros da União. O dinheiro serve para antecipar em 2026, por termo de acordo, o pagamento de parcelas a vencer de precatórios da complementação da União ao Fundef. Para compensar, cancela o mesmo valor reservado no Fundo Nacional de Saúde para pagar precatórios que excedem o sublimite.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2668573",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177256",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221387"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221387",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-24",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

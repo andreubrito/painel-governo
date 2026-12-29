@@ -1,0 +1,21 @@
+{
+ "chave": "PRS-74-2026",
+ "rotulo": "PRS 74/2026",
+ "dica": "Autoriza Niterói a tomar empréstimo de até US$ 117.128.800,00 do BID, com garantia da União, para o programa de desenvolvimento urbano sustentável Vida Nova no Morro.",
+ "ficha": "Autoriza o município de Niterói (RJ) a tomar empréstimo de até US$ 117.128.800,00 do Banco Interamericano de Desenvolvimento (BID) para o Programa de Desenvolvimento Urbano Sustentável – Vida Nova no Morro, com contrapartida de US$ 29.282.200,00. A garantia da União depende do cumprimento substancial das condições de efetividade, da comprovação de que o município está em dia e de contrato de contragarantias com a União. O prazo total é de 282 meses, e a autorização pode ser usada em até 540 dias.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176810",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/baddbe3e-c123-4c59-b8c6-3da8e40e6c0b"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/baddbe3e-c123-4c59-b8c6-3da8e40e6c0b",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "chave": "PL-5017-2019",
+ "rotulo": "PL 5017/2019",
+ "dica": "Muda o desconto na conta de luz de consumidores rurais para irrigação, aquicultura e poços semiartesianos de água para consumo humano, válido por 8 horas e 30 minutos por dia, em qualquer horário.",
+ "ficha": "Muda o desconto na energia de unidades rurais, inclusive cooperativas de eletrificação rural, usada em irrigação, aquicultura e poços semiartesianos de água para consumo humano. O desconto vale para atividades em qualquer hora, respeitado o período diário de 8 horas e 30 minutos, contínuo ou não. Dentro de políticas estaduais de incentivo, as distribuidoras podem acordar ampliar o desconto em até 40 horas semanais. O custo desse adicional não pode ser repassado às tarifas nem bancado por encargo sobre elas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2024498",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/138714",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1786071"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1786071",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2019-08-07",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "chave": "PLS-49-2015",
+ "rotulo": "PLS 49/2015",
+ "dica": "Limita o desconto em livros lançados: nos primeiros 12 meses, o preço ao consumidor não pode ficar abaixo de 90% do preço de capa definido pela editora, com exceções.",
+ "ficha": "Cria uma política de preço de capa: a editora define o preço e, nos 12 meses após o lançamento, o livro não pode ser vendido ao consumidor abaixo de 90% dele; em novas edições com novo ISBN, o prazo é de 6 meses. O limite não vale para vendas diretas de editoras à União, estados, Distrito Federal, municípios e bibliotecas públicas nem para didáticos da educação básica. Ficam fora do preço único obras raras, antigas, usadas, esgotadas, fora de catálogo, para colecionadores com edição de até 100 exemplares ou destinadas a instituições com subsídio público. Em ação judicial, a infração leva a multa de R$ 1.000,00 a R$ 2.000.000,00.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/119760",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4ad1f2c7-4f09-4fc9-9508-3219490ed7c8"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4ad1f2c7-4f09-4fc9-9508-3219490ed7c8",
+ "fonte_lida_em": "2026-12-28",
+ "texto_lido_desc": "texto aprovado em comissão do Senado",
+ "texto_lido_data": "2024-10-29",
+ "escrito_em": "2026-12-28",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
