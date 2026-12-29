@@ -1372,7 +1372,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .fatos strong{font-size:26px;line-height:34px}.fatos .lg{font-size:24px}.fatos .sub{white-space:nowrap}.fatos__n.sub{white-space:normal}
   /* na página dos ministérios, dois por linha, sem correr para o lado */
   .fatos--k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0 0;padding:0;overflow:visible;border-top:1px solid var(--line)}.fatos--k .sub{white-space:normal}
-  .fch .fatos--k > *{min-width:0;padding:12px 0 14px}.fch .fatos--k > :nth-child(even){padding-left:16px}.fch .fatos--k > :nth-child(odd){border-left:0}.fch .fatos--k > :nth-child(n+3){border-top:1px solid var(--line)}.fch .fatos--k > :last-child:nth-child(odd){grid-column:1/-1}
+  .fch .fatos--k > *{min-width:0;padding:12px 10px 14px 0}.fch .fatos--k > :nth-child(even){padding-left:16px}.fch .fatos--k > :nth-child(odd){border-left:0}.fch .fatos--k > :nth-child(n+3){border-top:1px solid var(--line)}.fch .fatos--k > :last-child:nth-child(odd){grid-column:1/-1}
   /* quadro secundário: fica o título, e o toque abre. Fechado, a linha inteira responde; aberto, só o título */
   .rec{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
   .rec::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid var(--sec);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}.aberto > :first-child > .rec::after{transform:translateY(2px) rotate(-135deg)}
