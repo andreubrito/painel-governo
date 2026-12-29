@@ -92,7 +92,8 @@ window.GV = (function () {
   // por ano, os pedidos apresentados e, na parte escura, os já respondidos. anos = {ano: [apresentados, assuntos, respondidos, à espera, vencidos, a caminho]}
   const PEDIDO_RESPOSTA = [['l', 'Apresentados'], ['', 'Já respondidos']];
   const porAnoResposta = anos => { const l = Object.entries(anos); return Q.cols(l.map(([a, v]) => [a, v[0], v[2], `<b>${a}</b><br>${plural(v[0], 'requerimento', 'requerimentos')} em ${plural(v[1], 'assunto', 'assuntos')}<br>${n(v[2])} com resposta`]), 150, { topo: v => n(v), alt: `Requerimentos por ano: ${l.map(([a, v]) => `${a}, ${n(v[0])}, com ${n(v[2])} respondidos`).join('; ')}` }) + Q.leg2(PEDIDO_RESPOSTA); };
-  // o = {hoje, nomeCsv, pastas: a coluna do ministério, só na lista geral}
+  /* o = {hoje, nomeCsv, pastas: a coluna do ministério, só na lista geral}. Na ordem do prazo, o que venceu há mais de um ano vai para o fim: a lista
+     abre pelo que ainda pede ação, e não pelo registro de 2023 que talvez só tenha ficado sem baixa. */
   function respostas(alvo, grupos, o) {
     const linhas = gs => gs.map((g, i) => ({ id: i, g, p: g.q[0], mais: g.q.slice(1).map(p => ({ g, p })) }));
     const prazo = p => { const [t, s, c] = limite(p, o.hoje); return `${c ? `<span class="${c}">${t}</span>` : t}<span class="sub">${s}</span>`; };
@@ -106,7 +107,7 @@ window.GV = (function () {
         o.pastas && { id: 'pasta', rot: 'Ministério', v: l => (l.g.p || []).map(s => o.pastas[s]).join(', ') || null, html: l => pasta(l.g), filha: () => '' },
         { id: 'autor', rot: 'Quem pergunta', v: l => l.p[4], html: l => autor(l.p), filha: () => '' },
         { id: 'chegou', rot: 'Chegou ao ministério', cls: 'nw', v: l => l.p[0] === 'c' ? l.p[11] : null, html: l => l.p[0] === 'c' ? data(l.p[11]) : '<span class="nada">—</span>' },
-        { id: 'prazo', rot: 'Prazo da resposta', cls: 'nw', v: l => l.p[10], html: l => prazo(l.p) }].filter(Boolean),
+        { id: 'prazo', rot: 'Prazo da resposta', cls: 'nw', v: l => l.p[10] && (quando(l.p, o.hoje) === 'antigo' ? '9' : '') + l.p[10], html: l => prazo(l.p) }].filter(Boolean),
       celular: (l, abre) => { const [t, s, k] = limite(l.p, o.hoje); return `<div class="blk__l1"><span>${k ? `<span class="${k}">${t}</span>` : t}</span><span class="blk__dest">${s}</span></div><div class="blk__txt dqt">${assunto(l.g)}</div>
         <div class="blk__meta">${o.pastas ? `<span class="blk__par">${pasta(l.g).replace(/<br>/g, ', ')}</span> ` : ''}<span class="blk__par">${assina(l.p)}</span> <span class="blk__par">${numero(l.p)}</span></div>${abre}`; },
       celularFilha: l => `<div class="blk__meta">${numero(l.p)}: ${esc(P.maiuscula(texto(l)))}. ${limite(l.p, o.hoje)[0]}</div>`,

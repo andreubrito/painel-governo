@@ -142,7 +142,7 @@
     return alto(tot ? `O Congresso espera <b>${n(tot)}</b> ${tot === 1 ? 'resposta' : 'respostas'} da pasta${venc ? `, <b>${n(venc)}</b> com o prazo vencido` : tot === 1 ? ', ainda no prazo' : ', todas no prazo'}` : 'Nenhuma resposta à espera',
       `O ministro tem 30 dias para responder a um requerimento de informação${saem ? `. ${saem === 1 ? 'Mais um já foi aprovado na Câmara e ainda não chegou' : `Outros ${n(saem)} já foram aprovados na Câmara e ainda não chegaram`} ao ministério` : ''}`)
       + fx(q('t', 'Por ano', 'Requerimentos da Câmara à pasta', GV.porAnoResposta(d.ric.anos)), quem.length ? Q.rec('perguntam', q('t', 'Quem espera resposta', 'Por partido de quem assina primeiro', GV.porPartido(quem, 6))) : '')
-      + (tot ? fx(q('i', 'Os que esperam resposta', 'Do prazo mais antigo para o mais novo. Pedidos parecidos do mesmo autor ficam em uma linha. O número abre a página oficial', '<div id="tReq"></div>')) : '')
+      + (tot ? fx(q('i', 'Os que esperam resposta', 'Pela ordem do prazo, com os que venceram há mais de um ano no fim. Pedidos parecidos do mesmo autor ficam em uma linha. O número abre a página oficial', '<div id="tReq"></div>')) : '')
       + P.comoCalcula('Da Câmara entram os requerimentos que ela mandou ao ministério e em que não registra a resposta, com o prazo que ela mesma anota; o Senado não informa o prazo. Um pedido antigo pode ter sido respondido sem que a Casa desse baixa: confira na página oficial. O partido é o de quem assina primeiro, na época do pedido.', 'requerimentos')
       + fonte(d.fontes.conv);
   }
@@ -222,10 +222,10 @@
     const temOrc = Object.keys(d.orc).length, temEm = Object.keys(d.em).length, abas = { '': 'Resumo' }, notas = { '': 'O principal, numa tela' };
     if (temOrc) { abas.orcamento = 'Orçamento'; notas.orcamento = `${R(d.orc[anoDe(d.orc)].t[0])} em ${anoDe(d.orc)}`; }
     if (temEm) { abas.emendas = 'Emendas'; notas.emendas = `${R(d.em[anoDe(d.em)].t[1])} em ${anoDe(d.em)}`; }
-    if (d.conv.length) { abas.convocacoes = 'Convocações'; notas.convocacoes = `${plural(GV.conta(d.conv), 'pedido', 'pedidos')} desde ${d.anos[0]}`; }
+    if (d.conv.length) { abas.convocacoes = 'Convocações'; notas.convocacoes = `${n(GV.conta(d.conv))} desde ${d.anos[0]}`; }
     if (Object.keys(d.ric.anos).length) { const [k, v] = GV.abertos(d.ric.grupos); abas.requerimentos = 'Requerimentos'; notas.requerimentos = v ? plural(v, 'vencido', 'vencidos') : k ? `${n(k)} à espera` : 'Nenhum à espera'; }
     if (anosAg().length) { const a = anoAg(), k = (d.agenda[a] || [0])[0]; abas.agenda = 'Agenda'; notas.agenda = k ? plural(k, 'reunião', 'reuniões') : plural((d.viagens[a] || [0])[0], 'viagem', 'viagens'); }
-    if (d.cn || d.ind.length) { abas.congresso = 'Congresso'; notas.congresso = d.cn ? 'Prazos, vetos e votações' : plural(d.ind.length, 'indicação', 'indicações'); }
+    if (d.cn || d.ind.length) { abas.congresso = 'Congresso'; notas.congresso = d.cn ? 'Prazos e votações' : plural(d.ind.length, 'indicação', 'indicações'); }
     const corpo = { '': resumo, orcamento: () => `<div id="cOrc">${orcamento()}</div>`, emendas: () => `<div id="cEm">${emendas()}</div>`, convocacoes, requerimentos, agenda: () => '<div id="cAg"><p class="carregando carregando--alto">Carregando a agenda…</p></div>', congresso };
     const depois = { '': () => { const l = d.ind.filter(x => x.sit === 'espera'); if (l.length) GV.espera('#esperaR', l, coleta(), null, 3); }, emendas: depoisEmendas, convocacoes: () => GV.pedidos('#tConv', d.conv, { orgaos: d.orgaos, situacoes: d.situacoes, nomeCsv: `convocacoes_${d.slug}` }),
       requerimentos: () => { if (d.ric.grupos.length) GV.respostas('#tReq', d.ric.grupos, { hoje: d.hoje, nomeCsv: `requerimentos_${d.slug}` }); }, agenda, congresso: depoisCongresso };

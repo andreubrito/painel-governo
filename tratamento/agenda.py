@@ -144,6 +144,8 @@ def _dias(a, b):
 
 # ---------------------------------------------------------------------------------------------------- assunto e motivo
 _FORA_DO_TEXTO = re.compile(r"\S+@\S+|https?://\S+|www\.\S+|\(?\b\d{2}\)?[ -]?9?\d{4}[- ]\d{4}\b|\b[\d*]{3}\.[\d*]{3}\.[\d*]{3}-[\d*]{2}\b|\bpauta:?\s*$|\bcentro de custos?\b:?\s*\w+(?:\s*[-–](?=\s))?", re.I)
+# o número do processo, com o que costuma vir em volta: "(Referência: Processo SEI nº 10128.021565/2025-12)", "50020.005718/2024-16: Participação..."
+_PROCESSO = re.compile(r"[\s,;(–-]*(?:\b(?:refer[êe]ncia|conforme(?: o)?)\b:?\s*)?(?:\bprocesso\b\s*(?:sei\b)?\s*(?:n\S{0,2}(?=[\s\d]))?\s*:?\s*)?\d{5}\.\d{6}/\d{4}-\d\d\)?\s*:?", re.I)
 # como o texto da viagem costuma abrir, antes de dizer o que o ministro foi fazer
 _ABERTURA = re.compile(r"^\W*(?:processo\b(?: sei)?(?: n\S*)? ?\d[\d./-]{9,}\W*|conforme (?:justificativa na |a )?requisicao\b[^:]{0,30}:\s*|"
                        r"conforme (?:informado mediante )?e-?mail\b.{0,160}?da presid\w* da republica\s*,?\s*)")
@@ -157,8 +159,8 @@ def sem_abertura(motivo):
 
 
 def limpo(texto, tamanho):
-    """O texto do gabinete sem e-mail, link, telefone, CPF e centro de custo, numa linha e cortado na palavra."""
-    t = re.sub(r"\s+", " ", _FORA_DO_TEXTO.sub(" ", texto or "")).strip(" .;,-–:")
+    """O texto do gabinete sem e-mail, link, telefone, CPF, centro de custo e número de processo, numa linha e cortado na palavra."""
+    t = re.sub(r"\s+", " ", _PROCESSO.sub(" ", _FORA_DO_TEXTO.sub(" ", texto or ""))).strip(" .;,-–:")
     return t if len(t) <= tamanho else t[:tamanho].rsplit(" ", 1)[0].rstrip(" ,;:.-–") + "…"
 
 
