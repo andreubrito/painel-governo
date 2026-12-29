@@ -1326,6 +1326,18 @@
    ]
   },
   {
+   "id": "requerimento-informacao",
+   "termo": "Requerimento de informação",
+   "grupo": "governo",
+   "def": "Pedido escrito de informações que a Mesa da Câmara ou a do Senado manda a um ministro, ou ao titular de órgão ligado diretamente à Presidência. O ministro tem 30 dias para responder. Recusar, não responder no prazo ou dar informação falsa é crime de responsabilidade.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 50, § 2º"
+    }
+   ]
+  },
+  {
    "id": "convocacao",
    "termo": "Convocação de ministro",
    "grupo": "governo",

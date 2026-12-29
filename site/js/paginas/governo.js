@@ -1,6 +1,6 @@
 /* Área Governo. Seis abas: os ministérios numa tabela só, com o orçamento, as emendas e o que o Congresso cobra; os pedidos de convocação, um
-   assunto por linha; os requerimentos de informação à espera de resposta; quem os ministros recebem; para onde viajam; e as indicações ao Senado. Quem está à frente de cada pasta vem do
-   registro oficial: a troca de ministro entra pela atualização dos dados (tratamento/pastas.py). */
+   assunto por linha; os requerimentos de informação à espera de resposta; quem os ministros recebem; para onde viajam; e as indicações ao
+   Senado. Quem está à frente de cada pasta vem do registro oficial: a troca de ministro entra pela atualização dos dados (tratamento/pastas.py). */
 (function () {
   'use strict';
   const { esc, json, data, reaisCsv, fonte } = P, { n, R, Rx, pc, q, fx, plural, part } = Q;
@@ -13,13 +13,14 @@
   async function ministerios(alvo, vale) {
     const D = await uma('governo.json');
     if (!vale()) return;
-    const L = D.pastas, pedido = P.param('ano'), ano = D.anos.includes(pedido) ? pedido : D.ano, trocas = L.filter(GV.muda), ficam = L.filter(p => p.anuncio && p.anuncio.fica).length;
+    const L = D.pastas, pedido = P.param('ano'), ano = D.anos.includes(pedido) ? pedido : D.ano, deHoje = ano === D.ano && !!D.ric, trocas = L.filter(GV.muda), ficam = L.filter(p => p.anuncio && p.anuncio.fica).length;
     const so = trocas.length && P.param('troca') === '1', posse = D.assume && GV.dia(D.assume);
     const soma = k => L.reduce((a, p) => a.map((x, i) => x + (((p[k] || {})[ano] || [])[i] || 0)), [0, 0, 0]), orc = soma('orc'), lv = soma('livre'), em = soma('em'), ped = D.pedidos[ano] || [0, 0];
     const fato = (rot, v, sub, ir) => `<a href="${ir}"><span class="fatos__r">${rot}</span><span class="fatos__v"><strong>${v}</strong></span><span class="sub">${sub}</span></a>`;
     const fatos = [fato('Dinheiro livre', R(lv[0], 0), `${pc(100 * lv[0] / orc[0], 0)} do total, ${pc(100 * lv[2] / lv[0], 0)} pagos`, '#livre'),
       fato('Emendas empenhadas', R(em[1]), em[1] ? `${pc(100 * em[2] / em[1], 0)} já pagos` : 'nenhuma ainda', `/emendas${ano === D.ano ? '' : '?ano=' + ano}`),
       fato('Pedidos de convocação', n(ped[0]), `em ${plural(ped[1], 'assunto', 'assuntos')}`, `?aba=convocacoes${ano === D.ano ? '' : '&ano=' + ano}`),
+      deHoje && D.ric[0] && fato('Respostas à espera', n(D.ric[0]), D.ric[1] ? `<span class="atencao">${n(D.ric[1])} com o prazo vencido</span>` : 'todas no prazo', '?aba=requerimentos'),
       D.ind.n && fato('Indicações à espera', n(D.ind.espera), 'de autoridades, no Senado', '?aba=indicacoes'),
       trocas.length && fato(`Trocas em ${posse}`, n(trocas.length), `${n(ficam)} continuam no cargo`, so ? '?#lista' : '?troca=1#lista')].filter(Boolean);
     const alto = `<section class="fx"><div class="q i"><div class="topo-l"><h2><b>${Rx(orc[0])}</b> no orçamento dos ministérios em ${ano}, ${pc(GV.pago(orc), 0)} já pagos</h2>${anosDe(D.anos, ano, 'Ano do orçamento')}</div>
@@ -34,7 +35,7 @@
 
     // pasta anunciada que o cadastro oficial ainda não tem
     const N = D.novas, novas = N.length ? `<p class="fonte">${N.length === 1 ? 'Uma pasta anunciada ainda não existe no cadastro oficial e entra' : `${['Duas', 'Três', 'Quatro'][N.length - 2] || n(N.length)} pastas anunciadas ainda não existem no cadastro oficial e entram`} na lista depois de ${N.length === 1 ? 'criada' : 'criadas'}: ${lista(N.map(x => `${esc(x.nome)}, com ${Q.lPar(x.pid, x.titular)}`))} (<a class="ext" href="${esc(N[0].url)}" target="_blank" rel="noopener">${esc(N[0].fonte)}</a>, ${data(N[0].data)}).</p>` : '';
-    alvo.innerHTML = alto + `<div id="lista">${fx(q('i', `${so ? `As ${n(trocas.length)} trocas marcadas para ${posse}` : `${n(L.length)} ministérios e órgãos com status de ministério`}`, `Orçamento, emendas e pedidos de convocação de ${ano}. O nome abre a ficha.`,
+    alvo.innerHTML = alto + `<div id="lista">${fx(q('i', `${so ? `As ${n(trocas.length)} trocas marcadas para ${posse}` : `${n(L.length)} ministérios e órgãos com status de ministério`}`, `Orçamento, emendas e pedidos de convocação de ${ano}${deHoje ? ', e os requerimentos de informação que esperam resposta' : ''}. O nome abre a ficha.`,
       `${trocas.length ? `<div class="ord" role="group" aria-label="Quais ministérios"><button type="button" data-so="" aria-pressed="${!so}">Todos</button><button type="button" data-so="1" aria-pressed="${!!so}">Com troca em ${posse}</button></div>` : ''}<div id="t"></div>${novas}`))}</div>${quadros}
       ${P.comoCalcula(['O orçamento é o da lei, com os créditos e os cortes do ano, na divisão que ela faz entre os órgãos; “pago no ano” não conta o que foi pago de anos anteriores. Ficam fora o que a lei põe em órgãos sem ministro, como a dívida pública, os repasses obrigatórios a estados e municípios e as aposentadorias dos servidores.', 'As emendas são as da página Emendas, na pasta que executa cada uma; as transferências especiais vão direto ao caixa de estados e municípios e não são de ministério nenhum.', `Quem está à frente vem do registro oficial de agendas da Controladoria-Geral da União${D.registro_em ? `, lido em ${data(D.registro_em)}` : ''}.${D.anuncios_ate ? ` As trocas são as anunciadas pelo governo até ${data(D.anuncios_ate)}; onde não há anúncio, só o nome atual aparece.${trocas.some(p => GV.passou(p.anuncio)) ? ' O registro pode levar alguns dias para trazer quem tomou posse.' : ''}` : ''}`], 'ministerios')}
       ${fonte(GV.juntas(D.fontes.orc, D.fontes.pastas, D.fontes.titulares, D.fontes.em, D.fontes.conv, D.fontes.ind))}`;
@@ -45,6 +46,7 @@
     const verba = p => v(p, 'orc', 0) == null ? semOrc(p) : `<span title="${P.reais(v(p, 'orc', 0))}">${R(v(p, 'orc', 0))}</span>${p.orc_em ? `<span class="sub">no do ${esc(p.orc_em)}</span>` : ''}`;
     const emenda = p => v(p, 'em', 1) ? `<a href="${link(p, 'emendas')}">${R(v(p, 'em', 1))}</a><span class="sub">${pc(100 * v(p, 'em', 2) / v(p, 'em', 1), 0)} pagos</span>` : '<span class="nada">—</span>';
     const convoca = p => v(p, 'conv', 0) ? `<a href="${link(p, 'convocacoes')}">${n(v(p, 'conv', 0))}</a><span class="sub">${plural(v(p, 'conv', 1), 'assunto', 'assuntos')}</span>` : '<span class="nada">—</span>';
+    const ric = p => p.ric || [0, 0], requer = p => ric(p)[0] ? `<a href="${link(p, 'requerimentos')}">${n(ric(p)[0])}</a><span class="sub">${GV.vencidos(ric(p)[1]) || 'no prazo'}</span>` : '<span class="nada">—</span>';
     const pp = p => GV.pago((p.orc || {})[ano]);
     P.tabela('#t', {
       linhas: so ? trocas : L, nomeCsv: `ministerios_${ano}`, ordenar: 'orc', dir: 'desc', limite: 60, noCelular: [12, 40], contagem: k => plural(k, 'ministério', 'ministérios'),
@@ -54,12 +56,13 @@
         { id: 'pp', rot: 'Pago no ano', cls: 'n col-barra', ordem: 'desc', v: pp, html: p => GV.comBarra(pp(p)) },
         { id: 'livre', rot: 'Dinheiro livre', cls: 'n', ordem: 'desc', v: p => v(p, 'livre', 0), html: p => v(p, 'livre', 0) ? R(v(p, 'livre', 0)) : '<span class="nada">—</span>' },
         { id: 'em', rot: 'Emendas', cls: 'n', ordem: 'desc', v: p => v(p, 'em', 1), html: emenda },
-        { id: 'conv', rot: 'Convocações', cls: 'n', ordem: 'desc', v: p => v(p, 'conv', 0), html: convoca }],
+        { id: 'conv', rot: 'Convocações', cls: 'n', ordem: 'desc', v: p => v(p, 'conv', 0), html: convoca },
+        deHoje && { id: 'ric', rot: 'Requerimentos', cls: 'n', ordem: 'desc', v: p => ric(p)[0], html: requer }].filter(Boolean),
       celular: p => Q.cel({ nome: `<a href="${link(p)}">${esc(p.curto)}</a>`, sub: dono(p), v: v(p, 'orc', 0) == null ? '' : R(v(p, 'orc', 0)), vs: pp(p) == null ? (p.orc_em ? 'na Presidência' : '') : `${pc(pp(p), 0)} pago`, tr: pp(p) == null ? '' : Q.trilho(pp(p), 100),
-        pe: [v(p, 'em', 1) && `${R(v(p, 'em', 1))} em emendas`, v(p, 'conv', 0) && plural(v(p, 'conv', 0), 'pedido de convocação', 'pedidos de convocação')].filter(Boolean).join(', ') }),
+        pe: [v(p, 'em', 1) && `${R(v(p, 'em', 1))} em emendas`, v(p, 'conv', 0) && plural(v(p, 'conv', 0), 'pedido de convocação', 'pedidos de convocação'), deHoje && ric(p)[0] && `${n(ric(p)[0])} respostas à espera`.replace(/^1 respostas/, '1 resposta')].filter(Boolean).join(', ') }),
       csvColunas: [['Ministério', p => p.curto], ['Nome oficial', p => p.nome], ['Sigla', p => p.sigla], ['À frente', p => (p.titular || {}).nome], ['Desde', p => (p.titular || {}).desde], ['Anunciado', p => p.anuncio && p.anuncio.nome], ['Posse', p => GV.muda(p) ? p.anuncio.assume : ''], ['Orçamento na lei', p => p.orc_em || ''],
         ['Autorizado (R$)', p => reaisCsv(v(p, 'orc', 0))], ['Empenhado (R$)', p => reaisCsv(v(p, 'orc', 1))], ['Pago no ano (R$)', p => reaisCsv(v(p, 'orc', 2))], ['Livre e Novo PAC (R$)', p => reaisCsv(v(p, 'livre', 0))],
-        ['Emendas', p => v(p, 'em', 0)], ['Emendas empenhadas (R$)', p => reaisCsv(v(p, 'em', 1))], ['Emendas já pagas (R$)', p => reaisCsv(v(p, 'em', 2))], ['Pedidos de convocação', p => v(p, 'conv', 0)], ['Assuntos dos pedidos', p => v(p, 'conv', 1)]].map(([rot, f], i) => ({ id: 'c' + i, rot, v: f })),
+        ['Emendas', p => v(p, 'em', 0)], ['Emendas empenhadas (R$)', p => reaisCsv(v(p, 'em', 1))], ['Emendas já pagas (R$)', p => reaisCsv(v(p, 'em', 2))], ['Pedidos de convocação', p => v(p, 'conv', 0)], ['Assuntos dos pedidos', p => v(p, 'conv', 1)], ...(deHoje ? [['Requerimentos à espera de resposta', p => ric(p)[0]], ['Com o prazo vencido', p => ric(p)[1]]] : [])].map(([rot, f], i) => ({ id: 'c' + i, rot, v: f })),
     });
     alvo.onclick = ev => {
       const a = ev.target.closest('[data-ano]'), s = ev.target.closest('[data-so]'), f = ev.target.closest('a[href="#livre"],a[href$="#lista"]');
@@ -146,20 +149,20 @@
   async function requerimentos(alvo, vale) {
     const D = await uma('governo/informacoes.json');
     if (!vale()) return;
-    const G = D.grupos, [tot, venc] = GV.abertos(G), q0 = G.flatMap(g => g.q), ano = D.hoje.slice(0, 4), velhos = q0.filter(p => p[9] === 'vencido' && p[10].slice(0, 4) < ano).length, prazos = [...new Set(q0.filter(p => p[9] === 'prazo').map(p => p[10]))].sort();
+    const G = D.grupos, [tot, venc] = GV.abertos(G), q0 = G.flatMap(g => g.q), velhos = q0.filter(p => GV.quando(p, D.hoje) === 'antigo').length, prazos = [...new Set(q0.filter(p => p[9] === 'prazo').map(p => p[10]))].sort();
     const anos = Object.keys(D.anos), soma = i => anos.reduce((a, x) => a + D.anos[x][i], 0), pts = [...new Set(q0.map(p => p[5]).filter(Boolean))].map(p => [p, part(p)]), sen = q0.filter(p => p[0] === 's').length;
     alvo.innerHTML = `<section class="fx"><div class="q i"><h2><b>${n(tot)}</b> respostas que o Congresso espera dos ministérios, <b>${n(venc)}</b> com o prazo vencido</h2><p class="sub">O ministro tem 30 dias para responder a um requerimento de informação da Câmara ou do Senado</p>
-        ${numerao([[`Venceram em ${ano}`, `<span class="atencao">${n(venc - velhos)}</span>`, 'sem resposta registrada', '?aba=requerimentos&situacao=vencido#listaReq'], [`Venceram de ${anos[0]} a ${ano - 1}`, n(velhos), 'podem ter ficado sem baixa', '?aba=requerimentos&situacao=vencido#listaReq'],
+        ${numerao([['Venceram há menos de um ano', `<span class="atencao">${n(venc - velhos)}</span>`, 'sem resposta registrada', '?aba=requerimentos&situacao=vencido#listaReq'], ['Venceram há mais de um ano', n(velhos), 'podem ter ficado sem baixa', '?aba=requerimentos&situacao=antigo#listaReq'],
           ['Ainda no prazo', n(tot - venc - sen), prazos.length ? `de ${GV.dia(prazos[0])} a ${data(prazos[prazos.length - 1])}` : 'nenhum', '?aba=requerimentos&situacao=prazo#listaReq'], ['A caminho', n(soma(5)), 'aprovados na Câmara, ainda não enviados'], ['Já respondidos', n(soma(2)), `de ${n(soma(0))} da Câmara desde ${anos[0]}`]])}</div></section>
       <div id="graf"></div>
-      <div id="listaReq">${fx(q('i', 'Os que esperam resposta', 'Do prazo mais antigo para o mais novo. Pedidos parecidos do mesmo autor ficam em uma linha. O número abre a página oficial.', `<form class="filtros" id="f">${campo('pasta', 'Ministério', 'Todos', usadas(D.pastas, new Set(G.flatMap(g => g.p))))}${campo('situacao', 'Prazo', 'Todos', Object.entries(GV.RESPOSTA))}${campo('partido', 'Partido de quem pergunta', 'Todos', porNome(pts))}${busca('Assunto ou autor', 'Palavra ou nome')}</form><div id="t"></div>`))}</div>
+      <div id="listaReq">${fx(q('i', 'Os que esperam resposta', 'Do prazo mais antigo para o mais novo. Pedidos parecidos do mesmo autor ficam em uma linha. O número abre a página oficial.', `<form class="filtros" id="f">${campo('pasta', 'Ministério', 'Todos', usadas(D.pastas, new Set(G.flatMap(g => g.p))))}${campo('situacao', 'Prazo', 'Todos', Object.entries(GV.QUANDO))}${campo('partido', 'Partido de quem pergunta', 'Todos', porNome(pts))}${busca('Assunto ou autor', 'Palavra ou nome')}</form><div id="t"></div>`))}</div>
       ${P.comoCalcula(['A Câmara e o Senado podem pedir informações por escrito a ministro, que tem 30 dias para responder; recusar, não responder ou dar informação falsa é crime de responsabilidade (Constituição, art. 50, § 2º). Da Câmara entram os requerimentos que ela mandou ao ministério e em que não registra a resposta, com o prazo que ela mesma anota. O Senado não informa o prazo.', 'Um pedido antigo pode ter sido respondido sem que a Casa desse baixa: confira na página oficial antes de cobrar. O ministério é o do ofício que levou o pedido, e o partido é o de quem assina primeiro, na época. Os pedidos do mesmo autor ao mesmo ministério que só trocam a cidade ou os números ficam em uma linha, mas contam um a um nos totais.'], 'requerimentos')}
       ${fonte(D.fonte)}`;
     let tab = null;
     filtra(['pasta', 'situacao', 'partido', 'q'], f => {
-      const b = limpa(f.q), gs = G.filter(g => !f.pasta || g.p.includes(f.pasta)).map(g => ({ ...g, q: g.q.filter(p => (!f.situacao || p[9] === f.situacao) && (!f.partido || p[5] === f.partido) && (!b || limpa(`${p[13] || g.s || g.e} ${p[4]} ${p[1]}`).includes(b))) })).filter(g => g.q.length);
+      const b = limpa(f.q), gs = G.filter(g => !f.pasta || g.p.includes(f.pasta)).map(g => ({ ...g, q: g.q.filter(p => (!f.situacao || GV.quando(p, D.hoje) === f.situacao) && (!f.partido || p[5] === f.partido) && (!b || limpa(`${p[13] || g.s || g.e} ${p[4]} ${p[1]}`).includes(b))) })).filter(g => g.q.length);
       const pastas = Object.entries(gs.reduce((m, g) => { g.p.forEach(s => { (m[s] = m[s] || []).push(g); }); return m; }, {})).map(([s, l]) => [s, ...GV.abertos(l)]).sort((x, y) => y[1] - x[1] || y[2] - x[2]);
-      const quem = Object.entries(gs.flatMap(g => g.q).reduce((m, p) => (p[5] && (m[p[5]] = (m[p[5]] || 0) + 1), m), {})).sort((x, y) => y[1] - x[1]), anosP = f.pasta ? D.por[f.pasta] : D.anos;
+      const quem = GV.doPartido(gs.flatMap(g => g.q)), anosP = f.pasta ? D.por[f.pasta] : D.anos;
       el('graf').innerHTML = !gs.length ? '' : Q.curto(fx(pastas.length > 1 && !f.pasta ? q('t', 'Quem deve resposta', 'Requerimentos à espera em cada ministério', barrasPastas(pastas.map(([s, k, v]) => [s, `${n(k)}${v ? `, ${GV.vencidos(v)}` : ''}`, k, v]), D.pastas, 'requerimentos', Q.leg2([['l', 'À espera'], ['', 'Com o prazo vencido']]))) : '',
         quem.length && !f.partido ? Q.rec('partidos', q('t', 'Quem pergunta', 'Requerimentos à espera, por partido de quem assina primeiro', GV.porPartido(quem))) : '',
         anosP && !f.situacao && !f.partido && !b ? Q.rec('anos', q('t', 'Por ano', f.pasta ? `Requerimentos da Câmara a ${esc(D.pastas[f.pasta])}` : 'Requerimentos da Câmara a todos os ministérios', GV.porAnoResposta(anosP))) : ''));
@@ -201,7 +204,7 @@
     if (!vale()) return;
     const pastas = Object.fromEntries(T.pastas.map(p => [p.slug, p.curto])), L = D.linhas, [k, ufs, paises, custo] = D.conta, fora = L.filter(l => l[4].some(x => x[1] && !P.UFS[x[1]])).length;
     alvo.innerHTML = `<section class="fx"><div class="q i"><div class="topo-l"><div><h2><b>${n(k)}</b> viagens de ministros a serviço em ${ano}</h2><p class="sub">Não conta a ida do ministro para casa, que a lei autoriza pagar${ano === ult ? `. A última começou em ${data(D.ate)}` : ''}</p></div>${anosDe(anos, ano, 'Ano das viagens')}</div>
-        ${numerao([['Estados visitados', n(ufs), 'além do Distrito Federal'], ['Países visitados', n(paises), `em ${plural(fora, 'viagem', 'viagens')} ao exterior`], ['Custo', R(custo), 'em diárias, passagens e taxas'], ['Sem passagem paga', pc(100 * D.sem_passagem / k, 0), 'das viagens no ano']])}</div></section>
+        ${numerao([['Estados visitados', n(ufs), 'além do Distrito Federal'], ['Países visitados', n(paises), `em ${plural(fora, 'viagem', 'viagens')} ao exterior`], ['Custo', R(custo), 'em diárias, passagens e outros gastos'], ['Sem passagem paga', pc(100 * D.sem_passagem / k, 0), 'das viagens no ano']])}</div></section>
       <form class="filtros" id="f">${campo('pasta', 'Ministério', 'Todos', usadas(pastas, new Set(L.map(l => l[2]))))}${campo('uf', 'Estado', 'Todos', Object.entries(P.UFS))}${campo('pais', 'País', 'Todos', porNome(GV.lugares(L, false).map(([x]) => [x, x])))}${busca('Cidade, ministro ou motivo', 'Palavra ou nome')}</form>
       <div id="graf"></div><div id="listaVi">${fx(q('i', 'Viagem a viagem', 'Da mais nova à mais antiga, com o motivo que o órgão registrou', '<div id="t"></div>'))}</div>
       ${P.comoCalcula([`São as viagens a serviço de quem ocupa cargo de ministro, no Portal da Transparência, já realizadas. A lei de diretrizes orçamentárias autoriza pagar a ida do ministro para a cidade onde mora, e o registro não separa essas viagens: o painel as reconhece pelo motivo escrito e as deixa de fora (${n(D.fora)} em ${ano}, com as que só voltam a Brasília). A viagem que junta agenda e ida para casa conta.`, 'O custo soma diárias, passagens e outros gastos, menos o que foi devolvido. A viagem sem passagem paga pode ter sido em avião da Força Aérea, por terra ou no convite de outro órgão: o registro não diz. Brasília, de onde o ministro sai, não conta como destino.'], 'viagens')}

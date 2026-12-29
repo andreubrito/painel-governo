@@ -8,7 +8,7 @@ import difflib
 import re
 import unicodedata
 
-from .modelo import sem_acento
+from .modelo import chave_busca, partido, sem_acento
 
 SITUACOES = {"espera": "À espera", "aprovado": "Aprovado", "convite": "Aprovado como convite", "realizado": "Reunião realizada",
              "arquivado": "Arquivado", "prejudicado": "Prejudicado", "retirado": "Retirado ou devolvido", "rejeitado": "Rejeitado"}
@@ -93,6 +93,23 @@ def situacao_senado(situacao, tramitando):
 
 # ---------------------------------------------------------------------------------------------------- requerimentos de informação
 RESPONDIDO, RETIRADO = "Aguardando Remessa ao Arquivo", "Retirado pelo(a) Autor(a)"      # conferido em 29/12/2026 no histórico de 24 pedidos: todos com a resposta registrada
+_AUTOR = re.compile(r"(?:(?P<sen>Senadora?)|(?P<dep>Deputad[oa])(?: Federal)?|(?P<lider>L[íi]der)) (?P<nome>.+?)(?: \((?P<part>[^/)]+)/(?P<uf>\w\w)\))?(?= e outros|,|$)")
+
+
+def autoria_senado(texto, fichas):
+    """(ficha, nome, partido, UF), quantos assinam junto. O Senado escreve a autoria numa frase só, com senador, deputado, líder ("Líder do PP Fulana (PP/MS)"),
+    comissão e "e outros", que não diz quantos são: aí a conta é True. `fichas` = {(casa, chave do nome): ficha}."""
+    m = _AUTOR.match(texto or "")
+    if not m:
+        return (None, texto if texto and "não registrada" not in texto else None, None, None), 0
+    nome, casa = m["nome"], "camara" if m["dep"] else "senado"
+    if m["lider"]:                                  # o nome vem depois do cargo: "do PP Tereza Cristina", "do Governo no Senado Fulano"
+        ps = nome.split()
+        nome = next((" ".join(ps[k:]) for k in range(1, len(ps)) if (casa, chave_busca(" ".join(ps[k:]))) in fichas), " ".join(ps[2:]) or nome)
+    mais = len(re.findall(r"Senador|Deputad|L[íi]der", texto)) - 1
+    return (fichas.get((casa, chave_busca(nome))), nome, partido(m["part"]) if m["part"] else None, m["uf"]), mais or (True if " e outros" in texto else 0)
+
+
 _ABRE_INFORMACAO = re.compile(r"^(?:as? seguintes? (?:informac\w+|dados|questoes|questionamentos)\s*[:,]?\s*)?(?:(?:sobre|acerca d[aeo]s?|a respeito d[aeo]s?|relativ[oa]s? (?:ao?s?|a)|referentes? (?:ao?s?|a))\s+)?")
 _LUGAR = re.compile(r"municipios? d[eoa]s? [^,/;.()]+(?:/[a-z]{2}\b)?(?:\s*[-–,]?\s*(?:n?o estado )?d[eoa]s? (?:estado d[eoa]s? )?[^,;.()]+)?")
 PARECIDOS = .8            # quanto do texto precisa ser igual para dois pedidos do mesmo autor à mesma pasta ficarem numa linha só

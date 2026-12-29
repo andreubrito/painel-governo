@@ -17,12 +17,11 @@ import duckdb
 
 from tratamento.agenda import gabinetes, reunioes, viagens
 from tratamento.modelo import chave_busca, partido
-from tratamento.pedidos import RESPONDIDO, assunto_informacao, juntar_parecidos, molde
+from tratamento.pedidos import RESPONDIDO, assunto_informacao, autoria_senado, juntar_parecidos, molde
 
 LEGISLATURA = 57                                    # a primeira com agenda de ministro na coleta
 A_CAMINHO = "Aguardando Envio ao Executivo"         # aprovado na Câmara, mas ainda não mandado ao ministério
 SENADO_ESPERA = "AGUARDANDO INFORMAÇÕES"
-_AUTOR_SENADO = re.compile(r"(?:Senadora?|Deputad[oa]) (.+?)(?: \(([^/)]+)/(\w\w)\))?(?=,|$)")
 
 
 def _ler(caminho, padrao=None):
@@ -50,7 +49,7 @@ def informacoes(base, pastas, parl, hoje):
     autores = defaultdict(list)
     for i, dep, nome, part, uf in con.execute(f"""select cast(idProposicao as varchar), idDeputadoAutor, nomeAutor, siglaPartidoAutor, siglaUFAutor
                                                   from read_parquet('{os.path.join(base, "camara", "informacoes_autores.parquet")}') order by idProposicao, try_cast(ordemAssinatura as int)""").fetchall():
-        autores[i].append((f"camara-{dep}" if dep else None, nome, partido(part), uf))
+        autores[i].append((f"camara-{dep}" if dep else None, nome, partido(part) if part else None, uf))   # comissão não tem partido
     anos, por, temas, espera = defaultdict(lambda: [0] * 6), defaultdict(lambda: defaultdict(lambda: [0] * 6)), defaultdict(set), []
     for i, numero, ano, ementa, data, sit, tram in con.execute(f"""select cast(id as varchar), numero, cast(ano as varchar), ementa, dataApresentacao, trim(ultimoStatus_descricaoSituacao),
                                                                           ultimoStatus_descricaoTramitacao from read_parquet('{arq}')""").fetchall():
@@ -78,16 +77,14 @@ def informacoes(base, pastas, parl, hoje):
 
 def _do_senado(base, pastas, parl):
     """Os do Senado à espera de resposta. Ele não registra o prazo nem o dia em que o pedido saiu: a data é a da última situação."""
-    senadores, out = {chave_busca(p["nome"]): i for i, p in parl.items() if p["casa"] == "senado"}, []
+    fichas, out = {(p["casa"], chave_busca(p["nome"])): i for i, p in parl.items()}, []
     for x in _ler(os.path.join(base, "senado", "informacoes.json"), []):
         if x.get("situacaoAtual") != SENADO_ESPERA or x.get("tramitando") != "Sim":
             continue
         ementa = re.sub(r"\s+", " ", x["ementa"] or "").strip()
-        m = _AUTOR_SENADO.match(x.get("autoria") or "")
-        nome = m.group(1) if m else x.get("autoria")
+        autor, mais = autoria_senado(x.get("autoria"), fichas)
         out.append({"casa": "s", "id": x["identificacao"], "data": (x["dataApresentacao"] or "")[:10], "p": destino(pastas, None, ementa, x["dataApresentacao"]), "s": assunto_informacao(ementa) or None, "e": ementa,
-                    "autor": (senadores.get(chave_busca(nome or "")), nome, partido(m.group(2)) if m and m.group(2) else None, m.group(3) if m else None),
-                    "mais": max(len(re.findall(r"Senador|Deputad", x.get("autoria") or "")) - 1, 0), "sit": "senado", "prazo": None, "chegou": (x["dataSituacaoAtual"] or "")[:10], "cod": x["codigoMateria"]})
+                    "autor": autor, "mais": mais, "sit": "senado", "prazo": None, "chegou": (x["dataSituacaoAtual"] or "")[:10], "cod": x["codigoMateria"]})
     return out
 
 

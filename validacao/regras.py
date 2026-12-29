@@ -6,6 +6,7 @@ nivel "aviso" publica, mas aparece em /dados.
 import datetime as dt
 import json
 import os
+import re
 
 import duckdb
 
@@ -89,6 +90,15 @@ def regra_queda_vetos(resumo, resumo_anterior):
     return "erro", m + f"; dos {s['total']} que saíram, {falta} não tiveram confirmado o fim da tramitação" + (f" (ex.: {', '.join(ex[:3])})" if ex else "")
 
 
+def _aviso_informacoes(d, nome, resumo, resumo_anterior, chave, ok, aviso):
+    """Os requerimentos de informação são só uma aba: se faltam, a página diz, e o resto da Casa é publicado do mesmo jeito."""
+    if not os.path.exists(os.path.join(d, nome)):
+        aviso("requerimentos de informação: não vieram nesta coleta")
+        return
+    m = _encolheu(resumo, resumo_anterior, chave)
+    (aviso if m else ok)(m or f"requerimentos de informação: sem queda relevante ({(resumo or {}).get(chave)})")
+
+
 def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
     hoje = hoje or dt.date.today()
     regras = []
@@ -124,6 +134,7 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             # sem o tema, o voto por tema e os filtros encolhem, mas nada fica errado: avisa e publica
             m = _encolheu(resumo, resumo_anterior, "com_tema")
             (aviso if m else ok)(m or f"proposições com tema: {(resumo or {}).get('com_tema')}")
+            _aviso_informacoes(d, "informacoes_abertas.json", resumo, resumo_anterior, "informacoes_abertas", ok, aviso)
         elif fonte == "senado":
             sen = _ler(d, "senadores.json")
             ids = [s["IdentificacaoParlamentar"]["CodigoParlamentar"] for s in sen]
@@ -140,6 +151,7 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             for k in ("votacoes", "comissoes", "processos_senado"):
                 m = _encolheu(resumo, resumo_anterior, k)
                 (erro if m else ok)(m or f"{k}: sem queda relevante ({(resumo or {}).get(k)})")
+            _aviso_informacoes(d, "informacoes.json", resumo, resumo_anterior, "informacoes", ok, aviso)
         elif fonte == "congresso":
             mpv = _ler(d, "mpv.json")
             (ok if all(x.get("identificacao") for x in mpv) else erro)(f"{len(mpv)} medidas provisórias com identificação")
@@ -348,6 +360,29 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             r = resumo or {}
             (ok if r.get("titulares", 0) >= 30 else erro)(f"{r.get('titulares')} titulares de ministério no cadastro da CGU")
             (ok if not r.get("sem_data") else aviso)(f"titulares sem a data da posse: {r.get('sem_data') or 0}")
+        elif fonte == "agendas":
+            r = resumo or {}
+            ms = r.get("arquivos") or {}
+            (ok if len(ms) >= 47 else erro)(f"agendas dos ministros: {len(ms)} meses, até {r.get('ate')}")
+            atraso = (hoje.year - int(r["ate"][:4])) * 12 + hoje.month - int(r["ate"][5:7]) if r.get("ate") else 99
+            # o arquivo sai no começo do mês com o mês anterior: dois meses atrás é o normal até ele sair
+            (ok if atraso <= 2 else aviso)(f"o arquivo mais novo da agenda é de {atraso} {'mês' if atraso == 1 else 'meses'} atrás")
+            magros = [m for m, x in ms.items() if x.get("ministros", 0) < 30 or not x.get("com")]
+            (ok if not magros else aviso)(f"meses com menos de 30 ministros na agenda, ou sem reunião com parlamentar: {', '.join(magros) or 'nenhum'}")
+            m = _encolheu(resumo, resumo_anterior, "compromissos")
+            (erro if m else ok)(m or f"compromissos de ministro com parlamentar: sem queda relevante ({r.get('compromissos')})")
+            for a in r.get("avisos") or []:
+                aviso(a)
+        elif fonte == "viagens":
+            r = resumo or {}
+            anos = r.get("arquivos") or {}
+            (ok if len(anos) >= 4 and all(x.get("viagens") for x in anos.values()) else erro)(f"viagens dos ministros: {len(anos)} anos, a última com saída em {r.get('ate')}")
+            idade = (hoje - dt.date.fromisoformat(r["arquivo_modificado_em"][:10])).days if r.get("arquivo_modificado_em") else 99
+            (ok if idade <= 21 else aviso)(f"o arquivo de viagens, que sai toda semana, é de {idade} dias atrás")
+            m = _encolheu(resumo, resumo_anterior, "viagens")
+            (erro if m else ok)(m or f"viagens de ministro: sem queda relevante ({r.get('viagens')})")
+            for a in r.get("avisos") or []:
+                aviso(a)
         elif fonte == "manchetes":
             r = resumo or {}
             por, ate = r.get("por_veiculo") or {}, r.get("ate") or {}
@@ -572,6 +607,47 @@ def validar_governo(saida, ok, erro, aviso):
     i = _ler(saida, "governo/indicacoes.json")["itens"]
     sem = sum(1 for x in i if not (x["nome"] and x["cargo"] and x["data"]))
     (ok if sem <= 0.05 * len(i) else aviso)(f"indicações ao Senado sem nome, cargo ou data: {sem} de {len(i)}")
+    _conferir_ministros(saida, g, fichas, ok, erro, aviso)
+
+
+# o que nunca pode ir para a página num texto escrito por gabinete: e-mail, CPF e telefone
+_PESSOAL = re.compile(r"\S+@\S+\.\S+|[\d*]{3}\.[\d*]{3}\.[\d*]{3}-[\d*]{2}|\(\d{2}\) ?9?\d{4}-?\d{4}\b")
+
+
+def _conferir_ministros(saida, g, fichas, ok, erro, aviso):
+    """Requerimentos à espera, reuniões e viagens: a lista, a conta do ano e a ficha de cada ministério dizem o mesmo, e nenhum dado pessoal passa."""
+    pessoais = []
+    if g.get("ric"):
+        x = _ler(saida, "governo/informacoes.json")
+        qs = [q for y in x["grupos"] for q in y["q"]]
+        da_ficha = {s: [len(q), sum(1 for z in q if z[9] == "vencido")] for s, f in fichas.items() if (q := [z for y in f["ric"]["grupos"] for z in y["q"]])}
+        iguais = g["ric"] == [len(qs), sum(1 for q in qs if q[9] == "vencido")] and da_ficha == {p["slug"]: p["ric"] for p in g["pastas"] if p.get("ric")}
+        datas = all(q[10] and (q[10] < x["hoje"]) == (q[9] == "vencido") for q in qs if q[0] == "c")
+        (ok if iguais and datas else erro)(f"{len(qs)} requerimentos de informação à espera: a lista, a tabela e as fichas dizem o mesmo, e só o prazo passado aparece como vencido")
+        sem = sum(1 for y in x["grupos"] if not y["p"])
+        (ok if sem <= 0.05 * len(x["grupos"]) else aviso)(f"requerimentos à espera sem o ministério identificado: {sem} de {len(x['grupos'])} assuntos")
+    else:
+        aviso("requerimentos de informação: fonte indisponível")
+    for nome, chave, quando in (("reuniões de ministro com parlamentar", "agenda", 0), ("viagens de ministro", "viagens", 0)):
+        if not g.get(chave):
+            aviso(f"{nome}: fonte indisponível")
+            continue
+        ruins, total = [], 0
+        for ano, conta in g[chave].items():
+            x = _ler(saida, f"governo/{chave}/{ano}.json")
+            ls = x["linhas"]
+            total += len(ls)
+            certas = all(l[quando][:4] == ano and l[2] in fichas and l[3] < len(x["ministros"]) for l in ls if l[2])
+            gente = chave == "viagens" or all(l[6] and max(l[6]) < len(x["quem"]) for l in ls)
+            fecha = sum(f[chave].get(ano, [0])[0] for f in fichas.values()) == sum(1 for l in ls if l[2]) and conta[0] == len(ls) == x["conta"][0]
+            if not (certas and gente and fecha):
+                ruins.append(ano)
+            pessoais += [l[4 if chave == "agenda" else 5] for l in ls if _PESSOAL.search(l[4 if chave == "agenda" else 5] or "")]
+        (ok if not ruins else erro)(f"{total} {nome} em {len(g[chave])} anos: a conta de cada ano fecha com a das fichas" if not ruins else f"{nome}: a conta não fecha em {', '.join(ruins)}")
+    p = g.get("periodo") or {}
+    if p.get("nomes"):
+        (ok if p["sem_ficha"] <= 0.06 * p["nomes"] else aviso)(f"nomes de parlamentar na agenda sem ligação com uma ficha: {p['sem_ficha']} de {p['nomes']}")
+    (ok if not pessoais else erro)(f"textos de agenda e de viagem com e-mail, CPF ou telefone: {len(pessoais)}")
 
 
 def validar_municipios(saida, ok, erro, aviso):

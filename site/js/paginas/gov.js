@@ -36,7 +36,7 @@ window.GV = (function () {
   const peso = p => PESO[p[9]] ?? 4;
   const conta = gs => gs.reduce((a, g) => a + g.q.length, 0);
   const assunto = g => g.s ? esc(P.maiuscula(g.s)) : `<span class="ementa">Ementa:</span> ${esc(g.e)}`;
-  const quem = p => p[4] ? `${esc(part(p[5]) || '')}${p[6] ? `${p[5] ? '-' : ''}${esc(p[6])}` : ''}${p[8] ? `${p[5] || p[6] ? ', ' : ''}com mais ${n(p[8])}` : ''}` : '';
+  const quem = p => p[4] ? `${esc(part(p[5]) || '')}${p[6] ? `${p[5] ? '-' : ''}${esc(p[6])}` : ''}${p[8] ? `${p[5] || p[6] ? ', ' : ''}${p[8] === true ? 'com outros' : `com mais ${n(p[8])}`}` : ''}` : '';   // o Senado às vezes só diz "e outros"
   const assina = p => `${Q.lPar(p[7], p[4] || 'Autor não informado')}${quem(p) ? ` (${quem(p)})` : ''}`;
   const autor = p => `<div class="assina">${Q.pes(Q.av(Q.fotoPar(p[7]), p[4]), Q.lPar(p[7], p[4] || 'Autor não informado'), quem(p))}</div>`;
 
@@ -63,7 +63,7 @@ window.GV = (function () {
       celularFilha: l => `<div class="blk__meta">${numero(l.p)}, ${data(l.p[2])}: ${Q.lPar(l.p[7], l.p[4] || 'Autor não informado')}, ${CASAS[l.p[0]]}, ${esc(l.p[3])}. ${esc(o.situacoes[l.p[9]])}</div>`,
       csvLinhas: ls => ls.flatMap(l => [l, ...l.mais]),
       csvColunas: [c('id', 'Pedido', l => l.p[1]), c('casa', 'Casa', l => CASAS[l.p[0]]), c('onde', 'Onde', l => o.orgaos[l.p[3]] || l.p[3]), c('data', 'Pedido em', l => l.p[2]), o.pastas && c('pasta', 'Ministério', l => (l.g.p || []).map(s => o.pastas[s]).join(', ')),
-        c('s', 'Assunto', l => l.g.s || l.g.e), c('autor', 'Autor', l => l.p[4]), c('part', 'Partido', l => part(l.p[5])), c('uf', 'UF', l => l.p[6]), c('mais', 'Outros que assinam', l => l.p[8]), c('sit', 'Situação', l => o.situacoes[l.p[9]]),
+        c('s', 'Assunto', l => l.g.s || l.g.e), c('autor', 'Autor', l => l.p[4]), c('part', 'Partido', l => part(l.p[5])), c('uf', 'UF', l => l.p[6]), c('mais', 'Outros que assinam', l => l.p[8] === true ? 'sim, sem dizer quantos' : l.p[8]), c('sit', 'Situação', l => o.situacoes[l.p[9]]),
         c('of', 'Situação na fonte', l => l.p[11]), c('desde', 'Última situação em', l => l.p[10]), c('url', 'Página oficial', l => oficial[l.p[0]](l.p[12]))].filter(Boolean),
     }, t = P.tabela(alvo, op);
     return { redesenhar: (gs, nomeCsv) => { op.nomeCsv = nomeCsv; t.redesenhar(linhas(gs)); } };   // quem filtra passa os assuntos, como na primeira vez
@@ -75,6 +75,11 @@ window.GV = (function () {
   /* A mesma linha do pedido de convocação, com outra ponta: [9] vencido, prazo ou senado, [10] o último dia para responder e [11] o dia em que o
      pedido chegou ao ministério. Nos parecidos, [13] é o assunto de cada um. */
   const RESPOSTA = { vencido: 'Prazo vencido', prazo: 'No prazo', senado: 'Sem prazo informado' };
+  // no filtro, o que venceu há mais de um ano vai à parte: pode ter sido respondido sem que a Câmara desse baixa
+  const QUANDO = { vencido: 'Venceu há menos de um ano', antigo: 'Venceu há mais de um ano', prazo: 'Ainda no prazo', senado: 'Do Senado, sem prazo informado' };
+  const quando = (p, hoje) => p[9] === 'vencido' && dias(p[10], hoje) > 365 ? 'antigo' : p[9];
+  // de que partido é quem assina primeiro; a comissão, que não tem partido, vai com as outras
+  const doPartido = ps => Object.entries(ps.reduce((m, p) => { const k = p[5] || (/^Comissão/.test(p[4] || '') ? 'Comissões' : ''); if (k) m[k] = (m[k] || 0) + 1; return m; }, {})).sort((x, y) => y[1] - x[1]);
   function limite(p, hoje) {
     if (!p[10]) return ['À espera', `desde ${data(p[11])}, sem prazo na fonte`, ''];
     const k = dias(hoje, p[10]);
@@ -107,7 +112,7 @@ window.GV = (function () {
       celularFilha: l => `<div class="blk__meta">${numero(l.p)}: ${esc(P.maiuscula(texto(l)))}. ${limite(l.p, o.hoje)[0]}</div>`,
       csvLinhas: ls => ls.flatMap(l => [l, ...l.mais]),
       csvColunas: [c('id', 'Requerimento', l => l.p[1]), c('casa', 'Casa', l => CASAS[l.p[0]]), o.pastas && c('pasta', 'Ministério', l => (l.g.p || []).map(s => o.pastas[s]).join(', ')), c('s', 'Assunto', texto), c('autor', 'Autor', l => l.p[4]), c('part', 'Partido', l => part(l.p[5])),
-        c('uf', 'UF', l => l.p[6]), c('mais', 'Outros que assinam', l => l.p[8]), c('data', 'Apresentado em', l => l.p[2]), c('chegou', 'Chegou ao ministério em', l => l.p[0] === 'c' ? l.p[11] : ''), c('prazo', 'Prazo da resposta', l => l.p[10]), c('sit', 'Situação', l => RESPOSTA[l.p[9]]),
+        c('uf', 'UF', l => l.p[6]), c('mais', 'Outros que assinam', l => l.p[8] === true ? 'sim, sem dizer quantos' : l.p[8]), c('data', 'Apresentado em', l => l.p[2]), c('chegou', 'Chegou ao ministério em', l => l.p[0] === 'c' ? l.p[11] : ''), c('prazo', 'Prazo da resposta', l => l.p[10]), c('sit', 'Situação', l => RESPOSTA[l.p[9]]),
         c('url', 'Página oficial', l => oficial[l.p[0]](l.p[12]))].filter(Boolean),
     }, t = P.tabela(alvo, op);
     return { redesenhar: (gs, nomeCsv) => { op.nomeCsv = nomeCsv || op.nomeCsv; t.redesenhar(linhas(gs)); } };
@@ -117,6 +122,8 @@ window.GV = (function () {
   /* D = governo/agenda/<ano>.json. Linha = [dia, hora, ministério, nº do ministro, assunto, por vídeo, [nº de cada parlamentar]];
      D.quem[nº] = [ficha, nome, partido, UF, Casa, em exercício]; D.ministros[nº] = [nome, ficha]. */
   const ministro = (D, i) => Q.lPar(D.ministros[i][1], D.ministros[i][0]);
+  // na ficha, a coluna do ministro só aparece no ano em que a pasta teve mais de um
+  const variosMinistros = (ls, o) => !!o.pastas || new Set(ls.map(l => l[3])).size > 1;
   const deOnde = x => [part(x[2]), x[3]].filter(Boolean).join('-');
   const pessoa = x => `${Q.lPar(x[0], x[1])}${deOnde(x) ? ` <span class="nada">(${esc(deOnde(x))})</span>` : ''}`;
   // [[nº do parlamentar, em quantas reuniões esteve]], do mais recebido ao menos
@@ -131,17 +138,17 @@ window.GV = (function () {
   const quadroBancadas = (l, k = 8) => Q.abre(l.length, k, i => Q.bh(l.slice(0, i).map(([s, v, r, b]) => [`${P.lPart(s)}<span class="sub">${b ? `${n(r)} de ${n(b)} em exercício` : ''}</span>`, n(v), v]), l[0][1]));
   const quadroRecebidos = (D, l, k = 6) => Q.abre(l.length, k, i => Q.rank(l.slice(0, i).map(([j, v]) => { const x = D.quem[j]; return { foto: Q.av(x[0] && Q.fotoPar(x[0]), x[1]), nome: x[1], part: deOnde(x), v, txt: n(v), d: plural(v, 'reunião', 'reuniões'), url: x[0] && '/parlamentar?id=' + encodeURIComponent(x[0]) }; }), 0, l[0][1]), { passo: 24 });
   function reunioes(alvo, D, ls, o) {
-    const TODOS = 5, linhas = l => l.map((x, i) => ({ id: i, x, mais: x[6].slice(TODOS).map(j => ({ quem: D.quem[j] })) })), pasta = x => Q.lk(`/ministerio?id=${x[2]}&aba=agenda`, esc(o.pastas[x[2]] || ''));
+    const varios = variosMinistros(ls, o), TODOS = 5, linhas = l => l.map((x, i) => ({ id: i, x, mais: x[6].slice(TODOS).map(j => ({ quem: D.quem[j] })) })), pasta = x => Q.lk(`/ministerio?id=${x[2]}&aba=agenda`, esc(o.pastas[x[2]] || ''));
     const nomes = x => x[6].slice(0, TODOS).map(j => pessoa(D.quem[j])).join(', '), c = (id, rot, v) => ({ id, rot, v: l => v(l.x) });
     const op = {
       linhas: linhas(ls), nomeCsv: o.nomeCsv, ordenar: 'dia', dir: 'desc', limite: 15, passo: 50, noCelular: [8, 24], contagem: k => plural(k, 'reunião', 'reuniões'), vazio: 'Nenhuma reunião com estes filtros.',
       filhas: l => l.mais, nomeFilhas: k => plural(k, 'parlamentar', 'parlamentares'),
       colunas: [
         { id: 'dia', rot: 'Dia', cls: 'nw', ordem: 'desc', v: l => `${l.x[0]} ${l.x[1] || ''}`, html: l => `${data(l.x[0])}${l.x[1] ? `<span class="sub">${l.x[1].replace(':', 'h')}</span>` : ''}`, filha: () => '' },
-        { id: 'min', rot: 'Ministro', v: l => D.ministros[l.x[3]][0], html: l => `${ministro(D, l.x[3])}${o.pastas ? `<span class="sub">${pasta(l.x)}</span>` : ''}`, filha: () => '' },
+        varios && { id: 'min', rot: 'Ministro', v: l => D.ministros[l.x[3]][0], html: l => `${ministro(D, l.x[3])}${o.pastas ? `<span class="sub">${pasta(l.x)}</span>` : ''}`, filha: () => '' },
         { id: 'quem', rot: 'Quem foi recebido', cls: 'larga', v: l => D.quem[l.x[6][0]][1], html: (l, abre) => `${nomes(l.x)}${abre ? `<span class="sub">${abre}</span>` : ''}`, filha: l => pessoa(l.quem) },
-        { id: 's', rot: 'Assunto, como está na agenda', cls: 'larga', v: l => l.x[4], html: l => `<span class="dqt">${l.x[4] ? esc(l.x[4]) : '<span class="nada">Não informado</span>'}</span>${l.x[5] ? '<span class="sub">Por videoconferência</span>' : ''}`, filha: () => '' }],
-      celular: (l, abre) => `<div class="blk__l1"><span>${data(l.x[0])}${l.x[1] ? `, ${l.x[1].replace(':', 'h')}` : ''}</span></div><div class="blk__txt">${nomes(l.x)} ${abre}</div><div class="blk__meta"><span class="blk__par">${ministro(D, l.x[3])}${o.pastas ? `, ${pasta(l.x)}` : ''}</span>${l.x[4] ? ` <span class="blk__par dqt">${esc(l.x[4])}</span>` : ''}</div>`,
+        { id: 's', rot: 'Assunto, como está na agenda', cls: 'larga', v: l => l.x[4], html: l => `<span class="dqt">${l.x[4] ? esc(l.x[4]) : '<span class="nada">Não informado</span>'}</span>${l.x[5] ? '<span class="sub">Por videoconferência</span>' : ''}`, filha: () => '' }].filter(Boolean),
+      celular: (l, abre) => `<div class="blk__l1"><span>${data(l.x[0])}${l.x[1] ? `, ${l.x[1].replace(':', 'h')}` : ''}</span></div><div class="blk__txt">${nomes(l.x)} ${abre}</div><div class="blk__meta">${varios ? `<span class="blk__par">${ministro(D, l.x[3])}${o.pastas ? `, ${pasta(l.x)}` : ''}</span>` : ''}${l.x[4] ? ` <span class="blk__par dqt">${esc(l.x[4])}</span>` : ''}</div>`,
       celularFilha: l => `<div class="blk__meta">${pessoa(l.quem)}</div>`,
       csvColunas: [c('dia', 'Dia', x => x[0]), c('hora', 'Hora', x => x[1]), o.pastas && c('pasta', 'Ministério', x => o.pastas[x[2]]), c('min', 'Ministro', x => D.ministros[x[3]][0]), c('quem', 'Parlamentares', x => x[6].map(j => `${D.quem[j][1]}${deOnde(D.quem[j]) ? ` (${deOnde(D.quem[j])})` : ''}`).join('; ')),
         c('s', 'Assunto na agenda', x => x[4]), c('video', 'Por videoconferência', x => x[5] ? 'Sim' : 'Não')].filter(Boolean),
@@ -155,20 +162,21 @@ window.GV = (function () {
   const periodo = (a, b) => !b || a === b ? data(a) : a.slice(0, 7) === b.slice(0, 7) ? `${a.slice(8)} a ${data(b)}` : a.slice(0, 4) === b.slice(0, 4) ? `${dia(a)} a ${data(b)}` : `${data(a)} a ${data(b)}`;
   // [[UF ou país, viagens]]: a viagem a duas cidades do mesmo estado conta uma vez
   const lugares = (ls, uf) => Object.entries(ls.reduce((m, l) => { new Set(l[4].map(x => x[1]).filter(x => x && eUf(x) === uf)).forEach(x => { m[x] = (m[x] || 0) + 1; }); return m; }, {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
-  const quadroLugares = (l, link, k = 8) => Q.abre(l.length, k, i => Q.bh(l.slice(0, i).map(([x, v]) => [link && eUf(x) ? `<a href="${link(x)}">${esc(P.UFS[x])}</a>` : esc(P.UFS[x] || x), n(v), v]), l[0][1]));
+  // quando ninguém passa de uma vez, barra não compara nada: os nomes vão numa frase
+  const quadroLugares = (l, link, k = 8) => l[0][1] === 1 && l.length > 1 ? `<p class="uma-vez">${l.map(([x]) => esc(P.UFS[x] || x)).join(', ')}: uma vez cada</p>` : Q.abre(l.length, k, i => Q.bh(l.slice(0, i).map(([x, v]) => [link && eUf(x) ? `<a href="${link(x)}">${esc(P.UFS[x])}</a>` : esc(P.UFS[x] || x), n(v), v]), l[0][1]));
   const gasto = ls => ls.reduce((a, l) => a + l[6], 0);
   function viagens(alvo, D, ls, o) {
-    const MAIS = 4, linhas = l => l.map((x, i) => ({ id: i, x })), pasta = x => Q.lk(`/ministerio?id=${x[2]}&aba=agenda`, esc(o.pastas[x[2]] || '')), c = (id, rot, v) => ({ id, rot, v: l => v(l.x) });
+    const varios = variosMinistros(ls, o), MAIS = 4, linhas = l => l.map((x, i) => ({ id: i, x })), pasta = x => Q.lk(`/ministerio?id=${x[2]}&aba=agenda`, esc(o.pastas[x[2]] || '')), c = (id, rot, v) => ({ id, rot, v: l => v(l.x) });
     const onde = x => `${x[4].slice(0, MAIS).map(lugar).join(', ')}${x[4].length > MAIS ? ` e mais ${n(x[4].length - MAIS)}` : ''}`, custo = x => x[6] > 0 ? `<span title="${P.reais(x[6])}">${R(x[6])}</span>${x[7] ? '' : '<span class="sub">sem passagem</span>'}` : '<span class="nada">Sem gasto</span>';
     const op = {
       linhas: linhas(ls), nomeCsv: o.nomeCsv, ordenar: 'de', dir: 'desc', limite: 15, passo: 50, noCelular: [8, 24], contagem: k => plural(k, 'viagem', 'viagens'), vazio: 'Nenhuma viagem com estes filtros.',
       colunas: [
         { id: 'de', rot: 'Quando', cls: 'nw', ordem: 'desc', v: l => l.x[0], html: l => periodo(l.x[0], l.x[1]) },
-        { id: 'min', rot: 'Ministro', v: l => D.ministros[l.x[3]][0], html: l => `${ministro(D, l.x[3])}${o.pastas ? `<span class="sub">${pasta(l.x)}</span>` : ''}` },
+        varios && { id: 'min', rot: 'Ministro', v: l => D.ministros[l.x[3]][0], html: l => `${ministro(D, l.x[3])}${o.pastas ? `<span class="sub">${pasta(l.x)}</span>` : ''}` },
         { id: 'onde', rot: 'Para onde', v: l => l.x[4][0][0], html: l => onde(l.x) },
         { id: 's', rot: 'Motivo, como está no registro', cls: 'larga', v: l => l.x[5], html: l => `<span class="dqt">${l.x[5] ? esc(l.x[5]) : '<span class="nada">Não informado</span>'}</span>` },
-        { id: 'custo', rot: 'Custo', cls: 'n', ordem: 'desc', v: l => l.x[6], html: l => custo(l.x) }],
-      celular: l => `<div class="blk__l1"><span>${periodo(l.x[0], l.x[1])}</span><span class="blk__dest">${l.x[6] > 0 ? R(l.x[6]) : 'Sem gasto'}</span></div><div class="blk__txt">${onde(l.x)}</div><div class="blk__meta"><span class="blk__par">${ministro(D, l.x[3])}${o.pastas ? `, ${pasta(l.x)}` : ''}</span>${l.x[5] ? ` <span class="blk__par dqt">${esc(l.x[5])}</span>` : ''}</div>`,
+        { id: 'custo', rot: 'Custo', cls: 'n', ordem: 'desc', v: l => l.x[6], html: l => custo(l.x) }].filter(Boolean),
+      celular: l => `<div class="blk__l1"><span>${periodo(l.x[0], l.x[1])}</span><span class="blk__dest">${l.x[6] > 0 ? R(l.x[6]) : 'Sem gasto'}</span></div><div class="blk__txt">${onde(l.x)}</div><div class="blk__meta">${varios ? `<span class="blk__par">${ministro(D, l.x[3])}${o.pastas ? `, ${pasta(l.x)}` : ''}</span>` : ''}${l.x[5] ? ` <span class="blk__par dqt">${esc(l.x[5])}</span>` : ''}</div>`,
       csvColunas: [c('de', 'Saída', x => x[0]), c('ate', 'Volta', x => x[1]), o.pastas && c('pasta', 'Ministério', x => o.pastas[x[2]]), c('min', 'Ministro', x => D.ministros[x[3]][0]), c('onde', 'Destinos', x => x[4].map(y => y.filter(Boolean).join('/')).join('; ')), c('s', 'Motivo no registro', x => x[5]),
         c('custo', 'Custo (R$)', x => P.reaisCsv(x[6])), c('pass', 'Passagens (R$)', x => P.reaisCsv(x[7])), c('pcdp', 'Proposta de viagem', x => x[8])].filter(Boolean),
     }, t = P.tabela(alvo, op);
@@ -217,6 +225,6 @@ window.GV = (function () {
   // várias fontes numa linha só: os nomes de cada uma, uma vez, e a data da coleta mais antiga
   const juntas = (...l) => { const f = l.filter(Boolean); return { fontes: [...new Set(f.flatMap(x => x.fontes))], atualizado_em: f.map(x => x.atualizado_em).filter(Boolean).sort()[0] }; };
 
-  return { CATEGORIAS, AUT_PAGO, livre, fatia, composicao, pago, comBarra, dia, titular, muda, passou, anuncio, CASAS, conta, assunto, numero, assina, autor, pedidos, porPartido, RESPOSTA, limite, abertos, vencidos, porAnoResposta, respostas, recebidos, porBancada, quadroBancadas, quadroRecebidos, reunioes,
+  return { CATEGORIAS, AUT_PAGO, livre, fatia, composicao, pago, comBarra, dia, titular, muda, passou, anuncio, CASAS, conta, assunto, numero, assina, autor, pedidos, porPartido, RESPOSTA, QUANDO, quando, doPartido, limite, abertos, vencidos, porAnoResposta, respostas, recebidos, porBancada, quadroBancadas, quadroRecebidos, reunioes,
     lugares, quadroLugares, gasto, viagens, GRUPOS, SITUACAO, dias, mensagem, indicado, espera, indicacoes, juntas };
 })();

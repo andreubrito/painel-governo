@@ -32,7 +32,7 @@ from tratamento.acoes import curta, escrita
 from tratamento.emendas import TIPOS
 from tratamento.modelo import chave_busca, partido, rotulo_prop, sem_acento
 from tratamento.pastas import Pastas
-from tratamento.pedidos import SITUACOES, assunto, situacao_camara, situacao_senado
+from tratamento.pedidos import SITUACOES, assunto, autoria_senado, situacao_camara, situacao_senado
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # o que a lei chama de resultado primário: a natureza do gasto
@@ -208,7 +208,7 @@ def convocacoes(base, pastas, parl):
         for i, dep, nome, part, uf in con.execute(f"""select idProposicao, idDeputadoAutor, nomeAutor, siglaPartidoAutor, siglaUFAutor
                                                       from read_parquet('{os.path.join(base, "camara", "convocacoes_autores.parquet")}')
                                                       order by idProposicao, try_cast(ordemAssinatura as int)""").fetchall():
-            autores[i].append((f"camara-{dep}" if dep else None, nome, partido(part), uf))
+            autores[i].append((f"camara-{dep}" if dep else None, nome, partido(part) if part else None, uf))   # comissão não tem partido
         for i, numero, ano, tipo, ementa, data, orgao, sit, tram, desp, quando in con.execute(f"""
                 select id, numero, ano, descricaoTipo, ementa, dataApresentacao, ultimoStatus_siglaOrgao, ultimoStatus_descricaoSituacao, ultimoStatus_descricaoTramitacao,
                        ultimoStatus_despacho, ultimoStatus_dataHora from read_parquet('{arq}')""").fetchall():
@@ -216,16 +216,14 @@ def convocacoes(base, pastas, parl):
             pedidos.append({"casa": "camara", "id": f"REQ {numero}/{ano}", "ano": str(ano), "data": (data or "")[:10], "onde": "Plenário" if "Plen" in (tipo or "") else orgao, "autor": aut[0], "mais": len(aut) - 1,
                             "sit": situacao_camara(sit, tram, desp), "quando": (quando or "")[:10], "oficial": re.sub(r"\s+", " ", sit or tram or "").strip(),
                             "ementa": re.sub(r"\s+", " ", ementa or "").strip(), "cod": int(i)})
-    senadores = {chave_busca(p["nome"]): i for i, p in parl.items() if p["casa"] == "senado"}
+    fichas = {(p["casa"], chave_busca(p["nome"])): i for i, p in parl.items()}
     for x in _ler(os.path.join(base, "senado", "convocacoes.json"), []):
         if not pastas.chamados(x["ementa"], x["dataApresentacao"]):
             continue
         ident, _, onde = x["identificacao"].partition(" - ")
-        m = re.match(r"(?:Senadora?|Deputad[oa]) (.+?)(?: \(([^/)]+)/(\w\w)\))?(?=,|$)", x.get("autoria") or "")
-        nome = m.group(1) if m else x.get("autoria")
+        autor, mais = autoria_senado(x.get("autoria"), fichas)
         pedidos.append({"casa": "senado", "id": ident, "ano": (x["dataApresentacao"] or "")[:4], "data": (x["dataApresentacao"] or "")[:10], "onde": onde or "Plenário",
-                        "autor": (senadores.get(chave_busca(nome or "")), nome, partido(m.group(2)) if m and m.group(2) else None, m.group(3) if m else None),
-                        "mais": len(re.findall(r"Senador|Deputad", x.get("autoria") or "")) - 1 if m else 0, "sit": situacao_senado(x["situacaoAtual"], x["tramitando"]),
+                        "autor": autor, "mais": mais, "sit": situacao_senado(x["situacaoAtual"], x["tramitando"]),
                         "quando": (x["dataSituacaoAtual"] or "")[:10], "oficial": (x["situacaoAtual"] or "").capitalize(), "ementa": re.sub(r"\s+", " ", x["ementa"] or "").strip(),
                         "cod": x["codigoMateria"]})
     grupos = {}

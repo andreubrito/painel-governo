@@ -143,7 +143,17 @@ def _dias(a, b):
 
 
 # ---------------------------------------------------------------------------------------------------- assunto e motivo
-_FORA_DO_TEXTO = re.compile(r"\S+@\S+|https?://\S+|www\.\S+|\(?\b\d{2}\)?[ -]?9?\d{4}[- ]\d{4}\b|\b[\d*]{3}\.[\d*]{3}\.[\d*]{3}-[\d*]{2}\b|\bpauta:?\s*$|^\s*centro de custos? \S+\s*[-–]\s*", re.I)
+_FORA_DO_TEXTO = re.compile(r"\S+@\S+|https?://\S+|www\.\S+|\(?\b\d{2}\)?[ -]?9?\d{4}[- ]\d{4}\b|\b[\d*]{3}\.[\d*]{3}\.[\d*]{3}-[\d*]{2}\b|\bpauta:?\s*$|\bcentro de custos?\b:?\s*\w+(?:\s*[-–](?=\s))?", re.I)
+# como o texto da viagem costuma abrir, antes de dizer o que o ministro foi fazer
+_ABERTURA = re.compile(r"^\W*(?:processo\b(?: sei)?(?: n\S*)? ?\d[\d./-]{9,}\W*|conforme (?:justificativa na |a )?requisicao\b[^:]{0,30}:\s*|"
+                       r"conforme (?:informado mediante )?e-?mail\b.{0,160}?da presid\w* da republica\s*,?\s*)")
+
+
+def sem_abertura(motivo):
+    """O motivo sem o número do processo, da requisição ou do e-mail que abre a frase."""
+    m = _ABERTURA.match(_plano(motivo)) if motivo and len(_plano(motivo)) == len(motivo) else None
+    resto = motivo[m.end():] if m else motivo
+    return resto[:1].upper() + resto[1:] if m and len(resto) > 20 else motivo
 
 
 def limpo(texto, tamanho):
@@ -204,9 +214,16 @@ _CASA = re.compile(r"(?:local|localidade|cidade|estado|municipio|lugar) d[eao] (
                    r"(?:retorno|volta|ida|deslocamento|viagem|regresso|retornar|retornara) (?:da|do|a|ao|para|para a) (?:sua |seu )?(?:residencia|domicilio|estado de origem|base)\b|\bdomicilio\b|"
                    r"diretrizes orcamentarias|\bldo\b|art(?:igo|\.)? ?18\b|§ ?6|parecer (?:n\S* ?)?\s?0*(?:7|18)/2024|lei (?:n\S* )?(?:14\.?791|15\.?080|15\.?321)")
 # o que a lei diz não é o que o ministro foi fazer
-_LEI = re.compile(r"[\"'“‘]?somente serao concedid.*|,? que (?:aborda|trata|dispoe|preve|autoriza|permite|estabelece)\b.*|(?:e|em) reuniao (?:na|com a|da) casa civil.*?(?:decidido|definido|acordado)")
+_LEI = re.compile(r"[\"'“‘]?somente serao concedid.*|,? que (?:aborda|trata|dispoe|preve|autoriza|permite|estabelece)\b.*|(?:e|em) reuniao (?:na|com a|da) casa civil.*?(?:decidido|definido|acordado)|"
+                  # "mesmo sem cumprir compromissos", "independentemente de haver agenda", "não cumprirá evento", a agenda cancelada e o setor que mandou o e-mail
+                  r"\b(?:mesmo sem|independente(?:mente)? d[aeo]|nao (?:cumprira|havera|tera|participara))\b[^.;]*|\bagendas?\b[^.;,]* cancelad[ao]s?|\bcoordenacao(?:[- ]geral)? d[ae] agenda\b")
 _AGENDA = re.compile(r"particip|agenda|cerimonia|solenidade|reuni|visita|inaugur|\bevento|comitiva|acompanh|audiencia|palestra|entrega|lancamento|seminario|congresso n|forum|encontro|assinatura|abertura|"
                      r"\bposse|entrevista|conferencia|compromisso|\brepresenta|\bmissao|vistoria|\bato |feira|anuncio|caravana|assembleia|\baula|debate|painel|workshop|cumpri|atividades? (?:oficia|relacionad)")
+
+
+# nomes que o registro escreve de outro modo
+_LUGARES = {"Coréia do Sul": "Coreia do Sul", "Coréia do Norte": "Coreia do Norte", "Estados Unidos da América": "Estados Unidos", "Guiana (Guiana Inglesa)": "Guiana", "República Eslovaca": "Eslováquia",
+            "República Togolesa": "Togo", "Emirados Árabes": "Emirados Árabes Unidos", "Manilla": "Manila"}
 
 
 def destinos(texto):
@@ -217,7 +234,7 @@ def destinos(texto):
         if not cidade or (lugar.upper() == "DF" and _plano(cidade) == "brasilia"):
             continue
         claro = lambda s: nome_de_gente(s) if s.isupper() and len(s) > 2 else s
-        x = [claro(cidade.strip()), claro(lugar.strip())]
+        x = [_LUGARES.get(s, s) for s in (claro(cidade.strip()), claro(lugar.strip()))]
         if x not in out:
             out.append(x)
     return out
@@ -244,6 +261,6 @@ def viagens(base, pastas, gab):
         nome, pid = pastas._nome_em_uso(x["nome"])
         custo = sum(x[k] or 0 for k in ("diarias", "passagens", "outros")) - (x["devolucao"] or 0)
         lista.append({"id": x["id"], "pcdp": x["pcdp"], "de": x["inicio"], "ate": x["fim"], "p": gab.do_orgao(x["orgao"], x["nome"], x["inicio"]), "orgao": x["orgao"], "ministro": nome, "pid": pid,
-                      "onde": onde, "s": limpo(x["motivo"], 200) or None, "custo": round(custo, 2), "passagens": round(x["passagens"] or 0, 2)})
+                      "onde": onde, "s": limpo(sem_abertura(x["motivo"]), 200) or None, "custo": round(custo, 2), "passagens": round(x["passagens"] or 0, 2)})
     lista.sort(key=lambda x: (x["de"], x["ate"] or "", x["id"]), reverse=True)
     return lista, {a: dict(c) for a, c in sorted(conta.items())}
