@@ -198,7 +198,7 @@ class Recortes:
                  "municipios": "IBGE", "mapas": "IBGE", "carta": "IBGE", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE", "historico": "TSE",
                  "bolsa_familia": "Ministério do Desenvolvimento e Assistência Social", "mcmv": "Ministério das Cidades",
                  "carreiras": "TSE e Câmara dos Deputados", "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br", "cauc": "Tesouro Nacional (CAUC)",
-                 "orcamento": "Ministério do Planejamento e Orçamento (Siop)", "ministerios": "Siorg (cadastro dos órgãos federais)", "titulares": "e-Agendas (CGU)", "agendas": "e-Agendas (CGU)", "viagens": "Portal da Transparência (CGU)", "manchetes": ("Agência Câmara", "Agência Senado", "Agência Gov", "Agência Brasil"),
+                 "orcamento": "Ministério do Planejamento e Orçamento (Siop)", "ministerios": "Siorg (cadastro dos órgãos federais)", "titulares": "e-Agendas (CGU)", "agendas": "e-Agendas (CGU)", "viagens": "Portal da Transparência (CGU)", "publicacoes": ("portais dos ministérios no gov.br", "Biblioteca da Funag"), "manchetes": ("Agência Câmara", "Agência Senado", "Agência Gov", "Agência Brasil"),
                  "prefeitos_tse": "TSE", "cadsuas": "CadSUAS (MDS)", "digisus": "DigiSUS (Ministério da Saúde)", "diarios_municipais": "diários oficiais dos municípios",
                  "noticias_prefeitos": "imprensa (Projeto GDELT)", "sites_prefeituras": "sites das prefeituras",
                  "perfil": ("IBGE", "Atlas do Desenvolvimento Humano", "Inep", "Ministério da Saúde", "Tesouro Nacional")}

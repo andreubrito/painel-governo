@@ -395,6 +395,17 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
                 aviso(a)
             m = _encolheu(resumo, resumo_anterior, "noticias")
             (aviso if m else ok)(m or f"notícias guardadas: sem queda relevante; {r.get('na_fila') or 0} por ler")
+        elif fonte == "publicacoes":
+            r = resumo or {}
+            por, falta = r.get("com_publicacao") or 0, r.get("acervo_por_ler") or 0
+            # a primeira leitura abre os arquivos aos poucos, e o que falta entra nas rotinas seguintes: por isso a conta mínima é baixa
+            (ok if r.get("publicacoes", 0) >= 40 and por >= 12 else erro)(f"{r.get('publicacoes')} publicações de {por} ministérios")
+            (ok if r.get("capas", 0) >= 0.85 * (r.get("publicacoes") or 1) else aviso)(f"{r.get('capas')} capas de publicação")
+            (ok if not falta else aviso)(f"portais de ministério com acervo por ler: {falta or 'nenhum'}")
+            m = _encolheu(resumo, resumo_anterior, "publicacoes")
+            (erro if m else ok)(m or "publicações dos ministérios: sem queda relevante")
+            for a in r.get("avisos") or []:
+                aviso(a)
         elif fonte == "prefeitos_tse":
             r = resumo or {}
             (ok if 5500 <= r.get("municipios", 0) <= 5570 else erro)(f"prefeito eleito em {r.get('municipios')} municípios (o Distrito Federal e Fernando de Noronha não elegem)")
@@ -608,10 +619,30 @@ def validar_governo(saida, ok, erro, aviso):
     sem = sum(1 for x in i if not (x["nome"] and x["cargo"] and x["data"]))
     (ok if sem <= 0.05 * len(i) else aviso)(f"indicações ao Senado sem nome, cargo ou data: {sem} de {len(i)}")
     _conferir_ministros(saida, g, fichas, ok, erro, aviso)
+    _conferir_publicacoes(saida, fichas, ok, erro, aviso)
 
 
 # o que nunca pode ir para a página num texto escrito por gabinete: e-mail, CPF e telefone
 _PESSOAL = re.compile(r"\S+@\S+\.\S+|[\d*]{3}\.[\d*]{3}\.[\d*]{3}-[\d*]{2}|\(\d{2}\) ?9?\d{4}-?\d{4}\b")
+
+
+def _conferir_publicacoes(saida, fichas, ok, erro, aviso):
+    """Publicações dos ministérios: a lista geral é a soma das fichas, toda capa citada existe e todo endereço é de portal do governo."""
+    if not any("pub" in f for f in fichas.values()):
+        aviso("publicações dos ministérios: fonte indisponível")
+        return
+    g = _ler(saida, "governo/publicacoes.json")
+    por = {s: _ler(saida, f"governo/publicacoes/{s}.json") for s in fichas}
+    fecha = len(g["itens"]) == sum(len(x["itens"]) for x in por.values()) and all(len(por[s]["itens"]) == (f.get("pub") or {"n": 0})["n"] for s, f in fichas.items())
+    (ok if fecha else erro)(f"{len(g['itens'])} publicações: a lista geral, a de cada ministério e a ficha dizem o mesmo")
+    sem = [x["c"] for x in g["itens"] if x.get("c") and not os.path.exists(os.path.join(saida, "capas", x["c"]))]
+    (ok if not sem else erro)(f"capas citadas que não existem: {len(sem)}")
+    fora = [x["u"] for x in g["itens"] if not re.match(r"https?://(?:www\.gov\.br|(?:www\.)?funag\.gov\.br)/", x["u"]) or not x["t"] or x["k"] not in g["tipos"]]
+    (ok if not fora else erro)(f"publicações sem título, sem tipo ou com endereço de fora do governo: {len(fora)}")
+    pessoais = [x["t"] for x in g["itens"] if _PESSOAL.search(f"{x['t']} {x.get('s') or ''}")]
+    (ok if not pessoais else erro)(f"publicações com dado pessoal no título: {len(pessoais)}")
+    vazios = [s for s, f in fichas.items() if "pub" in f and not por[s]["itens"]]
+    (ok if len(vazios) <= 8 else aviso)(f"ministérios sem publicação na página: {', '.join(vazios) or 'nenhum'}")
 
 
 def _conferir_ministros(saida, g, fichas, ok, erro, aviso):
