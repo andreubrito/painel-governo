@@ -1,22 +1,23 @@
 {
  "chave": "PLN-29-2023",
  "rotulo": "PLN 29/2023",
- "dica": "Estima a receita da União para 2024 em R$ 5.543.226.083.801,00 e fixa a despesa no mesmo valor, abrangendo os Orçamentos Fiscal e da Seguridade Social e o Orçamento de Investimento das empresas em que a União detém a maioria do capital social com direito a voto.",
- "ficha": "Fixa a receita e a despesa totais dos Orçamentos Fiscal e da Seguridade Social em R$ 5.391.886.766.414,00, incluído o refinanciamento da dívida pública federal, de R$ 1.736.506.931.081,00. Autoriza a abertura de créditos suplementares, desde que compatíveis com a meta de resultado primário e com os limites de despesas primárias da lei complementar prevista na Emenda Constitucional nº 126, entre outras condições.",
+ "dica": "Estima a receita da União para 2024 em R$ 5.566.284.810.373,00 e fixa a despesa no mesmo valor, abrangendo os Orçamentos Fiscal e da Seguridade Social e o Orçamento de Investimento das empresas em que a União detém a maioria do capital social com direito a voto.",
+ "ficha": "Nos Orçamentos Fiscal e da Seguridade Social, a receita é estimada em R$ 5.414.919.492.986,00, incluído o refinanciamento da dívida pública federal, de R$ 1.746.506.931.081,00. Autoriza a abertura de créditos suplementares, desde que compatíveis com a meta de resultado primário e com os limites da Lei Complementar nº 200, de 2023, entre outras condições.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2384934",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/159659",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322476"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e67ae2d9-0c0b-4183-832b-4202c1794ad4"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322476",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e67ae2d9-0c0b-4183-832b-4202c1794ad4",
+ "fonte_lida_em": "2026-12-30",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2024-01-02",
+ "escrito_em": "2026-12-30",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente",
+  "nota": "corrigido à mão em 30/12/2026: cada valor foi conferido com o texto enviado à sanção, sem leitor separado"
  }
 }

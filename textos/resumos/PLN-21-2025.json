@@ -1,22 +1,23 @@
 {
  "chave": "PLN-21-2025",
  "rotulo": "PLN 21/2025",
- "dica": "Abre crédito especial de R$ 205.488.899,00 nos Orçamentos Fiscal e da Seguridade Social da União, em favor dos ministérios da Educação, da Justiça e Segurança Pública, das Relações Exteriores, dos Transportes, da Cultura, da Integração e do Desenvolvimento Regional e das Cidades.",
- "ficha": "O crédito especial acrescenta R$ 205.488.899,00 aos Orçamentos Fiscal e da Seguridade Social da União. Os ministérios beneficiados são os da Educação, da Justiça e Segurança Pública, das Relações Exteriores, dos Transportes, da Cultura, da Integração e do Desenvolvimento Regional e das Cidades.",
+ "dica": "Abre crédito especial de R$ 199.488.899,00 nos Orçamentos Fiscal e da Seguridade Social da União, em favor dos ministérios da Educação, da Justiça e Segurança Pública, das Relações Exteriores, dos Transportes, da Integração e do Desenvolvimento Regional e das Cidades.",
+ "ficha": "O crédito especial acrescenta R$ 199.488.899,00 aos Orçamentos Fiscal e da Seguridade Social da União. Os ministérios beneficiados são os da Educação, da Justiça e Segurança Pública, das Relações Exteriores, dos Transportes, da Integração e do Desenvolvimento Regional e das Cidades. Os recursos vêm da anulação de dotações.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2571321",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170914",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3053185"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/72636332-190a-4392-a737-551d1958347b"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3053185",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/72636332-190a-4392-a737-551d1958347b",
+ "fonte_lida_em": "2026-12-30",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-30",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente",
+  "nota": "corrigido à mão em 30/12/2026: cada valor foi conferido com o texto enviado à sanção, sem leitor separado"
  }
 }

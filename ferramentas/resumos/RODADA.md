@@ -14,6 +14,8 @@ Tudo a partir da raiz do repositório, num ramo próprio a partir da `main` atua
    `dados/resumos/lotes/` e imprime as chaves. Sem nada impresso, não há o que fazer: pare aqui.
 2. `python3 -m ferramentas.resumos.preparar --limite 500 --chaves <as chaves>` baixa a fonte oficial de cada uma
    para `dados/resumos/fontes/` e grava `dados/resumos/indice.json`.
+   Se a saída disser "tentativa 3 de 3 falhou", prepare de novo a chave: sem o texto mais novo, a fonte cai numa versão
+   anterior, com valores que mudaram (em 30/12/2026 eram dez projetos de orçamento, corrigidos à mão).
 3. Redator: um agente Sonnet com o texto "Redator" abaixo, com `LOTE` trocado pelo nome do lote. Ele grava
    `dados/resumos/rascunhos/LOTE.json` e roda o teste até passar.
 4. Segunda leitura: outro agente Sonnet com o texto "Segunda leitura", que grava
