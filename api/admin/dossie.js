@@ -7,7 +7,8 @@
 // DELETE ?pedido=…                     apaga do site
 
 const { randomUUID } = require("crypto");
-const A = require("../_lib/admin");
+const A = require("../_lib/acesso");
+const { assina } = require("../_lib/chave");
 const G = require("../_lib/pedidos");
 const { check } = require("../_lib/rate-limit");
 
@@ -42,7 +43,7 @@ async function pede(req, res, email) {
       method: "POST",
       signal: AbortSignal.timeout(25000),
       headers: { authorization: `Bearer ${process.env.DOSSIE_TAREFA_TOKEN.trim()}`, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "content-type": "application/json" },
-      body: JSON.stringify({ text: JSON.stringify({ pedido: p.pedido, tipo: p.tipo, id: p.id, nome, assunto, entrega: `${A.base(req)}/api/admin/entrega`, chave: A.assina(p.pedido, "entrega") }) }),
+      body: JSON.stringify({ text: JSON.stringify({ pedido: p.pedido, tipo: p.tipo, id: p.id, nome, assunto, entrega: `${A.base(req)}/api/admin/entrega`, chave: assina(p.pedido, "entrega") }) }),
     });
   } catch (e) {
     // sem resposta não se sabe se a tarefa começou: o pedido fica, para ela ter onde entregar, e não se repete sozinho
@@ -64,7 +65,7 @@ async function pede(req, res, email) {
 }
 
 module.exports = async function handler(req, res) {
-  const email = A.quem(req);
+  const email = await A.admin(req);
   if (!email) return A.responde(res, 401, { erro: "A sessão acabou. Recarregue a página para entrar de novo." });
   try {
     if (req.method === "POST") return await pede(req, res, email);

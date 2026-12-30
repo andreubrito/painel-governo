@@ -1,10 +1,12 @@
 // ── POST /api/admin/entrega ─────────────────────────────────────────
-// Por onde a tarefa do Claude fala com a página /admin (ferramentas/dossie/tarefa.js). Cada chave serve a um pedido só.
+// Por onde a tarefa do Claude fala com a página /admin (ferramentas/dossie/tarefa.js). Cada chave serve a um pedido só, e vem num
+// cabeçalho próprio: o Authorization é o da chave de leitura do site, que a máquina da nuvem põe sozinha.
 //   { e: "passo", t }                                               o que está fazendo
 //   { e: "fim", nome, sub, dia, fatos, achados, texto, fora }       o texto conferido, com os fatos e as notícias que ele cita
 //   { e: "erro", t }                                                por que não vai sair
 
-const A = require("../_lib/admin");
+const A = require("../_lib/acesso");
+const { conta, le } = require("../_lib/chave");
 const G = require("../_lib/pedidos");
 
 const txt = (x, k, vazio) => typeof x === "string" && x.length <= k && (vazio || x.length > 0);
@@ -30,9 +32,9 @@ function confere(b) {
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") { res.setHeader("Allow", "POST"); return A.responde(res, 405, { erro: "método" }); }
-  if (A.falta().includes("ADMIN_JWT_SECRET")) return A.responde(res, 503, { erro: "a página admin está desligada" });
-  const { de: id, erro } = A.le(String(req.headers.authorization || "").replace(/^Bearer\s+/i, ""), "entrega");
-  if (erro) return A.responde(res, 401, { erro: `chave ${erro === "expirado" ? "vencida" : "inválida"}` });
+  if (!conta()) return A.responde(res, 503, { erro: "a página admin está desligada" });
+  const { de: id, erro } = le(req.headers["x-qp-entrega"], "entrega");
+  if (erro) return A.responde(res, 401, { erro: `chave ${erro === "vencido" ? "vencida" : "inválida"}` });
   try {
     const p = await G.pega(id), b = A.corpo(req);
     if (!p) return A.responde(res, 410, { erro: "o pedido foi apagado: pode parar" });

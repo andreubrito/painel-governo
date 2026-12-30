@@ -5,6 +5,12 @@
   "endereco": "https://quadropolitico.com.br",
   "enderecos_antigos": ["painel-governo.vercel.app"],
   "nota_provisoria": "Selo provisório. Para trocar o nome, o selo ou o endereço, altere só este arquivo.",
+  "login": {
+    "fechado": false,
+    "sessao": 1,
+    "leitura": 1,
+    "nota": "Entrada por link no e-mail, para quem está na planilha de acesso (api/auth). fechado: com true, nada do site sai sem sessão (middleware.js); com false, só a página /admin pede entrada. sessao: somar 1 faz todo mundo entrar de novo e pede outra chave de leitura. leitura: somar 1 derruba só a chave com que as tarefas do Claude leem o site fechado."
+  },
   "ano_inicial": 2023,
   "legislatura_atual": 57,
   "legislatura_seguinte": 58,

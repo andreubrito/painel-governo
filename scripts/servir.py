@@ -35,6 +35,13 @@ class Manipulador(http.server.SimpleHTTPRequestHandler):
     def send_head(self):
         caminho = self.path.split("?", 1)[0].split("#", 1)[0]
         self.pedido = urllib.parse.unquote(caminho)
+        if caminho == "/api/auth/me":   # aqui não há login: a página ouve o mesmo que ouviria do site sem as variáveis dele
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", "16")
+            self.end_headers()
+            self.wfile.write(b'{"ligado":false}')
+            return None
         if caminho.startswith("/api/"):
             self.send_error(404)
             return None

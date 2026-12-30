@@ -1,76 +1,74 @@
-// ── Edge Middleware ─────────────────────────────────────────────────
-// Copiado do Panorama Eleitoral (login por link mágico), com uma diferença:
-// sem AUTH_JWT_SECRET o site roda em MODO DE DEMONSTRAÇÃO — o middleware deixa
-// passar, e o rodapé avisa que o login ainda não está ligado. Nesse modo ele também
-// põe o nome certo na prévia dos links (ver "prévia do link", no fim).
-//
-// Com AUTH_JWT_SECRET definido: exige o cookie pg-session (JWT HS256). Páginas
-// sem sessão vão para /login; dados (/recortes) e demais recursos recebem 401.
+// ── Quem passa ──────────────────────────────────────────────────────
+// Roda antes de cada pedido, na borda da Vercel. O desenho do login é o do Panorama Eleitoral: uma sessão de 7 dias num cookie, e a página
+// /admin como camada a mais, só para quem é "admin" na planilha.
+//   login.fechado em config/site.json = true   nada sai sem sessão: a página leva ao login, e o dado (/recortes) responde 401
+//                                       false  o site fica aberto, e só /admin pede entrada; aqui também sai a prévia dos links (no fim)
+// Com o site fechado e sem a chave do login, a produção responde 503 em vez de abrir. A prévia de teste segue: quem a protege é a Vercel.
+// As tarefas do Claude leem o site com a chave de leitura (Authorization: Bearer), que a página /admin mostra e não abre a /admin.
+
+import CONFIG from "./config/site.json";
 
 export const config = {
-  // Roda em tudo, exceto login, rotas de autenticação e arquivos sem dado
-  // (estilo, scripts, fontes e ícone) que a própria página de login usa.
-  // /api/admin confere o próprio acesso (api/_lib/admin.js) e recebe a entrega do Claude, que não tem a sessão do site.
-  matcher: [
-    "/((?!api/auth|api/admin|login|estilo|vendor|js|favicon\\.svg|icone-|robots\\.txt).*)",
-  ],
+  // tudo, menos o login, o que ele usa (estilo, scripts, letra e ícones, sem dado nenhum) e as rotas que conferem o próprio acesso
+  matcher: ["/((?!api/auth/|api/admin/|login$|estilo/|vendor/|js/|_vercel/|favicon\\.svg$|icone-\\d+\\.png$|robots\\.txt$).*)"],
 };
 
+const LOGIN = CONFIG.login;
+
 export default async function middleware(request) {
-  const secret = process.env.AUTH_JWT_SECRET;
-  const url = new URL(request.url);
-  if (!secret) return previa(request, url); // modo de demonstração
-
-  const cookies = parseCookies(request.headers.get("cookie") || "");
-  const token = cookies["pg-session"];
-  const payload = token ? await verifyJWT(token, secret, "session") : null;
-  if (payload) return;
-
-  const accept = request.headers.get("accept") || "";
-  if (accept.includes("text/html")) {
-    const login = new URL("/login", url);
-    login.searchParams.set("err", "auth");
-    const next = url.pathname + url.search;
-    if (next !== "/" && !next.startsWith("/login")) login.searchParams.set("next", next);
-    return Response.redirect(login.toString(), 302);
+  const url = new URL(request.url), admin = /^\/admin(\.html)?\/*$/i.test(url.pathname);
+  if (!LOGIN.fechado && !admin) return previa(request, url);
+  const chave = await segredo();
+  if (!chave) {
+    if (!LOGIN.fechado || process.env.VERCEL_ENV === "preview") return;   // a própria /admin diz o que falta
+    return resposta(503, "O login do site está sem a chave dele. Avise quem administra o site.");
   }
-  return new Response("Unauthorized", { status: 401, headers: { "content-type": "text/plain; charset=utf-8" } });
+  const sessao = await confere(biscoito(request.headers.get("cookie"), "pg-session"), chave, "sessao");
+  if (sessao) return admin && sessao.acesso !== "admin" ? desvia(new URL("/", url)) : undefined;
+  if (!admin && /^(GET|HEAD)$/.test(request.method)) {
+    const tarefa = await confere((request.headers.get("authorization") || "").replace(/^Bearer\s+/i, ""), chave, "leitura");
+    if (tarefa && tarefa.v === LOGIN.leitura) return;
+  }
+  if (!(request.headers.get("accept") || "").includes("text/html")) return resposta(401, "Entre no site para ver este dado.");
+  const login = new URL("/login", url), quer = url.pathname + url.search;
+  if (quer !== "/") { login.searchParams.set("err", "entre"); login.searchParams.set("next", quer); }
+  return desvia(login);
 }
 
-function parseCookies(header) {
-  const out = {};
-  for (const part of (header || "").split(";")) {
-    const i = part.indexOf("=");
-    if (i > -1) out[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+const resposta = (status, texto) => new Response(texto, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+const desvia = (para) => new Response(null, { status: 302, headers: { location: para.toString(), "cache-control": "no-store" } });
+
+function biscoito(todos, nome) {
+  for (const par of (todos || "").split(";")) {
+    const i = par.indexOf("=");
+    if (i > 0 && par.slice(0, i).trim() === nome) return par.slice(i + 1).trim();
   }
-  return out;
+  return "";
 }
 
-async function verifyJWT(token, secret, kind) {
-  const parts = String(token).split(".");
-  if (parts.length !== 3) return null;
+// o mesmo segredo de api/_lib/chave.js, tirado da chave da conta de serviço
+const hmac = (bytes, uso) => crypto.subtle.importKey("raw", bytes, { name: "HMAC", hash: "SHA-256" }, false, [uso]);
+let guardado;
+async function segredo() {
+  if (guardado) return guardado;
+  const corpo = (String(process.env.GOOGLE_SERVICE_ACCOUNT_KEY || "").match(/-----BEGIN PRIVATE KEY-----([\s\S]+?)-----END PRIVATE KEY-----/) || [])[1];
+  const b64 = (corpo || "").replace(/\\[nr]|\s/g, ""), enc = new TextEncoder();
+  if (b64.length < 1000) return null;
+  return (guardado = await hmac(await crypto.subtle.sign("HMAC", await hmac(enc.encode(b64), "sign"), enc.encode(`quadro-politico-sessao-${LOGIN.sessao}`)), "verify"));
+}
+
+async function confere(token, chave, tipo) {
+  const p = String(token || "").split(".");
+  if (p.length !== 3) return null;
   try {
-    const enc = new TextEncoder();
-    const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
-    const ok = await crypto.subtle.verify("HMAC", key, b64ToBytes(parts[2]), enc.encode(`${parts[0]}.${parts[1]}`));
-    if (!ok) return null;
-    const payload = JSON.parse(new TextDecoder().decode(b64ToBytes(parts[1])));
-    if (typeof payload.exp === "number" && Date.now() >= payload.exp * 1000) return null;
-    if (kind && payload.kind !== kind) return null;
-    return payload;
+    if (!(await crypto.subtle.verify("HMAC", chave, bytes(p[2]), new TextEncoder().encode(`${p[0]}.${p[1]}`)))) return null;
+    const d = JSON.parse(new TextDecoder().decode(bytes(p[1])));
+    return d.kind === tipo && !(typeof d.exp === "number" && Date.now() >= d.exp * 1000) ? d : null;
   } catch {
     return null;
   }
 }
-
-function b64ToBytes(s) {
-  s = s.replace(/-/g, "+").replace(/_/g, "/");
-  while (s.length % 4) s += "=";
-  const bin = atob(s);
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
+const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
 // ── Prévia do link ──────────────────────────────────────────────────
 // WhatsApp, Telegram, Teams e os outros montam o cartão do link só com o HTML, sem rodar script, e o HTML da ficha é

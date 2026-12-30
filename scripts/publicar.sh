@@ -6,16 +6,6 @@ set -euo pipefail
 vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
 PAINEL_DADOS_PRONTOS=1 vercel build --prod --token="$VERCEL_TOKEN"
 
-# O programa do login do site inteiro pesa 5,5 MB e ninguém o chama enquanto o login está desligado (o da página /admin é outro, em
-# api/admin, e vai sempre). Ele só sai do pacote com a certeza de que a
-# variável do login não existe no projeto: se a lista de variáveis não vier, ele vai. Para ligar o login, crie as variáveis na Vercel
-# e rode a rotina: é ela que põe o programa de volta.
-NOMES=$(vercel env ls production --token="$VERCEL_TOKEN" 2>&1) || NOMES=""
-if grep -q "Environment Variables found" <<< "$NOMES" && ! grep -q AUTH_JWT_SECRET <<< "$NOMES" && ! grep -qs '^AUTH_JWT_SECRET=' .vercel/.env.production.local; then
-  rm -rf .vercel/output/functions/api/auth
-  echo "login desligado: o programa dele fica fora do pacote"
-fi
-
 # As fotos e os mapas que já estão no ar no segundo projeto saem do pacote (scripts/imagens.py)
 python3 scripts/imagens.py .vercel/output/static/recortes --tirar || echo "::warning::As fotos e os mapas foram no pacote do site: o segundo projeto não respondeu ou não pôde ser publicado."
 

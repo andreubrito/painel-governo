@@ -30,7 +30,7 @@ from collections import defaultdict
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, RAIZ)
 from coleta.fontes import CAMARA_API  # noqa: E402
-from coleta.http import baixar, em_paralelo, json_de  # noqa: E402
+from coleta.http import baixar, em_paralelo, json_de, porque  # noqa: E402
 
 ORCAMENTO, MAXIMO = 170_000, 60       # caracteres e discursos por lote (os do piloto de 05/12/2026)
 CABECALHO = re.compile(r"^(?:O SR\.|A SRA\.)[^()]{0,200}\([^()]{0,200}\)\s*[-–—]\s*")
@@ -87,20 +87,27 @@ def alvos(origem, quem):
 
 
 def fila(origem, quem, por_parl, limite, ja, prioridade=(), desde=""):
-    por = {}
+    por, quais, falhas = {}, alvos(origem, quem), []
 
     def um(pn):
-        pid, nome = pn
         try:
-            return ler_recorte(origem, f"discursos/{pid}.json")["itens"]   # do mais recente ao mais antigo
-        except Exception:
+            return ler_recorte(origem, f"discursos/{pn[0]}.json")["itens"]   # do mais recente ao mais antigo
+        except Exception as e:
+            if not (isinstance(e, FileNotFoundError) or "HTTP 404" in str(e)):   # sem arquivo: não tem discurso
+                falhas.append(e)
             return []
-    for (pid, nome), itens in em_paralelo(um, alvos(origem, quem), 8):
+    for (pid, nome), itens in em_paralelo(um, quais, 8):
         if isinstance(itens, Exception):
+            falhas.append(itens)
             itens = []
         itens = itens[:por_parl] if por_parl and pid not in prioridade else itens
         por[pid] = [dict(it, pid=pid, nome=nome) for it in itens
                     if it["k"] not in ja and not it.get("tom") and (not desde or (it.get("d") or "") >= desde)]
+    # fila vazia por falha de leitura não pode parecer fila vazia de verdade
+    if falhas:
+        print(f"aviso: {len(falhas)} de {len(quais)} listas de discursos não foram lidas: {porque(falhas)}", file=sys.stderr)
+    if len(falhas) * 5 > len(quais):
+        raise SystemExit("PARE: o site não entregou a lista de discursos de boa parte dos parlamentares.")
     escolhidos, rodada = [], 0
     for pid in prioridade:
         escolhidos += por.pop(pid, [])[:limite - len(escolhidos)]

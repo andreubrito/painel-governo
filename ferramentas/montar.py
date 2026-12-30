@@ -188,8 +188,9 @@ def config_do_painel(cfg, demo, saida):
     return {"nome": cfg["nome"], "selo": cfg["selo"], "endereco": cfg["endereco"], "antigos": cfg["enderecos_antigos"], "demo": demo, "fatias": fatias, "legislatura": cfg["legislatura_atual"], "sem_foto": sem_foto}
 
 
-def montar(saida, demo):
+def montar(saida):
     cfg = json.loads(le(RAIZ, "config", "site.json"))
+    demo = not cfg["login"]["fechado"]
     dest = os.path.join(saida, PASTA)
     letras, raiz, tokens, css_cab, topo = do_painel()
     def embute(m):
@@ -258,4 +259,4 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--saida", required=True)
     a = ap.parse_args()
-    montar(os.path.abspath(a.saida), demo=not os.environ.get("AUTH_JWT_SECRET"))
+    montar(os.path.abspath(a.saida))
