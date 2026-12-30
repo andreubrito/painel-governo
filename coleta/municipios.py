@@ -59,7 +59,7 @@ _chave = lambda s: "".join(c for c in unicodedata.normalize("NFD", s.lower()) if
 
 def _regiao(nome, cidades):
     """O nome da região com a grafia das cidades que ela cita. A fonte erra em alguns (30/12/2026): nove vêm com o traço estragado ("Ilhéus ¿ Itabuna"),
-    cinco sem espaço em volta dele e três com o acento ou a maiúscula trocados ("Juíz de Fora"). `cidades`: {_chave(nome): nome} do estado."""
+    seis sem espaço em volta dele e três com o acento ou a maiúscula trocados ("Juíz de Fora"). `cidades`: {_chave(nome): nome} do estado."""
     partes = []
     for p in nome.replace("¿", "-").split(" - "):
         soltas = p.split("-")

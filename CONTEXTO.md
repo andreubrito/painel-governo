@@ -540,7 +540,7 @@ Pedido do André: na página do estado, ver também por região os dados que sae
 - **Na página:** três botões (Municípios, Regiões imediatas, Regiões intermediárias) nas abas Resumo, Municípios, Emendas, Repasses, Política e Programas. A escolha vale para todas e fica na URL (`?por=imediata`). Clicar numa região abre só as cidades dela (`?imediata=Garanhuns`). O Distrito Federal, com uma cidade só, não tem os botões.
 - **Conta:** `recortes/regioes.py` soma as cidades e grava `regioes/<UF>.json`; a página divide pelos habitantes somados. Nunca é a média das cidades. Renda, idade mediana, votos e IDH têm regra própria, escrita no alto do arquivo e em `/sobre#regioes`.
 - **Contorno:** o serviço de malhas do IBGE não entrega região imediata dentro do estado; `recortes/mapas.py` junta os municípios e apaga as divisas de dentro.
-- **Nomes:** o serviço do IBGE traz erros de grafia em 17 nomes ("Ilhéus ¿ Itabuna", "Juíz de Fora"); `coleta/municipios.py` usa a grafia das cidades.
+- **Nomes:** o serviço do IBGE traz erros de grafia em 18 nomes ("Ilhéus ¿ Itabuna", "Juíz de Fora"); `coleta/municipios.py` usa a grafia das cidades.
 - **Peças:** `site/js/paginas/regioes.js` (mapa, lista, tabela, nomes no mapa) e `estado.js` (o que troca em cada aba: `par` guarda como refazer cada quadro).
 - **Testes:** `testes/conferir_regioes.py` (contas num estado fictício e nos recortes do dia) e o bloco `regioes` de `testes/navegador.js`.
 
