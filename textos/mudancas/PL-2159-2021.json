@@ -1,0 +1,30 @@
+{
+ "chave": "PL-2159-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara, no Senado e na volta à Câmara",
+   "de": [
+    "texto inicial",
+    "2004-06-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=225810"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-07-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960687"
+   ],
+   "sem_tabela": true,
+   "texto": "Criou a licença por adesão e compromisso, para porte pequeno ou médio e potencial poluidor baixo ou médio, e a especial, em fase única, para empreendimentos estratégicos definidos em decreto. Dispensou de licença, sob condições, atividades como cultivo agrícola e pecuária extensiva. Fixou prazos de análise na própria lei, em vez de deixá-los a decreto, e tirou a taxa federal de licenciamento.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d9904e4210ca",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

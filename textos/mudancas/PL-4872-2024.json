@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4872-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2016-07-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1477337"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841385"
+   ],
+   "texto": "Baixou de 3 para 2 anos a pena mínima do furto de fios e cabos; na receptação, tirou o crime de transportar ou vender esse material sem provar a origem e previu pena em dobro para quem o recebe. Criou pena de 6 a 12 anos para o roubo de bens que comprometa serviços públicos essenciais. Mandou suspender, por prazo a regulamentar, as obrigações regulatórias diretamente afetadas por roubo ou furto comprovado de equipamentos das redes."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-12-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841385"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-07-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2952155"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0561e866569f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

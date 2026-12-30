@@ -1,0 +1,58 @@
+{
+ "chave": "PLP-108-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-06-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433204"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-11-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2817628"
+   ],
+   "texto": "Incluiu a cobrança pela alíquota máxima, no imposto sobre herança e doação, dos grandes patrimônios definidos em lei estadual ou distrital. Permitiu aos municípios e ao Distrito Federal prever antecipação opcional do ITBI. Criou reduções para o pagamento de multas do IBS e definiu crimes de responsabilidade do presidente do Comitê Gestor.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-11-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2817628"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-10-14",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5911d8f9-c3d0-4ae2-815c-92f4242bc73c"
+   ],
+   "texto": "Tirou a regra de que a revelia importa o reconhecimento da dívida tributária pelo contribuinte. Trocou a nomeação do Diretor-Executivo do Comitê Gestor, por 2 anos, por eleição no Conselho Superior. Mudou de 2097 para 2096 o fim de uma das retenções na distribuição do IBS e abriu à sociedade os relatórios mensais do comitê.",
+   "parte": true
+  },
+  {
+   "onde": "na volta à Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-10-14",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5911d8f9-c3d0-4ae2-815c-92f4242bc73c"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071514"
+   ],
+   "texto": "Tirou o teto de 2% que o projeto fixava para o Imposto Seletivo sobre bebidas açucaradas e tornou opcional para o contribuinte antecipar o ITBI. No imposto sobre herança e doação de quotas sem cotação, fixou piso de patrimônio líquido ajustado a mercado mais fundo de comércio. Reservou a servidores efetivos do fisco a representação administrativa do IBS, antes aberta a procuradores, além da cobrança, já exclusiva de autoridades fiscais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1cdd151900ca",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

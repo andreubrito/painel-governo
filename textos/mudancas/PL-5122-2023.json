@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5122-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349007"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-08-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959879"
+   ],
+   "texto": "Trocou a anistia e renegociação de dívidas rurais contratadas até 2020 por linha de crédito, com recursos do Fundo Social, para quitar débitos de atividade rural afetada pelo clima: R$ 30 bilhões ao todo, até R$ 10 milhões por beneficiário (R$ 50 milhões por associação, cooperativa de produção ou condomínio) e juros de 3,5% a 7,5% ao ano. Suspendeu vencimento e cobrança das parcelas abrangidas durante o prazo para contratar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9a2e22c97777",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-714-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238206"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841383"
+   ],
+   "texto": "Trocou a prisão preventiva obrigatória, inclusive em crimes hediondos, roubo e associação criminosa qualificada, pela negativa de liberdade provisória, havendo indícios do crime e da autoria, a reincidente, membro de organização criminosa armada ou milícia e quem já foi preso em flagrante mais de uma vez e solto na custódia, entre outros. Saiu a regra que contava como reincidência crime sem condenação definitiva."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9de9aea420c4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

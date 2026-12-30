@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2796-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara, no Senado e na volta à Câmara",
+   "de": [
+    "texto inicial",
+    "2021-08-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2055353"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-04-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2405986"
+   ],
+   "texto": "Incluiu proteção a crianças e adolescentes, com restrição por padrão a compras por crianças, e abatimento de 70% do IR sobre remessas ao exterior ligadas a jogos para quem investir em jogos brasileiros independentes. Ampliou a exclusão de jogos de azar, que passou a citar apostas com prêmio, loterias e resultado aleatório. Tirou a regra que dava aos jogos a tributação e o trâmite de importação da informática."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ccb4378ee507",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

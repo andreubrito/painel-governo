@@ -1,0 +1,28 @@
+{
+ "chave": "PL-795-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2018-02-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1639647"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-02-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2392012"
+   ],
+   "texto": "Trocou os descontos de 40% a 20% por faixa de consumo por uma tarifa social limitada, nos primeiros 15 m³, ao menor valor entre 50% da tarifa da primeira faixa e 7,5% do valor-base do Bolsa Família. Passou a admitir o BPC como alternativa à inscrição no CadÚnico, mantida a renda por pessoa de até meio salário mínimo. Mandou incluir automaticamente os usuários identificados nos cadastros."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7ed2120e2816",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

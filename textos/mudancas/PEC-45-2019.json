@@ -1,0 +1,44 @@
+{
+ "chave": "PEC-45-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-04-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1728369"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-07-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305786"
+   ],
+   "texto": "Trocou o imposto único sobre bens e serviços, dividido entre União, estados e municípios, por um imposto de estados e municípios e uma contribuição federal. Criou a Cesta Básica Nacional com alíquota zero, admitiu regimes diferenciados, criou o Fundo Nacional de Desenvolvimento Regional e marcou para 2033 o fim dos atuais impostos estaduais e municipais sobre consumo.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2023-07-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305786"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2023-12-20",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f446e0a5-9da2-4dd8-8498-b57b67c69c49"
+   ],
+   "texto": "Livrou energia elétrica e telecomunicações do imposto sobre bens nocivos à saúde ou ao meio ambiente, elevou de 3% para 5% a retenção do novo imposto de estados e municípios para redistribuição, fixou R$ 42 bilhões ao fundo regional em 2034, com mais nos anos seguintes, e deu até 2032 crédito da contribuição federal a projetos habilitados de veículos com motor elétrico.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5b87c5dbf9af",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "chave": "PL-2628-2022",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2022-10-18",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e392af7e-c99e-4c83-9de0-b9e403865e86"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-12-06",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/573192aa-ff76-43c4-a452-bf8e8a771b31"
+   ],
+   "texto": "Trocou a proibição de contas de crianças em redes sociais pela vinculação à conta de um responsável. Ampliou o dever já previsto de controle parental e passou a exigir prevenção contra conteúdos nocivos e, em serviços com pornografia, bloqueio de menores com verificação de idade. Tirou o dever de coibir a publicidade dirigida a crianças e as regras para a dirigida a adolescentes."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-12-06",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/573192aa-ff76-43c4-a452-bf8e8a771b31"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-08-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2983408"
+   ],
+   "texto": "Trocou a proibição das caixas de recompensa em jogos por condições para usá-las. Passou a exigir verificação de idade sem autodeclaração para conteúdo proibido a menores e aferição de idade por lojas de aplicativos e sistemas operacionais. Estendeu a adolescentes de até 16 anos o vínculo da conta a um responsável e incluiu uma autoridade administrativa autônoma para fiscalizar a lei.",
+   "parte": true
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-08-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2983408"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-08-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/81e79fc7-7171-494d-90be-58fef51ce15d"
+   ],
+   "texto": "Voltou a proibir as caixas de recompensa em jogos voltados a crianças e adolescentes ou de acesso provável por eles, nos termos da classificação indicativa. Passou a exigir a remoção, além da comunicação, de conteúdos de aparente exploração, abuso sexual, sequestro e aliciamento. Tirou da definição de conteúdo impróprio os serviços não recomendados para a faixa etária pela classificação indicativa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "022ab449b0d8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "chave": "PL-1315-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102262"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127169"
+   ],
+   "texto": "Incluiu direitos comerciais exclusivos da FIFA sobre marcas, ingressos e imagens, venda de produtos e bebidas alcoólicas em locais oficiais, proteção de marcas no INPI e indenização por publicidade e outras ações sem autorização da FIFA. Afastou a Lei Geral do Esporte, salvo alguns artigos. O prêmio às jogadoras que ganharam o bronze em 1988 passou a citar também a participação na Copa de 1991.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-05-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127169"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-05-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2df0f2b3-ee53-44c5-ab97-2146ba85b926"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6263790dd80d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

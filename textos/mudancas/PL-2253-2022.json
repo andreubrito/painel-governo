@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2253-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara, no Senado e na volta à Câmara",
+   "de": [
+    "texto inicial",
+    "2011-02-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=844337"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-03-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398266"
+   ],
+   "texto": "Passou a exigir boa conduta e exame criminológico para a progressão de regime e proibiu saída temporária e trabalho externo sem vigilância direta a condenados por crime hediondo ou com violência ou grave ameaça contra pessoa. Revogou hipóteses de saída temporária. Deixou de prever que a União forneça tornozeleiras e que o juiz possa optar por elas em casos de prisão preventiva."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "58336385d15a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

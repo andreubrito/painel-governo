@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3351-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470889"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-05-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2896440"
+   ],
+   "texto": "Tirou a perspectiva de gênero dos princípios das ações, que mantêm a de raça, e a menção a violência de gênero, racial ou capacitista, preservando a proteção contra qualquer violência. Incluiu que a manifestação de vontade da pessoa com deficiência terá suporte linguístico adequado, quando necessário."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7d9e14296de9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

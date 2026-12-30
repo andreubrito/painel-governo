@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1791-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-03-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1724504"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-02-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2377748"
+   ],
+   "texto": "Trocou a possibilidade de lotar os empregados em outras estatais pelo dever de aproveitá-los em empregos compatíveis, se não puderem ficar na compradora. Passou das distribuidoras da Eletrobras para as empresas públicas federais do setor elétrico, inclusive as já desestatizadas. Tirou a garantia de direitos e conquistas adquiridos e, dos contratos, as cláusulas de manutenção de postos e condições de trabalho e a opção de ficar na empresa."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-02-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2377748"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8f17eb8e-f68e-48c7-9aa2-faa43218f52d"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b43160b761de",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

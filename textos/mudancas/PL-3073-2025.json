@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3073-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942161"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991391"
+   ],
+   "texto": "Incluiu como furto qualificado o cometido contra bens que comprometam o funcionamento de órgãos públicos ou de prestadores de serviços públicos essenciais. Tirou cabos, fios e equipamentos de energia elétrica e telecomunicações da lista de produtos que aumentam a pena da receptação qualificada."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9979e74385db",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

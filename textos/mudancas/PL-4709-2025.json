@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4709-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004912"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3108892"
+   ],
+   "texto": "Tirou o crime por negligência grave com a credencial e aumentos de pena da fraude, como o de vítima idosa, com deficiência ou vulnerável. Incluiu canal da advocacia para avisar fraude em apps de mensagem, com medidas em até 2 horas, suspensão de linha usada no golpe e resposta dos bancos em até 30 minutos. Explicitou que não é crime o uso autorizado da credencial em serviços de apoio jurídico."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "02451cfc9fd2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

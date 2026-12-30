@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1151-2022",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2022-12-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479812"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-04-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b8cb8866-ad92-4578-8213-ef7eb80d9d71"
+   ],
+   "texto": "Tirou o reconhecimento da vegetação nativa como ativo financeiro, dispensou de licenciamento ambiental as concessões para conservação e restauração e trocou o plano anual de outorga florestal por um de quatro anos. Além do direito de vender créditos de carbono, já previsto, o contrato poderá transferir a titularidade deles ao concessionário, salvo em áreas de comunidades locais. O edital poderá reservar parte dessa receita ao poder concedente."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4eb34c6e09fd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
