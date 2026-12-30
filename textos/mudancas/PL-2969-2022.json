@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2969-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-12-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2223283"
+   ],
+   "para": [
+    "texto do substitutivo aprovado pelo Plenário da Câmara",
+    "2023-03-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2246579"
+   ],
+   "texto": "Limitou a transformação a cargos vagos e exigiu que os cargos em comissão criados por ela sejam ocupados só por servidores efetivos. Passou a exigir curso superior para o cargo de Técnico do Ministério Público da União e declarou os cargos de Analista e de Técnico essenciais à atividade jurisdicional. Incluiu que vantagens pessoais permanentes dos servidores não serão reduzidas nem absorvidas pelo reajuste."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0ed6e288c11d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

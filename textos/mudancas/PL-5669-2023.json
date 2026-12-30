@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5669-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363563"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3028835"
+   ],
+   "texto": "Tirou a pensão vitalícia de 1 salário mínimo para vítimas com sequelas de ataques em escolas, ou para a família em caso de morte, e a reserva mínima de 5% do Fundo Nacional de Segurança Pública para o programa. Trocou o Plano Nacional obrigatório pela orientação federal a planos estaduais e municipais opcionais. Passou a prever protocolos intersetoriais obrigatórios para ataques de violência extrema."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "37c9a4db4e49",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

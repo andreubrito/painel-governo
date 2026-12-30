@@ -1,0 +1,29 @@
+{
+ "chave": "PL-4188-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara, no Senado e na volta à Câmara",
+   "de": [
+    "texto inicial",
+    "2021-11-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2112509"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-10-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2341679"
+   ],
+   "texto": "Tirou o serviço de gestão especializada de garantias e deixou de acabar com o monopólio da Caixa nos penhores civis e de permitir executar imóvel dado em garantia real qualquer que fosse a dívida, mesmo de terceiro. Incluiu a tomada sem processo na Justiça de bens em alienação fiduciária, como veículos, se o contrato a previr em cláusula em destaque e após comprovado o atraso.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "070b98107a9f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

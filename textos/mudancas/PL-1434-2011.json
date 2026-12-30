@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1434-2011",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2011-05-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=876823"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-11-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2355314"
+   ],
+   "texto": "Trocou o fundo para estudantes de baixa renda do ensino superior, com doações de empresas dedutíveis do imposto, por uma política de assistência que inclui a educação profissional federal. Incluiu transporte, acessibilidade e apoio a estudantes pais e mães. Criou regras para a bolsa permanência: renda por pessoa de até 1 salário mínimo, limite que não vale para indígenas e quilombolas, cuja bolsa será ao menos o dobro."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9fef7d8135ce",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

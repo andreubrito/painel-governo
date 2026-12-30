@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-14-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-05-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2017826"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3017866"
+   ],
+   "texto": "Passou a exigir na aposentadoria dos agentes idade mínima de 57 anos (mulher) e 60 (homem), com 25 anos de contribuição e atividade, e criou transição, para quem já atua, que começa em 50 e 52 anos. Vedou contrato temporário ou terceirizado, salvo emergência em saúde pública. Fixou o prazo de 31 de dezembro de 2028 para admitir quem tem vínculo precário e passou por seleção pública."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b63576258b17",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

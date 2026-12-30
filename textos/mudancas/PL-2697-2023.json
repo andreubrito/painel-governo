@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2697-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-05-18",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a4f1a3fd-dc53-445a-81eb-74c2d65a5956"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2026-03-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/17516074-c5ff-43cb-b762-3f4a88a0a900"
+   ],
+   "texto": "Trocou a equiparação à exportação de compras e vendas de empresas das áreas de livre comércio por alíquota zero de PIS/Pasep e Cofins nas vendas feitas por empresas dessas áreas, para consumo ou industrialização nelas, sem citar Boa Vista e Bonfim. Fez o benefício alcançar operações desde os efeitos de uma regra de 2009. Estendeu a área de Brasiléia a Assis Brasil, Capixaba e Plácido de Castro."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3d3378f672ea",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3469-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2473030"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2896073"
+   ],
+   "texto": "Incluiu apoio financeiro contra queimadas em calamidade ou emergência, com crédito mesmo sem regularidade fiscal, com ressalvas (no FGTS, só débitos após 1º de maio de 2024); autorizou a União a entrar em fundo para infraestrutura atingida por clima extremo; isentou de Imposto de Renda e contribuições o fundo gerido por decreto de 2025; e permitiu repasses do Fundo Nacional de Meio Ambiente sem convênio, para incêndios e manejo de cães e gatos."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-05-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2896073"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-05-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b3ec42b5-c40f-4eb9-a31c-b810504a20bc"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5d2c016de0e4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,16 +1,4 @@
 {
- "PL-1315-2026": {
-  "situacao": "reprovado na segunda leitura",
-  "motivo": "A frase 'Passou a exigir, para o prêmio às jogadoras, o bronze de 1988 e a participação na Copa de 1991' apresenta o bronze como exigência nova. Na fonte, o ERA do art. 40 já exigia a medalha de bronze de 1988; a única condição que entrou foi ter participado da Copa do Mundo Feminina FIFA 1991.",
-  "assinatura": "6263790dd80d",
-  "em": "2026-12-30"
- },
- "PL-2159-2021": {
-  "situacao": "reprovado no teste",
-  "motivo": "etapa 1, texto: 4 frases (máximo 3); etapa 1, texto: não use 'o texto'",
-  "assinatura": "d9904e4210ca",
-  "em": "2026-12-30"
- },
  "PL-2403-2026": {
   "situacao": "reprovado na segunda leitura",
   "motivo": "A frase 'Manteve o aviso das escolas às autoridades de educação e saúde' conta como mantido o que mudou de alcance. Na versão anterior, esse aviso valia para os casos de alunos com 18 anos ou mais (os menores iam ao Conselho Tutelar). No texto novo, a condição 'nos casos que envolverem alunos com 18 anos ou mais' saiu, e o aviso passa a abranger todos os alunos.",
@@ -23,10 +11,10 @@
   "assinatura": "20e37ad45544",
   "em": "2026-12-30"
  },
- "PL-892-2025": {
-  "situacao": "reprovado no teste",
-  "motivo": "etapa 1, texto: nome 'Centro-Oeste' não está na fonte",
-  "assinatura": "d3c80e992374",
+ "PL-4497-2024": {
+  "situacao": "reprovado na segunda leitura",
+  "motivo": "Na etapa 2, o texto deixa de fora uma das mudanças de maior peso sobre quem é alcançado. O Senado tirou do artigo da ratificação imediata as exceções (a etapa 1 falava em 'com exceções') e, no inciso IX, estendeu a ratificação a quem está em litígio administrativo ou judicial em que a União reivindica o imóvel. A frase 'Tirou o limite de 15 módulos fiscais ... voltou o corte a 23 de outubro de 2015' não diz isso e deixa parecer que as exceções continuam. Além disso, 'Deu à União 5 anos para anular a ratificação' omite que o procedimento da União exige decreto de interesse social e prova de descumprimento da função social, ou via judicial.",
+  "assinatura": "c876e82eea5e",
   "em": "2026-12-30"
  }
 }

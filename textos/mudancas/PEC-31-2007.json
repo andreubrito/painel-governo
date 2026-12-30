@@ -1,0 +1,29 @@
+{
+ "chave": "PEC-31-2007",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2007-04-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=449540"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846245"
+   ],
+   "texto": "Tirou a reforma do imposto estadual sobre mercadorias e serviços. Incluiu desvinculação, até 2032, de 30% de contribuições, taxas e receitas patrimoniais da União, limite ao crescimento de gasto por nova vinculação de receita, parte do Fundeb ao tempo integral e indenizações fora do teto salarial conforme lei. Fixou a renda máxima para ter o abono salarial: 2 salários mínimos em 2025, depois corrigida pelo INPC, com piso de 1,5 salário mínimo.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6f384607dbce",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

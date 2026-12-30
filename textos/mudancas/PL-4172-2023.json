@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4172-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2319364"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-09-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2325730"
+   ],
+   "texto": "Incluiu a renegociação de dívidas do Fies vencidas havia mais de 360 dias em 30 de junho de 2023, com desconto de até 99% para inscritos no CadÚnico ou beneficiários do Auxílio Emergencial 2021 e de até 77% para os demais. Estendeu a retomada de obras às instituições federais de educação básica. Passou a considerar na priorização os municípios atingidos por desastres nos 10 anos anteriores."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c2d3247a2d5c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

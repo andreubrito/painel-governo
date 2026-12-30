@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3640-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2963629"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102760"
+   ],
+   "texto": "Tirou identidade de gênero e orientação sexual dos recortes dos dados e incluiu deficiência. Retirou dos dados os direitos sexuais e reprodutivos, a transparência salarial e o incentivo à contratação de mulheres. Incluiu índices de acesso a auxílio, resgate e abrigo em desastres e afrouxou de anual para até 2 anos o intervalo dos resultados que orientam as políticas de estados e municípios."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5b56aaaf0772",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

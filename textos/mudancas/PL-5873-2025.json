@@ -1,0 +1,30 @@
+{
+ "chave": "PL-5873-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2017-10-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1612085"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044424"
+   ],
+   "sem_tabela": true,
+   "texto": "Estendeu as regras à televisão pela internet e ao compartilhamento de vídeos, com exclusões. Trocou a cota brasileira, de ao menos 20% nas maiores empresas, por 10% do catálogo sob demanda, dispensada com mais de 700 obras brasileiras (metade independentes) ou, sem vínculo estrangeiro, com menos de 200.000 usuários. Elevou o teto da dedução da Condecine de 30% para 60% e o da multa a R$ 50.000.000,00, e fixou 9 semanas entre cinema e streaming.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "23fe86b21ea6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

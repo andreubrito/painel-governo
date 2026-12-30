@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1087-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868788"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013839"
+   ],
+   "texto": "Ampliou a redução parcial do imposto para rendas de até R$ 7.350,00 por mês, antes R$ 7.000,00, e R$ 88.200,00 por ano, antes R$ 84.000,00. Poupou da retenção lucros e dividendos apurados até 2025 e aprovados até 31 de dezembro de 2025, sob condições, e remessas a governos estrangeiros com reciprocidade, fundos soberanos e entidades de previdência. Mandou compensar as perdas de receita de Estados, Distrito Federal e Municípios."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-10-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013839"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-11-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/71b0152f-89e1-4d59-a5dd-66bdc3075b2b"
+   ],
+   "texto": "Deixou expresso que a indenização por danos materiais excluída do cálculo do imposto mínimo abrange também os danos corporais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f2dbb4970c33",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3984-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2973838"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3133694"
+   ],
+   "texto": "Incluiu pena de 20 a 40 anos, e multa, para o estupro de vulnerável e reduziu a proposta para o estupro, de 10 a 20 anos para 8 a 12 anos. Tirou a criação de um crime próprio para o estupro com abuso de autoridade, uso de droga ou em grupo e regras mais duras de progressão de regime. Proibiu visita íntima a preso condenado por estupro, estupro de vulnerável ou crime contra a mulher por razões da condição do sexo feminino."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "89c7b9df62b7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

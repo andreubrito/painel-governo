@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-210-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829571"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846074"
+   ],
+   "texto": "Incluiu a revogação da Lei Complementar nº 207, de 2024. Restringiu às emendas não impositivas o contingenciamento e o bloqueio de até 15% e tirou a autorização para o Executivo limitar a compensação de créditos tributários. Trocou a livre aplicação do superávit de certos fundos pelo possível uso para amortizar a dívida e tirou da lista os fundos Antidrogas, da Marinha Mercante e de Aviação Civil."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cf8ed6d328e6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

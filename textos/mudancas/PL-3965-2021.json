@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3965-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-11-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2102634"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-05-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2273716"
+   ],
+   "texto": "Incluiu a renovação da frota circulante entre os usos do dinheiro das multas de trânsito. Definiu que o custeio da habilitação de candidatos de baixa renda abrange as taxas e demais despesas de formação e de concessão do documento."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2023-05-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2273716"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-06-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923629"
+   ],
+   "texto": "Incluiu exame toxicológico negativo como condição para a primeira habilitação nas categorias A e B e permitiu posto de coleta para esse exame nas clínicas que fazem os exames de aptidão física e mental. Criou regras para transferir a propriedade de veículo integralmente por meio eletrônico, com contrato de compra e venda assinado eletronicamente e válido em todo o território nacional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8274ddfbb1a3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

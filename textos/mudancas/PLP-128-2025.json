@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-128-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2926623"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3069910"
+   ],
+   "texto": "Trocou o corte de ao menos 10% nos benefícios tributários, financeiros e creditícios por uma redução só dos tributários, com exceções, e vedou conceder, ampliar ou prorrogar estes acima de 2% do PIB, salvo com compensação. Exigiu metas e prazo em benefício tributário a empresas e mudou a CSLL de financeiras e o imposto sobre juros de capital próprio. Estendeu tributos de apostas ilegais a anunciantes e a financeiras que, avisadas, não as barrem."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-12-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3069910"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c9820dcd-6309-4009-86d7-5efeb6658e05"
+   ],
+   "texto": "Restringiu às deduções do sistema de Tributação em Bases Universais a exceção às novas exigências de prorrogação, que antes valia para o sistema, e explicitou que as regras tratam exclusivamente de benefícios da União."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "753c7924334f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

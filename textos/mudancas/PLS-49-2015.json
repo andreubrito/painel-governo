@@ -1,0 +1,28 @@
+{
+ "chave": "PLS-49-2015",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2015-02-25",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/96d69308-41b2-4bcd-a24e-5d6e026d82a8"
+   ],
+   "para": [
+    "texto aprovado em turno no Senado",
+    "2024-10-22",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c45383b5-92bd-4ff0-a6e8-2966b5a34ec1"
+   ],
+   "texto": "Passou a permitir a venda a partir de 90% do preço de capa nos 12 meses após o lançamento; antes, o preço era único por 1 ano. Excluiu da regra livros didáticos da educação básica e vendas de editoras a bibliotecas públicas e deixou de excluir as feiras de livros. Trocou as multas calculadas sobre o preço do livro, aplicadas pelo Procon, por multa de R$ 1.000 a R$ 2 milhões aplicada pelo juiz."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "018b156a047d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

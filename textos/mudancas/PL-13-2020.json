@@ -1,0 +1,28 @@
+{
+ "chave": "PL-13-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-02-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1853697"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-06-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2442969"
+   ],
+   "texto": "Criou o programa Brasil Semicondutores, autorizou BNDES e Finep a apoiar o setor, com crédito com IOF zero, e mudou o incentivo Padis. Fixou o fim dos incentivos em 31 de dezembro de 2029, prorrogado até 2073 se a lei de diretrizes orçamentárias dispensar o limite de 5 anos. Deixou de estender a certos bens de informática os multiplicadores de tecnologia nacional, qualquer que fosse a origem dela."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e49dd1599f46",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1019-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2004-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=222202"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-03-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864257"
+   ],
+   "texto": "Ampliou o registro opcional na carteira de identidade, antes só para surdez, à menção de deficiência em geral. Criou a Carteira Nacional de Identificação da Pessoa com Deficiência, gratuita, aceita em todo o país e com validade de no mínimo 5 anos. Adiou a entrada em vigor prevista no projeto, da data da publicação para 90 dias depois dela."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b16b2404a1cc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "chave": "PL-1440-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-03-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1718425"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2022-07-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2195878"
+   ],
+   "sem_tabela": true,
+   "texto": "Estendeu o Benefício Garantia-Safra a municípios do Norte e do Noroeste Fluminense. No Fundo de Desenvolvimento Econômico do Norte e do Noroeste Fluminense, restringiu as fontes a contribuições, doações e financiamentos de entidades privadas, sem as públicas, e tirou a possibilidade de a União dispor sobre contrapartidas do governo estadual."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2022-07-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2195878"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-07-15",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b20c8073-fb78-4498-bd6a-a9b960d14fc1"
+   ],
+   "texto": "Trocou o ministério ao qual o Fundo Garantia-Safra é vinculado: da Agricultura, Pecuária e Abastecimento para o do Desenvolvimento Agrário e Agricultura Familiar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "083220de332b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

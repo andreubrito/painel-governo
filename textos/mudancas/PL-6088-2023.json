@@ -14,26 +14,12 @@
     "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107885"
    ],
    "texto": "Passou a revogar também as alíneas do parágrafo que fixa a fração mínima de parcelamento do imóvel rural, além do outro parágrafo que o projeto já revogava."
-  },
-  {
-   "onde": "no Senado",
-   "de": [
-    "texto aprovado pela Câmara",
-    "2026-05-04",
-    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107885"
-   ],
-   "para": [
-    "texto aprovado pelo Senado",
-    "2026-12-18",
-    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d0eda362-38bf-4345-8e29-625f1621e348"
-   ],
-   "texto": "Passou a exigir que o imóvel rural tenha infraestrutura viária e energética adequada para que se aplique a fração mínima de parcelamento de 5.000 m²."
   }
  ],
  "fonte_lida_em": "2026-12-30",
  "escrito_em": "2026-12-30",
  "feito_por": "IA, a partir do texto oficial",
- "assinatura": "7f9990d981ed",
+ "assinatura": "a1591a8bcdf4",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",

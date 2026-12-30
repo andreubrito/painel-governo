@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1185-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-08-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479846"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2377925"
+   ],
+   "texto": "Incluiu acordo para dívidas por subvenções excluídas fora da regra anterior, com opção de 80% de desconto em até 12 parcelas, e mudou a base dos juros sobre capital próprio. Antecipou do quadragésimo oitavo para o vigésimo quarto mês o ressarcimento e tirou o corte das receitas após 2028. Criou, de 2024 a 2026, crédito presumido de PIS/Cofins ao transporte rodoviário regular de passageiros interestadual e intermunicipal não metropolitano."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9610159a5b6c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
