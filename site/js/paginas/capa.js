@@ -61,7 +61,7 @@
   }
   // a nota do dia abre o quadro. Só entra a de hoje: sem nota, com a de outro dia ou malfeita, o quadro fica como sempre foi. O texto vai escapado, e
   // a ligação só leva a página do site ou a agência oficial
-  const AGENCIA = /^https:\/\/(?:www\.camara\.leg\.br|www12\.senado\.leg\.br|agenciagov\.ebc\.com\.br|agenciabrasil\.ebc\.com\.br)\//;
+  const AGENCIA = /^https:\/\/(?:www\.camara\.leg\.br|www12\.senado\.leg\.br|agenciagov\.ebc\.com\.br|agenciabrasil\.ebc\.com\.br|www\.gov\.br\/agu)\//;
   function nota(t) {
     try {
       if (!t || t.dia !== P.hojeISO() || !t.frases.length) return '';

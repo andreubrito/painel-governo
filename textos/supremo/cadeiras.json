@@ -1,0 +1,10 @@
+{
+  "conferido_em": "2026-12-30",
+  "cadeiras": 11,
+  "ocupadas": 10,
+  "vagas": [
+    {"de": "Luís Roberto Barroso", "desde": "2025-10", "como": "aposentadoria",
+     "fonte": {"nome": "Agência Senado", "data": "2026-04-29", "url": "https://www12.senado.leg.br/noticias/materias/2026/04/29/indicacao-de-jorge-messias-ao-stf-e-rejeitada-pelo-senado"}}
+  ],
+  "vaga_de": {"MSF 7/2026": "Luís Roberto Barroso", "MSF 88/2023": "Rosa Weber", "MSF 34/2023": "Ricardo Lewandowski"}
+}

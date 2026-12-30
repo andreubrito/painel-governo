@@ -31,6 +31,41 @@ def _encolheu(novo, anterior, chave):
     return None
 
 
+def regras_do_supremo(pasta, r, hoje):
+    """As decisões do Supremo que a base do Senado registra (coleta/supremo.py) e o que se anota à mão sobre elas (textos/supremo). [(nível, mensagem)]."""
+    from tratamento import supremo as st
+    out, textos = [], os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "textos", "supremo")
+    decisoes, normas = _ler(pasta, "decisoes.json"), _ler(pasta, "normas.json")
+    n, com = len(decisoes), sum(1 for d in decisoes if d["normas"])
+    out.append(("ok" if n >= 250 else "erro", f"{n} decisões do Supremo desde 2023, publicadas no Diário Oficial"))
+    out.append(("ok" if com >= 0.95 * n else "erro", f"{com} delas dizem a norma julgada"))
+    novos = sorted({ef for d in decisoes for x in d["normas"] for _, ef in x["itens"] if not st.conhecido(ef)})
+    out.append(("aviso" if novos else "ok", f"efeito que a regra não conhece, mostrado como \"{st.EFEITOS['outro'].lower()}\": {'; '.join(novos[:4])}" if novos else "todos os efeitos registrados têm nome na tela"))
+    falta = {x["id"] for d in decisoes for x in d["normas"] if x["id"]} - set(normas)
+    out.append(("aviso" if falta else "ok", f"normas julgadas sem a ementa: {len(falta)}"))
+    trocadas = [st.acao(d["tipo"], d["numero"]) for d in decisoes if d["publicado"] and d["publicado"] < d["data"]]
+    out.append(("ok", f"data de julgamento errada na base, depois da publicação: {', '.join(trocadas) or 'nenhuma'}"))
+    ult = r.get("ultima_publicacao")
+    dias = (hoje - dt.date.fromisoformat(ult)).days if ult else None
+    # o Plenário para em julho e de 20/12 a 31/01, e a decisão leva umas três semanas até o Diário Oficial
+    out.append(("ok" if dias is not None and dias <= 75 else "aviso", f"a decisão mais nova saiu no Diário Oficial há {dias} dias"))
+    # o Supremo deu prazo para fazer ou refazer uma lei: ele tem de estar anotado, porque nem sempre o texto do acórdão ou a nota do Senado o trazem
+    c = _ler(textos, "prazos.json")
+    com_prazo, sem = {x["acao"]: x for x in c["prazos"]}, {x["acao"] for x in c["sem_prazo"]}
+    for d in decisoes:
+        acao, textos_da_acao = st.acao(d["tipo"], d["numero"]), [d["texto"], *(x.get("nota") for x in d["normas"])]
+        no_texto = st.prazo_no_texto(*textos_da_acao)
+        omissao = any(st.efeito(ef) == "omissao" for x in d["normas"] for ef in [x["efeito"], *(e for _, e in x["itens"])])
+        if acao not in com_prazo and acao not in sem and (omissao or st.prazo_no_texto(*textos_da_acao, ao_congresso=True)):
+            out.append(("aviso", f"{acao}, de {d['data'][8:]}/{d['data'][5:7]}/{d['data'][:4]}: falta conferir se o Supremo deu prazo ao Congresso (textos/supremo/prazos.json)"))
+        elif acao in sem and no_texto:
+            out.append(("erro", f"{acao}: está entre as ações sem prazo, e o texto diz {' '.join(f'{v} {k}' for k, v in no_texto.items())}"))
+        elif acao in com_prazo and no_texto and any(com_prazo[acao].get(k) != v for k, v in no_texto.items()):
+            out.append(("erro", f"{acao}: o texto do acórdão diz prazo de {' '.join(f'{v} {k}' for k, v in no_texto.items())}, e o anotado é outro"))
+    out += [("aviso", a) for a in r.get("avisos") or []]
+    return out
+
+
 def regra_materias(materias, arquivos):
     """Matérias em português que a lista do GDELT trouxe nesta coleta. Devolve (nivel, mensagem).
 
@@ -396,10 +431,18 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
                 dias = (hoje - dt.date.fromisoformat(ate[k][:10])).days if ate.get(k) else None
                 # nenhuma das quatro passa mais de quatro dias sem publicar, nem no recesso
                 (ok if por.get(k) and dias is not None and dias <= 4 else aviso)(f"Agência {nome}: {por.get(k) or 0} notícias" + ("" if dias is None else f", a última de {ate[k][8:10]}/{ate[k][5:7]}/{ate[k][:4]}"))
+            dias = (hoje - dt.date.fromisoformat(ate["agu"][:10])).days if ate.get("agu") else None
+            # só as notícias da Advocacia-Geral da União que citam o Supremo: em recesso do tribunal passam-se semanas sem nenhuma
+            (ok if por.get("agu") and dias is not None and dias <= 30 else aviso)(f"Advocacia-Geral da União: {por.get('agu') or 0} notícias" + ("" if dias is None else f", a última de {ate['agu'][8:10]}/{ate['agu'][5:7]}/{ate['agu'][:4]}"))
             for a in r.get("avisos") or []:
                 aviso(a)
             m = _encolheu(resumo, resumo_anterior, "noticias")
             (aviso if m else ok)(m or f"notícias guardadas: sem queda relevante; {r.get('na_fila') or 0} por ler")
+        elif fonte == "supremo":
+            for nivel, msg in regras_do_supremo(d, resumo or {}, hoje):
+                {"ok": ok, "aviso": aviso, "erro": erro}[nivel](msg)
+            m = _encolheu(resumo, resumo_anterior, "decisoes")
+            (erro if m else ok)(m or f"decisões do Supremo: sem queda relevante ({(resumo or {}).get('decisoes')})")
         elif fonte == "publicacoes":
             r = resumo or {}
             por, falta = r.get("com_publicacao") or 0, r.get("acervo_por_ler") or 0

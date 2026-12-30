@@ -13,7 +13,8 @@ from tratamento.manchetes import AGENCIAS
 TAMANHO = 1500
 # onde o texto começa e acaba na página de cada agência (conferido em 30/12/2026)
 TRECHO = {"camara": ('class="materia"', "materia__disclaimer"), "senado": ('id="materia"', "Reprodução autorizada mediante"),
-          "gov": ('id="data-publicacao"', "A reprodução é gratuita"), "brasil": ('class="conteudo-noticia"', 'class="footer-noticia"')}
+          "gov": ('id="data-publicacao"', "A reprodução é gratuita"), "brasil": ('class="conteudo-noticia"', 'class="footer-noticia"'),
+          "agu": ('id="parent-fieldname-text"', "Assessoria Especial de Comunicação Social da AGU")}
 _ULTIMA = {"brasil": 0.0}
 
 

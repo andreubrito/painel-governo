@@ -78,6 +78,7 @@
       [80, perdas, 'medida provisória perdeu a eficácia', 'medidas provisórias perderam a eficácia', a => [lProp(a.chave), ddmm(a.data), nomeOuResumo(a)]],
       [75, mps, 'medida provisória editada', 'medidas provisórias editadas', m => [lProp(m.chave), `vale até ${ddmm(m.prazo)}`, nomeOuResumo(m)]],
       [74, vetos, 'veto novo', 'vetos novos', v => [`<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(rotProp(v.chave))}</a>`, v.total ? 'total' : 'parcial', esc(v.assunto || v.ementa || '')]],
+      [72, h.supremo || [], 'decisão do Supremo no Diário Oficial', 'decisões do Supremo no Diário Oficial', x => [x.k ? lProp(x.k, x.n) : `<a href="/congresso/supremo">${esc(x.n)}</a>`, ddmm(x.p), esc(x.f)]],
       [70, altos, 'andamento de peso em proposição do Executivo', 'andamentos de peso em proposições do Executivo', a => [lProp(a.chave), esc(emFrase(a.rotulo)), nomeOuResumo(a)]],
       [65, vots, 'projeto teve votação nominal em Plenário', 'projetos tiveram votação nominal em Plenário', v => [P.lVot(v.id, v.rot), `${v.casa === 'camara' ? 'Câmara' : 'Senado'}, ${ddmm(v.data)}`, `${esc((v.fim || [])[1] || Q.resultado(v))}. ${nomeOuResumo({ apelido: v.ap, chave: v.prop, ementa: v.ementa })}`]],
       [30, mud, 'mudança nas bancadas', 'mudanças nas bancadas', m => [lParl(m.id, m.nome), ddmm(m.data), Q.trocou(m)]],
@@ -254,15 +255,21 @@
     return { tit: 'Mudanças nas bancadas', conta: pl(ms.length, 'mudança nas bancadas', 'mudanças nas bancadas'),
       html: `${Q.abre(ms.length, 9, k => `<ol class="lid lid--gente">${ms.slice(0, k).map(m => `<li>${pes(av(fotoPar(m.id), m.nome), lParl(m.id, m.nome), Q.trocou(m))}<span class="nada">${m.casa === 'camara' ? 'Câmara' : 'Senado'}, ${ddmm(m.data)}</span></li>`).join('')}</ol>`, { passo: 39 })}${ms.some(m => m.de) ? lk('/congresso/bancadas#trocas', 'Ver as trocas dos últimos 180 dias', 'ver') : ''}` };
   }
+  function blocoSupremo(h) {
+    const l = h.supremo || [];
+    if (!l.length) return { vazio: 'decisão do Supremo sobre norma federal' };
+    return { tit: 'No Supremo', conta: pl(l.length, 'decisão do Supremo no Diário Oficial', 'decisões do Supremo no Diário Oficial'),
+      html: `<ul class="itens">${l.slice(0, 5).map(x => `<li class="item item--sem-quando"><div class="item__o"><div class="item__tit">${x.k ? lProp(x.k, x.n) : esc(x.n)}</div><p class="item__txt">${esc(x.f)}. ${x.u ? `${esc(x.u.replace(/[.\s]+$/, ''))}. ` : ''}${x.a.map(([a, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join(' e ')}, de ${data(x.d)}${x.mais ? `, com efeito em mais ${pl(x.mais, 'norma', 'normas')}` : ''}.</p></div></li>`).join('')}</ul>${lk('/congresso/supremo', 'Ver as leis no Supremo', 'ver')}` };
+  }
   function novo(h, meta) {
-    const and = blocoAndamentos(h), mpvs = blocoMpvs(h), vots = blocoVotacoes(h), mud = blocoMudancas(h), todos = [and, mpvs, vots, mud];
+    const and = blocoAndamentos(h), mpvs = blocoMpvs(h), vots = blocoVotacoes(h), mud = blocoMudancas(h), sup = blocoSupremo(h), todos = [and, mpvs, vots, sup, mud];
     const cheios = todos.filter(b => b.html), vazios = todos.filter(b => !b.html);
     el('tDesde').innerHTML = `Novo desde <span class="nw">${diaSemana(h.desde)}, ${ddmm(h.desde)}</span>`;
     // o que entrou, contado; o que não teve registro, dito na mesma linha
     el('hojeDesde').textContent = `${cheios.length ? P.maiuscula(enumera(cheios.map(b => b.conta))) + '. ' : ''}${vazios.length ? `Sem ${enumera(vazios.map(b => b.vazio)).replace(/ e (?!.* e )/, ' nem ')}.` : ''}`;
     const bloco = b => `<h2>${b.tit}</h2>${b.sub ? `<p class="sub">${b.sub}</p>` : ''}${b.html}`;
     // as pessoas ocupam uma linha própria quando a coluna da direita já tem medidas provisórias ou votações
-    const lado = [mpvs, vots].filter(b => b.html), linhaDeGente = mud.html && (lado.length || !and.html);
+    const lado = [mpvs, vots, sup].filter(b => b.html), linhaDeGente = mud.html && (lado.length || !and.html);
     const direita = linhaDeGente || !mud.html ? lado : [mud];
     el('hojeNovo').innerHTML = (cheios.length ? fx(
       and.html ? `<div class="q ${direita.length ? 'g' : 'i'}">${bloco(and)}</div>` : '',
