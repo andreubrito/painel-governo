@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2384-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269041"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-07-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2301680"
+   ],
+   "texto": "Tirou as multas quando o Fisco vence no Carf por voto de qualidade; quem se manifestar para pagar em 90 dias fica sem juros de mora até o acordo, em até 12 parcelas. Nas dívidas mantidas por esse voto, dispensou garantia para a discussão judicial de quem tem capacidade de pagamento, com condições. Fixou em 100%, ou 150% na reincidência, a multa majorada e cancelou a parte de multas acima de 100% considerada confisco em decisões judiciais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "68c9b1db24b5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3607-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2015-02-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1303000"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3155388"
+   ],
+   "texto": "Trocou a dispensa de licitação pela inexigibilidade na compra de medicamentos hemoderivados ou de biotecnologia, mas só quando a instituição pública fornecedora for a única instituição pública a produzi-los no Brasil. A regra para o SUS passou da lei de licitações de 1993 para a de 2021."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "738d8a3c1470",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

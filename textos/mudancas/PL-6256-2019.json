@@ -1,0 +1,42 @@
+{
+ "chave": "PL-6256-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-12-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1840407"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2371250"
+   ],
+   "texto": "Tirou o objetivo de promover a linguagem inclusiva e proibiu novas formas de flexão de gênero e número contrárias à gramática, incluiu regras como frases curtas e em ordem direta e mandou cada órgão definir um encarregado em 90 dias. Dispensou Municípios com menos de 50.000 habitantes quando cumprir a lei exigir aumento de despesa."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-12-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2371250"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3026825"
+   ],
+   "texto": "Tirou a dispensa dos Municípios com menos de 50.000 habitantes, o prazo de 90 dias para definir o encarregado e a previsão de versão simples além da original. Nas comunicações a comunidades indígenas, trocou a recomendação de publicar também na língua delas pelo dever de fazê-lo, sempre que possível. Incluiu regras como preferir a voz ativa e testar a mensagem com o público."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1d13dd0e7225",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

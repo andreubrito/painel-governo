@@ -1,0 +1,56 @@
+{
+ "chave": "PL-3780-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2307331"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-11-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2355155"
+   ],
+   "texto": "Trocou as penas do texto inicial por 2 a 6 anos no furto e 6 a 10 anos no roubo, com 24 a 30 anos no roubo com morte. Incluiu mudanças nas penas de receptação e de interrupção de serviço de telecomunicação e criou os crimes de receptação de animal doméstico e de cessão de conta bancária para atividade criminosa."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-11-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2355155"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-03-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/00945bfc-f338-4f06-91ff-c658bb01dfeb"
+   ],
+   "texto": "Reduziu penas, como a do furto (de 2 a 6 para 1 a 6 anos), a do roubo (de 6 a 10 para 5 a 10), a do roubo com lesão grave (de 16 a 24 para 10 a 18) e a do furto de celular e computador (de 4 a 10 para 2 a 6). Incluiu penas próprias para furto de arma de fogo ou explosivos (4 a 10 anos) e de fios e cabos de energia ou telefonia (2 a 8 anos)."
+  },
+  {
+   "onde": "na volta à Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-03-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/00945bfc-f338-4f06-91ff-c658bb01dfeb"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3110116"
+   ],
+   "texto": "Aumentou penas: furto de animal, celular ou computador, de 2 a 6 para 4 a 10 anos; roubo, de 5 a 10 para 6 a 10; roubo com lesão grave, de 10 a 18 para 16 a 24; furto de veículo levado a outro Estado ou ao exterior, de 3 a 8 para 4 a 10; receptação, de 1 a 6 para 2 a 6; receptação de animal, de 2 a 6 para 3 a 8; e interrupção de telecomunicação, de 1 a 4 para 2 a 4."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f75b664a6e79",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

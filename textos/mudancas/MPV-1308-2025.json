@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1308-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-08-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969817"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e93d3954-8207-4696-bfc7-504779f0950e"
+   ],
+   "texto": "Incluiu como estratégicas obras de reconstrução e repavimentação de rodovias em conexões estratégicas, com análise em até 90 dias após os estudos. Tornou obrigatória a audiência pública, sem substituir a consulta a povos tradicionais. Passou a alterar a Lei nº 15.190, de 2025: fixou casos excluídos da licença LAC, como mineração (com exceções), área contaminada e remoção de população, e revogou um inciso sobre ela."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2cbeb6c5b39a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

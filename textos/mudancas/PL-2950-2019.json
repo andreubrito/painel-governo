@@ -1,0 +1,56 @@
+{
+ "chave": "PL-2950-2019",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2019-05-20",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/619dddd4-7a4d-469b-ae04-c56f676d73f0"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2020-02-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c91854fd-aa01-4ab6-885a-5d69a13834ac"
+   ],
+   "texto": "Incluiu os bens materiais, além de vidas humanas, animais e meio ambiente, entre o que os padrões de segurança de barragens devem proteger de acidentes e desastres."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2020-02-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c91854fd-aa01-4ab6-885a-5d69a13834ac"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-02-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2853660"
+   ],
+   "texto": "Criou a política de animais resgatados, com deveres para União, estados e municípios. Passou a impor medidas de proteção a empreendimentos sujeitos a licenciamento ambiental e trocou o enquadramento do descumprimento em um crime específico pelas sanções penais e administrativas da legislação. Obrigou empreendimentos de impacto significativo com risco a animais a apoiar centro de triagem e tirou os bens materiais da segurança de barragens."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2025-02-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2853660"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-02-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3c655144-d36d-45c8-a595-88084e8b454a"
+   ],
+   "texto": "Deixou de obrigar o empreendedor a apoiar centro de triagem de animais silvestres e a restringir o acesso de animais a áreas de maior risco. Tirou o dever de aproveitar as carcaças para fins científicos ou didáticos. Limitou as sanções ao descumprimento de medidas determinadas pelo órgão competente."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "441d9420bc80",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

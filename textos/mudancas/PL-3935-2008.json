@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3935-2008",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2008-08-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=594922"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040460"
+   ],
+   "texto": "Trocou a licença-paternidade de 15 dias por 10, 15 e 20 dias, em etapas (20 sujeitos a meta fiscal), com um terço a mais se a criança tiver deficiência. Criou o salário-paternidade e permitiu dividir a licença em 2 períodos, salvo morte da mãe. Estendeu a proteção contra demissão sem justa causa ao período da licença, até 1 mês após, e deu licença igual à da mãe ao pai que adota sozinho ou quando não há mãe no registro."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d190116035f6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

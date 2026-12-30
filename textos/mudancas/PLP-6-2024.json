@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-6-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-02-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390076"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3101776"
+   ],
+   "texto": "Trocou o desmembramento simplificado, só para solucionar conflitos territoriais, por normas gerais sem essa limitação, que não valem para conflitos entre Estados. Limitou a 15 anos o período para desmembrar, passou a exigir análise econômico-financeira e fiscal no estudo de viabilidade e tirou a proibição de nova consulta por quatro anos quando a Assembleia rejeita convocar o plebiscito."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-03-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3101776"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-03-27",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3e9e7838-21ca-44e7-a7c6-d05a1ae51593"
+   ],
+   "texto": "Deixou expresso que o município que recebe a área desmembrada deve ser limítrofe daquele que a perde."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1315ccc6ddba",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

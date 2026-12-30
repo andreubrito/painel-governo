@@ -1,0 +1,28 @@
+{
+ "chave": "PL-8184-2017",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2017-08-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1583953"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841333"
+   ],
+   "texto": "Criou portabilidade automática do salário, débito de parcelas em conta de outra instituição e aviso 30 dias antes de mudar juros do rotativo. Criou crédito com juros menores que pode prever débito irrevogável e penhora integral de valores listados no Código de Processo Civil acima de 20 salários mínimos; com atraso comprovado, o credor pode pedir penhora liminar de bens móveis e desses valores. Tirou o cadastro automático em banco de dados."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2dd4ac83f7ce",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

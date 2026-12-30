@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1174-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-05-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479835"
+   ],
+   "para": [
+    "texto aprovado na comissão mista",
+    "2023-08-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2314465"
+   ],
+   "sem_tabela": true,
+   "texto": "Incluiu a educação profissionalizante e passou a permitir no pacto obras sob tomada de contas especial, sem prejuízo da apuração de responsabilidade. Proibiu empresas inidôneas nas licitações e deu prioridade a escolas que atendam comunidades rurais, indígenas e quilombolas. Permitiu a quem concluiu obras com recursos próprios pedir ressarcimento e, nas repactuações, construir em outro local se o anterior não estiver mais disponível."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "514203986437",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

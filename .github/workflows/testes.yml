@@ -147,6 +147,9 @@ jobs:
       - name: Publicações dos ministérios (o que entra, a série, o título, a data e a capa, em casos fictícios e nas fichas do dia)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_publicacoes.py --recortes dados/recortes
+      - name: Leis no Supremo (o que cada efeito quer dizer, a lei e o projeto dela, os prazos e as cadeiras, em casos reais e nos recortes do dia)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_supremo.py --recortes dados/recortes
       - name: Texto do dossiê (número fora do fato citado reprova o documento)
         if: steps.rede.outputs.trocar != 'sim'
         run: node testes/dossie_texto.js

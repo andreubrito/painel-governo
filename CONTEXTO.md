@@ -480,7 +480,7 @@ O André achou o Hoje da capa "pouco estruturado", pediu "um contorno melhor" e 
 
 ## O que mudou no projeto e o que estava em jogo (30/12/2026)
 
-Pedido do André em 30/12/2026, com o passado incluído, em blocos que ele aprova um a um. Os três blocos (250, 591 e 550 itens) estão em `textos/`, e o passado está completo, menos 66 projetos do bloco 3 que ainda esperam a segunda leitura ou a reescrita. Falta a rotina semanal, só com o que ganhou texto novo ou foi votado.
+Pedido do André em 30/12/2026, com o passado incluído, em blocos que ele aprova um a um. Os três blocos (250, 591 e 550 itens) estão em `textos/` e o passado está completo: 1.087 projetos (64 só pela regra fixa) e 330 votações. Três projetos ficaram sem texto por reprovarem de novo na segunda leitura (PL 4497/2024, PL 4293/2025 e PL 2403/2026), com o motivo em `textos/mudancas/sem-texto.json`. Falta a rotina semanal, só com o que ganhou texto novo ou foi votado.
 
 - **O que mudou no projeto** (ficha, `mudou()` em `site/js/paginas/proposicao.js`): uma linha por etapa (na Câmara, no Senado, na volta à Câmara), com o link das duas versões comparadas. `ferramentas/explica/mudancas.py` acha as versões oficiais e compara artigo por artigo; o Sonnet escreve só sobre o que ficou diferente. Os textos ficam em `textos/mudancas/<chave>.json`, e `ler_mudancas()` em `scripts/montar_site.py` os põe nas mesmas fatias dos resumos. `igual` e `redacao` são do programa ou do redator que não achou efeito; `parte` avisa que mudou mais do que coube, e `sem_tabela`, que os valores do anexo não foram comparados.
 - **O que estava em jogo** (página da votação, listas e ficha do parlamentar): `recortes/em_jogo.py` diz, por regra fixa, o que o sim e o não faziam em todas as votações nominais. **O sentido do voto nunca é escrito por IA.** Nos destaques e emendas, o que o trecho fazia vem de `textos/votacoes/<votação>.json`; sem texto aprovado, fica só a regra. `testes/conferir_em_jogo.py` compara o sentido com o resultado oficial de cada destaque e roda em todo pedido de revisão.
@@ -594,6 +594,20 @@ Pedido do André em 30/12/2026: uma aba com os documentos e estudos que os próp
 - **Se falha.** O gov.br corta parte das conexões quando a leitura é muita. O portal que cai no meio guarda as páginas já lidas e volta à fila até quatro vezes na mesma rotina; mudar `LEITURA` faz todos recomeçarem o acervo sem perder a lista. Portal fora do ar mantém a lista anterior, com a data na ficha. Sem a fonte inteira, vale a coleta anterior.
 - **Testes.** `testes/conferir_publicacoes.py` e o bloco `publicacoes` de `testes/navegador.js`.
 - **A acompanhar.** A regra lê título e pasta, e não o conteúdo: título vago pode ficar de fora ou no tipo errado. Com a troca de ministros em 05/01/2027, portal que mudar de endereço aparece em `/dados` como sem resposta, e a correção é no `site` de `pastas.json`.
+
+## Leis no Supremo (30/12/2026)
+
+Pedido do André em 30/12/2026, às 14h32; às 16h37 ele escolheu, entre três caminhos, tratar o Supremo como a última etapa da lei, dentro do Congresso.
+
+- **Onde está.** `/congresso/supremo`, a oitava e última aba do Congresso (ano, resultado, norma feita desde 2023 e texto na URL); a etapa “No Supremo”, no fim de “O caminho”, na ficha do projeto ou da medida provisória; “As cadeiras do Supremo”, em `/governo?aba=indicacoes`; “Prazos que o Supremo deu”, em `/congresso/prazos?aba=supremo`; e a decisão que acabou de sair no Diário Oficial em Hoje e nos fatos da nota do dia.
+- **Fonte** (`coleta/supremo.py`; endereços e data do teste no cabeçalho). A base de legislação do Senado, aberta e sem chave: ADI, ADPF e ADO julgadas desde 2023, com o texto, o Diário Oficial, a norma, o artigo, o efeito e a nota. Os sites do Supremo recusam leitura automática, e o `in.gov.br` a proíbe: não use nem tente contornar.
+- **O que falta na base.** As ações declaratórias (ADC), as liminares de um só ministro, os recursos e tudo o que ainda vai a julgamento. Também falta decisão que deveria estar: o marco temporal (Lei 14.701/2023), a ADI 7.697 e a ADI 7.635, em 30/12. O caminho para medir e cobrir isso é o INLABS, da Imprensa Nacional, que pede cadastro.
+- **As palavras** (`tratamento/supremo.py`, escrito para o leitor em `/sobre#supremo`). Cada expressão da base vira uma palavra por regra fixa ("Derrubou", "Manteve", "Fixou como se deve ler"); expressão nova sai como "Deu novo tratamento" e avisa em `/dados`. Ações julgadas no mesmo dia, com o mesmo texto, são um julgamento só: a aba conta ações no quadro do ano e julgamentos na lista. O nome da lei casa com o da ficha por `norma`.
+- **O que se confere à mão** está em `textos/supremo/`, com o `LEIA-ME.md`: os nove prazos dados ao Congresso, com o que ele fez de cada um, e as cadeiras. Conferir de novo quando `/dados` avisar, quando um projeto da lista virar lei e quando um ministro sair.
+- **Notícias.** A Advocacia-Geral da União entrou no coletor de manchetes só com o que trata do Supremo; liga-se à ficha pelo número da lei citada e aparece na aba. A notícia dela que não é do Supremo não entra em ficha nenhuma.
+- **De fora, por escolha:** processo criminal, placar de ministro, impeachment, previsão de resultado e lei estadual.
+- **Medido em 30/12:** 260 ações em 221 julgamentos; em 2026, 36 ações em 32. A decisão leva perto de 18 dias do julgamento ao Diário Oficial, e a base a registra no mesmo dia.
+- **Testes.** `testes/conferir_supremo.py` (com `--recortes dados/recortes`, confere o publicado; com `--fonte 8`, compara oito decisões com o Senado) e o bloco `supremo` de `testes/navegador.js`.
 
 ## Nota do dia na capa (30/12/2026)
 

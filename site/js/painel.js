@@ -6,7 +6,7 @@
   const CASAS = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' };
   const FONTES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional', tse: 'TSE', discursos: 'Discursos', emendas: 'Portal da Transparência',
     municipios: 'IBGE', empenhos: 'Portal da Transparência (empenhos de emendas)', transferencias: 'Portal da Transparência (repasses)', eleicoes: 'TSE (eleitos e votos por município)', historico: 'TSE (prefeitos desde 2004 e 2º turno desde 2002)', carreiras: 'TSE e Câmara dos Deputados (candidaturas e cargos)',
-    bolsa_familia: 'Ministério do Desenvolvimento e Assistência Social', mcmv: 'Ministério das Cidades', mais_medicos: 'Ministério da Saúde', novo_pac: 'Transferegov.br (Novo PAC)', cauc: 'Tesouro Nacional (CAUC)', orcamento: 'Ministério do Planejamento e Orçamento (Siop)', ministerios: 'Siorg (órgãos do governo federal)', titulares: 'e-Agendas (Controladoria-Geral da União)', agendas: 'e-Agendas (Controladoria-Geral da União)', viagens: 'Portal da Transparência (Controladoria-Geral da União)', manchetes: 'Agência Câmara, Agência Senado, Agência Gov e Agência Brasil', publicacoes: 'Portais dos ministérios no gov.br e Biblioteca da Funag', carta: 'IBGE (base cartográfica)', perfil: 'IBGE, Atlas do Desenvolvimento Humano, Inep, Ministério da Saúde e Tesouro Nacional',
+    bolsa_familia: 'Ministério do Desenvolvimento e Assistência Social', mcmv: 'Ministério das Cidades', mais_medicos: 'Ministério da Saúde', novo_pac: 'Transferegov.br (Novo PAC)', cauc: 'Tesouro Nacional (CAUC)', orcamento: 'Ministério do Planejamento e Orçamento (Siop)', ministerios: 'Siorg (órgãos do governo federal)', titulares: 'e-Agendas (Controladoria-Geral da União)', agendas: 'e-Agendas (Controladoria-Geral da União)', viagens: 'Portal da Transparência (Controladoria-Geral da União)', manchetes: 'Agência Câmara, Agência Senado, Agência Gov, Agência Brasil e Advocacia-Geral da União', supremo: 'Senado Federal (decisões do Supremo no Diário Oficial)', publicacoes: 'Portais dos ministérios no gov.br e Biblioteca da Funag', carta: 'IBGE (base cartográfica)', perfil: 'IBGE, Atlas do Desenvolvimento Humano, Inep, Ministério da Saúde e Tesouro Nacional',
     prefeitos_tse: 'TSE (prefeitos e dirigentes de partido)', cadsuas: 'CadSUAS (MDS)', digisus: 'DigiSUS (Ministério da Saúde)', diarios_municipais: 'Diários oficiais dos municípios', noticias_prefeitos: 'Imprensa (Projeto GDELT)', sites_prefeituras: 'Sites das prefeituras' };
   const UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
   // "de Pernambuco", "da Bahia", "do Acre"
@@ -340,7 +340,7 @@
       if (!ls.length) { caixa.innerHTML = `<p class="vazio">${vazio}</p>`; return; }
       const ordenaveis = op.colunas.filter(c => !c.semOrdem);
       const semOrdemEscolhida = !(st.col && ordenaveis.some(c => c.id === st.col));
-      const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label class="campo"><span>Ordenar por</span><select class="sel" data-ordem>${semOrdemEscolhida ? '<option value="">ordem da fonte</option>' : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rotOrdem || c.rot)}</option>`).join('')}</select></label>`
+      const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label class="campo"><span>Ordenar por</span><select class="sel" data-ordem>${semOrdemEscolhida ? `<option value="">${esc(op.rotOrdem || 'ordem da fonte')}</option>` : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rotOrdem || c.rot)}</option>`).join('')}</select></label>`
         + `<button class="bt" type="button" data-dir aria-label="Inverter a ordem, agora ${st.dir === 'asc' ? 'crescente' : 'decrescente'}"${semOrdemEscolhida ? ' disabled' : ''}>${st.dir === 'asc' ? '▲' : '▼'}</button></span>` : '';
       let corpo;
       if (blocos) {
@@ -660,6 +660,7 @@
     ['/congresso/prazos', 'Prazos', 'Medidas provisórias, sanção e vetos, por data', 'prazos|prazo|vencimentos'],
     ['/congresso/prazos?aba=mpv', 'Medidas provisórias', 'Quando vence cada uma', 'medidas provisorias|medida provisoria|mp|mps|mpv'],
     ['/congresso/prazos?aba=sancao', 'Sanção ou veto', 'O que espera a decisão do presidente', 'sancao|sancao ou veto|sancoes'],
+    ['/congresso/prazos?aba=supremo', 'Prazos que o Supremo deu ao Congresso', 'As leis que faltam e o que o Congresso fez', 'prazos do supremo|prazo do supremo|prazos do stf|omissao|omissao legislativa|ado'],
     ['/congresso/prazos?aba=vetos', 'Vetos', 'O que o Congresso ainda vai votar', 'vetos|veto|vetos presidenciais'],
     ['/congresso/semana', 'O que se votou', 'Semana a semana, na Câmara e no Senado', 'o que se votou|semana|semanas|balanco da semana'],
     ['/congresso/votacoes', 'Votações e voto com o governo', 'Quem votou como', 'votacoes|votacao|votos|votacoes nominais|votou|governismo|voto com o governo'],
@@ -671,6 +672,7 @@
     ['/congresso/bancadas#camara-blocos', 'Blocos e federações', 'Quem forma cada um', 'blocos|bloco|federacoes|federacao'],
     ['/congresso/bancadas#trocas', 'Trocas de partido', 'Quem mudou nos últimos seis meses', 'trocas de partido|troca de partido|mudancas de partido|migracao partidaria'],
     ['/congresso/bancadas?aba=comissoes', 'Comissões', 'Quem preside e quem compõe cada uma', 'comissoes|comissao|comissoes permanentes'],
+    ['/congresso/supremo', 'Leis no Supremo', 'O que caiu e o que ficou, com o artigo e a data', 'supremo|stf|supremo tribunal federal|leis no supremo|no supremo|inconstitucionalidade|inconstitucional|adi|adpf|acoes no supremo|decisoes do supremo'],
     ['/governo', 'Ministérios', 'Quem está à frente, orçamento, emendas e pedidos de convocação', 'governo|ministerios|ministerio|ministros|ministro|ministra|ministras|esplanada|orcamento dos ministerios|orcamento'],
     ['/governo?aba=convocacoes', 'Pedidos de convocação', 'Ministros chamados a se explicar no Congresso', 'pedidos de convocacao|convocacao|convocacoes|convocacao de ministro|convocacoes de ministros'],
     ['/governo?aba=requerimentos', 'Requerimentos de informação', 'O que o Congresso perguntou aos ministérios e espera resposta', 'requerimentos de informacao|requerimento de informacao|requerimentos|requerimento|ric|pedidos de informacao|respostas vencidas'],
@@ -678,6 +680,7 @@
     ['/governo?aba=viagens', 'Viagens dos ministros', 'Para onde cada ministro foi, por quê e quanto custou', 'viagens dos ministros|viagens de ministros|viagens|viagem de ministro'],
     ['/governo?aba=publicacoes', 'Publicações dos ministérios', 'Estudos, relatórios, cartilhas e boletins, com a capa e o link', 'publicacoes dos ministerios|publicacoes|publicacao|estudos|estudo|relatorios|cartilhas|cartilha|boletins|boletim|livros|documentos dos ministerios|notas tecnicas'],
     ['/governo?aba=indicacoes', 'Indicações ao Senado', 'Embaixadas, agências e tribunais, e a fila de espera', 'indicacoes ao senado|indicacoes|indicacao|sabatinas|sabatina|embaixadores|embaixador|agencias reguladoras'],
+    ['/governo?aba=indicacoes#supremo', 'As cadeiras do Supremo', 'Quem foi indicado, a vaga e o placar no Senado', 'cadeiras do supremo|ministros do supremo|ministro do supremo|ministros do stf|vaga no supremo|vaga no stf|indicado ao supremo'],
     ['/emendas', 'Emendas parlamentares', 'Quanto foi empenhado e pago', 'emendas|emenda|emendas parlamentares|orcamento'],
     ['/emendas?aba=autores', 'Emendas por autor', 'Todos os autores, do maior ao menor', 'emendas por autor|emendas por parlamentar|emendas por deputado|emendas por senador'],
     ['/emendas?aba=partidos', 'Emendas por partido', 'Quanto cada bancada empenhou', 'emendas por partido'],

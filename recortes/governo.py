@@ -23,7 +23,7 @@ from collections import Counter, defaultdict
 
 import duckdb
 
-from recortes import ministros, publicacoes
+from recortes import ministros, publicacoes, supremo
 from recortes.emendas import DESDE, ano_da_vez
 from recortes.gerar import curto
 from recortes.leitura import DELIBERACOES, EM_ANDAMENTO
@@ -343,7 +343,7 @@ def gerar(r, gravar):
                                      "fonte": f_orc, "fontes": {"orc": f_orc, "pastas": f_pas, "titulares": f_tit, "em": f_em, "conv": f_con, "ind": f_ind}})
     gravar(r.saida, "governo/convocacoes.json", {"grupos": [_compacto(g) for g in grupos], "situacoes": SITUACOES, "por_ano": dict(sorted(por_ano.items())),
                                                  "orgaos": r._orgaos(ondes), "pastas": {p["slug"]: p["curto"] for p in pastas.lista}, "fonte": f_con})
-    gravar(r.saida, "governo/indicacoes.json", {"itens": inds, "pastas": {p["slug"]: p["curto"] for p in pastas.lista}, "fonte": f_ind})
+    gravar(r.saida, "governo/indicacoes.json", {"itens": inds, "pastas": {p["slug"]: p["curto"] for p in pastas.lista}, "supremo": supremo.Supremo.cadeiras(inds), "fonte": f_ind})
 
     temas = r.nomes_temas
     for p in pastas.lista:

@@ -41,12 +41,12 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RAIZ)
 
 from coleta import (agendas, cadsuas, camara, carreiras, carta, cauc, congresso, diarios_municipais, digisus, discursos, eleicoes, emendas, empenhos, fontes, governo, historico, http,  # noqa: E402
-                    manchetes, mapas, municipios, noticias_prefeitos, orcamento, perfil, prefeitos_tse, programas, publicacoes, senado, sites_prefeituras, transferencias, tse)
+                    manchetes, mapas, municipios, noticias_prefeitos, orcamento, perfil, prefeitos_tse, programas, publicacoes, senado, sites_prefeituras, supremo, transferencias, tse)
 from recortes.prefeitos import guardar_registro  # noqa: E402
 from validacao.regras import validar_fonte, validar_recortes  # noqa: E402
 
 FONTES = ["camara", "senado", "congresso", "tse", "discursos", "emendas", "municipios", "perfil", "mapas", "carta", "empenhos", "transferencias", "eleicoes", "historico", "carreiras",
-          "bolsa_familia", "mcmv", "mais_medicos", "novo_pac", "cauc", "orcamento", "ministerios", "titulares", "agendas", "viagens", "manchetes", "publicacoes",
+          "bolsa_familia", "mcmv", "mais_medicos", "novo_pac", "cauc", "orcamento", "ministerios", "titulares", "agendas", "viagens", "manchetes", "supremo", "publicacoes",
           # quem está no cargo de prefeito; o leitor de sites vem por último, porque começa por quem as outras não confirmaram
           "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras"]
 # Os repasses vão no fim e com mais tempo: a CGU limita os pedidos, e a primeira leitura dos 48 meses leva uns 12 minutos.
@@ -58,7 +58,7 @@ ORDEM = [f for f in FONTES if f not in POR_ULTIMO] + list(POR_ULTIMO)
 PRAZO_PROPRIO = {"transferencias": 1500, "historico": 1500, "carreiras": 1500, "publicacoes": 1500}
 # Fontes de servidores diferentes são lidas ao mesmo tempo; do mesmo servidor, uma de cada vez, porque quase todos limitam os pedidos por
 # endereço. Fonte que não está aqui tem servidor só dela
-SERVIDORES = {"camara": "camara", "senado": "senado", "congresso": "senado", "discursos": "camara senado", "manchetes": "camara senado", "carreiras": "tse camara", "tse": "tse", "eleicoes": "tse", "historico": "tse", "prefeitos_tse": "tse",
+SERVIDORES = {"camara": "camara", "senado": "senado", "congresso": "senado", "supremo": "senado", "discursos": "camara senado", "manchetes": "camara senado", "carreiras": "tse camara", "tse": "tse", "eleicoes": "tse", "historico": "tse", "prefeitos_tse": "tse",
               "municipios": "ibge tse", "perfil": "ibge", "mapas": "ibge", "carta": "ibge", "emendas": "cgu", "empenhos": "cgu", "transferencias": "cgu", "agendas": "cgu", "viagens": "cgu", "bolsa_familia": "mds", "cadsuas": "mds"}
 # De quem cada fonte lê o dado. Além de vir depois, ela não pode ler no instante em que o dado da outra é trocado: por isso o Congresso espera a
 # Câmara, que consulta a leitura anterior dele
@@ -66,7 +66,7 @@ PRECISA = {"senado": ("camara",), "congresso": ("camara",), "discursos": ("camar
            "sites_prefeituras": ("municipios", "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos")}
 # Mudam uma vez por dia, por semana ou por mês: só a rotina completa consulta
 SO_NA_COMPLETA = ("tse", "discursos", "municipios", "perfil", "mapas", "carta", "transferencias", "eleicoes", "historico", "carreiras", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac",
-                 "ministerios", "agendas", "viagens", "publicacoes", "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras")
+                 "ministerios", "agendas", "viagens", "supremo", "publicacoes", "prefeitos_tse", "cadsuas", "digisus", "diarios_municipais", "noticias_prefeitos", "sites_prefeituras")
 # Coletores com a mesma chamada: coletar(destino, cfg, hoje, log, base_anterior). Emendas, empenhos, CAUC e orçamento entram também nas
 # rotinas rápidas, porque só baixam quando a fonte trocou o arquivo; o do CAUC sai por volta das 8h, e o do orçamento, das 9h30, depois da
 # completa. Os titulares dos ministérios entram para a troca de ministro aparecer no mesmo dia: são quatro segundos de leitura. As manchetes
@@ -76,7 +76,7 @@ SIMPLES = {"congresso": congresso.coletar, "emendas": emendas.coletar, "empenhos
            "transferencias": transferencias.coletar, "eleicoes": eleicoes.coletar, "historico": historico.coletar, "carreiras": carreiras.coletar, "bolsa_familia": programas.bolsa_familia,
            "mcmv": programas.mcmv, "mais_medicos": programas.mais_medicos, "novo_pac": programas.novo_pac, "cauc": cauc.coletar,
            "orcamento": orcamento.coletar, "ministerios": governo.ministerios, "titulares": governo.titulares, "agendas": agendas.agendas, "viagens": agendas.viagens,
-           "manchetes": manchetes.coletar, "publicacoes": publicacoes.coletar,
+           "manchetes": manchetes.coletar, "supremo": supremo.coletar, "publicacoes": publicacoes.coletar,
            "prefeitos_tse": prefeitos_tse.coletar, "cadsuas": cadsuas.coletar, "digisus": digisus.coletar, "diarios_municipais": diarios_municipais.coletar,
            "noticias_prefeitos": noticias_prefeitos.coletar, "sites_prefeituras": sites_prefeituras.coletar}
 FUSO = dt.timezone(dt.timedelta(hours=-3))

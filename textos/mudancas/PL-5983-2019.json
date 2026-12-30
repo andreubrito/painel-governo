@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5983-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2003-07-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=150115"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2019-10-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1825081"
+   ],
+   "texto": "Passou a exigir pelo menos 5 anos de prática comprovada e ininterrupta de quem atua sem os diplomas ou o título de especialista previstos. Tirou a habilitação por curso livre ou exame de suficiência e a autorização para criar o Conselho Federal de Acupuntura. Assegurou a outras profissões da saúde procedimentos específicos da acupuntura, se previsto por seus conselhos e com curso de extensão."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2019-10-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1825081"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a19798e-d3da-49cc-b742-2818d1a65ba6"
+   ],
+   "texto": "Tirou a declaração de que o exercício da acupuntura é livre em todo o território nacional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6068d4695f30",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

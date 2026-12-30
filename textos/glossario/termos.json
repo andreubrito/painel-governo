@@ -1,7 +1,7 @@
 {
- "sobre": "Glossário do painel. Textos escritos em linguagem simples a partir das fontes oficiais citadas em cada termo; nenhum número vem de IA. Conferido de 15/12 a 29/12/2026.",
+ "sobre": "Glossário do painel. Textos escritos em linguagem simples a partir das fontes oficiais citadas em cada termo; nenhum número vem de IA. Conferido de 15/12 a 30/12/2026.",
  "conferido_em": "2026-12-15",
- "conferido_ate": "2026-12-29",
+ "conferido_ate": "2026-12-30",
  "grupos": [
   {
    "id": "tipos",
@@ -14,6 +14,10 @@
   {
    "id": "plenario",
    "nome": "Plenário e votação"
+  },
+  {
+   "id": "supremo",
+   "nome": "Leis no Supremo"
   },
   {
    "id": "partidos",
@@ -1143,6 +1147,45 @@
      "de": "cn",
      "id": "acordo_de_liderancas",
      "ref": "RICD, art. 150, parágrafo único; RISF, art. 412, III"
+    }
+   ]
+  },
+  {
+   "id": "adi",
+   "termo": "ADI",
+   "nome": "Ação direta de inconstitucionalidade",
+   "grupo": "supremo",
+   "def": "Ação em que o Supremo Tribunal Federal decide se uma lei ou outra norma, federal ou estadual, contraria a Constituição. Só pode ser proposta por quem a Constituição lista, como o Presidente da República, as Mesas da Câmara e do Senado, os governadores, o procurador-geral da República e os partidos com representação no Congresso.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "arts. 102, I, a, e 103"
+    }
+   ]
+  },
+  {
+   "id": "adpf",
+   "termo": "ADPF",
+   "nome": "Arguição de descumprimento de preceito fundamental",
+   "grupo": "supremo",
+   "def": "Ação em que o Supremo Tribunal Federal examina se foi desrespeitado um preceito fundamental, isto é, uma regra essencial da Constituição.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 102, § 1º"
+    }
+   ]
+  },
+  {
+   "id": "ado",
+   "termo": "ADO",
+   "nome": "Ação direta de inconstitucionalidade por omissão",
+   "grupo": "supremo",
+   "def": "Ação que aponta a falta de uma lei ou de outra medida necessária para que uma regra da Constituição funcione. Quando reconhece a falta, o Supremo Tribunal Federal comunica o Poder responsável, e em alguns casos marca um prazo.",
+   "fonte": [
+    {
+     "de": "cf",
+     "ref": "art. 103, § 2º"
     }
    ]
   },

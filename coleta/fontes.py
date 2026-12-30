@@ -330,7 +330,7 @@ FONTES = {
         "aviso": "Entra quem viajou na função de ministro (CNE-0001). O arquivo é refeito toda semana, e as viagens mais novas demoram uns dias a entrar. Em parte delas não há passagem paga, e o arquivo não diz como o ministro viajou.",
     },
     "manchetes": {
-        "nome": "Agência Câmara, Agência Senado, Agência Gov e Agência Brasil — notícias oficiais",
+        "nome": "Agência Câmara, Agência Senado, Agência Gov, Agência Brasil e Advocacia-Geral da União — notícias oficiais",
         "pagina": "https://www.camara.leg.br/noticias",
         "documentacao": "https://www.camara.leg.br/noticias/rss",
         "servicos": [
@@ -338,8 +338,21 @@ FONTES = {
             ("Lista das notícias da Agência Senado e a página de cada uma, com as proposições e as etiquetas da agência", "https://www12.senado.leg.br/noticias/ultimas/{página}", "2026-12-29"),
             ("Últimas da Agência Gov, com o ministério de onde cada uma veio", "https://agenciagov.ebc.com.br/RSS", "2026-12-29"),
             ("Últimas da Agência Brasil, por editoria", "https://agenciabrasil.ebc.com.br/rss/{editoria}/feed.xml", "2026-12-29"),
+            ("Notícias da Advocacia-Geral da União que citam o Supremo, com as leis de que cada uma trata", "https://www.gov.br/agu/pt-br/search_rss?SearchableText=STF", "2026-12-30"),
         ],
-        "aviso": "As quatro agências autorizam a reprodução com o crédito. O painel mostra só o título, a data e a hora, com o link; o texto não é guardado. A lista vai até um ano atrás na Câmara e no Senado; as outras duas só publicam as mais novas, e contam desde 29/12/2026.",
+        "aviso": "As quatro agências autorizam a reprodução com o crédito. O painel mostra só o título, a data e a hora, com o link; o texto não é guardado. A lista vai até um ano atrás na Câmara e no Senado; as outras duas só publicam as mais novas, e contam desde 29/12/2026. A Advocacia-Geral da União publica sob licença Creative Commons Atribuição-SemDerivações 3.0, e a busca dela traz as quinze mais novas.",
+    },
+    "supremo": {
+        "nome": "Senado Federal — base de legislação, com as decisões do Supremo publicadas no Diário Oficial",
+        "pagina": "https://legis.senado.leg.br/norma",
+        "documentacao": "https://legis.senado.leg.br/dadosabertos/v3/api-docs",
+        "servicos": [
+            ("Lista das ações julgadas em cada ano, por tipo", "https://legis.senado.leg.br/dadosabertos/legislacao/lista?tipo=ADI&ano={ano}", "2026-12-30"),
+            ("Cada decisão, com a data, o Diário Oficial, a norma, o artigo, o efeito e a nota", "https://legis.senado.leg.br/dadosabertos/legislacao/{código}", "2026-12-30"),
+            ("O nome de uso e a ementa da norma julgada", "https://legis.senado.leg.br/dadosabertos/legislacao/{código da norma}", "2026-12-30"),
+            ("A situação dos projetos que respondem aos prazos dados pelo Supremo", "https://legis.senado.leg.br/dadosabertos/processo?sigla={sigla}&numero={número}&ano={ano}", "2026-12-30"),
+        ],
+        "aviso": "O Supremo não deixa programas lerem as páginas dele, e a base do Senado registra o que sai no Diário Oficial da União. Ela não traz ações declaratórias de constitucionalidade, liminares de um só ministro nem o que ainda vai a julgamento, e pode faltar decisão.",
     },
     "publicacoes": {
         "nome": "Portais dos ministérios no gov.br e Biblioteca da Funag — publicações",

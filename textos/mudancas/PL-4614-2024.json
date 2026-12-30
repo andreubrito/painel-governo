@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4614-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2829575"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849022"
+   ],
+   "texto": "Passou a exigir, no BPC, deficiência moderada ou grave, em vez de incapacidade para a vida independente e o trabalho, e tirou o limite de patrimônio. Deixou de mudar a correção do FCDF para o IPCA. Deu 6 meses, prorrogáveis, para a biometria de quem não tem posto e tem dificuldade de ir, e ao menos 6 meses ao CadÚnico de quem vive só ou sem parentes e não tem posto ou tem dificuldade."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849022"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2024-12-23",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2368033b-9d43-4958-996d-6f3f32a0825d"
+   ],
+   "texto": "Trocou esses prazos pela dispensa, enquanto o poder público não der condições, em locais de difícil acesso ou com dificuldade de deslocamento: da biometria e, só para quem vive só ou sem parentes, da atualização do CadÚnico. No benefício de prestação continuada, a renda familiar passou a somar os rendimentos dos membros que vivam sob o mesmo teto."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "072df7eeac81",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

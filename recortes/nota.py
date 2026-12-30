@@ -21,7 +21,7 @@ from .capa import _ler, sem_acento
 JANELA = 15                 # dias à frente em que um prazo entra
 ITENS = 8                   # quantos projetos de um mesmo prazo vão pelo nome; os outros entram só na conta
 NOTICIAS = 14
-VEICULOS = {"camara": "Agência Câmara", "senado": "Agência Senado", "gov": "Agência Gov", "brasil": "Agência Brasil"}
+VEICULOS = {"camara": "Agência Câmara", "senado": "Agência Senado", "gov": "Agência Gov", "brasil": "Agência Brasil", "agu": "Advocacia-Geral da União"}
 CASA = {"camara": "Câmara", "senado": "Senado", "congresso": "Congresso"}
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # o que faz uma notícia ser do assunto da nota: ato do governo ou decisão do Congresso, e não serviço, esporte ou balanço
@@ -126,6 +126,15 @@ class Fatos:
             self.poe("vetos-a-votar", f"{plural(len(p['vetos']), 'veto espera', 'vetos esperam')} a decisão do Congresso; {plural(tranca, 'já tranca', 'já trancam')} a pauta das sessões conjuntas.",
                      "/congresso/prazos", "Congresso Nacional", regra="veto")
 
+    def supremo(self):
+        """Decisão do Supremo sobre lei ou emenda que saiu agora no Diário Oficial (coleta/supremo.py). Se julgou várias normas, vale a primeira, a do efeito mais forte."""
+        for x in self.h.get("supremo") or []:
+            acoes = " e ".join(a for a, _ in x["a"][:3])
+            mais = f" A decisão atinge mais {plural(x['mais'], 'norma', 'normas')}." if x.get("mais") else ""
+            self.poe(f"supremo-{x['a'][0][0].lower().replace(' ', '-').replace('.', '')}", f"Saiu no Diário Oficial de {br(x['p'])} a decisão do Supremo Tribunal Federal, julgada em {br(x['d'])}, sobre a norma {x['n']}"
+                     + (f" ({x['u'].strip(' .')})" if x.get("u") else "") + f", {acoes}. Efeito registrado: {x['f'][0].lower() + x['f'][1:]}.{mais}", ficha(x["k"]) if x.get("k") else "/congresso/supremo",
+                     "Senado Federal, a partir do Diário Oficial da União", novo=True, quadro=True, faz=self.faz(x["k"]) if x.get("k") else None, datas=[x["d"], x["p"]])
+
     def bancada(self):
         for m in (self.h.get("mudancas") or [])[:6]:
             quem = f"{'O deputado ou a deputada' if m['casa'] == 'camara' else 'O senador ou a senadora'} {m['nome']}"
@@ -225,7 +234,7 @@ class Fatos:
         n, titulos = 0, set()
         for x in sorted(self.noticias, key=lambda x: x["q"], reverse=True):
             t = sem_acento(x["t"])
-            if x["q"][:10] < self.desde or n == NOTICIAS or t in titulos or not x["l"].startswith(AGENCIAS[x["v"]]):
+            if x["q"][:10] < self.desde or n == NOTICIAS or t in titulos or not x["l"].startswith(AGENCIAS[x["v"]]) or (x["v"] == "agu" and not x.get("stf")):
                 continue
             if _FORA.search(t) or _DE_COMISSAO.match(t) or not (_DO_ASSUNTO.search(t) or x.get("via") == "Planalto") or (x["v"] == "brasil" and x.get("r") not in EDITORIAS_BRASIL):
                 continue
@@ -240,7 +249,7 @@ class Fatos:
                      x["l"], VEICULOS[x["v"]], novo=True, faz=f"{rotulo(k)}: {self.faz(k)}" if k else None, regra="veto" if velho else None, datas=[x["q"], velho and velho["publicacao"]])
 
     def montar(self):
-        for f in (self.votacoes, self.medidas, self.vetos, self.andamentos, self.ministros, self.pedidos, self.bancada, self.emendas, self.agenda, self.prazos, self.das_agencias):
+        for f in (self.votacoes, self.medidas, self.vetos, self.supremo, self.andamentos, self.ministros, self.pedidos, self.bancada, self.emendas, self.agenda, self.prazos, self.das_agencias):
             f()
         return sorted(self.l, key=lambda x: not x["novo"])
 

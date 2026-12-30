@@ -1,0 +1,42 @@
+{
+ "chave": "PEC-9-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-03-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2247263"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-07-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2454709"
+   ],
+   "texto": "Tirou o perdão amplo de sanções nas contas antigas e nas cotas de sexo e raça; a cota racial passada vale como cumprida se o que faltou for aplicado nas 4 eleições a partir de 2026. Destinou a pretos e pardos 30% da verba pública de campanha, criou Refis sem juros e multas e estendeu a imunidade a sanções tributárias, menos as previdenciárias, com mais de 5 anos. Tirou a permissão de arrecadar de empresas para dívidas antigas."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-07-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2454709"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2024-08-22",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cc43c527-6a7d-40a3-9c81-9f8788ab7997"
+   ],
+   "texto": "Colocou na própria Constituição a obrigação de aplicar 30% dos recursos de campanha do fundo eleitoral e do fundo partidário em candidaturas de pessoas pretas e pardas, com aplicação a partir das eleições de 2024."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2f0c1e6d0cbe",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

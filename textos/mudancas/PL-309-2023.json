@@ -1,0 +1,28 @@
+{
+ "chave": "PL-309-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2233048"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-09-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2332061"
+   ],
+   "texto": "Tirou a participação obrigatória em cursos sobre atendimento a mulheres vítimas de violência, com possível punição a quem recusasse, e a responsabilização de dirigentes que não os oferecessem. Trocou a oferta de cursos por ações de educação continuada, como palestras e oficinas, com participação computada na carga horária mensal do profissional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e581d2e11af9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3117-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2463165"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-08-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472727"
+   ],
+   "texto": "Incluiu subvenção de até R$ 2 bilhões em desconto no crédito a quem teve perdas materiais nos eventos climáticos de abril e maio de 2024, autorizou aumentar em até R$ 4,5 bilhões a participação da União no fundo que garante o Pronampe e passou a exigir que contrato verbal seja formalizado em até 15 dias."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-08-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472727"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-09-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2478791"
+   ],
+   "texto": "Ampliou de R$ 2 bilhões para R$ 3 bilhões o limite da subvenção em desconto no crédito, autorizou usar até R$ 20 bilhões do superávit financeiro do FS em linhas de financiamento para quem está em local em calamidade pública e autorizou aporte de até R$ 600 milhões em fundo garantidor para operações do Pronaf e do Pronamp."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cd206dcc01f6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

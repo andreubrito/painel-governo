@@ -49,9 +49,11 @@ ABAS_GERAL = '<li><a href="/sobre">Fontes e método</a></li><li><a href="/dados"
 # o que há em cada página, em poucas palavras: a linha pequena embaixo do nome da aba, em tela larga
 NOTAS_ABAS = {"/congresso": "O resumo do dia", "/congresso/pauta": "Sessões e reuniões", "/congresso/prazos": "MPs, sanção e vetos",
               "/congresso/semana": "Semana a semana", "/congresso/votacoes": "Quem votou como", "/congresso/proposicoes": "Projetos do Executivo",
-              "/congresso/bancadas": "Partidos e cadeiras",
+              "/congresso/bancadas": "Partidos e comissões", "/congresso/supremo": "O que caiu e o que ficou",
               "/governo": "Quem comanda e quanto tem", "/governo?aba=convocacoes": "Ministros chamados", "/governo?aba=requerimentos": "Respostas que faltam",
               "/governo?aba=agenda": "Quem os ministros recebem", "/governo?aba=viagens": "Para onde vão", "/governo?aba=indicacoes": "Quem o Presidente indicou", "/governo?aba=publicacoes": "Estudos e relatórios"}
+
+NOMES_ABAS = {"/congresso/bancadas": "Bancadas"}   # o nome curto, só na aba: com oito, a fila inteira cabe em 1.280 pixels
 
 
 def abas(topo, area):
@@ -64,7 +66,7 @@ def abas(topo, area):
     links = re.findall(r'<a href="([^"]+)">(.*?)</a>', itens)
     notas = all(u in NOTAS_ABAS for u, _ in links)   # ou todas as abas da área têm a linha pequena, ou nenhuma
     return (f'<nav class="abas abas--area" aria-label="{nome}">'
-            + "".join(f'<a href="{u}"><span>{t}</span>' + (f"<small>{NOTAS_ABAS[u]}</small>" if notas else "") + "</a>" for u, t in links) + "</nav>")
+            + "".join(f'<a href="{u}"><span>{NOMES_ABAS.get(u, t)}</span>' + (f"<small>{NOTAS_ABAS[u]}</small>" if notas else "") + "</a>" for u, t in links) + "</nav>")
 
 
 def ler_mudancas():
@@ -121,7 +123,7 @@ def gravar_resumos(saida, itens):
              for k, r in itens.items()}
     gravar(os.path.join(pasta, "dicas.json"), json.dumps({"itens": dicas}, ensure_ascii=False, separators=(",", ":")))
     # um arquivo por página que mostra o resumo na lista, só com as proposições que ela cita: {chave: resumo}
-    for nome, arquivos in (("hoje", ("hoje.json", "prazos.json")), ("votacoes", ("votacoes.json",)), ("pauta", ("pauta.json",)), ("governo", ("governo/*.json",))):
+    for nome, arquivos in (("hoje", ("hoje.json", "prazos.json")), ("votacoes", ("votacoes.json",)), ("pauta", ("pauta.json",)), ("governo", ("governo/*.json",)), ("supremo", ("supremo.json",))):
         citadas = set()
         for arq in arquivos:
             for caminho in glob.glob(os.path.join(saida, "recortes", arq)):

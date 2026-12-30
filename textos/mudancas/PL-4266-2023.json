@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4266-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-08-31",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/23226e0c-1bd1-49a9-950f-ed71bb91a3d4"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2023-12-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f0bbe130-d7e4-4f75-86e2-16ec5b1573f7"
+   ],
+   "texto": "Baixou de 70% para 55% a parte da pena a cumprir pelo primário por feminicídio e limitou à visita íntima ou conjugal o veto ao preso por crime contra a mulher. Trocou a pena de 2 a 5 anos da contravenção contra a mulher por razões de sexo pela pena em triplo. Mandou transferir para longe o preso por violência doméstica que ameace a vítima e deu prioridade a processos de crime hediondo ou violência contra a mulher."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0a52822432de",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

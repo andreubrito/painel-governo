@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2088-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-04-24",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/658d9c74-a24a-4bd5-862a-b013c5160991"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-04-01",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/843bcb68-525a-4478-a986-543d43459658"
+   ],
+   "texto": "Trocou a exigência de padrões ambientais compatíveis com os do Brasil, para bens de países que impõem restrições ambientais ao comércio, pela autorização para o Executivo reagir a medidas unilaterais de países ou blocos, com restrição de importações e suspensão de concessões comerciais, de investimentos e de obrigações de propriedade intelectual."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-04-01",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/843bcb68-525a-4478-a986-543d43459658"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-04-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880016"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d5c4acae4dd8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

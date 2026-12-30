@@ -1,0 +1,43 @@
+{
+ "chave": "PL-892-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865057"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3039433"
+   ],
+   "sem_tabela": true,
+   "texto": "Fixou o programa até 2031, elevou o crédito industrial de até 5% para até 6% e baixou os limites anuais: na indústria, antes de R$ 4 bilhões, passou a R$ 2,5 bilhões; no investimento, antes de R$ 1 bilhão, a R$ 500 milhões. Elevou PIS/Pasep e Cofins de insumos químicos em 2025 e 2026. Dispensou investimento mínimo para incentivo a fábricas reativadas, modernizadas ou ampliadas no Norte, Nordeste ou Centro-Oeste, exceto na Zona Franca de Manaus."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-11-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3039433"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-11-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d1bc1ea1-e5e0-4ad0-b4e5-b7f184387589"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d3c80e992374",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

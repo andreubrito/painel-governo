@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3483-2015",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2015-10-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1406836"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060184"
+   ],
+   "texto": "Tirou a exigência de que os materiais dos implantes sejam biofuncionais, bioinertes, atóxicos e mecanicamente adequados. Continuam proibidos os de elevada toxicidade, alergênicos ou sem biocompatibilidade comprovada. Tirou também a lista de aspectos que os requisitos técnicos deveriam cobrir e o dever do órgão sanitário de criar um sistema de investigação de falhas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bc5ed0172f93",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "chave": "PL-1847-2024",
+ "etapas": [
+  {
+   "onde": "no Senado, na Câmara, na volta ao Senado e na volta à Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-15",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/86bbbc39-4c5e-43bd-9da6-664ba4b369fc"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-09-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2476468"
+   ],
+   "texto": "Incluiu alíquota previdenciária reduzida para municípios com coeficiente abaixo de 4,0, de 8% em 2024 a 20% em 2027, e exigiu das empresas desoneradas manter 75% da média de empregados. Permitiu atualizar o valor de imóveis, com imposto sobre a diferença, e regularizar bens não declarados, com imposto e multa. Obrigou empresas a declarar benefícios fiscais, sob multa, e criou regras contra fraudes e sobre dinheiro esquecido em contas.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c70f3836e37e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

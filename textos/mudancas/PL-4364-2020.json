@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4364-2020",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-08-26",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6a508b92-336f-42f7-b50d-a7e652502bff"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-05-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2421222"
+   ],
+   "texto": "Tirou os procedimentos especiais para autorizar remédios e equipamentos contra Alzheimer já registrados no exterior. Trocou a campanha a cargo do Ministério da Saúde por orientação do poder público aos serviços de saúde, inclusive sobre sinais iniciais. Mudou de lei e de redação o apoio a idosos carentes em instituições de longa permanência, agora voltado ao atendimento de saúde."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f63c63362508",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

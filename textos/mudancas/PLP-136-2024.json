@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-136-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467477"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841351"
+   ],
+   "texto": "Reduziu de 5% para 2% o mínimo do Funpen e tornou só preferencial o repasse dele a órgãos que atuam contra a violência contra a mulher. No FNSP, manteve o mínimo de 5% para ações contra essa violência, agora com preferência a esses órgãos. Incluiu expressamente o Distrito Federal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fad9b07989ca",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
