@@ -10,7 +10,7 @@ import CONFIG from "./config/site.json";
 
 export const config = {
   // tudo, menos o login, o que ele usa (estilo, scripts, letra e ícones, sem dado nenhum) e as rotas que conferem o próprio acesso
-  matcher: ["/((?!api/auth/|api/admin/|login$|estilo/|vendor/|js/|_vercel/|favicon\\.svg$|icone-\\d+\\.png$|robots\\.txt$).*)"],
+  matcher: ["/((?!api/auth/|api/admin/|login$|estilo/|vendor/|js/|_vercel/|favicon\\.(?:svg|ico)$|icone-\\d+\\.png$|robots\\.txt$).*)"],
 };
 
 const LOGIN = CONFIG.login;

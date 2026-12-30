@@ -126,7 +126,7 @@ O André achou a paleta entre o preto e o cinza pobre e escolheu, entre três pr
 - **Gráfico não escreve cor.** `P.cor('camara')` lê o token e `P.tons(casa)` devolve os quatro tons da Casa (petróleo fora de uma Casa). Votos por partido usam os tons da Casa da votação.
 - **Impressão**: fundo branco, e as superfícies viram linha.
 - **Teste**: `testes/conferir_cores.py` reprova cor escrita fora dos tokens (estilo, páginas, cabeçalho e JavaScript), token pedido que não existe e par de texto e fundo com contraste abaixo de 4,5. O token `--ter` escureceu para passar (antes, 3,8 sobre branco).
-- **Simuladores**: `/coalizoes`, `/comissoes` e os arquivos únicos receberam a paleta no lote 3 (seção "Navegação e busca"). **Fora da paleta**: o ícone do site (`site/favicon.svg`) é arquivo solto e mantém as duas cores das Casas. As instruções do projeto (fora do repositório) ainda citam o preto `#101513`: quem edita é o André.
+- **Simuladores**: `/coalizoes`, `/comissoes` e os arquivos únicos receberam a paleta no lote 3 (seção "Navegação e busca"). O ícone do site está em "Nome no topo e símbolo". As instruções do projeto (fora do repositório) ainda citam o preto `#101513`: quem edita é o André.
 
 ## Navegação e busca: o que vale desde o lote 3 de UX (01/12/2026)
 
@@ -477,6 +477,15 @@ O André achou o Hoje da capa "pouco estruturado", pediu "um contorno melhor" e 
 - **Busca da capa:** 560 × 52 pixels (eram 680 × 64) e frase de 32 pixels (eram 48); no celular, 52 de altura e frase de 27.
 - **Teste corrigido.** "Capa depois da meia-noite" procurava "Até hoje", texto que saiu em 27/12: reprovaria na véspera de qualquer prazo (a primeira seria 05/01/2027). Agora procura a linha marcada como vencendo hoje.
 - **Testes:** bloco `apresentar` de `testes/navegador.js`.
+
+## Nome no topo e símbolo (30/12/2026)
+
+Pedido do André em 30/12, 18h22: o nome do site estava "muito tímido" no topo, e o ícone da aba, genérico (três barras brancas num quadrado petróleo).
+
+- **Símbolo.** Um Q em forma de quadro: a moldura quadrada, aberta no canto, e uma célula cheia no lugar do rabo da letra. Uma cor só, o petróleo. Desenhado numa malha de 16, com traço de 2 e vão de 1, para cair em pixel inteiro na aba do navegador.
+- **Arquivos.** `site/favicon.svg` é a origem: clareia sozinho quando o navegador está em modo escuro. `node scripts/gerar_icones.js` faz dele o `favicon.ico` (Safari e quem não lê SVG), o `icone-180.png` (tela inicial do celular) e o `icone-512.png` (prévia do link nas mensagens). O desenho está escrito também em `site/parciais/topo.html`, com a cor do token. `links_icones` (`scripts/montar_site.py`) põe os três links em toda página e nos simuladores, com a versão do desenho no endereço, porque o navegador guarda o ícone por semanas.
+- **Nome.** De 16 para 23 pixels no computador e 19 no celular, no mesmo peso (500), com o símbolo de 28 pixels ao lado. A altura do cabeçalho não mudou (64 e 60 pixels). Até 1.240 pixels de largura, o selo desce para baixo do nome, para a busca e as cinco áreas caberem na mesma linha.
+- **Teste.** O bloco `cabecalho` do `testes/navegador.js` reprova o nome que encosta na busca ou no menu e o ícone que não chega como imagem.
 
 ## O que mudou no projeto e o que estava em jogo (30/12/2026)
 

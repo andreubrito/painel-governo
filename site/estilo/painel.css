@@ -75,10 +75,12 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 :where(.cs) a{color:inherit}
 .cs :focus-visible{outline:2px solid var(--area);outline-offset:3px;border-radius:3px}
 .cs__linha{max-width:var(--larg);margin:0 auto;display:flex;align-items:center;gap:8px 32px;min-height:64px;padding:10px var(--m)}
-.cs__marca{display:flex;align-items:baseline;gap:0 10px;min-height:44px;min-width:0;padding:10px 0;color:var(--ink);text-decoration:none}
+/* o nome do site: o símbolo (o Q em forma de quadro, o mesmo da aba do navegador), o nome e o selo, na mesma linha de base */
+.cs__marca{display:grid;grid-template-columns:auto auto auto;align-content:center;align-items:baseline;gap:0 11px;flex:none;min-height:44px;color:var(--ink);text-decoration:none}
 .cs__marca:hover{color:var(--ink)}
-.cs__nome{font-size:16px;font-weight:500;line-height:24px;white-space:nowrap}
-.cs__selo{font-size:13px;line-height:24px;color:var(--sec);white-space:nowrap}
+.cs__simbolo{align-self:center;width:28px;height:28px;fill:var(--area)}   /* múltiplo de 14: as bordas caem em pixel inteiro */
+.cs__nome{font-size:23px;font-weight:500;line-height:32px;letter-spacing:-.022em;white-space:nowrap}
+.cs__selo{font-size:13px;line-height:18px;color:var(--sec);white-space:nowrap}
 .cs__busca{position:relative;flex:0 1 330px;display:flex;align-items:center;min-width:0;height:44px;margin-right:auto;padding:0 4px 0 14px;gap:9px;border-radius:22px;background:var(--tinta)}
 .cs__busca:focus-within{box-shadow:0 0 0 2px var(--area)}.cs__busca input:focus-visible{outline:0}   /* o contorno é o da caixa inteira */
 .cs__lupa{flex:none;width:17px;height:17px;fill:none;stroke:var(--sec);stroke-width:1.5;stroke-linecap:round}
@@ -120,7 +122,13 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .cs-nav__area{display:flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 transparent}
 .cs-nav__area:hover{color:var(--area)}
 .cs-nav__area[aria-current]{color:var(--area);font-weight:500}
-@media screen and (max-width:1180px) and (min-width:1081px){.cs__linha{gap:8px 22px}.cs-nav__areas{gap:0 20px}}
+@media screen and (max-width:1240px){   /* falta largura para tudo na mesma linha: o selo desce para baixo do nome */
+  .cs__linha{gap:8px 22px}.cs-nav__areas{gap:0 20px}
+  .cs__marca{grid-template-columns:auto auto}
+  .cs__simbolo{grid-row:1 / span 2}
+  .cs__nome{line-height:26px}
+  .cs__selo{grid-column:2;line-height:16px}
+}
 @media screen and (max-width:1080px){
   .cs__bt--busca{display:inline-flex;margin-left:auto}
   .cs-nav{margin-left:0}
@@ -157,15 +165,15 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs-nav__areas > li{padding:4px 0 10px}
   .cs-nav__sub{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:0 12px}   /* três por linha: as cinco áreas cabem na tela sem rolar */
   .cs-nav__sub a{height:100%;line-height:1.2;font-size:15px}
-  .cs__marca{flex-direction:column;padding:4px 0}
-  .cs__nome{line-height:19px}
-  .cs__selo{line-height:17px}
+  .cs__marca{gap:0 9px}
+  .cs__nome{font-size:19px;line-height:23px}
   .cs__bt{padding:0 13px}
 }
 @media screen and (max-width:380px){
-  .cs__nome{font-size:15px}
+  .cs__nome{font-size:17px}
   .cs__bt{padding:0 11px;font-size:14px}
 }
+@media screen and (max-width:340px){.cs__simbolo{display:none}.cs__selo{grid-column:1}}
 @media print{
   .cs{position:static;border-bottom:1px solid var(--line-2)}
   .cs-nav,.cs__busca,.cs__bt,.pular{display:none!important}
