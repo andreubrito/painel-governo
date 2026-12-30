@@ -999,7 +999,7 @@ html:has(.jan[open]){overflow:hidden}
 /* Leis no Supremo: a barra ao lado do nome, e cada efeito com os artigos embaixo. As onze cadeiras, em Governo > Indicações */
 #supremo #resumo > .fx{border-top:0;padding-top:12px}.q > h2 + .filtros{margin-top:16px}.bh--lado li{padding:10px 0;border-bottom:1px solid var(--line)}.bh--lado .pp{align-items:center}
 @media (min-width:861px){.bh.bh--lado .pp{grid-template-columns:minmax(0,11fr) minmax(0,10fr) 36px}.bh--lado .tr{grid-area:1/2}.bh--lado b{text-align:right}}
-.efe + .efe{margin-top:8px}.tab .efe .sub,.efe > b + .sub{display:block}.tab .mais > summary{font-size:13px;padding-bottom:0}.tab .mais p{max-width:62ch}
+.efe + .efe{margin-top:8px}:is(.efe > a:not([class]),.tq--cds .n a){text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}.tq--cds .n{white-space:nowrap}.tab .efe .sub,.efe > b + .sub{display:block}.tab .mais > summary{font-size:13px;padding-bottom:0}.tab .mais p{max-width:62ch}
 .cds{display:flex;gap:6px;margin:18px 0 10px;max-width:640px}.cds i{flex:1 1 0;height:14px;border-radius:4px;background:var(--area)}.cds .vaga{background:none;border:1px dashed var(--ponto)}
 /* publicações dos ministérios: a capa num quadro da mesma altura, encostada embaixo, para os títulos começarem na mesma linha */
 .pubs{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:40px 32px}
@@ -1489,7 +1489,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .casa-tit h2{font-size:27px;line-height:34px}.duas{grid-template-columns:minmax(0,1fr)}.duas--mps > :nth-child(2){display:none}
   #hojeCarteira td:first-child .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
   .mud :is(th,td){padding-right:8px}.mud td{font-size:15px}
-  .mud--3 thead{display:none}.mud--3 tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.mud--3 td{border:0!important;padding:0!important}
+  .tq--cds :is(td,th):nth-child(2){display:none}.mud--3 thead{display:none}.mud--3 tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.mud--3 td{border:0!important;padding:0!important}
   .mud--3 td:first-child{order:2;color:var(--sec);font-size:14px}.mud--3 td:nth-child(3){order:3;grid-column:1/-1;padding-left:44px!important;color:var(--sec);font-size:14px}
   /* emendas uma a uma: a emenda e o que falta na primeira linha, o autor embaixo */
   .so-cel{display:block!important}.so-desk{display:none!important}

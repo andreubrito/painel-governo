@@ -43,6 +43,8 @@ def regras_do_supremo(pasta, r, hoje):
     out.append(("aviso" if novos else "ok", f"efeito que a regra não conhece, mostrado como \"{st.EFEITOS['outro'].lower()}\": {'; '.join(novos[:4])}" if novos else "todos os efeitos registrados têm nome na tela"))
     falta = {x["id"] for d in decisoes for x in d["normas"] if x["id"]} - set(normas)
     out.append(("aviso" if falta else "ok", f"normas julgadas sem a ementa: {len(falta)}"))
+    trocadas = [st.acao(d["tipo"], d["numero"]) for d in decisoes if d["publicado"] and d["publicado"] < d["data"]]
+    out.append(("ok", f"data de julgamento errada na base, depois da publicação: {', '.join(trocadas) or 'nenhuma'}"))
     ult = r.get("ultima_publicacao")
     dias = (hoje - dt.date.fromisoformat(ult)).days if ult else None
     # o Plenário para em julho e de 20/12 a 31/01, e a decisão leva umas três semanas até o Diário Oficial

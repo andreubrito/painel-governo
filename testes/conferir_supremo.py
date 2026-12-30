@@ -66,6 +66,9 @@ def principal(recortes=None, fonte=0):
     confere("a Constituição, citada como parâmetro, não é a norma julgada", [n["n"] for n in j[0]["normas"]], ["Lei 99.001/2024"])
     confere("o efeito e os artigos", j[0]["normas"][0]["ef"], [["derrubou", "art. 1º"], ["manteve", "art. 2º"]])
 
+    errada = st.julgamentos([decisao("5431", "2025-11-29", [("Decreto-Lei nº 37 de 18/11/1966", "Declaração de Constitucionalidade", [["Art. 32", "Dispositivo Declarado Constitucional"]], "")], publicado="2025-03-18"),
+                             decisao("99003", "2025-06-01", [("Lei nº 99.001 de 01/01/2024", "Declaração de Constitucionalidade", [["Art. 1", "Dispositivo Declarado Constitucional"]], "")], publicado="2025-06-10")])
+    confere("data de julgamento que a base errou: vale a do Diário Oficial, e a ordem muda", [(x["d"], x["dx"]) for x in errada], [("2025-06-01", False), ("2025-03-18", True)])
     # 3. os prazos
     confere("18 meses", st.fim_do_prazo("2024-06-06", meses=18), "2025-12")
     confere("24 meses, na virada do ano", st.fim_do_prazo("2025-02-14", meses=24), "2027-02")
@@ -100,15 +103,16 @@ def principal(recortes=None, fonte=0):
             confere("da mais nova para a mais antiga", [x["d"] for x in itens], sorted((x["d"] for x in itens), reverse=True))
             confere("linha sem norma, sem ação ou sem resultado", [x["a"] for x in itens if not x["n"] or not x["a"] or x["r"] not in s["resultados"]], [])
             confere("efeito sem nome", sorted({e for x in itens for n in x["n"] for e, _ in n["e"]} - set(s["efeitos"])), [])
+            confere("data errada na base sem o aviso", [x["a"][0][0] for x in itens if x.get("dx") and x["d"] != x["p"]], [])
             confere("publicada antes de julgada", [x["a"][0][0] for x in itens if x.get("p") and x["p"] < x["d"]], [])
-            confere("endereço do texto fora do Senado e do Diário Oficial", sorted({u for x in itens for _, u in x["a"] if not re.match(r"https?://(?:legis\.senado\.leg\.br|www\.in\.gov\.br|pesquisa\.in\.gov\.br|www25?\.senado\.leg\.br)/", u or "")})[:3], [])
+            confere("endereço do texto fora do Senado e do Diário Oficial", sorted({u for x in itens for _, u in x["a"] if not re.match(r"https?://(?:normas\.leg\.br|legis\.senado\.leg\.br|www\.in\.gov\.br|pesquisa\.in\.gov\.br|www25?\.senado\.leg\.br)/", u or "")})[:3], [])
             confere("notícia de outro órgão ou de outro lugar", [x for x in s["noticias"] if x[2] != "agu" or x[3].startswith(("http", "/"))], [])
             # as fichas dos projetos: toda lei com projeto na aba tem a etapa na ficha, e vice-versa
             com = {n["k"] for x in itens for n in x["n"] if n.get("k")}
             fatias = {}
             for k in com:
                 q = os.path.join(recortes, "prop")
-                n = next((f for f in (f"{int(k.split('-')[1]) % 200}.json", f"{k}.json") if os.path.exists(os.path.join(q, f))), None)
+                n = next((f for f in (f"{int(k.split('-')[1]) % 512}.json", f"{k}.json") if os.path.exists(os.path.join(q, f))), None)
                 fatias[k] = (ler(q, n).get(k) or {}).get("supremo") if n else None
             confere("projeto da aba sem a etapa na ficha", sorted(k for k, v in fatias.items() if not v), [])
             confere("etapa na ficha sem decisão", sorted(k for k, v in fatias.items() if v and not all(x["d"] and x["a"] and x["e"] for x in v["l"])), [])

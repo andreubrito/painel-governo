@@ -222,7 +222,7 @@
     const sit = x => `${GV.SITUACAO[x.sit]}<span class="sub">${x.sit === 'espera' ? 'desde' : 'em'} ${data(x.quando)}</span>`;
     return fx(`<div class="q i" id="supremo"><h2>As cadeiras do Supremo</h2><p class="sub">${frase}</p>
       <div class="cds" role="img" aria-label="${n(S.ocupadas)} de ${n(S.total)} cadeiras ocupadas">${Array.from({ length: S.total }, (_, i) => `<i${i < S.ocupadas ? '' : ' class="vaga"'}></i>`).join('')}</div>
-      ${S.nomes.length ? `${Q.tq([['Indicado desde 2023'], ['Vaga de'], ['Sim e Não', 1], ['No Plenário']], S.nomes.map(x => [`<b>${esc(x.n)}</b><span class="sub">${msg(x)}</span>`, x.de ? esc(x.de) : '—', placar(x), sit(x)]), 'tq--cds')}
+      ${S.nomes.length ? `${Q.tq([['Indicado desde 2023'], ['Vaga de'], ['Sim e Não', 1], ['No Plenário']], S.nomes.map(x => [`<b>${esc(x.n)}</b>${x.de ? `<span class="sub so-cel">Vaga de ${esc(x.de)}</span>` : ''}<span class="sub">${msg(x)}</span>`, x.de ? esc(x.de) : '—', placar(x), sit(x)]), 'tq--cds')}
       <div class="pe">${Q.csv('cadeiras_do_supremo', [['Indicado', x => x.n], ['Mensagem', x => x.id], ['Vaga de', x => x.de], ['Sim', x => x.v && x.v[0]], ['Não', x => x.v && x.v[1]], ['Situação', x => GV.SITUACAO[x.sit]], ['Data', x => x.quando]], S.nomes)}</div>` : ''}
       <p class="fonte">O voto é secreto, e a aprovação pede 41 votos, a maioria absoluta do Senado (Constituição, art. 101). Quem ocupa cada vaga foi conferido em ${data(S.conferido_em)}${V.length && V[0].fonte ? `, com a <a href="${esc(V[0].fonte.url)}" target="_blank" rel="noopener">${esc(V[0].fonte.nome)}</a>` : ''}. <a href="/congresso/supremo">Leis no Supremo</a></p></div>`);
   }

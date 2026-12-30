@@ -50,12 +50,12 @@ class Supremo:
 
     # ------------------------------------------------------------------------------------------------ a aba
     def itens(self):
-        """[{d: julgado, p: publicado, r: resultado, a: [[ação, texto]], n: [{n: norma, y: ano, u: nome de uso ou ementa, e: [[efeito, trechos]], o: nota, k: ficha}]}]"""
+        """[{d: julgado, dx: 1 quando a base errou a data e vale a do Diário Oficial, p: publicado, r: resultado, a: [[ação, texto]], n: [{n: norma, y: ano, u: nome de uso ou ementa, e: [[efeito, trechos]], o: nota, k: ficha}]}]"""
         out = []
         for j in self.julg:
             normas = [{kk: v for kk, v in {"n": x["n"], "y": int(x["dt"][:4]) if x["dt"] else None, "u": _corta(x["uso"], 150), "e": x["ef"], "o": x["nota"], "k": self.ficha(x["n"])}.items() if v}
                       for x in j["normas"]]
-            out.append({"d": j["d"], "p": j["pub"], "r": j["r"], "a": j["acoes"], "n": normas})
+            out.append({"d": j["d"], "p": j["pub"], "r": j["r"], "a": j["acoes"], "n": normas} | ({"dx": 1} if j["dx"] else {}))
         return out
 
     def noticias(self, lista):
@@ -93,7 +93,7 @@ class Supremo:
             fim = st.fim_do_prazo(d["data"], x.get("meses"), x.get("dias"), x.get("ate"), x.get("desde"))
             y = {"a": x["acao"], "url": d["url"], "s": x["assunto"], "onde": "; ".join(onde), "d": d["data"], "fim": fim,
                  "pr": f"{x['meses']} meses" if x.get("meses") else f"{x['dias']} dias" if x.get("dias") else None,
-                 "st": "lei" if x.get("lei") else "corre" if fim >= self.hoje[:len(fim)] else "passou", "nota": x.get("nota"), "fonte": x.get("fonte") or x.get("fonte_prazo")}
+                 "st": "lei" if x.get("lei") else "corre" if fim >= self.hoje[:len(fim)] else "passou", "nota": x.get("nota"), "fonte": x.get("fonte"), "fpr": x.get("fonte_prazo")}
             if x.get("lei"):
                 y["lei"] = {"n": x["lei"]["norma"], "d": x["lei"]["data"], "k": x["lei"]["prop"] if x["lei"]["prop"] in self.m.props else self.ficha(x["lei"]["norma"])}
             pr = []

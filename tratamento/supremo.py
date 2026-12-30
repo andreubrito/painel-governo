@@ -136,7 +136,7 @@ def _normas(d):
 
 def julgamentos(decisoes, normas=None):
     """Os acórdãos, um item por julgamento, do mais novo ao mais antigo:
-    {d: data, pub: Diário Oficial, r: resultado, acoes: [[rótulo, endereço do texto]], normas: [{n, dt, uso, conhecida, ef: [[efeito, trechos]], nota}]}."""
+    {d: data, dx: a data da base não pode ser essa, pub: Diário Oficial, r: resultado, acoes: [[rótulo, endereço do texto]], normas: [{n, dt, uso, conhecida, ef: [[efeito, trechos]], nota}]}."""
     normas, grupos = normas or {}, OrderedDict()
     for d in decisoes:
         grupos.setdefault((d["data"], (d["texto"] or d["id"])[:200]), []).append(d)
@@ -161,9 +161,11 @@ def julgamentos(decisoes, normas=None):
                           "ef": [[e, artigos(efs[e])] for e in sorted(efs, key=ORDEM.index)], "nota": " ".join(nota) or None})
         itens.sort(key=lambda n: min(ORDEM.index(e) for e, _ in n["ef"]))
         efs = {_DO_EFEITO.get(e, "outro") for n in itens for e, _ in n["ef"]}
-        out.append({"d": data, "pub": max((d["publicado"] or "" for d in l), default="") or None, "r": next((r for r in RESULTADOS if r in efs), "outro"),
+        pub = max((d["publicado"] or "" for d in l), default="") or None
+        errada = bool(pub and pub < data)   # a ADI 5.431 está na base como julgada em 29/11/2025 e publicada em 18/03/2025: vale a do Diário Oficial
+        out.append({"d": pub if errada else data, "dx": errada, "pub": pub, "r": next((r for r in RESULTADOS if r in efs), "outro"),
                     "acoes": [[acao(d["tipo"], d["numero"]), d["url"]] for d in l], "normas": itens})
-    return out
+    return sorted(out, key=lambda j: j["d"], reverse=True)
 
 
 _MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()

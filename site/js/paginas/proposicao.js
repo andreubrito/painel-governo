@@ -90,9 +90,9 @@
   }
   // o que o Supremo decidiu sobre a norma que veio do projeto: as decisões do mesmo dia, juntas, com o efeito, os artigos e o texto de cada ação
   function noSupremo(l) {
-    const dias = [...new Set(l.map(x => x.d))].map(d => { const v = l.filter(x => x.d === d), ef = v.flatMap(x => x.e); return [d, v.flatMap(x => x.a), ef.filter(([e, t], i) => ef.findIndex(y => y[0] === e && y[1] === t) === i)]; });
-    return dl(dias.slice(0, 3).map(([d, a, ef]) => [`${data(d)}, ${a.map(x => esc(x[0])).join(' e ')}`, ef.map(([e, t]) => `${esc(e)}<span class="sub">${esc(t)}</span>`).join('')]))
-      + sub(dias.slice(0, 3).flatMap(x => x[1]).map(([a, u]) => link(u, `Texto da ${esc(a)}`)).concat('<a class="liga" href="/congresso/supremo">Leis no Supremo</a>').join(' &nbsp; '));
+    const dias = [...new Set(l.map(x => x.d))].map(d => { const v = l.filter(x => x.d === d), ef = {}; v.flatMap(x => x.e).forEach(([e, t]) => { ef[e] = [...new Set([...(ef[e] || []), ...t.split('; ')])]; }); return [d, v.flatMap(x => x.a), Object.entries(ef).map(([e, t]) => [e, t.join('; ')])]; });
+    return dl(dias.slice(0, 3).map(([d, a, ef]) => [`${data(d)}, ${a.map(x => `<span class="nw">${esc(x[0])}</span>`).join(' e ')}`, ef.map(([e, t]) => `${esc(e)}<span class="sub">${esc(t)}</span>`).join('')]))
+      + sub(dias.slice(0, 3).flatMap(x => x[1]).map(([a, u]) => link(u, `Texto da ${esc(a)}`)).concat('<span class="nw"><a class="liga" href="/congresso/supremo">Leis no Supremo</a></span>').join(' &nbsp; '));
   }
   // cada passo: [nome, estado (feito, atual, falta ou fim), corpo]
   const DEPOIS = /san[çc][ãa]o|\bvet(o|ad[ao])\b|norma jur[íi]dica/i;   // situação de quem já aprovou: o que ela conta é do passo seguinte

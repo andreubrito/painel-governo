@@ -152,11 +152,11 @@
       ${fonte(tudo.supremo_fonte, `assuntos, prazos e projetos conferidos em ${data(tudo.supremo_em)}`)}
       <p class="nota">Quando o prazo é em meses ou dias e a fonte não diz em que dia ele começou, o painel conta do julgamento e mostra só o mês em que termina. <a href="/sobre#supremo">Como a lista é feita</a> &nbsp; <a href="/congresso/supremo">Leis no Supremo</a></p>`;
     P.tabela('#t', {
-      linhas: l, nomeCsv: 'prazos_do_supremo', limite: 50, contagem: n => pl(n, 'prazo', 'prazos'),
+      linhas: l, nomeCsv: 'prazos_do_supremo', rotOrdem: 'os que correm primeiro', limite: 50, contagem: n => pl(n, 'prazo', 'prazos'),
       celular: x => `<div class="blk__l1"><span>${acao(x)}</span><span class="blk__dest">${FIM[x.st]}</span></div><div class="blk__tit">${esc(x.s)}</div>
-        ${P.pares([['Prazo', x.pr], [x.st === 'corre' ? 'Termina em' : 'Terminava em', ate(x.fim)], ['Julgado em', data(x.d)], ['Onde', x.onde && esc(x.onde)]])}<div class="blk__txt">${feito(x)}</div>`,
+        ${P.pares([['Prazo', x.pr], ['Fonte do prazo', x.fpr && credito(x.fpr)], [x.st === 'corre' ? 'Termina em' : 'Terminava em', ate(x.fim)], ['Julgado em', data(x.d)], ['Onde', x.onde && esc(x.onde)]])}<div class="blk__txt">${feito(x)}</div>`,
       colunas: [{ id: 's', rot: 'Assunto', cls: 'larga', v: x => x.s, html: x => `<b>${esc(x.s)}</b><span class="sub">${esc(x.onde || '')}</span><span class="sub">${acao(x)}, julgada em ${data(x.d)}</span>` },
-        { id: 'fim', rot: 'Prazo', cls: 'nw', v: x => x.fim, html: x => `${x.pr ? `${x.pr}<span class="sub">até ${ate(x.fim)}</span>` : `até ${ate(x.fim)}`}` },
+        { id: 'fim', rot: 'Prazo', cls: 'nw', v: x => x.fim, html: x => `${x.pr ? `${x.pr}<span class="sub">até ${ate(x.fim)}</span>` : `até ${ate(x.fim)}`}${x.fpr ? `<span class="sub">${credito(x.fpr)}</span>` : ''}` },
         { id: 'st', rot: 'Como está', cls: 'nw', v: x => FIM[x.st], html: x => FIM[x.st] },
         { id: 'pr', rot: 'No Congresso', cls: 'larga', semOrdem: true, html: feito }],
       csvColunas: [['Assunto', x => x.s], ['Onde', x => x.onde], ['Ação', x => x.a], ['Julgado em', x => x.d], ['Prazo dado', x => x.pr || `até ${data(x.fim)}`], ['Termina em', x => x.fim], ['Como está', x => FIM[x.st]], ['No Congresso', emTexto], ['Texto da decisão', x => x.url]].map(([rot, v], i) => ({ id: `c${i}`, rot, v })),

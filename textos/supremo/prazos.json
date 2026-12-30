@@ -3,7 +3,7 @@
   "prazos": [
     {"acao": "ADI 6.085", "assunto": "Atendimento de saúde sem comprovante de endereço, para quem está em risco social", "meses": 18,
      "nota": "Até o fim do prazo, o artigo continua valendo"},
-    {"acao": "ADO 73", "assunto": "Proteção do trabalhador diante da automação", "meses": 24,
+    {"acao": "ADO 73", "assunto": "Proteção do trabalhador diante da automação", "meses": 24, "no_senado": ["PL 1102/2026"],
      "fonte_prazo": {"nome": "Agência Brasil", "data": "2025-10-09", "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2025-10/stf-estabelece-prazo-para-congresso-aprovar-lei-sobre-automacao"}},
     {"acao": "ADO 82", "assunto": "Crime de retenção dolosa de salário", "dias": 180, "no_senado": ["PL 3942/2025", "PL 2436/2026"]},
     {"acao": "ADO 85", "assunto": "Participação do trabalhador na gestão da empresa", "meses": 24, "no_senado": ["PL 1915/2019"]},

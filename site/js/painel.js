@@ -340,7 +340,7 @@
       if (!ls.length) { caixa.innerHTML = `<p class="vazio">${vazio}</p>`; return; }
       const ordenaveis = op.colunas.filter(c => !c.semOrdem);
       const semOrdemEscolhida = !(st.col && ordenaveis.some(c => c.id === st.col));
-      const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label class="campo"><span>Ordenar por</span><select class="sel" data-ordem>${semOrdemEscolhida ? '<option value="">ordem da fonte</option>' : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rotOrdem || c.rot)}</option>`).join('')}</select></label>`
+      const ordem = blocos && mostra.length > 1 && ordenaveis.length ? `<span class="tab-ordem"><label class="campo"><span>Ordenar por</span><select class="sel" data-ordem>${semOrdemEscolhida ? `<option value="">${esc(op.rotOrdem || 'ordem da fonte')}</option>` : ''}${ordenaveis.map(c => `<option value="${esc(c.id)}"${c.id === st.col ? ' selected' : ''}>${esc(c.rotOrdem || c.rot)}</option>`).join('')}</select></label>`
         + `<button class="bt" type="button" data-dir aria-label="Inverter a ordem, agora ${st.dir === 'asc' ? 'crescente' : 'decrescente'}"${semOrdemEscolhida ? ' disabled' : ''}>${st.dir === 'asc' ? '▲' : '▼'}</button></span>` : '';
       let corpo;
       if (blocos) {

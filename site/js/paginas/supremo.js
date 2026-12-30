@@ -8,7 +8,7 @@
   const pl = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
   const EXTENSO = ['Nenhuma', 'Uma', 'Duas', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez'];
   const enumera = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l[l.length - 1]}` : l[0] || '';
-  const acoes = l => l.reduce((a, j) => a + j.a.length, 0), nova = x => x.y >= NOVA;
+  const julgado = j => j.dx ? `antes de ${data(j.d)}` : data(j.d), acoes = l => l.reduce((a, j) => a + j.a.length, 0), nova = x => x.y >= NOVA;
 
   async function iniciar() {
     const el = document.getElementById('supremo');
@@ -45,15 +45,15 @@
       colunas: [
         { id: 'n', rot: 'Norma', cls: 'larga', v: l => l.x.n, html: (l, abre) => norma(l.x) + (abre ? `<span class="sub">${abre}</span>` : ''), filha: l => norma(l.x) },
         { id: 'e', rot: 'O que se decidiu', cls: 'larga', v: l => EF[l.x.e[0][0]], html: l => efeitos(l.x) + nota(l.x), filha: l => efeitos(l.x) + nota(l.x) },
-        { id: 'd', rot: 'Julgado em', cls: 'nw', ordem: 'desc', v: l => l.j.d, html: l => data(l.j.d), filha: () => '' },
+        { id: 'd', rot: 'Julgado em', cls: 'nw', ordem: 'desc', v: l => l.j.d, html: l => l.j.dx ? `<span title="A data do julgamento no registro do Senado está errada">Antes de ${data(l.j.d)}</span>` : data(l.j.d), filha: () => '' },
         { id: 'a', rot: 'Ação', v: l => l.j.a[0][0], html: l => links(l.j), filha: () => '' },
         { id: 'p', rot: 'Saiu no Diário Oficial', cls: 'nw', ordem: 'desc', v: l => l.j.p || null, html: l => l.j.p ? data(l.j.p) : '—', filha: () => '' }],
-      celular: (l, abre) => `<div class="blk__l1"><span>${data(l.j.d)}</span><span>${links(l.j)}</span></div><div class="blk__tit">${esc(l.x.n)}</div>${l.x.u ? `<div class="blk__txt blk__txt--sec">${esc(l.x.u)}</div>` : ''}
+      celular: (l, abre) => `<div class="blk__l1"><span>${P.maiuscula(julgado(l.j))}</span><span>${links(l.j)}</span></div><div class="blk__tit">${esc(l.x.n)}</div>${l.x.u ? `<div class="blk__txt blk__txt--sec">${esc(l.x.u)}</div>` : ''}
         ${efeitos(l.x)}${P.pares([['Projeto', l.x.k && lProp(l.x.k)], ['No Diário Oficial em', l.j.p && data(l.j.p)]])}${nota(l.x)}${abre}`,
       celularFilha: l => `<div class="blk__txt"><b>${esc(l.x.n)}</b></div>${l.x.u ? `<div class="blk__txt blk__txt--sec">${esc(l.x.u)}</div>` : ''}${efeitos(l.x)}${P.pares([['Projeto', l.x.k && lProp(l.x.k)]])}${nota(l.x)}`,
       csvLinhas: ls => ls.flatMap(l => [l, ...l.mais]),
       csvColunas: [['Norma', l => l.x.n], ['Nome de uso ou ementa', l => l.x.u], ['Projeto de origem', l => l.x.k && P.rotProp(l.x.k)], ['Resultado do julgamento', l => D.resultados[l.j.r]], ['O que se decidiu sobre a norma', l => l.x.e.map(([e, t]) => `${EF[e]}: ${t}`).join('; ')],
-        ['Nota do registro do Senado', l => l.x.o], ['Julgado em', l => l.j.d], ['Diário Oficial', l => l.j.p], ['Ação', l => l.j.a.map(a => a[0]).join('; ')], ['Texto da decisão', l => l.j.a.map(a => a[1]).join('; ')]].map(([rot, v], i) => ({ id: `c${i}`, rot, v })),
+        ['Nota do registro do Senado', l => l.x.o], ['Julgado em', l => l.j.dx ? '' : l.j.d], ['Diário Oficial', l => l.j.p], ['Ação', l => l.j.a.map(a => a[0]).join('; ')], ['Texto da decisão', l => l.j.a.map(a => a[1]).join('; ')]].map(([rot, v], i) => ({ id: `c${i}`, rot, v })),
     };
 
     const desenha = () => {
