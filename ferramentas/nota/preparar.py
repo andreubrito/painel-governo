@@ -1,31 +1,47 @@
-"""Baixa do site os fatos de hoje e a última nota, e mostra tudo a quem vai escrever.
+"""Baixa os fatos de hoje e a última nota, e mostra tudo a quem vai escrever.
 
 Uso: python3 -m ferramentas.nota.preparar
+Os dois vêm do que a rotina guarda no GitHub (artefatos nota-fatos e nota-publicada), e não do site, que pode pedir login. Precisa do gh.
 Grava dados/nota/fatos.json (os fatos, com o começo do texto de cada notícia) e dados/nota/ontem.json (a última nota publicada).
 Sai com código 2, sem nada a escrever, quando os dados da manhã ainda não são de hoje, quando não há fato ou quando a nota de hoje já está no ar.
 """
 import datetime as dt
+import io
 import json
 import os
+import subprocess
 import sys
-import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
-from coleta.http import baixar
 from ferramentas.nota.noticias import agencia, texto
 
 FUSO = dt.timezone(dt.timedelta(hours=-3))
-PASTA = "dados/nota"
+PASTA, REPO = "dados/nota", "andreubrito/painel-governo"
 
 
-def endereco():
-    with open("config/site.json", encoding="utf-8") as f:
-        return json.load(f)["endereco"].rstrip("/")
+def gh(caminho):
+    r = subprocess.run(["gh", "api", caminho], capture_output=True)
+    if r.returncode:
+        raise RuntimeError((r.stderr or r.stdout).decode("utf-8", "replace").strip()[:300])
+    return r.stdout
 
 
-def do_site(nome):
-    """Um recorte publicado. O número no fim do endereço evita a cópia guardada no caminho."""
-    return json.loads(baixar(f"{endereco()}/recortes/{nome}?v={int(time.time())}", tentativas=3, tempo=40))
+def do_pacote(zipado):
+    """{nome do arquivo: conteúdo} dos JSON de um artefato."""
+    with zipfile.ZipFile(io.BytesIO(zipado)) as z:
+        return {os.path.basename(n): json.loads(z.read(n)) for n in z.namelist() if n.endswith(".json")}
+
+
+def guardado(nome, execucao=None):
+    """Os arquivos do artefato mais novo com esse nome, deixado por uma rotina da main (ou por uma execução certa)."""
+    onde = f"repos/{REPO}/actions/runs/{execucao}/artifacts" if execucao else f"repos/{REPO}/actions/artifacts"
+    l = [x for x in json.loads(gh(f"{onde}?name={nome}&per_page=20"))["artifacts"] if not x["expired"] and (x.get("workflow_run") or {}).get("head_branch") == "main"]
+    return do_pacote(gh(f"repos/{REPO}/actions/artifacts/{max(l, key=lambda x: x['created_at'])['id']}/zip")) if l else {}
+
+
+def mais_nova(*notas):
+    return max((n for n in notas if n and n.get("dia")), key=lambda n: (n["dia"], n.get("hora") or ""), default={})
 
 
 def gravar(nome, d):
@@ -44,13 +60,10 @@ def abrir(fatos):
 
 def main():
     hoje = dt.datetime.now(FUSO).date().isoformat()
-    doc = do_site("nota/fatos.json")
-    try:
-        ultima = do_site("nota.json")
-    except Exception:            # ainda não houve nota
-        ultima = {}
+    da_rotina = guardado("nota-fatos")
+    doc, ultima = da_rotina.get("fatos.json") or {}, mais_nova(da_rotina.get("nota.json"), guardado("nota-publicada").get("nota.json"))
     if doc.get("dia") != hoje:
-        print(f"PARE: os dados do site são de {doc.get('dia')}, e hoje é {hoje}. A rotina da manhã não terminou ou falhou.")
+        print(f"PARE: os fatos da última rotina são de {doc.get('dia')}, e hoje é {hoje}. A rotina da manhã não terminou ou falhou.")
         return 2
     if not doc.get("fatos"):
         print(f"PARE: a rotina não deixou fatos para hoje. {doc.get('erro') or ''}")

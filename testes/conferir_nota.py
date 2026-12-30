@@ -8,17 +8,21 @@ Sai com código 1 se alguma regra falhar. Os casos são fictícios; com --recort
    previsão, nota de outro dia, nota que só repete o quadro e nota igual à de ontem.
 3. O endereço que vai ao site sai do fato, e só leva ao site ou a agência oficial.
 4. A rotina e a da nota dividem a fila e a cópia guardada: sem a mesma lista de caminhos, o GitHub não acha o dado.
+5. Quem escreve lê os fatos e a última nota do que a rotina guardou no GitHub, e nunca do site, que pode pedir login.
 """
 import copy
 import datetime as dt
+import io
 import json
 import os
 import re
 import sys
 import tempfile
+import zipfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+from ferramentas.nota import preparar  # noqa: E402
 from ferramentas.nota.conferir import conferir, publicavel  # noqa: E402
 from recortes import nota  # noqa: E402
 
@@ -168,5 +172,29 @@ grupo = lambda t: re.search(r"concurrency:\n  group: (\S+)\n  cancel-in-progress
 confere(grupo(r) == grupo(n) == ("rotina-producao", "false"), "a nota e a rotina dividem a fila da publicação", (grupo(r), grupo(n)))
 confere("restore-keys: nota-" in r and "restore-keys: nota-" in n, "a rotina da tarde traz a nota da manhã")
 confere("${{ inputs.nota }}" in n and not re.search(r"run:[^\n]*\$\{\{ inputs|^\s+(?!NOTA:)\S.*\$\{\{ inputs\.nota", n, re.M), "o texto da nota entra como variável, e não no meio do comando")
+depois = lambda t, nome: 0 < t.find("bash scripts/publicar.sh") < t.find(f"name: {nome}\n")
+confere(depois(r, "nota-fatos") and depois(n, "nota-publicada") and "dados/recortes/nota/fatos.json" in r[r.find("name: nota-fatos"):], "os fatos e a nota ficam guardados no GitHub, e só depois de publicar")
+
+# ---------- 5. a rodada lê o que a rotina guardou, e não o site, que pode pedir login ----------
+def pacote(**arquivos):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        for k, v in arquivos.items():
+            z.writestr(k.replace("__", "/") + ".json", json.dumps(v))
+    return b.getvalue()
+
+
+ARTEFATOS = [{"id": 1, "created_at": "2026-12-30T09:32:00Z", "expired": False, "workflow_run": {"head_branch": "main"}},
+             {"id": 2, "created_at": "2026-12-30T16:43:00Z", "expired": False, "workflow_run": {"head_branch": "main"}},
+             {"id": 3, "created_at": "2026-12-30T17:00:00Z", "expired": False, "workflow_run": {"head_branch": "outro-ramo"}},
+             {"id": 4, "created_at": "2026-12-30T18:00:00Z", "expired": True, "workflow_run": {"head_branch": "main"}}]
+ZIPS = {i: pacote(recortes__nota__fatos={"dia": "2026-12-30", "de": i}, nota__nota={"dia": "2026-12-29", "hora": "07:12"}) for i in (1, 2, 3, 4)}
+preparar.gh = lambda c: ZIPS[int(c.split("/")[-2])] if c.endswith("/zip") else json.dumps({"artifacts": ARTEFATOS if "name=nota-fatos" in c else []}).encode()
+g = preparar.guardado("nota-fatos")
+confere(g.get("fatos.json", {}).get("de") == 2 and g.get("nota.json", {}).get("dia") == "2026-12-29", "vale o pacote mais novo da main que ainda não venceu", g)
+confere(preparar.guardado("nota-publicada") == {}, "sem pacote guardado, a leitura volta vazia")
+confere(preparar.mais_nova({"dia": "2026-12-29", "hora": "07:12"}, None, {}, {"dia": "2026-12-30", "hora": "07:09"})["dia"] == "2026-12-30" and preparar.mais_nova(None, {}) == {}, "a última nota é a de data mais nova")
+fontes = {x: open(os.path.join(RAIZ, "ferramentas", "nota", x), encoding="utf-8").read() for x in ("preparar.py", "publicar.py")}
+confere(not [x for x, t in fontes.items() if re.search(r"endereco|/recortes/|quadropolitico", t)], "nenhum passo da rodada depende de abrir o site")
 print("tudo certo" if not ruim else f"{ruim} falha(s)")
 sys.exit(1 if ruim else 0)
