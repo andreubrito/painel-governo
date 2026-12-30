@@ -2074,13 +2074,20 @@ const letraEToque = () => {
             const m = await pg.evaluate(() => {
               const links = [...document.querySelectorAll('.cs-nav__area')].filter(a => a.offsetParent !== null).map(a => a.getBoundingClientRect());
               const tops = links.map(r => Math.round(r.top)), menu = document.getElementById('menuBt').offsetParent !== null, marca = document.querySelector('.cs__marca').getBoundingClientRect(), busca = [document.getElementById('buscaTopo'), document.getElementById('buscaBt')].some(e => e.offsetParent !== null);
-              return { n: links.length, menu, busca, alt: Math.round(document.getElementById('cs').getBoundingClientRect().height / P.zoom()), encosta: links.some(r => r.left < marca.right), linhas: new Set(tops.map(t => Math.round(t / 8))).size, dif: Math.max(...tops) - Math.min(...tops), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+              return { n: links.length, menu, busca, alt: Math.round(document.getElementById('cs').getBoundingClientRect().height / P.zoom()), encosta: links.concat([...document.querySelectorAll('.cs__busca, #buscaBt')].filter(e => e.offsetParent !== null).map(e => e.getBoundingClientRect())).some(r => r.left < marca.right), simbolo: document.querySelector('.cs__simbolo').getBoundingClientRect().width / P.zoom() >= 27, linhas: new Set(tops.map(t => Math.round(t / 8))).size, dif: Math.max(...tops) - Math.min(...tops), sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
             });
-            if (!(m.n === 5 ? m.dif <= 4 && !m.menu && !m.encosta : m.n === 0 && m.menu) || !m.busca || m.alt > 76 || m.sobra > 0) ruins.push({ w, y, ...m });
+            if (!(m.n === 5 ? m.dif <= 4 && !m.menu && !m.encosta : m.n === 0 && m.menu) || !m.busca || !m.simbolo || m.alt > 76 || m.sobra > 0) ruins.push({ w, y, ...m });
           }
         }
       } catch (e) { ruins.push({ erro: e.message.slice(0, 200) }); }
-      confere(!ruins.length, 'cabeçalho do computador numa linha só, com as cinco áreas (ou o botão Menu, nas telas menores) e a busca, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
+      confere(!ruins.length, 'cabeçalho do computador numa linha só, com as cinco áreas (ou o botão Menu, nas telas menores) e a busca, sem encostar no nome, de 861 a 1.920 pixels, no alto e depois de rolar', ruins);
+      // o ícone da aba (o .ico é o do Safari), o do celular e o da prévia do link chegam como imagem, no painel e nos simuladores
+      const icones = [];
+      for (const rota of ['/', '/coalizoes']) {
+        const txt = await (await ctx.request.get(base + rota)).text(), hrefs = [...txt.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)].map(m => m[1]);
+        for (const h of hrefs) { const r = await ctx.request.get(base + h); icones.push({ rota, h, ok: r.status() === 200 && /^image\//.test(r.headers()['content-type'] || '') && (await r.body()).length > 200 }); }
+      }
+      confere(icones.length === 6 && icones.every(i => i.ok), 'ícones da aba e do celular chegam como imagem, no painel e nos simuladores', icones);
       await ctx.close();
       // as abas das fichas aparecem assim que a página abre, no computador pequeno e no celular, e o endereço com uma aba já mostra o conteúdo
       // dela; o retrato, o mapa e as posições são o começo da primeira aba
